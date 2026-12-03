@@ -10,6 +10,10 @@ points at an authoritative source or is derived from one.
 2. `docs/reconstruction/handoff/V1-STATUS.md`: what is done, what is ready (generated).
 3. The one procedure file below that matches what you are about to do.
 
+Taking over the Claude lane from another account or session? Read `ORCHESTRATOR-TAKEOVER.md` in this folder too: it
+says what carries over, what does not (the scheduled loop, background agents, the owner's PC session, private briefs
+on the owner's Drive), and the first message to use.
+
 Then run `git fetch origin main && node scripts/agent-memory/status.mjs --check`. It compares packet status and
 stall state, not the sha, so it stays "current" across merges that change neither packet status nor stall state. If it
 says STALE, packets have landed or crossed the stall budget since the status was generated: regenerate it, and expect
@@ -65,7 +69,7 @@ Research term: "episodic memory". Rule from #106 comment 5981828884: "forgetting
 evidence/audit history"; raw evidence "is never replaced by summaries" (5982274201).
 
 - **Issue #273** (the active control room, D-319/Q69; archived predecessor: **issue #80**, read-only at GitHub's 2,500-comment cap): every DIRECTIVE, ACK, CLAIM, RETURN, PROGRESS, REVIEW and owner ruling (D-nnn).
-- **Control-room rollover rule (2,500-comment cap):** GitHub caps issue comments at 2,500. When the active control-room issue reaches **2,350 comments** (150-comment buffer), the orchestrator opens a successor control-room issue linking back to the retiring issue and its archived predecessors, posts one final pointer comment on the retiring issue naming the new issue number, stops posting operational updates on the retiring issue (never editing or deleting archived comments), and updates `CLAUDE.md`, `AGENTS.md`, `docs/development/agent-memory/*`, `scripts/agent-memory/lib.mjs` (and `scripts/agent-memory/tests/lib.spec.mjs`), and `BOARD.md` (`coord/board`) in the next wave PR.
+- **Control-room rollover rule (2,500-comment cap):** GitHub caps issue comments at 2,500. When the active control-room issue reaches **2,350 comments** (150-comment buffer), the orchestrator opens a successor control-room issue linking back to the retiring issue and its archived predecessors, posts one final pointer comment on the retiring issue naming the new issue number, stops posting operational updates on the retiring issue (never editing or deleting archived comments: an edited allowlisted comment fails every authority read closed), appends the successor to `scripts/agent-control/control-room.json` (the ledger every authority reader folds and whose last entry writers post to; V1-FU-LEDGER-273), and updates `CLAUDE.md`, `AGENTS.md`, `docs/development/agent-memory/*`, `scripts/agent-memory/lib.mjs` (and `scripts/agent-memory/tests/lib.spec.mjs`), and `BOARD.md` (`coord/board`) in the next wave PR. The same PR updates the workflow literals that `scripts/agent-control/tests/control-room-routing.spec.mjs` flags (workflows cannot read the ledger file). Stop the local worker (`claude-worker.ps1`) before that PR merges and restart it from the merged main: it reads `control-room.json` only at start and keys its machine lock by the active issue, so an old and a new worker would not exclude each other.
 - **Git history**: commits on main, `pkt/V1-*` branches (a packet's full RED and fix history), wave PRs and their
   review threads.
 

@@ -91,7 +91,7 @@ function Install-ScheduledTaskMethod {
   $action   = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argument -WorkingDirectory $RepoRoot
   $trigger  = New-ScheduledTaskTrigger -AtLogOn
   $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5)
-  Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Description 'KEYFLOWOS agent-control worker: wakes Claude Code for unprocessed control directives on issue #80.' -ErrorAction Stop | Out-Null
+  Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Description 'KEYFLOWOS agent-control worker: wakes Claude Code for unprocessed control directives in the control room (control-room.json).' -ErrorAction Stop | Out-Null
 }
 
 function Install-StartupMethod {

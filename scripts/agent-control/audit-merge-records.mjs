@@ -15,10 +15,11 @@
  *             4 a trusted comment contradicts a record,
  *             2 error -- the audit is NOT complete.
  * stdout carries one JSON object. Nothing is posted unless the whole read
- * succeeded first.
+ * succeeded first. Records are read from every control-room ledger issue
+ * (control-room.json); a missing one is posted to the active issue only.
  */
 
-import { CONTROL_ISSUE } from './lib/events.mjs';
+import { readLedgerComments, ledgerWritePath, ACTIVE_CONTROL_ISSUE } from './lib/control-room.mjs';
 import { recordMerge, MergeRecordConflict } from './lib/merge-record.mjs';
 import { auditMergeRecords, mergeResultOf } from './lib/merge-record-audit.mjs';
 
@@ -68,9 +69,9 @@ async function listAll(path, what) {
   throw new Error(`${what} did not end within ${MAX_PAGES} pages`);
 }
 
-const listComments = () => listAll(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments`, 'the control-room comments');
+const listComments = () => readLedgerComments((path) => listAll(path, 'the control-room comments'), repo);
 const createComment = (body) =>
-  api(`/repos/${repo}/issues/${CONTROL_ISSUE}/comments`, {
+  api(ledgerWritePath(repo), {
     method: 'POST',
     body: JSON.stringify({ body }),
     headers: { 'Content-Type': 'application/json' },
@@ -91,7 +92,7 @@ async function main() {
     for (const number of audit.missing) {
       const pr = merged.find((p) => p.number === number);
       try {
-        const r = await recordMerge(mergeResultOf(pr), { listComments, createComment });
+        const r = await recordMerge(mergeResultOf(pr), { listComments, createComment, issue: ACTIVE_CONTROL_ISSUE });
         posted.push({ pr: number, outcome: r.outcome, comment_id: r.comment_id });
       } catch (error) {
         if (!(error instanceof MergeRecordConflict)) post_errors.push({ pr: number, error: error.message });

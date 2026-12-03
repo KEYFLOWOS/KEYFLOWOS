@@ -7,7 +7,7 @@
   a non-interactive Claude session with gh and git in hand, so it must accept
   only what authority actually sent.
 
-  The decision is made by select-directive.mjs over the shared issue #80
+  The decision is made by select-directive.mjs over the shared control-room
   envelope parser (lib/control-envelope.mjs, AUTHORITY profile), so the worker,
   reconcile.mjs and event normalization read authority with one set of rules
   (KF-META-CONTROL-PARSER-001, D3). This wrapper keeps the worker's interface
@@ -20,7 +20,10 @@
   already processed. See select-directive.mjs for the full rule.
 
 .PARAMETER CommentsFile
-  JSON as written by `gh issue view <n> --json comments`.
+  JSON as written by `gh issue view <n> --json comments`. Several files (one per
+  control-room ledger issue, V1-FU-LEDGER-273) are joined with the platform's
+  path separator ([IO.Path]::PathSeparator) and folded as one channel; any
+  unreadable file fails the whole selection closed.
 
 .PARAMETER CursorFile
   Optional worker cursor (processed_message_ids). Missing means nothing processed.
@@ -61,11 +64,11 @@ if (-not $node) { Write-Selection -Selected $null -Reason 'node_unavailable' -Re
 
 # `--name=value` keeps an empty author list as one argument; Windows
 # PowerShell 5.1 drops a bare empty-string argument to a native command.
-$cliArgs = @(
-  (Join-Path $PSScriptRoot 'select-directive.mjs'),
-  "--comments-file=$CommentsFile",
-  "--authorized-authors=$AuthorizedAuthors"
-)
+$cliArgs = @((Join-Path $PSScriptRoot 'select-directive.mjs'))
+foreach ($file in @($CommentsFile -split [regex]::Escape([string][System.IO.Path]::PathSeparator))) {
+  if ($file) { $cliArgs += "--comments-file=$file" }
+}
+$cliArgs += "--authorized-authors=$AuthorizedAuthors"
 if ($CursorFile) { $cliArgs += "--cursor-file=$CursorFile" }
 
 # Native stderr must not become a terminating error (Windows PowerShell 5.1).

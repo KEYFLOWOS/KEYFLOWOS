@@ -64,7 +64,10 @@ export function grantFields(overrides = {}, t = target()) {
 let nextId = 7000000000;
 let clock = Date.parse('2026-10-17T12:00:00Z');
 
-/** One REST comment. Each call is newer than the last, unless told otherwise. */
+/**
+ * One REST comment. Each call is newer than the last, unless told otherwise.
+ * `issue` places it on another control-room issue (default the archived #80).
+ */
 export function comment(text, overrides = {}) {
   const id = overrides.id ?? (nextId += 1);
   clock += 1000;
@@ -77,7 +80,7 @@ export function comment(text, overrides = {}) {
     user: { login: overrides.author ?? 'SaCH-PRO' },
     body: text,
     // An explicit null means the shape carries no URL at all.
-    html_url: Object.hasOwn(overrides, 'html_url') ? overrides.html_url : `https://github.com/${repo}/issues/80#issuecomment-${id}`,
+    html_url: Object.hasOwn(overrides, 'html_url') ? overrides.html_url : `https://github.com/${repo}/issues/${overrides.issue ?? 80}#issuecomment-${id}`,
     url: Object.hasOwn(overrides, 'url') ? overrides.url : `https://api.github.com/repos/${repo}/issues/comments/${id}`,
   };
 }

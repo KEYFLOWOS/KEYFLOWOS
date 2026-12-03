@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
-import { apiGet } from "@/lib/api";
+import { fetchStoreOrders, orderHasMoney, type StoreOrder } from "@/lib/api/store";
 import { createCampaign } from "@/lib/client";
 import { AiRecommendationCard } from "@/components/ui/ai-recommendation-card";
 import type { StoreAnalytics, Product, Service, StorefrontConfig, StorefrontPolicies, StoreGraph, StoreReadinessResult } from "@/lib/client";
@@ -247,33 +247,17 @@ const ORDER_STATUS_COLORS: Record<string, string> = {
   REFUNDED: "hsl(var(--kf-warning))",
 };
 
-type CompactOrder = {
-  id: string;
-  orderNumber: string;
-  status: string;
-  customerName: string;
-  total: number;
-  currency: string;
-  createdAt?: string;
-};
-
-type CompactOrderApiResponse = {
-  data: CompactOrder[];
-  total?: number;
-};
-
 function RecentOrdersList({ businessId, onViewAll }: { businessId: string; onViewAll: () => void }) {
-  const [orders, setOrders] = useState<CompactOrder[]>([]);
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data } = await apiGet<CompactOrderApiResponse>(
-      `/marketplace/businesses/${businessId}/orders?pageSize=5`,
-    );
-    const raw = data?.data ?? (Array.isArray(data) ? (data as CompactOrder[]) : []);
-    setOrders(raw);
+    // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): the site orders route, which serves a member without
+    // revenue read each order without its money (the marketplace order route does not scope it yet).
+    const { data } = await fetchStoreOrders(businessId, { pageSize: 5 });
+    setOrders(data?.data ?? []);
     setLoading(false);
     setLoaded(true);
   }, [businessId]);
@@ -315,7 +299,9 @@ function RecentOrdersList({ businessId, onViewAll }: { businessId: string; onVie
               <p className="text-caption font-medium truncate text-foreground">#{order.orderNumber} · {order.customerName}</p>
               <p className="text-caption text-muted-foreground">{order.status.charAt(0) + order.status.slice(1).toLowerCase()}</p>
             </div>
-            <span className="text-caption font-bold flex-shrink-0 text-foreground">{formatPrice(order.total)}</span>
+            {orderHasMoney(order) && (
+              <span className="text-caption font-bold flex-shrink-0 text-foreground">{formatPrice(order.total)}</span>
+            )}
           </div>
         );
       })}

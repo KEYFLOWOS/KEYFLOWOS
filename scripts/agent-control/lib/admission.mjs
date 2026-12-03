@@ -42,7 +42,7 @@ export const ADMISSION_REASONS = Object.freeze({
 /**
  * The artifact statuses that let evaluation continue. The artifact is written
  * by the builder, so passing here is never merge authority: that is the
- * separate #80 grant checked last (lib/merge-grant.mjs; F9).
+ * separate control-room grant checked last (lib/merge-grant.mjs; F9).
  */
 const READY_STATUSES = new Set(['READY_TO_MERGE', 'ACCEPT_FOR_ADMISSION']);
 
@@ -225,7 +225,8 @@ export function artifactBindingProblems({ pr = {}, active = {}, ret = {} } = {})
  *   semantic_review_live: {copilot: [...], chatgpt: [...]} (lib/semantic-review.mjs)
  *   reviewed_head_lineage: {[sha]: {descends_from_source_head, ancestor_of_pr_head, non_control_files}}
  *   repository: 'owner/name' the PR and its control issue belong to
- *   control_comments: every raw comment of that repository's issue #80
+ *   control_comments: every raw comment of that repository's control-room
+ *     ledger issues (control-room.json: the archived #80 and the active #273)
  *     (lib/merge-grant.mjs); absent means no grant was observed
  */
 export function evaluateAdmission(snapshot) {
@@ -348,7 +349,7 @@ export function evaluateAdmission(snapshot) {
   // --- merge authority (F9) ------------------------------------------------
   // Last, so every contract above keeps its own reason. Everything above is
   // necessary; none of it is the decision to merge. That is a distinct, valid,
-  // current ChatGPT grant on #80 for this exact PR, packet, branch, semantic
+  // current ChatGPT grant on a control-room issue for this exact PR, packet, branch, semantic
   // head, final head and base.
   const grant = evaluateMergeGrant(snapshot.control_comments ?? null, grantTarget(snapshot), { authors: snapshot.authors });
   if (!grant.granted) {
@@ -377,7 +378,7 @@ export function evaluateAdmission(snapshot) {
  * must be eligible for the same head and base; anything that changed between
  * them (a new run, a transition, a moved head or base) blocks the merge.
  * So does a grant that changed: the second snapshot must rest on the very
- * same #80 grant, at the same binding, as the first (F9).
+ * same control-room grant, at the same binding, as the first (F9).
  */
 export function recheckBeforeMerge(first, second) {
   if (!first?.eligible) return first;

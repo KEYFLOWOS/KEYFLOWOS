@@ -2,27 +2,45 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "bd7897774845a1cef56301ba1db43c86fb38d5d8",
-  "main_commit_date": "2026-11-28T12:33:53+00:00",
+  "main_sha": "9999e883f722016b52f4d8c1c40cc0a581c3c68f",
+  "main_commit_date": "2026-12-03T12:25:09Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
-   "git log fa4eb1f3^..main (commit subjects)"
+   "docs/reconstruction/handoff/V1-VERIFICATION.json",
+   "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+   "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
-   "compacted-commit": "done: a fix/feat commit on main with subject \"... pkt/V1-<ID> (compacted)\". Certain.",
+   "compacted-commit": "done: an un-reverted fix/feat commit on main with subject \"... pkt/V1-<ID> (compacted)\" touching product code (for non-tests-only packets). Certain.",
+   "compacted-tests-only": "done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.",
+   "red-without-fix": "in-progress: only a compacted RED commit landed for a non-tests-only packet (FIX commit still missing). UNCERTAIN.",
+   "reverted": "todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.",
    "prior-status-file": "done or todo as V1-STATUS-2026-11-20.json recorded it (\"merged-main\" or \"todo\"). Certain for done; todo means no later evidence was found.",
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
-   "code-commit-subject": "done: a fix/feat commit on main names the packet id, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
+   "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
+   "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
+   "reverted+partial": "in-progress: the packet's commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
+   "prior-status-file+partial": "in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
+   "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
+   "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
+   "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
+   "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",
+   "code-commit-subject+not_found": "in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.",
    "unmerged-branch": "in-progress: only with --with-branches (never in the committed file). origin/pkt/V1-<ID> exists in this clone and no done evidence is on main. UNCERTAIN: depends on which branches this clone has fetched; a stale branch also counts.",
    "prior-status-file(in-progress)": "in-progress: the prior file said so and nothing newer is on main. UNCERTAIN.",
    "prior-status-file(wave-2b)": "in-progress: the prior file said \"wave-2b\" and no wave 2b commit is on main. UNCERTAIN. Cannot occur on main today.",
-   "no-evidence": "todo: the packet was added to the plan after the prior status file and no fix or feat commit on main names it (docs and test commits may)."
+   "no-evidence": "todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).",
+   "journey-red": "in-progress, as the suffix \"+journey-red\" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.",
+   "journey-red(stale-run)": "in-progress, as the suffix \"+journey-red(stale-run)\": as journey-red, but a commit the done evidence names landed after the recorded run (or the run's commit is not in this clone), so the run did not test it. UNCERTAIN: record a newer run on main before fixing code.",
+   "journey-unproven": "done, as the suffix \"+journey-unproven\": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps)."
   },
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
    "The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin \"+refs/heads/pkt/*:refs/remotes/origin/pkt/*\" && node scripts/agent-memory/status.mjs --with-branches --stdout",
-   "A compacted commit that was later reverted still counts as done: the script reads subjects, not trees.",
+   "Reverts are detected from standard `Revert \"...\"` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.",
    "The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later."
   ]
  },
@@ -31,19 +49,19 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 286,
-    "points": 425,
-    "pct_by_points": 74.5
+    "packets": 276,
+    "points": 406,
+    "pct_by_points": 71.2
    },
    "in-progress": {
-    "packets": 0,
-    "points": 0,
-    "pct_by_points": 0
+    "packets": 21,
+    "points": 35,
+    "pct_by_points": 6.1
    },
    "todo": {
-    "packets": 110,
-    "points": 145.5,
-    "pct_by_points": 25.5
+    "packets": 99,
+    "points": 129.5,
+    "pct_by_points": 22.7
    }
   },
   "by_step": {
@@ -67,32 +85,32 @@
    },
    "3": {
     "done": 112,
-    "in-progress": 0,
-    "todo": 37,
+    "in-progress": 1,
+    "todo": 36,
     "total": 149
    },
    "4": {
-    "done": 41,
-    "in-progress": 0,
-    "todo": 12,
+    "done": 40,
+    "in-progress": 4,
+    "todo": 9,
     "total": 53
    },
    "5": {
-    "done": 68,
-    "in-progress": 0,
-    "todo": 24,
+    "done": 62,
+    "in-progress": 9,
+    "todo": 21,
     "total": 92
    },
    "6": {
-    "done": 30,
-    "in-progress": 0,
-    "todo": 10,
+    "done": 27,
+    "in-progress": 6,
+    "todo": 7,
     "total": 40
    },
    "7": {
     "done": 16,
-    "in-progress": 0,
-    "todo": 18,
+    "in-progress": 1,
+    "todo": 17,
     "total": 34
    },
    "8": {
@@ -110,169 +128,51 @@
     "total": 87
    },
    "launch": {
-    "done": 196,
-    "in-progress": 0,
-    "todo": 59,
+    "done": 186,
+    "in-progress": 20,
+    "todo": 49,
     "total": 255
    },
    "follow-on": {
     "done": 3,
-    "in-progress": 0,
-    "todo": 51,
+    "in-progress": 1,
+    "todo": 50,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 65,
-   "code-commit-subject": 134,
+   "prior-status-file": 54,
+   "code-commit-subject+verified": 123,
    "prior-status-file+wave-2b-commit": 28,
-   "compacted-commit": 103,
+   "compacted-commit": 102,
+   "code-commit-subject+journey-red(stale-run)": 3,
+   "code-commit-one-side+verified+journey-red": 1,
+   "prior-status-file+partial": 1,
+   "compacted-commit+journey-red": 1,
+   "code-commit-subject+verified+journey-red": 1,
+   "code-commit-subject+partial": 5,
+   "code-commit-one-side+partial": 9,
+   "code-commit-subject": 2,
    "no-evidence": 64,
    "compacted-tests-only": 2
   },
   "uncertain": [
-   "TOF-STALE-GATES-PKT",
-   "TOF-LISTER-FORK-PRS",
-   "TOF-WORKER-CURSOR-PROOF",
-   "W11-CORTEX-INSIGHT-QUERIES",
-   "W11-KEY-TRANSFER-INTEGER",
-   "TOF-FINANCE-CANONICAL-TOOLS",
-   "W11-OWNER-HELPER-REST",
-   "TOF-KEY-SELF-MODEL",
-   "KEY-CRONS-FLAGS",
-   "SWP-SEC-AUDIT-TRUTH",
-   "SWP-PROFILE-TEAMSIZE",
-   "CATALOG-1",
-   "MIGRATION-SET-A",
-   "SWP-STORE-LISTING-SERVER",
-   "SWP-STORE-OVERSELL",
-   "W11-GENOME-RECS-DOMAIN",
-   "W11-PROPOSAL-RESULT-READER-SCOPE",
-   "W11-GENOME-RUNWAY",
-   "SWP-CENSUS-KEY-A",
-   "SWP-CENSUS-KEY-B",
-   "SWP-CENSUS-GENOME",
-   "W11-RUNWAY-BURN-CURRENCY",
-   "TOF-PAYROLL-DISCARD",
-   "TODAY-AGGREGATE",
-   "DEMO-PREVIEW",
-   "CLAIM-LOOP",
-   "READY-TO-SEND",
-   "OWNER-ALERTS-SERVER",
-   "VAT-BASICS",
-   "W11-SHIP-STOCK-DECREMENT",
-   "W11-STOREFRONT-ROUTE-DECREMENTED",
-   "W11-STOREFRONT-FULFIL-STEPS",
-   "W11-PLANTED-STOCK-CENSUS",
-   "SWP-INV-SKU-COUNT",
-   "QUICK-SALE-SERVER",
-   "SWP-CENSUS-MARKETPLACE",
-   "PLAN-TABLE",
-   "SWP-CENSUS-OPEN-WRITES",
-   "W11-CALLS-LIST-PAGING",
-   "W11-QUERY-DTO-COERCION",
-   "SWP-QUERY-CORS-HEADERS",
-   "SWP-READ-SCOPE-CENSUS",
-   "SWP-CENSUS-V1-A",
-   "SWP-CENSUS-V1-B",
-   "TOF-TIER-PRICING-SCHEMA",
-   "TOF-TIER-PRICING-ROUTES",
-   "NAV-B-LEGACY-SERVER",
-   "W11-TRANSIENT-CONFLICT",
-   "W11-LOAD-SENSITIVE-TESTS",
-   "W11-PAGING-TOTAL-ORDER-B",
-   "W11-PAGING-TOTAL-ORDER-C",
-   "W1F-ORDER-TRANSITIONS",
-   "W1F-SETTLE-NO-STOCK",
-   "W1F-STORE-STRIPE-R0",
-   "W1F-STORE-PAYPAL",
-   "FU-IDENTITY-FINANCE-COLUMNS",
-   "FU-CONTACT-AUDIT-RESIDUAL",
-   "FU-MERGE-CONTACTS-UNIQUE",
-   "FU-PROVIDER-ERROR-HYGIENE",
-   "FU-PHONE-COUNTRY-DUPLICATES",
-   "FU-KEY-MEMORY-MONEY-SIGHT",
-   "FU-WA-ESCAPE-RACE",
-   "OPS-CONSOLE-READONLY",
-   "FU-PROPOSAL-REVENUE-SIGHT",
-   "FU-PROPOSAL-MONEY-TAG",
-   "FU-KEY-INVOICE-EMAIL-PAY-LINK",
-   "FU-MARKETPLACE-PAID-PAYMENT-ROW",
-   "FU-PENDING-OWED-SERVER",
-   "FU-PENDING-OWED-WEB",
-   "FU-LIST-CREDIT-AWARE-REMAINING",
-   "FU-CASH-LABEL-SANITISER",
-   "FU-DOC-FETCH-BODY-CAP",
-   "MEM-CENSUS",
-   "MEM-EXPIRED-NOT-SERVED",
-   "MEM-CLASS-COLUMNS",
-   "MEM-CLASS-BACKFILL",
-   "MEM-CLASS-READ",
-   "MEM-EVAL-SUITE",
-   "FU-KEY-OVERDUE-SENT-ONLY",
-   "FU-RESEARCH-CORPUS-YAML",
-   "FU-CONVERSION-REPS-REVENUE",
-   "FU-CASE-STUDY-REVENUE",
-   "FU-REMINDER-HONESTY",
-   "RR-MODEL-LIFECYCLE-GUARD",
-   "RR-UNKNOWN-COST-NOT-ZERO",
-   "RR-DIRECT-PROVIDER-CENSUS",
-   "RR-CORTEX-TYPED-RESULT",
-   "RR-STRUCTURED-PARSE-INVALID-STATE",
-   "RR-TOOL-ARGS-MALFORMED-NEVER-RUN",
-   "RR-TOOL-EFFECT-CLASS",
-   "RR-TOOL-WRITES-SEQUENTIAL",
-   "RR-DISPATCH-NO-BLIND-RETRY",
-   "RR-DISPATCH-ATOMIC-CLAIM",
-   "RR-WEBHOOK-INGRESS-CENSUS",
-   "RR-LEGACY-FALLBACK-REMOVE",
-   "RR-GOAL-WRITER-CENSUS",
-   "RR-ACTION-INTENT-ONE-CLASSIFIER",
-   "RR-SELFTUNE-CANDIDATE-ONLY",
-   "RR-LEARNING-OUTCOME-SEMANTICS",
-   "RR-EVAL-HARNESS-NO-VACUOUS",
-   "RR-REFLECTION-HONEST",
-   "RR-LANGFUSE-INGESTION-CUTOVER",
-   "RR-SLO-AVAILABILITY-LEDGER",
-   "RR-CRON-OCCURRENCE-LOCK",
-   "RR-DB-CRYPTO-KEY-CENSUS",
-   "RR-BUSINESS-EVENT-REDACT",
-   "RR-ADMIN-LOGOUT",
-   "RR-RETENTION-EXPIRED-EXPORTS",
-   "RR-OBJECT-STORAGE-POSTURE-CHECK",
-   "RR-CI-REQUIRED-JOBS-AGGREGATE",
-   "RR-GATE-LEDGER-MONOTONIC",
-   "RR-GATE-LEDGER-CENSUS",
-   "RR-HOOK-PACKET-SCOPE",
-   "RR-STATUS-STALL-REPORT",
-   "RR-PRIVACY-DELETED-CONTACT-GATES",
-   "RR-FORGET-CANCEL-KEEPS-PRIOR-DELETE",
-   "FU-TIMELINE-CALLERS-SCOPE",
-   "FU-UNTRUSTED-INBOUND-FENCE",
-   "FU-STORE-ORDERS-MONEY-SCOPE",
-   "FU-ATTACHMENT-PERSIST-SEPARATE",
-   "FU-FLOW-SAVE-EXECUTED-TOOL-TURN",
-   "FU-OPENAI-FINISH-REASON",
-   "FU-CONTACTID-WRITER-VALIDATION",
-   "FU-TEST-FLAKES-2026-11-23",
-   "FU-CORTEX-EXECUTE-STRUCTURED-DTO",
-   "FU-WEB-PAYLINK-STATUS-BUTTONS",
-   "SEC-KEY-CUSTOM-LOGIC",
-   "FU-OUTBOUND-ATTACHMENT-URL",
-   "FU-NOTIFICATIONS-PREFS-GUARD",
-   "FU-SEARCH-MONEY-SCOPE",
-   "FU-CI-PG-NO-PASSWORD",
-   "FU-INVOICE-REMAINING-CREDITS",
-   "FU-WA-INBOUND-KEY-EXCLUDE",
-   "FU-TIMELINE-EVENTS-PAGING"
+   "DECIMALS-WEB",
+   "W11-WEB-INVENTORY-REFUSALS",
+   "SWP-CALENDAR-TRUTH",
+   "SWP-STORE-PUBLIC-POLISH",
+   "KEY-TOOL-DOMAIN-HIDE"
   ],
-  "todo_with_dependencies_met": 66,
-  "todo_with_dependencies_met_launch": 28,
-  "stalled_ready": 0,
-  "stalled_ready_launch": 0
+  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met_launch": 25,
+  "stalled_ready": 22,
+  "stalled_ready_launch": 10
  },
  "critical_path": {
   "plan_recorded_remaining": [
+   "CLAIM-LOOP",
+   "TODAY-AGGREGATE",
+   "DEMO-PREVIEW",
    "HARNESS-REMOVAL",
    "NAV-B-HIDE",
    "NAV-B-HIDE-2",
@@ -285,10 +185,8 @@
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 22,
+   "weight": 20,
    "chain": [
-    "SWP-UI-COPY",
-    "W11-WEB-INVENTORY-REFUSALS",
     "SWP-CALENDAR-TRUTH",
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
@@ -303,18 +201,6 @@
  },
  "ready": [
   {
-   "id": "HARNESS-REMOVAL",
-   "step": 6,
-   "priority": "P1",
-   "size": "M",
-   "lane": "both",
-   "track": "launch",
-   "on_critical_path": true,
-   "unblocks": 12,
-   "ready_since": "2026-11-26T15:07:34+00:00",
-   "stalled": false
-  },
-  {
    "id": "TOF-KNOWLEDGE-UPLOAD",
    "step": 3,
    "priority": "P2",
@@ -322,20 +208,8 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 31,
-   "ready_since": "2026-11-26T04:11:16+00:00",
-   "stalled": false
-  },
-  {
-   "id": "SWP-UI-COPY",
-   "step": 5,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 18,
-   "ready_since": "2026-11-26T20:55:22+00:00",
+   "unblocks": 33,
+   "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
   {
@@ -351,30 +225,6 @@
    "stalled": false
   },
   {
-   "id": "W11-STOREFRONT-PAYPAL-LIST",
-   "step": 6,
-   "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "SEND-TO-ACCOUNTANT",
-   "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-11-28T03:29:38+00:00",
-   "stalled": false
-  },
-  {
    "id": "RR-OWNER-RULINGS-RECORD",
    "step": 3,
    "priority": "P2",
@@ -387,18 +237,6 @@
    "stalled": false
   },
   {
-   "id": "SWP-PUBLIC-SITE-MINOR",
-   "step": 6,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-11-28T07:30:56+00:00",
-   "stalled": false
-  },
-  {
    "id": "S0-SEC-LANE-DEPLOY",
    "step": 0,
    "priority": "P0",
@@ -408,7 +246,7 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "S0-DEPENDABOT-FREEZE",
@@ -420,7 +258,7 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "TOF-CI-PYTHON-HARVESTER",
@@ -431,31 +269,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 5,
-   "ready_since": "2026-11-28T05:45:15+00:00",
-   "stalled": false
-  },
-  {
-   "id": "SWP-STORE-FRAME",
-   "step": 4,
-   "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 3,
-   "ready_since": "2026-11-25T15:17:54+00:00",
-   "stalled": false
-  },
-  {
-   "id": "RR-ACTION-UNDERSTANDING-SERVER",
-   "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 2,
-   "ready_since": "2026-11-26T22:21:32+00:00",
+   "ready_since": "2026-11-28T05:45:15Z",
    "stalled": false
   },
   {
@@ -466,8 +280,20 @@
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 1,
+   "unblocks": 2,
    "ready_since": "2026-11-16T21:50:00Z",
+   "stalled": true
+  },
+  {
+   "id": "RR-ACTION-UNDERSTANDING-SERVER",
+   "step": 4,
+   "priority": "P2",
+   "size": "S",
+   "lane": "server",
+   "track": "follow-on",
+   "on_critical_path": false,
+   "unblocks": 2,
+   "ready_since": "2026-11-26T22:21:32Z",
    "stalled": false
   },
   {
@@ -480,7 +306,7 @@
    "on_critical_path": false,
    "unblocks": 1,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-GENOME-SURFACES-REVENUE",
@@ -491,7 +317,19 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T06:44:33+00:00",
+   "ready_since": "2026-11-22T06:44:33Z",
+   "stalled": false
+  },
+  {
+   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+   "step": 6,
+   "priority": "P1",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-30T15:50:23Z",
    "stalled": false
   },
   {
@@ -504,7 +342,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-HEALTH-MONEY-SCOPE",
@@ -515,7 +353,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T21:12:53+00:00",
+   "ready_since": "2026-11-22T21:12:53Z",
    "stalled": false
   },
   {
@@ -528,7 +366,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-CI-MERGE-QUEUE",
@@ -540,7 +378,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-COA-SEEDER-AND-INPUT",
@@ -551,7 +389,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T22:42:48+00:00",
+   "ready_since": "2026-11-22T22:42:48Z",
    "stalled": false
   },
   {
@@ -563,7 +401,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-24T17:16:58+00:00",
+   "ready_since": "2026-11-24T17:16:58Z",
    "stalled": false
   },
   {
@@ -576,7 +414,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-CONTACTS-OPEN-DOORS",
@@ -587,7 +425,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55+00:00",
+   "ready_since": "2026-11-25T01:31:55Z",
    "stalled": false
   },
   {
@@ -599,7 +437,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -611,7 +449,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T01:10:05+00:00",
+   "ready_since": "2026-11-23T01:10:05Z",
    "stalled": false
   },
   {
@@ -648,7 +486,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
@@ -660,7 +498,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "MEM-HONEST-RETRIEVAL",
@@ -671,7 +509,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T03:07:24+00:00",
+   "ready_since": "2026-11-27T03:07:24Z",
    "stalled": false
   },
   {
@@ -695,7 +533,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-28T01:49:32+00:00",
+   "ready_since": "2026-11-28T01:49:32Z",
    "stalled": false
   },
   {
@@ -708,6 +546,18 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
+   "stalled": true
+  },
+  {
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "step": 7,
+   "priority": "P2",
+   "size": "S",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-12-02T23:06:49Z",
    "stalled": false
   },
   {
@@ -720,7 +570,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
@@ -743,7 +593,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-26T21:05:17+00:00",
+   "ready_since": "2026-11-26T21:05:17Z",
    "stalled": false
   },
   {
@@ -755,7 +605,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T07:54:10+00:00",
+   "ready_since": "2026-11-23T07:54:10Z",
    "stalled": false
   },
   {
@@ -767,7 +617,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T06:55:46+00:00",
+   "ready_since": "2026-11-23T06:55:46Z",
    "stalled": false
   },
   {
@@ -792,19 +642,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
-  },
-  {
-   "id": "W11-ORDER-METADATA-WRITERS",
-   "step": 6,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T02:54:53+00:00",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-COMMUNITY-LIKE-OWN-ACTION",
@@ -827,7 +665,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55+00:00",
+   "ready_since": "2026-11-25T01:31:55Z",
    "stalled": false
   },
   {
@@ -840,7 +678,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-AI-TRACE-ATTEMPTS-CORRELATION",
@@ -851,7 +689,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-24T11:25:55+00:00",
+   "ready_since": "2026-11-24T11:25:55Z",
    "stalled": false
   },
   {
@@ -863,7 +701,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -875,7 +713,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -887,7 +725,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T06:09:27+00:00",
+   "ready_since": "2026-11-28T19:12:33Z",
    "stalled": false
   },
   {
@@ -900,7 +738,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-ERROR-CAPSULE",
@@ -912,19 +750,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-EVAL-RUN-LINEAGE",
-   "step": 3,
-   "priority": "P3",
-   "size": "XS",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T11:25:55+00:00",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-FORWARDREF-RATCHET",
@@ -936,7 +762,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-HOTSPOT-SCANNER",
@@ -947,7 +773,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -960,7 +786,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-INTEGRITY-WATCH",
@@ -972,7 +798,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-KEY-CORTEX-SIZE-RATCHET",
@@ -984,7 +810,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-KEY-PROMPT-CANARY",
@@ -996,7 +822,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-KEY-SAFE-MODE",
@@ -1007,7 +833,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T22:07:03+00:00",
+   "ready_since": "2026-11-27T22:07:03Z",
    "stalled": false
   },
   {
@@ -1019,7 +845,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-26T09:34:03+00:00",
+   "ready_since": "2026-11-26T09:34:03Z",
    "stalled": false
   },
   {
@@ -1031,7 +857,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-24T14:09:50+00:00",
+   "ready_since": "2026-11-24T14:09:50Z",
    "stalled": false
   },
   {
@@ -1043,7 +869,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T16:00:18+00:00",
+   "ready_since": "2026-11-27T16:00:18Z",
    "stalled": false
   },
   {
@@ -1055,7 +881,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -1067,7 +893,7 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-24T11:26:28+00:00",
+   "ready_since": "2026-11-24T11:26:28Z",
    "stalled": false
   },
   {
@@ -1080,7 +906,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "W11-RELEASE0-INDEX-STALE",
@@ -1091,23 +917,11 @@
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-27T22:07:03+00:00",
+   "ready_since": "2026-11-27T22:07:03Z",
    "stalled": false
   }
  ],
  "ready_launch": [
-  {
-   "id": "HARNESS-REMOVAL",
-   "step": 6,
-   "priority": "P1",
-   "size": "M",
-   "lane": "both",
-   "track": "launch",
-   "on_critical_path": true,
-   "unblocks": 12,
-   "ready_since": "2026-11-26T15:07:34+00:00",
-   "stalled": false
-  },
   {
    "id": "TOF-KNOWLEDGE-UPLOAD",
    "step": 3,
@@ -1116,20 +930,8 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 31,
-   "ready_since": "2026-11-26T04:11:16+00:00",
-   "stalled": false
-  },
-  {
-   "id": "SWP-UI-COPY",
-   "step": 5,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 18,
-   "ready_since": "2026-11-26T20:55:22+00:00",
+   "unblocks": 33,
+   "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
   {
@@ -1145,30 +947,6 @@
    "stalled": false
   },
   {
-   "id": "W11-STOREFRONT-PAYPAL-LIST",
-   "step": 6,
-   "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "SEND-TO-ACCOUNTANT",
-   "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-11-28T03:29:38+00:00",
-   "stalled": false
-  },
-  {
    "id": "RR-OWNER-RULINGS-RECORD",
    "step": 3,
    "priority": "P2",
@@ -1181,18 +959,6 @@
    "stalled": false
   },
   {
-   "id": "SWP-PUBLIC-SITE-MINOR",
-   "step": 6,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-11-28T07:30:56+00:00",
-   "stalled": false
-  },
-  {
    "id": "S0-SEC-LANE-DEPLOY",
    "step": 0,
    "priority": "P0",
@@ -1202,7 +968,7 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "S0-DEPENDABOT-FREEZE",
@@ -1214,7 +980,7 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "TOF-CI-PYTHON-HARVESTER",
@@ -1225,7 +991,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 5,
-   "ready_since": "2026-11-28T05:45:15+00:00",
+   "ready_since": "2026-11-28T05:45:15Z",
    "stalled": false
   },
   {
@@ -1236,9 +1002,9 @@
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 1,
+   "unblocks": 2,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-ARCH-MAP-REFRESH",
@@ -1250,7 +1016,7 @@
    "on_critical_path": false,
    "unblocks": 1,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-GENOME-SURFACES-REVENUE",
@@ -1261,7 +1027,19 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T06:44:33+00:00",
+   "ready_since": "2026-11-22T06:44:33Z",
+   "stalled": false
+  },
+  {
+   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+   "step": 6,
+   "priority": "P1",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-30T15:50:23Z",
    "stalled": false
   },
   {
@@ -1274,7 +1052,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-HEALTH-MONEY-SCOPE",
@@ -1285,7 +1063,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T21:12:53+00:00",
+   "ready_since": "2026-11-22T21:12:53Z",
    "stalled": false
   },
   {
@@ -1298,7 +1076,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-CI-MERGE-QUEUE",
@@ -1310,7 +1088,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-COA-SEEDER-AND-INPUT",
@@ -1321,7 +1099,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-22T22:42:48+00:00",
+   "ready_since": "2026-11-22T22:42:48Z",
    "stalled": false
   },
   {
@@ -1333,7 +1111,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-24T17:16:58+00:00",
+   "ready_since": "2026-11-24T17:16:58Z",
    "stalled": false
   },
   {
@@ -1346,7 +1124,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "FU-CONTACTS-OPEN-DOORS",
@@ -1357,7 +1135,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55+00:00",
+   "ready_since": "2026-11-25T01:31:55Z",
    "stalled": false
   },
   {
@@ -1369,7 +1147,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05+00:00",
+   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": false
   },
   {
@@ -1381,7 +1159,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T01:10:05+00:00",
+   "ready_since": "2026-11-23T01:10:05Z",
    "stalled": false
   },
   {
@@ -1397,6 +1175,18 @@
    "stalled": false
   },
   {
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "step": 7,
+   "priority": "P2",
+   "size": "S",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-12-02T23:06:49Z",
+   "stalled": false
+  },
+  {
    "id": "RR-JOB-TENANT-CONTEXT",
    "step": 4,
    "priority": "P2",
@@ -1406,7 +1196,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   },
   {
    "id": "RR-KEY-SAFETY-POLICY",
@@ -1417,7 +1207,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-23T07:54:10+00:00",
+   "ready_since": "2026-11-23T07:54:10Z",
    "stalled": false
   },
   {
@@ -1430,7 +1220,7 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": false
+   "stalled": true
   }
  ],
  "packets": [
@@ -1521,8 +1311,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "14eaa0c1"
    ],
@@ -1540,8 +1330,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "ca315c3e",
     "b83ed417"
@@ -1560,8 +1350,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "3ac98ffb"
    ],
@@ -1821,8 +1611,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6df334c5"
    ],
@@ -1880,8 +1670,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "d99c34a2"
    ],
@@ -1899,8 +1689,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b602b186"
    ],
@@ -1918,8 +1708,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6df4b163"
    ],
@@ -1939,8 +1729,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "1c733f16"
    ],
@@ -1974,10 +1764,17 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "aeb5bf1e",
+    "95adc20a",
+    "41f75008",
+    "83eb2eb8",
+    "1b89970e",
+    "dcd7def1"
+   ],
    "depends_on": [
     "TOF-FINANCE-CANONICAL-TOOLS",
     "TOF-KNOWLEDGE-UPLOAD",
@@ -1985,7 +1782,7 @@
     "USAGE-COUNT-SCRIPT"
    ],
    "title": "KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll writes)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "KEY-CRONS-FLAGS",
@@ -1995,8 +1792,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "72575c09"
    ],
@@ -2082,8 +1879,8 @@
    "lane": "both",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6465ee59"
    ],
@@ -2293,8 +2090,8 @@
    "lane": "both",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "72c2721a"
    ],
@@ -2677,10 +2474,15 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "uncertain": true,
+   "evidence": [
+    "320cf8b6"
+   ],
+   "journey_red": [
+    "E2"
+   ],
    "depends_on": [
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
@@ -2773,15 +2575,17 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e7bbaab6"
+   ],
    "depends_on": [
     "EXPENSES-HUB-3"
    ],
    "title": "Money > Reports: one 'Send to my accountant' button on the existing export ZIP and email",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "NAV-A3",
@@ -2809,18 +2613,22 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+verified+journey-red",
+   "uncertain": false,
    "evidence": [
     "c184f0cc"
+   ],
+   "journey_red": [
+    "B1",
+    "B3"
    ],
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
    ],
    "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-STORE-FRAME",
@@ -2839,7 +2647,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -2922,8 +2730,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "7be077aa"
    ],
@@ -2941,8 +2749,8 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "prior-status-file+partial",
    "uncertain": false,
    "evidence": [],
    "depends_on": [
@@ -2952,7 +2760,7 @@
     "SWP-STORE-LISTING-SERVER"
    ],
    "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-BOOKING-PAYMENT-GATE",
@@ -2981,8 +2789,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "5dbaceb2"
    ],
@@ -3000,8 +2808,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "63677bf4"
    ],
@@ -3018,17 +2826,21 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "compacted-commit",
+   "status": "in-progress",
+   "derived_from": "compacted-commit+journey-red",
    "uncertain": false,
    "evidence": [
     "6f3d2f9f"
+   ],
+   "journey_red": [
+    "B2",
+    "F4"
    ],
    "depends_on": [
     "SWP-STORE-OVERSELL"
    ],
    "title": "Services can require a deposit (fields persisted and edited); the deposit tip links to the editor",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "W11-GENOME-RECS-DOMAIN",
@@ -3038,8 +2850,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "d6e19f4f"
    ],
@@ -3057,8 +2869,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b58bc4e3"
    ],
@@ -3076,8 +2888,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "06d87459"
    ],
@@ -3095,8 +2907,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "5790f850"
    ],
@@ -3115,8 +2927,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "18427dd3"
    ],
@@ -3132,8 +2944,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "d724328a"
    ],
@@ -3236,8 +3048,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f8307dde"
    ],
@@ -3255,8 +3067,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "7dc76daa"
    ],
@@ -3313,11 +3125,15 @@
    "size": "L",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+verified+journey-red",
+   "uncertain": false,
    "evidence": [
     "75161a8c"
+   ],
+   "journey_red": [
+    "I3",
+    "I4"
    ],
    "depends_on": [
     "SWP-FIN-CASH-SOURCES",
@@ -3326,7 +3142,7 @@
     "CLAIM-LOOP"
    ],
    "title": "One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated on revenue:read (D-57)",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "DEMO-PREVIEW",
@@ -3335,9 +3151,9 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
+   "uncertain": false,
    "evidence": [
     "54614543"
    ],
@@ -3346,7 +3162,7 @@
     "W11-OWNER-HELPER-REST"
    ],
    "title": "Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "CLAIM-LOOP",
@@ -3355,11 +3171,14 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "a3204575"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
@@ -3368,7 +3187,7 @@
     "SWP-INV-REFUND-UI"
    ],
    "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "READY-TO-SEND",
@@ -3378,8 +3197,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "345eb467"
    ],
@@ -3398,8 +3217,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "a9d55ee1"
    ],
@@ -3559,16 +3378,19 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "88eea924",
+    "cf6beabc"
+   ],
    "depends_on": [
     "SWP-FIN-WEB-CRASHES",
     "SWP-KEY-SHELL-SMOKE"
    ],
    "title": "Plain words instead of developer text in Calendar, Events and Settings",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-WEB-INVENTORY-REFUSALS",
@@ -3577,16 +3399,18 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "1dadaa6d"
+   ],
    "depends_on": [
     "SWP-UI-COPY",
     "FAILURE-KIT"
    ],
    "title": "Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWP-CALENDAR-TRUTH",
@@ -3595,15 +3419,25 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "uncertain": true,
+   "evidence": [
+    "59525b07"
+   ],
+   "journey_red": [
+    "F6",
+    "F7a",
+    "F7b",
+    "F7c",
+    "F7d",
+    "F7e"
+   ],
    "depends_on": [
     "W11-WEB-INVENTORY-REFUSALS"
    ],
    "title": "Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "W11-WEB-ACTION-DETAIL-WRAP",
@@ -3725,11 +3559,14 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "8345e5d2"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "MIGRATION-SET-A",
@@ -3739,7 +3576,7 @@
     "BIZ-SETTINGS-WEB"
    ],
    "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "CUSTOMER-PAGE-HONESTY",
@@ -3770,16 +3607,18 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "53c05605"
+   ],
    "depends_on": [
     "CUSTOMER-PAGE-HONESTY",
     "W11-STORE-OWN-PAYMENT-KEYS"
    ],
    "title": "Storefront checkout offers PayPal only once the server's gateway list carries it",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-STORE-PUBLIC-POLISH",
@@ -3788,15 +3627,23 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+journey-red(stale-run)",
+   "uncertain": true,
+   "evidence": [
+    "796d9e58",
+    "66bd85f2"
+   ],
+   "journey_red": [
+    "G1",
+    "G3",
+    "G8"
+   ],
    "depends_on": [
     "W11-STOREFRONT-PAYPAL-LIST"
    ],
    "title": "Public store: readable cart, quantity capped at stock, offline store says temporarily unavailable",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "HARNESS-REMOVAL",
@@ -3805,10 +3652,15 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "f60d7d74"
+   ],
+   "missing_sides": [
+    "web"
+   ],
    "depends_on": [
     "TODAY-4BLOCK"
    ],
@@ -3842,8 +3694,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f355e1ac"
    ],
@@ -3861,8 +3713,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6855af3f"
    ],
@@ -3881,8 +3733,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b4f9b129"
    ],
@@ -3900,8 +3752,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6d2eec5f",
     "4e2d82d5"
@@ -3921,8 +3773,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "49b0a987"
    ],
@@ -3940,8 +3792,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "da3b6c0f"
    ],
@@ -3960,8 +3812,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "96865546"
    ],
@@ -3998,12 +3850,15 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "46b06599",
     "02590bc9"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "QUICK-SALE-SERVER",
@@ -4011,7 +3866,7 @@
     "DEMO-PREVIEW"
    ],
    "title": "One plan and feature table: every advertised limit is enforced or removed; FREE lets a habit form; plan copy without autopilot, unlimited AI or dormant features",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "SWP-PUBLIC-SITE-MINOR",
@@ -4028,7 +3883,7 @@
     "PLAN-TABLE"
    ],
    "title": "Public site: the Pricing choice carries into sign-up; 'View demo' goes to the pricing page",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-FIN-LEDGER",
@@ -4057,8 +3912,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f2875f5f"
    ],
@@ -4076,8 +3931,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f220ad38"
    ],
@@ -4094,9 +3949,9 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
+   "uncertain": false,
    "evidence": [
     "c897d35f"
    ],
@@ -4104,7 +3959,7 @@
     "W11-CALLS-LIST-PAGING"
    ],
    "title": "Query DTOs coerce numeric query values (assets, data-inbox) and a census keeps every @Query() DTO passing the production pipe",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-QUERY-CORS-HEADERS",
@@ -4113,9 +3968,9 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
+   "uncertain": false,
    "evidence": [
     "fb9744d4"
    ],
@@ -4123,7 +3978,7 @@
     "W11-QUERY-DTO-COERCION"
    ],
    "title": "Public visitor/cart/checkout events pass CORS (X-Visitor-Id, X-Session-Id allowed)",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "W11-ORDER-METADATA-WRITERS",
@@ -4140,7 +3995,7 @@
     "SWP-QUERY-CORS-HEADERS"
    ],
    "title": "Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27)",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-READ-SCOPE-CENSUS",
@@ -4150,8 +4005,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "938fba41",
     "322b8f82",
@@ -4173,8 +4028,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "3b143a32"
    ],
@@ -4195,8 +4050,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "557e662e"
    ],
@@ -4214,8 +4069,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "498edf2c"
    ],
@@ -4236,8 +4091,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "1a9364c8"
    ],
@@ -4315,8 +4170,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "8350593f"
    ],
@@ -4336,16 +4191,18 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "8941c65d"
+   ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
     "NAV-B-LEGACY-SERVER"
    ],
    "title": "KEY withholds hidden-module tool families per business, after the usage count, from the shared module list",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-B-HIDE",
@@ -4452,8 +4309,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "747205c2"
    ],
@@ -4474,8 +4331,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "a1c4c83a"
    ],
@@ -4519,8 +4376,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f07140cb"
    ],
@@ -4539,8 +4396,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b67300bd"
    ],
@@ -4769,8 +4626,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "41cdd7a7",
     "95fada07"
@@ -4789,8 +4646,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "10a14b67"
    ],
@@ -4809,8 +4666,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "34eb3c40"
    ],
@@ -4828,8 +4685,8 @@
    "lane": "both",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "c76b6af3"
    ],
@@ -4998,8 +4855,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "ab7fb422"
    ],
@@ -5017,8 +4874,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "45343458"
    ],
@@ -5036,8 +4893,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "1039dbd7",
     "43c6b240"
@@ -5124,8 +4981,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b065df18"
    ],
@@ -5143,8 +5000,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6a6ec628"
    ],
@@ -5214,8 +5071,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "76b48238"
    ],
@@ -5233,8 +5090,8 @@
    "lane": "web",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "048e5fcf"
    ],
@@ -5308,9 +5165,9 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
+   "uncertain": false,
    "evidence": [
     "d21fd9e1",
     "f04fb95e",
@@ -5320,7 +5177,7 @@
     "FU-KEY-GENOME-READS-RESIDUAL"
    ],
    "title": "The owner's read-only engineering console in the platform admin area",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-GENOME-SURFACES-REVENUE",
@@ -5347,8 +5204,8 @@
    "lane": "server",
    "track": null,
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "e6a039ff"
    ],
@@ -5396,8 +5253,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "bcb194c0"
    ],
@@ -5423,7 +5280,7 @@
     "W11-STOREFRONT-PAYPAL-LIST"
    ],
    "title": "The booking page sends the chosen payment method and its own slug, and never confirms a payment that has not happened",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "FU-CONTRACT-FETCH-OUTBOUND-GUARD",
@@ -5452,8 +5309,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "69a61dfb"
    ],
@@ -5471,8 +5328,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "727908fc",
     "911522f0"
@@ -5491,8 +5348,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "62a8f8aa",
     "90a2c4ed"
@@ -5511,10 +5368,9 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
-    "d645c31f",
     "357c4f8b",
     "0a595a17"
    ],
@@ -5548,18 +5404,21 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "086193a0",
     "b49cd36f"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
    "title": "Invoice list rows serve a credit-aware remaining amount, so web owed figures can count PARTIALLY_CREDITED",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-CASH-LABEL-SANITISER",
@@ -5569,8 +5428,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "e4fd193c"
    ],
@@ -5588,8 +5447,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "56fedd54",
     "80ddd1eb"
@@ -5623,9 +5482,10 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
+    "dcedb7b2",
     "8b44d3bb",
     "a1d0e984",
     "695c86e7"
@@ -5659,8 +5519,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "e96ae054"
    ],
@@ -5732,8 +5592,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "e8d44688",
     "fa20c217"
@@ -5752,8 +5612,8 @@
    "lane": "server",
    "track": "follow-on",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "2f88979f"
    ],
@@ -5771,8 +5631,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "1172bd1d"
    ],
@@ -5844,8 +5704,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "c3f95dbe"
    ],
@@ -5897,8 +5757,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f4175a82",
     "89ed4969"
@@ -5917,8 +5777,8 @@
    "lane": "docs",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "cc2b7729"
    ],
@@ -5987,8 +5847,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "0cf6f875"
    ],
@@ -6019,8 +5879,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "599b7ea5"
    ],
@@ -6054,18 +5914,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "4ee0d2ae",
     "6dfb89d6"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-SEND-REMINDER-SERVER-GATE"
    ],
    "title": "Reminders record the real recipient, re-check status at send, and the web never claims a send that failed",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-LEDGER-ZONED-FROM",
@@ -6211,8 +6074,8 @@
    "lane": "server",
    "track": "follow-on",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "bb2a8924"
    ],
@@ -6279,8 +6142,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "265e5b82"
    ],
@@ -6330,8 +6193,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "29450f3f"
    ],
@@ -6412,8 +6275,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "33ff88c5",
     "9e033bca"
@@ -6430,8 +6293,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "3997a786"
    ],
@@ -6449,8 +6312,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "aeb4bcc7"
    ],
@@ -6504,8 +6367,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "9394c14c"
    ],
@@ -6542,8 +6405,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "b0d721e7"
    ],
@@ -6561,8 +6424,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "24ba3109"
    ],
@@ -6581,8 +6444,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "db146c7a",
     "a68cfa6e"
@@ -6653,8 +6516,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "dc264cd6"
    ],
@@ -6678,7 +6541,7 @@
     "KEY-TOOL-DOMAIN-HIDE"
    ],
    "title": "IntentParser offers the model the same per-business v1 tool set as chat, derived from FLOW_TOOLS, not a hand-written list",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-LEGACY-TOOLS-CLASSIFY",
@@ -6708,8 +6571,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "09d29c4d"
    ],
@@ -6727,8 +6590,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "5415c6f1"
    ],
@@ -6864,8 +6727,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "c2e02983"
    ],
@@ -6899,8 +6762,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6cd3aab5"
    ],
@@ -6916,8 +6779,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "83d5240c"
    ],
@@ -6934,15 +6797,15 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
+   "uncertain": false,
    "evidence": [
     "f5249ccb"
    ],
    "depends_on": [],
    "title": "KEY's eval harness cannot pass vacuously: a suite proves it fails on its target defect, NOT_RUN and INDETERMINATE are distinct from PASS, and an empty suite or empty run is not green",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "RR-EVAL-RUN-LINEAGE",
@@ -6959,7 +6822,7 @@
     "RR-EVAL-HARNESS-NO-VACUOUS"
    ],
    "title": "Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions change without a version bump fails a ratchet",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
@@ -7020,8 +6883,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "7ac5a5b6",
     "dd89bfc3"
@@ -7075,8 +6938,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "17c249e1"
    ],
@@ -7109,8 +6972,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "445d3964",
     "cbba43d3"
@@ -7174,8 +7037,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "a80df9cd"
    ],
@@ -7370,8 +7233,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f327f4bf"
    ],
@@ -7405,8 +7268,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "fb17b9e2"
    ],
@@ -7439,8 +7302,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "462b0509"
    ],
@@ -7494,8 +7357,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "9a0168a2"
    ],
@@ -7511,8 +7374,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "99bd176c"
    ],
@@ -7545,8 +7408,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "49b8dd3d"
    ],
@@ -7564,8 +7427,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "7c2bd0b4",
     "b34c917a"
@@ -7584,10 +7447,9 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
-    "4aa98e68",
     "e792ff0f",
     "e1cb1ce7"
    ],
@@ -7673,8 +7535,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "dd9ce2c5",
     "eaf34281",
@@ -7726,9 +7588,10 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
+    "81cd9318",
     "01273920",
     "7c5339ab"
    ],
@@ -7763,8 +7626,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "27dfd5b3"
    ],
@@ -7782,8 +7645,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "ecbe6661"
    ],
@@ -7816,8 +7679,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "23dc6487"
    ],
@@ -7835,8 +7698,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "6545eb54",
     "0e93636f"
@@ -7854,17 +7717,20 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "ca760763"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-SITE-ANALYTICS-REVENUE-SCOPE"
    ],
    "title": "Store order lists and order detail withhold money fields from readers without revenue read",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-ATTACHMENT-PERSIST-SEPARATE",
@@ -7873,19 +7739,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
-    "01e3c9db",
     "14432bb6",
     "1866e087"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "RR-UNTRUSTED-CONTENT-FENCE"
    ],
    "title": "Chat attachments are saved apart from the member's own text and replayed as their own fenced message",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "MEM-PATTERNS-SIGHT",
@@ -7953,8 +7821,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "54108e20"
    ],
@@ -7972,8 +7840,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "808a068d"
    ],
@@ -7991,8 +7859,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "03e6f238",
     "c032275f"
@@ -8028,9 +7896,10 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
+    "0b8fc87a",
     "6db90f04",
     "8c32ee7b"
    ],
@@ -8064,18 +7933,21 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+partial",
+   "uncertain": false,
    "evidence": [
     "434cc93e",
     "09256d6b"
+   ],
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
    "title": "KEY execute accepts the structured module+action call its handler documents",
-   "deps_met": null
+   "deps_met": false
   },
   {
    "id": "FU-UNIT-MOCK-ISOLATION-2",
@@ -8136,8 +8008,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "922b755b"
    ],
@@ -8231,8 +8103,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "72074762"
    ],
@@ -8248,8 +8120,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "ac8dbdb5",
     "db589aae",
@@ -8362,8 +8234,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f7801bbd"
    ],
@@ -8434,8 +8306,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "eb277e2b"
    ],
@@ -8451,8 +8323,8 @@
    "lane": "gate",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "3f3a4349"
    ],
@@ -8706,8 +8578,8 @@
    "lane": "server",
    "track": "follow-on",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "ab99faef"
    ],
@@ -8723,8 +8595,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "64017864"
    ],
@@ -8757,8 +8629,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f767834f"
    ],

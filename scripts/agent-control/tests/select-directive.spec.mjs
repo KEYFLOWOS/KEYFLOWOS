@@ -330,3 +330,33 @@ test('an unreadable cursor fails closed instead of replaying the channel', opts,
   assert.equal(run.status, 2);
   assert.match(run.stdout, /cursor_unreadable/);
 });
+
+// ---------------------------------------------------- the ledger (V1-FU-LEDGER-273)
+
+test('ledger: several comment files (one per control-room issue) fold as one channel', opts, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-select-ledger-'));
+  try {
+    const older = comment({ id: 'CG-LEDGER-ON-80' });
+    older.createdAt = '2026-11-01T00:00:00Z';
+    const hold = comment({ id: 'CG-LEDGER-HOLD-ON-273', type: 'HOLD', extra: 'control_effect: HOLD_SET' });
+    hold.createdAt = '2026-12-01T00:00:00Z';
+    hold.url = hold.url.replace('/issues/80#', '/issues/273#');
+    const newer = comment({ id: 'CG-LEDGER-ON-273' });
+    newer.createdAt = '2026-12-02T00:00:00Z';
+    newer.url = newer.url.replace('/issues/80#', '/issues/273#');
+    const write = (name, comments) => { const f = path.join(dir, name); fs.writeFileSync(f, JSON.stringify({ comments }), 'utf8'); return f; };
+    const run = (files) => {
+      const r = spawnSync(PS, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.resolve(SELECTOR), '-CommentsFile', files.join(path.delimiter), '-AuthorizedAuthors', OWNER], { encoding: 'utf8' });
+      return { status: r.status, out: JSON.parse(r.stdout.trim()), raw: r.stdout + r.stderr };
+    };
+    const a = run([write('80.json', [older]), write('273.json', [newer])]);
+    assert.equal(a.status, 0, a.raw);
+    assert.equal(a.out.selected?.message_id, 'CG-LEDGER-ON-273', a.raw);
+    const b = run([write('80b.json', [older]), write('273b.json', [hold])]);
+    assert.equal(b.status, 0, b.raw);
+    assert.equal(b.out.selected, null, 'a HOLD on #273 stops the #80 directive');
+    const c = run([write('80c.json', [older]), path.join(dir, 'missing.json')]);
+    assert.equal(c.status, 2, 'an unreadable file fails the whole selection closed');
+    assert.equal(c.out.selected, null);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

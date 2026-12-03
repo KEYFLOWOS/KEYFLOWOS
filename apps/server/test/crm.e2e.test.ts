@@ -37,6 +37,7 @@ import { CallLogService } from '../src/modules/call-tasks/call-log.service';
 import { CallScriptService } from '../src/modules/call-tasks/call-script.service';
 import { RateLimitGuard } from '../src/core/guards/rate-limit.guard';
 import { FlowOrchestratorService, type KeyDispatchAction } from '../src/modules/ai/flow-orchestrator.service';
+import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from '../src/modules/ai/key-tool-sight';
 
 interface MembershipSeed {
   userId: string;
@@ -1327,7 +1328,18 @@ describe('call logs take the caller from the session (V1-54)', () => {
   // or the queued plan's member. args.callerId is ignored. A run with no member
   // is refused before anything is written. The real FlowOrchestratorService
   // dispatcher runs over this suite's real CallLogService and Prisma double.
-  function keyCallCreateTask(action: KeyDispatchAction | undefined, args: Record<string, unknown>) {
+  //
+  // D-400 (KEY-TOOL-DOMAIN-HIDE, D-399): call_create_task belongs to call_tasks, a module v1 hides with no switch
+  // and read-only legacy access, so in v1 the dispatcher refuses it for every business (the first case proves that
+  // for a business holding call rows). Over this Prisma double the sight read has no business row and fails closed,
+  // so every call would be refused before the caller rule is reached. These cases prove the caller rule, so the
+  // dispatcher is handed a sight that sees call_tasks whole (the resolveToolSight seam); every other module is off.
+  const seesCallTasks = keyToolSightOf('biz_1', (m) => (m.key === 'call_tasks' ? 'full' : 'off'));
+  function keyCallCreateTask(
+    action: KeyDispatchAction | undefined,
+    args: Record<string, unknown>,
+    sight: KeyToolSight = seesCallTasks,
+  ) {
     const callLogs = app.get(CallLogService);
     const plans = [{ id: 'plan_user_2', businessId: 'biz_1', userId: 'user_2' }];
     const dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
@@ -1343,6 +1355,7 @@ describe('call logs take the caller from the session (V1-54)', () => {
         },
       },
       moduleRef: { get: (token: unknown) => (token === CallLogService ? callLogs : undefined) },
+      resolveToolSight: async () => sight,
     }) as unknown as {
       executeToolAction: (b: string, t: string, a: Record<string, unknown>, action?: KeyDispatchAction) => Promise<any>;
     };
@@ -1377,6 +1390,18 @@ describe('call logs take the caller from the session (V1-54)', () => {
       keyCallCreateTask({ surface: 'CHAT', principalUserId: 'user_outsider' }, { contactId: 'contact_1', callerId: 'user_1' }),
     ).rejects.toThrow(/member of this business/);
     expect(prisma.callLogs).toHaveLength(cases.length);
+    // D-400: the v1 answer. A business that holds call_tasks rows sees the module read-only, so the write is refused
+    // for a member's chat turn before the caller rule runs, and nothing is written or emitted.
+    const emitted = emitter.emit.mock.calls.length;
+    await expect(
+      keyCallCreateTask(
+        { surface: 'CHAT', principalUserId: 'user_2' },
+        { contactId: 'contact_1', callerId: 'user_1' },
+        keyToolSightFrom('biz_1', ['call_tasks'], {}),
+      ),
+    ).rejects.toThrow(/not available in this version/);
+    expect(prisma.callLogs).toHaveLength(cases.length);
+    expect(emitter.emit).toHaveBeenCalledTimes(emitted);
   });
 
   it('KEY call_create_task with no member to run for refuses and writes no call log, whatever callerId the model sends (review ST-4, D-73, D-88)', async () => {

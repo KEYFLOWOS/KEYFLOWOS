@@ -4,66 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Zap, Check, ArrowRight, Sparkles } from "lucide-react";
+import { PLAN_TABLE, PLAN_TIERS, TRIAL_DAYS } from "@/lib/plan-table";
 
-const plans = [
-  {
-    id: "FREE",
-    name: "Free",
-    tagline: "Get started with the essentials",
-    priceTTD: 0,
-    priceUSD: 0,
-    features: [
-      "Up to 50 contacts",
-      "5 invoices per month",
-      "10 bookings per month",
-      "1 staff member",
-      "10 products/services",
-      "Basic CRM",
-      "Public booking page",
-    ],
-  },
-  {
-    id: "FLOW",
-    name: "Flow",
-    tagline: "For growing businesses",
-    priceTTD: 99,
-    priceUSD: 15,
-    popular: true,
-    features: [
-      "Up to 500 contacts",
-      "Unlimited invoices",
-      "100 bookings per month",
-      "5 staff members",
-      "100 products/services",
-      "Quotes & proposals",
-      "5 automations",
-      "Online store",
-      "20 social posts/month",
-      "Custom branding",
-    ],
-  },
-  {
-    id: "KEYFLOW",
-    name: "KeyFlow",
-    tagline: "Full autopilot for your business",
-    priceTTD: 249,
-    priceUSD: 39,
-    features: [
-      "Unlimited contacts",
-      "Unlimited invoices",
-      "Unlimited bookings",
-      "Unlimited staff",
-      "Unlimited products/services",
-      "Unlimited automations",
-      "AI Autopilot & suggestions",
-      "Online store",
-      "Unlimited social posts",
-      "Custom branding",
-      "Priority support",
-      "Advanced analytics",
-    ],
-  },
-];
+/**
+ * PLAN-TABLE (D-160, D-161): the plans come from the one web copy of the server
+ * plan table (lib/plan-table.ts), so this page cannot promise a limit the guard
+ * does not give or a feature that is switched off (KEY is off for v1).
+ */
+const plans = PLAN_TIERS.map((id) => PLAN_TABLE[id]);
 
 export default function PricingPage() {
   const [currency, setCurrency] = useState<"TTD" | "USD">("TTD");
@@ -104,7 +52,7 @@ export default function PricingPage() {
             Simple, transparent pricing
           </h1>
           <p className="text-lg text-gray-400 max-w-xl mx-auto mb-8">
-            Start free. Upgrade when you&apos;re ready. 1-day free trial on all paid plans.
+            Start free. Upgrade when you&apos;re ready. {TRIAL_DAYS}-day free trial on all paid plans.
           </p>
 
           <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
@@ -172,7 +120,7 @@ export default function PricingPage() {
                     )}
                   </div>
                   {price > 0 && (
-                    <p className="text-xs text-orange-400 mt-1">1-day free trial</p>
+                    <p className="text-xs text-orange-400 mt-1">{`${TRIAL_DAYS}-day free trial`}</p>
                   )}
                 </div>
 
@@ -209,9 +157,11 @@ export default function PricingPage() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="text-center mt-16"
         >
-          <p className="text-gray-500 text-sm mb-2">
-            All plans include WiPay + PayPal payment processing for your clients
-          </p>
+          {/*
+            No line about card payments: the plan table gives none. Every plan's store takes cash and bank transfer
+            (D-160); WiPay and PayPal work only with the business's own merchant credentials (D-105, D-138, D-197),
+            and PayPal cannot take TTD (D-106).
+          */}
           <p className="text-gray-600 text-xs">
             Prices in {currency === "TTD" ? "Trinidad & Tobago Dollars" : "US Dollars"}. Cancel anytime.
           </p>

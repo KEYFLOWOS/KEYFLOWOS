@@ -1,182 +1,92 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-11-28 ~12:10 UTC by the acting orchestrator (`session_017o9EBfFipLMDKriFTiae7Y`, Claude Code), after
-M47 merged. Main is `8e0d070b`. Rewrite in place on every merge, packet return or owner ruling; never append. What you
-remove stays in git history and on issue #80.
+Last written: 2026-12-03 (after M221) by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `9999e883f`
+(waves M203 to M221, PRs #410 to #431, and docs waves P19 #425 and P21 #430, merged; M222 #432 in the merge queue). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
+plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
+return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
 
 Purpose: everything a fresh session, on any account or tool, needs to carry on the v1 programme without the
 conversation that produced it. Read `docs/development/agent-memory/README.md` first.
 
-**This file holds only what cannot be generated.** Who does what next lives on the live board: `BOARD.md` on branch `coord/board`, one owner per row. The checklists every lane ticks are in `docs/development/agent-memory/CHECKLISTS.md`.
+**This file holds only what cannot be generated.** Work in flight, follow-ups and owner questions live in
+`docs/reconstruction/WORK-LEDGER.json` (D-391); the next actions are generated into `NEXT.md`.
 
 | Fact | Where it lives |
 |---|---|
-| Which packets are done, counts, critical path, what is ready to start | `V1-STATUS.md` in this folder (generated: `node scripts/agent-memory/status.mjs`) |
+| Which packets are done, counts, critical path | `V1-STATUS.md` in this folder (generated: `node scripts/agent-memory/status.mjs`) |
+| What to do now, per lane | `NEXT.md` (generated: `node scripts/agent-memory/next.mjs` from the ledger) |
 | One packet's scope, rulings, write set, dependencies | `node scripts/agent-memory/bundle.mjs <PACKET-ID>` |
-| Rulings | `docs/reconstruction/BUILD-MAP-001.md` (rulings given after the last rulings commit: section 2 below) |
+| Rulings | `docs/reconstruction/BUILD-MAP-001.md` section (g) (rulings not yet on main: section 2 below) |
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
-| What happened, in order, with evidence | GitHub issue #80 (control room) and git history |
+| What happened, in order, with evidence | GitHub issue #273 (active control room; #80 is read-only history) and git history |
 
-## 0. Current state: the next session starts here (2026-11-28 ~12:10 UTC)
+## 0. Current state: the next session starts here (2026-12-03)
 
-**Control room: issue #273** (continuation of #80, which is full and read-only). Post with `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/273/comments -F body=@<file>`. Wherever this file, CLAUDE.md or the agent-memory docs say "#80" for posting, read #273.
+**Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
-Everything below is on GitHub: this file (branch `wave/v1-docs-p19`), the board (`coord/board`), issues #80 and #273 and the
-pushed `pkt/V1-*` branches. No local branch, worktree, log or agent of this session is needed.
+**Start here (D-391; the loop is a scheduled task bound to one session and must be recreated by whoever holds the
+Claude lane: ledger row `CLAUDE-LANE-LOOP`; the old one, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
+scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
+only this file.**
 
-**Orchestrator:** `session_017o9EBfFipLMDKriFTiae7Y` (since 2026-11-27 ~00:50 UTC). An hourly scheduled check
-(`trig_01HUyoEU9w9zzJBNR3t5qFjL`) runs section 0.5 step 7 in this session.
-
-**State:** main `8e0d070b` (M47 #303 merged 2026-11-28 12:05 UTC; M46 #300 at 08:43 before it). V1-STATUS: 284 of 396 done (73.8% of points; launch 194 of 255). Production still runs `f5d58ef7` (16 Nov). Under D-321 the owner redeploys only after every launch-track packet has merged, with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290); the owner runs the Q50 query (#273 7228553117) before that.
-
-**Board numbering (D-297):** Claude-lane rows number from P200 up; Antigravity keeps its own sequence below 200. Claude
-waves are even-numbered, Antigravity's odd. Server follow-ups found in Claude reviews become Antigravity board rows.
-
-### 0.1 Waves this session
-
-**Checkpoint 2026-11-28 12:55 UTC: M48 built and in proof** (`wave/v1-wave-m48` on main `bd789777`, after the server lane's M95, M99 and M97 merged): P258 FU-EXPENSES-DEAD-SURFACES-2 (`cef7044e`, CONFIRMED x2) + docs, 46 code files.
-- **In review:** P263 (R2 needs repair; R3 changes approach to keep the sheet's children mounted across the layout flip, absorbing P269), P267 part one (`b1324f9b`, field names) and P264 (closed as a pin after a CONTRADICTION: the exiting builder doesn't exist).
-- **Done, waiting for a wave:** P265 (`04fa4c23`) and P231 (`49226f8`, two-wave split).
-- **Restart:** about 12:39 UTC, with no proof or reviewer lost.
-
-**Checkpoint 2026-11-28 12:10 UTC: M47 merged (#303, main `8e0d070b`).** It carried P257 FU-SIDESHEET-CLOSE-DISABLED-CUE (`a4d2efa5`, R1 to R6), P261 FU-EXPENSE-DETAIL-ONSAVED-ORDER (`58f11422`), P259 FU-EXPENSES-DATA-GUARD-PINS (`80658317`), P254 FU-RECURRING-NO-BUSINESS-READ (`67139ea0`, R10) and docs. This removed M46's MAJOR typing-focus regression from main.
-- Proof at `5e568bbf` against `856abb03`: Release 0 and release0-live passed, and the receipt sweep passed. Journey H fails H1, H3 and H9 and journey J fails J10, identically at head and base (P247). The security confirmation's two MINOR test gaps were fixed as P257 R6 (the `closeDisabledRef` reset is pinned) and P254 R10 (comment only, compiled output identical), then the wave was rebuilt at `4939f4b0`. The two merge-delta confirmations were CONFIRMED; the live proof stands because no app code token changed.
-- **Merge queue:** the first merge_group run failed on server test `MGR-02`, where a `computedAt` timestamp at `:13.7xx` seconds matched a figures regex. That is unrelated, and the server lane fixed it (`FU-MGR02-TIMESTAMP-FLAKE`, its Wave M99). It was re-enqueued once and merged. Check a merge_group failure's log before re-enqueuing.
-- **P231 TRUST-BADGES-TRUE-ONLY is RETURNED** (`49226f8`, R20 CONFIRMED x2; #273 7238313191). At 63 files it is over the 50-file gate on its own, so it ships split, like EH3 (M40 + M44).
-- **Next Claude waves:**
-  - **M48:** P258 FU-EXPENSES-DEAD-SURFACES-2 (`cef7044e`, CONFIRMED x2; rebase onto main first, since it sits on P259, now merged).
-  - **Then:** P231 in two waves.
-  - **Then:** P263 FU-SIDESHEET-LAYOUT-FLIP-FOCUS (R1 `adea2f93` under review) and P265 FU-HUB3-REPAIR-PAGE-SWITCH-FLAKE (R2 `833a7453`, one review CONFIRMED).
-- **New board rows:** P263 to P267 (P267 covers the expense form's field names and accessibility).
-- **Owner rulings 12:20 UTC ("All recommended please go ahead"):** D-325 (`;`/`:` keep a conditions marker; P266 item 1), D-326 (on a silent server lane, alert and proceed; ask the owner only if blocked), D-327 (from round 3, NITs become board rows; MINOR and above still block). The server lane recorded D-322 to D-324 from the same owner message (#273 7239023024); its D-324 moves P266 to follow-on (post-launch).
-- **Server lane:** M95 #301, M97 #302 and M99 are held until M47 merged (released at 12:05). The 10:48 silent-lane alert was cleared by its 11:40 post.
-- **Speed tracker (D-320):** M47 took about 3.5 h from P257's first review to merge (P257 6 rounds, P254 R6 to R10 today), including about 45 min for the two MINOR gaps and about 40 min of merge queue (one flake). No restart since about 09:02 UTC.
-
-**Checkpoint 2026-11-28 08:45 UTC: M46 merged (#300, main `856abb03`): P256 FU-EXPENSE-EDIT-CANCEL-MID-SAVE + P252 FU-EXPENSES-DEAD-SURFACES + docs.**
-- Proof at `c7af5115` against `cd31a482`: Release 0 and release0-live passed; journeys H and J have no head-only failures; the receipt sweep passed. CI's one red shard was `[CFN-X01]`, an order-dependent server fixture test (board P260, server lane), which passed on its single re-run. Both wave confirmations were CONFIRMED.
-- **Load rule (new):** running six local reviewers during a proof pushed load to about 20, and Release 0 (D11-S13) and journey H's nav checks timed out. While a wave proof runs, hold new reviewers; re-run a load-failed step alone when load is under about 10.
-- **Board-only packets** (P2xx rows not in `V1-PLAN-RECUT.json`) are tracked on the board, not by status.mjs. Their compacted commits are correctly formed, but status.mjs reads only plan IDs.
-- **Next Claude wave:** P259 (done, `80658317`, stacked on P252) plus whichever of P254 (R5/R5-3 under review, `aa815233`), P258 (`0072e6d3`, on P259), P261 (`58f11422`) and P257 (`1238f44e`, on M46's head) are confirmed by then. P231 is in round 19 (blocker: exponential time in clip()).
-
-**Checkpoint 2026-11-28 05:30 UTC: M40 (#284) and M44 (#295) merged; EXPENSES-HUB-3 is fully on main.**
-- EXPENSES-HUB-3 (P221) was RETURNed after 29 repair rounds (#273 7233136312), each round confirmed by two reviews. It is 85 files, over the 50-file divergence gate, so it ships in two waves (WAVE-RUNBOOK 3, no override):
-  - M40 = RED (7 changed + 21 new specs) + FIX (18 code files) + docs; merged.
-  - M44 = the other 39 specs, tests only; PR #295 @ `db181693`, merged 05:28 UTC after two wave confirmations.
-  - M40 + M44 equal `pkt/V1-EXPENSES-HUB-3` @ `f600c545`. Five business-switch guards are pinned only by M44's specs (now on main).
-- M40 proof at `782275fa` against `4fc49343`: Release 0 and release0-live passed at both. Journeys H and J have no head-only failures, and the wave fixes H4 (phone), H10 and J6. The receipt sweep passed. Confirmations: two at `e2f5e444` and two merge-delta at `782275fa`.
-- **Proof-harness fix:** a leftover `next-server` from a stopped proof held port 5000. `lsof` did not show it, and Playwright's `reuseExistingServer` reused it after `.next` was rebuilt, so every live page got 404s and 500s and stuck on "Verifying session…". Before a proof: `pgrep -f next-server` must be empty and `curl 127.0.0.1:5000` must fail. The proof script now checks both. Never `pkill` a proof without also killing its `next-server`.
-- **Main-moves loop:** M85 merged during the first M40 proof (it was already queued before the merge-window request), which forced one more merge and proof. Antigravity ACKed and held after that. Ask for the window when a Claude proof starts, and release it on MERGED.
-- **Speed tracker (D-320), running totals:** EH3 took about 33 h from first review to M40's merge (29 rounds; about 1 h of re-proofs for main moves; about 25 min lost to the harness incident). P231 is at about 27 h and 15 rounds. No restart losses since 02:15 UTC.
-
-**Checkpoint 2026-11-28 01:40 UTC: M42 merged (#285, main `f8ed5984`).**
-- M42 = WEDGE-HIDE-STORE parts 1 and 2 (P225) + P233 + P248 (server failsafe, Antigravity) + P232 FU-PORTAL-WEB-OPTIONAL-TOKEN + a B5 journey wait (`69bc3d5a`) + docs. Final head `7f3e7c76`.
-- Proof under D-313 (suites in CI; Release 0 and live journeys locally), re-run after each main merge (M77, M79, M81): Release 0 and release0-live passed at head and base; live B/F/G failed identical steps at head and base (all pre-existing, P247); G5 passed. Phone B5 was a test race (the step navigated before the save finished): 2 of 4 failed before the wait, 5 of 5 passed with it.
-- Confirmations: correctness and security CONFIRMED at `69bc3d5a`; merge-delta correctness and security CONFIRMED at `51b24c01` and at `7f3e7c76` (storefront gate integration 13/13 at each).
-- Follow-ups: P253 FU-STORE-GATE-SIDE-DOORS (server, launch-track).
-- **Main-moves loop:** main moved during three consecutive M42 proofs, each time pushing the wave past the 50-file divergence gate. Fix used: a merge-window request on #273 (7230989545); Antigravity held its enqueue (ACK 00:43 UTC) until M42 merged. Use the same request for the next Claude wave once its proof starts. Tell the server lane the window is open again after each Claude merge.
-- **Speed tracker (D-320), running totals:** M42 took about 10 h from first review to merge (three re-proofs for main moves, about 2.5 h of that). EH3 is at about 30 h and 27 rounds; P231 about 24 h and 13 rounds. Restart losses since 22:33 UTC on 2026-11-27: 0 min (no restart since).
-
-**Earlier checkpoints on 2026-11-27** (M38 merged at 05:53 UTC; M40 #284 is held on EH3 and is rebuilt as EH3 plus docs once EH3 is confirmed twice; the re-cut of the store gate into M42 at 15:55 UTC) are in git history and on #273.
-
-- **Container restarts:** after each, `service postgresql start; service redis-server start`; recover finished reviewers' reports from `subagents/agent-<id>.jsonl`. A proof running across a restart does not count; the resumable proof script (done.txt plus `ran:` markers) skips finished steps.
-
-### 0.2 Claude packets in flight (heads as of this file)
-
-| Packet | Branch @ head | State | Next |
-| --- | --- | --- | --- |
-| **P256, P252** | merged | M46 #300 | — |
-| **P259** FU-EXPENSES-DATA-GUARD-PINS | `pkt/V1-FU-EXPENSES-DATA-GUARD-PINS` @ `80658317` (on P252) | CONFIRMED x2 | next wave |
-| **P254** FU-RECURRING-NO-BUSINESS-READ | `pkt/V1-FU-RECURRING-NO-BUSINESS-READ` @ `aa815233` | R5 + R5-3 under two reviews | then wave |
-| **P258** FU-EXPENSES-DEAD-SURFACES-2 | `pkt/V1-FU-EXPENSES-DEAD-SURFACES-2` @ `0072e6d3` (on P259) | under two reviews | then wave |
-| **P261** FU-EXPENSE-DETAIL-ONSAVED-ORDER | `pkt/V1-FU-EXPENSE-DETAIL-ONSAVED-ORDER` @ `58f11422` | under two reviews | then wave |
-| **P257** FU-SIDESHEET-CLOSE-DISABLED-CUE | `pkt/V1-FU-SIDESHEET-CLOSE-DISABLED-CUE` @ `1238f44e` (on M46 head) | under two reviews (commerce SideSheet; board row corrected) | then wave |
-| **P231** TRUST-BADGES-TRUE-ONLY | `pkt/V1-TRUST-BADGES-TRUE-ONLY` @ `f0d0a54` | R18 NOT CONFIRMED (exponential clip(), lone marks kept); R19 with worker | two reviews of R19 |
-
-**Cloud workers** (on the `keyflowos` environment, Opus; at most three at once):
-- `session_017o9EBhDj4SCaLaHVacciEC`: EXPENSES-HUB-3 (returned; free for the next packet).
-- `session_017o9EBgz5HFUDMDrWzuesH1`: P231.
-- `session_017o9EBgPURGAKurygwgEU8p`: reviewer (WEDGE work merged). Owner answers D-299 to D-303 were given in this session.
-
-### 0.3 Antigravity (server lane)
-
-Active on #80 and on the board (rows below 200). Server rows Claude raised for them under D-297: P202
-RR-ADMIN-API-SIGNIN-KIND (D-291), P203 FU-TODAY-AGGREGATE-TZ-SEED, P204 FU-STORE-ADD-IDEMPOTENT, P205
-FU-TODAY-ORDERS-PREMISE, P206 FU-TODAY-APPROVALS-STAFF, P207 FU-TODAY-OVERVIEW-PARITY (absorbs FU-TODAY-PULSE-OVERVIEW), P213 FU-RECURRING-EXPENSE-SERVER (returned 7204446156), P214 FU-TODAY-QUOTE-HREF, P222 FU-RECEIPT-READ-ROUTE (blocks EXPENSES-HUB-3's cross-session leg), P223 FU-REPORTS-DATE-RANGE-STABLE, P226 FU-PUBLIC-BOOKING-GRID, P227 FU-SLOTS-HOURS-READER (merged in M47), P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK, P229 FU-SLOTS-OVERNIGHT-HOURS (owner question 70). Asked on #80 7204091370. P202 returned. Under D-298, Journey I2/I3/I4 are the done condition of P206/P205/P207.
-
-### 0.4 Queue and follow-ups (Claude lane)
-
-- Owner-gated: RR-OWNER-RULINGS-RECORD (docs; answers to OQ-5/13/19/30 and two RR migrations); NAV-B-HIDE needs the
-  owner to re-run USAGE-COUNT-SCRIPT on production, and its dependencies SWP-CALENDAR-TRUTH, W11-WEB-INVENTORY-REFUSALS
-  and HARNESS-REMOVAL are still todo.
-- Web rows on the board: P209 FU-PALETTE-INERT, P210 FU-CONTACT-PAGE-FLAKE, P212 EXPENSES-HUB-1-WEB (the Pay dialog; the plan counts EXPENSES-HUB-1 done on its server half only). P211 was absorbed into TODAY-4BLOCK.
-- **Follow-ups found in reviews, not yet in the plan:**
-  - FU-KEY-DISABLED-NAV-TODAY, FU-CENSUS-HARDENING, FU-SW-QUEUE-NO-AUTH (request bodies too),
-    FU-CONTACT-SOURCE-CHIPS-PLAIN (raw `source` on the timeline and notes, ai-insights `bestChannel`/`trend`).
-  - **Smaller items:**
-    - the CRM walkthrough targets hidden while the panel is closed (P98 MINOR-2);
-    - "Highest Revenue" sort and the High Value/Unpaid chips shown to every CRM viewer (already on main; a D-100 check);
-    - the `store-tab-deep-links` mock lacks `canSave*`/`listingRefused`;
-    - P28's C6 detector checks leaf HTML elements only.
-  - **Carried:** SEC-CJ-1 and COR-CJ-1 (Ctrl+J); an invoice-for-customer URL; app-wide `h-5.5`/`h-4.5`; the bottom-bar
-    clearance (question 46); `pwa-install-prompt` via `lib/install-prompt`; the server `getInventory` money projection;
-    bulk product delete has no audit or events; https-only image links on the server DTO; refund-door scope gating;
-    dead ContactDetail header actions; other Your page counters use the old sum; /book name-dedupe hides a listed
-    product; delete `next-actions-widget.tsx`; dark-mode `bg-white` dashboard cards; FU-REFRESH-AFTER-SIGNOUT; add
-    `seed-workspace-session.spec.ts` to CI's mocked list; the PKCE verifier's `Math.random` fallback.
-
-### 0.5 Resume recipe for the Claude lane (any account or AI)
-
-1. **Read the live state.**
-   - #80 since this file's time (`gh api 'repos/KEYFLOWOS/KEYFLOWOS/issues/80/comments?per_page=100&since=<ISO>'`).
-     `gh issue comment` is refused from cloud sessions (GraphQL): post with
-     `gh api repos/KEYFLOWOS/KEYFLOWOS/issues/80/comments -F body=@<file>`.
-   - The board: `git show origin/coord/board:BOARD.md`.
-   - `git ls-remote origin 'refs/heads/pkt/V1-*' 'refs/heads/wave/*'`.
-2. **Finish a packet:** read its RETURN or PACKET REPORT on #80. If it has not returned, check out the pkt branch and
-   follow PACKET-WORKER-BRIEF.md. Claims are an atomic empty-commit push (CHECKLISTS B1) plus a CLAIM on #80.
-3. **Assemble a wave:**
-   1. `git worktree add -b wave/v1-wave-<N> <dir> origin/main`, and copy the main checkout's `.env` in (local DB and
-      Redis URLs only; no secrets).
-   2. For each packet: `COMMIT_TRAILER=... scripts/agent-memory/compact.sh pkt/V1-<branch> <PACKET-ID> web`. When two
-      packets conflict, squash-merge by hand and split the tests (RED) and fix commits the same way compact.sh does.
-   3. `git merge --squash origin/wave/v1-docs-p19`, committed as `docs: wave/v1-docs-p19 (compacted) at <sha>`. Check
-      that no file has conflict markers: `git grep -n '^<<<<<<< ' HEAD`.
-   4. Verify every packet file equals its pkt tip, or a clean 3-way merge you inspect (`git merge-file`).
-   5. `scripts/check-branch-divergence.sh origin/main HEAD --max-commits 25 --max-files 50`.
-4. **Wave proof** (one strict sequential script that checks the head before and after each step):
-   - **Fresh container:** run SECOND-ACCOUNT-SETUP.md's setup script, then create `keyflowos_e2e`, alias the
-     Playwright browsers and write `~/.kf-e2e-jwt-secret` (LIVE-PROOF-RUNBOOK §0).
-   - **Turbo trap:** in a second worktree, `pnpm db:generate` can be a turbo cache hit replayed from another worktree,
-     leaving `@prisma/client` empty. Use `TURBO_FORCE=1 pnpm db:generate`, or
-     `cd packages/db && npx prisma generate --schema=./prisma/schema.prisma`.
-   - **`next typegen`** needs `NEXT_PUBLIC_API_BASE_URL` set (as CI sets it), or tsc reports TS2688 and checks nothing.
-   - **Server:** `pnpm install --frozen-lockfile`, prisma generate, build the packages, server `tsc --noEmit`,
-     `NODE_OPTIONS=--max-old-space-size=8192 pnpm --filter server build`, `vitest run` with `.env` loaded,
-     `pnpm proof:release0 -- --skip-build`. Avoid 02:00 to 04:00 UTC, or expect today-aggregate TD-01/02 to fail (0.3).
-   - **Web:** `next typegen` + `tsc --noEmit`, `vitest run --minWorkers=1 --maxWorkers=2`, `pnpm lint --max-warnings 26`.
-   - **Mocked build** (`NEXT_PUBLIC_API_BASE_URL=http://api.test.local`), then the 3 CI e2e specs and any mocked sweeps.
-   - **Live** per LIVE-PROOF-RUNBOOK §3, API on 3001 against `keyflowos_e2e`: release0-live, the touched journeys and
-     sweeps, and always a base run on main. Prove a flaky failure by re-running it alone at head and base.
-5. **PR and merge:** open the PR with `gh api -X POST repos/KEYFLOWOS/KEYFLOWOS/pulls` (mirror PR #254). Two wave
-   confirmations. When every required check is green at the exact head and the PR is mergeable, ENQUEUE with
-   `gh api -X PUT repos/KEYFLOWOS/KEYFLOWOS/pulls/<n>/ccr/auto_merge -f merge_method=merge`. Never merge directly;
-   never push to main. A failed job gets one re-run, after its run completes. If the queue dequeues it, find the root
-   cause; if the base moved and the PR conflicts, merge main into the wave branch (no rebase or force-push).
-6. **After a merge or return:** `node scripts/agent-memory/status.mjs` (commit, then `--ref HEAD` and amend), rewrite
-   this file in place, update the board row, post on #80.
-7. **Recreate session-only things** (they do not survive a session):
-   - **An hourly #80 check:** a scheduled task bound to the new orchestrator session. This session's is
-     `trig_01HUyoEU9w9zzJBNR3t5qFjL`. Delete it if you take over; it fires into this session.
-   - **A PR subscription** for each open wave PR.
-   - **Cloud workers:** tell each one, by `send_message` or on #80, the new orchestrator session id.
-   - **After a container restart:** `service postgresql start; service redis-server start`. Results from background
-     reviewers that finished during a restart are in their transcripts, under
-     `~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`. Look for the last SubagentHandback tool call.
-   - **Reviewers:** give each one its own worktree and scratch space inside it, never a shared `/tmp` path (two
-     reviewers collided there on 2026-11-26).
-
+1. **Merged on 2026-12-02/03:** M203 #410 (V1-FU-TAR-ADVISORY), M204 #411
+   (V1-PLAN-TABLE-WEB), M205 #412 (V1-BOOKING-CANCEL-TRUTH, V1-FU-M202-FOLLOWUPS), M206 #413
+   (V1-FU-CI-PWSH-PROVISION), M207 #414 (V1-JOURNEY-SPEC-RACES), M208 #415 (V1-JOURNEY-STEP-CENSUS), M209 #416
+   (V1-PUBLIC-BOOKING-SERVICE-INFO), M210 #417 (V1-RECURRING-INVOICES-FIX), M211 #418 (V1-CHECKOUT-GETTING-PAID),
+   M212 #419 (V1-FU-PIPE-WAVE-RECORD-PER-FILE), M213 #420 (V1-FU-K12-P41-PROBE-RACE), M214 #421
+   (V1-FU-PROOF-HARNESS-WIN-EBUSY), M215 #422 (V1-FU-AUTOPILOT-CONTROL-ROOM, "APCR"), M216 #423
+   (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)), docs wave P19 #425 (D-322 to D-324, D-398 to D-400, the R&D
+   records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
+   M219 #428 (V1-SWP-STORE-PUBLIC-POLISH), M220 #429 (V1-FU-LEDGER-273), docs wave P21 #430 and M221 #431
+   (V1-MONEY-OVERVIEW-OWED). M222 #432 (V1-INVOICE-SHARE-DOORS, lane both per RND-D 3.8) is in the merge queue. M212 and M214 on have their review
+   records in `.agent-control/waves/`, M205 in `wave-reviews.yaml`; every wave has its RETURN on #273.
+   Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
+   (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
+   wraps a thrown message, so tests compare the words, not the layout. From M221 and M222: a new server test file
+   with `any` bindings can push test lint over its warning cap (type them, never raise the cap); when the reviewed
+   head moves, rebuild the wave from the new head (the gate wants it on the first-parent chain).
+2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
+   `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
+   worker from updated main (ledger row `OWNER-WORKER-RESTART`); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
+3. **Antigravity (server lane), WIP limit 6 (D-399).** IA-012 Packet A R7 (`5f87e114c`) got CHANGES_REQUESTED from
+   both reviews (#273 7378854844); round 8 is built from the private brief `IA-012-R8-PACKET-A-FIX-BRIEF.md` on the
+   owner's Drive, to the scope of D-401 (#273 7380141272); the owner relays it to Antigravity. B1 R7 (`402d05e22`,
+   7359139891) and B2 R7 (`32e8977c5`, 7361540615) wait for reviews against the private brief
+   `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
+   CHANGES_REQUESTED (#273 7377283717) and waits on the server lane; POOL-CONTENTION (`ad71e3ff2`) is reviewed after
+   it (fix: fixture prefixes, the one server writer for acceptance, BLU-01/02/07 coverage). P161, P444, P443 and P441 still owe fixes (#273 7363553508 and 7363650830).
+4. **Next for the Claude lane:** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
+   (IA-012 A R8, LEGAL-OWNERSHIP, P161, P444, P443, P441); JOURNEYS-GREEN in failure order: the CATALOG-1 chain
+   (`pkt/V1-CATALOG-1-SERVER` is fully in main; `pkt/V1-CATALOG-1-WEB` is 34 commits ahead and far behind, from
+   2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
+   QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
+   V1-GENOME-SURFACES-REVENUE (R&D first); the review follow-ups in the ledger, each through R&D first (D-398).
+5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
+   environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
+   the owner before anything that touches the server or credentials. The server address is never written on GitHub.
+6. **Owner:** the deploy-by-approval bootstrap and the redeploy, the read-only production facts check, and the
+   questions in section 4.
 
 ## 1. Standing instructions from the owner
+
+- **D-399 (2026-12-03): use Antigravity to do more work.** Its WIP limit is 6 (`_about.wip_limits`). Merge admission
+  (HOLD, RESUME, exact-head grants) is on #273, and since M220 every reader folds the issues in
+  `scripts/agent-control/control-room.json`. Open owner questions take their defaults unless they have none.
+
+- **D-398 (2026-12-02): every gap goes through R&D before it is built.** Method: `docs/reconstruction/rnd/README.md`;
+  records per cluster in that folder; `next.mjs` holds follow-ups out of the build lists until their cluster's record is
+  done. Run clusters with P0 gaps first, at most three R&D jobs at once.
+
+- **D-390 (2026-12-02): coordinate every piece of feedback across five places.** This chat, the PC session
+  (`session_01TnVBvFZiFvLXoVVSxdintS`), Antigravity (via an owner paste block), #273 (public-safe), and the private
+  Drive sheet `KEYFLOWOS-COORDINATION.md` (file id `1NaAvFcOl1bdV2uZCMOG1e0hZW0YaXMOQ`, unshared; private links only. The connector cannot
+  rewrite a file's contents, so a changed private index is a new dated file; live state is NEXT.md). Do all five on every verdict, ruling or state change.
+
+- **D-388 (2026-12-02): the beta businesses are test businesses, not hard-integrated.** Build general capabilities
+  that a business like them configures for itself; a named business appears only in fixtures, journeys and evidence.
+  Apply this to every packet, review and owner question (ask for the product default and the business's own setting
+  separately). Check: `GEN-NO-TENANT-HARDCODE`.
 
 - **D-274 (2026-11-24): speed up with no compromise, record every operating decision, and do R&D on the best
   strategies.** The adopted rules (full waves, early wave PRs, plan pre-flight, root fixes, live-run hygiene), the
@@ -220,7 +130,7 @@ FU-TODAY-ORDERS-PREMISE, P206 FU-TODAY-APPROVALS-STAFF, P207 FU-TODAY-OVERVIEW-P
   seven-day Fable limit is spent (it was due to reset 2026-11-25 19:00 UTC; check before relying on it), so every
   session runs on Opus (`model:
   claude-opus-5-5` in create_session), which shares the 5-hour limit with the orchestrator.
-- Owner decisions are asked in batches with a recommendation first. Record each ruling on issue #80 as D-nnn at once.
+- Owner decisions are asked in batches with a recommendation first. Record each ruling on issue #273 (the active control room) as D-nnn at once.
 - Agent memory layer (D-253, "Both, in parallel"): Track 1 is `docs/development/agent-memory/` and
   `scripts/agent-memory/` (docs and scripts only); Track 2 is a separate research session.
 - KEY's memory system is built inside v1 once the owner approves the Track 2 design (D-254).
@@ -229,159 +139,41 @@ FU-TODAY-ORDERS-PREMISE, P206 FU-TODAY-APPROVALS-STAFF, P207 FU-TODAY-OVERVIEW-P
 
 ## 2. Rulings not yet on main
 
-Every ruling to D-285 is on main (M16, PR #248). D-273 (Antigravity's FU-VITEST-DECORATOR-METADATA Release 0 AMENDs) is
-referred to on the board but is not yet a row.
-- **D-286 to D-290** reached main with M22's docs squash (merged 2026-11-26). Each is
-  on #80 (OWNER RULINGS 7178159751; D-290 7178888690). Summary in section 4's last paragraph.
-- **D-291 to D-298** (owner answers to questions 57 to 63, 2026-11-26) are on main (docs squashes of M30 onwards). D-291 `/api/admin/*` requires the admin sign-in (server packet P202);
-  D-292 favorites strip and duplicate banner stay above the search; D-293 CLIENT reads "Client"; D-294 a tab reads
-  KEY_DISABLED once, until reload; D-295 Release 0 AMEND of WOS-C01's final assertion only (TODAY-4BLOCK); D-296 the
-  role presets stay read-only; D-297 board numbering and server rows for Antigravity; D-298 (owner question 63) Journey I2/I3/I4 leave TODAY-4BLOCK for P206/P205/P207.
-- **P12 setup-only Release 0 AMEND approved** (owner, relayed on #80 7136747457).
-- **The merge queue is on for main** (D-278, ruleset 28066634). Lanes enqueue and never merge directly. From a cloud
-  session, GraphQL is refused: enqueue with `gh api -X PUT repos/KEYFLOWOS/KEYFLOWOS/pulls/<n>/ccr/auto_merge -f
-  merge_method=merge`.
+None once docs wave P22 merges: it carries D-401 (OQ-IA012-D389-SCOPE). Everything to D-400 is on main.
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `c1ea190d`. Production runs `f5d58ef7` (16 Nov), far behind main; the owner redeploys (D-266).
+Main is at `9999e883f`. The ledger holds every row; this table is the summary.
 
-| Work | Branch / head | State | Next action |
+| Work | Branch | State | Next action |
 | --- | --- | --- | --- |
-| **Claude packets** | section 0.2 | Reviews, repairs, two returned | RETURNs, then the next Claude wave |
-| **Antigravity** | their claims on #80 (0.3) | Building and merging (M25 to M31 merged) | Their waves; board rows P202 to P207 |
-| **Owner** | - | - | Section 4 question 50 (production data); USAGE-COUNT-SCRIPT re-run for NAV-B-HIDE; production redeploy (D-266) with ADMIN_EMAIL and ADMIN_PASSWORD_HASH set (D-290) |
-| `wave/v1-docs-p19` | main `c1ea190d` merged in | This file and V1-STATUS | Squashed into each Claude wave |
+| P161, P444, P443, P441 (server lane) | `pkt/V1-P161-*`, `pkt/V1-P444-*`, `pkt/V1-P443-*`, `pkt/V1-P441-*` | changes requested (P161 one change) | server lane fixes and posts RETURNs; Claude lane delta reviews |
+| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `5f87e114c` | changes requested (R7) | server lane R8 per the private brief and D-401; then two reviews |
+| IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
+| Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | changes requested / waiting | server lane fixes LEGAL-OWNERSHIP; then reviews in that order |
+| V1-INVOICE-SHARE-DOORS | `wave/v1-wave-m222` (PR #432) | in the merge queue | after merge: ledger stage merged |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221 merged, M222 queued; in progress in V1-STATUS until a live run covers them | the CATALOG-1 chain |
+| Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
-How every proof was run (the server proof at an exact head, the web proof, live journeys and sweeps with the API on
-`keyflowos_e2e`, browser RED at the base, and reviews in detached worktrees) is written down step by step in
-`docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`. Any tool can repeat it.
+How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.
 
 ## 4. Open questions waiting for the owner (ask together)
 
-Format: `docs/development/agent-memory/OWNER-QUESTION-FORMAT.md`. Safe defaults apply until ruled, but never to Release 0 evidence: that changes only by an owner ruling.
+The list is `owner_queue` in `WORK-LEDGER.json` (status `open`); `NEXT.md` prints it. Under D-399 every question with
+a default took it. Open on 2026-12-03:
+- **With no default (facts only the owner has, asked in the private fielding form):** OQ-HB-03 (counsel and
+  advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings),
+  OQ-SPEND-BATCH4 (spend-approval facts; blocks V1-E4-POLICY-STATES).
+- **Answered 2026-12-03:** OQ-IA012-D389-SCOPE (D-401).
+- **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
+  well-stocked products. Recommended: show the number only for low stock, as the product grid does.
+- **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
+  LIVE. Recommended: treat it as HARNESS unless the manifest declares the timeout as the expected failure.
+- **Owner actions that follow D-399 answers:** OQ-RND-F-02 (turn on private vulnerability reporting in the repository
+  settings) and OQ-RND-H-01 (set a production DSN only once Sentry is on the processor list).
 
-1. FIN8 command-item mirrors show cash, burn and runway to operations readers; D-100 reads as no money signals without
-   revenue read. Proposed packet: strip figures from the mirrors.
-2. Runway rollout order. Default applied: W11-RUNWAY-LEDGER-CASH merges with W11-CASH-READERS-LEDGER and
-   W11-RUNWAY-BURN-CURRENCY.
-3. Other status-based money figures on the Sales screen (one small follow-up packet proposed).
-4. `adjustInventory` and the Google Sheets stock apply bypass the D-139 reserved floor and lock (pre-existing; not
-   cross-tenant). Proposed packet FU-STOCK-ADJUST-AND-SHEETS-FLOOR (P1); the Excel import movement should name its
-   uploader (default: yes).
-5. Should the agent-memory tests and `status.mjs --check` run in CI? (Default: not until asked.)
-6. A cash shortfall on the command item ranks like zero cash (runway packet deviation). Should a shortfall rank
-   highest? (Default: as built.)
-7. Should the server's own storage host (`S3_PUBLIC_URL`) be exempt from the document-fetch guard when it is private
-    (self-hosted MinIO)? (Default: keep refusing.)
-8. Should a filtered general ledger's running balance start from the account's true opening balance instead of zero?
-    (Default: as built, column labelled.)
-9. Should `GET chart-of-accounts` (membership-only; names and codes, seeds defaults on read) require a module scope?
-    (Default: unchanged.)
-10. The memory design's own questions Q1-Q14 (`docs/intelligence/research/memory/OPEN-QUESTIONS-FOR-OWNER.md`), on their
-    recommended defaults until ruled (D-257).
-
-11. Should D-258 extend to the mirror doors (RevenueAction FIN_* complete/dismiss, command MONEY items complete/dismiss/
-    bulk, command generate/auto-scan, signals resolve/dismiss) and refuse a non-member SUPER_ADMIN the intelligence scan?
-    (Default: tracked, unchanged.)
-12. Should a PARTIALLY_CREDITED invoice that still owes be remindable (D-260 counts it as sent; the gate refuses it)?
-    (Default: refused.)
-13. release0-live AMEND: contacts page h1 "Customers" (spec ~286, ~475)? (Default: h1 stays "Contacts", menu says
-    "Customers".)
-14. Should the menu fail open (show every hub) when the my-access read fails? (Default: yes; the server is the gate.)
-
-15. The research index's 41 owner questions (`docs/reconstruction/research-recommendations/README.md` section 6 on
-    branch `docs/v1-research-recommendations`): OQ-1 (MCP servers in production) and OQ-4 (bank access tokens in
-    production) decide whether RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT become P0. (Defaults: as recommended.)
-
-16. Store order lists/detail for members without revenue read: money-stripped rows (default), queue-status rows only,
-    or none? Also: should store analytics routes require storefront read, and are checkout_complete counts and
-    confirmed/shipped order counts "sales volume" under D-234? (Defaults: money-stripped rows; no storefront gate;
-    counts visible.)
-17. Should a failed KEY turn still save the member's question? (Default: no, as built.) Attachment caps 24k per file
-    and 96k per turn, with a visible note to the member when truncated: acceptable? (Default: yes.)
-
-18. Hand-written (MANUAL) timeline notes are visible to every member ("client paid $12,000" reaches bookings-only
-    members): treat as revenue-owned? (Default: as built.)
-19. Production facts that set two RR priorities: is MCP_REMOTE_SERVERS set in production (RR-MCP-TENANT-BOUND -> P0)?
-    Are there BankConnection rows with access tokens (RR-BANK-TOKEN-ENCRYPT -> P0)?
-
-20. **Ruled by D-272.2: the AMEND goes ahead only if the before/after shows a tightening; otherwise it holds.** (a)
-    reads as a tightening (a bad email now gets its 400); (b) widens an expected message, so it holds unless the diff
-    shows otherwise. Background: Turning DTO validation
-    on in vitest broke two bound cases whose premise came from unvalidated tests: (a) crm-contact-duplicate "whitespace-
-    padded email passes the DTO ... 409" (release0-landed.json): production answers 400 at @IsEmail. Default: restate
-    as 400 (service trim still proven by the next case). (b) key-cortex-tenant-binding "SUPER_ADMIN naming no tenant is
-    refused" on GET conscious/stream: still refused, no service called, but the message is the pipe's "Bad Request".
-    Default: widen that route's expected message only. The packet also fixed a real production defect: every POST
-    create-event (and ticket types with a sale window) was 400 (@IsISO8601 after @Type(Date)).
-21. MEM-SEMANTIC-SIGHT gated the semantic backfill to settings:admin (STAFF were allowed before). Ratify? (Default: yes.)
-22. With sells unknown (first settings read failed, nothing cached), a services business loses Schedule until refocus
-    (FU-NAV-A1-CODEX-224). Differs from the "unknown hides nothing" rule for member levels. (Default: accept.)
-23. RR-GATEWAY-TYPED-FAILURES: should an Anthropic 400 "credit balance is too low" count as exhausted quota (opens the
-    platform circuit)? (Default as built: bad_request, not counted.)
-24. MEM-TEMPORAL-MEMORY-ROUTES-SIGHT (orchestrator chose B): structured temporal memory rows now also apply the
-    money/expense text taint and provenance rule, so a member with a partial module map (e.g. no crm) loses contact
-    summaries and provenance-less pattern summaries; FU-TEMPORAL-FLOW-INBOX-SCOPE's v71w:515 expectation narrowed.
-    Every-module readers and owners unchanged. (Default: B.)
-25. RR-REDACTION-BY-CONTENT: ~9.6% of random 15-digit ids (and 17-digit platform ids) pass Luhn and become <card>,
-    now also in KEY tool answers (externalPostId, platformId). Exempt *Id/_id keys from card matching? (Asked the lane
-    to exempt them; confirm.) Also: add sk_live_, xoxp-, AIza prefixes?
-26. FU-CORTEX-PATTERNS-SIGHT: KEY goals_create_plan plans as KEY_SYSTEM_ACTOR_ID, so an owner's goal plans lose money
-    patterns (plans are readable business-wide). Plan as the turn's member instead? (Default: keep as built.)
-27. Codex on #227: AGENTS.md asks architecture/ maps to be regenerated after architecture changes; CLAUDE.md forbids a
-    programme-map refresh without authority. Approve one reviewed packet FU-ARCH-MAP-REFRESH for waves 3a-3k? (Default: yes, after 3k lands.)
-28. MOUNT-QUOTES: Money's "Invoice" buttons and the hub's "Invoices & Pipeline" push a bare `?tab=pipeline`, which now
-    opens Quotes. Repoint them to `/app/commerce/invoices`? (Default: a small follow-up packet repoints them.)
-29. MOUNT-QUOTES: keep the explicit, confirmed bulk Delete on the Quotes list? (Default: keep; no status option deletes.)
-30. MOUNT-QUOTES: FinancePipeline and the payment-record modal screen are now mounted by no route. Remove them, or
-    remount the modal? (Default: remove in a follow-up.)
-31. D-264: should the launch wait for the research (D-261) and memory (D-254) packets after all? (Default: no; they
-    follow launch.) And confirm the precedence used in PR #230: where D-263 and D-264 differ on a research or
-    memory packet that fixes KEY, D-263 wins, so KEY correctness fixes are on launch. Seven packets rest on it:
-    RR-INTENT-PARSER-ONE-TOOL-LIST, RR-CORTEX-TYPED-RESULT, RR-LEARNING-OUTCOME-SEMANTICS, RR-REFLECTION-HONEST,
-    FU-FLOW-SAVE-EXECUTED-TOOL-TURN, FU-OPENAI-FINISH-REASON, FU-CORTEX-EXECUTE-STRUCTURED-DTO (the rule and all 17
-    moves: the plan's `wedge.correction_2026_11_24`). Under the same rule's tiebreak MEM-HONEST-RETRIEVAL,
-    MEM-TEMPORAL-EMBED-DEDUP, MEM-CONSOLIDATION-CHECKPOINT and RR-UNDO-DURABLE stay on follow-on; say if any should
-    be on launch. (Default: as applied.)
-Questions 32 to 35 were ruled as D-277, D-276, D-278/D-279 and D-275 (section 2).
-
-36. FU-ME-NOTIFICATIONS-SCOPE (D-276) leaves a settings-none member (front desk) with no menu path to the
-    Notifications page's Push tab, the only place to turn on push for their own device (the push routes are every
-    member's own). Move the push opt-in under My account in a follow-up? (Default: ship as ruled; follow-up proposed.)
-37. Three follow-ups from today's reviews are in the plan as `follow-on` for you to assign or drop:
-    FU-NOTIFICATIONS-PAGE-REFUSED, FU-STUDIO-PAGE-SCOPE, FU-E2E-MOCKED-SESSION-TOKEN. (Default: Claude lane after M11.)
-38. An earlier session's pre-flight (A3) narrowed FU-OVERLAY-LAYER-TABLE's definition of done from "no z-index literal
-    outside the table" to "no position:fixed z-index literal >= 30" without a ruling (found by M11's security
-    confirmation). Keep the narrowing? (Default: keep, it is layering only; say if the full guard is wanted.) Two more
-    follow-ups are in the plan as `follow-on`: FU-UNDO-TOAST-SIGNOUT, FU-FOCUS-QUEUE-PENDING-DELETE.
-**Ruled 2026-11-25 (D-280 to D-283, #80 7159721276):** SEC-WAW-1 excluded (D-280), FU-REQUIRE-AUTH-REMOUNT on launch (D-281), push opt-in under My account (D-282, answers 36), the six follow-ups to the Claude lane after P41 (D-283, answers 37). The merge queue is on (D-278 done, ruleset 28066634).
-39. The runbooks now let a local proof run on Node 22.23.5 (/opt/node22) when the pinned 22.23.4 is absent, provided the
-    proof says so; CI keeps its own pin. Accept? (Default: yes, disclosed.) Also: put FU-REQUIRE-AUTH-REMOUNT (the shell
-    remounts on every navigation) on the launch track? (Recommended: yes.) And SEC-WAW-1: inbound WhatsApp text stays
-    out of KEY's automatic prompts unless the owner asks (default: excluded).
-
-**Ruled 2026-11-25 (D-284, D-285):** Timeline paging at launch; form submissions under All.
-
-
-50. **USAGE-COUNT-SCRIPT for SWP-FIN-OVERVIEW-TRUTH.** The plan asks for the count of live businesses with DRAFT or APPROVED payroll runs. That needs production data, so only you can run it. (Default: run it before the production redeploy.)
-
-
-
-
-**Ruled 2026-11-27 (D-309 to D-312, the orchestrator session):** 43 = D-309 (bookings or store write), 49 = D-310 (payroll is money), 70 = D-311 (overnight hours supported, P229), 66 = D-312 (case studies unpublished).
-
-**Ruled 2026-11-27 (D-307, D-308, #273 7224705459):** 74 = D-307 (2-hour default after a notification; never irreversible), 75 = D-308 (no deferring minors).
-
-**Ruled 2026-11-27 (D-304, D-305, #273 7215057644):** 72 = D-304 (gate the checkout, not the listing), 71 = D-305 (seed a past order in journey G).
-
-**Ruled 2026-11-27 (D-299 to D-303, #273 7208594106 and 7209041016):** 65 = D-299, 67 (store gate) = D-300, 42 = D-301, 54 = D-302, 66 first half = D-303.
-
-**Ruled 2026-11-26 (D-298, #80 7189605548):** 63 = D-298.
-
-**Ruled 2026-11-26 (D-291 to D-296, #80 7188960928):** 57 = D-291, 58 = D-292, 59 = D-293, 60 = D-294, 61 = D-295, 62 = D-296.
-
-**Ruled 2026-11-25/26 (D-286 to D-290, #80 7178159751 and 7178888690):** 52 (P90 gates all 46, Option A) = D-286; 51 and 55 (refunds stay as built; FU-REFUND-GATEWAY-REFUSE withdrawn) = D-287; 56 (only an OWNER changes owner alerts) = D-288; 53 (CONTACTS-LIST-FIRST, list first on phones, cards collapsed on desktop) = D-289; the Owner Console only via the separate admin sign-in = D-290 (owner step: set ADMIN_EMAIL and ADMIN_PASSWORD_HASH in production before the redeploy).
+Format: `docs/development/agent-memory/OWNER-QUESTION-FORMAT.md`. Release 0 evidence changes only by an owner ruling.
+Older numbered questions (1 to 50) are in this file's git history and on #80.
 
 ## 5. How to work here (learned the hard way)
 
@@ -423,3 +215,8 @@ this machine and this week.
   last report, then use fresh reviewers); the server build needs an 8 GB heap; when main moves while a wave PR waits,
   merge main in (a push cancels the old CI run, whose verdict then fails closed); after any docs merge, grep for
   conflict markers before committing (`git grep -n '^<<<<<<< '`): one slipped into this file on 2026-11-26.
+- Lessons from 2026-12-01 (M175 to M199): before a RETURN, run the whole unit suite (not only the touched folders;
+  `flow-tool-registry.ts` cites guards by line number), `typecheck:tests`, the touched integration suites and
+  `node scripts/proof-admission/run-manifests.mjs --only <manifest>` for any manifest suite it touches; a concurrency
+  test must not read lock state and statement text from one sample; a new advisory can fail every head, so check
+  `pnpm audit --audit-level high` when the Security Scan goes red.

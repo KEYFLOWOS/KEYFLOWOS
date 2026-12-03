@@ -13,6 +13,7 @@ import { FONT_PAIRINGS } from "../../app/store/components/store-types";
 import type {
   Business,
   Service,
+  ServiceBookingInfo,
   Staff,
   CommerceProduct,
   CatalogItem,
@@ -24,11 +25,12 @@ import type {
   ShippingZone,
   StoreOrderResponse,
 } from "./components/types";
+import { serviceBookingInfoById } from "./components/service-booking-info";
 import { loadCart, saveCart, loadPromoCode, savePromoCode, bookingReuseKey } from "./components/utils";
 import { BusinessHero } from "./components/business-hero";
 import { todaysHoursLabel } from "./components/store-hours";
 import { CatalogGrid } from "./components/catalog-grid";
-import { CartDrawer } from "./components/cart-drawer";
+import { CartDrawer, maxCartQuantity } from "./components/cart-drawer";
 import { CheckoutFlow } from "./components/checkout-flow";
 import { createCheckoutKeyring, postStorefrontCheckout } from "./components/checkout-request";
 import { storeCheckoutOffered, withoutStoreLines, STORE_CHECKOUT_NOT_OFFERED, STORE_CHECK_FAILED, STORE_CHECK_FAILED_NO_RETRY } from "@/lib/api/store-checkout";
@@ -139,7 +141,7 @@ function orderItemsOf(raw: unknown): CartItem[] {
 
 /** SWP-BOOKING-SLOTS (round 5): a restored record's payment method, only one the storefront offers. */
 function paymentMethodOf(raw: unknown): PaymentMethod | undefined {
-  return raw === "wipay" || raw === "paypal" || raw === "cash" ? raw : undefined;
+  return raw === "wipay" || raw === "paypal" || raw === "bank_transfer" || raw === "cash" ? raw : undefined;
 }
 
 /** The bookings a pending checkout record keeps: never a token link (SEC-W9WCN-1). */
@@ -159,9 +161,14 @@ function PublicBookingPageInner() {
   const [business, setBusiness] = useState<Business | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [staff, setStaff] = useState<Staff[]>([]);
+  // PUBLIC-BOOKING-SERVICE-INFO (FU-L-063): each bookable service's staff and deposit due, from the storefront read.
+  const [serviceBookingInfo, setServiceBookingInfo] = useState<ServiceBookingInfo[]>([]);
   const [products, setProducts] = useState<CommerceProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // SWP-STORE-PUBLIC-POLISH (BUG-109): the business exists but its store is offline (storeEnabled false). The page
+  // says the store is temporarily unavailable; "Page Not Found" is only for a slug that names no business.
+  const [storeOffline, setStoreOffline] = useState(false);
 
   // WEDGE-HIDE-STORE part 2 (P225, D-263): whether the store checkout is offered, as the storefront read answers it
   // (lib/api/store-checkout.ts). null while that read is out. Only `true` sells: until then, and on false, a missing
@@ -264,6 +271,8 @@ function PublicBookingPageInner() {
         let next: CartItem[];
         if (existing) {
           if (item.itemType === "service") return prev;
+          // SWP-STORE-PUBLIC-POLISH (BUG-103): never more in the cart than is in stock.
+          if (existing.quantity + 1 > maxCartQuantity(item)) return prev;
           next = prev.map((c) =>
             c.id === item.id && c.itemType === item.itemType ? { ...c, quantity: c.quantity + 1 } : c
           );
@@ -296,7 +305,9 @@ function PublicBookingPageInner() {
         const next = prev
           .map((c) => {
             if (c.id === itemId && c.itemType === itemType) {
-              const newQty = c.quantity + delta;
+              // SWP-STORE-PUBLIC-POLISH (BUG-103): + stops at the stock (the server refuses an oversell too). A line
+              // already above the stock (a cart restored after the stock fell) can still be lowered, never raised.
+              const newQty = Math.min(c.quantity + delta, Math.max(c.quantity, maxCartQuantity(c)));
               return newQty > 0 ? { ...c, quantity: newQty } : null;
             }
             return c;
@@ -379,11 +390,12 @@ function PublicBookingPageInner() {
   // The storefront read: its settings, and whether the store checkout is offered. Used by the first load and by Try
   // again after a failed read.
   const readStorefront = useCallback(async () => {
-    const sfRes = await apiGet<{ storefront?: StorefrontConfig; storefrontConfig?: StorefrontConfig; shippingZones?: ShippingZone[]; completedOrdersCount?: number }>(`/site/storefront/public/${encodeURIComponent(slug)}`);
+    const sfRes = await apiGet<{ storefront?: StorefrontConfig; storefrontConfig?: StorefrontConfig; shippingZones?: ShippingZone[]; completedOrdersCount?: number; serviceBookingInfo?: unknown }>(`/site/storefront/public/${encodeURIComponent(slug)}`);
     if (sfRes.data?.storefront) setStorefrontConfig(sfRes.data.storefront);
     else if (sfRes.data?.storefrontConfig) setStorefrontConfig(sfRes.data.storefrontConfig);
     if (sfRes.data?.shippingZones) setShippingZones(sfRes.data.shippingZones);
     if (typeof sfRes.data?.completedOrdersCount === 'number') setCompletedOrdersCount(sfRes.data.completedOrdersCount);
+    if (sfRes.data) setServiceBookingInfo(Object.values(serviceBookingInfoById(sfRes.data.serviceBookingInfo)));
     if (sfRes.error) {
       setStoreCheckFailed(true);
       return;
@@ -414,7 +426,8 @@ function PublicBookingPageInner() {
         return;
       }
       if (res.data.storeEnabled === false) {
-        setError("This store is currently unavailable. Please check back later.");
+        setStoreOffline(true);
+        setError("This store is temporarily unavailable. Please check back later.");
         setLoading(false);
         return;
       }
@@ -434,7 +447,14 @@ function PublicBookingPageInner() {
       ]);
       setServices(servicesRes.data ?? []);
       setStaff(staffRes.data ?? []);
-      setProducts(productsRes.data ?? []);
+      const loadedProducts = productsRes.data ?? [];
+      setProducts(loadedProducts);
+      // SWP-STORE-PUBLIC-POLISH (BUG-103, review F2): stored cart lines take the fresh stock fields of their product.
+      setCart((prev) => {
+        const next = withFreshStock(prev, loadedProducts);
+        if (next !== prev) saveCart(slug, next);
+        return next;
+      });
       setLoading(false);
 
       apiGet<Record<string, { averageRating: number; reviewCount: number }>>(
@@ -869,12 +889,17 @@ function PublicBookingPageInner() {
     lastName: string;
     email: string;
     phone: string;
-    paymentMethod: PaymentMethod;
+    paymentMethod: PaymentMethod | null;
     deliveryAddress: DeliveryAddress | null;
     shippingZoneId: string | null;
     termsAccepted: boolean;
   }) => {
     if (!business) return;
+    // CHECKOUT-GETTING-PAID (OQ-JRN-03, recommended default): with every method off an order cannot be placed (the
+    // checkout keeps Place Order disabled; this is the guard behind it). A booking can, with no method.
+    if (data.paymentMethod === null && cart.some((c) => !c.requiresBooking)) {
+      throw new Error("This business is not taking online payment yet.");
+    }
 
     // SWP-BOOKING-SLOTS (SEC-M2): every service row books the instant the public slots route offered. A row without
     // one is refused before anything is booked, never read as a wall time on the visitor's clock.
@@ -929,6 +954,11 @@ function PublicBookingPageInner() {
               location: trimmedLocation,
               locationPlaceId: trimmedLocation ? bd.locationPlaceId ?? undefined : undefined,
               locationLatLng: trimmedLocation ? bd.locationLatLng ?? undefined : undefined,
+              // CHECKOUT-GETTING-PAID (FU-L-061): an offline method the customer chose (Cash or Bank transfer) is
+              // sent, so the server checks it against Settings > Getting paid (400 PAYMENT_METHOD_NOT_OFFERED when
+              // the business does not take it). A provider method is not sent here, as before: the booking's
+              // invoice pay link takes that payment (D-244).
+              paymentMethod: data.paymentMethod === "cash" ? "CASH" : data.paymentMethod === "bank_transfer" ? "BANK_TRANSFER" : undefined,
             },
           });
 
@@ -982,8 +1012,11 @@ function PublicBookingPageInner() {
       const paymentMethodMap: Record<PaymentMethod, string> = {
         wipay: "WIPAY",
         paypal: "PAYPAL",
+        bank_transfer: "BANK_TRANSFER",
         cash: "CASH",
       };
+      // Guarded above: an order always names a method.
+      const orderMethod: PaymentMethod = data.paymentMethod ?? "cash";
 
       const orderPayload = {
         items: nonBookingItems.map((c) => ({ productId: c.id, quantity: c.quantity })),
@@ -999,19 +1032,19 @@ function PublicBookingPageInner() {
               address: data.deliveryAddress,
             }
           : undefined,
-        paymentMethod: paymentMethodMap[data.paymentMethod],
+        paymentMethod: paymentMethodMap[orderMethod],
         returnUrl: typeof window !== "undefined" ? window.location.href : undefined,
       };
 
       storeOrder = await submitStoreOrder(orderPayload);
-      const handled = handleStoreOrderResult(storeOrder, bookingRefs, data.paymentMethod, data.shippingZoneId, orderPayload, computedServiceDetails, reuseKey);
+      const handled = handleStoreOrderResult(storeOrder, bookingRefs, orderMethod, data.shippingZoneId, orderPayload, computedServiceDetails, reuseKey);
       if (handled) return;
       // The order is placed: the next checkout gets its own key.
       checkoutKeyring.reset();
     } else {
       setConfirmedOrderItems([...cart]);
       setConfirmedOrderTotal(cartTotal);
-      setConfirmedPaymentMethod(data.paymentMethod);
+      setConfirmedPaymentMethod(data.paymentMethod ?? undefined);
       setConfirmedOrderNumber(null);
       setConfirmedOrderId(null);
       setConfirmedEstimatedDelivery(null);
@@ -1074,6 +1107,20 @@ function PublicBookingPageInner() {
             <div className="h-3 w-32 bg-gray-100 rounded-full mx-auto" />
             <div className="h-2 w-24 bg-gray-50 rounded-full mx-auto" />
           </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (storeOffline && !business) {
+    return (
+      <main className="min-h-screen text-gray-900 flex items-center justify-center px-4" style={{ backgroundColor: ts.pageBg, backgroundImage: ts.pageGradient }}>
+        <div className="max-w-md w-full rounded-3xl border border-amber-500/30 bg-amber-500/5 backdrop-blur-xl p-10 text-center space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto">
+            <Globe className="w-8 h-8 text-amber-500" />
+          </div>
+          <h1 className="text-xl font-semibold text-gray-900">This store is temporarily unavailable</h1>
+          <p className="text-sm text-gray-500">Please check back later.</p>
         </div>
       </main>
     );
@@ -1185,6 +1232,7 @@ function PublicBookingPageInner() {
           orderTotal={confirmedOrderTotal}
           orderCurrency={cartCurrency}
           paymentMethod={confirmedPaymentMethod}
+          bankTransfer={business?.gettingPaid?.bankTransfer ?? null}
           orderNumber={confirmedOrderNumber}
           orderId={confirmedOrderId}
           estimatedDelivery={confirmedEstimatedDelivery}
@@ -1245,6 +1293,7 @@ function PublicBookingPageInner() {
           business={business!}
           cart={cart}
           staff={staff}
+          serviceBookingInfo={serviceBookingInfo}
           primaryColor={primaryColor}
           secondaryColor={secondaryColor}
           accentColor={accentColor}
@@ -1390,6 +1439,7 @@ function PublicBookingPageInner() {
               onItemClick={handleItemClick}
               config={storefrontConfig}
               reviewAggregates={reviewAggregates}
+              serviceBookingInfo={serviceBookingInfo}
               isWishlisted={wishlist.isWishlisted}
               onToggleWishlist={(item) =>
                 wishlist.toggle({
@@ -1771,6 +1821,32 @@ function PublicBookingPageInner() {
       />
     </main>
   );
+}
+
+// SWP-STORE-PUBLIC-POLISH (BUG-103, review F2): a cart line keeps the stock fields it had when it was put in the cart
+// (or when the cart was stored). When the products load, each product line takes the fresh stock fields of its
+// product, so the cart's + follows a restock or a fall. Quantities are never changed here: a line above the fresh
+// stock stays as it is and can only be lowered (updateQuantity). Products no longer listed leave their line alone.
+// Returns `prev` itself when nothing changed.
+function withFreshStock(prev: CartItem[], products: CommerceProduct[]): CartItem[] {
+  if (products.length === 0 || prev.length === 0) return prev;
+  const byId = new Map(products.map((p) => [p.id, p]));
+  let changed = false;
+  const next = prev.map((line) => {
+    if (line.itemType === "service") return line;
+    const fresh = byId.get(line.id);
+    if (!fresh) return line;
+    if (
+      line.availableQuantity === fresh.availableQuantity &&
+      line.stockStatus === fresh.stockStatus &&
+      line.purchasable === fresh.purchasable
+    ) {
+      return line;
+    }
+    changed = true;
+    return { ...line, availableQuantity: fresh.availableQuantity, stockStatus: fresh.stockStatus, purchasable: fresh.purchasable };
+  });
+  return changed ? next : prev;
 }
 
 export default function PublicBookingPage() {

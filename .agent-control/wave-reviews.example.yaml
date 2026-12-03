@@ -1,7 +1,12 @@
 # Example dual-review record required for every `wave/*` PR (P288, D-331, Owner Ruling Option A).
-# Copy to `.agent-control/wave-reviews.yaml` on the wave branch after both independent reviews
-# confirm `reviewed_head`. Only `.agent-control/wave-reviews.yaml` may be edited in non-merge
-# commits after `reviewed_head` (clean merges of `origin/main` are allowed).
+# Per-branch record (FU-PIPE-WAVE-RECORD-PER-FILE, RND-J): on branch `wave/<name>`, copy this to
+# `.agent-control/waves/<name>.yaml` (e.g. wave/v1-wave-m999 -> .agent-control/waves/v1-wave-m999.yaml)
+# after both independent reviews confirm `reviewed_head`, in a commit that changes only that file.
+# Only that file may be edited in non-merge commits after `reviewed_head` (clean merges of
+# `origin/main` are allowed). A wave may never add, change or delete another branch's record, and
+# the record must be written on the branch itself (one inherited from main is refused).
+# `.agent-control/wave-reviews.yaml` (the old shared file) is a transition path for waves opened
+# before this change; new waves must not write it.
 wave_branch: wave/v1-wave-m999
 reviewed_head: "1111111111111111111111111111111111111111"
 control_room_issue: 273

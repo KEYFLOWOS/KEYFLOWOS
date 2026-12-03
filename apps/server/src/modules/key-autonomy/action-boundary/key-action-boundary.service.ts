@@ -17,6 +17,8 @@ import type { BusinessRole } from '../../ai/role-engine.service';
 import { CapabilityContractService, type CapabilityDefinition } from '../../capabilities/capability-contract.service';
 import { HelpdeskService } from '../../helpdesk/helpdesk.service';
 import { TemporalFlowService } from '../../temporal-flow/temporal-flow.service';
+import { LegacyModulesService } from '../../identity/legacy-modules.service';
+import { keyToolSightFor, toolSightCarriedBy, type KeyToolSight } from '../../ai/key-tool-sight';
 import {
   computeProposalCarriesMoney,
   monotonicCarriesMoney,
@@ -156,7 +158,9 @@ export type ActionRefusalCode =
   | 'APPROVAL_REQUIRED'
   | 'CAPABILITY_UNKNOWN'
   | 'CONTROL_EVIDENCE_EXPIRED'
-  | 'AUTONOMY_DENIED';
+  | 'AUTONOMY_DENIED'
+  /** KEY-TOOL-DOMAIN-HIDE: the capability's module is not available to this business in v1. */
+  | 'NOT_AVAILABLE_IN_VERSION';
 
 /**
  * The action did not execute. Thrown to the tool path, which reports it as a
@@ -272,6 +276,24 @@ export class KeyActionBoundaryService {
     return this.moduleRef.get(HelpdeskService, { strict: false });
   }
 
+  /**
+   * KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-7): the business's KEY tool sight, the one a caller carried for this
+   * business or one resolved now. Never a default allow: a failed read answers fail-closed.
+   */
+  private toolSight(businessId: string, carried?: KeyToolSight | null): Promise<KeyToolSight> {
+    let legacyModules: LegacyModulesService | null;
+    try {
+      legacyModules = this.moduleRef.get(LegacyModulesService, { strict: false }) ?? null;
+    } catch {
+      legacyModules = null;
+    }
+    return keyToolSightFor(this.prisma, businessId, carried ?? null, {
+      legacyModules,
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[boundary] tool sight ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+  }
+
   /** Whether a tool name is governed here. */
   adopts(toolName: string | null | undefined): boolean {
     return isBoundaryCapability(toolName);
@@ -355,6 +377,14 @@ export class KeyActionBoundaryService {
       });
       this.logger.warn(`[boundary] ${capability.name} refused on ${surface}: ${requirement.reason}`);
       return { actionId: null, capability: capability.name, fingerprint: null, requirement, disposition: 'DENIED', shadow: null, resumable: false };
+    }
+
+    // KEY-TOOL-DOMAIN-HIDE: a capability in a module this business does not see in v1 (or sees read-only) is
+    // neither recorded nor proposed (D-392: a proposal nobody can carry out).
+    const sightRefusal = (await this.toolSight(businessId, toolSightCarriedBy(ctx, businessId))).refusal(capability.name, rawArgs);
+    if (sightRefusal) {
+      this.logger.log(`[boundary] ${capability.name} refused for this business: ${sightRefusal}`);
+      throw new ActionNotClearedError('NOT_AVAILABLE_IN_VERSION', sightRefusal, null, 'DENIED');
     }
 
     const envelope = this.buildEnvelope(businessId, capability, rawArgs);
@@ -779,6 +809,9 @@ export class KeyActionBoundaryService {
     } = {},
   ): Promise<AdmissionOutcome> {
     const startedAt = Date.now();
+    // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-7): read before the claim; applied to the record below, so an action
+    // recorded before its module left this business's sight (a stored proposal) is refused, not executed.
+    const sight = await this.toolSight(businessId);
     let committed: { ticket: TicketOutcome; material: ActionEnvelope['material'] };
     try {
       committed = await this.prisma.client.$transaction(async (tx) => {
@@ -802,6 +835,9 @@ export class KeyActionBoundaryService {
             null,
           );
         }
+        const invocation = this.resolveInvocation(record);
+        const sightRefusal = sight.refusal(invocation.toolName ?? '', invocation.args);
+        if (sightRefusal) throw new AdmissionRefused('NOT_AVAILABLE_IN_VERSION', sightRefusal, false, null);
 
         // 3. Everything the clearance depends on, re-read on locked rows.
         const evidence = parseStoredEvidence(record.controlEvidence);

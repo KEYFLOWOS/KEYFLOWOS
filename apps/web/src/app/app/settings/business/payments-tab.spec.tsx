@@ -133,7 +133,12 @@ describe("payments tab: payment provider secrets are write-only (R0-SEC2c)", () 
       expect(screen.getByRole("button", { name: `Remove ${label}` })).toBeInTheDocument();
     }
     // Stripe (publishable + both secrets), PayPal (id + secret + webhook id) and WiPay (key + account) are complete.
-    expect(screen.getAllByText("Connected")).toHaveLength(3);
+    // CHECKOUT-GETTING-PAID review repair (CGP CR-3; OQ-JRN-03): and Cash, never saved here, reads on as checkout
+    // offers it, so a fourth card reads Connected.
+    for (const title of ["Card Payments (WiPay)", "PayPal", "Stripe", "Cash / In-Person"]) {
+      expect(within(screen.getByText(title, { selector: "h3" }).closest("button") as HTMLElement).getByText("Connected"), title).toBeInTheDocument();
+    }
+    expect(screen.getAllByText("Connected")).toHaveLength(4);
 
     await save();
     expect(patches).toHaveLength(1);
@@ -177,7 +182,9 @@ describe("payments tab: payment provider secrets are write-only (R0-SEC2c)", () 
     expect(patches[0].metaData).toHaveProperty("paypalClientSecret", null);
     for (const k of SECRET_KEYS.filter((s) => s !== "paypalClientSecret")) expect(patches[0].metaData).not.toHaveProperty(k);
     expect(screen.getAllByText("Configured")).toHaveLength(4);
-    expect(screen.getAllByText("Connected")).toHaveLength(2);
+    // PayPal is no longer complete: WiPay, Stripe and Cash (never saved: on, CGP CR-3) read Connected; PayPal does not.
+    expect(within(screen.getByText("PayPal", { selector: "h3" }).closest("button") as HTMLElement).queryByText("Connected")).toBeNull();
+    expect(screen.getAllByText("Connected")).toHaveLength(3);
   });
 
   it("[SEC2c-UI05] a secret that is not configured shows an empty input; typing sends it, leaving it empty sends nothing", async () => {

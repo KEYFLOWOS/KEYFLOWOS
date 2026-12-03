@@ -56,7 +56,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isToolAllowedInV1, v1ToolRefusalReason, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -183,8 +183,8 @@ export type KeyDispatchAction = ActionContext & {
    * (noMemberMoneyWriteRefusal, D-73). Never read from a request: every KeyDispatchAction is built on the server.
    */
   staffBridge?: boolean;
+  /** KEY-TOOL-DOMAIN-HIDE: the business's tool sight this turn resolved (key-tool-sight.ts); built on the server. */ toolSight?: KeyToolSight;
 };
-
 
 export interface FlowAttachment {
   type: 'image' | 'document' | 'audio' | 'spreadsheet';
@@ -2214,7 +2214,7 @@ export class FlowOrchestratorService {
     contextText: string,
     envelope?: JobRoleEnvelope,
     /** The member whose chat turn this is (member chat only; the staff bridge passes none). */
-    principalUserId?: string | null,
+    principalUserId?: string | null, /** KEY-TOOL-DOMAIN-HIDE: the turn's sight; resolved here when not given. */ givenSight?: KeyToolSight | null,
   ): Promise<ReturnType<typeof getOpenAiToolDefinitions>> {
     const all = getOpenAiToolDefinitions();
     let candidates: ReturnType<typeof getOpenAiToolDefinitions>;
@@ -2235,7 +2235,7 @@ export class FlowOrchestratorService {
     } else {
       candidates = all;
     }
-    candidates = candidates.filter((t) => isToolAllowedInV1(t.function.name));
+    const toolSight = await this.resolveToolSight(businessId, givenSight); candidates = candidates.filter((t) => toolSight.offered(t.function.name)); // KEY-TOOL-DOMAIN-HIDE
     // PR195-KEY-GATES (review SEC-P195BW-3, SEC-P195BW-5, CRR-P195BD-2): in a member's own chat a tool is offered
     // only when the member holds every module scope its REST routes require, read or write (keyMemberMenuScopes,
     // derived from CANONICAL_MODULE_TOOLS, the governed part of a GOVERNED_UNGRANTED tool and the authority map's
@@ -2910,13 +2910,13 @@ export class FlowOrchestratorService {
     // it returns today's exact parameters.
     const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
 
-    // The menu the model is shown, resolved once for this turn.
-    const selectedTools = await this.selectToolsForRequest(
+    // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
+    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
       envelope,
-      userId,
+      userId, toolSight,
     );
 
     let systemPrompt: string;
@@ -3012,7 +3012,7 @@ ${triage.standingContext}`;
       try {
         if (pendingConfirmation.toolName && pendingConfirmation.toolArgs) {
           // Governed again now, on the bound tool and the crew it was proposed under.
-          const confirmDecision = this.v1BlockedDecision(pendingConfirmation.toolName) ?? await this.governance.evaluate(businessId, pendingConfirmation.toolName, undefined, claim.crew, envelope);
+          const confirmDecision = (await this.v1BlockedDecision(businessId, pendingConfirmation.toolName, pendingConfirmation.toolArgs)) ?? await this.governance.evaluate(businessId, pendingConfirmation.toolName, undefined, claim.crew, envelope);
           if (!confirmDecision.allowed) {
             await claim.settle('refused', confirmDecision.reason);
             return {
@@ -3178,7 +3178,7 @@ ${triage.standingContext}`;
 
       const governanceChecks = await Promise.all(
         toolCalls.map(async (tc) => {
-          const decision = this.v1BlockedDecision(tc.name) ?? await this.governance.evaluate(businessId, tc.name, undefined, crew, envelope);
+          const decision = (await this.v1BlockedDecision(businessId, tc.name, tc.arguments, toolSight)) ?? await this.governance.evaluate(businessId, tc.name, undefined, crew, envelope);
           // W9-KEY-DISPATCH-INCLUDES (CR-W7CTC-2; D-73, D-88): a staff position's call_create_task
           // runs for its holder (chatToolAction); every other call keeps this context.
           // PR195-KEY-GATES (review SEC-P195BW-1): a staff position's turn (an envelope, no principal) is marked so,
@@ -3189,7 +3189,7 @@ ${triage.standingContext}`;
             principalUserId: userId ?? null,
             crew,
             sourceId: tc.id,
-            sessionId: effectiveSessionId,
+            sessionId: effectiveSessionId, toolSight,
             ...(envelope && !userId ? { staffBridge: true } : {}),
           }, tc.name, server));
         }),
@@ -3436,13 +3436,13 @@ ${triage.standingContext}`;
     // it returns today's exact parameters.
     const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
 
-    // The menu the model is shown, resolved once for this turn.
-    const selectedTools = await this.selectToolsForRequest(
+    // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
+    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
       envelope,
-      userId,
+      userId, toolSight,
     );
 
     let systemPrompt: string;
@@ -3734,13 +3734,13 @@ ${triage.standingContext}`;
 
       const governanceChecks = await Promise.all(
         toolCalls.map(async (tc) => {
-          const decision = this.v1BlockedDecision(tc.name) ?? await this.governance.evaluate(businessId, tc.name, undefined, crew, envelope);
+          const decision = (await this.v1BlockedDecision(businessId, tc.name, tc.arguments, toolSight)) ?? await this.governance.evaluate(businessId, tc.name, undefined, crew, envelope);
           return this.governToolCall(businessId, tc, decision, {
             surface: 'CHAT_STREAM',
             principalUserId: userId ?? null,
             crew,
             sourceId: tc.id,
-            sessionId: effectiveSessionId,
+            sessionId: effectiveSessionId, toolSight,
           });
         }),
       );
@@ -4269,7 +4269,7 @@ ${triage.standingContext}`;
     if (!isFlowConfirmationId(confirmationId)) {
       if (!pending.confirmed) return answer(cancelled, false);
       if (pending.toolName) {
-        const decision = this.v1BlockedDecision(pending.toolName) ?? await this.governance.evaluate(businessId, pending.toolName, undefined, turnCrew, envelope);
+        const decision = (await this.v1BlockedDecision(businessId, pending.toolName, pending.toolArgs)) ?? await this.governance.evaluate(businessId, pending.toolName, undefined, turnCrew, envelope);
         if (!decision.allowed) return answer(`This action is blocked: ${decision.reason}`);
       }
       return answer(UNBOUND_CONFIRMATION_REPLY);
@@ -4431,7 +4431,7 @@ ${triage.standingContext}`;
       // KEY-cortex turn's bridged call; review SEC-W8KRG-1, SEC-W8KRG-2), judged with these arguments
       // (review CR-W8KRG-1).
       const refusal = await this.memberScopeRefusal(businessId, toolName, action, args);
-      if (refusal) throw v1ToolRefusalReason(toolName) ? new ForbiddenException(refusal) : new Error(refusal);
+      if (refusal) throw refusal === V1_TOOL_UNAVAILABLE_MESSAGE ? new ForbiddenException(refusal) : new Error(refusal);
       this.validateToolInput(toolName, args);
       const rawResult = await this.executeToolAction(businessId, toolName, args, action);
       const envelope = wrapToolResult(toolName, rawResult);
@@ -4446,7 +4446,7 @@ ${triage.standingContext}`;
         this.logger.error(`Failed to log tool execution for ${toolName}: ${e instanceof Error ? e.message : String(e)}`);
       });
       if (actorUserId) await logged;
-      this.businessGraph.invalidateCache(businessId);
+      this.businessGraph.invalidateCache(businessId); this.afterHiddenModuleWrite(businessId, toolName);
       return {
         toolCallId: id,
         name: toolName,
@@ -4668,7 +4668,7 @@ ${triage.standingContext}`;
   ): Promise<unknown> {
     // PR195-KEY-GATES (SEC-P195BW-1) + KEY-TOOL-ALLOWLIST (V1-63, D-318 Option 1): refuse v1-removed tools
     // before memberlessKeyTurn/executeToolAction; otherwise hold memberless turns to the customer-safe allowlist.
-    const v1Refusal = v1ToolRefusalReason(toolName);
+    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, action?.toolSight); // KEY-TOOL-DOMAIN-HIDE: the business's sight
     if (v1Refusal) throw new ForbiddenException(v1Refusal);
     if (memberlessKeyTurn(action)) {
       const refusal = memberlessKeyToolRefusal(toolName, args, action?.surface ?? 'UNDECLARED');
@@ -4706,7 +4706,7 @@ ${triage.standingContext}`;
     action?: KeyDispatchAction,
     args?: unknown,
   ): Promise<string | null> {
-    if (!isToolAllowedInV1(toolName)) return V1_TOOL_UNAVAILABLE_MESSAGE;
+    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, action?.toolSight); if (v1Refusal) return v1Refusal; // KEY-TOOL-DOMAIN-HIDE
     if (memberlessKeyTurn(action)) return memberlessKeyToolRefusal(toolName, args, action?.surface ?? 'UNDECLARED');
     const { memberToolScopeRefusal, noMemberMoneyWriteRefusal } = await import('./plan-step-authority');
     const memberId = memberRevenueGateMember(action);
@@ -4990,7 +4990,7 @@ ${triage.standingContext}`;
     // that passes nothing arrives there undeclared and is refused.
     action?: KeyDispatchAction,
   ): Promise<any> {
-    const v1Refusal = v1ToolRefusalReason(toolName);
+    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, action?.toolSight); // KEY-TOOL-DOMAIN-HIDE: every surface ends here
     if (v1Refusal) throw new ForbiddenException(v1Refusal);
     if (isMcpToolName(toolName)) {
       return this.getMcp().callTool(businessId, toolName, args);
@@ -8829,9 +8829,14 @@ ${triage.standingContext}`;
       // rest of the team: who they are, what they are carrying, and the ability
       // to hand work to a human.
       case 'people_list': {
+        // KEY-TOOL-DOMAIN-HIDE (review SEC-V61-3): the org structure (job role, unit, reporting line) comes from
+        // org_assignments, a hidden module's rows; a business that does not see that module gets the people without it.
+        const structureModule = v1HiddenModuleForTable('org_assignments');
+        const sight = await this.resolveToolSight(businessId, action?.toolSight);
         return this.getStructure().listPeople(businessId, {
           search: args.search,
           limit: args.limit,
+          includeStructure: structureModule ? sight.moduleSight(structureModule) !== 'off' : false,
         });
       }
 
@@ -9667,6 +9672,8 @@ ${triage.standingContext}`;
     let stepsFailed = 0;
     let stepsSkipped = 0;
     const completedStepIds = new Set<string>();
+    // KEY-TOOL-DOMAIN-HIDE: one sight for the run, read by every step's check.
+    const planSight = await this.resolveToolSight(businessId);
 
     for (const step of plan.steps) {
       if (step.dependsOn.length > 0) {
@@ -9681,7 +9688,7 @@ ${triage.standingContext}`;
 
       if (step.toolName) {
         const stepRole = (step.role ?? plan.role ?? undefined) as BusinessRole | undefined;
-        const decision = this.v1BlockedDecision(step.toolName) ?? await this.governance.evaluate(businessId, step.toolName, undefined, stepRole);
+        const decision = (await this.v1BlockedDecision(businessId, step.toolName, step.inputPayload, planSight)) ?? await this.governance.evaluate(businessId, step.toolName, undefined, stepRole);
         if (!decision.allowed) {
           await this.planner.updateStepStatus(step.id, 'blocked', null, decision.reason);
           stepsSkipped++;
@@ -9791,8 +9798,50 @@ ${triage.standingContext}`;
     return this.executeTool(businessId, toolName, args, undefined, planContext, action);
   }
 
-  private v1BlockedDecision(toolName: string) {
-    const v1Refusal = v1ToolRefusalReason(toolName);
+  /** The business's KEY tool sight (key-tool-sight.ts): the one given for this business, else resolved now. */
+  private resolveToolSight(businessId: string, given?: KeyToolSight | null): Promise<KeyToolSight> {
+    return keyToolSightFor(this.prisma, businessId, given, this.toolSightOptions());
+  }
+
+  /**
+   * The business's tool sight, for a surface that builds its own menu or instructions (the inbound conversation,
+   * the phone receptionist; memberless-handoff.ts) and carries it into dispatch as `action.toolSight`.
+   */
+  toolSightFor(businessId: string): Promise<KeyToolSight> {
+    return this.resolveToolSight(businessId);
+  }
+
+  private toolSightOptions() {
+    let legacyModules: LegacyModulesService | null;
+    try {
+      legacyModules = this.moduleRef?.get(LegacyModulesService, { strict: false }) ?? null;
+    } catch {
+      legacyModules = null;
+    }
+    return {
+      legacyModules,
+      onReadFailure: (part: string, error: unknown) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    };
+  }
+
+  /**
+   * KEY-TOOL-DOMAIN-HIDE: why `toolName` (with `args`) is not available to this business, or null. The unconditional
+   * v1 removals and the argument gates need no read; a hidden-module tool is judged by the sight the dispatch carries
+   * for this business, else one resolved now (never a default allow).
+   */
+  private async v1SightRefusal(businessId: string, toolName: string, args?: unknown, sight?: KeyToolSight | null): Promise<string | null> {
+    if (!v1ToolNeedsSight(toolName)) return v1ToolSightRefusal(toolName, () => 'off', args);
+    return (await this.resolveToolSight(businessId, sight)).refusal(toolName, args);
+  }
+
+  /** A write tool of a hidden module ran: its legacy answer may have changed, so this instance reads it again. */
+  private afterHiddenModuleWrite(businessId: string, toolName: string): void {
+    if (v1HiddenModuleForTool(toolName) && !isFlowToolReadOnly(toolName)) invalidateKeyToolSight(businessId);
+  }
+
+  private async v1BlockedDecision(businessId: string, toolName: string, args?: unknown, sight?: KeyToolSight | null) {
+    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, sight);
     if (!v1Refusal) return null;
     return {
       allowed: false,
@@ -9826,12 +9875,12 @@ ${triage.standingContext}`;
     // Refused before anything runs, and recorded. (Imported at call time: plan-step-authority imports
     // graph-actions.controller, which imports this file.)
     const memberId = options.memberId || undefined;
-    const v1Refusal = v1ToolRefusalReason(toolName);
+    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args);
     if (v1Refusal) {
       await this.executionLog.logToolExecution(businessId, toolName, args, `Refused: ${v1Refusal}`, false, 0, {
         riskTier: this.governance.getToolTier(toolName),
         mode: 'pro_auto',
-        rationale: 'Refused for Pro Auto monitoring: tool is disabled in v1 (V1-63)',
+        rationale: 'Refused for Pro Auto monitoring: tool is not available in v1 for this business (V1-63, KEY-TOOL-DOMAIN-HIDE)',
       }).then((logId) => this.attributeExecutionLog(businessId, logId, memberId)).catch((e: unknown) => {
         this.logger.error(`Failed to log refused auto-execution for ${toolName}: ${e instanceof Error ? e.message : String(e)}`);
       });

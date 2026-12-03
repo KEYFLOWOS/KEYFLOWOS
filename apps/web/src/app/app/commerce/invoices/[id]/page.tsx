@@ -30,6 +30,7 @@ import {
   Pencil,
   Download,
   RotateCcw,
+  MessageCircle,
 } from "lucide-react";
 import {
   getInvoice,
@@ -39,6 +40,7 @@ import {
   markInvoicePaid,
   resendInvoiceReceipt,
   createInvoicePaymentLink,
+  createInvoiceReceiptLink,
   recordInvoicePayment,
   confirmPendingInvoicePayment,
   sendInvoiceEmail,
@@ -67,6 +69,8 @@ import { formatAmount, getDaysUntilDue } from "../../utils/commerce-utils";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { attemptIdempotencyKey, newPaymentAttempt, type PaymentAttempt } from "../../../finance/components/payment-record-modal";
 import { lastTableEnd } from "@/lib/pdf-table";
+import { ownBusinessCountry, readWhatsAppShareNumber } from "@/lib/whatsapp";
+import { useWhatsAppDocumentShare } from "@/components/whatsapp/whatsapp-document-share";
 // SWP-INV-DETAIL (BUG-051): what a print of this page shows (the invoice sheet alone).
 import "./print.css";
 
@@ -104,6 +108,7 @@ const PRINTING_INVOICE_CLASS = "kf-printing-invoice";
 export default function InvoiceDetailPage() {
   const router = useRouter();
   const { open: openComposer } = useCompose();
+  const whatsApp = useWhatsAppDocumentShare();
   const params = useParams();
   const searchParams = useSearchParams();
   const invoiceId = params.id as string;
@@ -533,6 +538,56 @@ export default function InvoiceDetailPage() {
     toast.success("Copied");
   };
 
+  // V1-INVOICE-SHARE-DOORS (FU-L-062, journey E6): WhatsApp beside Copy payment link, under the same rule
+  // (canShareInvoicePayLink, D-256, D-248), through the share the Invoices list and the Sales > Invoices panel use
+  // (useWhatsAppDocumentShare). The link is the server's token link, the one Copy payment link copies (the server
+  // hands the live link out again); the chat opens for the WhatsApp number the business saved on the customer, read by
+  // id as the share is made; a phone-only customer gets the one-time confirm step (FU-WA-CONTACT-PHONE); else the
+  // chooser. A link the server will not issue opens nothing.
+  const contactName = (inv: Invoice) => (inv.contact ? `${inv.contact.firstName ?? ""} ${inv.contact.lastName ?? ""}`.trim() || "there" : "there");
+  const shareViaWhatsApp = async () => {
+    if (!businessId || !invoice || !canShareInvoicePayLink(invoice.status)) return;
+    const country = ownBusinessCountry();
+    const number = readWhatsAppShareNumber(businessId, invoice.contactId, country);
+    const { data, error: linkError } = await createInvoicePaymentLink(businessId, invoice.id);
+    if (!data?.token) {
+      toast.error(linkError ?? "Could not create a payment link for this invoice");
+      return;
+    }
+    const link = `${window.location.origin}/public/invoice/${data.token}`;
+    const text = `Hi ${contactName(invoice)}, here is your invoice ${invoice.invoiceNumber ?? ""} for ${formatAmount(Number(invoice.total), invoice.currency)}. You can view and pay it here:`;
+    whatsApp.share({ number: await number, businessId, contactId: invoice.contactId, text, link, country, what: "invoice" });
+  };
+
+  // V1-INVOICE-SHARE-DOORS (FU-L-062; RND-D 3.8, journey E7): a PAID invoice gives the customer its receipt link
+  // (Copy receipt link, and the same WhatsApp share). The token is POST .../receipt-link's (the invoice's newest live
+  // link, else one made for it), so /public/invoice/<token> opens the receipt; it takes no money (D-256: the pay
+  // doors stay hidden on PAID). A link the server will not issue copies and opens nothing.
+  const receiptLinkUrl = async (): Promise<string | null> => {
+    if (!businessId || !invoice || invoice.status !== "PAID") return null;
+    const { data, error: linkError } = await createInvoiceReceiptLink(businessId, invoice.id);
+    if (!data?.token) {
+      toast.error(linkError ?? "Could not create a receipt link for this invoice");
+      return null;
+    }
+    return `${window.location.origin}/public/invoice/${data.token}`;
+  };
+  const copyReceiptLink = async () => {
+    const link = await receiptLinkUrl();
+    if (!link) return;
+    await navigator.clipboard.writeText(link);
+    toast.success("Receipt link copied");
+  };
+  const shareReceiptViaWhatsApp = async () => {
+    if (!businessId || !invoice || invoice.status !== "PAID") return;
+    const country = ownBusinessCountry();
+    const number = readWhatsAppShareNumber(businessId, invoice.contactId, country);
+    const link = await receiptLinkUrl();
+    if (!link) return;
+    const text = `Hi ${contactName(invoice)}, thank you for your payment. Here is your receipt for invoice ${invoice.invoiceNumber ?? ""}:`;
+    whatsApp.share({ number: await number, businessId, contactId: invoice.contactId, text, link, country, what: "invoice" });
+  };
+
   // SWP-INV-DETAIL (BUG-051): Download PDF builds a one-invoice A4 PDF (jspdf, jspdf-autotable) from the same
   // projection the page and its print sheet show, and downloads it as <invoice number>.pdf.
   const handleDownloadPdf = () => withLoading("pdf", async () => {
@@ -573,6 +628,8 @@ export default function InvoiceDetailPage() {
   // recorded. It was offered on a DRAFT only, which the server refuses (409), and never on an invoice that can be paid.
   const canMarkPaid = canMarkInvoicePaid(invoice.status);
   const canSharePayLink = canShareInvoicePayLink(invoice.status);
+  // V1-INVOICE-SHARE-DOORS (journey E7): the receipt link is offered on PAID only (the server refuses any other status).
+  const canShareReceiptLink = invoice.status === "PAID";
   const canVoid = invoice.status !== "VOID" && invoice.status !== "PAID";
   const canDelete = invoice.status === "DRAFT" || invoice.status === "VOID";
   const meta = STATUS_META[invoice.status] ?? STATUS_META.DRAFT;
@@ -611,6 +668,9 @@ export default function InvoiceDetailPage() {
             <button className="inline-flex items-center gap-1.5 px-3 h-9 text-xs font-medium rounded-lg border border-border hover:bg-muted transition-colors"><MoreHorizontal className="w-3.5 h-3.5" /></button>
             <div className="absolute right-0 top-full mt-1 z-50 min-w-[180px] rounded-xl border border-border bg-popover shadow-lg py-1 hidden group-hover:block">
               <DropdownItem icon={LinkIcon} label="Copy payment link" show={canSharePayLink} onClick={copyPaymentLink} />
+              <DropdownItem icon={MessageCircle} label="Share via WhatsApp" show={canSharePayLink} onClick={() => { void shareViaWhatsApp(); }} />
+              <DropdownItem icon={LinkIcon} label="Copy receipt link" show={canShareReceiptLink} onClick={() => { void copyReceiptLink(); }} />
+              <DropdownItem icon={MessageCircle} label="Share receipt via WhatsApp" show={canShareReceiptLink} onClick={() => { void shareReceiptViaWhatsApp(); }} />
               <DropdownItem icon={Printer} label="Print" show onClick={handlePrint} />
               <DropdownItem icon={Download} label="Download PDF" show onClick={handleDownloadPdf} loading={actionLoading.pdf} />
               {invoice.status === "PAID" && <DropdownItem icon={Receipt} label="Resend receipt" show onClick={() => resendInvoiceReceipt(businessId!, invoice.id, {}).then(r => r.data?.success ? toast.success("Resent") : toast.error(r.error ?? "Failed"))} />}
@@ -839,6 +899,9 @@ export default function InvoiceDetailPage() {
             {canRemind && <ActionButton icon={Bell} label="Send reminder" onClick={handleSendReminder} />}
             {canRecordPayment && <ActionButton icon={DollarSign} label="Record payment" onClick={() => setShowPaymentForm(true)} />}
             {canSharePayLink && <ActionButton icon={LinkIcon} label="Copy payment link" onClick={copyPaymentLink} />}
+            {canSharePayLink && <ActionButton icon={MessageCircle} label="Share via WhatsApp" onClick={() => { void shareViaWhatsApp(); }} />}
+            {canShareReceiptLink && <ActionButton icon={LinkIcon} label="Copy receipt link" onClick={() => { void copyReceiptLink(); }} />}
+            {canShareReceiptLink && <ActionButton icon={MessageCircle} label="Share receipt via WhatsApp" onClick={() => { void shareReceiptViaWhatsApp(); }} />}
             <ActionButton icon={Printer} label="Print" onClick={handlePrint} />
             <ActionButton icon={Download} label="Download PDF" onClick={handleDownloadPdf} loading={actionLoading.pdf} />
             {canMarkPaid && <ActionButton icon={CheckCircle} label="Mark paid" onClick={handleMarkPaid} loading={actionLoading.paid} />}
@@ -916,6 +979,8 @@ export default function InvoiceDetailPage() {
       />
 
       <ConfirmDialog open={confirmOpen} onCancel={() => setConfirmOpen(false)} title={confirmTitle} message={confirmMessage} confirmLabel="Confirm" variant={confirmTitle.includes("Delete") || confirmTitle.includes("Void") ? "danger" : "default"} onConfirm={() => { confirmAction?.(); setConfirmOpen(false); }} />
+      {/* V1-INVOICE-SHARE-DOORS: the WhatsApp share's one-time confirm step (FU-WA-CONTACT-PHONE). */}
+      {whatsApp.dialog}
     </motion.div>
   );
 }

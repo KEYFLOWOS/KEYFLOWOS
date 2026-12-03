@@ -38,6 +38,10 @@ import { RoleEngineService } from './role-engine.service';
 import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { JobRolePolicyService, type JobRoleEnvelope } from '../structure/job-role-policy.service';
 import { StaffChatBridgeService } from '../structure/staff-chat-bridge.service';
+import { keyToolSightOf } from './key-tool-sight';
+// KEY-TOOL-DOMAIN-HIDE: these cases test the handlers and gates below the business's tool sight, not the sight
+// (key-tool-sight.spec.ts and test/key-v1-domain-hide.integration.test.ts test that), so the business sees every module.
+const seesEveryModule = async (businessId: string) => keyToolSightOf(businessId, () => 'full');
 
 const BIZ = 'biz_1';
 const FORGED: JobRoleEnvelope = { jobRoleId: 'x', jobRoleName: 'Anything', approvedTools: ['*'], blockedTools: [], maxRiskTier: 4 };
@@ -143,6 +147,7 @@ function makeTurn(opts: { toolCall?: string } = {}) {
   const boundary = { adopts: () => false };
   const usage = { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimatedCost: 0 };
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
     logger: { log() {}, warn() {}, error() {}, debug() {} },
     governance,
     roleEngine,
@@ -382,6 +387,7 @@ describe('V1-21b review 7 DRV5-2 — KEY does not email a VOID invoice', () => {
     const send = vi.fn(async () => ({ status: 'SENT' }));
     const updateInvoiceStatus = vi.fn(async () => ({ id: 'inv_1', status: 'SENT' }));
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    resolveToolSight: seesEveryModule,
       prisma: {
         client: {
           invoice: {
