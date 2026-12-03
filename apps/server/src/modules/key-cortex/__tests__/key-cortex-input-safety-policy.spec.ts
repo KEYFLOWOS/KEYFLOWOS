@@ -142,7 +142,7 @@ function makeHarness(opts: {
   const memoryRetrieval = new KeyCortexMemoryRetrievalService({
     retrieveContext: vi.fn().mockResolvedValue([]),
     retrieveEpisodicContext: vi.fn().mockResolvedValue([]),
-  } as any);
+  } as never);
 
   const router = {
     route: vi.fn().mockResolvedValue({
@@ -164,15 +164,21 @@ function makeHarness(opts: {
   const connectorService = { getAllCapabilities: vi.fn().mockReturnValue([]) };
   const commandService = {
     parseIntent: vi.fn().mockResolvedValue(opts.parsedIntents ?? []),
-    toConnectorCommand: vi.fn((intent: any, businessId: string, userId: string) => ({
-      module: intent.module,
-      action: intent.action,
-      parameters: intent.parameters,
-      businessId,
-      userId,
-      source: 'key_cortex' as const,
-      timestamp: new Date(),
-    })),
+    toConnectorCommand: vi.fn(
+      (
+        intent: { module: string; action: string; parameters?: Record<string, unknown> },
+        businessId: string,
+        userId: string,
+      ) => ({
+        module: intent.module,
+        action: intent.action,
+        parameters: intent.parameters,
+        businessId,
+        userId,
+        source: 'key_cortex' as const,
+        timestamp: new Date(),
+      }),
+    ),
   };
   const executorService = {
     executeBatch: vi.fn().mockResolvedValue({
@@ -196,40 +202,43 @@ function makeHarness(opts: {
   };
 
   const pipeline = new KeyCortexQueryPipelineService(
-    modelGateway as any,
-    prisma as any,
-    redis as any,
-    personalityService as any,
-    contextService as any,
-    actionsService as any,
-    sessionService as any,
-    promptContextService as any,
-    toolLoopService as any,
-    actionDetectionService as any,
-    suggestionService as any,
-    genomeContextService as any,
-    systemPromptService as any,
-    structuredOutputService as any,
-    moodDetectionService as any,
+    modelGateway as never,
+    prisma as never,
+    redis as never,
+    personalityService as never,
+    contextService as never,
+    actionsService as never,
+    sessionService as never,
+    promptContextService as never,
+    toolLoopService as never,
+    actionDetectionService as never,
+    suggestionService as never,
+    genomeContextService as never,
+    systemPromptService as never,
+    structuredOutputService as never,
+    moodDetectionService as never,
     memoryRetrieval,
     router,
-    connectorService as any,
-    commandService as any,
-    executorService as any,
+    connectorService as never,
+    commandService as never,
+    executorService as never,
     undefined,
     undefined,
-    eventService as any,
+    eventService as never,
     undefined,
     undefined,
     undefined,
-    autonomyOrchestrator as any,
+    autonomyOrchestrator as never,
     undefined,
     undefined,
     opts.qualityService,
   );
 
-  for (const level of ['error', 'warn', 'log', 'debug']) {
-    vi.spyOn((pipeline as any).logger, level).mockImplementation(() => undefined);
+  const pipelineLogger = (pipeline as unknown as {
+    logger: Record<'error' | 'warn' | 'log' | 'debug', (...args: unknown[]) => void>;
+  }).logger;
+  for (const level of ['error', 'warn', 'log', 'debug'] as const) {
+    vi.spyOn(pipelineLogger, level).mockImplementation(() => undefined);
   }
 
   return {
@@ -427,7 +436,7 @@ describe('P161 / RR-KEY-SAFETY-POLICY (D-343 Option A)', () => {
         ],
       });
 
-      const chunks: any[] = [];
+      const chunks: Array<{ type?: string; content?: string }> = [];
       for await (const c of h.pipeline.streamQuery(
         { text: 'Run stream actions', businessId: 'biz-1', userId: 'user-1', enableActions: true } as CortexQuery,
         { integrationV2Enabled: true, genomeV3Enabled: false },
@@ -516,7 +525,7 @@ describe('P161 / RR-KEY-SAFETY-POLICY (D-343 Option A)', () => {
     });
     expect(JSON.stringify(decisionCall![0].data)).not.toContain('4111 1111 1111 1111');
 
-    const streamChunks: any[] = [];
+    const streamChunks: Array<{ type?: string; content?: string }> = [];
     for await (const c of h.pipeline.streamQuery(
       { text: malicious, businessId: 'biz-1', userId: 'user-1', enableActions: true } as CortexQuery,
       { integrationV2Enabled: false, genomeV3Enabled: false },
@@ -524,6 +533,6 @@ describe('P161 / RR-KEY-SAFETY-POLICY (D-343 Option A)', () => {
       streamChunks.push(c);
     }
     expect(h.modelGateway.streamComplete).not.toHaveBeenCalled();
-    expect(streamChunks.some((c) => c.type === 'text_delta' && /unable to process/i.test(c.content))).toBe(true);
+    expect(streamChunks.some((c) => c.type === 'text_delta' && /unable to process/i.test(c.content ?? ''))).toBe(true);
   });
 });

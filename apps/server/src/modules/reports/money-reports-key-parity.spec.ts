@@ -194,7 +194,7 @@ function chatPipeline(opts: {
     {
       checkSafety: async () => ({ safe: true, severity: 'low', findings: [] }),
       checkQuality: async () => ({ acceptable: true, issues: [] }),
-    } as any,
+    } as never,
   );
   for (const level of ['error', 'warn', 'log', 'debug'] as const) {
     vi.spyOn((pipeline as any).logger, level).mockImplementation(() => undefined);

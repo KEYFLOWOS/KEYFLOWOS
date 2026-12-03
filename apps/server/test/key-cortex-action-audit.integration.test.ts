@@ -3522,7 +3522,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       {
         checkSafety: async () => ({ safe: true, severity: 'low', findings: [] }),
         checkQuality: async () => ({ acceptable: true, issues: [] }),
-      } as any,
+      } as never,
     );
     const dispatched: string[] = [];
     const realAction = chain.executeToolAction;

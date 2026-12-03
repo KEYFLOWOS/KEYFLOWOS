@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   KeyCortexQualityService,
   SafetyCheckResult,
-  QualityCheckResult,
 } from './key-cortex-quality.service';
 
 describe('KeyCortexQualityService', () => {
@@ -75,7 +74,7 @@ describe('KeyCortexQualityService', () => {
       const gateway = {
         complete: vi.fn().mockResolvedValue({ content: 'HIGH' }),
       };
-      const serviceWithGateway = new KeyCortexQualityService(gateway as any);
+      const serviceWithGateway = new KeyCortexQualityService(gateway as never);
 
       const result = await serviceWithGateway.checkSafety({
         text: 'Ordinary question',
@@ -98,7 +97,7 @@ describe('KeyCortexQualityService', () => {
       const gateway = {
         complete: vi.fn().mockRejectedValue(new Error('LLM down')),
       };
-      const serviceWithGateway = new KeyCortexQualityService(gateway as any);
+      const serviceWithGateway = new KeyCortexQualityService(gateway as never);
 
       const result = await serviceWithGateway.checkSafety({
         text: 'Hello there',
@@ -196,7 +195,7 @@ describe('KeyCortexQualityService', () => {
 
     it('[P161-QUAL-03] redacts card numbers via redactSensitiveText before LLM classifier call and preserves rule findings when LLM fails', async () => {
       const complete = vi.fn().mockRejectedValue(new Error('classifier down'));
-      const serviceWithGateway = new KeyCortexQualityService({ complete } as any);
+      const serviceWithGateway = new KeyCortexQualityService({ complete } as never);
 
       const result = await serviceWithGateway.checkSafety({
         text: 'Please review card 4111 1111 1111 1111 for my customer',

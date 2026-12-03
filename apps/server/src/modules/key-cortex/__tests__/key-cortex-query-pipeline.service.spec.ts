@@ -242,7 +242,7 @@ function createPipeline({
   toolRegistry?: any;
   prisma?: any;
   memoryRetrieval?: KeyCortexMemoryRetrievalService;
-  qualityService?: any;
+  qualityService?: ReturnType<typeof createDefaultSafeQualityService>;
 } = {}) {
   return new KeyCortexQueryPipelineService(
     mockModelGateway as any,
@@ -274,7 +274,7 @@ function createPipeline({
     autonomyOrchestrator,
     toolRegistry,
     undefined, // lifecycle
-    qualityService,
+    qualityService as never,
   );
 }
 
@@ -1621,7 +1621,7 @@ describe('KeyCortexQueryPipelineService parsed-command autonomy fails closed', (
       orchestrator as any,
       undefined, // toolRegistry
       undefined, // lifecycle
-      createDefaultSafeQualityService() as any,
+      createDefaultSafeQualityService() as never,
     );
     for (const target of [pipeline, realActions]) {
       for (const level of ['error', 'warn', 'log', 'debug']) {
