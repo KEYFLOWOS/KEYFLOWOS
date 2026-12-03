@@ -6152,12 +6152,16 @@ export interface RecurringInvoice {
   status: string;
   lastGeneratedAt?: string | null;
   generatedCount: number;
+  /**
+   * RECURRING-SCHEDULE-CONTRACT (FU-L-079): what each generated invoice is built from, as the server's
+   * RecurringScheduleMetadataDto takes it: `items` ({description, quantity, unitPrice, productId?}), `taxRate`,
+   * `discountType`, `discountValue`. Read through the recurring panel's readScheduleMetadata.
+   */
   metadata?: Record<string, unknown> | null;
   contactId: string;
   contact?: { id: string; firstName?: string; lastName?: string; email?: string };
   createdAt: string;
   updatedAt: string;
-  lineItems?: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
   lastError?: string | null;
   lastFailureAt?: string | null;
 }
