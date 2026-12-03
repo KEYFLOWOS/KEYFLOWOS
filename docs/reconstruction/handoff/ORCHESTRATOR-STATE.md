@@ -84,7 +84,7 @@ only this file.**
    `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
    R2 (`1efeab052`) and POOL-CONTENTION (`7e2234fcd`) returned on 2026-12-03 and were sent back by reviews read and not
    run (#273 7392015145, 7392015547). P441, P443 and P444 returned R2 on 2026-12-03 and were sent back by reviews read and not run (#273 7388844706, 7388845113, 7388845596); P161 (`4d6758585`) was accepted by reading (#273 7394957090) and waits for its proof run.
-4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2, now due since A R8 has returned (without the private B brief this account reviews them afresh by reading, as it did for A; ask the owner to paste `IA-012-R7-PACKET-B-FIX-BRIEF.md`); delta reviews as the server lane returns
+4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2 stay blocked on A (ledger row IA-012-B; B is stacked on the old A head `5f87e114c` and is reviewed once A is accepted and B is rebased on it; without the private B brief this account reviews afresh by reading, as it did for A, so ask the owner to paste `IA-012-R7-PACKET-B-FIX-BRIEF.md`); delta reviews as the server lane returns
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N: CATALOG-1 server and web are on main and `pkt/V1-CATALOG-1-WEB` holds nothing main lacks; nine packets in
    order, section 6; build waits for the resume point);
@@ -200,10 +200,14 @@ a default took it. Open on 2026-12-03:
 - **Answered 2026-12-03:** OQ-IA012-D389-SCOPE (D-401).
 - **New on 2026-12-03, open, each with a recommended default.** Rule until the owner answers: a default that
   restricts (OQ-AI-SPEND-SCOPE, OQ-SAFE-MODE-WITH-KEY-DISABLED, OQ-R0-BOUND-SUITE-EDITS) holds now, and a returning
-  packet is reviewed against it; a default that permits or adds something (OQ-N-01 to OQ-N-05) waits. `NEXT.md` counts
-  them as "on their default until ruled", which is exact only for the restrictive ones.
-  OQ-R0-BOUND-SUITE-EDITS (three returned packets edit a Release 0 bound suite; blocks P441, LEGAL-OWNERSHIP and
-  POOL-CONTENTION), OQ-AI-SPEND-SCOPE, OQ-SAFE-MODE-WITH-KEY-DISABLED, and from RND-N: OQ-N-01 (stock at product
+  packet is reviewed against it; a default that permits or adds something (OQ-N-01, OQ-N-02, OQ-N-03, OQ-N-05) waits. OQ-N-04 removes a menu
+  entry and is harmless either way. OQ-IA012-R8-SCOPE is mixed: part 2 (pin) holds now; part 1 (leave unpinned)
+  waits, and R9 is not accepted on it before the owner answers. `NEXT.md` prints a count "on their default until
+  ruled"; read it with this rule.
+- **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
+  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept.
+  OQ-R0-BOUND-SUITE-EDITS (four returned packets edit a Release 0 bound suite; blocks P441, LEGAL-OWNERSHIP,
+  POOL-CONTENTION and IA-012 A), OQ-AI-SPEND-SCOPE, OQ-SAFE-MODE-WITH-KEY-DISABLED, and from RND-N: OQ-N-01 (stock at product
   create; blocks B1), OQ-N-02 (issue the deposit invoice on a public booking; blocks F4), OQ-N-03 (seed journey L;
   blocks L1 to L7), OQ-N-04 (KEY in the More menu), OQ-N-05 (spec corrections ride with their packets),
   OQ-IA012-R8-SCOPE (two scope questions; blocks IA-012 A). OQ-R0-BOUND-SUITE-EDITS now covers four packets.

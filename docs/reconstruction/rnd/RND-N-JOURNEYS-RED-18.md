@@ -191,11 +191,11 @@ Each packet: RED first on main, then GREEN. Proof per D-265 at the wave head. No
 | 2 | BOOKING-DEPOSIT-ISSUED (new) | both (server, journey spec) | S | launch | OQ-N-02; OQ-N-05 for the spec repairs | F4 |
 | 3 | CLAIM-LOOP, web half | web | M | launch | plan dependency DECIMALS-SERVER is in progress: see the note below | H3 |
 | 4 | VAT-BASICS, web half | web | S | launch | 3 (the plan makes VAT-BASICS depend on CLAIM-LOOP); OQ-N-05 for the spec repair | E4 |
-| 5 | SWP-STORE-FRAME | web | S | launch (D-399; plan field to change) | packet 1 merged, or the CATALOG-1 dependency dropped | G9 |
+| 5 | SWP-STORE-FRAME | web | S | launch (D-399; plan field to change) | packet 1 merged, or the CATALOG-1 dependency dropped; OQ-N-05 for the door locator | G9 |
 | 6 | SWP-STORE-OPS-WEB | web | S | follow-on | 5 | none alone |
 | 7 | SALES-ORDERS-TAB | web | M | follow-on | 6 | G7 |
 | 8 | QUICK-SALE-WEB | web | M | follow-on (healthcare-beta MUST, D-393) | 7, OQ-N-03 | L1 to L7 |
-| 9 | KEY-JOURNEY-K (RND-D 3.10; the plan must admit it) | web and test | S | K3 launch, rest follow-on | OQ-N-04 for K2 | K2, K3, K4 |
+| 9 | KEY-JOURNEY-K (RND-D 3.10; the plan must admit it) | web and test | S | K3 launch, rest follow-on | OQ-N-04 for K2; OQ-N-05 for K3's detector | K2, K3, K4 |
 
 Packets 1, 2, 3 and 9 share no file and can run in parallel. 4 follows 3. 5 to 8 are a chain. All 18 steps are covered.
 
