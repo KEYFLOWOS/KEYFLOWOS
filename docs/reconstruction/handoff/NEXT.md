@@ -46,9 +46,9 @@ Starts next when there is room (capacity now 3):
 
 1. **JOURNEYS-GREEN** (P0, claimed): fix packets in order of failures fixed: QUICK-SALE-WEB+SALES-ORDERS-TAB (15), SWP-CALENDAR-TRUTH (12), SWP-STORE-PUBLIC-POLISH (6), CATALOG-GAPS (6, owner ruling on product tax), MONEY-OVERVIEW-OWED (4), CHECKOUT-GETTING-PAID (4), INVOICE-SHARE-DOORS (4), PUBLIC-BOOKING-SERVICE-INFO (4), JOURNEY-SPEC-RACES + Release 0 prefix (3), KEY-JOURNEY-K (4), D7 retarget (2), DECIMALS, VAT-BASICS web, CLAIM-LOOP web, SWP-STORE-FRAME (2 each); then add e2e-live to the gating verdict
 2. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
-3. **V1-FU-STATUS-INPUT-GUARD** (P2, red): RED then fix, two reviews, wave
+3. **V1-FU-STATUS-INPUT-GUARD** (P2, review): two reviews, then wave M217
 
-Starts next when there is room (capacity now 1):
+Starts next when there is room (capacity now 2):
 - S0-SEC-LANE-DEPLOY (gate, P0, v1)
 - SWEEP-RERUN-S2 (gate, P1, v1)
 - FU-VITEST-DECORATOR-METADATA (gate, P1, v1)

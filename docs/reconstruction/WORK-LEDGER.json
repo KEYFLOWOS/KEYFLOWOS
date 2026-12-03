@@ -797,15 +797,16 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "red",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-STATUS-INPUT-GUARD",
-   "head": null,
+   "head": "c1c083eb7",
    "evidence": [
-    "PR #425 correctness review (findings 3 and two lows) and gates review (low)"
+    "PR #425 correctness review (findings 3 and two lows) and gates review (low)",
+    "RED ca6bfd650 (5 of 7 fail), FIX c1c083eb7 (93 of 93 agent-memory specs pass)"
    ],
    "blocked_by": [],
-   "next_action": "RED then fix, two reviews, wave",
+   "next_action": "two reviews, then wave M217",
    "since": "2026-12-03"
   }
  ],

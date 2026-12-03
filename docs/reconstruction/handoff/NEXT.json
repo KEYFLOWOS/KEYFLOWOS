@@ -21,8 +21,8 @@
     {
      "id": "V1-FU-STATUS-INPUT-GUARD",
      "priority": "P2",
-     "stage": "red",
-     "next_action": "RED then fix, two reviews, wave"
+     "stage": "review",
+     "next_action": "two reviews, then wave M217"
     }
    ],
    "blocked": []
@@ -150,7 +150,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 3
  },
  "pull": {
