@@ -1,0 +1,43 @@
+{
+ "config": {},
+ "suites": [
+  {
+   "title": "journeys/b-catalog.spec.ts",
+   "file": "journeys/b-catalog.spec.ts",
+   "specs": [],
+   "suites": [
+    {
+     "title": "journey B: set up what I sell",
+     "file": "journeys/b-catalog.spec.ts",
+     "specs": [
+      {
+       "title": "B1 Sales > Products > New creates a product",
+       "file": "journeys/b-catalog.spec.ts",
+       "line": 8,
+       "tests": [
+        { "projectName": "phone", "status": "unexpected", "results": [{ "status": "failed" }] },
+        { "projectName": "desktop", "status": "expected", "results": [{ "status": "passed" }] }
+       ]
+      },
+      {
+       "title": "B2 a staging-only leg",
+       "file": "journeys/b-catalog.spec.ts",
+       "line": 13,
+       "tests": [
+        { "projectName": "phone", "status": "skipped", "results": [] },
+        { "projectName": "desktop", "status": "skipped", "results": [] }
+       ]
+      },
+      {
+       "title": "B3 flaky once",
+       "file": "journeys/b-catalog.spec.ts",
+       "line": 20,
+       "tests": [{ "projectName": "phone", "status": "flaky", "results": [{ "status": "failed" }, { "status": "passed" }] }]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stats": {}
+}
