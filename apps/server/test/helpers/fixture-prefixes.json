@@ -1813,6 +1813,11 @@
     },
     {
       "prefix": "v92y_",
+      "owner": "apps/server/test/recurring-schedule-contract.integration.test.ts",
+      "packet": "V1-92 (RECURRING-SCHEDULE-CONTRACT, FU-L-079)"
+    },
+    {
+      "prefix": "v92z_",
       "owner": "apps/server/test/booking-forfeit-event.integration.test.ts",
       "packet": "V1-92 (FU-L-088 BOOKING-FORFEIT-EVENT, SEC-GJ-2)"
     }

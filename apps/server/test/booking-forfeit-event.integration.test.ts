@@ -38,13 +38,13 @@
  * empty, and one method is replaced: the public create's contact resolution
  * (findOrCreateContact), which the settlement suite also stands in for, is a
  * find-or-create by email on real rows. Identity attachment is a test
- * middleware that reads `x-v92y-user` and attaches the seeded user row.
+ * middleware that reads `x-v92z-user` and attaches the seeded user row.
  * EventEmitter2 is a recording bus: the deposit's invoice.paid is handed to the
  * real BookingPaymentStatusListener (DEPOSIT_PAID). The Activity copy (TimelineService) records
  * nothing. Off the boundary: COGS, stats cache, revenue attribution, storefront
  * events, email and the calendar.
  *
- * Fixtures: prefix `v92y_` (registered in test/helpers/fixture-prefixes.json);
+ * Fixtures: prefix `v92z_` (registered in test/helpers/fixture-prefixes.json);
  * hard-deleted by raw SQL with sqlLikePrefix() in beforeAll and afterAll; no
  * $transaction wrapping. Literals in globally unique columns embed the prefix.
  */
@@ -65,8 +65,8 @@ import type { BookingPaymentStatusListener as BookingPaymentStatusListenerT } fr
 // shell / CI env wins because dotenv never overrides an existing variable).
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
-const P = 'v92y_';
-const HEADER = 'x-v92y-user';
+const P = 'v92z_';
+const HEADER = 'x-v92z-user';
 
 const RATE_LIMIT_NS = P;
 const PREVIOUS_RATE_LIMIT_NS = process.env.RATE_LIMIT_KEY_NAMESPACE;

@@ -9,6 +9,7 @@ import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { CreateRecurringInvoiceDto, UpdateRecurringInvoiceDto } from './dto/recurring-invoice.dto';
 
 /** The caller as AuthGuard attaches it. */
 type ActorRequest = { user?: { id?: string; role?: string } };
@@ -142,7 +143,9 @@ export class RecurringInvoiceController {
   // W3-D46-CREATE-AND-RECURRING: D-46 first; D-64: the acting member is
   // forwarded, so the service binds only a contact that member may open (a
   // hidden one is the 404 of an unknown id), and the body carries the
-  // projected contact.
+  // projected contact. RECURRING-SCHEDULE-CONTRACT (FU-L-079): the body is a
+  // class DTO, so the global ValidationPipe validates and whitelists it (an
+  // inline type was neither: a body with no amount or startDate answered 500).
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
   @UseInterceptors(TeamAuditInterceptor)
@@ -150,24 +153,13 @@ export class RecurringInvoiceController {
   @Post('businesses/:businessId/recurring-invoices')
   async create(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      contactId: string;
-      name: string;
-      description?: string;
-      frequency: string;
-      amount: number;
-      currency?: string;
-      startDate: string;
-      endDate?: string | null;
-      nextRunDate: string;
-      metadata?: Record<string, unknown> | null;
-    },
+    @Body() body: CreateRecurringInvoiceDto,
     @Req() req?: ActorRequest,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId);
     await this.assertRecurringInvoicesAllowed(businessId);
-    // The actor is set after the body spread: the inline body type is not
-    // validated or whitelisted, so a body field can never name it.
+    // The actor is set after the body spread, so a body field can never name
+    // it (the DTO's whitelist also strips any field it does not declare).
     return toScheduleResponse(await this.service.createRecurringInvoice({ ...body, businessId, actorUserId: req?.user?.id }));
   }
 
@@ -179,19 +171,7 @@ export class RecurringInvoiceController {
   async update(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: {
-      contactId?: string;
-      name?: string;
-      description?: string | null;
-      frequency?: string;
-      amount?: number;
-      currency?: string;
-      startDate?: string;
-      endDate?: string | null;
-      nextRunDate?: string;
-      status?: string;
-      metadata?: Record<string, unknown> | null;
-    },
+    @Body() body: UpdateRecurringInvoiceDto,
     @Req() req?: ActorRequest,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId);
