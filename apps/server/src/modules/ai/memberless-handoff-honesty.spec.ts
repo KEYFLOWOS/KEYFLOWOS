@@ -16,6 +16,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ConversationalAIService } from './conversational-ai.service';
 import { keyToolSightFrom, keyToolSightOf, type KeyToolSight } from './key-tool-sight';
+import { promisesHumanFollowUp } from './memberless-handoff';
 
 const BIZ = 'biz_handoff';
 const HANDOFF = 'helpdesk_create_ticket';
@@ -145,6 +146,10 @@ const PROMISES = [
   'The team has been notified.',
   "I've let the team know.",
   "We'll pass your message to the team.",
+  // Part E (E3): "app" or "system" in the sentence is not an automated sender unless it is the subject.
+  'Our app team will call you.',
+  'Someone will call you about the booking app.',
+  'The system admin will call you back.',
 ];
 
 /** What is appended for ROUTE. */
@@ -154,18 +159,44 @@ const NEXT = "For anything I can't help with here, please call +1 868 555 0100 o
  * Part D (D2): exact outputs. A promise that holds an abbreviation leaves no fragment; the route is its own sentence
  * and goes before a sign-off, never glued after one; a URL, an emoji and a Spanish sentence are kept as written.
  */
+/**
+ * Part E (E2): the edit is line by line and keeps the layout. Only promise sentences are removed, inside their own
+ * line; a line left empty is dropped (with the blank line it leaves doubled); no line is joined to another, no
+ * punctuation is added and the route is never put inside the text: it is the reply's last paragraph ("\n\n" +
+ * route), after any sign-off. A reply that was nothing but promises is the route alone.
+ */
 const EXACT: Array<[string, string]> = [
-  ['Our team will call you at approx. 3 p.m. tomorrow. Thanks!', `Thanks! ${NEXT}`],
-  ["We'll call you at 3 p.m. on Tuesday.", `Thank you for your message. ${NEXT}`],
-  ['Sure — we\'ll be in touch, e.g. by Friday. Cheers', `Cheers. ${NEXT}`],
-  ["Thanks! We'll get back to you soon 🙏\n\nBest,\nSunny Spa Team", `Thanks! ${NEXT}\n\nBest,\nSunny Spa Team`],
-  ["Happy to help with prices. We'll call you back.\n\n— Sales Key", `Happy to help with prices. ${NEXT}\n\n— Sales Key`],
-  ["Thanks for asking. We'll call you back. — Sales Key", `Thanks for asking. ${NEXT} — Sales Key`],
-  ["We'll call you back!!! Thanks", `Thanks. ${NEXT}`],
+  // Part D's pinned strings, now in the append-at-the-end form.
+  ['Our team will call you at approx. 3 p.m. tomorrow. Thanks!', `Thanks!\n\n${NEXT}`],
+  ["We'll call you at 3 p.m. on Tuesday.", NEXT],
+  ["Sure — we'll be in touch, e.g. by Friday. Cheers", `Cheers\n\n${NEXT}`],
+  ["Thanks! We'll get back to you soon 🙏\n\nBest,\nSunny Spa Team", `Thanks!\n\nBest,\nSunny Spa Team\n\n${NEXT}`],
+  ["Happy to help with prices. We'll call you back.\n\n— Sales Key", `Happy to help with prices.\n\n— Sales Key\n\n${NEXT}`],
+  ["Thanks for asking. We'll call you back. — Sales Key", `Thanks for asking. — Sales Key\n\n${NEXT}`],
+  ["We'll call you back!!! Thanks", `Thanks\n\n${NEXT}`],
   [
     "Mira https://example.com/a.b?c=1 para precios. Thanks for writing 😊. We'll call you back. ¡Nos vemos pronto!",
-    `Mira https://example.com/a.b?c=1 para precios. Thanks for writing 😊. ¡Nos vemos pronto! ${NEXT}`,
+    `Mira https://example.com/a.b?c=1 para precios. Thanks for writing 😊. ¡Nos vemos pronto!\n\n${NEXT}`,
   ],
+  // Part E (E2a): a greeting or sign-off with no sentence of its own.
+  ["We'll call you back.\n\nBest,\nSunny Spa", `Best,\nSunny Spa\n\n${NEXT}`],
+  ["Hi Maria,\n\nWe'll call you back today.\n\nKind regards,\nAna", `Hi Maria,\n\nKind regards,\nAna\n\n${NEXT}`],
+  ["Hello,\nWe'll get back to you soon", `Hello,\n\n${NEXT}`],
+  ['Our team will call you.\n\nThanks,\nAna\nManager, Sunny Spa', `Thanks,\nAna\nManager, Sunny Spa\n\n${NEXT}`],
+  // Part E (E2b): a list or "Key: value" lines are kept whole, the route after them.
+  [
+    "Here is what we offer:\n- Haircut $20\n- Colour $50\nWe'll call you back with availability.",
+    `Here is what we offer:\n- Haircut $20\n- Colour $50\n\n${NEXT}`,
+  ],
+  ["We'll call you back with availability.\n- Haircut $20\n- Colour $50", `- Haircut $20\n- Colour $50\n\n${NEXT}`],
+  ["Price: $20\nDuration: 1 hour\nWe'll call you back", `Price: $20\nDuration: 1 hour\n\n${NEXT}`],
+  // Part E (E2c): no sentence break before a lower-case letter or a digit, so the whole promise goes.
+  ["On Jan. 5 we'll call you.", NEXT],
+  ["Mon. we'll call you back.", NEXT],
+  // A listed abbreviation that ends a sentence, before a sentence that starts as a reply's sentences do.
+  ["Visit us at No. 12 Main St. We'll call you back.", `Visit us at No. 12 Main St.\n\n${NEXT}`],
+  ["We close at 5 p.m. We'll call you back tomorrow.", `We close at 5 p.m.\n\n${NEXT}`],
+  ["Prices start at $40.\nWe'll call you back.\nThanks for your patience.", `Prices start at $40.\nThanks for your patience.\n\n${NEXT}`],
 ];
 
 describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no hand-off the business cannot take', () => {
@@ -237,10 +268,18 @@ describe('KTDH-HANDOFF (D-399, OQ-RND-I-01): an inbound conversation promises no
     }
 
     for (const [reply, expected] of EXACT) {
-      it(`Part D: exact output, no fragment and no glued sign-off (all but the URL, emoji and Spanish reply are RED-BEFORE): ${JSON.stringify(reply)}`, async () => {
+      it(`RED-BEFORE (Part E): exact output, line by line, the route last: ${JSON.stringify(reply)}`, async () => {
         const { svc } = inboundService(V1_SIGHT);
         withModelAnswer(svc, reply);
-        expect((await svc.handleInboundMessage({ ...inbound })).reply).toBe(expected);
+        const out = (await svc.handleInboundMessage({ ...inbound })).reply;
+        expect(out).toBe(expected);
+        // Regression guards: no punctuation glued to a greeting, sign-off or list header, and every input line that
+        // holds no promise is in the reply unchanged.
+        expect(out).not.toMatch(/,\.|:\./);
+        const outLines = out.split('\n');
+        for (const line of reply.split('\n')) {
+          if (!promisesHumanFollowUp(line)) expect(outLines, `kept as written: ${JSON.stringify(line)}`).toContain(line);
+        }
       });
     }
 
