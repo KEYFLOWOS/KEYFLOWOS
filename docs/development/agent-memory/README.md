@@ -10,6 +10,10 @@ points at an authoritative source or is derived from one.
 2. `docs/reconstruction/handoff/V1-STATUS.md`: what is done, what is ready (generated).
 3. The one procedure file below that matches what you are about to do.
 
+Taking over the Claude lane from another account or session? Read `ORCHESTRATOR-TAKEOVER.md` in this folder too: it
+says what carries over, what does not (the scheduled loop, background agents, the owner's PC session, private briefs
+on the owner's Drive), and the first message to use.
+
 Then run `git fetch origin main && node scripts/agent-memory/status.mjs --check`. It compares packet status and
 stall state, not the sha, so it stays "current" across merges that change neither packet status nor stall state. If it
 says STALE, packets have landed or crossed the stall budget since the status was generated: regenerate it, and expect
