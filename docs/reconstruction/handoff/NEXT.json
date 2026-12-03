@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "7d857607ee344c3f9d91392d0c68d8a4d230633a"
+  "v1_main_sha": "763a9db15d6ae4274bf5de9c1ace4e6ac1937ab9"
  },
  "actions": {
   "claude": {
@@ -176,6 +176,12 @@
     "source": "v1"
    },
    {
+    "id": "KEY-PASTE-BOX",
+    "lane": "web",
+    "priority": "P1",
+    "source": "v1"
+   },
+   {
     "id": "FU-VITEST-DECORATOR-METADATA",
     "lane": "gate",
     "priority": "P1",
@@ -236,24 +242,16 @@
     "source": "v1"
    },
    {
-    "id": "TOF-CI-PYTHON-HARVESTER",
-    "lane": "gate",
+    "id": "W11-WEB-ACTION-DETAIL-WRAP",
+    "lane": "web",
     "priority": "P3",
     "source": "v1"
    },
    {
-    "id": "FU-L-065",
-    "lane": "web",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
-   },
-   {
-    "id": "FU-L-067",
+    "id": "TOF-CI-PYTHON-HARVESTER",
     "lane": "gate",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+    "priority": "P3",
+    "source": "v1"
    }
   ],
   "antigravity": [
