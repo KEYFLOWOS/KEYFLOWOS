@@ -54,6 +54,15 @@ Until then, only read and review. Do not merge, push a wave or post RETURNs.
 On 2026-12-03 the old loop (`KEYFLOWOS autonomous loop (D-391)`, hourly) had stopped working: its runs failed with
 "access denied". A loop that fails silently looks like a working one, so check its last run on every tick.
 
+Where the session has no recurring task that fires into an existing session (the takeover of 2026-12-03 found only a
+one-shot "message this session later" tool and a recurring task that starts a fresh session each time), build the loop
+as a chain: a one-shot task two hours ahead whose message is the prompt below with this step put first: "Before
+anything else: if no other pending task named KEYFLOWOS autonomous loop (D-391) exists, schedule one two hours ahead
+with this exact message. Never leave two pending. If the owner has said to stop the loop, do not reschedule." The
+prompt below does not contain that step: add it. Do not use the fresh-session kind: every firing would be
+a second orchestrator. A chain ends silently when one tick never runs, so check that exactly one is pending on every
+tick and whenever the owner writes.
+
 The prompt:
 
 ```

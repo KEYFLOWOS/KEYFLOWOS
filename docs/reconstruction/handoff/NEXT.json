@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "9999e883f722016b52f4d8c1c40cc0a581c3c68f"
+  "v1_main_sha": "7d857607ee344c3f9d91392d0c68d8a4d230633a"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+     "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
@@ -28,13 +28,7 @@
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
-     "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick"
-    },
-    {
-     "id": "V1-INVOICE-SHARE-DOORS",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7"
+     "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     }
    ],
    "blocked": [
@@ -550,7 +544,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 19,
+  "in_flight_open": 18,
   "follow_ups_todo": 121,
   "owner_open": 8
  }

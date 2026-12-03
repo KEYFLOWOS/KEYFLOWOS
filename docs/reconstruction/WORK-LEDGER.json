@@ -459,10 +459,10 @@
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
     "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
     "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)",
-    "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS in wave M222 (PR #432)"
+    "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)"
    ],
    "blocked_by": [],
-   "next_action": "next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
+   "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -927,7 +927,7 @@
    "lane": "both",
    "priority": "P1",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-INVOICE-SHARE-DOORS",
    "head": "ec4d6395f",
@@ -935,19 +935,20 @@
     "R&D RND-D-V1-JOURNEYS section 3.8",
     "E6 RED 36d6e0c10, FIX 19cc0fa0e; E7 RED 8f4c5fb9c, FIX 14408ca14 (deviation: lane web -> both per RND-D 3.8); follow-ups 3f3ece4c0, test-lint typing ec4d6395f",
     "RETURN #273 7379397196; reviews ACCEPT (both, with two deltas); wave M222, PR #432",
-    "final reviewed head ec4d6395f: both reviews CONFIRMED in .agent-control/waves/v1-wave-m222.yaml"
+    "final reviewed head ec4d6395f: both reviews CONFIRMED in .agent-control/waves/v1-wave-m222.yaml",
+    "merged in wave M222, PR #432, merge 0a3d18c30"
    ],
    "blocked_by": [],
    "aliases": [
     "INVOICE-SHARE-DOORS",
     "FU-L-062"
    ],
-   "next_action": "PR #432 in the merge queue; then a live journey run on main covers E6 and E7",
+   "next_action": "live journey run on main covers E6 and E7",
    "since": "2026-12-03"
   },
   {
    "id": "CLAUDE-LANE-LOOP",
-   "title": "Recreate the D-391 autonomous loop in whichever session holds the Claude lane (the old scheduled task is bound to one session and its runs failed with access denied on 2026-12-03)",
+   "title": "Keep the D-391 autonomous loop alive in whichever session holds the Claude lane (recreated 2026-12-03 as a chain of one-shot tasks; the old hourly task failed with access denied)",
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
@@ -956,13 +957,15 @@
    "branch": null,
    "head": null,
    "evidence": [
-    "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3"
+    "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3",
+    "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
+    "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-AUTONOMOUS-LOOP-RECREATE"
    ],
-   "next_action": "one orchestrator at a time: disable the old loop or get the owner to confirm the old session is stopped; then create the loop (every two hours, D-391) and check its last run each tick",
+   "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)",
    "since": "2026-12-03"
   }
  ],

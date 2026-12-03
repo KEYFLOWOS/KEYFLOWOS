@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-03",
-  "v1_main_sha": "9999e883f722016b52f4d8c1c40cc0a581c3c68f",
+  "v1_main_sha": "7d857607ee344c3f9d91392d0c68d8a4d230633a",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
  },
  "speed": {
@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 19,
+   "in_flight": 18,
    "uncertain_done": 5,
    "owner_questions_open": 8,
    "window": {

@@ -1,7 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 (after M221) by the Claude lane (`session_01TnVBvFAnsdkiqtdcH2kV3W`, Claude Code). Main `9999e883f`
-(waves M203 to M221, PRs #410 to #431, and docs waves P19 #425 and P21 #430, merged; M222 #432 in the merge queue). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-03 (after M222 and docs wave P22; takeover) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `7d857607e`
+(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430 and P22 #433, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -25,8 +26,12 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
-**Start here (D-391; the loop is a scheduled task bound to one session and must be recreated by whoever holds the
-Claude lane: ledger row `CLAUDE-LANE-LOOP`; the old one, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
+**Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
+row `CLAUDE-LANE-LOOP`. Since the takeover it is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
+`session_017o9EBdXaznxECRGVsz38y9`, every two hours, first tick `trig_01NDhvkTm37pTYK4wMw4vP4Z` at 2026-12-03T16:42Z: each tick first schedules
+the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
+writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
+belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
 scripts/agent-memory/roadmap.mjs`, then read `NEXT.md` and `ROADMAP.md`. Edit the ledger on every state change, never
 only this file.**
 
@@ -39,7 +44,8 @@ only this file.**
    (V1-KEY-TOOL-DOMAIN-HIDE, "KTDH", D-399 option (a)), docs wave P19 #425 (D-322 to D-324, D-398 to D-400, the R&D
    records, the ledger, HB-PLAN-TRUTH), M217 #426 (V1-FU-STATUS-INPUT-GUARD), M218 #427 (V1-SWP-CALENDAR-TRUTH),
    M219 #428 (V1-SWP-STORE-PUBLIC-POLISH), M220 #429 (V1-FU-LEDGER-273), docs wave P21 #430 and M221 #431
-   (V1-MONEY-OVERVIEW-OWED). M222 #432 (V1-INVOICE-SHARE-DOORS, lane both per RND-D 3.8) is in the merge queue. M212 and M214 on have their review
+   (V1-MONEY-OVERVIEW-OWED), M222 #432 (V1-INVOICE-SHARE-DOORS, lane both per RND-D 3.8, merge `0a3d18c30`) and docs wave P22 #433
+   (the takeover guide, D-401, merge `7d857607e`). M212 and M214 on have their review
    records in `.agent-control/waves/`, M205 in `wave-reviews.yaml`; every wave has its RETURN on #273.
    Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
    (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
@@ -62,7 +68,7 @@ only this file.**
    2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
    QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
    V1-GENOME-SURFACES-REVENUE (R&D first); the review follow-ups in the ledger, each through R&D first (D-398).
-5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
+5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
 6. **Owner:** the deploy-by-approval bootstrap and the redeploy, the read-only production facts check, and the
@@ -139,11 +145,11 @@ only this file.**
 
 ## 2. Rulings not yet on main
 
-None once docs wave P22 merges: it carries D-401 (OQ-IA012-D389-SCOPE). Everything to D-400 is on main.
+None. Everything to D-401 is on main (docs wave P22, #433).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `9999e883f`. The ledger holds every row; this table is the summary.
+Main is at `7d857607e`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -151,8 +157,7 @@ Main is at `9999e883f`. The ledger holds every row; this table is the summary.
 | IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `5f87e114c` | changes requested (R7) | server lane R8 per the private brief and D-401; then two reviews |
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `b4b9fa960`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `ad71e3ff2` | changes requested / waiting | server lane fixes LEGAL-OWNERSHIP; then reviews in that order |
-| V1-INVOICE-SHARE-DOORS | `wave/v1-wave-m222` (PR #432) | in the merge queue | after merge: ledger stage merged |
-| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221 merged, M222 queued; in progress in V1-STATUS until a live run covers them | the CATALOG-1 chain |
+| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221, M222 merged; in progress in V1-STATUS until a live run covers them | a live journey run on main (E6, E7, H1, I4, D7), then the CATALOG-1 chain |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
 How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md`.
@@ -199,7 +204,16 @@ this machine and this week.
   needs with `git worktree add <dir> origin/<branch>`. Nothing in this file depends on one container.
 - The account's usage limits are shared by all sessions: hold three child sessions at most while on Opus, and keep
   reviews to the diff.
-- The v1 packet list with status, for the owner: https://claude.ai/artifact/3jRzGxzXvPXtVZeRoJuraK
+- The v1 packet list with status, for the owner: https://claude.ai/artifact/Mndtokmke47nFSMcsYhHiC (published 2026-12-03 by the second
+  account from V1-STATUS.json and WORK-LEDGER.json; the first account's page, 3jRzGxzXvPXtVZeRoJuraK, is no longer updated). A page is
+  private to the account that made it: a later account publishes its own and replaces this link.
+- The status scripts read main's whole history. In a shallow clone `status.mjs` reports a wrong count without an error (21 done, not
+  276, at depth 1 on 2026-12-03): run `git rev-parse --is-shallow-repository` first and fetch main in full if it prints `true`.
+  `programme-status.mjs` reads `origin/coord/board:BOARD.md` and drops the whole board section without an error when that ref is
+  missing (254 rows on 2026-12-03): run `git fetch origin '+refs/heads/coord/board:refs/remotes/origin/coord/board'` first and check
+  that `board_included` is still true.
+- Private briefs on the owner's Drive and the private fielding form are not readable from the second account: the owner pastes the
+  brief or the answers into the chat (never on #273).
 
 - Release 0 and the server suite need `.env` loaded in the shell that runs them (`set -a; . ../../.env; set +a`);
   without it a database suite fails to start and R0 is REJECTED for no product reason.
