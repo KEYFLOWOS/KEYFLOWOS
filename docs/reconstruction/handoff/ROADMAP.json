@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1145.5,
+  "points_remaining": 1147.5,
   "points_done": 414.5,
-  "pct_done": 26.6
+  "pct_done": 26.5
  },
  "milestones": [
   {
@@ -118,12 +118,12 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 172,
+   "packets_remaining": 173,
    "packets_done": 3,
-   "points_remaining": 176,
+   "points_remaining": 178,
    "points_remaining_range": [
-    176,
-    176
+    178,
+    178
    ],
    "points_done": 3,
    "pct_done": 1.7,

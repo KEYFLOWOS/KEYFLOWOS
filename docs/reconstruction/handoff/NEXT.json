@@ -10,13 +10,13 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
+     "next_action": "18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7); next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
      "priority": "P0",
      "stage": "ready",
-     "next_action": "R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half"
+     "next_action": "build the web half as RND-M section 6.1 (port the old branch web diff by patch, tests first, plus the surfaces it missed); needs a session that can run the web tests, type check and lint (this cloud session has no node_modules and cannot install)"
     },
     {
      "id": "BOARD-REFRESH",
@@ -318,6 +318,13 @@
     "source": "v1"
    },
    {
+    "id": "FU-GENOME-EVOLUTION-SURFACES",
+    "lane": "server",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Genome evolution, constitution, document-pack, gate-refusal and audit-decision surfaces projected by revenue scope (returned 2026-11-23 inside pkt/V1-FU-GENOME-SURFACES-REVENUE, never merged, never tracked)"
+   },
+   {
     "id": "FU-L-042",
     "lane": "server",
     "priority": "P0",
@@ -344,13 +351,6 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
-   },
-   {
-    "id": "FU-L-017",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "FU-CHECKOUT-BY-ID-WRITE: starting a checkout by id needs revenue write (D-382)"
    }
   ]
  },
@@ -545,7 +545,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 121,
+  "follow_ups_todo": 122,
   "owner_open": 8
  }
 }

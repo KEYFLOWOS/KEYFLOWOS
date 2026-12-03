@@ -459,10 +459,11 @@
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
     "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
     "SWP-CALENDAR-TRUTH merged in wave M218 (PR #427); SWP-STORE-PUBLIC-POLISH merged in wave M219 (PR #428); QUICK-SALE-WEB waits on CATALOG-1 -> SWP-STORE-FRAME -> SWP-STORE-OPS-WEB -> SALES-ORDERS-TAB (CONTRADICTION #273 7372750796)",
-    "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)"
+    "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)",
+    "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): 62 failed tests (33 ai-disabled, 29 key-disabled), down from 72 at dd6fdb05a; census 92 green, 24 tagged, 18 red (was 37 red at f7341721e); 19 steps red to green: D7 E2 E6 E7 F1 F3 F6 F7a F7b F7c F7d F7e G1 G3 G4 G8 H1 I3 I4; still red: B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 L2 L3 L4 L5 L6 L7"
    ],
    "blocked_by": [],
-   "next_action": "first a live journey run on main to cover the merged fixes (E6, E7 from M222; H1, I4, D7 from M221); then the next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
+   "next_action": "18 steps still red (B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 to L7); next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict",
    "since": "2026-12-02"
   },
   {
@@ -879,7 +880,7 @@
   {
    "id": "V1-GENOME-SURFACES-REVENUE",
    "title": "FU-GENOME-SURFACES-REVENUE after its server half: what remains (web withheld state, any open review findings)",
-   "lane": "both",
+   "lane": "web",
    "priority": "P0",
    "party": "claude",
    "stage": "ready",
@@ -888,13 +889,14 @@
    "head": null,
    "evidence": [
     "server half merged in wave M31, PR #256 (row P106-GENOME-SERVER)",
-    "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings"
+    "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings",
+    "R&D record docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md (2026-12-03, traced not run): FU-KEY-ACTION-GENOME-PROJECTION is on main; the server half is on main, rewritten (M31); the web half is not on main and the branch web diff applies to main apart from two deleted v2 components; FU-GENOME-EVOLUTION-SURFACES (server) is not on main and was not tracked: follow-up FU-GENOME-EVOLUTION-SURFACES"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-GENOME-SURFACES-REVENUE"
    ],
-   "next_action": "R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half",
+   "next_action": "build the web half as RND-M section 6.1 (port the old branch web diff by patch, tests first, plus the surfaces it missed); needs a session that can run the web tests, type check and lint (this cloud session has no node_modules and cannot install)",
    "since": "2026-12-03"
   },
   {
@@ -910,7 +912,8 @@
    "evidence": [
     "R&D RND-A-ACCESS-SIGHT (FU-L-060, FU-L-066)",
     "RED 56bc5a9b9, FIX fa2739e3f, D7 8a9178801, review M1 9c6306ad0; RETURN #273 7377559892; reviews ACCEPT (both, with deltas)",
-    "merged in wave M221, PR #431, merge 9999e883f"
+    "merged in wave M221, PR #431, merge 9999e883f",
+    "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): H1, I4 and D7 green on phone and desktop in both variants; recorded in JOURNEY-STEP-CENSUS.json"
    ],
    "blocked_by": [],
    "aliases": [
@@ -918,7 +921,7 @@
     "FU-L-060",
     "FU-L-066"
    ],
-   "next_action": "live journey run on main covers H1, I4 and D7 (D7 stays red for a cause outside the packet if the Pulse shows owed 400)",
+   "next_action": "none: merged in wave M221 (PR #431) and its steps are green on main",
    "since": "2026-12-03"
   },
   {
@@ -936,14 +939,15 @@
     "E6 RED 36d6e0c10, FIX 19cc0fa0e; E7 RED 8f4c5fb9c, FIX 14408ca14 (deviation: lane web -> both per RND-D 3.8); follow-ups 3f3ece4c0, test-lint typing ec4d6395f",
     "RETURN #273 7379397196; reviews ACCEPT (both, with two deltas); wave M222, PR #432",
     "final reviewed head ec4d6395f: both reviews CONFIRMED in .agent-control/waves/v1-wave-m222.yaml",
-    "merged in wave M222, PR #432, merge 0a3d18c30"
+    "merged in wave M222, PR #432, merge 0a3d18c30",
+    "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): E6 and E7 green on phone and desktop in both variants; recorded in JOURNEY-STEP-CENSUS.json"
    ],
    "blocked_by": [],
    "aliases": [
     "INVOICE-SHARE-DOORS",
     "FU-L-062"
    ],
-   "next_action": "live journey run on main covers E6 and E7",
+   "next_action": "none: merged in wave M222 (PR #432) and its steps are green on main",
    "since": "2026-12-03"
   },
   {
@@ -2966,6 +2970,21 @@
    "lane": "both",
    "priority": "P3",
    "source": "PR #432 correctness ISD-C5, ISD-C6; security ISD-S6"
+  },
+  {
+   "id": "FU-GENOME-EVOLUTION-SURFACES",
+   "title": "Genome evolution, constitution, document-pack, gate-refusal and audit-decision surfaces projected by revenue scope (returned 2026-11-23 inside pkt/V1-FU-GENOME-SURFACES-REVENUE, never merged, never tracked)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P0",
+   "source": "RND-M",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-M-GENOME-SURFACES-REVENUE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md",
+    "recommendation": "FU-GENOME-EVOLUTION-SURFACES (server, M, P0, RND-M section 6.2): re-port by hand from 80d38762c..1c3567096, integration test first; the packet runs proof:release0 itself (it changes a controller bound by a Release 0 manifest)"
+   }
   }
  ],
  "owner_queue": [
