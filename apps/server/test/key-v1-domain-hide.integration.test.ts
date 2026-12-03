@@ -501,7 +501,8 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — real Postgres, real LegacyModulesServ
 
   it('[V67C-10] RED-BEFORE (e): the legacy-list read fails; no hidden-module tool is offered, the core menu is still built, and a hidden-module dispatch is refused', async () => {
     const failingProviders = new Map(providers);
-    failingProviders.set(LegacyModulesServiceToken, { getLegacyModules: vi.fn(async () => { throw new Error('canceling statement due to statement timeout'); }) });
+    const failingRead = vi.fn(async (_businessId: string): Promise<string[]> => { throw new Error('canceling statement due to statement timeout'); });
+    failingProviders.set(LegacyModulesServiceToken, { getLegacyModules: failingRead });
     const failing = buildOrchestrator(FlowOrchestratorServiceClass, oversightInstance, failingProviders);
     // Earlier cases cached these businesses' legacy lists on this database client; drop them so the failing read is reached.
     const { invalidateKeyToolSight } = await import('../src/modules/ai/key-tool-sight');
@@ -514,6 +515,8 @@ describe('KEY-TOOL-DOMAIN-HIDE (V1-67) — real Postgres, real LegacyModulesServ
       expect(offered, bizId).toContain('crm_list_contacts');
       const res = await direct(bizId, 'deals_list', {}, ID.owner, failing);
       expect(String(res.error ?? ''), bizId).toMatch(/not available in this version/i);
+      // The failing read was reached for this business (not answered from an earlier case's cached list).
+      expect(failingRead.mock.calls.some(([id]) => id === bizId), bizId).toBe(true);
     }
     expect(dealsMock.listDeals).not.toHaveBeenCalled();
   });
