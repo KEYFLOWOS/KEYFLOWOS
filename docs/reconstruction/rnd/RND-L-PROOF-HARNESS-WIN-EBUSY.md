@@ -182,7 +182,12 @@ not the harness: Git for Windows creates a worktree's `.git` file hidden (`core.
 failed and `.git` stayed intact. The fixture now rewrites `.git` in place (`r+`, truncate) and exits 3 if it did not
 change; PMC-00 checks on each platform that the corrupt mode really breaks `.git`. The same `writeFileSync('.git')`
 in `proof-mutation.spec.mjs` (PM-09, PM-11, PM-23, PM-27) most likely does nothing on Windows either; those tests
-assert only the controls after it, so they pass there without exercising a broken worktree. Not changed here.
+assert only the controls after it, so they passed there without exercising a broken worktree. Fixed in this packet:
+the fixture rewrites `.git` in place through one helper that exits 3 if `.git` did not change, and each of the four
+tests now asserts, on every platform, that the breaking control is LIVE and that the next controls ran in a new
+worktree. A `NODE_OPTIONS` preload applies the Windows hidden-`.git` rule (create-or-truncate of an existing `.git`
+file fails with EPERM) on every platform, so the old fixture fails on Linux too, with the Windows signature
+"VACUOUS ... proof does not pass on the clean tree".
 
 ## 7. Limits
 

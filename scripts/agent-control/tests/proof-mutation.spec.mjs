@@ -158,6 +158,16 @@ function fixtureRepo() {
       "const absoluteGit = dotGit.startsWith('gitdir: ') && (dotGit.slice(8).startsWith('/') || /^[A-Za-z]:[\\\\/]/.test(dotGit.slice(8)));",
       "const eolOk = !process.env.KF_PM_EXPECT_CRLF || fs.readFileSync(process.env.KF_PM_CRLF_FILE || 'claim.txt', 'utf8').includes('\\r\\n');",
       "const ok = fs.readFileSync('claim.txt', 'utf8').includes('good') && head === process.env.KF_PM_REF && dirty === '' && detached && !marked && !bisecting && eolOk && !rebasing && writable && absoluteGit;",
+      // Rewrites the worktree's .git in place ('r+', truncate): Git for Windows creates it hidden, and Windows refuses to
+      // create-or-truncate a hidden file (writeFileSync threw EPERM there). Exits 3 if .git did not change, so a write
+      // that had no effect can never pass as a proof that broke the worktree.
+      "const rewriteGit = (text) => {",
+      "  const fd = fs.openSync('.git', 'r+');",
+      "  fs.ftruncateSync(fd, 0);",
+      "  fs.writeSync(fd, text, 0);",
+      "  fs.closeSync(fd);",
+      "  if (fs.readFileSync('.git', 'utf8') !== text) process.exit(3);",
+      "};",
       "if (process.argv[2] === 'litter') {",
       "  fs.writeFileSync('stray.txt', 'untracked');",
       "  fs.writeFileSync('noise.log', 'ignored');",
@@ -174,11 +184,11 @@ function fixtureRepo() {
       "}",
       // A worktree the proof broke outright (finding 3): git cannot work in it any more.
       "if (process.argv[2] === 'corrupt') {",
-      "  fs.writeFileSync('.git', 'gitdir: /nonexistent/broken\\n');",
+      "  rewriteGit('gitdir: /nonexistent/broken\\n');",
       "}",
       // A worktree whose .git now points at the main repository (C1 repair review finding 1).
       "if (process.argv[2] === 'redirect') {",
-      "  fs.writeFileSync('.git', 'gitdir: ' + process.env.KF_PM_MAIN_GITDIR + '\\n');",
+      "  rewriteGit('gitdir: ' + process.env.KF_PM_MAIN_GITDIR + '\\n');",
       "}",
       // Second repair review: HEAD attached to a branch (F1), per-worktree state (F2), an LF rewrite staged under
       // autocrlf (F3), a process left writing after a timeout (F4), a locked worktree (F6).
@@ -215,7 +225,7 @@ function fixtureRepo() {
       "if (process.argv[2] === 'relgit') {",
       "  const target = fs.readFileSync('.git', 'utf8').trim().slice(8);",
       "  const { relative } = await import('node:path');",
-      "  fs.writeFileSync('.git', 'gitdir: ' + relative(process.cwd(), target).split('\\\\').join('/') + '\\n');",
+      "  rewriteGit('gitdir: ' + relative(process.cwd(), target).split('\\\\').join('/') + '\\n');",
       "}",
       "if (process.argv[2] === 'lock') {",
       "  execFileSync('git', ['worktree', 'lock', process.cwd()]);",
