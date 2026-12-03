@@ -15,12 +15,6 @@ import {
 import { AiMemoryService } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import { v1ToolRefusalReason } from '../ai/v1-tool-allowlist';
-import {
-  PROMPT_CANARY_REDACTED_MESSAGE,
-  appendPromptCanary,
-  createPromptCanary,
-  scrubPromptCanary,
-} from '../ai/key-prompt-canary';
 import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
@@ -633,13 +627,9 @@ export class KeyCortexQueryPipelineService {
       const taskCategory = routeDecision.taskCategory;
       const structuredInstructions =
         this.structuredOutputService.buildStructuredOutputInstructions();
-      const promptCanary = createPromptCanary();
-      const enrichedSystemPrompt = appendPromptCanary(
-        systemPrompt.includes('=== RESPONSE FORMAT ===')
-          ? systemPrompt
-          : `${systemPrompt}\n\n${structuredInstructions}`,
-        promptCanary,
-      );
+      const enrichedSystemPrompt = systemPrompt.includes('=== RESPONSE FORMAT ===')
+        ? systemPrompt
+        : `${systemPrompt}\n\n${structuredInstructions}`;
 
       // W11-CORTEX-MEMORY-COGNITION review SEC-W11MC-1 (D-130): read for the requester, as chatMemoryFragments is.
       const memoryContext = await this.promptContextService.buildMemoryContext(
@@ -709,18 +699,11 @@ export class KeyCortexQueryPipelineService {
           ? Math.max(0, Math.min(1, structured.confidence / 100))
           : null;
 
-      const rawFinalContent =
+      const finalContent =
         toolLoopResult?.content ??
         structured.recommendation ??
         completionResult.content ??
         '';
-      const scrubbedFinal = scrubPromptCanary(rawFinalContent, promptCanary);
-      if (scrubbedFinal.leaked) {
-        this.logger.warn(
-          `[processQuery][${correlationId}] Prompt canary detected in assistant reply; redacted`,
-        );
-      }
-      const finalContent = scrubbedFinal.text;
 
       if (this.qualityService) {
         try {
@@ -1356,9 +1339,6 @@ export class KeyCortexQueryPipelineService {
         enrichedSystemPrompt += `\n\n${this.formatMemoryContextBlock(streamMemoryFragments)}`;
       }
 
-      const promptCanary = createPromptCanary();
-      enrichedSystemPrompt = appendPromptCanary(enrichedSystemPrompt, promptCanary);
-
       const baseTemperature =
         routeDecision.temperatureOverride ?? personalityConfig.temperature;
       const effectiveTemperature = Math.max(
@@ -1388,7 +1368,6 @@ export class KeyCortexQueryPipelineService {
       };
 
       let accumulatedText = '';
-      let canaryLeaked = false;
       let finalProvider: CortexProvider = query.provider ?? 'openai';
       let finalModel = '';
       let fallbackUsed = false;
@@ -1422,21 +1401,10 @@ export class KeyCortexQueryPipelineService {
 
         if (chunk.content) {
           accumulatedText += chunk.content;
-          const scrubbed = scrubPromptCanary(accumulatedText, promptCanary);
-          if (scrubbed.leaked) {
-            if (!canaryLeaked) {
-              this.logger.warn(
-                `[streamQuery][${correlationId}] Prompt canary detected in streamed response; redacted`,
-              );
-            }
-            canaryLeaked = true;
-            accumulatedText = scrubbed.text;
-          } else if (!canaryLeaked) {
-            yield {
-              type: 'text_delta',
-              content: chunk.content,
-            };
-          }
+          yield {
+            type: 'text_delta',
+            content: chunk.content,
+          };
         }
 
         if (chunk.toolCall) {
@@ -1497,13 +1465,6 @@ export class KeyCortexQueryPipelineService {
         return;
       }
 
-      if (canaryLeaked) {
-        yield {
-          type: 'text_delta',
-          content: PROMPT_CANARY_REDACTED_MESSAGE,
-        };
-      }
-
       // Execute any streamed tool calls through the same autonomy-checked helper
       // used by the non-streaming path.
       const collectedToolCalls = Array.from(toolCallBuffers.entries())
@@ -1537,16 +1498,10 @@ export class KeyCortexQueryPipelineService {
           );
 
           if (toolLoopResult?.content) {
-            const scrubbedLoop = scrubPromptCanary(toolLoopResult.content, promptCanary);
-            if (scrubbedLoop.leaked) {
-              this.logger.warn(
-                `[streamQuery][${correlationId}] Prompt canary detected in tool-loop response; redacted`,
-              );
-            }
-            accumulatedText += `\n\n${scrubbedLoop.text}`;
+            accumulatedText += `\n\n${toolLoopResult.content}`;
             yield {
               type: 'text_delta',
-              content: scrubbedLoop.text,
+              content: toolLoopResult.content,
             };
           }
 

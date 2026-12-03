@@ -11,13 +11,7 @@ import { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
 import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
 import { isReadOnlyTool } from '../ai/flow-tool-registry';
 import { keySafeMode, KEY_SAFE_MODE_REASON } from '../../core/config/env';
-import { createKeyRunBudget, toolCallBudgetRefusal } from '../ai/key-run-budget';
-import {
-  PROMPT_CANARY_TOOL_REFUSAL,
-  containsPromptCanary,
-  extractPromptCanaryFromMessages,
-  scrubPromptCanary,
-} from '../ai/key-prompt-canary';
+import { createKeyRunBudget, toolCallBudgetRefusal, type KeyRunBudget } from '../ai/key-run-budget';
 
 /**
  * Executes the LLM ↔ tool-call loop.
@@ -77,6 +71,10 @@ export class KeyCortexToolLoopService {
     private readonly autonomyLevelService?: AutonomyLevelService,
   ) {}
 
+  protected resolveRunBudget(): KeyRunBudget {
+    return createKeyRunBudget();
+  }
+
   async handleToolCalls(
     completionResult: any,
     messages: GatewayMessage[],
@@ -102,8 +100,7 @@ export class KeyCortexToolLoopService {
       correlationId: turnIdentity?.correlationId,
     };
 
-    const runBudget = createKeyRunBudget();
-    const promptCanary = extractPromptCanaryFromMessages(messages);
+    const runBudget = this.resolveRunBudget();
     let admittedCalls = 0;
 
     const toolMessages: GatewayMessage[] = [];
@@ -129,11 +126,32 @@ export class KeyCortexToolLoopService {
         continue;
       }
 
-      // P444 prompt canary guard: refuse any tool call whose arguments contain
-      // this turn's system-prompt canary token before governance or execution.
-      if (containsPromptCanary(tc.function?.arguments, promptCanary)) {
-        this.logger.warn(`[handleToolCalls] ${toolName} refused: prompt canary detected in tool arguments`);
-        result = { success: false, error: PROMPT_CANARY_TOOL_REFUSAL, notExecuted: true };
+      const args: Record<string, unknown> = parsed.args;
+
+      // 0. V1 tool allowlist gate (before budget admission, safety, and autonomy)
+      const v1Refusal = v1ToolRefusalReasonForInvocation(toolName, args);
+      if (v1Refusal) {
+        result = {
+          success: false,
+          error: v1Refusal,
+          requiresApproval: false,
+        };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+
+      // 0b. Operator safe mode gate (P444 / RR-KEY-SAFE-MODE): non-READ tools are
+      // refused before budget admission, safety, autonomy approval creation, or
+      // execution so a safe-mode refusal never consumes a run-budget slot.
+      if (keySafeMode() && !isReadOnlyTool(toolName)) {
+        this.logger.warn(`[handleToolCalls] ${toolName} refused: KEY_SAFE_MODE is active`);
+        result = {
+          success: false,
+          error: KEY_SAFE_MODE_REASON,
+          requiresApproval: false,
+          notExecuted: true,
+        };
         executedActions.push(this.buildActionResult(toolName, result));
         toolMessages.push(this.buildToolMessage(tc, result));
         continue;
@@ -151,36 +169,6 @@ export class KeyCortexToolLoopService {
         continue;
       }
       admittedCalls += 1;
-
-      const args: Record<string, unknown> = parsed.args;
-
-      // 0. V1 tool allowlist gate (before safety/autonomy approval creation)
-      const v1Refusal = v1ToolRefusalReasonForInvocation(toolName, args);
-      if (v1Refusal) {
-        result = {
-          success: false,
-          error: v1Refusal,
-          requiresApproval: false,
-        };
-        executedActions.push(this.buildActionResult(toolName, result));
-        toolMessages.push(this.buildToolMessage(tc, result));
-        continue;
-      }
-
-      // 0b. Operator safe mode gate (P444 / RR-KEY-SAFE-MODE): non-READ tools are
-      // refused before safety, autonomy approval creation, or execution.
-      if (keySafeMode() && !isReadOnlyTool(toolName)) {
-        this.logger.warn(`[handleToolCalls] ${toolName} refused: KEY_SAFE_MODE is active`);
-        result = {
-          success: false,
-          error: KEY_SAFE_MODE_REASON,
-          requiresApproval: false,
-          notExecuted: true,
-        };
-        executedActions.push(this.buildActionResult(toolName, result));
-        toolMessages.push(this.buildToolMessage(tc, result));
-        continue;
-      }
 
       // 1. Global safety gate (kill switch, daily caps, tier ceiling)
       const tool = this.toolRegistry.getTool(toolName);
@@ -288,6 +276,16 @@ export class KeyCortexToolLoopService {
       }
     }
 
+    // P444 / RR-KEY-RUN-BUDGET: the initial model call that requested toolCalls
+    // already consumed model call #1 of this turn. Only issue the follow-up
+    // synthesis call when maxModelCallsPerTurn permits it.
+    if (1 >= runBudget.maxModelCallsPerTurn) {
+      return {
+        content: completionResult.content ?? '',
+        actions: executedActions,
+      };
+    }
+
     // Re-call LLM with tool results to get final answer
     const finalMessages: GatewayMessage[] = [
       ...messages,
@@ -313,13 +311,8 @@ export class KeyCortexToolLoopService {
         responseFormat: { type: 'text' },
       });
 
-      const scrubbed = scrubPromptCanary(finalResult.content ?? '', promptCanary);
-      if (scrubbed.leaked) {
-        this.logger.warn('[handleToolCalls] Prompt canary detected in final model response; redacted');
-      }
-
       return {
-        content: scrubbed.text,
+        content: finalResult.content ?? '',
         actions: executedActions,
       };
     } catch (err: any) {

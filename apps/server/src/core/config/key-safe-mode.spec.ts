@@ -7,7 +7,8 @@
  *   - keyCronsDisabled() is true (autonomous producers stop).
  *   - AiOversightService.evaluate blocks every non-READ tool (!isReadOnlyTool)
  *     with 'KEY is in safe mode: it can read and answer but not act', while
- *     READ tools (e.g. fetch_business_summary) stay allowed.
+ *     READ tools (e.g. fetch_business_summary, and crm_search_contacts under
+ *     RR-TOOL-EFFECT-METADATA) stay allowed.
  *   - deriveControlRequirement returns DENY code SAFE_MODE for every capability.
  *   - KeyCortexToolLoopService.handleToolCalls refuses every non-READ tool
  *     before safety.check, autonomyOrchestrator.evaluate, and toolRegistry.execute.
@@ -20,7 +21,19 @@ import * as env from './env';
 import { AiOversightService } from '../../modules/ai/ai-oversight.service';
 import { deriveControlRequirement } from '../../modules/key-autonomy/action-boundary/control-clearance';
 import { KeyCortexToolLoopService } from '../../modules/key-cortex/key-cortex-tool-loop.service';
+import type { RouteDecision } from '../../modules/key-cortex/adaptive-router.service';
 import type { CortexQuery } from '../../modules/key-cortex/key-cortex.types';
+import type { PrismaService } from '../prisma/prisma.service';
+import type { AiExecutionLogService } from '../../modules/ai/ai-execution-log.service';
+import type { AiMemoryService } from '../../modules/ai/ai-memory.service';
+import type { RoleEngineService } from '../../modules/ai/role-engine.service';
+import type { ApprovalRoutingService } from '../../modules/ai/approval-routing.service';
+import type { JobRolePolicyService } from '../../modules/structure/job-role-policy.service';
+import type { ModelGatewayService } from '../../modules/ai/model-gateway.service';
+import type { KeyCortexToolRegistryService } from '../../modules/key-cortex/key-cortex-tool-registry.service';
+import type { AutonomyOrchestratorService } from '../../modules/key-autonomy/autonomy-orchestrator.service';
+import type { KeyAutonomySafetyService } from '../../modules/key-autonomy/key-autonomy-safety.service';
+import type { AutonomyLevelService } from '../../modules/key-autonomy/autonomy-level.service';
 
 const SAFE_MODE_REASON = 'KEY is in safe mode: it can read and answer but not act';
 const REPO_ROOT = resolve(__dirname, '../../../../..');
@@ -73,12 +86,12 @@ function makeOversight() {
   };
   const jobRolePolicy = { isToolAllowed: vi.fn().mockReturnValue(true) };
   return new AiOversightService(
-    prisma as any,
-    {} as any,
-    {} as any,
-    roleEngine as any,
-    {} as any,
-    jobRolePolicy as any,
+    prisma as unknown as PrismaService,
+    {} as unknown as AiExecutionLogService,
+    {} as unknown as AiMemoryService,
+    roleEngine as unknown as RoleEngineService,
+    {} as unknown as ApprovalRoutingService,
+    jobRolePolicy as unknown as JobRolePolicyService,
   );
 }
 
@@ -135,7 +148,7 @@ describe('P444 / RR-KEY-SAFE-MODE — partial operator safe mode', () => {
       expect(decision.reason, nonReadTool).toBe(SAFE_MODE_REASON);
     }
 
-    // Registered READ tools remain allowed under safe mode.
+    // Registered READ tools remain allowed under safe mode (crm_search_contacts reviewed read-only under RR-TOOL-EFFECT-METADATA).
     const readSummary = await oversight.evaluate('biz_1', 'fetch_business_summary');
     expect(readSummary.allowed).toBe(true);
     const readSearch = await oversight.evaluate('biz_1', 'crm_search_contacts');
@@ -207,13 +220,15 @@ describe('P444 / RR-KEY-SAFE-MODE — partial operator safe mode', () => {
     };
     const modelGateway = { complete: vi.fn().mockResolvedValue({ content: 'Safe mode response' }) };
     const loop = new KeyCortexToolLoopService(
-      modelGateway as any,
-      { client: {} } as any,
-      toolRegistry as any,
+      modelGateway as unknown as ModelGatewayService,
+      { client: {} } as unknown as PrismaService,
+      toolRegistry as unknown as KeyCortexToolRegistryService,
       undefined,
-      autonomyOrchestrator as any,
-      safety as any,
-      { resolve: vi.fn().mockResolvedValue({ level: 3, mode: 'pro_auto', maxAutoRiskTier: 3, label: 'test' }) } as any,
+      autonomyOrchestrator as unknown as AutonomyOrchestratorService,
+      safety as unknown as KeyAutonomySafetyService,
+      {
+        resolve: vi.fn().mockResolvedValue({ level: 3, mode: 'pro_auto', maxAutoRiskTier: 3, label: 'test' }),
+      } as unknown as AutonomyLevelService,
     );
 
     const query: CortexQuery = { text: 'create a task', businessId: 'biz_1', userId: 'u_1' };
@@ -225,9 +240,9 @@ describe('P444 / RR-KEY-SAFE-MODE — partial operator safe mode', () => {
       { toolCalls: calls },
       [],
       query,
-      {} as any,
+      {} as RouteDecision,
       { temperature: 0.5 },
-      'action_execution' as never,
+      'general',
       identity,
     );
 
@@ -235,7 +250,7 @@ describe('P444 / RR-KEY-SAFE-MODE — partial operator safe mode', () => {
     expect(safety.check).not.toHaveBeenCalled();
     expect(autonomyOrchestrator.evaluate).not.toHaveBeenCalled();
     expect(safeRes?.actions[0]).toMatchObject({ status: 'error', error: SAFE_MODE_REASON });
-    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<Record<string, any>>;
+    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<{ role: string; content: string }>;
     const toolMsg = finalMessages.find((m) => m.role === 'tool');
     expect(JSON.parse(toolMsg!.content)).toMatchObject({ success: false, error: SAFE_MODE_REASON });
 
@@ -245,9 +260,9 @@ describe('P444 / RR-KEY-SAFE-MODE — partial operator safe mode', () => {
       { toolCalls: calls },
       [],
       query,
-      {} as any,
+      {} as RouteDecision,
       { temperature: 0.5 },
-      'action_execution' as never,
+      'general',
       identity,
     );
     expect(toolRegistry.execute).toHaveBeenCalledTimes(1);

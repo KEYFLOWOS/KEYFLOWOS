@@ -15,9 +15,15 @@ import { FlowOrchestratorService, type FlowToolResult } from './flow-orchestrato
 import { RoleEngineService } from './role-engine.service';
 import { KeyActionBoundaryService } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { JobRolePolicyService } from '../structure/job-role-policy.service';
-import { ModelGatewayService } from './model-gateway.service';
+import { ModelGatewayService, type StreamChunk } from './model-gateway.service';
 import { KeyCortexToolLoopService } from '../key-cortex/key-cortex-tool-loop.service';
+import type { RouteDecision } from '../key-cortex/adaptive-router.service';
 import type { CortexQuery } from '../key-cortex/key-cortex.types';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { KeyCortexToolRegistryService } from '../key-cortex/key-cortex-tool-registry.service';
+import type { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrator.service';
+import type { KeyAutonomySafetyService } from '../key-autonomy/key-autonomy-safety.service';
+import type { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
 
 const BIZ = 'biz_p444_budget';
 const USER = 'u_p444_budget';
@@ -206,12 +212,12 @@ function makeCortexToolLoop() {
   };
   const modelGateway = { complete: vi.fn().mockResolvedValue({ content: 'Done' }) };
   const service = new KeyCortexToolLoopService(
-    modelGateway as any,
-    { client: {} } as any,
-    toolRegistry as any,
+    modelGateway as unknown as ModelGatewayService,
+    { client: {} } as unknown as PrismaService,
+    toolRegistry as unknown as KeyCortexToolRegistryService,
     undefined,
-    autonomyOrchestrator as any,
-    safety as any,
+    autonomyOrchestrator as unknown as AutonomyOrchestratorService,
+    safety as unknown as KeyAutonomySafetyService,
     {
       resolve: vi.fn().mockResolvedValue({
         level: 3,
@@ -219,7 +225,7 @@ function makeCortexToolLoop() {
         maxAutoRiskTier: 3,
         label: 'test',
       }),
-    } as any,
+    } as unknown as AutonomyLevelService,
   );
   return { service, toolRegistry, autonomyOrchestrator, safety, modelGateway };
 }
@@ -238,7 +244,9 @@ describe('P444 / RR-KEY-RUN-BUDGET — per-turn tool-call budget and gateway att
       expect(r.error).toBe(LIMIT_TEXT);
     }
 
-    const followUpCall = trackAndComplete.mock.calls[1][3] as { messages: Array<Record<string, any>> };
+    const followUpCall = trackAndComplete.mock.calls[1][3] as {
+      messages: Array<{ role: string; content: string }>;
+    };
     const toolMessages = followUpCall.messages.filter((m) => m.role === 'tool');
     expect(toolMessages).toHaveLength(12);
     for (const m of toolMessages.slice(8)) {
@@ -249,20 +257,22 @@ describe('P444 / RR-KEY-RUN-BUDGET — per-turn tool-call budget and gateway att
   it('[P444-BUDGET-02] RED-BEFORE: Flow streamChat() caps 12 tool calls at 8 executed and returns visible limit refusals for the remaining 4', async () => {
     const { orchestrator, executeTool, trackAndStream } = makeFlowOrchestrator(makeFlowCalls(12));
 
-    const chunks: any[] = [];
+    const chunks: Array<{ type: string; toolResults?: FlowToolResult[] }> = [];
     for await (const chunk of orchestrator.streamChat(BIZ, 'Summarize everything', [], undefined, undefined, undefined, undefined, USER)) {
-      chunks.push(chunk);
+      chunks.push(chunk as { type: string; toolResults?: FlowToolResult[] });
     }
 
     expect(executeTool).toHaveBeenCalledTimes(8);
     const toolResultsChunk = chunks.find((c) => c.type === 'tool_results');
     expect(toolResultsChunk?.toolResults).toHaveLength(12);
-    for (const r of toolResultsChunk.toolResults.slice(8)) {
+    for (const r of toolResultsChunk!.toolResults!.slice(8)) {
       expect(r.success).toBe(false);
       expect(r.error).toBe(LIMIT_TEXT);
     }
 
-    const followUpCall = trackAndStream.mock.calls[1][3] as { messages: Array<Record<string, any>> };
+    const followUpCall = trackAndStream.mock.calls[1][3] as {
+      messages: Array<{ role: string; content: string }>;
+    };
     const toolMessages = followUpCall.messages.filter((m) => m.role === 'tool');
     expect(toolMessages).toHaveLength(12);
     for (const m of toolMessages.slice(8)) {
@@ -284,9 +294,9 @@ describe('P444 / RR-KEY-RUN-BUDGET — per-turn tool-call budget and gateway att
       { toolCalls: calls },
       [],
       query,
-      {} as any,
+      {} as RouteDecision,
       { temperature: 0.5 },
-      'action_execution' as never,
+      'general',
       identity,
     );
 
@@ -299,7 +309,10 @@ describe('P444 / RR-KEY-RUN-BUDGET — per-turn tool-call budget and gateway att
       expect(a.error).toBe(LIMIT_TEXT);
     }
 
-    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<Record<string, any>>;
+    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<{
+      role: string;
+      content: string;
+    }>;
     const toolMessages = finalMessages.filter((m) => m.role === 'tool');
     expect(toolMessages).toHaveLength(12);
     for (const m of toolMessages.slice(8)) {
@@ -386,7 +399,7 @@ describe('P444 / RR-KEY-RUN-BUDGET — per-turn tool-call budget and gateway att
     ).rejects.toThrow();
     expect(callProvider).toHaveBeenCalledTimes(9);
 
-    const streamChunks: any[] = [];
+    const streamChunks: StreamChunk[] = [];
     for await (const chunk of gw.streamComplete({
       businessId: BIZ,
       taskCategory: 'general',

@@ -56,7 +56,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, isToolAllowedInV1, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolRefusalReason, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { createKeyRunBudget, toolCallBudgetRefusal } from './key-run-budget'; import { PROMPT_CANARY_TOOL_REFUSAL, appendPromptCanary, containsPromptCanary, createPromptCanary, scrubPromptCanary } from './key-prompt-canary';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { createKeyRunBudget, toolCallBudgetRefusal, type KeyRunBudget } from './key-run-budget'; import { keySafeMode, KEY_SAFE_MODE_REASON } from '../../core/config/env';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -2944,18 +2944,10 @@ ${triage.standingContext}`;
     // told. Graded by the thalamus so a greeting pays nothing for it.
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
 
-    const promptCanary = createPromptCanary();
-    const runBudget = createKeyRunBudget();
-    const guardReply = (text: string): string => {
-      const scrubbed = scrubPromptCanary(text, promptCanary);
-      if (scrubbed.leaked) {
-        this.logger.warn('Flow chat: prompt canary detected in assistant reply; redacted');
-      }
-      return scrubbed.text;
-    };
+    const runBudget = this.resolveRunBudget();
 
     const messages: GatewayMessage[] = [
-      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), promptCanary) },
+      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3136,7 +3128,7 @@ ${triage.standingContext}`;
 
       if (!assistantMessage.tool_calls || assistantMessage.tool_calls.length === 0) {
         return {
-          reply: guardReply(assistantMessage.content || 'I wasn\'t sure how to help with that. Could you rephrase?'),
+          reply: assistantMessage.content || 'I wasn\'t sure how to help with that. Could you rephrase?',
           usage,
         };
       }
@@ -3166,10 +3158,12 @@ ${triage.standingContext}`;
           refusedCalls.push(refused);
           continue;
         }
-        if (containsPromptCanary(tc.function.arguments, promptCanary)) {
-          this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, prompt canary detected in tool arguments`);
-          slots.push(this.refusedToolResult(tc.id, tc.function.name, PROMPT_CANARY_TOOL_REFUSAL));
-          const refused: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: PROMPT_CANARY_TOOL_REFUSAL };
+        // P444 / RR-KEY-SAFE-MODE: refuse non-READ tools before run-budget admission
+        // so safe-mode refusals never consume a budget slot.
+        if (keySafeMode() && !isReadOnlyTool(tc.function.name)) {
+          this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, KEY_SAFE_MODE is active`);
+          slots.push(this.refusedToolResult(tc.id, tc.function.name, KEY_SAFE_MODE_REASON));
+          const refused: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: KEY_SAFE_MODE_REASON };
           announcedCalls.push(refused);
           refusedCalls.push(refused);
           continue;
@@ -3267,7 +3261,7 @@ ${triage.standingContext}`;
         });
 
         return {
-          reply: guardReply(assistantMessage.content || 'I need your quick confirmation before proceeding with this action.'),
+          reply: assistantMessage.content || 'I need your quick confirmation before proceeding with this action.',
           toolCalls: announcedCalls,
           ...(refusedOnly.length ? { toolResults: refusedOnly } : {}),
           pendingConfirmations,
@@ -3281,6 +3275,19 @@ ${triage.standingContext}`;
         ({ tc, action }) => this.executeTool(businessId, tc.name, tc.arguments, tc.id, { planId: '', planStepId: '', role: detectedRole ?? undefined }, action),
       );
       const toolResults = fillToolResultSlots(slots, executedResults);
+      const onboardingCard = this.extractOnboardingCard(toolResults);
+
+      // P444 / RR-KEY-RUN-BUDGET: initial trackAndComplete used model call #1.
+      // Only issue the follow-up model call when maxModelCallsPerTurn allows it.
+      if (1 >= runBudget.maxModelCallsPerTurn) {
+        return {
+          reply: assistantMessage.content || 'Done! The action was completed successfully.',
+          toolCalls: announcedCalls,
+          toolResults,
+          card: onboardingCard,
+          usage,
+        };
+      }
 
       let followUpGateway: Awaited<ReturnType<AiUsageService['trackAndComplete']>>;
       try {
@@ -3323,11 +3330,7 @@ ${triage.standingContext}`;
         throw followUpError;
       }
 
-      const finalReply = guardReply(
-        followUpGateway.content || 'Done! The action was completed successfully.',
-      );
-
-      const onboardingCard = this.extractOnboardingCard(toolResults);
+      const finalReply = followUpGateway.content || 'Done! The action was completed successfully.';
 
       return {
         reply: finalReply,
@@ -3498,11 +3501,10 @@ ${triage.standingContext}`;
     // told. Graded by the thalamus so a greeting pays nothing for it.
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
 
-    const promptCanary = createPromptCanary();
-    const runBudget = createKeyRunBudget();
+    const runBudget = this.resolveRunBudget();
 
     const messages: GatewayMessage[] = [
-      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), promptCanary) },
+      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3670,11 +3672,6 @@ ${triage.standingContext}`;
 
         if (chunk.type === 'content_delta' && chunk.content) {
           fullContent += chunk.content;
-          const scrubbed = scrubPromptCanary(fullContent, promptCanary);
-          if (scrubbed.leaked) {
-            this.logger.warn('Flow stream chat: prompt canary detected in streamed reply; redacted');
-            fullContent = scrubbed.text;
-          }
           // Yield cumulative content so clients can render with replace
           // semantics (raw provider deltas are fragments).
           yield { type: 'content_delta', content: shown(fullContent) };
@@ -3750,10 +3747,12 @@ ${triage.standingContext}`;
           announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: toolArgumentsRefusal(acc.name) });
           continue;
         }
-        if (containsPromptCanary(acc.arguments, promptCanary)) {
-          this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, prompt canary detected in tool arguments`);
-          slots.push(this.refusedToolResult(acc.id, acc.name, PROMPT_CANARY_TOOL_REFUSAL));
-          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: PROMPT_CANARY_TOOL_REFUSAL });
+        // P444 / RR-KEY-SAFE-MODE: refuse non-READ tools before run-budget admission
+        // so safe-mode refusals never consume a budget slot.
+        if (keySafeMode() && !isReadOnlyTool(acc.name)) {
+          this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, KEY_SAFE_MODE is active`);
+          slots.push(this.refusedToolResult(acc.id, acc.name, KEY_SAFE_MODE_REASON));
+          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: KEY_SAFE_MODE_REASON });
           continue;
         }
         if (toolCalls.length >= runBudget.maxToolCallsPerResponse) {
@@ -3902,63 +3901,62 @@ ${triage.standingContext}`;
           yield { type: 'card', card: onboardingCard };
         }
 
-        const followUpMessages: GatewayMessage[] = [
-          ...messages,
-          {
-            role: 'assistant' as const,
-            content: fullContent || null,
-            tool_calls: rawToolCalls,
-          },
-          ...toolResults.map((result) => ({
-            role: 'tool' as const,
-            tool_call_id: result.toolCallId,
-            content: JSON.stringify(result.success ? result.result : { error: result.error }),
-          })),
-        ];
+        // P444 / RR-KEY-RUN-BUDGET: initial trackAndStream used model call #1.
+        // Only issue the follow-up stream call when maxModelCallsPerTurn allows it.
+        if (1 < runBudget.maxModelCallsPerTurn) {
+          const followUpMessages: GatewayMessage[] = [
+            ...messages,
+            {
+              role: 'assistant' as const,
+              content: fullContent || null,
+              tool_calls: rawToolCalls,
+            },
+            ...toolResults.map((result) => ({
+              role: 'tool' as const,
+              tool_call_id: result.toolCallId,
+              content: JSON.stringify(result.success ? result.result : { error: result.error }),
+            })),
+          ];
 
-        const followUpStream = this.aiUsage.trackAndStream(
-          businessId,
-          undefined,
-          'flow_chat_stream',
-          {
-            messages: withUntrustedContentRuleWhereFenced(followUpMessages),
-            maxTokens: 500,
-            temperature: 0.7,
-          },
-        );
+          const followUpStream = this.aiUsage.trackAndStream(
+            businessId,
+            undefined,
+            'flow_chat_stream',
+            {
+              messages: withUntrustedContentRuleWhereFenced(followUpMessages),
+              maxTokens: 500,
+              temperature: 0.7,
+            },
+          );
 
-        for await (const chunk of followUpStream) {
-          if (chunk.type === 'content_delta' && chunk.content) {
-            followUpContent += chunk.content;
-            const scrubbed = scrubPromptCanary(followUpContent, promptCanary);
-            if (scrubbed.leaked) {
-              this.logger.warn('Flow stream chat: prompt canary detected in follow-up reply; redacted');
-              followUpContent = scrubbed.text;
+          for await (const chunk of followUpStream) {
+            if (chunk.type === 'content_delta' && chunk.content) {
+              followUpContent += chunk.content;
+              // Cumulative, continuing from the pre-tool text so the client
+              // can keep rendering with replace semantics.
+              const combined = fullContent ? `${fullContent}\n\n${followUpContent}` : followUpContent;
+              yield { type: 'content_delta', content: shown(combined) };
             }
-            // Cumulative, continuing from the pre-tool text so the client
-            // can keep rendering with replace semantics.
-            const combined = fullContent ? `${fullContent}\n\n${followUpContent}` : followUpContent;
-            yield { type: 'content_delta', content: shown(combined) };
-          }
-          // RR-STREAM-ERROR-NO-EFFECTS review SEC-B / FU-FLOW-SAVE-EXECUTED-TOOL-TURN (D-261):
-          // A follow-up that ended in an error is NOT finalized as an answer and
-          // never saves partial follow-up text, but DOES persist the executed tool
-          // turn (marked failed) so a retry sees the writes that already ran.
-          if (chunk.type === 'error') {
-            await this.saveFailedToolTurn(
-              businessId,
-              effectiveSessionId,
-              conversationHistory,
-              message,
-              attachmentContext,
-              attachments,
-              announcedCalls,
-              toolResults,
-              userId,
-            );
-            followUpCompleted = true;
-            yield { type: 'error', error: chunk.error };
-            return;
+            // RR-STREAM-ERROR-NO-EFFECTS review SEC-B / FU-FLOW-SAVE-EXECUTED-TOOL-TURN (D-261):
+            // A follow-up that ended in an error is NOT finalized as an answer and
+            // never saves partial follow-up text, but DOES persist the executed tool
+            // turn (marked failed) so a retry sees the writes that already ran.
+            if (chunk.type === 'error') {
+              await this.saveFailedToolTurn(
+                businessId,
+                effectiveSessionId,
+                conversationHistory,
+                message,
+                attachmentContext,
+                attachments,
+                announcedCalls,
+                toolResults,
+                userId,
+              );
+              followUpCompleted = true;
+              yield { type: 'error', error: chunk.error };
+              return;
+            }
           }
         }
         followUpCompleted = true;
@@ -3998,9 +3996,13 @@ ${triage.standingContext}`;
     }
   }
 
+  protected resolveRunBudget(): KeyRunBudget {
+    return createKeyRunBudget();
+  }
+
   /**
    * RR-TOOL-ARGS-MALFORMED-NEVER-RUN: the tool result of a call refused before
-   * execution (malformed arguments, prompt canary guard, or run-budget cap).
+   * execution (malformed arguments, operator safe mode, or run-budget cap).
    * It is shaped like any failed FlowToolResult (so the turn's results, the
    * saved session and the follow-up messages carry it), and `notExecuted` says
    * that nothing ran.

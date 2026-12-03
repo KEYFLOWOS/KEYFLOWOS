@@ -1777,6 +1777,11 @@
       "packet": "V1-92 (FU-LIST-CREDIT-AWARE-REMAINING, Journey H)"
     },
     {
+      "prefix": "v72f_",
+      "owner": "apps/server/test/key-safe-mode.integration.test.ts",
+      "packet": "V1-72 (RR-KEY-SAFE-MODE)"
+    },
+    {
       "prefix": "v72k_",
       "owner": "apps/server/test/key-learning-outcome-semantics.integration.test.ts",
       "packet": "V1-72 (RR-LEARNING-OUTCOME-SEMANTICS)"
