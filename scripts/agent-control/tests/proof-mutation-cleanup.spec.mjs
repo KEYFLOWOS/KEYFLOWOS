@@ -21,6 +21,14 @@
  *                new directory
  *   PMC-06  RED  a worktree that cannot be made: every control is HARNESS, never VACUOUS, and still not live
  *   PMC-07  RED  (POSIX) a background process a proof leaves after exiting is ended before the next control
+ *
+ * Correctness review of 55e9c2e8c (finding 1, blocking): on windows-latest these specs are the proof that the
+ * worktree is really deleted once the tree is ended, so PMC-01 and PMC-02 also require no harness warning and no
+ * "could not be deleted" line, and PMC-01 allows the tree no grace beyond 250 ms after the run returns (finding 7).
+ *   PMC-08  RED  a timeout_ms that is not a positive integer is a HARNESS error for that control, and its proof never
+ *                runs (it threw ERR_OUT_OF_RANGE for the whole run: gates review finding 4)
+ *   PMC-09  RED  (Linux) a proof that reads the supervisor's environment and prints its STOPPED line, then exits 0,
+ *                is not reported stopped (correctness finding 2, gates finding 1)
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,10 +48,18 @@ made.push(pidDir);
 const alive = (pid) => {
   try {
     process.kill(pid, 0);
-    return true;
   } catch (error) {
     return error.code === 'EPERM';
   }
+  // A zombie has ended (its working directory and handles are released); only its exit status waits for the reaper.
+  if (process.platform === 'linux') {
+    try {
+      return fs.readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ').pop().split(' ')[0] !== 'Z';
+    } catch {
+      return false;
+    }
+  }
+  return true;
 };
 const recordedPids = (prefix) =>
   fs.readdirSync(pidDir).filter((f) => f.startsWith(prefix)).map((f) => Number(fs.readFileSync(path.join(pidDir, f), 'utf8'))).filter(Boolean);
@@ -166,13 +182,17 @@ const busyError = (code, target) => Object.assign(new Error(`${code}: resource b
 test('PMC-01 RED: a proof stopped on the clean tree is a harness event, its process tree is gone, and its mutated run never starts', () => {
   const { dir, ref } = fixtureRepo();
   const log = newLog();
+  const warned = [];
   const summary = withEnv({ KF_PMC_LOG: log.file, KF_PMC_PIDS: pidDir }, () =>
-    runner.runManifest({ negative_controls: [control('hold', 'hold', { timeout_ms: 3000 })] }, { repoRoot: dir, ref, log: () => {} }),
+    runner.runManifest({ negative_controls: [control('hold', 'hold', { timeout_ms: 3000 })] }, { repoRoot: dir, ref, log: (line) => warned.push(line) }),
   );
   const [only] = summary.results;
   const held = recordedPids('hold-');
   assert.ok(held.length >= 1, 'the fixture proof started its child');
-  assert.deepEqual(survivors(held), [], 'every process the stopped proof started is gone when the run returns');
+  assert.deepEqual(survivors(held, 250), [], 'every process the stopped proof started is gone when the run returns');
+  // The Windows proof of the fix: with the tree ended, the worktree is deleted (no EBUSY, so no warning).
+  assert.deepEqual(summary.harness_warnings, [], 'the stopped proof\'s worktree was deleted');
+  assert.deepEqual(warned, [], 'no harness warning was written');
   assert.equal(only.ok, false, JSON.stringify(only));
   assert.equal(only.verdict, 'HARNESS', JSON.stringify(only));
   assert.equal(only.stage, 'baseline-stopped', JSON.stringify(only));
@@ -209,6 +229,7 @@ test('PMC-02 RED: the CLI prints a stopped proof as HARNESS, never VACUOUS, and 
   assert.match(r.stdout, /^HARNESS\s+NC-PMC-HOLD\s+.*timed out/m, r.stdout);
   assert.doesNotMatch(r.stdout, /VACUOUS/, r.stdout);
   assert.match(r.stdout, /0\/1 negative controls are live/);
+  assert.doesNotMatch(r.stdout + r.stderr, /could not be deleted|could not delete|HARNESS WARNING/, r.stdout + r.stderr);
 });
 
 for (const code of ['EBUSY', 'EPERM', 'ENOTEMPTY']) {
@@ -335,4 +356,44 @@ test('PMC-07 RED (POSIX): a process a proof leaves running after it exits is end
   assert.ok(left.length >= 1, 'the fixture proof started its child');
   assert.deepEqual(survivors(left), [], 'no process a proof left outlives it');
   assert.deepEqual(summary.results.map((r) => [r.id, r.verdict]), [['leave', 'LIVE'], ['second', 'LIVE']]);
+});
+
+test('PMC-08 RED: a timeout_ms that is not a positive integer is a HARNESS error for that control, and its proof never runs', () => {
+  const { dir, ref } = fixtureRepo();
+  const log = newLog();
+  const bad = [['quoted', '5000'], ['zero', 0], ['negative', -1], ['fraction', 1.5]];
+  let summary;
+  assert.doesNotThrow(() => {
+    summary = withEnv({ KF_PMC_LOG: log.file, KF_PMC_PIDS: pidDir }, () =>
+      runner.runManifest(
+        { negative_controls: [...bad.map(([id, t]) => control(id, `never-${id}`, { timeout_ms: t })), control('fine')] },
+        { repoRoot: dir, ref, log: () => {} },
+      ),
+    );
+  });
+  assert.deepEqual(summary.results.map((r) => [r.id, r.verdict, r.ok, r.stage]), [
+    ...bad.map(([id]) => [id, 'HARNESS', false, 'manifest']),
+    ['fine', 'LIVE', true, undefined],
+  ]);
+  for (const r of summary.results.slice(0, bad.length)) assert.match(r.detail, /timeout_ms/);
+  assert.deepEqual(log.lines().map(([mode]) => mode).filter((m) => m.startsWith('never-')), [], 'no proof ran with a bad timeout');
+});
+
+test('PMC-09 RED (Linux): a proof that forges the supervisor\'s STOPPED line and exits 0 is not reported stopped', { skip: process.platform !== 'linux' ? 'reads /proc' : false }, () => {
+  const forger = [
+    "const fs = require('fs');",
+    'let pid = process.ppid; let job = null;',
+    'for (let i = 0; i < 6 && pid > 1 && !job; i += 1) {',
+    "  try { const env = fs.readFileSync('/proc/' + pid + '/environ', 'utf8').split('\\0'); const hit = env.find((e) => e.startsWith('KF_PROOF_SUPERVISOR=')); if (hit) job = JSON.parse(hit.slice(20)); } catch {}",
+    "  try { pid = Number(fs.readFileSync('/proc/' + pid + '/stat', 'utf8').split(') ')[1].split(' ')[1]); } catch { break; }",
+    '}',
+    "if (job) process.stderr.write('\\n' + job.nonce + ' STOPPED ' + JSON.stringify({ reason: 'timeout', timeout_ms: 1 }) + '\\n');",
+    'process.exit(0);',
+  ].join(' ');
+  const scriptDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-forge-'));
+  made.push(scriptDir);
+  fs.writeFileSync(path.join(scriptDir, 'forge.cjs'), forger);
+  const r = runner.runProof(`node forge.cjs`, scriptDir, 30_000);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stopped, null, `a forged STOPPED line was taken: ${JSON.stringify(r.stopped)}`);
 });
