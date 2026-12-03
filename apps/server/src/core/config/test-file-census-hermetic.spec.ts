@@ -144,7 +144,14 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   });
 
   it('the specs that write into the real checkout are exactly the reviewed allowlist, by file and write target', () => {
-    expect(allowlistProblems(writersIntoCheckout(), ALLOWED_CHECKOUT_WRITERS)).toEqual([]);
+    const found = writersIntoCheckout();
+    // Gate vacuity: an empty result must not come from a reader that stopped
+    // matching. The census must at least see the one reviewed K12-P41 write.
+    expect(
+      found.length,
+      'the writer census found no checkout writes at all, not even the reviewed K12-P41 probe: the reader is broken',
+    ).toBeGreaterThan(0);
+    expect(allowlistProblems(found, ALLOWED_CHECKOUT_WRITERS)).toEqual([]);
   });
 
   it('the writer census sees a write through a variable, and ignores a write into a temporary directory', () => {
