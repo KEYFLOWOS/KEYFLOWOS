@@ -55,10 +55,11 @@ only this file.**
    7359139891) and B2 R7 (`32e8977c5`, 7361540615) wait for reviews against the private brief
    `IA-012-R7-PACKET-B-FIX-BRIEF.md`; A does not merge without B. V1-FU-BLUEPRINT-LEGAL-OWNERSHIP got
    CHANGES_REQUESTED (#273 7377283717) and waits on the server lane; POOL-CONTENTION (`ad71e3ff2`) is reviewed after
-   it. P161, P444, P443 and P441 still owe fixes (#273 7363553508 and 7363650830).
-4. **Next for the Claude lane:** reviews of IA-012 B1 and B2 (stacked on A); delta reviews as the server lane returns
+   it (fix: fixture prefixes, the one server writer for acceptance, BLU-01/02/07 coverage). P161, P444, P443 and P441 still owe fixes (#273 7363553508 and 7363650830).
+4. **Next for the Claude lane:** reviews of IA-012 B1 and B2 after A R8 returns (the ledger blocks B on A); delta reviews as the server lane returns
    (IA-012 A R8, LEGAL-OWNERSHIP, P161, P444, P443, P441); JOURNEYS-GREEN in failure order: the CATALOG-1 chain
-   (`pkt/V1-CATALOG-1-SERVER` and `-WEB` exist; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
+   (`pkt/V1-CATALOG-1-SERVER` is fully in main; `pkt/V1-CATALOG-1-WEB` is 34 commits ahead and far behind, from
+   2026-11-26, so it needs R&D on what is left before a rebuild; then SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB and
    QUICK-SALE-WEB, #273 7372750796), CATALOG-GAPS, KEY-JOURNEY-K (check each with `bundle.mjs`);
    V1-GENOME-SURFACES-REVENUE (R&D first); the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine:** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",

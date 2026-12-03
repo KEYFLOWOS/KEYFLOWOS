@@ -154,16 +154,17 @@
    "lane": "server",
    "priority": "P1",
    "party": "antigravity",
-   "stage": "returned",
-   "waiting_on": "claude",
+   "stage": "changes_requested",
+   "waiting_on": "antigravity",
    "branch": "pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
    "head": "b4b9fa960",
    "evidence": [
     "#273 7318786787",
-    "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)"
+    "RETURN #273 7362028797 (RED 959060832, FIX b4b9fa960; based on main 35f547a9f)",
+    "reviews CHANGES_REQUESTED (correctness and security), #273 7377283717"
    ],
    "blocked_by": [],
-   "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)",
+   "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews",
    "since": "2026-12-02"
   },
   {
@@ -933,7 +934,8 @@
    "evidence": [
     "R&D RND-D-V1-JOURNEYS section 3.8",
     "E6 RED 36d6e0c10, FIX 19cc0fa0e; E7 RED 8f4c5fb9c, FIX 14408ca14 (deviation: lane web -> both per RND-D 3.8); follow-ups 3f3ece4c0, test-lint typing ec4d6395f",
-    "RETURN #273 7379397196; reviews ACCEPT (both, with two deltas); wave M222, PR #432"
+    "RETURN #273 7379397196; reviews ACCEPT (both, with two deltas); wave M222, PR #432",
+    "final reviewed head ec4d6395f: both reviews CONFIRMED in .agent-control/waves/v1-wave-m222.yaml"
    ],
    "blocked_by": [],
    "aliases": [
@@ -2947,7 +2949,7 @@
    "status": "todo",
    "rnd": {
     "cluster": null,
-    "state": "needed"
+    "state": "not_needed"
    },
    "id": "FU-AUTONOMOUS-LOOP-RECREATE",
    "title": "The D-391 scheduled loop is bound to one session and its runs fail with access denied (2026-12-03): recreate it per ORCHESTRATOR-TAKEOVER.md section 3 in whichever session holds the Claude lane, and check its last run each tick",

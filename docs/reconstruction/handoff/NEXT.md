@@ -29,6 +29,7 @@ Nothing waiting.
 3. **P441** (P1, changes_requested): fix on the D-400 basis (only dated-evidence defaults) and post a RETURN naming spec source, tests with counts and the lint:tests count
 4. **P443** (P1, changes_requested): fix on the D-400 basis (no numeric per-plan caps) and post a RETURN naming spec source, tests with counts and the lint:tests count
 5. **P444** (P1, changes_requested): fix and return for a delta review; the canary part moves to its own packet
+6. **V1-FU-BLUEPRINT-LEGAL-OWNERSHIP** (P1, changes_requested): server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews
 
 Blocked: V1-E4-POLICY-STATES (on V1-FU-BLUEPRINT-POOL-CONTENTION); WEB-IA012-APPROVALS (on IA-012-B)
 
@@ -47,8 +48,7 @@ Starts next when there is room (capacity now 5):
 1. **JOURNEYS-GREEN** (P0, claimed): next fix packets: the CATALOG-1 chain (CATALOG-1 server and web, SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, then QUICK-SALE-WEB, 15), CATALOG-GAPS (6), KEY-JOURNEY-K (4), VAT-BASICS web, CLAIM-LOOP web (2 each); then add e2e-live to the gating verdict
 2. **V1-GENOME-SURFACES-REVENUE** (P0, ready): R&D first (D-398): compare the old branch with main, list what of the scope is not on main, then build only that; do not rebuild the server half
 3. **BOARD-REFRESH** (P1, ready): generate the board from WORK-LEDGER.json instead of hand edits
-4. **V1-FU-BLUEPRINT-LEGAL-OWNERSHIP** (P1, returned): Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)
-5. **V1-INVOICE-SHARE-DOORS** (P1, queued): PR #432 in the merge queue; then a live journey run on main covers E6 and E7
+4. **V1-INVOICE-SHARE-DOORS** (P1, queued): PR #432 in the merge queue; then a live journey run on main covers E6 and E7
 
 Blocked: IA-012-B (on IA-012-A); V1-FU-BLUEPRINT-POOL-CONTENTION (on V1-FU-BLUEPRINT-LEGAL-OWNERSHIP)
 

@@ -25,12 +25,6 @@
      "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
     },
     {
-     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
-     "priority": "P1",
-     "stage": "returned",
-     "next_action": "Claude lane: two reviews at b4b9fa960 (based on main 35f547a9f, not stacked on IA-012)"
-    },
-    {
      "id": "V1-INVOICE-SHARE-DOORS",
      "priority": "P1",
      "stage": "queued",
@@ -83,6 +77,12 @@
      "priority": "P1",
      "stage": "changes_requested",
      "next_action": "fix and return for a delta review; the canary part moves to its own packet"
+    },
+    {
+     "id": "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "server lane: merge main and take unused fixture prefixes (POOL-CONTENTION needs the same); route disclaimer acceptance through the one server writer that stamps time and actor; restore the BLU-01, BLU-02 and BLU-07 cases; do not overwrite a stored acceptance time; then Claude-lane delta reviews"
     }
    ],
    "blocked": [
@@ -393,7 +393,7 @@
    {
     "id": "FU-AUTONOMOUS-LOOP-RECREATE",
     "priority": "P1",
-    "state": "needed"
+    "state": "not_needed"
    },
    {
     "id": "FU-KEY-CORTEX-TOOL-SIGHT",
