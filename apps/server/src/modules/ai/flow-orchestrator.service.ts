@@ -9770,6 +9770,14 @@ ${triage.standingContext}`;
     return keyToolSightFor(this.prisma, businessId, given, this.toolSightOptions());
   }
 
+  /**
+   * The business's tool sight, for a surface that builds its own menu or instructions (the inbound conversation,
+   * the phone receptionist; memberless-handoff.ts) and carries it into dispatch as `action.toolSight`.
+   */
+  toolSightFor(businessId: string): Promise<KeyToolSight> {
+    return this.resolveToolSight(businessId);
+  }
+
   private toolSightOptions() {
     let legacyModules: LegacyModulesService | null;
     try {

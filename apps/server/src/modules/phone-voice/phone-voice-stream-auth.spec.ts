@@ -51,6 +51,7 @@ import { PhoneVoiceService } from './phone-voice.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { keyToolSightOf } from '../ai/key-tool-sight';
 
 const STREAM_PATH = '/api/v1/cortex/phone/stream';
 const INBOUND_PATH = '/api/v1/cortex/phone/inbound';
@@ -86,6 +87,10 @@ let svc: PhoneVoiceService;
 let sessions: Opened[];
 let openSession: ReturnType<typeof vi.fn>;
 let executeToolByName: ReturnType<typeof vi.fn>;
+// KEY-TOOL-DOMAIN-HIDE (D-399): the receptionist's menu is built from the business's tool sight, resolved for the
+// token tenant. These cases prove the tenant binding, so the sight sees the helpdesk module whole (no v1 business
+// does; memberless-handoff-honesty.spec.ts proves the v1 menu) and helpdesk_create_ticket stays on the menu.
+let toolSightFor: ReturnType<typeof vi.fn>;
 let blueprintLookup: ReturnType<typeof vi.fn>;
 let transcriptWrite: ReturnType<typeof vi.fn>;
 const clients: WebSocket[] = [];
@@ -193,13 +198,14 @@ beforeAll(async () => {
     return { sendAudio: vi.fn(), close: vi.fn() };
   });
   executeToolByName = vi.fn(async () => ({ ok: true }));
+  toolSightFor = vi.fn(async (businessId: string) => keyToolSightOf(businessId, (m) => (m.key === 'helpdesk' ? 'full' : 'off')));
   blueprintLookup = vi.fn(async () => null);
   transcriptWrite = vi.fn(async () => ({ count: 1 }));
 
   svc = new PhoneVoiceService(
     { httpAdapter: { getHttpServer: () => server } } as never,
     { openSession } as never,
-    { executeToolByName } as never,
+    { executeToolByName, toolSightFor } as never,
     {
       client: {
         businessBlueprint: { findUnique: blueprintLookup },
@@ -224,6 +230,7 @@ beforeEach(() => {
   sessions.length = 0;
   openSession.mockClear();
   executeToolByName.mockClear();
+  toolSightFor.mockClear();
   blueprintLookup.mockClear();
   transcriptWrite.mockClear();
 });
@@ -340,6 +347,7 @@ describe('the media stream binds its tenant from the token only', () => {
     expect(await closedWithin(closed, 100)).toBeNull();
     expect(blueprintLookup).toHaveBeenCalledTimes(1);
     expect(blueprintLookup.mock.calls[0][0].where).toEqual({ businessId: BIZ_A });
+    expect(toolSightFor.mock.calls).toEqual([[BIZ_A]]);
 
     await sessions[0].events.onFunctionCall('calendar_check_conflicts', 'fc_1', '{"start":"2026-03-01T10:00:00Z","end":"2026-03-01T11:00:00Z"}');
     expect(executeToolByName).toHaveBeenCalledTimes(1);
@@ -438,6 +446,7 @@ describe('tools on the phone stream', () => {
     await events.onFunctionCall('helpdesk_create_ticket', 'fc_t', '{"title":"Leaking tap"}');
     expect(executeToolByName).toHaveBeenCalledWith(BIZ_A, 'helpdesk_create_ticket', { title: 'Leaking tap' }, {
       surface: 'PHONE_STREAM',
+      toolSight: expect.objectContaining({ businessId: BIZ_A }),
     });
   });
 

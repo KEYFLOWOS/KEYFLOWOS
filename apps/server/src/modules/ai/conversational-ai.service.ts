@@ -14,7 +14,29 @@ import { CalendarIntelligenceService } from './calendar-intelligence.service';
 import { UnifiedInboxService } from './unified-inbox.service';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
 import { AiUsageService } from './ai-usage.service';
-import { MEMBERLESS_KEY_TOOLS, MEMBERLESS_KEY_TOOL_NAMES, memberlessKeyToolRefusal } from './memberless-key-tools';
+import { MEMBERLESS_KEY_TOOLS, memberlessKeyToolRefusal } from './memberless-key-tools';
+import type { KeyToolSight } from './key-tool-sight';
+import {
+  MEMBERLESS_HANDOFF_TOOL,
+  contactRouteText,
+  memberlessHandoffOffered,
+  memberlessKeyToolNamesFor,
+  noHandoffReply,
+  promisesHumanFollowUp,
+  readBusinessContactRoute,
+  type BusinessContactRoute,
+} from './memberless-handoff';
+
+/**
+ * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01; memberless-handoff.ts): what one inbound turn may offer and promise. The
+ * business's tool sight, resolved once per turn and carried into dispatch; whether it admits the hand-off; and,
+ * when it does not, the business's own contact route, which the prompt and the reply give instead of a follow-up.
+ */
+interface InboundTurnSight {
+  toolSight: KeyToolSight;
+  handoff: boolean;
+  contactRoute: BusinessContactRoute | null;
+}
 
 export interface ConversationalContext {
   businessId: string;
@@ -96,8 +118,12 @@ export class ConversationalAIService {
     // Build context about the business
     const businessContext = await this.buildBusinessContext(ctx.businessId);
 
+    // KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): what this business's sight lets the turn offer and promise.
+    const turn = await this.inboundTurnSight(ctx.businessId);
+
     // Analyze message with AI using role-specific prompt
-    const analysis = await this.analyzeMessage(ctx, history, businessContext, detectedRole);
+    const analysis = await this.analyzeMessage(ctx, history, businessContext, detectedRole, turn);
+    analysis.reply = this.honestReply(analysis.reply, turn);
 
     // Execute actions if auto-approved
     const executedActions: ConversationalAction[] = [];
@@ -107,6 +133,12 @@ export class ConversationalAIService {
       // for a human (requiresConfirmation), never run. executeTool refuses it too (memberScopeRefusal), before
       // dispatch: this is the menu, that is the door.
       if (action.toolName && memberlessKeyToolRefusal(action.toolName, action.payload, 'INBOUND_CONVERSATION')) {
+        executedActions.push({ ...action, requiresConfirmation: true });
+        continue;
+      }
+      // KEY-TOOL-DOMAIN-HIDE: a tool this business's sight refuses (the hand-off, for a business that does not see
+      // helpdesk) is not offered in the prompt and not run; the dispatcher would refuse it too.
+      if (action.toolName && turn.toolSight.refusal(action.toolName, action.payload)) {
         executedActions.push({ ...action, requiresConfirmation: true });
         continue;
       }
@@ -124,7 +156,7 @@ export class ConversationalAIService {
 
       if (decision.autoApproved && action.confidence > 0.75) {
         try {
-          const result = await this.executeAction(ctx.businessId, action);
+          const result = await this.executeAction(ctx.businessId, action, turn.toolSight);
           executedActions.push({ ...action, ...result });
         } catch (err: any) {
           this.logger.error(`Action ${action.action} failed: ${(err as Error).message}`);
@@ -180,15 +212,34 @@ export class ConversationalAIService {
   async generateReply(ctx: ConversationalContext): Promise<string> {
     const history = await this.loadThreadHistory(ctx);
     const businessContext = await this.buildBusinessContext(ctx.businessId);
-    const analysis = await this.analyzeMessage(ctx, history, businessContext);
-    return analysis.reply;
+    const turn = await this.inboundTurnSight(ctx.businessId);
+    const analysis = await this.analyzeMessage(ctx, history, businessContext, undefined, turn);
+    return this.honestReply(analysis.reply, turn);
+  }
+
+  /** The business's sight for this turn, and its contact route when the sight refuses the hand-off. */
+  private async inboundTurnSight(businessId: string): Promise<InboundTurnSight> {
+    const toolSight = await this.flowOrchestrator.toolSightFor(businessId);
+    const handoff = memberlessHandoffOffered(toolSight);
+    const contactRoute = handoff ? null : await readBusinessContactRoute(this.prisma, businessId);
+    return { toolSight, handoff, contactRoute };
+  }
+
+  /**
+   * The reply the customer sees. With no hand-off nothing a human will see is recorded, so a reply that promises a
+   * follow-up is replaced by one that gives the business's own contact route.
+   */
+  private honestReply(reply: string, turn: InboundTurnSight): string {
+    if (turn.handoff || !promisesHumanFollowUp(reply)) return reply;
+    return noHandoffReply(turn.contactRoute ?? {});
   }
 
   private async analyzeMessage(
     ctx: ConversationalContext,
     history: Array<{ role: string; content: string; timestamp: Date }>,
     businessContext: string,
-    role?: BusinessRole,
+    role: BusinessRole | undefined,
+    turn: InboundTurnSight,
   ): Promise<ConversationalResponse> {
     // Check if message is booking-related and fetch available slots
     let calendarContext = '';
@@ -217,6 +268,20 @@ export class ConversationalAIService {
       ? `\n\nROLE: You are acting as the ${roleDef.name}.\nTONE: ${roleDef.tone}\nPRIORITIES: ${roleDef.priorities.join(', ')}\nGREETING: ${roleDef.greeting}\nSIGN-OFF: ${roleDef.signOff}`
       : '';
 
+    // KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): the tools the model may name are the allowlist as this business's
+    // sight offers it, and the hand-off (its rule and its example) only when the sight admits it.
+    const toolNames = memberlessKeyToolNamesFor(turn.toolSight);
+    const route = contactRouteText(turn.contactRoute ?? {});
+    const handoffRule = turn.handoff
+      ? ''
+      : `\n8. No one on the team is notified from this conversation. Never say that the team, a person or anyone will get back to, call, contact or follow up with the customer. When the customer needs a person, tell them to ${route}.`;
+    const exampleAction = turn.handoff
+      ? `{ "action": "hand_off", "toolName": "${MEMBERLESS_HANDOFF_TOOL}", "description": "...", "payload": { "title": "..." }, "confidence": 0.9, "requiresConfirmation": false }`
+      : toolNames.includes('crm_create_contact')
+        ? '{ "action": "capture_lead", "toolName": "crm_create_contact", "description": "...", "payload": { "firstName": "..." }, "confidence": 0.9, "requiresConfirmation": false }'
+        : '';
+    const signOffRule = roleDef ? `${turn.handoff ? 8 : 9}. Always sign off with: ${roleDef.signOff}` : '';
+
     const systemPrompt = `You are a friendly, helpful business assistant. You handle customer conversations across WhatsApp, Messenger, Instagram DMs, and email.
 
 ${businessContext}${calendarContext}${rolePrompt}
@@ -229,8 +294,8 @@ RULES:
 5. If the customer sends a receipt/invoice image, acknowledge and process
 6. Always suggest a clear next step
 7. The only tools you may name in "actions" are these (anything else is left for a human teammate, not run):
-${MEMBERLESS_KEY_TOOL_NAMES.map((name) => `   - ${name}: ${MEMBERLESS_KEY_TOOLS[name].why}`).join('\n')}
-${roleDef ? '8. Always sign off with: ' + roleDef.signOff : ''}
+${toolNames.map((name) => `   - ${name}: ${MEMBERLESS_KEY_TOOLS[name].why}`).join('\n')}${handoffRule}
+${signOffRule}
 
 Respond with JSON only:
 {
@@ -246,7 +311,7 @@ Respond with JSON only:
     "issue": "..."
   },
   "actions": [
-    { "action": "hand_off", "toolName": "helpdesk_create_ticket", "description": "...", "payload": { "title": "..." }, "confidence": 0.9, "requiresConfirmation": false }
+    ${exampleAction}
   ]
 }`;
 
@@ -271,7 +336,7 @@ Respond with JSON only:
       const content = response.content?.trim() ?? '';
       const jsonMatch = content.match(/\{[\s\S]*\]/);
       if (!jsonMatch) {
-        return this.fallbackResponse(ctx);
+        return this.fallbackResponse(ctx, turn);
       }
 
       const parsed = JSON.parse(jsonMatch[0]);
@@ -291,11 +356,15 @@ Respond with JSON only:
       };
     } catch (err: any) {
       this.logger.error(`Message analysis failed: ${(err as Error).message}`);
-      return this.fallbackResponse(ctx);
+      return this.fallbackResponse(ctx, turn);
     }
   }
 
-  private async executeAction(businessId: string, action: ConversationalAction): Promise<Partial<ConversationalAction>> {
+  private async executeAction(
+    businessId: string,
+    action: ConversationalAction,
+    toolSight?: KeyToolSight,
+  ): Promise<Partial<ConversationalAction>> {
     if (!action.toolName) {
       return { requiresConfirmation: true };
     }
@@ -309,7 +378,7 @@ Respond with JSON only:
       action.toolName,
       action.payload,
       undefined,
-      { surface: 'INBOUND_CONVERSATION' },
+      { surface: 'INBOUND_CONVERSATION', toolSight },
     );
 
     return { requiresConfirmation: false };
@@ -411,9 +480,13 @@ CURRENCY: ${business?.currency ?? 'USD'}
 SERVICES: ${services.map((s) => `${s.name} (${s.price})`).join(', ')}`;
   }
 
-  private fallbackResponse(ctx: ConversationalContext): ConversationalResponse {
+  private fallbackResponse(ctx: ConversationalContext, turn: InboundTurnSight): ConversationalResponse {
+    // KEY-TOOL-DOMAIN-HIDE (OQ-RND-I-01): with no hand-off, the fallback gives the contact route, not a promise.
+    const reply = turn.handoff
+      ? `Thank you for reaching out. We've received your message and will respond shortly.\n\n— ${ctx.channel} AI Assistant`
+      : `${noHandoffReply(turn.contactRoute ?? {})}\n\n— ${ctx.channel} AI Assistant`;
     return {
-      reply: `Thank you for reaching out. We've received your message and will respond shortly.\n\n— ${ctx.channel} AI Assistant`,
+      reply,
       sentiment: 'neutral',
       intent: 'general',
       extractedData: {},

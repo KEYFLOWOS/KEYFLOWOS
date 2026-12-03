@@ -9,6 +9,8 @@ import { FlowOrchestratorService } from '../ai/flow-orchestrator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { tenantBindingOf, type ExecutionSurface } from '../key-autonomy/action-boundary/control-clearance';
+import type { KeyToolSight } from '../ai/key-tool-sight';
+import { contactRouteText, memberlessHandoffOffered, readBusinessContactRoute } from '../ai/memberless-handoff';
 
 const STREAM_PATH = '/api/v1/cortex/phone/stream';
 
@@ -181,6 +183,21 @@ interface CallContext {
   send: (base64Mulaw: string) => void;
   close: () => void;
   transcript: Array<{ role: 'user' | 'assistant'; text: string }>;
+  /** KEY-TOOL-DOMAIN-HIDE: the business's tool sight, resolved once for the call and carried into dispatch. */
+  toolSight?: KeyToolSight;
+  /**
+   * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01): set when the sight refuses the hand-off. Nothing a human will see is
+   * recorded from this call, so the model is told to give the caller this (the business's own contact route)
+   * instead of promising a call-back.
+   */
+  noHandoffRoute?: string;
+}
+
+/** What one call's realtime session is opened with, and what the call context carries for dispatch. */
+interface ReceptionistSession {
+  instructions: string;
+  tools: RealtimeToolDef[];
+  ctx: Pick<CallContext, 'toolSight' | 'noHandoffRoute'>;
 }
 
 /**
@@ -282,10 +299,11 @@ export class PhoneVoiceService implements OnModuleInit {
           ctx.callSid = callSid;
           this.logger.log(`Call started: ${callSid} (business ${businessId}, token-bound)`);
 
-          const instructions = await this.buildInstructions(businessId);
+          const receptionist = await this.receptionistSession(businessId);
+          Object.assign(ctx, receptionist.ctx);
           const session = await this.bridge.openSession({
-            instructions,
-            tools: RECEPTIONIST_TOOLS,
+            instructions: receptionist.instructions,
+            tools: receptionist.tools,
             events: {
               onAudioDelta: (payload) => {
                 if (ws.readyState === WebSocket.OPEN) {
@@ -370,7 +388,30 @@ export class PhoneVoiceService implements OnModuleInit {
     });
   }
 
-  private async buildInstructions(businessId: string): Promise<string> {
+  /**
+   * KEY-TOOL-DOMAIN-HIDE (D-399, OQ-RND-I-01; memberless-handoff.ts): the menu and the instructions are built from
+   * the business's tool sight, so neither names a tool the sight refuses. Without the hand-off the receptionist
+   * takes no message as a ticket and promises no call-back; it gives the business's own contact route.
+   */
+  private async receptionistSession(businessId: string): Promise<ReceptionistSession> {
+    const toolSight = await this.flow.toolSightFor(businessId);
+    const handoff = memberlessHandoffOffered(toolSight);
+    const noHandoffRoute = handoff ? undefined : contactRouteText(await readBusinessContactRoute(this.prisma, businessId));
+    return {
+      instructions: await this.buildInstructions(businessId, noHandoffRoute),
+      tools: RECEPTIONIST_TOOLS.filter((tool) => toolSight.offered(tool.name)),
+      ctx: { toolSight, noHandoffRoute },
+    };
+  }
+
+  /** What the model is told to say when nothing was done: a call-back only when a hand-off is possible. */
+  private static nothingDoneNext(ctx: Pick<CallContext, 'noHandoffRoute'>, withHandoff: string): string {
+    return ctx.noHandoffRoute === undefined
+      ? withHandoff
+      : `Do not say the team will call back: no one is notified from this call. Tell the caller to ${ctx.noHandoffRoute}.`;
+  }
+
+  private async buildInstructions(businessId: string, noHandoffRoute?: string): Promise<string> {
     let businessName = 'the business';
     let extra = '';
     try {
@@ -390,8 +431,15 @@ export class PhoneVoiceService implements OnModuleInit {
     return [
       `You are KEY, the friendly AI receptionist for ${businessName}.${extra}`,
       'You are on a live phone call: keep replies SHORT (1-2 sentences), natural, and warm — this is spoken conversation, not text.',
-      'Answer questions about the business, offer to book appointments (check conflicts first, then book), or take a detailed message as a support ticket.',
-      'If you cannot help with something, say you will have the team call back.',
+      ...(noHandoffRoute === undefined
+        ? [
+            'Answer questions about the business, offer to book appointments (check conflicts first, then book), or take a detailed message as a support ticket.',
+            'If you cannot help with something, say you will have the team call back.',
+          ]
+        : [
+            'Answer questions about the business or offer to book appointments (check conflicts first, then book).',
+            `If you cannot help with something, tell the caller to ${noHandoffRoute}. No one is notified from this call, so never say the team will call back.`,
+          ]),
       'Never make up business facts you do not know. Ask the caller to repeat if audio is unclear.',
     ].join(' ');
   }
@@ -416,8 +464,10 @@ export class PhoneVoiceService implements OnModuleInit {
           'is not behind the action boundary',
       );
       return {
-        error:
-          'An appointment could not be booked from this call. Nothing was done. Tell the caller the team will call them back to arrange a time.',
+        error: `An appointment could not be booked from this call. Nothing was done. ${PhoneVoiceService.nothingDoneNext(
+          ctx,
+          'Tell the caller the team will call them back to arrange a time.',
+        )}`,
       };
     }
     return this.executeVoiceTool(businessId, name, args, ctx);
@@ -441,7 +491,10 @@ export class PhoneVoiceService implements OnModuleInit {
           startTime: args.start,
           notes: args.notes ?? `Phone booking via KEY receptionist${args.contactPhone ? ` (${args.contactPhone})` : ''}`,
         };
-        return this.flow.executeToolByName(businessId, 'bookings_create_booking', mapped, { surface: PHONE_SURFACE });
+        return this.flow.executeToolByName(businessId, 'bookings_create_booking', mapped, {
+          surface: PHONE_SURFACE,
+          ...(ctx.toolSight ? { toolSight: ctx.toolSight } : {}),
+        });
       }
       case 'helpdesk_create_ticket':
         // KF-EXEC-ACTION-001: declared as the phone stream. Its business id now
@@ -452,14 +505,17 @@ export class PhoneVoiceService implements OnModuleInit {
         try {
           return await this.flow.executeToolByName(businessId, 'helpdesk_create_ticket', args, {
             surface: 'PHONE_STREAM',
+            ...(ctx.toolSight ? { toolSight: ctx.toolSight } : {}),
           });
         } catch (err) {
           this.logger.warn(
             `helpdesk_create_ticket refused on ${ctx.callSid}: ${err instanceof Error ? err.message : String(err)}`,
           );
           return {
-            error:
-              'A support ticket could not be created from this call. Nothing was done. Tell the caller the team will call them back.',
+            error: `A support ticket could not be created from this call. Nothing was done. ${PhoneVoiceService.nothingDoneNext(
+              ctx,
+              'Tell the caller the team will call them back.',
+            )}`,
           };
         }
       default:
