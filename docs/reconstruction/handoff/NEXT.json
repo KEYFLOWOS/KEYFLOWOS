@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "c0a634535d2a0e044bd8766ac9c982c6149840d4"
+  "v1_main_sha": "6b4877b7d46d7de09a601828bdcfca6b1a6364b1"
  },
  "actions": {
   "claude": {
@@ -142,7 +142,7 @@
     "blocks": [
      "IA-012-A"
     ],
-    "default": "(1) no: leave it unpinned and record a follow-up; (2) yes: pin them when KEY starts them"
+    "default": "(1) no: leave it unpinned and record a follow-up (this half waits for the owner; R9 is not accepted on it before the answer); (2) yes: pin them when KEY starts them (this half holds now)"
    },
    {
     "id": "OQ-N-01",
@@ -182,7 +182,7 @@
      "V1-FU-BLUEPRINT-POOL-CONTENTION",
      "IA-012-A"
     ],
-    "default": "undo each edit or keep the original assertion; no amendment, with one exception to rule on: IA-012 A, where the ruled pin (D-401) makes case TG-18c impossible as written, so that case needs an owner-ruled amendment reviewed like code. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit"
+    "default": "undo each edit or keep the original assertion; no amendment, with one exception to rule on: IA-012 A case TG-18c only, which the ruled pin (D-401) makes impossible as written. Until ruled, TG-18c stays as written and the other two IA-012 A edits are undone; an amended TG-18c must assert the refusal and that nothing is sent, and is reviewed like code. An additive edit with no assertion change (POOL-CONTENTION) is avoided by changing the code so the suite needs no edit"
    },
    {
     "id": "OQ-SPEND-BATCH4",
