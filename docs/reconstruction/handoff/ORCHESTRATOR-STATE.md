@@ -201,7 +201,12 @@ a default took it. Open on 2026-12-03:
 - **Answered 2026-12-03 by D-402 ("All recommended", #273 7395303509):** OQ-R0-BOUND-SUITE-EDITS (no amendment, except
   IA-012 A case TG-18c), OQ-AI-SPEND-SCOPE (fail closed), OQ-SAFE-MODE-WITH-KEY-DISABLED (applies regardless), OQ-N-01
   to OQ-N-05 (the recommended answers of RND-N section 8), OQ-IA012-R8-SCOPE (the one human-called route stays
-  unpinned with follow-up FU-IA012-HUMAN-ROUTE-UNPINNED; social publishing and sequence enrolment are pinned).
+  unpinned with follow-up FU-IA012-HUMAN-ROUTE-UNPINNED; social publishing and sequence enrolment are pinned when KEY
+  starts them).
+- **Open, new with D-402:** OQ-TG18C-TITLE-MANIFEST (may the amended Release 0 case change its title and manifest
+  string; restrictive default holds: untouched, R9 stops if the proof needs either; blocks IA-012 A). The private
+  brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` as first handed over recommended amending the retitled cases too; D-402
+  rules the narrower reading (TG-18c only), and the brief was corrected and sent again.
 - **Standing rule for a new question with a default, until the owner answers:** a default that restricts holds now
   and a returning packet is reviewed against it; a default that permits or adds something waits. `NEXT.md` prints a
   count "on their default until ruled"; read it with this rule.

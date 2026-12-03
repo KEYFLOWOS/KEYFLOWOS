@@ -42,7 +42,7 @@
     "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them"
    ],
    "blocked_by": [],
-   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -85,7 +85,7 @@
     "D-402 (3): safe mode applies whether or not KEY is disabled"
    ],
    "blocked_by": [],
-   "next_action": "server lane R3 per #273 7388845596 and D-402 (3) (extend the scope or record a follow-up and narrow the runbook wording); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R3 per #273 7388845596 (extend the scope, or record a follow-up and narrow the runbook wording) and D-402 (3) (safe mode applies with KEY disabled: required in R3, no follow-up); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFE-MODE",
@@ -197,7 +197,7 @@
    "blocked_by": [
     "V1-FU-BLUEPRINT-LEGAL-OWNERSHIP"
    ],
-   "next_action": "server lane R2 per #273 7392015547, after LEGAL-OWNERSHIP R3; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R2 per #273 7392015547 and D-402 (1) (no Release 0 amendment: change the limiter so the bound suite needs no edit), after LEGAL-OWNERSHIP R3; then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
    "since": "2026-12-02"
   },
   {
@@ -3041,7 +3041,7 @@
     "cluster": "RND-N-JOURNEYS-RED-18",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "recommendation": "BOOKING-DEPOSIT-ISSUED (both, S, RND-N sections 3.2 and 6): needs OQ-N-02; RED first on the real database"
+    "recommendation": "BOOKING-DEPOSIT-ISSUED (both, S, RND-N sections 3.2 and 6): OQ-N-02 answered by D-402 (5): issue it; RED first on the real database"
    }
   },
   {
@@ -4052,6 +4052,16 @@
    "source": "#273 7394957405",
    "status": "answered",
    "answer": "D-402 (owner \"All recommended\", 2026-12-03; #273 7395303509)"
+  },
+  {
+   "id": "OQ-TG18C-TITLE-MANIFEST",
+   "question": "D-402 (1) amends Release 0 case TG-18c of test/pay-link-token-gate.integration.test.ts (it must now assert a refusal). Its title is a required-case string in the manifest pay-link-token-gate.json and still describes a send. May the title and the manifest string change to match the amended assertion?",
+   "default": "restrictive, holds now: title and manifest stay untouched; IA-012 A R9 stops and asks if the proof needs either changed",
+   "blocking": [
+    "IA-012-A"
+   ],
+   "source": "P28 security review",
+   "status": "open"
   }
  ]
 }
