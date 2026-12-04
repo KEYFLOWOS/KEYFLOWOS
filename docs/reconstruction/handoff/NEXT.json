@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "97e2002b841e651b6b6100ddb4e21225e7cf0fff"
+  "v1_main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817"
  },
  "actions": {
   "claude": {
@@ -263,12 +263,6 @@
     "source": "v1"
    },
    {
-    "id": "FU-GENOME-SURFACES-REVENUE",
-    "lane": "both",
-    "priority": "P0",
-    "source": "v1"
-   },
-   {
     "id": "SWEEP-RERUN-S2",
     "lane": "gate",
     "priority": "P1",
@@ -341,11 +335,18 @@
     "source": "v1"
    },
    {
-    "id": "FU-L-065",
-    "lane": "web",
+    "id": "FU-L-067",
+    "lane": "gate",
     "priority": "P0",
     "source": "follow-up",
-    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
+    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -369,12 +370,6 @@
    },
    {
     "id": "TOF-KNOWLEDGE-UPLOAD",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "RR-KEY-SAFETY-POLICY",
     "lane": "server",
     "priority": "P2",
     "source": "v1"
@@ -442,6 +437,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open"
    }
   ]
  },
@@ -470,6 +472,13 @@
    {
     "id": "FU-L-099",
     "priority": "P3",
+    "state": "needed"
+   }
+  ],
+  "RND-STATUS-ID-ALIAS": [
+   {
+    "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
+    "priority": "P1",
     "state": "needed"
    }
   ],
@@ -729,7 +738,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 147,
+  "follow_ups_todo": 142,
   "owner_open": 28
  }
 }
