@@ -729,9 +729,31 @@ export const ProductFormModal = React.memo(function ProductFormModal({
                           </select>
                         </div>
                       )}
-                      {!editingProductId && productForm.inventoryMode === "tracked" && (productForm.outOfStockBehavior ?? "hide") === "hide" && (
+                      {/*
+                        CATALOG-GAPS (journey B1, D-402 (4)): a new Tracked product takes its opening stock here; it is
+                        written through the inventory door once the product is created (use-products openingStockOf).
+                      */}
+                      {!editingProductId && productForm.inventoryMode === "tracked" && (
+                        <div>
+                          <label htmlFor="product-form-stock" className="text-[11px] font-medium text-muted-foreground/70 mb-1.5 block">
+                            Stock
+                          </label>
+                          <input
+                            id="product-form-stock"
+                            type="number"
+                            inputMode="numeric"
+                            min="0"
+                            step="1"
+                            value={productForm.stock ?? ""}
+                            onChange={(e) => setProductForm((f) => ({ ...f, stock: e.target.value }))}
+                            placeholder="0"
+                            className={inputClass}
+                          />
+                        </div>
+                      )}
+                      {!editingProductId && productForm.inventoryMode === "tracked" && (productForm.outOfStockBehavior ?? "hide") === "hide" && !Number(productForm.stock ?? "") && (
                         <p className="col-span-2 text-[10px] text-amber-400/90">
-                          Starts with 0 in stock: hidden from your store until you add stock in{" "}
+                          Starts with 0 in stock: hidden from your store until you add stock here or in{" "}
                           <Link href="/app/inventory" className="underline underline-offset-2">Inventory</Link>.
                         </p>
                       )}

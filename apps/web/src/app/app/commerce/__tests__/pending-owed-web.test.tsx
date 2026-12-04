@@ -43,6 +43,8 @@ vi.mock("@/lib/client", () => ({
   fetchCommerceStats: (...args: unknown[]) => fetchCommerceStats(...args),
   fetchContacts: async () => ({ data: { contacts: [] }, error: null }),
   fetchProducts: async () => ({ data: [], error: null }),
+  // CATALOG-GAPS (journey B3): the line picker's services read (none here).
+  fetchLineServices: async () => ({ data: [], error: null }),
   getGmailStatus: async () => ({ data: { connected: false, email: null }, error: null }),
   updateInvoiceStatus: vi.fn(),
   markInvoicePaid: vi.fn(),

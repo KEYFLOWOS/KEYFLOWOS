@@ -17,7 +17,8 @@ import {
 import { SideSheet } from "./side-sheet";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { TaskContinuityHeader } from "@/components/ui/task-continuity-header";
-import type { Contact, Product } from "@/lib/client";
+import type { Contact, Product, Service } from "@/lib/client";
+import { pickerServices } from "../hooks/use-line-item-handlers";
 import { InvoiceLineItem } from "./commerce-types";
 import { formatAmount } from "../utils/commerce-utils";
 import { fetchDocumentTemplates, setDocumentTemplate } from "@/lib/client";
@@ -64,6 +65,8 @@ interface BillingFormModalProps {
   /** SWP-QUOTE-COMPOSER-CONTACT: said under the client field when a save has no client. */
   contactError?: string | null;
   products: Product[];
+  /** CATALOG-GAPS (journey B3): the business's services for the line picker; store listings are left out here. */
+  services?: Service[];
   currency?: string;
   contactId: string;
   onContactChange: (id: string) => void;
@@ -138,6 +141,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   formError,
   contacts,
   products,
+  services,
   currency = "TTD",
   contactId,
   onContactChange,
@@ -247,6 +251,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
     () => products.filter((p) => p.isActive !== false),
     [products],
   );
+  const lineServices = useMemo(() => pickerServices(services), [services]);
 
   // DECIMALS-WEB (BUG-008, D-166): part quantities on lines with no stock, whole units on stock-tracked products; a
   // quantity that cannot be sent is said at its field (the save handlers refuse it with the same rule).
@@ -469,6 +474,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                   items={items}
                   currency={currency}
                   activeProducts={activeProducts}
+                  services={lineServices}
                   quantityErrors={quantityErrors}
                   wholeUnitLineIds={wholeUnitLineIds}
                   onAddItem={onAddItem}

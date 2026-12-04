@@ -457,6 +457,8 @@ export class BookingsController {
       depositRequired?: boolean;
       depositType?: string | null;
       depositValue?: number | null;
+      /** CATALOG-GAPS (journey B2): checked by CatalogService (a list of this business's live staff ids). */
+      staffIds?: string[];
     },
   ) {
     assertServiceCreateBody(body);
@@ -470,6 +472,7 @@ export class BookingsController {
       ...(body.depositRequired !== undefined ? { depositRequired: body.depositRequired } : {}),
       ...(body.depositType !== undefined ? { depositType: body.depositType } : {}),
       ...(body.depositValue !== undefined ? { depositValue: body.depositValue } : {}),
+      ...(body.staffIds !== undefined ? { staffIds: body.staffIds } : {}),
     });
   }
 
@@ -491,6 +494,8 @@ export class BookingsController {
       depositRequired?: boolean;
       depositType?: string | null;
       depositValue?: number | null;
+      /** CATALOG-GAPS (journey B2): replaces the service's staff; checked by CatalogService. */
+      staffIds?: string[];
     },
   ) {
     return this.catalog.updateService({ ...body, businessId, serviceId });
