@@ -2495,9 +2495,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Re-measure P378's high runtime advisories on apps/web paths on main first, then fix each or register it with an exit; kept apart from RND-F DEP-ADVISORY-REGISTER (FU-L-092), whose RED and GREEN do not cover it"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "P378's highs are all closed on main (pnpm audit --audit-level high exits 0, no allowlist); packet WEB-RUNTIME-ADVISORY-FLOORS (web, XS): raise the tmp floor to ^0.2.7 and re-key undici 7 to cover jsdom at ^7.30.1, pinned by a deterministic snapshot spec that fails on main for both; retire P378's branch and board row; moderates to FU-L-092"
    }
   },
   {
