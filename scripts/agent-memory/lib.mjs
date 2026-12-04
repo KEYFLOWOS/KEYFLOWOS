@@ -56,13 +56,13 @@ export function statusInputMismatchError(ref, sha, mismatches) {
 
 /** The exact heading that opens BUILD-MAP-001.md section (g); the next level-1 or level-2 heading closes it. */
 export const SECTION_G_HEADING = '## (g) Open decisions for the owner (and ChatGPT where marked)';
-const RULED_SUBHEADING_RE = /^Owner rulings\b/;
+const RULED_SUBHEADING_RE = /^Owner rulings, \d{4}-\d{2}-\d{2}\b/;
 
 /**
  * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g).
  * - The section opens at the first line that is exactly SECTION_G_HEADING. It closes at the next level-1 or level-2
  *   heading: ATX with up to 3 spaces of indent, a bare "##", or a setext underline under a text line.
- * - Inside it, only rows under a heading reading "Owner rulings..." count. Any other heading ends them, so the
+ * - Inside it, only rows under a dated "Owner rulings, YYYY-MM-DD..." heading count. Any other heading ends them, so the
  *   open-decisions question table is never a ruling.
  * - Lines inside a fenced code block are neither headings nor rows. A fence opens and closes with up to 3 spaces of
  *   indent; a closing fence is a bare marker of the same character, at least as long as the opener.
@@ -137,7 +137,8 @@ const ABBREVIATION_END_RE = /(?:^|[^A-Za-z])(?:[A-Za-z]|e\.g|i\.e|etc|cf|vs|viz|
 /** Sentences of a ruling's text, split at . ; ! ? followed by space or the end, rejoined across abbreviations. */
 function rulingSentences(text) {
   // A closing quote or bracket after the stop belongs to the sentence it closes, so the next one starts clean.
-  const parts = String(text).match(/[^.;!?]+(?:[.;!?]+["'\u201d\u2019)\]]*|$)/g) ?? [];
+  // Markdown strike or emphasis marks and closing HTML tags after the stop close it too ("~~...~~", "</del>").
+  const parts = String(text).match(/[^.;!?]+(?:[.;!?]+(?:["'\u201d\u2019)\]~*_]|<\/[A-Za-z]+>)*|$)/g) ?? [];
   const out = [];
   for (const part of parts) {
     if (out.length && ABBREVIATION_END_RE.test(out[out.length - 1].trimEnd())) out[out.length - 1] += part;
@@ -167,6 +168,13 @@ export function rowRulesMoot(text, id) {
 }
 
 const RULING_ID_RE = /^D-\d+$/;
+const REVERSAL_RE = /\b(?:withdr[ae]w\w*|supersed\w*|revers\w*|revok\w*|revoc\w*|rescind\w*|overturn\w*|overrul\w*|replac\w*|undo\w*|undone|annul\w*|void\w*|retract\w*|cancel\w*|amend\w*)\b/i;
+
+/** True when a sentence of `text` names ruling `id` as a whole token and uses a withdrawal or reversal word. */
+function withdraws(text, id) {
+  const named = new RegExp(`(?<![A-Za-z0-9-])${escapeRe(id)}(?![0-9])`);
+  return rulingSentences(text).some((sentence) => named.test(sentence) && REVERSAL_RE.test(sentence));
+}
 
 /**
  * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
@@ -180,6 +188,9 @@ export function mootRulingError(check, rulings) {
   const rows = rulings.filter((x) => x.id === r);
   if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
   if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
+  // A ruling that another section (g) row withdraws, supersedes or reverses is spent (D-331 withdrew D-327 that way).
+  const spent = rulings.find((x) => x.id !== r && withdraws(`${x.text} | ${x.effect}`, r));
+  if (spent) return `ruling ${r} is withdrawn, superseded or reversed by ${spent.id} in ${BUILD_MAP_PATH} section (g)`;
   if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (it needs a sentence of exactly the form "${check.id} is moot.")`;
   return null;
 }
