@@ -665,6 +665,7 @@ jobs:
           e2e/sweep-public-site.spec.ts
           e2e/sweep-public-booking.spec.ts
           e2e/sweep-wa-inbound-capture.spec.ts
+          e2e/sweep-store-frame.spec.ts
           e2e/ui-copy.spec.ts
         env:
           # The standalone server (.next/standalone/apps/web/server.js) on 0.0.0.0
