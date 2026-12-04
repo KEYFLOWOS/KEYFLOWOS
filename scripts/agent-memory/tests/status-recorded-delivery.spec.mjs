@@ -56,9 +56,10 @@
  * Hardening after the two reviews of 81cf258dc (security N2, N4, N5, N6; correctness N2). The fixtures of GA5-14 to
  * GA5-17 now carry refs/remotes/origin/main at the wave's fork point, as a CI clone does.
  *
- *   GA5-19  the pull request's base (parent 1 of "Merge <head> into <base>") is always base line, with or without
- *           origin/main: evidence pushed straight to the base tip fires, and so does a wave that was fast-forwarded
- *           onto main when a later pull request is checked.
+ *   GA5-19  the base is always base line: parent 1 of "Merge <head> into <base>", with or without origin/main, and
+ *           origin/main at a branch head. Evidence pushed straight to the base tip fires in both shapes; what a
+ *           merged-in newer main brought fires under a stale origin/main; a wave fast-forwarded onto main fires
+ *           when a later pull request is checked.
  *   GA5-20  at the pull request merge commit, reviewed_head must be on the first-parent line of the head.
  *   GA5-21  a record the base line already holds, unchanged, excuses nothing (a squash-merged wave, and a later
  *           branch built on its old reviewed_head).
@@ -812,8 +813,8 @@ test('GA5-16: a record cannot excuse what the base line holds, and main is never
   } finally {
     rm(f);
   }
-  // A wave pushed straight onto main (no merge commit) has the shape of a wave branch head. Where the clone knows
-  // origin/main, its history is the base line too, so the ref that is origin/main is not excused.
+  // At a branch head the base is origin/main: a ref that is origin/main itself (main, however the wave reached it)
+  // has nothing above its base, so nothing is excused.
   f = pendingFixture();
   try {
     f.record();
@@ -893,7 +894,7 @@ test('GA5-18: namedButNotCounted leaves out exactly the listed (packet, commit) 
 
 // ------------------------------------------------------------------------------------------------ hardening after review of 81cf258dc
 
-test('GA5-19: the base of a pull request merge commit is always base line', async () => {
+test('GA5-19: the base of the change is always base line, in both shapes', async () => {
   const { guardAt } = await import('../status.mjs');
   // Evidence pushed straight to the base tip, under no PR merge, in a clone without origin/main: only parent 1 of the
   // pull request merge commit makes it base line. It fires; the wave's own RED test does not.
@@ -901,6 +902,30 @@ test('GA5-19: the base of a pull request merge commit is always base line', asyn
   try {
     f.record();
     assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit())), [f.pushed]);
+  } finally {
+    rm(f);
+  }
+  // The same evidence seen from the wave's branch head: there origin/main is the base, and it alone covers the commit.
+  f = pendingFixture({ directPush: true });
+  try {
+    f.record();
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), [f.pushed]);
+  } finally {
+    rm(f);
+  }
+  // A branch head whose origin/main is stale: the wave merged a newer main before its reviewed_head. What that main
+  // brought is under a "Merge pull request" commit, which is base line whatever origin/main says.
+  f = pendingFixture();
+  try {
+    f.git('checkout', '-q', '-b', 'wave/v1-new', 'main');
+    const other = f.commit('test(server): RED X-ONE, from another wave', 'apps/server/other.spec.ts');
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--no-ff', '-m', 'Merge pull request #3 from org/wave/v1-new', 'wave/v1-new');
+    f.git('checkout', '-q', 'wave/v1-w');
+    f.git('merge', '-q', '--no-ff', '-m', "Merge branch 'main' into wave/v1-w", 'main');
+    const reviewed = f.commit('fix(server): after the merge of main', 'apps/server/x-one.ts', 'again\n');
+    f.record({ reviewed });
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), [other]);
   } finally {
     rm(f);
   }

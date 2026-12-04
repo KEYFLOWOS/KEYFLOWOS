@@ -230,21 +230,33 @@ Notes:
 - Do not name a not-done plan id in a code or test commit unless the commit delivers it.
 - A wave that is not merged yet (FU-G-ALIAS-5-PENDING-WAVE, `RND-G-ALIAS-5-PENDING-WAVE.md`). A wave record counts
   its commits only after the wave's merge, so without this rule the wave's own RED test would fail the guard on the
-  wave's own pull request. The guard therefore leaves out a commit for a packet when all of these hold at the ref:
+  wave's own pull request. The guard first finds the base of the change from the ref's tip:
+  - a pull request merge commit (two parents, titled exactly "Merge <head> into <base>" with the full shas of
+    parent 2 and parent 1, as GitHub builds it): the base is parent 1;
+  - any other tip (a branch head): the base is `origin/main`. In a clone without that ref the base is not known and
+    nothing is left out: the guard behaves as it did before this rule.
+
+  It then leaves out a commit for a packet when all of these hold at the ref:
   - a record `.agent-control/waves/<name>.yaml` says `wave_branch: wave/<name>`, is not `kind: docs`, and lists the
     packet's plan id exactly;
+  - the change itself brings that record: the file is absent at the base, or differs from the base's copy;
   - the ref's first-parent line holds no admitted merge of that wave;
-  - the record's `reviewed_head` is a full sha on the ref's first-parent line (the wave branch head), or the ref is
-    the commit GitHub builds for the pull request (two parents, titled "Merge <head> into <base>") and
-    `reviewed_head` is on the first-parent line of its second parent and not in its first parent's history;
-  - the commit is `reviewed_head` or an ancestor of it, and is not base line. Base line is the history of every
-    "Merge pull request #N" merge commit the ref holds, of the pull request's base (the first parent above), and of
-    `origin/main` where the clone has that ref.
+  - the record's `reviewed_head` is a full sha on the first-parent line of the branch head (at a pull request merge
+    commit: of parent 2);
+  - the commit is `reviewed_head` or an ancestor of it, and is not base line. Base line is the history of the base,
+    of `origin/main` where the clone has it, and of every "Merge pull request #N" merge commit the ref holds.
 
-  So a record cannot excuse anything main already holds, a commit after `reviewed_head`, or a packet it does not
-  list, and the ref that is `origin/main` is never excused. `--guard` prints what it left out ("not a hit"). The
-  status files do not change: the packet still reads todo until the merge. After the merge the merged record
-  decides, as before: if the packet does not read done then, the guard fires on main and a check is needed.
+  The guarantee, as the code gives it: nothing reachable from the base is left out, nor anything after
+  `reviewed_head`, nor a packet the record does not list, nor anything on the strength of a record the base already
+  holds. On main in CI the ref is `origin/main` itself, so the base is the ref and nothing is left out. A git error
+  stops the guard. `--guard` prints what it left out ("not a hit"). The status files do not change: the packet
+  still reads todo until the merge.
+
+  What this rule gives up: for a wave whose merged record would not make the packet read done (no fix touches its
+  write set, or its journey is red), the guard used to stop the pull request. Now the pull request passes and the
+  failure is found later: in the merge queue's run, where the queue's commit carries the admitted merge title and
+  the wave therefore reads merged (inferred from the titles of main's merges, not observed in a run), or on main
+  after a direct merge. The fix then is a check recorded on main, where it is true.
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the

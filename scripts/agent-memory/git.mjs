@@ -1,5 +1,5 @@
 // Thin git readers shared by status.mjs and bundle.mjs. Local git only: no network.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -61,49 +61,53 @@ function waveMerges(firstParent, waveBranch) {
 }
 
 /**
- * FU-G-ALIAS-5-PENDING-WAVE: the commits an unmerged wave will deliver at `ref`, as full shas: those reachable from
- * `reviewedHead` and not from the base line. Used by guard G-ALIAS-5 only, never by the status. Fails closed to [].
- *
- * Two shapes of `ref` are accepted:
- *   branch head   reviewedHead is on the ref's first-parent line (the wave branch, as verify-agent-control-wave asks);
- *   PR merge      the ref's tip is the commit GitHub builds for a pull request: two parents, titled exactly
- *                 "Merge <second parent> into <first parent>", reviewedHead on the second parent's first-parent line
- *                 and not in the first parent's history. The first parent (the PR's base) is base line.
- * Base line, in both shapes: the history of every PR merge commit the ref holds (`anchors`: the shas of its
- * "Merge pull request #N" merges, on any parent), and the history of origin/main where this clone has that ref. So
- * a reviewed_head on main, or under any PR merge, gives [], and a ref that is origin/main itself gives [].
- * `firstParent`: newest-first [{ sha }] of the ref's first-parent history.
+ * FU-G-ALIAS-5-PENDING-WAVE: where the base line of an unmerged change is at the ref, or null when it cannot be known
+ * (then nothing is pending). Two shapes, told apart by the tip alone:
+ *   pr-merge     the tip is the commit GitHub builds for a pull request: two parents, titled exactly
+ *                "Merge <second parent> into <first parent>". The base is the first parent, whatever else holds;
+ *                `line` is the second parent's first-parent line (the pull request head's).
+ *   branch-head  any other tip. The base is origin/main, and without that ref in the clone the answer is null:
+ *                a branch head does not say where main is. `line` is the ref's own first-parent line.
+ * Returns { shape, base, line: Set of shas, exclude: [sha] }. `exclude` is the base plus origin/main where present.
+ * `firstParent`: newest-first [{ sha, subject }] of the ref's first-parent history. A git error throws.
  */
-export function pendingWaveCommits(root, reviewedHead, firstParent, anchors) {
-  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+export function pendingBase(root, firstParent) {
   const tip = firstParent[0]?.sha;
-  if (!tip) return [];
-  const ok = (args) => {
-    try {
-      execFileSync('git', ['--no-replace-objects', ...args], { cwd: root, stdio: 'ignore' });
-      return true;
-    } catch {
-      return false;
-    }
-  };
-  if (!ok(['cat-file', '-e', `${reviewedHead}^{commit}`])) return [];
-  const exclude = new Set(anchors);
-  if (!firstParent.some((c) => c.sha === reviewedHead)) {
-    const [, ...parents] = git(['--no-replace-objects', 'rev-list', '--parents', '-n', '1', tip], root).trim().split(' ');
-    if (parents.length !== 2) return [];
-    if (git(['--no-replace-objects', 'log', '-1', '--format=%s', tip], root).trim() !== `Merge ${parents[1]} into ${parents[0]}`) return [];
-    if (ok(['merge-base', '--is-ancestor', reviewedHead, parents[0]])) return [];
-    if (!git(['--no-replace-objects', 'rev-list', '--first-parent', parents[1]], root).split('\n').includes(reviewedHead)) return [];
-    exclude.add(parents[0]);
+  if (!tip) return null;
+  const [, ...parents] = git(['--no-replace-objects', 'rev-list', '--parents', '-n', '1', tip], root).trim().split(' ');
+  const main = originMain(root);
+  if (parents.length === 2 && firstParent[0].subject === `Merge ${parents[1]} into ${parents[0]}`) {
+    const line = git(['--no-replace-objects', 'rev-list', '--first-parent', parents[1]], root).split('\n').filter(Boolean);
+    return { shape: 'pr-merge', base: parents[0], line: new Set(line), exclude: main ? [parents[0], main] : [parents[0]] };
   }
-  let originMain = null;
-  try {
-    originMain = execFileSync('git', ['--no-replace-objects', 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main^{commit}'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    originMain = null;
-  }
-  if (originMain) exclude.add(originMain);
-  const input = `${[reviewedHead, ...[...exclude].map((x) => `^${x}`)].join('\n')}\n`;
+  if (!main) return null;
+  return { shape: 'branch-head', base: main, line: new Set(firstParent.map((c) => c.sha)), exclude: [main] };
+}
+
+/** The commit refs/remotes/origin/main names in this clone, or null when the clone has no such ref. A git error throws. */
+function originMain(root) {
+  const r = spawnSync('git', ['--no-replace-objects', 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main^{commit}'], { cwd: root, encoding: 'utf8' });
+  if (r.status === 0) return r.stdout.trim();
+  // --verify --quiet answers 1 and prints nothing for a ref that does not exist. Anything else is a git failure.
+  if (r.status === 1 && !r.stderr.trim()) return null;
+  throw new Error(`git rev-parse refs/remotes/origin/main failed in ${root}: ${r.error?.message ?? r.stderr.trim()}`);
+}
+
+/**
+ * FU-G-ALIAS-5-PENDING-WAVE: the commits an unmerged wave will deliver at the ref, as full shas: those reachable from
+ * `reviewedHead` and not from the base line. Used by guard G-ALIAS-5 only, never by the status.
+ *
+ * `reviewedHead` must be a full sha on the shape's line (pendingBase): the ref's first-parent line at a branch head,
+ * the pull request head's first-parent line at a pull request merge commit. Anything else gives [].
+ * Base line: the history of the shape's base (the pull request's base, or origin/main), of origin/main where the
+ * clone has it, and of every PR merge commit the ref holds (`anchors`: the shas of its "Merge pull request #N"
+ * merges, on any parent). `base` may be passed when already read (pendingBase); null gives []. A git error throws.
+ */
+export function pendingWaveCommits(root, reviewedHead, firstParent, anchors, base = pendingBase(root, firstParent)) {
+  if (!base) return [];
+  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+  if (!base.line.has(reviewedHead)) return [];
+  const input = `${[reviewedHead, ...[...new Set([...base.exclude, ...anchors])].map((x) => `^${x}`)].join('\n')}\n`;
   return execFileSync('git', ['--no-replace-objects', 'rev-list', '--stdin'], { cwd: root, input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
     .split('\n')
     .filter(Boolean);

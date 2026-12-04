@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } fr
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildStatus, renderStatusMd, statusFilesCurrent, namedButNotCounted, namedButNotCountedReport, namedButNotCountedNotes, PR_MERGE_RE, BUILD_MAP_PATH, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents, waveMergeCount, pendingWaveCommits } from './git.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents, waveMergeCount, pendingWaveCommits, pendingBase } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
@@ -91,21 +91,30 @@ export function guardAt(root, ref, status = null, { cutoff = PR_MERGE_CUTOFF } =
 
 /**
  * FU-G-ALIAS-5-PENDING-WAVE: the unmerged waves at `ref`, for the guard only: [{ name, packets, commits }]. A record is
- * pending when it is named after its file (wave_branch is wave/<file name>), is not a docs wave, has no admitted merge
- * on the ref's first-parent line (none at all: two or more is not pending either), lists packets, and its
- * reviewed_head gives commits the base line does not hold (git.mjs pendingWaveCommits). Anything else is left out,
- * so the guard fires as before. `history`: historyWithParents(root, ref). A record that does not parse throws.
+ * pending when the base of the change is known (git.mjs pendingBase), the change itself brings the record (its file is
+ * absent at that base, or differs from the base's copy), it is named after its file (wave_branch is wave/<file name>),
+ * is not a docs wave, has no admitted merge on the ref's first-parent line (none at all: two or more is not pending
+ * either), lists packets, and its reviewed_head gives commits the base line does not hold (git.mjs
+ * pendingWaveCommits). Anything else is left out, so the guard fires as before. `history`:
+ * historyWithParents(root, ref). A record that does not parse throws.
  */
 export function readPendingWaves(root, ref, history) {
   const files = waveRecordPaths(root, ref, { tree: false });
   if (!files.length) return [];
   const firstParent = firstParentLog(root, ref);
+  const base = pendingBase(root, firstParent);
+  if (!base) return [];
   const anchors = history.filter((c) => c.parents.length > 1 && PR_MERGE_RE.test(c.subject)).map((c) => c.sha);
+  // Read through ls-tree, not tryShow: a git error must stop the guard, never read as "absent at the base".
+  const atBase = new Set(treeDirFiles(root, base.base, WAVES_DIR));
   const out = [];
   for (const f of files) {
+    const text = show(root, ref, f);
+    // A record the base already holds, unchanged, is main's own (a stale one): only a record this change brings counts.
+    if (atBase.has(f) && show(root, base.base, f) === text) continue;
     let rec;
     try {
-      rec = parseYaml(show(root, ref, f));
+      rec = parseYaml(text);
     } catch (e) {
       throw new Error(`${f} at ${ref}: ${e.message}`);
     }
@@ -114,7 +123,7 @@ export function readPendingWaves(root, ref, history) {
     if (waveMergeCount(firstParent, rec.wave_branch) !== 0) continue;
     const packets = Array.isArray(rec.packets) ? rec.packets.filter((x) => typeof x === 'string') : [];
     if (!packets.length) continue;
-    const commits = pendingWaveCommits(root, rec.reviewed_head, firstParent, anchors);
+    const commits = pendingWaveCommits(root, rec.reviewed_head, firstParent, anchors, base);
     if (commits.length) out.push({ name, packets, commits });
   }
   return out;
