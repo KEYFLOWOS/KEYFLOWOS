@@ -575,6 +575,18 @@ export default function QuotesPanel({
     const quantityError = firstQuantityError(linesToSend, products);
     if (quantityError) { toast.error(quantityError); return; }
 
+    // What this save reads from the sheet's refs is read here, before its first await, while the sheet is certainly
+    // the one that asked. After an await the sheet may have been closed, reopened or refilled, and the refs are then
+    // the next sheet's: a save that outlived its sheet minted its create key into the ref the next sheet reads (so
+    // that sheet's Create went out under a used key) and completed the next sheet's resume task.
+    // V1-45b: one create key per fill, minted by its first save and reused by its retries.
+    const createKeyOfThisSave = editingQuoteId ? null : (createKeyRef.current ??= newPaymentAttemptKey());
+    const taskOfThisSave = quoteTaskIdRef.current;
+    const completeTaskOfThisSave = () => {
+      if (taskOfThisSave) markTaskCompleted(taskOfThisSave);
+      if (quoteTaskIdRef.current === taskOfThisSave) quoteTaskIdRef.current = null;
+    };
+
     for (const item of quoteForm.items) {
       if (item.isNewItem && item.addToCatalog && item.newItemName) {
         if (catalogAddedRef.current.get(item.id) === item.newItemName) continue;
@@ -626,7 +638,7 @@ export default function QuotesPanel({
         notes: quoteForm.notes,
       });
       if (res.data) {
-        if (quoteTaskIdRef.current) { markTaskCompleted(quoteTaskIdRef.current); quoteTaskIdRef.current = null; }
+        completeTaskOfThisSave();
         setQuotes((q) => q.map((quote) => (quote.id === editingQuoteId ? res.data! : quote)));
         toast.success("Quote updated");
       } else {
@@ -636,7 +648,6 @@ export default function QuotesPanel({
         return;
       }
     } else {
-      createKeyRef.current ??= newPaymentAttemptKey();
       const res = await createQuote({
         businessId,
         contactId: quoteForm.contactId,
@@ -646,11 +657,11 @@ export default function QuotesPanel({
         discountType: quoteForm.discountType,
         discountValue: parseFloat(quoteForm.discountValue) || 0,
         notes: quoteForm.notes || undefined,
-        idempotencyKey: createKeyRef.current,
+        idempotencyKey: createKeyOfThisSave ?? undefined,
       });
       if (res.data) {
-        if (sheetStillOpen()) createKeyRef.current = null;
-        if (quoteTaskIdRef.current) { markTaskCompleted(quoteTaskIdRef.current); quoteTaskIdRef.current = null; }
+        if (sheetStillOpen() && createKeyRef.current === createKeyOfThisSave) createKeyRef.current = null;
+        completeTaskOfThisSave();
         // A replay answers the quote already listed (a double click sends one key).
         setQuotes((q) => [res.data!, ...q.filter((quote) => quote.id !== res.data!.id)]);
         toast.success("Quote created");
