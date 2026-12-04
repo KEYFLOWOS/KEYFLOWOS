@@ -15,7 +15,6 @@ import {
   reopenContactTask,
   createContact,
   deleteContact,
-  updateContact,
   importContactsFromFile,
   importContactsFromLink,
   logContactEvent,
@@ -29,7 +28,7 @@ import {
 import { moduleEvents } from "@/lib/module-events";
 import { showRefusal } from "@/lib/failure-kit";
 import { deleteContactsWithUndo } from "./contacts-bulk-delete";
-import { contactWriteBody, openContactEdit, saveContactEdit, type ContactEdit } from "@/components/contacts/contact-edit";
+import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, type ContactEdit } from "@/components/contacts/contact-edit";
 
 /** One object for "no typed custom field values", so the form's props do not change between renders. */
 const NO_CUSTOM_FIELD_VALUES: Record<string, unknown> = {};
@@ -262,7 +261,8 @@ export function useContactActions({
     const cd = contactDetailRef.current;
     if (!cid || !businessId) return;
     try {
-      await updateContact({ businessId, contactId: cid, status });
+      // FU-CONTACT-EDIT-DOOR: a refused change is said, and the row and the panel keep the stored status.
+      if (!(await saveContactStatus({ businessId, contactId: cid, status }))) return;
       setContacts((prev) => prev.map((c) => (c.id === cid ? { ...c, status } : c)));
       if (cd) {
         setContactDetail({

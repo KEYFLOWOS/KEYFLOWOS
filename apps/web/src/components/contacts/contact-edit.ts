@@ -8,6 +8,7 @@
  */
 import type { ContactFormData } from "./contact-form";
 import { updateContact, type ContactDetail } from "@/lib/client";
+import { showRefusal, type ApiAnswer } from "@/lib/failure-kit";
 
 type ContactRecord = NonNullable<ContactDetail["contact"]>;
 type TypedCustomFieldValues = ContactDetail["customFieldValues"];
@@ -120,9 +121,61 @@ export function contactWriteBody(formData: ContactFormData, typedCustomFieldValu
   };
 }
 
+/** An answer of the contact update route: the failure kit's answer, with the server's error body when there is one. */
+type ContactWriteAnswer = (NonNullable<ApiAnswer> & { rawError?: unknown }) | null | undefined;
+
+/** The server's own code for a refusal (`contact_phone_taken`), when its error body carries one. */
+function refusalCodeOf(res: NonNullable<ContactWriteAnswer>): string | null {
+  const raw = res.rawError;
+  if (!raw || typeof raw !== "object") return null;
+  const code = (raw as { code?: unknown }).code;
+  return typeof code === "string" ? code : null;
+}
+
 /**
- * Save an open edit. Answers true when the customer was saved; the caller then closes the form and re-reads the
- * customer.
+ * The reason a contact write was refused, in plain words, for the refusals a member can act on: a phone or an email
+ * another customer holds (409), an email or a status the server does not accept (400). Null for anything else,
+ * which the failure kit says: a module scope refusal in its own words ("it needs crm write access", "Ask the owner
+ * for access."), any other refusal in the server's.
+ */
+export function contactRefusalWords(res: ContactWriteAnswer): string | null {
+  if (!res || res.error === null || res.error === undefined) return null;
+  const code = refusalCodeOf(res);
+  if (code === "contact_phone_taken") return "Another customer already has this phone number. Nothing was saved.";
+  if (code === "contact_email_taken") return "Another customer already has this email address. Nothing was saved.";
+  if (res.status === 400 && typeof res.error === "string") {
+    // class-validator's messages, joined with "; " by lib/api.ts.
+    const reasons = res.error.split(";").map((reason) => reason.trim());
+    if (reasons.some((reason) => /^email must be an email$/i.test(reason))) return "That email address is not valid. Check it and save again.";
+    if (reasons.some((reason) => /^secondaryEmail must be an email$/i.test(reason))) return "The second email address is not valid. Check it and save again.";
+    if (reasons.some((reason) => /^status must be one of the following values/i.test(reason))) return "That status could not be saved. Pick Lead, Prospect, Client or Lost.";
+  }
+  return null;
+}
+
+/**
+ * The create door's refusal pattern (the failure kit's showRefusal), for a contact edit: shows the one refusal toast
+ * and answers true when the write was refused, so the caller keeps its form open with what was typed and claims
+ * nothing; answers false, and shows nothing, when it went through.
+ */
+export function showContactRefusal(res: ContactWriteAnswer): boolean {
+  const plain = contactRefusalWords(res);
+  return showRefusal(plain === null || !res ? res : { ...res, error: plain }, { what: "edit customers" });
+}
+
+/**
+ * Change a customer's status and nothing else (the page header's menu, the side panel, the kanban's moves). Answers
+ * true when the server accepted it; a refusal is shown (showContactRefusal) and answers false, so the caller leaves,
+ * or puts back, the status it showed before.
+ */
+export async function saveContactStatus(input: { businessId: string; contactId: string; status: string }): Promise<boolean> {
+  const res = await updateContact({ businessId: input.businessId, contactId: input.contactId, status: input.status });
+  return !showContactRefusal(res);
+}
+
+/**
+ * Save an open edit. Answers true when the customer was saved; the caller then closes the form, says so and re-reads
+ * the customer. Answers false when the server refused: the refusal has been shown, and the form stays open.
  */
 export async function saveContactEdit(input: {
   businessId: string;
@@ -130,10 +183,10 @@ export async function saveContactEdit(input: {
   formData: ContactFormData;
   typedCustomFieldValues?: Record<string, unknown>;
 }): Promise<boolean> {
-  await updateContact({
+  const res = await updateContact({
     businessId: input.businessId,
     contactId: input.edit.contactId,
     ...contactWriteBody(input.formData, input.typedCustomFieldValues),
   });
-  return true;
+  return !showContactRefusal(res);
 }

@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useParams } from "next/navigation";
-import { updateContact } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { AnimatePresence } from "framer-motion";
 import { Mail, Phone, MapPin, Star, ChevronDown, Check, Pencil, ShieldOff, SearchX, AlertTriangle } from "lucide-react";
@@ -12,7 +11,7 @@ import { statusLabel } from "@/lib/status-labels";
 import { useContactDetailContext } from "./contact-detail-context";
 import { ContactAvatar } from "@/components/contacts/contact-avatar";
 import { ContactForm, type ContactFormData } from "@/components/contacts/contact-form";
-import { openContactEdit, saveContactEdit, type ContactEdit } from "@/components/contacts/contact-edit";
+import { openContactEdit, saveContactEdit, saveContactStatus, type ContactEdit } from "@/components/contacts/contact-edit";
 import { classifyContactsLoadError } from "@/app/app/crm/pipeline/hooks/use-contacts-data";
 
 const STATUS_OPTIONS = CONTACT_STATUSES;
@@ -90,11 +89,12 @@ export default function ContactHeader() {
     if (!businessId) return;
     setUpdatingStatus(true);
     try {
-      const res = await updateContact({ businessId, contactId: contactId as string, status: newStatus });
-      if (res.error) throw new Error(res.error);
-      toast.success(`Status updated to ${statusLabel(newStatus)}`);
-      // The header shows what the server now holds, not what it read on arrival.
-      refresh();
+      // A refusal is said in plain words (saveContactStatus); the header then keeps the status the server holds.
+      if (await saveContactStatus({ businessId, contactId: contactId as string, status: newStatus })) {
+        toast.success(`Status updated to ${statusLabel(newStatus)}`);
+        // The header shows what the server now holds, not what it read on arrival.
+        refresh();
+      }
     } catch {
       toast.error("Failed to update status");
     } finally {
