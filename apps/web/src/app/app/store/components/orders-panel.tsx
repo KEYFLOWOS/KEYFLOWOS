@@ -522,6 +522,12 @@ export function OrdersPanel() {
                   <span>·</span>
                   <span>{new Date(order.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                 </div>
+                {/* SALES-ORDERS-TAB (journey G7): the row names what was ordered, not only how many lines. */}
+                {order.items.length > 0 && (
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    {order.items.map((item) => `${item.name} × ${item.quantity}`).join(", ")}
+                  </p>
+                )}
               </div>
               {order.total != null && (
                 <div className="text-right flex-shrink-0">

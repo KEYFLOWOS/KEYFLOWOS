@@ -18,6 +18,7 @@ import {
   CreditCard,
   Inbox,
   Package,
+  ShoppingBag,
 } from "lucide-react";
 
 import { useNavigationContext } from "@/lib/navigation-context";
@@ -37,6 +38,7 @@ import { useKeyboardShortcuts, type ShortcutGroup } from "@/hooks/use-keyboard-s
 import { useModuleEvent } from "@/hooks/use-module-events";
 /* AI centralized in Cockpit */
 import { usePlan } from "@/hooks/use-plan";
+import { useBusinessSettings } from "@/lib/business-settings";
 
 import { useCommerceShell, type UseCommerceShellReturn } from "./hooks/use-commerce-shell";
 import { useBillingWorkspace } from "./hooks/use-billing-workspace";
@@ -46,6 +48,7 @@ import { RevenueComposer } from "../finance/components/revenue-composer";
 import RecurringPanel from "./recurring/recurring-panel";
 import QuotesPanel from "./quotes/quotes-panel";
 import PaymentsTab from "./payments/payments-tab";
+import { OrdersPanel } from "../store/components/orders-panel";
 import { CommerceOverviewTab } from "./components/commerce-overview-tab";
 import { CommerceKpiStrip } from "./components/commerce-kpi-strip";
 import { TabFrame } from "./components/tab-frame";
@@ -58,11 +61,16 @@ import { StandalonePaymentRecorder } from "./components/standalone-payment-recor
 // MOUNT-QUOTES (D-150 hubs): the pipeline left Sales. Quotes is quotes-panel.tsx
 // and Collections is the pipeline's collections view on its own tab; the
 // invoices live at /app/commerce/invoices.
-type RevenueTabKey = "snapshot" | "quotes" | "collections" | "recurring";
+//
+// SALES-ORDERS-TAB (journeys G7 and L5; D-150 hubs, D-155 quicksale): Orders is
+// the store's orders panel, shown only to a business that sells products (see
+// ORDERS_TAB below).
+type RevenueTabKey = "snapshot" | "quotes" | "orders" | "collections" | "recurring";
 
 const REVENUE_TABS: { key: RevenueTabKey; label: string; icon: React.ElementType; tooltip?: string }[] = [
   { key: "snapshot", label: "Snapshot", icon: LayoutDashboard, tooltip: "Cashflow snapshot and key metrics" },
   { key: "quotes", label: "Quotes", icon: FileText, tooltip: "Draft, send, accept and convert quotes" },
+  { key: "orders", label: "Orders", icon: ShoppingBag, tooltip: "Store orders and quick sales" },
   { key: "collections", label: "Collections", icon: DollarSign, tooltip: "Payments received, pending and overdue" },
   { key: "recurring", label: "Recurring", icon: Repeat, tooltip: "Subscriptions and scheduled invoices" },
 ];
@@ -137,6 +145,17 @@ export default function CommercePage() {
   const overview = useCommerceOverview(shell.invoices, shell.businessCurrency);
   const { checkLimit } = usePlan();
 
+  // SALES-ORDERS-TAB: Sales > Orders is for a business that sells products, or
+  // both. Until the business settings are read, what it sells is not known
+  // (the hook then holds its default, "both"), and the tab is not shown on a
+  // guess: the nav's rule (FU-NAV-A1-CODEX-224). The setting chooses what is
+  // shown and grants nothing; the server guards the orders read, and withholds
+  // each order's money from a member without revenue read (D-100, D-234).
+  const businessSettings = useBusinessSettings();
+  const hasOrdersTab =
+    businessSettings.status === "ready" && (businessSettings.sells === "products" || businessSettings.sells === "both");
+  const ordersTabPending = businessSettings.status === "loading";
+
   const { businessId, businessCurrency, invoices, quotes } = shell;
 
   const paramTab = searchParams.get("tab");
@@ -165,6 +184,12 @@ export default function CommercePage() {
       setActiveTab("quotes");
     }
   }
+
+  // The tab on screen. Orders asked for (?tab=orders, a stored link) by a
+  // business that has no Orders tab is the Snapshot; while the settings are
+  // still being read it is neither, and the tab's frame shows as loading.
+  const awaitingOrdersTab = activeTab === "orders" && !hasOrdersTab && ordersTabPending;
+  const shownTab: RevenueTabKey = activeTab === "orders" && !hasOrdersTab && !ordersTabPending ? "snapshot" : activeTab;
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
@@ -400,10 +425,11 @@ export default function CommercePage() {
           { key: "2", description: "Quotes", action: () => handleTabChange("quotes") },
           { key: "3", description: "Collections", action: () => handleTabChange("collections") },
           { key: "4", description: "Recurring", action: () => handleTabChange("recurring") },
+          ...(hasOrdersTab ? [{ key: "5", description: "Orders", action: () => handleTabChange("orders") }] : []),
         ],
       },
     ],
-    [handleTabChange],
+    [handleTabChange, hasOrdersTab],
   );
 
   useKeyboardShortcuts(commerceShortcuts, !shell.workspaceLoading);
@@ -418,7 +444,7 @@ export default function CommercePage() {
     originContext && originContext.workspace && originContext.workspace !== "Revenue" && billing.pendingPrefill?.contactId;
   const limitCheck = checkLimit("invoices");
 
-  const tabsForShell = REVENUE_TABS.map((t) => ({
+  const tabsForShell = REVENUE_TABS.filter((t) => t.key !== "orders" || hasOrdersTab).map((t) => ({
     key: t.key,
     label: t.label,
     icon: t.icon,
@@ -439,7 +465,7 @@ export default function CommercePage() {
       title={NAV_ROUTE_LABELS["/app/commerce"]}
       subtitle="Quotes, invoices, collections, and cashflow actions."
       tabs={tabsForShell}
-      activeTab={activeTab}
+      activeTab={shownTab}
       onTabChange={(k) => handleTabChange(k)}
       tabLayoutId="revenue-tabs"
       tabVariant="pill"
@@ -487,7 +513,7 @@ export default function CommercePage() {
     >
       {/* AI insights centralized in Cockpit */}
 
-      {activeTab === "snapshot" && (
+      {shownTab === "snapshot" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <div className="space-y-4">
             <CommerceOverviewTab
@@ -504,7 +530,7 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "quotes" && (
+      {shownTab === "quotes" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <QuotesPanel
             quotes={quotes}
@@ -527,7 +553,17 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "collections" && (
+      {/* SALES-ORDERS-TAB: the store's orders panel, as Your page mounts it. It
+          reads the money-scoped order list (fetchStoreOrders, GET
+          /site/businesses/:b/orders) and prints each total in the order's own
+          currency; quick sales are rows of the same list. */}
+      {shownTab === "orders" && (
+        <TabFrame loading={awaitingOrdersTab} error={null}>
+          <OrdersPanel />
+        </TabFrame>
+      )}
+
+      {shownTab === "collections" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <PaymentsTab
             invoices={invoices}
@@ -538,7 +574,7 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "recurring" && (
+      {shownTab === "recurring" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <RecurringPanel
             businessId={businessId}
