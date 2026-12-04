@@ -10,8 +10,8 @@ import { toast } from "sonner";
 import { statusLabel } from "@/lib/status-labels";
 import { useContactDetailContext } from "./contact-detail-context";
 import { ContactAvatar } from "@/components/contacts/contact-avatar";
-import { ContactForm, type ContactFormData, type ContactFormRefusal } from "@/components/contacts/contact-form";
-import { openContactEdit, saveContactEdit, saveContactStatus, type ContactEdit } from "@/components/contacts/contact-edit";
+import { ContactForm, type ContactFormAccepted, type ContactFormData, type ContactFormRefusal } from "@/components/contacts/contact-form";
+import { openContactEdit, saveContactEdit, saveContactStatus, settledWithin, type ContactEdit } from "@/components/contacts/contact-edit";
 import { classifyContactsLoadError } from "@/app/app/crm/pipeline/hooks/use-contacts-data";
 
 const STATUS_OPTIONS = CONTACT_STATUSES;
@@ -109,7 +109,7 @@ export default function ContactHeader() {
     setContactEdit({ businessId, edit: openContactEdit(contact, detail?.customFieldValues) });
   };
 
-  const handleSubmitEdit = async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | ContactFormRefusal> => {
+  const handleSubmitEdit = async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | ContactFormRefusal | ContactFormAccepted> => {
     if (!contactEdit) return false;
     setSavingEdit(true);
     try {
@@ -124,8 +124,10 @@ export default function ContactHeader() {
       if (outcome === "saved") {
         toast.success("Contact updated");
         // The form stays up until the customer has been read again, so Edit cannot be opened on values from before
-        // the save; should that read fail, the page already shows what the save answered (applySaved).
-        await refresh();
+        // the save. The wait is bounded (REREAD_WAIT_MS): should the read fail or never answer, the page already
+        // shows what the save answered (applySaved), and the form closes on that.
+        const closing = settledWithin(refresh()).then(() => setContactEdit((open) => (open === contactEdit ? null : open)));
+        return { accepted: true, closing };
       }
       setContactEdit(null);
       return true;

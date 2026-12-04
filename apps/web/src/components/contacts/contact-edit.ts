@@ -422,6 +422,26 @@ export async function saveContactEdit(input: {
 }
 
 /**
+ * How long a door waits, after an accepted save, for its re-read of the customer before it closes the form anyway.
+ * The wait exists so that Edit is not opened on values from before the save; the customer the save answered with is
+ * already on screen (withSavedContact), so closing without the re-read loses nothing that was saved. The api client's
+ * own limit is 30 s a try with retries, far longer than a form can sit on "Saving..." after the save went through:
+ * 4 s covers a slow read on a phone connection and is short enough that the form is not taken for stuck.
+ */
+export const REREAD_WAIT_MS = 4000;
+
+/** Settles when `work` settles (either way) or after `ms`, whichever is first. Never rejects. */
+export function settledWithin(work: Promise<unknown> | void, ms: number = REREAD_WAIT_MS): Promise<void> {
+  return new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, ms);
+    Promise.resolve(work).then(() => undefined, () => undefined).then(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
+/**
  * A customer as shown, with what a save answered laid over it. The answer is the stored row; what the shown record
  * holds beside it (figures the read adds) stays, and a key the answer does not carry changes nothing.
  */

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import type { ContactFormData, ContactFormRefusal } from "@/components/contacts/contact-form";
+import type { ContactFormAccepted, ContactFormData, ContactFormRefusal } from "@/components/contacts/contact-form";
 import type { QuickActionType } from "@/components/contacts";
 import type { Contact, ContactDetail as ContactDetailAPI } from "@/lib/client";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
@@ -28,7 +28,7 @@ import {
 import { moduleEvents } from "@/lib/module-events";
 import { showRefusal } from "@/lib/failure-kit";
 import { deleteContactsWithUndo } from "./contacts-bulk-delete";
-import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, withSavedContact, type ContactEdit } from "@/components/contacts/contact-edit";
+import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, settledWithin, withSavedContact, type ContactEdit } from "@/components/contacts/contact-edit";
 
 /** One object for "no typed custom field values", so the form's props do not change between renders. */
 const NO_CUSTOM_FIELD_VALUES: Record<string, unknown> = {};
@@ -122,7 +122,7 @@ export function useContactActions({
     contactEditRef.current = contactEdit;
   });
 
-  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void | ContactFormRefusal> => {
+  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void | ContactFormRefusal | ContactFormAccepted> => {
     if (!businessId) return;
     try {
       const edit = contactEditRef.current;
@@ -146,8 +146,15 @@ export function useContactActions({
           void loadContacts();
           toast.success("Contact updated");
           // The form stays up until the panel has read the customer again, so Edit cannot be opened on values from
-          // before the save; should that read fail, the panel already shows what the save answered (onSaved).
-          await loadDetail(edit.contactId).catch(() => {});
+          // before the save. The wait is bounded (REREAD_WAIT_MS): should the read fail or never answer, the panel
+          // already shows what the save answered (onSaved), and the form closes on that.
+          const closing = settledWithin(loadDetail(edit.contactId)).then(() => {
+            // Only this edit's form: the member may have closed it and opened another meanwhile.
+            if (contactEditRef.current !== edit) return;
+            setShowAddForm(false);
+            setContactEdit(null);
+          });
+          return { accepted: true, closing };
         }
         setShowAddForm(false);
         setContactEdit(null);

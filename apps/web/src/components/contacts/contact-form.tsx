@@ -171,12 +171,22 @@ export interface ContactFormRefusal {
   fieldMessage?: string;
 }
 
+/**
+ * An accepted save whose door is still finishing (reading the customer again before it closes the form). From here
+ * the form holds nothing unsaved: Cancel closes it without asking, and Save stays held until `closing` settles.
+ */
+export interface ContactFormAccepted {
+  accepted: true;
+  closing: Promise<unknown>;
+}
+
 interface ContactFormProps {
   /**
    * Answers false, or the refusal to show, when the save was refused: the form then keeps what was typed
-   * (SWP-CONTACT-QUICKADD, BUG-009).
+   * (SWP-CONTACT-QUICKADD, BUG-009). Answers ContactFormAccepted when the save went through and the door closes the
+   * form a moment later.
    */
-  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean | ContactFormRefusal>;
+  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean | ContactFormRefusal | ContactFormAccepted>;
   onCancel: () => void;
   loading?: boolean;
   initialValues?: Partial<ContactFormData>;
@@ -368,10 +378,24 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   const unmarkField = (name: NonNullable<ContactFormRefusal["field"]>) =>
     setRefusal((shown) => (shown?.field === name ? { message: shown.message } : shown));
 
+  /**
+   * One submit at a time, held by the form itself for the whole of it (the request, and the door's wait before it
+   * closes the form): the `loading` prop is the door's and is not always tied to the submit, and a disabled button
+   * does not stop a second submit from the keyboard.
+   */
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+
   const doSubmit = async (data: ContactFormData) => {
     setRefusal(null);
     const saved = await onSubmit(data, customFieldValues);
     if (saved === false) return;
+    if (saved && typeof saved === "object" && "accepted" in saved) {
+      // Saved. What the form holds is now what is stored: nothing to discard while the door finishes.
+      reset(data);
+      await saved.closing;
+      return;
+    }
     if (saved && typeof saved === "object") {
       setRefusal(saved);
       if (saved.field) {
@@ -388,6 +412,18 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   };
 
   const onFormSubmit = async (data: ContactFormData) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      await submitOnce(data);
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
+  };
+
+  const submitOnce = async (data: ContactFormData) => {
     if (!isEditing && checkDuplicates && (data.email.trim() || data.phone.trim())) {
       setCheckingDuplicates(true);
       try {
@@ -969,10 +1005,10 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
           <div className="pt-2 flex items-center gap-3">
             <button
               type="submit"
-              disabled={loading || checkingDuplicates || pendingSubmit || !firstName.trim() || hasErrors}
+              disabled={loading || submitting || checkingDuplicates || pendingSubmit || !firstName.trim() || hasErrors}
               className="kf-btn-primary flex-1 disabled:opacity-50"
             >
-              {loading || checkingDuplicates || pendingSubmit ? "Saving..." : isEditing ? "Save Changes" : "Add Contact"}
+              {loading || submitting || checkingDuplicates || pendingSubmit ? "Saving..." : isEditing ? "Save Changes" : "Add Contact"}
             </button>
             <button
               type="button"

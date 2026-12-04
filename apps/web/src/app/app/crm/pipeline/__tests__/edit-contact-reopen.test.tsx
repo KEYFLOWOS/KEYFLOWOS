@@ -167,7 +167,7 @@ describe("Customers > edit a contact: between the accepted save and the re-read"
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
     await screen.findByText("Edit Contact");
     fireEvent.change(field("firstName"), { target: { value: "Tamsin" } });
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
       await act(async () => { await vi.advanceTimersByTimeAsync(50); });

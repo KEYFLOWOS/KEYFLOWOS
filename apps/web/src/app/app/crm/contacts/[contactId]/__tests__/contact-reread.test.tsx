@@ -211,22 +211,26 @@ describe("7b. a re-read that never answers", () => {
 
   it("RED-BEFORE (repair 6): the form closes after the bounded wait; the header and a reopened form show the saved name", async () => {
     await saveRenameWithReadHung();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
       await act(async () => { await vi.advanceTimersByTimeAsync(50); });
       expect(updateContact).toHaveBeenCalledTimes(1);
       expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
-      expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+      // The header behind the open form (hidden from the accessibility tree while the dialog is up) has the saved name.
+      expect(screen.getByRole("heading", { name: "Tamsin Quill", hidden: true })).toBeInTheDocument();
       expect(screen.queryByText("Edit Contact")).not.toBeNull();
       await act(async () => { await vi.advanceTimersByTimeAsync(REREAD_WAIT_MS - 100); });
       expect(screen.queryByText("Edit Contact")).not.toBeNull();
       await act(async () => { await vi.advanceTimersByTimeAsync(200); });
-      expect(screen.queryByText("Edit Contact")).toBeNull();
-      expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+      // The door has let go of the form: Save is live again on its way out (the exit animation runs on real time).
+      expect((screen.getByRole("button", { name: /Save Changes|Saving/, hidden: true }) as HTMLButtonElement).textContent).toBe("Save Changes");
     } finally {
       vi.useRealTimers();
     }
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 1500)); });
+    expect(screen.queryByText("Edit Contact")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /edit/i }));
     await screen.findByText("Edit Contact");
     await waitFor(() => expect(field("firstName").value).toBe("Tamsin"));
@@ -238,7 +242,10 @@ describe("7b. a re-read that never answers", () => {
     await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Contact updated"));
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByText("You have unsaved changes. Discard?")).toBeNull();
-    await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
+    // The form leaves through its exit animation, well inside the bounded wait.
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 1500)); });
+    expect(REREAD_WAIT_MS).toBeGreaterThan(1500);
+    expect(screen.queryByText("Edit Contact")).toBeNull();
     expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
   });
 
