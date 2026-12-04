@@ -6,6 +6,7 @@
 //   node scripts/agent-memory/status.mjs --check    exit 1 when the files on disk are stale
 //   node scripts/agent-memory/status.mjs --stdout   print the Markdown, write nothing
 //   --with-branches --stdout                        also mark packets with an unmerged origin/pkt/V1-* branch in-progress
+//   node scripts/agent-memory/status.mjs --guard    run guard G-ALIAS-5 only (exit 1 on a hit); --check runs it too
 //   --ref <ref>                                     read another ref instead of origin/main (in a commit that changes
 //                                                   the plan, use --ref HEAD so the status it carries matches it)
 //
@@ -26,8 +27,8 @@
 import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, namedButNotCounted, namedButNotCountedReport, BUILD_MAP_PATH, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
@@ -59,7 +60,21 @@ export function generate(root, ref, { withBranches = false, shallowChecked = fal
   const ledgerText = tryShow(root, ref, LEDGER_PATH);
   const ledger = ledgerText ? JSON.parse(ledgerText) : null;
   const waves = readWaves(root, ref);
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves });
+  // STATUS-RECORDED-DELIVERY part 1: the build map at the ref, for MOOT checks that cite a ruling (absent: none can).
+  const buildMap = tryShow(root, ref, BUILD_MAP_PATH);
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves, buildMap });
+}
+
+/**
+ * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6) at `ref`, over all of its history: { unacknowledged, acknowledged, errors }.
+ * `status` may be passed when already generated for the same ref. On a shallow clone the caller must refuse first.
+ */
+export function guardAt(root, ref, status = null) {
+  const s = status ?? generate(root, ref, { shallowChecked: true });
+  const text = tryShow(root, ref, VERIFICATION_PATH);
+  const verification = text ? JSON.parse(text) : null;
+  const firstParent = new Set(firstParentLog(root, ref).map((c) => c.sha));
+  return namedButNotCounted({ status: s, verification, history: historyWithParents(root, ref), firstParent });
 }
 
 /** Option D: the wave records at `ref`, each with the reviewed commits of its admitted merge. A malformed record throws. */
@@ -121,12 +136,12 @@ export function revListAfter(root, base, ref) {
   }
 }
 
-const FLAGS = new Set(['--check', '--stdout', '--with-branches', '--ref']);
+const FLAGS = new Set(['--check', '--guard', '--stdout', '--with-branches', '--ref']);
 
 function main() {
   const args = process.argv.slice(2);
   const fail = (msg) => {
-    console.error(`${msg}\nusage: node scripts/agent-memory/status.mjs [--check | --stdout [--with-branches]] [--ref <ref>]`);
+    console.error(`${msg}\nusage: node scripts/agent-memory/status.mjs [--check | --guard | --stdout [--with-branches]] [--ref <ref>]`);
     process.exit(2);
   };
   let ref = 'origin/main';
@@ -138,19 +153,32 @@ function main() {
     }
   }
   const stdout = args.includes('--stdout');
+  const guardOnly = args.includes('--guard');
   const withBranches = args.includes('--with-branches');
+  if (guardOnly && (stdout || args.includes('--check'))) fail('--guard runs alone (--check runs the guard too).');
   if (withBranches && !stdout) fail('--with-branches needs --stdout: the committed file must be a function of main alone.');
   // A commit that changes the plan generates the status it carries from its own tree: --ref HEAD (Codex review of #221).
   const root = repoRoot();
   if (isShallowRepository(root)) {
     const msg = 'this clone is shallow, so status.mjs sees only part of history and would report a wrong status. Fix: git fetch --unshallow origin';
     if (!stdout) {
-      console.error(`status.mjs: refusing to ${args.includes('--check') ? 'check' : 'write'} the status files: ${msg}`);
+      console.error(`status.mjs: refusing to ${guardOnly ? 'run guard G-ALIAS-5' : args.includes('--check') ? 'check' : 'write'}${guardOnly ? '' : ' the status files'}: ${msg}`);
       process.exit(1);
     }
     console.error(`warning: ${msg} (--stdout prints it anyway).`);
   }
   const status = generate(root, ref, { withBranches, shallowChecked: true });
+  // G-ALIAS-5 (FU-STATUS-CHECK-IN-CI: CI runs --guard on a full-history checkout). Refused above on a shallow clone.
+  const guardFailed = () => {
+    const lines = namedButNotCountedReport(guardAt(root, ref, status));
+    for (const l of lines) console.log(l);
+    return lines.length > 0;
+  };
+  if (guardOnly) {
+    const failed = guardFailed();
+    console.log(failed ? `G-ALIAS-5 fails at ${ref} (${status._generated.main_sha.slice(0, 8)}).` : `G-ALIAS-5 passes at ${ref} (${status._generated.main_sha.slice(0, 8)}).`);
+    process.exit(failed ? 1 : 0);
+  }
   const json = JSON.stringify(status, null, 1) + '\n';
   const md = renderStatusMd(status);
   if (stdout) return void process.stdout.write(md);
@@ -165,9 +193,10 @@ function main() {
         ? `V1-STATUS is current for ${ref} (${now}).`
         : `V1-STATUS is STALE for ${ref} (${now}): ${reason}. Run node scripts/agent-memory/status.mjs${ref === 'origin/main' ? '' : ` --ref ${ref}`}`,
     );
-    process.exit(current ? 0 : 1);
+    const failed = guardFailed();
+    process.exit(current && !failed ? 0 : 1);
   }
-  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH, LEDGER_PATH, ...waveRecordPaths(root, ref, { tree: true })]);
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, BUILD_MAP_PATH, CENSUS_PATH, LEDGER_PATH, ...waveRecordPaths(root, ref, { tree: true })]);
   if (mismatches.length) {
     console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
     process.exit(1);

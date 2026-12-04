@@ -149,3 +149,18 @@ export function treeRefMismatches(root, ref, paths) {
   }
   return out;
 }
+
+/**
+ * Guard G-ALIAS-5: every commit reachable from `ref` (all of history), newest first: [{ sha, parents, subject, body }].
+ * Records are split on \x1e and fields on \x1f, which git does not put in a commit message it writes.
+ */
+export function historyWithParents(root, ref) {
+  const raw = git(['log', '--format=%x1e%H%x1f%P%x1f%s%x1f%b', ref], root);
+  return raw
+    .split('\x1e')
+    .filter((r) => r.trim())
+    .map((r) => {
+      const [sha, parents, subject, ...body] = r.split('\x1f');
+      return { sha: sha.trim(), parents: parents.trim().split(' ').filter(Boolean), subject: subject ?? '', body: body.join('\x1f') };
+    });
+}

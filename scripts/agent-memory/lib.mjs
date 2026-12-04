@@ -54,11 +54,59 @@ export function statusInputMismatchError(ref, sha, mismatches) {
   ].join('\n');
 }
 
-export function applyVerification(derived, check) {
+/**
+ * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g) (from its
+ * "## (g)" heading to the next "## " heading), without the open-decisions table's question rows. Null in, null out.
+ */
+export function sectionGRulings(markdown) {
+  if (typeof markdown !== 'string') return null;
+  const lines = markdown.split('\n');
+  const start = lines.findIndex((l) => /^##\s+\(g\)\s/.test(l));
+  if (start < 0) return [];
+  const next = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
+  const end = next < 0 ? lines.length : next; // 0-based index of the next "## " heading
+  return parseRulings(markdown).filter((r) => r.line - 1 > start && r.line - 1 < end && !OPEN_QUESTIONS_HEADING.test(r.heading));
+}
+
+const RULING_ID_RE = /^D-\d+$/;
+
+/**
+ * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
+ * id with a ruled row in section (g) whose text names the packet id as a whole token. `rulings` comes from
+ * sectionGRulings (null: no build map was read, so nothing can be checked).
+ */
+export function mootRulingError(check, rulings) {
+  const r = check.ruling;
+  if (check.verdict !== 'MOOT') return `a ruling (${JSON.stringify(r)}) is allowed on a MOOT check only, not ${check.verdict}`;
+  if (typeof r !== 'string' || !RULING_ID_RE.test(r)) return `ruling ${JSON.stringify(r)} is not one D-nnn id`;
+  if (!rulings) return `ruling ${r} cannot be checked: ${BUILD_MAP_PATH} was not read`;
+  const rows = rulings.filter((x) => x.id === r);
+  if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
+  if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
+  return null;
+}
+
+const TODO_DERIVATIONS = new Set(['no-evidence', 'prior-status-file', 'reverted']);
+
+export function applyVerification(derived, check, { rulings = null } = {}) {
   if (!check) return derived;
+  // STATUS-RECORDED-DELIVERY part 1 (FU-STATUS-MOOT-PACKETS): a cited ruling is always checked, whatever the packet's
+  // derivation, so a bad citation is never silent.
+  if (check.ruling !== undefined) {
+    const err = mootRulingError(check, rulings);
+    if (err) throw new Error(`V1-VERIFICATION: ${check.id}: ${err}`);
+  }
+  // A MOOT check settles a todo packet only through an owner ruling row that names it: it applies the owner's words
+  // and changes no rule. Without one it throws.
+  if (derived.status === 'todo' && check.verdict === 'MOOT') {
+    if (check.ruling === undefined) throw new Error(`V1-VERIFICATION: ${check.id}: a MOOT check on a todo packet (${derived.derived_from}) must cite the ruling that makes it moot (ruling: "D-nnn")`);
+    if (!TODO_DERIVATIONS.has(derived.derived_from)) throw new Error(`V1-VERIFICATION: ${check.id}: MOOT cannot settle derivation ${derived.derived_from}`);
+    return { ...derived, status: 'done', derived_from: `${derived.derived_from}+moot`, uncertain: false, ruling: check.ruling };
+  }
   // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
-  // moves it to in-progress. A recorded check never moves it to done: only a commit does (one naming it, a ledger alias of
-  // it, or, under option D (D-404), a reviewed commit of an admitted wave merge whose record lists it).
+  // moves it to in-progress. A recorded check never moves it to done as delivered: only a commit does (one naming it, a
+  // ledger alias of it, or, under option D (D-404), a reviewed commit of an admitted wave merge whose record lists it).
+  // The one exception is above: MOOT through an owner ruling row that names the packet (it was never to be delivered).
   if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
     return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
   }
@@ -842,7 +890,9 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null }) {
+  // STATUS-RECORDED-DELIVERY part 1: the ruled rows of the build map's section (g), for MOOT checks that cite one.
+  const rulings = sectionGRulings(buildMap);
   // STATUS-ID-ALIAS: no ledger, no aliases; no wave records, no wave route. The status is then what it was before.
   const packetById = new Map(plan.packets.map((p) => [p.id, p]));
   const aliasesById = ledger ? planAliases(ledger, new Set(packetById.keys())) : new Map();
@@ -870,6 +920,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         plansNamedBy,
       }),
       checkById.get(p.id),
+      { rulings },
     );
     const d = applyJourneyCensus(verified, journeyRedById.get(p.id), {
       unprovenSteps: journeyUnprovenById.get(p.id),
@@ -895,6 +946,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       evidence: d.evidence,
       ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
       ...(d.via ? { via: d.via } : {}),
+      ...(d.ruling ? { ruling: d.ruling } : {}),
       ...(d.journey_red ? { journey_red: d.journey_red } : {}),
       ...(d.journey_unproven ? { journey_unproven: d.journey_unproven } : {}),
       depends_on: p.depends_on ?? [],
@@ -943,7 +995,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), ...(waves ? [`${WAVES_DIR}*.yaml (reviewed commits of each admitted wave merge)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), ...(buildMap !== null ? [`${BUILD_MAP_PATH} (section (g) ruling rows, for MOOT checks)`] : []), ...(waves ? [`${WAVES_DIR}*.yaml (reviewed commits of each admitted wave merge)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -959,6 +1011,9 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
+        'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
+        'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+not_found': 'in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.',
@@ -1562,4 +1617,98 @@ export function applyJourneyCensus(derived, redSteps, { unprovenSteps = null, st
     return { ...derived, derived_from: `${derived.derived_from}+journey-unproven`, uncertain: true, journey_unproven: [...unprovenSteps] };
   }
   return derived;
+}
+
+// ---------------------------------------------------------------- guard G-ALIAS-5 (named but not counted)
+
+/** The verification file's list of packets G-ALIAS-5 may name without a check: [{ id, reason }]. It may only shrink. */
+export const G_ALIAS_5_KEY = 'g_alias_5_acknowledged';
+const G5_CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf', 'ci', 'build']);
+const PR_MERGE_RE = /^Merge pull request #\d+\b/;
+
+/**
+ * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6), STATUS-RECORDED-DELIVERY part 1. A v1 packet that does not read done and
+ * has no check in V1-VERIFICATION.json is an error when the ref's full history holds delivery-strength evidence naming
+ * it as a whole token. Evidence, first form that applies per commit:
+ *   pr-merge   a first-parent "Merge pull request #N" commit whose subject or body names it;
+ *   pkt-merge  a merge commit (any parent) whose subject holds pkt/V1-<id>;
+ *   test       a test commit whose subject names it (a RED proof);
+ *   <type>     a fix, feat, refactor, perf, ci or build commit whose subject or body names it.
+ * docs, chore and other commits are bookkeeping and never count. Any check silences the rule, and so does an entry of
+ * the verification file's `g_alias_5_acknowledged` list ({ id, reason }). An entry that no longer fires (the packet reads
+ * done, has a check, or is named by nothing), is not a plan id, has no reason or is repeated is an error: the list may
+ * only shrink.
+ *
+ * `status`: buildStatus output. `history`: every commit of the ref, [{ sha, parents: [sha], subject, body }].
+ * `firstParent`: Set of the ref's first-parent shas.
+ * Returns { unacknowledged: [{ id, status, derived_from, evidence: [{ sha, form }] }], acknowledged: [id], errors: [msg] }.
+ */
+export function namedButNotCounted({ status, verification, history, firstParent }) {
+  const rows = status.packets;
+  const planIds = new Set(rows.map((r) => r.id));
+  const checked = new Set((verification?.checks ?? []).map((c) => c.id));
+  const errors = [];
+  const raw = verification?.[G_ALIAS_5_KEY];
+  const acks = new Map();
+  if (raw !== undefined && !Array.isArray(raw)) errors.push(`${G_ALIAS_5_KEY} must be a list of { id, reason }`);
+  for (const a of Array.isArray(raw) ? raw : []) {
+    const id = typeof a?.id === 'string' ? a.id : JSON.stringify(a?.id ?? a);
+    if (!planIds.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is not a plan packet`);
+    if (typeof a?.reason !== 'string' || !a.reason.trim()) errors.push(`${G_ALIAS_5_KEY}: ${id} has no reason`);
+    if (acks.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is listed twice`);
+    acks.set(id, a);
+  }
+  const candidates = rows.filter((r) => r.status !== 'done' && !checked.has(r.id));
+  const candidateIds = new Set(candidates.map((r) => r.id));
+  const hits = new Map();
+  for (const c of history ?? []) {
+    const subject = String(c.subject ?? '');
+    const body = String(c.body ?? '');
+    const isMerge = (c.parents ?? []).length > 1;
+    const type = subjectType(subject);
+    const prMerge = isMerge && PR_MERGE_RE.test(subject) && firstParent.has(c.sha);
+    const code = G5_CODE_TYPES.has(type);
+    if (!prMerge && !isMerge && type !== 'test' && !code) continue;
+    // Tokens once per commit; a token "V1-<id>" may be the pkt/V1-<id> form, which subjectNamesPacket confirms.
+    const tokensOf = (text) => new Set(text.split(/[^A-Za-z0-9-]+/).filter(Boolean));
+    const subjectTokens = tokensOf(subject);
+    const allTokens = new Set([...subjectTokens, ...tokensOf(body)]);
+    const names = (tokens, text, id) => (tokens.has(id) || tokens.has(`V1-${id}`)) && subjectNamesPacket(text, id);
+    const ids = new Set();
+    for (const t of allTokens) {
+      if (candidateIds.has(t)) ids.add(t);
+      if (t.startsWith('V1-') && candidateIds.has(t.slice(3))) ids.add(t.slice(3));
+    }
+    for (const id of ids) {
+      let form = null;
+      if (prMerge && (names(subjectTokens, subject, id) || names(allTokens, body, id))) form = 'pr-merge';
+      else if (isMerge && new RegExp(`pkt/V1-${escapeRe(id)}(?![A-Za-z0-9-])`).test(subject)) form = 'pkt-merge';
+      else if (type === 'test' && names(subjectTokens, subject, id)) form = 'test';
+      else if (code && (names(subjectTokens, subject, id) || names(allTokens, body, id))) form = type;
+      if (form) hits.set(id, [...(hits.get(id) ?? []), { sha: c.sha, form }]);
+    }
+  }
+  const unacknowledged = [];
+  const acknowledged = [];
+  for (const r of candidates) {
+    if (!hits.has(r.id)) continue;
+    if (acks.has(r.id)) acknowledged.push(r.id);
+    else unacknowledged.push({ id: r.id, status: r.status, derived_from: r.derived_from, evidence: hits.get(r.id) });
+  }
+  for (const id of acks.keys()) {
+    if (!planIds.has(id)) continue;
+    const row = rows.find((r) => r.id === id);
+    if (checked.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} also has a check; remove the entry`);
+    else if (row.status === 'done') errors.push(`${G_ALIAS_5_KEY}: ${id} reads done; remove the entry`);
+    else if (!hits.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is named by no delivery-strength evidence; remove the entry`);
+  }
+  return { unacknowledged, acknowledged: acknowledged.sort(), errors };
+}
+
+/** The guard's report, one line per problem. Empty when it passes. */
+export function namedButNotCountedReport(result) {
+  const lines = result.unacknowledged.map(
+    (x) => `G-ALIAS-5: ${x.id} (${x.status}, ${x.derived_from}) is named but not counted: ${x.evidence.map((e) => `${e.form} ${e.sha.slice(0, 9)}`).join(', ')}. Record a check in ${VERIFICATION_PATH}.`,
+  );
+  return [...lines, ...result.errors.map((e) => `G-ALIAS-5: ${e}`)];
 }
