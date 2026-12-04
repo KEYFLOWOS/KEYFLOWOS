@@ -424,15 +424,17 @@ describe("SWP-LAYERS: the app shell (app/app/layout.tsx)", { timeout: 30_000 }, 
   // menus, the sort menus) the popover layer. Both are over the header, as the z-40 literal they had was (it came later
   // in the document than the header's equal layer): a click on the header lands on the backdrop or catcher and closes
   // what is open, never opens the header's New menu over an open dialog.
-  for (const [what, layer] of [
-    ["a page dialog's backdrop", "--kf-z-modal"],
-    ["a page dropdown's click-catcher", "--kf-z-popover"],
+  // Whole class names, never built from a template: Tailwind reads this file for class names, and a
+  // class built from a template literal would become a CSS rule no browser parses (it broke the production build).
+  for (const [what, layer, cls] of [
+    ["a page dialog's backdrop", "--kf-z-modal", "fixed inset-0 z-[var(--kf-z-modal)] bg-black/40"],
+    ["a page dropdown's click-catcher", "--kf-z-popover", "fixed inset-0 z-[var(--kf-z-popover)] bg-black/40"],
   ] as const) {
     it(`${what}, at the ${layer} layer, covers the header and the phone's bottom bar; the header's menus still sit over the bottom bar`, async () => {
       const { header } = await renderShell(
         <div>
           <p>Data quality</p>
-          <div data-testid="page-overlay" className={`fixed inset-0 z-[var(${layer})] bg-black/40`} />
+          <div data-testid="page-overlay" className={cls} />
         </div>,
       );
       const overlay = screen.getByTestId("page-overlay");
