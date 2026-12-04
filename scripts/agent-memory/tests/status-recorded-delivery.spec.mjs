@@ -52,6 +52,19 @@
  *   GA5-17  once the wave is merged nothing changes: the merged record decides (done through the wave route, or the
  *           guard fires on main, the wave's own RED test included).
  *   GA5-18  namedButNotCounted leaves out exactly the listed (packet, commit) pairs and reports them.
+ *
+ * Hardening after the two reviews of 81cf258dc (security N2, N4, N5, N6; correctness N2). The fixtures of GA5-14 to
+ * GA5-17 now carry refs/remotes/origin/main at the wave's fork point, as a CI clone does.
+ *
+ *   GA5-19  the pull request's base (parent 1 of "Merge <head> into <base>") is always base line, with or without
+ *           origin/main: evidence pushed straight to the base tip fires, and so does a wave that was fast-forwarded
+ *           onto main when a later pull request is checked.
+ *   GA5-20  at the pull request merge commit, reviewed_head must be on the first-parent line of the head.
+ *   GA5-21  a record the base line already holds, unchanged, excuses nothing (a squash-merged wave, and a later
+ *           branch built on its old reviewed_head).
+ *   GA5-22  a branch head in a clone without origin/main excuses nothing: the base cannot be known there. The pull
+ *           request merge commit still works without it.
+ *   GA5-23  a git error stops the guard; it is never read as "no pending commits".
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -640,20 +653,24 @@ const recText = ({ branch = 'wave/v1-w', reviewed, packets = ['X-ONE'], kind = n
  * main holds one PR merge (optionally of a wave whose RED test names X-ONE: old history). wave/v1-w is cut from it and
  * holds a RED test naming X-ONE and a fix that names no id. `record(opts)` commits the wave's record on top.
  */
-function pendingFixture({ oldEvidence = false, fixTouches = 'apps/server/x-one.ts' } = {}) {
+function pendingFixture({ oldEvidence = false, fixTouches = 'apps/server/x-one.ts', originMain = true, directPush = false } = {}) {
   const f = fixtureRepo({ packets: [pk('X-ONE'), pk('Y-TWO')] });
   f.git('checkout', '-q', '-b', 'wave/v1-old');
   const old = f.commit(oldEvidence ? 'test(server): RED X-ONE, an old proof' : 'chore: old work', 'apps/server/old.spec.ts');
   f.git('checkout', '-q', 'main');
   f.git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1 from org/wave/v1-old', 'wave/v1-old');
+  // Optionally a RED test committed straight onto main, under no PR merge.
+  const pushed = directPush ? f.commit('test(server): RED X-ONE, pushed straight to main', 'apps/server/pushed.spec.ts') : null;
   const base = f.git('rev-parse', 'HEAD');
+  // A CI clone knows origin/main: here it is the wave's fork point. `originMain: false` is a clone without it.
+  if (originMain) f.git('update-ref', 'refs/remotes/origin/main', base);
   f.git('checkout', '-q', '-b', 'wave/v1-w');
   const red = f.commit('test(server): RED X-ONE', 'apps/server/x-one.spec.ts');
   const fix = f.commit('fix(server): the thing works', fixTouches);
   const record = (opts = {}) => f.commit('wave: record at the reviewed head', REC(opts.name), recText({ reviewed: fix, ...opts }));
   /** The commit GitHub builds for a pull request: "Merge <head> into <base>", first parent the base. */
-  const prMergeCommit = () => {
-    const head = f.git('rev-parse', 'wave/v1-w');
+  const prMergeCommit = (branch = 'wave/v1-w') => {
+    const head = f.git('rev-parse', branch);
     f.git('checkout', '-q', '--detach', 'main');
     f.git('merge', '-q', '--no-ff', '-m', `Merge ${head} into ${f.git('rev-parse', 'main')}`, head);
     return f.git('rev-parse', 'HEAD');
@@ -664,7 +681,7 @@ function pendingFixture({ oldEvidence = false, fixTouches = 'apps/server/x-one.t
     f.git('merge', '-q', '--no-ff', '-m', title, 'wave/v1-w');
     return f.git('rev-parse', 'HEAD');
   };
-  return { ...f, old, base, red, fix, record, prMergeCommit, admit };
+  return { ...f, old, base, pushed, red, fix, record, prMergeCommit, admit };
 }
 const evidenceOf = (g, id = 'X-ONE') => (g.unacknowledged.find((x) => x.id === id)?.evidence ?? []).map((e) => e.sha);
 const rm = (f) => fs.rmSync(f.repo, { recursive: true, force: true });
@@ -872,4 +889,107 @@ test('GA5-18: namedButNotCounted leaves out exactly the listed (packet, commit) 
     pendingWaves: [{ name: 'v1-w', packets: ['Y-TWO'], commits: [sha(2)] }],
   });
   assert.match(acked.errors.join('\n'), /Y-TWO/);
+});
+
+// ------------------------------------------------------------------------------------------------ hardening after review of 81cf258dc
+
+test('GA5-19: the base of a pull request merge commit is always base line', async () => {
+  const { guardAt } = await import('../status.mjs');
+  // Evidence pushed straight to the base tip, under no PR merge, in a clone without origin/main: only parent 1 of the
+  // pull request merge commit makes it base line. It fires; the wave's own RED test does not.
+  let f = pendingFixture({ directPush: true, originMain: false });
+  try {
+    f.record();
+    assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit())), [f.pushed]);
+  } finally {
+    rm(f);
+  }
+  // A wave fast-forwarded onto main (no merge commit). A later pull request is checked in a clone without origin/main:
+  // reviewed_head is on the tip's first-parent line, through parent 1. The base still excuses nothing.
+  f = pendingFixture({ originMain: false });
+  try {
+    f.record();
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--ff-only', 'wave/v1-w');
+    f.git('checkout', '-q', '-b', 'later');
+    f.commit('chore: later work');
+    assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit('later'))), [f.red]);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-20: at the pull request merge commit reviewed_head must be on the first-parent line of the head', async () => {
+  const { guardAt } = await import('../status.mjs');
+  const f = pendingFixture();
+  try {
+    f.git('checkout', '-q', '-b', 'side', 'main');
+    const side = f.commit('test(server): RED X-ONE on a side branch', 'apps/server/side.spec.ts');
+    f.git('checkout', '-q', 'wave/v1-w');
+    f.git('merge', '-q', '--no-ff', '-m', "Merge branch 'side' into wave/v1-w", 'side');
+    f.record({ reviewed: side });
+    assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit())).sort(), [f.red, side].sort());
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-21: a record the base line already holds excuses nothing in a later change', async () => {
+  const { guardAt } = await import('../status.mjs');
+  // The wave is squash-merged: its record sits on main, no admitted merge exists, and reviewed_head is not in main.
+  const squashed = () => {
+    const f = pendingFixture();
+    f.record();
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--squash', 'wave/v1-w');
+    f.commit('chore: wave v1-w, squashed (#2)');
+    f.git('update-ref', 'refs/remotes/origin/main', f.git('rev-parse', 'main'));
+    // A later branch built on the old reviewed_head brings the wave's RED test back.
+    f.git('checkout', '-q', '-b', 'later', f.fix);
+    f.commit('chore: later work');
+    return f;
+  };
+  // At the later change's pull request merge commit: the record is the base's own copy.
+  let f = squashed();
+  try {
+    assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit('later'))), [f.red]);
+  } finally {
+    rm(f);
+  }
+  // At the later branch's head, once it has merged main (and so holds the record): the same.
+  f = squashed();
+  try {
+    f.git('merge', '-q', '--no-ff', '-m', "Merge branch 'main' into later", 'main');
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'later')), [f.red]);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-22: a branch head in a clone without origin/main excuses nothing; the pull request merge commit still works', async () => {
+  const { guardAt } = await import('../status.mjs');
+  const f = pendingFixture({ originMain: false });
+  try {
+    f.record();
+    const g = guardAt(f.repo, 'wave/v1-w');
+    assert.deepEqual(evidenceOf(g), [f.red]);
+    assert.deepEqual(g.pending, []);
+    // Parent 1 is the base there, so no other ref is needed.
+    const g2 = guardAt(f.repo, f.prMergeCommit());
+    assert.deepEqual(g2.unacknowledged, [], JSON.stringify(g2.unacknowledged));
+    assert.deepEqual(g2.pending.map((x) => x.id), ['X-ONE']);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-23: a git error stops the guard instead of reading as "nothing pending"', async () => {
+  const { pendingWaveCommits } = await import('../git.mjs');
+  // A directory that is not a repository: every git call fails.
+  const dir = fs.mkdtempSync(path.join(tmpdir(), 'kf-srd-nogit-'));
+  try {
+    assert.throws(() => pendingWaveCommits(dir, 'a'.repeat(40), [{ sha: 'b'.repeat(40), subject: 'x' }], []));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
