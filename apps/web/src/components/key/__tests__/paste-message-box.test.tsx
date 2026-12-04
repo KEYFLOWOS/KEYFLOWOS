@@ -1070,3 +1070,14 @@ describe("minors review SEC-1: durations and prices are not times", () => {
     expect(readBookingWhen(text, wed).time).toBeNull();
   });
 });
+
+describe("minors review SEC-2: a typed year far ahead is not a booking date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["on 31/12/99", null], // 2099, more likely a typo or 1999
+    ["on 03/04/2032", null],
+    ["on 03/04/2031", "2031-04-03"], // up to 5 years ahead
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
