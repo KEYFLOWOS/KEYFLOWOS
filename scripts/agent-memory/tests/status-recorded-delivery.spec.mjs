@@ -572,3 +572,26 @@ test('GA5-12 (M1): the cutoff is the first-parent merge that first brought a per
   assert.equal(git('ls-tree', '--name-only', `${PR_MERGE_CUTOFF}^1`, '--', '.agent-control/waves/'), '');
   assert.notEqual(git('ls-tree', '--name-only', `${PR_MERGE_CUTOFF}^2`, '--', '.agent-control/waves/'), '');
 });
+
+test('GA5-13 (M1): guardAt applies the cutoff: a PR merge from the cutoff on is not evidence, one before it is', async () => {
+  const { guardAt } = await import('../status.mjs');
+  const f = fixtureRepo({ packets: [pk('X-ONE')] });
+  const prMerge = (n) => {
+    f.git('checkout', '-q', '-b', `wave/w${n}`);
+    f.commit(`chore: work ${n}`);
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--no-ff', '-m', `Merge pull request #${n} from org/wave/w${n}\n\nX-ONE`, `wave/w${n}`);
+    return f.git('rev-parse', 'HEAD');
+  };
+  try {
+    const early = prMerge(1);
+    const cutoff = prMerge(2);
+    const late = prMerge(3);
+    const shas = (g) => g.unacknowledged.flatMap((x) => x.evidence.map((e) => e.sha));
+    assert.deepEqual(shas(guardAt(f.repo, 'main', null, { cutoff })), [early]);
+    // A cutoff this history does not hold: every PR merge counts (stricter).
+    assert.deepEqual(shas(guardAt(f.repo, 'main', null, { cutoff: 'e'.repeat(40) })).sort(), [early, cutoff, late].sort());
+  } finally {
+    fs.rmSync(f.repo, { recursive: true, force: true });
+  }
+});
