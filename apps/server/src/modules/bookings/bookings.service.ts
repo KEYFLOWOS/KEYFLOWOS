@@ -2649,6 +2649,9 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // this booking drew up, /public/invoice/<token>, where its payment state
     // and receipt are (V1-48, V1-49). The confirmation pages opened the
     // operator's authenticated receipt, which answers a customer 401.
+    // BOOKING-DEPOSIT-ISSUED (D-402 (5)): the deposit is issued before its
+    // link is handed out, so the link opens and takes the payment.
+    if (depositInvoice) await this.issueDepositInvoice(input.businessId, booking.id, depositInvoice.id);
     const invoiceUrl = invoice ? await this.customerInvoiceUrl(input.businessId, invoice.id) : undefined;
     const depositInvoiceUrl = depositInvoice ? await this.customerInvoiceUrl(input.businessId, depositInvoice.id) : undefined;
 
@@ -2661,6 +2664,27 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       invoiceUrl,
       depositInvoiceUrl,
     };
+  }
+
+  /**
+   * BOOKING-DEPOSIT-ISSUED (owner ruling D-402 (5), answering OQ-N-02): the
+   * deposit invoice this public booking drew up is issued (SENT) through
+   * CommerceService.issuePublicBookingDeposit, with no new notification. This
+   * public create is its only caller, under the route's existing rate limits.
+   * Best effort, as customerInvoiceUrl below: the booking is written, so a
+   * deposit that cannot be issued stays a DRAFT, as before, for the owner to
+   * send, rather than failing a committed booking's answer.
+   */
+  private async issueDepositInvoice(businessId: string, bookingId: string, invoiceId: string): Promise<void> {
+    try {
+      await this.commerce.issuePublicBookingDeposit(businessId, bookingId);
+    } catch (e) {
+      // A race the workflow refused (another move won) or a row gone meanwhile
+      // is expected; anything else is a fault the owner's logs should show.
+      const message = `Deposit invoice ${invoiceId} of booking ${bookingId} was not issued: ${(e as Error).message}`;
+      if (e instanceof ConflictException || e instanceof NotFoundException) this.logger.warn(message);
+      else this.logger.error(message);
+    }
   }
 
   /**

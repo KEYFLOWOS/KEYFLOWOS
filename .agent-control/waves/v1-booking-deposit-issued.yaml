@@ -1,0 +1,18 @@
+wave_branch: "wave/v1-booking-deposit-issued"
+reviewed_head: "76c4e5aad5fb1ba7efcc5407fc444c6b69045692"
+control_room_issue: 273
+packets:
+  - "BOOKING-DEPOSIT-ISSUED"
+return_comments:
+  - 7406991734
+  - 7407133499
+  - 7407804185
+reviews:
+  - reviewer_id: "claude-bdi-r3-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "76c4e5aad5fb1ba7efcc5407fc444c6b69045692"
+  - reviewer_id: "claude-bdi-r3-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "76c4e5aad5fb1ba7efcc5407fc444c6b69045692"

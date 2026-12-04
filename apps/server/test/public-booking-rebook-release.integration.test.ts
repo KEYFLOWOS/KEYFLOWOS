@@ -192,6 +192,11 @@ beforeAll(async () => {
       return { id: inv.id, total: inv.total, currency: inv.currency };
     },
     publicInvoiceUrl: async () => null,
+    // BOOKING-DEPOSIT-ISSUED (D-402 (5)): the real create issues the deposit (SENT). This double leaves it
+    // DRAFT, the state these cases release: a deposit drawn before that ruling, or one whose issue failed.
+    // A SENT deposit is not released (RELEASABLE_INVOICE_STATUSES): pinned by BDI-07 of
+    // public-booking-deposit-issued.integration.test.ts for owner question OQ-BDI-REBOOK-RELEASE.
+    issuePublicBookingDeposit: async () => false,
   };
 
   const moduleRef = await Test.createTestingModule({
