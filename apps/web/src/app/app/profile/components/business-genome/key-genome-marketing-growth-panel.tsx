@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { isServedScore, isWithheldField, WITHHELD_LABEL } from "@/lib/genome-withheld";
 import {
   computeGenomeMarketingGrowthSnapshot,
   createGenomeContentStrategy,
@@ -325,7 +326,8 @@ export function KeyGenomeMarketingGrowthPanel({ onGenomeUpdate }: KeyGenomeMarke
             Marketing &amp; Growth Genome
           </h3>
           <p className="text-sm text-muted-foreground">
-            Channel diversification {snapshot.channelDiversificationScore.toFixed(0)}% · overall risk {snapshot.overallRisk.toLowerCase()}
+            {/* V1-GENOME-SURFACES-REVENUE (D-234): the diversification score and overall risk are null when withheld. */}
+            Channel diversification {isServedScore(snapshot.channelDiversificationScore) ? `${snapshot.channelDiversificationScore.toFixed(0)}%` : WITHHELD_LABEL.toLowerCase()} · overall risk {snapshot.overallRisk ? snapshot.overallRisk.toLowerCase() : WITHHELD_LABEL.toLowerCase()}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -350,9 +352,9 @@ export function KeyGenomeMarketingGrowthPanel({ onGenomeUpdate }: KeyGenomeMarke
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <MetricCard label="Blended CAC" value={snapshot.blendedCac != null ? `$${snapshot.blendedCac.toLocaleString()}` : "—"} icon={Target} />
-        <MetricCard label="Lead volume" value={snapshot.leadVolumeEstimate != null ? snapshot.leadVolumeEstimate.toLocaleString() : "—"} icon={TrendingUp} />
-        <MetricCard label="Channel diversity" value={`${snapshot.channelDiversificationScore.toFixed(0)}%`} icon={Radio} />
+        <MetricCard label="Blended CAC" value={snapshot.blendedCac != null ? `$${snapshot.blendedCac.toLocaleString()}` : isWithheldField(snapshot, "blendedCac") ? WITHHELD_LABEL : "—"} icon={Target} />
+        <MetricCard label="Lead volume" value={snapshot.leadVolumeEstimate != null ? snapshot.leadVolumeEstimate.toLocaleString() : isWithheldField(snapshot, "leadVolumeEstimate") ? WITHHELD_LABEL : "—"} icon={TrendingUp} />
+        <MetricCard label="Channel diversity" value={isServedScore(snapshot.channelDiversificationScore) ? `${snapshot.channelDiversificationScore.toFixed(0)}%` : WITHHELD_LABEL} icon={Radio} />
         <MetricCard label="Content consistency" value={`${snapshot.contentConsistencyScore.toFixed(0)}%`} icon={Palette} />
       </div>
 
@@ -415,6 +417,7 @@ export function KeyGenomeMarketingGrowthPanel({ onGenomeUpdate }: KeyGenomeMarke
                     {channel.monthlyBudget != null ? ` · ${channel.currency} ${channel.monthlyBudget.toLocaleString()}/mo` : null}
                     {channel.targetCac != null ? ` · target CAC ${channel.currency} ${channel.targetCac.toLocaleString()}` : null}
                     {channel.targetConversionRate != null ? ` · ${(channel.targetConversionRate * 100).toFixed(1)}% conv` : null}
+                    {isWithheldField(channel, "monthlyBudget") ? ` · budget and targets ${WITHHELD_LABEL.toLowerCase()}` : null}
                     {` · confidence ${(channel.confidence * 100).toFixed(0)}%`}
                   </div>
                 </div>
@@ -621,11 +624,11 @@ function MetricCard({
   );
 }
 
-function RiskCard({ label, risk }: { label: string; risk: GenomeMarketingGrowthRiskLevel }) {
+function RiskCard({ label, risk }: { label: string; risk: GenomeMarketingGrowthRiskLevel | null }) {
   return (
     <div className="rounded-lg border bg-card p-3 flex items-center justify-between">
       <span className="text-sm text-muted-foreground">{label}</span>
-      {riskBadge(risk)}
+      {risk ? riskBadge(risk) : <StatusBadge status="neutral" label={WITHHELD_LABEL} />}
     </div>
   );
 }
