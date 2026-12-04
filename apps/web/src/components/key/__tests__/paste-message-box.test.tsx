@@ -1081,3 +1081,34 @@ describe("minors review SEC-2: a typed year far ahead is not a booking date", ()
     expect(readBookingWhen(text, wed).date).toBe(date);
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS review round 2                              */
+/* ------------------------------------------------------------------ */
+
+describe("minors review round 2: the first time that reads is the one, and a refused or date-day number is not", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    // COR2-1: a number that does not read as a time does not hide a later time.
+    ["i can't do at 8, 3pm?", "15:00"],
+    ["at 8, no, 4pm", "16:00"],
+    ["at 8 tomorrow? or 2:30", "14:30"],
+    ["at 13, 3pm", "15:00"],
+    ["2 haircuts at 50, saturday at 3", "15:00"],
+    ["not at 8, at 3", "15:00"],
+    // SEC2 nit: a refused time is skipped, as a refused date is.
+    ["can't do 3pm, at 4 works", "16:00"],
+    ["not 2:30, 4pm", "16:00"],
+    // COR2-2: the day of a "D Month" date is not also an hour.
+    ["can we do the party at 5 june?", null],
+    ["deliver at 10 dec please", null],
+    // COR2-3: "for" after the hour says it is a time.
+    ["can you come at 3 for 2 people", "15:00"],
+  ])("%s", (text, time) => {
+    expect(readBookingWhen(text, wed).time).toBe(time);
+  });
+
+  it("the date of 'at 5 june' is still read", () => {
+    expect(readBookingWhen("can we do the party at 5 june?", wed).date).toBe("2027-06-05");
+  });
+});
