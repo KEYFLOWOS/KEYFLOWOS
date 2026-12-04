@@ -27,10 +27,14 @@ import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } fr
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, firstParentLog } from './git.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
-export function generate(root, ref, { withBranches = false } = {}) {
+export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
+  // FU-STATUS-SHALLOW-CLONE (review 3, F2): every caller (bundle.mjs too) hears when history is cut.
+  if (!shallowChecked && isShallowRepository(root)) {
+    console.error('warning: this clone is shallow, so the status is computed from part of history and is wrong. Fix: git fetch --unshallow origin');
+  }
   const mainSha = revParse(root, ref);
   const plan = JSON.parse(show(root, ref, PLAN_PATH));
   const priorText = tryShow(root, ref, PRIOR_STATUS_PATH);
@@ -64,17 +68,26 @@ export function readWaves(root, ref) {
   if (!files.length) return null;
   const firstParent = firstParentLog(root, ref);
   return files.map((f) => {
-    let rec;
-    try {
-      rec = parseYaml(show(root, ref, f));
-    } catch (e) {
-      throw new Error(`${f} at ${ref}: ${e.message}`);
-    }
-    const packets = Array.isArray(rec?.packets) ? rec.packets.filter((x) => typeof x === 'string') : [];
+    const parse = (text, where) => {
+      try {
+        return parseYaml(text);
+      } catch (e) {
+        throw new Error(`${f} at ${where}: ${e.message}`);
+      }
+    };
+    const rec = parse(show(root, ref, f), ref);
     const name = f.slice(WAVES_DIR.length).replace(/\.yaml$/, '');
-    // A record counts only for the wave its file is named after (review 2, F2: otherwise via would name another wave).
-    const commits = rec?.wave_branch === `wave/${name}` ? reviewedWaveCommits(root, firstParent, rec.wave_branch, rec?.reviewed_head) : [];
-    return { name, ...(rec?.kind ? { kind: rec.kind } : {}), packets, commits };
+    // A record counts only for the wave its file is named after (review 2, F2), and it is read as it was merged, at the
+    // merge's second parent, so a later edit on main cannot retarget it (review 3, F4). A docs marker added later only
+    // takes counting away, so it is honoured from either copy.
+    const merge = rec?.wave_branch === `wave/${name}` ? findWaveMerge(firstParent, rec.wave_branch) : null;
+    const mergedText = merge ? tryShow(root, `${merge}^2`, f) : null;
+    const merged = mergedText ? parse(mergedText, `${merge.slice(0, 9)}^2`) : null;
+    const usable = merged && merged.wave_branch === rec.wave_branch;
+    const packets = usable && Array.isArray(merged.packets) ? merged.packets.filter((x) => typeof x === 'string') : [];
+    const kind = rec?.kind === 'docs' || merged?.kind === 'docs' ? 'docs' : (merged?.kind ?? rec?.kind);
+    const commits = usable ? reviewedWaveCommits(root, merge, merged.reviewed_head) : [];
+    return { name, ...(kind ? { kind } : {}), packets, commits };
   });
 }
 
@@ -137,7 +150,7 @@ function main() {
     }
     console.error(`warning: ${msg} (--stdout prints it anyway).`);
   }
-  const status = generate(root, ref, { withBranches });
+  const status = generate(root, ref, { withBranches, shallowChecked: true });
   const json = JSON.stringify(status, null, 1) + '\n';
   const md = renderStatusMd(status);
   if (stdout) return void process.stdout.write(md);

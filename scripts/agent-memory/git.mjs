@@ -39,30 +39,31 @@ export function treeDirFiles(root, ref, dir) {
 }
 
 /**
- * Option D (STATUS-ID-ALIAS, D-404): the reviewed commits of the admitted merge of `waveBranch` on `ref`, as full
- * shas: merge^1..reviewedHead, where the merge is the one first-parent commit titled
- * "Merge pull request #N from <owner>/<waveBranch>" and reviewedHead is in its second parent's history.
- * Anything else (no merge, two merges, a head not in the merge) gives [] (fail closed).
- * `firstParent` is the newest-first [{ sha, subject }] of `ref`'s first-parent history (read once by the caller).
+ * Option D (STATUS-ID-ALIAS, D-404): the admitted merge of `waveBranch`: the one first-parent commit of the ref titled
+ * "Merge pull request #N from <owner>/<waveBranch>", or null (none, or more than one: fail closed).
+ * `firstParent` is the newest-first [{ sha, subject }] of the ref's first-parent history (read once by the caller).
  */
-export function reviewedWaveCommits(root, firstParent, waveBranch, reviewedHead) {
-  if (typeof waveBranch !== 'string' || !/^[A-Za-z0-9._/-]+$/.test(waveBranch)) return [];
-  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+export function findWaveMerge(firstParent, waveBranch) {
+  if (typeof waveBranch !== 'string' || !/^[A-Za-z0-9._/-]+$/.test(waveBranch)) return null;
   const esc = waveBranch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`^Merge pull request #\\d+ from [^/\\s]+/${esc}$`);
   const merges = firstParent.filter((c) => re.test(c.subject));
-  if (merges.length !== 1) return [];
-  const m = merges[0].sha;
-  const isAncestor = (a, b) => {
-    try {
-      execFileSync('git', ['merge-base', '--is-ancestor', a, b], { cwd: root, stdio: 'ignore' });
-      return true;
-    } catch {
-      return false;
-    }
-  };
-  if (!isAncestor(reviewedHead, `${m}^2`)) return [];
-  return git(['rev-list', `${m}^1..${reviewedHead}`], root).split('\n').filter(Boolean);
+  return merges.length === 1 ? merges[0].sha : null;
+}
+
+/**
+ * The reviewed commits of a wave merge, as full shas: merge^1..reviewedHead, where reviewedHead is in the merge's
+ * second parent's history. Anything else gives [] (fail closed).
+ */
+export function reviewedWaveCommits(root, merge, reviewedHead) {
+  if (typeof merge !== 'string' || !/^[0-9a-f]{40}$/.test(merge)) return [];
+  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', reviewedHead, `${merge}^2`], { cwd: root, stdio: 'ignore' });
+  } catch {
+    return [];
+  }
+  return git(['rev-list', `${merge}^1..${reviewedHead}`], root).split('\n').filter(Boolean);
 }
 
 /** Newest-first first-parent history of `ref`: [{ sha, subject }]. */

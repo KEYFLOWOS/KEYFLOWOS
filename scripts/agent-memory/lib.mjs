@@ -127,6 +127,10 @@ export function subjectNamesPacket(subject, id) {
 
 /** An alias token must look like an id: upper-case words joined by "-", at least three characters (review 1, F1). */
 const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
+// Words that appear upper-case in ordinary subjects ("P161 FIX", "RED for ..."): never an alias (review 3, F3).
+const ALIAS_TOKEN_DENY = new Set(['RED', 'GREEN', 'FIX', 'FEAT', 'WIP', 'TEST', 'TESTS', 'DOCS', 'DOC', 'CHORE', 'REFACTOR', 'PERF', 'MERGE', 'REVERT', 'WEB', 'SERVER', 'API', 'TODO', 'DONE', 'NOTE', 'PR', 'CI', 'UI', 'BUG', 'HOTFIX', 'RELEASE', 'REVIEW', 'ROUND', 'WAVE', 'PACKET', 'GATE', 'BOTH', 'ALL', 'AND', 'THE', 'FOR', 'NEW', 'OLD', 'TDD', 'E2E']);
+/** An id-shaped token in a subject: hyphenated upper-case words (FU-L-099, D-399, V1-X-ROW) or a P-number (P161). */
+const SUBJECT_ID_RE = /^(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|P\d{2,})$/;
 
 /**
  * STATUS-ID-ALIAS (RND-STATUS-ID-ALIAS section 5, option B): the other ids a plan packet's work carries, read from
@@ -150,7 +154,7 @@ export function planAliases(ledger, planIds) {
     if (!plans.length) continue;
     const tokens = members.filter((m) => !planIds.has(m));
     for (const t of tokens) {
-      if (!ALIAS_TOKEN_RE.test(t) || t.length < 3) throw new Error(`WORK-LEDGER.json: alias token "${t}" on row ${r.id} is not an id (upper-case words joined by "-", at least 3 characters)`);
+      if (!ALIAS_TOKEN_RE.test(t) || t.length < 3 || ALIAS_TOKEN_DENY.has(t)) throw new Error(`WORK-LEDGER.json: alias token "${t}" on row ${r.id} is not an id (upper-case words joined by "-", at least 3 characters)`);
       const on = rowsByToken.get(t);
       if (on.length > 1) throw new Error(`WORK-LEDGER.json: alias token ${t} is on rows ${on.join(' and ')}; a commit naming it cannot be placed`);
     }
@@ -217,13 +221,20 @@ export function planIdsNamedBy(packetById, aliasesById) {
   const byToken = new Map();
   for (const id of packetById.keys()) byToken.set(id, new Set([id]));
   for (const [id, list] of aliasesById) for (const a of list) byToken.set(a.token, new Set([...(byToken.get(a.token) ?? []), id]));
-  return (subject) => {
+  const named = (subject) => {
     const out = new Set();
     for (const t of String(subject ?? '').split(/[^A-Za-z0-9-]+/)) {
       for (const cand of t.startsWith('V1-') ? [t, t.slice(3)] : [t]) for (const id of byToken.get(cand) ?? []) out.add(id);
     }
     return out;
   };
+  /** True when the subject names an id-shaped token that does not resolve to `id` (itself, V1-<id>, or its aliases). */
+  named.foreignIds = (subject, id) =>
+    String(subject ?? '')
+      .split(/[^A-Za-z0-9-]+/)
+      .filter((t) => SUBJECT_ID_RE.test(t))
+      .some((t) => ![t, t.startsWith('V1-') ? t.slice(3) : null].some((cand) => cand && (cand === id || byToken.get(cand)?.has(id))));
+  return named;
 }
 
 /** Conventional-commit type of a subject ("fix", "test", ...), or "merge", or "other". */
@@ -522,8 +533,11 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   // alias of it), counted only through a path of the packet's path-form write set.
   const waveRoute = (c) => {
     if (!packet) return [];
-    // D-404 counts a commit that names no id: one naming another plan packet (or a token only of others) is its work.
+    // D-404 counts a commit that names no id: one naming another plan packet (or a token only of others) is its work,
+    // and one naming any other id-shaped token (a follow-up, a non-plan row, a P-number, a ruling) is not counted either
+    // (review 3, F1). Over-skipping only loses wave evidence, so it fails closed.
     if (plansNamedBy && [...plansNamedBy(c.subject)].some((x) => x !== id)) return [];
+    if (plansNamedBy?.foreignIds && plansNamedBy.foreignIds(c.subject, id)) return [];
     const key = String(c.sha ?? '').toLowerCase();
     return waveRoutes.filter((w) => w.shas.has(key) && touchesOwnWritePath(c, packet, siblingPackets(w.siblings))).map((w) => `wave:${w.name}`);
   };

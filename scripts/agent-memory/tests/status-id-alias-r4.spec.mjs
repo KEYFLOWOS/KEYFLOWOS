@@ -36,9 +36,11 @@ test('SIN-02: a wave commit naming a ledger token of another plan id only does n
   assert.equal(rowOf(s, 'A-ONE').status, 'todo');
 });
 
-test('SIN-03: control: a token that resolves to no plan id does not stop the wave route', () => {
+test('SIN-03: a token that resolves to no plan id also stops the wave route (review 3 F1); a subject naming no id counts', () => {
   const s = build([c(1, 'fix(core): KTDH-HANDOFF memberless surfaces', ['apps/server/a.ts'])], ledgerOf(row('KTDH', [])));
-  const r = rowOf(s, 'A-ONE');
+  assert.equal(rowOf(s, 'A-ONE').status, 'todo', JSON.stringify(rowOf(s, 'A-ONE')));
+  const plain = build([c(1, 'fix(core): memberless surfaces', ['apps/server/a.ts'])]);
+  const r = rowOf(plain, 'A-ONE');
   assert.equal(r.status, 'done', JSON.stringify(r));
   assert.deepEqual(r.via, ['wave:v1-a']);
 });
