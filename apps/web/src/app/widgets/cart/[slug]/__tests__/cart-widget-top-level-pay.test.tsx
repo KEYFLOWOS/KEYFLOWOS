@@ -8,6 +8,8 @@
  *          "Continue to payment", a link to the provider that targets the top-level window.
  *   SSF-W2 not framed (the widget opened on its own): the widget goes to the provider as before.
  *   SSF-W3 a redirect that is not an http(s) address is never followed or linked.
+ *   SSF-W4 a relative redirect (resolved against the widget's own address) is followed as before when not framed,
+ *          and offered at the top level when framed (review finding: it was dropped).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
@@ -87,4 +89,19 @@ describe("SWP-STORE-FRAME: the cart widget's payment step opens at the top level
       expect(screen.queryByRole("link", { name: /continue to payment/i })).toBeNull();
     });
   }
+
+  it("SSF-W4 not framed: a relative redirect is followed as before", async () => {
+    setFramed(false);
+    await placeOrder("/pay/return?order=ord_ssf_1");
+    expect(nav.push).toHaveBeenCalledWith("/pay/return?order=ord_ssf_1");
+  });
+
+  it("SSF-W4 framed: a relative redirect is offered at the top level", async () => {
+    setFramed(true);
+    await placeOrder("/pay/return?order=ord_ssf_1");
+    expect(nav.push).not.toHaveBeenCalled();
+    const link = screen.getByRole("link", { name: /continue to payment/i });
+    expect(link.getAttribute("href")).toBe("/pay/return?order=ord_ssf_1");
+    expect(link.getAttribute("target")).toBe("_top");
+  });
 });
