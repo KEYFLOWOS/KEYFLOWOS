@@ -13,14 +13,28 @@
 // as "no recorded checks"), and the committed files are not written while the working tree's plan, verification
 // file or journey census differs from the ref's: the status would not count what the tree records. A file absent on
 // both sides is not a difference (the census is absent at refs from before it existed). Line endings are ignored.
-// --stdout and --check are never refused.
-import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
+// --stdout and --check are never refused for that.
+//
+// FU-STATUS-SHALLOW-CLONE (RND-STATUS-ID-ALIAS section 1.4, OQ-ALIAS-03 default): on a shallow clone the history is
+// cut, so the status is silently wrong (33 done instead of 282 on main). A write and --check are refused there;
+// --stdout prints with a warning on stderr (CI's default checkout is shallow, and lib.spec.mjs runs --stdout there).
+//
+// STATUS-ID-ALIAS (option B): WORK-LEDGER.json at the ref supplies the in-flight rows' aliases, so it is an input like
+// the plan: read at the ref, and the write is refused while the working tree's copy differs.
+// Option D (D-404, OQ-ALIAS-04): the wave records under .agent-control/waves/ at the ref, with the reviewed commits of
+// each admitted wave merge, are an input too (same rules; a record's `kind: docs` makes it count for nothing).
+import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog } from './git.mjs';
+import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
-export function generate(root, ref, { withBranches = false } = {}) {
+export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
+  // FU-STATUS-SHALLOW-CLONE (review 3, F2): every caller (bundle.mjs too) hears when history is cut.
+  if (!shallowChecked && isShallowRepository(root)) {
+    console.error('warning: this clone is shallow, so the status is computed from part of history and is wrong. Fix: git fetch --unshallow origin');
+  }
   const mainSha = revParse(root, ref);
   const plan = JSON.parse(show(root, ref, PLAN_PATH));
   const priorText = tryShow(root, ref, PRIOR_STATUS_PATH);
@@ -41,7 +55,53 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const censusText = tryShow(root, ref, CENSUS_PATH);
   const census = censusText ? JSON.parse(censusText) : null;
   const commitsAfterRun = census?.recorded_run?.sha ? revListAfter(root, census.recorded_run.sha, ref) : null;
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun });
+  // STATUS-ID-ALIAS: the ledger committed at the ref; absent at refs from before it existed (no aliases then).
+  const ledgerText = tryShow(root, ref, LEDGER_PATH);
+  const ledger = ledgerText ? JSON.parse(ledgerText) : null;
+  const waves = readWaves(root, ref);
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves });
+}
+
+/** Option D: the wave records at `ref`, each with the reviewed commits of its admitted merge. A malformed record throws. */
+export function readWaves(root, ref) {
+  const files = waveRecordPaths(root, ref, { tree: false });
+  if (!files.length) return null;
+  const firstParent = firstParentLog(root, ref);
+  return files.map((f) => {
+    const parse = (text, where) => {
+      try {
+        return parseYaml(text);
+      } catch (e) {
+        throw new Error(`${f} at ${where}: ${e.message}`);
+      }
+    };
+    const rec = parse(show(root, ref, f), ref);
+    const name = f.slice(WAVES_DIR.length).replace(/\.yaml$/, '');
+    // A record counts only for the wave its file is named after (review 2, F2), and it is read as it was merged, at the
+    // merge's second parent, so a later edit on main cannot retarget it (review 3, F4). A docs marker added later only
+    // takes counting away, so it is honoured from either copy.
+    const merge = rec?.wave_branch === `wave/${name}` ? findWaveMerge(firstParent, rec.wave_branch) : null;
+    const mergedText = merge ? tryShow(root, `${merge}^2`, f) : null;
+    const merged = mergedText ? parse(mergedText, `${merge.slice(0, 9)}^2`) : null;
+    const usable = merged && merged.wave_branch === rec.wave_branch;
+    const packets = usable && Array.isArray(merged.packets) ? merged.packets.filter((x) => typeof x === 'string') : [];
+    const kind = rec?.kind === 'docs' || merged?.kind === 'docs' ? 'docs' : null;
+    const commits = usable ? reviewedWaveCommits(root, merge, merged.reviewed_head) : [];
+    return { name, ...(kind ? { kind } : {}), packets, commits };
+  });
+}
+
+/** The wave record paths at `ref`, and with tree: true also those in the working tree (for the write guard). */
+function waveRecordPaths(root, ref, { tree }) {
+  const atRef = treeDirFiles(root, ref, WAVES_DIR).filter((f) => f.endsWith('.yaml'));
+  if (!tree) return atRef;
+  let inTree = [];
+  try {
+    inTree = readdirSync(join(root, WAVES_DIR)).filter((f) => f.endsWith('.yaml')).map((f) => `${WAVES_DIR}${f}`);
+  } catch {
+    inTree = [];
+  }
+  return [...new Set([...atRef, ...inTree])].sort();
 }
 
 // Kept apart from the import block above so it merges cleanly with HB-PLAN-TRUTH's rewrite of those lines.
@@ -82,7 +142,15 @@ function main() {
   if (withBranches && !stdout) fail('--with-branches needs --stdout: the committed file must be a function of main alone.');
   // A commit that changes the plan generates the status it carries from its own tree: --ref HEAD (Codex review of #221).
   const root = repoRoot();
-  const status = generate(root, ref, { withBranches });
+  if (isShallowRepository(root)) {
+    const msg = 'this clone is shallow, so status.mjs sees only part of history and would report a wrong status. Fix: git fetch --unshallow origin';
+    if (!stdout) {
+      console.error(`status.mjs: refusing to ${args.includes('--check') ? 'check' : 'write'} the status files: ${msg}`);
+      process.exit(1);
+    }
+    console.error(`warning: ${msg} (--stdout prints it anyway).`);
+  }
+  const status = generate(root, ref, { withBranches, shallowChecked: true });
   const json = JSON.stringify(status, null, 1) + '\n';
   const md = renderStatusMd(status);
   if (stdout) return void process.stdout.write(md);
@@ -99,7 +167,7 @@ function main() {
     );
     process.exit(current ? 0 : 1);
   }
-  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH]);
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH, LEDGER_PATH, ...waveRecordPaths(root, ref, { tree: true })]);
   if (mismatches.length) {
     console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
     process.exit(1);

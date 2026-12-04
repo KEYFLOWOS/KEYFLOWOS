@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "cc72ffd04f7ea6c4d3cd73ad019870bfbf542a23"
+  "v1_main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817"
  },
  "actions": {
   "claude": {
@@ -10,13 +10,31 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "F4 (PR #454) and the K slices (PR #452, K3 and K4) are merged; K2 waits for the owner (OQ-KJK-K2-RAIL-LINK); B1 waits for OQ-B1-TAX-STOCK; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90)"
+     "next_action": "Two slices, both unblocked by D-404: (1) B1 spec edit, D-404 (4): journey step B1 drops the per-product tax lines and selects Tracked before filling Stock (Untracked stays the default), named in its commit, two reviews; (2) K2 product change, D-404 (1): remove the desktop rail KEY link (desktop-sidebar.tsx) and amend KON-04 in key-off-nav.test.tsx to match (the rail no longer shows a KEY link when keyDisabled is false; the KEY section still shows where D-402 (7) keeps it), RED first; KON-01 to KON-03 and other tests unchanged. SWP-STORE-FRAME stays NOT READY: it depends on CATALOG-1, which closes only once journey steps B1 and B3 are recorded green (RND-N lines 86-90)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    },
+    {
+     "id": "V1-GUARD-KEY-TOOL-SIGHT",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR"
+    },
+    {
+     "id": "V1-STATUS-ID-ALIAS",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "child session builds option B and, under D-404 (3), option D restricted to the packet's write set, with FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); RED first, two reviews, RETURN on #273; then a wave PR"
+    },
+    {
+     "id": "V1-WEB-RUNTIME-ADVISORY-FLOORS",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR"
     }
    ],
    "blocked": [
@@ -34,7 +52,7 @@
      "id": "IA-012-A",
      "priority": "P0",
      "stage": "changes_requested",
-     "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0"
+     "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it"
     },
     {
      "id": "P441",
@@ -127,34 +145,6 @@
     "default": "restrictive until ruled: the packet does not start and the four census rows stay open. Recommended answer: yes to both: that one fixture line only, with an r0_register AMEND row citing the ruling, reviewed like code, and proof:release0 run by the packet; and yes to the new manifest, which adds proof and edits no existing evidence"
    },
    {
-    "id": "OQ-B1-TAX-STOCK",
-    "blocks": [
-     "JOURNEYS-GREEN"
-    ],
-    "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)"
-   },
-   {
-    "id": "OQ-BPM-01",
-    "blocks": [
-     "FU-BOOKING-PAY-METHOD-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
-    "id": "OQ-BPM-02",
-    "blocks": [
-     "FU-BOOKING-PAY-METHOD-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
-    "id": "OQ-BPM-03",
-    "blocks": [
-     "FU-BOOKING-PAY-METHOD-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
     "id": "OQ-E3-01",
     "blocks": [
      "H1-E3-DISPATCH-SCHEMA",
@@ -219,34 +209,6 @@
     "default": "pin in Packet B"
    },
    {
-    "id": "OQ-KJK-K2-RAIL-LINK",
-    "blocks": [
-     "JOURNEYS-GREEN"
-    ],
-    "default": "none: owner call; restrictive until ruled (K2 stays red; the rail link and KON-04 stay as they are)"
-   },
-   {
-    "id": "OQ-KPB-01",
-    "blocks": [
-     "FU-KEY-PASTE-BOX-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
-    "id": "OQ-KPB-02",
-    "blocks": [
-     "FU-KEY-PASTE-BOX-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
-    "id": "OQ-KPB-03",
-    "blocks": [
-     "FU-KEY-PASTE-BOX-MINORS"
-    ],
-    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
-   },
-   {
     "id": "OQ-RND-P-01",
     "blocks": [
      "FU-KEY-DIRECT-GATEWAY-METERING"
@@ -266,18 +228,9 @@
      "V1-E4-POLICY-STATES"
     ],
     "default": null
-   },
-   {
-    "id": "OQ-TG18H-KEY-LEG",
-    "blocks": [
-     "IA-012-A"
-    ],
-    "default": "no edit; R9 stops and asks (restrictive, holds now)"
    }
   ],
   "on_default": [
-   "OQ-BDI-CANCEL-OPEN-DEPOSIT",
-   "OQ-BDI-REBOOK-RELEASE",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
@@ -298,7 +251,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 5
  },
  "pull": {
@@ -306,12 +259,6 @@
    {
     "id": "S0-SEC-LANE-DEPLOY",
     "lane": "gate",
-    "priority": "P0",
-    "source": "v1"
-   },
-   {
-    "id": "FU-GENOME-SURFACES-REVENUE",
-    "lane": "both",
     "priority": "P0",
     "source": "v1"
    },
@@ -388,11 +335,18 @@
     "source": "v1"
    },
    {
-    "id": "FU-L-065",
-    "lane": "web",
+    "id": "FU-L-067",
+    "lane": "gate",
     "priority": "P0",
     "source": "follow-up",
-    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
+    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -416,12 +370,6 @@
    },
    {
     "id": "TOF-KNOWLEDGE-UPLOAD",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "RR-KEY-SAFETY-POLICY",
     "lane": "server",
     "priority": "P2",
     "source": "v1"
@@ -489,6 +437,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
+   },
+   {
+    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open"
    }
   ]
  },
@@ -520,11 +475,11 @@
     "state": "needed"
    }
   ],
-  "RND-H-HYGIENE": [
+  "RND-STATUS-ID-ALIAS": [
    {
-    "id": "FU-L-093",
+    "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
     "priority": "P1",
-    "state": "in-progress"
+    "state": "needed"
    }
   ],
   "unclustered": [
@@ -559,19 +514,9 @@
     "state": "needed"
    },
    {
-    "id": "FU-KTDH-NESTED-PLAN",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
     "id": "FU-KTDH-READ-FAMILY",
     "priority": "P1",
     "state": "needed"
-   },
-   {
-    "id": "FU-STATUS-GENOME-ID-ALIAS",
-    "priority": "P1",
-    "state": "in-progress"
    },
    {
     "id": "FU-BOARD-PROGRAMME-STATUS-SOURCE",
@@ -792,8 +737,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 15,
-  "follow_ups_todo": 147,
-  "owner_open": 39
+  "in_flight_open": 18,
+  "follow_ups_todo": 142,
+  "owner_open": 28
  }
 }

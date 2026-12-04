@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-status-id-alias"
+reviewed_head: "0e81b5ac4c7a91d85ad969cf59b5dde613ceebf5"
+control_room_issue: 273
+packets:
+  - "V1-STATUS-ID-ALIAS"
+return_comments:
+  - 7412062312
+reviews:
+  - reviewer_id: "claude-sia-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0e81b5ac4c7a91d85ad969cf59b5dde613ceebf5"
+  - reviewer_id: "claude-sia-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0e81b5ac4c7a91d85ad969cf59b5dde613ceebf5"

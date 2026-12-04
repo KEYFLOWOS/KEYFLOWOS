@@ -1813,7 +1813,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "design merged in docs wave V1-DOCS-P31, PR #449, merge e8850488b, commit ed015441e (ledger row PHASE6-P0-DESIGNS aliases it); the owner questions it raised stay in owner_queue and hold its build packets through their own rows (OQ-ALIAS-01 default; RND-STATUS-ID-ALIAS section 8 D)"
   },
   {
    "id": "H1-E3-DISPATCH-SCHEMA",
@@ -2229,7 +2230,8 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "done",
+   "evidence": "design merged in docs wave V1-DOCS-P31, PR #449, merge e8850488b, commit ed015441e (ledger row PHASE6-P0-DESIGNS aliases it); the owner questions it raised stay in owner_queue and hold its build packets through their own rows (OQ-ALIAS-01 default; RND-STATUS-ID-ALIAS section 8 D)"
   },
   {
    "id": "H1-E4-POLICY-SCHEMA",
@@ -8658,8 +8660,9 @@
     "med-domain",
     "caribbean-hearing-solutions"
    ],
-   "status": "todo",
-   "sequencing_note": "moved to phase 6 (2026-12-01): KMA-MT-07-AUTHORITY is a Stage 2 test and needs the criteria and the harness first"
+   "status": "done",
+   "sequencing_note": "moved to phase 6 (2026-12-01): KMA-MT-07-AUTHORITY is a Stage 2 test and needs the criteria and the harness first",
+   "evidence": "design merged in docs wave V1-DOCS-P31, PR #449, merge e8850488b, commit ed015441e (ledger row PHASE6-P0-DESIGNS aliases it); the owner questions it raised stay in owner_queue and hold its build packets through their own rows (OQ-ALIAS-01 default; RND-STATUS-ID-ALIAS section 8 D)"
   },
   {
    "id": "KMA-00-SPEC",
@@ -16137,7 +16140,8 @@
    "proof_level": "L3",
    "confidence": "firm",
    "beta_businesses": [],
-   "status": "todo"
+   "status": "done",
+   "evidence": "merged in wave M202, PR #409, merge 272b228ce: feat 0c0c6b018 (squashed from pkt/GEN-NO-TENANT-HARDCODE); ledger row GEN-NO-TENANT-HARDCODE merged (RND-STATUS-ID-ALIAS section 8 D)"
   },
   {
    "id": "HB-GATE-SPLIT-DECISION",

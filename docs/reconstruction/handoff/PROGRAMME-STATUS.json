@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "cc72ffd04f7ea6c4d3cd73ad019870bfbf542a23",
+  "v1_main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released.",
   "board_included": true
  },
@@ -11,11 +11,11 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 282,
-   "done_points": 417,
+   "done": 284,
+   "done_points": 421,
    "in_progress": 17,
-   "todo": 97,
-   "pct_done_by_points": 73.1
+   "todo": 95,
+   "pct_done_by_points": 73.8
   },
   {
    "key": "board",
@@ -34,11 +34,11 @@
    "label": "Phase 6: H1, security remainder, core engines, the three-business beta",
    "packets": 186,
    "points": 286,
-   "done": 5,
-   "done_points": 2.5,
+   "done": 9,
+   "done_points": 6.5,
    "in_progress": 3,
-   "todo": 178,
-   "pct_done_by_points": 0.9
+   "todo": 174,
+   "pct_done_by_points": 2.3
   },
   {
    "key": "phase-7",
@@ -66,15 +66,15 @@
  "total": {
   "packets": 1170,
   "points": 1683.5,
-  "done": 417,
-  "done_points": 538,
+  "done": 423,
+  "done_points": 546,
   "in_progress": 35,
-  "todo": 718,
-  "pct_done_by_points": 32
+  "todo": 712,
+  "pct_done_by_points": 32.4
  },
  "proven": {
-  "points": 527,
-  "pct_by_points": 31.3,
+  "points": 531,
+  "pct_by_points": 31.5,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {
