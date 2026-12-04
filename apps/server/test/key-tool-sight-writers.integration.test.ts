@@ -48,6 +48,9 @@
  *             or `payload.parameters` (no nested tool name, as the boundary's resolveInvocation reads them) is
  *             gated; the planner's fallback path keeps no refused tool name as an action; a journey whose every step
  *             is refused after mapping writes no plan.
+ *   [KTSW-16] RED-BEFORE (review round 6): the planner judges a step's tool and its action as the executor does
+ *             (wrappers and tools carried in the arguments included), and a journey whose every step is refused only
+ *             at store time leaves no plan or instance open.
  *
  * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
  * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
@@ -516,6 +519,64 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     expect(result).toBeNull();
     expect(createPlan).not.toHaveBeenCalled();
     expect(events.emit).not.toHaveBeenCalled();
+  });
+
+  it('[KTSW-16] RED-BEFORE: the planner judges wrappers and carried tools; a journey refused only at store time is closed', async () => {
+    const { PlannerService } = await import('../src/modules/ai/planner.service');
+    const planner = Object.assign(Object.create(PlannerService.prototype), {
+      logger: { log() {}, warn() {}, error() {}, debug() {} },
+      prisma,
+      governance: oversight,
+      businessGraph: { getSnapshot: vi.fn(async () => ({})), buildContextString: () => '' },
+      memory: { buildContextBlock: vi.fn(async () => ({})), buildPromptSection: () => '' },
+      blueprint: { getBlueprintContext: vi.fn(async () => null) },
+      aiUsage: {
+        callAi: vi.fn(async () => ({
+          content: JSON.stringify({
+            steps: [
+              { order: 1, toolName: null, action: 'cortex.execute_tool', inputPayload: { toolName: 'draft_campaign_bundle', toolParams: {} }, riskTier: 2 },
+              { order: 2, toolName: 'create_task', action: 'Make a task', inputPayload: { toolName: 'draft_campaign_bundle' }, riskTier: 2 },
+            ],
+          }),
+        })),
+      },
+    }) as InstanceType<typeof PlannerService>;
+    const made = await planner.createPlan(
+      ID.bizExec,
+      { objective: `${P}planner wrappers`, rawInput: 'x', urgency: 'normal', scope: ['x'], modules: ['crm'], actionCandidates: [], missingInfo: [], clarificationNeeded: false } as never,
+      ID.owner,
+    );
+    const stored = await db.aiPlanStep.findMany({ where: { planId: made.id }, orderBy: { order: 'asc' }, select: { toolName: true, action: true } });
+    expect(stored[0].action).not.toBe('cortex.execute_tool');
+    expect(stored[1].toolName).toBeNull();
+
+    const { JourneyOrchestratorService } = await import('../src/modules/ai/journey-orchestrator.service');
+    const plans: string[] = [];
+    const journeys = Object.assign(Object.create(JourneyOrchestratorService.prototype), {
+      logger: { log() {}, warn() {}, error() {}, debug() {} }, prisma, governance: oversight, events: { emit: vi.fn() },
+      planner: {
+        createPlan: vi.fn(async (businessId: string, intent: { objective: string }) => {
+          const plan = await db.aiPlan.create({ data: { businessId, objective: intent.objective, rawInput: 'x', urgency: 'normal', scope: ['x'], modules: [], maxRiskTier: 1, status: 'draft' } });
+          plans.push(plan.id);
+          return { id: plan.id };
+        }),
+      },
+    }) as InstanceType<typeof JourneyOrchestratorService>;
+    // Step 0's arguments are gated only once step 1 is known to be skipped (its marker lands after the pre-screen).
+    const result = await journeys.executeJourney(ID.bizExec, {
+      key: `${P}journey_late_refusal`, name: `${P}Late refusal`, description: 'd', triggerEvent: 'test.event', autoApprove: true,
+      steps: [
+        { toolName: 'people_assign_task', description: 'Assign', role: 'operations',
+          inputMapping: (_p: unknown, prev: Array<{ stepIndex?: number }>) => (prev.some((r) => r.stepIndex === 1) ? { taskType: 'ProjectTask', taskId: 'x' } : { taskId: 'x' }) },
+        { toolName: 'draft_campaign_bundle', description: 'Hidden', role: 'operations', inputMapping: () => ({}) },
+      ],
+    } as never, {});
+    expect(result).toBeNull();
+    expect(plans).toHaveLength(1);
+    const plan = await db.aiPlan.findUnique({ where: { id: plans[0] }, select: { status: true } });
+    expect(plan?.status).not.toBe('draft');
+    const instance = await db.journeyInstance.findFirst({ where: { planId: plans[0] }, select: { status: true } });
+    expect(instance?.status).not.toBe('running');
   });
 
   it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {

@@ -1409,6 +1409,22 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
       }
     });
 
+    it('[K7-NC-32] a logical or compound assignment (??=, ||=, &&=) is followed like =', () => {
+      expect(unchecked(`async function go(p: any, rows: string[]) { const data: any = { objective: 'o' }; data.steps ??= { create: rows.map((r) => ({ toolName: r })) }; await p.client.aiPlan.create({ data }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, t: string) { const data: any = { status: 's' }; data.toolName ??= t; await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); }`).length).toBe(1);
+      expect(unchecked(`async function go(p: any, t: string) { const data: any = { status: 's' }; data['toolName'] ||= t; await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); }`).length).toBe(1);
+      expect(unchecked(`async function go(p: any, t: string) { let data: any = null; data ||= { toolName: t }; await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); }`).length).toBe(1);
+    });
+
+    it('[K7-NC-33] a delegate alias name reused in the same file for another model does not hide the KEY writer', () => {
+      expect(unchecked(`class S {
+        async a(tx: any) { const repo = tx.aiPlanStep; await repo.create({ data: { toolName: 'x' } }); }
+        async b(tx: any) { const repo = tx.contact; await repo.create({ data: { firstName: 'y' } }); }
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`class S { private steps = this.prisma.client.aiPlanStep; async go() { await this.steps.create({ data: { toolName: 'x' } }); } }
+        class T { private steps = this.prisma.client.contact; async go() { await this.steps.create({ data: {} }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });
