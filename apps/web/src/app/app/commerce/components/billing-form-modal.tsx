@@ -33,7 +33,14 @@ import { useBusinessPreview } from "../hooks/use-business-preview";
 import { InvoiceTemplateRenderer } from "./invoice-templates/template-renderer";
 import type { TemplateId, InvoiceTemplateData } from "./invoice-templates/template-types";
 import { TEMPLATE_META } from "./invoice-templates/template-types";
-import { PasteMessageBox, draftedLinesSentence, type DraftLine, type QuoteDraft } from "@/components/key/paste-message-box";
+import {
+  PasteMessageBox,
+  discountThatFits,
+  draftedLinesSentence,
+  subtotalWithDraft,
+  type DraftLine,
+  type QuoteDraft,
+} from "@/components/key/paste-message-box";
 
 /** A line nothing has been typed or picked on (a new sheet's first line, or one Add item just made). */
 const isBlankLine = (i: InvoiceLineItem) => !i.description && !i.unitPrice && !i.productId && !i.isNewItem;
@@ -292,13 +299,15 @@ export const BillingFormModal = React.memo(function BillingFormModal({
     }
     pendingDraftLines.current = lines;
     for (let i = 0; i < lines.length; i++) onAddItem();
-    if (draft.discount) {
-      onDiscountTypeChange(draft.discount.type);
-      onDiscountValueChange(String(draft.discount.value));
+    const subtotal = subtotalWithDraft(items.filter((i) => !isBlankLine(i)), draft.lines, activeProducts);
+    const { discount, leftOut } = discountThatFits(draft.discount, subtotal);
+    if (discount) {
+      onDiscountTypeChange(discount.type);
+      onDiscountValueChange(String(discount.value));
     }
     if (draft.contactId && !contactId && contacts.some((c) => c.id === draft.contactId)) onContactChange(draft.contactId);
-    return draftedLinesSentence(draft.lines.length, draft.discount);
-  }, [items, fillDraftLine, onAddItem, onDiscountTypeChange, onDiscountValueChange, contactId, contacts, onContactChange]);
+    return draftedLinesSentence(draft.lines.length, discount, leftOut);
+  }, [items, fillDraftLine, onAddItem, activeProducts, onDiscountTypeChange, onDiscountValueChange, contactId, contacts, onContactChange]);
 
   // DECIMALS-WEB (BUG-008, D-166): part quantities on lines with no stock, whole units on stock-tracked products; a
   // quantity that cannot be sent is said at its field (the save handlers refuse it with the same rule).

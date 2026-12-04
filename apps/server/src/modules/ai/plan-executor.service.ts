@@ -1,4 +1,4 @@
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject, forwardRef, ForbiddenException } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -12,7 +12,7 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
-import { v1ToolRefusalReasonForInvocation } from './v1-tool-allowlist';
+import { keyToolSightInvocationRefusal } from './key-tool-sight';
 
 export interface PlanExecutionResult {
   planId: string;
@@ -172,7 +172,14 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
       }
 
       if (decision.requiresFormalApproval || decision.requiresAdminApproval) {
-        await this.createStepProposal(businessId, planId, step, toolName);
+        const refusal = await this.createStepProposal(businessId, planId, step, toolName);
+        if (refusal) {
+          await this.prisma.client.aiPlanStep.update({
+            where: { id: step.id },
+            data: { status: 'failed', errorMessage: refusal },
+          });
+          continue;
+        }
         await this.prisma.client.aiPlanStep.update({
           where: { id: step.id },
           data: { status: 'awaiting_approval' },
@@ -300,7 +307,14 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
       }
 
       if (decision.requiresFormalApproval || decision.requiresAdminApproval) {
-        await this.createStepProposal(businessId, planId, step, toolName);
+        const refusal = await this.createStepProposal(businessId, planId, step, toolName);
+        if (refusal) {
+          await this.prisma.client.aiPlanStep.update({
+            where: { id: step.id },
+            data: { status: 'failed', errorMessage: refusal },
+          });
+          continue;
+        }
         await this.prisma.client.aiPlanStep.update({
           where: { id: step.id },
           data: { status: 'awaiting_approval' },
@@ -340,7 +354,11 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     toolName: string,
     inputPayload?: unknown,
   ): Promise<{ allowed: boolean; reason: string; requiresFormalApproval: boolean; requiresAdminApproval: boolean }> {
-    const v1Refusal = v1ToolRefusalReasonForInvocation(toolName, inputPayload);
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals, the argument gates and this business's tool
+    // sight over every tool the step carries, each with its arguments, so a step stored before its writer read the
+    // sight (or for a module the business no longer sees) is failed here, before a proposal, an approval item or the
+    // queue.
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, toolName, inputPayload);
     if (v1Refusal) {
       return {
         allowed: false,
@@ -380,12 +398,18 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  /**
+   * Files the step's proposal. Answers null when it is filed (or filed as a legacy approval item after the proposal
+   * writer failed), or the refusal when the proposal writer refused it (a 403: the v1 removals or the business's tool
+   * sight). GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN): a refusal is never re-filed as a legacy approval item, which
+   * would put a tool v1 hides from the business to its owner for approval; the caller fails the step instead.
+   */
   private async createStepProposal(
     businessId: string,
     planId: string,
     step: StepNode,
     toolName: string,
-  ): Promise<void> {
+  ): Promise<string | null> {
     const riskLevel = this.mapRiskTier(step.riskTier);
     try {
       await this.proposalService.create(
@@ -410,17 +434,28 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
       );
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
+      if (err instanceof ForbiddenException) {
+        this.logger.warn(`Proposal for plan step ${step.id} refused: ${message}`);
+        return message;
+      }
       this.logger.error(`Failed to create proposal for plan step ${step.id}: ${message}`);
       // Fallback to legacy governance item so the plan does not silently stall
-      await this.governance.createApprovalItem(businessId, {
-        toolName,
-        title: `Plan step: ${step.action}`,
-        description: step.description ?? undefined,
-        inputPayload: step.inputPayload,
-        planId,
-        planStepId: step.id,
-      });
+      try {
+        await this.governance.createApprovalItem(businessId, {
+          toolName,
+          title: `Plan step: ${step.action}`,
+          description: step.description ?? undefined,
+          inputPayload: step.inputPayload,
+          planId,
+          planStepId: step.id,
+        });
+      } catch (fallbackErr: unknown) {
+        // The legacy writer refused it too (review round 2): fail the step with that refusal, and go on.
+        if (fallbackErr instanceof ForbiddenException) return fallbackErr.message;
+        throw fallbackErr;
+      }
     }
+    return null;
   }
 
   private mapRiskTier(riskTier: number): 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' {

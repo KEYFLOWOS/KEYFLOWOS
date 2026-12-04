@@ -422,7 +422,8 @@ export class KeyCortexPlannerService {
     // v1 removal) is not stored.
     const toolSight = await resolveKeyToolSight(this.prisma, plan.businessId);
     for (const step of recoverySteps) {
-      const sightRefusal = toolSight.refusal(step.action, step.parameters);
+      // GUARD-KEY-TOOL-SIGHT (review round 7): with every tool its parameters carry, as the executor judges it.
+      const sightRefusal = toolSight.invocationRefusal(step.action, step.parameters);
       if (sightRefusal) {
         this.logger.log(`Recovery step ${step.action} not added to plan ${planId}: ${sightRefusal}`);
         continue;
