@@ -541,7 +541,7 @@ and then deleted (not committed). The failures are quoted. Production was not co
 - **Evidence.** Three regexes in `apps/server/test` match SQL that Prisma generates. A Prisma upgrade that changes
   quoting or column order makes them fail loudly, and the test then proves nothing about the race:
   - `blueprint-concurrent-seed.integration.test.ts:120`, `BLUEPRINT_INSERT = /^INSERT INTO "public"\."business_blueprints"/`.
-    It is used as a barrier filter (`:242`) and as an assertion (`:306`).
+    It is used as a barrier filter (`:236`, `:300`) and in assertions (`:242`, `:306`).
   - `blueprint-lost-update.integration.test.ts:147`, `FACT_SCORE_UPDATE = /^UPDATE "public"\."genome_facts" SET/`
     (asserted at `:518`).
   - `onboarding-manual-complete.integration.test.ts:955`, `SEED_INSERT`, the same pattern, used to find both waiters
@@ -723,16 +723,19 @@ and then deleted (not committed). The failures are quoted. Production was not co
       - a savepoint case: an effect registered inside a rolled-back savepoint does not run;
       - the effects census;
       - an **opener census**: every `$transaction` whose callback reaches a migrated writer (`logEvent`,
-        `createProduct`, later `updateBlueprint`) is opened by `runInTransaction`. This census keeps the fail-closed
+        `createProduct`, and later, in 5b, `updateBlueprint`) is opened by `runInTransaction`. This census keeps the fail-closed
         `afterCommit` from turning a missed opener into a production error.
     - GREEN:
       - `logEvent` (including its `lastContactedAt` catch, from P2.2) and `createProduct` defer through `afterCommit`;
       - the CRM and auto-configure openers use `runInTransaction`;
-      - both censuses are green, with the latent catalog and invoice sites on a shrink-only allow-list.
+      - both censuses are green, with the latent catalog and invoice sites on a shrink-only allow-list;
+      - the effects census also allow-lists the two active blueprint writers, `updateBlueprint` and (at the
+        post-LEGAL-OWNERSHIP base) `recordLegalDisclaimerAccepted`, with 5b as their owner.
   - **5b `TX-AFTER-COMMIT-BLUEPRINT`** (server, S).
     - `updateBlueprint` and `recordLegalDisclaimerAccepted` defer through the registry, and LEGAL-OWNERSHIP's
       `deferAfterCommit` folds into it.
     - RED: the two blueprint scratch cases (proven on main and at `7e2234fc`).
+    - GREEN also removes both blueprint writers from 5a's effects-census allow-list, so the census guards 5b.
     - Order: after 5a, after V1-FU-BLUEPRINT-POOL-CONTENTION (the same post-write path), and after
       `BLUEPRINT-SECTION-WRITERS` (packet 1).
   - Proof level: Postgres integration for both.
@@ -748,14 +751,18 @@ and then deleted (not committed). The failures are quoted. Production was not co
 | 2 (widened) | `TEST-LOCK-PROBE-HELPER` | server tests; Claude lane, tests only | XS → S | FU-L-022 (c), FU-L-023 helper, **FU-L-098, FU-L-099** | As in section 3, plus: a census of Prisma-quoted SQL in test regexes (3 on main); the race-budget census (flags `onboarding-manual-complete:995, :1055` and BCS-01 on main); the budget helper's self-test | Lock-mode waiter probe in `pg-lock-probe.js`; `raceBudget`; BCS-01 per trial; holders end in `finally`; Release 0 file only on the owner's yes | unit + integration | `onboarding-manual-complete` is bound: `OQ-R0-RACE-BARRIER-MECHANICS` |
 | 3 | `UPSERT-INSERT-IF-ABSENT` | server | S | FU-L-096 | Barrier case on `mergeConnectorMetadata`, pooled and in a transaction (proven); U12's two first touchpoints both recorded; census: empty-`update` upserts in `src` (13 on main), allow-list U3 and U8 | `insertIfAbsent` helper (createMany skipDuplicates plus read) at 11 sites; U4's blanket catch removed | Postgres integration | none edited |
 | 4 | `TX-CAUGHT-ERRORS` | server | XS | FU-L-097 | At the post-LEGAL-OWNERSHIP base: the milestone-failure and auto-configure-mirror cases, with (a) and (b) as regression pins (proven on main); census of non-rethrowing catches over a transaction statement (on main: 4 sites by AST, 1 more by reading) | Completion fixed by LEGAL-OWNERSHIP (verified at `7e2234fc` for (a)); `withSavepoint` in `awardSetupMilestone` and around auto-configure's mirror; `batchServices` rethrows inside a transaction; allow-list holds only `crm-timeline:393` (owner: packet 5) | Postgres integration | none edited; `onboarding-manual-complete.json` stays green |
-| 5a | `TX-AFTER-COMMIT-EFFECTS` | server | M | FU-L-100 (CRM, catalog) | CRM scratch case (proven), auto-configure case, savepoint case; effects census (3 active writers on main); opener census | `runInTransaction` (hooks awaited before it resolves, dropped on rollback and on savepoint rollback) and `afterCommit`; `logEvent` and `createProduct` migrated with their openers; `eventBuffer` folded in; latent sites on a shrink-only allow-list | Postgres integration | none edited; bound CRM suites stay green |
-| 5b | `TX-AFTER-COMMIT-BLUEPRINT` | server | S | FU-L-100 (blueprint) | Two blueprint scratch cases (proven on main and at `7e2234fc`) | `updateBlueprint` and `recordLegalDisclaimerAccepted` defer through the registry; `deferAfterCommit` folded in | Postgres integration | none edited; `onboarding-manual-complete` stays green |
+| 5a | `TX-AFTER-COMMIT-EFFECTS` | server | M | FU-L-100 (CRM, catalog) | CRM scratch case (proven), auto-configure case, savepoint case; effects census (3 active writers on main); opener census | `runInTransaction` (hooks awaited before it resolves, dropped on rollback and on savepoint rollback) and `afterCommit`; `logEvent` and `createProduct` migrated with their openers; `eventBuffer` folded in; latent sites, and the two blueprint writers (owner 5b), on a shrink-only allow-list | Postgres integration | none edited; bound CRM suites stay green |
+| 5b | `TX-AFTER-COMMIT-BLUEPRINT` | server | S | FU-L-100 (blueprint) | Two blueprint scratch cases (proven on main and at `7e2234fc`) | `updateBlueprint` and `recordLegalDisclaimerAccepted` defer through the registry; `deferAfterCommit` folded in; both leave 5a's effects-census allow-list | Postgres integration | none edited; `onboarding-manual-complete` stays green |
+
+RED cases not run here, written by reading: packet 3's U12 case; packet 4's milestone-failure and auto-configure-mirror
+cases; 5a's auto-configure and savepoint cases. Each packet runs its RED on main before its GREEN.
 
 **Order.**
 - Packet 2 is independent.
 - Packet 3 is independent. Besides the seeders and connectors it touches feature-flags, founding-membership, the
-  autopilot defaults, the genome outcome service, intelligence rules, templates and growth-intelligence; no open
-  packet or wave branch touches those files.
+  autopilot defaults, the genome outcome service, intelligence rules, templates and growth-intelligence; no packet
+  tracked in the ledger touches those files. Four unmerged `pkt/*` branches outside the ledger do (probably stale or
+  squash-merged); the packet's author checks them before starting.
 - Packet 4 follows LEGAL-OWNERSHIP, which edits the same method.
 - Packet 5a is independent of the blueprint packets. It lands before packet 4 or with it, because of the savepoint
   scope.
@@ -782,7 +789,8 @@ because that case was impossible as written.
     its computed budget (`:129` or per case).
   - Unchanged: case titles, assertions and `onboarding-manual-complete.json`.
   - Recorded as one `r0_register` AMEND row.
-  - **Recommended default: yes**: amend only what the change needs, and keep the titles and the manifest untouched.
+  - **Default until ruled: restrictive.** The file stays untouched, and `:955` stays on the census allow-lists.
+  - **Recommended answer: yes**: amend only what the change needs, and keep the titles and the manifest untouched.
     The TG-18c precedent is weaker here: that amendment was forced by impossibility, and this one is about mechanics
     and robustness. `OQ-TG18C-TITLE-MANIFEST` (whether a title or a required-case string may change) is still open,
     and this question asks for neither.

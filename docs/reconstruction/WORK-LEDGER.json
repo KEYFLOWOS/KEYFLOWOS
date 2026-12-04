@@ -2650,7 +2650,7 @@
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
-    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2, Claude lane, tests only, XS->S): find the waiter by held lock mode (measured: INSERT holds RowExclusiveLock, row-lock wait RowShareLock), census of Prisma-quoted SQL in tests (3); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default yes)"
+    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2, Claude lane, tests only, XS->S): find the waiter by held lock mode (measured: INSERT holds RowExclusiveLock, row-lock wait RowShareLock), census of Prisma-quoted SQL in tests (3); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default until ruled: file untouched; recommended yes)"
    }
   },
   {
@@ -2665,7 +2665,7 @@
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
-    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2): raceBudget helper and census (onboarding-manual-complete 30 s vs 60 s of waits, BCS-01 five trials in one case; reproduced: vitest timeout hides the barrier message and leaks the holder transaction); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default yes)"
+    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2): raceBudget helper and census (onboarding-manual-complete 30 s vs 60 s of waits, BCS-01 five trials in one case; reproduced: vitest timeout hides the barrier message and leaks the holder transaction); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default until ruled: file untouched; recommended yes)"
    }
   },
   {
