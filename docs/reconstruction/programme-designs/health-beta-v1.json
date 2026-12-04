@@ -19,11 +19,11 @@
   },
   "summary": {
    "must_chs_and_shared": 65.0,
-   "must_med_dry_run": 44.5,
+   "must_med_dry_run": 45.5,
    "must_med_live": 9.5,
-   "must_total": 119.0,
+   "must_total": 120.0,
    "should_total": 31.0,
-   "must_count": 69,
+   "must_count": 71,
    "new_count": 8
   }
  },
@@ -400,7 +400,7 @@
      "step": "Expense or PO above the member's limit cannot be approved or paid without the matrix",
      "state": "GAP",
      "evidence": "matrix not enforced on expenses/procurement (docs/reconstruction/PROGRAMME-PLAN-001.json H1-E4-ENFORCE-EXPENSES existing_state)",
-     "packet": "H1-E4-ENFORCE-EXPENSES, H1-E4-ENFORCE-PROCUREMENT"
+     "packet": "H1-E4-HOLD-RELEASE-CORE, H1-E4-ENFORCE-EXPENSES, H1-E4-ENFORCE-PROCUREMENT"
     },
     {
      "step": "Split purchases within the window caught under concurrency on a real database",
@@ -443,7 +443,7 @@
      "step": "Dispatch board: assign clinician, capacity enforced under concurrency",
      "state": "EXISTS-UNPROVEN",
      "evidence": "dispatch-qr.controller.ts jobs/assign/complete on metaData JSON (1566-line service), mocked; hidden; no web",
-     "packet": "H1-E3-DISPATCH-BOOKING-DESIGN, H1-E3-DISPATCH-SCHEMA, H1-E3-DISPATCH-BOARD-SERVER, H1-E3-DISPATCH-BOARD-WEB"
+     "packet": "H1-E3-DISPATCH-BOOKING-DESIGN, H1-E3-DISPATCH-SCHEMA, H1-E3-DISPATCH-BOARD-SERVER, H1-E3-DISPATCH-RESCHEDULE-SERVER, H1-E3-DISPATCH-BOARD-WEB"
     },
     {
      "step": "Clinician sees and completes only their own jobs on a phone",
@@ -1553,6 +1553,22 @@
    "wave": "HB-W8a"
   },
   {
+   "id": "H1-E4-HOLD-RELEASE-CORE",
+   "new": false,
+   "title": "Held items: an approval request names its subject, and approval releases it exactly once (E4 re-cut 2026-12-04)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W8a"
+  },
+  {
    "id": "H1-E4-ENFORCE-EXPENSES",
    "new": false,
    "title": "Expenses over the member's limit cannot be approved or paid without the matrix",
@@ -1562,7 +1578,8 @@
    "phase_now": "6 todo",
    "depends_on": [
     "H1-E4-ENFORCEMENT-DESIGN",
-    "H1-E4-POLICY-SCHEMA"
+    "H1-E4-POLICY-SCHEMA",
+    "H1-E4-HOLD-RELEASE-CORE"
    ],
    "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
    "must": true,
@@ -1676,8 +1693,8 @@
    "new": false,
    "title": "Dispatch board on tables: slots, workload, capacity under concurrency",
    "lane": "server",
-   "size": "L",
-   "points": 3,
+   "size": "M",
+   "points": 2,
    "phase_now": "6 todo",
    "depends_on": [
     "H1-E3-DISPATCH-SCHEMA",
@@ -1724,16 +1741,33 @@
    "note": "For a strict-tier business proof photos should be a per-business setting, default off (photos in a patient's home are health-adjacent); owner question OQ-HB-09."
   },
   {
+   "id": "H1-E3-DISPATCH-RESCHEDULE-SERVER",
+   "new": false,
+   "title": "Dispatch \"could not complete\" and reschedule on the booking, with history (E3 re-cut 2026-12-04)",
+   "lane": "server",
+   "size": "S",
+   "points": 1,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": true,
+   "track": "MED",
+   "wave": "HB-W10"
+  },
+  {
    "id": "H1-E3-DISPATCH-BOARD-WEB",
    "new": false,
    "title": "Dispatch board for the coordinator: by location and day, create and assign",
    "lane": "web",
-   "size": "L",
-   "points": 3,
+   "size": "M",
+   "points": 2,
    "phase_now": "6 todo",
    "depends_on": [
     "H1-E3-DISPATCH-BOARD-SERVER",
-    "H1-FND-ENGINE-ENTITLEMENT-WEB"
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "H1-E3-DISPATCH-RESCHEDULE-SERVER"
    ],
    "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
    "must": true,
@@ -1978,7 +2012,8 @@
    "points": 2,
    "phase_now": "6 todo",
    "depends_on": [
-    "H1-E3-DISPATCH-BOARD-SERVER"
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "KP2-BOOKING-TOKEN-SERVER"
    ],
    "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
    "must": false,

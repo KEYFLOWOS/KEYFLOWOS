@@ -51,7 +51,7 @@
    "new_points": 134.5,
    "first_day": {
     "packets": 82,
-    "points": 132.5,
+    "points": 130.5,
     "waves": 17,
     "new_packets": 27,
     "new_points": 42,
@@ -70,7 +70,7 @@
    "stages": {
     "D dry run": {
      "packets": 70,
-     "points": 116.0,
+     "points": 114.0,
      "waves": 14
     },
     "L live day one": {
@@ -4114,7 +4114,8 @@
    "H1-BETA-IMPORT-DESIGN (todo, PROGRAMME-PLAN-001 phase 6)",
    "H1-BETA-IMPORT-BATCH-SERVER (todo, PROGRAMME-PLAN-001 phase 6)",
    "H1-E4-HOLD-RELEASE-CORE (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)",
-   "H1-E4-ENFORCE-REFUNDS (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)"
+   "H1-E4-ENFORCE-REFUNDS (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)",
+   "H1-E3-DISPATCH-RESCHEDULE-SERVER (todo, PROGRAMME-PLAN-001 phase 6; E3 re-cut 2026-12-04)"
   ],
   "first_day": [
    {
@@ -4579,8 +4580,8 @@
    {
     "wave": "MD-W7",
     "stage": "D dry run",
-    "est_files": 45,
-    "points": 9,
+    "est_files": 40,
+    "points": 8,
     "packets": [
      {
       "id": "H1-E3-DISPATCH-SCHEMA",
@@ -4593,11 +4594,11 @@
      },
      {
       "id": "H1-E3-DISPATCH-BOARD-SERVER",
-      "size": "L",
-      "points": 3,
+      "size": "M",
+      "points": 2,
       "lane": "server",
       "status": "todo",
-      "source": "PROGRAMME-PLAN-001 phase 6",
+      "source": "PROGRAMME-PLAN-001 phase 6 (E3 re-cut 2026-12-04)",
       "shared_with_chs_track": false
      },
      {
@@ -4624,16 +4625,16 @@
    {
     "wave": "MD-W8",
     "stage": "D dry run",
-    "est_files": 45,
-    "points": 9,
+    "est_files": 40,
+    "points": 8,
     "packets": [
      {
       "id": "H1-E3-DISPATCH-BOARD-WEB",
-      "size": "L",
-      "points": 3,
+      "size": "M",
+      "points": 2,
       "lane": "web",
       "status": "todo",
-      "source": "PROGRAMME-PLAN-001 phase 6",
+      "source": "PROGRAMME-PLAN-001 phase 6 (E3 re-cut 2026-12-04)",
       "shared_with_chs_track": false
      },
      {

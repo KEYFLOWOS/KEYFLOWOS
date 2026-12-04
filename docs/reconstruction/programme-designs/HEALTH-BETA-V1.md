@@ -13,9 +13,9 @@ Under D-388, the two businesses are test businesses. Every packet below is writt
    - (a) **There is no per-business AI-off switch.** `KEY_DISABLED` is deployment-wide (`apps/server/src/core/config/env.ts:296-307`; `apps/web/src/hooks/use-key-enabled.ts:3-21`, "The switch is the deployment's"). Yet D-381 puts the beta in the same production as AI-on businesses. `H1-BETA-AI-OFF-PROOF` depends on `V1-KEY-OFF-NAV`, which is the deployment-wide nav door. New packets: `HB-BIZ-AI-SWITCH-SERVER/-WEB`.
    - (b) **The legal sign-off on data classes that D-381 requires has no packet.** New packet: `HB-LEGAL-DATA-CLASS-SIGNOFF`.
    - (c) **CHS go-live is coupled to the all-business Stage 2 gate.** `H1-BETA-ACCEPT-CHS` waits on `H1-S2-GATE`, which pulls in 37 unfinished packets (59 points) CHS does not need: E10 social, Continental tiers and daily close, QR, caregiver and aftercare, plus the external rows of `H1-S1-GATE`. New packets: `HB-GATE-SPLIT-DECISION` and `HB-GATE-CHS-DAY1`.
-5. **The minimal MUST set is 69 packets and 119 points**, 8 of them new:
+5. **The minimal MUST set is 71 packets and 120 points**, 8 of them new:
    - CHS live plus the shared foundation: 39 packets, **65 points**.
-   - Med Domain dry run: 23 packets, **44.5 points**, which can run in parallel with CHS after wave HB-W2.
+   - Med Domain dry run: 25 packets, **45.5 points**, which can run in parallel with CHS after wave HB-W2.
    - Med Domain live with real clients: 7 packets, **9.5 points**, plus an owner and counsel ruling.
    - SHOULD set: 20 packets, 31 points.
    - Not counted: the remaining v1 launch track (54 todo packets in V1-STATUS), which is a prerequisite for any production beta.
@@ -161,16 +161,16 @@ Points: XS 0.5, S 1, M 2, L 3. **NEW** marks a new stub; every other id exists i
 | | **HB-GATE-CHS-DAY1** | gate | S | new | |
 | | H1-BETA-ACCEPT-CHS | gate | M | 6 todo | Rewire: replace H1-S2-GATE with HB-GATE-CHS-DAY1 |
 
-### Track B: Med Domain dry run (23 packets, 44.5 points)
+### Track B: Med Domain dry run (25 packets, 45.5 points)
 
 | Wave | Packets |
 |---|---|
 | HB-W0 | H1-E8-REFERRAL-DECISION (XS, in progress); H1-E4-ENFORCEMENT-DESIGN (S); H1-E3-DISPATCH-BOOKING-DESIGN (S) |
-| HB-W8a | H1-E4-POLICY-SCHEMA (M); H1-E4-POLICY-CHANGE-QUORUM (M); H1-E4-RELATED-PARTY-REGISTER (M) |
+| HB-W8a | H1-E4-POLICY-SCHEMA (M); H1-E4-POLICY-CHANGE-QUORUM (M); H1-E4-RELATED-PARTY-REGISTER (M); H1-E4-HOLD-RELEASE-CORE (M; E4 re-cut 2026-12-04, needed by H1-E4-ENFORCE-EXPENSES) |
 | HB-W8b | H1-E4-ENFORCE-EXPENSES (M); H1-E4-ANTISPLIT-DB-PROOF (M) |
 | HB-W9 | H1-E4-ENFORCE-PROCUREMENT (M); H1-E4-KSV-GOVERNANCE-SERVER (S); H1-E4-POLICY-WEB (M); H1-E4-APPROVALS-WEB (M) |
-| HB-W10 | H1-E3-DISPATCH-SCHEMA (M); H1-E3-DISPATCH-BOARD-SERVER (L); H1-E3-CREW-ACCESS-SERVER (M); H1-E3-PROOF-PHOTO-SERVER (M; per-business setting, default off for the strict tier) |
-| HB-W11 | H1-E3-DISPATCH-BOARD-WEB (L); H1-E3-CREW-MOBILE-WEB (M) |
+| HB-W10 | H1-E3-DISPATCH-SCHEMA (M); H1-E3-DISPATCH-BOARD-SERVER (M); H1-E3-CREW-ACCESS-SERVER (M); H1-E3-PROOF-PHOTO-SERVER (M; per-business setting, default off for the strict tier); H1-E3-DISPATCH-RESCHEDULE-SERVER (S; E3 re-cut 2026-12-04, needed by H1-E3-DISPATCH-BOARD-WEB) |
+| HB-W11 | H1-E3-DISPATCH-BOARD-WEB (M); H1-E3-CREW-MOBILE-WEB (M) |
 | HB-W12 | H1-E8-RELATIONSHIP-SCHEMA (M); H1-E8-REFERRAL-SERVER (L); H1-E8-REFERRAL-WEB (M). This is also CHS's referral inbox |
 | HB-W13 | H1-S2-JOURNEY-MEDDOMAIN (M); H1-BETA-ACCEPT-MEDDOMAIN (gate M; rewire off H1-S2-GATE) |
 

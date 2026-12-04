@@ -12,7 +12,7 @@ Rulings applied: D-388 (a configurable profile, never special-cased code), D-392
 4. **Gates today** (a gate is at the level of its weakest required part): G6 finance is INDEPENDENTLY_TESTED; G1 governance, G4 home visits and G11 AI-off are IMPLEMENTED; G10 compliance registers is DESIGNED; G2, G3, G5, G7, G8, G9 and G12 are ABSENT.
 5. **Biggest gaps (no packet, or only part of one, covered them before this document):** the party model (payer, client, beneficiary, booking contact and caregiver as distinct parties, paying never granting record access); the clinical-app integration contract and its synthetic test; pluggable local payment methods (mobile wallets); memberships, packages, co-payments, insurance and institutional billing; engagement types and pay inputs for contractors; rosters and leave; batch, expiry, recall and equipment; the vendor and data-processing register in the product; a per-business safety-officer suspend that reaches beyond the clinical AI kill switch; a fence for businesses that share owners (cross-business reads include strict-tier data today); and a restore drill on the production backup, an incident drill and a downtime procedure (the existing rollback rehearsal covers only part of gate 12).
 6. **72 new packet stubs (134.5 points)**, prefix `MD-`, each extending an existing engine or packet where one exists.
-7. **The re-cut plan.** First real operating day (dry run, then live on operational records, then the first month): **82 packets, 132.5 points, 17 waves** of at most 50 files. Of these, 20 packets (29.5 points) are the shared foundation the device-clinic track also needs, 30 packets (54 points) are HEALTH-BETA-V1 tracks B and C, 27 (42 points) are new, and 5 (7 points) are existing packets pulled forward. Full enterprise scope afterwards: **72 packets, 140.5 points, 16 waves** (45 new, 92.5 points). v1 launch prerequisites (journeys green, staging run, redeploy by approval and others) are listed and not counted.
+7. **The re-cut plan.** First real operating day (dry run, then live on operational records, then the first month): **82 packets, 130.5 points, 17 waves** of at most 50 files. Of these, 20 packets (29.5 points) are the shared foundation the device-clinic track also needs, 30 packets (52 points) are HEALTH-BETA-V1 tracks B and C, 27 (42 points) are new, and 5 (7 points) are existing packets pulled forward. Full enterprise scope afterwards: **72 packets, 140.5 points, 16 waves** (45 new, 92.5 points). v1 launch prerequisites (journeys green, staging run, redeploy by approval and others) are listed and not counted.
 8. **One finding that shrinks the plan:** under D-396 no clinical record ever enters KEYFLOWOS, so the phase 7 health-data admission chain (`S3-HD-*` to `S3-HD-ADMISSION-GATE`) is not on this business's path. Only `S3-HD-SUBPROCESSOR-DECISION`, `S3-HD-BREACH-RUNBOOK` (rewired off the control matrix) and, for the board pack, `S3-HD-DATA-CLASS-CENSUS` are needed. KEY stays off (D-381); switching it on later is a separate decision with its own prerequisites (section 6).
 
 ## 1. How levels were assigned
@@ -415,10 +415,11 @@ One dependency-ordered plan that merges HEALTH-BETA-V1 track B (home-care dry ru
 - H1-BETA-IMPORT-BATCH-SERVER (todo, PROGRAMME-PLAN-001 phase 6)
 - H1-E4-HOLD-RELEASE-CORE (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)
 - H1-E4-ENFORCE-REFUNDS (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)
+- H1-E3-DISPATCH-RESCHEDULE-SERVER (todo, PROGRAMME-PLAN-001 phase 6; E3 re-cut 2026-12-04)
 
 ### Part 1: first real operating day
 
-**82 packets, 132.5 points, 17 waves.** Stage D dry run (staff and test customers only): 70 packets, 116.0 points. Stage L live day one on operational records (after the counsel ruling, D-394 04): 4 packets, 3.5 points. Stage M first month (before the first pay period and month close): 8 packets, 13 points.
+**82 packets, 130.5 points, 17 waves.** Stage D dry run (staff and test customers only): 70 packets, 114.0 points. Stage L live day one on operational records (after the counsel ruling, D-394 04): 4 packets, 3.5 points. Stage M first month (before the first pay period and month close): 8 packets, 13 points.
 
 | Wave | Stage | Files (est.) | Points | Packets | Note |
 |---|---|---|---|---|---|
@@ -430,8 +431,8 @@ One dependency-ordered plan that merges HEALTH-BETA-V1 track B (home-care dry ru
 | MD-W4 | D dry run | 40 | 8 | H1-E4-POLICY-CHANGE-QUORUM (M, todo), H1-E4-RELATED-PARTY-REGISTER (M, todo), H1-E4-ENFORCE-EXPENSES (M, todo), H1-E4-ANTISPLIT-DB-PROOF (M, todo) | Governance enforcement (HB-W8a/b). |
 | MD-W5 | D dry run | 45 | 9 | H1-E4-ENFORCE-PROCUREMENT (M, todo), H1-E4-KSV-GOVERNANCE-SERVER (S, todo), MD-GOV-SAFETY-SUSPEND-SERVER (M, new), H1-E8-RELATIONSHIP-SCHEMA (M, todo), MD-PAY-METHOD-REGISTRY-SERVER (M, new) | - |
 | MD-W6 | D dry run | 45 | 9 | MD-PARTY-ROLES-SERVER (L, new), H1-E4-POLICY-WEB (M, todo), H1-E4-APPROVALS-WEB (M, todo), MD-GOV-SAFETY-SUSPEND-WEB (S, new), MD-PAY-METHOD-REGISTRY-WEB (S, new) | - |
-| MD-W7 | D dry run | 45 | 9 | H1-E3-DISPATCH-SCHEMA (M, todo), H1-E3-DISPATCH-BOARD-SERVER (L, todo), H1-E3-CREW-ACCESS-SERVER (M, todo), H1-E3-PROOF-PHOTO-SERVER (M, todo) | Same as HB-W10. |
-| MD-W8 | D dry run | 45 | 9 | H1-E3-DISPATCH-BOARD-WEB (L, todo), H1-E3-CREW-MOBILE-WEB (M, todo), MD-PARTY-ROLES-WEB (M, new), MD-FIELD-VISIT-RECONCILE-SERVER (M, new) | - |
+| MD-W7 | D dry run | 40 | 8 | H1-E3-DISPATCH-SCHEMA (M, todo), H1-E3-DISPATCH-BOARD-SERVER (M, todo), H1-E3-CREW-ACCESS-SERVER (M, todo), H1-E3-PROOF-PHOTO-SERVER (M, todo) | Same as HB-W10. |
+| MD-W8 | D dry run | 40 | 8 | H1-E3-DISPATCH-BOARD-WEB (M, todo), H1-E3-CREW-MOBILE-WEB (M, todo), MD-PARTY-ROLES-WEB (M, new), MD-FIELD-VISIT-RECONCILE-SERVER (M, new) | - |
 | MD-W9 | D dry run | 40 | 8 | H1-E8-REFERRAL-SERVER (L, todo), H1-E8-REFERRAL-WEB (M, todo), MD-FIELD-VISIT-RECONCILE-WEB (S, new), S3-E6-REGISTER-SCHEMA (M, todo) | The referral inbox is also the partner clinic inbox. |
 | MD-W10 | D dry run | 40 | 8 | S3-E6-CREDENTIAL-SERVER (M, todo), S3-E6-CREDENTIAL-DISPATCH-BLOCK (S, todo), S3-E6-CREDENTIAL-EXPIRY-WATCHER (S, todo), S3-E6-CREDENTIAL-WEB (M, todo), H1-BETA-TENANT-PROVISION (M, todo, shared) | Credentials move from HB Track C into the dry run, so the dry run proves the indemnity block. |
 | MD-W11 | D dry run | 45 | 9 | H1-BETA-AI-OFF-PROOF (S, todo, shared), H1-BETA-TENANT-EXPORT (M, todo, shared), H1-S2-JOURNEY-MEDDOMAIN (M, todo), MD-JOURNEY-MED-DAY1 (M, new), MD-AUTO-DETERMINISTIC-PROOF (M, new) | - |
