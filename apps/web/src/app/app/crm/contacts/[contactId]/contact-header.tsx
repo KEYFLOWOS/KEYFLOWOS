@@ -4,12 +4,15 @@ import { useState, useRef, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { updateContact } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
-import { Mail, Phone, MapPin, Star, ChevronDown, Check, ShieldOff, SearchX, AlertTriangle } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { Mail, Phone, MapPin, Star, ChevronDown, Check, Pencil, ShieldOff, SearchX, AlertTriangle } from "lucide-react";
 import { CONTACT_STATUSES } from "@/lib/crm-constants";
 import { toast } from "sonner";
 import { statusLabel } from "@/lib/status-labels";
 import { useContactDetailContext } from "./contact-detail-context";
 import { ContactAvatar } from "@/components/contacts/contact-avatar";
+import { ContactForm, type ContactFormData } from "@/components/contacts/contact-form";
+import { openContactEdit, saveContactEdit, type ContactEdit } from "@/components/contacts/contact-edit";
 import { classifyContactsLoadError } from "@/app/app/crm/pipeline/hooks/use-contacts-data";
 
 const STATUS_OPTIONS = CONTACT_STATUSES;
@@ -57,9 +60,15 @@ function ContactUnavailableState({ error }: { error: string | null }) {
 
 export default function ContactHeader() {
   const { contactId } = useParams();
-  const { contact, detail, loading, error } = useContactDetailContext();
+  const { contact, detail, loading, error, refresh } = useContactDetailContext();
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
+  /**
+   * FU-CONTACT-EDIT-DOOR: the open edit, or null. Every link to a customer opens this page, so the page is where
+   * the customer is edited: the same form, mapping and submit as the Customers side panel (contact-edit.ts).
+   */
+  const [contactEdit, setContactEdit] = useState<{ businessId: string; edit: ContactEdit } | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -84,11 +93,37 @@ export default function ContactHeader() {
       const res = await updateContact({ businessId, contactId: contactId as string, status: newStatus });
       if (res.error) throw new Error(res.error);
       toast.success(`Status updated to ${statusLabel(newStatus)}`);
+      // The header shows what the server now holds, not what it read on arrival.
+      refresh();
     } catch {
       toast.error("Failed to update status");
     } finally {
       setUpdatingStatus(false);
       setStatusMenuOpen(false);
+    }
+  };
+
+  const handleOpenEdit = () => {
+    const businessId = getStoredBusinessId();
+    if (!contact || !businessId) return;
+    setContactEdit({ businessId, edit: openContactEdit(contact, detail?.customFieldValues) });
+  };
+
+  const handleSubmitEdit = async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean> => {
+    if (!contactEdit) return false;
+    setSavingEdit(true);
+    try {
+      const saved = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues });
+      if (!saved) return false;
+      setContactEdit(null);
+      toast.success("Contact updated");
+      refresh();
+      return true;
+    } catch {
+      toast.error("Failed to save contact");
+      return false;
+    } finally {
+      setSavingEdit(false);
     }
   };
 
@@ -158,7 +193,16 @@ export default function ContactHeader() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleOpenEdit}
+            title="Edit customer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/50 bg-background px-3 min-h-[44px] md:min-h-[36px] text-sm font-medium hover:bg-muted transition-colors"
+          >
+            <Pencil className="h-4 w-4" />
+            Edit
+          </button>
           {detail?.meta?.leadScore != null && (
             <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${scoreColor}`}>
               Score: {score}
@@ -175,6 +219,20 @@ export default function ContactHeader() {
           )}
         </div>
       </div>
+
+      <AnimatePresence>
+        {contactEdit && (
+          <ContactForm
+            onSubmit={handleSubmitEdit}
+            onCancel={() => setContactEdit(null)}
+            loading={savingEdit}
+            initialValues={contactEdit.edit.initialValues}
+            initialCustomFieldValues={contactEdit.edit.initialCustomFieldValues}
+            // The form shows the custom fields of the business the edit writes to.
+            businessId={contactEdit.businessId}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
