@@ -121,6 +121,7 @@ vi.mock("@/lib/api", () => ({
 vi.mock("@/lib/workspace", () => ({ getStoredBusinessId: () => "biz_v1sot" }));
 
 import CommercePage from "../page";
+import { MONEY_WITHHELD_TEXT } from "../../store/components/money-withheld";
 
 function order(over: Record<string, unknown> = {}) {
   return {
@@ -180,8 +181,22 @@ const pathsRead = () => apiGet.mock.calls.map((c) => String(c[0]));
 const activeTab = () => screen.getByTestId("shell").getAttribute("data-active-tab");
 const tabNames = () => screen.getAllByRole("tab").map((t) => t.textContent);
 const shown = () => ["snapshot", "quotes", "collections", "recurring"].filter((t) => screen.queryByTestId(`tab-${t}`));
-/** The list row of an order: the button that holds its number. */
-const rowOf = async (orderNumber: string) => (await screen.findByText(orderNumber)).closest("button") as HTMLElement;
+/**
+ * The list row of an order, found as journey G7 finds it (e2e/journeys/g-sell-online.spec.ts): the last block in the
+ * document (a table row, list item, article or div) that holds both the order's number and one of its items. The
+ * journey reads the customer, the items and the total out of that one block, so they must all be inside it (review
+ * repair: the total sat in a sibling of the block the journey resolves, and a button is not a block it looks at).
+ */
+const JOURNEY_ROW = "tr, li, [role=row], [role=listitem], article, div";
+async function rowOf(orderNumber: string, itemName: string): Promise<HTMLElement> {
+  await screen.findByText(orderNumber);
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>(JOURNEY_ROW)).filter((el) => {
+    const text = el.textContent ?? "";
+    return text.includes(orderNumber) && text.includes(itemName);
+  });
+  expect(blocks.length, `a block naming order ${orderNumber} and its item ${itemName}`).toBeGreaterThan(0);
+  return blocks[blocks.length - 1];
+}
 
 function openAt(path: string) {
   window.history.replaceState({}, "", path);
@@ -217,12 +232,14 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     expect(activeTab()).toBe("orders");
     expect(shown()).toEqual([]);
 
-    const row = await rowOf("MKT-V1SOT-0001");
+    const row = await rowOf("MKT-V1SOT-0001", "Benne balls");
     const text = row.textContent ?? "";
     expect(text).toContain("Keisha Ramdeen");
     expect(text).toContain("Benne balls");
     expect(text).toContain("Kurma pack");
     expect(text).toContain("TTD 1,750.00");
+    // One row, not the whole list: it is the row's own block, inside the list's item for that order.
+    expect(row.closest("[role=listitem]")).toBe(row);
     expect(text.toLowerCase()).toContain("confirmed");
     // BUG-105: the app's formatter and the order's currency, never a bare "$".
     expect(text).not.toContain("$");
@@ -232,17 +249,17 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     serve([quickSale(), order()]);
     openOrders();
 
-    const sale = await rowOf("QS-V1SOT-0002");
-    expect(sale.textContent ?? "").toContain("Tamarind ball");
+    const sale = await rowOf("QS-V1SOT-0002", "Tamarind ball");
     expect(sale.textContent ?? "").toContain("TTD 22.00");
-    expect(await rowOf("MKT-V1SOT-0001")).toBeTruthy();
+    expect(sale.textContent ?? "").not.toContain("MKT-V1SOT-0001");
+    expect((await rowOf("MKT-V1SOT-0001", "Benne balls")).textContent ?? "").toContain("TTD 1,750.00");
   });
 
   it("SOT-04 RED-BEFORE: a business that sells both has the Orders tab too", async () => {
     settings.sells = "both";
     openOrders();
     expect(tabNames()).toContain("Orders");
-    expect(await rowOf("MKT-V1SOT-0001")).toBeTruthy();
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
   });
 
   it("SOT-05 control: a services-only business has no Orders tab; ?tab=orders shows the Snapshot and reads no orders", () => {
@@ -280,7 +297,7 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     openAt("/app/commerce?tab=orders");
     expect(activeTab()).toBe("orders");
     expect(shown()).toEqual([]);
-    expect(await rowOf("MKT-V1SOT-0001")).toBeTruthy();
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
     expect(nav.router.replace).not.toHaveBeenCalled();
     cleanup();
 
@@ -294,23 +311,39 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
   });
 
   it("SOT-08 RED-BEFORE: a member without revenue read sees the order's number, customer and items, and no amount", async () => {
-    serve([redacted()]);
+    // The order as the server serves it without revenue read (no total), here with stray payment fields and item
+    // prices left on it: the screen prints none of them (review repair: the fixture carried nothing to withhold).
+    serve([{
+      ...redacted(),
+      paymentMethod: "BANK_TRANSFER",
+      paymentStatus: "PARTIALLY_PAID",
+      subtotal: 1750,
+      items: order().items,
+    }]);
     openOrders();
 
-    const row = await rowOf("MKT-V1SOT-0001");
+    const row = await rowOf("MKT-V1SOT-0001", "Benne balls");
     const text = row.textContent ?? "";
     expect(text).toContain("Keisha Ramdeen");
     expect(text).toContain("Benne balls");
-    const body = document.body.textContent ?? "";
-    expect(body).not.toMatch(/TTD\s?\d/);
-    expect(body).not.toContain("1,750");
-    expect(body).not.toContain("1750");
-    expect(body).not.toContain("$");
+    const noMoney = () => {
+      const body = document.body.textContent ?? "";
+      expect(body).not.toMatch(/TTD\s?\d/);
+      for (const amount of ["1,750", "1750", "1,500", "1500", "750", "250", "$"]) expect(body, amount).not.toContain(amount);
+      expect(body).not.toContain("BANK_TRANSFER");
+      expect(body).not.toContain("PARTIALLY_PAID");
+      expect(body).toContain(MONEY_WITHHELD_TEXT);
+    };
+    noMoney();
+    // The order's detail sheet withholds the same.
+    fireEvent.click(screen.getByText("MKT-V1SOT-0001"));
+    await screen.findByText("Order MKT-V1SOT-0001");
+    noMoney();
   });
 
   it("SOT-09 RED-BEFORE: the orders are read from the money-scoped list only, never the marketplace list", async () => {
     openOrders();
-    await rowOf("MKT-V1SOT-0001");
+    await rowOf("MKT-V1SOT-0001", "Benne balls");
 
     const reads = pathsRead();
     expect(reads.some((p) => p.startsWith(SITE_ORDERS))).toBe(true);
@@ -329,6 +362,6 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     act(() => rerender(<CommercePage />));
     expect(tabNames()).toContain("Orders");
     expect(activeTab()).toBe("orders");
-    expect(await rowOf("MKT-V1SOT-0001")).toBeTruthy();
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
   });
 });
