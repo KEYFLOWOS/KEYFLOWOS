@@ -24,6 +24,7 @@ import { apiGet } from "@/lib/api";
 import { commerceAiInvoiceReminder, quoteFromConversation, type Product } from "@/lib/client";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { lineAmount, roundMoney } from "@/lib/finance/document-amounts";
 
 /* ------------------------------------------------------------------ */
 /* Whether KEY may draft for a business                                */
@@ -188,11 +189,11 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 
 /**
- * A refusal that ends right before a date: "not", "cannot", "can't", "won't" or "unable to", then only the small words
+ * A refusal that ends right before a date: "not", "cannot", "can't", "won't", "don't", "doesn't" or "unable to", then only the small words
  * that can stand between it and the date ("can't do", "not free on", "won't make it on", "not this").
  */
 const REFUSED_BEFORE =
-  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bunable\s+to)\s+(?:(?:do|make|come|be|free|available|able|to|it|in|on|this|that|for)\s+)*$/;
+  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bdon['\u2019]?t|\bdoesn['\u2019]?t|\bunable\s+to)\s+(?:(?:do|doing|make|come|coming|go|going|be|free|available|able|to|it|in|on|this|that|for)\s+)*$/;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -328,53 +329,66 @@ const inside = (spans: Span[], t: number) =>
 
 /**
  * A time said without am or pm, 1 to 12 o'clock (owner ruling D-404, OQ-KPB-02): as said when that is inside the
- * business's hours ("10" is 10:00), else PM when that is ("3" is 15:00), else `outside`.
+ * business's hours ("10" is 10:00), else PM when that is ("3" is 15:00; "12" is midnight), else `outside`.
  */
 function pickHalf(h: number, m: number, spans: Span[], outside: number | null): number | null {
-  const am = (h % 12 === 0 ? 12 : h) * 60 + m;
-  if (inside(spans, am)) return am;
-  if (h < 12 && inside(spans, (h + 12) * 60 + m)) return (h + 12) * 60 + m;
+  const asSaid = h * 60 + m; // 12 is noon
+  const other = (h === 12 ? 0 : h + 12) * 60 + m; // PM, or midnight for 12
+  if (inside(spans, asSaid)) return asSaid;
+  if (inside(spans, other)) return other;
   return outside;
 }
 
 const hhmm = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 
 /**
- * A bare hour is read only where it is said as a time: after "at", "@", "around" or "about", or before "o'clock";
- * never before a word that makes it an amount ("at 3 people").
+ * A bare hour is read only where it is said as a time: after "at", "@" or "around", or before "o'clock"; and only when
+ * what follows it says so too: the end of the message, punctuation, "o'clock", or a word that goes with a time ("on",
+ * "or", "and", "please", "today", "tomorrow", "tonight", "this", "next", "ish", a weekday or a month). "about 2 hours",
+ * "at 5 each", "at 10 to 3" and "at 3 years old" are not times.
  */
-const BARE_HOUR =
-  /(?:(?:\bat|@|\baround|\babout)\s*(\d{1,2})(?:\s*o['\u2019]?clock)?|\b(\d{1,2})\s*o['\u2019]?clock)(?![\d:./%])(?!\s*(?:people|persons?|guests?|of\b|x\b|kg|lbs?\b|dozen|pieces?|pcs|items?|cakes?|st\b|nd\b|rd\b|th\b|%))/;
+const AFTER_HOUR = `(?=\\s*(?:$|[,!?;)\\-]|[.:](?!\\d)|(?:on|or|and|please|pls|today|tomorrow|tonight|this|next|ish|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*|${MONTH_WORD.replace("(", "(?:")})\\b))`;
+const BARE_HOUR = new RegExp(
+  `(?:(?:\\bat|@|\\baround)\\s*(\\d{1,2})(?:\\s*o['\u2019]?clock\\b|${AFTER_HOUR})|\\b(\\d{1,2})\\s*o['\u2019]?clock\\b)`,
+);
 
+/** A time the message says, with where it says it; the first one said wins (the time asked for, not one told about). */
 function readTime(text: string, spans: Span[]): string | null {
-  if (/\b(noon|midday)\b/.test(text)) return "12:00";
-  const twelve = text.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
+  const found: Array<{ at: number; time: string | null }> = [];
+  const noon = /\b(noon|midday)\b/.exec(text);
+  if (noon) found.push({ at: noon.index, time: "12:00" });
+  const twelve = /\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/.exec(text);
   if (twelve) {
     let h = Number(twelve[1]);
     const m = twelve[2] ? Number(twelve[2]) : 0;
-    if (h < 1 || h > 12 || m > 59) return null;
     const pm = twelve[3].startsWith("p");
     if (pm && h !== 12) h += 12;
     if (!pm && h === 12) h = 0;
-    return `${pad(h)}:${pad(m)}`;
+    const ok = Number(twelve[1]) >= 1 && Number(twelve[1]) <= 12 && m <= 59;
+    found.push({ at: twelve.index, time: ok ? `${pad(h)}:${pad(m)}` : null });
   }
-  const clock = text.match(/\b(\d{1,2}):(\d{2})\b/);
-  if (clock) {
+  const clock = /\b(\d{1,2}):(\d{2})\b/.exec(text);
+  // An h:mm that is the start of an am/pm time ("3:30pm") is that time, read above.
+  if (clock && !(twelve && twelve.index === clock.index)) {
     const h = Number(clock[1]);
     const m = Number(clock[2]);
-    if (h > 23 || m > 59) return null;
-    // A 24h form (15:30, 03:30, 0:30) is as written; 1:00 to 12:59 is read against the business's hours.
-    if (h === 0 || h > 12 || clock[1].startsWith("0")) return `${pad(h)}:${pad(m)}`;
-    return hhmm(pickHalf(h, m, spans, h * 60 + m) as number);
+    let time: string | null = null;
+    if (h <= 23 && m <= 59) {
+      // A 24h form (15:30, 03:30, 0:30) is as written; 1:00 to 12:59 is read against the business's hours, and keeps
+      // its 24h reading when neither half is inside them (as merged: an h:mm is a clock time either way, a bare hour
+      // is not, so a bare hour outside the hours is not read).
+      time = h === 0 || h > 12 || clock[1].startsWith("0") ? `${pad(h)}:${pad(m)}` : hhmm(pickHalf(h, m, spans, h * 60 + m) as number);
+    }
+    found.push({ at: clock.index, time });
   }
   const bare = BARE_HOUR.exec(text);
   if (bare) {
     const h = Number(bare[1] ?? bare[2]);
-    if (h < 1 || h > 12) return null;
-    const at = pickHalf(h, 0, spans, null);
-    return at === null ? null : hhmm(at);
+    const at = h >= 1 && h <= 12 ? pickHalf(h, 0, spans, null) : null;
+    found.push({ at: bare.index, time: at === null ? null : hhmm(at) });
   }
-  return null;
+  const first = found.sort((x, y) => x.at - y.at)[0];
+  return first ? first.time : null;
 }
 
 /**
@@ -552,18 +566,24 @@ export function subtotalWithDraft(
     const n = typeof v === "number" ? v : parseFloat(String(v));
     return Number.isFinite(n) ? n : 0;
   };
+  // Each line in cents, as the form's totals and the server's are (lineAmount), and the sum rounded to cents.
+  const line = (q: unknown, p: unknown) => {
+    const a = lineAmount(amount(q), amount(p));
+    return Number.isFinite(a) ? a : 0;
+  };
   let total = 0;
-  for (const l of formLines) total += amount(l.quantity) * amount(l.unitPrice);
+  for (const l of formLines) total += line(l.quantity, l.unitPrice);
   for (const l of draftLines) {
     const product = l.productId ? products.find((p) => p.id === l.productId) : undefined;
-    total += l.quantity * (product ? amount(product.price) : l.unitPrice);
+    total += line(l.quantity, product ? product.price : l.unitPrice);
   }
-  return total;
+  return roundMoney(total);
 }
 
 /**
- * The drafted discount the form takes: a FIXED amount larger than the form's subtotal is left out, as the server
- * refuses it ("Fixed discount cannot exceed the subtotal"); the owner can still type one.
+ * The drafted discount the form takes: a FIXED amount larger than the form's subtotal is left out. The server refuses
+ * one on an invoice ("Fixed discount cannot exceed the subtotal"), and a quote with one could not become an invoice;
+ * the owner can still type one.
  */
 export function discountThatFits(
   discount: QuoteDraft["discount"],

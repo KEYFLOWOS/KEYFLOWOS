@@ -1057,3 +1057,16 @@ describe("minors review COR-5: the lines' total is worked out in cents, as the f
     expect(subtotalWithDraft([{ quantity: "1.5", unitPrice: "3.33" }], [], [])).toBe(5);
   });
 });
+
+describe("minors review SEC-1: durations and prices are not times", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    "I'll be there in about 5 minutes",
+    "about 2 hours long please",
+    "around 3 weeks from now",
+    "10 cupcakes at 5 each",
+    "at 4 euros each",
+  ])("%s", (text) => {
+    expect(readBookingWhen(text, wed).time).toBeNull();
+  });
+});
