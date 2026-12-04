@@ -33,8 +33,8 @@
  *   [KTSW-10] RED-BEFORE (review round 1): a daily briefing stored before this packet (or before the business's sight
  *             shrank) is served without the card the sight refuses; its step stays stored and is failed by the
  *             executor's check.
- *   [KTSW-11] RED-BEFORE (review round 2): the argument gates also apply to a tool wrapped in `execute_tool` /
- *             `cortex.execute_tool`, at createApprovalItem, and the proposal writer applies them at all (direct and
+ *   [KTSW-11] RED-BEFORE (review rounds 2 and 3): the argument gates also apply to a tool wrapped in `execute_tool`
+ *             / `cortex.execute_tool` (every argument container on the node, not only the first), at createApprovalItem, and the proposal writer applies them at all (direct and
  *             wrapped), so neither stores a gated action.
  *   [KTSW-12] RED-BEFORE (review round 2): a template step whose tool is not in the registry but whose module is one
  *             v1 hides from the business is not stored (an unknown effect needs the module's full sight); an
@@ -331,6 +331,10 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     ).rejects.toMatchObject({ status: 403 });
     await expect(
       oversight.createApprovalItem(ID.bizExec, { toolName: 'cortex.execute_tool', title: `${P}wrapped gate 2`, inputPayload: { toolName: 'reconcile_sweep_statements', args: { source: 'drive' } } }),
+    ).rejects.toMatchObject({ status: 403 });
+    // Review round 3: every argument container on the node is gated, not the first (cortex.execute_tool runs toolParams).
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'cortex.execute_tool', title: `${P}decoy gate`, inputPayload: { toolName: 'people_assign_task', inputPayload: {}, toolParams: { taskType: 'ProjectTask' } } }),
     ).rejects.toMatchObject({ status: 403 });
     expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } })).toBe(before);
 

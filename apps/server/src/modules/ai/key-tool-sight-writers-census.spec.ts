@@ -1182,6 +1182,39 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
       }
     });
 
+    it('[K7-NC-22] an array built with push or unshift is followed, and one changed by splice is unknown', () => {
+      expect(unchecked(`async function go(p: any, rows: string[]) {
+        const plans: any[] = [];
+        for (const r of rows) plans.push({ objective: 'o', steps: { create: [{ toolName: r }] } });
+        await p.client.business.update({ where: { id: 'b' }, data: { aiPlans: { create: plans } } });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, id: string, t: string) {
+        const ups: any[] = [];
+        ups.unshift({ where: { id }, data: { toolName: t } });
+        await p.client.aiPlan.update({ where: { id: 'p' }, data: { steps: { update: ups } } });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, x: any) {
+        const plans: any[] = [];
+        plans.splice(0, 0, x);
+        await p.client.business.update({ where: { id: 'b' }, data: { aiPlans: { create: plans } } });
+      }`).length).toBeGreaterThan(0);
+    });
+
+    it('[K7-NC-23] a delegate assigned to a class property in the constructor, or chosen by a conditional, is followed', () => {
+      expect(unchecked(`class S { private steps: any; constructor(prisma: any) { this.steps = prisma.client.aiPlanStep; } async go() { await this.steps.create({ data: { toolName: 't' } }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(tx: any, c: boolean, other: any) { const d = c ? tx.aiPlanStep : other; await d.create({ data: { toolName: 't' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(tx: any, other: any) { const d = other ?? tx.aiPlanStep; await d.create({ data: { toolName: 't' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-24] a proposal update that sets capabilityName or actionEnvelope is counted', () => {
+      expect(unchecked(`async function go(p: any) { await p.client.keyActionProposal.update({ where: { id: 'x' }, data: { capabilityName: 'c' } }); }`).length).toBe(1);
+      expect(unchecked(`async function go(p: any, e: any) { await p.client.keyActionProposal.updateMany({ where: { id: 'x' }, data: { actionEnvelope: e } }); }`).length).toBe(1);
+    });
+
+    it('[K7-NC-25] FALSE POSITIVE: a raw SQL update that names a tool column only in its WHERE clause sets no tool', () => {
+      expect(plant('async function go(p: any) { await p.client.$executeRawUnsafe(`UPDATE ai_plan_steps SET status = $1 WHERE action = $2`); }')).toEqual([]);
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });
