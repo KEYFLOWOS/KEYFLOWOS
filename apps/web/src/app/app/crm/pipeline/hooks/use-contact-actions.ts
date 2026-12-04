@@ -170,7 +170,7 @@ export function useContactActions({
     } catch {
       toast.error("Failed to save contact");
     }
-  }, [businessId, loadContacts, loadDetail, loadFlowData]);
+  }, [businessId, loadContacts, loadDetail, loadFlowData, setContacts, setContactDetail]);
 
   const handleAddNote = useCallback(async (body: string, source?: string) => {
     const cid = selectedContactIdRef.current;
