@@ -625,9 +625,9 @@ describe("FU-BOOKING-PAY-METHOD-MINORS: every pay link a booking has, only token
       // Several links: the customer is not taken to one of them.
       expect(openSpy).not.toHaveBeenCalled();
       expect(invoiceButtons()).toHaveLength(2);
-      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt, booking 1 of 2" }));
+      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt (1 of 2)" }));
       expect(openSpy).toHaveBeenLastCalledWith(tokenLink(1), "_blank", "noopener,noreferrer");
-      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt, booking 2 of 2" }));
+      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt (2 of 2)" }));
       expect(openSpy).toHaveBeenLastCalledWith(tokenLink(2), "_blank", "noopener,noreferrer");
       expect(openSpy).toHaveBeenCalledTimes(2);
       if (ui !== "cash") expect(screen.queryByText(ui === "paypal" ? "PayPal" : "WiPay (Card)")).not.toBeInTheDocument();
@@ -641,10 +641,14 @@ describe("FU-BOOKING-PAY-METHOD-MINORS: every pay link a booking has, only token
     await placeTheBookings(3);
     await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
     expect(openSpy).not.toHaveBeenCalled();
+    // The numbering counts the pay links shown, not the bookings (booking 2 has none), and the spoken name matches
+    // the visible text, so a voice-control user can say what they see.
     expect(invoiceButtons().map((b) => b.getAttribute("aria-label"))).toEqual([
-      "View invoice and receipt, booking 1 of 2",
-      "View invoice and receipt, booking 2 of 2",
+      "View invoice and receipt (1 of 2)",
+      "View invoice and receipt (2 of 2)",
     ]);
+    expect(invoiceButtons().map((b) => b.textContent)).toEqual(["View Invoice & Receipt (1 of 2)", "View Invoice & Receipt (2 of 2)"]);
+    expect(invoiceButtons().map((b) => b.getAttribute("aria-label"))).not.toContainEqual(expect.stringMatching(/booking/i));
     fireEvent.click(invoiceButtons()[1]);
     expect(openSpy).toHaveBeenCalledWith(tokenLink(3), "_blank", "noopener,noreferrer");
   });
