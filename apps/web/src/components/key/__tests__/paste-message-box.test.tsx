@@ -20,6 +20,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, within, cleanup, fireEvent, act } from "@testing-library/react";
 
 const BIZ = "biz_kpb_paste";
+const BIZ2 = "biz_kpb_other";
 const MESSAGE = "Hi, can I get 3 sponge cakes Saturday, 10% off";
 
 const keySwitch = vi.hoisted(() => ({ state: { enabled: true, known: true } }));
@@ -52,7 +53,7 @@ vi.mock("@/lib/api", async (importOriginal) => {
   return {
     ...real,
     apiGet: vi.fn(async (path: string) => {
-      if (path === `/identity/businesses/${BIZ}`) {
+      if (path === `/identity/businesses/${BIZ}` || path === `/identity/businesses/${BIZ2}`) {
         business.reads += 1;
         if (business.fail) return { data: null, error: "Service unavailable", status: 503 };
         return { data: { id: BIZ, metaData: business.features ? { features: business.features } : {} }, error: null, status: 200 };
@@ -75,7 +76,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
     commerceAiInvoiceReminder: client.commerceAiInvoiceReminder,
     fetchDocumentTemplates: vi.fn(async () => ({ data: null, error: "not stubbed" })),
     setDocumentTemplate: vi.fn(async () => ({ data: null, error: "not stubbed" })),
-    fetchContacts: vi.fn(async () => ({ data: { contacts: [{ id: "c_1", firstName: "Ana", lastName: "Baker", email: "ana@example.test" }] }, error: null })),
+    fetchContacts: vi.fn(async () => ({ data: { contacts: [{ id: "c_1", firstName: "Ana", lastName: "Baker", email: "ana@example.test" }, { id: "c_2", firstName: "Ben", lastName: "Cole", email: "ben@example.test" }] }, error: null })),
     fetchProducts: vi.fn(async () => ({ data: PRODUCTS, error: null })),
     createInvoice: client.createInvoice,
     createProduct: vi.fn(),
@@ -101,7 +102,7 @@ import type { Product } from "@/lib/client";
 import NewInvoicePage from "@/app/app/commerce/invoices/new/page";
 import BookingForm from "@/app/app/bookings/components/booking-form";
 import { TodayBlocks } from "@/app/app/command-center/today/today-blocks";
-import { normalizeQuoteDraft, readBookingWhen, resetKeyDraftingForTests } from "@/components/key/paste-message-box";
+import { PasteMessageBox, normalizeQuoteDraft, readBookingWhen, resetKeyDraftingForTests } from "@/components/key/paste-message-box";
 
 /** What the route answers for MESSAGE: one catalog line (priced 0 by the model, the server fills the catalog price) and 10% off. */
 function parsedSpongeCakes(unitPrice = 45) {
@@ -514,5 +515,145 @@ describe("readBookingWhen", () => {
     ["sometime soon", { date: null, time: null }],
   ])("%s", (text, expected) => {
     expect(readBookingWhen(text, wed)).toEqual(expected);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* Review round 1 (security and tenancy; correctness and regression)  */
+/* ------------------------------------------------------------------ */
+
+function deferred<T>() {
+  let resolve!: (v: T) => void;
+  const promise = new Promise<T>((r) => {
+    resolve = r;
+  });
+  return { promise, resolve };
+}
+
+describe("review round 1: an answer that arrives late", () => {
+  it("SEC-R1-1: a business switch while a draft is out leaves the box usable, and fills nothing", async () => {
+    const answer = deferred<unknown>();
+    client.quoteFromConversation.mockReturnValue(answer.promise);
+    const onDraft = vi.fn(() => "filled");
+    const { rerender } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={onDraft} />);
+    await pasteAndDraft();
+    rerender(<PasteMessageBox businessId={BIZ2} products={[]} onDraft={onDraft} />);
+    await act(async () => {
+      answer.resolve(parsedSpongeCakes());
+    });
+    const button = await screen.findByRole("button", { name: /draft from message/i });
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+    expect(onDraft).not.toHaveBeenCalled();
+  });
+
+  it("COR-R1-3: a line the owner typed while KEY was drafting is kept; the draft goes on new lines", async () => {
+    const answer = deferred<unknown>();
+    client.quoteFromConversation.mockReturnValue(answer.promise);
+    render(<NewQuoteHarness />);
+    await pasteAndDraft();
+    fireEvent.change(screen.getByPlaceholderText("Item description"), { target: { value: "Owner's own line" } });
+    await act(async () => {
+      answer.resolve(parsedSpongeCakes());
+    });
+    await waitFor(() => expect(formState().items.some((i) => i.productId === "p_sponge")).toBe(true));
+    expect(formState().items.map((i) => i.description)).toEqual(["Owner's own line", "Sponge cake"]);
+  });
+
+  it("COR-R1-3: a client the owner picked while KEY was drafting is not replaced by the matched one", async () => {
+    const answer = deferred<unknown>();
+    client.quoteFromConversation.mockReturnValue(answer.promise);
+    render(<NewInvoicePage />);
+    await pasteAndDraft();
+    const client2 = screen.getByRole("option", { name: "Select a client..." }).closest("select") as HTMLSelectElement;
+    fireEvent.change(client2, { target: { value: "c_2" } });
+    const parsed = parsedSpongeCakes() as { data: Record<string, unknown> };
+    parsed.data.matchedContact = { id: "c_1", name: "Ana Baker" };
+    await act(async () => {
+      answer.resolve(parsed);
+    });
+    await waitFor(() => expect((screen.getAllByPlaceholderText("Item description")[0] as HTMLInputElement).value).toBe("Sponge cake"));
+    expect(client2.value).toBe("c_2");
+  });
+});
+
+describe("review round 1: New booking reads the date and time even without a draft (COR-R1-2)", () => {
+  const SERVICES = [
+    { id: "s_cut", name: "Haircut", durationMins: 30, price: 80, sourceProductId: null },
+    { id: "s_colour", name: "Hair colour", durationMins: 90, price: 300, sourceProductId: null },
+  ];
+  const renderBooking = () =>
+    render(<BookingForm services={SERVICES as never} staff={[{ id: "st_1", name: "Dee" }] as never} contacts={[]} onSubmit={vi.fn()} onCancel={vi.fn()} formError={null} />);
+
+  it("when the route refuses, the date and time are still read here, and the refusal is said", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2, 10, 0, 0));
+    client.quoteFromConversation.mockResolvedValue({ data: null, error: "Too many requests" });
+    renderBooking();
+    await pasteAndDraft("Can I come Saturday at 3pm?");
+    expect((await screen.findByRole("alert")).textContent).toMatch(/too many requests/i);
+    expect(screen.getByRole("radio", { name: "Saturday, December 5" }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("radio", { name: "3:00 PM" }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("status").textContent).toMatch(/could not match a service/i);
+  });
+
+  it("when the parse finds no line, the date and time are still read here", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2, 10, 0, 0));
+    client.quoteFromConversation.mockResolvedValue({ data: { draftQuote: { items: [] } }, error: null });
+    renderBooking();
+    await pasteAndDraft("Can I come tomorrow at 10am?");
+    await waitFor(() => expect(screen.getByRole("radio", { name: "10:00 AM" }).getAttribute("aria-checked")).toBe("true"));
+    expect(screen.getByRole("radio", { name: "Thursday, December 3" }).getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("COR-R1-4: a short word that fits more than one service picks none", async () => {
+    client.quoteFromConversation.mockResolvedValue({ data: { draftQuote: { items: [{ productId: null, description: "hair", quantity: 1, unitPrice: 0 }] } }, error: null });
+    renderBooking();
+    await pasteAndDraft("something for my hair");
+    expect((await screen.findByRole("status")).textContent).toMatch(/could not match a service/i);
+    expect(within(screen.getByRole("radiogroup", { name: "Select service" })).queryByRole("radio", { checked: true })).toBeNull();
+  });
+});
+
+describe("review round 1: readBookingWhen does not read ordinary words as dates (COR-R1-1)", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    ["Hi, may 2 of us come Friday at 3pm?", { date: "2026-12-04", time: "15:00" }],
+    ["march 3 people saturday", { date: "2026-12-05", time: null }],
+    ["Saturday 24/7 open", { date: "2026-12-05", time: null }],
+    ["Can I get 1/2 dozen cupcakes Saturday at 10am", { date: "2026-12-05", time: "10:00" }],
+    ["the sun is out, saturday 9am", { date: "2026-12-05", time: "09:00" }],
+    ["I sat down, can I come friday", { date: "2026-12-04", time: null }],
+    ["not tomorrow, saturday", { date: "2026-12-05", time: null }],
+    ["Saturday at 3.30pm", { date: "2026-12-05", time: "15:30" }],
+    ["May 5th at 2pm", { date: "2027-05-05", time: "14:00" }],
+    ["see you dec 20", { date: "2026-12-20", time: null }],
+  ])("%s", (text, expected) => {
+    expect(readBookingWhen(text, wed)).toEqual(expected);
+  });
+});
+
+describe("review round 1: absurd drafted numbers are not passed on (SEC-R1-3)", () => {
+  it("a quantity or price beyond any real line falls back to 1 and 0", () => {
+    const d = normalizeQuoteDraft({ draftQuote: { items: [{ productId: null, description: "Cake", quantity: 1e12, unitPrice: 1e12 }] } }, []);
+    expect(d.lines).toEqual([{ productId: null, description: "Cake", quantity: 1, unitPrice: 0 }]);
+  });
+});
+
+describe("review round 1: the manual New invoice still totals by hand under KEY_DISABLED (journey D)", () => {
+  it("2 x 100 + 1 x 50 is 250.00 with no box on the page", async () => {
+    keySwitch.state = { enabled: false, known: true };
+    render(<NewInvoicePage />);
+    await screen.findByRole("heading", { name: "New Invoice" });
+    const lineNumbers = () => screen.getAllByRole("spinbutton").slice(0, -2); // the last two: tax rate, discount
+    fireEvent.change(screen.getByPlaceholderText("Item description"), { target: { value: "Consult" } });
+    fireEvent.change(lineNumbers()[0], { target: { value: "2" } });
+    fireEvent.change(lineNumbers()[1], { target: { value: "100" } });
+    fireEvent.click(screen.getByRole("button", { name: /add item/i }));
+    fireEvent.change(screen.getAllByPlaceholderText("Item description")[1], { target: { value: "Travel" } });
+    fireEvent.change(lineNumbers()[2], { target: { value: "1" } });
+    fireEvent.change(lineNumbers()[3], { target: { value: "50" } });
+    await waitFor(() => expect(screen.getAllByText(/250\.00/).length).toBeGreaterThan(0));
+    expect(pasteBox()).toBeNull();
   });
 });
