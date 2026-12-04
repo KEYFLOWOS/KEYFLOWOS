@@ -2497,7 +2497,7 @@
     "cluster": "RND-H-HYGIENE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
-    "recommendation": "P378's highs are all closed on main (pnpm audit --audit-level high exits 0, no allowlist); packet WEB-RUNTIME-ADVISORY-FLOORS (web, XS): raise the tmp floor to ^0.2.7 and re-key undici 7 to cover jsdom at ^7.30.1, pinned by a deterministic snapshot spec that fails on main for both; retire P378's branch and board row; moderates to FU-L-092"
+    "recommendation": "P378's highs are all closed on main (pnpm audit --audit-level high exits 0, no allowlist); packet WEB-RUNTIME-ADVISORY-FLOORS (web, XS): raise the tmp floor to ^0.2.7 and re-key undici 7 to cover jsdom and e2b at ^7.30.1, pinned by a deterministic snapshot spec (override and per-consumer effective floors) that fails on main; retire P378's branch and board row; moderates to FU-L-092"
    }
   },
   {
