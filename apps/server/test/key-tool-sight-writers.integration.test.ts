@@ -1,0 +1,310 @@
+/**
+ * GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN folded in; RND-KTDH-NESTED-PLAN section 6; D-399, D-388, D-392).
+ *
+ * The three writers the K7 census (`src/modules/ai/key-tool-sight-writers-census.spec.ts`) found without a sight
+ * check, and the plan executor's legacy fallback, proved on REAL Postgres (DATABASE_URL) with the REAL sight
+ * (`resolveKeyToolSight`, the real LegacyModulesService over the business's rows):
+ *
+ *   [KTSW-01] RED-BEFORE: a business with no bookings this week, an overloaded member, no marketing rows and no
+ *             projects rows: the daily briefing stores no `draft_campaign_bundle` (marketing) and no
+ *             `fetch_project_status` (projects) step; its v1 core card is still stored (main stores all three).
+ *   [KTSW-02] RED-BEFORE and CONTROL: a business with a projects row sees the projects READ tools, so its briefing stores
+ *             `fetch_project_status` (the sight is read, not a blanket removal).
+ *   [KTSW-03] RED-BEFORE: a business with campaign rows (a contact list) still gets no `draft_campaign_bundle` step:
+ *             the marketing module has no switch and no `legacyAccess: 'read-write'`, so its rows give `read`, and the
+ *             tool is an EXTERNAL_EFFECT write. (The R&D record's control "with campaign rows the card is stored" is
+ *             a false premise; this case pins what the sight actually answers.)
+ *   [KTSW-04] RED-BEFORE: a hidden card does not take a top-10 place: ten hidden-module cards that outscore one core
+ *             card leave the core card stored alone (main stores the ten hidden cards and drops the core one).
+ *   [KTSW-05] RED-BEFORE: a briefing-shaped approved plan stored before this packet, holding a hidden-module step that
+ *             governance holds for approval: the plan executor writes no `ai_approval_items` row and no
+ *             `key_action_proposals` row, and fails the step with the refusal (main falls back to a legacy approval
+ *             item, and the owner is asked to approve a tool v1 hides).
+ *   [KTSW-06] RED-BEFORE: a proposal the proposal writer refuses (403) is not turned into a legacy approval item: the
+ *             step is failed with the refusal (main writes the approval item and leaves the step awaiting approval).
+ *   [KTSW-07] RED-BEFORE: `AiOversightService.createApprovalItem` refuses a hidden-module tool for a business without
+ *             the module, with nothing written; it stores a READ tool of a module the business holds rows in (control).
+ *   [KTSW-08] RED-BEFORE: a workflow template (a test-only entry, injected through the service's own template lookup,
+ *             not added to the shipped templates) naming a hidden-module write tool: the step is not stored, and a
+ *             step that depends on it is dropped too; a template whose every step is refused answers 400 naming the
+ *             template, with no plan written; a business that holds the module's rows keeps its READ step (control).
+ *
+ * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
+ * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
+ * with the real KeyActionProposalService.create (its sight check is its first statement). Stand-ins: the workload
+ * aggregator (returns one overloaded member), the event emitter, the agent state machine and the BullMQ queue
+ * (recorded, never run), the autonomy orchestrator (holds every step for approval), and, in KTSW-04 only, the
+ * briefing's scans (spied to return planted cards).
+ *
+ * FIXTURES: prefix `v67g_` (test/helpers/fixture-prefixes.json), hard-deleted in beforeAll and afterAll.
+ */
+import 'reflect-metadata';
+import path from 'path';
+import { config as loadEnv } from 'dotenv';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { sqlLikePrefix } from './helpers/sql-like.js';
+import type { PrismaService } from '../src/core/prisma/prisma.service';
+import type { MorningBriefingService } from '../src/modules/ai/morning-briefing.service';
+import type { WorkflowTemplateService, WorkflowTemplate } from '../src/modules/ai/workflow-template.service';
+import type { AiOversightService } from '../src/modules/ai/ai-oversight.service';
+import type { PlanExecutorService } from '../src/modules/ai/plan-executor.service';
+
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 180_000 });
+loadEnv({ path: path.resolve(__dirname, '../../../.env') });
+
+const P = 'v67g_';
+const ID = {
+  owner: `${P}owner`,
+  bizClean: `${P}biz_clean`,
+  bizProj: `${P}biz_proj`,
+  bizMkt: `${P}biz_mkt`,
+  bizTop: `${P}biz_top`,
+  bizExec: `${P}biz_exec`,
+  bizTpl: `${P}biz_tpl`,
+  project1: `${P}project_1`,
+  project2: `${P}project_2`,
+  list1: `${P}list_1`,
+};
+const HIDDEN_MESSAGE = /not available in this version/i;
+
+let db: (typeof import('@keyflow/db'))['db'];
+let prisma: PrismaService;
+let oversight: AiOversightService;
+let briefing: MorningBriefingService;
+let templates: WorkflowTemplateService;
+let executor: PlanExecutorService;
+const emitted: Array<{ event: string; payload: unknown }> = [];
+const enqueued: unknown[] = [];
+
+async function cleanupAll() {
+  if (!db) return;
+  for (const sql of [
+    `DELETE FROM ai_approval_items WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM key_action_proposals WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM ai_plan_steps WHERE plan_id IN (SELECT id FROM ai_plans WHERE business_id LIKE ${sqlLikePrefix(P)})`,
+    `DELETE FROM ai_plans WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM contact_lists WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM projects WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM autopilot_settings WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM memberships WHERE business_id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM users WHERE id LIKE ${sqlLikePrefix(P)}`,
+  ]) {
+    try {
+      await db.$executeRawUnsafe(sql);
+    } catch {
+      /* best-effort */
+    }
+  }
+}
+
+async function stepTools(businessId: string): Promise<string[]> {
+  const steps = await db.aiPlanStep.findMany({ where: { plan: { businessId } }, select: { toolName: true }, orderBy: { order: 'asc' } });
+  return steps.map((s) => s.toolName ?? '');
+}
+
+beforeAll(async () => {
+  db = (await import('@keyflow/db')).db;
+  const { PrismaService } = await import('../src/core/prisma/prisma.service');
+  const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
+  const { MorningBriefingService } = await import('../src/modules/ai/morning-briefing.service');
+  const { WorkflowTemplateService } = await import('../src/modules/ai/workflow-template.service');
+  const { PlanExecutorService } = await import('../src/modules/ai/plan-executor.service');
+  const { KeyActionProposalService } = await import('../src/modules/key-autonomy/key-action-proposal.service');
+
+  prisma = new PrismaService();
+  oversight = new AiOversightService(prisma, {} as never, {} as never, {} as never, {} as never, {} as never);
+  const events = { emit: vi.fn((event: string, payload: unknown) => { emitted.push({ event, payload }); return true; }) };
+  const workload = {
+    getWorkloadForBusiness: vi.fn(async () => ({
+      overloaded: [{ userId: ID.owner, userName: 'KTSW Owner', utilizationPercent: 160, openTaskCount: 4 }],
+      underutilized: [],
+    })),
+  };
+  briefing = new MorningBriefingService(prisma, events as never, {} as never, {} as never, {} as never, oversight, workload as never);
+  templates = new WorkflowTemplateService(prisma, {} as never, events as never);
+
+  // The real proposal writer: its first statement is the sight check (key-action-proposal.service.ts create).
+  const proposals = Object.assign(Object.create(KeyActionProposalService.prototype), { prisma });
+  executor = Object.assign(Object.create(PlanExecutorService.prototype), {
+    logger: { log() {}, warn() {}, error() {}, debug() {} },
+    prisma,
+    events,
+    governance: oversight,
+    // Governance holds every step for approval (the branch that writes a proposal).
+    autonomyOrchestrator: {
+      evaluateAction: vi.fn(async () => ({ allowed: true, reason: 'held', requiresApproval: true, tier: 'supervised' })),
+    },
+    proposalService: proposals,
+    flowOrchestrator: {},
+    executionLog: {},
+    timeline: {},
+    queue: { enqueuePlanStep: vi.fn(async (job: unknown) => { enqueued.push(job); }) },
+    stateMachine: { transition: vi.fn(async () => undefined) },
+  }) as PlanExecutorService;
+
+  await cleanupAll();
+  await db.user.create({ data: { id: ID.owner, email: `${P}owner@test.local`, name: 'KTSW Owner', role: 'USER' } });
+  for (const id of [ID.bizClean, ID.bizProj, ID.bizMkt, ID.bizTop, ID.bizExec, ID.bizTpl]) {
+    await db.business.create({ data: { id, name: `${id} business`, ownerId: ID.owner, metaData: { advancedCrm: false } } });
+    await db.membership.create({ data: { id: `${id}_m`, userId: ID.owner, businessId: id, role: 'OWNER' } });
+  }
+  await db.project.create({ data: { id: ID.project1, businessId: ID.bizProj, name: `${P}Project`, status: 'ACTIVE' } });
+  await db.project.create({ data: { id: ID.project2, businessId: ID.bizTpl, name: `${P}Project`, status: 'ACTIVE' } });
+  await db.contactList.create({ data: { id: ID.list1, businessId: ID.bizMkt, name: `${P}List` } });
+  // A pending approval item gives each briefing one v1 core card (fetch_business_summary).
+  for (const businessId of [ID.bizClean, ID.bizProj, ID.bizMkt]) {
+    await db.aiApprovalItem.create({
+      data: { businessId, riskTier: 1, toolName: 'fetch_business_summary', module: 'system', title: `${P}pending item` },
+    });
+  }
+}, 180_000);
+
+afterAll(async () => {
+  await cleanupAll();
+});
+
+describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers read the business tool sight', () => {
+  it('[KTSW-01] RED-BEFORE: the daily briefing stores no step for a marketing or projects tool the business does not see; its core card is still stored', async () => {
+    const result = await briefing.generateBriefing(ID.bizClean);
+    expect(result?.planId).toBeTruthy();
+    const tools = await stepTools(ID.bizClean);
+    expect(tools).not.toContain('draft_campaign_bundle');
+    expect(tools).not.toContain('fetch_project_status');
+    expect(tools).toEqual(['fetch_business_summary']);
+    expect(result!.cards.map((c) => c.toolName)).toEqual(['fetch_business_summary']);
+  });
+
+  it('[KTSW-02] RED-BEFORE and CONTROL: a business with a projects row has fetch_project_status stored (READ tool, read sight); never the campaign card', async () => {
+    await briefing.generateBriefing(ID.bizProj);
+    const tools = await stepTools(ID.bizProj);
+    expect(tools).toContain('fetch_project_status');
+    expect(tools).toContain('fetch_business_summary');
+    expect(tools).not.toContain('draft_campaign_bundle');
+  });
+
+  it("[KTSW-03] RED-BEFORE: campaign rows give marketing 'read', so the campaign write card is still not stored", async () => {
+    await briefing.generateBriefing(ID.bizMkt);
+    const tools = await stepTools(ID.bizMkt);
+    expect(tools).not.toContain('draft_campaign_bundle');
+    expect(tools).toContain('fetch_business_summary');
+  });
+
+  it('[KTSW-04] RED-BEFORE: refused cards are dropped before the top 10 are chosen, so they take no place', async () => {
+    const card = (toolName: string, impactScore: number, module: string) => ({
+      stepOrder: 1, title: `${P}${toolName} ${impactScore}`, impact: 'HIGH' as const, impactScore, role: 'operations' as const,
+      suggestedAction: 'x', toolName, args: {}, oneClickApprove: false, module,
+    });
+    const hidden = Array.from({ length: 10 }, (_, i) => card('draft_campaign_bundle', 90 + i, 'marketing'));
+    const spies = [
+      vi.spyOn(briefing as never, 'scanCommerce' as never).mockResolvedValue(hidden as never),
+      vi.spyOn(briefing as never, 'scanCRM' as never).mockResolvedValue([card('fetch_business_summary', 5, 'system')] as never),
+      vi.spyOn(briefing as never, 'scanBookings' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefing as never, 'scanProjects' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefing as never, 'scanPendingApprovals' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefing as never, 'scanFailedActions' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefing as never, 'scanWorkload' as never).mockResolvedValue([] as never),
+    ];
+    try {
+      await briefing.generateBriefing(ID.bizTop);
+    } finally {
+      for (const s of spies) s.mockRestore();
+    }
+    expect(await stepTools(ID.bizTop)).toEqual(['fetch_business_summary']);
+  });
+
+  it('[KTSW-05] RED-BEFORE: a stored hidden-module step held for approval gets no approval item and no proposal; it is failed with the refusal', async () => {
+    const plan = await db.aiPlan.create({
+      data: {
+        businessId: ID.bizExec, userId: ID.owner, objective: `Daily Briefing — ${P}stored`, rawInput: 'x', urgency: 'normal',
+        scope: ['briefing'], modules: ['bookings'], maxRiskTier: 2, status: 'approved',
+        steps: { create: [{ order: 1, status: 'pending', toolName: 'draft_campaign_bundle', module: 'bookings', action: 'Run promotion', riskTier: 2, requiresApproval: false, dependsOn: [], inputPayload: { campaignType: 'promotion' } }] },
+      },
+      include: { steps: true },
+    });
+    await executor.enqueuePlanSteps(plan.id, ID.bizExec);
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } })).toBe(0);
+    expect(await db.keyActionProposal.count({ where: { businessId: ID.bizExec } })).toBe(0);
+    const step = await db.aiPlanStep.findUnique({ where: { id: plan.steps[0].id }, select: { status: true, errorMessage: true } });
+    expect(step?.status).toBe('failed');
+    expect(String(step?.errorMessage)).toMatch(HIDDEN_MESSAGE);
+    expect(enqueued.filter((j) => (j as { planId?: string }).planId === plan.id)).toEqual([]);
+  });
+
+  it('[KTSW-06] RED-BEFORE: a 403 from the proposal writer fails the step; it is not re-filed as a legacy approval item', async () => {
+    const { ForbiddenException } = await import('@nestjs/common');
+    const plan = await db.aiPlan.create({
+      data: {
+        businessId: ID.bizExec, userId: ID.owner, objective: `${P}refused proposal`, rawInput: 'x', urgency: 'normal',
+        scope: ['x'], modules: ['crm'], maxRiskTier: 2, status: 'approved',
+        steps: { create: [{ order: 1, status: 'pending', toolName: 'create_task', module: 'crm', action: 'Make a task', riskTier: 2, requiresApproval: true, dependsOn: [], inputPayload: { title: 't' } }] },
+      },
+      include: { steps: true },
+    });
+    const refusing = { create: vi.fn(async () => { throw new ForbiddenException('Refused by the proposal writer (test)'); }) };
+    const original = (executor as unknown as { proposalService: unknown }).proposalService;
+    (executor as unknown as { proposalService: unknown }).proposalService = refusing;
+    try {
+      await executor.enqueuePlanSteps(plan.id, ID.bizExec);
+    } finally {
+      (executor as unknown as { proposalService: unknown }).proposalService = original;
+    }
+    expect(refusing.create).toHaveBeenCalledTimes(1);
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec, planId: plan.id } })).toBe(0);
+    const step = await db.aiPlanStep.findUnique({ where: { id: plan.steps[0].id }, select: { status: true, errorMessage: true } });
+    expect(step).toEqual({ status: 'failed', errorMessage: 'Refused by the proposal writer (test)' });
+  });
+
+  it('[KTSW-07] RED-BEFORE: createApprovalItem refuses a hidden-module tool the business does not see, writing nothing; a READ tool of a module it holds is stored', async () => {
+    const before = await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } });
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'draft_campaign_bundle', title: `${P}hidden`, inputPayload: {} }),
+    ).rejects.toMatchObject({ status: 403, message: expect.stringMatching(HIDDEN_MESSAGE) });
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'cortex.execute_tool', title: `${P}wrapped`, inputPayload: { toolName: 'projects_create_task', args: {} } }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } })).toBe(before);
+
+    const stored = await oversight.createApprovalItem(ID.bizProj, { toolName: 'fetch_project_status', title: `${P}visible`, inputPayload: {} });
+    expect(stored.toolName).toBe('fetch_project_status');
+  });
+
+  it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {
+    const step = (order: number, toolName: string, module: string, dependsOnOrders: number[] = []) => ({
+      order, toolName, module, action: `${P}${toolName}`, description: 'd', riskTier: 1, dependsOnOrders, inputPayload: {}, expectedBenefit: 'b',
+    });
+    const mixed: WorkflowTemplate = {
+      key: `${P}mixed`, name: `${P}Mixed template`, description: 'd', category: 'crm',
+      steps: [
+        step(1, 'crm_create_contact', 'crm'),
+        step(2, 'projects_create_task', 'projects'),
+        step(3, 'create_task', 'crm', [2]),
+        step(4, 'projects_list', 'projects', [1]),
+      ],
+    };
+    const allHidden: WorkflowTemplate = {
+      key: `${P}hidden`, name: `${P}Hidden template`, description: 'd', category: 'crm',
+      steps: [step(1, 'projects_create_task', 'projects'), step(2, 'draft_campaign_bundle', 'marketing')],
+    };
+    const lookup = vi.spyOn(templates, 'getTemplate').mockImplementation((key: string) => (key === mixed.key ? mixed : key === allHidden.key ? allHidden : undefined));
+    try {
+      const plansBefore = await db.aiPlan.count({ where: { businessId: ID.bizClean } });
+      const clean = await templates.instantiateWorkflow(ID.bizClean, mixed.key, ID.owner);
+      const cleanSteps = await db.aiPlanStep.findMany({ where: { planId: clean.planId }, orderBy: { order: 'asc' }, select: { toolName: true, dependsOn: true } });
+      expect(cleanSteps.map((s) => s.toolName)).toEqual(['crm_create_contact']);
+
+      await expect(templates.instantiateWorkflow(ID.bizClean, allHidden.key, ID.owner)).rejects.toMatchObject({
+        status: 400,
+        message: expect.stringContaining(allHidden.name),
+      });
+      expect(await db.aiPlan.count({ where: { businessId: ID.bizClean } })).toBe(plansBefore + 1);
+
+      const withRows = await templates.instantiateWorkflow(ID.bizTpl, mixed.key, ID.owner);
+      const rowSteps = await db.aiPlanStep.findMany({ where: { planId: withRows.planId }, orderBy: { order: 'asc' }, select: { id: true, toolName: true, dependsOn: true, order: true } });
+      expect(rowSteps.map((s) => s.toolName)).toEqual(['crm_create_contact', 'projects_list']);
+      expect(rowSteps[1].dependsOn).toEqual([rowSteps[0].id]);
+    } finally {
+      lookup.mockRestore();
+    }
+  });
+});
