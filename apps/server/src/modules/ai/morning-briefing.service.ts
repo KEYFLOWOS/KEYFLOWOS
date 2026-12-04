@@ -134,7 +134,7 @@ export class MorningBriefingService implements OnModuleInit {
       onReadFailure: (part, error) =>
         this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
     });
-    const visibleCards = cards.filter((card) => toolSight.refusal(card.toolName, card.args) === null);
+    const visibleCards = cards.filter((card) => toolSight.invocationRefusal(card.toolName, card.args) === null);
 
     // Sort by impact score descending
     visibleCards.sort((a, b) => b.impactScore - a.impactScore);
@@ -424,7 +424,7 @@ export class MorningBriefingService implements OnModuleInit {
       onReadFailure: (part, error) =>
         this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
     });
-    const cards = result.cards.filter((card) => !card.toolName || toolSight.refusal(card.toolName, card.args) === null);
+    const cards = result.cards.filter((card) => !card.toolName || toolSight.invocationRefusal(card.toolName, card.args) === null);
     return {
       ...result,
       totalCards: cards.length,

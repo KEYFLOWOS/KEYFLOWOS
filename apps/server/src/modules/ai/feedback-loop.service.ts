@@ -108,9 +108,11 @@ export class FeedbackLoopService {
     // removal) is not stored, so it is never shown, approved or run.
     // GUARD-KEY-TOOL-SIGHT (review round 7): judged as the plan executor judges it, `toolName ?? action` with every
     // tool its arguments carry (wrappers included).
-    const suggestedTool = analysis.suggestedNextStep?.toolName ?? analysis.suggestedNextStep?.action;
-    const suggestionRefused = suggestedTool
-      ? await keyToolSightInvocationRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep?.inputPayload)
+    // An empty name is no name (review round 8), and a suggestion is always judged: with no name the payload is still
+    // walked for the tools it carries.
+    const suggestedTool = analysis.suggestedNextStep?.toolName || analysis.suggestedNextStep?.action || null;
+    const suggestionRefused = analysis.suggestedNextStep
+      ? await keyToolSightInvocationRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep.inputPayload)
       : null;
     if (suggestionRefused) {
       this.logger.log(`Suggested step ${suggestedTool} not added to plan ${ctx.planId}: ${suggestionRefused}`);

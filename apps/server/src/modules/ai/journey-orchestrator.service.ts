@@ -108,7 +108,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
     const toolSight = await this.resolveToolSight(businessId);
     for (let i = 0; i < template.steps.length; i++) {
       const step = template.steps[i];
-      let sightRefusal = toolSight.refusal(step.toolName);
+      let sightRefusal = toolSight.invocationRefusal(step.toolName, undefined);
       // GUARD-KEY-TOOL-SIGHT (review round 5): judged with the arguments it would map, before any plan is written,
       // so a journey whose every step is refused writes no plan (the step loop below judges them again).
       if (!sightRefusal && this.shouldExecuteStep(step, boundPayload, previousResults)) {

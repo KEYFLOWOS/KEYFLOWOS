@@ -40,7 +40,9 @@
  * (`const { create } = tx.aiPlanStep`, `.create.call(...)`, `.bind(...)`), or raw SQL whose table name is built by
  * concatenation or interpolation (none of these exists in the server today). The writes the census does not follow
  * today, each read, none able to reach a KEY model: `KeyCortexActionsService.handleUpdateCrm`
- * (`prisma[modelName].update` over a fixed map of lead, contact, deal and customer), `KeyCortexSafeDatabaseService
+ * (`(this.prisma as any)[modelName].update` over a fixed map of lead, contact, deal and customer: it reaches no model,
+ * because `PrismaService` exposes only `.client`; were it switched to `.client`, its spread of tool-supplied `updates`
+ * could carry a nested `business: { update: { aiPlans: ... } }` write and would need the sight), `KeyCortexSafeDatabaseService
  * .safeUpdate` (`client[camelCase(model)].update`, limited to `UPDATABLE_MODELS` and their scalar fields), and
  * `IdentityService`'s `upsertFor(delegate)` (the four guidance-profile delegates); `FlowOrchestratorService
  * .idWithinBusiness` reads only. A variable handed to another function before the write is unknown, except to the
@@ -1057,13 +1059,13 @@ export const K7_EXEMPTION_CEILING = 3;
 
 export const K7_WRITERS: readonly K7Row[] = [
   { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', sites: 1, check: 'keyToolSightInvocationRefusal' },
-  { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', sites: 1, check: 'invocationRefusal' },
   { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', sites: 1, check: 'invocationRefusal' },
   { file: 'modules/key-autonomy/key-action-proposal.service.ts', fn: 'KeyActionProposalService.create', model: 'KeyActionProposal', sites: 1, check: 'keyToolSightInvocationRefusal' },
   { file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts', fn: 'KeyActionBoundaryService.prepare', model: 'KeyActionProposal', sites: 1, check: 'refusal' },
   { file: 'modules/ai/planner.service.ts', fn: 'PlannerService.createPlan', model: 'AiPlanStep', sites: 1, check: 'registryToolName' },
-  { file: 'modules/ai/morning-briefing.service.ts', fn: 'MorningBriefingService.generateBriefing', model: 'AiPlanStep', sites: 1, check: 'refusal' },
-  { file: 'modules/ai/workflow-template.service.ts', fn: 'WorkflowTemplateService.instantiateWorkflow', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/ai/morning-briefing.service.ts', fn: 'MorningBriefingService.generateBriefing', model: 'AiPlanStep', sites: 1, check: 'invocationRefusal' },
+  { file: 'modules/ai/workflow-template.service.ts', fn: 'WorkflowTemplateService.instantiateWorkflow', model: 'AiPlanStep', sites: 1, check: 'invocationRefusal' },
   { file: 'modules/ai/ai-oversight.service.ts', fn: 'AiOversightService.createApprovalItem', model: 'AiApprovalItem', sites: 1, check: 'keyToolSightInvocationRefusal' },
   {
     file: 'modules/commerce/quote-stale.listener.ts',

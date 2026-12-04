@@ -145,7 +145,7 @@ export class WorkflowTemplateService {
         if (dropped.has(step.order)) continue;
         // The executor runs `toolName ?? action`, so a step with no tool is judged by its action (review round 1).
         const runs = step.toolName ?? step.action;
-        let refused = runs ? toolSight.refusal(runs, step.inputPayload) !== null : false;
+        let refused = runs ? toolSight.invocationRefusal(runs, step.inputPayload) !== null : false;
         // A tool the registry does not list has no known effect, so in a module v1 hides it needs the module's full
         // sight (review round 2); unregistered names in a v1 core module are left to FU-WORKFLOW-TEMPLATE-TOOLS.
         const hidden = step.module ? (V1_HIDDEN_MODULES as readonly V1HiddenModule[]).find((m) => m.key === step.module) : undefined;
