@@ -209,6 +209,15 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       "const n = (db: any) => db.query('SELECT count(*) FROM pg_stat_activity a WHERE $1 = ANY(pg_blocking_pids(a.pid))');");
     expect(bare).toEqual({ mixed: [], probe: true, prismaRegexes: [] });
 
+    // A statement split across `+` or built from a same-file constant is read whole.
+    const split = scanSource('apps/server/test/split.integration.test.ts', [
+      "const q = (db: any) => db.query('SELECT a.state FROM pg_stat_activity a ' + 'WHERE $1 = ANY(pg_blocking_pids(a.pid))');",
+      'const B = `WITH RECURSIVE b(pid) AS (SELECT a.pid FROM pg_stat_activity a WHERE $1 = ANY(pg_blocking_pids(a.pid)))`;',
+      'const r = (db: any) => db.query(`${B} SELECT a.query FROM b JOIN pg_stat_activity a ON a.pid = b.pid`);',
+    ].join('\n'));
+    expect(split.mixed).toEqual([1, 3]);
+    expect(split.probe).toBe(true);
+
     const clean = scanSource('apps/server/test/clean.integration.test.ts',
       "const q = (db: any) => db.query('SELECT state FROM pg_stat_activity'); // pg_blocking_pids in a comment is not SQL");
     expect(clean).toEqual({ mixed: [], probe: false, prismaRegexes: [] });

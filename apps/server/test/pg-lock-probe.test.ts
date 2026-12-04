@@ -77,6 +77,14 @@ describe('pg-lock-probe: waiters by lock mode', () => {
     expect(matchesLockMode(INSERT_WAITER, INSERT)).toBe(true);
     expect(matchesLockMode(EARLIER_WRITER_AT_ROW_LOCK, INSERT)).toBe(false);
     expect(matchesLockMode(ROW_LOCK_WAITER, INSERT)).toBe(false);
+    // Nor is one that wrote the table earlier and now waits at a row of another table.
+    const atAnotherTablesRow: PgLock[] = [
+      lock('relation', 'business_blueprints', 'RowExclusiveLock', true),
+      lock('relation', 'genome_facts', 'RowExclusiveLock', true),
+      lock('tuple', 'genome_facts', 'ExclusiveLock', true),
+      lock('transactionid', null, 'ShareLock', false),
+    ];
+    expect(matchesLockMode(atAnotherTablesRow, INSERT)).toBe(false);
     // It is a row-lock waiter.
     expect(matchesLockMode(EARLIER_WRITER_AT_ROW_LOCK, ROW_LOCK)).toBe(true);
   });
