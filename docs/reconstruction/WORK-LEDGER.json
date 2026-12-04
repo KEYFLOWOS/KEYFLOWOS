@@ -393,10 +393,14 @@
    "evidence": [
     "board P106",
     "STATUS #273 7361563870: merged in wave M31, PR #256, merge 0c1f46240 (2026-11-26)",
-    "checked 2026-12-03: 7312c406, 0ee9b7c18 and 0c1f46240 are on main; the branch tip 53defc2a4 is the same R2 fix as main 0ee9b7c18 (git cherry: patch-equivalent)"
+    "checked 2026-12-03: 7312c406, 0ee9b7c18 and 0c1f46240 are on main; the branch tip 53defc2a4 is the same R2 fix as main 0ee9b7c18 (git cherry: patch-equivalent)",
+    "STATUS-ID-ALIAS (RND-STATUS-ID-ALIAS section 5): aliases P106 and FU-GENOME-SURFACES-REVENUE, so the server-half commits titled P106 (13f3825d6, 45848c7cb, 0ee9b7c18) count for the plan packet"
    ],
    "blocked_by": [],
-   "aliases": [],
+   "aliases": [
+    "FU-GENOME-SURFACES-REVENUE",
+    "P106"
+   ],
    "next_action": "none: merged in wave M31 (PR #256)",
    "since": "2026-12-02"
   },
@@ -1227,13 +1231,17 @@
    "size": "XS",
    "priority": "P2",
    "source": "M189",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-026: drop the viewport loop so the case runs once per project"
-   }
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-026: drop the viewport loop so the case runs once per project",
+    "closed_by": "V1-JOURNEY-SPEC-RACES"
+   },
+   "evidence": [
+    "folded into V1-JOURNEY-SPEC-RACES: fix c59ad3550, merged in wave M207, PR #414, merge 5f56d0dda (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-011",
@@ -1242,13 +1250,17 @@
    "size": "S",
    "priority": "P1",
    "source": "M189",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
-    "recommendation": "Folded into RND-D CHECKOUT-GETTING-PAID (both, M, P0): extra RED, no method preselected and Place order disabled until the gateway answers, 'Checking payment options' announced; no new packet"
-   }
+    "recommendation": "Folded into RND-D CHECKOUT-GETTING-PAID (both, M, P0): extra RED, no method preselected and Place order disabled until the gateway answers, 'Checking payment options' announced; no new packet",
+    "closed_by": "V1-CHECKOUT-GETTING-PAID"
+   },
+   "evidence": [
+    "folded into V1-CHECKOUT-GETTING-PAID: fix 9a0f20c5c names it (FU-L-061, FU-L-011), merged in wave M211, PR #418, merge eddc0d59e (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-012",
@@ -1467,13 +1479,17 @@
    "size": "S",
    "priority": "P1",
    "source": "E2E D-368",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-010: web-first waits for I3, H9, G5, H8 and the load-run list; fixed-sleep ratchet"
-   }
+    "recommendation": "Folded into JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-065 and FU-L-010: web-first waits for I3, H9, G5, H8 and the load-run list; fixed-sleep ratchet",
+    "closed_by": "V1-JOURNEY-SPEC-RACES"
+   },
+   "evidence": [
+    "folded into V1-JOURNEY-SPEC-RACES: fix c59ad3550, merged in wave M207, PR #414, merge 5f56d0dda (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-027",
@@ -1515,13 +1531,17 @@
    "size": "S",
    "priority": "P1",
    "source": "board",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "recommendation": "Closed by JOURNEY-STEP-CENSUS (gate/tooling, S-M, P0): P247's triage becomes the step census; P278's first half is on main and its live /pay/link proof is journey E7/E8"
-   }
+    "recommendation": "Closed by JOURNEY-STEP-CENSUS (gate/tooling, S-M, P0): P247's triage becomes the step census; P278's first half is on main and its live /pay/link proof is journey E7/E8",
+    "closed_by": "V1-JOURNEY-STEP-CENSUS"
+   },
+   "evidence": [
+    "closed by V1-JOURNEY-STEP-CENSUS, merged in wave M208, PR #415, merge c78eb1ee8 (fix 602a1f063, 076a6ec76) (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-030",
@@ -1983,13 +2003,17 @@
    "size": "S",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
-    "recommendation": "MONEY-OVERVIEW-OWED (web, S, P1), merged with FU-L-066; Owed to you and You owe tiles from the overview answer; journeys H1, I4"
-   }
+    "recommendation": "MONEY-OVERVIEW-OWED (web, S, P1), merged with FU-L-066; Owed to you and You owe tiles from the overview answer; journeys H1, I4",
+    "closed_by": "V1-MONEY-OVERVIEW-OWED"
+   },
+   "evidence": [
+    "merged in wave M221, PR #431, merge 9999e883f (V1-MONEY-OVERVIEW-OWED, which aliases it); journeys H1 and I4 green on main in e2e-live run 47137947922 (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-061",
@@ -2016,13 +2040,17 @@
    "size": "S",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "recommendation": "INVOICE-SHARE-DOORS (web, or both if a paid invoice has no token; S, P1): WhatsApp on the invoice page, receipt link on PAID; journeys E6, E7"
-   }
+    "recommendation": "INVOICE-SHARE-DOORS (web, or both if a paid invoice has no token; S, P1): WhatsApp on the invoice page, receipt link on PAID; journeys E6, E7",
+    "closed_by": "V1-INVOICE-SHARE-DOORS"
+   },
+   "evidence": [
+    "merged in wave M222, PR #432, merge 0a3d18c30 (V1-INVOICE-SHARE-DOORS, which aliases it); journeys E6 and E7 green on main in e2e-live run 47137947922 (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-063",
@@ -2064,13 +2092,17 @@
    "size": "S",
    "priority": "P0",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "recommendation": "JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-026 and FU-L-010; the Release 0 prefix part moves to E2E-LIVE-VISIBLE (--workers=1 on both Release 0 steps), so no owner ruling is needed"
-   }
+    "recommendation": "JOURNEY-SPEC-RACES (web test, S, P0) with FU-L-026 and FU-L-010; the Release 0 prefix part moves to E2E-LIVE-VISIBLE (--workers=1 on both Release 0 steps), so no owner ruling is needed",
+    "closed_by": "V1-JOURNEY-SPEC-RACES"
+   },
+   "evidence": [
+    "spec part closed by V1-JOURNEY-SPEC-RACES: fix c59ad3550, merged in wave M207, PR #414, merge 5f56d0dda; the Release 0 prefix part moved to E2E-LIVE-VISIBLE per its R&D recommendation, so it is not closed here (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-066",
@@ -2079,13 +2111,17 @@
    "size": "XS",
    "priority": "P2",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
-    "recommendation": "Folded into MONEY-OVERVIEW-OWED (web, S, P1) with FU-L-060: D7 retarget as its second commit, after the tiles exist"
-   }
+    "recommendation": "Folded into MONEY-OVERVIEW-OWED (web, S, P1) with FU-L-060: D7 retarget as its second commit, after the tiles exist",
+    "closed_by": "V1-MONEY-OVERVIEW-OWED"
+   },
+   "evidence": [
+    "folded into V1-MONEY-OVERVIEW-OWED (which aliases it), merged in wave M221, PR #431, merge 9999e883f; journey D7 green on main in e2e-live run 47137947922 (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-067",
@@ -2184,13 +2220,17 @@
    "size": "S",
    "priority": "P1",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
-    "recommendation": "Already fixed on PLAN-TABLE-WEB round 2 (f39c1429c, upgrade-modal-plan-table.test.tsx), RND-B 0a: closes when that branch merges; no new packet"
-   }
+    "recommendation": "Already fixed on PLAN-TABLE-WEB round 2 (f39c1429c, upgrade-modal-plan-table.test.tsx), RND-B 0a: closes when that branch merges; no new packet",
+    "closed_by": "PLAN-TABLE-WEB"
+   },
+   "evidence": [
+    "closed by PLAN-TABLE-WEB: feat f899b6a3e carries upgrade-modal.tsx, upgrade-prompt.tsx and upgrade-modal-plan-table.test.tsx, merged in wave M204, PR #411, merge 35f547a9f (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-074",
@@ -2262,13 +2302,17 @@
    "size": "S",
    "priority": "P1",
    "source": "M201 correctness review",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "recommendation": "HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1; first): alias map for the 27 unknown dependency ids, status.mjs warns and refuses a mismatched write, 7 VERIFIED and 1 PARTIAL recorded; plus LEDGER-ZONED-DATES-WEB (web, XS, packet 8) for FU-LEDGER-ZONED-FROM"
-   }
+    "recommendation": "HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1; first): alias map for the 27 unknown dependency ids, status.mjs warns and refuses a mismatched write, 7 VERIFIED and 1 PARTIAL recorded; plus LEDGER-ZONED-DATES-WEB (web, XS, packet 8) for FU-LEDGER-ZONED-FROM",
+    "closed_by": "HB-PLAN-TRUTH"
+   },
+   "evidence": [
+    "closed by HB-PLAN-TRUTH (which aliases it), merged in docs wave V1-DOCS-P19, PR #425, merge 7ecbb2f6f: the eight compacted packets recorded in V1-VERIFICATION.json (RND-STATUS-ID-ALIAS section 8 C)"
+   ]
   },
   {
    "id": "FU-L-079",
