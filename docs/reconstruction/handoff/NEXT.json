@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "cc72ffd04f7ea6c4d3cd73ad019870bfbf542a23"
+  "v1_main_sha": "1acd7ce5cad184e5ac1727169a211db9c5b293dc"
  },
  "actions": {
   "claude": {
@@ -276,6 +276,10 @@
    }
   ],
   "on_default": [
+   "OQ-ALIAS-01",
+   "OQ-ALIAS-02",
+   "OQ-ALIAS-03",
+   "OQ-ALIAS-04",
    "OQ-BDI-CANCEL-OPEN-DEPOSIT",
    "OQ-BDI-REBOOK-RELEASE",
    "OQ-E3-04",
@@ -520,13 +524,6 @@
     "state": "needed"
    }
   ],
-  "RND-H-HYGIENE": [
-   {
-    "id": "FU-L-093",
-    "priority": "P1",
-    "state": "in-progress"
-   }
-  ],
   "unclustered": [
    {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
@@ -559,19 +556,9 @@
     "state": "needed"
    },
    {
-    "id": "FU-KTDH-NESTED-PLAN",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
     "id": "FU-KTDH-READ-FAMILY",
     "priority": "P1",
     "state": "needed"
-   },
-   {
-    "id": "FU-STATUS-GENOME-ID-ALIAS",
-    "priority": "P1",
-    "state": "in-progress"
    },
    {
     "id": "FU-BOARD-PROGRAMME-STATUS-SOURCE",
@@ -793,7 +780,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 15,
-  "follow_ups_todo": 147,
-  "owner_open": 39
+  "follow_ups_todo": 151,
+  "owner_open": 43
  }
 }

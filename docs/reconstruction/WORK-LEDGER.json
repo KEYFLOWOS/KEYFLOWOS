@@ -2499,13 +2499,14 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
-    "state": "in-progress",
-    "record": null,
-    "recommendation": "Re-measure P378's high runtime advisories on apps/web paths on main first, then fix each or register it with an exit; kept apart from RND-F DEP-ADVISORY-REGISTER (FU-L-092), whose RED and GREEN do not cover it"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "P378's highs are all closed on main (pnpm audit --audit-level high exits 0, no allowlist); packet WEB-RUNTIME-ADVISORY-FLOORS (web, XS): raise the tmp floor to ^0.2.7 and re-key undici 7 to cover jsdom and e2b at ^7.30.1, pinned by a deterministic snapshot spec (override and per-consumer effective floors) that fails on main; retire P378's branch and board row; moderates to FU-L-092"
    },
    "evidence": [
     "R&D child session session_017o9EBdmeamq6M843hpSMgE (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-L-093"
-   ]
+   ],
+   "note": "built as WEB-RUNTIME-ADVISORY-FLOORS (follow-up row, R&D done). Paperwork the record asks for, recorded here only (no branch deleted, coord/board untouched in V1-DOCS-P34): board row P378 closed as superseded (highs closed on main by P305 and P302); branch pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING retired, not merged; P401 closed (P305d); P400 restated as moderates only; P402 updated (@tiptap/core 2.27.3 in range); through H1-S1-SWEEP-RECONCILE and BOARD-REFRESH. Moderates go to FU-L-092"
   },
   {
    "id": "FU-L-094",
@@ -2680,12 +2681,15 @@
    "source": "KTDH return (#273 comment 7368143630), wave M216",
    "status": "todo",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-KTDH-NESTED-PLAN",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-KTDH-NESTED-PLAN.md",
+    "recommendation": "Fold into GUARD-KEY-TOOL-SIGHT (server, S): K7 becomes an AST census of every writer of a model storing a KEY tool (AiPlanStep, KeyActionProposal, AiApprovalItem), nested relation writes followed through the Prisma schema; the morning briefing, workflow-template and legacy approval-item writers read the sight; census RED proven on main (2 nested writers unchecked)."
    },
    "evidence": [
     "R&D child session session_017o9EBfY9YJHXetAYBDmdGF (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-KTDH-NESTED-PLAN"
-   ]
+   ],
+   "note": "folded into GUARD-KEY-TOOL-SIGHT (follow-up row added in V1-DOCS-P34; RND-I-KEY-SURFACE packet 3, in no plan before). Side finding for a separate follow-up the record names but does not size: FU-WORKFLOW-TEMPLATE-TOOLS (12 of the 19 workflow-template tool names are not registry tools; record section 8, an orchestrator call, not an owner question)"
   },
   {
    "id": "FU-KTDH-CENSUS",
@@ -3309,8 +3313,10 @@
   {
    "status": "todo",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Packet STATUS-ID-ALIAS (gate, S): status.mjs counts a commit for a plan packet when it names the plan id or a ledger alias of it (sibling plan ids excluded), or when it is inside the merge of a wave whose record lists either (option D, restricted to the packet's path-form write set, only if OQ-ALIAS-04 rules it in; else ship B alone); RED SIA-01 to SIA-05; guard G-ALIAS-1 to 4 in next.mjs --check; data edits for the 22 sweep items (record section 8) in the same docs wave"
    },
    "id": "FU-STATUS-GENOME-ID-ALIAS",
    "title": "Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work: FU-GENOME-SURFACES-REVENUE (merged in #445 as V1-GENOME-SURFACES-REVENUE) and RR-KEY-SAFETY-POLICY (merged in #443 as P161) and FU-VITEST-DECORATOR-METADATA (merged in #239, wave M10, under its own id, still todo); map the aliases or record the done commits so they read done",
@@ -3320,7 +3326,8 @@
    "source": "P31 fix pass, 2026-12-04",
    "evidence": [
     "R&D child session session_017o9EBgEq1vMRdfYow14oE7 (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-STATUS-GENOME-ID-ALIAS"
-   ]
+   ],
+   "note": "built as STATUS-ID-ALIAS (follow-up row, R&D done); the shallow-clone class is FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); owner questions OQ-ALIAS-01 to OQ-ALIAS-04; the record's section 8 sweep lists 22 merged items that still read not done, whose data edits go with STATUS-ID-ALIAS"
   },
   {
    "status": "todo",
@@ -3485,6 +3492,70 @@
    "evidence": [
     "fixed in docs wave V1-DOCS-P33: docs/development/agent-memory/CHECKLISTS.md section B step 3 (RED)"
    ]
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Record section 5, option B + D: alias tokens from ledger rows (sibling plan ids excluded) and admitted wave records count as naming a plan packet; existing tree, one-side, revert, verification and census rules unchanged; WORK-LEDGER.json joins the treeRefMismatches inputs; RED SIA-01 to SIA-05 in scripts/agent-memory/tests/status-id-alias.spec.mjs; guards G-ALIAS-1 to 4; part D only if OQ-ALIAS-04 rules it in"
+   },
+   "id": "STATUS-ID-ALIAS",
+   "title": "status.mjs counts work merged under a ledger alias or inside an admitted wave merge, so plan ids built under another id (FU-GENOME-SURFACES-REVENUE, RR-KEY-SAFETY-POLICY) stop reading todo and leave NEXT.md",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "note": "priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none). Part D waits on OQ-ALIAS-04; OQ-ALIAS-01 and OQ-ALIAS-02 shape its data edits and G-ALIAS-1"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Record section 7, OQ-ALIAS-03 default: status.mjs refuses to write, and warns under --stdout, on a shallow clone (git rev-parse --is-shallow-repository); CI runs status.mjs --check on a full-history checkout; test in a shallow temporary repo"
+   },
+   "id": "FU-STATUS-SHALLOW-CLONE",
+   "title": "On a shallow clone status.mjs silently reports 33 packets done instead of 282, and no CI job checks the committed status (RND-STATUS-ID-ALIAS section 1.4)",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "note": "follows OQ-ALIAS-03 (default yes). Priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none; it says the class is more urgent than it looks)"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-H-HYGIENE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "recommendation": "Record section 6.5, option 2: raise the tmp override floor to ^0.2.7 and re-key undici 7 to a selector covering jsdom and e2b (for example undici@>=7.0.0 <8.0.0) at ^7.30.1; RED scripts/security/tests/dep-web-runtime-p378.spec.mjs over a committed advisory snapshot and a declared-range fixture (checks a to d, negative controls), fails on main; no resolved version moves; supersedes P378"
+   },
+   "id": "WEB-RUNTIME-ADVISORY-FLOORS",
+   "title": "Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed versions; raise them and pin the floors with a deterministic spec (re-cut of P378a)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "R&D RND-H-HYGIENE section 6 (FU-L-093), 2026-12-04",
+   "note": "priority taken from FU-L-093 (the record names none). Independent of RND-F packet 5 (DEP-ADVISORY-REGISTER, FU-L-092): whichever lands second folds the snapshot into the other. Proof also covers the server build and unit suite (undici 7 and tmp reach apps/server)"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-KTDH-NESTED-PLAN",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-KTDH-NESTED-PLAN.md",
+    "recommendation": "Record section 6: RND-I packet 3 with FU-KTDH-NESTED-PLAN folded in; K7 becomes an AST census of every writer of a model storing a KEY tool (AiPlanStep, KeyActionProposal, AiApprovalItem), nested relation writes followed through the Prisma schema; the morning briefing, workflow-template and legacy approval-item writers read the sight, and the plan executor fails a refused step instead of falling back to an approval item; census RED proven on main (2 nested writers unchecked); K1 to K6 keep RND-I's sizing, K7 may split out as GUARD-KEY-TOOL-SIGHT-K7"
+   },
+   "id": "GUARD-KEY-TOOL-SIGHT",
+   "title": "Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet 3, rules K1 to K7), with K7 widened to nested plan-step writes and AiApprovalItem (FU-KTDH-NESTED-PLAN)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "R&D RND-KTDH-NESTED-PLAN (FU-KTDH-NESTED-PLAN) and RND-I-KEY-SURFACE packet 3, 2026-12-04",
+   "note": "Claude lane under D-350 (same files as KTDH). Size S is for K7 and the writers; the rest of K1 to K6 keeps RND-I's sizing. Not in V1-PLAN-RECUT.json or PROGRAMME-PLAN-001 before this row"
   }
  ],
  "owner_queue": [
@@ -4763,6 +4834,38 @@
     "JOURNEYS-GREEN"
    ],
    "source": "KEY-JOURNEY-K RETURN (CONTRADICTION), #273 7406901172, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS-01",
+   "question": "Are the three phase-6 design packets (H1-E3-DISPATCH-BOOKING-DESIGN, H1-E4-ENFORCEMENT-DESIGN, KMA-00-CRITERIA-SPEC) done now that their designs merged in PR #449, while the owner questions they raised are open? This is the orchestrator's call under D-403, not the owner's, unless a design is reopened by the answers.",
+   "default": "done, with the merge as evidence; the open questions stay in owner_queue and block the dependent build packets through their own rows. Recommended: the default",
+   "blocking": [],
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS-02",
+   "question": "Should docs waves (V1-DOCS-P*) carry a ledger row, or a marker in the wave record, so that guard G-ALIAS-1 (every merged wave's packets resolve) can hold?",
+   "default": "a kind: docs field in the wave record, with no ledger row needed. Recommended: the default",
+   "blocking": [],
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS-03",
+   "question": "Should status.mjs refuse to write, and warn under --stdout, when the checkout is a shallow clone, and should CI run status.mjs --check on a full-history checkout?",
+   "default": "yes to both, as follow-up FU-STATUS-SHALLOW-CLONE (gate, XS), with a test in a shallow temporary repo. Recommended: the default",
+   "blocking": [],
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS-04",
+   "question": "May a commit that names no id count for a packet because it is inside an admitted wave merge whose record lists the packet (option D)? It relaxes the rule that a packet is never done without a commit naming it (lib.mjs).",
+   "default": "yes, restricted to commits that touch a path in the packet's path-form write set (record section 5). Recommended: the default. If not ruled in, STATUS-ID-ALIAS ships option B alone",
+   "blocking": [],
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
   }
  ]
 }
