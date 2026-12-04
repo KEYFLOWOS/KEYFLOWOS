@@ -38,6 +38,9 @@ import { PublicRateLimitGuard } from '../src/core/guards/public-rate-limit.guard
 import { HoneypotGuard } from '../src/core/guards/honeypot.guard';
 import { TeamAuditInterceptor } from '../src/core/interceptors/team-audit.interceptor';
 import { REDIS_CLIENT } from '../src/core/redis/redis.constants';
+import type { INestApplication } from '@nestjs/common';
+import type { Redis } from 'ioredis';
+import type { Request, Response, NextFunction } from 'express';
 import { SubscriptionsService } from '../src/modules/subscriptions/subscriptions.service';
 import { CatalogController } from '../src/modules/catalog/catalog.controller';
 import { CatalogService } from '../src/modules/catalog/catalog.service';
@@ -96,8 +99,8 @@ async function linkedStaff(serviceId: string): Promise<string[]> {
 }
 
 describe('CATALOG-GAPS (FU-L-064, journey B2): a service\'s staff link', () => {
-  let app: any;
-  let redis: any;
+  let app: INestApplication;
+  let redis: Redis;
 
   beforeAll(async () => {
     await cleanup();
@@ -180,7 +183,7 @@ describe('CATALOG-GAPS (FU-L-064, journey B2): a service\'s staff link', () => {
     }).compile();
 
     app = ref.createNestApplication();
-    app.use(async (req: any, _res: any, next: any) => {
+    app.use(async (req: Request & { user?: { id: string; email: string; role: string } }, _res: Response, next: NextFunction) => {
       const header = req.headers[HEADER];
       const id = typeof header === 'string' ? header : undefined;
       if (id && id.startsWith(P)) {
