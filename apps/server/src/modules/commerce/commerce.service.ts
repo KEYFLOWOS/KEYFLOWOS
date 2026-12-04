@@ -5954,6 +5954,41 @@ export class CommerceService {
   }
 
   /**
+   * BOOKING-DEPOSIT-ISSUED (owner ruling D-402 (5), answering OQ-N-02): the
+   * deposit invoice a public-page booking drew up is issued (SENT), so the
+   * customer's link to it opens and a payment is taken for it. A DRAFT takes
+   * none (assertInvoiceAcceptsPayment) and the token pages read it as absent.
+   *
+   * Only for the public booking path (BookingsService.publicCreateBooking,
+   * after the booking is written, under that route's rate limits). Only the
+   * deposit invoice of that booking, of that business, while it is a live
+   * DRAFT; anything else is left as it is and answers false.
+   *
+   * No new notification: the move goes through the invoice workflow (the
+   * compare-and-set and the accrual posting of a Send), and the invoice.sent
+   * event it queues is dropped, so no invoice_sent email, automation, KEY or
+   * activity listener runs for it. The customer already has the link in the
+   * booking's answer.
+   */
+  async issuePublicBookingDeposit(businessId: string, bookingId: string): Promise<boolean> {
+    const booking = await this.prisma.client.booking.findFirst({
+      where: { id: bookingId, businessId, deletedAt: null },
+      select: { depositInvoiceId: true },
+    });
+    const invoiceId = booking?.depositInvoiceId;
+    if (!invoiceId) return false;
+    const invoice = await this.prisma.client.invoice.findFirst({
+      where: { id: invoiceId, businessId, status: 'DRAFT', deletedAt: null },
+      select: { id: true },
+    });
+    if (!invoice) return false;
+    const dropped: Array<{ name: string; payload: unknown }> = [];
+    await this.invoiceWorkflow.transition(invoiceId, 'SENT', { eventBuffer: dropped });
+    this.statsCache.invalidateCache(businessId);
+    return true;
+  }
+
+  /**
    * The customer's public invoice URL, `<app>/public/invoice/<token>`: the
    * invoice's live pay link, minted when it has none (createPaymentLink). A
    * PAID or VOID invoice cannot get a new link, so the most recent one it was
