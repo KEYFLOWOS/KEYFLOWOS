@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "68e61be41e30d2b9190d802524565f93023924dc"
+  "v1_main_sha": "68f873fb6cc4d5c5e6664ce9935b65e1d41574e5"
  },
  "actions": {
   "claude": {
@@ -23,12 +23,6 @@
      "priority": "P1",
      "stage": "claimed",
      "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR after #473 merges"
-    },
-    {
-     "id": "V1-TEST-LOCK-PROBE-HELPER",
-     "priority": "P2",
-     "stage": "queued",
-     "next_action": "PR #472 merges on green CI at its head; then record merged. Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS"
     },
     {
      "id": "V1-SWP-STORE-OPS-WEB",
@@ -914,7 +908,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
+  "in_flight_open": 17,
   "follow_ups_todo": 172,
   "owner_open": 59
  }
