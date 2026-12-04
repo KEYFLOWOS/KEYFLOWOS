@@ -135,8 +135,9 @@ describe("BUG-104: a fulfilment card says which order it is", () => {
   });
 
   it("[SOW-06] the Operations tab's loaded fulfilment cards name each order", async () => {
-    apiGet.mockImplementation(async (path: string) =>
-      path.startsWith(`/marketplace/businesses/${BIZ}/orders`)
+    // Some reads on the tab pass an options object, not a path string: only the orders read answers rows.
+    apiGet.mockImplementation(async (path: unknown) =>
+      typeof path === "string" && path.startsWith(`/marketplace/businesses/${BIZ}/orders`)
         ? { data: { data: [order(), order({ id: "ord_sow_2", orderNumber: "ORD-SOW-2", customerName: "Ravi Mohan", total: 12500.5 })] }, error: null }
         : { data: null, error: null },
     );
