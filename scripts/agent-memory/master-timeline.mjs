@@ -23,6 +23,14 @@ export const RECORD_DIRS = [
 
 const PRIORITY_ORDER = { P0: 0, P1: 1, P2: 2, P3: 3 };
 const MILESTONE_ORDER = ['M1', 'M2', 'M3', 'M4', 'M5'];
+// A plan packet whose phase is not 6, 7 or 8 lands here and is reported under problems; it never vanishes from a table.
+export const UNPLACED = 'UNPLACED';
+const PHASE_MILESTONE = new Map([[6, 'M3'], [7, 'M4'], [8, 'M5']]);
+const FOLLOW_UP_STATUSES = new Set(['todo', 'in-progress', 'done']);
+const CLOSED_STAGES = new Set(['merged', 'deployed', 'done']); // as next.mjs
+// Ids, paths and headings are compared by code point, so the same inputs give the same bytes on every machine.
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const own = (o, k) => (o != null && Object.hasOwn(o, k) ? o[k] : undefined);
 
 export const READINESS = {
   DONE: 'done',
@@ -34,7 +42,8 @@ export const READINESS = {
 };
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const tokenRe = (id) => new RegExp(`(^|[^A-Za-z0-9_-])${escapeRe(id)}(?![A-Za-z0-9_-])`);
+// A whole token; the branch and ledger spellings V1-<id> and pkt/V1-<id> name <id> too.
+const tokenRe = (id) => new RegExp(`(^|[^A-Za-z0-9_-])(?:V1-)?${escapeRe(id)}(?![A-Za-z0-9_-])`);
 
 // Research and design records that name a packet id as a whole token, as repo-relative paths, sorted.
 export function recordIndex(files, ids) {
@@ -42,7 +51,7 @@ export function recordIndex(files, ids) {
   for (const { file, text } of files) {
     for (const id of ids) if (tokenRe(id).test(text)) out.get(id).push(file);
   }
-  for (const v of out.values()) v.sort();
+  for (const v of out.values()) v.sort(cmp);
   return out;
 }
 
@@ -90,7 +99,9 @@ export function collectItems({ v1Plan, v1Status, ledger, plan }) {
       size: f.size,
       priority: f.priority,
       kind: 'follow-up',
-      status: f.status === 'todo' ? 'todo' : f.status === 'in-progress' ? 'in-progress' : 'done',
+      // A status this file does not know is never read as done: it stays open and is reported under problems.
+      status: FOLLOW_UP_STATUSES.has(f.status) ? f.status : 'todo',
+      unknown_status: FOLLOW_UP_STATUSES.has(f.status) ? null : f.status ?? null,
       depends_on: f.depends_on ?? [],
       decisions: f.decisions ?? [],
       confidence: f.rnd?.state === 'needed' ? 'provisional' : 'firm',
@@ -108,7 +119,8 @@ export function collectItems({ v1Plan, v1Status, ledger, plan }) {
       id: p.id,
       title: p.title,
       source: 'PROGRAMME-PLAN-001',
-      milestone: { 6: 'M3', 7: 'M4', 8: 'M5' }[p.phase],
+      milestone: PHASE_MILESTONE.get(p.phase) ?? UNPLACED,
+      phase: p.phase ?? null,
       lane: p.lane,
       size: p.size,
       priority: p.priority,
@@ -169,11 +181,11 @@ export function classify(items, { ownerBlocking, inFlightIds, externalIds }) {
     const unmet = it.depends_on.filter((d) => {
       const dep = byId.get(d);
       if (dep) return dep.status !== 'done';
-      const ext = externalIds[d];
+      const ext = own(externalIds, d);
       return ext ? ext.status !== 'done' : false;
     });
     it.unmet_deps = unmet;
-    it.unknown_deps = it.depends_on.filter((d) => !byId.has(d) && !externalIds[d]);
+    it.unknown_deps = it.depends_on.filter((d) => !byId.has(d) && !own(externalIds, d));
     it.deterministic_dod = isDeterministicDod(it.definition_of_done) || it.kind === 'follow-up' && Boolean(it.rnd?.recommendation);
     it.owner_questions = ownerBlocking.get(it.id) ?? [];
     if (it.status === 'done') it.readiness = READINESS.DONE;
@@ -186,12 +198,13 @@ export function classify(items, { ownerBlocking, inFlightIds, externalIds }) {
 }
 
 export function sortItems(items) {
+  const order = [...MILESTONE_ORDER, UNPLACED];
   return [...items].sort((a, b) =>
-    MILESTONE_ORDER.indexOf(a.milestone) - MILESTONE_ORDER.indexOf(b.milestone)
+    order.indexOf(a.milestone) - order.indexOf(b.milestone)
     || (a.status === 'done') - (b.status === 'done')
     || (a.depth ?? 0) - (b.depth ?? 0)
     || (PRIORITY_ORDER[a.priority] ?? 9) - (PRIORITY_ORDER[b.priority] ?? 9)
-    || a.id.localeCompare(b.id));
+    || cmp(a.id, b.id));
 }
 
 function listRecordFiles() {
@@ -200,7 +213,7 @@ function listRecordFiles() {
     const abs = R(dir);
     if (!fs.existsSync(abs)) continue;
     const walk = (d) => {
-      for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => x.name.localeCompare(y.name))) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => cmp(x.name, y.name))) {
         const p = path.join(d, e.name);
         if (e.isDirectory()) walk(p);
         else if (/\.(md|json)$/.test(e.name)) files.push({ file: path.relative(ROOT, p).split(path.sep).join('/'), text: fs.readFileSync(p, 'utf8') });
@@ -232,20 +245,23 @@ export function codeAreas(it) {
   for (const e of it.engines ?? []) areas.add(`engine: ${e}`);
   for (const k of it.kernels ?? []) areas.add(`kernel: ${k}`);
   if (!areas.size) areas.add(`lane: ${it.lane}`);
-  return [...areas].sort();
+  return [...areas].sort(cmp);
 }
 
-// What finishing a packet unlocks: the packets that name it in depends_on (direct), and every packet downstream of it.
+// What finishing a packet unlocks: the unfinished packets that name it in depends_on (direct), and every unfinished
+// packet downstream of it. A done packet is walked through (what waits on it still waits on its chain) and not counted.
 export function unlocks(items) {
-  const dependents = new Map(items.map((i) => [i.id, []]));
-  for (const it of items) for (const d of it.depends_on) if (dependents.has(d)) dependents.get(d).push(it.id);
-  for (const v of dependents.values()) v.sort();
+  const done = new Set(items.filter((i) => i.status === 'done').map((i) => i.id));
+  const edges = new Map(items.map((i) => [i.id, []]));
+  for (const it of items) for (const d of it.depends_on) if (edges.has(d)) edges.get(d).push(it.id);
+  for (const v of edges.values()) v.sort(cmp);
+  const dependents = new Map([...edges].map(([id, v]) => [id, v.filter((n) => !done.has(n))]));
   const all = new Map();
   const reach = (id, seen) => {
-    for (const n of dependents.get(id) ?? []) if (!seen.has(n)) { seen.add(n); reach(n, seen); }
+    for (const n of edges.get(id) ?? []) if (!seen.has(n)) { seen.add(n); reach(n, seen); }
     return seen;
   };
-  for (const it of items) all.set(it.id, reach(it.id, new Set()).size);
+  for (const it of items) all.set(it.id, [...reach(it.id, new Set())].filter((n) => !done.has(n)).length);
   return { dependents, all };
 }
 
@@ -260,28 +276,34 @@ export function build(inputs) {
     if (q.status === 'answered') continue;
     for (const id of q.blocking ?? []) ownerBlocking.set(id, [...(ownerBlocking.get(id) ?? []), q.id]);
   }
-  const inFlightIds = new Set((ledger.in_flight ?? []).filter((r) => !['merged', 'deployed', 'done'].includes(r.stage)).map((r) => r.id.replace(/^V1-/, '')));
+  // An open row holds its own id and every alias it carries (WORK-LEDGER _about.rules; next.mjs takenIds), in the
+  // ledger spelling and without the V1- prefix.
+  const inFlightIds = new Set((ledger.in_flight ?? []).filter((r) => !CLOSED_STAGES.has(r.stage))
+    .flatMap((r) => [r.id, ...(r.aliases ?? [])]).flatMap((id) => [id, id.replace(/^V1-/, '')]));
   const cycles = dependencyDepth(items);
   classify(items, { ownerBlocking, inFlightIds, externalIds: plan.external_ids ?? {} });
+  const unknownStatuses = items.filter((i) => i.unknown_status != null).map((i) => ({ id: i.id, status: i.unknown_status }));
+  const unplaced = items.filter((i) => i.milestone === UNPLACED).map((i) => ({ id: i.id, phase: i.phase }));
   const idx = recordIndex(records, items.map((i) => i.id));
   for (const it of items) {
     it.records = idx.get(it.id) ?? [];
-    if (it.rnd?.record && !it.records.includes(it.rnd.record)) it.records = [...it.records, it.rnd.record].sort();
-    it.points = SIZE_POINTS[it.size] ?? 0;
+    if (it.rnd?.record && !it.records.includes(it.rnd.record)) it.records = [...it.records, it.rnd.record].sort(cmp);
+    it.points = own(SIZE_POINTS, it.size) ?? 0;
     it.areas = codeAreas(it);
   }
   const un = unlocks(items);
   for (const it of items) { it.unlocks_direct = un.dependents.get(it.id); it.unlocks_all = un.all.get(it.id); }
   const sorted = sortItems(items);
-  const windows = Object.fromEntries((roadmap.milestones ?? []).map((m) => [m.id, { name: m.name, window: m.window ?? null }]));
-  const milestones = MILESTONE_ORDER.map((id) => {
+  const windows = new Map((roadmap.milestones ?? []).map((m) => [m.id, { name: m.name, window: m.window ?? null }]));
+  windows.set(UNPLACED, { name: 'Not placed: a plan phase outside 6 to 8', window: null });
+  const milestones = [...MILESTONE_ORDER, ...(unplaced.length ? [UNPLACED] : [])].map((id) => {
     const its = sorted.filter((i) => i.milestone === id);
     const left = its.filter((i) => i.status !== 'done');
     const by = (k) => Object.fromEntries(Object.values(READINESS).map((r) => [r, its.filter((i) => i[k] === r).length]));
     return {
       id,
-      name: windows[id]?.name ?? id,
-      window: windows[id]?.window ?? null,
+      name: windows.get(id)?.name ?? id,
+      window: windows.get(id)?.window ?? null,
       packets: its.length,
       left: left.length,
       points_left: left.reduce((a, i) => a + i.points, 0),
@@ -300,7 +322,13 @@ export function build(inputs) {
       ready: sorted.filter((i) => i.readiness === READINESS.READY).length,
     },
     milestones,
-    problems: { duplicate_ids: dups, dependency_cycles: cycles, unknown_dependencies: sorted.filter((i) => i.unknown_deps.length).map((i) => ({ id: i.id, unknown: i.unknown_deps })) },
+    problems: {
+      duplicate_ids: dups,
+      dependency_cycles: cycles,
+      unknown_dependencies: sorted.filter((i) => i.unknown_deps.length).map((i) => ({ id: i.id, unknown: i.unknown_deps })),
+      unknown_statuses: unknownStatuses,
+      unplaced_phase: unplaced,
+    },
     packets: sorted.map((i) => ({
       milestone: i.milestone, wave: i.depth, id: i.id, title: i.title, source: i.source, lane: i.lane, size: i.size,
       priority: i.priority, kind: i.kind, status: i.status, readiness: i.readiness, confidence: i.confidence,
@@ -311,8 +339,9 @@ export function build(inputs) {
   };
 }
 
-const unlockCell = (p) => (p.unlocks_all ? `${p.unlocks_all} (next: ${p.unlocks_direct.slice(0, 5).join(', ')}${p.unlocks_direct.length > 5 ? `, +${p.unlocks_direct.length - 5}` : ''})` : '-');
-const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const unlockCell = (p) => (p.unlocks_all ? cell(`${p.unlocks_all} (next: ${p.unlocks_direct.slice(0, 5).join(', ')}${p.unlocks_direct.length > 5 ? `, +${p.unlocks_direct.length - 5}` : ''})`) : '-');
+// One table cell or heading: a backslash and a pipe are escaped (the backslash first), a line break becomes a space.
+const cell = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 
 export function renderMd(t) {
   const out = [
@@ -340,16 +369,18 @@ export function renderMd(t) {
     '',
     `- Duplicate ids: ${t.problems.duplicate_ids.length ? t.problems.duplicate_ids.join(', ') : 'none'}`,
     `- Dependency cycles: ${t.problems.dependency_cycles.length ? t.problems.dependency_cycles.join('; ') : 'none'}`,
-    `- Dependencies naming no packet and no external id: ${t.problems.unknown_dependencies.length ? t.problems.unknown_dependencies.map((u) => `${u.id} (${u.unknown.join(', ')})`).join('; ') : 'none'}`,
+    `- Dependencies naming no packet and no external id: ${t.problems.unknown_dependencies.length ? cell(t.problems.unknown_dependencies.map((u) => `${u.id} (${u.unknown.join(', ')})`).join('; ')) : 'none'}`,
+    `- Follow-ups with a status this file does not know (kept open): ${t.problems.unknown_statuses.length ? cell(t.problems.unknown_statuses.map((u) => `${u.id} (${u.status})`).join('; ')) : 'none'}`,
+    `- Plan packets with a phase outside 6 to 8 (listed under ${UNPLACED}): ${t.problems.unplaced_phase.length ? cell(t.problems.unplaced_phase.map((u) => `${u.id} (${u.phase})`).join('; ')) : 'none'}`,
     '',
   ];
   for (const m of t.milestones) {
     const rows = t.packets.filter((p) => p.milestone === m.id);
-    out.push(`## ${m.id} ${m.name}`, '', `${m.left} of ${m.packets} left, ${m.points_left} points.`, '');
+    out.push(`## ${m.id} ${cell(m.name)}`, '', `${m.left} of ${m.packets} left, ${m.points_left} points.`, '');
     out.push('| Wave | Packet | Title | Lane | Size | Pri | Status | Readiness | RED/GREEN stated | Waits on | Code area | Unlocks | Rulings | Records |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const p of rows) {
       const waits = [...p.unmet_deps, ...p.owner_questions].join(', ');
-      out.push(`| ${p.wave ?? '-'} | ${p.id} | ${cell(p.title.length > 110 ? `${p.title.slice(0, 107)}...` : p.title)} | ${p.lane} | ${p.size ?? '-'} | ${p.priority ?? '-'} | ${p.status} | ${p.readiness} | ${p.deterministic_dod ? 'yes' : 'no'} | ${cell(waits) || '-'} | ${cell(p.areas.join(', '))} | ${unlockCell(p)} | ${cell(p.decisions.join(', ')) || '-'} | ${p.records.length ? p.records.map((r) => r.replace(/^docs\/reconstruction\//, '')).join(', ') : '-'} |`);
+      out.push(`| ${p.wave ?? '-'} | ${cell(p.id)} | ${cell(p.title.length > 110 ? `${p.title.slice(0, 107)}...` : p.title)} | ${cell(p.lane)} | ${cell(p.size) || '-'} | ${cell(p.priority) || '-'} | ${cell(p.status)} | ${p.readiness} | ${p.deterministic_dod ? 'yes' : 'no'} | ${cell(waits) || '-'} | ${cell(p.areas.join(', '))} | ${unlockCell(p)} | ${cell(p.decisions.join(', ')) || '-'} | ${p.records.length ? cell(p.records.map((r) => r.replace(/^docs\/reconstruction\//, '')).join(', ')) : '-'} |`);
     }
     out.push('');
   }
@@ -361,7 +392,7 @@ export function renderMd(t) {
 export function renderPacketMap(t, unlocksByMilestone = {}) {
   const byArea = new Map();
   for (const p of t.packets) for (const a of p.areas) byArea.set(a, [...(byArea.get(a) ?? []), p]);
-  const areas = [...byArea.keys()].sort();
+  const areas = [...byArea.keys()].sort(cmp);
   const out = [
     '# KEYFLOWOS packet map: every packet by where it lands in the app and the code (generated)',
     '',
@@ -377,13 +408,13 @@ export function renderPacketMap(t, unlocksByMilestone = {}) {
     '',
   ];
   for (const a of areas) {
-    out.push(`## ${a}`, '', '| Packet | Title | Milestone | Status | Journeys | Unlocks |', '|---|---|---|---|---|---|');
-    for (const p of byArea.get(a)) out.push(`| ${p.id} | ${cell(p.title.length > 120 ? `${p.title.slice(0, 117)}...` : p.title)} | ${p.milestone} | ${p.status} | ${cell((p.journeys ?? []).join(', ')) || '-'} | ${unlockCell(p)} |`);
+    out.push(`## ${cell(a)}`, '', '| Packet | Title | Milestone | Status | Journeys | Unlocks |', '|---|---|---|---|---|---|');
+    for (const p of byArea.get(a)) out.push(`| ${cell(p.id)} | ${cell(p.title.length > 120 ? `${p.title.slice(0, 117)}...` : p.title)} | ${p.milestone} | ${cell(p.status)} | ${cell((p.journeys ?? []).join(', ')) || '-'} | ${unlockCell(p)} |`);
     out.push('');
   }
   out.push('## What each milestone delivers', '');
   for (const m of t.milestones) {
-    out.push(`### ${m.id} ${m.name}`, '', `${m.left} of ${m.packets} packets left.`, '');
+    out.push(`### ${m.id} ${cell(m.name)}`, '', `${m.left} of ${m.packets} packets left.`, '');
     for (const u of unlocksByMilestone[m.id] ?? []) out.push(`- ${u}`);
     out.push('');
   }
