@@ -243,7 +243,7 @@ export interface RaceCase {
  *    raceBudget({...}) call), else the file's `testTimeout`, else vitest's 5 s.
  * A wait whose deadline cannot be read is reported in `unresolved`.
  */
-export function raceCases(fileName: string, text: string, budget: (o: Record<string, number>) => number): RaceCase[] {
+export function raceCases(fileName: string, text: string, budget: typeof raceBudget): RaceCase[] {
   const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
   const consts = new Map<string, ts.Expression>();
   /** Names imported from the helper (its waits take a `timeoutMs` option). */
@@ -293,7 +293,7 @@ export function raceCases(fileName: string, text: string, budget: (o: Record<str
         if (name === null || value === null) return null;
         opts[name] = value;
       }
-      return budget(opts);
+      return budget(opts as Parameters<typeof raceBudget>[0]);
     }
     return null;
   };
