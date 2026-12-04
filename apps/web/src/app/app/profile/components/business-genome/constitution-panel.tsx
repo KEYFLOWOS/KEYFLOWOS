@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ScrollText, Loader2, AlertCircle, RefreshCw, History, ChevronDown, ChevronUp, Archive, AlertTriangle, FileText } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { isServedScore, pctOrWithheld, stageOrWithheld, WITHHELD_LABEL } from "@/lib/genome-withheld";
 import {
   getLatestConstitutionVersion,
   getConstitutionVersions,
@@ -55,6 +56,17 @@ function isSparse(section: ConstitutionSection): boolean {
   if (!section.content || section.content.trim().length < 20) return true;
   if (section.content.startsWith("Generated from")) return true;
   return false;
+}
+
+/** A staleness figure: withheld when the current integrity is (D-233), "—" when there is none, else the value. */
+function stalenessFigure(
+  staleness: ConstitutionStaleness,
+  value: number | string | null | undefined,
+  kind: "pct" | "stage",
+): string {
+  if (!isServedScore(staleness.currentGenomeIntegrity)) return WITHHELD_LABEL;
+  if (kind === "stage") return typeof value === "string" && value.length > 0 ? stageOrWithheld(value) : "—";
+  return typeof value === "number" ? pctOrWithheld(value) : "—";
 }
 
 async function fetchConstitutionData(businessId: string) {
@@ -203,9 +215,10 @@ export function ConstitutionPanel({ genome }: ConstitutionPanelProps) {
                   Genome Integrity{" "}
                   <span
                     className="font-semibold"
-                    style={{ color: strengthVariant(version.sourceGenomeIntegrity ?? genome.genomeIntegrity).color }}
+                    style={isServedScore(version.sourceGenomeIntegrity ?? genome.genomeIntegrity) ? { color: strengthVariant((version.sourceGenomeIntegrity ?? genome.genomeIntegrity) as number).color } : undefined}
                   >
-                    {version.sourceGenomeIntegrity ?? genome.genomeIntegrity}%
+                    {/* FU-GENOME-SURFACES-REVENUE (D-233): null when withheld from the member. */}
+                    {pctOrWithheld(version.sourceGenomeIntegrity ?? genome.genomeIntegrity)}
                   </span>
                 </div>
                 <div
@@ -214,7 +227,7 @@ export function ConstitutionPanel({ genome }: ConstitutionPanelProps) {
                 >
                   Stage{" "}
                   <span className="font-semibold">
-                    {(version.sourceGenomeStage ?? genome.genomeStage).replace(/_/g, " ")}
+                    {stageOrWithheld(version.sourceGenomeStage ?? genome.genomeStage)}
                   </span>
                 </div>
               </div>
@@ -289,12 +302,14 @@ export function ConstitutionPanel({ genome }: ConstitutionPanelProps) {
             <h3 className="text-sm font-semibold">Constitution may be stale</h3>
             <p className="text-xs text-muted-foreground mt-1">{staleness.reason}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-              <Stat label="Current Integrity" value={`${staleness.currentGenomeIntegrity}%`} />
-              <Stat label="Constitution Integrity" value={`${staleness.constitutionGenomeIntegrity ?? "—"}${typeof staleness.constitutionGenomeIntegrity === 'number' ? '%' : ''}`} />
-              <Stat label="Current Readiness" value={`${staleness.currentExecutiveReadiness ?? "—"}${typeof staleness.currentExecutiveReadiness === 'number' ? '%' : ''}`} />
-              <Stat label="Constitution Readiness" value={`${staleness.constitutionExecutiveReadiness ?? "—"}${typeof staleness.constitutionExecutiveReadiness === 'number' ? '%' : ''}`} />
-              <Stat label="Current Stage" value={(staleness.currentGenomeStage ?? "—").replace(/_/g, " ")} />
-              <Stat label="Constitution Stage" value={(staleness.constitutionGenomeStage ?? "—").replace(/_/g, " ")} />
+              {/* V1-GENOME-SURFACES-REVENUE (D-233): a member without revenue read is served every composite here as
+                  null; a revenue reader always has the current integrity, and a null constitution figure means none. */}
+              <Stat label="Current Integrity" value={stalenessFigure(staleness, staleness.currentGenomeIntegrity, "pct")} />
+              <Stat label="Constitution Integrity" value={stalenessFigure(staleness, staleness.constitutionGenomeIntegrity, "pct")} />
+              <Stat label="Current Readiness" value={stalenessFigure(staleness, staleness.currentExecutiveReadiness, "pct")} />
+              <Stat label="Constitution Readiness" value={stalenessFigure(staleness, staleness.constitutionExecutiveReadiness, "pct")} />
+              <Stat label="Current Stage" value={stalenessFigure(staleness, staleness.currentGenomeStage, "stage")} />
+              <Stat label="Constitution Stage" value={stalenessFigure(staleness, staleness.constitutionGenomeStage, "stage")} />
             </div>
           </div>
         </motion.div>

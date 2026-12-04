@@ -47,7 +47,7 @@ starts from it.
 | Rulings | `docs/reconstruction/BUILD-MAP-001.md` section (g); rulings not yet on main are in ORCHESTRATOR-STATE section 2 | yes (git) |
 | Packet and wave history, RETURNs, reviews | issue #273 (active) and #80 (read-only), `.agent-control/waves/*.yaml` | yes (GitHub) |
 | Branches | every `pkt/*` and `wave/*` branch is pushed to origin | yes (git) |
-| Private review briefs (anything that would help an attacker on a public repo) | the owner's Google Drive, file names `IA-012-R<n>-PACKET-<A/B>-FIX-BRIEF.md` and the like | only if the new account has the owner's Drive connector; otherwise the owner pastes the brief |
+| Private review briefs (anything that would help an attacker on a public repo) | the owner's Google Drive, file names `IA-012-R<n>-PACKET-<A/B>-FIX-BRIEF.md` and the like | with the Drive connector (connected in the `keyflowos` environment since 2026-12-04), the session saves every new brief to the Drive itself and sends it to the owner as a file in the same turn (owner, 2026-12-04); without it, the owner pastes the brief. A brief that cannot be found is rebuilt from two fresh reviews of the code at the reviewed head |
 | The autonomous loop | a scheduled task bound to one session (section 3) | **no**: recreate it in the new session |
 | Background subagents (builders, reviewers) | the session that started them | **no**: read their last report on #273 or the branch, then start fresh agents |
 | The owner's PC session (Remote Control, `KEYFLOWOS ops (owner PC)`) | the owner's machine, the owner's account | only from a session of the owner's own account |
