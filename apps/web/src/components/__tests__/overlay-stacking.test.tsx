@@ -507,6 +507,15 @@ describe("SWP-LAYERS: the app shell (app/app/layout.tsx)", { timeout: 30_000 }, 
   // The mounted page floating buttons (the bundle's pre-flight: jarvis-voice.tsx is mounted by app/key/page.tsx, the
   // Genome chat by the Genome hub) take the floating-button layer, not a dialog's: the guard holds only that a fixed
   // element names some layer, this holds which one.
+  // Review (security/regression, B-NB1): the toast layer is over every dialog, so nothing on it but the toaster may
+  // take a click. The Genome milestone card (a passing celebration, no control of its own) had pointer-events-auto:
+  // for 4.5 s it swallowed taps in the middle of whatever dialog was open.
+  it("the passing notices on the toast layer take no click: the Genome milestone card is pointer-events-none", () => {
+    const src = readFileSync(path.resolve(__dirname, "../../app/app/profile/components/business-genome/genome-milestone.tsx"), "utf8");
+    expect(src.includes("z-[var(--kf-z-toast)]"), "the milestone is on the toast layer").toBe(true);
+    expect(src.includes("pointer-events-auto"), "an element of the milestone takes clicks over an open dialog").toBe(false);
+  });
+
   it("the mounted page floating buttons take the floating-button layer", () => {
     const read = (rel: string) => readFileSync(path.resolve(__dirname, "../..", rel), "utf8");
     const buttons: Array<[string, RegExp]> = [
