@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-journeys-k2-rail"
+reviewed_head: "956be97c3fb61c4c3dc148682619d9e544e3dc19"
+control_room_issue: 273
+packets:
+  - "V1-JOURNEYS-K2-RAIL"
+return_comments:
+  - 7412267799
+reviews:
+  - reviewer_id: "claude-k2-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "956be97c3fb61c4c3dc148682619d9e544e3dc19"
+  - reviewer_id: "claude-k2-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "956be97c3fb61c4c3dc148682619d9e544e3dc19"
