@@ -64,7 +64,7 @@ Starts next when there is room (capacity now 5):
 
 ## Claude lane
 
-1. **JOURNEYS-GREEN** (P0, claimed): the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME next, now unblocked; B1 waits for OQ-B1-TAX-STOCK
+1. **JOURNEYS-GREEN** (P0, claimed): the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90); B1 waits for OQ-B1-TAX-STOCK
 2. **CLAUDE-LANE-LOOP** (P1, ready): standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending "KEYFLOWOS autonomous loop (D-391)" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)
 3. **BOARD-REFRESH** (P1, claimed): child session session_017o9EBfGhbe9d8C7nZx4kEP builds scripts/agent-memory/board.mjs (generate BOARD.md from WORK-LEDGER.json) on pkt/V1-BOARD-REFRESH; then two reviews and a docs wave
 
