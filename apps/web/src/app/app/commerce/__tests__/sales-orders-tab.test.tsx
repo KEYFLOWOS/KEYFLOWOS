@@ -36,6 +36,16 @@
  *   SOT-13  RED-BEFORE  the answer asked for is the `store` module's, and another module's answer opens nothing
  *   SOT-14  RED-BEFORE  the Orders keyboard shortcut exists only with the tab
  *
+ * Lane correctness review (round 2):
+ *
+ *   SOT-15  RED-BEFORE  the panel is not mounted, and no order read, while the tab is not allowed, whatever the tab
+ *                       frame does with its children (the mount carries its own guard)
+ *   SOT-16  control     the same with the real TabFrame: its loading skeleton shows and no order is read
+ *   SOT-17  RED-BEFORE  a refused ?tab=orders settles on the Snapshot: the URL drops the tab, and an answer that
+ *                       later allows Orders (a settings retry) does not move the screen there by itself
+ *   SOT-18  RED-BEFORE  while ?tab=orders waits on its answers the shell's selected tab is one in the list (the
+ *                       tablist stays keyboard-reachable), and the body is the loading frame
+ *
  * SOT-08 also pins (review N1) that a row served without money offers no "Complete offline", whatever payment fields
  * it carries.
  *
@@ -106,10 +116,19 @@ vi.mock("../payments/payments-tab", () => ({ default: () => <div data-testid="ta
 vi.mock("../../finance/components/revenue-composer", () => ({ RevenueComposer: () => null }));
 vi.mock("../recurring/recurring-panel", () => ({ default: () => <div data-testid="tab-recurring" /> }));
 vi.mock("../components/commerce-overview-tab", () => ({ CommerceOverviewTab: () => <div data-testid="tab-snapshot" /> }));
-vi.mock("../components/tab-frame", () => ({
-  TabFrame: ({ loading, children }: { loading?: boolean; children: React.ReactNode }) =>
-    loading ? <div data-testid="tab-loading" /> : <>{children}</>,
-}));
+// The tab frame: a stub that drops its children while loading (as the real one does); "passthrough" renders them
+// whatever it is told (SOT-15: the page's own guard), and "real" is the real component (SOT-16).
+const frame = vi.hoisted(() => ({ mode: "stub" as "stub" | "passthrough" | "real" }));
+vi.mock("../components/tab-frame", async () => {
+  const actual = await vi.importActual<typeof import("../components/tab-frame")>("../components/tab-frame");
+  return {
+    TabFrame: (props: React.ComponentProps<typeof actual.TabFrame>) => {
+      if (frame.mode === "real") return <actual.TabFrame {...props} />;
+      if (frame.mode === "passthrough") return <>{props.loading && <div data-testid="tab-loading" />}{props.children}</>;
+      return props.loading ? <div data-testid="tab-loading" /> : <>{props.children}</>;
+    },
+  };
+});
 vi.mock("../components/commerce-kpi-strip", () => ({ CommerceKpiStrip: () => null }));
 vi.mock("../components/revenue-record-drawer", () => ({ RevenueRecordDrawer: () => null }));
 vi.mock("../components/commerce-banners", () => ({ CommerceBanners: () => null }));
@@ -245,6 +264,7 @@ beforeEach(() => {
   legacy.modules = ["store"];
   legacy.asked = [];
   shortcuts.groups = [];
+  frame.mode = "stub";
 });
 afterEach(cleanup);
 
@@ -475,5 +495,111 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     settings.sells = "services";
     openAt("/app/commerce");
     expect(shortcutNames()).toEqual(["Snapshot", "Quotes", "Collections", "Recurring"]);
+  });
+
+  const urlTab = () => new URLSearchParams(window.location.search).get("tab");
+  /** Every state in which ?tab=orders is not (or not yet) allowed. */
+  const NOT_ALLOWED: Array<[string, () => void]> = [
+    ["settings loading", () => { settings.status = "loading"; }],
+    ["settings failed", () => { settings.status = "failed"; }],
+    ["services only", () => { settings.sells = "services"; }],
+    ["legacy answer not known", () => { legacy.known = false; }],
+    ["off the store list", () => { legacy.modules = []; }],
+    ["settings loading, legacy not known", () => { settings.status = "loading"; legacy.known = false; }],
+  ];
+  const resetAnswers = () => {
+    settings.status = "ready";
+    settings.sells = "products";
+    legacy.known = true;
+    legacy.modules = ["store"];
+    apiGet.mockClear();
+  };
+
+  it("SOT-15 RED-BEFORE: the panel is not mounted and no order is read while the tab is not allowed, whatever the tab frame renders", () => {
+    frame.mode = "passthrough";
+    for (const [label, arrange] of NOT_ALLOWED) {
+      resetAnswers();
+      arrange();
+      openAt("/app/commerce?tab=orders");
+      expect(screen.queryByLabelText("Search orders"), label).toBeNull();
+      expect(pathsRead().filter((p) => p.includes("/orders")), label).toEqual([]);
+      cleanup();
+    }
+  });
+
+  it("SOT-16 control: with the real tab frame, a waiting ?tab=orders shows its loading skeleton and reads no order; an allowed one lists", async () => {
+    frame.mode = "real";
+    for (const [label, arrange] of NOT_ALLOWED) {
+      resetAnswers();
+      arrange();
+      openAt("/app/commerce?tab=orders");
+      expect(screen.queryByLabelText("Search orders"), label).toBeNull();
+      expect(pathsRead().filter((p) => p.includes("/orders")), label).toEqual([]);
+      cleanup();
+    }
+    resetAnswers();
+    settings.status = "loading";
+    openAt("/app/commerce?tab=orders");
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+    expect(pathsRead().filter((p) => p.includes("/orders"))).toEqual([]);
+    cleanup();
+
+    resetAnswers();
+    openAt("/app/commerce?tab=orders");
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
+  });
+
+  it("SOT-17 RED-BEFORE: a refused ?tab=orders settles on the Snapshot; an answer that later allows Orders does not move the screen", () => {
+    const refusals: Array<[string, () => void]> = [
+      ["settings failed", () => { settings.status = "failed"; }],
+      ["settings idle", () => { settings.status = "idle"; }],
+      ["services only", () => { settings.sells = "services"; }],
+      ["off the store list", () => { legacy.modules = []; }],
+    ];
+    for (const [label, arrange] of refusals) {
+      resetAnswers();
+      arrange();
+      const { rerender } = openAt("/app/commerce?tab=orders&view=x");
+      expect(activeTab(), label).toBe("snapshot");
+      expect(shown(), label).toEqual(["snapshot"]);
+      // The URL no longer names a tab the screen is not on.
+      expect(urlTab(), label).toBeNull();
+
+      // The answers now allow Orders (a retry on focus, a setting changed elsewhere): the tab appears, unselected.
+      resetAnswers();
+      act(() => rerender(<CommercePage />));
+      expect(tabNames(), label).toContain("Orders");
+      expect(activeTab(), label).toBe("snapshot");
+      expect(shown(), label).toEqual(["snapshot"]);
+      expect(screen.queryByLabelText("Search orders"), label).toBeNull();
+      expect(pathsRead().filter((p) => p.includes("/orders")), label).toEqual([]);
+      cleanup();
+    }
+  });
+
+  it("SOT-17b RED-BEFORE: Orders taken away while it is open (the business leaves the list) settles on the Snapshot too", async () => {
+    const { rerender } = openAt("/app/commerce?tab=orders");
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
+    legacy.modules = [];
+    act(() => rerender(<CommercePage />));
+    expect(activeTab()).toBe("snapshot");
+    expect(shown()).toEqual(["snapshot"]);
+    expect(urlTab()).toBeNull();
+    expect(screen.queryByLabelText("Search orders")).toBeNull();
+  });
+
+  it("SOT-18 RED-BEFORE: while ?tab=orders waits on its answers, the shell's selected tab is one in the list and the body is the loading frame", () => {
+    for (const arrange of [() => { settings.status = "loading"; }, () => { legacy.known = false; }]) {
+      resetAnswers();
+      arrange();
+      openAt("/app/commerce?tab=orders");
+      // The selected tab is a tab the list has (a tablist with no selected tab cannot be reached by keyboard).
+      expect(activeTab()).toBe("snapshot");
+      // The Snapshot's body is not shown as if it had been asked for, and the wait keeps the door.
+      expect(shown()).toEqual([]);
+      expect(screen.getByTestId("tab-loading")).toBeTruthy();
+      expect(urlTab()).toBe("orders");
+      cleanup();
+    }
   });
 });
