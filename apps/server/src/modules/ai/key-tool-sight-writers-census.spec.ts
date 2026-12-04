@@ -30,9 +30,13 @@
  * class property that holds one, and destructuring; a delegate passed as an argument to another function, or reached
  * through a non-literal key (`tx[model]`), is not; nor a getter that returns a delegate, a method taken off a delegate
  * (`const { create } = tx.aiPlanStep`, `.create.call(...)`, `.bind(...)`), or raw SQL whose table name is built by
- * concatenation or interpolation (none exists in the server today). Today the only non-literal-key write is
- * `KeyCortexActionsService.handleUpdateCrm` (`prisma[modelName].update` over a fixed map of lead, contact, deal and
- * customer, none a KEY model or a plan carrier); `FlowOrchestratorService.idWithinBusiness` reads only.
+ * concatenation or interpolation (none of these exists in the server today). The writes the census does not follow
+ * today, each read, none able to reach a KEY model: `KeyCortexActionsService.handleUpdateCrm`
+ * (`prisma[modelName].update` over a fixed map of lead, contact, deal and customer), `KeyCortexSafeDatabaseService
+ * .safeUpdate` (`client[camelCase(model)].update`, limited to `UPDATABLE_MODELS` and their scalar fields), and
+ * `IdentityService`'s `upsertFor(delegate)` (the four guidance-profile delegates); `FlowOrchestratorService
+ * .idWithinBusiness` reads only. A variable handed to another function before the write is unknown, except to the
+ * read-only callees in `READ_ONLY_CALLEES`.
  * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
  * exact check for each site, and the behaviour of the fixed writers is proved on real Postgres
  * (`test/key-tool-sight-writers.integration.test.ts`).
@@ -310,6 +314,18 @@ type Resolved = {
   extras: { key: string; value: ts.Expression }[];
   spreads: ts.Expression[];
 };
+/** Callees that only read their arguments: passing a variable to one does not make it unknown. */
+const READ_ONLY_CALLEES: readonly RegExp[] = [
+  /^JSON\.stringify$/,
+  /^console\.\w+$/,
+  /^(this\.)?logger\.\w+$/,
+  /^Object\.(keys|values|entries|freeze|isFrozen)$/,
+  /^Array\.isArray$/,
+  /^(String|Number|Boolean|BigInt)$/,
+  /^structuredClone$/,
+  /\.(push|unshift|includes|indexOf|has|get)$/,
+];
+
 const nothing = (): Resolved => ({ objects: [], unresolved: false, extras: [], spreads: [] });
 const unknown = (): Resolved => ({ ...nothing(), unresolved: true });
 
@@ -438,7 +454,13 @@ class FileScanner {
         const base = unwrapExpr(left.expression);
         const key = memberName(left);
         const scope = enclosingFunction(node, this.sf).node;
-        if (ts.isIdentifier(base) && key !== null) {
+        const numericIndex = ts.isElementAccessExpression(left) && ts.isNumericLiteral(unwrapExpr(left.argumentExpression));
+        if (ts.isIdentifier(base) && numericIndex) {
+          // `xs[0] = v` adds an element to an array (review round 4).
+          const list = this.pushedElements.get(base.text) ?? [];
+          list.push({ scope, value: node.right });
+          this.pushedElements.set(base.text, list);
+        } else if (ts.isIdentifier(base) && key !== null) {
           const list = this.assignedProps.get(base.text) ?? [];
           list.push({ scope, key, value: node.right });
           this.assignedProps.set(base.text, list);
@@ -457,6 +479,38 @@ class FileScanner {
       // An array built in place: `xs.push(a)` / `xs.unshift(a)` add elements; any other in-place change
       // (`splice`, `fill`, `copyWithin`, `sort` with replacement) makes `xs` unknown.
       const arrCallee = unwrapExpr(node.expression);
+      const scopeOfCall = enclosingFunction(node, this.sf).node;
+      const markUnknown = (expr: ts.Expression | undefined) => {
+        let root = expr ? unwrapExpr(expr) : undefined;
+        while (root && (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root))) root = unwrapExpr(root.expression);
+        if (root && ts.isIdentifier(root)) {
+          const list = this.mutatedUnknown.get(root.text) ?? [];
+          list.push(scopeOfCall);
+          this.mutatedUnknown.set(root.text, list);
+        }
+      };
+      // In-place changes through a property path (`a.b.push(x)`, `Object.assign(a.b, x)`) or through Reflect /
+      // defineProperty make the root variable unknown (review round 4).
+      if (ts.isPropertyAccessExpression(arrCallee) && ['push', 'unshift', 'splice', 'fill', 'copyWithin'].includes(arrCallee.name.text)) {
+        const recv = unwrapExpr(arrCallee.expression);
+        if (!ts.isIdentifier(recv)) markUnknown(recv);
+      }
+      const calleeText = arrCallee.getText(this.sf);
+      if (['Object.assign', 'Object.defineProperty', 'Object.defineProperties', 'Reflect.set', 'Reflect.defineProperty', 'Reflect.deleteProperty'].includes(calleeText)) {
+        const first = node.arguments[0] ? unwrapExpr(node.arguments[0]) : undefined;
+        if (first && !(calleeText === 'Object.assign' && ts.isIdentifier(first))) markUnknown(first);
+      }
+      // A variable handed to another function may be changed there (review round 4): unknown in this function, unless
+      // the callee is one that reads only, or the call is itself a delegate write (its argument is read, not changed).
+      const isWrite = (ts.isPropertyAccessExpression(arrCallee) || ts.isElementAccessExpression(arrCallee)) &&
+        (TOP_LEVEL_CREATE_METHODS.has(memberName(arrCallee) ?? '') || TOP_LEVEL_UPDATE_METHODS.has(memberName(arrCallee) ?? '')) &&
+        this.delegateModel(arrCallee.expression) !== null;
+      if (!isWrite && !READ_ONLY_CALLEES.some((re) => re.test(calleeText)) && !(calleeText === 'Object.assign')) {
+        for (const a of node.arguments) {
+          const arg = unwrapExpr(ts.isSpreadElement(a) ? a.expression : a);
+          if (ts.isIdentifier(arg)) markUnknown(arg);
+        }
+      }
       if (ts.isPropertyAccessExpression(arrCallee) && ts.isIdentifier(unwrapExpr(arrCallee.expression))) {
         const name = (unwrapExpr(arrCallee.expression) as ts.Identifier).text;
         const scope = enclosingFunction(node, this.sf).node;

@@ -165,12 +165,21 @@ export class JourneyOrchestratorService implements OnModuleInit {
 
     // Create plan steps for each journey step
     const planSteps: Array<{ id: string; order: number; role?: string }> = [];
+    let refusedAfterMapping = false;
     for (let i = 0; i < template.steps.length; i++) {
       const step = template.steps[i];
       const stepState = stepStates[i];
       if (stepState.status === 'skipped') continue;
 
       const args = step.inputMapping(boundPayload, previousResults);
+      // GUARD-KEY-TOOL-SIGHT (review round 4): the step is judged again with the arguments it maps, so a gated argument
+      // (or a wrapped tool in them) is never stored as a step.
+      const argRefusal = toolSight.invocationRefusal(step.toolName, args);
+      if (argRefusal) {
+        stepStates[i] = { stepIndex: i, status: 'skipped', error: argRefusal };
+        refusedAfterMapping = true;
+        continue;
+      }
       const tier = this.governance.getToolTier(step.toolName);
 
       const planStep = await this.prisma.client.aiPlanStep.create({
@@ -191,6 +200,9 @@ export class JourneyOrchestratorService implements OnModuleInit {
         },
       });
       planSteps.push({ id: planStep.id, order: planStep.order, role: step.role });
+    }
+    if (refusedAfterMapping) {
+      await this.prisma.client.journeyInstance.update({ where: { id: journeyInstance.id }, data: { steps: stepStates as any } });
     }
 
     // Auto-approve the plan if all steps are within risk tolerance
