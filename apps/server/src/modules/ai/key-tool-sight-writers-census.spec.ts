@@ -1322,6 +1322,42 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
       expect(unchecked(`async function go(p: any, r: string) { const plans: any[] = []; plans[0] = { steps: { create: [{ toolName: r }] } }; await p.client.business.update({ where: { id: 'b' }, data: { aiPlans: { create: plans } } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
     });
 
+    it('[K7-NC-28] FALSE POSITIVE: a variable handed to another function only after the write is not unknown for that write', () => {
+      expect(plant(`class S { async go(b: string) { const data = { businessId: b, objective: 'x' }; await this.prisma.client.aiPlan.create({ data }); this.audit.record(data); } }`)).toEqual([]);
+      expect(plant(`class S { async go() { const data = { status: 'done' }; await this.prisma.client.aiPlanStep.update({ where: { id: 'x' }, data }); this.events.emit('x', data); } }`)).toEqual([]);
+    });
+
+    it('[K7-NC-29] a variable handed over inside an object or array literal, to a constructor, or to push/get/has on any receiver, is unknown', () => {
+      for (const src of [
+        `class S { async go(tx: any) { const data: any = { objective: 'o' }; this.enrich({ plan: data }); await tx.aiPlan.create({ data }); } }`,
+        `class S { async go(tx: any) { const data: any = { objective: 'o' }; this.enrich([data]); await tx.aiPlan.create({ data }); } }`,
+        `class S { async go(tx: any) { const data: any = { objective: 'o' }; new Enricher(data); await tx.aiPlan.create({ data }); } }`,
+        `class S { async go(tx: any) { const data: any = { objective: 'o' }; this.queue.push(data); await tx.aiPlan.create({ data }); } }`,
+      ]) {
+        expect(unchecked(src).map((w) => w.model), src).toEqual(['AiPlanStep']);
+      }
+    });
+
+    it('[K7-NC-30] a mutation made in a named function nested in the writer counts', () => {
+      expect(unchecked(`class S { async go(tx: any) {
+        const data: any = { objective: 'o' };
+        const add = () => { data.steps = { create: [{ toolName: 'draft_campaign_bundle' }] }; };
+        add();
+        await tx.aiPlan.create({ data });
+      } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-31] a delegate taken by destructuring a parameter, or by nested destructuring, is followed', () => {
+      for (const src of [
+        `class S { async go() { await this.prisma.client.$transaction(async ({ aiPlanStep }: any) => aiPlanStep.create({ data: { toolName: 'x' } })); } }`,
+        `class S { async go() { await this.prisma.client.$transaction(async ({ aiPlan }: any) => aiPlan.create({ data: { steps: { create: [{ toolName: 'x' }] } } })); } }`,
+        `async function go({ keyActionProposal }: any) { await keyActionProposal.create({ data: { toolName: 'x' } }); }`,
+        `class S { async go() { const { client: { aiApprovalItem } } = this.prisma; await aiApprovalItem.create({ data: { toolName: 'x' } }); } }`,
+      ]) {
+        expect(unchecked(src).length, src).toBe(1);
+      }
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });

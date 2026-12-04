@@ -44,6 +44,10 @@
  *   [KTSW-14] RED-BEFORE (review round 4): the planner stores no step for a gated argument (it judged the tool by name
  *             only), and a step it keeps with no tool does not carry a refused tool name as its action (the executor
  *             runs `toolName ?? action`); the journey writer skips a step whose mapped arguments are gated.
+ *   [KTSW-15] RED-BEFORE (review round 5): a proposal-shaped record whose arguments sit under `payload.inputPayload`
+ *             or `payload.parameters` (no nested tool name, as the boundary's resolveInvocation reads them) is
+ *             gated; the planner's fallback path keeps no refused tool name as an action; a journey whose every step
+ *             is refused after mapping writes no plan.
  *
  * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
  * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
@@ -468,6 +472,50 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     expect(journeyPlans).toHaveLength(1);
     const journeySteps = await db.aiPlanStep.findMany({ where: { planId: journeyPlans[0] }, orderBy: { order: 'asc' }, select: { toolName: true } });
     expect(journeySteps.map((r) => r.toolName)).toEqual(['create_task']);
+  });
+
+  it('[KTSW-15] RED-BEFORE: outer arguments under payload, the planner fallback, and an all-refused journey', async () => {
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'people_assign_task', title: `${P}payload args`, inputPayload: { actionType: 'EXECUTE_TOOL', payload: { inputPayload: { taskType: 'ProjectTask' } } } }),
+    ).rejects.toMatchObject({ status: 403 });
+    const { keyToolSightInvocationRefusal } = await import('../src/modules/ai/key-tool-sight');
+    expect(await keyToolSightInvocationRefusal(prisma, ID.bizExec, 'people_assign_task', { toolName: 'people_assign_task', actionType: 'EXECUTE_TOOL', payload: { parameters: { taskType: 'ProjectTask' } } })).toMatch(HIDDEN_MESSAGE);
+
+    const { PlannerService } = await import('../src/modules/ai/planner.service');
+    const planner = Object.assign(Object.create(PlannerService.prototype), {
+      logger: { log() {}, warn() {}, error() {}, debug() {} },
+      prisma,
+      governance: oversight,
+      businessGraph: { getSnapshot: vi.fn(async () => ({})), buildContextString: () => '' },
+      memory: { buildContextBlock: vi.fn(async () => ({})), buildPromptSection: () => '' },
+      blueprint: { getBlueprintContext: vi.fn(async () => null) },
+      aiUsage: { callAi: vi.fn(async () => { throw new Error('model unavailable (test)'); }) },
+    }) as InstanceType<typeof PlannerService>;
+    const fallback = await planner.createPlan(
+      ID.bizExec,
+      { objective: `${P}planner fallback`, rawInput: 'x', urgency: 'normal', scope: ['x'], modules: ['crm'], missingInfo: [], clarificationNeeded: false,
+        actionCandidates: [{ toolName: 'not_a_registered_tool', description: 'draft_campaign_bundle', confidence: 0.9, riskTier: 2 }] } as never,
+      ID.owner,
+    );
+    const fallbackSteps = await db.aiPlanStep.findMany({ where: { planId: fallback.id }, select: { toolName: true, action: true } });
+    expect(fallbackSteps).toHaveLength(1);
+    expect(fallbackSteps[0].toolName).toBeNull();
+    expect(fallbackSteps[0].action).not.toBe('draft_campaign_bundle');
+
+    const { JourneyOrchestratorService } = await import('../src/modules/ai/journey-orchestrator.service');
+    const createPlan = vi.fn(async (businessId: string, intent: { objective: string }) =>
+      db.aiPlan.create({ data: { businessId, objective: intent.objective, rawInput: 'x', urgency: 'normal', scope: ['x'], modules: [], maxRiskTier: 1, status: 'draft' } }));
+    const events = { emit: vi.fn() };
+    const journeys = Object.assign(Object.create(JourneyOrchestratorService.prototype), {
+      logger: { log() {}, warn() {}, error() {}, debug() {} }, prisma, governance: oversight, events, planner: { createPlan },
+    }) as InstanceType<typeof JourneyOrchestratorService>;
+    const result = await journeys.executeJourney(ID.bizExec, {
+      key: `${P}journey_all_refused`, name: `${P}All refused`, description: 'd', triggerEvent: 'test.event', autoApprove: true,
+      steps: [{ toolName: 'people_assign_task', description: 'Assign', role: 'operations', inputMapping: () => ({ taskType: 'ProjectTask', taskId: 'x' }) }],
+    } as never, {});
+    expect(result).toBeNull();
+    expect(createPlan).not.toHaveBeenCalled();
+    expect(events.emit).not.toHaveBeenCalled();
   });
 
   it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {
