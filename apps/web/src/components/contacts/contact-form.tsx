@@ -344,7 +344,10 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     >
       <motion.div
         initial={isMobile ? { y: "100%" } : { scale: 0.95, opacity: 0 }}
-        animate={isMobile ? { y: 0 } : { scale: 1, opacity: 1 }}
+        // The target names every property either `initial` sets. useIsMobile answers false on the first render and
+        // true after its effect, so on a phone the sheet mounts from the desktop `initial` (scale 0.95, opacity 0):
+        // a phone target of only { y: 0 } left it at opacity 0, an open form nobody could see (FU-CONTACT-EDIT-DOOR).
+        animate={{ y: 0, scale: 1, opacity: 1 }}
         exit={isMobile ? { y: "100%" } : { scale: 0.95, opacity: 0 }}
         transition={isMobile ? { type: "spring", damping: 30, stiffness: 300 } : undefined}
         className={`w-full bg-card border border-border shadow-2xl flex flex-col ${isMobile ? "rounded-t-2xl max-h-[90vh]" : "max-w-lg rounded-2xl max-h-[85vh] mb-4"}`}
