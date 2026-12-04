@@ -21,6 +21,9 @@
  *                       the rule (depositProblem) sends nothing
  *   SVC-05  RED-BEFORE  the server's refusal is shown in the dialog and nothing is reported saved
  *   SVC-06  RED-BEFORE  fetchServices keeps the service's staff ids (the Edit reads them after a reload)
+ *   SVC-07  RED-BEFORE  review R1 F1: when the page's staff read failed (staffLoaded false, an empty list), Edit says
+ *                       staff could not be loaded and Save sends no staffIds, so the stored links are kept (an empty
+ *                       list would have cleared every one)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ComponentType } from "react";
@@ -73,12 +76,13 @@ function jsonResponse(status: number, body: unknown, statusText = "OK"): Respons
   } as unknown as Response;
 }
 
-function renderTab(services: FormService[] = []) {
+function renderTab(services: FormService[] = [], opts: { staff?: Array<{ id: string; name: string }>; staffLoaded?: boolean } = {}) {
   const onServiceUpdated = vi.fn();
   const onServiceCreated = vi.fn();
   const props = {
     services,
-    staff: [KERRY, LEE],
+    staff: opts.staff ?? [KERRY, LEE],
+    ...(opts.staffLoaded !== undefined ? { staffLoaded: opts.staffLoaded } : {}),
     bookings: [],
     staffForm: { name: "", email: "" },
     setStaffForm: () => {},
@@ -93,7 +97,7 @@ function renderTab(services: FormService[] = []) {
     onServiceUpdated,
     onServiceCreated,
   };
-  // onServiceCreated is new in this packet; the cast keeps the RED commit compiling against the old props type.
+  // onServiceCreated and staffLoaded are new in this packet; the cast keeps a RED commit compiling against the old props.
   const Tab = CatalogCapacityTab as unknown as ComponentType<typeof props>;
   render(<Tab {...props} />);
   return { onServiceUpdated, onServiceCreated };
@@ -240,6 +244,28 @@ describe("Schedule > Services: New service and Edit (CATALOG-GAPS, journey B2)",
     expect(await within(form).findByRole("alert")).toHaveTextContent("A staff member is not one of this business's staff");
     expect(onServiceCreated).not.toHaveBeenCalled();
     expect(screen.getByRole("dialog", { name: /new service/i })).toBeInTheDocument();
+  });
+
+  it("SVC-07 RED-BEFORE: a failed staff read keeps the service's staff: Edit says so and Save sends no staffIds", async () => {
+    const service: FormService = {
+      id: "svc_1", name: "Haircut", duration: 45, price: 120,
+      depositRequired: false, depositType: null, depositValue: null, staffIds: [KERRY.id],
+    };
+    api.apiPatch.mockResolvedValue({ data: { ...service, price: 130 }, error: null, status: 200 });
+    renderTab([service], { staff: [], staffLoaded: false });
+
+    const card = screen.getByRole("article", { name: /haircut/i });
+    fireEvent.click(within(card).getByRole("button", { name: /^edit/i }));
+    const form = screen.getByRole("dialog", { name: /edit service/i });
+    expect(within(form).getByText(/staff could not be loaded/i)).toBeInTheDocument();
+
+    fireEvent.change(within(form).getByLabelText(/^price/i), { target: { value: "130" } });
+    fireEvent.click(within(form).getByRole("button", { name: /^(save|update)/i }));
+
+    await waitFor(() => expect(api.apiPatch).toHaveBeenCalledTimes(1));
+    const [, body] = api.apiPatch.mock.calls[0]! as [string, Record<string, unknown>];
+    expect(body).toMatchObject({ name: "Haircut", price: 130 });
+    expect(body, "the stored staff links are kept").not.toHaveProperty("staffIds");
   });
 
   it("SVC-06 RED-BEFORE: fetchServices keeps the service's staff ids", async () => {
