@@ -216,7 +216,7 @@ Notes:
 - "Not done" includes in progress: a packet held in progress (journey red, one side delivered) that a commit names
   fires too.
 - Reverting a packet's commits makes the guard fire on the original commits, so the revert PR must carry a check.
-- Only a check clears a hit: a NOT_FOUND whose note names the mention, for a cross-reference.
+- Only a recorded check clears a hit (any verdict; for a cross-reference, a NOT_FOUND whose note names the mention).
 - The verification file's `g_alias_5_acknowledged` list holds the hits found when the guard landed. It may only
   shrink (`ledger-sizes.mjs`; adding an entry fails `gate-ledger-monotonic`). An entry leaves when its check lands,
   and an entry that no longer fires stops the guard.
