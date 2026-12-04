@@ -75,6 +75,35 @@ export const points = (packet) => SIZE_POINTS[packet.size] ?? 0;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * One Markdown table cell: a "|" is escaped and every line break folds to one space, so no ledger text can end a
+ * cell or a row early. Empty, null and undefined render as an em dash.
+ */
+export function mdCell(value) {
+  const s = String(value ?? '').replace(/\r\n|[\r\n\u2028\u2029]/g, ' ').replace(/\|/g, '\\|').trim();
+  return s === '' ? '—' : s;
+}
+
+// Public-repo guard (D-24): generated files must not carry an e-mail or a server address.
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
+// Dotted quad not inside a longer dotted token ("v1.2.3.4" is a version, not an address).
+const IPV4_RE = /(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.]|\.\d)/;
+// Colon-hex with "::", or a full eight-group form; a clock time ("05:53:00") is neither.
+const IPV6_RE = /(?<![\w:])(?=[\w:]*[0-9A-Fa-f])(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){7}|(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?)(?![\w:])/;
+
+/**
+ * Where `text` would leak an e-mail or an IP address: one { line, kind } per hit, kind "e-mail" or "IP address".
+ * The matched value is not returned, so a refusal message does not repeat it.
+ */
+export function publicLeaks(text) {
+  const out = [];
+  String(text).split('\n').forEach((l, i) => {
+    if (EMAIL_RE.test(l)) out.push({ line: i + 1, kind: 'e-mail' });
+    if (IPV4_RE.test(l) || IPV6_RE.test(l)) out.push({ line: i + 1, kind: 'IP address' });
+  });
+  return out;
+}
+
 /** True when `subject` names the packet id as a whole token (NAV-B-HIDE does not match NAV-B-HIDE-2). */
 export function subjectNamesPacket(subject, id) {
   return new RegExp(`(?:pkt/V1-|(?<![A-Za-z0-9-]))${escapeRe(id)}(?![A-Za-z0-9-])`).test(subject);
