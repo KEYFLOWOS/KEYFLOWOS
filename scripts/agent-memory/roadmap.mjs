@@ -16,7 +16,8 @@ export const OUT_JSON = 'docs/reconstruction/handoff/ROADMAP.json';
 export const OUT_MD = 'docs/reconstruction/handoff/ROADMAP.md';
 const pts = (size) => SIZE_POINTS[size] ?? 0;
 const round1 = (n) => Math.round(n * 10) / 10;
-const KERNELS = { K1: 'Tenant genesis and identity', K2: 'Human authority and organisation', K3: 'KEY authority and governance', K4: 'Business knowledge', K5: 'Capability fabric', K6: 'State transitions', K7: 'Time, events and workflow' };
+// KEY's seven cognitive kernels (D-365; docs/intelligence/KEY-COGNITIVE-ARCHAEOLOGY-AND-CONVERGENCE-PASS-001.md section 14).
+const KERNELS = { K1: 'Self, constitution and authority', K2: 'Reality and epistemic integrity', K3: 'Memory, world model and time', K4: 'Cognition', K5: 'Executive, judgment and specialization', K6: 'Agency, execution and coordination', K7: 'Adaptation, viability and learning' };
 
 /** Points per ISO week from compacted packet commits on main: [{ week: 'YYYY-Www', points }], oldest first. */
 export function weeklyPoints(commitLines, sizeById) {

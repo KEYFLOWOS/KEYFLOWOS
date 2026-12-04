@@ -2557,7 +2557,7 @@
     "D-349",
     "D-399"
    ],
-   "existing_state": "partial: flow-orchestrator.service.ts files ApprovalRequests for some AI actions, which already pass the matrix at create; the KEY action boundary (IA-012) is not merged.",
+   "existing_state": "partial: flow-orchestrator.service.ts files ApprovalRequests for some AI actions, which already pass the matrix at create; the KEY action boundary (KeyActionBoundaryService) is on main and apps/server/src/modules/ai/flow-orchestrator.service.ts uses it; what IA-012 still holds is routing voice and the watchers through it. Corrected in docs wave P39 from \"is not merged\", checked on main at 4293fa8de.",
    "scope": "Sites 19 and 20 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3. The enforcement doors already cover KEY's money tools, because the check sits in the service methods. This packet makes the requirement hold in the approvals service whatever the policy state: an AI identity never approves or auto-approves; a human approver is always required. The KEY action boundary stays dormant in v1 (D-399 (2)) and is not needed.",
    "definition_of_done": "RED: case E4-F2 (private brief). GREEN: an AI identity's decision is refused and its filed request stays pending for a person, with and without a confirmed policy; the requester of a request cannot decide its step, with and without a confirmed policy; with KEY off nothing changes.",
    "proof_level": "L5",
@@ -7287,7 +7287,7 @@
     "D-345",
     "D-378"
    ],
-   "existing_state": "partial: apps/web/src/app/app/key-autonomy/page.tsx has no web tests (KEY audit).",
+   "existing_state": "partial: apps/web/src/app/app/key-autonomy/page.tsx itself has no web test; its reflex panel has one (components/reflex-panel.spec.ts). Corrected in docs wave P39 from \"has no web tests\", checked on main at 4293fa8de.",
    "scope": "List, enable, pause, last run and last result per watcher.",
    "definition_of_done": "RED: component tests fail. GREEN: pass.",
    "proof_level": "L4",
