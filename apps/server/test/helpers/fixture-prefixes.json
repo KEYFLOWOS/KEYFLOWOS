@@ -1832,6 +1832,11 @@
       "packet": "V1-92 (V1-INVOICE-SHARE-DOORS, FU-L-062, journey E7 receipt link)"
     },
     {
+      "prefix": "v64o_",
+      "owner": "apps/server/test/service-staff-link.integration.test.ts",
+      "packet": "V1-64 (JOURNEYS-GREEN CATALOG-GAPS, FU-L-064, journey B2)"
+    },
+    {
       "prefix": "v28d_",
       "owner": "apps/server/test/public-booking-deposit-issued.integration.test.ts",
       "packet": "V1-28 (BOOKING-DEPOSIT-ISSUED, JOURNEYS-GREEN F4, D-402 (5))"

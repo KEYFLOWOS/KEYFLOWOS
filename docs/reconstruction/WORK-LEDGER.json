@@ -98,10 +98,10 @@
    "lane": "server",
    "priority": "P1",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
-   "head": "ae8d5f647",
+   "head": "4ce9fe837",
    "evidence": [
     "#273 7327226741",
     "accepted by both reviewers with one change before the wave (#273 7363553508)",
@@ -110,10 +110,13 @@
     "reviews at 72c03b80a: security REJECT (unmapped finding class fails open, plus two minors), correctness REJECT (stream action gate and planner gate untested, decision not persisted); R2 RED aad86a1a9, fix 86c115ef8; confirmation review ACCEPT both lenses with four minors",
     "proof at 86c115ef8 (2026-12-04): full server suite 1123 files, 18163 passed, 0 failed; R0 EXIT GATE MET",
     "R3 RED then fix ae8d5f647 for the four minors: key-cortex unit 158 files / 2043 tests, tsc 0",
-    "#273 7400107028 (PROGRESS, 2026-12-04T03:21Z): R2 fix, proof at 86c115ef8 and R3 recorded"
+    "#273 7400107028 (PROGRESS, 2026-12-04T03:21Z): R2 fix, proof at 86c115ef8 and R3 recorded",
+    "R3 confirmation review ACCEPT both lenses (ae8d5f647); RETURN #273 7402407144",
+    "CodeQL type-confusion alert on wave PR #443 fixed tests-first: RED 381489508, GREEN 4ce9fe837 (non-string text fails closed); review ACCEPT both lenses; RETURN addendum #273 7402801584; wave rebuilt, CI 35 green, enqueued 2026-12-04",
+    "merged in wave v1-p161, PR #443, merge 53ad9637b (2026-12-04); reviewed head 4ce9fe837, wave head aa42c3127"
    ],
    "blocked_by": [],
-   "next_action": "confirmation review of R3 (ae8d5f647), then a server wave (wave/v1-p161) with CI green at the wave head; the later of P161 and P443 keeps the tools-withheld gate",
+   "next_action": "none: merged in wave v1-p161 (PR #443); P443 R3 must keep the tools-withheld gate",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFETY-POLICY"
@@ -286,14 +289,16 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "ready",
+   "stage": "claimed",
    "waiting_on": "claude",
-   "branch": null,
+   "branch": "pkt/V1-BOARD-REFRESH",
    "head": null,
-   "evidence": [],
+   "evidence": [
+    "child session session_017o9EBfGhbe9d8C7nZx4kEP (D-241), 2026-12-04: building scripts/agent-memory/board.mjs on branch pkt/V1-BOARD-REFRESH"
+   ],
    "blocked_by": [],
-   "next_action": "generate the board from WORK-LEDGER.json instead of hand edits",
-   "since": "2026-12-02"
+   "next_action": "child session session_017o9EBfGhbe9d8C7nZx4kEP builds scripts/agent-memory/board.mjs (generate BOARD.md from WORK-LEDGER.json) on pkt/V1-BOARD-REFRESH; then two reviews and a docs wave",
+   "since": "2026-12-04"
   },
   {
    "id": "WEB-IA012-APPROVALS",
@@ -469,10 +474,10 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "claimed",
    "waiting_on": "claude",
-   "branch": "pkt/JOURNEYS-GREEN-CATALOG-GAPS",
-   "head": "72cdccc48",
+   "branch": null,
+   "head": null,
    "evidence": [
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
     "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
@@ -481,11 +486,19 @@
     "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): 62 failed tests (33 ai-disabled, 29 key-disabled), down from 72 at dd6fdb05a; census 92 green, 24 tagged, 18 red (was 37 red at f7341721e); 19 steps red to green: D7 E2 E6 E7 F1 F3 F6 F7a F7b F7c F7d F7e G1 G3 G4 G8 H1 I3 I4; still red: B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 L2 L3 L4 L5 L6 L7",
     "R&D record docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md (2026-12-03, traced not run): the 18 red steps are 12 not built (B2 B3 E4 G7 H3 L1 to L7), 3 built differently from the spec (B1 G9 K2), 3 spec defects (F4 K3 K4); no cascade, none red by design; CATALOG-1 server and web are on main and the branch pkt/V1-CATALOG-1-WEB holds nothing main lacks",
     "D-402 (4) to (8) answer OQ-N-01 to OQ-N-05 with the recommended answers of RND-N section 8",
-    "child session session_017o9EBftY8QqYCT11nRetoP (D-241), 2026-12-04: RED c4a27e37, GREEN 63671d0c (B2 staff on services), 5a8e0023 (B3 services in line pickers), 2d1ab82a (B1 Stock when Tracked, D-402 (4)), 840265716 (lint: unused helper removed); server SSL-01..06 6/6 real DB, 740 unit, 101 integration files; web 5344 tests; local live run: B2 and B3 green on phone and desktop, B1 red at the spec Tax field (D-399) then Stock without a mode"
+    "child session session_017o9EBftY8QqYCT11nRetoP (D-241), 2026-12-04: RED c4a27e37, GREEN 63671d0c (B2 staff on services), 5a8e0023 (B3 services in line pickers), 2d1ab82a (B1 Stock when Tracked, D-402 (4)), 840265716 (lint: unused helper removed); server SSL-01..06 6/6 real DB, 740 unit, 101 integration files; web 5344 tests; local live run: B2 and B3 green on phone and desktop, B1 red at the spec Tax field (D-399) then Stock without a mode",
+    "two-lens reviews ACCEPT at 840265716, dad96816 and 1973eace (staff links kept when the staff read fails, including an empty-message gateway error: SVC-07, PSR-01, PSR-02); RETURN #273 7402847981",
+    "wave CI fixes: fixture-prefix label V1-64 (7b95c2f93) and typed integration harness under the test-lint ceiling (d2e298c36); reviews ACCEPT; RETURN addendum #273 7403391180",
+    "CATALOG-GAPS slice (B2, B3) merged in wave v1-journeys-catalog, PR #446, merge 9341078ba (2026-12-04); reviewed head d2e298c36 (branch pkt/JOURNEYS-GREEN-CATALOG-GAPS-R2); B1 waits for OQ-B1-TAX-STOCK",
+    "child sessions (D-241), 2026-12-04: BOOKING-DEPOSIT-ISSUED session_017o9EBfodh8vvonCswKdvdt (branch pkt/V1-BOOKING-DEPOSIT-ISSUED), KEY-JOURNEY-K session_017o9EBeLpsg75prkxEpbGNM (branch pkt/V1-KEY-JOURNEY-K)"
    ],
    "blocked_by": [],
-   "next_action": "two reviews of the CATALOG-GAPS slice (B1 B2 B3) at 840265716 (the last code commit; the .agent-control commit 72cdccc48 is dropped in the wave); then a web wave without its .agent-control commit; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6",
-   "since": "2026-12-02"
+   "next_action": "the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90); B1 waits for OQ-B1-TAX-STOCK",
+   "since": "2026-12-02",
+   "aliases": [
+    "BOOKING-DEPOSIT-ISSUED",
+    "KEY-JOURNEY-K"
+   ]
   },
   {
    "id": "PROD-FACTS-CHECK",
@@ -904,23 +917,26 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
-   "branch": "pkt/V1-GENOME-SURFACES-REVENUE-WEB",
-   "head": "ef679c5ea",
+   "branch": "pkt/V1-GENOME-SURFACES-REVENUE-WEB-R2",
+   "head": "19db51a75",
    "evidence": [
     "server half merged in wave M31, PR #256 (row P106-GENOME-SERVER)",
     "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings",
     "R&D record docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md (2026-12-03, traced not run): FU-KEY-ACTION-GENOME-PROJECTION is on main; the server half is on main, rewritten (M31); the web half is not on main and the branch web diff applies to main apart from two deleted v2 components; FU-GENOME-EVOLUTION-SURFACES (server) is not on main and was not tracked: follow-up FU-GENOME-EVOLUTION-SURFACES",
     "RND-M accepted in docs wave P24 (PR #435, merge 85ef61b8a); resume point row 1 in ORCHESTRATOR-STATE.md section 0",
-    "child session session_017o9EBeiGU1Gtp5y6o6dWs1 (D-241), 2026-12-04: RED 3f2510d9a (17 of 20 fail on main), fixture fix 242b6cdf9, GREEN 4cad8222c; web 586 files / 6273 tests, tsc 0, lint 0 errors; no new dependency"
+    "child session session_017o9EBeiGU1Gtp5y6o6dWs1 (D-241), 2026-12-04: RED 3f2510d9a (17 of 20 fail on main), fixture fix 242b6cdf9, GREEN 4cad8222c; web 586 files / 6273 tests, tsc 0, lint 0 errors; no new dependency",
+    "two-lens review ACCEPT at 4cad8222c; RETURN #273 7402554169",
+    "wave CI found the census ALLOWLIST unmeasured (RR-GATE-LEDGER-CENSUS): registered as shrink-only ledger web.genome_withheld_allowlist (19db51a75); review ACCEPT both lenses; RETURN addendum #273 7402734024; CI 35 green, enqueued 2026-12-04",
+    "merged in wave v1-genome-web, PR #445, merge aa1a3cd46 (2026-12-04)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-GENOME-SURFACES-REVENUE"
    ],
-   "next_action": "two reviews at 4cad8222c (the .agent-control commit ef679c5ea is dropped in the wave); then a web wave",
-   "since": "2026-12-03"
+   "next_action": "none: merged in wave v1-genome-web (PR #445); FU-GENOME-EVOLUTION-SURFACES (server lane) is tracked separately",
+   "since": "2026-12-04"
   },
   {
    "id": "V1-MONEY-OVERVIEW-OWED",
@@ -1004,21 +1020,63 @@
    "lane": "docs",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
-   "branch": "pkt/PHASE6-P0-DESIGNS",
-   "head": "9bdfcb151",
+   "branch": "pkt/V1-DOCS-P31",
+   "head": "76ff8a02e",
    "evidence": [
     "D-403 (#273 7398338492)",
-    "child session session_017o9EBgws57H1sqeULeK4Li, 2026-12-04: three design records and docs/key/mission-acceptance-criteria.json; agent-memory 93/93, agent-control 732 pass; proposes packet re-cuts (E3 net 0, E4 +4, KMA +2.5 points) and owner questions OQ-E3-01..04, OQ-E4-01..05, OQ-KMA-01..04"
+    "child session session_017o9EBgws57H1sqeULeK4Li, 2026-12-04: three design records and docs/key/mission-acceptance-criteria.json; agent-memory 93/93, agent-control 732 pass; proposes packet re-cuts (E3 net 0, E4 +4, KMA +2.5 points) and owner questions OQ-E3-01..05, OQ-E4-01..04, OQ-KMA-01..04",
+    "three review rounds: round 1 security REJECT (public text described current gaps), fixed by requirement-only wording and opaque ids E4-F1..F3 with the detail in a private brief; branch squashed to one commit; round 3 ACCEPT both lenses at ed015441e",
+    "plan re-cut on pkt/V1-DOCS-P31 by the design child session: 512 to 520 packets, 873 to 879.5 points (E3 0, E4 +4, KMA +2.5); KMA ids MT-07 and MT-01 keep their ids as part A",
+    "merged in docs wave V1-DOCS-P31, PR #449, merge e8850488b (2026-12-04); reviewed head 76ff8a02e"
    ],
    "blocked_by": [],
    "aliases": [
     "H1-E3-DISPATCH-BOOKING-DESIGN",
     "H1-E4-ENFORCEMENT-DESIGN",
-    "KMA-00-CRITERIA-SPEC"
+    "KMA-00-CRITERIA-SPEC",
+    "V1-DOCS-P31"
    ],
-   "next_action": "two reviews by reading; then a docs wave that also applies the accepted re-cuts to PROGRAMME-PLAN-001.json and adds the owner questions",
+   "next_action": "none: merged in docs wave V1-DOCS-P31 (PR #449); the owner questions it raised are in owner_queue",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "KEY-PASTE-BOX",
+   "title": "KEY where the work is: 'Paste the customer's message' on New quote, invoice and booking; 'Draft reminder' on overdue rows",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-KEY-PASTE-BOX",
+   "head": "c0b068577",
+   "evidence": [
+    "child build session started 2026-12-04 (D-241), tests first, no new dependency",
+    "merged in wave v1-key-paste-box, PR #447, merge 2ba9b8188 (2026-12-04); reviewed head c0b068577; minors in FU-KEY-PASTE-BOX-MINORS, which waits for OQ-KPB-01 to OQ-KPB-03"
+   ],
+   "blocked_by": [],
+   "aliases": [],
+   "next_action": "none: merged in wave v1-key-paste-box (PR #447); FU-KEY-PASTE-BOX-MINORS is tracked separately",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+   "title": "The booking page sends the chosen payment method and its own slug, and never confirms a payment that has not happened",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-BOOKING-PAGE-PAYMENT-METHOD",
+   "head": "50e46c302",
+   "evidence": [
+    "child build session started 2026-12-04 (D-241), tests first, no new dependency",
+    "merged in wave v1-booking-pay-method, PR #448, merge 63782475a (2026-12-04); reviewed head 50e46c302; minors in FU-BOOKING-PAY-METHOD-MINORS, which waits for OQ-BPM-01 to OQ-BPM-03"
+   ],
+   "blocked_by": [],
+   "aliases": [],
+   "next_action": "none: merged in wave v1-booking-pay-method (PR #448); FU-BOOKING-PAY-METHOD-MINORS is tracked separately",
    "since": "2026-12-04"
   }
  ],
@@ -3087,7 +3145,7 @@
    "size": "S",
    "priority": "P0",
    "source": "RND-N",
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-N-JOURNEYS-RED-18",
     "state": "done",
@@ -3123,7 +3181,7 @@
   },
   {
    "id": "FU-DOCS-P29-ORPHAN-COMMITS",
-   "title": "Earlier commits of the docs branches for waves P29 and P30 to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
+   "title": "Earlier commits of the docs branches for waves P29 and P30 and of the phase-6 designs branch to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
    "lane": "gate",
    "size": "S",
    "priority": "P1",
@@ -3185,6 +3243,123 @@
    "size": "XS",
    "priority": "P2",
    "source": "three child sessions, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-KEY-WS-TEXT-TYPE",
+   "title": "The realtime KEY chat path refuses a non-text message explicitly at its entry (today it fails closed through an error); from the P161 R4 review",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "P161 R4 review, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-GENOME-F1",
+   "title": "A private finding from the V1-GENOME-SURFACES-REVENUE web review (detail with the owner, not on GitHub, D-24)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-GENOME-WEB-MINORS",
+   "title": "Genome web minors: the constitution version history shows Withheld for a withheld version; the profile badge keeps null as null; the census also covers the remaining withheld fields; unmounted genome cards and the compact orb label",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-CATALOG-GAPS-MINORS",
+   "title": "Catalog-gaps minors: Edit on store-listing services; the store-listing create path and staffIds; the staff-link update inside one transaction; one default warehouse under concurrent product creates; the page banner treats an empty error as an error",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "JOURNEYS-GREEN catalog-gaps reviews, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-STATUS-GENOME-ID-ALIAS",
+   "title": "Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work: FU-GENOME-SURFACES-REVENUE (merged in #445 as V1-GENOME-SURFACES-REVENUE) and RR-KEY-SAFETY-POLICY (merged in #443 as P161); map the aliases or record the done commits so they read done",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P1",
+   "source": "P31 fix pass, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-KEY-PASTE-BOX-MINORS",
+   "title": "KEY paste box minors: bare clock times read as 24h; 'next <day>'; negation only directly before a date; fraction-like numeric dates and typed years; AI-tools flag cached per tab; fixed discount uncapped against the subtotal (server refuses); box text kept after a business switch; 10k vs 5k character limit; RevenueComposer does not pass businessId",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "KEY-PASTE-BOX round-2 reviews, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-BOOKING-PAY-METHOD-MINORS",
+   "title": "Booking page payment method minors: custom refusal text only when a method was chosen; tests that pin the pay-link check (off-site and malformed links not followed) and the more-than-one-link case; a PayPal mixed-cart test; share the pay-link check with OrderConfirmation; scope the e2e text check",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-SERVER-TEST-LINT-HEADROOM",
+   "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "JOURNEYS-GREEN wave CI, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-KMA-MT07-PART-A-MANIFEST",
+   "title": "Align the MT-07 record in docs/key/mission-acceptance-criteria.json and MISSION-ACCEPTANCE-CRITERIA.md section 4 with the plan's part A (level 5, dependencies ENFORCE-EXPENSES and ENFORCE-PROCUREMENT, negative control at the service door) before KMA-00-SPEC",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "source": "V1-DOCS-P31 review, 2026-12-04"
   }
  ],
  "owner_queue": [
@@ -4246,6 +4421,193 @@
     "FU-IA012-HUMAN-ROUTE-UNPINNED"
    ],
    "source": "IA-012 R9 private brief, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E3-01",
+   "question": "Is a location a branch OrgUnit (with added fields) or a new BusinessLocation table?",
+   "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it.",
+   "blocking": [
+    "H1-E3-DISPATCH-SCHEMA",
+    "KP2-PORTAL-LOCATIONS-SERVER"
+   ],
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E3-02",
+   "question": "May a staff member be linked to one sign-in (membership) so a technician sees \"my jobs\"?",
+   "default": "Yes, optional, at most one staff member per membership per business.",
+   "blocking": [
+    "H1-E3-DISPATCH-SCHEMA"
+   ],
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E3-03",
+   "question": "During the copy, a crew name that matches no staff member: create a staff member (uses a plan seat) or list it for the owner?",
+   "default": "List it; create nothing. The owner links or adds staff by hand.",
+   "blocking": [
+    "H1-E3-DISPATCH-SCHEMA"
+   ],
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E3-04",
+   "question": "Branch capacity: keep today's daily job count per branch, or a count per slot?",
+   "default": "Daily count per branch, as today; per-slot capacity is what staff availability already gives.",
+   "blocking": [],
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E3-05",
+   "question": "D-394 (13) keeps old continental-ops routes as aliases. The dispatch routes have no web callers. Drop their aliases?",
+   "default": "No: keep them, as D-394 (13) says, until the owner rules otherwise.",
+   "blocking": [],
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E4-01",
+   "question": "Product defaults when a business turns approvals on (section 4.3), including the currency coming from the business, not fixed in code.",
+   "default": "Accept 4.3.",
+   "blocking": [
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E4-02",
+   "question": "Hold or refuse: when a payment needs more approvals, is it saved and held (recommended) or refused outright?",
+   "default": "Hold.",
+   "blocking": [
+    "H1-E4-HOLD-RELEASE-CORE"
+   ],
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E4-03",
+   "question": "Refunds: do refunds count toward the same window cap as expenses for one counterparty?",
+   "default": "No: refunds have their own tiers and no window in the beta.",
+   "blocking": [
+    "H1-E4-ENFORCE-REFUNDS"
+   ],
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-E4-04",
+   "question": "Is raising a member's approval tier a reserved matter by default, or only when a business configures it?",
+   "default": "Only when configured; listed in both starter tables.",
+   "blocking": [
+    "H1-E4-ENFORCE-AUTHORITY-GRANTS"
+   ],
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KMA-01",
+   "question": "Thresholds for the scored tests (MT-04 values, MT-05 score, MT-12 margin).",
+   "default": "MT-04: 100 percent tags, 95 percent values, 30 or more tasks. MT-05 and MT-12: set when the converged runtime exists (Stage 4), from a measured baseline plus a margin the owner names then; until then the test reports INDETERMINATE, never pass.",
+   "blocking": [],
+   "source": "KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KMA-02",
+   "question": "MT-07 must reach L6, but Stage 2 closes before staging keys may exist. Is Stage 2 closed with MT-07 at L5?",
+   "default": "Yes: Stage 2 closes on KMA-MT-07-AUTHORITY (part A) at L5; KMA-MT-07B at L6 is required before Stage 3 closes.",
+   "blocking": [],
+   "source": "KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KMA-03",
+   "question": "MT-16 tolerance between the usage ledger and the provider bill.",
+   "default": "2 percent of the run total, and no single call missing.",
+   "blocking": [],
+   "source": "KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KMA-04",
+   "question": "One owning kernel per test, taken as the first kernel the plan lists (section 3).",
+   "default": "Accept. The kernel map packet (H2-KERNEL-MAP-CANON) may move a test, with a reviewed edit here.",
+   "blocking": [],
+   "source": "KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-GENOME-F7",
+   "question": "A private D-233 display question from the V1-GENOME-SURFACES-REVENUE web review (detail in the private brief).",
+   "default": "none: owner call under D-233",
+   "blocking": [],
+   "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KPB-01",
+   "question": "KEY paste box: should an ambiguous numeric date (both parts 12 or less, such as 03/04) be read as day/month?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-KEY-PASTE-BOX-MINORS"
+   ],
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KPB-02",
+   "question": "KEY paste box: should a bare clock time without am/pm be read as PM when that falls within business hours?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-KEY-PASTE-BOX-MINORS"
+   ],
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KPB-03",
+   "question": "KEY paste box: should the Draft reminder action show on Ready-to-send rows too, not only on overdue rows?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-KEY-PASTE-BOX-MINORS"
+   ],
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-BPM-01",
+   "question": "Booking page payment method: when a services-only booking has several pay links, should the page show all of them?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-BOOKING-PAY-METHOD-MINORS"
+   ],
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-BPM-02",
+   "question": "Booking page payment method: is the same-tab redirect to the single pay link intended?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-BOOKING-PAY-METHOD-MINORS"
+   ],
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-BPM-03",
+   "question": "Booking page payment method: should mixed service-and-product carts stay outside D-244?",
+   "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
+   "blocking": [
+    "FU-BOOKING-PAY-METHOD-MINORS"
+   ],
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
   }
  ]
 }

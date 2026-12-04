@@ -57,6 +57,8 @@ const net = vi.hoisted(() => ({
   /** What POST /site/storefront/public/:slug/checkout (the store order) answers. */
   orderAnswer: null as Record<string, unknown> | null,
   posts: [] as Array<{ path: string; body: unknown }>,
+  /** FU-BOOKING-PAGE-PAYMENT-METHOD: the booking methods the server refuses (400 PAYMENT_METHOD_NOT_OFFERED), as sent. */
+  refusedMethods: [] as string[],
   /** WEDGE-HIDE-STORE part 2: what the storefront read answers for storeCheckout (false: a business that does not sell). */
   storeCheckout: false as boolean | "fails",
 }));
@@ -89,7 +91,15 @@ vi.mock("@/lib/api", () => ({
   },
   apiPost: async ({ path, body }: { path: string; body: unknown }) => {
     net.posts.push({ path, body });
-    if (path === `/bookings/public/businesses/${BUSINESS.id}`) return { data: net.bookingAnswer, error: null };
+    if (path === `/bookings/public/businesses/${BUSINESS.id}`) {
+      // SWP-BOOKING-PAYMENT-GATE: the route refuses a method the business cannot take, with this body (no reason).
+      const sent = (body as { paymentMethod?: unknown }).paymentMethod;
+      if (typeof sent === "string" && net.refusedMethods.includes(sent)) {
+        const rawError = { code: "PAYMENT_METHOD_NOT_OFFERED", message: `${sent} is not offered by this business: choose another payment method` };
+        return { data: null, error: rawError.message, status: 400, rawError };
+      }
+      return { data: net.bookingAnswer, error: null };
+    }
     if (path === `/site/storefront/public/${SLUG}/checkout` && net.orderAnswer) return { data: net.orderAnswer, error: null };
     return { data: null, error: `not stubbed: ${path}` };
   },
@@ -135,12 +145,21 @@ vi.mock("../components/cart-drawer", () => ({
     </div>
   ),
 }));
-/** The checkout form, reduced to the submit it makes: the cart's one service, booked for a slot by `form`'s customer. */
-vi.mock("../components/checkout-flow", () => ({
-  CheckoutFlow: ({ cart, onSubmit }: { cart: Array<{ id: string; itemType: string }>; onSubmit: (d: unknown) => Promise<void> }) => (
+/**
+ * The checkout form, reduced to the submit it makes: the cart's one service, booked for a slot by `form`'s customer.
+ * A submit that throws shows its message, as the real form's error line does.
+ */
+vi.mock("../components/checkout-flow", async () => {
+  const { useState } = await vi.importActual<typeof import("react")>("react");
+  return { CheckoutFlow: ({ cart, onSubmit }: { cart: Array<{ id: string; itemType: string }>; onSubmit: (d: unknown) => Promise<void> }) => {
+    const [error, setError] = useState<string | null>(null);
+    return (
+    <>
+    {error && <p role="alert">{error}</p>}
     <button
       type="button"
       onClick={() => {
+        setError(null);
         void onSubmit({
           serviceBookings: Object.fromEntries(
             cart.map((c) => [`${c.id}_${c.itemType}`, { serviceId: c.id, serviceName: "v95q Consultation", staffId: "", date: "2026-12-01", time: "10:00", startIso: "2026-12-01T14:00:00.000Z" }]),
@@ -153,13 +172,15 @@ vi.mock("../components/checkout-flow", () => ({
           deliveryAddress: null,
           shippingZoneId: null,
           termsAccepted: true,
-        });
+        }).catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
       }}
     >
       Place booking
     </button>
-  ),
-}));
+    </>
+    );
+  } };
+});
 
 import PublicBookingPage from "../page";
 import { allowConsoleError } from "@/test/console-errors";
@@ -172,6 +193,7 @@ beforeEach(() => {
   net.bookingAnswer = {};
   net.orderAnswer = null;
   net.storeCheckout = false;
+  net.refusedMethods = [];
   Object.assign(form, DEFAULT_FORM);
   window.localStorage.clear();
   window.localStorage.setItem(`kf_cart_${SLUG}`, JSON.stringify([SERVICE]));
@@ -464,5 +486,96 @@ describe("WEDGE-HIDE-STORE part 2: a booking checkout keeps the store lines it d
       expect(window.localStorage.getItem(`kf_promo_${SLUG}`)).toBeNull();
       expect(storedRaw()).toBe("[]");
     });
+  });
+});
+
+/**
+ * FU-BOOKING-PAGE-PAYMENT-METHOD (D-244, D-245; carries SWP-BOOKING-PAYMENT-GATE's browser clauses). The public
+ * booking route refuses a method the business cannot take (400 PAYMENT_METHOD_NOT_OFFERED) and takes a provider
+ * method only with the store's own slug, but at e0f3ef218 this page sent no provider method and no slug: the gate was
+ * never asked, and a services-only checkout with PayPal was confirmed "Payment: PayPal" with nothing paid (BUG-037).
+ * Now the POST names the chosen method (the page's paymentMethodMap) and the route's own slug; a refusal is shown with
+ * "choose another payment method" and no confirmation; and a provider method on a services-only booking takes the
+ * customer to the booking's invoice pay link, never to a confirmation of a payment that has not happened.
+ */
+describe("FU-BOOKING-PAGE-PAYMENT-METHOD: the booking POST names the chosen method and the store's slug, and nothing unpaid is confirmed as paid", () => {
+  /** Opens the storefront and places the cart's service booking as `form`'s customer, without waiting for an outcome. */
+  async function placeTheBooking() {
+    render(<PublicBookingPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Checkout" }, { timeout: 3000 }));
+    await clickAndSettle(await screen.findByRole("button", { name: "Place booking" }));
+    await waitFor(() => expect(bookingPosts()).toHaveLength(1));
+  }
+  const PAY_LINK = "https://app.v95q.test/public/invoice/v95qPayLinkTokenAbcdefgh";
+
+  for (const [ui, wire] of [["paypal", "PAYPAL"], ["wipay", "WIPAY"], ["cash", "CASH"], ["bank_transfer", "BANK_TRANSFER"]] as const) {
+    it(`BPM-01 ${ui}: the booking POST sends paymentMethod ${wire} and the route's exact storefrontSlug`, async () => {
+      Object.assign(form, { paymentMethod: ui });
+      net.bookingAnswer = { success: true, bookingId: `v95q_bk_bpm01_${ui}` };
+      await placeTheBooking();
+      const body = bookingPosts()[0].body as { paymentMethod?: unknown; storefrontSlug?: unknown };
+      expect(body.paymentMethod).toBe(wire);
+      expect(body.storefrontSlug).toBe(SLUG);
+    });
+  }
+
+  it("BPM-02 a store that does not take PayPal: the 400 PAYMENT_METHOD_NOT_OFFERED is shown as 'choose another payment method', with no confirmation and no 'Payment: PayPal'", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    net.refusedMethods = ["PAYPAL"];
+    net.bookingAnswer = { success: true, bookingId: "v95q_bk_bpm02" };
+    await placeTheBooking();
+    expect(await screen.findByRole("alert", {}, { timeout: 3000 })).toHaveTextContent(/choose another payment method/i);
+    expect(screen.queryByRole("heading", { name: "Booking Confirmed!" })).not.toBeInTheDocument();
+    expect(screen.queryByText("PayPal")).not.toBeInTheDocument();
+    // Nothing was booked, so the cart still holds the service for another try.
+    expect(JSON.parse(window.localStorage.getItem(`kf_cart_${SLUG}`) ?? "[]")).toHaveLength(1);
+    expect(openSpy).not.toHaveBeenCalled();
+  });
+
+  it("BPM-03 control (sent since FU-L-061): a refused offline method (Cash turned off) is shown the same way and confirms nothing", async () => {
+    Object.assign(form, { paymentMethod: "cash" });
+    net.refusedMethods = ["CASH"];
+    await placeTheBooking();
+    expect(await screen.findByRole("alert", {}, { timeout: 3000 })).toHaveTextContent(/choose another payment method/i);
+    expect(screen.queryByRole("heading", { name: "Booking Confirmed!" })).not.toBeInTheDocument();
+  });
+
+  for (const ui of ["paypal", "wipay"] as const) {
+    it(`BPM-04 D-244 ${ui} on a services-only booking with an invoice: the customer is taken to the booking's invoice pay link, not shown a '${ui}' payment`, async () => {
+      Object.assign(form, { paymentMethod: ui });
+      net.bookingAnswer = { success: true, bookingId: `v95q_bk_bpm04_${ui}`, invoiceId: "v95q_inv_bpm04", invoiceUrl: PAY_LINK };
+      await placeTheBooking();
+      await waitFor(() => expect(openSpy).toHaveBeenCalledWith(PAY_LINK, "_self"));
+      expect(openSpy).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText(ui === "paypal" ? "PayPal" : "WiPay (Card)")).not.toBeInTheDocument();
+      // The checkout is complete: the booked service is not kept in the cart.
+      await waitFor(() => expect(window.localStorage.getItem(`kf_cart_${SLUG}`)).toBe("[]"));
+    });
+  }
+
+  it("BPM-04b D-244 a deposit booking with PayPal: the customer is taken to the deposit invoice's pay link", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    net.bookingAnswer = { success: true, bookingId: "v95q_bk_bpm04b", depositInvoiceId: "v95q_dep_bpm04b", depositInvoiceUrl: DEPOSIT_LINK };
+    await placeTheBooking();
+    await waitFor(() => expect(openSpy).toHaveBeenCalledWith(DEPOSIT_LINK, "_self"));
+  });
+
+  it("BPM-05 D-244 PayPal on a services-only booking with no invoice yet: the confirmation says no payment was taken, never 'Payment: PayPal'", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    net.bookingAnswer = { success: true, bookingId: "v95q_bk_bpm05" };
+    await placeTheBooking();
+    await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
+    expect(screen.queryByText("PayPal")).not.toBeInTheDocument();
+    expect(screen.getByText(/No payment was taken/)).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
+  });
+
+  it("BPM-06 control: Cash on a services-only booking is still confirmed with 'Payment: Cash / Manual' and opens nothing", async () => {
+    Object.assign(form, { paymentMethod: "cash" });
+    net.bookingAnswer = { success: true, bookingId: "v95q_bk_bpm06", invoiceId: "v95q_inv_bpm06", invoiceUrl: PAY_LINK };
+    await placeTheBooking();
+    await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
+    expect(screen.getByText("Cash / Manual")).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
   });
 });

@@ -16,6 +16,31 @@ import {
 import type { Service, StaffMember, Contact } from "./bookings-types";
 import { formatTime } from "./bookings-types";
 import { ContactSelect } from "@/components/contacts";
+import { PasteMessageBox, readBookingWhen, type QuoteDraft } from "@/components/key/paste-message-box";
+
+/** The words of a name or a message, lower-cased, for whole-word matching. */
+const wordsOf = (text: string) => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+const containsWords = (hay: string[], needle: string[]) =>
+  needle.length > 0 && hay.some((_, i) => needle.every((w, j) => hay[i + j] === w));
+
+/**
+ * KEY-PASTE-BOX: the service a drafted line names: the service listed from that catalog product, else the one whose
+ * name the line's text is, else the one service whose whole name the line's text contains ("Box braids, waist length").
+ * A fragment of a name never picks a service: "hair" picks neither Haircut nor Hair colour (review COR-R1-4).
+ */
+function serviceForDraft(draft: QuoteDraft, services: Service[]): Service | null {
+  for (const line of draft.lines) {
+    const byProduct = line.productId ? services.find((s) => s.sourceProductId && s.sourceProductId === line.productId) : undefined;
+    if (byProduct) return byProduct;
+    const text = wordsOf(line.description);
+    if (text.length === 0) continue;
+    const exact = services.filter((s) => wordsOf(s.name).join(" ") === text.join(" "));
+    if (exact.length === 1) return exact[0];
+    const near = services.filter((s) => containsWords(text, wordsOf(s.name)));
+    if (near.length === 1) return near[0];
+  }
+  return null;
+}
 
 interface BookingFormProps {
   services: Service[];
@@ -170,6 +195,50 @@ export default function BookingForm({
     }
   }, [bookingTime]);
 
+  /**
+   * KEY-PASTE-BOX: 'Paste the customer's message' picks the service from the same parse as New quote, and reads the
+   * date and time from the message here (readBookingWhen). What it cannot read it says, and leaves for the owner.
+   * Nothing is booked until the owner books it.
+   */
+  /** The date and time the message asks for, read here (readBookingWhen); the sentence says what was read and what was not. */
+  const applyWhen = (message: string): string[] => {
+    const said: string[] = [];
+    const when = readBookingWhen(message, new Date());
+    const todayStr = toDateStr(new Date());
+    const date = when.date && when.date >= todayStr ? when.date : null;
+    if (date) {
+      setBookingDate(date);
+      setWeekBase(new Date(date + "T12:00:00"));
+      said.push(`Date: ${new Date(date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}.`);
+    }
+    const slot = when.time ? TIME_SLOTS.find((t) => t.value === when.time) : undefined;
+    if (slot) {
+      setBookingTime(slot.value);
+      said.push(`Time: ${slot.label} ${slot.period}.`);
+    }
+    if (when.time && !slot) said.push("The time asked for is not one of the times below.");
+    const missing = [!date && "a date", !slot && "a time"].filter(Boolean);
+    if (missing.length > 0) {
+      said.push(`KEY could not read ${missing.join(" or ")} from the message; pick ${missing.length > 1 ? "them" : "it"} below.`);
+    }
+    return said;
+  };
+
+  /**
+   * KEY-PASTE-BOX: 'Paste the customer's message' picks the service from the same parse as New quote, and reads the
+   * date and time from the message here, also when the parse is refused or finds nothing (review COR-R1-2). What it
+   * cannot read it says, and leaves for the owner. Nothing is booked until the owner books it.
+   */
+  const applyDraft = (draft: QuoteDraft | null, message: string): string => {
+    const service = draft ? serviceForDraft(draft, services) : null;
+    if (service) setBookingServiceId(service.id);
+    return [
+      service ? `Service: ${service.name}.` : "KEY could not match a service from the message; pick one below.",
+      ...applyWhen(message),
+      "Check them, then book.",
+    ].join(" ");
+  };
+
   const isComplete = bookingDate && bookingTime && bookingServiceId && bookingStaffId;
 
   function handleSubmit() {
@@ -206,6 +275,7 @@ export default function BookingForm({
         )}
 
         <div className="p-4 space-y-4">
+          <PasteMessageBox businessId={null} products={null} onDraft={applyDraft} onNoDraft={(message) => applyDraft(null, message)} />
           <div>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5">

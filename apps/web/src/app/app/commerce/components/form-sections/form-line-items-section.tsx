@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { FileText, Plus, Minus } from "lucide-react";
 import { formatAmount } from "../../utils/commerce-utils";
 import { formNumber, lineAmount } from "@/lib/finance/document-amounts";
-import { Product } from "@/lib/client";
+import { Product, type Service } from "@/lib/client";
+import { linePickerValue, SERVICE_OPTION_PREFIX } from "../../hooks/use-line-item-handlers";
 import { InvoiceLineItem } from "../commerce-types";
 import { CATEGORIES } from "../commerce-types";
 import { SectionHeader } from "../billing-form-modal";
@@ -12,6 +13,7 @@ import { SectionHeader } from "../billing-form-modal";
 interface LineItem {
   id: string;
   productId?: string | null;
+  serviceId?: string | null;
   description?: string | null;
   quantity?: string | number | null;
   unitPrice?: string | number | null;
@@ -29,6 +31,8 @@ interface FormLineItemsSectionProps {
   items: LineItem[];
   currency: string;
   activeProducts: Product[];
+  /** CATALOG-GAPS (journey B3): the bookable services, listed after the products (pickerServices). */
+  services?: Service[];
   /** DECIMALS-WEB (D-166): each line's quantity error, by line id, said under its Qty field. */
   quantityErrors?: Record<string, string>;
   /** DECIMALS-WEB (D-166): the lines of a stock-tracked product, which take whole units (others take 0.01 steps). */
@@ -46,6 +50,7 @@ export function FormLineItemsSection({
   items,
   currency,
   activeProducts,
+  services = [],
   quantityErrors = {},
   wholeUnitLineIds,
   onAddItem,
@@ -77,7 +82,7 @@ export function FormLineItemsSection({
                 <div className="space-y-1">
                   <label className="text-[11px] text-muted-foreground">Product</label>
                   <select
-                    value={lineItem.productId ?? ""}
+                    value={linePickerValue(lineItem)}
                     onChange={(e) => onSelectProduct(lineItem.id, e.target.value)}
                     className="kf-input w-full text-sm"
                   >
@@ -85,6 +90,11 @@ export function FormLineItemsSection({
                     {activeProducts.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name} — {formatAmount(p.price, currency)}
+                      </option>
+                    ))}
+                    {services.map((sv) => (
+                      <option key={sv.id} value={`${SERVICE_OPTION_PREFIX}${sv.id}`}>
+                        {sv.name} — {formatAmount(sv.price, currency)}
                       </option>
                     ))}
                     <option value="__NEW__">+ New Item</option>

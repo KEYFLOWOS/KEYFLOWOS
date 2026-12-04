@@ -32,6 +32,7 @@ import { fetchStaffAvailability, setStaffAvailability, updateService, getBusines
 import { getCachedBusiness } from "@/lib/workspace";
 import { percentOf, roundMoney } from "@/lib/finance/document-amounts";
 import { toast } from "sonner";
+import { ServiceFormDialog } from "./service-form-dialog";
 
 const DAY_LABELS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -39,6 +40,8 @@ const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 interface CatalogCapacityTabProps {
   services: Service[];
   staff: StaffMember[];
+  /** Review F1: false when the page's staff read failed (the service form then keeps a service's stored staff). */
+  staffLoaded?: boolean;
   bookings: Booking[];
   staffForm: { name: string; email: string };
   setStaffForm: (fn: (f: { name: string; email: string }) => { name: string; email: string }) => void;
@@ -58,6 +61,8 @@ interface CatalogCapacityTabProps {
   onFocusServiceHandled?: () => void;
   /** A service this tab saved, as the server stored it. */
   onServiceUpdated?: (service: Service) => void;
+  /** CATALOG-GAPS (journey B2): a service made with New service, as the server stored it. */
+  onServiceCreated?: (service: Service) => void;
 }
 
 
@@ -877,7 +882,7 @@ function EmptyServicesState({ loading }: { loading: boolean }) {
     <EmptyState
       icon={Briefcase}
       title="No services yet"
-      description={loading ? "Loading services..." : "Add services from your Store to start accepting bookings."}
+      description={loading ? "Loading services..." : "Add your first service with New service, or list products from your Store."}
       actionLabel={loading ? undefined : "Go to Store"}
       actionIcon={Briefcase}
       onAction={loading ? undefined : () => { router.push("/app/store?tab=products"); }}
@@ -889,6 +894,7 @@ function EmptyServicesState({ loading }: { loading: boolean }) {
 export default function CatalogCapacityTab({
   services,
   staff,
+  staffLoaded = true,
   bookings,
   staffForm,
   setStaffForm,
@@ -904,12 +910,16 @@ export default function CatalogCapacityTab({
   focusServiceId,
   onFocusServiceHandled,
   onServiceUpdated,
+  onServiceCreated,
 }: CatalogCapacityTabProps) {
   const [setupTab, setSetupTab] = useState<"services" | "staff" | "availability" | "hours">("services");
   // The business currency; before the page has read it, the workspace's cached business, then the app default.
   const money = currency || getCachedBusiness()?.currency || "TTD";
   const [openDepositFor, setOpenDepositFor] = useState<string | null>(null);
   const [revealDepositFor, setRevealDepositFor] = useState<string | null>(null);
+  // CATALOG-GAPS (journey B2): New service (null service) or a service's Edit.
+  const [serviceForm, setServiceForm] = useState<{ open: boolean; service: Service | null }>({ open: false, service: null });
+  const closeServiceForm = useCallback(() => setServiceForm({ open: false, service: null }), []);
 
   // The deposit tip's door: once the services are loaded, open the named service's deposit editor (while rendering),
   // then tell the page it is handled, or say the service is gone (side effects, in an effect).
@@ -1061,15 +1071,38 @@ export default function CatalogCapacityTab({
               <h3 className="text-sm font-semibold">Services</h3>
               <span className="text-[10px] text-muted-foreground">({services.length})</span>
             </div>
-            <NextLink
-              href="/app/store?tab=products"
-              className="inline-flex items-center gap-1 text-[10px] hover:underline min-h-[36px] justify-center"
-              style={{ color: "hsl(var(--kf-accent2))" }}
-            >
-              <ExternalLink className="w-3 h-3" />
-              Manage in Store
-            </NextLink>
+            <div className="flex items-center gap-2">
+              <NextLink
+                href="/app/store?tab=products"
+                className="inline-flex items-center gap-1 text-[10px] hover:underline min-h-[36px] justify-center"
+                style={{ color: "hsl(var(--kf-accent2))" }}
+              >
+                <ExternalLink className="w-3 h-3" />
+                Manage in Store
+              </NextLink>
+              <button
+                type="button"
+                onClick={() => setServiceForm({ open: true, service: null })}
+                disabled={!businessId}
+                className="inline-flex items-center gap-1 px-3 text-xs font-semibold rounded-md min-h-[36px] disabled:opacity-50"
+                style={{ background: "hsl(var(--kf-accent1))", color: "white" }}
+              >
+                <Plus className="w-3.5 h-3.5" />
+                New service
+              </button>
+            </div>
           </div>
+
+          <ServiceFormDialog
+            open={serviceForm.open}
+            service={serviceForm.service}
+            staff={staff}
+            staffLoaded={staffLoaded}
+            businessId={businessId}
+            currency={money}
+            onClose={closeServiceForm}
+            onSaved={(saved, created) => (created ? onServiceCreated?.(saved) : onServiceUpdated?.(saved))}
+          />
 
           {services.length > 0 && staff.length === 0 && (
             <DependencyWarning
@@ -1088,14 +1121,15 @@ export default function CatalogCapacityTab({
                 const svc = service as Service & { bufferMins?: number | null; leadTimeMins?: number | null };
                 const isActive = monthCount > 0;
                 return (
-                  <div
+                  <article
                     key={service.id}
+                    aria-labelledby={`service-card-${service.id}`}
                     className="kf-card p-3 space-y-2 hover:ring-1 hover:ring-[hsl(var(--kf-accent1)/0.2)] transition-all"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <h4 className="text-xs font-semibold truncate">{service.name}</h4>
+                          <h4 id={`service-card-${service.id}`} className="text-xs font-semibold truncate">{service.name}</h4>
                           <div
                             className="w-1.5 h-1.5 rounded-full shrink-0"
                             style={{ background: isActive ? "hsl(var(--kf-success))" : "hsl(var(--muted-foreground) / 0.3)" }}
@@ -1103,9 +1137,20 @@ export default function CatalogCapacityTab({
                           />
                         </div>
                       </div>
-                      <span className="text-xs font-bold shrink-0" style={{ color: "hsl(var(--kf-accent1))" }}>
-                        {formatAmount(service.price, money)}
-                      </span>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span className="text-xs font-bold" style={{ color: "hsl(var(--kf-accent1))" }}>
+                          {formatAmount(service.price, money)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setServiceForm({ open: true, service })}
+                          aria-label={`Edit ${service.name}`}
+                          className="inline-flex items-center gap-1 px-2 text-[10px] rounded-md min-h-[32px] text-muted-foreground hover:text-foreground"
+                        >
+                          <Pencil className="w-3 h-3" />
+                          Edit
+                        </button>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2 text-[10px] text-muted-foreground flex-wrap">
@@ -1167,7 +1212,7 @@ export default function CatalogCapacityTab({
                       initialBuffer={svc.bufferMins ?? null}
                       initialLead={svc.leadTimeMins ?? null}
                     />
-                  </div>
+                  </article>
                 );
               })}
             </div>

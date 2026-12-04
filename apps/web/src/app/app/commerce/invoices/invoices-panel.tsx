@@ -81,6 +81,7 @@ import { useInvoiceForm } from "../hooks/use-invoice-form";
 import { useBusinessPreview } from "../hooks/use-business-preview";
 import { useBulkSelection } from "../hooks/use-bulk-selection";
 import { useLineItemHandlers } from "../hooks/use-line-item-handlers";
+import { useLineServices } from "../hooks/use-line-services";
 import { DateRangeFilter, filterByDateRange, DEFAULT_DATE_RANGE } from "../components/date-range-filter";
 import type { DateRange } from "../components/date-range-filter";
 import { BulkActionBar, exportToCsv } from "../components/bulk-action-bar";
@@ -392,9 +393,12 @@ export default function InvoicesPanel({
     invoiceSearch,
   );
 
+  // CATALOG-GAPS (journey B3): the business's bookable services are offered beside its products.
+  const lineServices = useLineServices(businessId);
   const { addItem: addInvoiceItem, removeItem: removeInvoiceItem, updateItem: updateInvoiceItem, selectProduct: selectProductForItem } = useLineItemHandlers(
     (updater) => setInvoiceForm((f) => ({ ...f, items: updater(f.items) })),
     products,
+    lineServices,
   );
 
   // Builds the canonical public invoice URL via the server payment-link
@@ -807,6 +811,7 @@ export default function InvoicesPanel({
         formError={formError}
         contacts={contacts}
         products={products}
+        services={lineServices}
         currency={currency}
         contactId={invoiceForm.contactId}
         onContactChange={(id) => setInvoiceForm((f) => ({ ...f, contactId: id }))}
