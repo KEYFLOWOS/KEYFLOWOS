@@ -28,7 +28,7 @@ import {
 import { moduleEvents } from "@/lib/module-events";
 import { showRefusal } from "@/lib/failure-kit";
 import { deleteContactsWithUndo } from "./contacts-bulk-delete";
-import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, type ContactEdit } from "@/components/contacts/contact-edit";
+import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, withSavedContact, type ContactEdit } from "@/components/contacts/contact-edit";
 
 /** One object for "no typed custom field values", so the form's props do not change between renders. */
 const NO_CUSTOM_FIELD_VALUES: Record<string, unknown> = {};
@@ -129,15 +129,28 @@ export function useContactActions({
       if (edit) {
         // FU-CONTACT-EDIT-DOOR: the mapping and the submit are the customer page's too (components/contacts/contact-edit.ts).
         let refusal: ContactFormRefusal | null = null;
-        const outcome = await saveContactEdit({ businessId, edit, formData, typedCustomFieldValues, onRefused: (said) => { refusal = said; } });
+        const outcome = await saveContactEdit({
+          businessId, edit, formData, typedCustomFieldValues,
+          onRefused: (said) => { refusal = said; },
+          // The row and the panel show the saved customer at once, from the server's answer.
+          onSaved: (saved) => {
+            setContacts((prev) => prev.map((c) => (c.id === edit.contactId ? withSavedContact(c, saved) : c)));
+            const shown = contactDetailRef.current;
+            if (shown?.contact && shown.contact.id === edit.contactId) {
+              setContactDetail({ ...shown, contact: withSavedContact(shown.contact, saved) });
+            }
+          },
+        });
         if (outcome === "refused") return refusal ?? false;
-        setShowAddForm(false);
-        setContactEdit(null);
         if (outcome === "saved") {
           void loadContacts();
-          void loadDetail(edit.contactId);
           toast.success("Contact updated");
+          // The form stays up until the panel has read the customer again, so Edit cannot be opened on values from
+          // before the save; should that read fail, the panel already shows what the save answered (onSaved).
+          await loadDetail(edit.contactId).catch(() => {});
         }
+        setShowAddForm(false);
+        setContactEdit(null);
       } else {
         const res = await createContact({
           businessId, ...contactWriteBody(formData, typedCustomFieldValues),

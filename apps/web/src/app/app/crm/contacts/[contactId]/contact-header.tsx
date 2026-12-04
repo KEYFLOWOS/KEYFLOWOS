@@ -59,7 +59,7 @@ function ContactUnavailableState({ error }: { error: string | null }) {
 
 export default function ContactHeader() {
   const { contactId } = useParams();
-  const { contact, detail, loading, error, refresh } = useContactDetailContext();
+  const { contact, detail, loading, error, refresh, applySaved } = useContactDetailContext();
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
   /**
@@ -93,7 +93,7 @@ export default function ContactHeader() {
       if (await saveContactStatus({ businessId, contactId: contactId as string, status: newStatus })) {
         toast.success(`Status updated to ${statusLabel(newStatus)}`);
         // The header shows what the server now holds, not what it read on arrival.
-        refresh();
+        void refresh();
       }
     } catch {
       toast.error("Failed to update status");
@@ -114,13 +114,20 @@ export default function ContactHeader() {
     setSavingEdit(true);
     try {
       let refusal: ContactFormRefusal | null = null;
-      const outcome = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues, onRefused: (said) => { refusal = said; } });
+      const outcome = await saveContactEdit({
+        ...contactEdit, formData, typedCustomFieldValues,
+        onRefused: (said) => { refusal = said; },
+        // The header shows the saved customer at once, from the server's answer.
+        onSaved: applySaved,
+      });
       if (outcome === "refused") return refusal ?? false;
-      setContactEdit(null);
       if (outcome === "saved") {
         toast.success("Contact updated");
-        refresh();
+        // The form stays up until the customer has been read again, so Edit cannot be opened on values from before
+        // the save; should that read fail, the page already shows what the save answered (applySaved).
+        await refresh();
       }
+      setContactEdit(null);
       return true;
     } catch {
       toast.error("Failed to save contact");

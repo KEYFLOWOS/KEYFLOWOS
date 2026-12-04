@@ -394,6 +394,11 @@ export async function saveContactEdit(input: {
   typedCustomFieldValues?: Record<string, unknown>;
   /** Called with the refusal when the outcome is "refused", for the form to show (ContactForm's onSubmit answer). */
   onRefused?: (refusal: ContactFormRefusal) => void;
+  /**
+   * Called with the customer the server answered with when the outcome is "saved": the caller shows it at once
+   * (withSavedContact), so nothing it opens before its re-read answers holds a value from before the save.
+   */
+  onSaved?: (saved: Record<string, unknown>) => void;
 }): Promise<ContactEditOutcome> {
   const update = contactUpdateOf(input.edit, input.formData, input.typedCustomFieldValues);
   if (Object.keys(update).length === 0) return "unchanged";
@@ -408,5 +413,18 @@ export async function saveContactEdit(input: {
   if (update.notesInternal === null && typeof res.data?.notesInternal === "string" && res.data.notesInternal.trim() !== "") {
     toast.warning("The internal note could not be emptied. Everything else was saved.");
   }
+  if (res.data) input.onSaved?.(res.data as unknown as Record<string, unknown>);
   return "saved";
+}
+
+/**
+ * A customer as shown, with what a save answered laid over it. The answer is the stored row; what the shown record
+ * holds beside it (figures the read adds) stays, and a key the answer does not carry changes nothing.
+ */
+export function withSavedContact<T extends object>(shown: T, saved: Record<string, unknown>): T {
+  const next: Record<string, unknown> = { ...(shown as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(saved)) {
+    if (value !== undefined && !UNSAFE_KEYS.has(key)) next[key] = value;
+  }
+  return next as T;
 }
