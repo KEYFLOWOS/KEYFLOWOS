@@ -62,10 +62,15 @@ function fixture({ headOverride = null, mergeTwice = false } = {}) {
     git('merge', '-q', '--no-ff', '-X', 'theirs', '-m', 'Merge pull request #11 from org/side', 'side');
   }
   if (mergeTwice) {
+    // A second round of the same wave, with its own reviewed fix of X's file and a re-recorded head: neither merge
+    // may be picked (round 4 review: taking either the oldest or the newest must fail SWG-03).
     git('checkout', '-q', 'wave/v1-w');
-    put('apps/web/y.tsx', 'export const y = 1;\n');
+    put('apps/web/x.tsx', 'export const x = 2;\n');
     git('add', '.');
-    git('commit', '-q', '-m', 'docs: more');
+    git('commit', '-q', '-m', 'fix(web): second round');
+    put(REC, rec(git('rev-parse', 'HEAD')));
+    git('add', '.');
+    git('commit', '-q', '-m', 'chore(agent-control): wave record v1-w, round 2');
     git('checkout', '-q', 'main');
     git('merge', '-q', '--no-ff', '-m', 'Merge pull request #10 from org/wave/v1-w', 'wave/v1-w');
   }
