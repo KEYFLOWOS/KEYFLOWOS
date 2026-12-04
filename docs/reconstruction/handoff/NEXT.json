@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "d4e188fa533910a6ae329f4826f8908ea1ca74ce"
+  "v1_main_sha": "e0f3ef2187f64c939d491ccbc4481fbe569b9116"
  },
  "actions": {
   "claude": {
@@ -9,14 +9,20 @@
     {
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); the owner answers of D-402 (4) to (8) apply; then add e2e-live to the gating verdict"
+     "stage": "review",
+     "next_action": "two reviews of the CATALOG-GAPS slice (B1 B2 B3) at 840265716 (the last code commit; the .agent-control commit 72cdccc48 is dropped in the wave); then a web wave without its .agent-control commit; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
      "priority": "P0",
-     "stage": "ready",
-     "next_action": "build the web half as RND-M section 6.1 (port the old branch web diff by patch, tests first, plus the surfaces it missed); needs a session that can run the web tests, type check and lint (this cloud session has no node_modules and cannot install)"
+     "stage": "review",
+     "next_action": "two reviews at 4cad8222c (the .agent-control commit ef679c5ea is dropped in the wave); then a web wave"
+    },
+    {
+     "id": "PHASE6-P0-DESIGNS",
+     "priority": "P0",
+     "stage": "review",
+     "next_action": "two reviews by reading; then a docs wave that also applies the accepted re-cuts to PROGRAMME-PLAN-001.json and adds the owner questions"
     },
     {
      "id": "BOARD-REFRESH",
@@ -28,7 +34,7 @@
      "id": "P161",
      "priority": "P1",
      "stage": "review",
-     "next_action": "proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0 (resume point row 3), then a server wave; resolve the P443 overlap keeping the tools-withheld gate"
+     "next_action": "confirmation review of R3 (ae8d5f647), then a server wave (wave/v1-p161) with CI green at the wave head; the later of P161 and P443 keeps the tools-withheld gate"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -145,6 +151,27 @@
     "default": "restrictive until ruled: the packet does not start and the four census rows stay open. Recommended answer: yes to both: that one fixture line only, with an r0_register AMEND row citing the ruling, reviewed like code, and proof:release0 run by the packet; and yes to the new manifest, which adds proof and edits no existing evidence"
    },
    {
+    "id": "OQ-B1-TAX-STOCK",
+    "blocks": [
+     "JOURNEYS-GREEN"
+    ],
+    "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)"
+   },
+   {
+    "id": "OQ-IA012-HUMAN-ROUTE",
+    "blocks": [
+     "FU-IA012-HUMAN-ROUTE-UNPINNED"
+    ],
+    "default": "phone-voice outbound is the human-called route"
+   },
+   {
+    "id": "OQ-IA012-LOOP-SENDS",
+    "blocks": [
+     "IA-012-B"
+    ],
+    "default": "pin in Packet B"
+   },
+   {
     "id": "OQ-RND-P-01",
     "blocks": [
      "FU-KEY-DIRECT-GATEWAY-METERING"
@@ -164,6 +191,13 @@
      "V1-E4-POLICY-STATES"
     ],
     "default": null
+   },
+   {
+    "id": "OQ-TG18H-KEY-LEG",
+    "blocks": [
+     "IA-012-A"
+    ],
+    "default": "no edit; R9 stops and asks (restrictive, holds now)"
    }
   ],
   "on_default": [
@@ -180,7 +214,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 3,
   "antigravity": 5
  },
  "pull": {
@@ -416,6 +450,16 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-E4-PRIVATE-FINDING-1",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-GENOME-CONCIERGE-PILLARS",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-IA012-HUMAN-ROUTE-UNPINNED",
     "priority": "P1",
     "state": "needed"
@@ -446,6 +490,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-CHILD-BRIEF-AGENT-CONTROL",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-EBUSY-SUPERVISOR-HARNESS",
     "priority": "P2",
     "state": "needed"
@@ -474,6 +523,11 @@
     "id": "FU-P161-ORPHAN-COMMIT",
     "priority": "P2",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-PIPELINE-STEP-LOG-PERSIST",
+    "priority": "P2",
+    "state": "needed"
    },
    {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
@@ -579,8 +633,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 129,
-  "owner_open": 12
+  "in_flight_open": 19,
+  "follow_ups_todo": 133,
+  "owner_open": 16
  }
 }
