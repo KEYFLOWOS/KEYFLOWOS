@@ -88,6 +88,8 @@ interface PublicBookingBody {
   depositAmount?: number;
   invoiceUrl?: string;
   depositInvoiceUrl?: string;
+  /** Set on an error answer (for example the 400 of a refused re-book). */
+  message?: string;
 }
 
 async function cleanup(): Promise<void> {
