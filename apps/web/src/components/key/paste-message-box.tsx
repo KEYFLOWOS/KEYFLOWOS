@@ -191,11 +191,24 @@ function upcoming(now: Date, month: number, day: number): Date | null {
 }
 
 /**
+ * A date written with its year (2 or 4 digits; 27 is 2027): that day, if the year has it and it has not passed.
+ */
+function onTypedDate(now: Date, typedYear: string, month: number, day: number): Date | null {
+  if (typedYear.length !== 2 && typedYear.length !== 4) return null;
+  const year = typedYear.length === 2 ? 2000 + Number(typedYear) : Number(typedYear);
+  if (month < 0 || month > 11 || day < 1 || day > 31) return null;
+  const d = new Date(year, month, day);
+  if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) return null;
+  return d < new Date(now.getFullYear(), now.getMonth(), now.getDate()) ? null : d;
+}
+
+/**
  * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
  * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
  * phrase ("may 2 of us", "march 3 people" are not dates). A numeric date is read day first (03/04 is 3 April, owner
- * ruling D-404 OQ-KPB-01), unless only the first number can be the month (04/13 is 13 April); never "24/7" or a
- * fraction such as "1/2 dozen".
+ * ruling D-404 OQ-KPB-01), unless only the first number can be the month (04/13 is 13 April), and in the year typed
+ * when there is one (03/04/27); never "24/7", "1/2 dozen" or a small fraction such as "3/4 of the cake" ("on 3/4" is
+ * a date).
  */
 function readDate(text: string, now: Date): Date | null {
   const found: Array<{ at: number; date: Date | null }> = [];
@@ -210,13 +223,18 @@ function readDate(text: string, now: Date): Date | null {
   each(new RegExp(`\\b${MONTH_WORD}\\s+(\\d{1,2})(?:(?:st|nd|rd|th)\\b|(?=\\s*(?:$|[,.!?;)]|at\\b|@)))`), (m) =>
     upcoming(now, MONTHS.indexOf(m[1].slice(0, 3)), Number(m[2])),
   );
-  each(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
+  each(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d+))?(?![\d/])(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
     const a = Number(m[1]);
     const b = Number(m[2]);
     if ((a === 24 && b === 7) || a === 0 || b === 0) return null;
-    if (b > 12 && a <= 12) return upcoming(now, a - 1, b);
-    // Day first otherwise, also when both numbers could be the month (03/04 is 3 April: owner ruling D-404, OQ-KPB-01).
-    return upcoming(now, b - 1, a);
+    // A small fraction (1/2, 3/4, 2/3) is an amount, unless it is written as a date: after "on", or with a year.
+    const fraction = /^[1-7]$/.test(m[1]) && /^[2-8]$/.test(m[2]) && a < b && m[3] === undefined;
+    if (fraction && !/\bon\s+$/.test(text.slice(Math.max(0, (m.index ?? 0) - 4), m.index ?? 0))) return null;
+    // Day first, also when both numbers could be the month (03/04 is 3 April: owner ruling D-404, OQ-KPB-01), unless
+    // only the first can be the month (04/13).
+    const [month, day] = b > 12 && a <= 12 ? [a - 1, b] : [b - 1, a];
+    if (m[3] === undefined) return upcoming(now, month, day);
+    return onTypedDate(now, m[3], month, day);
   });
   each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
     const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
