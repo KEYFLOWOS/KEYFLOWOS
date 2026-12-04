@@ -215,11 +215,13 @@ function upcoming(now: Date, month: number, day: number): Date | null {
 }
 
 /**
- * A date written with its year (2 or 4 digits; 27 is 2027): that day, if the year has it and it has not passed.
+ * A date written with its year (2 or 4 digits; 27 is 2027): that day, if the year has it, it has not passed and the
+ * year is at most 5 years ahead (31/12/99 is not 2099).
  */
 function onTypedDate(now: Date, typedYear: string, month: number, day: number): Date | null {
   if (typedYear.length !== 2 && typedYear.length !== 4) return null;
   const year = typedYear.length === 2 ? 2000 + Number(typedYear) : Number(typedYear);
+  if (year > now.getFullYear() + 5) return null;
   if (month < 0 || month > 11 || day < 1 || day > 31) return null;
   const d = new Date(year, month, day);
   if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) return null;
