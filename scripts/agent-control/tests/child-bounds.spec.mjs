@@ -257,6 +257,10 @@ test('scanner: rule 1 sees a sync call with no timeout, and nothing in comments,
     "mySpawnSync('w');",
     "spawnSync(\n  'multi',\n  ['line'],\n  { timeout: 1 },\n);",
     'const r = /spawnSync\\(/.test(x); spawnSync(r);',
+    "spawnSync('zero', [], { timeout: 0 });",
+    "spawnSync('undef', [], { timeout: undefined, cwd });",
+    "spawnSync('positional', [timeout]);",
+    "spawnSync('null', [], { timeout: null });",
   ].join('\n');
   assert.deepEqual(unboundedCalls(src), [
     { name: 'spawnSync', line: 1 },
@@ -265,6 +269,10 @@ test('scanner: rule 1 sees a sync call with no timeout, and nothing in comments,
     { name: 'spawnSync', line: 10 },
     { name: 'spawnSync', line: 11 },
     { name: 'spawnSync', line: 19 },
+    { name: 'spawnSync', line: 20 },
+    { name: 'spawnSync', line: 21 },
+    { name: 'spawnSync', line: 22 },
+    { name: 'spawnSync', line: 23 },
   ]);
 });
 
@@ -297,6 +305,7 @@ test('scanner: rule 3 sees every test( call site and whether it passes { timeout
     "// test('g', () => {})",
     "test('h', { timeout: 1, skip: 'x' }, () => {});",
     'test(name, fn);',
+    "test('i', { timeout: 0 }, () => {});",
   ].join('\n');
   assert.deepEqual(testSites(src), [
     { line: 1, bounded: false },
@@ -307,6 +316,7 @@ test('scanner: rule 3 sees every test( call site and whether it passes { timeout
     { line: 7, bounded: true },
     { line: 9, bounded: true },
     { line: 10, bounded: false },
+    { line: 11, bounded: false },
   ]);
 });
 
@@ -347,6 +357,15 @@ test('rule 2: nothing in the strict set awaits a child\'s exit outside stopChild
     for (const f of awaitedExits(read(rel))) found.push(`${rel}:${f.line} ${f.what}`);
   }
   assert.deepEqual(found, [], `use stopChild(child, label, ms) from ${STOP_HELPER}:\n${fmt(found)}`);
+});
+
+test('rule 2 saw every strict file to its end: an exit awaited at the end of each would be found', { timeout: 30000 }, () => {
+  const planted = "\nconst planted = new Promise((resolve) => { child.on('exit', resolve); });\n";
+  for (const rel of strictFiles()) {
+    const src = read(rel) + planted;
+    const lastLine = src.split('\n').length - 1;
+    assert.ok(awaitedExits(src).some((f) => f.line === lastLine), `${rel}: the scan did not reach the end of the file in code (a lexer misstate would hide rule 2)`);
+  }
 });
 
 test('rule 3: every test in tests/windows passes { timeout }', { timeout: 30000 }, () => {
