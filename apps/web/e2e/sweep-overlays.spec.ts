@@ -41,6 +41,21 @@ import { JOURNEY_VIEWPORTS } from "./journeys/harness-settings";
  *      header's New sits is that backdrop, and a tap there closes the dialog
  *      and opens no New menu over it.
  *
+ * FU-OVERLAY-LAYER-TABLE (page-level overlays join the layer table) adds,
+ * at 320, 375, 768, 1024 and 1440 px wide (the phone project measures 375
+ * and 320, the desktop 1440, 1024 and 768):
+ *
+ *  10. No header menu is covered by a page floating button: on KEY's page
+ *      with its voice panel open, the KEY voice button (jarvis-voice.tsx,
+ *      fixed bottom right; it had the z-40 literal, so it painted over the
+ *      header's menus) sits under the header's notifications panel, which on
+ *      a phone opens as a sheet from the bottom of the screen, and under the
+ *      New menu: every point of an open header menu that the button's box
+ *      overlaps is the menu's own.
+ *  11. A page dialog covers the header at every width: with the data-quality
+ *      settings open, the topmost element where the header's New sits is the
+ *      dialog's backdrop (now the table's modal layer).
+ *
  * Both viewports of the journey gate run: 1440x900 (the sweep's) and 375x812
  * (a phone, where the bottom bar covered the sheets' footers). It is live
  * only (E2E_LIVE=1, a production build, a real API and database: the journey
@@ -126,6 +141,55 @@ async function coverOf(what: string, locator: Locator): Promise<string[]> {
 
 /** The widths each project measures the header at (its own viewport first). */
 const HEADER_WIDTHS: Record<string, number[]> = { phone: [375, 360, 320], desktop: [1440, 1024, 768] };
+
+/** FU-OVERLAY-LAYER-TABLE's widths, split between the projects: together 320, 375, 768, 1024 and 1440. */
+const LAYER_WIDTHS: Record<string, number[]> = { phone: [375, 320], desktop: [1440, 1024, 768] };
+
+/**
+ * Where a page's floating control covers an open header menu: each point of a
+ * 6x6 grid over the overlap of the menu's box and the control's box whose
+ * topmost element is not inside the app header. Returns the findings and how
+ * many points it measured (an overlap of none measures nothing, and says so).
+ */
+async function menuCoverFindings(page: Page, label: string, menu: string, control: Locator): Promise<{ findings: string[]; measured: number }> {
+  const handle = await control.elementHandle();
+  if (!handle) return { findings: [`${label}: the page's floating button is not on the page`], measured: 0 };
+  return page.evaluate(
+    ({ label, menu, el }) => {
+      const header = document.querySelector("main header") as HTMLElement | null;
+      if (!header) return { findings: [`${label}: the app header is not on the page`], measured: 0 };
+      // The open menu: the header's own fixed or absolute panel that holds the given text, shown now.
+      const panels = Array.from(header.querySelectorAll<HTMLElement>("[role=menu], div")).filter((d) => {
+        const pos = getComputedStyle(d).position;
+        const box = d.getBoundingClientRect();
+        return (pos === "fixed" || pos === "absolute") && box.width > 40 && box.height > 40 && (d.textContent ?? "").includes(menu);
+      });
+      const panel = panels[panels.length - 1];
+      if (!panel) return { findings: [`${label}: the header's ${menu} panel is not open`], measured: 0 };
+      const a = panel.getBoundingClientRect();
+      const b = (el as HTMLElement).getBoundingClientRect();
+      const left = Math.max(a.left, b.left), right = Math.min(a.right, b.right);
+      const top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
+      if (right - left < 1 || bottom - top < 1) return { findings: [], measured: 0 };
+      const findings: string[] = [];
+      let measured = 0;
+      for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 6; j++) {
+          const x = left + ((right - left) * (i + 0.5)) / 6;
+          const y = top + ((bottom - top) * (j + 0.5)) / 6;
+          measured++;
+          const hit = document.elementFromPoint(x, y);
+          if (!hit || !header.contains(hit)) {
+            const by = hit ? (hit.closest("[aria-label]")?.getAttribute("aria-label") ?? `<${hit.tagName.toLowerCase()}>`) : "nothing";
+            findings.push(`${label}: the header's ${menu} is covered at (${Math.round(x)}, ${Math.round(y)}) by ${by}`);
+          }
+        }
+      }
+      return { findings, measured };
+    },
+    { label, menu, el: handle },
+  );
+}
 
 /**
  * What of the app header does not fit the screen at the page's current width:
@@ -308,6 +372,86 @@ for (const [project, viewport] of Object.entries(JOURNEY_VIEWPORTS)) {
         await panel.first().waitFor({ state: "hidden", timeout: 3_000 }).catch(() => {});
       }
       expect(findings, "header controls a user cannot reach (LAY-CR-1)").toEqual([]);
+    });
+
+    test("no header menu is covered by a page floating button: KEY's voice button sits under the notifications panel and the New menu at every width", async ({ page }, testInfo) => {
+      test.setTimeout(4 * 60_000);
+      test.skip(VARIANT === "key-disabled", "under KEY_DISABLED no KEY voice button renders (SWP-KEY-SHELL-SMOKE)");
+      await page.goto("/app/key");
+      await settle(page);
+      await closeKeyDrawerIfOpen(page);
+      await page.getByRole("button", { name: "Open voice panel" }).filter({ visible: true }).first().click();
+      const voice = page.getByRole("button", { name: "Open Jarvis voice" });
+      await expect(voice, "KEY's voice button, a page floating button").toBeVisible();
+      const findings: string[] = [];
+      let measured = 0;
+      for (const width of LAYER_WIDTHS[project]) {
+        await page.setViewportSize({ width, height: viewport.height });
+        await page.waitForTimeout(500);
+        const label = `${width}x${viewport.height}`;
+        if (await closeKeyDrawerIfOpen(page)) testInfo.annotations.push({ type: "key-drawer", description: `opened by itself before the ${label} measure` });
+        const header = page.locator("main header");
+
+        // Each menu opens with a tap on its button and closes with a tap at the same place (the bell toggles it on a
+        // desktop; on a phone the panel's own backdrop is there), so the page is never navigated by the closing tap.
+        const centre = async (button: Locator) => {
+          const box = await button.boundingBox();
+          if (!box) throw new Error(`${label}: a header button has no box`);
+          return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        };
+        for (const [menu, button, shown] of [
+          ["Notifications", header.getByRole("button", { name: "Notifications" }), header.getByText("Notifications", { exact: true })],
+          ["Contact", header.getByRole("button", { name: /^new\b/i }).filter({ visible: true }).first(), header.getByRole("menuitem", { name: /^contact/i })],
+        ] as const) {
+          const at = await centre(button);
+          await page.mouse.click(at.x, at.y);
+          const opened = await shown.filter({ visible: true }).first().waitFor({ state: "visible", timeout: 3_000 }).then(() => true, () => false);
+          if (!opened) {
+            findings.push(`${label}: a tap on the header's ${menu} button does not open its menu`);
+            continue;
+          }
+          const measure = await menuCoverFindings(page, label, menu, voice);
+          findings.push(...measure.findings);
+          measured += measure.measured;
+          await page.mouse.click(at.x, at.y);
+          await shown.filter({ visible: true }).first().waitFor({ state: "hidden", timeout: 3_000 }).catch(() => {});
+        }
+      }
+      testInfo.annotations.push({ type: "overlap-points", description: String(measured) });
+      expect(findings, "a page floating button over the header's menus (FU-OVERLAY-LAYER-TABLE)").toEqual([]);
+      // The phone's notifications sheet rises from the bottom over the button's place: the measure is not vacuous there.
+      if (project === "phone") expect(measured, "points where the phone's notifications sheet overlaps KEY's voice button").toBeGreaterThan(0);
+    });
+
+    test("a page dialog covers the header at every width: with the data-quality settings open, the topmost element where New sits is the dialog's backdrop", async ({ page }) => {
+      test.setTimeout(3 * 60_000);
+      await page.goto("/app/crm/data-quality");
+      await settle(page);
+      await closeKeyDrawerIfOpen(page);
+      await page.getByRole("button", { name: "Settings", exact: true }).filter({ visible: true }).first().click();
+      await expect(page.getByRole("heading", { name: "Data quality settings" }), "the data-quality settings dialog").toBeVisible();
+      const findings: string[] = [];
+      for (const width of LAYER_WIDTHS[project]) {
+        await page.setViewportSize({ width, height: viewport.height });
+        await page.waitForTimeout(400);
+        await closeKeyDrawerIfOpen(page);
+        const label = `${width}x${viewport.height}`;
+        const newButton = page.locator("main header").getByRole("button", { name: /^new\b/i }).filter({ visible: true }).first();
+        const box = await newButton.boundingBox();
+        if (!box) {
+          findings.push(`${label}: the header's New has no box`);
+          continue;
+        }
+        const topmost = await page.evaluate(({ x, y }) => {
+          const hit = document.elementFromPoint(x, y);
+          if (!hit) return "nothing";
+          if (hit.closest("main header")) return `the header's ${hit.closest("button")?.getAttribute("title") ?? hit.tagName.toLowerCase()}`;
+          const backdrop = Array.from(document.querySelectorAll("h2")).find((h) => h.textContent === "Data quality settings")?.closest(".fixed");
+          return backdrop && (hit === backdrop || backdrop.contains(hit)) ? "the dialog's backdrop" : `<${hit.tagName.toLowerCase()} class="${hit.getAttribute("class") ?? ""}">`;
+        }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+        if (topmost !== "the dialog's backdrop") findings.push(`${label}: where the header's New sits, the topmost element is ${topmost}, not the dialog's backdrop`);
+      }
+      expect(findings, "a page dialog under the header (FU-OVERLAY-LAYER-TABLE)").toEqual([]);
     });
 
     test("a page's own dialog covers the header: with the data-quality settings open, a tap on New closes the dialog and opens no New menu", async ({ page }) => {
