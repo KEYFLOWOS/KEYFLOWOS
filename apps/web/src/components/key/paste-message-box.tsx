@@ -104,6 +104,9 @@ export interface QuoteDraft {
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Beyond these a drafted line is not a real one: the quantity falls back to 1 and the price to 0 (review SEC-R1-3). */
+const MAX_QUANTITY = 100_000;
+const MAX_UNIT_PRICE = 10_000_000;
 const finite = (v: unknown): number | null => {
   const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v;
   return typeof n === "number" && Number.isFinite(n) ? n : null;
@@ -112,7 +115,7 @@ const finite = (v: unknown): number | null => {
 /**
  * The draft in an answer of ai-quote-from-conversation, read defensively: the model writes it. A product id the
  * catalog does not have is dropped (the line stays as text); a quantity is kept only when positive, a price never
- * below 0, and a discount only as PERCENT up to 100 or a positive FIXED amount. With `products` null (New booking,
+ * below 0 (and neither absurdly large), and a discount only as PERCENT up to 100 or a positive FIXED amount. With `products` null (New booking,
  * which has services, not the product catalog) the product id is kept as given, to match a service by.
  */
 export function normalizeQuoteDraft(raw: unknown, products: Pick<Product, "id">[] | null): QuoteDraft {
@@ -132,8 +135,8 @@ export function normalizeQuoteDraft(raw: unknown, products: Pick<Product, "id">[
       lines.push({
         productId,
         description,
-        quantity: q !== null && q > 0 ? q : 1,
-        unitPrice: price !== null && price > 0 ? price : 0,
+        quantity: q !== null && q > 0 && q <= MAX_QUANTITY ? q : 1,
+        unitPrice: price !== null && price > 0 && price <= MAX_UNIT_PRICE ? price : 0,
       });
     }
   }
@@ -152,14 +155,18 @@ export function normalizeQuoteDraft(raw: unknown, products: Pick<Product, "id">[
 /* The date and time a booking message asks for                        */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Weekday words. Only whole names and abbreviations that are not everyday words: "sun", "sat", "wed" and "mon"
+ * are words too ("the sun is out", "I sat down"), so they are not read as days (review COR-R1-1).
+ */
 const WEEKDAYS: Array<[RegExp, number]> = [
-  [/^sun(day)?$/, 0],
-  [/^mon(day)?$/, 1],
+  [/^sunday$/, 0],
+  [/^monday$/, 1],
   [/^tue(s|sday)?$/, 2],
-  [/^wed(nesday)?$/, 3],
+  [/^wednesday$/, 3],
   [/^thu(r|rs|rsday)?$/, 4],
   [/^fri(day)?$/, 5],
-  [/^sat(urday)?$/, 6],
+  [/^saturday$/, 6],
 ];
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
@@ -183,36 +190,47 @@ function upcoming(now: Date, month: number, day: number): Date | null {
   return d.getMonth() === month ? d : null;
 }
 
+/**
+ * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
+ * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
+ * phrase ("may 2 of us", "march 3 people" are not dates). A numeric d/m is read only when the numbers say which is
+ * the day (12/10 is not guessed), and never "24/7" or a fraction such as "1/2 dozen".
+ */
 function readDate(text: string, now: Date): Date | null {
-  if (/\btoday\b/.test(text)) return addDays(now, 0);
-  if (/\btomorrow\b/.test(text)) return addDays(now, 1);
-  const dayMonth = text.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH_WORD}\\b`));
-  if (dayMonth) return upcoming(now, MONTHS.indexOf(dayMonth[2].slice(0, 3)), Number(dayMonth[1]));
-  const monthDay = text.match(new RegExp(`\\b${MONTH_WORD}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`));
-  if (monthDay) return upcoming(now, MONTHS.indexOf(monthDay[1].slice(0, 3)), Number(monthDay[2]));
-  const numeric = text.match(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/);
-  if (numeric) {
-    const a = Number(numeric[1]);
-    const b = Number(numeric[2]);
-    // Day/month or month/day: read only when the numbers say which (12/10 is not guessed).
+  const found: Array<{ at: number; date: Date | null }> = [];
+  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null) => {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) found.push({ at: m.index ?? 0, date: read(m as RegExpExecArray) });
+  };
+  each(/\btoday\b/, () => addDays(now, 0));
+  each(/\btomorrow\b/, () => addDays(now, 1));
+  each(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH_WORD}\\b`), (m) =>
+    upcoming(now, MONTHS.indexOf(m[2].slice(0, 3)), Number(m[1])),
+  );
+  each(new RegExp(`\\b${MONTH_WORD}\\s+(\\d{1,2})(?:(?:st|nd|rd|th)\\b|(?=\\s*(?:$|[,.!?;)]|at\\b|@)))`), (m) =>
+    upcoming(now, MONTHS.indexOf(m[1].slice(0, 3)), Number(m[2])),
+  );
+  each(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    if ((a === 24 && b === 7) || a === 0 || b === 0) return null;
     if (a > 12 && b <= 12) return upcoming(now, b - 1, a);
     if (b > 12 && a <= 12) return upcoming(now, a - 1, b);
-    if (a === b) return upcoming(now, a - 1, a);
     return null;
-  }
-  for (const word of text.match(/\b[a-z]+\b/g) ?? []) {
-    const hit = WEEKDAYS.find(([re]) => re.test(word));
-    if (!hit) continue;
+  });
+  each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
+    const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
+    if (!hit) return null;
     // The coming one; the same weekday as today means next week's.
-    const ahead = (hit[1] - now.getDay() + 7) % 7 || 7;
-    return addDays(now, ahead);
-  }
-  return null;
+    return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
+  });
+  const negated = (at: number) => /\bnot\s+(?:on\s+)?$/.test(text.slice(Math.max(0, at - 12), at));
+  const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
+  return first?.date ?? null;
 }
 
 function readTime(text: string): string | null {
   if (/\b(noon|midday)\b/.test(text)) return "12:00";
-  const twelve = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
+  const twelve = text.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
   if (twelve) {
     let h = Number(twelve[1]);
     const m = twelve[2] ? Number(twelve[2]) : 0;
@@ -250,6 +268,11 @@ export interface PasteMessageBoxProps {
   products: Pick<Product, "id">[] | null;
   /** Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not). */
   onDraft: (draft: QuoteDraft, message: string) => string;
+  /**
+   * When the route refuses or finds no line: what the form can still read from the message itself (New booking's date
+   * and time), and the sentence saying so. Without it the box says it found nothing to add.
+   */
+  onNoDraft?: (message: string) => string;
   className?: string;
 }
 
@@ -257,7 +280,7 @@ const MAX_MESSAGE = 10000;
 const NOTHING_FOUND = "KEY could not find anything to add from this message. Fill in the form below as usual.";
 
 /** 'Paste the customer's message': renders nothing unless KEY may draft for this business. */
-export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft, className }: PasteMessageBoxProps) {
+export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft, onNoDraft, className }: PasteMessageBoxProps) {
   const businessId = givenBusinessId || getStoredBusinessId() || null;
   const key = useKeyEnabled();
   const available = useKeyDrafting(businessId, key.enabled);
@@ -267,12 +290,25 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   const [said, setSaid] = useState<string | null>(null);
   const [refused, setRefused] = useState<string | null>(null);
   const request = useRef(0);
+  const mounted = useRef(true);
+  /**
+   * The form's handlers as they are when the answer arrives, not when the owner pressed Draft (review COR-R1-3): a
+   * line typed or a client picked during the wait is the form's current state, and the draft is applied to that.
+   */
+  const handlers = useRef({ onDraft, onNoDraft });
+  useEffect(() => {
+    handlers.current = { onDraft, onNoDraft };
+  }, [onDraft, onNoDraft]);
   useEffect(() => {
     // An answer for another business, or after the box is gone, fills nothing.
     request.current += 1;
   }, [businessId]);
-  useEffect(() => () => {
-    request.current += 1;
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      request.current += 1;
+    };
   }, []);
 
   if (!available || !businessId) return null;
@@ -289,18 +325,24 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
       if (mine !== request.current) return;
       if (res.error || !res.data) {
         setRefused(`KEY could not draft from this message: ${res.error ?? "no answer"}.`);
+        const local = handlers.current.onNoDraft?.(text);
+        if (local) setSaid(local);
         return;
       }
       const d = normalizeQuoteDraft(res.data, products);
       if (d.lines.length === 0) {
-        setSaid(NOTHING_FOUND);
+        setSaid(handlers.current.onNoDraft?.(text) ?? NOTHING_FOUND);
         return;
       }
-      setSaid(onDraft(d, text));
+      setSaid(handlers.current.onDraft(d, text));
     } catch (err) {
-      if (mine === request.current) setRefused(`KEY could not draft from this message: ${err instanceof Error ? err.message : "error"}.`);
+      if (mine !== request.current) return;
+      setRefused(`KEY could not draft from this message: ${err instanceof Error ? err.message : "error"}.`);
+      const local = handlers.current.onNoDraft?.(text);
+      if (local) setSaid(local);
     } finally {
-      if (mine === request.current) setBusy(false);
+      // Always, while the box is there: a switch of business mid-draft must not leave it spinning (review SEC-R1-1).
+      if (mounted.current) setBusy(false);
     }
   };
 
