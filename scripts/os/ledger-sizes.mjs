@@ -115,6 +115,9 @@ export const LEDGERS = [
   // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
   { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
+  // V1-FU-CI-WINDOWS-PROOF-HANG (RND-CI-WINDOWS-HANG): spawnSync/execSync/execFileSync calls without a timeout in
+  // scripts/agent-control/tests outside the Windows proofs, their helpers and the stop path (those must all pass one).
+  { name: 'agent_control.unbounded_child_calls', file: 'scripts/agent-control/tests/child-bounds.spec.mjs', constant: 'UNBOUNDED_CHILD_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   // JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): the census's known violations of rules 2 to 4 and its rule 3
   // rulings only shrink. `property` is a dotted path into the JSON object (json-array: a missing path at base is
   // a new ledger, at head an error; a non-object root fails closed).
