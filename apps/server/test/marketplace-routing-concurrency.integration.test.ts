@@ -326,6 +326,7 @@ import path from 'path';
 import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -1316,7 +1317,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     expect(await market.getOrderToken(ID.biz, second.id)).toBe(other);
     const notFound = await market.getOrderToken(`${P}no_such_biz`, second.id).then(() => 200, (err: any) => err?.getStatus?.());
     expect(notFound).toBe(404);
-  });
+  }, raceBudget({ waits: 2, barrierMs: 40 * 50, maxWaitMs: 2 * 5_000 }));
   it('RC-09 (F-25, closed by the SEAMZ4-CR-1 lock order) two paid orders with the same tracked line routed at once, each held after reading the stock row until the other has read it: each reservation counts the other, 2 reserved (the second no longer writes reserved 1 over the first\'s)', async () => {
     const o1 = await paidOrder([ID.productA]);
     const o2 = await paidOrder([ID.productA]);
@@ -1403,7 +1404,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     expect(await routesOf(order.id)).toEqual(['LOCAL_STOCK:CANCELLED']);
     expect(await stockOf(ID.stockMLo), 'S_LO: 2 transferred in, nothing reserved').toBe(`${IN_STOCK + 2}/0`);
     expect(await stockOf(ID.stockMHi), 'S_HI: 2 transferred out').toBe('3/0');
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 
   it('RC-12 (Z4RV-CR-1) the same transfer, queued behind a holder on S_HI, while a purchase order with a line of M into S_LO\'s warehouse is received: no deadlock, both commit (2 moved, 5 received)', async () => {
     await setStock(ID.stockMHi, 5);
@@ -1418,7 +1419,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     expect(answers, '[transfer, receipt]').toEqual(['transferred', 'RECEIVED']);
     expect(await stockOf(ID.stockMLo), 'S_LO: 2 transferred in, 5 received').toBe(`${IN_STOCK + 2 + 5}/0`);
     expect(await stockOf(ID.stockMHi), 'S_HI: 2 transferred out').toBe('3/0');
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 
   it('RC-13 (Z4RV-CR-1) the same transfer, queued behind a holder on S_HI, while a paid order with a line of M is routed: no deadlock, the transfer commits and the order is routed on its first claim (reserved from S_LO)', async () => {
     await setStock(ID.stockMHi, 5);
@@ -1435,7 +1436,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     expect(await stockOf(ID.stockMHi), 'S_HI: 2 transferred out').toBe('3/0');
     // At 9645c474 routing lost its first claim to the deadlock and was routed on the retry.
     expect(claims, 'one routing claim').toHaveBeenCalledTimes(1);
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 
   it('RC-14 (Z4RV-CR-1) a delivery note fulfilled, a goods receipt posted and a stock count adjusted, each with lines [B, A], beside routing a paid order [A, B], each held after its first stock write: no deadlock, both commit, the order routed on its first claim with stock exact', async () => {
     let docSeq = 0;
@@ -1941,7 +1942,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
       'the same body twice (a double submit, a retry)': [[ID.biz, 3, 0, null, null, 'TTD']],
       'two bodies sending different fields': [[ID.biz, 3, 0, 1, 2.5, 'TTD']],
     });
-  });
+  }, raceBudget({ waits: 2, barrierMs: HOLD_WINDOW_MS, trials: 2 }));
 
   // The SEC-UPS-2 follow-up (a set wrote no stock movement and named no actor, took a quantity below reserved and let a
   // member set reserved by hand) was ruled by the owner (D-139) and is live as RC-45..RC-57 (W11-INV-SET-MOVEMENT, the
@@ -2236,7 +2237,7 @@ describe('W11-PO-LINES purchase order lines checked at create and at receipt (D-
     } finally {
       await resetBusinessStock();
     }
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 });
 
 /**

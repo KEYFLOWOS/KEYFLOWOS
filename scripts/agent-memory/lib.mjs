@@ -1751,7 +1751,7 @@ export function applyJourneyCensus(derived, redSteps, { unprovenSteps = null, st
 /** The verification file's list of packets G-ALIAS-5 may name without a check: [{ id, reason }]. It may only shrink. */
 export const G_ALIAS_5_KEY = 'g_alias_5_acknowledged';
 const G5_CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf', 'ci', 'build']);
-const PR_MERGE_RE = /^Merge pull request #\d+\b/;
+export const PR_MERGE_RE = /^Merge pull request #\d+\b/;
 
 /**
  * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6), STATUS-RECORDED-DELIVERY part 1. A v1 packet that does not read done and
@@ -1770,9 +1770,15 @@ const PR_MERGE_RE = /^Merge pull request #\d+\b/;
  * `firstParent`: Set of the ref's first-parent shas. `prMergeEligible` (optional Set): the PR merges whose message may
  * count. status.mjs passes the merges before PR_MERGE_CUTOFF, because a later merge message is written at merge time
  * and PR CI never sees it; later merges are counted through their wave records (D-404 (3)). Omitted: every one counts.
- * Returns { unacknowledged: [{ id, status, derived_from, evidence: [{ sha, form }] }], acknowledged: [id], errors: [msg] }.
+ *
+ * `pendingWaves` (optional, FU-G-ALIAS-5-PENDING-WAVE): [{ name, packets: [id], commits: [sha] }], the unmerged waves
+ * at the ref with the commits each will deliver (status.mjs readPendingWaves). A commit in `commits` is not evidence
+ * for a plan id that the same record lists exactly: the wave's merged record decides once it is merged. Such pairs
+ * are returned in `pending`. Nothing else is left out, and the status is not touched.
+ * Returns { unacknowledged: [{ id, status, derived_from, evidence: [{ sha, form }] }], acknowledged: [id], errors: [msg],
+ * pending: [{ id, wave, evidence: [{ sha, form }] }] }.
  */
-export function namedButNotCounted({ status, verification, history, firstParent, prMergeEligible = undefined }) {
+export function namedButNotCounted({ status, verification, history, firstParent, prMergeEligible = undefined, pendingWaves = null }) {
   const rows = status.packets;
   const planIds = new Set(rows.map((r) => r.id));
   const checked = new Set((verification?.checks ?? []).map((c) => c.id));
@@ -1790,6 +1796,18 @@ export function namedButNotCounted({ status, verification, history, firstParent,
   const candidates = rows.filter((r) => r.status !== 'done' && !checked.has(r.id));
   const candidateIds = new Set(candidates.map((r) => r.id));
   const hits = new Map();
+  // plan id => (sha => the pending wave that will deliver it)
+  const pendingById = new Map();
+  for (const w of pendingWaves ?? []) {
+    if (w?.kind === 'docs' || typeof w?.name !== 'string') continue;
+    for (const id of Array.isArray(w.packets) ? w.packets : []) {
+      if (!planIds.has(id)) continue;
+      const shas = pendingById.get(id) ?? new Map();
+      for (const x of Array.isArray(w.commits) ? w.commits : []) if (!shas.has(x)) shas.set(x, w.name);
+      pendingById.set(id, shas);
+    }
+  }
+  const pendingHits = new Map();
   for (const c of history ?? []) {
     const subject = String(c.subject ?? '');
     const body = String(c.body ?? '');
@@ -1814,7 +1832,10 @@ export function namedButNotCounted({ status, verification, history, firstParent,
       else if (isMerge && new RegExp(`pkt/V1-${escapeRe(id)}(?![A-Za-z0-9-])`).test(subject)) form = 'pkt-merge';
       else if (type === 'test' && names(subjectTokens, subject, id)) form = 'test';
       else if (code && (names(subjectTokens, subject, id) || names(allTokens, body, id))) form = type;
-      if (form) hits.set(id, [...(hits.get(id) ?? []), { sha: c.sha, form }]);
+      if (!form) continue;
+      const wave = pendingById.get(id)?.get(c.sha);
+      if (wave === undefined) hits.set(id, [...(hits.get(id) ?? []), { sha: c.sha, form }]);
+      else pendingHits.set(`${id}\0${wave}`, [...(pendingHits.get(`${id}\0${wave}`) ?? []), { sha: c.sha, form }]);
     }
   }
   const unacknowledged = [];
@@ -1831,7 +1852,17 @@ export function namedButNotCounted({ status, verification, history, firstParent,
     else if (row.status === 'done') errors.push(`${G_ALIAS_5_KEY}: ${id} reads done; remove the entry`);
     else if (!hits.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is named by no delivery-strength evidence; remove the entry`);
   }
-  return { unacknowledged, acknowledged: acknowledged.sort(), errors };
+  const pending = [...pendingHits]
+    .map(([key, evidence]) => ({ id: key.split('\0')[0], wave: key.split('\0')[1], evidence }))
+    .sort((a, b) => (a.id === b.id ? a.wave.localeCompare(b.wave) : a.id.localeCompare(b.id)));
+  return { unacknowledged, acknowledged: acknowledged.sort(), errors, pending };
+}
+
+/** What the guard left out for pending waves, one line per packet and wave. Information only: never a failure. */
+export function namedButNotCountedNotes(result) {
+  return (result.pending ?? []).map(
+    (x) => `G-ALIAS-5 (not a hit): ${x.id} is named by ${x.evidence.map((e) => `${e.form} ${e.sha.slice(0, 9)}`).join(', ')} of the unmerged wave ${x.wave}, whose record lists it. The merged record decides after the merge.`,
+  );
 }
 
 /** The guard's report, one line per problem. Empty when it passes. */

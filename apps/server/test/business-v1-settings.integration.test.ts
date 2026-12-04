@@ -115,6 +115,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -1058,7 +1059,7 @@ describe('BIZ-SETTINGS-ADMIN-DOOR the owner or an ADMIN with settings admin chan
       await resetBizA();
     }
     // Above the default: a write that never queues fails the lock-waiter wait (10 s) and still commits the holder.
-  }, 30_000);
+  }, raceBudget({ waits: 3, barrierMs: 10_000, maxWaitMs: 10_000 }));
 });
 
 describe('V1-63 a concurrent metaData writer cannot lose a setting (the business row lock)', () => {
@@ -1101,5 +1102,7 @@ describe('V1-63 a concurrent metaData writer cannot lose a setting (the business
     } finally {
       await resetBizA();
     }
-  });
+    // Three 10 s lock-waiter waits and two 10 s maxWaits (the holder, the later writer): vitest's 5 s default would
+    // end the case first, with its own message and the holder still open (V1-TEST-LOCK-PROBE-HELPER, RND-G P2.4).
+  }, raceBudget({ waits: 3, barrierMs: 10_000, maxWaitMs: 2 * 10_000 }));
 });

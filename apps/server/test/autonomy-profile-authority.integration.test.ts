@@ -74,6 +74,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -681,7 +682,7 @@ for (const pipeline of PIPELINES) {
       expect(res.status, describeBody(res)).toBe(409);
       expect(await profile(ID.bizA)).toEqual({ ...BASELINE[ID.bizA], globalKillSwitch: false, maxTierWithoutApproval: 3 });
       expect((await auditRows(ID.bizA)).length).toBe(prior);
-    });
+    }, raceBudget({ waits: 1, barrierMs: 10_000, maxWaitMs: 10_000 }));
 
     it("SEC-V103-1: an ADMIN's kill-switch release judged under a ceiling of 3 does not land once the OWNER has raised the ceiling to 4: 409, the kill switch stays on", async () => {
       const prior = (await auditRows(ID.bizA)).length;
@@ -693,7 +694,7 @@ for (const pipeline of PIPELINES) {
       expect(res.status, describeBody(res)).toBe(409);
       expect(await profile(ID.bizA)).toEqual({ ...BASELINE[ID.bizA], globalKillSwitch: true, maxTierWithoutApproval: 4 });
       expect((await auditRows(ID.bizA)).length).toBe(prior);
-    });
+    }, raceBudget({ waits: 1, barrierMs: 10_000, maxWaitMs: 10_000 }));
 
     it('SEC-V103-1 / SEC-V103-2, the race as the review ran it: the two ADMIN writes sent together never leave the kill switch off under a ceiling of 4, and the audit rows chain from the stored profile to the final one', async () => {
       const start: ProfileRow = { ...BASELINE[ID.bizA], globalKillSwitch: true, maxTierWithoutApproval: 4 };
