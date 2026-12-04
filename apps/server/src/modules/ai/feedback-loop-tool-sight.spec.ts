@@ -56,6 +56,13 @@ describe('GUARD-KEY-TOOL-SIGHT: the feedback loop judges a suggested step as the
     expect(h.created).toEqual([]);
   });
 
+  it('[FLTS-04] RED-BEFORE: an empty tool name does not skip the check (review round 8)', async () => {
+    const h = harness();
+    await h.apply({ toolName: '', action: 'draft_campaign_bundle', description: 'd', inputPayload: {} });
+    await h.apply({ toolName: null, action: '', description: 'd', inputPayload: { toolName: 'draft_campaign_bundle' } });
+    expect(h.created).toEqual([]);
+  });
+
   it('[FLTS-03] CONTROL: a v1 core step is stored', async () => {
     const h = harness();
     await h.apply({ toolName: 'create_task', action: 'Make a task', description: 'd', inputPayload: { title: 't' } });
