@@ -797,9 +797,14 @@ test.describe("journey G: sell online", () => {
       for (const tab of [/^share/i, /^launch/i, /^design/i, /preview/i]) {
         if (await preview.count()) break;
         const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
-        if (await door.count()) {
-          await door.first().click();
+        // FU-L-035: a closed drawer that stays mounted off-screen (the KF Store drawer, "Launch & First Revenue",
+        // components/keyflowos-store-drawer.tsx) also matches; it is visible to Playwright but cannot be clicked
+        // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be.
+        for (const candidate of await door.all()) {
+          if (!(await candidate.click({ trial: true, timeout: 3_000 }).then(() => true, () => false))) continue;
+          await candidate.click();
           await settle(page, 1_000);
+          break;
         }
       }
       await expect(preview.first(), `Your page has a preview of /book/${slug}`).toBeAttached();
