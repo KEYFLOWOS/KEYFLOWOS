@@ -799,9 +799,10 @@ test.describe("journey G: sell online", () => {
         const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
         // FU-L-035: a closed drawer that stays mounted off-screen (the KF Store drawer, "Launch & First Revenue",
         // components/keyflowos-store-drawer.tsx) also matches; it is visible to Playwright but cannot be clicked
-        // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be.
+        // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be. It
+        // waits as long as a plain click's usual wait, so a passing overlay (a toast) does not skip the real door.
         for (const candidate of await door.all()) {
-          if (!(await candidate.click({ trial: true, timeout: 3_000 }).then(() => true, () => false))) continue;
+          if (!(await candidate.click({ trial: true, timeout: 10_000 }).then(() => true, () => false))) continue;
           await candidate.click();
           await settle(page, 1_000);
           break;
