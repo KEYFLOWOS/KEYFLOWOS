@@ -152,15 +152,22 @@ export function treeRefMismatches(root, ref, paths) {
 
 /**
  * Guard G-ALIAS-5: every commit reachable from `ref` (all of history), newest first: [{ sha, parents, subject, body }].
- * Records are split on \x1e and fields on \x1f, which git does not put in a commit message it writes.
+ * Fields are split on NUL (-z, and %x00 between fields): git refuses NUL in a commit message, so a message cannot forge
+ * a record, unlike \x1e or \x1f, which it keeps. Fails closed: each record has exactly four fields, a 40-hex sha, and
+ * the record count equals git rev-list --count.
  */
 export function historyWithParents(root, ref) {
-  const raw = git(['log', '--format=%x1e%H%x1f%P%x1f%s%x1f%b', ref], root);
-  return raw
-    .split('\x1e')
-    .filter((r) => r.trim())
-    .map((r) => {
-      const [sha, parents, subject, ...body] = r.split('\x1f');
-      return { sha: sha.trim(), parents: parents.trim().split(' ').filter(Boolean), subject: subject ?? '', body: body.join('\x1f') };
-    });
+  const raw = git(['log', '-z', '--format=%H%x00%P%x00%s%x00%b', ref], root);
+  const parts = raw.split('\0');
+  if (parts.at(-1) === '') parts.pop();
+  if (parts.length % 4 !== 0) throw new Error(`git log ${ref}: ${parts.length} fields is not a whole number of commit records`);
+  const out = [];
+  for (let i = 0; i < parts.length; i += 4) {
+    const sha = parts[i].replace(/^\n/, '');
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`git log ${ref}: a record starts with ${JSON.stringify(sha.slice(0, 50))}, not a commit sha`);
+    out.push({ sha, parents: parts[i + 1].split(' ').filter(Boolean), subject: parts[i + 2], body: parts[i + 3] });
+  }
+  const count = Number(git(['rev-list', '--count', ref], root).trim());
+  if (out.length !== count) throw new Error(`git log ${ref}: read ${out.length} commits, rev-list counts ${count}`);
+  return out;
 }
