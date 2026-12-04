@@ -21,7 +21,7 @@ import { hubNav, isHubPage } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import type { HubNavItem, NavItem, NavSection, DrawerSurface } from "@/lib/nav-config";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
-import { sectionsForKey } from "./key-nav";
+import { sectionsForDesktopMore } from "./key-nav";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
 
 interface DesktopSidebarProps {
@@ -277,7 +277,8 @@ export function DesktopSidebar({
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
   const { enabled: keyEnabled } = useKeyEnabled();
-  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
+  // KEY-JOURNEY-K (D-402 (7)): no KEY section in the desktop More menu, KEY on or off (off was D-368's rule).
+  const visibleBuildSections = sectionsForDesktopMore(sectionsForOperationsAccess(buildSectionsIn, operationsAccess));
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
   return (
