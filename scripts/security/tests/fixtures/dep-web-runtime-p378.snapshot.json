@@ -1,0 +1,271 @@
+{
+  "description": "Snapshot of the high and critical advisory ranges npm reports for the undici and tmp lines (P378 / FU-L-093). Package names, advisory ids, severities and vulnerable ranges only. Severity cut: high and critical only; moderate and low advisories are deliberately left out (they belong to FU-L-092's register), so a refresh keeps that cut. Read once from npm bulk advisory endpoint over every published non-prerelease version of each package; the spec never reads the network. Refresh by re-reading the endpoint and replacing the advisories list.",
+  "read_on": "2026-12-04",
+  "source": "npm bulk advisory endpoint (/-/npm/v1/security/advisories/bulk), the source pnpm audit reads",
+  "packages": ["tmp", "undici"],
+  "advisories": [
+    {
+      "package": "tmp",
+      "id": "GHSA-7c78-jf6q-g5cm",
+      "severity": "high",
+      "vulnerable": ">=0.2.6 <0.2.7"
+    },
+    {
+      "package": "tmp",
+      "id": "GHSA-ph9p-34f9-6g65",
+      "severity": "high",
+      "vulnerable": "<0.2.6"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-2m5v-pch6-74hx",
+      "severity": "high",
+      "vulnerable": ">=4.0.0 <6.29.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-2m5v-pch6-74hx",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.30.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-2m5v-pch6-74hx",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.12.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-38rv-x7px-6hhq",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.5.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-4cwx-7wf7-3272",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.29.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-4cwx-7wf7-3272",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.9.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-4w7w-5xrc-9h26",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.30.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-4w7w-5xrc-9h26",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.12.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-f269-vfmq-vjvj",
+      "severity": "high",
+      "vulnerable": ">=6.0.0 <6.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-f269-vfmq-vjvj",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-hm92-r4w5-c3mj",
+      "severity": "high",
+      "vulnerable": ">=7.23.0 <7.28.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-hm92-r4w5-c3mj",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.2.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-pgw7-wx7w-2w33",
+      "severity": "high",
+      "vulnerable": ">=4.8.2 <=5.5.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-qq8j-7v2v-3rwp",
+      "severity": "high",
+      "vulnerable": ">=8.11.0 <8.11.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-qrxm-fqhp-jwvm",
+      "severity": "high",
+      "vulnerable": ">=4.2.1 <6.29.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-qrxm-fqhp-jwvm",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.30.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-qrxm-fqhp-jwvm",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.12.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-r6ch-mqf9-qc9w",
+      "severity": "high",
+      "vulnerable": "<5.19.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-rfgv-xxqx-mfg5",
+      "severity": "high",
+      "vulnerable": ">=6.7.0 <6.28.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-rfgv-xxqx-mfg5",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.29.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-rfgv-xxqx-mfg5",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.10.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-v9p9-hfj2-hcw8",
+      "severity": "high",
+      "vulnerable": "<6.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-v9p9-hfj2-hcw8",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vmh5-mc38-953g",
+      "severity": "high",
+      "vulnerable": ">=7.23.0 <7.28.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vmh5-mc38-953g",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.5.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vp8m-p9jh-q5pm",
+      "severity": "high",
+      "vulnerable": ">=8.10.0 <8.10.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vrm6-8vpv-qv8q",
+      "severity": "high",
+      "vulnerable": "<6.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vrm6-8vpv-qv8q",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.24.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vxpw-j846-p89q",
+      "severity": "high",
+      "vulnerable": "<6.27.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vxpw-j846-p89q",
+      "severity": "high",
+      "vulnerable": ">=7.0.0 <7.28.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-vxpw-j846-p89q",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.5.0"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-w293-vg96-wgc3",
+      "severity": "high",
+      "vulnerable": ">=7.24.1 <7.29.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-w293-vg96-wgc3",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.10.2"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-xjj6-f33q-929c",
+      "severity": "high",
+      "vulnerable": ">=6.23.0 <6.29.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-xjj6-f33q-929c",
+      "severity": "high",
+      "vulnerable": ">=7.18.0 <7.30.1"
+    },
+    {
+      "package": "undici",
+      "id": "GHSA-xjj6-f33q-929c",
+      "severity": "high",
+      "vulnerable": ">=8.0.0 <8.12.2"
+    }
+  ],
+  "consumers": {
+    "description": "Each lockfile consumer of a snapshot package with the range its own package.json declares (read from the installed package at main 1acd7ce5c). The lockfile records only resolved versions, so the declared range is fixed here; the spec checks that this list matches the lockfile consumer set.",
+    "edges": [
+      {
+        "consumer": "@vercel/node@5.10.2",
+        "dependency": "undici",
+        "package": "undici",
+        "declared": "5.28.4"
+      },
+      {
+        "consumer": "e2b@2.35.1",
+        "dependency": "undici",
+        "package": "undici",
+        "declared": "^7.28.0"
+      },
+      {
+        "consumer": "e2b@2.35.1",
+        "dependency": "undici8",
+        "package": "undici",
+        "declared": "npm:undici@8.8.0"
+      },
+      {
+        "consumer": "exceljs@4.4.0",
+        "dependency": "tmp",
+        "package": "tmp",
+        "declared": "^0.2.0"
+      },
+      {
+        "consumer": "jsdom@29.1.1",
+        "dependency": "undici",
+        "package": "undici",
+        "declared": "^7.25.0"
+      }
+    ]
+  }
+}
