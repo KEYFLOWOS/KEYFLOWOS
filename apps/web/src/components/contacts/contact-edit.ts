@@ -33,8 +33,8 @@ export interface ContactEdit {
   initialCustomFieldValues: Record<string, unknown>;
   /**
    * The entries of Contact.custom the form does not offer as fields: the server's own keys (SERVER_OWNED_CUSTOM_KEYS)
-   * and anything that is not text, a number or a boolean. `custom` is written whole, so they are sent back as they
-   * were, and a free field may not take one of their names (customFieldKeyRefusal).
+   * and anything that is not text, a number or a boolean. The form sends them back as they were whenever it sends
+   * `custom`, and a free field may not take one of their names (customFieldKeyRefusal).
    */
   preservedCustom: Record<string, unknown>;
   /** The names of the kept entries, for the form (one list per open edit, so its schema is built once). */
@@ -50,25 +50,26 @@ export type ContactUpdate = Omit<Parameters<typeof updateContact>[0], "businessI
 export type ContactEditOutcome = "saved" | "unchanged" | "refused";
 
 /**
- * The keys of Contact.custom the server writes or reads for itself (found by reading apps/server for writes into a
- * contact's `custom`; the list and where each comes from are in RND-CONTACT-EDIT-DOOR.md, section 11). They are kept
- * as they are and never offered as free custom fields: `custom` is written whole, so showing one as a text box would
- * let any member with crm write change it and would write it back as text (a favourite read with `=== true` stopped
- * being one; a referral credit was editable).
+ * The keys of Contact.custom the server writes or reads for itself (the list and where each comes from are in
+ * RND-CONTACT-EDIT-DOOR.md, section 11). The form keeps them as they are, with their values and types, and does not
+ * offer them as free custom fields. `birthday` is not here: nothing on the server writes it, it is the member's own
+ * entry, and it is an ordinary free field.
  */
 export const SERVER_OWNED_CUSTOM_KEYS: ReadonlySet<string> = new Set([
   // crm: the favourite toggle, the enrichment stamp, the manual relationship-health override
   "isFavorite", "enrichment", "relationshipHealthOverride",
-  // read by the flow summary and the momentum birthday check
-  "leadScore", "birthday",
-  // conversion: referrals and their rewards, lead magnets, the sales rep
+  // read by the flow summary
+  "leadScore",
+  // conversion: referrals and their rewards, lead magnets, the sales rep and its figures
   "referralCode", "referralSourceId", "referralRewardEarned", "referralRewardAmount", "referralRewardBalance",
   "referralRewardsEarned", "referralRewardInvoiceId", "referralRewardReferrerId", "referralRewardReferrerAmount",
-  "leadMagnetSource", "leadMagnetConvertedAt", "salesRepId",
+  "leadMagnetSource", "leadMagnetConvertedAt", "salesRepId", "openDealsValue",
   // public events: first-touch attribution
   "firstSource", "utmMedium", "utmCampaign", "firstReferrer", "firstLandingPath",
   // connect: where a form submission came from
   "externalFormId", "submissionId", "googleFormId", "googleFormResponseId",
+  // shopify: the customer a later order is matched by, and its figures
+  "shopifyCustomerId", "shopifyTotalSpent", "shopifyOrdersCount",
 ]);
 
 /** Names an object would read as its own machinery, never as an entry. */

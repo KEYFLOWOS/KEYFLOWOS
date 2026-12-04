@@ -1,12 +1,11 @@
 /**
  * FU-CONTACT-EDIT-DOOR, hardening 2: Contact.custom keeps its types, and the server's own keys are not free fields.
  *
- * `custom` is written whole. The edit form listed every text, number and boolean entry as a free "custom field" and
- * wrote the list back as trimmed strings whenever any custom field changed: a favourite customer (`isFavorite: true`,
- * read by the server with `=== true`) stopped being one after an edit of their LinkedIn link, a null entry was
- * dropped, and a referral credit amount was an editable text box. Now an untouched entry goes back with the value and
- * type it had; the keys the server writes itself are kept and never offered as fields; and a field the member names
- * after a kept key is refused in the form, in plain words.
+ * The edit form listed every text, number and boolean entry of `custom` as a free "custom field" and sent the list
+ * back as trimmed strings whenever any custom field changed: a favourite customer (`isFavorite: true`) stopped being
+ * one after an edit of their LinkedIn link, and a null entry was dropped. Now an untouched entry goes back with the
+ * value and type it had; the form keeps the server's own keys and does not offer them as fields; and a field the
+ * member names after a kept key is refused in the form, in plain words.
  *
  * Real here: the shared edit module and the contact form. Mocked: fetch (the form's custom field definitions).
  * Cases tagged RED-BEFORE fail before the fix.
