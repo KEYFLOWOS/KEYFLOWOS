@@ -469,8 +469,22 @@ test('SRD-05f: a ruling that another section (g) row withdraws, supersedes or re
   for (const later of ['D-700 is withdrawn.', 'The owner withdraws D-700.', 'D-700 is superseded by D-720.', 'Reverses D-700: build it.', 'D-700 is revoked.', 'D-700 is rescinded.', 'This overturns D-700.', 'D-700 is replaced.']) {
     assert.throws(() => build(p, { verification: v, buildMap: mapWith(row, `| D-720 | ${later} | none |`) }), /D-720/, later);
   }
-  // A later row that only cites the ruling (D-397 and D-399 cite D-394) does not undo it.
-  assert.equal(rowOf(build(p, { verification: v, buildMap: mapWith(row, '| D-720 | As D-700 ruled, the queue moves on. | none |') }), 'S0-X').status, 'done');
+  // Security review of bd7e53fc: no word list is complete, so every later ruled row that cites the ruling or names
+  // the packet must be listed in the check's later_rows_read, exactly. An unlisted one stops the check.
+  for (const later of ['D-700 no longer applies.', 'D-700 is lifted.', 'Ignore D-700.', 'D-700 falls away.', 'S0-X is needed after all.', 'As D-700 ruled, the queue moves on.']) {
+    assert.throws(() => build(p, { verification: v, buildMap: mapWith(row, `| D-720 | ${later} | none |`) }), /D-720/, later);
+  }
+  // Listed, a later row that only cites the ruling (as D-397 and D-399 cite D-394) does not undo it.
+  const cites = mapWith(row, '| D-720 | As D-700 ruled, the queue moves on. | none |');
+  assert.equal(rowOf(build(p, { verification: ver(moot('S0-X', 'D-700', { later_rows_read: ['D-720'] })), buildMap: cites }), 'S0-X').status, 'done');
+  // The list must match exactly: a missing, extra or earlier row, or a malformed list, stops it.
+  for (const bad of [[], ['D-720', 'D-721'], ['D-699', 'D-720'], 'D-720', [720]]) {
+    assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700', { later_rows_read: bad })), buildMap: cites }), /later_rows_read/, JSON.stringify(bad));
+  }
+  // A listed row that withdraws the ruling still stops it.
+  assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700', { later_rows_read: ['D-720'] })), buildMap: mapWith(row, '| D-720 | D-700 is withdrawn. | none |') }), /D-720/);
+  // A cited id with two ruled rows is ambiguous.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith(row, '| D-700 | D-700 is withdrawn. | none |') }), /D-700/);
   // The heading must be a dated "Owner rulings, YYYY-MM-DD" heading.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Owner rulings proposed (not ruled)') }), /section \(g\)/);
 });
@@ -478,13 +492,15 @@ test('SRD-05f: a ruling that another section (g) row withdraws, supersedes or re
 test('SRD-05d (F1): the real build map: D-394 rules S0-SEC-LANE-DEPLOY moot, D-172 does not', () => {
   const real = fs.readFileSync(path.join(root, lib.BUILD_MAP_PATH), 'utf8');
   const rulings = lib.sectionGRulings(real);
-  const check = (ruling) => lib.mootRulingError({ id: 'S0-SEC-LANE-DEPLOY', verdict: 'MOOT', ruling }, rulings);
-  assert.equal(check('D-394'), null);
-  assert.match(String(check('D-172')), /moot/);
-  // No other ruled row of section (g) rules a not-done plan packet moot through this route by accident: only D-394 rules any packet moot.
+  const check = (ruling, extra = {}) => lib.mootRulingError({ id: 'S0-SEC-LANE-DEPLOY', verdict: 'MOOT', ruling, ...extra }, rulings);
+  // D-397 and D-399 cite D-394 later: the check must list them, and then it passes.
+  assert.equal(check('D-394', { later_rows_read: ['D-397', 'D-399'] }), null);
+  assert.match(String(check('D-394')), /D-397.*D-399|later_rows_read/);
+  assert.match(String(check('D-172', { later_rows_read: [] })), /moot|later_rows_read/);
+  // Only D-394 holds a sentence that rules any plan packet moot.
   const planIds = readPlanIds();
   const mootable = [];
-  for (const r of rulings) for (const id of planIds) if (lib.mootRulingError({ id, verdict: 'MOOT', ruling: r.id }, rulings) === null) mootable.push(`${r.id}:${id}`);
+  for (const r of rulings) for (const id of planIds) if (lib.rowRulesMoot(`${r.text} | ${r.effect}`, id)) mootable.push(`${r.id}:${id}`);
   assert.deepEqual([...new Set(mootable)].sort(), ['D-394:S0-SEC-LANE-DEPLOY']);
 });
 const readPlanIds = () => JSON.parse(fs.readFileSync(path.join(root, lib.PLAN_PATH), 'utf8')).packets.map((x) => x.id);
