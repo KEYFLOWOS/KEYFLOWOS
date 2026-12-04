@@ -148,7 +148,8 @@ export function OrderConfirmation({
 }: Props) {
   const steps = isOrder ? orderTimelineSteps : timelineSteps;
   // Only the customer's token pages are opened (the shared pay-link check). FU-BOOKING-PAY-METHOD-MINORS
-  // (OQ-BPM-01): a booking with several pay links shows every one of them, each labelled "booking n of N".
+  // (OQ-BPM-01): a booking with several pay links shows every one of them, each labelled "(n of N)": n counts the
+  // pay links shown, not the bookings (a booking with no link, or two sharing one, is not numbered).
   const bookingInvoiceUrls = tokenPayLinks(bookingResults);
   // V1-AR-ACCESS-1 (C-1): the public order read is keyed by the order id AND the customer's email.
   const orderLink =
@@ -564,7 +565,7 @@ export function OrderConfirmation({
                 // V1-28 (D-07): the customer's token page (payment state and receipt), never the operator's
                 // authenticated receipt (401).
                 onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
-                aria-label={of ? `View invoice and receipt, booking ${idx + 1} of ${bookingInvoiceUrls.length}` : "View invoice and receipt"}
+                aria-label={`View invoice and receipt${of}`}
                 className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
                 style={linkButtonStyle}
               >
