@@ -563,6 +563,26 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
     ]);
   });
 
+  it('[C08b] race-budget scanner self-test: a polling wait of any name, a holder opened in a helper, for-of and <= loops count; an unknown loop bound is reported', () => {
+    const planted = raceCases('apps/server/test/planted2.integration.test.ts', [
+      'const PIPES = [1, 2, 3];',
+      'async function untilWaiting(pid: number) { const deadline = Date.now() + 15_000; while (Date.now() < deadline) { await new Promise((r) => setTimeout(r, 25)); } return pid; }',
+      'async function hold(id: string) { let ready!: () => void; const p = new Promise<void>((r) => { ready = r; }); db.$transaction(async () => { ready(); await p; }, { maxWait: 10_000, timeout: 30_000 }); return { id, p }; }',
+      'async function landBetween(pid: number) { await untilWaiting(pid); return pid; }',
+      "it('helper holder and until', async () => { await hold('a'); await untilWaiting(1); await untilWaiting(2); });",
+      "it('for of', async () => { for (const p of PIPES) { await hold('b'); await landBetween(p); } }, 60_000);",
+      "it('inclusive', async () => { for (let i = 1; i <= 2; i++) await untilWaiting(i); }, 40_000);",
+      "it('unknown bound', async () => { for (let i = 0; i < n(); i++) await untilWaiting(i); });",
+      "it('not a wait', async () => { const later = new Date(Date.now() + 86_400_000); await save(later); });",
+    ].join('\n'), raceBudget);
+    expect(planted.map((c) => [c.key.split('::')[1], c.budgetMs, c.timeoutMs, c.unresolved])).toEqual([
+      ['helper holder and until', 10_000 + 2 * 15_000, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['for of', 3 * (10_000 + 15_000), 60_000, []],
+      ['inclusive', 2 * 15_000, 40_000, []],
+      ['unknown bound', 15_000, VITEST_DEFAULT_TIMEOUT_MS, ['loop bound (line 8)']],
+    ]);
+  });
+
   it('[C08] every race case has a timeout covering its barrier waits (RND-G P2.4)', () => {
     const all: RaceCase[] = [];
     for (const abs of walk(TEST_DIR).filter((f) => f.endsWith('.test.ts')).sort()) {

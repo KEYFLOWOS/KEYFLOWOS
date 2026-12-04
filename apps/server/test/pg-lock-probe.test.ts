@@ -132,8 +132,8 @@ describe('pg-lock-probe: waiters by lock mode', () => {
     expect(matchesLockMode(SEED_AT_FOREIGN_KEY, INSERT)).toBe(false);
     // A row-lock waiter on the business row that wrote no blueprint row is no seed.
     expect(matchesLockMode(SEED_AT_FOREIGN_KEY.filter((l) => !l.relation?.startsWith('business_blueprints')), INSERT_AT_FOREIGN_KEY)).toBe(false);
-    // INSERT … ON CONFLICT can wait on another inserter's speculative-insertion token (pg_locks).
-    expect(matchesLockMode([lock('relation', 'business_blueprints', 'RowExclusiveLock', true), lock('speculative token', null, 'ShareLock', false)], INSERT)).toBe(true);
+    // INSERT … ON CONFLICT can wait on another inserter's speculative-insertion token: pg_locks names it 'spectoken'.
+    expect(matchesLockMode([lock('relation', 'business_blueprints', 'RowExclusiveLock', true), lock('spectoken', null, 'ShareLock', false)], INSERT)).toBe(true);
   });
 
   it('refuses an incomplete spec rather than matching everything', () => {
