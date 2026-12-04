@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-sales-orders-tab"
+reviewed_head: "e4a170ece0d077af2fd0a7ec1cad22713ee31b43"
+control_room_issue: 273
+packets:
+  - "SALES-ORDERS-TAB"
+return_comments:
+  - 7424868990
+reviews:
+  - reviewer_id: "claude-sot-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e4a170ece0d077af2fd0a7ec1cad22713ee31b43"
+  - reviewer_id: "claude-sot-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e4a170ece0d077af2fd0a7ec1cad22713ee31b43"
