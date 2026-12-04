@@ -355,7 +355,10 @@ export default function BookingsPage() {
       setBookings(bookingsRes.data ?? []);
       setServices(servicesRes.data ?? []);
       setStaff(staffRes.data ?? []);
-      setStaffLoaded(!staffRes.error);
+      // Review R2 F1: loaded means the read answered. apiGet's every answer that worked carries error null; a failed
+      // read with no message carries its statusText, which is "" over HTTP/2 (a gateway 502/503/504), so the
+      // truthiness of the error text cannot decide it.
+      setStaffLoaded(staffRes.error == null);
       setContacts(contactsRes.data?.contacts ?? []);
       setStats(statsRes.data ?? null);
       setScheduleHealth(healthRes.data ?? null);
@@ -368,6 +371,8 @@ export default function BookingsPage() {
       logError("Failed to load bookings data", e);
       setError("Failed to load data. Please try refreshing.");
       setStaffLoaded(false);
+      // Review R2 F2: no staff list from an earlier load stands in for the business's staff after a failed one.
+      setStaff([]);
     } finally {
       setLoading(false);
     }
