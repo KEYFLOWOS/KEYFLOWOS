@@ -217,8 +217,8 @@ describe("FU-QUOTE-EDIT-SAVE A: the draft's detail offers Edit", () => {
     expect(notesField().value).toBe(NOTES);
     expect(descriptions().map((d) => d.value)).toEqual(["Wedding cake, 3 tier", "Cupcakes"]);
     expect(expiryField().value).toBe("2099-06-30");
-    // The detail is gone: the editor is the one dialog left.
-    expect(screen.queryByRole("button", { name: "Edit quote" })).toBeNull();
+    // The detail leaves (its exit animation runs first): the editor is the one dialog left.
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Edit quote" })).toBeNull());
   });
 
   it("QES-02 control: the detail of a SENT or an ACCEPTED quote offers no Edit quote", async () => {

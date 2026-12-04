@@ -55,6 +55,7 @@ import {
 
 import { formatAmount } from "../utils/commerce-utils";
 import { firstQuantityError } from "@/lib/finance/document-amounts";
+import { isDescribedLine, isSendablePrice, quoteSaveRefusal } from "./quote-save-refusal";
 import { useCommerceSearch } from "../hooks/use-commerce-search";
 import type { ReactNode } from "react";
 import { DateRangeFilter, filterByDateRange, DEFAULT_DATE_RANGE } from "../components/date-range-filter";
@@ -411,29 +412,16 @@ export default function QuotesPanel({
 
   async function handleExtendExpiry(quote: Quote, newDate: string) {
     if (!businessId || !newDate) return;
-    const res = await updateQuote({
-      businessId,
-      quoteId: quote.id,
-      contactId: quote.contactId,
-      items: (quote.items ?? []).map((item) => ({
-        description: item.description,
-        quantity: item.quantity,
-        unitPrice: item.unitPrice,
-        productId: item.productId || undefined,
-      })),
-      expiryDate: newDate,
-      taxRate: quote.taxRate ?? 0,
-      discountType: quote.discountType as "PERCENT" | "FIXED" | undefined,
-      discountValue: quote.discountValue ?? undefined,
-      notes: quote.notes || undefined,
-    });
+    // FU-QUOTE-EDIT-SAVE (B1, B2): the expiry only. It sent the customer, every line and the tax back as well, so a
+    // draft whose customer or catalog item was deleted since could not be extended; the server keeps what is not sent.
+    const res = await updateQuote({ businessId, quoteId: quote.id, expiryDate: newDate });
     if (res.data) {
       setQuotes((q) => q.map((qItem) => (qItem.id === quote.id ? res.data! : qItem)));
       setSelectedQuote(res.data);
       setExtendDate("");
       toast.success("Quote expiry extended");
     } else {
-      toast.error("Failed to extend expiry");
+      toast.error(quoteSaveRefusal(res).replace(/^Quote not saved/, "Expiry not extended"));
     }
   }
 
@@ -497,17 +485,31 @@ export default function QuotesPanel({
 
   // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): the client field's error after a save with no client; cleared on a choice.
   const [quoteContactError, setQuoteContactError] = useState<string | null>(null);
+  // FU-QUOTE-EDIT-SAVE (B): why the last save was not kept, said in the open sheet; cleared by the next save, a close
+  // and an open. The customer the editor was opened with, so an edit names a customer only when it was changed (B2).
+  const [quoteSaveError, setQuoteSaveError] = useState<string | null>(null);
+  const editingContactIdRef = useRef<string | null>(null);
+  function refuseQuoteSave(reason: string) {
+    setQuoteSaveError(reason);
+    toast.error(reason);
+  }
 
   async function handleSaveQuote() {
     if (!businessId) return;
     // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): a quote is to someone; say so at the client field and send nothing.
+    setQuoteSaveError(null);
     if (!quoteForm.contactId) { setQuoteContactError("Choose a client for this quote."); return; }
+    // FU-QUOTE-EDIT-SAVE (C, D): the lines sent are the described ones. A 0.00 line is a line ("Free delivery"): the
+    // filter was price > 0, which deleted it on any edit and sent nothing at all for a draft of free lines. A line
+    // with no description is dropped; with none left, or a described line with no usable price, nothing is sent and
+    // the sheet says why (it returned in silence).
+    const linesToSend = quoteForm.items.filter((item: InvoiceLineItem) => isDescribedLine(item));
+    if (linesToSend.length === 0) { refuseQuoteSave("Nothing was saved. Add at least one line with a description."); return; }
+    const unpriced = linesToSend.find((item: InvoiceLineItem) => !isSendablePrice(item.unitPrice));
+    if (unpriced) { refuseQuoteSave(`Nothing was saved. Enter a price of 0.00 or more for "${unpriced.description.trim()}".`); return; }
     // DECIMALS-WEB (BUG-008, D-166): the quantity typed is the quantity quoted (it was parseInt(quantity) || 1); one
     // that cannot be sent is said at its field and nothing is sent.
-    const quantityError = firstQuantityError(
-      quoteForm.items.filter((item: InvoiceLineItem) => item.description && parseFloat(item.unitPrice) > 0),
-      products,
-    );
+    const quantityError = firstQuantityError(linesToSend, products);
     if (quantityError) { toast.error(quantityError); return; }
 
     for (const item of quoteForm.items) {
@@ -525,34 +527,40 @@ export default function QuotesPanel({
       }
     }
 
-    const items = quoteForm.items
-      .filter((item: InvoiceLineItem) => item.description && parseFloat(item.unitPrice) > 0)
-      .map((item: InvoiceLineItem) => ({
-        description: item.isNewItem && item.newItemName ? item.newItemName : item.description,
-        quantity: Number(item.quantity),
-        unitPrice: parseFloat(item.unitPrice),
-        productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
-      }));
-    if (items.length === 0) return;
+    // A line's stored productId goes back unchanged: an edit replaces the quote's lines, so leaving it out would
+    // unlink the line from its catalog item. The server accepts a product the quote already holds (B1).
+    const items = linesToSend.map((item: InvoiceLineItem) => ({
+      description: item.isNewItem && item.newItemName ? item.newItemName : item.description,
+      quantity: Number(item.quantity),
+      unitPrice: parseFloat(item.unitPrice),
+      productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
+    }));
 
     if (editingQuoteId) {
       const res = await updateQuote({
         businessId,
         quoteId: editingQuoteId,
-        contactId: quoteForm.contactId,
+        // FU-QUOTE-EDIT-SAVE (B2): the customer is named only when it was changed. Sent back unchanged, a customer
+        // since moved to the trash answered 404 on every edit of the draft.
+        contactId: quoteForm.contactId === editingContactIdRef.current ? undefined : quoteForm.contactId,
         items,
-        expiryDate: quoteForm.expiryDate || undefined,
+        // FU-QUOTE-EDIT-SAVE (E): a cleared expiry is null and cleared notes are "" (both were left out, so the
+        // stored values came back under a "Quote updated" toast).
+        expiryDate: quoteForm.expiryDate || null,
         taxRate: parseFloat(quoteForm.taxRate) || 0,
         discountType: quoteForm.discountType,
         discountValue: parseFloat(quoteForm.discountValue) || 0,
-        notes: quoteForm.notes || undefined,
+        notes: quoteForm.notes,
       });
       if (res.data) {
         if (quoteTaskIdRef.current) { markTaskCompleted(quoteTaskIdRef.current); quoteTaskIdRef.current = null; }
         setQuotes((q) => q.map((quote) => (quote.id === editingQuoteId ? res.data! : quote)));
         toast.success("Quote updated");
-      } else if (res.error) {
-        toast.error("Failed to update quote");
+      } else {
+        // FU-QUOTE-EDIT-SAVE (B): any answer that is not the saved quote leaves the sheet open with what was typed
+        // and says why (it fell through to the close and reset below, with "Failed to update quote").
+        refuseQuoteSave(quoteSaveRefusal(res));
+        return;
       }
     } else {
       createKeyRef.current ??= newPaymentAttemptKey();
@@ -578,10 +586,11 @@ export default function QuotesPanel({
         // Queue Drive upload for the new quote
         const templateId = (businessData?.quoteTemplate as string) || "classic";
         setPendingDriveUpload({ quoteId: res.data.id, templateId });
-      } else if (res.error) {
-        toast.error("Failed to create quote");
+      } else {
         // V1-45b: the form, and its key, stay open for the retry (it closed
         // and reset here, so the operator re-entered the quote under no key).
+        // FU-QUOTE-EDIT-SAVE (B): with the reason, as an edit says it.
+        refuseQuoteSave(quoteSaveRefusal(res));
         return;
       }
     }
@@ -590,6 +599,12 @@ export default function QuotesPanel({
   }
 
   function openEditQuote(quote: Quote) {
+    // FU-QUOTE-EDIT-SAVE (A): also the detail's Edit, so the detail (and anything stacked on it) closes for the editor.
+    setSelectedQuote(null);
+    setShowConvertModal(false);
+    setShowAcceptPrompt(false);
+    setQuoteSaveError(null);
+    editingContactIdRef.current = quote.contactId ?? null;
     setEditingQuoteId(quote.id);
     setQuoteForm({
       contactId: quote.contactId,
@@ -863,10 +878,11 @@ export default function QuotesPanel({
     >
       <BillingFormModal
         open={showQuoteBuilder}
-        onClose={() => { setShowQuoteBuilder(false); resetQuoteForm(); setQuoteContactError(null); }}
+        onClose={() => { setShowQuoteBuilder(false); resetQuoteForm(); setQuoteContactError(null); setQuoteSaveError(null); }}
         onSubmit={handleSaveQuote}
         docType="quote"
         isEditing={!!editingQuoteId}
+        formError={quoteSaveError}
         contacts={contacts}
         products={products}
         services={lineServices}
@@ -1517,6 +1533,14 @@ export default function QuotesPanel({
                     )}
                   </div>
                 </div>
+                {/* FU-QUOTE-EDIT-SAVE (A): a draft is edited from where it is read. The same editor as the row menu's
+                    Edit, for a DRAFT only; a member the server refuses is told so in the editor (the web does not
+                    know a member's scopes, lib/module-access.ts). */}
+                {selected.status === "DRAFT" && !selected.invoiceId && (
+                  <Button size="sm" variant="outline" className="gap-1.5 w-full" onClick={() => openEditQuote(selected)}>
+                    <Pencil className="w-3.5 h-3.5" /> Edit quote
+                  </Button>
+                )}
                 {selected.status === "DRAFT" && (
                   <Button size="sm" className="gap-1.5 w-full" onClick={() => { void openSendQuoteEmail(selected); }} disabled={!!actionLoading[selected.id]}>
                     {actionLoading[selected.id] === "send" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />} Send Quote
