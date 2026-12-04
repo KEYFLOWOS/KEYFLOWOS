@@ -21,6 +21,13 @@
  *   BDI-04 CONTROL  no new notification: issuing emits no invoice.* event (so no invoice_sent
  *                   email, automation or activity listener runs) and sends no transactional email;
  *                   the booking still emits booking.created, as before
+ *   BDI-06 CONTROL  review (security nit 4): an issue that fails leaves the booking answered 201 with
+ *                   its deposit DRAFT and its link, as before the ruling (best effort)
+ *   BDI-07 PINNED   review should-fix 1 (both reviews): the P228 rebook release frees only a hold whose
+ *                   invoices are DRAFT or VOID, so the same customer re-booking the same slot with
+ *                   replaceBookingId while their issued deposit stands is refused (400, slot taken); the first hold
+ *                   and its SENT deposit stay. Pinned as it is now, for owner question
+ *                   OQ-BDI-REBOOK-RELEASE; a ruling that releases it changes this case.
  *   BDI-05 CONTROL  a service with no deposit and invoice timing COMPLETION draws no invoice;
  *                   one with timing BOOKING draws its full invoice as a DRAFT, as before (only the
  *                   deposit is issued in this path)
@@ -63,6 +70,7 @@ type Db = typeof import('@keyflow/db').db;
 let db: Db;
 let app: INestApplication;
 let redis: Redis;
+let commerce: { issuePublicBookingDeposit: (businessId: string, bookingId: string) => Promise<boolean> };
 
 /** Every event name the services emitted, in order, and every transactional email asked for. */
 const emitted: string[] = [];
@@ -112,7 +120,7 @@ async function clearRateLimits(): Promise<void> {
 const agent = () => request(app.getHttpServer());
 
 /** The public page's create, anonymous, through the real route and guards. */
-async function publicBook(serviceId: string): Promise<{ status: number; body: PublicBookingBody }> {
+async function publicBook(serviceId: string, extra: Record<string, unknown> = {}): Promise<{ status: number; body: PublicBookingBody }> {
   const res = await agent()
     .post(`/bookings/public/businesses/${encodeURIComponent(ID.biz)}`)
     .send({
@@ -122,6 +130,7 @@ async function publicBook(serviceId: string): Promise<{ status: number; body: Pu
       lastName: 'Posit',
       email: `${P}customer@test.local`,
       phone: '+18685550142',
+      ...extra,
     });
   return { status: res.status, body: res.body as PublicBookingBody };
 }
@@ -279,6 +288,7 @@ beforeAll(async () => {
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   await app.init();
+  commerce = moduleRef.get(CommerceService);
 
   await cleanup(); // in case a prior run aborted
   await clearRateLimits();
@@ -367,5 +377,33 @@ describe('BOOKING-DEPOSIT-ISSUED (F4, D-402 (5)): the deposit invoice of a publi
     expect(atBooking.body.depositInvoiceId).toBeUndefined();
     const full = await db.invoice.findUnique({ where: { id: atBooking.body.invoiceId as string }, select: { status: true } });
     expect(full?.status).toBe('DRAFT');
+  });
+
+  it('BDI-06 CONTROL: an issue that fails leaves the booking answered, its deposit DRAFT and its link returned', async () => {
+    const original = commerce.issuePublicBookingDeposit;
+    commerce.issuePublicBookingDeposit = async () => { throw new Error(`${P}injected issue failure`); };
+    try {
+      const booked = await publicBook(ID.svcDeposit);
+      expect(booked.status, JSON.stringify(booked.body)).toBe(201);
+      expect(JSON.stringify(booked.body)).not.toContain('injected');
+      const deposit = await db.invoice.findUnique({ where: { id: booked.body.depositInvoiceId as string }, select: { status: true } });
+      expect(deposit?.status).toBe('DRAFT');
+      tokenOf(booked.body.depositInvoiceUrl);
+    } finally {
+      commerce.issuePublicBookingDeposit = original;
+    }
+  });
+
+  it('BDI-07 PINNED (OQ-BDI-REBOOK-RELEASE): the same customer re-booking the same slot is refused while their issued deposit stands', async () => {
+    const startTime = nextStart().toISOString();
+    const first = await publicBook(ID.svcDeposit, { startTime });
+    expect(first.status, JSON.stringify(first.body)).toBe(201);
+    const again = await publicBook(ID.svcDeposit, { startTime, replaceBookingId: first.body.bookingId });
+    expect(again.status, JSON.stringify(again.body)).toBe(400);
+    expect(again.body.message).toMatch(/already been booked/i);
+    const hold = await db.booking.findUnique({ where: { id: first.body.bookingId as string }, select: { status: true } });
+    expect(hold?.status).toBe('PENDING');
+    const deposit = await db.invoice.findUnique({ where: { id: first.body.depositInvoiceId as string }, select: { status: true, deletedAt: true } });
+    expect(deposit).toEqual({ status: 'SENT', deletedAt: null });
   });
 });
