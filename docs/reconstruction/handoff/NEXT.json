@@ -566,6 +566,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-STATUS-GENOME-ID-ALIAS",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-BOOKINGS-LIST-SCOPE",
     "priority": "P2",
     "state": "needed"
@@ -629,11 +634,6 @@
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
     "priority": "P2",
     "state": "needed"
-   },
-   {
-    "id": "FU-STATUS-GENOME-ID-ALIAS",
-    "priority": "P2",
-    "state": "not_needed"
    },
    {
     "id": "FU-STORE-DETAIL-STEPPER-CAP",

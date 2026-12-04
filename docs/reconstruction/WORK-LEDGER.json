@@ -3303,10 +3303,10 @@
     "state": "not_needed"
    },
    "id": "FU-STATUS-GENOME-ID-ALIAS",
-   "title": "Status derivation: the plan id FU-GENOME-SURFACES-REVENUE was built and merged (#445) under the ledger id V1-GENOME-SURFACES-REVENUE, so V1-STATUS still shows it todo and NEXT.md offers it; map the alias or record the done commit so it reads done",
+   "title": "Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work: FU-GENOME-SURFACES-REVENUE (merged in #445 as V1-GENOME-SURFACES-REVENUE) and V1-P161-RR-KEY-SAFETY-POLICY / RR-KEY-SAFETY-POLICY (merged in #443 as P161); map the aliases or record the done commits so they read done",
    "lane": "docs",
    "size": "S",
-   "priority": "P2",
+   "priority": "P1",
    "source": "P31 fix pass, 2026-12-04"
   },
   {
