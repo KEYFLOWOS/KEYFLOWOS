@@ -278,6 +278,7 @@ export function DesktopSidebar({
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
   const { enabled: keyEnabled } = useKeyEnabled();
   // KEY-JOURNEY-K (D-402 (7)): no KEY section in the desktop More menu, KEY on or off (off was D-368's rule).
+  // keyEnabled above still gates the rail's KEY link below (D-368); keep it.
   const visibleBuildSections = sectionsForDesktopMore(sectionsForOperationsAccess(buildSectionsIn, operationsAccess));
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
