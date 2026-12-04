@@ -434,7 +434,8 @@ test.describe("journey K: ask KEY (optional)", () => {
         await page.waitForTimeout(10_000);
         const during = lists.length - before;
         test.info().annotations.push({ type: "session-lists", description: `open ${round}: ${during} GET .../flow/sessions in 10 s` });
-        expect.soft(during, `session-list requests during open ${round} (BUG-043: a loop, hundreds in 30 s)`).toBe(1);
+        // D-399 (4), OQ-JRN-04: at most one per open (P433 loads sessions when the chat shell mounts, not on each open).
+        expect.soft(during, `session-list requests during open ${round} (BUG-043: a loop, hundreds in 30 s)`).toBeLessThanOrEqual(1);
         await closeDrawer(page);
         await page.waitForTimeout(1_000);
       });
