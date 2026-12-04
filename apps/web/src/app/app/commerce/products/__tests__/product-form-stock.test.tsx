@@ -92,15 +92,6 @@ function rowOf(name: string): HTMLElement {
   return rowEl;
 }
 
-/** A row action: on the row, or in its More actions menu. */
-async function rowAction(name: string, action: RegExp) {
-  const row = rowOf(name);
-  const direct = within(row).queryAllByRole("button", { name: action });
-  if (direct.length) return direct[0];
-  fireEvent.click(within(row).getByRole("button", { name: /more actions/i }));
-  return screen.findByRole("menuitem", { name: action });
-}
-
 beforeEach(() => {
   rows = [PEPPER, SORREL];
   warehouses = [];
