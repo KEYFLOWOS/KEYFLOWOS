@@ -29,19 +29,31 @@ import { getStoredBusinessId } from "@/lib/workspace";
 /* Whether KEY may draft for a business                                */
 /* ------------------------------------------------------------------ */
 
-/** Per business id: whether its AI tools are on, once the business has been read. Kept in memory for the tab. */
+/**
+ * Per business id: whether its AI tools are on, as the latest read answered. Each new form reads the business again
+ * (an owner who switches AI off or on in settings sees it on the next form, not the next tab); this answer is what the
+ * form shows while that read is out. Forms mounted together share one read.
+ */
 const aiToolsOn = new Map<string, boolean>();
 /** Per business id: its Business.businessHours as the same read answered it (unchecked: readBookingWhen checks it). */
 const businessHours = new Map<string, unknown>();
 const aiToolsReading = new Map<string, Promise<void>>();
+
+function forget(businessId: string): void {
+  aiToolsOn.delete(businessId);
+  businessHours.delete(businessId);
+}
 
 function readAiTools(businessId: string): Promise<void> {
   const inFlight = aiToolsReading.get(businessId);
   if (inFlight) return inFlight;
   const read = apiGet<{ metaData?: unknown; businessHours?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
     .then(({ data, error }) => {
-      // A failed read is not an answer: KEY stays off here and the next mount reads again.
-      if (error || !data || typeof data !== "object") return;
+      // A failed read is not an answer: KEY is off here (an earlier answer is forgotten) and the next mount reads again.
+      if (error || !data || typeof data !== "object") {
+        forget(businessId);
+        return;
+      }
       businessHours.set(businessId, (data as { businessHours?: unknown }).businessHours ?? null);
       const meta = data.metaData;
       const features =
@@ -53,7 +65,7 @@ function readAiTools(businessId: string): Promise<void> {
       aiToolsOn.set(businessId, flag !== false);
     })
     .catch(() => {
-      /* failed: KEY stays off */
+      forget(businessId); // failed: KEY is off
     })
     .finally(() => {
       aiToolsReading.delete(businessId);
@@ -69,7 +81,7 @@ function readAiTools(businessId: string): Promise<void> {
 export function useKeyDrafting(businessId: string | null | undefined, keyEnabled: boolean): boolean {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
-    if (!keyEnabled || !businessId || aiToolsOn.has(businessId)) return;
+    if (!keyEnabled || !businessId) return;
     let live = true;
     void readAiTools(businessId).then(() => {
       if (live) rerender();
