@@ -80,3 +80,18 @@ test('MT-07 the rendering is deterministic and lists every packet', () => {
   for (const p of t.packets) assert.match(md, new RegExp(`\\| ${p.id} \\|`));
   assert.match(md, /2026-12-09 to 2026-12-17/);
 });
+
+test('MT-08 code areas come from paths only, and unlocks count everything downstream', async () => {
+  const { codeAreas, unlocks, renderPacketMap } = await import('../master-timeline.mjs');
+  assert.deepEqual(codeAreas({ files: ['apps/web/src/app/app/store/x.tsx', 'apps/server/src/modules/crm/a.ts', 'a prose note', 'packages/db/prisma/schema.prisma', '.github/workflows/ci.yml'], engines: ['E1'], kernels: [] }),
+    ['CI and scripts', 'engine: E1', 'package: db', 'server: crm', 'web: /app/store']);
+  assert.deepEqual(codeAreas({ files: [], engines: [], kernels: [], lane: 'docs' }), ['lane: docs']);
+  const u = unlocks([{ id: 'X', depends_on: [] }, { id: 'Y', depends_on: ['X'] }, { id: 'Z', depends_on: ['Y'] }]);
+  assert.deepEqual(u.dependents.get('X'), ['Y']);
+  assert.equal(u.all.get('X'), 2);
+  assert.equal(u.all.get('Z'), 0);
+  assert.equal(get('A-1').unlocks_all, 2);
+  const map = renderPacketMap(t, { M1: ['A business runs its day'] });
+  assert.match(map, /A business runs its day/);
+  for (const p of t.packets) assert.match(map, new RegExp(`\\| ${p.id} \\|`));
+});

@@ -74,6 +74,10 @@ export function collectItems({ v1Plan, v1Status, ledger, plan }) {
       definition_of_done: p.definition_of_done,
       existing_state: null,
       rnd: null,
+      files: p.files ?? [],
+      journeys: p.journeys ?? [],
+      engines: [],
+      kernels: [],
     });
   }
   for (const f of ledger.follow_ups ?? []) {
@@ -93,6 +97,10 @@ export function collectItems({ v1Plan, v1Status, ledger, plan }) {
       definition_of_done: f.definition_of_done ?? null,
       existing_state: null,
       rnd: f.rnd ?? null,
+      files: f.files ?? [],
+      journeys: f.journeys ?? [],
+      engines: [],
+      kernels: [],
     });
   }
   for (const p of plan.packets) {
@@ -112,6 +120,10 @@ export function collectItems({ v1Plan, v1Status, ledger, plan }) {
       definition_of_done: p.definition_of_done,
       existing_state: p.existing_state,
       rnd: null,
+      files: p.files ?? [],
+      journeys: [],
+      engines: p.engines ?? [],
+      kernels: p.kernels ?? [],
     });
   }
   return items;
@@ -199,6 +211,44 @@ function listRecordFiles() {
   return files;
 }
 
+// Where a packet lands in the app and the code: web screens by route folder, server modules, shared packages, CI and
+// scripts, docs; plan packets without files are placed by the engines and kernels they build.
+export function codeAreas(it) {
+  const areas = new Set();
+  for (const f of it.files ?? []) {
+    let m;
+    if (typeof f !== 'string' || /\s/.test(f) || !/^[\w.-]+(\/[\w.\[\]()@-]+)*\/?$/.test(f)) continue; // prose, not a path
+    if (!f.includes('/') || /^\.(agents|claude)\//.test(f) || f === 'apps/') { areas.add('repository setup'); continue; }
+    if ((m = f.match(/^apps\/web\/src\/app\/app\/([^/]+)/))) areas.add(`web: /app/${m[1]}`);
+    else if ((m = f.match(/^apps\/web\/src\/app\/([^/]+)/))) areas.add(`web: /${m[1]}`);
+    else if (f.startsWith('apps/web/')) areas.add('web: shared');
+    else if ((m = f.match(/^apps\/server\/src\/modules\/([^/]+)/))) areas.add(`server: ${m[1]}`);
+    else if (f.startsWith('apps/server/')) areas.add('server: core');
+    else if ((m = f.match(/^packages\/([^/]+)/))) areas.add(`package: ${m[1]}`);
+    else if (f.startsWith('.github/') || f.startsWith('scripts/')) areas.add('CI and scripts');
+    else if (f.startsWith('docs/')) areas.add('docs');
+    else areas.add(f.split('/')[0]);
+  }
+  for (const e of it.engines ?? []) areas.add(`engine: ${e}`);
+  for (const k of it.kernels ?? []) areas.add(`kernel: ${k}`);
+  if (!areas.size) areas.add(`lane: ${it.lane}`);
+  return [...areas].sort();
+}
+
+// What finishing a packet unlocks: the packets that name it in depends_on (direct), and every packet downstream of it.
+export function unlocks(items) {
+  const dependents = new Map(items.map((i) => [i.id, []]));
+  for (const it of items) for (const d of it.depends_on) if (dependents.has(d)) dependents.get(d).push(it.id);
+  for (const v of dependents.values()) v.sort();
+  const all = new Map();
+  const reach = (id, seen) => {
+    for (const n of dependents.get(id) ?? []) if (!seen.has(n)) { seen.add(n); reach(n, seen); }
+    return seen;
+  };
+  for (const it of items) all.set(it.id, reach(it.id, new Set()).size);
+  return { dependents, all };
+}
+
 export function build(inputs) {
   const { v1Plan, v1Status, ledger, plan, roadmap, records } = inputs;
   const items = collectItems({ v1Plan, v1Status, ledger, plan });
@@ -218,7 +268,10 @@ export function build(inputs) {
     it.records = idx.get(it.id) ?? [];
     if (it.rnd?.record && !it.records.includes(it.rnd.record)) it.records = [...it.records, it.rnd.record].sort();
     it.points = SIZE_POINTS[it.size] ?? 0;
+    it.areas = codeAreas(it);
   }
+  const un = unlocks(items);
+  for (const it of items) { it.unlocks_direct = un.dependents.get(it.id); it.unlocks_all = un.all.get(it.id); }
   const sorted = sortItems(items);
   const windows = Object.fromEntries((roadmap.milestones ?? []).map((m) => [m.id, { name: m.name, window: m.window ?? null }]));
   const milestones = MILESTONE_ORDER.map((id) => {
@@ -253,10 +306,12 @@ export function build(inputs) {
       priority: i.priority, kind: i.kind, status: i.status, readiness: i.readiness, confidence: i.confidence,
       deterministic_dod: i.deterministic_dod, depends_on: i.depends_on, unmet_deps: i.unmet_deps,
       owner_questions: i.owner_questions, decisions: i.decisions, records: i.records,
+      areas: i.areas, journeys: i.journeys, unlocks_direct: i.unlocks_direct, unlocks_all: i.unlocks_all,
     })),
   };
 }
 
+const unlockCell = (p) => (p.unlocks_all ? `${p.unlocks_all} (next: ${p.unlocks_direct.slice(0, 5).join(', ')}${p.unlocks_direct.length > 5 ? `, +${p.unlocks_direct.length - 5}` : ''})` : '-');
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 export function renderMd(t) {
@@ -291,11 +346,45 @@ export function renderMd(t) {
   for (const m of t.milestones) {
     const rows = t.packets.filter((p) => p.milestone === m.id);
     out.push(`## ${m.id} ${m.name}`, '', `${m.left} of ${m.packets} left, ${m.points_left} points.`, '');
-    out.push('| Wave | Packet | Title | Lane | Size | Pri | Status | Readiness | RED/GREEN stated | Waits on | Rulings | Records |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
+    out.push('| Wave | Packet | Title | Lane | Size | Pri | Status | Readiness | RED/GREEN stated | Waits on | Code area | Unlocks | Rulings | Records |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const p of rows) {
       const waits = [...p.unmet_deps, ...p.owner_questions].join(', ');
-      out.push(`| ${p.wave ?? '-'} | ${p.id} | ${cell(p.title.length > 110 ? `${p.title.slice(0, 107)}...` : p.title)} | ${p.lane} | ${p.size ?? '-'} | ${p.priority ?? '-'} | ${p.status} | ${p.readiness} | ${p.deterministic_dod ? 'yes' : 'no'} | ${cell(waits) || '-'} | ${cell(p.decisions.join(', ')) || '-'} | ${p.records.length ? p.records.map((r) => r.replace(/^docs\/reconstruction\//, '')).join(', ') : '-'} |`);
+      out.push(`| ${p.wave ?? '-'} | ${p.id} | ${cell(p.title.length > 110 ? `${p.title.slice(0, 107)}...` : p.title)} | ${p.lane} | ${p.size ?? '-'} | ${p.priority ?? '-'} | ${p.status} | ${p.readiness} | ${p.deterministic_dod ? 'yes' : 'no'} | ${cell(waits) || '-'} | ${cell(p.areas.join(', '))} | ${unlockCell(p)} | ${cell(p.decisions.join(', ')) || '-'} | ${p.records.length ? p.records.map((r) => r.replace(/^docs\/reconstruction\//, '')).join(', ') : '-'} |`);
     }
+    out.push('');
+  }
+  return `${out.join('\n')}\n`;
+}
+
+// The same packets seen from the app: grouped by the screen, module, package or engine they change, with what each
+// one unlocks downstream and the milestone outcomes (ROADMAP-UNLOCKS.json) its milestone delivers.
+export function renderPacketMap(t, unlocksByMilestone = {}) {
+  const byArea = new Map();
+  for (const p of t.packets) for (const a of p.areas) byArea.set(a, [...(byArea.get(a) ?? []), p]);
+  const areas = [...byArea.keys()].sort();
+  const out = [
+    '# KEYFLOWOS packet map: every packet by where it lands in the app and the code (generated)',
+    '',
+    'Generated by `scripts/agent-memory/master-timeline.mjs` with MASTER-TIMELINE.md. Do not edit: change the plans and re-run.',
+    '',
+    'A packet that changes several areas is listed under each. **Unlocks** counts every packet downstream of it (they wait on it directly or through others); "next" names the ones that wait on it directly. **What its milestone delivers** is in the milestone section at the end.',
+    '',
+    '## Areas',
+    '',
+    '| Area | Packets | Done | Left |',
+    '|---|---|---|---|',
+    ...areas.map((a) => { const ps = byArea.get(a); const d = ps.filter((p) => p.status === 'done').length; return `| ${cell(a)} | ${ps.length} | ${d} | ${ps.length - d} |`; }),
+    '',
+  ];
+  for (const a of areas) {
+    out.push(`## ${a}`, '', '| Packet | Title | Milestone | Status | Journeys | Unlocks |', '|---|---|---|---|---|---|');
+    for (const p of byArea.get(a)) out.push(`| ${p.id} | ${cell(p.title.length > 120 ? `${p.title.slice(0, 117)}...` : p.title)} | ${p.milestone} | ${p.status} | ${cell((p.journeys ?? []).join(', ')) || '-'} | ${unlockCell(p)} |`);
+    out.push('');
+  }
+  out.push('## What each milestone delivers', '');
+  for (const m of t.milestones) {
+    out.push(`### ${m.id} ${m.name}`, '', `${m.left} of ${m.packets} packets left.`, '');
+    for (const u of unlocksByMilestone[m.id] ?? []) out.push(`- ${u}`);
     out.push('');
   }
   return `${out.join('\n')}\n`;
@@ -313,15 +402,19 @@ function main() {
   });
   const json = `${JSON.stringify(t, null, 1)}\n`;
   const md = renderMd(t);
+  const unl = readJson('docs/reconstruction/ROADMAP-UNLOCKS.json');
+  const map = renderPacketMap(t, Object.fromEntries((unl.milestones ?? []).map((m) => [m.id, m.unlocks ?? []])));
+  const pp = R('docs/reconstruction/handoff/PACKET-MAP.md');
   const jp = R('docs/reconstruction/handoff/MASTER-TIMELINE.json');
   const mp = R('docs/reconstruction/handoff/MASTER-TIMELINE.md');
   if (process.argv.includes('--check')) {
-    const ok = fs.existsSync(jp) && fs.readFileSync(jp, 'utf8') === json && fs.existsSync(mp) && fs.readFileSync(mp, 'utf8') === md;
+    const ok = fs.existsSync(jp) && fs.readFileSync(jp, 'utf8') === json && fs.existsSync(mp) && fs.readFileSync(mp, 'utf8') === md && fs.existsSync(pp) && fs.readFileSync(pp, 'utf8') === map;
     console.log(ok ? 'MASTER-TIMELINE is current.' : 'MASTER-TIMELINE is stale: run node scripts/agent-memory/master-timeline.mjs');
     process.exit(ok ? 0 : 1);
   }
   fs.writeFileSync(jp, json);
   fs.writeFileSync(mp, md);
+  fs.writeFileSync(pp, map);
   console.log(`master-timeline: ${t.totals.packets} packets, ${t.totals.left} left, ${t.totals.ready} ready to code now`);
 }
 
