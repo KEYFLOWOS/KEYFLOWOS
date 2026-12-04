@@ -403,3 +403,73 @@ test('GA5-09: a commit message holding record or field separator bytes cannot hi
     fs.rmSync(f.repo, { recursive: true, force: true });
   }
 });
+
+// ------------------------------------------------------------------------------------------------ orchestrator review, 4d7faadc2
+
+/** Section (g) with the given ruled rows under "### Owner rulings". */
+const mapWith = (...rows) =>
+  ['## (g) Open decisions for the owner (and ChatGPT where marked)', '', '### Owner rulings, 2026-12-02', '', '| Id | Ruling | Effect on the queue |', '|---|---|---|', ...rows, '', '## (h) Judge dispositions', ''].join('\n');
+
+test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence that names it, not merely name it', () => {
+  const p = plan(pk('S0-X'), pk('S0-A'));
+  const ok = (row, id = 'S0-X') => rowOf(build(p, { verification: ver(moot(id, 'D-700')), buildMap: mapWith(row) }), id);
+  assert.equal(ok('| D-700 | "All recommended." `S0-X` is moot. | none |').status, 'done');
+  assert.equal(ok('| D-700 | `S0-A` and `S0-X` are moot | none |').status, 'done');
+  assert.equal(ok('| D-700 | Ruled: S0-X is moot; S0-A stays. | none |').status, 'done');
+  const refused = [
+    ['the D-172 shape: a row that orders the packet built', '| D-700 | The redeploy gate waits for S0-X and SWEEP-RERUN-S2. | S0-X |'],
+    ['moot elsewhere in the row, another sentence', '| D-700 | S0-X ships first. S0-A is moot. | none |'],
+    ['moot in another cell', '| D-700 | S0-X ships first | S0-A is moot |'],
+    ['a negation', '| D-700 | S0-X is not moot. | none |'],
+    ['a negation, no longer', '| D-700 | S0-X is no longer moot. | none |'],
+    ['a question sentence', '| D-700 | Is S0-X moot? Answered: build it. | none |'],
+  ];
+  for (const [why, row] of refused) assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700')), buildMap: mapWith(row) }), /moot/, why);
+});
+
+test('SRD-05d (F1): the real build map: D-394 rules S0-SEC-LANE-DEPLOY moot, D-172 does not', () => {
+  const real = fs.readFileSync(path.join(root, lib.BUILD_MAP_PATH), 'utf8');
+  const rulings = lib.sectionGRulings(real);
+  const check = (ruling) => lib.mootRulingError({ id: 'S0-SEC-LANE-DEPLOY', verdict: 'MOOT', ruling }, rulings);
+  assert.equal(check('D-394'), null);
+  assert.match(String(check('D-172')), /moot/);
+  // No other ruled row of section (g) rules a not-done plan packet moot through this route by accident: only D-394 rules any packet moot.
+  const planIds = readPlanIds();
+  const mootable = [];
+  for (const r of rulings) for (const id of planIds) if (lib.mootRulingError({ id, verdict: 'MOOT', ruling: r.id }, rulings) === null) mootable.push(`${r.id}:${id}`);
+  assert.deepEqual([...new Set(mootable)].sort(), ['D-394:S0-SEC-LANE-DEPLOY']);
+});
+const readPlanIds = () => JSON.parse(fs.readFileSync(path.join(root, lib.PLAN_PATH), 'utf8')).packets.map((x) => x.id);
+
+test('SRD-05e (F2): section (g) is the exact heading outside fenced blocks, and rows count only under "### Owner rulings"', () => {
+  const p = plan(pk('S0-X'));
+  const v = ver(moot('S0-X', 'D-700'));
+  const row = '| D-700 | `S0-X` is moot. | none |';
+  // A fenced "## (g)" before the real section does not open it: the row above the real heading is outside (g).
+  const fenced = ['```', '## (g) Open decisions for the owner (and ChatGPT where marked)', '```', '', row, '', mapWith()].join('\n');
+  assert.throws(() => build(p, { verification: v, buildMap: fenced }), /section \(g\)/);
+  // A fenced "## (h)" inside (g) does not close it.
+  const fencedClose = mapWith('| D-1 | x | y |').replace('| D-1 | x | y |', ['```', '## (h) not a heading', '```', row].join('\n'));
+  assert.equal(rowOf(build(p, { verification: v, buildMap: fencedClose }), 'S0-X').status, 'done');
+  // A fenced table row inside (g) is not a ruling.
+  const fencedRow = mapWith('```', row, '```');
+  assert.throws(() => build(p, { verification: v, buildMap: fencedRow }), /section \(g\)/);
+  // A heading that only starts like (g) is not it.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('## (g) Open decisions for the owner (and ChatGPT where marked)', '## (g) Open decisions, a draft') }), /section \(g\)/);
+  // A row under another ### heading in (g) is not a ruling.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Notes') }), /section \(g\)/);
+});
+
+test('GA5-10 (F5): guardAt refuses a shallow clone itself, not only through the CLI', async () => {
+  const { guardAt } = await import('../status.mjs');
+  const f = fixtureRepo({ packets: [pk('X-ONE')] });
+  const shallow = `${f.repo}-shallow`;
+  try {
+    f.commit('docs: two');
+    execFileSync('git', ['clone', '-q', '--depth', '1', pathToFileURL(f.repo).href, shallow], { env });
+    assert.throws(() => guardAt(shallow, 'HEAD'), /shallow/);
+  } finally {
+    fs.rmSync(f.repo, { recursive: true, force: true });
+    fs.rmSync(shallow, { recursive: true, force: true });
+  }
+});
