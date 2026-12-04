@@ -37,7 +37,6 @@ function updateFor(contact: ContactRecord, changes: Partial<ContactFormData>) {
 const SERVER_OWNED: Record<string, unknown> = {
   isFavorite: true,
   leadScore: 82,
-  birthday: "1990-04-12",
   enrichment: { provider: "stub", lastRunAt: "2026-11-01T00:00:00.000Z", filled: [], raw: null },
   relationshipHealthOverride: { manual: true, value: "AT_RISK", at: "2026-11-01T00:00:00.000Z" },
   referralCode: "REF-TQ1",
@@ -61,6 +60,10 @@ const SERVER_OWNED: Record<string, unknown> = {
   submissionId: "sub_1",
   googleFormId: "gf_1",
   googleFormResponseId: "gfr_1",
+  shopifyCustomerId: 778899,
+  shopifyTotalSpent: "120.50",
+  shopifyOrdersCount: 3,
+  openDealsValue: 900,
 };
 
 afterEach(() => {
@@ -121,6 +124,44 @@ describe("(b) the server's own keys are kept, not offered", () => {
     const owned = (contactEdit as unknown as { SERVER_OWNED_CUSTOM_KEYS?: ReadonlySet<string> }).SERVER_OWNED_CUSTOM_KEYS;
     expect(owned).toBeDefined();
     for (const key of Object.keys(SERVER_OWNED)) expect(owned!.has(key), key).toBe(true);
+  });
+});
+
+describe("(b2) repair round: the Shopify keys are the server's; birthday is the member's", () => {
+  it("RED-BEFORE (repair): a Shopify customer id is not offered as a field and goes back as the number it was", () => {
+    const custom = { shopifyCustomerId: 778899, shopifyTotalSpent: "120.50", shopifyOrdersCount: 3, openDealsValue: 900, loyaltyNo: "L-7" };
+    const edit = openContactEdit(stored(custom), null);
+    expect(edit.initialValues.customFields).toEqual([{ key: "loyaltyNo", value: "L-7" }]);
+    const update = contactUpdateOf(edit, { ...edit.initialValues, linkedinUrl: "https://example.test/in/tessa" });
+    expect(update).toEqual({ custom: { ...custom, linkedinUrl: "https://example.test/in/tessa" } });
+  });
+
+  it("RED-BEFORE (repair): a field may not be named after one of them", () => {
+    for (const key of ["shopifyCustomerId", "shopifyTotalSpent", "shopifyOrdersCount", "openDealsValue"]) {
+      expect(contactEdit.customFieldKeyRefusal(key), key).toBe(contactEdit.CUSTOM_KEY_REFUSAL);
+    }
+  });
+
+  it("RED-BEFORE (repair): a stored birthday is a free field the member sees", () => {
+    const { initialValues } = openContactEdit(stored({ birthday: "1990-04-12", isFavorite: true }), null);
+    expect(initialValues.customFields).toEqual([{ key: "birthday", value: "1990-04-12" }]);
+  });
+
+  it("RED-BEFORE (repair): a member may name a field birthday, and it is sent as typed", () => {
+    expect(contactEdit.customFieldKeyRefusal("birthday")).toBeNull();
+    const edit = openContactEdit(stored({ isFavorite: true }), null);
+    const customFields = [{ key: "birthday", value: "1990-04-12" }];
+    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields })).toEqual({ custom: { birthday: "1990-04-12", isFavorite: true } });
+  });
+
+  it("RED-BEFORE (repair): an edited birthday is sent; an untouched one keeps its value and type beside another change", () => {
+    const edit = openContactEdit(stored({ birthday: "1990-04-12" }), null);
+    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields: [{ key: "birthday", value: "1990-04-21" }] })).toEqual({ custom: { birthday: "1990-04-21" } });
+    const numeric = openContactEdit(stored({ birthday: 19900412 }), null);
+    expect(numeric.initialValues.customFields).toEqual([{ key: "birthday", value: "19900412" }]);
+    expect(contactUpdateOf(numeric, { ...numeric.initialValues, linkedinUrl: "https://example.test/in/tessa" })).toEqual({
+      custom: { birthday: 19900412, linkedinUrl: "https://example.test/in/tessa" },
+    });
   });
 });
 
