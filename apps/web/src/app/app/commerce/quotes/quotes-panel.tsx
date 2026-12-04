@@ -193,6 +193,17 @@ export default function QuotesPanel({
   // FU-QUOTE-EDIT-SAVE (B): why the last save was not kept, said in the open sheet (role=alert). Cleared by the next
   // save, by a close and by every open (New Quote, Duplicate, Edit, a prefill), so no sheet opens with an old reason.
   const [quoteSaveError, setQuoteSaveError] = useState<string | null>(null);
+  // Which open of the builder a save belongs to. It moves on every open and close, and when an open New Quote sheet
+  // is refilled (a New Quote trigger, a prefill), so an answer that arrives after its sheet was closed or refilled
+  // sets no banner and neither closes nor resets the sheet that is there now.
+  const builderOpenRef = useRef(0);
+  // "+ New Item, add to catalog" lines already added by a save of this open that was then refused, by line id: the
+  // retry does not add the item a second time.
+  const catalogAddedRef = useRef<Map<string, string>>(new Map());
+  const startBuilderOpen = useCallback(() => {
+    builderOpenRef.current += 1;
+    catalogAddedRef.current = new Map();
+  }, []);
   useEffect(() => {
     if (!showQuoteBuilder) createKeyRef.current = null;
   }, [showQuoteBuilder]);
@@ -247,9 +258,10 @@ export default function QuotesPanel({
     if (triggerNew !== undefined && triggerNew !== triggerRef.current) {
       triggerRef.current = triggerNew;
       setQuoteSaveError(null);
+      startBuilderOpen();
       handleNewQuote();
     }
-  }, [triggerNew, handleNewQuote]);
+  }, [triggerNew, handleNewQuote, startBuilderOpen]);
 
   const prefillAppliedRef = useRef<number | null>(null);
   useEffect(() => {
@@ -258,9 +270,10 @@ export default function QuotesPanel({
     if (prefillAppliedRef.current === token) return;
     prefillAppliedRef.current = token;
     setQuoteSaveError(null);
+    startBuilderOpen();
     prefillQuote({ contactId: prefillContactId, items: prefillItems });
     onPrefillApplied?.();
-  }, [prefillContactId, prefillItems, prefillToken, prefillQuote, onPrefillApplied]);
+  }, [prefillContactId, prefillItems, prefillToken, prefillQuote, onPrefillApplied, startBuilderOpen]);
   const [quoteSearch, setQuoteSearch] = useState("");
   const [quoteStatusFilter, setQuoteStatusFilter] = useState<string>(initialStatusFilter ?? "ALL");
   const [prevInitialStatusFilter, setPrevInitialStatusFilter] = useState(initialStatusFilter);
@@ -497,21 +510,14 @@ export default function QuotesPanel({
   // in the same tick; the state disables the button. A double tap sent two PATCHes (or two POSTs under one key).
   const savingQuoteRef = useRef(false);
   const [savingQuote, setSavingQuote] = useState(false);
-  // Which open of the builder a save belongs to. It moves on every open and close, so an answer that arrives after
-  // its sheet was closed sets no banner and neither closes nor resets a sheet opened since.
-  const builderOpenRef = useRef(0);
   // The products the edited quote held when it was opened: a refused product is one picked since, so it can be named.
   const heldProductIdsRef = useRef<ReadonlySet<string>>(new Set());
-  // "+ New Item, add to catalog" lines already added by a save of this open that was then refused, by line id: the
-  // retry does not add the item a second time.
-  const catalogAddedRef = useRef<Map<string, string>>(new Map());
   // The quote whose row gets the focus back when the builder closes and its opener (a menu item, the detail's Edit
   // quote) is gone; without it the focus fell to the page body.
   const builderReturnRowRef = useRef<string | null>(null);
   const quoteListRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    builderOpenRef.current += 1;
-    catalogAddedRef.current = new Map();
+    startBuilderOpen();
     if (showQuoteBuilder) return;
     heldProductIdsRef.current = new Set();
     const rowId = builderReturnRowRef.current;
@@ -526,7 +532,7 @@ export default function QuotesPanel({
       row?.querySelector<HTMLElement>('button[aria-label="More actions"]')?.focus();
     }, 50);
     return () => clearTimeout(timer);
-  }, [showQuoteBuilder, editingQuoteId]);
+  }, [showQuoteBuilder, editingQuoteId, startBuilderOpen]);
 
   async function handleSaveQuote() {
     if (!businessId) return;
@@ -593,8 +599,9 @@ export default function QuotesPanel({
     }));
     // The lines a "Product not found" can be about: the server accepts a product the quote already held, so it is an
     // item picked since the editor opened (every picked item, for a new quote).
-    const pickedLines = items
-      .map((item, index) => ({ position: index + 1, description: item.description, productId: item.productId }))
+    // Named by its description (by its on-screen item number if it has none), not by its place among the lines sent.
+    const pickedLines = linesToSend
+      .map((item: InvoiceLineItem, index: number) => ({ item: quoteForm.items.indexOf(item) + 1, description: items[index]!.description, productId: items[index]!.productId }))
       .filter((line) => line.productId !== undefined);
     const newlyPicked = pickedLines.filter((line) => !heldProductIdsRef.current.has(line.productId as string));
     const productLines = newlyPicked.length > 0 ? newlyPicked : pickedLines;
@@ -622,7 +629,7 @@ export default function QuotesPanel({
       } else {
         // FU-QUOTE-EDIT-SAVE (B): any answer that is not the saved quote leaves the sheet open with what was typed
         // and says why (it fell through to the close and reset below, with "Failed to update quote").
-        refuseQuoteSave(quoteSaveRefusal(res, { productLines }));
+        refuseQuoteSave(quoteSaveRefusal(res, { productLines, sheetClosed: !sheetStillOpen() }));
         return;
       }
     } else {
@@ -653,7 +660,7 @@ export default function QuotesPanel({
         // V1-45b: the form, and its key, stay open for the retry (it closed
         // and reset here, so the operator re-entered the quote under no key).
         // FU-QUOTE-EDIT-SAVE (B): with the reason, as an edit says it.
-        refuseQuoteSave(quoteSaveRefusal(res, { productLines }));
+        refuseQuoteSave(quoteSaveRefusal(res, { productLines, sheetClosed: !sheetStillOpen() }));
         return;
       }
     }

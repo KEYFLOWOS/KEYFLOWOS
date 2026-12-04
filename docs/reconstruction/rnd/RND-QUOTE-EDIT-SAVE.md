@@ -62,7 +62,7 @@ The row's "More actions" button already carries that accessible name (`standardi
   the write transaction); a line carries no id. `assertQuoteLines` checks every `productId` of the replacement
   lines inside the tenant, through the soft-delete extension. A stored contact that is sent back is checked for the
   tenant (not for member visibility), also through the extension, so a trashed one answers 404.
-- A converted or accepted quote answers 409; a SENT or REJECTED one is editable, as the row menu offers.
+- A converted or accepted quote answers 409. Which other statuses the row menu offers Edit for is unchanged here.
 - `convertQuoteToInvoice` already accepts a stored line whose product was archived since it was quoted
   (`assertStoredLineProductsInBusiness` reads the row raw and checks the tenant only; test RR-PRODUCT-OWN).
 
@@ -140,7 +140,7 @@ stubbed fetch.
 ## 5. Limits
 
 - Money: rounding, currency and totals are untouched. A 0.00 line adds 0 to the subtotal.
-- A quote whose every line is 0.00 and whose total is 0 is saved; whether it should be sendable is not judged here.
+- A quote whose every line is 0.00 and whose total is 0 is saved.
 - The held-product rule is by product id, not by line: a member may add a second line for an archived product the
   quote already holds. It is the business's own product and already on the quote.
 - A legacy quote holding another business's product id stays refused on edit (the raw read checks the tenant).
@@ -182,6 +182,8 @@ stubbed fetch.
   added again by the retry.
 - Closing the editor returns focus to the quote's row (its More actions) when the opener is gone.
 - Words: no status means the server was not reached; 401 means sign in again; Extend has its own sentences.
-- Not built, left to the owner: refusing a send for a quote whose customer is in the trash, do-not-contact or
-  erasure-pending; a draft-only edit rule on the server; payment link and public pages for a zero total; the D2
-  journey steps above.
+- Two owner questions are open (OQ-QUOTE-SEND-REMOVED-CUSTOMER, OQ-QUOTE-EDIT-AFTER-SEND); nothing here decides them.
+  The D2 journey steps above are proposed, not added.
+- Final round: a New Quote sheet refilled by a trigger or a prefill counts as a new open; a "Product not found"
+  names the line by its description (by its on-screen item number if it has none); a refusal that arrives after
+  Cancel is "Quote not saved." and the reason.
