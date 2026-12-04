@@ -193,7 +193,7 @@ const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|
  * that can stand between it and the date ("can't do", "not free on", "won't make it on", "not this").
  */
 const REFUSED_BEFORE =
-  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bdon['\u2019]?t|\bdoesn['\u2019]?t|\bunable\s+to)\s+(?:(?:do|doing|make|come|coming|go|going|be|free|available|able|to|it|in|on|this|that|for)\s+)*$/;
+  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bdon['\u2019]?t|\bdoesn['\u2019]?t|\bunable\s+to)\s+(?:(?:do|doing|make|come|coming|go|going|be|free|available|able|to|it|in|on|at|this|that|for)\s+)*$/;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -346,51 +346,56 @@ const hhmm = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minute
 /**
  * A bare hour is read only where it is said as a time: after "at", "@" or "around", or before "o'clock"; and only when
  * what follows it says so too: the end of the message, punctuation, "o'clock", or a word that goes with a time ("on",
- * "or", "and", "please", "today", "tomorrow", "tonight", "this", "next", "ish", a weekday or a month). "about 2 hours",
- * "at 5 each", "at 10 to 3" and "at 3 years old" are not times.
+ * "or", "and", "for", "please", "today", "tomorrow", "tonight", "this", "next", "ish", "works", "ok", "fine", "good",
+ * "instead", "then", "if", a weekday). "about 2 hours",
+ * "at 5 each", "at 10 to 3" and "at 3 years old" are not times, and neither is the day of a date ("at 5 june").
  */
-const AFTER_HOUR = `(?=\\s*(?:$|[,!?;)\\-]|[.:](?!\\d)|(?:on|or|and|please|pls|today|tomorrow|tonight|this|next|ish|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*|${MONTH_WORD.replace("(", "(?:")})\\b))`;
+const AFTER_HOUR = `(?=\\s*(?:$|[,!?;)\\-]|[.:](?!\\d)|(?:on|or|and|for|please|pls|today|tomorrow|tonight|this|next|ish|works?|ok|okay|fine|good|instead|then|if|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*)\\b))`;
 const BARE_HOUR = new RegExp(
   `(?:(?:\\bat|@|\\baround)\\s*(\\d{1,2})(?:\\s*o['\u2019]?clock\\b|${AFTER_HOUR})|\\b(\\d{1,2})\\s*o['\u2019]?clock\\b)`,
 );
 
-/** A time the message says, with where it says it; the first one said wins (the time asked for, not one told about). */
+/**
+ * Every time the message says, with where it says it; the first one that reads as a time and is not refused ("can't do
+ * 3pm, at 4") wins: the time asked for, not one told about. A number that does not read as a time ("at 8" outside the
+ * hours, "13pm") does not hide a later one.
+ */
 function readTime(text: string, spans: Span[]): string | null {
   const found: Array<{ at: number; time: string | null }> = [];
-  const noon = /\b(noon|midday)\b/.exec(text);
-  if (noon) found.push({ at: noon.index, time: "12:00" });
-  const twelve = /\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/.exec(text);
-  if (twelve) {
-    let h = Number(twelve[1]);
-    const m = twelve[2] ? Number(twelve[2]) : 0;
-    const pm = twelve[3].startsWith("p");
-    if (pm && h !== 12) h += 12;
-    if (!pm && h === 12) h = 0;
-    const ok = Number(twelve[1]) >= 1 && Number(twelve[1]) <= 12 && m <= 59;
-    found.push({ at: twelve.index, time: ok ? `${pad(h)}:${pad(m)}` : null });
+  for (const m of text.matchAll(/\b(noon|midday)\b/g)) found.push({ at: m.index ?? 0, time: "12:00" });
+  const twelveAt = new Set<number>();
+  for (const m of text.matchAll(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/g)) {
+    const at = m.index ?? 0;
+    twelveAt.add(at);
+    const said = Number(m[1]);
+    const min = m[2] ? Number(m[2]) : 0;
+    const pm = m[3].startsWith("p");
+    const h = pm ? (said === 12 ? 12 : said + 12) : said === 12 ? 0 : said;
+    found.push({ at, time: said >= 1 && said <= 12 && min <= 59 ? `${pad(h)}:${pad(min)}` : null });
   }
-  const clock = /\b(\d{1,2}):(\d{2})\b/.exec(text);
-  // An h:mm that is the start of an am/pm time ("3:30pm") is that time, read above.
-  if (clock && !(twelve && twelve.index === clock.index)) {
-    const h = Number(clock[1]);
-    const m = Number(clock[2]);
+  for (const m of text.matchAll(/\b(\d{1,2}):(\d{2})\b/g)) {
+    const at = m.index ?? 0;
+    // An h:mm that is the start of an am/pm time ("3:30pm") is that time, read above.
+    if (twelveAt.has(at)) continue;
+    const h = Number(m[1]);
+    const min = Number(m[2]);
     let time: string | null = null;
-    if (h <= 23 && m <= 59) {
+    if (h <= 23 && min <= 59) {
       // A 24h form (15:30, 03:30, 0:30) is as written; 1:00 to 12:59 is read against the business's hours, and keeps
       // its 24h reading when neither half is inside them (as merged: an h:mm is a clock time either way, a bare hour
       // is not, so a bare hour outside the hours is not read).
-      time = h === 0 || h > 12 || clock[1].startsWith("0") ? `${pad(h)}:${pad(m)}` : hhmm(pickHalf(h, m, spans, h * 60 + m) as number);
+      time = h === 0 || h > 12 || m[1].startsWith("0") ? `${pad(h)}:${pad(min)}` : hhmm(pickHalf(h, min, spans, h * 60 + min) as number);
     }
-    found.push({ at: clock.index, time });
+    found.push({ at, time });
   }
-  const bare = BARE_HOUR.exec(text);
-  if (bare) {
-    const h = Number(bare[1] ?? bare[2]);
+  for (const m of text.matchAll(new RegExp(BARE_HOUR.source, "g"))) {
+    const h = Number(m[1] ?? m[2]);
     const at = h >= 1 && h <= 12 ? pickHalf(h, 0, spans, null) : null;
-    found.push({ at: bare.index, time: at === null ? null : hhmm(at) });
+    found.push({ at: m.index ?? 0, time: at === null ? null : hhmm(at) });
   }
-  const first = found.sort((x, y) => x.at - y.at)[0];
-  return first ? first.time : null;
+  const refused = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
+  const first = found.filter((f) => f.time && !refused(f.at)).sort((x, y) => x.at - y.at)[0];
+  return first?.time ?? null;
 }
 
 /**
