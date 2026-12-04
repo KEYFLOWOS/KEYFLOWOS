@@ -80,9 +80,9 @@ What the server does with an emptied field, read from the DTO and the service:
 - `notesInternal`: the DTO's `sanitize` turns `""` into `null`, and the service writes
   `sanitize(input.notesInternal ?? null) ?? undefined`, which is "unchanged" for both. **The internal note cannot
   be emptied through this route at all.**
-- `custom` is written whole when sent. The edit form lists every key of `custom` as a text field and writes the
-  list back as strings, so a non-text entry (the `relationshipHealthOverride` object the service stamps,
-  `crm.service.ts:1318-1336`) comes back as the string `[object Object]`.
+- `custom`: the edit form lists every key of `custom` as a text field and sends the list back as strings, so a
+  non-text entry (the `relationshipHealthOverride` object the service stamps) comes back as the string
+  `[object Object]`.
 
 ## 2. Root cause
 
@@ -215,45 +215,53 @@ each side (`x` or `y`); it was not examined here.
 None blocking. For the record: should the internal note be clearable (a one-line server change), and should rows
 holding a legacy status be migrated? Recommended default: yes to both, as separate small packets.
 
-## 11. Hardening round: the keys the server keeps in `Contact.custom`
+## 11. The keys of `Contact.custom` the form keeps
 
-`custom` is one JSON column, written whole by the update route. Found by reading `apps/server/src` for reads and
-writes of `custom.<key>`, `custom?.<key>` and objects spread into `custom` (tests and DTOs left out). The edit form
-never offers these as free fields, writes them back untouched whenever it sends `custom`, and refuses a free field
-that takes one of their names (`SERVER_OWNED_CUSTOM_KEYS` in `components/contacts/contact-edit.ts`).
+The edit form keeps the server's own keys of a contact's `custom`: it does not offer them as free fields, sends
+them back with the value and type they had whenever it sends `custom`, and refuses a free field that takes one of
+their names (`SERVER_OWNED_CUSTOM_KEYS` in `components/contacts/contact-edit.ts`).
 
-| Key | Where | Server |
+| Key | Where in `apps/server/src` | Server |
 | --- | --- | --- |
-| `isFavorite` | `modules/crm/crm-stats.service.ts`, `modules/crm/crm-ai.service.ts` | writes and reads (`=== true`) |
+| `isFavorite` | `modules/crm/crm-stats.service.ts`, `modules/crm/crm-ai.service.ts` | writes and reads |
 | `enrichment` | `modules/crm/enrichment/*`, `modules/ai/flow-orchestrator.service.ts` | writes and reads |
 | `relationshipHealthOverride` | `modules/crm/crm-relationship-health.service.ts`, `modules/crm/crm.service.ts` | writes and reads |
-| `leadScore` | `modules/flow/flow.service.ts`, `modules/flow/cross-module-agent.service.ts` | reads only; no writer found |
-| `birthday` | `modules/momentum/client-momentum.service.ts`, `modules/momentum/momentum-ai.service.ts` | reads only; no writer found |
-| `referralCode` | `modules/identity/identity.service.ts` | writes and reads |
-| `referralSourceId` | `modules/conversion/referral-reward.service.ts` | reads only (also as a JSON path filter); no writer found |
+| `leadScore` | `modules/flow/flow.service.ts`, `modules/flow/cross-module-agent.service.ts` | reads; no writer found |
+| `referralCode` | `modules/public-events/public-events.service.ts`, `modules/bookings/bookings.service.ts`, `modules/site/*` (intake, qualification, store order), `modules/identity/identity.service.ts`, `modules/commerce/revenue-attribution.service.ts` | writes and reads |
+| `referralSourceId` | `modules/conversion/referral-reward.service.ts` | reads; no writer found |
 | `referralRewardEarned`, `referralRewardAmount`, `referralRewardBalance`, `referralRewardsEarned`, `referralRewardInvoiceId`, `referralRewardReferrerId`, `referralRewardReferrerAmount` | `modules/conversion/referral-reward.service.ts` | writes and reads |
 | `leadMagnetSource`, `leadMagnetConvertedAt` | `modules/conversion/lead-magnet.service.ts` | writes |
 | `salesRepId` | `modules/conversion/sales-team.service.ts` | writes and reads |
+| `openDealsValue` | `modules/conversion/sales-team.service.ts` | reads; no writer found |
 | `firstSource`, `utmMedium`, `utmCampaign`, `firstReferrer`, `firstLandingPath` | `modules/public-events/public-events.service.ts`, `public-events.ingest.service.ts` | writes |
 | `externalFormId`, `submissionId` | `modules/connect/connector-form-mapping.service.ts`, `modules/connect/connect.controller.ts` | writes |
 | `googleFormId`, `googleFormResponseId` | `modules/connect/google-forms-mapping.service.ts` | writes |
+| `shopifyCustomerId`, `shopifyTotalSpent`, `shopifyOrdersCount` | `modules/shopify/shopify.service.ts` | writes; the id is read to match a later order |
 
-Any other entry that is not text, a number or a boolean (an object, a list, null) is kept the same way; text,
+Any other entry that is not text, a number or a boolean (an object, a list, null) is kept the same way. Text,
 number and boolean entries outside this list are the member's free fields, and an untouched one goes back with the
 value and type it had.
 
-Limit to know: `birthday`, `leadScore` and `referralSourceId` are read by the server and written by nothing found
-in it. Before this round a member could type them as free fields in this form; now they cannot, so the form is no
-longer a way to set a birthday. A stored one is kept. Whether the birthday should be a proper field is an owner
-question (section 13). The list is by reading, at the merge base of this round; a key added to the server later is
-not on it until someone adds it, and a per-key merge on the server would remove the need for the list.
+`birthday` is not on the list. The server reads it (`modules/momentum/client-momentum.service.ts`,
+`momentum-ai.service.ts`) and nothing in it writes it: it is the member's own entry and behaves as on main, a free
+field that can be set and edited. The first hardening round had hidden it; the repair round put it back.
+
+The census, run twice (hardening round, and again in the repair round at the same merge base): every place in
+`apps/server/src`, tests and DTOs left out, that names a key of a contact's `custom`, by these forms: `custom.<key>`
+and `custom?.<key>` on any variable holding it (also through a cast), `custom['<key>']` and `custom[CONSTANT]` with
+the constant resolved, a JSON path filter (`custom: { path: ['<key>'] }`), raw SQL (`custom ->> '<key>'`), and
+every object literal written as a contact's `custom` (create, update, spread). With the four keys the reviewers
+found (`shopifyCustomerId`, `shopifyTotalSpent`, `shopifyOrdersCount`, `openDealsValue`) the list holds every key
+those forms turn up, and `birthday` is the one such key deliberately left off. What the census cannot see is a key
+named only at run time (a CSV import's column headers, a field-override name): those are the member's data and are
+treated as free fields. The list is by reading: a key added to the server later is not on it until someone adds it.
 
 ## 12. Hardening round: what changed
 
 1. WhatsApp follows the phone when they were the same number (compared by `samePhoneSpelling`, now in
-   `lib/phone-spelling.ts`): a changed phone sends the same value as `whatsappNumber`, an emptied phone empties it,
-   and the form says "WhatsApp number will change too" under the phone. A WhatsApp number that differed, or that
-   the member typed, is left alone.
+   `lib/phone-spelling.ts`): the form keeps its WhatsApp field in step with a changed or emptied phone until the
+   member types in that field, and says "WhatsApp number will change too" under the phone. A WhatsApp number that
+   differed, or that the member typed, is left alone. (Corrected in the repair round, section 14.)
 2. `custom`: section 11.
 3. A refused save says why inside the form as well as in the toast: an alert beside Save, and for a phone or email
    another customer holds, or an email the server calls invalid, the field is marked invalid with its own words and
@@ -261,14 +269,18 @@ not on it until someone adds it, and a per-key merge on the server would remove 
 4. The board's refused moves (drag, keyboard, each one's Undo) are held by tests; no code change was needed.
 5. A stored email the web check would refuse no longer blocks other edits. Two causes: the form's check ran on an
    unchanged email, and the browser's own check on a `type="email"` box refused the whole form. On an edit the
-   email boxes are text boxes with the email keyboard, and the check runs on an email the member changed. The
-   three link boxes are still `type="url"`: a stored link the browser does not take as a URL would block a save the
-   same way. Not changed here.
-6. The customer's page reads again when the selected business changes (this tab or another), and a re-read
-   answered not found or no access takes the customer off the screen. Listening for the business change was
-   needed for the clearing to be reachable: a save after a switch is refused, and a refused save reads nothing.
+   email boxes are text boxes with the email keyboard, and the check runs on an email the member changed. (The
+   link boxes had the same defect; section 14.)
+6. A re-read answered not found or no access takes the customer off the customer's page. **Addition to the packet,
+   not one of its listed items:** the page also reads the customer again when the selected business changes, in
+   this tab (`kf:business-changed`) or in another (`storage` on the business key). Reason: a tab showing one
+   business's customer after the selection moved to another would send its edit to the other business (the server
+   refuses it), and without the re-read nothing ever told the page its customer was no longer the selected
+   business's. The listeners are removed on unmount and one event causes one read. The tab bodies under the header
+   do not all follow a switch yet; logged as a follow-up.
 7. After a save the page and the Customers panel show the customer the server answered with at once, and the form
-   stays up until the customer has been read again, so Edit never opens on values from before the save.
+   stays up until the customer has been read again, so Edit never opens on values from before the save. (The wait
+   is bounded since the repair round, section 14.)
 8. New test files use reserved email domains and invented names.
 9. A vitest case holds the phone-width fix of section 9 by the rule that makes it right (the sheet's last target
    names every property it started with); jsdom does not run the animation, so the browser proof stays the check
@@ -276,5 +288,32 @@ not on it until someone adds it, and a per-key merge on the server would remove 
 
 ## 13. Owner questions after the hardening round
 
-None blocking. Should a customer's birthday be a proper field of the form (the reminders read `custom.birthday`
-and nothing in the product writes it)? Recommended default: yes, as its own small packet.
+None blocking. Should a customer's birthday be a proper field of the form? Until the owner rules it stays what it
+is on main, a free field named `birthday`. Recommended default: a proper field, as its own small packet.
+
+## 14. Repair round
+
+- **B1, a WhatsApp number the member put back was overwritten.** The shared module copied a changed phone into
+  `whatsappNumber` whenever that field was not in the update, and a WhatsApp field typed back to its opening value
+  is not in the update. The rule now lives in one place, the form's WhatsApp field: what is sent is what the form
+  shows at Save.
+- **B2, a stored link that is not a URL blocked every save.** On an edit the three link boxes are text boxes with
+  the URL keyboard; a link is checked ("Enter the full link, starting with https://", under its box) only when the
+  member changed it. The add form's boxes keep their types, held by a test.
+- **3 and 4, the key list:** section 11.
+- **5, double Save.** The form holds its own Save button for the whole submit, on every door, and drops a second
+  submit from the keyboard. Before, the side panel and the board's modal left the button live while the form
+  waited for the re-read, and a second press sent the same change again.
+- **6, a re-read that never answers.** A door answers an accepted save at once and closes the form when its
+  re-read settles or after 4 s (`REREAD_WAIT_MS`), whichever is first; the customer the save answered with is
+  already on screen, so nothing saved is lost by closing. The api client's own limit (30 s a try, with retries) is
+  too long for a form to sit on "Saving..." after its save went through. From the accepted save on the form holds
+  nothing unsaved, so Cancel closes it without asking. Limit: after a bounded close, typed (structured) custom
+  field values shown in a reopened form are the ones read before the save until the late read lands.
+- **7, tests.** Each of the two guards that keep a typed field from replacing a kept entry has its own case (the
+  name check; the kept entries laid over last, `customWithKept`), and the refusal cases assert the caret is in the
+  named field.
+
+Follow-ups logged, not built here: "the same number" across countries for rows stored before phones were kept in
+one spelling; the tab bodies after a business switch; merging `custom` key by key on the server, which would remove
+the need for the list in section 11.
