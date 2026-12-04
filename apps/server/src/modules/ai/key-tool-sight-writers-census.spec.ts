@@ -1256,6 +1256,18 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
       expect(plant('async function go(p: any) { await p.client.$executeRawUnsafe(`UPDATE ai_plan_steps SET status = $1 WHERE action = $2`); }')).toEqual([]);
     });
 
+    it('[K7-NC-26] a variable handed to another function before the write may have been changed there, so it is unknown', () => {
+      expect(unchecked(`class S { async go(tx: any, rows: any[]) { const data: any = { objective: 'o' }; this.attachSteps(data, rows); await tx.aiPlan.create({ data }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`class S { async go(p: any, t: string) { const data: any = { status: 'x' }; this.applyTool(data, t); await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-27] changes through a property path, Reflect, or a literal index are not dropped', () => {
+      expect(unchecked(`async function go(p: any, t: string) { const args: any = { where: { id: 'x' }, data: { status: 's' } }; Object.assign(args.data, { toolName: t }); await p.client.aiPlanStep.update(args); }`).length).toBe(1);
+      expect(unchecked(`async function go(p: any, t: string) { const d: any = { steps: { update: [] } }; d.steps.update.push({ where: { id: 'x' }, data: { toolName: t } }); await p.client.aiPlan.update({ where: { id: 'p' }, data: d }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, t: string) { const data: any = { status: 's' }; Reflect.set(data, 'toolName', t); await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); }`).length).toBe(1);
+      expect(unchecked(`async function go(p: any, r: string) { const plans: any[] = []; plans[0] = { steps: { create: [{ toolName: r }] } }; await p.client.business.update({ where: { id: 'b' }, data: { aiPlans: { create: plans } } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });
