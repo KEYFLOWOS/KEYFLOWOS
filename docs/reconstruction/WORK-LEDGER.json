@@ -97,18 +97,23 @@
    "title": "KEY safety policy (server)",
    "lane": "server",
    "priority": "P1",
-   "party": "antigravity",
+   "party": "claude",
    "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-P161-RR-KEY-SAFETY-POLICY",
-   "head": "4d6758585",
+   "head": "ae8d5f647",
    "evidence": [
     "#273 7327226741",
     "accepted by both reviewers with one change before the wave (#273 7363553508)",
-    "RETURN #273 7386185033 and addendum 7386204606 at 4d6758585; delta review by reading (read, not run), both lenses, #273 7394957090: ACCEPT; conflicts textually with P443 R2 in key-cortex-query-pipeline.service.ts (the later one must keep the tools-withheld gate)"
+    "RETURN #273 7386185033 and addendum 7386204606 at 4d6758585; delta review by reading (read, not run), both lenses, #273 7394957090: ACCEPT; conflicts textually with P443 R2 in key-cortex-query-pipeline.service.ts (the later one must keep the tools-withheld gate)",
+    "proof at 4d6758585 (#273 7398616743): R0 MET 39/39; 3 failures, 2 a harness regression repaired in 72c03b80a, 1 flake (DTD-08)",
+    "reviews at 72c03b80a: security REJECT (unmapped finding class fails open, plus two minors), correctness REJECT (stream action gate and planner gate untested, decision not persisted); R2 RED aad86a1a9, fix 86c115ef8; confirmation review ACCEPT both lenses with four minors",
+    "proof at 86c115ef8 (2026-12-04): full server suite 1123 files, 18163 passed, 0 failed; R0 EXIT GATE MET",
+    "R3 RED then fix ae8d5f647 for the four minors: key-cortex unit 158 files / 2043 tests, tsc 0",
+    "#273 7400107028 (PROGRESS, 2026-12-04T03:21Z): R2 fix, proof at 86c115ef8 and R3 recorded"
    ],
    "blocked_by": [],
-   "next_action": "proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0 (resume point row 3), then a server wave; resolve the P443 overlap keeping the tools-withheld gate",
+   "next_action": "confirmation review of R3 (ae8d5f647), then a server wave (wave/v1-p161) with CI green at the wave head; the later of P161 and P443 keeps the tools-withheld gate",
    "since": "2026-12-02",
    "aliases": [
     "RR-KEY-SAFETY-POLICY"
@@ -464,10 +469,10 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
-   "branch": null,
-   "head": null,
+   "branch": "pkt/JOURNEYS-GREEN-CATALOG-GAPS",
+   "head": "72cdccc48",
    "evidence": [
     "check-runs dd6fdb05a: Journeys and Release 0 (ai-disabled, key-disabled) failure",
     "root cause: docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md (72 = 36 phone + 36 desktop; red on every main push since 2026-11-29; e2e-live.yml is outside the CI verdict)",
@@ -475,10 +480,11 @@
     "MONEY-OVERVIEW-OWED merged in wave M221 (PR #431); INVOICE-SHARE-DOORS merged in wave M222 (PR #432)",
     "live run on main 816b520ce (e2e-live run 47137947922, jobs 144365138266 ai-disabled and 144365139231 key-disabled, 2026-12-03): 62 failed tests (33 ai-disabled, 29 key-disabled), down from 72 at dd6fdb05a; census 92 green, 24 tagged, 18 red (was 37 red at f7341721e); 19 steps red to green: D7 E2 E6 E7 F1 F3 F6 F7a F7b F7c F7d F7e G1 G3 G4 G8 H1 I3 I4; still red: B1 B2 B3 E4 F4 G7 G9 H3 K2 K3 K4 L1 L2 L3 L4 L5 L6 L7",
     "R&D record docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md (2026-12-03, traced not run): the 18 red steps are 12 not built (B2 B3 E4 G7 H3 L1 to L7), 3 built differently from the spec (B1 G9 K2), 3 spec defects (F4 K3 K4); no cascade, none red by design; CATALOG-1 server and web are on main and the branch pkt/V1-CATALOG-1-WEB holds nothing main lacks",
-    "D-402 (4) to (8) answer OQ-N-01 to OQ-N-05 with the recommended answers of RND-N section 8"
+    "D-402 (4) to (8) answer OQ-N-01 to OQ-N-05 with the recommended answers of RND-N section 8",
+    "child session session_017o9EBftY8QqYCT11nRetoP (D-241), 2026-12-04: RED c4a27e37, GREEN 63671d0c (B2 staff on services), 5a8e0023 (B3 services in line pickers), 2d1ab82a (B1 Stock when Tracked, D-402 (4)), 840265716 (lint: unused helper removed); server SSL-01..06 6/6 real DB, 740 unit, 101 integration files; web 5344 tests; local live run: B2 and B3 green on phone and desktop, B1 red at the spec Tax field (D-399) then Stock without a mode"
    ],
    "blocked_by": [],
-   "next_action": "build in the order of RND-N section 6, in a session that can run the web tests: CATALOG-GAPS (B1 B2 B3), BOOKING-DEPOSIT-ISSUED (F4), CLAIM-LOOP web (H3) then VAT-BASICS web (E4), both NOT READY in the plan until DECIMALS-SERVER closes or a plan note says why the web halves do not need it, SWP-STORE-FRAME (G9), SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7), KEY-JOURNEY-K (K2 K3 K4); the owner answers of D-402 (4) to (8) apply; then add e2e-live to the gating verdict",
+   "next_action": "two reviews of the CATALOG-GAPS slice (B1 B2 B3) at 840265716 (the last code commit; the .agent-control commit 72cdccc48 is dropped in the wave); then a web wave without its .agent-control commit; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6",
    "since": "2026-12-02"
   },
   {
@@ -898,21 +904,22 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "ready",
+   "stage": "review",
    "waiting_on": "claude",
-   "branch": null,
-   "head": null,
+   "branch": "pkt/V1-GENOME-SURFACES-REVENUE-WEB",
+   "head": "ef679c5ea",
    "evidence": [
     "server half merged in wave M31, PR #256 (row P106-GENOME-SERVER)",
     "an older branch pkt/V1-FU-GENOME-SURFACES-REVENUE (tip aa1b5544c, 2026-11-23) holds 35 commits not on main, ending in a RED commit for round-3 review findings",
     "R&D record docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md (2026-12-03, traced not run): FU-KEY-ACTION-GENOME-PROJECTION is on main; the server half is on main, rewritten (M31); the web half is not on main and the branch web diff applies to main apart from two deleted v2 components; FU-GENOME-EVOLUTION-SURFACES (server) is not on main and was not tracked: follow-up FU-GENOME-EVOLUTION-SURFACES",
-    "RND-M accepted in docs wave P24 (PR #435, merge 85ef61b8a); resume point row 1 in ORCHESTRATOR-STATE.md section 0"
+    "RND-M accepted in docs wave P24 (PR #435, merge 85ef61b8a); resume point row 1 in ORCHESTRATOR-STATE.md section 0",
+    "child session session_017o9EBeiGU1Gtp5y6o6dWs1 (D-241), 2026-12-04: RED 3f2510d9a (17 of 20 fail on main), fixture fix 242b6cdf9, GREEN 4cad8222c; web 586 files / 6273 tests, tsc 0, lint 0 errors; no new dependency"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-GENOME-SURFACES-REVENUE"
    ],
-   "next_action": "build the web half as RND-M section 6.1 (port the old branch web diff by patch, tests first, plus the surfaces it missed); needs a session that can run the web tests, type check and lint (this cloud session has no node_modules and cannot install)",
+   "next_action": "two reviews at 4cad8222c (the .agent-control commit ef679c5ea is dropped in the wave); then a web wave",
    "since": "2026-12-03"
   },
   {
@@ -981,7 +988,8 @@
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
     "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending",
     "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name",
-    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, owner confirmation #273 7397709872); the old chain disabled, a new chain started (first tick 2026-12-04T03:20Z)"
+    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, owner confirmation #273 7397709872); the old chain disabled, a new chain started (first tick 2026-12-04T03:20Z)",
+    "2026-12-04: chain continues in session_017o9EBgNyts2ZrVypgsj2uz; tick of 03:20Z scheduled the next for 05:22Z (task trig_011sPWFM8s9KpvovdzCGzvPC)"
    ],
    "blocked_by": [],
    "aliases": [
@@ -989,6 +997,29 @@
    ],
    "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)",
    "since": "2026-12-03"
+  },
+  {
+   "id": "PHASE6-P0-DESIGNS",
+   "title": "Phase-6 P0 design packets under D-403: H1-E3-DISPATCH-BOOKING-DESIGN, H1-E4-ENFORCEMENT-DESIGN, KMA-00-CRITERIA-SPEC",
+   "lane": "docs",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "review",
+   "waiting_on": "claude",
+   "branch": "pkt/PHASE6-P0-DESIGNS",
+   "head": "9bdfcb151",
+   "evidence": [
+    "D-403 (#273 7398338492)",
+    "child session session_017o9EBgws57H1sqeULeK4Li, 2026-12-04: three design records and docs/key/mission-acceptance-criteria.json; agent-memory 93/93, agent-control 732 pass; proposes packet re-cuts (E3 net 0, E4 +4, KMA +2.5 points) and owner questions OQ-E3-01..04, OQ-E4-01..05, OQ-KMA-01..04"
+   ],
+   "blocked_by": [],
+   "aliases": [
+    "H1-E3-DISPATCH-BOOKING-DESIGN",
+    "H1-E4-ENFORCEMENT-DESIGN",
+    "KMA-00-CRITERIA-SPEC"
+   ],
+   "next_action": "two reviews by reading; then a docs wave that also applies the accepted re-cuts to PROGRAMME-PLAN-001.json and adds the owner questions",
+   "since": "2026-12-04"
   }
  ],
  "follow_ups": [
@@ -3092,7 +3123,7 @@
   },
   {
    "id": "FU-DOCS-P29-ORPHAN-COMMITS",
-   "title": "Earlier commits of the docs branch for wave P29 to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
+   "title": "Earlier commits of the docs branches for waves P29 and P30 to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
    "lane": "gate",
    "size": "S",
    "priority": "P1",
@@ -3102,6 +3133,58 @@
     "cluster": null,
     "state": "not_needed"
    }
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-PIPELINE-STEP-LOG-PERSIST",
+   "title": "The KEY query pipeline step logs (STEP_*) carry no businessId, so the event service refuses them and they are never stored; P161 adds a structured log line for safety decisions; store the step logs with their business",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "P161 correctness review, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-GENOME-CONCIERGE-PILLARS",
+   "title": "A private finding from the V1-GENOME-SURFACES-REVENUE web build (detail with the owner, not on GitHub, D-24)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "V1-GENOME-SURFACES-REVENUE web build, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-E4-PRIVATE-FINDING-1",
+   "title": "A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "PHASE6-P0-DESIGNS, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-CHILD-BRIEF-AGENT-CONTROL",
+   "title": "Child build sessions must not write .agent-control/active-packet.yaml or claude-return.yaml on pkt/* branches (the agent-control specs require KF-* ids and impl/* branches); the wave carries .agent-control/waves/<name>.yaml instead; fix the brief template",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "source": "three child sessions, 2026-12-04"
   }
  ],
  "owner_queue": [
@@ -4123,6 +4206,46 @@
    ],
    "source": "RND-P section 8",
    "status": "open"
+  },
+  {
+   "status": "open",
+   "id": "OQ-B1-TAX-STOCK",
+   "question": "Journey step B1: the spec fills a per-product Tax field that D-399 removed, then fills Stock without choosing an inventory mode while new products default to Untracked (CATALOG-1 review). May the spec drop the tax lines and choose Tracked before Stock, or should new products default to Tracked?",
+   "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)",
+   "blocking": [
+    "JOURNEYS-GREEN"
+   ],
+   "source": "JOURNEYS-GREEN CATALOG-GAPS child session, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-TG18H-KEY-LEG",
+   "question": "IA-012 A: a second Release 0 required case is affected by the D-402 (1) pin; how may R9 treat it? (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
+   "default": "no edit; R9 stops and asks (restrictive, holds now)",
+   "blocking": [
+    "IA-012-A"
+   ],
+   "source": "IA-012 R9 private brief, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-IA012-LOOP-SENDS",
+   "question": "IA-012 B: scope question under D-389 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
+   "default": "pin in Packet B",
+   "blocking": [
+    "IA-012-B"
+   ],
+   "source": "IA-012 R9 private brief, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-IA012-HUMAN-ROUTE",
+   "question": "Which route is the one human-called route of D-402 (9)(i)? (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
+   "default": "phone-voice outbound is the human-called route",
+   "blocking": [
+    "FU-IA012-HUMAN-ROUTE-UNPINNED"
+   ],
+   "source": "IA-012 R9 private brief, 2026-12-04"
   }
  ]
 }
