@@ -16,20 +16,23 @@ changed. Nothing here is decided.
 - **Why NEXT.md offers it.** `next.mjs` stops offering an alias only while the ledger row is open
   (`takenIds`, `next.mjs:91-93`). When the row is merged, the alias stops counting, the plan id is still todo in
   V1-STATUS, and it comes back as new work.
-- **Sweep (section 8).** 13 items read as not done although their work is merged. Two are v1 packets offered to
+- **Sweep (section 8).** 22 items read as not done although their work is merged. Two are v1 packets offered to
   build now (the two known cases). Three are v1 packets that read in-progress because their web half landed under a
-  `-WEB` id after a PARTIAL check. Four are ledger follow-ups closed by merged rows but still `todo`. Four are
-  PROGRAMME-PLAN-001 packets whose hand-set `status` was not updated after the merge.
+  `-WEB` id after a PARTIAL check. Ten are ledger follow-ups still `todo` whose work merged under another row: four
+  are that row's aliases, six were "folded into" or "closed by" it in their R&D. Three are follow-ups still
+  `in-progress` that are the merged `-WEB` rows' own scope. Four are PROGRAMME-PLAN-001 packets whose hand-set
+  `status` was not updated after the merge.
 - **Recommendation (section 5).** One packet, STATUS-ID-ALIAS (gate, S). `status.mjs` reads the ledger at the ref and
   counts a commit for a plan packet when it names the plan id **or a ledger alias of it**, or when it is inside the
   merge of a wave whose record lists either. All the existing tree, one-side, verification and census rules then
   apply unchanged. Four data edits go with it. A scratch simulation of this rule turns both known cases done and
   changes no other packet (section 4.1).
 - **Guard (section 6).** A `--check` rule in `next.mjs`, run in CI. Every packet a merged wave record lists must
-  resolve to a plan id, a ledger row or a ledger alias. Every plan id a closed ledger row claims must read done, or
-  carry a recorded verdict that says why not.
-- **A second finding.** On a shallow clone `status.mjs` silently reports 33 packets done instead of 282
-  (section 1.4).
+  resolve to a plan id, a ledger row or a ledger alias. Every plan id or follow-up a closed ledger row claims must
+  read done, or carry a recorded verdict that says why not. A follow-up whose R&D folds it into a packet must name
+  that packet's ledger row (`rnd.closed_by`), so the claim is data, not prose.
+- **A second finding.** On a shallow clone `status.mjs` silently reports 33 packets done instead of 282, and no CI
+  job would notice (section 1.4).
 
 ## 1. Evidence
 
@@ -57,6 +60,7 @@ node scripts/agent-memory/next.mjs --stdout
 | `fix(genome): render the withheld genome state on every web surface` | FU-GENOME-SURFACES-REVENUE | no | names no id at all |
 | `test(genome): RED for the web half of V1-GENOME-SURFACES-REVENUE` | FU-GENOME-SURFACES-REVENUE | no | a different id; a test commit anyway |
 | `fix(genome): project finance-derived genome surfaces ... (P106, ...)` | FU-GENOME-SURFACES-REVENUE | no | only the P-number |
+| `test(genome): RED proof for FU-GENOME-SURFACES-REVENUE server half (P106, Ruling B4)` (`7312c4065`) | FU-GENOME-SURFACES-REVENUE | yes | but a test commit, not compacted, so it is "other" evidence and changes nothing |
 | `feat(wave M202): V1-DECIMALS-WEB (squashed from pkt/V1-DECIMALS-WEB at 7a3a55380)` | DECIMALS-WEB | **yes** | `pkt/V1-<plan id>` in the squash subject |
 | `feat(wave M204): V1-PLAN-TABLE-WEB (squashed from pkt/V1-PLAN-TABLE-WEB at f39c1429c)` | PLAN-TABLE | no | `-WEB` follows; the look-ahead rejects it |
 
@@ -76,17 +80,20 @@ how the branch was named.
 
 This session's clone was shallow (`git rev-parse --is-shallow-repository` printed `true`; 894 commits on
 `origin/main`). There `status.mjs` reported **33 done, 51 in-progress, 312 todo**. After `git fetch --unshallow`
-(6,698 commits) it reported **282 / 17 / 97**, which matches the committed file. Nothing warned. `commitsSince`
-(`git.mjs`) reads whatever history the clone has. Cloud sessions and CI checkouts are often shallow. CI's
-`status.mjs --check` would fail loudly, which is why this has not reached main. But a session that writes the
-status from a shallow clone gets no warning at all. This is a different class, and is offered as a follow-up in
-section 7 (OQ-ALIAS-03).
+(6,698 commits) it reported **282 / 17 / 97**, which matches the committed file. Nothing warned. The likely
+mechanism: on a shallow clone `firstCommitAdding` (`git log --diff-filter=A`) returns the shallow boundary commit,
+which appears to add every file, and `commitsSince` (`git.mjs`) sees only the history the clone has. The prior file
+has only 19 `merged-main` rows, so 33 done fits.
+**No CI job catches it.** No workflow under `.github/workflows/` runs `status.mjs --check`. The agent-memory specs
+run in the Type Check job of `ci-cd.yml` with the default shallow checkout, and `lib.spec.mjs:436` only checks that
+`--stdout` is deterministic ("works in shallow CI checkouts"). A status file written from a shallow clone could
+therefore merge unnoticed. This is a different class, offered as a follow-up in section 7 (OQ-ALIAS-03).
 
 ## 2. Root cause
 
 ### 2.1 Code
 
-1. **Evidence is keyed on one id.** `buildStatus` (`lib.mjs:669`) calls `deriveStatus(p, ...)` →
+1. **Evidence is keyed on one id.** `buildStatus` (`lib.mjs:660`; the call at `:671`) calls `deriveStatus(p, ...)` →
    `commitEvidence(p.id, ...)` (`lib.mjs:366-368`). That function keeps only commits for which
    `subjectNamesPacket(c.subject, p.id)` is true. No other id enters. With no named commit and no prior-file row,
    the result is `todo / no-evidence` (`lib.mjs:481`).
@@ -165,9 +172,9 @@ every reader through that link, and validate that every reference resolves.
 | | Option | What changes | Fixes the two known cases? | Cost and risk |
 |---|---|---|---|---|
 | A | Hand reconciliation only | Record VERIFIED checks, or edit the prior status file | **No.** `applyVerification` cannot make a `no-evidence` row done, and the prior file is a frozen baseline. A fake `feat` commit naming the id would be fabricated evidence. | Cheap, but cannot work without breaking a truth rule. Rejected. |
-| B | Ledger aliases in `status.mjs` | `status.mjs` also reads `WORK-LEDGER.json` at the ref. A commit counts for plan id X when its subject names X or an id in the same ledger row as X (the row id or its `aliases`). | RR-KEY-SAFETY-POLICY: **yes**. FU-GENOME-SURFACES-REVENUE: **no**. Its web fix `4cad8222c` names no id, and its server commits name P106, which no row aliases. | Small. The status now depends on the ledger, so the ledger is added to the input check (`treeRefMismatches`). Short tokens such as `P161` and `KTDH` could match unrelated subjects; the tree-overlap rule (`requireDeclaredOverlap`) and a uniqueness check (section 6) bound that. |
+| B | Ledger aliases in `status.mjs` | `status.mjs` also reads `WORK-LEDGER.json` at the ref. A commit counts for plan id X when its subject names X or an id in the same ledger row as X (the row id or its `aliases`). | RR-KEY-SAFETY-POLICY: **yes**. FU-GENOME-SURFACES-REVENUE: **no**. Its web fix `4cad8222c` names no id, and its server commits name P106, which no row aliases. | Small. The status now depends on the ledger, so the ledger is added to the input check (`treeRefMismatches`). Short tokens such as `P161` and `KTDH` could match unrelated subjects. The tree-overlap rule (`requireDeclaredOverlap`) bounds that only for packets whose `files` are paths: `commitMatchesPacketTree` (`lib.mjs:203`) skips the overlap check when a packet's `files` hold prose, as FU-GENOME-SURFACES-REVENUE's do. The uniqueness check (section 6) is the other bound. |
 | C | Plan field `built_as` | Each plan packet lists the other ids its work carries. `commitEvidence` matches any of them. | The same as B, after the data is entered. | The same ids would be written twice (plan and ledger) and would drift. Plan edits must be generated with `--ref HEAD`. |
-| D | Wave-record evidence | The commits inside the merge of a wave (`merge^1..merge^2` of "Merge pull request #N from .../<wave_branch>") count for every packet the wave record lists, resolved through B's aliases. | Both, together with B. | Moderate. One `git rev-list` per wave record (29 today), plus resolving the merge commit. The admitting record becomes evidence, which is closer to the Jira/GitHub practice. It does not reach merges before per-file records (M212). Those are covered by commit subjects. |
+| D | Wave-record evidence | The commits inside the merge of a wave (`merge^1..merge^2` of "Merge pull request #N from .../<wave_branch>") count for every packet the wave record lists, resolved through B's aliases. | Both, together with B. | Moderate. One `git rev-list` per wave record (29 today), plus resolving the merge commit. The admitting record becomes evidence, which is closer to the Jira/GitHub practice. It does not reach merges before per-file records (M212); those are covered by commit subjects. **It changes a rule:** a commit that names no id (`4cad8222c`) would count, where today a packet is "never done without a commit naming it" (`lib.mjs:58-59`). For a packet with prose `files`, any product fix or feat commit in the wave merge would count. |
 | E | Naming discipline only | Require subjects, branches and wave records to carry the plan id (for example a `Packet: <plan id>` trailer) | No (history cannot be rewritten). It prevents new cases. | Cheap. Part of the guard, not a fix. |
 
 ### 4.1 Simulation
@@ -182,6 +189,9 @@ commit, then calls the real `buildStatus` on `34d98e85c`:
 | B + D | 284 / 17 / 95 | done, `code-commit-subject` (`4cad8222`) | done | none |
 | B + D, with `P106` and FU-GENOME-SURFACES-REVENUE added to ledger row P106-GENOME-SERVER's aliases | 284 / 17 / 95 | done (`4cad8222`, `0ee9b7c1`, `45848c7c`, `13f3825d`) | done | none |
 
+"Other packets that change" means status. Under every rule the three packets in the next bullet change derivation
+(not status). The second reader reproduced all four rows independently.
+
 - **The last row is the truthful one.** Under B + D alone, FU-GENOME-SURFACES-REVENUE is done on its web commit only.
   The one-side rule does not fire because the packet's `files` name its web half in prose ("apps/web genome hub
   ..."): `missingSides` (`lib.mjs:408-420`) sees a web side only for paths that start `apps/web/`. Adding P106 brings
@@ -194,16 +204,26 @@ commit, then calls the real `buildStatus` on `34d98e85c`:
 
 **Packet STATUS-ID-ALIAS.** Lane gate (`scripts/agent-memory`, the Claude lane). Size S. Proof level: script specs in
 CI (`scripts/agent-memory/tests/*.spec.mjs` already runs in `ci-cd.yml`). Release 0: none. Respects D-391 (one
-ledger; derived lists), D-347 (status from the ref; `--ref HEAD` when an input changes) and D-398. It also keeps the
-rule that a packet is never done without a tree-backed commit: an alias only widens which subjects name the packet,
-and a wave record only widens which commits are the packet's.
+ledger; derived lists), D-347 (status from the ref; `--ref HEAD` when an input changes) and D-398.
+- **Part B keeps the existing rule.** A packet is "never done without a commit naming it" (`lib.mjs:58-59`); an
+  alias only widens which names count.
+- **Part D changes that rule.** A commit inside an admitted wave merge counts even when its subject names nothing.
+  This needs a ruling (OQ-ALIAS-04). If D is not ruled in, ship B alone: RR-KEY-SAFETY-POLICY turns done, and
+  FU-GENOME-SURFACES-REVENUE stays listed until D is ruled or a recorded check plus a commit naming it exists.
+- **Part D is restricted.** The wave route only counts commits that touch a path-form entry of the packet's write
+  set. For a packet whose `files` are only prose, D counts nothing, so it cannot widen to "any product commit".
+  FU-GENOME-SURFACES-REVENUE's `files` name only its server half by path, so its web commit would need a path for
+  the web half in the plan (or the packet stays listed until D's ruling says otherwise); B's `P106` alias brings in
+  its server half either way.
 
 **Option B + D**, plus data:
 
 1. **Code (`lib.mjs`, `status.mjs`, `git.mjs`).**
    - `status.mjs` reads `WORK-LEDGER.json` and the files under `.agent-control/waves/` at the ref. It builds, for each
-     plan id, the set of tokens that are its aliases. That set is every other member of any ledger row (all stages)
-     whose id or `aliases` contain the plan id.
+     plan id, the set of tokens that are its aliases. That set is the other members of any ledger row (all stages)
+     whose id or `aliases` contain the plan id, **minus every other plan id**. Row P444 aliases RR-KEY-SAFE-MODE and
+     RR-KEY-RUN-BUDGET, and PHASE6-P0-DESIGNS aliases three programme packets; a commit naming one sibling must not
+     count for the other.
    - `commitEvidence` takes that set. A commit is named when its subject names the plan id or any alias, or when it
      lies in the merge of a wave whose record lists either.
    - Every existing rule then applies unchanged: code types, tree overlap, one-side, reverts, verification, journey
@@ -217,7 +237,15 @@ and a wave record only widens which commits are the packet's.
    is.
 3. **Data, in the same docs wave.**
    - Ledger row P106-GENOME-SERVER: add aliases `P106` and `FU-GENOME-SURFACES-REVENUE`.
-   - Follow-ups FU-L-060, FU-L-062, FU-L-066, FU-L-078 to `done`, citing their merged rows.
+   - Plan: give FU-GENOME-SURFACES-REVENUE path-form web entries in `files` (the files `4cad8222c` touches). Without
+     them, B plus the `P106` alias reads the packet done on its server commits alone, because the one-side rule sees
+     no declared web side. With them, the one-side rule holds it until restricted D (or a named web commit) supplies
+     the web half. The plan edit is generated with `--ref HEAD` (D-347).
+   - Follow-ups FU-L-060, FU-L-062, FU-L-066, FU-L-078, FU-L-011, FU-L-010, FU-L-026, FU-L-029 and FU-L-073 to `done`,
+     citing their merged rows; FU-L-065 to `done` for its spec part, with the Release 0 prefix part recorded as moved
+     to E2E-LIVE-VISIBLE. FU-L-036, FU-L-048 and FU-L-049 follow the re-check of their plan packets (next point).
+   - Each closing row names the follow-ups it folds in (as `aliases`, or as `rnd.closed_by` on the follow-up), so
+     G-ALIAS-2 can check them.
    - `V1-VERIFICATION.json`: re-check PLAN-TABLE, FU-REMINDER-HONESTY and FU-STORE-ORDERS-MONEY-SCOPE at the current
      main. The web commits in section 8 B are what to read.
    - PROGRAMME-PLAN-001: GEN-NO-TENANT-HARDCODE to `done` with evidence `0c0c6b018` (PR #409). Set the three design
@@ -229,7 +257,8 @@ and a wave record only widens which commits are the packet's.
 - **SIA-01 (RED on main).** Plan packet `X-POLICY` (server, files `apps/server/a.ts`). Ledger row `P9` is `merged`,
   `aliases: ["X-POLICY"]`. Commit `fix(core): P9 R2 — ...` touches `apps/server/a.ts`. Expect `X-POLICY` done,
   `code-commit-subject`, with `via` naming `P9`. Today: `todo / no-evidence`.
-- **SIA-02 (RED on main).** A wave record lists `V1-X-WEB-ROW`. A ledger row `V1-X-WEB-ROW` aliases plan id `X`. The
+- **SIA-02 (RED on main; a temporary git repo, as `status-trees-and-reverts.spec.mjs` does, or wave membership passed
+  in to `buildStatus` as data).** A wave record lists `V1-X-WEB-ROW`. A ledger row `V1-X-WEB-ROW` aliases plan id `X`. The
   wave's merge contains `fix(web): render it` (no id in the subject), touching X's web file. Expect X done, with
   `via` naming the wave.
 - **SIA-03 (guard against widening).** An alias token whose commit touches no file of the packet's write set does
@@ -251,15 +280,18 @@ They are written so that each would have failed on main today.
 1. **G-ALIAS-1: every merged wave's packets resolve.** For each `.agent-control/waves/*.yaml`, each entry in
    `packets` must be one of: a v1 or PROGRAMME-PLAN-001 plan id; a ledger row id; an alias on a ledger row; or an
    `external_ids` key. Today `V1-P161-RR-KEY-SAFETY-POLICY` resolves to nothing. So do 13 of the 14 docs-wave names
-   (`V1-DOCS-P19` to `V1-DOCS-P32`; `V1-DOCS-P31` is an alias on PHASE6-P0-DESIGNS) and `V1-FU-DOMPURIFY-ADVISORY`. The docs waves need either a
+   (`V1-DOCS-P19` to `V1-DOCS-P32`; `V1-DOCS-P31` is an alias on PHASE6-P0-DESIGNS), `V1-FU-DOMPURIFY-ADVISORY` and
+   `V1-FU-LEDGER-273` (m220; it is a follow-up id, but its wave record entry is in no in-flight row). The docs waves need either a
    ledger row each or an explicit "docs wave, no packet" marker. That decision is OQ-ALIAS-02.
 2. **G-ALIAS-2: a closed row's plan ids read done.** For every in-flight row at `merged`, `deployed` or `done`, each
    member (row id or alias) that is a v1 plan id must read `done` in V1-STATUS, or carry a `V1-VERIFICATION.json`
    verdict that explains why not. A PROGRAMME-PLAN-001 member must have `status: done`, or appear in a declared list
-   of rows that legitimately close only part of it. A `follow_ups` member must not be `todo`. Today this fires on
-   all 13 sweep items.
-3. **G-ALIAS-3: aliases are unique.** No alias appears on two rows. No alias equals a plan id other than the one
-   the row is for. This bounds the risk of short tokens such as `P161` in option B.
+   of rows that legitimately close only part of it. A `follow_ups` member, or a follow-up whose `rnd.closed_by` names
+   the row, must not be `todo` or `in-progress`. Today this fires on the 19 sweep items outside section 8 B. The three
+   B packets carry a PARTIAL verdict, which the rule accepts; G-ALIAS-4 warns on them.
+3. **G-ALIAS-3: aliases are unique.** No alias token appears on two rows. A row may name several plan ids (P444,
+   PHASE6-P0-DESIGNS), and each is matched only by its own id and the row's non-plan tokens. This bounds the risk of
+   short tokens such as `P161` in option B.
 4. **G-ALIAS-4: no stale PARTIAL.** A PARTIAL verdict whose `checked_at_main` precedes a later commit that names the
    packet (through aliases) is reported as needing a re-check. This is a warning, not an error: the later commit may
    be unrelated.
@@ -280,8 +312,13 @@ None blocks the recommendation. Each has a default.
 - **OQ-ALIAS-02.** Should docs waves (`V1-DOCS-P*`) carry a ledger row, or a marker in the wave record, so that
   G-ALIAS-1 can hold? **Default:** a `kind: docs` field in the wave record, with no ledger row needed.
 - **OQ-ALIAS-03** (the separate class in section 1.4). Should `status.mjs` refuse to write, and warn under `--stdout`,
-  when `git rev-parse --is-shallow-repository` is true? **Default:** yes, as follow-up FU-STATUS-SHALLOW-CLONE (gate,
-  XS), with a test in a shallow temporary repo.
+  when `git rev-parse --is-shallow-repository` is true, and should CI run `status.mjs --check` on a full-history
+  checkout? **Default:** yes to both, as follow-up FU-STATUS-SHALLOW-CLONE (gate, XS), with a test in a shallow
+  temporary repo. More urgent than it looks: no CI job checks the committed status today.
+- **OQ-ALIAS-04.** May a commit that names no id count for a packet because it is inside an admitted wave merge
+  whose record lists the packet (option D)? It relaxes "never done without a commit naming it" (`lib.mjs:58-59`).
+  **Default:** yes, restricted to commits that touch a path in the packet's write set (section 5). The wave record is
+  reviewed, CI-gated and on main, which is stronger provenance than a subject line.
 
 ## 8. Sweep: every item whose work is merged but that still reads not done
 
@@ -316,7 +353,10 @@ PARTIAL check** (not offered for building, but not counted done, and PLAN-TABLE 
 Whether each web half meets the whole definition of done was **not checked here**. That is the re-check in
 section 5, point 3.
 
-**C. Ledger follow-ups still `todo` whose work merged under a closed row** (in the pull list beyond the 15 shown):
+**C. Ledger follow-ups still `todo` whose work merged under a closed row.** The first four are the row's aliases.
+The last six are not aliases: their own R&D recommendation says "folded into" or "closed by" a merged packet, so
+sweep (i) did not reach them; the second reader found them. Pull positions are in the Claude lane's uncapped list;
+FU-L-065 is item 15 of NEXT.json today.
 
 | Follow-up | Pull (Claude lane) | Closed by | Evidence |
 |---|---|---|---|
@@ -324,6 +364,12 @@ section 5, point 3.
 | FU-L-062 | 31 | V1-INVOICE-SHARE-DOORS (alias) | PR #432, merge `0a3d18c30`; E6, E7 green in the same run |
 | FU-L-066 | 59 | V1-MONEY-OVERVIEW-OWED (alias; "folded into" per its R&D recommendation) | PR #431; D7 green |
 | FU-L-078 | 38 | HB-PLAN-TRUTH (alias) | PR #425, merge `7ecbb2f6f`; the row records "eight compacted packets ... recorded" |
+| FU-L-011 | 17 | CHECKOUT-GETTING-PAID ("folded into") | fix `9a0f20c5c` names it: "... (FU-L-061, FU-L-011)"; PR #418, merge `eddc0d59e`. FU-L-061 was set done, FU-L-011 was not |
+| FU-L-065 | 15 | JOURNEY-SPEC-RACES | fix `c59ad3550`, PR #414, merge `5f56d0dda`. Its R&D moved the Release 0 prefix part to E2E-LIVE-VISIBLE, so only the spec part is closed |
+| FU-L-026 | 19 | JOURNEY-SPEC-RACES ("folded into") | as above |
+| FU-L-010 | 47 | JOURNEY-SPEC-RACES ("folded into") | as above |
+| FU-L-029 | 20 | JOURNEY-STEP-CENSUS ("closed by") | V1-JOURNEY-STEP-CENSUS merged, PR #415 |
+| FU-L-073 | 35 | PLAN-TABLE-WEB ("closes when that branch merges") | `f899b6a3e` carries `upgrade-modal.tsx`, `upgrade-prompt.tsx` and `upgrade-modal-plan-table.test.tsx` |
 
 The other follow-ups that closed rows alias (FU-L-028, 045, 046, 061, 063, 077, 079, 087, 088) were set to `done` by
 hand. These four were missed.
@@ -340,6 +386,17 @@ lane's pull):
 
 The three design packets depend on OQ-ALIAS-01.
 
+**E. Ledger follow-ups still `in-progress` that are the merged `-WEB` rows' own scope** (not offered; they move
+with section 8 B's re-check):
+
+| Follow-up | Is the web half of | Merged as |
+|---|---|---|
+| FU-L-036 | PLAN-TABLE | PLAN-TABLE-WEB, `f899b6a3e`, PR #411 |
+| FU-L-048 | FU-REMINDER-HONESTY | FU-REMINDER-HONESTY-WEB, `a383224d7`, PR #409 |
+| FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE | FU-STORE-ORDERS-MONEY-SCOPE-WEB, `122ec5597`, PR #409 |
+
+Totals: A 2, B 3, C 10, D 4, E 3, which makes 22.
+
 **Checked and not in this class:**
 
 - Every other closed row's plan-id alias reads done: SWP-CALENDAR-TRUTH, KEY-TOOL-DOMAIN-HIDE,
@@ -354,3 +411,20 @@ The three design packets depend on OQ-ALIAS-01.
   plan has no field for that, so it reads todo (`prior-status-file`). It is not merged work. It is listed here so
   that the docs wave that applies this record can record the ruling (as a MOOT verdict, or by taking it out of the
   plan).
+
+## 9. Second reader
+
+An independent review agent checked this record against the code and history (read-only), with its own scripts.
+Verdict: **ACCEPT WITH FIXES**. It confirmed:
+- the root cause and the code citations (one line number corrected);
+- the 16 cited shas, subjects, dates and touched files;
+- the ledger rows, verification checks, plan statuses and dependants;
+- every pull position;
+- the section 4.1 simulation, reproduced independently.
+Fixes applied:
+- the sweep gained six `todo` follow-ups (8 C) and three `in-progress` follow-ups (8 E);
+- the false claim that CI runs `status.mjs --check` is gone (1.4);
+- the alias set now leaves out sibling plan ids (5);
+- part D is now stated as a rule change with its own owner question (OQ-ALIAS-04) and restricted to path-form write
+  sets;
+- G-ALIAS-1, 2 and 3 are corrected; SIA-02 states how it gets wave membership.
