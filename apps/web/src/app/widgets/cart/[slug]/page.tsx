@@ -13,6 +13,29 @@ interface Product {
   imageUrl?: string;
 }
 
+/**
+ * SWP-STORE-FRAME (BUG-056, D-186): other websites may frame this widget, but a payment provider's step never runs
+ * inside that frame. Only an http(s) address is a provider step; anything else is neither followed nor linked.
+ */
+function providerUrl(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    const { protocol } = new URL(url);
+    return protocol === 'https:' || protocol === 'http:' ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** True when another page frames this widget (reading window.top is allowed across origins). */
+function isFramed(): boolean {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
 interface CartItem {
   productId: string;
   name: string;
@@ -36,6 +59,8 @@ export default function CartWidgetPage() {
   const [customerEmail, setCustomerEmail] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [orderResult, setOrderResult] = useState<{ orderId?: string; payment?: { redirectUrl?: string } } | null>(null);
+  /** The provider step a framed widget offers as a top-level link (SWP-STORE-FRAME), never loaded in the frame. */
+  const [topLevelPayUrl, setTopLevelPayUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   /** Counts the storefront reads asked for: Try again after a failed read asks for another. */
   const [readAttempt, setReadAttempt] = useState(0);
@@ -125,8 +150,11 @@ export default function CartWidgetPage() {
       setOrderResult({ orderId: data.order.id, payment: data.payment });
       setStep('success');
       notifyParent('cart:purchase', { orderId: data.order.id, total: cartTotal });
-      if (data.payment?.redirectUrl) {
-        router.push(data.payment.redirectUrl);
+      const payUrl = providerUrl(data.payment?.redirectUrl);
+      if (payUrl && isFramed()) {
+        setTopLevelPayUrl(payUrl);
+      } else if (payUrl) {
+        router.push(payUrl);
       }
     }
   };
@@ -193,6 +221,17 @@ export default function CartWidgetPage() {
             </div>
             <p className="font-medium">Order placed!</p>
             <p className="text-xs opacity-60">Order ID: {orderResult.orderId}</p>
+            {topLevelPayUrl && (
+              <a
+                href={topLevelPayUrl}
+                target="_top"
+                rel="noopener"
+                className="mt-2 inline-block w-full rounded-lg py-2 text-sm font-medium text-white"
+                style={{ backgroundColor: primary }}
+              >
+                Continue to payment
+              </a>
+            )}
           </div>
         )}
 
