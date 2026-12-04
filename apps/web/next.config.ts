@@ -306,7 +306,6 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const securityHeaders = [
-      { key: "X-Frame-Options", value: "DENY" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
@@ -320,6 +319,36 @@ const nextConfig: NextConfig = {
     const appMediaRules = [
       { source: "/app", headers: appMediaHeaders },
       { source: "/app/:path*", headers: appMediaHeaders },
+    ];
+
+    // SWP-STORE-FRAME (BUG-056, owner ruling D-186 "framing"): other websites
+    // may embed the widgets under /widgets (booking, cart); the full booking
+    // page /book/<slug> shows only inside the app (Your page's preview, an
+    // iframe in store/components/launch-mode.tsx); every other route refuses
+    // to be framed. CSP frame-ancestors is the control browsers obey (it
+    // overrides X-Frame-Options); X-Frame-Options is kept for browsers without
+    // it, and the widgets send none, since any value would refuse other sites.
+    // A payment provider's step never runs inside the widget's frame: the cart
+    // widget opens it at the top level (widgets/cart/[slug]/page.tsx).
+    // Proof: src/__tests__/next-config-frame-headers.test.ts (SSF-01..05) and
+    // e2e/sweep-store-frame.spec.ts.
+    const frameRules = [
+      // Everything except /widgets and /widgets/...: DENY. The lookahead
+      // excludes only the exact segment, so /widgetsx still gets DENY.
+      { source: "/((?!widgets(?:/|$)).*)", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
+      ...["/widgets", "/widgets/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
+      })),
+      // Later rules replace earlier values for the same header: /book trades
+      // DENY for SAMEORIGIN and adds frame-ancestors 'self'.
+      ...["/book", "/book/:path*"].map((source) => ({
+        source,
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
+      })),
     ];
 
     // Production: Next.js/Vercel owns Cache-Control for hashed /_next/static
@@ -337,6 +366,7 @@ const nextConfig: NextConfig = {
           source: "/(.*)",
           headers: securityHeaders,
         },
+        ...frameRules,
         ...appMediaRules,
       ];
     }
@@ -355,6 +385,7 @@ const nextConfig: NextConfig = {
           ...securityHeaders,
         ],
       },
+      ...frameRules,
       ...appMediaRules,
     ];
   },

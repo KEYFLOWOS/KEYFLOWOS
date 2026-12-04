@@ -54,11 +54,186 @@ export function statusInputMismatchError(ref, sha, mismatches) {
   ].join('\n');
 }
 
-export function applyVerification(derived, check) {
+/** The exact heading that opens BUILD-MAP-001.md section (g); the next level-1 or level-2 heading closes it. */
+export const SECTION_G_HEADING = '## (g) Open decisions for the owner (and ChatGPT where marked)';
+const RULED_SUBHEADING_RE = /^Owner rulings, \d{4}-\d{2}-\d{2}\b/;
+
+/**
+ * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g).
+ * - The section opens at the first line that is exactly SECTION_G_HEADING. It closes at the next level-1 or level-2
+ *   heading: ATX with up to 3 spaces of indent, a bare "##", or a setext underline under a text line.
+ * - Inside it, only rows under a dated "Owner rulings, YYYY-MM-DD..." heading count. Any other heading ends them, so the
+ *   open-decisions question table is never a ruling.
+ * - Lines inside a fenced code block are neither headings nor rows. A fence opens and closes with up to 3 spaces of
+ *   indent; a closing fence is a bare marker of the same character, at least as long as the opener.
+ * - HTML comments are scanned in order along each line: a line that is in a comment, or holds any part of one, is
+ *   neither a heading nor a row.
+ * Every doubt drops a row, which makes its ruling uncitable: it fails closed. Null in, null out.
+ */
+export function sectionGRulings(markdown) {
+  if (typeof markdown !== 'string') return null;
+  const ruledLines = new Set();
+  let fence = null;
+  let comment = false;
+  let state = 'before'; // before -> in -> after: only the first exact heading opens (g)
+  let ruled = false;
+  let prev = '';
+  const level12 = () => {
+    if (state === 'in') state = 'after';
+    ruled = false;
+  };
+  markdown.split('\n').forEach((raw, i) => {
+    const line = raw.replace(/\r$/, '');
+    const before = prev;
+    prev = line;
+    if (fence) {
+      const close = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+      return;
+    }
+    // Comments, in order along the line.
+    let touched = comment;
+    for (let at = 0; ; ) {
+      const next = comment ? line.indexOf('-->', at) : line.indexOf('<!--', at);
+      if (next < 0) break;
+      touched = true;
+      comment = !comment;
+      at = next + (comment ? 4 : 3);
+    }
+    if (touched) return;
+    const open = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (open) {
+      fence = open[1];
+      return;
+    }
+    const atx = line.match(/^ {0,3}(#{1,6})(?:\s+(.*?))?\s*$/);
+    if (atx) {
+      if (atx[1].length <= 2) {
+        const opens = state === 'before' && line.trimEnd() === SECTION_G_HEADING;
+        level12();
+        if (opens) state = 'in';
+      } else {
+        ruled = state === 'in' && RULED_SUBHEADING_RE.test(atx[2] ?? '');
+      }
+      return;
+    }
+    // A setext underline under a text line (not a table row, not blank) makes that line a level-1 or 2 heading.
+    if (/^ {0,3}(?:=+|-+)\s*$/.test(line) && before.trim() && !before.trimStart().startsWith('|')) {
+      level12();
+      return;
+    }
+    if (state === 'in' && ruled) ruledLines.add(i + 1);
+  });
+  return parseRulings(markdown).filter((r) => ruledLines.has(r.line));
+}
+
+/** One packet id in a moot sentence: upper-case words joined by "-", bare or in backticks. */
+const MOOT_ITEM = '`?[A-Z0-9]+(?:-[A-Z0-9]+)+`?';
+/** A whole sentence that only lists packet ids and says they are moot: "`X` is moot.", "A, B and C are moot;". */
+const MOOT_SENTENCE_RE = new RegExp(`^\\s*(${MOOT_ITEM}(?:(?:\\s*,\\s*|\\s*,?\\s+and\\s+)${MOOT_ITEM})*)\\s+(?:is|are)\\s+moot\\s*[.;]?\\s*$`);
+/** A sentence ending in one of these is not a sentence end: "e.g.", "i.e.", "etc.", a single letter. */
+const ABBREVIATION_END_RE = /(?:^|[^A-Za-z])(?:[A-Za-z]|e\.g|i\.e|etc|cf|vs|viz|al|approx|incl|no|nos|pp|ver)\.$/i;
+
+/** Sentences of a ruling's text, split at . ; ! ? followed by space or the end, rejoined across abbreviations. */
+function rulingSentences(text) {
+  // A closing quote or bracket after the stop belongs to the sentence it closes, so the next one starts clean.
+  // Markdown strike or emphasis marks and closing HTML tags after the stop close it too ("~~...~~", "</del>").
+  const parts = String(text).match(/[^.;!?]+(?:[.;!?]+(?:["'\u201d\u2019)\]~*_]|<\/[A-Za-z]+>)*|$)/g) ?? [];
+  const out = [];
+  for (const part of parts) {
+    if (out.length && ABBREVIATION_END_RE.test(out[out.length - 1].trimEnd())) out[out.length - 1] += part;
+    else out.push(part);
+  }
+  return out;
+}
+
+/**
+ * True when the ruling `text` rules `id` moot in the one exact form: a sentence that holds nothing but a list of
+ * packet ids (upper-case words joined by "-", bare or in backticks, joined by "," or "and"), one of them `id`,
+ * followed by "is moot" or "are moot" (lower case). D-394 reads "`S0-SEC-LANE-DEPLOY` is moot.".
+ * - It is a positive form, not a filter: "isn't moot", "not yet moot", "whether X is moot", "Otherwise, X is moot",
+ *   "X is moot only if ..." and a row that only names the packet are all refused.
+ * - A quoted sentence is refused, because a quote mark is neither an id nor space.
+ * - A row marked WITHDRAWN rules nothing.
+ * - The ruling text and its effect cell are read as one text with no split at the cell bar, so a condition in the
+ *   effect cell spoils the sentence: end the moot sentence with "." or ";" inside its cell.
+ */
+export function rowRulesMoot(text, id) {
+  if (/\bWITHDRAWN\b/.test(String(text))) return false;
+  return rulingSentences(text).some((sentence) => {
+    const m = sentence.match(MOOT_SENTENCE_RE);
+    if (!m) return false;
+    return m[1].split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.replace(/`/g, '').trim()).includes(id);
+  });
+}
+
+const RULING_ID_RE = /^D-\d+$/;
+const REVERSAL_RE = /\b(?:withdr[ae]w\w*|supersed\w*|revers\w*|revok\w*|revoc\w*|rescind\w*|overturn\w*|overrul\w*|replac\w*|undo\w*|undone|annul\w*|void\w*|retract\w*|cancel\w*|amend\w*)\b/i;
+
+/** True when `text` names ruling `id` as a whole token (D-70 is not D-700). */
+function mentionsRuling(text, id) {
+  return new RegExp(`(?<![A-Za-z0-9-])${escapeRe(id)}(?![0-9])`).test(text);
+}
+
+/** True when a sentence of `text` names ruling `id` and uses a withdrawal or reversal word: a fixed extra refusal. */
+function withdraws(text, id) {
+  return rulingSentences(text).some((sentence) => mentionsRuling(sentence, id) && REVERSAL_RE.test(sentence));
+}
+
+/**
+ * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
+ * id with a ruled row in section (g) that names the packet id and rules it moot in the exact form
+ * rowRulesMoot reads. `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
+ */
+export function mootRulingError(check, rulings) {
+  const r = check.ruling;
+  if (check.verdict !== 'MOOT') return `a ruling (${JSON.stringify(r)}) is allowed on a MOOT check only, not ${check.verdict}`;
+  if (typeof r !== 'string' || !RULING_ID_RE.test(r)) return `ruling ${JSON.stringify(r)} is not one D-nnn id`;
+  if (!rulings) return `ruling ${r} cannot be checked: ${BUILD_MAP_PATH} was not read`;
+  const rows = rulings.filter((x) => x.id === r);
+  if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
+  if (rows.length > 1) return `ruling ${r} has ${rows.length} ruled rows in ${BUILD_MAP_PATH} section (g); a cited ruling must have one`;
+  if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
+  // A ruling that another section (g) row withdraws, supersedes or reverses is spent (D-331 withdrew D-327 that way).
+  const spent = rulings.find((x) => x.id !== r && withdraws(`${x.text} | ${x.effect}`, r));
+  if (spent) return `ruling ${r} is withdrawn, superseded or reversed by ${spent.id} in ${BUILD_MAP_PATH} section (g)`;
+  // No list of withdrawal words is complete ("is lifted", "no longer applies", "falls away"), so every later ruled row
+  // that cites the ruling or names the packet must be listed in the check: a reader attests it was read and does
+  // not undo the ruling. A new later row changes the set and stops the check until it is re-read.
+  const num = (id) => Number(String(id).slice(2));
+  const later = [...new Set(rulings.filter((x) => num(x.id) > num(r) && (mentionsRuling(`${x.text} | ${x.effect}`, r) || subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))).map((x) => x.id))].sort((a, b) => num(a) - num(b));
+  const listed = check.later_rows_read ?? [];
+  if (!Array.isArray(listed) || !listed.every((x) => typeof x === 'string' && RULING_ID_RE.test(x))) return `later_rows_read must be a list of D-nnn ids`;
+  const listedSorted = [...new Set(listed)].sort((a, b) => num(a) - num(b));
+  if (listed.length !== listedSorted.length || listedSorted.join() !== later.join()) {
+    return `later_rows_read is [${listed.join(', ')}], but the later ruled rows of section (g) that cite ${r} or name ${check.id} are [${later.join(', ')}]: read each and list exactly those`;
+  }
+  if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (it needs a sentence of exactly the form "${check.id} is moot.")`;
+  return null;
+}
+
+const TODO_DERIVATIONS = new Set(['no-evidence', 'prior-status-file', 'reverted']);
+
+export function applyVerification(derived, check, { rulings = null } = {}) {
   if (!check) return derived;
+  // STATUS-RECORDED-DELIVERY part 1 (FU-STATUS-MOOT-PACKETS): a cited ruling is always checked, whatever the packet's
+  // derivation, so a bad citation is never silent.
+  if (check.later_rows_read !== undefined && check.ruling === undefined) throw new Error(`V1-VERIFICATION: ${check.id}: later_rows_read is allowed only with a ruling`);
+  if (check.ruling !== undefined) {
+    const err = mootRulingError(check, rulings);
+    if (err) throw new Error(`V1-VERIFICATION: ${check.id}: ${err}`);
+  }
+  // A MOOT check settles a todo packet only through an owner ruling row that names it: it applies the owner's words
+  // and changes no rule. Without one it throws.
+  if (derived.status === 'todo' && check.verdict === 'MOOT') {
+    if (check.ruling === undefined) throw new Error(`V1-VERIFICATION: ${check.id}: a MOOT check on a todo packet (${derived.derived_from}) must cite the ruling that makes it moot (ruling: "D-nnn")`);
+    if (!TODO_DERIVATIONS.has(derived.derived_from)) throw new Error(`V1-VERIFICATION: ${check.id}: MOOT cannot settle derivation ${derived.derived_from}`);
+    return { ...derived, status: 'done', derived_from: `${derived.derived_from}+moot`, uncertain: false, ruling: check.ruling };
+  }
   // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
-  // moves it to in-progress. A recorded check never moves it to done: only a commit does (one naming it, a ledger alias of
-  // it, or, under option D (D-404), a reviewed commit of an admitted wave merge whose record lists it).
+  // moves it to in-progress. A recorded check never moves it to done as delivered: only a commit does (one naming it, a
+  // ledger alias of it, or, under option D (D-404), a reviewed commit of an admitted wave merge whose record lists it).
+  // The one exception is above: MOOT through an owner ruling row that names the packet (it was never to be delivered).
   if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
     return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
   }
@@ -842,7 +1017,9 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null }) {
+  // STATUS-RECORDED-DELIVERY part 1: the ruled rows of the build map's section (g), for MOOT checks that cite one.
+  const rulings = sectionGRulings(buildMap);
   // STATUS-ID-ALIAS: no ledger, no aliases; no wave records, no wave route. The status is then what it was before.
   const packetById = new Map(plan.packets.map((p) => [p.id, p]));
   const aliasesById = ledger ? planAliases(ledger, new Set(packetById.keys())) : new Map();
@@ -870,6 +1047,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         plansNamedBy,
       }),
       checkById.get(p.id),
+      { rulings },
     );
     const d = applyJourneyCensus(verified, journeyRedById.get(p.id), {
       unprovenSteps: journeyUnprovenById.get(p.id),
@@ -895,6 +1073,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       evidence: d.evidence,
       ...(d.missing_sides ? { missing_sides: d.missing_sides } : {}),
       ...(d.via ? { via: d.via } : {}),
+      ...(d.ruling ? { ruling: d.ruling } : {}),
       ...(d.journey_red ? { journey_red: d.journey_red } : {}),
       ...(d.journey_unproven ? { journey_unproven: d.journey_unproven } : {}),
       depends_on: p.depends_on ?? [],
@@ -943,7 +1122,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), ...(waves ? [`${WAVES_DIR}*.yaml (reviewed commits of each admitted wave merge)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), ...(buildMap !== null ? [`${BUILD_MAP_PATH} (section (g) ruling rows, for MOOT checks)`] : []), ...(waves ? [`${WAVES_DIR}*.yaml (reviewed commits of each admitted wave merge)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -959,6 +1138,9 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
+        'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
+        'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+not_found': 'in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.',
@@ -1562,4 +1744,100 @@ export function applyJourneyCensus(derived, redSteps, { unprovenSteps = null, st
     return { ...derived, derived_from: `${derived.derived_from}+journey-unproven`, uncertain: true, journey_unproven: [...unprovenSteps] };
   }
   return derived;
+}
+
+// ---------------------------------------------------------------- guard G-ALIAS-5 (named but not counted)
+
+/** The verification file's list of packets G-ALIAS-5 may name without a check: [{ id, reason }]. It may only shrink. */
+export const G_ALIAS_5_KEY = 'g_alias_5_acknowledged';
+const G5_CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf', 'ci', 'build']);
+const PR_MERGE_RE = /^Merge pull request #\d+\b/;
+
+/**
+ * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6), STATUS-RECORDED-DELIVERY part 1. A v1 packet that does not read done and
+ * has no check in V1-VERIFICATION.json is an error when the ref's full history holds delivery-strength evidence naming
+ * it as a whole token. Evidence, first form that applies per commit:
+ *   pr-merge   a first-parent "Merge pull request #N" commit whose subject or body names it;
+ *   pkt-merge  a merge commit (any parent) whose subject holds pkt/V1-<id>;
+ *   test       a test commit whose subject names it (a RED proof);
+ *   <type>     a fix, feat, refactor, perf, ci or build commit whose subject or body names it.
+ * docs, chore and other commits are bookkeeping and never count. Any check silences the rule, and so does an entry of
+ * the verification file's `g_alias_5_acknowledged` list ({ id, reason }). An entry that no longer fires (the packet reads
+ * done, has a check, or is named by nothing), is not a plan id, has no reason or is repeated is an error: the list may
+ * only shrink.
+ *
+ * `status`: buildStatus output. `history`: every commit of the ref, [{ sha, parents: [sha], subject, body }].
+ * `firstParent`: Set of the ref's first-parent shas. `prMergeEligible` (optional Set): the PR merges whose message may
+ * count. status.mjs passes the merges before PR_MERGE_CUTOFF, because a later merge message is written at merge time
+ * and PR CI never sees it; later merges are counted through their wave records (D-404 (3)). Omitted: every one counts.
+ * Returns { unacknowledged: [{ id, status, derived_from, evidence: [{ sha, form }] }], acknowledged: [id], errors: [msg] }.
+ */
+export function namedButNotCounted({ status, verification, history, firstParent, prMergeEligible = undefined }) {
+  const rows = status.packets;
+  const planIds = new Set(rows.map((r) => r.id));
+  const checked = new Set((verification?.checks ?? []).map((c) => c.id));
+  const errors = [];
+  const raw = verification?.[G_ALIAS_5_KEY];
+  const acks = new Map();
+  if (raw !== undefined && !Array.isArray(raw)) errors.push(`${G_ALIAS_5_KEY} must be a list of { id, reason }`);
+  for (const a of Array.isArray(raw) ? raw : []) {
+    const id = typeof a?.id === 'string' ? a.id : JSON.stringify(a?.id ?? a);
+    if (!planIds.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is not a plan packet`);
+    if (typeof a?.reason !== 'string' || !a.reason.trim()) errors.push(`${G_ALIAS_5_KEY}: ${id} has no reason`);
+    if (acks.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is listed twice`);
+    acks.set(id, a);
+  }
+  const candidates = rows.filter((r) => r.status !== 'done' && !checked.has(r.id));
+  const candidateIds = new Set(candidates.map((r) => r.id));
+  const hits = new Map();
+  for (const c of history ?? []) {
+    const subject = String(c.subject ?? '');
+    const body = String(c.body ?? '');
+    const isMerge = (c.parents ?? []).length > 1;
+    const type = subjectType(subject);
+    const prMerge = isMerge && PR_MERGE_RE.test(subject) && firstParent.has(c.sha) && (!prMergeEligible || prMergeEligible.has(c.sha));
+    const code = G5_CODE_TYPES.has(type);
+    if (!prMerge && !isMerge && type !== 'test' && !code) continue;
+    // Tokens once per commit; a token "V1-<id>" may be the pkt/V1-<id> form, which subjectNamesPacket confirms.
+    const tokensOf = (text) => new Set(text.split(/[^A-Za-z0-9-]+/).filter(Boolean));
+    const subjectTokens = tokensOf(subject);
+    const allTokens = new Set([...subjectTokens, ...tokensOf(body)]);
+    const names = (tokens, text, id) => (tokens.has(id) || tokens.has(`V1-${id}`)) && subjectNamesPacket(text, id);
+    const ids = new Set();
+    for (const t of allTokens) {
+      if (candidateIds.has(t)) ids.add(t);
+      if (t.startsWith('V1-') && candidateIds.has(t.slice(3))) ids.add(t.slice(3));
+    }
+    for (const id of ids) {
+      let form = null;
+      if (prMerge && (names(subjectTokens, subject, id) || names(allTokens, body, id))) form = 'pr-merge';
+      else if (isMerge && new RegExp(`pkt/V1-${escapeRe(id)}(?![A-Za-z0-9-])`).test(subject)) form = 'pkt-merge';
+      else if (type === 'test' && names(subjectTokens, subject, id)) form = 'test';
+      else if (code && (names(subjectTokens, subject, id) || names(allTokens, body, id))) form = type;
+      if (form) hits.set(id, [...(hits.get(id) ?? []), { sha: c.sha, form }]);
+    }
+  }
+  const unacknowledged = [];
+  const acknowledged = [];
+  for (const r of candidates) {
+    if (!hits.has(r.id)) continue;
+    if (acks.has(r.id)) acknowledged.push(r.id);
+    else unacknowledged.push({ id: r.id, status: r.status, derived_from: r.derived_from, evidence: hits.get(r.id) });
+  }
+  for (const id of acks.keys()) {
+    if (!planIds.has(id)) continue;
+    const row = rows.find((r) => r.id === id);
+    if (checked.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} also has a check; remove the entry`);
+    else if (row.status === 'done') errors.push(`${G_ALIAS_5_KEY}: ${id} reads done; remove the entry`);
+    else if (!hits.has(id)) errors.push(`${G_ALIAS_5_KEY}: ${id} is named by no delivery-strength evidence; remove the entry`);
+  }
+  return { unacknowledged, acknowledged: acknowledged.sort(), errors };
+}
+
+/** The guard's report, one line per problem. Empty when it passes. */
+export function namedButNotCountedReport(result) {
+  const lines = result.unacknowledged.map(
+    (x) => `G-ALIAS-5: ${x.id} (${x.status}, ${x.derived_from}) is named but not done (counted todo or in progress): ${x.evidence.map((e) => `${e.form} ${e.sha.slice(0, 9)}`).join(', ')}. Record a check in ${VERIFICATION_PATH}.`,
+  );
+  return [...lines, ...result.errors.map((e) => `G-ALIAS-5: ${e}`)];
 }
