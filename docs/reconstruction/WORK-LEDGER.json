@@ -40,10 +40,11 @@
     "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272",
     "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)",
     "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them",
-    "D-404 (5) (#273 7410377580), 2026-12-04: OQ-TG18H-KEY-LEG answered: option (a) of the private R9 brief; R9 is no longer held on it"
+    "D-404 (5) (#273 7410377580), 2026-12-04: OQ-TG18H-KEY-LEG answered: option (a) of the private R9 brief; R9 is no longer held on it",
+    "work order for R9: #273 7397754106 (Claude lane, 2026-12-04), together with the R8 review 7394957405"
    ],
    "blocked_by": [],
-   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405 (R8 review) and 7397754106 (R9 work order); scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it",
    "since": "2026-12-02"
   },
   {
@@ -1264,13 +1265,14 @@
    "stage": "changes_requested",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-CI-WINDOWS-PROOF-HANG",
-   "head": "97e997609",
+   "head": "26e7a4916",
    "evidence": [
     "child session session_017o9EBdugXcU7YuodFreFbW (D-241), 2026-12-04: 6 commits (RED first), suites job 20 min, proof step 15 min with --test-timeout 600000, shards 30 min; child-bounds census (strict set 9 -> 0 unbounded sync calls, 3 -> 0 awaited exits, 47 -> 0 Windows tests without a timeout; ceiling 32 for the rest of tests/, shrink-only); its own two reviews ACCEPT at 97e997609",
-    "orchestrator acceptance: correctness ACCEPT; security CHANGES_REQUESTED (a timed-out task probe in install.spec.mjs reads as no task, so two uninstall assertions could pass on a timeout); sent back to the child, 2026-12-04"
+    "orchestrator acceptance: correctness ACCEPT; security CHANGES_REQUESTED (a timed-out task probe in install.spec.mjs reads as no task, so two uninstall assertions could pass on a timeout); sent back to the child, 2026-12-04",
+    "child pushed the task-probe fix RED first (8e13a8e67) then GREEN (26e7a4916), 2026-12-04; its delta RETURN and delta reviews are awaited"
    ],
    "blocked_by": [],
-   "next_action": "child fixes the task probe RED first, delta reviews, RETURN; then a wave PR, merged only on a green Windows worker proof at the exact head",
+   "next_action": "read the child delta RETURN at 26e7a4916 (or later); delta acceptance reviews, RETURN on #273, then a wave PR, merged only on a green Windows worker proof at the exact head",
    "since": "2026-12-04"
   },
   {
@@ -5528,10 +5530,8 @@
    "status": "open",
    "id": "OQ-ALIAS2-02",
    "question": "May a VERIFIED check that names the delivering merge and commits make a packet done, when every listed commit passes the mechanical checks of RND-STATUS-ID-ALIAS P2.5 item 2 (extends D-404 (3) from wave records to recorded checks)?",
-   "default": "yes",
-   "blocking": [
-    "V1-STATUS-RECORDED-DELIVERY"
-   ],
+   "default": "yes; until ruled only part 2 of V1-STATUS-RECORDED-DELIVERY (the delivered_by route) waits; part 1 is not blocked",
+   "blocking": [],
    "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
   }
  ]
