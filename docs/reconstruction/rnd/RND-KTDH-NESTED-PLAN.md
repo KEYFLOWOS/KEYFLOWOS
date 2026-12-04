@@ -1,0 +1,263 @@
+# RND-KTDH-NESTED-PLAN: KEY plan writers that store steps nested inside `aiPlan.create`
+
+Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Cluster `RND-KTDH-NESTED-PLAN`, follow-up
+FU-KTDH-NESTED-PLAN (`WORK-LEDGER.json`; source: the KTDH return, #273 comment 7368143630, wave M216, Part A F4).
+Read on 2026-12-04 against `origin/main` at `34d98e85`. Paths are under `apps/server/src/modules/` unless they start
+with another root.
+
+**What was run.** The RED census in section 6 was written in a scratch worktree at `34d98e85` and run with the server's
+unit config (`vitest run -c vitest.unit.config.ts`); its output is quoted. The census is not committed. The
+behaviour of the queued step after the sight refuses it (section 1.3) is traced, not run.
+
+## 0. Summary
+
+- **What is wrong.** KEY-TOOL-DOMAIN-HIDE (KTDH, D-399) puts the business's tool sight on every proposal and plan-step
+  writer it knew of. Two writers store plan steps through a **nested** relation write,
+  `aiPlan.create({ data: { steps: { create: [...] } } })`, and read no sight: the morning briefing
+  (`ai/morning-briefing.service.ts:152`) and the workflow templates (`ai/workflow-template.service.ts:131`).
+- **The guard has the same blind spot.** GUARD-KEY-TOOL-SIGHT is not built yet. It exists only as RND-I-KEY-SURFACE
+  packet 3 (section 3 of that record), and it is not in `V1-PLAN-RECUT.json` or the ledger as a packet. Its rule K7
+  names `keyActionProposal.create` and `aiPlanStep.create` call sites. Read that way it finds 5 sites on main, all
+  now checked, and misses both nested writers, plus the planner's (which happens to be checked).
+- **Live harm today.** For a business with no campaign records, the morning briefing stores a **pre-approved**
+  `draft_campaign_bundle` step (a marketing-module tool, hidden for it) whenever its calendar is under half full
+  this week. That includes every new business with no bookings. The executor then refuses the step at dispatch.
+  The business sees a top "Run promotion to fill slots" card for an action it cannot take, and the step fails.
+  `fetch_project_status` (projects module) is stored the same way from the workload scan.
+- **Recommendation.** One packet, `GUARD-KEY-TOOL-SIGHT` (server, S), built with this follow-up folded in. K7
+  becomes an AST census over every writer of a step-bearing model: direct delegate writes, nested relation
+  writes found by following the Prisma schema's relations, transaction clients and element access. The packet also
+  makes the two writers read the sight, as `PlannerService.createPlan` already does. RED proven on main (section 6).
+
+## 1. Evidence
+
+### 1.1 Every writer of a KEY plan step or proposal on main
+
+Found by the probe census (section 6). The probe walks every non-test server source with the TypeScript parser. It
+reports any write that creates an `AiPlanStep` or `KeyActionProposal` row, directly or nested, and whether the
+enclosing function calls a sight API.
+
+| Site | Shape | Function | Reads the sight |
+| --- | --- | --- | --- |
+| `ai/feedback-loop.service.ts:120` | `aiPlanStep.create` | `applyFeedbackToPlan` | yes (`keyToolSightRefusal`, :111) |
+| `ai/journey-orchestrator.service.ts:176` | `aiPlanStep.create` | `executeJourney` | yes (`toolSight.refusal`, :111) |
+| `key-cortex/key-cortex-planner.service.ts:430` | `aiPlanStep.create` | `replanIfNeeded` | yes (`toolSight.refusal`, :425) |
+| `key-autonomy/key-action-proposal.service.ts:592` | `keyActionProposal.create` | `create` | yes |
+| `key-autonomy/action-boundary/key-action-boundary.service.ts:458` | `keyActionProposal.create` | `prepare` | yes |
+| `ai/planner.service.ts:187` | nested `aiPlan.create({ steps: { create } })` | `createPlan` | yes (`registryToolName` keeps only tools `sight.offered`, :20 to :23) |
+| `ai/morning-briefing.service.ts:152` | nested `tx.aiPlan.create({ steps: { create } })` in a `$transaction` | `generateBriefing` | **no** |
+| `ai/workflow-template.service.ts:131` | nested `aiPlan.create({ steps: { create } })` | `instantiateWorkflow` | **no** |
+
+Also searched and found no instance:
+- `createMany`, `createManyAndReturn`, `upsert` or `connectOrCreate` on either delegate;
+- a nested plan-with-steps write through another model's relation (`Business.aiPlans`, `User.aiPlans`,
+  `AiGoal.plans`, `ProjectPlan.aiPlan`, `JourneyInstance.plan`, `AiPlanResult.plan`);
+- raw SQL `INSERT INTO ai_plan_steps`;
+- an `aiPlanStep.update` that changes `toolName`. Every step update sets status, `dependsOn`, results or errors.
+
+`ApprovalRequest.steps` (`approvals/approval-request.service.ts:203`, :233) is also a nested `steps: { create }`
+write. It holds approval stages, not KEY tools, so a census keyed on the relation's name alone would flag it. The
+probe follows the schema's relation types and correctly leaves it out.
+
+### 1.2 What the two missed writers store
+
+Tools classified by `v1HiddenModuleForTool`, the registry's `effectClass` and `v1ToolRefusalReason`, run in the
+probe:
+
+- **Morning briefing.** The briefing cards name `send_message_with_approval`, `create_task` and
+  `fetch_business_summary` (v1 core), plus two hidden-module tools:
+  - `draft_campaign_bundle` (module `marketing`, `EXTERNAL_EFFECT`; card at :574 to :590). The card is
+    `oneClickApprove: true`, so its step is stored with `requiresApproval: false`. The plan is stored with
+    `status: 'approved'` and `plan.approved` is emitted (:163, :205). The condition is week utilization under 50%,
+    meaning fewer than 18 bookings this week, and zero bookings counts. Bookings is in the default
+    `briefingModules` (:98). So every business with the briefing on and a quiet calendar gets this card, with impact
+    HIGH and score 40, near the top of the 10 kept. For a business with no `email_campaigns`, `contact_lists` or
+    `marketing_campaign_plans` rows the marketing sight is `off`.
+  - `fetch_project_status` (module `projects`, `READ`; workload cards at :690 to :720). A business with no projects
+    rows has projects `off`, so even the read is refused.
+- **Workflow templates.** The four templates (:28 to :80) name 19 tools. None is a hidden-module tool today, so
+  this writer is a **latent** miss. The templates are code, and a new template or an edit that names a
+  hidden-module tool would be stored with no check. Side finding, outside this follow-up: 12 of the 19 names are
+  not FLOW registry tools at all (`crm_send_message`, `draft_welcome_email`, `projects_create_project`,
+  `draft_calendar_invite`, `crm_update_contact_status`, `commerce_generate_draft_invoices`,
+  `retainers_bill_overages`, `fetch_expense_report`, `fetch_revenue_summary`, `fetch_overdue_invoices`,
+  `fetch_pending_bookings`, `draft_booking_confirmation`; checked with `getToolByName`). Such a step can never run. `PlannerService` drops unregistered names
+  (`registryToolName`); the template writer does not. Recorded under section 8 for the orchestrator to raise as
+  its own follow-up.
+
+### 1.3 What happens to the stored step (traced)
+
+`plan.approved` leads to `PlanExecutorService.enqueuePlanSteps` (`ai/plan-executor.service.ts:73`), then
+`QueueService` (`ai/queue.service.ts`): `planStepRunRefusal` at :295, which reads no sight, then
+`governance.evaluateAutoApproval` at :312. If governance holds the step, it waits as `awaiting_approval` and the
+owner is asked to approve an action that will be refused. Otherwise `ActionDispatcher.dispatch` runs it, and
+`FlowOrchestratorService.executeToolAction` refuses it at `ai/flow-orchestrator.service.ts:4990`
+(`v1SightRefusal`, `ForbiddenException`). The bottom executor holds, so nothing hidden is written.
+
+The step is still marked failed and logged as a failed autonomous execution (`ai/action-dispatcher.service.ts:502`).
+The dispatcher's own comment (:76 to :83, open review SEC-W9DC-1) says a tool's 403 reaches it as a plain `Error`
+through `executeToolDirectly`. So the refusal is likely retried and counted toward the business's circuit for that
+tool. That is not run here.
+
+### 1.4 Who it affects
+
+Any business that uses the daily briefing (`GET .../briefing` writes it on first read of the day) and has no rows in
+a hidden module the briefing names. Each such business is shown, every day, a recommended action that v1 hides
+from it, and one that is already approved. This breaks the KTDH promise (D-399, I-5 of RND-I) that a step for a
+tool the business does not see "is not stored, so it is never shown, approved or run". It is also the "fake green"
+D-392 rules out: the census K7 as written would pass while a writer stores hidden steps.
+
+## 2. Root cause
+
+- **The writer list was hand-made.** RND-I I-5 and K7 listed the writers found by grepping delegate calls
+  (`aiPlanStep.create`, `keyActionProposal.create`). A nested relation write creates the same rows without naming
+  the `aiPlanStep` delegate, so that grep does not see it. KTDH fixed `PlannerService.createPlan` because it was
+  already known as a writer. The briefing and the templates were never on the list.
+- **K7 keys on call text, not on the rows written.** A guard that asks "which calls are named X" is only as
+  complete as its list of names. The question that stays complete is "which writes can create a row of model M",
+  and Prisma's nested writes (`create`, `createMany`, `upsert`, `connectOrCreate` inside a relation field) are
+  part of that answer.
+- **Process.** The KTDH reviewers found it (Part A F4) only because they read the briefing for another reason. No
+  test reads the writer set from the code.
+
+## 3. Prior art inside the repo
+
+- **`ai/goal-writer-census.spec.ts`** is the closest model. It is an AST census (`ts.createSourceFile`) of every
+  writer of `AiGoal` and `BusinessGoal`. It covers delegate writes through `.`, `?.`, `!`, element access, aliases
+  and destructuring; nested relation writes (`NESTED_RELATION_WRITE_OPS`, including `aiPlan.create({ goal:
+  { create } })`); raw SQL; and negative controls that plant each shape (:536 onward). Its weakness for this use: the
+  nested parents are named by hand (`aiPlan`, `project`, `projectPlan`), so a new relation path to the model would be
+  missed. K7 should take the relation map from the Prisma schema instead (section 5, option C).
+- **`business-events/business-event-writers-census.spec.ts`** and **`core/config/status-patch-census.spec.ts`** are
+  census-plus-registry guards: every found site must be in a pinned table, with a reason for any exemption.
+- **RND-I-KEY-SURFACE section 3** defines K1 to K7 and the negative-control set (RCEN-04 style). This record widens
+  K7 only.
+- **`PlannerService.registryToolName`** (`ai/planner.service.ts:20`) is the in-repo fix pattern for a nested
+  writer. It filters each step's tool through `getToolByName` and `sight.offered`, after one `resolveKeyToolSight`
+  per plan.
+
+## 4. Prior art outside the repo
+
+- **Structural search over text search.** Linters that enforce "every X goes through Y" work on the syntax tree, not
+  on regular expressions: ESLint's `no-restricted-syntax` with AST selectors, and Semgrep's pattern matching. A
+  regex over call text misses aliases, element access and nested object shapes
+  ([ESLint selectors](https://eslint.org/docs/latest/extend/selectors),
+  [Semgrep pattern syntax](https://semgrep.dev/docs/writing-rules/pattern-syntax)).
+- **Prisma nested writes.** Prisma documents that a related record can be created inside the parent's `create` or
+  `update` through `create`, `createMany`, `connectOrCreate` and `upsert` on the relation field. A writer census for
+  a model must count these as writers of that model
+  ([Prisma: relation queries, nested writes](https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries#nested-writes)).
+- **Complete mediation** (Saltzer and Schroeder, 1975): every access to a protected object is checked. Here the
+  "access" is the storing of a step that will be shown and run. The census is how completeness is shown rather
+  than assumed ([OWASP: complete mediation](https://owasp.org/www-project-developer-guide/release/design/web_app_checklist/apply_security_principles/)).
+
+## 5. Options
+
+- **A. Add the two sites to K7's hand list.** Cheap. It repeats the root cause: the next nested or aliased writer is
+  missed the same way.
+- **B. Regex K7 widened to `steps: { create`.** Catches today's two, but also flags `ApprovalRequest.steps` (a false
+  positive, section 1.1). It misses `tx['aiPlan']['create']`, `createMany`, a nested `aiPlans: { create: { steps } }`
+  under `business.update`, and any relation field not literally named `steps`.
+- **C. AST census over rows written, with relations read from the Prisma schema (recommended).** For each write
+  call (`create`, `createMany`, `createManyAndReturn`, `upsert`, `update`, `updateMany`, `connectOrCreate`), the
+  delegate gives the model, through any receiver: `this.prisma.client`, `tx`, element access, or an alias. The census
+  then walks the argument, following relation fields by their schema type, and flags a write that creates an
+  `AiPlanStep` or `KeyActionProposal` row directly or at any depth. Raw SQL inserts into `ai_plan_steps` and
+  `key_action_proposals` are flagged as `goal-writer-census` does. Each flagged site must be in a pinned table with
+  the sight check it uses, or an exemption with a reason. A site's function must call a sight API before the write
+  (by source position). Cost: one spec of about 250 lines, reusing `goal-writer-census`'s helpers (export them
+  rather than copy them). Risk: the "calls a sight API" test is a heuristic. The pinned table names the exact check
+  for each site, and the integration RED below proves the behaviour for the two fixed writers.
+
+## 6. Recommendation (packet)
+
+**`GUARD-KEY-TOOL-SIGHT`** (RND-I packet 3), with this follow-up folded in. It is not in the plan today, so the
+orchestrator adds it with this scope.
+
+- **Lane:** server (Claude lane, D-350; same files as KTDH). **Size:** S for K7 and the two writers. The rest of
+  K1 to K6 keeps RND-I's sizing, and the orchestrator may split K7 out as `GUARD-KEY-TOOL-SIGHT-K7` if the whole
+  census would not land as S.
+- **Scope of the K7 part:**
+  1. Write `ai/key-tool-sight-writers-census.spec.ts` (unit, server suite) as option C.
+  2. Make `MorningBriefingService.generateBriefing` resolve the sight once (`resolveKeyToolSight`). It drops cards
+     whose tool the sight refuses (`sight.refusal(card.toolName, card.args)`) before choosing the top 10, so a hidden
+     card does not take a place.
+  3. Make `WorkflowTemplateService.instantiateWorkflow` refuse a step the sight refuses. It drops the step and
+     re-resolves `dependsOnOrders` without it, so a dependency on a dropped step drops that step too. If no step is
+     left, it answers a 400 naming the template. Unregistered names follow `PlannerService` (drop them), or stay
+     as section 8 decides.
+- **RED (fails on main), proven.** The probe below is a cut-down version of the packet's census. It was run in a
+  scratch worktree at `34d98e85`:
+
+  ```
+  CENSUS wide modules/ai/morning-briefing.service.ts:152 nested aiPlan.create({ steps: { create } }) in generateBriefing sight=false
+  CENSUS wide modules/ai/workflow-template.service.ts:131 nested aiPlan.create({ steps: { create } }) in instantiateWorkflow sight=false
+  × [K7-NESTED-01] RED: every KEY plan-step and proposal writer, nested writes included, reads the sight or is exempt with a reason
+  AssertionError: expected [ …(2) ] to deeply equal []
+  + [
+  +   "modules/ai/morning-briefing.service.ts:152 aiPlan.create({ steps: { create } }) in generateBriefing",
+  +   "modules/ai/workflow-template.service.ts:131 aiPlan.create({ steps: { create } }) in instantiateWorkflow",
+  + ]
+  ✓ [K7-NESTED-02] NEGATIVE CONTROL: a planted nested writer, via a transaction client and an element access, is found by the wide census and missed by the narrow one
+  ```
+
+  The same probe, in "narrow" mode (K7 as RND-I worded it), finds only the 5 delegate sites, all checked. It would
+  pass on main, which is the blind spot this follow-up names.
+- **Behavioural RED (real Postgres, the packet adds it to `test/key-v1-domain-hide.integration.test.ts`).**
+  - A business with the briefing on, no bookings this week and no marketing rows: `generateBriefing` stores a plan
+    with a step `toolName = 'draft_campaign_bundle'` (main), expected none.
+  - A business with an overloaded member and no projects rows: no `fetch_project_status` step.
+  - A business with campaign rows: the card is stored, which shows the sight is read and not a blanket removal.
+  - The workflow writer: a test-only template entry (injected through the service's template list, not added to
+    the shipped templates) naming a hidden-module write tool is not stored for a business without that module.
+  - The RED for the behaviour is not run here (no Postgres in this session). The census RED above is.
+- **GREEN.** The census lists 8 writers today, all reading the sight, with no exemptions. The negative controls
+  pass. The behavioural cases pass. No existing briefing or template test is weakened: a test that relies on the
+  campaign card gives its business campaign rows (D-392: re-point, never delete).
+- **Proof level.** Unit for the census, real Postgres for the two writers.
+- **Rulings.** D-399 (KTDH: KEY's tools follow the business's module sight), D-329, D-152, D-219, D-388 (no business
+  or module key in code: the census reads the schema and the module list), D-392 (no fake green: the guard must
+  count what it claims to count), D-398.
+
+## 7. Guard
+
+The census in option C is the guard. These keep it complete as writer shapes change:
+
+- **The relation map comes from `packages/db/prisma/schema.prisma`.** A new relation that can carry a plan or a step
+  (for example a new model with `aiPlans AiPlan[]`) is followed with no code change.
+- **The step-bearing models are listed in one constant** (`AiPlanStep`, `KeyActionProposal`). A new model that names
+  a KEY tool (a column called `toolName` or `tool_name` on a model not in the constant) fails a schema check in the
+  same spec until it is added or exempted with a reason.
+- **Negative controls, each planted as a source string and each required to be found:**
+  - a nested `aiPlan.create({ steps: { create } })` through a transaction client;
+  - `tx['aiPlan']['upsert']` with `create.steps.createMany`;
+  - `aiPlanStep.createMany`;
+  - `business.update({ aiPlans: { create: { steps: { create } } } })`;
+  - an aliased delegate (`const plans = tx.aiPlan`);
+  - raw SQL `INSERT INTO ai_plan_steps`;
+  - an `aiPlanStep.update` whose data sets `toolName`;
+  - a writer whose sight call comes after the write.
+
+  One planted `approvalRequest.create({ steps: { create } })` must not be flagged. The probe proved the first four
+  and the false-positive control.
+- **Shrink-only.** The exemption table may only shrink, with a reason per row, like the other censuses.
+
+## 8. Owner questions
+
+None that block the packet. One decision is for the orchestrator, not the owner:
+
+- **Unregistered template tools** (section 1.2 side finding). Should `instantiateWorkflow` drop the 12 unregistered
+  tool names as `PlannerService` does, or should a separate follow-up decide whether the four templates ship in v1
+  at all? *Recommended default:* open a separate follow-up, `FU-WORKFLOW-TEMPLATE-TOOLS`, and have this packet drop
+  unregistered names at the writer, as the planner does, so no stored step can never run.
+
+## 9. Not verified
+
+- Whether governance holds the briefing's `draft_campaign_bundle` step for approval or dispatches it. Section 1.3
+  traces both branches; either way the step is stored and shown.
+- Whether the dispatcher retries and counts the sight's 403 toward the circuit (SEC-W9DC-1 says it does today).
+- The behavioural RED cases (real Postgres not available in this session).
+
+## 10. Second reader
+
+Independent reviewer subagent, run on this record and the code at `34d98e85`. Verdict: see below.

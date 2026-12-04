@@ -2673,8 +2673,10 @@
    "source": "KTDH return (#273 comment 7368143630), wave M216",
    "status": "todo",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-KTDH-NESTED-PLAN",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-KTDH-NESTED-PLAN.md",
+    "recommendation": "Fold into GUARD-KEY-TOOL-SIGHT (server, S): K7 becomes an AST census of every AiPlanStep/KeyActionProposal writer, nested relation writes followed through the Prisma schema, and the morning briefing and workflow-template writers read the sight; census RED proven on main (2 nested writers unchecked)."
    }
   },
   {
