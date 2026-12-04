@@ -2,14 +2,15 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817",
-  "main_commit_date": "2026-12-04T12:39:25Z",
+  "main_sha": "41b092b9d8b5502cc88558f5037865c561b656c6",
+  "main_commit_date": "2026-12-04T16:02:48Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
    "docs/reconstruction/handoff/V1-VERIFICATION.json",
    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
    "docs/reconstruction/WORK-LEDGER.json (in_flight aliases)",
+   "docs/reconstruction/BUILD-MAP-001.md (section (g) ruling rows, for MOOT checks)",
    ".agent-control/waves/*.yaml (reviewed commits of each admitted wave merge)",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
@@ -28,6 +29,9 @@
    "prior-status-file+partial": "in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
    "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
+   "no-evidence+moot": "done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.",
+   "prior-status-file+moot": "done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.",
+   "reverted+moot": "done: the packet's commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.",
    "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+not_found": "in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.",
