@@ -199,8 +199,10 @@ section (g) (a dated "Owner rulings, YYYY-MM-DD" heading; fences and HTML commen
 Any other wording, or a row that only names the packet, does not count. No word list can catch every withdrawal, so the check must also carry `later_rows_read`: exactly the later ruled
 rows of section (g) (higher D numbers) that cite the ruling or name the packet, each read and found not to undo it.
 A new such row makes the list stale and stops the script until it is re-read. For S0-SEC-LANE-DEPLOY under D-394
-that is `["D-397", "D-399"]` today. A cited ruling must have exactly one row, and one that a later sentence names
-with a withdrawal or reversal word cannot be cited even if listed. The form is positive, so a
+that is `["D-397", "D-399"]` today. A cited ruling must have exactly one row. One that any other sentence names
+with a withdrawal or reversal word cannot be cited even if listed: that test ignores direction (D-247 "WITHDRAWN as
+moot by D-248" also spends D-248), which only fails closed. Write the moot sentence as plain text: bold or
+italics around it ("**`X` is moot.**") hide it. The form is positive, so a
 qualifier in a separate sentence ("`X` is moot. Only if Y.") is not seen: the reviewer of the MOOT check reads the
 whole row. The packet then reads done
 (`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the script. Commit a
