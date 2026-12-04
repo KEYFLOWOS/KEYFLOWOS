@@ -318,6 +318,12 @@ export default function BookingsPage() {
   const handleServiceUpdated = useCallback((updated: Service) => {
     setServices((prev) => prev.map((s) => (s.id === updated.id ? { ...s, ...updated } : s)));
   }, []);
+  // CATALOG-GAPS (journey B2): a service made with New service joins the list, in name order as the read returns it.
+  const handleServiceCreated = useCallback((created: Service) => {
+    setServices((prev) =>
+      [...prev.filter((s) => s.id !== created.id), created].sort((a, b) => a.name.localeCompare(b.name)),
+    );
+  }, []);
 
   useEffect(() => {
     const initWorkspace = async () => {
@@ -924,6 +930,7 @@ export default function BookingsPage() {
               focusServiceId={focusServiceId}
               onFocusServiceHandled={handleFocusServiceHandled}
               onServiceUpdated={handleServiceUpdated}
+              onServiceCreated={handleServiceCreated}
             />
             </div>
           )}

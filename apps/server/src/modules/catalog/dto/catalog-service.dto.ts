@@ -1,4 +1,4 @@
-import { IsArray, IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateIf } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateIf } from 'class-validator';
 
 export class CreateCatalogServiceDto {
   @IsString()
@@ -40,6 +40,13 @@ export class CreateCatalogServiceDto {
   @ValidateIf((_, v) => v !== null)
   @IsNumber()
   depositValue?: number | null;
+
+  /** CATALOG-GAPS (FU-L-064, journey B2): the staff who perform the service (CatalogService checks they are this business's). */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @IsString({ each: true })
+  staffIds?: string[];
 }
 
 export class UpdateCatalogServiceDto {
@@ -84,6 +91,13 @@ export class UpdateCatalogServiceDto {
   @ValidateIf((_, v) => v !== null)
   @IsNumber()
   depositValue?: number | null;
+
+  /** CATALOG-GAPS (FU-L-064, journey B2): the staff who perform the service (CatalogService checks they are this business's). */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @IsString({ each: true })
+  staffIds?: string[];
 }
 
 export class BatchCatalogServicesDto {
