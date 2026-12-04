@@ -55,11 +55,13 @@ const SNAP = JSON.parse(
 function ver(s) {
   assert.ok(!/[-+]/.test(s), `prerelease or build version ${s} is not supported (fails closed)`);
   const core = s.replace(/^v/, '');
-  const parts = core.split('.').map((n) => Number(n));
+  const raw = core.split('.');
+  // semver's numeric identifiers: no empty part, no leading zero, digits only.
   assert.ok(
-    parts.length >= 1 && parts.length <= 3 && parts.every(Number.isInteger),
+    raw.length >= 1 && raw.length <= 3 && raw.every((n) => /^(0|[1-9]\d*)$/.test(n)),
     `bad version ${s}`,
   );
+  const parts = raw.map((n) => Number(n));
   return { v: [parts[0], parts[1] ?? 0, parts[2] ?? 0], given: parts.length };
 }
 function cmp(a, b) {
