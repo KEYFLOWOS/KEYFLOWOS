@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-docs-p29"
+reviewed_head: "172c33e1fd229fc3600c499929924b4b80c45545"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P29"
+return_comments:
+  - 7397853153
+reviews:
+  - reviewer_id: "claude-wave-p29-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "172c33e1fd229fc3600c499929924b4b80c45545"
+  - reviewer_id: "claude-wave-p29-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "172c33e1fd229fc3600c499929924b4b80c45545"

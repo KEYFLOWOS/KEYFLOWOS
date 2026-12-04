@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "54273e1705b56eef5f90e7e4b5fcaee1e2e983b0",
-  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Still not a directive: no build packet here is released by it."
+  "v1_main_sha": "368b9ed4805f72571101230b2abb374e177afddf",
+  "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
   "low": 50.7,
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1153,
+  "points_remaining": 1158.5,
   "points_done": 421.5,
-  "pct_done": 26.8
+  "pct_done": 26.7
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 18,
+   "in_flight": 19,
    "uncertain_done": 5,
-   "owner_questions_open": 9,
+   "owner_questions_open": 16,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 177,
+   "packets_remaining": 183,
    "packets_done": 4,
-   "points_remaining": 183,
+   "points_remaining": 188.5,
    "points_remaining_range": [
-    183,
-    183
+    188.5,
+    188.5
    ],
    "points_done": 4,
    "pct_done": 2.1,
    "build_weeks": [
-    1.4,
-    3.6
+    1.5,
+    3.7
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-19",
-    "latest": "2027-01-12"
+    "earliest": "2026-12-20",
+    "latest": "2027-01-13"
    }
   },
   {
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-01",
-    "latest": "2027-04-17"
+    "earliest": "2027-02-02",
+    "latest": "2027-04-18"
    }
   },
   {
@@ -415,7 +415,7 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-19",
+    "earliest": "2027-03-20",
     "latest": "2027-07-29"
    }
   },
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-01",
-    "latest": "2027-09-19"
+    "latest": "2027-09-20"
    }
   }
  ],

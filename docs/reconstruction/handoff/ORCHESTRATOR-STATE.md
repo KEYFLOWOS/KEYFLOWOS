@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 (with docs wave P28) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `84f5fd171`
-(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435, P25 #436, P26 #437 and P27 #438, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-04 UTC (with docs wave P30) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `e0f3ef218`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439 and P29 #440; CI repair V1-FU-DOMPURIFY-ADVISORY #442, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -22,33 +22,35 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #273 (active control room; #80 is read-only history) and git history |
 
-## 0. Current state: the next session starts here (2026-12-03)
+## 0. Current state: the next session starts here (2026-12-04)
 
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
 **Resume point (owner, 2026-12-03: "always have a point of reference", so that work starts from it without a gap).**
-The session that holds the lane now (`session_017o9EBdXaznxECRGVsz38y9`) cannot run product tests, type checks or live
-journeys: its cloud environment has no installed dependencies and refuses installs. It does R&D, reviews by reading
-(marked "read, not run"), records and docs waves.
-In such a session the only merges are docs-only waves. A code packet or code wave is not merged on reviews marked
-"read, not run" plus CI: it waits until a session that passes every check has run `WAVE-RUNBOOK.md` section 2 at the
-wave head, and no gate there or in section 5 is relaxed. The owner is creating the `keyflowos`
-environment (`SECOND-ACCOUNT-SETUP.md` section 2) and will start a session in it. That session takes over with the
-first message in `ORCHESTRATOR-TAKEOVER.md` section 2 (it runs the checks of section 0 there first), and starts here:
+The session that holds the lane now (`session_017o9EBgNyts2ZrVypgsj2uz`, in the `keyflowos` environment) passes every
+check of `ORCHESTRATOR-TAKEOVER.md` section 0 (2026-12-04): it runs proofs, so the rows below are worked from here.
+A session that fails a check does R&D, reviews by reading (marked "read, not run"), records and docs waves only, and
+merges only docs-only waves; a code packet or code wave waits until a session that passes every check has run
+`WAVE-RUNBOOK.md` section 2 at the wave head, and no gate there or in section 5 is relaxed.
+In a worktree, a server proof needs the database client generated and the shared packages built first
+(`npx prisma generate` in `packages/db`, then `pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build`);
+without them the build fails and nearly every test file fails to load, which is not a result (2026-12-04, twice).
+A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env` into the worktree root before the suite.
 
-| Order | Waiting for a session that can run proofs | Lane | Start from | First command |
+| Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
-| 1 | Ready to build: V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
-| 2 | Ready to build: JOURNEYS-GREEN, the 18 steps still red, as nine packets in order (CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, CLAIM-LOOP web then VAT-BASICS web (both NOT READY in the plan until DECIMALS-SERVER closes or a plan note is recorded), SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, QUICK-SALE-WEB, KEY-JOURNEY-K); the owner questions are answered (D-402 (4) to (8)) | web, two with a server half | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` section 6; its "Not verified" list says what to run first | re-run the step locally before its RED commit |
-| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave; their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+| 1 | P161: proof done at `86c115ef8` (full server suite 18163 passed, 0 failed; R0 MET); R3 (`ae8d5f647`) fixes the confirmation review's four minors | server, carried by the Claude lane | ledger row `P161`; reviews in this session, 2026-12-04 | confirmation review of R3, then build `wave/v1-p161` from main plus the packet and let CI run at the wave head |
+| 2 | Reviews owed (two lenses each) of three child-session returns (D-241, 2026-12-04): V1-GENOME-SURFACES-REVENUE web (`pkt/V1-GENOME-SURFACES-REVENUE-WEB` `ef679c5ea`), JOURNEYS-GREEN CATALOG-GAPS (`pkt/JOURNEYS-GREEN-CATALOG-GAPS` `72cdccc48`), PHASE6-P0-DESIGNS (`pkt/PHASE6-P0-DESIGNS` `9bdfcb151`) | web, docs | ledger rows; each child's report is in its session (`list_events`) and summarised in the ledger evidence | read the branch diff against its merge-base; the waves drop each child's `.agent-control` commit (`FU-CHILD-BRIEF-AGENT-CONTROL`) |
+| 3 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
+| 4 | Next builds: JOURNEYS-GREEN after CATALOG-GAPS (BOOKING-DEPOSIT-ISSUED F4, then RND-N section 6 order); the 25 dependency-ready firm phase-6 packets released by D-403 (Claude lane: docs, web and both; server packets to the server lane) | web, docs | `NEXT.md`; `PROGRAMME-PLAN-001.json` with `confidence` not provisional | RED commit first, in a child session (at most three sessions at once, D-241) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
 accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
-row `CLAUDE-LANE-LOOP`. Since the takeover it is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBdXaznxECRGVsz38y9`, every two hours since 2026-12-03T16:42Z (each tick is a new task id; find the pending one by name): each tick first schedules
+row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover; the tick of 03:20Z scheduled 05:22Z) (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -88,8 +90,8 @@ only this file.**
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N: CATALOG-1 server and web are on main and `pkt/V1-CATALOG-1-WEB` holds nothing main lacks; nine packets in
    order, section 6; build waits for the resume point);
-   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D for follow-up FU-AUDIT-DECISIONS-ADMIN-SCOPE (the four audit routes at
-   `REST-READ-SCOPE-CENSUS.md:861-864`, which RND-M section 6.2 leaves open); the review follow-ups in the ledger, each through R&D first (D-398).
+   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
+   FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
@@ -165,26 +167,37 @@ only this file.**
 - Keep a recorded point of reference at all times (owner, 2026-12-03: "keep going and always have a point of
   reference", so that when a blocked step is unblocked the work starts from it without a gap): the resume point table
   in section 0. Blocked work is never parked silently; it gets a row with where to start and what to run first.
+- Post-v1 release (D-403, OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492; owner, 2026-12-04: "We basically need to build out
+  all deterministic packets end to end. Limit unnecessary dependencies."): the firm (not provisional) phase-6 packets of
+  `PROGRAMME-PLAN-001.json` are released under the v1 rules (tests first, two reviews, CI green at the exact head, wave
+  PRs, no production; a packet is done only with merge evidence in the plan). Provisional phase-6 packets wait for
+  their design; phases 7 and 8 are not released. No new third-party dependency unless it is unavoidable and justified
+  in the RETURN.
+- Private briefs (owner, 2026-12-04, after a brief was lost a third time: "please ensure you rebuild it and make it
+  accessible", "save them to the google drive"): a private brief is written to a file, saved to the owner's Google
+  Drive through the Drive connector, and sent to the owner as a file in the same turn; never kept only in chat. A lost
+  brief is rebuilt from two fresh reviews of the code at the reviewed head. On #273 only its name, date and head.
 - Everything needed to continue must be pushed to GitHub (owner, 2026-11-22: "ensure every step of the way our work
   is accessible so that it can be continued by another account or software").
 
 ## 2. Rulings not yet on main
 
-None once docs wave P28 merges: it carries D-402 (#273 7395303509). Everything to D-401 is on main.
+None. Everything to D-403 is on main with docs wave P30 (D-403: #273 7398338492).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `84f5fd171`. The ledger holds every row; this table is the summary.
+Main is at `e0f3ef218`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
 | P441, P443, P444 (server lane) | `pkt/V1-P441-*` `379835f27`, `pkt/V1-P443-*` `daffcc988`, `pkt/V1-P444-*` `001a3d2f9` | R2 returned and sent back 2026-12-03 (reviews read, not run) | server lane R3 per #273 7388844706, 7388845113, 7388845596; then two reviews and the proof run |
-| P161 (server lane) | `pkt/V1-P161-*` `4d6758585` | accepted by reading 2026-12-03 (#273 7394957090) | proof run at the head in a session that can run tests, then a server wave; overlaps P443 in the Cortex query pipeline |
-| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `33c1a2f75` | R8 returned and sent back 2026-12-03 (reviews read, not run; #273 7394957405) | server lane R9 per the private brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` (written by the Claude lane, handed to the owner in chat); scope per D-401 and D-402 |
+| P161 (server, carried by the Claude lane) | `pkt/V1-P161-*` `ae8d5f647` | proof at `86c115ef8` green (18163 passed, R0 MET); two review rounds fixed; R3 for four minors | confirmation review of R3, then `wave/v1-p161`; overlaps P443 in the Cortex query pipeline (keep the tools-withheld gate) |
+| IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `33c1a2f75` | R8 sent back 2026-12-03 (#273 7394957405); the R9 private brief was rebuilt 2026-12-04 from two fresh reviews (verdict REJECT, MAJOR findings) and saved to the owner's Drive | server lane R9 per `IA-012-R9-PACKET-A-FIX-BRIEF.md` (owner relays it); TG-18h waits for `OQ-TG18H-KEY-LEG` |
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `1efeab052`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `7e2234fcd` | both sent back 2026-12-03 (reviews read, not run; #273 7392015145, 7392015547) | server lane R3 of LEGAL-OWNERSHIP (one blocker; D-402 (1): restore the assertion), then POOL-CONTENTION R2; then two reviews and the proof run |
-| JOURNEYS-GREEN (Claude lane) | per fix packet | M218, M219, M221, M222 merged and green on main (run 47137947922); 18 steps still red; R&D done (RND-N) | build the nine packets of RND-N section 6 in a session that can run tests; owner answers in D-402 |
-| V1-GENOME-SURFACES-REVENUE (Claude lane, web) | none yet; reference `pkt/V1-FU-GENOME-SURFACES-REVENUE` `aa1b5544c` | R&D done (RND-M) | build per RND-M 6.1 in a session that can run tests |
+| JOURNEYS-GREEN (Claude lane) | `pkt/JOURNEYS-GREEN-CATALOG-GAPS` `72cdccc48` | CATALOG-GAPS built by a child session: B2 and B3 green in a local live run, B1 red until `OQ-B1-TAX-STOCK` | two reviews, then a web wave; then F4 and the rest of RND-N section 6 |
+| V1-GENOME-SURFACES-REVENUE (Claude lane, web) | `pkt/V1-GENOME-SURFACES-REVENUE-WEB` `ef679c5ea` | built by a child session (web 6273 tests, tsc and lint clean) | two reviews, then a web wave |
+| PHASE6-P0-DESIGNS (Claude lane, docs; D-403) | `pkt/PHASE6-P0-DESIGNS` `9bdfcb151` | E3, E4 and KMA-00 design records written by a child session | two reviews by reading; then a docs wave applying the re-cuts to the plan |
 | FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
@@ -203,15 +216,24 @@ a default took it. Open on 2026-12-03:
   to OQ-N-05 (the recommended answers of RND-N section 8), OQ-IA012-R8-SCOPE (the one human-called route stays
   unpinned with follow-up FU-IA012-HUMAN-ROUTE-UNPINNED; social publishing and sequence enrolment are pinned when KEY
   starts them).
+- **Open, new on 2026-12-04:** OQ-AUDIT-ADMIN-R0-FIXTURE (one fixture line of a Release 0 bound suite; until ruled the
+  packet does not start), OQ-RND-P-01 (one AI action, one charge) and OQ-RND-P-02 (background AI work at a limit); the
+  last two have defaults that permit spend, so they wait for the owner and block packet B of RND-P (packet A, the
+  census, may proceed once P443 R3 is merged). The site-level detail of RND-P is in a private brief with the owner
+  (`RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md`), not in the repository.
 - **Open, new with D-402:** OQ-TG18C-TITLE-MANIFEST (may the amended Release 0 case change its title and manifest
-  string; restrictive default holds: untouched, R9 stops if the proof needs either; blocks IA-012 A). The private
+  string; restrictive default holds: untouched, R9 stops if the proof needs either; it does not block R9). The private
   brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` as first handed over recommended amending the retitled cases too; D-402
   rules the narrower reading (TG-18c only), and the brief was corrected and sent again.
 - **Standing rule for a new question with a default, until the owner answers:** a default that restricts holds now
   and a returning packet is reviewed against it; a default that permits or adds something waits. `NEXT.md` prints a
   count "on their default until ruled"; read it with this rule.
 - **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
-  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept.
+  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers earlier commits of the
+  docs branch for wave P29 (follow-up FU-DOCS-P29-ORPHAN-COMMITS; detail and ids with the owner).
+- **Lesson (2026-12-04):** a record about an open gap is reviewed by the security lens BEFORE its
+  branch is pushed; site-level detail of an open gap goes to a private brief held by the owner, and the public
+  ledger never says where such detail was. A public branch cannot be unpublished; a rebuild only removes the ref.
 - **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
   well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
@@ -227,7 +249,7 @@ Older numbered questions (1 to 50) are in this file's git history and on #80.
 The procedures themselves are in `docs/development/agent-memory/WAVE-RUNBOOK.md`. Kept here: what is specific to
 this machine and this week.
 
-- Node 22.23.4 at `/opt/node-22.23.4/bin` where it exists; this week's container has only `/opt/node22` (22.23.5). Load env for DB tests: `set -a; . /home/user/KEYFLOWOS/.env; set +a`.
+- Node 22.23.4 at `/opt/node-22.23.4/bin` (the `keyflowos` environment's setup script installs it; put it first on PATH). Load env for DB tests: `set -a; . /home/user/KEYFLOWOS/.env; set +a`.
 - One local Postgres and Redis: never run two DB suites at once, never edit a worktree while its suite runs. After a
   worker restart, `service postgresql start; service redis-server start`. An ECONNREFUSED run is not a result.
 - Proof at a head: `rm -f dist/.tsbuildinfo; pnpm build; pnpm vitest run; pnpm proof:release0 -- --skip-build` in
