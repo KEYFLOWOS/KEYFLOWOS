@@ -3766,7 +3766,7 @@
     "cluster": "RND-CI-WINDOWS-HANG",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-CI-WINDOWS-HANG.md",
-    "recommendation": "V1-FU-CI-WINDOWS-PROOF-HANG (gate, S, P1): RED first a workflow contract (suites job <=20 min, step <=15 min with --test-timeout, shards <=30, all under the queue's 90) and a child-bounds census (every spawnSync/exec in the Windows proofs has a timeout, every test a timeout, one stopChild helper with killTree replaces await exited in worker-lock.spec.mjs); hang locus worker-lock.spec.mjs live-worker tests, probably test 718"
+    "recommendation": "V1-FU-CI-WINDOWS-PROOF-HANG (gate, S, P1): RED first a workflow contract (suites job <=20 min, step <=15 min with --test-timeout strictly below it, shards <=30, all under the queue's 90) and a child-bounds census over the Windows proofs and the modules their stop path imports (every spawnSync/exec has a timeout, killTree's taskkill included, every test a timeout, one stopChild helper replaces await exited in worker-lock.spec.mjs); hang locus a test of worker-lock.spec.mjs, which one not established"
    },
    "id": "FU-CI-WINDOWS-PROOF-HANG",
    "title": "A Windows proof suites job (merge-group run for PR #460, job 145085062220) hung in its proof step for over 85 minutes where the same job takes about 4 minutes, so the merge queue held every PR behind it until its 90-minute CI timeout removed #460 (2026-12-04)",
