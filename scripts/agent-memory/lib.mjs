@@ -125,29 +125,39 @@ export function subjectNamesPacket(subject, id) {
   return new RegExp(`(?:pkt/V1-|(?<![A-Za-z0-9-]))${escapeRe(id)}(?![A-Za-z0-9-])`).test(subject);
 }
 
+/** An alias token must look like an id: upper-case words joined by "-", at least three characters (review 1, F1). */
+const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
+
 /**
  * STATUS-ID-ALIAS (RND-STATUS-ID-ALIAS section 5, option B): the other ids a plan packet's work carries, read from
  * the ledger's in-flight rows (every stage). For a row whose id or `aliases` contain plan id X, X's alias tokens are
- * the row's other members that are not plan ids: a commit naming a sibling plan id (row P444 aliases two) never
- * counts for the other, while the row id counts for each. Returns Map<planId, [{ token, row }]>, sorted.
- * Throws when a non-plan token is on two rows: a commit naming it could not be placed (fail closed).
+ * the row's other members that are not plan ids: a commit naming a sibling plan id never counts for the other. On a
+ * row that names two or more plan ids the shared tokens carry `siblings` (the other plan ids): they count for X only
+ * through a write-set path no sibling holds (review 1, F2).
+ * Returns Map<planId, [{ token, row, siblings }]>, sorted by token.
+ * Fails closed, for rows that name a plan id: a token that is not id-shaped, or that is on another row too.
+ * `planIds` holds the v1 plan ids; PROGRAMME-PLAN-001 ids are not plan ids here (no row mixes the two today).
  */
 export function planAliases(ledger, planIds) {
   const out = new Map();
-  const rows = ledger?.in_flight ?? [];
-  const seenOn = new Map();
+  const rows = (ledger?.in_flight ?? []).filter((r) => typeof r?.id === 'string' && r.id);
+  const membersOf = (r) => [...new Set([r.id, ...(Array.isArray(r.aliases) ? r.aliases : [])])].filter((m) => typeof m === 'string' && m);
+  const rowsByToken = new Map();
+  for (const r of rows) for (const m of membersOf(r)) if (!planIds.has(m)) rowsByToken.set(m, [...(rowsByToken.get(m) ?? []), r.id]);
   for (const r of rows) {
-    if (typeof r?.id !== 'string' || !r.id) continue;
-    const members = [...new Set([r.id, ...(Array.isArray(r.aliases) ? r.aliases : [])])].filter((m) => typeof m === 'string' && m.trim() === m && m);
-    for (const m of members) {
-      if (planIds.has(m)) continue;
-      if (seenOn.has(m)) throw new Error(`WORK-LEDGER.json: alias token ${m} is on rows ${seenOn.get(m)} and ${r.id}; a commit naming it cannot be placed`);
-      seenOn.set(m, r.id);
-    }
+    const members = membersOf(r);
+    const plans = members.filter((m) => planIds.has(m));
+    if (!plans.length) continue;
     const tokens = members.filter((m) => !planIds.has(m));
-    for (const planId of members.filter((m) => planIds.has(m))) {
+    for (const t of tokens) {
+      if (!ALIAS_TOKEN_RE.test(t) || t.length < 3) throw new Error(`WORK-LEDGER.json: alias token "${t}" on row ${r.id} is not an id (upper-case words joined by "-", at least 3 characters)`);
+      const on = rowsByToken.get(t);
+      if (on.length > 1) throw new Error(`WORK-LEDGER.json: alias token ${t} is on rows ${on.join(' and ')}; a commit naming it cannot be placed`);
+    }
+    for (const planId of plans) {
       const list = out.get(planId) ?? [];
-      for (const token of tokens) list.push({ token, row: r.id });
+      const siblings = plans.filter((x) => x !== planId).sort();
+      for (const token of tokens) list.push({ token, row: r.id, siblings });
       out.set(planId, list);
     }
   }
@@ -155,14 +165,47 @@ export function planAliases(ledger, planIds) {
   return out;
 }
 
-/** The ledger rows (as "ledger:<row>") through which `commits` count for `id`: rows of alias tokens a commit names when it does not name `id` itself. */
-export function aliasVia(id, commits, aliases = []) {
-  const rows = new Set();
-  for (const c of commits) {
-    if (subjectNamesPacket(c.subject, id)) continue;
-    for (const a of aliases) if (subjectNamesPacket(c.subject, a.token)) rows.add(`ledger:${a.row}`);
+/**
+ * True when `commit` touches a path of `packet`'s path-form write set that no sibling packet's write set holds:
+ * a product file (or, for a tests-only packet, a test file). A prose-only write set holds no path, so it is never
+ * touched this way.
+ */
+export function touchesOwnWritePath(commit, packet, siblings = []) {
+  const concrete = (p) => rawWritablePlanEntries(p).map(normalizePlanPath).filter((d) => d && !isProsePlanPath(d));
+  const own = concrete(packet);
+  if (!own.length) return false;
+  const theirs = siblings.flatMap(concrete);
+  const testsOnly = isTestsOnlyPacket(packet);
+  return normalizedCommitFiles(commit)
+    .filter((f) => (testsOnly ? isTestFilePath(f) : !isTestFilePath(f) && !isDocOnlyPath(f)))
+    .some((f) => own.some((d) => planPathMatchesFile(d, f)) && !theirs.some((d) => planPathMatchesFile(d, f)));
+}
+
+export const WAVES_DIR = '.agent-control/waves/';
+
+/**
+ * Option D: for each plan packet, the wave routes that can count for it: { name, shas: Set, siblings }. A wave counts
+ * for X when its record lists X (siblings []) or an alias token of X (the token's siblings). Docs waves are skipped.
+ * `waves`: [{ name, kind?, packets: [...], commits: [sha...] }], the reviewed commits already resolved from git.
+ */
+export function waveRoutesByPacket(waves, packets, aliasesById) {
+  const out = new Map();
+  for (const w of waves ?? []) {
+    if (w?.kind === 'docs') continue;
+    const listed = new Set(Array.isArray(w?.packets) ? w.packets : []);
+    const shas = new Set((w?.commits ?? []).map((x) => String(x).toLowerCase()));
+    if (!listed.size || !shas.size) continue;
+    for (const p of packets) {
+      let siblings = null;
+      if (listed.has(p.id)) siblings = [];
+      else {
+        const hits = (aliasesById.get(p.id) ?? []).filter((a) => listed.has(a.token));
+        if (hits.length) siblings = hits.some((a) => !a.siblings.length) ? [] : [...new Set(hits.flatMap((a) => a.siblings))].sort();
+      }
+      if (siblings) out.set(p.id, [...(out.get(p.id) ?? []), { name: w.name, shas, siblings }]);
+    }
   }
-  return [...rows].sort();
+  return out;
 }
 
 /** Conventional-commit type of a subject ("fix", "test", ...), or "merge", or "other". */
@@ -448,20 +491,35 @@ export function computeRevertedCommits(commits) {
  * Evidence for one packet in the commits that reached main after the prior status file.
  * commits: [{ sha, subject, body?, files }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = []) {
+export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null) {
   const revertedBy = precomputedReverted ?? computeRevertedCommits(commits);
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
-  // STATUS-ID-ALIAS: a fix or feat commit naming a ledger alias of the packet counts as code evidence, under the same
-  // tree, one-side and revert rules. Compacted and RED forms, and the "other" list, stay keyed on the plan id alone.
-  const namedViaAlias = aliases.length
-    ? commits.filter((c) => !isRevertCommit(c) && (subjectNamesPacket(c.subject, id) || aliases.some((a) => subjectNamesPacket(c.subject, a.token))))
-    : named;
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
+  const siblingPackets = (ids) => ids.map((s) => packetById?.get(s)).filter(Boolean);
+  // STATUS-ID-ALIAS option B: a fix or feat commit naming a ledger alias of the packet. A shared token of a two-plan
+  // row counts only through a write-set path no sibling holds.
+  const aliasRoute = (c) =>
+    aliases.filter((a) => subjectNamesPacket(c.subject, a.token) && (!a.siblings.length || (packet && touchesOwnWritePath(c, packet, siblingPackets(a.siblings))))).map((a) => `ledger:${a.row}`);
+  // Option D (D-404, OQ-ALIAS-04): a reviewed commit of an admitted wave merge whose record lists the packet (or an
+  // alias of it), counted only through a path of the packet's path-form write set.
+  const waveRoute = (c) => {
+    if (!packet) return [];
+    const key = String(c.sha ?? '').toLowerCase();
+    return waveRoutes.filter((w) => w.shas.has(key) && touchesOwnWritePath(c, packet, siblingPackets(w.siblings))).map((w) => `wave:${w.name}`);
+  };
+  const viaBySha = new Map();
+  const allCode = commits.filter((c) => {
+    if (isRevertCommit(c) || !CODE_TYPES.has(subjectType(c.subject))) return false;
+    if (subjectNamesPacket(c.subject, id)) return true;
+    const routes = aliasRoute(c);
+    const via = routes.length ? routes : waveRoute(c);
+    if (via.length) viaBySha.set(c.sha, via);
+    return via.length > 0;
+  });
 
   const allCompacted = named.filter(
     (c) => CODE_TYPES.has(subjectType(c.subject)) && c.subject.includes(`pkt/V1-${id} (compacted)`),
   );
-  const allCode = namedViaAlias.filter((c) => CODE_TYPES.has(subjectType(c.subject)));
   const other = named.filter((c) => !CODE_TYPES.has(subjectType(c.subject)));
   // compact.sh gives a tests-only packet (gate and census packets) exactly one commit, its RED commit.
   // The whole subject must be compact.sh's RED subject, so a revert or a two-packet subject never counts.
@@ -491,7 +549,8 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
     }
   }
 
-  return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted };
+  const via = [...new Set(activeCode.flatMap((c) => viaBySha.get(c.sha) ?? []))].sort();
+  return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted, via };
 }
 
 /** The app sides ('web', 'server') a packet's declared files name but none of these commits touched. */
@@ -518,8 +577,8 @@ export function wave2bMerged(commits) {
  * Derive one packet's status.
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
-export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [] }) {
-  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases);
+export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null }) {
+  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
@@ -537,8 +596,7 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     // A packet whose write set names both web and server code, but whose commits touched one side only, is not done:
     // phase 1 found most such packets half built (D-391; CATALOG-1 was the exception, settled by its check). A recorded check can still settle it (applyVerification).
     const missing = missingSides(packet, ev.code);
-    const via = aliasVia(packet.id, ev.code, aliases);
-    const viaField = via.length ? { via } : {};
+    const viaField = ev.via.length ? { via: ev.via } : {};
     if (missing.length) {
       return { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: shas(ev.code), missing_sides: missing, ...viaField };
     }
@@ -749,9 +807,11 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null }) {
-  // STATUS-ID-ALIAS: no ledger, no aliases; the status is what it was before the alias route.
-  const aliasesById = ledger ? planAliases(ledger, new Set(plan.packets.map((p) => p.id))) : new Map();
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null }) {
+  // STATUS-ID-ALIAS: no ledger, no aliases; no wave records, no wave route. The status is then what it was before.
+  const packetById = new Map(plan.packets.map((p) => [p.id, p]));
+  const aliasesById = ledger ? planAliases(ledger, new Set(packetById.keys())) : new Map();
+  const waveRoutesById = waveRoutesByPacket(waves, plan.packets, aliasesById);
   const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
@@ -769,6 +829,8 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         branches,
         precomputedReverted: revertedBy,
         aliases: aliasesById.get(p.id) ?? [],
+        waveRoutes: waveRoutesById.get(p.id) ?? [],
+        packetById,
       }),
       checkById.get(p.id),
     );
@@ -777,7 +839,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       staleRun: census ? evidenceAfterRun(verified.evidence, commitsAfterRun) : false,
     });
     if (d.status === 'done') {
-      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? []);
+      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
       else if (d.derived_from.startsWith('code-commit-')) evidenceDateById[p.id] = newestCommitDate(ev.code);
@@ -844,7 +906,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       do_not_edit: 'Generated file. Change the inputs and re-run the script.',
       main_sha: mainSha,
       main_commit_date: mainDate,
-      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
+      inputs: [PLAN_PATH, PRIOR_STATUS_PATH, VERIFICATION_PATH, ...(census ? [CENSUS_PATH] : []), ...(ledger ? [`${LEDGER_PATH} (in_flight aliases)`] : []), ...(waves ? [`${WAVES_DIR}*.yaml (reviewed commits of each admitted wave merge)`] : []), `git log ${baseSha ? baseSha.slice(0, 8) : '(root)'}^..main (commits, bodies & changed files)`, ...(branches ? ['local origin/pkt/V1-* refs (--with-branches)'] : [])],
       how_status_is_derived: {
         'compacted-commit': 'done: an un-reverted fix/feat commit on main with subject "... pkt/V1-<ID> (compacted)" touching product code (for non-tests-only packets). Certain.',
         'compacted-tests-only': 'done: an un-reverted compacted RED commit for a packet whose declared files are all test/spec files (or tests_only: true). Certain.',
@@ -874,7 +936,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
         'The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin "+refs/heads/pkt/*:refs/remotes/origin/pkt/*" && node scripts/agent-memory/status.mjs --with-branches --stdout',
-        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other). A commit that names no id never counts (option D, OQ-ALIAS-04, is not applied).',
+        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). "wave:<record>" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.',
         'Reverts are detected from standard `Revert "..."` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.',
         'The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later.',
       ],

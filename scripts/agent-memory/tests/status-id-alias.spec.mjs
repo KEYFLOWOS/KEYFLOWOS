@@ -37,12 +37,12 @@ const build = (p, commits, ledger) => buildStatus({ plan: p, prior: null, commit
 const rowOf = (s, id) => s.packets.find((r) => r.id === id);
 
 test('SIA-01: a commit naming the ledger row that aliases the plan id makes it done, via the row', () => {
-  const s = build(plan(pk('X-POLICY', { files: ['apps/server/a.ts'] })), [c(1, 'fix(core): P9 R2 — close it', ['apps/server/a.ts'])], ledgerOf(row('P9', ['X-POLICY'])));
+  const s = build(plan(pk('X-POLICY', { files: ['apps/server/a.ts'] })), [c(1, 'fix(core): P90 R2 — close it', ['apps/server/a.ts'])], ledgerOf(row('P90', ['X-POLICY'])));
   const r = rowOf(s, 'X-POLICY');
   assert.equal(r.status, 'done', JSON.stringify(r));
   assert.equal(r.derived_from, 'code-commit-subject');
   assert.equal(r.uncertain, true);
-  assert.deepEqual(r.via, ['ledger:P9']);
+  assert.deepEqual(r.via, ['ledger:P90']);
   assert.deepEqual(r.evidence, ['11111111']);
 });
 
@@ -73,35 +73,35 @@ test('SIA-02N: a commit that names no id counts for nothing without an admitted 
 
 test('SIA-03: an alias commit that touches no file of the write set counts for nothing', () => {
   const p = plan(pk('X-POLICY', { files: ['apps/server/a.ts'] }));
-  const r = rowOf(build(p, [c(1, 'fix(core): P9 unrelated', ['apps/server/other.ts'])], ledgerOf(row('P9', ['X-POLICY']))), 'X-POLICY');
+  const r = rowOf(build(p, [c(1, 'fix(core): P90 unrelated', ['apps/server/other.ts'])], ledgerOf(row('P90', ['X-POLICY']))), 'X-POLICY');
   assert.equal(r.status, 'todo');
   // An open row's alias counts only through commits on the ref: no commit, nothing done.
-  const open = rowOf(build(p, [], ledgerOf(row('P9', ['X-POLICY'], 'fix'))), 'X-POLICY');
+  const open = rowOf(build(p, [], ledgerOf(row('P90', ['X-POLICY'], 'fix'))), 'X-POLICY');
   assert.equal(open.status, 'todo');
 });
 
 test('SIA-03b: a reverted alias commit counts for nothing', () => {
   const p = plan(pk('X-POLICY', { files: ['apps/server/a.ts'] }));
-  const fix = c(1, 'fix(core): P9 R2 — close it', ['apps/server/a.ts']);
-  const rev = c(2, 'Revert "fix(core): P9 R2 — close it"', ['apps/server/a.ts'], `This reverts commit ${fix.sha}.`);
-  const r = rowOf(build(p, [rev, fix], ledgerOf(row('P9', ['X-POLICY']))), 'X-POLICY');
+  const fix = c(1, 'fix(core): P90 R2 — close it', ['apps/server/a.ts']);
+  const rev = c(2, 'Revert "fix(core): P90 R2 — close it"', ['apps/server/a.ts'], `This reverts commit ${fix.sha}.`);
+  const r = rowOf(build(p, [rev, fix], ledgerOf(row('P90', ['X-POLICY']))), 'X-POLICY');
   assert.equal(r.status, 'todo');
   assert.equal(r.derived_from, 'reverted');
 });
 
 test('SIA-04: one-side still applies to aliased commits', () => {
   const p = plan(pk('BOTH', { lane: 'both', files: ['apps/server/b.ts', 'apps/web/b.tsx'] }));
-  const r = rowOf(build(p, [c(1, 'fix(core): P7 server half', ['apps/server/b.ts'])], ledgerOf(row('P7', ['BOTH']))), 'BOTH');
+  const r = rowOf(build(p, [c(1, 'fix(core): P70 server half', ['apps/server/b.ts'])], ledgerOf(row('P70', ['BOTH']))), 'BOTH');
   assert.equal(r.status, 'in-progress');
   assert.equal(r.derived_from, 'code-commit-one-side');
   assert.deepEqual(r.missing_sides, ['web']);
-  assert.deepEqual(r.via, ['ledger:P7']);
+  assert.deepEqual(r.via, ['ledger:P70']);
 });
 
 test('SIA-05: next no longer offers a plan id whose aliased work is merged (NX-08 untouched)', () => {
   const p = plan(pk('X-POLICY', { files: ['apps/server/a.ts'] }));
-  const ledger = ledgerOf(row('P9', ['X-POLICY']));
-  const v1Status = build(p, [c(1, 'fix(core): P9 R2', ['apps/server/a.ts'])], ledger);
+  const ledger = ledgerOf(row('P90', ['X-POLICY']));
+  const v1Status = build(p, [c(1, 'fix(core): P90 R2', ['apps/server/a.ts'])], ledger);
   const n = buildNext({ ledger, v1Status, plan: { packets: [] } });
   const pulled = Object.values(n.pull).flat().map((x) => x.id);
   assert.equal(pulled.includes('X-POLICY'), false, JSON.stringify(n.pull));
@@ -109,7 +109,7 @@ test('SIA-05: next no longer offers a plan id whose aliased work is merged (NX-0
 
 test('SIA-06: a non-plan token on two ledger rows is ambiguous, and buildStatus refuses', () => {
   const p = plan(pk('A-ONE', { files: ['apps/server/s.ts'] }), pk('B-TWO', { files: ['apps/server/s.ts'] }));
-  const l = ledgerOf(row('P1', ['A-ONE', 'TOKEN']), row('P2', ['B-TWO', 'TOKEN']));
+  const l = ledgerOf(row('P101', ['A-ONE', 'TOKEN']), row('P102', ['B-TWO', 'TOKEN']));
   assert.throws(() => build(p, [], l), /TOKEN/);
 });
 
@@ -150,7 +150,7 @@ test('SIA-07: the real cases read from this tree and the real commits on main', 
 
 test('SIA-08: without a ledger nothing changes (the alias route is additive)', () => {
   const p = plan(pk('X-POLICY', { files: ['apps/server/a.ts'] }));
-  const r = rowOf(build(p, [c(1, 'fix(core): P9 R2', ['apps/server/a.ts'])], null), 'X-POLICY');
+  const r = rowOf(build(p, [c(1, 'fix(core): P90 R2', ['apps/server/a.ts'])], null), 'X-POLICY');
   assert.equal(r.status, 'todo');
   assert.equal(r.derived_from, 'no-evidence');
   assert.equal(r.via, undefined);
@@ -171,20 +171,20 @@ test('SIA-09: the ledger is a status input: a write is refused while the tree an
     git('config', 'core.autocrlf', 'false');
     put('docs/reconstruction/V1-PLAN-RECUT.json', { _about: { snapshot: '2026-12-01' }, ...plan(pk('X-POLICY', { files: ['apps/server/a.ts'] })) });
     put('docs/reconstruction/handoff/V1-VERIFICATION.json', { _about: {}, checks: [] });
-    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P9', ['X-POLICY'])));
+    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P90', ['X-POLICY'])));
     git('add', '.');
     git('commit', '-q', '-m', 'chore: init');
     put('apps/server/a.ts', 'export const a = 1;\n');
     git('add', '.');
-    git('commit', '-q', '-m', 'fix(core): P9 R2 — close it');
+    git('commit', '-q', '-m', 'fix(core): P90 R2 — close it');
     const script = path.join(here, '..', 'status.mjs');
-    // The ledger at the ref is read: X-POLICY is done through P9.
+    // The ledger at the ref is read: X-POLICY is done through P90.
     const ok = spawnSync(process.execPath, [script, '--ref', 'main'], { cwd: repo, encoding: 'utf8' });
     assert.equal(ok.status, 0, ok.stderr);
     const written = JSON.parse(fs.readFileSync(path.join(repo, 'docs/reconstruction/handoff/V1-STATUS.json'), 'utf8'));
     assert.equal(written.packets.find((r) => r.id === 'X-POLICY').status, 'done');
     // An uncommitted ledger edit: refused, and the ledger is named.
-    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P10', ['X-POLICY'])));
+    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P100', ['X-POLICY'])));
     const r = spawnSync(process.execPath, [script, '--ref', 'main'], { cwd: repo, encoding: 'utf8' });
     assert.notEqual(r.status, 0);
     assert.match(r.stderr, /WORK-LEDGER\.json differs/);

@@ -23,7 +23,58 @@ export function tryShow(root, ref, path) {
  * FU-STATUS-SHALLOW-CLONE: true when this clone is shallow. History is cut at the boundary commit, which then appears
  * to add every file, so the status derived from it is silently wrong (RND-STATUS-ID-ALIAS section 1.4).
  */
-export const isShallowRepository = (root) => git(['rev-parse', '--is-shallow-repository'], root).trim() === 'true';
+export const isShallowRepository = (root) => parseShallowAnswer(git(['rev-parse', '--is-shallow-repository'], root));
+
+/** "true" or "false"; anything else (a git older than 2.15 echoes the flag back) fails closed. */
+export function parseShallowAnswer(out) {
+  const a = String(out).trim();
+  if (a === 'true') return true;
+  if (a === 'false') return false;
+  throw new Error(`git rev-parse --is-shallow-repository answered "${a}": cannot tell whether this clone is shallow (git 2.15 or later is needed)`);
+}
+
+/** Paths of the files directly under `dir` (with a trailing "/") in the tree at `ref`. */
+export function treeDirFiles(root, ref, dir) {
+  return git(['ls-tree', '--name-only', ref, '--', dir], root).split('\n').filter(Boolean).sort();
+}
+
+/**
+ * Option D (STATUS-ID-ALIAS, D-404): the reviewed commits of the admitted merge of `waveBranch` on `ref`, as full
+ * shas: merge^1..reviewedHead, where the merge is the one first-parent commit titled
+ * "Merge pull request #N from <owner>/<waveBranch>" and reviewedHead is in its second parent's history.
+ * Anything else (no merge, two merges, a head not in the merge) gives [] (fail closed).
+ * `firstParent` is the newest-first [{ sha, subject }] of `ref`'s first-parent history (read once by the caller).
+ */
+export function reviewedWaveCommits(root, firstParent, waveBranch, reviewedHead) {
+  if (typeof waveBranch !== 'string' || !/^[A-Za-z0-9._/-]+$/.test(waveBranch)) return [];
+  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+  const esc = waveBranch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`^Merge pull request #\\d+ from [^/\\s]+/${esc}$`);
+  const merges = firstParent.filter((c) => re.test(c.subject));
+  if (merges.length !== 1) return [];
+  const m = merges[0].sha;
+  const isAncestor = (a, b) => {
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', a, b], { cwd: root, stdio: 'ignore' });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (!isAncestor(reviewedHead, `${m}^2`)) return [];
+  return git(['rev-list', `${m}^1..${reviewedHead}`], root).split('\n').filter(Boolean);
+}
+
+/** Newest-first first-parent history of `ref`: [{ sha, subject }]. */
+export function firstParentLog(root, ref) {
+  return git(['log', '--first-parent', '--format=%H%x00%s', ref], root)
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => {
+      const [sha, subject] = l.split('\0');
+      return { sha, subject };
+    });
+}
 
 /** The commit on `ref` that added `path`, or null. */
 export function firstCommitAdding(root, ref, path) {

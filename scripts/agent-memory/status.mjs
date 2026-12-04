@@ -21,11 +21,15 @@
 //
 // STATUS-ID-ALIAS (option B): WORK-LEDGER.json at the ref supplies the in-flight rows' aliases, so it is an input like
 // the plan: read at the ref, and the write is refused while the working tree's copy differs.
+// Option D (D-404, OQ-ALIAS-04): the wave records under .agent-control/waves/ at the ref, with the reviewed commits of
+// each admitted wave merge, are an input too (same rules; a record's `kind: docs` makes it count for nothing).
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, firstParentLog } from './git.mjs';
+import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import { readdirSync } from 'node:fs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
   const mainSha = revParse(root, ref);
@@ -51,7 +55,39 @@ export function generate(root, ref, { withBranches = false } = {}) {
   // STATUS-ID-ALIAS: the ledger committed at the ref; absent at refs from before it existed (no aliases then).
   const ledgerText = tryShow(root, ref, LEDGER_PATH);
   const ledger = ledgerText ? JSON.parse(ledgerText) : null;
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger });
+  const waves = readWaves(root, ref);
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves });
+}
+
+/** Option D: the wave records at `ref`, each with the reviewed commits of its admitted merge. A malformed record throws. */
+export function readWaves(root, ref) {
+  const files = waveRecordPaths(root, ref, { tree: false });
+  if (!files.length) return null;
+  const firstParent = firstParentLog(root, ref);
+  return files.map((f) => {
+    let rec;
+    try {
+      rec = parseYaml(show(root, ref, f));
+    } catch (e) {
+      throw new Error(`${f} at ${ref}: ${e.message}`);
+    }
+    const packets = Array.isArray(rec?.packets) ? rec.packets.filter((x) => typeof x === 'string') : [];
+    const name = f.slice(WAVES_DIR.length).replace(/\.yaml$/, '');
+    return { name, ...(rec?.kind ? { kind: rec.kind } : {}), packets, commits: reviewedWaveCommits(root, firstParent, rec?.wave_branch, rec?.reviewed_head) };
+  });
+}
+
+/** The wave record paths at `ref`, and with tree: true also those in the working tree (for the write guard). */
+function waveRecordPaths(root, ref, { tree }) {
+  const atRef = treeDirFiles(root, ref, WAVES_DIR).filter((f) => f.endsWith('.yaml'));
+  if (!tree) return atRef;
+  let inTree = [];
+  try {
+    inTree = readdirSync(join(root, WAVES_DIR)).filter((f) => f.endsWith('.yaml')).map((f) => `${WAVES_DIR}${f}`);
+  } catch {
+    inTree = [];
+  }
+  return [...new Set([...atRef, ...inTree])].sort();
 }
 
 // Kept apart from the import block above so it merges cleanly with HB-PLAN-TRUTH's rewrite of those lines.
@@ -117,7 +153,7 @@ function main() {
     );
     process.exit(current ? 0 : 1);
   }
-  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH, LEDGER_PATH]);
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH, LEDGER_PATH, ...waveRecordPaths(root, ref, { tree: true })]);
   if (mismatches.length) {
     console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
     process.exit(1);

@@ -179,7 +179,7 @@ test('SID-09: FU-VITEST-DECORATOR-METADATA (wave M10, no per-file record, fix na
 test('SIR-01: an alias token that is not an id shape is refused', () => {
   const p = plan(pk('X', { files: ['apps/web/x.tsx'] }));
   for (const bad of ['fix', 'feat', 'x-policy', 'P1', 'A B', 'P9.*']) {
-    assert.throws(() => build(p, [], { ledger: ledgerOf(row('R1', ['X', bad])) }), /alias token/, bad);
+    assert.throws(() => build(p, [], { ledger: ledgerOf(row('ROW-1', ['X', bad])) }), /alias token/, bad);
   }
   // A row that aliases no plan id is not checked: its tokens never reach a packet.
   assert.doesNotThrow(() => build(p, [], { ledger: ledgerOf(row('DEPLOY-dd6fdb05a', [])) }));
@@ -202,9 +202,9 @@ test('SIR-02: on a two-plan row the shared tokens count only through a path no s
 
 test('SIR-03: a token duplicated on rows that alias no plan id does not stop the status', () => {
   const p = plan(pk('X', { files: ['apps/web/x.tsx'] }));
-  assert.doesNotThrow(() => build(p, [], { ledger: ledgerOf(row('R1', ['FU-L-999']), row('R2', ['FU-L-999'])) }));
+  assert.doesNotThrow(() => build(p, [], { ledger: ledgerOf(row('ROW-1', ['FU-L-999']), row('ROW-2', ['FU-L-999'])) }));
   // On a row that aliases a plan id it is still ambiguous.
-  assert.throws(() => build(p, [], { ledger: ledgerOf(row('R1', ['X', 'FU-L-999']), row('R2', ['FU-L-999'])) }), /FU-L-999/);
+  assert.throws(() => build(p, [], { ledger: ledgerOf(row('ROW-1', ['X', 'FU-L-999']), row('ROW-2', ['FU-L-999'])) }), /FU-L-999/);
 });
 
 test('SIR-04: an unexpected answer about shallowness fails closed', async () => {
