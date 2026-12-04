@@ -8,25 +8,34 @@ import { useKeyChatActions } from "./use-key-chat-actions";
 import { formatTime } from "./utils";
 import { getGenome, type GenomeIntegrityResult } from "@/lib/api/business-genome";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { isServedScore, WITHHELD_LABEL } from "@/lib/genome-withheld";
 import { openGenomeConversation, GENOME_SESSION_ID } from "./open-genome-conversation";
 import { Surface } from "@/components/ui-v2/surface";
 import { Badge } from "@/components/ui-v2/badge";
 import { Button } from "@/components/ui-v2/button";
 import { EmptyState } from "@/components/ui-v2/empty-state";
 
-function GenomePillarBar({ label, score }: { label: string; score: number }) {
+/**
+ * One pillar's bar. A pillar absent from the served DNA scores is withheld from a member without revenue read
+ * (V1-GENOME-SURFACES-REVENUE, D-233: the business DNA is a money dimension): it says so instead of drawing a bar at 0.
+ */
+function GenomePillarBar({ label, score }: { label: string; score: number | null | undefined }) {
   return (
     <div className="flex items-center gap-1.5">
       <span className="w-12 shrink-0 text-[9px] text-muted-foreground">{label}</span>
-      <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-muted">
-        <div
-          className={cn(
-            "h-full transition-all",
-            score >= 50 ? "bg-mint" : "bg-gold"
-          )}
-          style={{ width: `${Math.min(100, score)}%` }}
-        />
-      </div>
+      {isServedScore(score) ? (
+        <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-muted">
+          <div
+            className={cn(
+              "h-full transition-all",
+              score >= 50 ? "bg-mint" : "bg-gold"
+            )}
+            style={{ width: `${Math.min(100, score)}%` }}
+          />
+        </div>
+      ) : (
+        <span className="flex-1 text-[9px] text-muted-foreground">{WITHHELD_LABEL}</span>
+      )}
     </div>
   );
 }
@@ -122,9 +131,9 @@ export function KeyChatHistory() {
           </div>
           {genome ? (
             <div className="space-y-1">
-              <GenomePillarBar label="Founder" score={genome.genomeDnaScores?.founder ?? 0} />
-              <GenomePillarBar label="Business" score={genome.genomeDnaScores?.business ?? 0} />
-              <GenomePillarBar label="Market" score={genome.genomeDnaScores?.market ?? 0} />
+              <GenomePillarBar label="Founder" score={genome.genomeDnaScores?.founder} />
+              <GenomePillarBar label="Business" score={genome.genomeDnaScores?.business} />
+              <GenomePillarBar label="Market" score={genome.genomeDnaScores?.market} />
             </div>
           ) : (
             <p className="text-[10px] text-muted-foreground">

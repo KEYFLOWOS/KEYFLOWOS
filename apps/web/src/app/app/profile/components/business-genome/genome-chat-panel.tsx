@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { useTts, SpeakButton } from "@/components/tts";
 import { Textarea } from "@/components/ui/textarea";
+import { isServedScore } from "@/lib/genome-withheld";
 import {
   getGenomeMessages,
   sendGenomeMessage,
@@ -33,6 +34,16 @@ const QUICK_PROMPTS = [
   "Summarize my weakest DNA section",
   "What does the Three-Pillar Minimum need?",
 ];
+
+/**
+ * The toast after a genome update is applied. A member without revenue read is served the integrity as null (D-233):
+ * the toast then names the section only, never "null%" or a 0%.
+ */
+export function savedToGenomeMessage(label: string, result: Pick<GenomeIntegrityResult, "genomeIntegrity">): string {
+  return isServedScore(result.genomeIntegrity)
+    ? `Saved to ${label} — Genome Integrity is now ${Math.round(result.genomeIntegrity)}%`
+    : `Saved to ${label}`;
+}
 
 function sectionLabel(genome: GenomeIntegrityResult, key: DnaSectionKey): string {
   return genome.dnaSections.find((s) => s.key === key)?.label || key;
@@ -223,7 +234,7 @@ export function GenomeChatPanel({ genome, onGenomeUpdate }: GenomeChatPanelProps
       return;
     }
 
-    toast.success(`Saved to ${sectionLabel(genome, proposal.section)} — Genome Integrity is now ${result.genomeIntegrity}%`);
+    toast.success(savedToGenomeMessage(sectionLabel(genome, proposal.section), result));
     onGenomeUpdate(result);
     setIgnoredProposalIds((prev) => new Set(prev).add(messageId));
     setPendingProposal(null);

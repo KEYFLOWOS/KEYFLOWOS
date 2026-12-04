@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useGenome } from "@/contexts/genome-context";
 import { BlueprintOnboardingChat } from "@/app/app/profile/components/blueprint-onboarding-chat";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { isServedScore, WITHHELD_LABEL } from "@/lib/genome-withheld";
 
 interface GenomeChatStepProps {
   onComplete: () => void;
@@ -55,9 +56,9 @@ export function GenomeChatStep({ onComplete, className }: GenomeChatStepProps) {
               all three pillars at 50% or higher.
             </p>
 
-            <Pillar label="Founder" score={genome.genomeDnaScores?.founder ?? 0} />
-            <Pillar label="Business" score={genome.genomeDnaScores?.business ?? 0} />
-            <Pillar label="Market" score={genome.genomeDnaScores?.market ?? 0} />
+            <Pillar label="Founder" score={genome.genomeDnaScores?.founder} />
+            <Pillar label="Business" score={genome.genomeDnaScores?.business} />
+            <Pillar label="Market" score={genome.genomeDnaScores?.market} />
 
             {genome.threePillarMinimumMet && (
               <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 text-center">
@@ -73,7 +74,21 @@ export function GenomeChatStep({ onComplete, className }: GenomeChatStepProps) {
   );
 }
 
-function Pillar({ label, score }: { label: string; score: number }) {
+/**
+ * One pillar's progress. A pillar absent from the served DNA scores is withheld from a member without revenue read
+ * (V1-GENOME-SURFACES-REVENUE, D-233): it says so instead of showing 0%.
+ */
+function Pillar({ label, score }: { label: string; score: number | null | undefined }) {
+  if (!isServedScore(score)) {
+    return (
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-medium">{label}</span>
+          <span className="text-muted-foreground">{WITHHELD_LABEL}</span>
+        </div>
+      </div>
+    );
+  }
   const color =
     score >= 80 ? "bg-emerald-500" : score >= 50 ? "bg-[hsl(var(--kf-accent1))]" : "bg-amber-500";
 
