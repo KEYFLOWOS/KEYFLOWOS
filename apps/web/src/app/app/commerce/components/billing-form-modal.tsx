@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CreditCard,
@@ -17,7 +17,8 @@ import {
 import { SideSheet } from "./side-sheet";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { TaskContinuityHeader } from "@/components/ui/task-continuity-header";
-import type { Contact, Product } from "@/lib/client";
+import type { Contact, Product, Service } from "@/lib/client";
+import { pickerServices } from "../hooks/use-line-item-handlers";
 import { InvoiceLineItem } from "./commerce-types";
 import { formatAmount } from "../utils/commerce-utils";
 import { fetchDocumentTemplates, setDocumentTemplate } from "@/lib/client";
@@ -32,6 +33,10 @@ import { useBusinessPreview } from "../hooks/use-business-preview";
 import { InvoiceTemplateRenderer } from "./invoice-templates/template-renderer";
 import type { TemplateId, InvoiceTemplateData } from "./invoice-templates/template-types";
 import { TEMPLATE_META } from "./invoice-templates/template-types";
+import { PasteMessageBox, draftedLinesSentence, type DraftLine, type QuoteDraft } from "@/components/key/paste-message-box";
+
+/** A line nothing has been typed or picked on (a new sheet's first line, or one Add item just made). */
+const isBlankLine = (i: InvoiceLineItem) => !i.description && !i.unitPrice && !i.productId && !i.isNewItem;
 
 type DocType = "invoice" | "quote";
 
@@ -64,6 +69,8 @@ interface BillingFormModalProps {
   /** SWP-QUOTE-COMPOSER-CONTACT: said under the client field when a save has no client. */
   contactError?: string | null;
   products: Product[];
+  /** CATALOG-GAPS (journey B3): the business's services for the line picker; store listings are left out here. */
+  services?: Service[];
   currency?: string;
   contactId: string;
   onContactChange: (id: string) => void;
@@ -138,6 +145,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   formError,
   contacts,
   products,
+  services,
   currency = "TTD",
   contactId,
   onContactChange,
@@ -247,6 +255,50 @@ export const BillingFormModal = React.memo(function BillingFormModal({
     () => products.filter((p) => p.isActive !== false),
     [products],
   );
+  const lineServices = useMemo(() => pickerServices(services), [services]);
+
+  /**
+   * KEY-PASTE-BOX: a draft from 'Paste the customer's message' fills this form through the parent's own handlers, as
+   * a person would: blank lines first, then one Add item per further line, each filled once it exists (the effect
+   * below). A catalog line is picked as the product (the catalog's name and price); another keeps the drafted text and
+   * price. Nothing is saved: the owner checks the form and presses Create.
+   */
+  const pendingDraftLines = useRef<DraftLine[]>([]);
+  const fillDraftLine = useCallback((itemId: string, line: DraftLine) => {
+    if (line.productId && activeProducts.some((p) => p.id === line.productId)) {
+      onSelectProduct(itemId, line.productId);
+    } else {
+      onUpdateItem(itemId, "description", line.description);
+      onUpdateItem(itemId, "unitPrice", String(line.unitPrice));
+    }
+    onUpdateItem(itemId, "quantity", String(line.quantity));
+  }, [activeProducts, onSelectProduct, onUpdateItem]);
+
+  useEffect(() => {
+    if (pendingDraftLines.current.length === 0) return;
+    for (const item of items.filter(isBlankLine)) {
+      const line = pendingDraftLines.current.shift();
+      if (!line) break;
+      fillDraftLine(item.id, line);
+    }
+  }, [items, fillDraftLine]);
+
+  const applyDraft = useCallback((draft: QuoteDraft): string => {
+    const lines = [...draft.lines];
+    for (const item of items.filter(isBlankLine)) {
+      const line = lines.shift();
+      if (!line) break;
+      fillDraftLine(item.id, line);
+    }
+    pendingDraftLines.current = lines;
+    for (let i = 0; i < lines.length; i++) onAddItem();
+    if (draft.discount) {
+      onDiscountTypeChange(draft.discount.type);
+      onDiscountValueChange(String(draft.discount.value));
+    }
+    if (draft.contactId && !contactId && contacts.some((c) => c.id === draft.contactId)) onContactChange(draft.contactId);
+    return draftedLinesSentence(draft.lines.length, draft.discount);
+  }, [items, fillDraftLine, onAddItem, onDiscountTypeChange, onDiscountValueChange, contactId, contacts, onContactChange]);
 
   // DECIMALS-WEB (BUG-008, D-166): part quantities on lines with no stock, whole units on stock-tracked products; a
   // quantity that cannot be sent is said at its field (the save handlers refuse it with the same rule).
@@ -445,6 +497,10 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                   </motion.div>
                 )}
 
+                {!isEditing && (
+                  <PasteMessageBox businessId={businessId} products={activeProducts} onDraft={applyDraft} className="mb-3" />
+                )}
+
                 <FormDetailsSection
                   open={sections.details}
                   onToggle={() => toggle("details")}
@@ -469,6 +525,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                   items={items}
                   currency={currency}
                   activeProducts={activeProducts}
+                  services={lineServices}
                   quantityErrors={quantityErrors}
                   wholeUnitLineIds={wholeUnitLineIds}
                   onAddItem={onAddItem}

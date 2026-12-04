@@ -17,11 +17,16 @@
  *
  * Nothing here scores the business: no percentage, no risk count, no metaphor label (journey I5, A8). Under
  * KEY_DISABLED (keyDisabled on GET /identity/me) the KEY kinds of Needs you are not shown.
+ *
+ * KEY-PASTE-BOX: an overdue row of Invoices due carries 'Draft reminder' (components/key/paste-message-box.tsx): the
+ * plain ready-to-send text with KEY off, KEY's draft (POST .../invoices/:id/ai-reminder) with KEY on and AI on for
+ * the business. Nothing is sent from it.
  */
 import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Circle, Loader2, MessageCircle, RefreshCw } from "lucide-react";
 import { InstallAppStep } from "@/components/install-app-step";
+import { DraftReminder } from "@/components/key/paste-message-box";
 import { formatCurrency } from "@/lib/currency";
 import {
   decideApprovalRequest,
@@ -201,7 +206,7 @@ function NeedsYou({ data, businessId, keyDisabled, onRefresh }: { data: TodayAgg
 
 const rowClass = "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-border/50 bg-background/60 px-3 py-2 text-sm";
 
-function TodayList({ data }: { data: TodayAggregate }) {
+function TodayList({ data, businessId, keyDisabled }: { data: TodayAggregate; businessId: string; keyDisabled: boolean }) {
   const { bookings, invoices, acceptedQuotes, tasks, orders, reminders } = data.today;
   const zone = data.timezone;
   const today = dayIn(new Date(data.generatedAt), zone);
@@ -248,6 +253,14 @@ function TodayList({ data }: { data: TodayAggregate }) {
                     </span>
                   </span>
                   <Customer name={inv.customerName} contactId={inv.contactId} />
+                  {overdue && (
+                    <DraftReminder
+                      businessId={businessId}
+                      invoiceId={inv.id}
+                      plainText={reminders.find((r) => r.kind === "invoice" && r.id === inv.id)?.messageText ?? null}
+                      keyDisabled={keyDisabled}
+                    />
+                  )}
                 </li>
               );
             })}
@@ -478,7 +491,7 @@ export function TodayBlocks({ businessId, data, loading, error, keyDisabled, bus
             {needsYouExtra}
           </Block>
           <Block title="Today" testId="today-block-today">
-            {data ? <TodayList data={data} /> : waiting ? pending : null}
+            {data ? <TodayList data={data} businessId={businessId} keyDisabled={keyDisabled} /> : waiting ? pending : null}
             {todayExtra}
           </Block>
         </div>

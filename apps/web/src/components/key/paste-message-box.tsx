@@ -1,0 +1,512 @@
+"use client";
+
+/**
+ * KEY-PASTE-BOX (v1 step 5; journeys D, E, F, K; rulings D-153, D-163): KEY where the work is.
+ *
+ *   PasteMessageBox  'Paste the customer's message' on New quote, New invoice and New booking. It sends the message to
+ *                    the existing POST commerce/businesses/:id/ai-quote-from-conversation (revenue read, the ai_tools
+ *                    feature, rate-limited), reads the answer with normalizeQuoteDraft and hands the draft to the form
+ *                    below, which fills its own fields. Nothing is written: the owner checks the form and saves it.
+ *   DraftReminder    'Draft reminder' on an overdue row of Today: the plain ready-to-send text with KEY off, and with
+ *                    KEY on the existing POST commerce/businesses/:id/invoices/:id/ai-reminder (the plain text again
+ *                    when that is refused). Nothing is sent: the owner copies the text.
+ *   readBookingWhen  the date and time a booking message asks for, read here, not by the model.
+ *
+ * KEY drafts only when both are true, and fails closed while either is unknown:
+ *   - KEY is on for the deployment: GET /identity/me answered keyDisabled: false (useKeyEnabled). Under KEY_DISABLED
+ *     nothing of KEY renders and the business is not even read.
+ *   - AI is on for the business: GET /identity/businesses/:id answered, and its metaData.features.ai_tools is not
+ *     false (the server's FeatureFlagGuard refuses the two routes on exactly that rule).
+ */
+import { useEffect, useId, useReducer, useRef, useState } from "react";
+import { Loader2, Sparkles } from "lucide-react";
+import { apiGet } from "@/lib/api";
+import { commerceAiInvoiceReminder, quoteFromConversation, type Product } from "@/lib/client";
+import { useKeyEnabled } from "@/hooks/use-key-enabled";
+import { getStoredBusinessId } from "@/lib/workspace";
+
+/* ------------------------------------------------------------------ */
+/* Whether KEY may draft for a business                                */
+/* ------------------------------------------------------------------ */
+
+/** Per business id: whether its AI tools are on, once the business has been read. Kept in memory for the tab. */
+const aiToolsOn = new Map<string, boolean>();
+const aiToolsReading = new Map<string, Promise<void>>();
+
+function readAiTools(businessId: string): Promise<void> {
+  const inFlight = aiToolsReading.get(businessId);
+  if (inFlight) return inFlight;
+  const read = apiGet<{ metaData?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
+    .then(({ data, error }) => {
+      // A failed read is not an answer: KEY stays off here and the next mount reads again.
+      if (error || !data || typeof data !== "object") return;
+      const meta = data.metaData;
+      const features =
+        meta && typeof meta === "object" && !Array.isArray(meta) ? (meta as Record<string, unknown>).features : undefined;
+      const flag =
+        features && typeof features === "object" && !Array.isArray(features)
+          ? (features as Record<string, unknown>).ai_tools
+          : undefined;
+      aiToolsOn.set(businessId, flag !== false);
+    })
+    .catch(() => {
+      /* failed: KEY stays off */
+    })
+    .finally(() => {
+      aiToolsReading.delete(businessId);
+    });
+  aiToolsReading.set(businessId, read);
+  return read;
+}
+
+/**
+ * Whether KEY may draft for this business: `keyEnabled` (the deployment's switch, as the caller has it) and the
+ * business's AI tools on. The business is read only while KEY is enabled.
+ */
+export function useKeyDrafting(businessId: string | null | undefined, keyEnabled: boolean): boolean {
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!keyEnabled || !businessId || aiToolsOn.has(businessId)) return;
+    let live = true;
+    void readAiTools(businessId).then(() => {
+      if (live) rerender();
+    });
+    return () => {
+      live = false;
+    };
+  }, [keyEnabled, businessId]);
+  return keyEnabled && !!businessId && aiToolsOn.get(businessId) === true;
+}
+
+/** Forgets every business read, as a new tab would start. For tests only. */
+export function resetKeyDraftingForTests(): void {
+  aiToolsOn.clear();
+  aiToolsReading.clear();
+}
+
+/* ------------------------------------------------------------------ */
+/* Reading the route's answer                                          */
+/* ------------------------------------------------------------------ */
+
+export interface DraftLine {
+  /** A product of this business's catalog (checked against it when the catalog is given), else null. */
+  productId: string | null;
+  description: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+export interface QuoteDraft {
+  lines: DraftLine[];
+  discount: { type: "PERCENT" | "FIXED"; value: number } | null;
+  /** The contact the model matched, unchecked: the form takes it only if it is in its own list. */
+  contactId: string | null;
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Beyond these a drafted line is not a real one: the quantity falls back to 1 and the price to 0 (review SEC-R1-3). */
+const MAX_QUANTITY = 100_000;
+const MAX_UNIT_PRICE = 10_000_000;
+const finite = (v: unknown): number | null => {
+  const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v;
+  return typeof n === "number" && Number.isFinite(n) ? n : null;
+};
+
+/**
+ * The draft in an answer of ai-quote-from-conversation, read defensively: the model writes it. A product id the
+ * catalog does not have is dropped (the line stays as text); a quantity is kept only when positive, a price never
+ * below 0 (and neither absurdly large), and a discount only as PERCENT up to 100 or a positive FIXED amount. With `products` null (New booking,
+ * which has services, not the product catalog) the product id is kept as given, to match a service by.
+ */
+export function normalizeQuoteDraft(raw: unknown, products: Pick<Product, "id">[] | null): QuoteDraft {
+  const none: QuoteDraft = { lines: [], discount: null, contactId: null };
+  if (!isRecord(raw) || !isRecord(raw.draftQuote)) return none;
+  const dq = raw.draftQuote;
+  const lines: DraftLine[] = [];
+  if (Array.isArray(dq.items)) {
+    for (const item of dq.items) {
+      if (!isRecord(item)) continue;
+      const description = typeof item.description === "string" ? item.description.trim().slice(0, 500) : "";
+      let productId = typeof item.productId === "string" && item.productId.trim() ? item.productId.trim() : null;
+      if (productId && products && !products.some((p) => p.id === productId)) productId = null;
+      if (!description && !productId) continue;
+      const q = finite(item.quantity);
+      const price = finite(item.unitPrice);
+      lines.push({
+        productId,
+        description,
+        quantity: q !== null && q > 0 && q <= MAX_QUANTITY ? q : 1,
+        unitPrice: price !== null && price > 0 && price <= MAX_UNIT_PRICE ? price : 0,
+      });
+    }
+  }
+  let discount: QuoteDraft["discount"] = null;
+  if (isRecord(dq.suggestedDiscount)) {
+    const { type } = dq.suggestedDiscount;
+    const value = finite(dq.suggestedDiscount.value);
+    if (type === "PERCENT" && value !== null && value > 0 && value <= 100) discount = { type, value };
+    else if (type === "FIXED" && value !== null && value > 0) discount = { type, value };
+  }
+  const matched = isRecord(raw.matchedContact) ? raw.matchedContact.id : null;
+  return { lines, discount, contactId: typeof matched === "string" && matched ? matched : null };
+}
+
+/* ------------------------------------------------------------------ */
+/* The date and time a booking message asks for                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Weekday words. Only whole names and abbreviations that are not everyday words: "sun", "sat", "wed" and "mon"
+ * are words too ("the sun is out", "I sat down"), so they are not read as days (review COR-R1-1).
+ */
+const WEEKDAYS: Array<[RegExp, number]> = [
+  [/^sunday$/, 0],
+  [/^monday$/, 1],
+  [/^tue(s|sday)?$/, 2],
+  [/^wednesday$/, 3],
+  [/^thu(r|rs|rsday)?$/, 4],
+  [/^fri(day)?$/, 5],
+  [/^saturday$/, 6],
+];
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+function addDays(now: Date, days: number): Date {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() + days);
+  return d;
+}
+
+/** The day and month in the coming year: this year's, or next year's once this year's has passed. */
+function upcoming(now: Date, month: number, day: number): Date | null {
+  if (month < 0 || month > 11 || day < 1 || day > 31) return null;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let d = new Date(now.getFullYear(), month, day);
+  if (d.getMonth() !== month) return null;
+  if (d < today) d = new Date(now.getFullYear() + 1, month, day);
+  return d.getMonth() === month ? d : null;
+}
+
+/**
+ * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
+ * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
+ * phrase ("may 2 of us", "march 3 people" are not dates). A numeric d/m is read only when the numbers say which is
+ * the day (12/10 is not guessed), and never "24/7" or a fraction such as "1/2 dozen".
+ */
+function readDate(text: string, now: Date): Date | null {
+  const found: Array<{ at: number; date: Date | null }> = [];
+  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null) => {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) found.push({ at: m.index ?? 0, date: read(m as RegExpExecArray) });
+  };
+  each(/\btoday\b/, () => addDays(now, 0));
+  each(/\btomorrow\b/, () => addDays(now, 1));
+  each(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH_WORD}\\b`), (m) =>
+    upcoming(now, MONTHS.indexOf(m[2].slice(0, 3)), Number(m[1])),
+  );
+  each(new RegExp(`\\b${MONTH_WORD}\\s+(\\d{1,2})(?:(?:st|nd|rd|th)\\b|(?=\\s*(?:$|[,.!?;)]|at\\b|@)))`), (m) =>
+    upcoming(now, MONTHS.indexOf(m[1].slice(0, 3)), Number(m[2])),
+  );
+  each(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    if ((a === 24 && b === 7) || a === 0 || b === 0) return null;
+    if (a > 12 && b <= 12) return upcoming(now, b - 1, a);
+    if (b > 12 && a <= 12) return upcoming(now, a - 1, b);
+    return null;
+  });
+  each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
+    const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
+    if (!hit) return null;
+    // The coming one; the same weekday as today means next week's.
+    return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
+  });
+  const negated = (at: number) => /\bnot\s+(?:on\s+)?$/.test(text.slice(Math.max(0, at - 12), at));
+  const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
+  return first?.date ?? null;
+}
+
+function readTime(text: string): string | null {
+  if (/\b(noon|midday)\b/.test(text)) return "12:00";
+  const twelve = text.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
+  if (twelve) {
+    let h = Number(twelve[1]);
+    const m = twelve[2] ? Number(twelve[2]) : 0;
+    if (h < 1 || h > 12 || m > 59) return null;
+    const pm = twelve[3].startsWith("p");
+    if (pm && h !== 12) h += 12;
+    if (!pm && h === 12) h = 0;
+    return `${pad(h)}:${pad(m)}`;
+  }
+  const clock = text.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (clock) {
+    const h = Number(clock[1]);
+    const m = Number(clock[2]);
+    if (h > 23 || m > 59) return null;
+    return `${pad(h)}:${pad(m)}`;
+  }
+  return null;
+}
+
+/** The date (YYYY-MM-DD, local) and time (HH:MM, 24h) a booking message asks for; null for what it does not say. */
+export function readBookingWhen(text: string, now: Date = new Date()): { date: string | null; time: string | null } {
+  const lower = text.toLowerCase();
+  const date = readDate(lower, now);
+  return { date: date ? ymd(date) : null, time: readTime(lower) };
+}
+
+/* ------------------------------------------------------------------ */
+/* The box                                                             */
+/* ------------------------------------------------------------------ */
+
+export interface PasteMessageBoxProps {
+  /** The business the form is for; when a form is not given one, the selected business (as lib/client's reads do). */
+  businessId: string | null | undefined;
+  /** The catalog the lines are checked against; null for New booking (it matches services by the draft). */
+  products: Pick<Product, "id">[] | null;
+  /** Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not). */
+  onDraft: (draft: QuoteDraft, message: string) => string;
+  /**
+   * When the route refuses or finds no line: what the form can still read from the message itself (New booking's date
+   * and time), and the sentence saying so. Without it the box says it found nothing to add.
+   */
+  onNoDraft?: (message: string) => string;
+  className?: string;
+}
+
+const MAX_MESSAGE = 10000;
+const NOTHING_FOUND = "KEY could not find anything to add from this message. Fill in the form below as usual.";
+
+/** 'Paste the customer's message': renders nothing unless KEY may draft for this business. */
+export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft, onNoDraft, className }: PasteMessageBoxProps) {
+  const businessId = givenBusinessId || getStoredBusinessId() || null;
+  const key = useKeyEnabled();
+  const available = useKeyDrafting(businessId, key.enabled);
+  const id = useId();
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [said, setSaid] = useState<string | null>(null);
+  const [refused, setRefused] = useState<string | null>(null);
+  const request = useRef(0);
+  const mounted = useRef(true);
+  /**
+   * The form's handlers as they are when the answer arrives, not when the owner pressed Draft (review COR-R1-3): a
+   * line typed or a client picked during the wait is the form's current state, and the draft is applied to that.
+   */
+  const handlers = useRef({ onDraft, onNoDraft });
+  useEffect(() => {
+    handlers.current = { onDraft, onNoDraft };
+  }, [onDraft, onNoDraft]);
+  useEffect(() => {
+    // An answer for another business, or after the box is gone, fills nothing.
+    request.current += 1;
+  }, [businessId]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      request.current += 1;
+    };
+  }, []);
+
+  if (!available || !businessId) return null;
+
+  const draft = async () => {
+    const text = message.trim();
+    if (!text || busy) return;
+    const mine = ++request.current;
+    setBusy(true);
+    setSaid(null);
+    setRefused(null);
+    try {
+      const res = await quoteFromConversation(businessId, text);
+      if (mine !== request.current) return;
+      if (res.error || !res.data) {
+        setRefused(`KEY could not draft from this message: ${res.error ?? "no answer"}.`);
+        const local = handlers.current.onNoDraft?.(text);
+        if (local) setSaid(local);
+        return;
+      }
+      const d = normalizeQuoteDraft(res.data, products);
+      if (d.lines.length === 0) {
+        setSaid(handlers.current.onNoDraft?.(text) ?? NOTHING_FOUND);
+        return;
+      }
+      setSaid(handlers.current.onDraft(d, text));
+    } catch (err) {
+      if (mine !== request.current) return;
+      setRefused(`KEY could not draft from this message: ${err instanceof Error ? err.message : "error"}.`);
+      const local = handlers.current.onNoDraft?.(text);
+      if (local) setSaid(local);
+    } finally {
+      // Always, while the box is there: a switch of business mid-draft must not leave it spinning (review SEC-R1-1).
+      if (mounted.current) setBusy(false);
+    }
+  };
+
+  return (
+    <div
+      data-testid="key-paste-message-box"
+      className={`rounded-xl border border-[hsl(var(--kf-accent1))]/30 bg-[hsl(var(--kf-accent1))]/5 p-3 space-y-2 ${className ?? ""}`}
+    >
+      <label htmlFor={id} className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+        <Sparkles className="w-3.5 h-3.5 text-[hsl(var(--kf-accent1))]" aria-hidden />
+        Paste the customer&apos;s message
+      </label>
+      <textarea
+        id={id}
+        value={message}
+        maxLength={MAX_MESSAGE}
+        onChange={(e) => setMessage(e.target.value)}
+        rows={3}
+        className="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20 resize-y"
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => void draft()}
+          disabled={busy || !message.trim()}
+          className="inline-flex items-center gap-1.5 px-3 h-9 text-xs font-medium rounded-lg bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 disabled:opacity-50"
+        >
+          {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" aria-hidden />}
+          Draft from message
+        </button>
+        <span className="text-[11px] text-muted-foreground">KEY fills the form below. Nothing is saved until you save.</span>
+      </div>
+      {said && (
+        <p role="status" className="text-xs text-foreground">
+          {said}
+        </p>
+      )}
+      {refused && (
+        <p role="alert" className="text-xs text-destructive">
+          {refused}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The sentence the quote and invoice forms show after filling `count` lines. */
+export function draftedLinesSentence(count: number, discount: QuoteDraft["discount"]): string {
+  const lines = `${count} line${count === 1 ? "" : "s"}`;
+  const off = discount ? (discount.type === "PERCENT" ? ` and ${discount.value}% off` : ` and ${discount.value} off`) : "";
+  return `KEY drafted ${lines}${off} below. Check ${count === 1 ? "it" : "them"}, then save.`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Draft reminder                                                      */
+/* ------------------------------------------------------------------ */
+
+export interface DraftReminderProps {
+  businessId: string;
+  invoiceId: string;
+  /** The server's plain ready-to-send text for this invoice, when it has one. */
+  plainText: string | null;
+  /** True whenever KEY may not render (TodayBlocks' keyDisabled): the plain text only, no model. */
+  keyDisabled: boolean;
+}
+
+/** 'Draft reminder' on an overdue invoice row. Renders nothing when there is neither plain text nor KEY. */
+export function DraftReminder({ businessId, invoiceId, plainText, keyDisabled }: DraftReminderProps) {
+  const keyOn = useKeyDrafting(businessId, !keyDisabled);
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+    };
+  }, []);
+
+  if (!keyOn && !plainText) return null;
+
+  const draft = async () => {
+    if (busy) return;
+    setRefused(null);
+    setCopied(false);
+    setOpen(true);
+    if (!keyOn) {
+      setText(plainText ?? "");
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await commerceAiInvoiceReminder(invoiceId, businessId);
+      if (!live.current) return;
+      const message = res.data && typeof res.data.message === "string" ? res.data.message.trim() : "";
+      if (message) {
+        setText(message);
+      } else {
+        setText(plainText ?? "");
+        setRefused(`KEY could not draft this reminder: ${res.error ?? "no answer"}.${plainText ? " Here is the plain reminder." : ""}`);
+      }
+    } catch (err) {
+      if (!live.current) return;
+      setText(plainText ?? "");
+      setRefused(`KEY could not draft this reminder: ${err instanceof Error ? err.message : "error"}.${plainText ? " Here is the plain reminder." : ""}`);
+    } finally {
+      if (live.current) setBusy(false);
+    }
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="basis-full space-y-1.5">
+      <button
+        type="button"
+        onClick={() => void draft()}
+        disabled={busy}
+        className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium border border-border/60 bg-background hover:bg-muted focus-ring disabled:opacity-50"
+      >
+        {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : keyOn ? <Sparkles className="h-3 w-3" aria-hidden /> : null}
+        Draft reminder
+      </button>
+      {open && !busy && (
+        <div className="space-y-1.5">
+          <label htmlFor={id} className="sr-only">
+            Reminder to send
+          </label>
+          <textarea
+            id={id}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={3}
+            className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20 resize-y"
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void copy()}
+              disabled={!text}
+              className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-medium border border-border/60 bg-background hover:bg-muted focus-ring disabled:opacity-50"
+            >
+              {copied ? "Copied" : "Copy"}
+            </button>
+            <span className="text-[11px] text-muted-foreground">Nothing is sent: copy it to WhatsApp or email.</span>
+          </div>
+        </div>
+      )}
+      {refused && (
+        <p role="alert" className="text-xs text-destructive">
+          {refused}
+        </p>
+      )}
+    </div>
+  );
+}

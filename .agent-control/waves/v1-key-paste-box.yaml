@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-key-paste-box"
+reviewed_head: "c0b0685772b5739078b8bb6d1cb267eb2006100c"
+control_room_issue: 273
+packets:
+  - "KEY-PASTE-BOX"
+return_comments:
+  - 7403676924
+reviews:
+  - reviewer_id: "claude-kpb-r2-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c0b0685772b5739078b8bb6d1cb267eb2006100c"
+  - reviewer_id: "claude-kpb-r2-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c0b0685772b5739078b8bb6d1cb267eb2006100c"

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import {
   createProduct,
+  setOpeningStock,
   updateProduct,
   deleteProduct,
   Product,
@@ -95,6 +96,25 @@ function buildProductPayload(form: ProductForm, mode: "create" | "update" = "cre
     inventoryMode: shownMode,
     outOfStockBehavior: shownBehavior,
   };
+}
+
+/** CATALOG-GAPS (journey B1): the Stock field's rule. */
+export const STOCK_RULE = "Stock must be a whole number, 0 or more.";
+const MAX_OPENING_STOCK = 1_000_000_000;
+
+/**
+ * CATALOG-GAPS (journey B1, D-402 (4)): the opening stock a new product's create writes after it, or null for none.
+ * Only a new Tracked PRODUCT takes one; an empty field is none (it starts at 0, as before), and so is 0. Undefined
+ * when the typed value breaks the rule (STOCK_RULE).
+ */
+export function openingStockOf(form: ProductForm): number | null | undefined {
+  if (form.category !== "PRODUCT" || form.inventoryMode !== "tracked") return null;
+  const text = (form.stock ?? "").trim();
+  if (text === "") return null;
+  if (!/^\d+$/.test(text)) return undefined;
+  const quantity = Number(text);
+  if (!Number.isSafeInteger(quantity) || quantity > MAX_OPENING_STOCK) return undefined;
+  return quantity === 0 ? null : quantity;
 }
 
 export interface UseProductsOptions {
@@ -225,8 +245,12 @@ export function useProducts(
       setFormError(IMAGE_LINK_RULE);
       return false;
     }
+    if (!editingProductId && openingStockOf(productForm) === undefined) {
+      setFormError(STOCK_RULE);
+      return false;
+    }
     return true;
-  }, [productForm, imagePreview, originalImageUrl]);
+  }, [productForm, imagePreview, originalImageUrl, editingProductId]);
 
   const create = useCallback(async () => {
     if (!businessId) return null;
@@ -244,6 +268,16 @@ export function useProducts(
     setProducts((prev) => [data, ...prev]);
     notifyProductsChanged();
     moduleEvents.emit("commerce:product_created", "commerce", { productId: data.id, name: data.name, price: data.price });
+    // CATALOG-GAPS (journey B1, D-402 (4)): the opening stock, through the inventory door, once the product exists.
+    // The product is kept whatever this answers; a refusal says the stock was not saved and where to set it.
+    const opening = openingStockOf(productForm);
+    if (opening) {
+      const stocked = await setOpeningStock(askedFor, data.id, opening);
+      if (businessRef.current !== askedFor) return data;
+      if (stocked.error) {
+        toast.error(`${data.name} was created, but its stock was not saved (${stocked.error}). Set it in Inventory.`);
+      }
+    }
     return data;
   }, [businessId, productForm, currency, setProducts]);
 
