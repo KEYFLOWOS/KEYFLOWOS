@@ -26,6 +26,13 @@
  *      every leg's result and the shard reports, for the same shard count as
  *      the matrix. No other job carries a required name, no job or step may
  *      continue on error, and a job the contract does not know fails it.
+ *   6. Every Windows leg is bounded well inside the merge queue's 90-minute
+ *      check timeout, so a hang fails by name instead of the queue dropping
+ *      the PR with none (V1-FU-CI-WINDOWS-PROOF-HANG, RND-CI-WINDOWS-HANG):
+ *      the suites job at most 20 minutes, its proof step at most 15, and the
+ *      runner's --test-timeout at least 2 minutes below the step's, so the
+ *      runner names the stuck file before the step is killed; each
+ *      negative-control shard at most 30 minutes.
  *
  * Each rule is shown live by a negative control: the real workflow mutated in
  * memory must fail the contract.
@@ -51,6 +58,11 @@ const LEGS = ['suites', 'negative-controls'];
 const KNOWN_JOBS = ['portable', 'gate', ...LEGS, 'windows'];
 const REQUIRED_NAMES = { portable: 'Portable proof (ubuntu)', windows: 'Windows worker proof' };
 const SUITES = 'node --test scripts/agent-control/tests/*.spec.mjs scripts/agent-control/tests/windows/*.spec.mjs';
+const SUITES_STEP_RE = /^node --test\b.*\sscripts\/agent-control\/tests\/windows\/\*\.spec\.mjs$/;
+const SUITES_JOB_MAX_MIN = 20;
+const SUITES_STEP_MAX_MIN = 15;
+const TEST_TIMEOUT_MARGIN_MS = 2 * 60 * 1000;
+const SHARD_JOB_MAX_MIN = 30;
 const GATE_SPECS = ['scripts/ci/worker-proof-inputs.spec.mjs', 'scripts/ci/worker-proof-shards.spec.mjs', 'scripts/ci/worker-proof-workflow.spec.mjs'];
 
 const lf = (t) => t.replace(/\r\n/g, '\n');
@@ -61,6 +73,8 @@ const steps = (job) => (Array.isArray(job?.steps) ? job.steps : []);
 const runOf = (step) => String(step?.run ?? '').trim();
 const isCheckout = (step) => /^actions\/checkout@/.test(String(step?.uses ?? ''));
 const isSetupNode = (step) => /^actions\/setup-node@/.test(String(step?.uses ?? ''));
+/** A positive whole number of minutes, or null (absent, zero, an expression, a fraction). */
+const minutes = (v) => (/^[1-9]\d*$/.test(String(v ?? '').trim()) ? Number(String(v).trim()) : null);
 
 /** Every way the workflow text breaks the contract (an empty list is a pass). */
 export function workflowProblems(text) {
@@ -165,10 +179,26 @@ export function workflowProblems(text) {
   if (suites) {
     const step = steps(suites).find((s) => runOf(s) === SUITES);
     if (!step || String(step.env?.KF_REQUIRE_POWERSHELL) !== '1' || step.shell !== 'bash') p(`suites must run "${SUITES}" in bash with KF_REQUIRE_POWERSHELL=1`);
+    // 6. Bounds (V1-FU-CI-WINDOWS-PROOF-HANG).
+    const jobMin = minutes(suites['timeout-minutes']);
+    if (jobMin === null || jobMin > SUITES_JOB_MAX_MIN) p(`suites must set timeout-minutes of at most ${SUITES_JOB_MAX_MIN}, found ${JSON.stringify(suites['timeout-minutes'])}`);
+    const proof = steps(suites).find((s) => SUITES_STEP_RE.test(runOf(s)));
+    if (!proof) p('suites has no step running the Windows suites');
+    else {
+      const stepMin = minutes(proof['timeout-minutes']);
+      if (stepMin === null || stepMin > SUITES_STEP_MAX_MIN) p(`the suites proof step must set timeout-minutes of at most ${SUITES_STEP_MAX_MIN}, found ${JSON.stringify(proof['timeout-minutes'])}`);
+      const flags = [...runOf(proof).matchAll(/(?:^|\s)--test-timeout(?:=|\s+)(\S+)/g)].map((m) => m[1]);
+      if (flags.length !== 1 || !/^[1-9]\d*$/.test(flags[0])) p(`the suites proof step must pass --test-timeout=<ms> exactly once, found ${JSON.stringify(flags)}`);
+      else if (stepMin !== null && Number(flags[0]) > stepMin * 60000 - TEST_TIMEOUT_MARGIN_MS) {
+        p(`--test-timeout=${flags[0]} must be at least ${TEST_TIMEOUT_MARGIN_MS} ms below the step's ${stepMin} minutes, so the runner names the stuck file before the step is killed`);
+      }
+    }
   }
   const nc = jobs['negative-controls'];
   if (nc) {
     if (nc.strategy?.['fail-fast'] !== false) p('negative-controls must not fail fast (every shard reports)');
+    const ncMin = minutes(nc['timeout-minutes']);
+    if (ncMin === null || ncMin > SHARD_JOB_MAX_MIN) p(`negative-controls must set timeout-minutes of at most ${SHARD_JOB_MAX_MIN}, found ${JSON.stringify(nc['timeout-minutes'])}`);
     const shards = asList(nc.strategy?.matrix?.shard);
     matrixShards = shards.length;
     if (shards.length < 2 || JSON.stringify(shards) !== JSON.stringify(shards.map((_, i) => i + 1))) p(`the shard matrix must be 1..N, found ${JSON.stringify(shards)}`);
@@ -238,6 +268,14 @@ describe('agent-control-worker-proof.yml contract (D-279)', () => {
       ['an unknown job appears', (t) => `${t.trimEnd()}\n\n  extra:\n    runs-on: windows-latest\n    steps:\n      - run: echo hi\n`, /not in the contract/],
       ['the portable job relies on the image\'s pwsh', (t) => t.replace(/\n {6}- name: Provision PowerShell\n[\s\S]*?(?=\n {6}- )/, ''), /portable: no "Provision PowerShell" step/],
       ['the portable suite loses the PowerShell requirement', (t) => t.replace(/(\n {2}portable:[\s\S]*?KF_REQUIRE_POWERSHELL: )'1'/, "$1'0'"), /portable must run the control-plane suite with KF_REQUIRE_POWERSHELL=1/],
+      ['the suites job is allowed as long as the queue', (t) => t.replace(/(\n {2}suites:[\s\S]*?timeout-minutes: )\d+/, '$190'), /suites must set timeout-minutes of at most 20/],
+      ['the suites job loses its bound', (t) => t.replace(/(\n {2}suites:[\s\S]*?)\n {4}timeout-minutes: \d+/, '$1'), /suites must set timeout-minutes of at most 20/],
+      ['the suites step loses its bound', (t) => t.replace(/(\n {6}- name: Portable and Windows proofs\n)(?: {8}timeout-minutes: \d+\n)/, '$1'), /suites proof step must set timeout-minutes of at most 15/],
+      ['the suites step is allowed 16 minutes', (t) => t.replace(/(\n {6}- name: Portable and Windows proofs\n {8}timeout-minutes: )\d+/, '$116'), /suites proof step must set timeout-minutes of at most 15/],
+      ['the suites step drops --test-timeout', (t) => t.replace(/node --test --test-timeout=\d+ /, 'node --test '), /--test-timeout=<ms> exactly once/],
+      ['--test-timeout equals the step timeout', (t) => t.replace(/--test-timeout=\d+/, '--test-timeout=900000'), /at least 120000 ms below/],
+      ['--test-timeout leaves less than 2 minutes', (t) => t.replace(/--test-timeout=\d+/, '--test-timeout=780001'), /at least 120000 ms below/],
+      ['the shards are allowed as long as the queue', (t) => t.replace(/(\n {2}negative-controls:[\s\S]*?timeout-minutes: )\d+/, '$190'), /negative-controls must set timeout-minutes of at most 30/],
       ['the portable job gets a condition', (t) => t.replace('name: Portable proof (ubuntu)', "name: Portable proof (ubuntu)\n    if: github.event_name == 'schedule'"), /portable must run unconditionally/],
     ];
     for (const [what, mutate, expected] of mutations) {
