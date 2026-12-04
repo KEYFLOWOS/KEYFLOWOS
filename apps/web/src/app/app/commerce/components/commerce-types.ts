@@ -27,6 +27,11 @@ export type InvoiceLineItem = {
   newItemName?: string;
   newItemCategory?: "SERVICE" | "PRODUCT" | "PACKAGE";
   addToCatalog?: boolean;
+  /**
+   * FU-QUOTE-EDIT-SAVE: the stored name of the line's product, set when a stored document is opened for editing
+   * (form state only; never sent). The picker shows it, marked, when that product is no longer in the catalog list.
+   */
+  heldProductLabel?: string;
 };
 
 export type QuoteFormState = {

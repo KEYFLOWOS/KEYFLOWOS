@@ -163,3 +163,25 @@ stubbed fetch.
 5. Delete the draft's catalog item; the draft still edits and saves.
 6. Trash the draft's customer; the draft still edits and saves.
 7. As a revenue-read member, Update keeps the sheet open and says the permission reason.
+8. Tap Update twice quickly; one request, one "Quote updated".
+9. A draft whose catalog item was deleted shows the item's name with "(no longer in the catalog)" on its line; it
+   saves linked; the item can be replaced, and "Select product..." keeps the line without an item.
+
+## 8. Hardening round (after the two lane reviews of the first head)
+
+- One save at a time: a ref and a `saving` state, as the invoice form has. A second press sends nothing and the
+  button is disabled. Each save belongs to one open of the sheet; an answer that arrives after its sheet was closed
+  sets no banner and does not close or reset a sheet opened since (a refusal is then a toast, a success still
+  updates the list).
+- A refusal is said once, in the sheet (role=alert). The toast beside it is gone for the quote sheet. The invoice
+  sheet still shows its banner and a short toast; that is not changed here.
+- A stored line whose product is not in the catalog list shows its stored name with "(no longer in the catalog)".
+  "Select product..." now clears a line's product and keeps its description and price (the shared line hook, so the
+  invoice form too). A "Product not found" names the line or lines whose item was picked since the editor opened.
+- "+ New Item, add to catalog": an item added by a save that was then refused is remembered for that line and not
+  added again by the retry.
+- Closing the editor returns focus to the quote's row (its More actions) when the opener is gone.
+- Words: no status means the server was not reached; 401 means sign in again; Extend has its own sentences.
+- Not built, left to the owner: refusing a send for a quote whose customer is in the trash, do-not-contact or
+  erasure-pending; a draft-only edit rule on the server; payment link and public pages for a zero total; the D2
+  journey steps above.

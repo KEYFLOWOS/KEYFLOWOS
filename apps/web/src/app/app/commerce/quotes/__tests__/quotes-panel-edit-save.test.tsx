@@ -483,10 +483,11 @@ describe("FU-QUOTE-EDIT-SAVE hardening 1: one save at a time, and nothing surfac
     await openEditorFromRow();
     fireEvent.change(notesField(), { target: { value: "Deposit 40% to confirm" } });
     server.hold();
-    update();
-    update();
+    // The same button pressed twice: its name is "Saving..." once the first press is in flight.
+    const button = within(editor()).getByRole("button", { name: /update quote/i }) as HTMLButtonElement;
+    fireEvent.click(button);
+    fireEvent.click(button);
     await settle(30);
-    const button = within(editor()).getByRole("button", { name: /saving|update quote/i }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
     fireEvent.click(button);
     await server.release();
@@ -506,8 +507,9 @@ describe("FU-QUOTE-EDIT-SAVE hardening 1: one save at a time, and nothing surfac
     renderPanel([]);
     await fillNewQuote("Cake", "500");
     server.hold();
-    create();
-    create();
+    const button = within(creator()).getByRole("button", { name: /create quote/i });
+    fireEvent.click(button);
+    fireEvent.click(button);
     await settle(30);
     await server.release();
     await waitFor(() => expect(queryCreator()).toBeNull());

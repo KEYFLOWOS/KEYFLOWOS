@@ -22,6 +22,8 @@ interface LineItem {
   newItemName?: string | null;
   newItemCategory?: string | null;
   addToCatalog?: boolean;
+  /** FU-QUOTE-EDIT-SAVE: the stored name of a line's product (commerce-types InvoiceLineItem). */
+  heldProductLabel?: string;
 }
 
 interface FormLineItemsSectionProps {
@@ -87,6 +89,14 @@ export function FormLineItemsSection({
                     className="kf-input w-full text-sm"
                   >
                     <option value="">Select product...</option>
+                    {/* FU-QUOTE-EDIT-SAVE: a stored line whose product left the catalog list (archived). It showed
+                        "Select product..." though the line is still linked and is sent back linked. */}
+                    {lineItem.heldProductLabel !== undefined && lineItem.productId && lineItem.productId !== "__NEW__" &&
+                      !activeProducts.some((p) => p.id === lineItem.productId) && (
+                      <option value={lineItem.productId}>
+                        {(lineItem.heldProductLabel || "Item")} (no longer in the catalog)
+                      </option>
+                    )}
                     {activeProducts.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name} — {formatAmount(p.price, currency)}

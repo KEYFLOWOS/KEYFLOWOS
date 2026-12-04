@@ -55,7 +55,7 @@ import {
 
 import { formatAmount } from "../utils/commerce-utils";
 import { firstQuantityError } from "@/lib/finance/document-amounts";
-import { isDescribedLine, isSendablePrice, quoteSaveRefusal } from "./quote-save-refusal";
+import { isDescribedLine, isSendablePrice, quoteExtendRefusal, quoteSaveRefusal } from "./quote-save-refusal";
 import { useCommerceSearch } from "../hooks/use-commerce-search";
 import type { ReactNode } from "react";
 import { DateRangeFilter, filterByDateRange, DEFAULT_DATE_RANGE } from "../components/date-range-filter";
@@ -190,6 +190,9 @@ export default function QuotesPanel({
   // open, so a save whose answer was lost is answered with the quote it
   // created. Dropped when the form closes; the next open mints a new one.
   const createKeyRef = useRef<string | null>(null);
+  // FU-QUOTE-EDIT-SAVE (B): why the last save was not kept, said in the open sheet (role=alert). Cleared by the next
+  // save, by a close and by every open (New Quote, Duplicate, Edit, a prefill), so no sheet opens with an old reason.
+  const [quoteSaveError, setQuoteSaveError] = useState<string | null>(null);
   useEffect(() => {
     if (!showQuoteBuilder) createKeyRef.current = null;
   }, [showQuoteBuilder]);
@@ -243,6 +246,7 @@ export default function QuotesPanel({
   useEffect(() => {
     if (triggerNew !== undefined && triggerNew !== triggerRef.current) {
       triggerRef.current = triggerNew;
+      setQuoteSaveError(null);
       handleNewQuote();
     }
   }, [triggerNew, handleNewQuote]);
@@ -253,6 +257,7 @@ export default function QuotesPanel({
     const token = prefillToken ?? 0;
     if (prefillAppliedRef.current === token) return;
     prefillAppliedRef.current = token;
+    setQuoteSaveError(null);
     prefillQuote({ contactId: prefillContactId, items: prefillItems });
     onPrefillApplied?.();
   }, [prefillContactId, prefillItems, prefillToken, prefillQuote, onPrefillApplied]);
@@ -421,7 +426,7 @@ export default function QuotesPanel({
       setExtendDate("");
       toast.success("Quote expiry extended");
     } else {
-      toast.error(quoteSaveRefusal(res).replace(/^Quote not saved/, "Expiry not extended"));
+      toast.error(quoteExtendRefusal(res));
     }
   }
 
@@ -485,17 +490,66 @@ export default function QuotesPanel({
 
   // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): the client field's error after a save with no client; cleared on a choice.
   const [quoteContactError, setQuoteContactError] = useState<string | null>(null);
-  // FU-QUOTE-EDIT-SAVE (B): why the last save was not kept, said in the open sheet; cleared by the next save, a close
-  // and an open. The customer the editor was opened with, so an edit names a customer only when it was changed (B2).
-  const [quoteSaveError, setQuoteSaveError] = useState<string | null>(null);
+  // FU-QUOTE-EDIT-SAVE (B2): the customer the editor was opened with, so an edit names a customer only when it was
+  // changed.
   const editingContactIdRef = useRef<string | null>(null);
-  function refuseQuoteSave(reason: string) {
-    setQuoteSaveError(reason);
-    toast.error(reason);
-  }
+  // FU-QUOTE-EDIT-SAVE (hardening): one save at a time, as the invoice form does it. The ref refuses a second press
+  // in the same tick; the state disables the button. A double tap sent two PATCHes (or two POSTs under one key).
+  const savingQuoteRef = useRef(false);
+  const [savingQuote, setSavingQuote] = useState(false);
+  // Which open of the builder a save belongs to. It moves on every open and close, so an answer that arrives after
+  // its sheet was closed sets no banner and neither closes nor resets a sheet opened since.
+  const builderOpenRef = useRef(0);
+  // The products the edited quote held when it was opened: a refused product is one picked since, so it can be named.
+  const heldProductIdsRef = useRef<ReadonlySet<string>>(new Set());
+  // "+ New Item, add to catalog" lines already added by a save of this open that was then refused, by line id: the
+  // retry does not add the item a second time.
+  const catalogAddedRef = useRef<Map<string, string>>(new Map());
+  // The quote whose row gets the focus back when the builder closes and its opener (a menu item, the detail's Edit
+  // quote) is gone; without it the focus fell to the page body.
+  const builderReturnRowRef = useRef<string | null>(null);
+  const quoteListRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    builderOpenRef.current += 1;
+    catalogAddedRef.current = new Map();
+    if (showQuoteBuilder) return;
+    heldProductIdsRef.current = new Set();
+    const rowId = builderReturnRowRef.current;
+    builderReturnRowRef.current = null;
+    if (!rowId) return;
+    // After the sheet has given the focus back to its opener: only when that left it nowhere (the opener was a menu
+    // item, now gone) or on a control of a dialog that closed for the builder (the detail's Edit quote).
+    const timer = setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && active.isConnected && !active.closest('[role="dialog"]')) return;
+      const row = Array.from(quoteListRef.current?.querySelectorAll<HTMLElement>("[data-quote-row]") ?? []).find((el) => el.dataset.quoteRow === rowId);
+      row?.querySelector<HTMLElement>('button[aria-label="More actions"]')?.focus();
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [showQuoteBuilder, editingQuoteId]);
 
   async function handleSaveQuote() {
     if (!businessId) return;
+    if (savingQuoteRef.current) return;
+    savingQuoteRef.current = true;
+    setSavingQuote(true);
+    try {
+      await saveQuote(businessId);
+    } finally {
+      savingQuoteRef.current = false;
+      setSavingQuote(false);
+    }
+  }
+
+  async function saveQuote(businessId: string) {
+    const openOfThisSave = builderOpenRef.current;
+    const sheetStillOpen = () => builderOpenRef.current === openOfThisSave;
+    // Said once: in the open sheet (role=alert), with no toast beside it, which a screen reader announced a second
+    // time. A sheet closed while its save was in flight has no banner to show, so its refusal is a toast.
+    const refuseQuoteSave = (reason: string) => {
+      if (sheetStillOpen()) setQuoteSaveError(reason);
+      else toast.error(reason);
+    };
     setQuoteSaveError(null);
     // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): a quote is to someone; say so at the client field and send nothing.
     if (!quoteForm.contactId) { setQuoteContactError("Choose a client for this quote."); return; }
@@ -514,6 +568,7 @@ export default function QuotesPanel({
 
     for (const item of quoteForm.items) {
       if (item.isNewItem && item.addToCatalog && item.newItemName) {
+        if (catalogAddedRef.current.get(item.id) === item.newItemName) continue;
         const newProduct = await createProduct({
           businessId,
           name: item.newItemName,
@@ -522,6 +577,7 @@ export default function QuotesPanel({
           price: parseFloat(item.unitPrice) || 0,
         });
         if (newProduct.data) {
+          catalogAddedRef.current.set(item.id, item.newItemName);
           setProducts((prev) => [...prev, newProduct.data!]);
         }
       }
@@ -535,6 +591,13 @@ export default function QuotesPanel({
       unitPrice: parseFloat(item.unitPrice),
       productId: item.productId && item.productId !== "__NEW__" ? item.productId : undefined,
     }));
+    // The lines a "Product not found" can be about: the server accepts a product the quote already held, so it is an
+    // item picked since the editor opened (every picked item, for a new quote).
+    const pickedLines = items
+      .map((item, index) => ({ position: index + 1, description: item.description, productId: item.productId }))
+      .filter((line) => line.productId !== undefined);
+    const newlyPicked = pickedLines.filter((line) => !heldProductIdsRef.current.has(line.productId as string));
+    const productLines = newlyPicked.length > 0 ? newlyPicked : pickedLines;
 
     if (editingQuoteId) {
       const res = await updateQuote({
@@ -559,7 +622,7 @@ export default function QuotesPanel({
       } else {
         // FU-QUOTE-EDIT-SAVE (B): any answer that is not the saved quote leaves the sheet open with what was typed
         // and says why (it fell through to the close and reset below, with "Failed to update quote").
-        refuseQuoteSave(quoteSaveRefusal(res));
+        refuseQuoteSave(quoteSaveRefusal(res, { productLines }));
         return;
       }
     } else {
@@ -576,7 +639,7 @@ export default function QuotesPanel({
         idempotencyKey: createKeyRef.current,
       });
       if (res.data) {
-        createKeyRef.current = null;
+        if (sheetStillOpen()) createKeyRef.current = null;
         if (quoteTaskIdRef.current) { markTaskCompleted(quoteTaskIdRef.current); quoteTaskIdRef.current = null; }
         // A replay answers the quote already listed (a double click sends one key).
         setQuotes((q) => [res.data!, ...q.filter((quote) => quote.id !== res.data!.id)]);
@@ -590,10 +653,12 @@ export default function QuotesPanel({
         // V1-45b: the form, and its key, stay open for the retry (it closed
         // and reset here, so the operator re-entered the quote under no key).
         // FU-QUOTE-EDIT-SAVE (B): with the reason, as an edit says it.
-        refuseQuoteSave(quoteSaveRefusal(res));
+        refuseQuoteSave(quoteSaveRefusal(res, { productLines }));
         return;
       }
     }
+    // Saved. The sheet that asked closes; one opened since (this one was cancelled mid-save) is left as it is.
+    if (!sheetStillOpen()) return;
     setShowQuoteBuilder(false);
     resetQuoteForm();
   }
@@ -605,6 +670,8 @@ export default function QuotesPanel({
     setShowAcceptPrompt(false);
     setQuoteSaveError(null);
     editingContactIdRef.current = quote.contactId ?? null;
+    heldProductIdsRef.current = new Set((quote.items ?? []).flatMap((item) => (item.productId ? [item.productId] : [])));
+    builderReturnRowRef.current = quote.id;
     setEditingQuoteId(quote.id);
     setQuoteForm({
       contactId: quote.contactId,
@@ -612,6 +679,7 @@ export default function QuotesPanel({
       items: (quote.items ?? []).map((item) => ({
         id: item.id,
         productId: item.productId ?? "",
+        heldProductLabel: item.productId ? item.description : undefined,
         description: item.description,
         quantity: String(item.quantity),
         unitPrice: String(item.unitPrice),
@@ -697,6 +765,8 @@ export default function QuotesPanel({
     setSelectedQuote(null);
     setShowConvertModal(false);
     setShowAcceptPrompt(false);
+    setQuoteSaveError(null);
+    builderReturnRowRef.current = quote.id;
     setEditingQuoteId(null);
     setQuoteForm({
       contactId: quote.contactId || "",
@@ -704,6 +774,7 @@ export default function QuotesPanel({
       items: (quote.items ?? []).map((item) => ({
         id: generateItemId(),
         productId: item.productId ?? "",
+        heldProductLabel: item.productId ? item.description : undefined,
         description: item.description,
         quantity: String(item.quantity),
         unitPrice: String(item.unitPrice),
@@ -883,6 +954,7 @@ export default function QuotesPanel({
         docType="quote"
         isEditing={!!editingQuoteId}
         formError={quoteSaveError}
+        saving={savingQuote}
         contacts={contacts}
         products={products}
         services={lineServices}
@@ -950,7 +1022,7 @@ export default function QuotesPanel({
           </div>
 
           <button
-            onClick={() => { resetQuoteForm(); setShowQuoteBuilder(true); }}
+            onClick={() => { setQuoteSaveError(null); resetQuoteForm(); setShowQuoteBuilder(true); }}
             className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all shrink-0"
             aria-label="New Quote"
           >
@@ -1066,7 +1138,7 @@ export default function QuotesPanel({
           <p className="text-sm text-muted-foreground max-w-sm mb-4">
             Create your first quote to start sending proposals to clients.
           </p>
-          <Button onClick={() => { resetQuoteForm(); setShowQuoteBuilder(true); }} className="gap-2">
+          <Button onClick={() => { setQuoteSaveError(null); resetQuoteForm(); setShowQuoteBuilder(true); }} className="gap-2">
             <Plus className="w-4 h-4" />
             Create Your First Quote
           </Button>
@@ -1082,7 +1154,7 @@ export default function QuotesPanel({
           </p>
         </div>
       ) : (
-        <div className="space-y-2" role="list" aria-label="Quotes">
+        <div ref={quoteListRef} className="space-y-2" role="list" aria-label="Quotes">
           {filteredQuotes.length > 0 && (
             <div className="flex items-center gap-1 px-2 pb-1">
               <label className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
@@ -1175,7 +1247,7 @@ export default function QuotesPanel({
 
             return (
               // The row is a list item that holds its own checkbox (journey D9 ticks the row it found by its number).
-              <div key={quote.id} role="listitem" aria-label={`Quote ${quote.quoteNumber}`} className="group flex items-start gap-1">
+              <div key={quote.id} role="listitem" data-quote-row={quote.id} aria-label={`Quote ${quote.quoteNumber}`} className="group flex items-start gap-1">
                 {/* The row names its number ahead of the card, so a reader (or journey D's rowOf) reaching the
                     number lands on the row, which holds the checkbox, not on the card inside it. */}
                 <span className="sr-only">{quote.quoteNumber}</span>
