@@ -437,9 +437,17 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   useEffect(() => {
     handlers.current = { onDraft, onNoDraft };
   }, [onDraft, onNoDraft]);
+  const shownFor = useRef(businessId);
   useEffect(() => {
     // An answer for another business, or after the box is gone, fills nothing.
     request.current += 1;
+    // The text pasted, and what the box said, were for the business before the switch: they go with it.
+    if (shownFor.current === businessId) return;
+    shownFor.current = businessId;
+    setMessage("");
+    setBusy(false);
+    setSaid(null);
+    setRefused(null);
   }, [businessId]);
   useEffect(() => {
     mounted.current = true;
@@ -480,8 +488,9 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
       const local = handlers.current.onNoDraft?.(text, hours);
       if (local) setSaid(local);
     } finally {
-      // Always, while the box is there: a switch of business mid-draft must not leave it spinning (review SEC-R1-1).
-      if (mounted.current) setBusy(false);
+      // Only the latest request's: a switch of business already stopped the spinner (review SEC-R1-1), and an answer
+      // from before the switch must not stop the spinner of a draft asked for since.
+      if (mounted.current && mine === request.current) setBusy(false);
     }
   };
 

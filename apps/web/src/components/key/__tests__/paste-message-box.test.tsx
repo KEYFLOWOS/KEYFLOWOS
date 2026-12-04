@@ -551,6 +551,8 @@ describe("review round 1: an answer that arrives late", () => {
     await act(async () => {
       answer.resolve(parsedSpongeCakes());
     });
+    // The switch cleared the box (FU-KEY-PASTE-BOX-MINORS); a message pasted for the new business can be drafted.
+    fireEvent.change(await screen.findByRole("textbox", { name: /paste the customer's message/i }), { target: { value: MESSAGE } });
     const button = await screen.findByRole("button", { name: /draft from message/i });
     await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
     expect(onDraft).not.toHaveBeenCalled();
@@ -911,5 +913,27 @@ describe("minors: the box after a business switch", () => {
     await waitFor(() => expect(box.value).toBe(""));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.queryByRole("status")).toBeNull();
+  });
+});
+
+describe("minors: an answer from before a business switch", () => {
+  it("does not stop the spinner of a draft asked for since", async () => {
+    const first = deferred<unknown>();
+    const second = deferred<unknown>();
+    client.quoteFromConversation.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    const { rerender } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft();
+    rerender(<PasteMessageBox businessId={BIZ2} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft("a message for the second business");
+    const button = screen.getByRole("button", { name: /draft from message/i }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    await act(async () => {
+      first.resolve(parsedSpongeCakes());
+    });
+    expect(button.disabled).toBe(true);
+    await act(async () => {
+      second.resolve({ data: null, error: "Too many requests" });
+    });
+    await waitFor(() => expect(button.disabled).toBe(false));
   });
 });
