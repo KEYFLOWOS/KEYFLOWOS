@@ -25,7 +25,7 @@ import {
   CheckCircle2,
   AlertTriangle,
 } from "lucide-react";
-import { apiGet } from "@/lib/api";
+import { fetchStoreOrders, orderHasMoney } from "@/lib/api/store";
 import { WorkspaceMetricStrip, type MetricStripItem } from "@/components/ui/workspace-metric-strip";
 import { AiRecommendationCard } from "@/components/ui/ai-recommendation-card";
 import { SectionCard } from "@/components/ui/section-card";
@@ -38,10 +38,34 @@ import { OrdersPanel } from "./orders-panel";
 import { QualificationConfig } from "./qualification-config";
 import type { StorefrontConfig, StoreStatus, DeliveryMethod, Product } from "@/lib/client";
 
-type OrderApiResponse = {
-  data: Order[];
-  total: number;
-};
+/**
+ * SWP-STORE-OPS-WEB review repair (security; FU-STORE-ORDERS-MONEY-SCOPE, D-100/D-234): the fulfilment view of an
+ * order a fulfil action answered. The fulfil route (/marketplace/.../fulfill) answers the whole row, money included,
+ * to any member; for a member the money-scoped list served without money, the card keeps only what the server's
+ * fulfilment view keeps (store-order.service.ts FULFILMENT_ORDER_SELECT and redactOrderMetadataForFulfilment): no
+ * total, currency, payment fields or item prices, and a status timeline of status, time and note.
+ */
+function fulfilmentView(order: Order): Order {
+  const timeline = order.metadata?.statusTimeline;
+  return {
+    id: order.id,
+    orderNumber: order.orderNumber,
+    status: order.status,
+    type: order.type,
+    customerName: order.customerName,
+    customerEmail: order.customerEmail,
+    items: (order.items ?? []).map((i) => ({ id: i.id, name: i.name, quantity: i.quantity })) as Order["items"],
+    metadata: Array.isArray(timeline)
+      ? {
+          statusTimeline: timeline.map((e) => ({
+            status: e.status,
+            timestamp: e.timestamp,
+            ...(typeof e.note === "string" ? { note: e.note } : {}),
+          })),
+        }
+      : undefined,
+  };
+}
 
 type Props = {
   businessId: string;
@@ -337,17 +361,18 @@ function OrdersSnapshot({ businessId }: { businessId: string }) {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data } = await apiGet<OrderApiResponse>(
-      `/marketplace/businesses/${businessId}/orders?pageSize=20`,
-    );
-    const raw = data?.data ?? (Array.isArray(data) ? (data as Order[]) : []);
-    setOrders(raw);
+    // SWP-STORE-OPS-WEB review repair (security): the money-scoped list (GET /site/businesses/:b/orders), which
+    // withholds the money from a member without revenue read (FU-STORE-ORDERS-MONEY-SCOPE). The marketplace list
+    // this read before serves the money to every member, and the cards now print the total.
+    const { data } = await fetchStoreOrders(businessId, { pageSize: 20 });
+    setOrders((data?.data ?? []) as unknown as Order[]);
     setLoading(false);
     setLoaded(true);
   }, [businessId]);
 
   const handleOrderUpdate = useCallback((updated: Order) => {
-    setOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
+    // An order the list served without money stays without it, whatever the fulfil route answered.
+    setOrders((prev) => prev.map((o) => (o.id === updated.id ? (orderHasMoney(o) ? updated : fulfilmentView(updated)) : o)));
   }, []);
 
   if (!loaded) {
