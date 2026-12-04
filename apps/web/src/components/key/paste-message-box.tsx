@@ -414,7 +414,9 @@ export interface PasteMessageBoxProps {
   className?: string;
 }
 
-const MAX_MESSAGE = 10000;
+/** What the parse reads: the route accepts 10,000 characters, but its model is given only the first 5,000
+ * (CommerceAiService.quoteFromConversation: sanitizeAiInput(conversationText, 5000)). */
+const MAX_MESSAGE = 5000;
 const NOTHING_FOUND = "KEY could not find anything to add from this message. Fill in the form below as usual.";
 
 /** 'Paste the customer's message': renders nothing unless KEY may draft for this business. */
