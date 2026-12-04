@@ -192,6 +192,17 @@ a branch rebased on main, not one that merged main in (a wave merged into main m
 tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-cd.yml`), on its default shallow
 checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
+`BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1): a MOOT check in `V1-VERIFICATION.json` on a
+packet nothing delivers must carry `ruling: "D-nnn"`, a ruled row of section (g) that names the packet id, and it
+then reads done (`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the
+script. Guard G-ALIAS-5 ("named but not counted", RND-STATUS-ID-ALIAS P2.6): `status.mjs --guard` (and `--check`)
+fails when a not-done packet with no check is named, over the ref's full history, by a first-parent PR merge
+message, a `pkt/V1-<id>` merge, a `test` subject, or a fix, feat, refactor, perf, ci or build subject or body. Clear a
+hit with a check (a NOT_FOUND whose note names the mention, for a cross-reference), or while its check is pending,
+an entry in the verification file's `g_alias_5_acknowledged` list, which may only shrink (`ledger-sizes.mjs`). CI
+runs `status.mjs --guard --ref HEAD` in the `gate-ledgers` job, which checks out full history; a shallow clone is
+refused. Do not name a not-done plan id in a code or test commit unless the commit delivers it.
+
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the
 brief and runbook. It follows the schema's required fields and lists its departures at the end of every bundle. Its
