@@ -84,7 +84,9 @@ vi.mock("@/lib/use-return-navigation", () => ({ useReturnNavigation: () => ({ ge
 vi.mock("@/hooks/use-module-events", () => ({ useModuleEmit: () => vi.fn(), useModuleEvent: () => undefined }));
 vi.mock("@/hooks/use-keyboard-shortcuts", () => ({ useKeyboardShortcuts: () => {} }));
 vi.mock("@/hooks/use-plan", () => ({ usePlan: () => ({ checkLimit: () => ({ allowed: true }) }) }));
-vi.mock("@/lib/resume-task-registry", () => ({ registerInterruptedTask: () => "task", markTaskCompleted: () => undefined }));
+// The resume task of a sheet is named by its session id, so a test can tell whose task a save marked completed.
+const taskMock = vi.hoisted(() => ({ completed: vi.fn() }));
+vi.mock("@/lib/resume-task-registry", () => ({ registerInterruptedTask: (task: { id: string }) => task.id, markTaskCompleted: taskMock.completed }));
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
@@ -161,6 +163,9 @@ function installServer(quotes: Quote[], answers: Answer[] = []) {
   let gate: Promise<void> | null = null;
   let open: () => void = () => {};
   let created = 0;
+  // holdProducts(): the catalog add of a "+ New Item, add to catalog" line waits until releaseProducts().
+  let productGate: Promise<void> | null = null;
+  let openProducts: () => void = () => {};
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://localhost");
     const method = (init?.method ?? "GET").toUpperCase();
@@ -177,6 +182,7 @@ function installServer(quotes: Quote[], answers: Answer[] = []) {
       return jsonResponse(201, quote(`q_new${++created}`, { notes: (body?.notes as string) ?? null, items: [] as Quote["items"] }));
     }
     if (method === "POST" && url.pathname === "/commerce/businesses/biz_qes/products") {
+      if (productGate) await productGate;
       return jsonResponse(201, { id: `prod_qes_new${++created}`, name: body?.name, price: body?.price, isActive: true, businessId: BIZ });
     }
     if (m && method === "PATCH") {
@@ -198,6 +204,8 @@ function installServer(quotes: Quote[], answers: Answer[] = []) {
     patches: () => calls.filter((c) => c.method === "PATCH" && /\/quotes\/[^/]+$/.test(c.path)),
     creates: () => calls.filter((c) => c.method === "POST" && c.path === "/commerce/businesses/biz_qes/quotes"),
     productCreates: () => calls.filter((c) => c.method === "POST" && c.path === "/commerce/businesses/biz_qes/products"),
+    holdProducts: () => { productGate = new Promise<void>((resolve) => { openProducts = resolve; }); },
+    releaseProducts: async () => { productGate = null; await act(async () => { openProducts(); await new Promise((r) => setTimeout(r, 30)); }); },
     hold: () => { gate = new Promise<void>((resolve) => { open = resolve; }); },
     release: async () => { gate = null; await act(async () => { open(); await new Promise((r) => setTimeout(r, 30)); }); },
   };
@@ -828,5 +836,85 @@ describe("FU-QUOTE-EDIT-SAVE final round: a refilled sheet is a new open; a late
     await server.release();
     expect(toastMock.error).toHaveBeenCalledTimes(1);
     expect(toastMock.error).toHaveBeenCalledWith("Quote not saved. Something went wrong on our side.");
+  });
+});
+
+describe("FU-QUOTE-EDIT-SAVE: a save that no longer belongs to the open sheet leaves nothing on it", () => {
+  const PREFILL: PanelExtra = { prefillContactId: "ct_qes_other", prefillToken: 1, prefillItems: [{ id: "pf1", productId: "", description: "Prefilled line", quantity: "2", unitPrice: "30" }] };
+  /** A New Quote sheet whose one line is "+ New Item, add to catalog": its save adds the item before it sends the quote. */
+  async function fillNewQuoteWithCatalogItem() {
+    const sheet = await openNewQuote();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Choose another client" }));
+    fireEvent.change(pickers(sheet)[0]!, { target: { value: "__NEW__" } });
+    fireEvent.change(within(sheet).getByPlaceholderText("New item name"), { target: { value: "Macarons" } });
+    fireEvent.change(within(sheet).getAllByPlaceholderText("Item description")[0]!, { target: { value: "Box of 12" } });
+    fireEvent.change(within(sheet).getAllByPlaceholderText("0.00")[0]!, { target: { value: "90" } });
+    fireEvent.click(within(sheet).getByLabelText("Add to catalog"));
+    return sheet;
+  }
+  const expectTwoCreatesUnderTwoKeys = async (server: ReturnType<typeof installServer>) => {
+    await waitFor(() => expect(server.creates()).toHaveLength(2));
+    const [first, second] = server.creates();
+    expect((first!.body!.items as Array<{ description: string }>)[0]!.description).toBe("Macarons");
+    expect(first!.key).toBeTruthy();
+    expect(second!.key).toBeTruthy();
+    expect(second!.key).not.toBe(first!.key);
+  };
+
+  it("QES-27 RED-BEFORE: a prefill refills the sheet while the save is still adding its item to the catalog: the refilled sheet's Create has its own Idempotency-Key", async () => {
+    const server = installServer([]);
+    const view = render(<Holder initial={[]} products={[]} />);
+    await fillNewQuoteWithCatalogItem();
+    server.holdProducts();
+    create();
+    await settle(30);
+    expect(server.productCreates()).toHaveLength(1);
+    expect(server.creates()).toHaveLength(0);
+    view.rerender(<Holder initial={[]} products={[]} extra={PREFILL} />);
+    await settle(30);
+    await server.releaseProducts();
+    await waitFor(() => expect(server.creates()).toHaveLength(1));
+    await settle(50);
+    expect(queryCreator()).not.toBeNull();
+    create();
+    await expectTwoCreatesUnderTwoKeys(server);
+    expect((server.creates()[1]!.body!.items as Array<{ description: string }>)[0]!.description).toBe("Prefilled line");
+  });
+
+  it("QES-27 RED-BEFORE: Cancel, Discard and New Quote again while the save is still adding its item to the catalog: the new sheet's Create has its own Idempotency-Key", async () => {
+    const server = installServer([]);
+    renderPanel([]);
+    const sheet = await fillNewQuoteWithCatalogItem();
+    server.holdProducts();
+    create();
+    await settle(30);
+    fireEvent.click(within(sheet).getByRole("button", { name: "Cancel" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Discard" }));
+    await waitFor(() => expect(queryCreator()).toBeNull());
+    await fillNewQuote("Second quote", "60");
+    await server.releaseProducts();
+    await waitFor(() => expect(server.creates()).toHaveLength(1));
+    await settle(50);
+    expect(queryCreator()).not.toBeNull();
+    create();
+    await expectTwoCreatesUnderTwoKeys(server);
+  });
+
+  it("QES-28 RED-BEFORE: a cancelled edit that saves late completes its own resume task, not the task of the New Quote sheet opened meanwhile", async () => {
+    const DRAFT = quote("q_draft", {});
+    const server = installServer([DRAFT]);
+    renderPanel([DRAFT]);
+    await openEditorFromRow();
+    fireEvent.change(notesField(), { target: { value: "Saved though cancelled" } });
+    server.hold();
+    update();
+    await settle(30);
+    fireEvent.click(within(editor()).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(queryEditor()).toBeNull());
+    await fillNewQuote("Typed meanwhile", "75");
+    taskMock.completed.mockClear();
+    await server.release();
+    expect(holder.quotes[0]!.notes).toBe("Saved though cancelled");
+    expect(taskMock.completed.mock.calls.map((call) => call[0])).toEqual(["commerce-quote-q_draft"]);
   });
 });
