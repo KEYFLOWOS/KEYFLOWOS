@@ -415,7 +415,8 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
   const ok = (row, id = 'S0-X') => rowOf(build(p, { verification: ver(moot(id, 'D-700')), buildMap: mapWith(row) }), id);
   assert.equal(ok('| D-700 | "All recommended." `S0-X` is moot. | none |').status, 'done');
   assert.equal(ok('| D-700 | `S0-A` and `S0-X` are moot | none |').status, 'done');
-  assert.equal(ok('| D-700 | Ruled: S0-X is moot; S0-A stays. | none |').status, 'done');
+  assert.equal(ok('| D-700 | S0-X is moot; S0-A stays. | none |').status, 'done');
+  assert.equal(ok('| D-700 | Earlier text. S0-A, `S0-X` and S0-B are moot. | none |').status, 'done');
   const refused = [
     ['the D-172 shape: a row that orders the packet built', '| D-700 | The redeploy gate waits for S0-X and SWEEP-RERUN-S2. | S0-X |'],
     ['moot elsewhere in the row, another sentence', '| D-700 | S0-X ships first. S0-A is moot. | none |'],
@@ -423,6 +424,24 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
     ['a negation', '| D-700 | S0-X is not moot. | none |'],
     ['a negation, no longer', '| D-700 | S0-X is no longer moot. | none |'],
     ['a question sentence', '| D-700 | Is S0-X moot? Answered: build it. | none |'],
+    // Security re-review of b113e8d2: only the exact form "<ids> is|are moot." counts, so no wording slips through.
+    ...[
+      "`S0-X` isn't moot.",
+      '`S0-X` is not yet moot.',
+      '`S0-X` is non-moot.',
+      '`S0-X` is not, in fact, moot.',
+      '`S0-X` is hardly moot.',
+      '`S0-X` should not be treated as moot.',
+      'Whether `S0-X` is moot is deferred.',
+      '`S0-X` will be moot after S0-A ships.',
+      '`S0-X` is moot only if D-9 passes.',
+      'Owner asked "is `S0-X` moot" - answer: no, build it.',
+      'Build `S0-X` (the moot question in D-5 is closed).',
+      '`S0-X` and S0-A: S0-A is moot, S0-X is built.',
+      '`S0-X` is moot-court material.',
+      'Ruled: S0-X is moot.',
+      '`S0-X` is Moot.',
+    ].map((t) => [t, `| D-700 | ${t} | none |`]),
   ];
   for (const [why, row] of refused) assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700')), buildMap: mapWith(row) }), /moot/, why);
 });
@@ -456,6 +475,17 @@ test('SRD-05e (F2): section (g) is the exact heading outside fenced blocks, and 
   assert.throws(() => build(p, { verification: v, buildMap: fencedRow }), /section \(g\)/);
   // A heading that only starts like (g) is not it.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('## (g) Open decisions for the owner (and ChatGPT where marked)', '## (g) Open decisions, a draft') }), /section \(g\)/);
+  // Security re-review of b113e8d2: only the first exact (g) heading opens the section; a heading of any level that
+  // is not "Owner rulings" ends the ruled rows; a level-1 heading closes (g); rows inside an HTML comment do not count.
+  assert.throws(() => build(p, { verification: v, buildMap: [mapWith(), '## (g) Open decisions for the owner (and ChatGPT where marked)', '### Owner rulings, again', row, ''].join('\n') }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('#### Questions', row) }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('# Appendix', row) }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('<!--', row, '-->') }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith(`<!-- ${row} -->`) }), /section \(g\)/);
+  assert.equal(rowOf(build(p, { verification: v, buildMap: mapWith('<!-- a note -->', row) }), 'S0-X').status, 'done');
+  // A fence closes only on a bare marker at least as long as the opener (CommonMark): rows inside stay fenced.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('````', '```', row, '````') }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('```', '```yaml', row, '```') }), /section \(g\)/);
   // A row under another ### heading in (g) is not a ruling.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Notes') }), /section \(g\)/);
 });
