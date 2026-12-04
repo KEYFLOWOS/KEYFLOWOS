@@ -10,19 +10,19 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "review",
-     "next_action": "two reviews of the CATALOG-GAPS slice (B1 B2 B3) at 840265716 (the last code commit; the .agent-control commit 72cdccc48 is dropped in the wave); then a web wave without its .agent-control commit; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6"
+     "next_action": "CI on PR #446 (wave head 820ba5b5b) then merge queue; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6"
     },
     {
      "id": "V1-GENOME-SURFACES-REVENUE",
      "priority": "P0",
-     "stage": "review",
-     "next_action": "two reviews at 4cad8222c (the .agent-control commit ef679c5ea is dropped in the wave); then a web wave"
+     "stage": "queued",
+     "next_action": "merge queue (PR #445, wave head 13c8aa396, CI green at the exact head)"
     },
     {
      "id": "PHASE6-P0-DESIGNS",
      "priority": "P0",
      "stage": "review",
-     "next_action": "two reviews by reading; then a docs wave that also applies the accepted re-cuts to PROGRAMME-PLAN-001.json and adds the owner questions"
+     "next_action": "two reviews of V1-DOCS-P31 (designs ed015441e plus the plan re-cut and ledger), then a docs wave"
     },
     {
      "id": "BOARD-REFRESH",
@@ -33,14 +33,26 @@
     {
      "id": "P161",
      "priority": "P1",
-     "stage": "review",
-     "next_action": "confirmation review of R3 (ae8d5f647), then a server wave (wave/v1-p161) with CI green at the wave head; the later of P161 and P443 keeps the tools-withheld gate"
+     "stage": "queued",
+     "next_action": "merge queue (PR #443, wave head aa42c3127, CI green at the exact head); then the later of P161 and P443 keeps the tools-withheld gate: P443 R3 must keep it"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    },
+    {
+     "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "read the child report (finished 05:48Z), then two reviews and a wave"
+    },
+    {
+     "id": "KEY-PASTE-BOX",
+     "priority": "P1",
+     "stage": "returned",
+     "next_action": "read the child report (it is waiting for input since 06:13Z), answer it, then two reviews and a wave"
     }
    ],
    "blocked": [
@@ -158,6 +170,55 @@
     "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)"
    },
    {
+    "id": "OQ-E3-01",
+    "blocks": [
+     "H1-E3-DISPATCH-SCHEMA"
+    ],
+    "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it."
+   },
+   {
+    "id": "OQ-E3-02",
+    "blocks": [
+     "H1-E3-DISPATCH-SCHEMA"
+    ],
+    "default": "Yes, optional, at most one staff member per membership per business."
+   },
+   {
+    "id": "OQ-E3-03",
+    "blocks": [
+     "H1-E3-DISPATCH-SCHEMA"
+    ],
+    "default": "List it; create nothing. The owner links or adds staff by hand."
+   },
+   {
+    "id": "OQ-E4-01",
+    "blocks": [
+     "H1-E4-POLICY-SCHEMA"
+    ],
+    "default": "Accept 4.3."
+   },
+   {
+    "id": "OQ-E4-02",
+    "blocks": [
+     "H1-E4-HOLD-RELEASE-CORE"
+    ],
+    "default": "Hold."
+   },
+   {
+    "id": "OQ-E4-03",
+    "blocks": [
+     "H1-E4-ENFORCE-REFUNDS"
+    ],
+    "default": "No: refunds have their own tiers and no window in the beta."
+   },
+   {
+    "id": "OQ-E4-04",
+    "blocks": [
+     "H1-E4-ENFORCE-AUTHORITY-GRANTS"
+    ],
+    "default": "Only when configured; listed in both starter tables."
+   },
+   {
     "id": "OQ-IA012-HUMAN-ROUTE",
     "blocks": [
      "FU-IA012-HUMAN-ROUTE-UNPINNED"
@@ -201,6 +262,13 @@
    }
   ],
   "on_default": [
+   "OQ-E3-04",
+   "OQ-E3-05",
+   "OQ-GENOME-F7",
+   "OQ-KMA-01",
+   "OQ-KMA-02",
+   "OQ-KMA-03",
+   "OQ-KMA-04",
    "OQ-PROOF-MUTATED-TIMEOUT",
    "OQ-STORE-STOCK-COUNT",
    "OQ-TG18C-TITLE-MANIFEST"
@@ -232,20 +300,8 @@
     "source": "v1"
    },
    {
-    "id": "KEY-PASTE-BOX",
-    "lane": "web",
-    "priority": "P1",
-    "source": "v1"
-   },
-   {
     "id": "FU-VITEST-DECORATOR-METADATA",
     "lane": "gate",
-    "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
-    "lane": "web",
     "priority": "P1",
     "source": "v1"
    },
@@ -308,6 +364,20 @@
     "lane": "gate",
     "priority": "P3",
     "source": "v1"
+   },
+   {
+    "id": "BOOKING-DEPOSIT-ISSUED",
+    "lane": "both",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "A deposit invoice created by a public-page booking stays a draft and takes no payment; issue it in the public booking path, and fix journey F4's two spec defects with it"
+   },
+   {
+    "id": "FU-L-065",
+    "lane": "web",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
    }
   ],
   "antigravity": [
@@ -460,6 +530,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-GENOME-F1",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-IA012-HUMAN-ROUTE-UNPINNED",
     "priority": "P1",
     "state": "needed"
@@ -503,6 +578,16 @@
     "id": "FU-EBUSY-WORKER-LOCK-HANG",
     "priority": "P2",
     "state": "needed"
+   },
+   {
+    "id": "FU-KEY-WS-TEXT-TYPE",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
+    "id": "FU-KMA-MT07-PART-A-MANIFEST",
+    "priority": "P2",
+    "state": "not_needed"
    },
    {
     "id": "FU-KTDH-CENSUS",
@@ -565,6 +650,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-CATALOG-GAPS-MINORS",
+    "priority": "P3",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-D256-CITATION",
     "priority": "P3",
     "state": "needed"
@@ -588,6 +678,11 @@
     "id": "FU-EBUSY-TIMEOUT-BOUND",
     "priority": "P3",
     "state": "needed"
+   },
+   {
+    "id": "FU-GENOME-WEB-MINORS",
+    "priority": "P3",
+    "state": "not_needed"
    },
    {
     "id": "FU-K12-CENSUS-LIMITS",
@@ -625,6 +720,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-SERVER-TEST-LINT-HEADROOM",
+    "priority": "P3",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-STATUS-LEGEND-ONE-SIDE",
     "priority": "P3",
     "state": "needed"
@@ -633,8 +733,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 19,
-  "follow_ups_todo": 133,
-  "owner_open": 16
+  "in_flight_open": 21,
+  "follow_ups_todo": 139,
+  "owner_open": 30
  }
 }

@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-04 UTC (with docs wave P30) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `e0f3ef218`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439 and P29 #440; CI repair V1-FU-DOMPURIFY-ADVISORY #442, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-04 UTC (with docs wave P31) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `368b9ed48`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440 and P30 #444; CI repair V1-FU-DOMPURIFY-ADVISORY #442, merged). In the merge queue: P161 #443, genome web #445; journeys catalog #446 in CI. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -39,10 +39,11 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 
 | Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
-| 1 | P161: proof done at `86c115ef8` (full server suite 18163 passed, 0 failed; R0 MET); R3 (`ae8d5f647`) fixes the confirmation review's four minors | server, carried by the Claude lane | ledger row `P161`; reviews in this session, 2026-12-04 | confirmation review of R3, then build `wave/v1-p161` from main plus the packet and let CI run at the wave head |
-| 2 | Reviews owed (two lenses each) of three child-session returns (D-241, 2026-12-04): V1-GENOME-SURFACES-REVENUE web (`pkt/V1-GENOME-SURFACES-REVENUE-WEB` `ef679c5ea`), JOURNEYS-GREEN CATALOG-GAPS (`pkt/JOURNEYS-GREEN-CATALOG-GAPS` `72cdccc48`), PHASE6-P0-DESIGNS (`pkt/PHASE6-P0-DESIGNS` `9bdfcb151`) | web, docs | ledger rows; each child's report is in its session (`list_events`) and summarised in the ledger evidence | read the branch diff against its merge-base; the waves drop each child's `.agent-control` commit (`FU-CHILD-BRIEF-AGENT-CONTROL`) |
-| 3 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
-| 4 | Next builds: JOURNEYS-GREEN after CATALOG-GAPS (BOOKING-DEPOSIT-ISSUED F4, then RND-N section 6 order); the 25 dependency-ready firm phase-6 packets released by D-403 (Claude lane: docs, web and both; server packets to the server lane) | web, docs | `NEXT.md`; `PROGRAMME-PLAN-001.json` with `confidence` not provisional | RED commit first, in a child session (at most three sessions at once, D-241) |
+| 1 | Merge queue: P161 (#443, wave head `aa42c3127`, reviewed head `4ce9fe837`) and V1-GENOME-SURFACES-REVENUE web (#445, wave head `13c8aa396`, reviewed head `19db51a75`); both CI green at the exact head | server, web | ledger rows; RETURNs and addenda on #273 | confirm each merged; if one leaves the queue, read why, fix on the packet branch, re-review the delta, rebuild the wave |
+| 2 | JOURNEYS-GREEN catalog gaps: PR #446 (wave head `820ba5b5b`, reviewed head `d2e298c36`, branch `pkt/JOURNEYS-GREEN-CATALOG-GAPS-R2`) in CI; B1 waits for `OQ-B1-TAX-STOCK` | web | ledger row `JOURNEYS-GREEN`; RETURN 7402847981, addendum 7403391180 | CI green at the exact head, then enqueue; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6 |
+| 3 | V1-DOCS-P31 (`pkt/V1-DOCS-P31`): the phase-6 P0 designs (`ed015441e`, three review rounds) plus the plan re-cut (520 packets, 879.5 points) and this ledger update with 14 new owner questions | docs | ledger row `PHASE6-P0-DESIGNS` | two reviews, then `wave/v1-docs-p31` |
+| 4 | Child builds (D-241) returned 2026-12-04: FU-BOOKING-PAGE-PAYMENT-METHOD (`session_017o9EBfDGUUGe2iGFzMp4DU`, branch head `a3462691c`) and KEY-PASTE-BOX (`session_017o9EBfdmd6UCfZZmGkvGSs`, `c0b068577`, waiting for an answer) | web | ledger rows; each child's report is in its session (`list_events`) | read each report, two reviews by delta, wave without any `.agent-control` commit |
+| 5 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head. P443 R3 must keep P161's tools-withheld gate | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is

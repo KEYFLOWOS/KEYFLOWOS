@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1158.5,
+  "points_remaining": 1163.5,
   "points_done": 421.5,
-  "pct_done": 26.7
+  "pct_done": 26.6
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 19,
+   "in_flight": 21,
    "uncertain_done": 5,
-   "owner_questions_open": 16,
+   "owner_questions_open": 30,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 183,
+   "packets_remaining": 189,
    "packets_done": 4,
-   "points_remaining": 188.5,
+   "points_remaining": 193.5,
    "points_remaining_range": [
-    188.5,
-    188.5
+    193.5,
+    193.5
    ],
    "points_done": 4,
-   "pct_done": 2.1,
+   "pct_done": 2,
    "build_weeks": [
     1.5,
-    3.7
+    3.8
    ],
    "beta_weeks": [
     0,
@@ -142,7 +142,7 @@
    ],
    "window": {
     "earliest": "2026-12-20",
-    "latest": "2027-01-13"
+    "latest": "2027-01-14"
    }
   },
   {
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-02-02",
-    "latest": "2027-04-18"
+    "latest": "2027-04-19"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-20",
-    "latest": "2027-07-29"
+    "latest": "2027-07-30"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-01",
-    "latest": "2027-09-20"
+    "latest": "2027-09-21"
    }
   }
  ],

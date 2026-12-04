@@ -17,7 +17,7 @@ Under D-388, the two businesses are test businesses. Every packet below is writt
    - CHS live plus the shared foundation: 39 packets, **65 points**.
    - Med Domain dry run: 23 packets, **44.5 points**, which can run in parallel with CHS after wave HB-W2.
    - Med Domain live with real clients: 7 packets, **9.5 points**, plus an owner and counsel ruling.
-   - SHOULD set: 19 packets, 29 points.
+   - SHOULD set: 20 packets, 31 points.
    - Not counted: the remaining v1 launch track (54 todo packets in V1-STATUS), which is a prerequisite for any production beta.
 
 ## 1. The two businesses (repo facts only)
@@ -216,7 +216,7 @@ All the S3-E6 items move from phase 7 to 6. If the ruling is "no", HB-GATE-MED-L
   - RED: only test customers.
   - GREEN: every row is proven at the production head and the founders' go is recorded. If HB-MED-LIVE-DECISION is "no", the gate also needs S3-HD-ADMISSION-GATE.
 
-### SHOULD (19 packets, 29 points; weeks 2 to 4 after go-live)
+### SHOULD (20 packets, 31 points; weeks 2 to 4 after go-live)
 
 H1-E3-PUBLIC-QR-BOOKING-SERVER/-WEB, KP2-QR-CAMPAIGN-PORTAL-LINK, H1-E8-CAREGIVER-SERVER/-WEB, H1-E8-OUTREACH-CONSENT-GATE, H1-E2-AFTERCARE-TRIGGERS/-WEB, H1-E1-SLA-WATCHER, H1-E1-COLLATED-PACK-PDF, H1-E1-CHAIN-LINKS-WEB, H1-E1-KSV-COMMERCE-SERVER, KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER, H1-BETA-OBSERVABILITY, H1-E4-ENFORCE-REFUNDS, H1-E4-ENFORCE-PAYROLL-CREDIT, S3-HD-BREACH-RUNBOOK, S3-HD-RETENTION-DECISION, S3-E6-RELEASE-REGISTER-SERVER, S3-E6-CREDENTIAL-EXPIRY-WATCHER.
 
