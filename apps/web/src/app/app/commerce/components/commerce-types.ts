@@ -16,6 +16,8 @@ export type ProductForm = {
 export type InvoiceLineItem = {
   id: string;
   productId: string;
+  /** CATALOG-GAPS (journey B3): the service picked for this line (form state only; never sent). */
+  serviceId?: string;
   description: string;
   quantity: string;
   unitPrice: string;

@@ -5,7 +5,7 @@
  * not be quoted (b-catalog.spec.ts:436). Sales > Quotes now reads the business's services and hands the bookable
  * ones (not a product's store listing) to the sheet; a service line is sent as a plain line, with no productId.
  *
- * The panel is mounted with its real hooks; fetch is stubbed at the network edge and fetchServices is stubbed. The
+ * The panel is mounted with its real hooks; fetch is stubbed at the network edge and fetchLineServices is stubbed. The
  * form modal is reduced to what this test drives: the services it was given, a service choice on the first line,
  * and its submit (the panel's own handlers run).
  *
@@ -33,7 +33,7 @@ const LISTING = { id: "svc_listing", name: "Curry powder", duration: 30, price: 
 const servicesRead = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/client", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/client")>();
-  return { ...actual, fetchServices: servicesRead };
+  return { ...actual, fetchLineServices: servicesRead };
 });
 
 vi.mock("../../components/billing-form-modal", () => ({

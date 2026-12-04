@@ -29,7 +29,8 @@ import { refreshWorkspace, getStoredBusinessId, getCachedBusiness } from "@/lib/
 import { formatAmount } from "../../utils/commerce-utils";
 import { documentAmountsFromForm, formNumber, lineAmount, computeDocumentAmounts, lineQuantityErrors, lineTakesWholeUnits } from "@/lib/finance/document-amounts";
 import { InvoiceLineItem, generateItemId, getDueDateFromTerms, PAYMENT_TERMS } from "../../components/commerce-types";
-import { useLineItemHandlers } from "../../hooks/use-line-item-handlers";
+import { useLineItemHandlers, linePickerValue, SERVICE_OPTION_PREFIX } from "../../hooks/use-line-item-handlers";
+import { useLineServices } from "../../hooks/use-line-services";
 import { newPaymentAttemptKey } from "../../../finance/components/payment-record-modal";
 
 interface DuplicateInvoiceDraft {
@@ -118,7 +119,9 @@ export default function NewInvoicePage() {
     toast.success("Invoice data copied. Edit and save.");
   }, [dupDraft]);
 
-  const { addItem, removeItem, updateItem, selectProduct } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products);
+  // CATALOG-GAPS (journey B3): the business's bookable services are offered beside its products.
+  const services = useLineServices(businessId);
+  const { addItem, removeItem, updateItem, selectProduct } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products, services);
 
   const computed = useMemo(() => {
     // SWP-INV-MATH: the server's amounts, in cents, tax on the subtotal before the discount (D-164).
@@ -249,9 +252,10 @@ export default function NewInvoicePage() {
                       <div className="space-y-1 min-w-0 sm:col-span-5">
                         <label className="text-[10px] text-muted-foreground uppercase">Description</label>
                         <div className="flex gap-2 min-w-0">
-                          <select value={item.productId ?? ""} onChange={e => selectProduct(item.id, e.target.value)} className="shrink-0 w-24 h-10 px-2 text-xs bg-background border border-border rounded-md focus:outline-none">
+                          <select value={linePickerValue(item)} onChange={e => selectProduct(item.id, e.target.value)} className="shrink-0 w-24 h-10 px-2 text-xs bg-background border border-border rounded-md focus:outline-none">
                             <option value="">Product...</option>
                             {products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+                            {services.map(sv => <option key={sv.id} value={`${SERVICE_OPTION_PREFIX}${sv.id}`}>{sv.name}</option>)}
                             <option value="__NEW__">+ New</option>
                           </select>
                           <input type="text" value={item.description} onChange={e => updateItem(item.id, "description", e.target.value)} placeholder="Item description" className="flex-1 min-w-0 h-10 px-3 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20" />

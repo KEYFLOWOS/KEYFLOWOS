@@ -52,7 +52,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
     ...actual,
     fetchContacts: async () => ({ data: { contacts: [CLIENT] }, error: null }),
     fetchProducts: async () => ({ data: [CURRY], error: null }),
-    fetchServices: servicesRead,
+    fetchLineServices: servicesRead,
     fetchDocumentTemplates: async () => ({ data: { templates: [], branding: {} }, error: null }),
   };
 });
@@ -65,6 +65,7 @@ import { BillingFormModal } from "@/app/app/commerce/components/billing-form-mod
 import { useLineItemHandlers } from "@/app/app/commerce/hooks/use-line-item-handlers";
 import type { InvoiceLineItem } from "@/app/app/commerce/components/commerce-types";
 import type { Product, Service } from "@/lib/client";
+import { settle } from "@/test/settle";
 
 function jsonResponse(status: number, body: unknown): Response {
   const text = JSON.stringify(body);
@@ -140,7 +141,7 @@ describe("New invoice: services in the line picker (journey B3)", () => {
 });
 
 describe("the quote builder's line picker (journey B3)", () => {
-  it("LPS-03 RED-BEFORE: lists the product and the bookable service once each", () => {
+  it("LPS-03 RED-BEFORE: lists the product and the bookable service once each", async () => {
     installServer();
     const props = {
       open: true, onClose: vi.fn(), onSubmit: vi.fn(), docType: "quote" as const, isEditing: false, contacts: [],
@@ -154,6 +155,9 @@ describe("the quote builder's line picker (journey B3)", () => {
     // services is new in this packet; the cast keeps the RED commit compiling against the old props type.
     const Sheet = BillingFormModal as unknown as React.ComponentType<typeof props>;
     render(<Sheet {...props} />);
+    await waitFor(() => expect(document.querySelector(`select option[value="${CURRY.id}"]`)).not.toBeNull());
+    // The sheet reads its document templates on open; the read settles before the test ends.
+    await settle(50);
     const choices = pickerChoices();
     expect(countNamed(choices, CONSULT.name), JSON.stringify(choices)).toBe(1);
     expect(countNamed(choices, CURRY.name), JSON.stringify(choices)).toBe(1);
