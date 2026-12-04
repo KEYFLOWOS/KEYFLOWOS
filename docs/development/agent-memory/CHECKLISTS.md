@@ -44,6 +44,9 @@ How each step is done is in `LIVE-PROOF-RUNBOOK.md` ("runbook") and `WAVE-RUNBOO
    - [ ] Run the test file's **exit code**: 0 apart from the intended failures, with no "Errors" or "Unhandled"
          lines.
    - [ ] Commit the tests only (`... RED ... (tests only)`) and push.
+   - [ ] A test fixture shaped like a credential (a URL with a user and password, a key or token) is built at run
+         time from the first commit that adds it, never written as a literal: the secret scan reads every commit in
+         the PR range, so a literal in any intermediate commit fails the PR even after a later fix (PR #451, 2026-12-04).
 4. **Fix.**
    - [ ] Change only write-set files. Any other file is a departure: note it and say why.
    - [ ] The touched folders pass with **exit code 0**, and no "Errors" line.
@@ -62,6 +65,9 @@ How each step is done is in `LIVE-PROOF-RUNBOOK.md` ("runbook") and `WAVE-RUNBOO
 6. **Review.**
    - [ ] Two fresh reviewers (security/tenancy/process; correctness/regression), each in a detached worktree.
    - [ ] Each reviewer gets the bundle, the diff range and your claims, never your conclusions.
+   - [ ] A review that claims server test files type-check runs `pnpm --filter server typecheck:tests`, or an
+         equivalent shard over the changed test files, and says which it ran: `apps/server/tsconfig.json` excludes
+         test files, so `tsc --noEmit` checks none of them (a TS2339 in a new test reached PR #454, 2026-12-04).
    - [ ] Every CRITICAL and MAJOR is closed tests-first (a tests-only commit, then the fix), or ruled out of scope by
          the owner. Every other real finding is fixed, or listed as open in the RETURN.
    - [ ] A confirmation review of the repair delta. No commits after the last review.

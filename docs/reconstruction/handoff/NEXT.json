@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "63782475a39cecb6e1a7a1e49fc7bf5d6b5c3485"
+  "v1_main_sha": "cc72ffd04f7ea6c4d3cd73ad019870bfbf542a23"
  },
  "actions": {
   "claude": {
@@ -10,19 +10,13 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90); B1 waits for OQ-B1-TAX-STOCK"
+     "next_action": "F4 (PR #454) and the K slices (PR #452, K3 and K4) are merged; K2 waits for the owner (OQ-KJK-K2-RAIL-LINK); B1 waits for OQ-B1-TAX-STOCK; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
-    },
-    {
-     "id": "BOARD-REFRESH",
-     "priority": "P1",
-     "stage": "claimed",
-     "next_action": "child session session_017o9EBfGhbe9d8C7nZx4kEP builds scripts/agent-memory/board.mjs (generate BOARD.md from WORK-LEDGER.json) on pkt/V1-BOARD-REFRESH; then two reviews and a docs wave"
     }
    ],
    "blocked": [
@@ -225,6 +219,13 @@
     "default": "pin in Packet B"
    },
    {
+    "id": "OQ-KJK-K2-RAIL-LINK",
+    "blocks": [
+     "JOURNEYS-GREEN"
+    ],
+    "default": "none: owner call; restrictive until ruled (K2 stays red; the rail link and KON-04 stay as they are)"
+   },
+   {
     "id": "OQ-KPB-01",
     "blocks": [
      "FU-KEY-PASTE-BOX-MINORS"
@@ -275,6 +276,8 @@
    }
   ],
   "on_default": [
+   "OQ-BDI-CANCEL-OPEN-DEPOSIT",
+   "OQ-BDI-REBOOK-RELEASE",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
@@ -295,7 +298,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 5
  },
  "pull": {
@@ -521,7 +524,7 @@
    {
     "id": "FU-L-093",
     "priority": "P1",
-    "state": "needed"
+    "state": "in-progress"
    }
   ],
   "unclustered": [
@@ -558,7 +561,7 @@
    {
     "id": "FU-KTDH-NESTED-PLAN",
     "priority": "P1",
-    "state": "needed"
+    "state": "in-progress"
    },
    {
     "id": "FU-KTDH-READ-FAMILY",
@@ -568,7 +571,12 @@
    {
     "id": "FU-STATUS-GENOME-ID-ALIAS",
     "priority": "P1",
-    "state": "not_needed"
+    "state": "in-progress"
+   },
+   {
+    "id": "FU-BOARD-PROGRAMME-STATUS-SOURCE",
+    "priority": "P2",
+    "state": "needed"
    },
    {
     "id": "FU-BOOKINGS-LIST-SCOPE",
@@ -592,6 +600,11 @@
    },
    {
     "id": "FU-EBUSY-WORKER-LOCK-HANG",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE",
     "priority": "P2",
     "state": "needed"
    },
@@ -656,6 +669,21 @@
     "state": "needed"
    },
    {
+    "id": "FU-BDI-BOOKING-TIMING-LINK",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-BDI-ISSUED-LIFECYCLE-SUITE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-BDI-WEBHOOK-NOTE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-BOOKING-PAY-METHOD-MINORS",
     "priority": "P3",
     "state": "not_needed"
@@ -716,6 +744,11 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-KJK-MORE-PANEL-LOCATOR",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-KTDH-DETECTOR-RESIDUALS",
     "priority": "P3",
     "state": "needed"
@@ -759,8 +792,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 16,
-  "follow_ups_todo": 141,
-  "owner_open": 36
+  "in_flight_open": 15,
+  "follow_ups_todo": 147,
+  "owner_open": 39
  }
 }
