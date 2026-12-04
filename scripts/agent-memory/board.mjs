@@ -51,6 +51,12 @@ export function boardInputErrors({ ledger, v1Status, plan }) {
   for (const q of ledger.owner_queue ?? []) {
     if (!OWNER_QUESTION_STATUSES.includes(q.status)) errors.push(`${q.id}: unknown status "${q.status}"`);
   }
+  // A branch or head is shown verbatim in a code span; a backtick would end it early.
+  for (const it of ledger.in_flight ?? []) {
+    if (/`/.test(`${it.branch ?? ''}${it.head ?? ''}`)) errors.push(`${it.id}: backtick in branch or head`);
+  }
+  const sha = v1Status._generated?.main_sha;
+  if (typeof sha !== 'string' || !/^[0-9a-f]{7,40}$/.test(sha)) errors.push('V1-STATUS.json: _generated.main_sha missing or not a sha (run status.mjs)');
   return errors;
 }
 
@@ -62,7 +68,16 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
 
   const inFlight = ledger.in_flight ?? [];
   const open = inFlight.filter((it) => !CLOSED_STAGES.has(it.stage)).sort(openOrder);
+  const ledgerIds = new Set(inFlight.map((it) => it.id));
   const openIds = new Set(open.map((it) => it.id));
+  // A blocker holds a row while it is an open ledger row, or, outside the ledger, while neither plan nor the plan's
+  // external_ids records it done (an id next.mjs knows as todo or open is shown, not hidden).
+  const doneElsewhere = new Set([
+    ...v1Status.packets.filter((p) => p.status === 'done').map((p) => p.id),
+    ...(plan.packets ?? []).filter((p) => p.status === 'done').map((p) => p.id),
+    ...Object.entries(plan.external_ids ?? {}).filter(([, r]) => r?.status === 'done').map(([id]) => id),
+  ]);
+  const holds = (b) => openIds.has(b) || (!ledgerIds.has(b) && !doneElsewhere.has(b));
   const closed = inFlight.filter((it) => CLOSED_STAGES.has(it.stage)).sort((a, b) => cmp(b.since ?? '', a.since ?? '') || byId(a, b));
   const next = buildNext({ ledger, v1Status, plan });
   const laneToParty = ledger._about?.lane_to_party ?? {};
@@ -72,13 +87,13 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
 
   const row = (it) => ({
     id: it.id,
-    title: it.title ?? '',
+    title: `${it.title ?? ''}${(it.aliases ?? []).length ? ` (also ${it.aliases.join(', ')})` : ''}`,
     lane: it.lane ?? '',
     priority: it.priority ?? '',
     party: it.party,
     stage: it.stage,
     waiting_on: it.waiting_on,
-    blocked_by: (it.blocked_by ?? []).filter((b) => openIds.has(b)),
+    blocked_by: (it.blocked_by ?? []).filter(holds),
     branch: it.branch ?? null,
     head: it.head ?? null,
     next_action: it.next_action ?? '',
@@ -89,7 +104,7 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
     .sort((a, b) => ((b.blocking ?? []).length > 0) - ((a.blocking ?? []).length > 0) || byId(a, b));
 
   return {
-    _generated: { by: 'scripts/agent-memory/board.mjs', v1_main_sha: v1Status._generated?.main_sha ?? null },
+    _generated: { by: 'scripts/agent-memory/board.mjs', v1_main_sha: v1Status._generated.main_sha },
     control_room: activeIssue(issues),
     lanes: PARTIES.map((p) => ({
       party: p,
@@ -154,9 +169,9 @@ export function renderBoardMd(b) {
     '',
     '## Lanes and work, in order',
     '',
-    'Order within a party is priority, then the date the row entered the ledger, then id (as `next.mjs`). Active counts rows at claimed, red or fix against the WIP limit.',
+    'Lanes, WIP limit and Active are by party (who does the work): Active counts its rows at claimed, red or fix against the limit. The two work columns are by waiting_on (who must act next), as `next.mjs` orders them: priority, then the date the row entered the ledger, then id.',
     '',
-    ...table(['Party', 'Lanes', 'WIP limit', 'Active', 'Work, in order', 'Blocked'], b.lanes.map((l) => [
+    ...table(['Party', 'Lanes', 'WIP limit', 'Active', 'Waiting on this party, in order', 'Blocked, waiting on this party'], b.lanes.map((l) => [
       PARTY_NAMES[l.party] ?? l.party, l.lanes.join(', '), l.wip_limit ?? '', String(l.active),
       l.now.map((id, i) => `${i + 1}. ${id}`).join(' '), l.blocked.join('; '),
     ])),
@@ -175,7 +190,7 @@ export function renderBoardMd(b) {
       r.id, r.title, r.lane, r.priority, r.party, r.stage, waitsCell(r), branchCell(r), r.next_action,
     ])));
   } else L.push('Nothing in flight.');
-  L.push('', '## Closed (merged, deployed or done)', '', 'Newest first. The last evidence entry names the PR or merge.', '');
+  L.push('', '## Closed (merged, deployed or done)', '', 'Newest first by the date the row entered the ledger (`since`), then id. The last evidence entry names the PR or merge.', '');
   if (b.closed.length) {
     L.push(...table(['Row', 'Item', 'Lane', 'Owner', 'Stage', 'Branch', 'Evidence'], b.closed.map((r) => [
       r.id, r.title, r.lane, r.party, r.stage, branchCell(r), r.last_evidence,
@@ -198,8 +213,16 @@ export function renderBoardMd(b) {
   return md;
 }
 
+const FLAGS = new Set(['--check', '--stdout']);
+
 function main() {
   const args = process.argv.slice(2);
+  for (const a of args) {
+    if (!FLAGS.has(a)) {
+      console.error(`unknown argument: ${a}\nusage: node scripts/agent-memory/board.mjs [--check | --stdout]`);
+      process.exit(2);
+    }
+  }
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
   const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8').replace(/^\uFEFF/, ''));
   let md;
