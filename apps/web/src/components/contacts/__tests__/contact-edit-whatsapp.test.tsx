@@ -38,18 +38,22 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("what is sent (the shared edit module)", () => {
-  it("RED-BEFORE: the two were one number; a new phone is sent for the WhatsApp number too", () => {
-    expect(updateFor(stored(), { phone: "+18685550199" })).toEqual({ phone: "+18685550199", whatsappNumber: "+18685550199" });
+/**
+ * Repair round, B1: the shared module no longer adds a WhatsApp number of its own. It did, whenever the phone changed
+ * and `whatsappNumber` was not already in the update, and a WhatsApp number the member typed back to what the form
+ * opened with is exactly such a case: the new phone was written over the number they had chosen to keep, while the
+ * form showed the old one. What is sent is now what the form holds at Save, and the following happens in one place,
+ * the form's own field (the cases under "what the form shows").
+ */
+describe("what is sent (the shared edit module): what the form holds, and nothing it does not", () => {
+  it("RED-BEFORE (repair): the phone changed and the WhatsApp field holds its opening value; only the phone is sent", () => {
+    expect(updateFor(stored(), { phone: "+18685550199" })).toEqual({ phone: "+18685550199" });
+    expect(updateFor(stored(), { phone: "" })).toEqual({ phone: null });
   });
 
-  it("RED-BEFORE: one number written two ways still counts as the same", () => {
-    const contact = stored({ phone: "868-555-0101", whatsappNumber: "+1 868 555 0101" });
-    expect(updateFor(contact, { phone: "868 555 0199" })).toEqual({ phone: "868 555 0199", whatsappNumber: "868 555 0199" });
-  });
-
-  it("RED-BEFORE: the two were one number; an emptied phone empties the WhatsApp number too", () => {
-    expect(updateFor(stored(), { phone: "" })).toEqual({ phone: null, whatsappNumber: null });
+  it("the form held both in step; both are sent", () => {
+    expect(updateFor(stored(), { phone: "+18685550199", whatsappNumber: "+18685550199" })).toEqual({ phone: "+18685550199", whatsappNumber: "+18685550199" });
+    expect(updateFor(stored(), { phone: "", whatsappNumber: "" })).toEqual({ phone: null, whatsappNumber: null });
   });
 
   it("CONTROL: they differed as the form opened; only the phone is sent", () => {
@@ -142,5 +146,49 @@ describe("what the form shows", () => {
     await waitFor(() => expect(submitted).toHaveLength(1));
     expect(screen.queryByText("WhatsApp number will change too")).not.toBeInTheDocument();
     expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: "+18685550199" });
+  });
+  it("RED-BEFORE (repair): the member puts the old number back in the WhatsApp field; only the new phone is sent", async () => {
+    const { edit, submitted } = await openForm(stored());
+    fireEvent.change(phone(), { target: { value: "+18685550199" } });
+    await waitFor(() => expect(whatsapp().value).toBe("+18685550199"));
+    fireEvent.change(whatsapp(), { target: { value: "+18685550101" } });
+    await waitFor(() => expect(screen.queryByText("WhatsApp number will change too")).not.toBeInTheDocument());
+    expect(whatsapp().value).toBe("+18685550101");
+    await save();
+    await waitFor(() => expect(submitted).toHaveLength(1));
+    expect(submitted[0].whatsappNumber).toBe("+18685550101");
+    expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: "+18685550199" });
+  });
+
+  it("one number written two ways (spacing, a missing +) still follows", async () => {
+    const { edit, submitted } = await openForm(stored({ phone: "868-555-0101", whatsappNumber: "+1 868 555 0101" }));
+    fireEvent.change(phone(), { target: { value: "868 555 0199" } });
+    expect(await screen.findByText("WhatsApp number will change too")).toBeInTheDocument();
+    await waitFor(() => expect(whatsapp().value).toBe("868 555 0199"));
+    await save();
+    await waitFor(() => expect(submitted).toHaveLength(1));
+    expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: "868 555 0199", whatsappNumber: "868 555 0199" });
+  });
+
+  it("an emptied phone empties a matching WhatsApp number, and both are sent as cleared", async () => {
+    const { edit, submitted } = await openForm(stored());
+    fireEvent.change(phone(), { target: { value: "" } });
+    expect(await screen.findByText("WhatsApp number will be removed too")).toBeInTheDocument();
+    await waitFor(() => expect(whatsapp().value).toBe(""));
+    await save();
+    await waitFor(() => expect(submitted).toHaveLength(1));
+    expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: null, whatsappNumber: null });
+  });
+
+  it("a phone changed and changed back sends nothing for either", async () => {
+    const { edit, submitted } = await openForm(stored());
+    fireEvent.change(phone(), { target: { value: "+18685550199" } });
+    await waitFor(() => expect(whatsapp().value).toBe("+18685550199"));
+    fireEvent.change(phone(), { target: { value: "+18685550101" } });
+    await waitFor(() => expect(whatsapp().value).toBe("+18685550101"));
+    fireEvent.change(document.getElementById("contact-form-firstName") as HTMLInputElement, { target: { value: "Tess" } });
+    await save();
+    await waitFor(() => expect(submitted).toHaveLength(1));
+    expect(contactUpdateOf(edit, submitted[0])).toEqual({ firstName: "Tess" });
   });
 });
