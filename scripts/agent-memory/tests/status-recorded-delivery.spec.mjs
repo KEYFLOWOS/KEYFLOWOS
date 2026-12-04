@@ -503,3 +503,32 @@ test('GA5-10 (F5): guardAt refuses a shallow clone itself, not only through the 
     fs.rmSync(shallow, { recursive: true, force: true });
   }
 });
+
+// ------------------------------------------------------------------------------------------------ orchestrator review, correctness addendum
+
+test('GA5-11 (M1): a PR merge message counts only for merges before the per-file wave record cutoff', () => {
+  const X = [pk('X-ONE')];
+  const history = [h(1, 'Merge pull request #500 from org/wave/late', { parents: 2, body: 'X-ONE' }), h(2, 'Merge pull request #200 from org/wave/early', { parents: 2, body: 'X-ONE' })];
+  const p = plan(...X);
+  const status = build(p);
+  const run = (prMergeEligible) => lib.namedButNotCounted({ status, verification: ver(), history, firstParent: new Set([sha(1), sha(2)]), prMergeEligible });
+  // Only the early merge is eligible: the late one (a title PR CI never sees) does not fire.
+  assert.deepEqual(run(new Set([sha(2)])).unacknowledged[0].evidence, [{ sha: sha(2), form: 'pr-merge' }]);
+  assert.deepEqual(run(new Set()).unacknowledged, []);
+  // No eligibility set: every first-parent PR merge counts (the stricter reading).
+  assert.equal(run(undefined).unacknowledged[0].evidence.length, 2);
+  // Other forms are unaffected by the cutoff.
+  const t = lib.namedButNotCounted({ status, verification: ver(), history: [h(3, 'test(server): RED X-ONE')], firstParent: new Set(), prMergeEligible: new Set() });
+  assert.deepEqual(hitIds(t), ['X-ONE']);
+});
+
+test('GA5-12 (M1): the cutoff is the first-parent merge that first brought a per-file wave record (PR #419, M212)', async () => {
+  const { PR_MERGE_CUTOFF } = await import('../status.mjs');
+  assert.equal(PR_MERGE_CUTOFF, '1e7df39159519aaf987682dc1c2d0aafc9b49800');
+  if (isShallow()) return; // GA5-06 already proves the refusal there; the history checks below need full history.
+  const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
+  assert.match(git('log', '-1', '--format=%s', PR_MERGE_CUTOFF), /^Merge pull request #419 from \S+\/wave\/v1-wave-m212$/);
+  // Its first parent holds no wave record; its second parent does.
+  assert.equal(git('ls-tree', '--name-only', `${PR_MERGE_CUTOFF}^1`, '--', '.agent-control/waves/'), '');
+  assert.notEqual(git('ls-tree', '--name-only', `${PR_MERGE_CUTOFF}^2`, '--', '.agent-control/waves/'), '');
+});
