@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "a84790b987967e7c13f2ecf100ef713ce52c3fe7",
-  "main_commit_date": "2026-12-04T11:44:33Z",
+  "main_sha": "982dafbf08a27b8df0c8d7c922f027fa410445ff",
+  "main_commit_date": "2026-12-04T11:55:36Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",

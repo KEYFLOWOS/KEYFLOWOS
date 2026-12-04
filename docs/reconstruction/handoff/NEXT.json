@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "a84790b987967e7c13f2ecf100ef713ce52c3fe7"
+  "v1_main_sha": "982dafbf08a27b8df0c8d7c922f027fa410445ff"
  },
  "actions": {
   "claude": {
@@ -529,6 +529,13 @@
     "state": "in-progress"
    }
   ],
+  "RND-STATUS-ID-ALIAS": [
+   {
+    "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
+    "priority": "P1",
+    "state": "needed"
+   }
+  ],
   "unclustered": [
    {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
@@ -795,7 +802,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 15,
-  "follow_ups_todo": 137,
+  "follow_ups_todo": 141,
   "owner_open": 39
  }
 }
