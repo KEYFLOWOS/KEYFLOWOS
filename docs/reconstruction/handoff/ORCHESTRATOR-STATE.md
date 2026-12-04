@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-04 UTC (with docs wave P29) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, confirmed by the owner in the new session's chat). Main `d4e188fa5`
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `d4e188fa5`
 (waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, and P23 #434 to P28 #439, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
@@ -22,7 +22,7 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 | How to brief a worker, review a return, build and merge a wave, ask the owner | `docs/development/agent-memory/` |
 | What happened, in order, with evidence | GitHub issue #273 (active control room; #80 is read-only history) and git history |
 
-## 0. Current state: the next session starts here (2026-12-03)
+## 0. Current state: the next session starts here (2026-12-04)
 
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
@@ -35,12 +35,13 @@ merges only docs-only waves; a code packet or code wave waits until a session th
 In a worktree, a server proof needs the database client generated and the shared packages built first
 (`npx prisma generate` in `packages/db`, then `pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build`);
 without them the build fails and nearly every test file fails to load, which is not a result (2026-12-04, twice).
+A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env` into the worktree root before the suite.
 
 | Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
 | 1 | Ready to build: V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
 | 2 | Ready to build: JOURNEYS-GREEN, the 18 steps still red, as nine packets in order (CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, CLAIM-LOOP web then VAT-BASICS web (both NOT READY in the plan until DECIMALS-SERVER closes or a plan note is recorded), SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, QUICK-SALE-WEB, KEY-JOURNEY-K); the owner questions are answered (D-402 (4) to (8)) | web, two with a server half | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` section 6; its "Not verified" list says what to run first | re-run the step locally before its RED commit |
-| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave (run started 2026-12-04 at `4d6758585` in this session); their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+| 3 | Proof owed: reviews that were read and not run in the previous lane session (`session_017o9EBdXaznxECRGVsz38y9`): P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave (run started 2026-12-04 at `4d6758585` in this session); their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
@@ -48,7 +49,7 @@ accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (first task `trig_01RBFAJhfAPbVSy9TQtU3YeS`; the old session's chain was disabled at the takeover) (each tick is a new task id; find the pending one by name): each tick first schedules
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover) (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -217,10 +218,10 @@ a default took it. Open on 2026-12-03:
   count "on their default until ruled"; read it with this rule.
 - **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
   (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers earlier commits of the
-  docs branch for wave P29, which held site-level detail of RND-P before a security review moved it to the private
-  brief (follow-up FU-DOCS-P29-ORPHAN-COMMITS; the owner holds the ids, handed over in chat by the previous session).
-- **Lesson (2026-12-04):** a record about an unmetered or unguarded path is reviewed by the security lens BEFORE its
-  branch is pushed. A public branch cannot be unpublished; a rebuild only removes the ref.
+  docs branch for wave P29 (follow-up FU-DOCS-P29-ORPHAN-COMMITS; detail and ids with the owner).
+- **Lesson (2026-12-04):** a record about an open gap is reviewed by the security lens BEFORE its
+  branch is pushed; site-level detail of an open gap goes to a private brief held by the owner, and the public
+  ledger never says where such detail was. A public branch cannot be unpublished; a rebuild only removes the ref.
 - **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
   well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts

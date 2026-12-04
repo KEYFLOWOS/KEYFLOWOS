@@ -981,7 +981,7 @@
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
     "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending",
     "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name",
-    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, confirmed by the owner in the new session); the old chain disabled, a new chain started (first task trig_01RBFAJhfAPbVSy9TQtU3YeS, 2026-12-04T03:20Z)"
+    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, owner confirmation #273 7397709872); the old chain disabled, a new chain started (first tick 2026-12-04T03:20Z)"
    ],
    "blocked_by": [],
    "aliases": [
@@ -3021,7 +3021,7 @@
   },
   {
    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
-   "title": "Meter the services that still call the model gateway outside the usage service: 30 call sites in 17 files (16 live); the spend caps on main do not cover them (the P443 RETURN #273 7387561718 said otherwise); see RND-P",
+   "title": "Meter the services that still call the model gateway outside the usage service (RND-P packets B and C; packet A, the census, is FU-KEY-DIRECT-GATEWAY-METERING-A): 30 call sites in 17 files (16 live); the spend caps on main do not cover them (the P443 RETURN #273 7387561718 said otherwise); see RND-P",
    "lane": "server",
    "size": "M",
    "priority": "P1",
@@ -3032,6 +3032,21 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
     "recommendation": "three server packets after P443 R3 merges (RND-P section 6; site-level detail in the private brief RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md): A a shrink-only census of direct gateway callers (S, the guard, first; may proceed once P443 R3 is merged); B the live sites behind the usage service with declared labels and the bounds of RND-P (M; blocked on OQ-RND-P-01 and OQ-RND-P-02); C the sites no test reaches removed and the two spend tables reconciled exactly (S to M; the KEY Cortex document service is pinned by Release 0 evidence: kept, never deleted, and put behind the usage service in B; the second half needs P441). Metering stays in the usage service, not inside the gateway"
+   }
+  },
+  {
+   "id": "FU-KEY-DIRECT-GATEWAY-METERING-A",
+   "title": "RND-P packet A: shrink-only census of direct model-gateway callers (the guard first; no behaviour change; the matcher unwraps receiver casts, including to any). Starts once P443 R3 is merged; needs no owner answer",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "P29 correctness review (split of FU-KEY-DIRECT-GATEWAY-METERING)",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-P-KEY-DIRECT-GATEWAY-METERING",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
+    "recommendation": "RND-P section 6, packet A"
    }
   },
   {
@@ -3077,7 +3092,7 @@
   },
   {
    "id": "FU-DOCS-P29-ORPHAN-COMMITS",
-   "title": "Earlier commits of the docs branch for wave P29 held site-level detail that a security review moved to a private brief; the branch was rebuilt, no ref points at them, but they may stay fetchable from the public remote by id. Owner call: ask GitHub to purge them (with the P161 one), or accept",
+   "title": "Earlier commits of the docs branch for wave P29 to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
    "lane": "gate",
    "size": "S",
    "priority": "P1",

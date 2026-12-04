@@ -27,12 +27,14 @@ Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Follow
 - Class level, lines 36-37: `@Controller('/api/v1/cortex')`, `@UseGuards(AuthGuard, BusinessGuard)`. No
   `ModuleScopeGuard` at class level. The four audit handlers carry no method guard and no `@RequireModuleScope`.
 
-| Handler (line) | Path | Returns | Reads |
-| --- | --- | --- | --- |
-| `auditDecisions` (141-156) | `audit/decisions` | `total`, `blocked`, the 50 latest rows whole | `autonomy_verdicts`: action key, allowed, tier, confidence, reason, rule trace, outcome, proposal id (`schema.prisma:7886-7907`) |
-| `auditValues` (158-165) | `audit/values` | `constraints`, `drift` | `value_constraints`: value key, weight, evidence count, source, examples (`value-learning.service.ts:69-87`) |
-| `auditAssessment` (167-174) | `audit/assessment` | `report`, `compliance` | counts over verdicts, AI memory and knowledge sources (`self-assessment.service.ts:25-33`); the static compliance map (`compliance-map.service.ts:81`) |
-| `auditAcceptance` (176-183) | `audit/acceptance` | `scenario`, `result` | the last week's verdicts (`digital-employee-acceptance.service.ts:45-48`) |
+| Handler | Data class |
+| --- | --- |
+| `auditDecisions` | KEY's autonomy verdicts |
+| `auditValues` | the business's learned value constraints |
+| `auditAssessment` | the business's self-assessment and compliance map |
+| `auditAcceptance` | the digital-employee acceptance result |
+
+Paths: `REST-READ-SCOPE-CENSUS.md:861-864`.
 
 - **Why this is owner and admin governance data.** Verdicts show what KEY was allowed or refused to do, with the
   reason text and rule trace; reasons can state money (RND-M section 1.2, D-234). Value constraints are the
@@ -43,14 +45,11 @@ Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Follow
 
 ### 1.2 Who can call them today
 
-- `BusinessGuard` (`core/auth/business.guard.ts:114-156`) resolves the business with `resolveRequestBusinessId`
-  (params, then body, then query; first non-empty string; `core/auth/request-business-id.ts:33-39`) and admits any
-  user with a membership row (`userCanAccessBusiness`, lines 30-34). Role and scope are not read.
-- The handlers take `@GuardedBusinessId()`, the same resolver (`request-business-id.ts:48-50`), and run under
-  `inGuardedTenant` (controller 87-95). So the business is the guarded one. SUPER_ADMIN passes the guard and is
-  refused in the handler when no business is named (55-58).
-- **Result:** every member of the business gets 200 on all four routes. The Release 0 suite proves this for a
-  default STAFF member (`test/cortex-audit-tenant.integration.test.ts:344`, `450`, `579`, `599`, `630`).
+- `BusinessGuard` admits any member of the business; role and scope are not read. The handlers bind the guarded
+  business (`@GuardedBusinessId()`, R0-34), so tenancy is sound: the gap is inside one business.
+- **Result:** any member of the business can read all four routes, as the census row says. The Release 0 tenancy
+  suite for these routes (`test/cortex-audit-tenant.integration.test.ts`) uses a default STAFF member as its
+  second actor (section 2).
 
 ### 1.3 The web app
 
@@ -78,7 +77,7 @@ Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Follow
 ## 3. Prior art inside the repo
 
 - **BUG-065** (browser sweep; packet SWP-SEC-AUDIT-TRUTH, `V1-PLAN-RECUT.json:1205-1227`): a STAFF member with
-  settings `none` could run the security audit GET. Fixed in `af18371d6` with exactly this pattern:
+  settings `none` could run the security audit GET. Fixed in packet commit `af18371d6`, landed on main as `6465ee598`, with exactly this pattern:
   `security-audit.controller.ts:9` `@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)` plus
   `@RequireModuleScope('settings', 'read')`. Its test is the model for ours:
   `test/security-audit-truth.integration.test.ts:491-530` (default STAFF 403 before anything is read, explicit map
@@ -179,8 +178,8 @@ amendment. The census names `settings:admin`, and governance settings already us
   - D-398: this record first. D-265: a packet that edits a bound suite runs Release 0 itself.
   - D-402 (1): no Release 0 amendment without the owner's word; its one amended case is the model (one named
     edit, reviewed like code, titles and manifest strings untouched).
-  - D-388: reuse the one general guard and decorator; no route-local check.
-  - D-63: rows map to canonical module scopes; what has no mapped scope is OWNER/ADMIN only.
+  - D-388, by analogy: reuse the one general guard and decorator; no route-local check.
+  - D-63, by analogy: rows map to canonical module scopes; what has no mapped scope is OWNER/ADMIN only.
   - D-100 and D-234: money signals and sales-derived data need `revenue:read`. The admin scope does not replace
     that: an admin with explicit revenue `none` still needs the projection of RND-M section 6.2.
   - D-114, D-140: an explicit scope map binds ADMIN and OWNER too; the test has that fixture.
@@ -192,7 +191,7 @@ amendment. The census names `settings:admin`, and governance settings already us
   `applied` row must name the scope the route really carries (534-549).
 - **Rows 861-864:** disposition `open` becomes `applied`, reason `settings:admin` plus the packet id, in the
   wording of rows 911-913. Row 865 is unchanged. The section heading keeps `(5)`.
-- **Line 27** (High-Priority finding): mark RESOLVED with the packet id.
+- **Line 21** (High-Priority finding): mark RESOLVED with the packet id.
 - **Summary arithmetic (lines 29-47):** enforced member GET 329 to **333**; membership-only GET 587 to **583**;
   total rows stay **606** (583 + 5 SSE + 18 pinned enforced, was 587 + 5 + 14); table `applied` 9 to **13**, `open`
   429 to **425**. The spec checks the summary table's grammar only, not its numbers, so the builder must do this

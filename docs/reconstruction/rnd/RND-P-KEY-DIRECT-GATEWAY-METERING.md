@@ -40,7 +40,7 @@ start with another root.
 - **Two tables.** The usage service writes `AiUsageLog`. The gateway writes the cost table `LLMProviderCost`. A
   call through the door writes one row in each. A direct call writes no usage log row.
 - **Main.** Spend for a cap is the usage log alone (`ai/model-gateway.service.ts:2043-2060`), so the caps do not
-  cover direct calls. Main also does not refuse a dispatch over a business cap. The unmerged P441 branch takes a
+  cover direct calls. Cap enforcement at dispatch is checked in packet A's census. The unmerged P441 branch takes a
   `max` over both tables, which undercounts because they hold partly different rows (P441 review, minor 2).
 - **Who it affects.** A business on a capped plan, one that set its own spend cap (D-400), and the platform.
 
@@ -61,7 +61,7 @@ start with another root.
   falls back to the gateway at two places. So "the usage service is the only caller of the gateway" is not yet
   true there. If P443 R3 keeps the fallback, packet A's census finds 32 sites, not 30.
 - **P444** (unmerged) adds a run budget, `maxModelCallsPerTurn`.
-- **Rulings.** D-400: the business sets spend caps. D-402 (1): no edits to Release 0 bound suites, and
+- **Rulings.** D-400: the business sets spend caps. D-402 (1), applied by analogy: no edits to Release 0 bound suites, and
   `ai/model-gateway.service.spec.ts` is bound. No ruling says who pays for background AI work (OQ-RND-P-02).
 
 ## 4. Prior art outside the repo
@@ -91,7 +91,7 @@ One seam, yes. Inside the gateway class, no: the accounting lives one layer up a
 - **(b) A per-action cap on extra model calls.** The intended bound is the run budget of P444,
   `maxModelCallsPerTurn`. P444 is unmerged. Packet B depends on it or carries its own cap.
 - **(c) A ceiling on background system work** that does not depend on the business having set a spend cap. Today
-  the only bound is a per-business rate limit, and main does not refuse over a business cap. One background site
+  the bound is a per-business rate limit. One background site
   has a per-run bound; it stays and is pinned (private brief).
 
 Also to close: no optional injection of the usage service and no direct fallback; a member's refusal reaches the
@@ -105,7 +105,8 @@ All wait for P443 R3 to merge. C2 also needs P441 on main. Order A, B, C.
 proceed once P443 R3 is merged; it needs no owner answer.**
 - **RED:** new `apps/server/src/modules/ai/gateway-direct-caller-census.spec.ts`. With the TypeScript AST it finds
   every non-test call to `complete` or `streamComplete` on a property typed `ModelGatewayService`, outside
-  `ai-usage.service.ts`. The findings must equal the registry in a new `gateway-direct-caller-census.ts`, by file,
+  `ai-usage.service.ts`. The matcher unwraps parentheses and `as` or `<>` casts on the receiver (some sites cast the
+  injected gateway to `any`), and a RED case pins a receiver cast to `any`. The findings must equal the registry in a new `gateway-direct-caller-census.ts`, by file,
   method and count. At least one receiver must resolve. Fails on main: the registry does not exist.
 - **GREEN:** the registry lands with the sites found: 30, or 32 if the pipeline fallback of P443 remains. It holds
   file, method and count only. A new caller fails. A removed caller whose entry stays fails. Proof per D-265.
@@ -148,8 +149,8 @@ proceed once P443 R3 is merged; it needs no owner answer.**
 The direct-caller census of packet A, modelled on `ai/direct-provider-census.spec.ts` and
 `ai/strict-tool-caller-census.spec.ts`. From packet C its registry is empty except entries with a named reason, so
 any new direct caller fails CI. **Limits:** it resolves the receiver by the declared type of a constructor
-parameter in the same file. It misses a gateway passed as an argument, held in an inferred local, or reached by
-element access. The runtime stamp of C2 is the backstop.
+parameter in the same file. It unwraps casts on the receiver, including a cast to `any`. It misses a gateway passed as an argument, held in an
+inferred local, or reached by element access. The runtime stamp of C2 is the backstop.
 
 ## 8. Owner questions
 
