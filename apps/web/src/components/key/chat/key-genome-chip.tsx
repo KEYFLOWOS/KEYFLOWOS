@@ -9,6 +9,7 @@ import { openGenomeConversation, GENOME_SESSION_ID } from "./open-genome-convers
 import { getGenome, type GenomeIntegrityResult } from "@/lib/api/business-genome";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { Badge } from "@/components/ui-v2/badge";
+import { isServedScore } from "@/lib/genome-withheld";
 
 interface KeyGenomeChipProps {
   surface: "page" | "drawer";
@@ -34,7 +35,8 @@ export function KeyGenomeChip({ surface }: KeyGenomeChipProps) {
   }, []);
 
   const ready = genome?.threePillarMinimumMet ?? false;
-  const integrity = genome ? Math.round(genome.genomeIntegrity ?? 0) : null;
+  // FU-GENOME-SURFACES-REVENUE (D-233): a withheld integrity (null) is not shown as 0%; the chip says "Genome".
+  const integrity = genome && isServedScore(genome.genomeIntegrity) ? Math.round(genome.genomeIntegrity) : null;
   const active = chat.activeSessionId === GENOME_SESSION_ID;
 
   return (

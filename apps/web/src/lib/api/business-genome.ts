@@ -36,14 +36,16 @@ export interface DnaSectionScore {
 }
 
 export interface GenomeIntegrityResult {
-  genomeIntegrity: number;
-  genomeDnaScores: Record<DnaSectionKey, number>;
-  genomeDnaConfidence: Record<DnaSectionKey, number>;
-  genomeStage: GenomeStage;
+  /** null: withheld from a member without revenue read (D-233); named in withheldForRevenue. The DNA maps then carry no financial or sales key. */
+  genomeIntegrity: number | null;
+  genomeDnaScores: Partial<Record<DnaSectionKey, number>>;
+  genomeDnaConfidence: Partial<Record<DnaSectionKey, number>>;
+  genomeStage: GenomeStage | null;
   threePillarMinimumMet: boolean;
   dnaSections: DnaSectionScore[];
-  executiveReadinessScore: number;
+  executiveReadinessScore: number | null;
   readinessBreakdown: Record<string, number>;
+  withheldForRevenue?: string[];
 }
 
 export interface GenomeRecommendation {
@@ -55,13 +57,15 @@ export interface GenomeRecommendation {
 }
 
 export interface GenomeIntegritySummary {
-  genomeIntegrity: number;
-  genomeDnaScores: Record<DnaSectionKey, number>;
-  genomeDnaConfidence: Record<DnaSectionKey, number>;
-  genomeStage: GenomeStage;
+  /** null: withheld from a member without revenue read (D-233); named in withheldForRevenue. The DNA maps then carry no financial or sales key. */
+  genomeIntegrity: number | null;
+  genomeDnaScores: Partial<Record<DnaSectionKey, number>>;
+  genomeDnaConfidence: Partial<Record<DnaSectionKey, number>>;
+  genomeStage: GenomeStage | null;
   threePillarMinimumMet: boolean;
-  executiveReadinessScore: number;
+  executiveReadinessScore: number | null;
   readinessBreakdown: Record<string, number>;
+  withheldForRevenue?: string[];
 }
 
 export interface ThreePillarStatus {
@@ -334,11 +338,12 @@ export interface ConstitutionVersion {
 export interface ConstitutionStaleness {
   stale: boolean;
   reason: string;
-  currentGenomeIntegrity: number;
+  /** null: withheld from a member without revenue read (D-233), with every composite below. */
+  currentGenomeIntegrity: number | null;
   constitutionGenomeIntegrity: number | null;
-  currentExecutiveReadiness?: number;
+  currentExecutiveReadiness?: number | null;
   constitutionExecutiveReadiness?: number | null;
-  currentGenomeStage?: string;
+  currentGenomeStage?: string | null;
   constitutionGenomeStage?: string | null;
 }
 
@@ -1896,6 +1901,8 @@ export interface GenomeGrowthChannel {
   sourceEntityId?: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Names monthlyBudget, targetCac and targetConversionRate when withheld from a member without revenue read (D-234). */
+  withheldForRevenue?: string[];
 }
 
 export interface GenomeContentStrategy {
@@ -1918,7 +1925,8 @@ export interface GenomeMarketingGrowthChannelMixItem {
   channelKey: string;
   label: string;
   channelType: 'owned' | 'earned' | 'paid';
-  sharePercent: number;
+  /** null: withheld from a member without revenue read (D-234). */
+  sharePercent: number | null;
   status: 'ACTIVE' | 'TESTING' | 'PAUSED' | 'DEPRECATED';
 }
 
@@ -1930,15 +1938,17 @@ export interface GenomeMarketingGrowthSnapshot {
   leadVolumeEstimate?: number | null;
   blendedCac?: number | null;
   contentConsistencyScore: number;
-  channelDiversificationScore: number;
+  /** null: withheld from a member without revenue read (D-234), with the CAC, lead volume, conversion and shares. */
+  channelDiversificationScore: number | null;
   funnelConversionEstimate?: number | null;
-  overallRisk: GenomeMarketingGrowthRiskLevel;
+  overallRisk: GenomeMarketingGrowthRiskLevel | null;
   missingInputs: string[];
   warnings: GenomeMarketingGrowthWarning[];
   recommendations: GenomeMarketingGrowthRecommendation[];
   signalsGeneratedAt?: string | null;
   recommendationsGeneratedAt?: string | null;
   computedAt: string;
+  withheldForRevenue?: string[];
 }
 
 export interface CreateGenomeGrowthChannelInput {
