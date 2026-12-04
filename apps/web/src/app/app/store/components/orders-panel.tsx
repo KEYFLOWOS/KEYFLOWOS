@@ -484,7 +484,7 @@ export function OrdersPanel() {
 
       {orders.some((o) => o.moneyWithheld) && <MoneyWithheldNote />}
 
-      <div className="space-y-2">
+      <div className="space-y-2" role={!loading && filtered.length > 0 ? "list" : undefined}>
         {loading ? (
           <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
             <p className="text-sm text-muted-foreground">Loading orders…</p>
@@ -497,8 +497,11 @@ export function OrdersPanel() {
           </div>
         ) : (
           filtered.map((order, idx) => (
+            // SALES-ORDERS-TAB (journey G7): each order is one list item, the one block that holds its number,
+            // customer, items and total. Inside it, the column that names the order is a span, so no inner block
+            // holds the number and the items without the total.
+            <div key={order.id} role="listitem">
             <motion.button
-              key={order.id}
               type="button"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -510,7 +513,7 @@ export function OrdersPanel() {
               <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "hsl(var(--kf-accent1)/0.08)" }}>
                 <Package className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
               </div>
-              <div className="flex-1 min-w-0">
+              <span className="block flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
                   <span className="text-xs font-bold">{order.ref}</span>
                   <StatusBadge status={order.status} variant="filled" size="sm" />
@@ -524,11 +527,11 @@ export function OrdersPanel() {
                 </div>
                 {/* SALES-ORDERS-TAB (journey G7): the row names what was ordered, not only how many lines. */}
                 {order.items.length > 0 && (
-                  <p className="text-[11px] text-muted-foreground truncate">
+                  <span className="block text-[11px] text-muted-foreground truncate">
                     {order.items.map((item) => `${item.name} × ${item.quantity}`).join(", ")}
-                  </p>
+                  </span>
                 )}
-              </div>
+              </span>
               {order.total != null && (
                 <div className="text-right flex-shrink-0">
                   <p className="text-sm font-bold">{formatCurrency(order.total, order.currency)}</p>
@@ -537,6 +540,7 @@ export function OrdersPanel() {
               )}
               <ChevronRight className="w-4 h-4 text-muted-foreground/30 flex-shrink-0" />
             </motion.button>
+            </div>
           ))
         )}
       </div>
