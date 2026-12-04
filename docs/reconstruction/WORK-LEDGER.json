@@ -3289,6 +3289,45 @@
     "cluster": null,
     "state": "not_needed"
    },
+   "id": "FU-STATUS-GENOME-ID-ALIAS",
+   "title": "Status derivation: the plan id FU-GENOME-SURFACES-REVENUE was built and merged (#445) under the ledger id V1-GENOME-SURFACES-REVENUE, so V1-STATUS still shows it todo and NEXT.md offers it; map the alias or record the done commit so it reads done",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P2",
+   "source": "P31 fix pass, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-KEY-PASTE-BOX-MINORS",
+   "title": "KEY paste box minors: bare clock times read as 24h; 'next <day>'; negation only directly before a date; fraction-like numeric dates and typed years; AI-tools flag cached per tab; fixed discount uncapped against the subtotal (server refuses); box text kept after a business switch; 10k vs 5k character limit; RevenueComposer does not pass businessId",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "KEY-PASTE-BOX round-2 reviews, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-BOOKING-PAY-METHOD-MINORS",
+   "title": "Booking page payment method minors: custom refusal text only when a method was chosen; tests that pin the pay-link check (off-site and malformed links not followed) and the more-than-one-link case; a PayPal mixed-cart test; share the pay-link check with OrderConfirmation; scope the e2e text check",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
    "id": "FU-SERVER-TEST-LINT-HEADROOM",
    "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
    "lane": "gate",

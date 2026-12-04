@@ -614,6 +614,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-STATUS-GENOME-ID-ALIAS",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-STORE-DETAIL-STEPPER-CAP",
     "priority": "P2",
     "state": "needed"
@@ -632,6 +637,11 @@
     "id": "FU-APCR-PWSH-DETECT",
     "priority": "P3",
     "state": "needed"
+   },
+   {
+    "id": "FU-BOOKING-PAY-METHOD-MINORS",
+    "priority": "P3",
+    "state": "not_needed"
    },
    {
     "id": "FU-CAL-CANCEL-QUESTION",
@@ -684,6 +694,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-KEY-PASTE-BOX-MINORS",
+    "priority": "P3",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-KTDH-DETECTOR-RESIDUALS",
     "priority": "P3",
     "state": "needed"
@@ -728,7 +743,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 20,
-  "follow_ups_todo": 139,
+  "follow_ups_todo": 142,
   "owner_open": 30
  }
 }

@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1163.5,
+  "points_remaining": 1166.5,
   "points_done": 421.5,
-  "pct_done": 26.6
+  "pct_done": 26.5
  },
  "milestones": [
   {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 189,
+   "packets_remaining": 192,
    "packets_done": 4,
-   "points_remaining": 193.5,
+   "points_remaining": 196.5,
    "points_remaining_range": [
-    193.5,
-    193.5
+    196.5,
+    196.5
    ],
    "points_done": 4,
    "pct_done": 2,
    "build_weeks": [
     1.5,
-    3.8
+    3.9
    ],
    "beta_weeks": [
     0,
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-02-02",
-    "latest": "2027-04-19"
+    "latest": "2027-04-20"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-20",
-    "latest": "2027-07-30"
+    "latest": "2027-07-31"
    }
   },
   {
