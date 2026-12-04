@@ -26,7 +26,7 @@
   ]
  },
  "total": {
-  "points_remaining": 1169,
+  "points_remaining": 1166,
   "points_done": 425.5,
   "pct_done": 26.7
  },
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 15,
+   "in_flight": 18,
    "uncertain_done": 7,
-   "owner_questions_open": 43,
+   "owner_questions_open": 28,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 201,
+   "packets_remaining": 197,
    "packets_done": 4,
-   "points_remaining": 203,
+   "points_remaining": 200,
    "points_remaining_range": [
-    203,
-    203
+    200,
+    200
    ],
    "points_done": 4,
-   "pct_done": 1.9,
+   "pct_done": 2,
    "build_weeks": [
     1.6,
-    4
+    3.9
    ],
    "beta_weeks": [
     0,
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-02-02",
-    "latest": "2027-04-20"
+    "latest": "2027-04-19"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-20",
-    "latest": "2027-07-31"
+    "latest": "2027-07-30"
    }
   },
   {
