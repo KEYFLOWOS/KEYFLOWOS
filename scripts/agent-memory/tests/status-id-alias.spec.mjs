@@ -154,3 +154,40 @@ test('SIA-08: without a ledger nothing changes (the alias route is additive)', (
   assert.equal(r.derived_from, 'no-evidence');
   assert.equal(r.via, undefined);
 });
+
+test('SIA-09: the ledger is a status input: a write is refused while the tree and the ref disagree on it', async () => {
+  const { execFileSync, spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  const repo = fs.mkdtempSync(path.join(tmpdir(), 'kf-alias-input-'));
+  const env = { ...process.env, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.com' };
+  const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', env }).trim();
+  const put = (rel, v) => {
+    fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
+    fs.writeFileSync(path.join(repo, rel), typeof v === 'string' ? v : `${JSON.stringify(v, null, 1)}\n`);
+  };
+  try {
+    git('init', '-q', '-b', 'main');
+    git('config', 'core.autocrlf', 'false');
+    put('docs/reconstruction/V1-PLAN-RECUT.json', { _about: { snapshot: '2026-12-01' }, ...plan(pk('X-POLICY', { files: ['apps/server/a.ts'] })) });
+    put('docs/reconstruction/handoff/V1-VERIFICATION.json', { _about: {}, checks: [] });
+    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P9', ['X-POLICY'])));
+    git('add', '.');
+    git('commit', '-q', '-m', 'chore: init');
+    put('apps/server/a.ts', 'export const a = 1;\n');
+    git('add', '.');
+    git('commit', '-q', '-m', 'fix(core): P9 R2 — close it');
+    const script = path.join(here, '..', 'status.mjs');
+    // The ledger at the ref is read: X-POLICY is done through P9.
+    const ok = spawnSync(process.execPath, [script, '--ref', 'main'], { cwd: repo, encoding: 'utf8' });
+    assert.equal(ok.status, 0, ok.stderr);
+    const written = JSON.parse(fs.readFileSync(path.join(repo, 'docs/reconstruction/handoff/V1-STATUS.json'), 'utf8'));
+    assert.equal(written.packets.find((r) => r.id === 'X-POLICY').status, 'done');
+    // An uncommitted ledger edit: refused, and the ledger is named.
+    put('docs/reconstruction/WORK-LEDGER.json', ledgerOf(row('P10', ['X-POLICY'])));
+    const r = spawnSync(process.execPath, [script, '--ref', 'main'], { cwd: repo, encoding: 'utf8' });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /WORK-LEDGER\.json differs/);
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
+});
