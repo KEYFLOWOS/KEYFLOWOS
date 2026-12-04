@@ -35,6 +35,23 @@
  *   GA5-07  CI runs the guard on full history (FU-STATUS-CHECK-IN-CI): the gate-ledgers job checks out with
  *           fetch-depth: 0 and runs status.mjs --guard --ref HEAD.
  *   GA5-08  the acknowledgement list is registered in ledger-sizes.mjs with direction 'shrink'.
+ *
+ * FU-G-ALIAS-5-PENDING-WAVE (RND-G-ALIAS-5-PENDING-WAVE). A wave's record counts its commits only once the wave's merge
+ * is on the ref's first-parent line, so at the wave's own PR head the guard fired on the wave's own RED test. The guard
+ * now leaves out the commits an unmerged wave will deliver (reviewed_head minus the base line) for the packets its
+ * record lists. The status is not changed, and everything else still fires.
+ *
+ *   GA5-14  a pending wave: the guard passes at the wave branch head and at the pull request's merge commit
+ *           ("Merge <head> into <base>"); the status still reads the packet todo; the CLI says what it left out.
+ *   GA5-15  negative controls, each still fires: evidence after reviewed_head, a packet the record does not list, a
+ *           reviewed_head that is not an ancestor of the ref (or not a full sha, or off the first-parent line), a
+ *           record with no usable fields, a file name that disagrees with wave_branch, a docs wave.
+ *   GA5-16  abuse: a record cannot excuse history the base line holds (a reviewed_head on old main, old evidence under
+ *           a new reviewed_head, the base of a pull request's merge commit), and main is never excused (a stale
+ *           unmerged record whose commits a PR merge brought, or a ref that is origin/main itself).
+ *   GA5-17  once the wave is merged nothing changes: the merged record decides (done through the wave route, or the
+ *           guard fires on main, the wave's own RED test included).
+ *   GA5-18  namedButNotCounted leaves out exactly the listed (packet, commit) pairs and reports them.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -611,4 +628,239 @@ test('GA5-13 (M1): guardAt applies the cutoff: a PR merge from the cutoff on is 
   } finally {
     fs.rmSync(f.repo, { recursive: true, force: true });
   }
+});
+
+// ------------------------------------------------------------------------------------------------ FU-G-ALIAS-5-PENDING-WAVE
+
+const REC = (name = 'v1-w') => `.agent-control/waves/${name}.yaml`;
+const recText = ({ branch = 'wave/v1-w', reviewed, packets = ['X-ONE'], kind = null }) =>
+  [`wave_branch: "${branch}"`, `reviewed_head: "${reviewed}"`, 'control_room_issue: 273', ...(kind ? [`kind: "${kind}"`] : []), 'packets:', ...packets.map((p) => `  - "${p}"`), ''].join('\n');
+
+/**
+ * main holds one PR merge (optionally of a wave whose RED test names X-ONE: old history). wave/v1-w is cut from it and
+ * holds a RED test naming X-ONE and a fix that names no id. `record(opts)` commits the wave's record on top.
+ */
+function pendingFixture({ oldEvidence = false, fixTouches = 'apps/server/x-one.ts' } = {}) {
+  const f = fixtureRepo({ packets: [pk('X-ONE'), pk('Y-TWO')] });
+  f.git('checkout', '-q', '-b', 'wave/v1-old');
+  const old = f.commit(oldEvidence ? 'test(server): RED X-ONE, an old proof' : 'chore: old work', 'apps/server/old.spec.ts');
+  f.git('checkout', '-q', 'main');
+  f.git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1 from org/wave/v1-old', 'wave/v1-old');
+  const base = f.git('rev-parse', 'HEAD');
+  f.git('checkout', '-q', '-b', 'wave/v1-w');
+  const red = f.commit('test(server): RED X-ONE', 'apps/server/x-one.spec.ts');
+  const fix = f.commit('fix(server): the thing works', fixTouches);
+  const record = (opts = {}) => f.commit('wave: record at the reviewed head', REC(opts.name), recText({ reviewed: fix, ...opts }));
+  /** The commit GitHub builds for a pull request: "Merge <head> into <base>", first parent the base. */
+  const prMergeCommit = () => {
+    const head = f.git('rev-parse', 'wave/v1-w');
+    f.git('checkout', '-q', '--detach', 'main');
+    f.git('merge', '-q', '--no-ff', '-m', `Merge ${head} into ${f.git('rev-parse', 'main')}`, head);
+    return f.git('rev-parse', 'HEAD');
+  };
+  /** The admitted merge on main. */
+  const admit = (title = 'Merge pull request #2 from org/wave/v1-w') => {
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--no-ff', '-m', title, 'wave/v1-w');
+    return f.git('rev-parse', 'HEAD');
+  };
+  return { ...f, old, base, red, fix, record, prMergeCommit, admit };
+}
+const evidenceOf = (g, id = 'X-ONE') => (g.unacknowledged.find((x) => x.id === id)?.evidence ?? []).map((e) => e.sha);
+const rm = (f) => fs.rmSync(f.repo, { recursive: true, force: true });
+
+test('GA5-14: a pending wave is not a hit at its branch head or at the pull request merge commit; the status is unchanged', async () => {
+  const { guardAt, generate } = await import('../status.mjs');
+  const f = pendingFixture();
+  try {
+    // Before the record exists the wave's own RED test fires (today's behaviour, kept).
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), [f.red]);
+    f.record();
+    const g = guardAt(f.repo, 'wave/v1-w');
+    assert.deepEqual(g.unacknowledged, [], JSON.stringify(g.unacknowledged));
+    assert.deepEqual(g.errors, []);
+    assert.deepEqual(g.pending, [{ id: 'X-ONE', wave: 'v1-w', evidence: [{ sha: f.red, form: 'test' }] }]);
+    // The excuse is the guard's only: the status at the wave head still reads the packet todo.
+    const row = generate(f.repo, 'wave/v1-w').packets.find((r) => r.id === 'X-ONE');
+    assert.equal(row.status, 'todo', JSON.stringify(row));
+    // The CLI passes and says what it left out.
+    const cli = runStatus(f.repo, ['--guard', '--ref', 'wave/v1-w']);
+    assert.equal(cli.status, 0, cli.stdout + cli.stderr);
+    assert.match(cli.stdout, new RegExp(`X-ONE[^\\n]*test ${f.red.slice(0, 9)}[^\\n]*v1-w`));
+    assert.match(cli.stdout, /G-ALIAS-5 passes/);
+    // The pull request's merge commit, as CI checks it out: first parent the base, second the wave head.
+    const pr = f.prMergeCommit();
+    const g2 = guardAt(f.repo, pr);
+    assert.deepEqual(g2.unacknowledged, [], JSON.stringify(g2.unacknowledged));
+    assert.deepEqual(g2.pending.map((x) => x.id), ['X-ONE']);
+    assert.equal(generate(f.repo, pr).packets.find((r) => r.id === 'X-ONE').status, 'todo');
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-15: negative controls: everything outside the pending wave still fires', async () => {
+  const { guardAt } = await import('../status.mjs');
+  const each = (why, arrange, expected) => {
+    const f = pendingFixture();
+    try {
+      const want = expected(f, arrange(f));
+      assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')).sort(), want.sort(), why);
+    } finally {
+      rm(f);
+    }
+  };
+  // A commit after reviewed_head was not reviewed: it fires, and only it.
+  each('evidence after reviewed_head', (f) => {
+    f.record();
+    return f.commit('test(server): RED X-ONE again, after the review', 'apps/server/late.spec.ts');
+  }, (f, late) => [late]);
+  each('a packet the record does not list', (f) => f.record({ packets: ['Y-TWO'] }), (f) => [f.red]);
+  each('a listed id that only resembles the packet (V1- form)', (f) => f.record({ packets: ['V1-X-ONE'] }), (f) => [f.red]);
+  each('a reviewed_head that is not an ancestor of the ref', (f) => {
+    f.git('checkout', '-q', '-b', 'side', 'main');
+    const side = f.commit('chore: elsewhere');
+    f.git('checkout', '-q', 'wave/v1-w');
+    f.record({ reviewed: side });
+  }, (f) => [f.red]);
+  each('a reviewed_head that is not a commit of this repo', (f) => f.record({ reviewed: 'a'.repeat(40) }), (f) => [f.red]);
+  each('a reviewed_head that is not a full sha', (f) => f.record({ reviewed: f.fix.slice(0, 12) }), (f) => [f.red]);
+  each('a reviewed_head off the first-parent line (merged in from a side branch)', (f) => {
+    f.git('checkout', '-q', '-b', 'side', 'main');
+    const side = f.commit('test(server): RED X-ONE on a side branch', 'apps/server/side.spec.ts');
+    f.git('checkout', '-q', 'wave/v1-w');
+    f.git('merge', '-q', '--no-ff', '-m', "Merge branch 'side' into wave/v1-w", 'side');
+    f.record({ reviewed: side });
+    return side;
+  }, (f, side) => [f.red, side]);
+  each('a record with no reviewed_head and no packets', (f) => f.commit('wave: record', REC(), 'wave_branch: "wave/v1-w"\ncontrol_room_issue: 273\n'), (f) => [f.red]);
+  each('packets that is not a list', (f) => f.commit('wave: record', REC(), `wave_branch: "wave/v1-w"\nreviewed_head: "${f.fix}"\npackets: "X-ONE"\n`), (f) => [f.red]);
+  each('a file name that disagrees with wave_branch', (f) => f.record({ name: 'v1-other' }), (f) => [f.red]);
+  each('a wave_branch that disagrees with the file name', (f) => f.record({ branch: 'wave/v1-other' }), (f) => [f.red]);
+  each('a docs wave', (f) => f.record({ kind: 'docs' }), (f) => [f.red]);
+  // A record that does not parse stops the script, as before: never a pass.
+  const f = pendingFixture();
+  try {
+    f.commit('wave: record', REC(), 'wave_branch: [unclosed\n\t- x: {a: 1}\n');
+    const r = runStatus(f.repo, ['--guard', '--ref', 'wave/v1-w']);
+    assert.notEqual(r.status, 0, r.stdout + r.stderr);
+    assert.doesNotMatch(r.stdout, /G-ALIAS-5 passes/);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-16: a record cannot excuse what the base line holds, and main is never excused', async () => {
+  const { guardAt } = await import('../status.mjs');
+  // Old evidence on main under a new, honest reviewed_head: the old commit fires, the wave's own does not.
+  let f = pendingFixture({ oldEvidence: true });
+  try {
+    f.record();
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), [f.old]);
+    // The same at the pull request's merge commit: its first parent is the base line.
+    assert.deepEqual(evidenceOf(guardAt(f.repo, f.prMergeCommit())), [f.old]);
+  } finally {
+    rm(f);
+  }
+  // reviewed_head pointing at old main (the base merge itself, or the old commit under it) excuses nothing.
+  for (const pick of ['base', 'old']) {
+    f = pendingFixture({ oldEvidence: true });
+    try {
+      f.record({ reviewed: f[pick] });
+      assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')).sort(), [f.old, f.red].sort(), pick);
+    } finally {
+      rm(f);
+    }
+  }
+  // Main, with a stale record: the wave reached main through a PR merge under another name, so no admitted merge of
+  // wave/v1-w exists and the record stays unmerged. Its reviewed_head is an ancestor of main. Nothing is excused.
+  f = pendingFixture({ fixTouches: 'apps/server/unrelated.ts' });
+  try {
+    f.record();
+    f.admit('Merge pull request #2 from org/renamed-branch');
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'main')), [f.red]);
+    // And at a later branch cut from that main.
+    f.git('checkout', '-q', '-b', 'wave/v1-next');
+    f.commit('chore: next');
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-next')), [f.red]);
+  } finally {
+    rm(f);
+  }
+  // A wave pushed straight onto main (no merge commit) has the shape of a wave branch head. Where the clone knows
+  // origin/main, its history is the base line too, so the ref that is origin/main is not excused.
+  f = pendingFixture();
+  try {
+    f.record();
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), []);
+    f.git('update-ref', 'refs/remotes/origin/main', f.git('rev-parse', 'wave/v1-w'));
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), [f.red]);
+    // origin/main at the fork point (the usual case) takes nothing away from the pending wave.
+    f.git('update-ref', 'refs/remotes/origin/main', f.base);
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), []);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-17: once the wave is merged the merged record decides, as before', async () => {
+  const { guardAt, generate } = await import('../status.mjs');
+  // The fix touches the packet's write set: after the admitted merge the packet reads done through the wave route.
+  let f = pendingFixture();
+  try {
+    f.record();
+    f.admit();
+    const row = generate(f.repo, 'main').packets.find((r) => r.id === 'X-ONE');
+    assert.equal(row.status, 'done', JSON.stringify(row));
+    const g = guardAt(f.repo, 'main');
+    assert.deepEqual(g.unacknowledged, []);
+    assert.deepEqual(g.pending, []);
+  } finally {
+    rm(f);
+  }
+  // The fix touches nothing of the packet: it does not read done, and main fires on the wave's RED test. No excuse
+  // survives the merge.
+  f = pendingFixture({ fixTouches: 'apps/server/unrelated.ts' });
+  try {
+    f.record();
+    assert.deepEqual(evidenceOf(guardAt(f.repo, 'wave/v1-w')), []);
+    f.admit();
+    const g = guardAt(f.repo, 'main');
+    assert.deepEqual(evidenceOf(g), [f.red]);
+    assert.deepEqual(g.pending, []);
+  } finally {
+    rm(f);
+  }
+});
+
+test('GA5-18: namedButNotCounted leaves out exactly the listed (packet, commit) pairs of a pending wave', () => {
+  const packets = [pk('X-ONE'), pk('Y-TWO')];
+  const status = build(plan(...packets));
+  const history = [h(3, 'fix(server): later', { body: 'X-ONE' }), h(2, 'test(server): RED X-ONE and Y-TWO'), h(1, 'test(server): RED X-ONE, old')];
+  const run = (pendingWaves) => lib.namedButNotCounted({ status, verification: ver(), history, firstParent: new Set(), pendingWaves });
+  const ev = (g, id) => (g.unacknowledged.find((x) => x.id === id)?.evidence ?? []).map((e) => e.sha);
+  // No pending wave (omitted, null or empty): as before.
+  for (const none of [undefined, null, []]) {
+    assert.deepEqual(ev(run(none), 'X-ONE'), [sha(3), sha(2), sha(1)]);
+    assert.deepEqual(run(none).pending, []);
+  }
+  const g = run([{ name: 'v1-w', packets: ['X-ONE'], commits: [sha(2), sha(3)] }]);
+  // X-ONE: commits 2 and 3 are left out, commit 1 (outside the wave) still fires. Y-TWO is not listed: commit 2 fires.
+  assert.deepEqual(ev(g, 'X-ONE'), [sha(1)]);
+  assert.deepEqual(ev(g, 'Y-TWO'), [sha(2)]);
+  assert.deepEqual(g.pending, [{ id: 'X-ONE', wave: 'v1-w', evidence: [{ sha: sha(3), form: 'fix' }, { sha: sha(2), form: 'test' }] }]);
+  // Every commit of a listed packet inside the wave: no hit at all.
+  assert.deepEqual(hitIds(run([{ name: 'v1-w', packets: ['X-ONE', 'Y-TWO'], commits: [sha(1), sha(2), sha(3)] }])), []);
+  // A docs wave, a wave with no commits, and an id that is not a plan packet excuse nothing.
+  assert.deepEqual(ev(run([{ name: 'v1-d', kind: 'docs', packets: ['X-ONE'], commits: [sha(1), sha(2), sha(3)] }]), 'X-ONE').length, 3);
+  assert.deepEqual(ev(run([{ name: 'v1-w', packets: ['X-ONE'], commits: [] }]), 'X-ONE').length, 3);
+  assert.deepEqual(ev(run([{ name: 'v1-w', packets: ['V1-X-ONE', 'X-ONE-2'], commits: [sha(1), sha(2), sha(3)] }]), 'X-ONE').length, 3);
+  // An acknowledgement entry whose only evidence is pending no longer fires, so it is stale (the list only shrinks).
+  const acked = lib.namedButNotCounted({
+    status,
+    verification: { ...ver(), g_alias_5_acknowledged: [{ id: 'Y-TWO', reason: 'r' }] },
+    history,
+    firstParent: new Set(),
+    pendingWaves: [{ name: 'v1-w', packets: ['Y-TWO'], commits: [sha(2)] }],
+  });
+  assert.match(acked.errors.join('\n'), /Y-TWO/);
 });
