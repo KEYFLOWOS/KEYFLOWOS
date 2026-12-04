@@ -272,6 +272,7 @@ beforeAll(async () => {
   modules = {
     KeyCortexReasoningService: (await import('../src/modules/key-cortex/key-cortex-reasoning.service')).KeyCortexReasoningService,
     KeyCortexQueryPipelineService: (await import('../src/modules/key-cortex/key-cortex-query-pipeline.service')).KeyCortexQueryPipelineService,
+    KeyCortexQualityService: (await import('../src/modules/key-cortex/key-cortex-quality.service')).KeyCortexQualityService,
     KeyCortexConversationService: (await import('../src/modules/key-cortex/key-cortex-conversation.service')).KeyCortexConversationService,
     KeyCortexVoiceService: (await import('../src/modules/key-cortex/key-cortex-voice.service')).KeyCortexVoiceService,
     KeyCortexPersonalityService: (await import('../src/modules/key-cortex/key-cortex-personality.service')).KeyCortexPersonalityService,
@@ -425,6 +426,10 @@ beforeAll(async () => {
       undefined, undefined, // memory retrieval, adaptive router
       undefined, undefined, undefined, undefined, // v2: connector, command, executor, context v2 (off, as in legacy mode)
       genomeBridge, events,
+      undefined, undefined, undefined, undefined, undefined, undefined, // proactive, trust, learning, autonomy, tool registry, lifecycle
+      // P161 (D-343 Option A): with no safety checker the pipeline withholds tools and actions, so the production
+      // checker is wired here (rule-based; no model gateway), as the module wires it.
+      new M.KeyCortexQualityService(),
     );
     return new M.KeyCortexReasoningService(
       gateway, prisma, redis, personality, context, actions, sessions, promptContext, toolLoop, detection,
