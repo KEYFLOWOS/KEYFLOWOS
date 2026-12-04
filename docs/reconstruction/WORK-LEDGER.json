@@ -3530,6 +3530,65 @@
    "evidence": [
     "fixed in docs wave V1-DOCS-P33: docs/development/agent-memory/CHECKLISTS.md section B step 3 (RED)"
    ]
+  },
+  {
+   "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
+   "title": "FU-VITEST-DECORATOR-METADATA still reads todo and is offered as new work although it merged in PR #239 (wave M10, merge 45d302ef6; fix e3741f5eb names no id). Neither ledger aliases nor option D reach it: no in-flight row aliases it and M10 predates per-file wave records (M212). Needs a ruling or a recorded mapping (for example a commit naming it, or a VERIFIED check route for no-evidence packets)",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "needed"
+   },
+   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title"
+  },
+  {
+   "id": "FU-STATUS-ALIAS-GUARDS",
+   "title": "Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read done, alias tokens unique and id-shaped, stale PARTIAL warned), and the gate side of OQ-ALIAS-02: docs-wave records carry kind: docs and the wave-record validator accepts it. status.mjs today only throws on a bad token on a row that aliases a plan id, and skips kind: docs records; no existing docs-wave record carries the field",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Record section 6, G-ALIAS-1 to 4, with the D-404 rulings (OQ-ALIAS-02: kind: docs in the wave record, no ledger row); split from STATUS-ID-ALIAS, which shipped the status side only"
+   }
+  },
+  {
+   "id": "FU-STATUS-CHECK-IN-CI",
+   "title": "CI runs status.mjs --check on a full-history checkout (fetch-depth: 0), the second half of OQ-ALIAS-03 (D-404); bundle.mjs, which calls generate() directly, warns on a shallow clone as status.mjs --stdout does",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Record sections 1.4 and 7 (OQ-ALIAS-03 default, ruled D-404); split from FU-STATUS-SHALLOW-CLONE, whose refusal half shipped with STATUS-ID-ALIAS"
+   }
+  },
+  {
+   "id": "FU-STATUS-PARTIAL-RECHECK",
+   "title": "Re-check PLAN-TABLE, FU-REMINDER-HONESTY and FU-STORE-ORDERS-MONEY-SCOPE in V1-VERIFICATION.json at current main (their PARTIAL verdicts predate the -WEB merges f899b6a3e, a383224d7, 122ec5597), then move FU-L-036, FU-L-048 and FU-L-049 with them",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P1",
+   "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Record section 5 point 3 and section 8 B and E; not done in STATUS-ID-ALIAS (a check reads each definition of done)"
+   }
   }
  ],
  "owner_queue": [

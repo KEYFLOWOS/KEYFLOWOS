@@ -186,8 +186,9 @@ to write or `--check` on a shallow clone (`git fetch --unshallow origin`) and on
 (STATUS-ID-ALIAS, D-404): a commit that changes any of them generates the status with `--ref HEAD`, and the write is
 refused while the working tree's copy differs from the ref's. A packet built under another id reads done when a fix
 or feat commit names a ledger alias of it, or is a reviewed commit of an admitted wave merge whose record lists it
-and touches a path of its write set (`via` in V1-STATUS.json names the route). The tests cover the pure functions in
-`lib.mjs`; they are not wired into `package.json` or CI (CI was out of this packet's scope).
+and touches a path of its write set, naming no other plan packet (`via` in V1-STATUS.json names the route). The
+tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-cd.yml`), on its default shallow
+checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the
