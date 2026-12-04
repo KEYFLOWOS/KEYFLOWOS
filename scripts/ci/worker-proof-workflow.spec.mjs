@@ -57,7 +57,7 @@ const MANIFEST = 'scripts/agent-control/negative-controls.yaml';
 const LEGS = ['suites', 'negative-controls'];
 const KNOWN_JOBS = ['portable', 'gate', ...LEGS, 'windows'];
 const REQUIRED_NAMES = { portable: 'Portable proof (ubuntu)', windows: 'Windows worker proof' };
-const SUITES = 'node --test scripts/agent-control/tests/*.spec.mjs scripts/agent-control/tests/windows/*.spec.mjs';
+const SUITES = 'node --test --test-timeout=600000 scripts/agent-control/tests/*.spec.mjs scripts/agent-control/tests/windows/*.spec.mjs';
 const SUITES_STEP_RE = /^node --test\b.*\sscripts\/agent-control\/tests\/windows\/\*\.spec\.mjs$/;
 const SUITES_JOB_MAX_MIN = 20;
 const SUITES_STEP_MAX_MIN = 15;
