@@ -58,6 +58,12 @@
  *   QES-22  RED-BEFORE  "Product not found" names the line whose item was picked
  *   QES-23  RED-BEFORE  "+ New Item, add to catalog" then a refused save: the retry does not add the item again
  *   QES-24  RED-BEFORE  the editor opened from the detail returns focus to the quote's row when it closes
+ *
+ * Final round:
+ *   QES-25  RED-BEFORE  a New Quote sheet refilled (a prefill, a New Quote trigger) while its create is in flight is
+ *                       a new open: the late answer neither closes it nor puts its reason on it
+ *   QES-26  RED-BEFORE  a refusal that arrives after Cancel does not say "Your changes are still here"
+ *   QES-22  (changed)   the product refusal names the line by its description, with no line number
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import React, { useEffect, useState } from "react";
@@ -198,7 +204,8 @@ function installServer(quotes: Quote[], answers: Answer[] = []) {
 }
 
 const holder: { quotes: Quote[] } = { quotes: [] };
-function Holder({ initial, products }: { initial: Quote[]; products: unknown[] }) {
+type PanelExtra = { triggerNew?: number; prefillContactId?: string; prefillItems?: Array<{ id: string; productId: string; description: string; quantity: string; unitPrice: string }>; prefillToken?: number };
+function Holder({ initial, products, extra }: { initial: Quote[]; products: unknown[]; extra?: PanelExtra }) {
   const [quotes, setQuotes] = useState<Quote[]>(initial);
   const [, setInvoices] = useState<Invoice[]>([]);
   useEffect(() => { holder.quotes = quotes; }, [quotes]);
@@ -213,6 +220,7 @@ function Holder({ initial, products }: { initial: Quote[]; products: unknown[] }
       setProducts={vi.fn()}
       setQuotes={setQuotes}
       setInvoices={setInvoices}
+      {...extra}
     />
   );
 }
@@ -690,8 +698,9 @@ describe("FU-QUOTE-EDIT-SAVE hardening 3: a held product that left the catalog",
     update();
     await waitFor(() => expect(server.patches()).toHaveLength(1));
     await waitFor(() => expect(within(editor()).getByRole("alert")).toHaveTextContent(
-      'Quote not saved: the item picked on line 2 ("Loaf") is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
+      'Quote not saved: the item picked for "Loaf" is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
     ));
+    expect(within(editor()).getByRole("alert").textContent).not.toMatch(/line \d/);
     // The way out the sentence names works: clear the item, save.
     fireEvent.change(pickers(editor())[1]!, { target: { value: "" } });
     update();
@@ -743,5 +752,62 @@ describe("FU-QUOTE-EDIT-SAVE hardening 4, 5: the retry and the focus", () => {
       const row = screen.getByRole("listitem", { name: `Quote ${DRAFT.quoteNumber}` });
       expect(document.activeElement, leave).toBe(within(row).getByLabelText("More actions"));
     }
+  });
+});
+
+describe("FU-QUOTE-EDIT-SAVE final round: a refilled sheet is a new open; a late refusal says only what is true", () => {
+  const PREFILL: PanelExtra = { prefillContactId: "ct_qes_other", prefillToken: 1, prefillItems: [{ id: "pf1", productId: "", description: "Prefilled line", quantity: "2", unitPrice: "30" }] };
+  const firstDescription = () => (within(creator()).getAllByPlaceholderText("Item description")[0] as HTMLInputElement).value;
+
+  for (const [label, extra, refilled] of [["a prefill", PREFILL, "Prefilled line"], ["a New Quote trigger", { triggerNew: 1 } as PanelExtra, ""]] as const) {
+    it(`QES-25 RED-BEFORE: ${label} refills the open New Quote sheet while its create is in flight; the create then succeeds: the refilled sheet stays open as it is`, async () => {
+      const server = installServer([]);
+      const view = render(<Holder initial={[]} products={[]} extra={{ triggerNew: 0 }} />);
+      await fillNewQuote("Cake", "500");
+      server.hold();
+      create();
+      await settle(30);
+      view.rerender(<Holder initial={[]} products={[]} extra={{ triggerNew: 0, ...extra }} />);
+      await settle(30);
+      expect(firstDescription()).toBe(refilled);
+      await server.release();
+      expect(server.creates()).toHaveLength(1);
+      expect(holder.quotes).toHaveLength(1);
+      expect(queryCreator()).not.toBeNull();
+      expect(firstDescription()).toBe(refilled);
+      expect(within(creator()).queryByRole("alert")).toBeNull();
+    });
+  }
+
+  it("QES-25 RED-BEFORE: a prefill refills the sheet while its create is in flight; the create is then refused: the reason is a toast, not a banner on the refilled sheet", async () => {
+    const server = installServer([], [{ status: 404, body: { statusCode: 404, code: "NOT_FOUND", message: "Contact not found" } }]);
+    const view = render(<Holder initial={[]} products={[]} />);
+    await fillNewQuote("Cake", "500");
+    server.hold();
+    create();
+    await settle(30);
+    view.rerender(<Holder initial={[]} products={[]} extra={PREFILL} />);
+    await settle(30);
+    await server.release();
+    expect(queryCreator()).not.toBeNull();
+    expect(firstDescription()).toBe("Prefilled line");
+    expect(within(creator()).queryByRole("alert")).toBeNull();
+    expect(toastMock.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("QES-26 RED-BEFORE: a refusal that arrives after Cancel is 'Quote not saved.' and the reason; it does not say 'Your changes are still here'", async () => {
+    const DRAFT = quote("q_draft", {});
+    const server = installServer([DRAFT], [{ status: 500, body: { statusCode: 500, message: "Internal server error" } }]);
+    renderPanel([DRAFT]);
+    await openEditorFromRow();
+    fireEvent.change(notesField(), { target: { value: "touch" } });
+    server.hold();
+    update();
+    await settle(30);
+    fireEvent.click(within(editor()).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(queryEditor()).toBeNull());
+    await server.release();
+    expect(toastMock.error).toHaveBeenCalledTimes(1);
+    expect(toastMock.error).toHaveBeenCalledWith("Quote not saved. Something went wrong on our side.");
   });
 });

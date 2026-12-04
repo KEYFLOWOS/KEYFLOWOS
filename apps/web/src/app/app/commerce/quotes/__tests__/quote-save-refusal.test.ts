@@ -5,6 +5,7 @@
  *   QSR-02  RED-BEFORE  a 401 says the session expired and to sign in again
  *   QSR-03  RED-BEFORE  "Product not found" names the line it is about, by position and description
  *   QSR-04  RED-BEFORE  Extend has its own sentence and never says "Your changes are still here"
+ *   QSR-06  RED-BEFORE  after Cancel (the sheet is gone) the sentence does not say "Your changes are still here"
  *   QSR-05  pin         scope refusal, contact, quote, 409, 400 field messages, 5xx, a client-side refusal, no message
  */
 import { describe, it, expect } from "vitest";
@@ -24,15 +25,32 @@ describe("FU-QUOTE-EDIT-SAVE: the reason a quote save was refused", () => {
     expect(quoteSaveRefusal({ error: "Unauthorized", status: 401 })).toBe("Quote not saved. Your session has expired - sign in again.");
   });
 
-  it("QSR-03 RED-BEFORE: 'Product not found' names the line or lines whose item was picked, and says how to get out", () => {
+  it("QSR-03 (changed in the final round): 'Product not found' names the line by its description, or by its on-screen item number when it has none; no position among the lines sent", () => {
     const answer = { error: "Product not found", status: 404 };
-    expect(quoteSaveRefusal(answer, { productLines: [{ position: 2, description: "Sponge" }] })).toBe(
-      'Quote not saved: the item picked on line 2 ("Sponge") is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
+    expect(quoteSaveRefusal(answer, { productLines: [{ item: 2, description: "Sponge" }] })).toBe(
+      'Quote not saved: the item picked for "Sponge" is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
     );
-    expect(quoteSaveRefusal(answer, { productLines: [{ position: 1, description: "Sponge" }, { position: 3, description: "" }] })).toBe(
-      'Quote not saved: an item picked on line 1 ("Sponge") or line 3 is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
+    expect(quoteSaveRefusal(answer, { productLines: [{ item: 1, description: "Sponge" }, { item: 3, description: " " }] })).toBe(
+      'Quote not saved: an item picked for "Sponge" or Item 3 is no longer in your catalog. Choose another item for that line, or choose "Select product..." to keep the line without one, then save again.',
     );
     expect(quoteSaveRefusal(answer)).toMatch(/^Quote not saved: an item you picked is no longer in your catalog\./);
+  });
+
+  it("QSR-06 RED-BEFORE: with the sheet gone (the answer came after Cancel) the sentence is 'Quote not saved.' and the reason: no 'Your changes are still here', no advice about a sheet that is not there", () => {
+    const gone = { sheetClosed: true };
+    const cases: Array<[{ error: string | null; status?: number }, string]> = [
+      [{ error: "Failed to fetch" }, "Quote not saved. Could not reach the server."],
+      [{ error: "Internal server error", status: 500 }, "Quote not saved. Something went wrong on our side."],
+      [{ error: "", status: 422 }, "Quote not saved."],
+      [{ error: "Unauthorized", status: 401 }, "Quote not saved. Your session has expired - sign in again."],
+      [{ error: "Contact not found", status: 404 }, "Quote not saved: that customer can't be found (they may have been deleted)."],
+      [{ error: "Product not found", status: 404 }, "Quote not saved: an item you picked is no longer in your catalog."],
+      [{ error: "The quote changed while it was being edited. Reload it and edit it again.", status: 409 }, "Quote not saved: The quote changed while it was being edited. Reload it and edit it again."],
+    ];
+    for (const [answer, sentence] of cases) expect(quoteSaveRefusal(answer, gone)).toBe(sentence);
+    expect(quoteSaveRefusal({ error: "Product not found", status: 404 }, { sheetClosed: true, productLines: [{ item: 2, description: "Loaf" }] })).toBe(
+      'Quote not saved: the item picked for "Loaf" is no longer in your catalog.',
+    );
   });
 
   it("QSR-04 RED-BEFORE: Extend says 'Expiry not extended' and never 'Your changes are still here'", () => {
