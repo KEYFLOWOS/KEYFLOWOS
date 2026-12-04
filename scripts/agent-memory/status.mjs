@@ -27,8 +27,8 @@
 import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, namedButNotCounted, namedButNotCountedReport, BUILD_MAP_PATH, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, namedButNotCounted, namedButNotCountedReport, namedButNotCountedNotes, PR_MERGE_RE, BUILD_MAP_PATH, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents, waveMergeCount, pendingWaveCommits } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
@@ -85,7 +85,39 @@ export function guardAt(root, ref, status = null, { cutoff = PR_MERGE_CUTOFF } =
   const verification = text ? JSON.parse(text) : null;
   const firstParent = new Set(firstParentLog(root, ref).map((c) => c.sha));
   const prMergeEligible = firstParent.has(cutoff) ? new Set(firstParentLog(root, `${cutoff}^1`).map((c) => c.sha)) : undefined;
-  return namedButNotCounted({ status: s, verification, history: historyWithParents(root, ref), firstParent, prMergeEligible });
+  const history = historyWithParents(root, ref);
+  return namedButNotCounted({ status: s, verification, history, firstParent, prMergeEligible, pendingWaves: readPendingWaves(root, ref, history) });
+}
+
+/**
+ * FU-G-ALIAS-5-PENDING-WAVE: the unmerged waves at `ref`, for the guard only: [{ name, packets, commits }]. A record is
+ * pending when it is named after its file (wave_branch is wave/<file name>), is not a docs wave, has no admitted merge
+ * on the ref's first-parent line (none at all: two or more is not pending either), lists packets, and its
+ * reviewed_head gives commits the base line does not hold (git.mjs pendingWaveCommits). Anything else is left out,
+ * so the guard fires as before. `history`: historyWithParents(root, ref). A record that does not parse throws.
+ */
+export function readPendingWaves(root, ref, history) {
+  const files = waveRecordPaths(root, ref, { tree: false });
+  if (!files.length) return [];
+  const firstParent = firstParentLog(root, ref);
+  const anchors = history.filter((c) => c.parents.length > 1 && PR_MERGE_RE.test(c.subject)).map((c) => c.sha);
+  const out = [];
+  for (const f of files) {
+    let rec;
+    try {
+      rec = parseYaml(show(root, ref, f));
+    } catch (e) {
+      throw new Error(`${f} at ${ref}: ${e.message}`);
+    }
+    const name = f.slice(WAVES_DIR.length).replace(/\.yaml$/, '');
+    if (!rec || typeof rec !== 'object' || rec.kind === 'docs' || rec.wave_branch !== `wave/${name}`) continue;
+    if (waveMergeCount(firstParent, rec.wave_branch) !== 0) continue;
+    const packets = Array.isArray(rec.packets) ? rec.packets.filter((x) => typeof x === 'string') : [];
+    if (!packets.length) continue;
+    const commits = pendingWaveCommits(root, rec.reviewed_head, firstParent, anchors);
+    if (commits.length) out.push({ name, packets, commits });
+  }
+  return out;
 }
 
 /** Option D: the wave records at `ref`, each with the reviewed commits of its admitted merge. A malformed record throws. */
@@ -181,8 +213,9 @@ function main() {
   const status = generate(root, ref, { withBranches, shallowChecked: true });
   // G-ALIAS-5 (FU-STATUS-CHECK-IN-CI: CI runs --guard on a full-history checkout). Refused above on a shallow clone.
   const guardFailed = () => {
-    const lines = namedButNotCountedReport(guardAt(root, ref, status));
-    for (const l of lines) console.log(l);
+    const result = guardAt(root, ref, status);
+    const lines = namedButNotCountedReport(result);
+    for (const l of [...lines, ...namedButNotCountedNotes(result)]) console.log(l);
     return lines.length > 0;
   };
   if (guardOnly) {

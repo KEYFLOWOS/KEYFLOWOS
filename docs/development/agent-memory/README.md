@@ -228,6 +228,23 @@ Notes:
 - CI runs `status.mjs --guard --ref HEAD` and the guard's spec in the `gate-ledgers` job, which checks out full
   history. A shallow clone is refused.
 - Do not name a not-done plan id in a code or test commit unless the commit delivers it.
+- A wave that is not merged yet (FU-G-ALIAS-5-PENDING-WAVE, `RND-G-ALIAS-5-PENDING-WAVE.md`). A wave record counts
+  its commits only after the wave's merge, so without this rule the wave's own RED test would fail the guard on the
+  wave's own pull request. The guard therefore leaves out a commit for a packet when all of these hold at the ref:
+  - a record `.agent-control/waves/<name>.yaml` says `wave_branch: wave/<name>`, is not `kind: docs`, and lists the
+    packet's plan id exactly;
+  - the ref's first-parent line holds no admitted merge of that wave;
+  - the record's `reviewed_head` is a full sha on the ref's first-parent line (the wave branch head), or the ref is
+    the commit GitHub builds for the pull request (two parents, titled "Merge <head> into <base>") and
+    `reviewed_head` is on the first-parent line of its second parent and not in its first parent's history;
+  - the commit is `reviewed_head` or an ancestor of it, and is not base line. Base line is the history of every
+    "Merge pull request #N" merge commit the ref holds, of the pull request's base (the first parent above), and of
+    `origin/main` where the clone has that ref.
+
+  So a record cannot excuse anything main already holds, a commit after `reviewed_head`, or a packet it does not
+  list, and the ref that is `origin/main` is never excused. `--guard` prints what it left out ("not a hit"). The
+  status files do not change: the packet still reads todo until the merge. After the merge the merged record
+  decides, as before: if the packet does not read done then, the guard fires on main and a check is needed.
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the

@@ -786,6 +786,15 @@ test('GA5-16: a record cannot excuse what the base line holds, and main is never
   } finally {
     rm(f);
   }
+  // A merge that is not the pull request's merge commit (any other title) is not a pending shape: nothing is excused.
+  f = pendingFixture();
+  try {
+    f.record();
+    const local = f.admit("Merge branch 'wave/v1-w'");
+    assert.deepEqual(evidenceOf(guardAt(f.repo, local)), [f.red]);
+  } finally {
+    rm(f);
+  }
   // A wave pushed straight onto main (no merge commit) has the shape of a wave branch head. Where the clone knows
   // origin/main, its history is the base line too, so the ref that is origin/main is not excused.
   f = pendingFixture();

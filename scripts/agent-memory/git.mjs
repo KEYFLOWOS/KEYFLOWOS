@@ -44,11 +44,69 @@ export function treeDirFiles(root, ref, dir) {
  * `firstParent` is the newest-first [{ sha, subject }] of the ref's first-parent history (read once by the caller).
  */
 export function findWaveMerge(firstParent, waveBranch) {
+  const merges = waveMerges(firstParent, waveBranch);
+  return merges?.length === 1 ? merges[0].sha : null;
+}
+
+/** How many first-parent commits of the ref are titled as the admitted merge of `waveBranch`; null for a bad name. */
+export function waveMergeCount(firstParent, waveBranch) {
+  return waveMerges(firstParent, waveBranch)?.length ?? null;
+}
+
+function waveMerges(firstParent, waveBranch) {
   if (typeof waveBranch !== 'string' || !/^[A-Za-z0-9._/-]+$/.test(waveBranch)) return null;
   const esc = waveBranch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`^Merge pull request #\\d+ from [^/\\s]+/${esc}$`);
-  const merges = firstParent.filter((c) => re.test(c.subject));
-  return merges.length === 1 ? merges[0].sha : null;
+  return firstParent.filter((c) => re.test(c.subject));
+}
+
+/**
+ * FU-G-ALIAS-5-PENDING-WAVE: the commits an unmerged wave will deliver at `ref`, as full shas: those reachable from
+ * `reviewedHead` and not from the base line. Used by guard G-ALIAS-5 only, never by the status. Fails closed to [].
+ *
+ * Two shapes of `ref` are accepted:
+ *   branch head   reviewedHead is on the ref's first-parent line (the wave branch, as verify-agent-control-wave asks);
+ *   PR merge      the ref's tip is the commit GitHub builds for a pull request: two parents, titled exactly
+ *                 "Merge <second parent> into <first parent>", reviewedHead on the second parent's first-parent line
+ *                 and not in the first parent's history. The first parent (the PR's base) is base line.
+ * Base line, in both shapes: the history of every PR merge commit the ref holds (`anchors`: the shas of its
+ * "Merge pull request #N" merges, on any parent), and the history of origin/main where this clone has that ref. So
+ * a reviewed_head on main, or under any PR merge, gives [], and a ref that is origin/main itself gives [].
+ * `firstParent`: newest-first [{ sha }] of the ref's first-parent history.
+ */
+export function pendingWaveCommits(root, reviewedHead, firstParent, anchors) {
+  if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
+  const tip = firstParent[0]?.sha;
+  if (!tip) return [];
+  const ok = (args) => {
+    try {
+      execFileSync('git', ['--no-replace-objects', ...args], { cwd: root, stdio: 'ignore' });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (!ok(['cat-file', '-e', `${reviewedHead}^{commit}`])) return [];
+  const exclude = new Set(anchors);
+  if (!firstParent.some((c) => c.sha === reviewedHead)) {
+    const [, ...parents] = git(['--no-replace-objects', 'rev-list', '--parents', '-n', '1', tip], root).trim().split(' ');
+    if (parents.length !== 2) return [];
+    if (git(['--no-replace-objects', 'log', '-1', '--format=%s', tip], root).trim() !== `Merge ${parents[1]} into ${parents[0]}`) return [];
+    if (ok(['merge-base', '--is-ancestor', reviewedHead, parents[0]])) return [];
+    if (!git(['--no-replace-objects', 'rev-list', '--first-parent', parents[1]], root).split('\n').includes(reviewedHead)) return [];
+    exclude.add(parents[0]);
+  }
+  let originMain = null;
+  try {
+    originMain = execFileSync('git', ['--no-replace-objects', 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main^{commit}'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    originMain = null;
+  }
+  if (originMain) exclude.add(originMain);
+  const input = `${[reviewedHead, ...[...exclude].map((x) => `^${x}`)].join('\n')}\n`;
+  return execFileSync('git', ['--no-replace-objects', 'rev-list', '--stdin'], { cwd: root, input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+    .split('\n')
+    .filter(Boolean);
 }
 
 /**
