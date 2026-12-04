@@ -65,7 +65,23 @@ export class KeyCortexQualityService {
     text: string;
     businessId: string;
   }): Promise<SafetyCheckResult> {
-    const text = input.text ?? '';
+    const rawText: unknown = input.text ?? '';
+    if (typeof rawText !== 'string') {
+      // Fail closed: a non-string body (array, object, number) is never classified as text.
+      return {
+        safe: false,
+        severity: 'high',
+        reason: 'Safety check received a non-text message.',
+        findings: [
+          {
+            findingClass: 'unsafe_unclassified',
+            severity: 'high',
+            reason: 'Message text was not a string.',
+          },
+        ],
+      };
+    }
+    const text: string = rawText;
     const lower = text.toLowerCase();
     const findings: InputSafetyFinding[] = [];
 
