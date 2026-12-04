@@ -1171,17 +1171,20 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "changes_requested",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-TEST-LOCK-PROBE-HELPER",
-   "head": "291f8d3be",
+   "head": "3896abc0a",
    "evidence": [
     "child session session_017o9EBhFNn6ceGWzsUcv8Mq (D-241), 2026-12-04: building on branch pkt/V1-TEST-LOCK-PROBE-HELPER; R&D done (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md, pass 2, second reader ACCEPT at 562a99cac); Release 0 bound race suites untouched and allow-listed whole until OQ-R0-RACE-BARRIER-MECHANICS is ruled",
     "child RETURN 2026-12-04: 8 commits, head 291f8d3be; helper test/helpers/pg-lock-probe.js, census pg-lock-probe-census.spec.ts with four shrink-only lists (mixed 7/10 -> 6/9, hand-written 17 -> 16, Prisma-text regexes 3 -> 2); no Release 0 bound file edited; its own two reviews ACCEPT at 291f8d3be",
-    "orchestrator acceptance: security ACCEPT; correctness CHANGES_REQUESTED at 291f8d3be (the widened packet 2 of RND-G P2.6 also holds raceBudget, the race-budget census and BCS-01 per trial, which the orchestrator brief had left out; BCS-01 is not Release 0 bound, so it moves onto waitForLockWaiter and the Prisma-text list goes 2 -> 1); sent back to the child, 2026-12-04"
+    "orchestrator acceptance: security ACCEPT; correctness CHANGES_REQUESTED at 291f8d3be (the widened packet 2 of RND-G P2.6 also holds raceBudget, the race-budget census and BCS-01 per trial, which the orchestrator brief had left out; BCS-01 is not Release 0 bound, so it moves onto waitForLockWaiter and the Prisma-text list goes 2 -> 1); sent back to the child, 2026-12-04",
+    "child added raceBudget, the race census C08 and the per-trial BCS-01 move, RED first (RED 53e3cc5b, GREEN df4fb942, scope statement c12f2187): race cases short of budget 22 -> 6, all six allow-listed Release 0 bound cases; no bound file edited; RETURN #273 7421419204 and addendum 7421917554; reviews ACCEPT both lenses at wave reviewed head 3896abc0a",
+    "wave PR #472 open on 2026-12-04 (PR head 234025927), auto-merge on; one Windows run of the 40-PR sweep in autopilot-workflow.spec.mjs stopped at the 19th PR with exit 1 and no output, a suite this packet does not touch and that is green on main (FU-WIN-AUTOPILOT-SWEEP-FLAKE); the one re-run was green (run 47408854900)",
+    "merged in wave v1-test-lock-probe-helper, PR #472, merge 08a9dfc23 (2026-12-04); reviewed head 3896abc0a"
    ],
    "blocked_by": [],
-   "next_action": "child adds raceBudget, the race-budget census and BCS-01 per trial on waitForLockWaiter, RED first; delta reviews; RETURN; then a wave PR. onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
+   "next_action": "none: merged (PR #472). Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
    "since": "2026-12-04",
    "aliases": [
     "TEST-LOCK-PROBE-HELPER",
@@ -1264,7 +1267,7 @@
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-CI-WINDOWS-PROOF-HANG",
    "head": "0a786db83",
@@ -1273,10 +1276,11 @@
     "orchestrator acceptance: correctness ACCEPT; security CHANGES_REQUESTED (a timed-out task probe in install.spec.mjs reads as no task, so two uninstall assertions could pass on a timeout); sent back to the child, 2026-12-04",
     "child pushed the task-probe fix RED first (8e13a8e67) then GREEN (26e7a4916), 2026-12-04; its delta RETURN and delta reviews are awaited",
     "delta RETURN at 74c7500cb (child): the task probe and the harness worker runner read a timed-out run as an answer, fixed RED first; acceptance delta reviews ACCEPT both lenses; RETURN #273 7417935174; wave PR #467",
-    "#467 merge-group-style PR run: Windows proof suites failed one test with EBUSY reading worker.log in a settle poll (a race older than the packet); fixed RED first by the Claude lane (78560cca7, 0a786db83: polls read through readWhileWritten, assertions stay strict); delta reviews ACCEPT both lenses; RETURN addendum #273 7418251530; PR comment 7418201851; wave rebuilt at 0a786db83"
+    "#467 merge-group-style PR run: Windows proof suites failed one test with EBUSY reading worker.log in a settle poll (a race older than the packet); fixed RED first by the Claude lane (78560cca7, 0a786db83: polls read through readWhileWritten, assertions stay strict); delta reviews ACCEPT both lenses; RETURN addendum #273 7418251530; PR comment 7418201851; wave rebuilt at 0a786db83",
+    "merged in wave v1-fu-ci-windows-proof-hang, PR #467, merge 49206cab9 (2026-12-04); reviewed head 0a786db83; RETURN #273 7417935174 and 7418251530"
    ],
    "blocked_by": [],
-   "next_action": "PR #467 merges on green CI at its head (Windows worker proof included); then record merged",
+   "next_action": "none: merged",
    "since": "2026-12-04"
   },
   {
@@ -1285,17 +1289,18 @@
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "changes_requested",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-STATUS-RECORDED-DELIVERY",
-   "head": "4d7faadc2",
+   "head": "3c6721674",
    "evidence": [
     "child session session_017o9EBds6FRw4tEhgaiVXG7 (D-241), 2026-12-04: 12 commits (RED first); G-ALIAS-5 finds the record's 17 (4 cleared by NOT_FOUND, 13 acknowledged, shrink-only); counts unchanged 284/17/95; its own two reviews ACCEPT at 4d7faadc2",
     "orchestrator acceptance: security CHANGES_REQUESTED (the MOOT route accepts any section (g) row that names the packet, including a ruling that orders it built); sent back to the child, 2026-12-04",
-    "orchestrator acceptance, correctness lens: CHANGES_REQUESTED (a PR title naming a not-done packet is invisible to PR CI and would turn main red after merge; README says an acknowledgement entry clears a hit although the list is shrink-only); sent back with the security fixes, 2026-12-04"
+    "orchestrator acceptance, correctness lens: CHANGES_REQUESTED (a PR title naming a not-done packet is invisible to PR CI and would turn main red after merge; README says an acknowledgement entry clears a hit although the list is shrink-only); sent back with the security fixes, 2026-12-04",
+    "child fixed the MOOT marker, the PR-merge evidence form and the README, RED first; RETURN #273 7418925030, 7419014079 and addendum 7420707367; reviews ACCEPT both lenses at 3c6721674 (after two merges of main); merged in wave v1-status-recorded-delivery, PR #470, merge 4293fa8de (2026-12-04)"
    ],
    "blocked_by": [],
-   "next_action": "child fixes the MOOT marker (security), limits the PR-merge evidence form to merges before per-file wave records (correctness M1) and corrects the README (M2), RED first; delta reviews; RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02",
+   "next_action": "none: part 1 merged (PR #470). Part 2 (the delivered_by route) waits on OQ-ALIAS2-02; review follow-ups FU-SRD-MOOT-ROUTE-PARSER and FU-SRD-NO-REPLACE-OBJECTS",
    "since": "2026-12-04"
   },
   {
@@ -1304,16 +1309,17 @@
    "lane": "web",
    "priority": "P2",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-OVERLAY-LAYER-TABLE",
    "head": "d57600ea1",
    "evidence": [
     "child session session_017o9EBe9A8zHuBjEEEzMob4 (D-241), started 2026-12-04",
-    "child RETURN 2026-12-04: head d57600ea1; 210 fixed z-index literals off the layer table in 135 files -> 0 (static guard overlay-layer-guard.test.ts); table gains action-bar 37, popover 45, stacked 70, tour 90; web unit 597 files / 6509 tests, typecheck, next build, live e2e sweep-overlays 14 passed with a recorded RED; its own reviews ACCEPT at d57600ea1"
+    "child RETURN 2026-12-04: head d57600ea1; 210 fixed z-index literals off the layer table in 135 files -> 0 (static guard overlay-layer-guard.test.ts); table gains action-bar 37, popover 45, stacked 70, tour 90; web unit 597 files / 6509 tests, typecheck, next build, live e2e sweep-overlays 14 passed with a recorded RED; its own reviews ACCEPT at d57600ea1",
+    "acceptance reviews ACCEPT both lenses at d57600ea1; RETURN #273 7418550316; merged in wave v1-fu-overlay-layer-table, PR #469, merge db3dbb09e (2026-12-04)"
    ],
    "blocked_by": [],
-   "next_action": "two orchestrator acceptance reviews at d57600ea1 (running), RETURN on #273, then a wave PR",
+   "next_action": "none: merged",
    "since": "2026-12-04"
   },
   {
@@ -1322,15 +1328,78 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-SWP-STORE-FRAME",
-   "head": null,
+   "head": "821ea69e3",
    "evidence": [
-    "child session session_017o9EBgvRW7XHf33ZzdvKaG (D-241), started 2026-12-04; CATALOG-1 closes with the census recorded at 9f1b0189a (B1 and B3 green)"
+    "child session session_017o9EBgvRW7XHf33ZzdvKaG (D-241), started 2026-12-04; CATALOG-1 closes with the census recorded at 9f1b0189a (B1 and B3 green)",
+    "child RETURN and delta: RETURN #273 7419179596 and 7419601161; reviews ACCEPT both lenses at 821ea69e3; journey step G9 fixed; merged in wave v1-swp-store-frame, PR #471, merge 693e509e2 (2026-12-04)"
    ],
    "blocked_by": [],
-   "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR",
+   "next_action": "none: merged (PR #471); review follow-ups FU-SSF-* tracked separately; the status re-check is FU-STATUS-STORE-FRAME-RECHECK",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-SWP-STORE-OPS-WEB",
+   "title": "Store operations: order rows, detail totals and fulfilment cards print money in the order's currency through the shared formatter; cards show the order number and customer (SWP-STORE-OPS-WEB, journey G; BUG-104, BUG-105)",
+   "lane": "web",
+   "priority": "P3",
+   "party": "claude",
+   "stage": "queued",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-SWP-STORE-OPS-WEB",
+   "head": "83f6321b9",
+   "evidence": [
+    "child session under D-241, 2026-12-04: RED d5e47919 and 395e8bce (SOW-01 to 06), GREEN 3165f69b; RED bd07f740 (SOW-07, 08), GREEN 83f6321b; web unit 6517/6517; web only, no bound file touched",
+    "RETURN #273 7422233926; reviews ACCEPT both lenses at 83f6321b9; wave PR #473 open on 2026-12-04, auto-merge on",
+    "PR #473 is red in the gate-ledgers job on guard G-ALIAS-5, which fires for a packet whose wave is not merged yet (FU-G-ALIAS-5-PENDING-WAVE, fix in flight)"
+   ],
+   "blocked_by": [
+    "FU-G-ALIAS-5-PENDING-WAVE"
+   ],
+   "next_action": "PR #473 merges on green CI at its head once FU-G-ALIAS-5-PENDING-WAVE lands; then record merged. Follow-ups FU-SOW-*; owner question OQ-SOW-ORDER-CURRENCY",
+   "since": "2026-12-04",
+   "aliases": [
+    "SWP-STORE-OPS-WEB"
+   ]
+  },
+  {
+   "id": "V1-SALES-ORDERS-TAB",
+   "title": "Sales > Orders: store orders in the Sales area (SALES-ORDERS-TAB)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-SALES-ORDERS-TAB",
+   "head": null,
+   "evidence": [
+    "child session session_017o9EBduDkAHB7wsXCXiYji (D-241), started 2026-12-04; builds on SWP-STORE-OPS-WEB (PR #473); the branch is not pushed yet"
+   ],
+   "blocked_by": [],
+   "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR after #473 merges",
+   "since": "2026-12-04",
+   "aliases": [
+    "SALES-ORDERS-TAB"
+   ]
+  },
+  {
+   "id": "DOCS-P37-P38",
+   "title": "Docs waves P37 and P38: ledger and state after #460 to #465, the server lane session start, and the live journeys at main (11 red, was 18)",
+   "lane": "docs",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p38",
+   "head": "6e75e3222",
+   "evidence": [
+    "P37: PR #466, merge a5882e54a (2026-12-04), wave head 16bfc6135",
+    "P38: PR #468, merge cc93d8911 (2026-12-04), wave head 6e75e3222"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged",
    "since": "2026-12-04"
   }
  ],
@@ -4107,7 +4176,7 @@
    "note": "suggested: noopener,noreferrer; show the invoice line only when there are no links"
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-CI-WINDOWS-HANG",
     "state": "done",
@@ -4120,7 +4189,7 @@
    "size": "XS",
    "priority": "P1",
    "source": "Claude lane, merge queue watch, 2026-12-04",
-   "note": "the job already had timeout-minutes 90, equal to the queue timeout; the queue removed #460 at its check timeout (15:06:20Z), before the job's own cancel (15:09:59Z), about 91 minutes after run 47345161939 was created; job 145085062220 ran 86.5 minutes where sibling runs take 3 to 6. R&D: RND-CI-WINDOWS-HANG. Build: V1-FU-CI-WINDOWS-PROOF-HANG (in flight)"
+   "note": "the job already had timeout-minutes 90, equal to the queue timeout; the queue removed #460 at its check timeout (15:06:20Z), before the job's own cancel (15:09:59Z), about 91 minutes after run 47345161939 was created; job 145085062220 ran 86.5 minutes where sibling runs take 3 to 6. R&D: RND-CI-WINDOWS-HANG. Build: V1-FU-CI-WINDOWS-PROOF-HANG (in flight); delivered by V1-FU-CI-WINDOWS-PROOF-HANG, PR #467, merge 49206cab9 (2026-12-04)"
   },
   {
    "status": "in-progress",
@@ -4165,6 +4234,351 @@
     "state": "not_needed"
    },
    "note": "AGENTS.md section \"Server lane (Antigravity) session start\", docs wave P37; the owner tells Antigravity once to follow it"
+  },
+  {
+   "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
+   "title": "Extend the race census C08 to suites that find the waiter through wait_event_type or pg_locks. Three cases there are short of their worst-case wait today: credit-note-reversal CN-14 (not Release 0 bound; it also releases its lock holder outside a finally block) and d11-sibling-writes D11-S14 and D11-S15 (Release 0 bound: OQ-TLP-D11-BOUND)",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-TLP-CENSUS-NESTED-HOLDERS",
+   "title": "The race census under-reads a lock holder opened inside a called polling function (three cases; their timeouts still cover the true cost); count it, and correct the header sentence that says the census never rounds down",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-TLP-CENSUS-POLL-SHAPES",
+   "title": "The race census does not see four poll shapes (an async function kept and awaited later, setInterval, a recursive poll, a poll imported from another module; no race suite uses one today) and counts the body of a for-poll with a deadline twice (inflates only): refuse the unseen shapes and fix the double count",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-TLP-REVIEW-PRIVATE-DB",
+   "title": "Reviewer environment: integration suites with fixed fixture ids need a private database per runner, or two reviewers running them at once fail each other",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOW-FULFILLMENT-TAB-UNUSED",
+   "title": "fulfillment-tab.tsx is unused and still reads the older orders list: delete it, or move it to the money-scoped fetch before any reuse",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOW-FULFILMENT-STATUS-SET",
+   "title": "The client fulfilment view keeps every timeline entry: align it with the server's fulfilment status set and pin it with a test",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOW-CARD-TOTAL-AFTER-FULFIL",
+   "title": "Pin with a test that a revenue reader's order card keeps its total after a fulfil action",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOW-DOD-TAB-DEEPLINKS",
+   "title": "Plan text: the definition of done of SWP-STORE-OPS-WEB still names the ?tab= deep links that its own scope note moved to NAV-A3; correct the text",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the server half of the orders money scope is already the plan packet FU-STORE-ORDERS-MONEY-SCOPE (in progress), so RETURN item 2 adds no row"
+  },
+  {
+   "id": "FU-SRD-MOOT-ROUTE-PARSER",
+   "title": "The MOOT ruling route of status.mjs reads section (g) more loosely than its README claims (cases in the acceptance reviews, held privately): tighten the reader or soften the claim, with tests",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "V1-STATUS-RECORDED-DELIVERY acceptance reviews (delta and merge, security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SRD-NO-REPLACE-OBJECTS",
+   "title": "Not every git read that decides packet status passes --no-replace-objects (local clones only; CI does not fetch replace refs): set it once in the git wrapper",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-STATUS-RECORDED-DELIVERY acceptance reviews (delta and merge, security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SSF-PREVIEW-CHECKOUT-TOP-LEVEL",
+   "title": "A checkout made inside the in-app store preview opens the payment provider inside the preview frame, where the provider will not load: open it top-level as the widgets do (owner's own preview only)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-SWP-STORE-FRAME acceptance reviews (security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SSF-WIDGET-REDIRECT-HTTPS",
+   "title": "Cart widget: restrict the payment redirect to secure addresses",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-SWP-STORE-FRAME acceptance reviews (security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SSF-WIDGET-MESSAGE-TARGET",
+   "title": "Embedded widgets: tighten cross-frame messaging now that framing is allowed (detail held privately)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-SWP-STORE-FRAME acceptance reviews (security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SSF-WIDGET-RETURN-URL",
+   "title": "After paying from an embedded widget the customer returns to the bare widget page, not to the page that embedded it",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-SWP-STORE-FRAME acceptance reviews (security and correctness lenses), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-WIN-AUTOPILOT-SWEEP-FLAKE",
+   "title": "On PR #472 the Windows proof suites job stopped once in scripts/agent-control/tests/autopilot-workflow.spec.mjs test 148 (the 40-PR sweep) at the 19th item with exit 1 and no output; the PR does not touch that code, the suite is green on main, and the one re-run was green (run 47408854900). Find why the sweep can exit silently and make it report",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "PR #472 CI runs, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-REVIEW-REQUEST-CONSENT",
+   "title": "Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review request needs consent",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "checked on main at 4293fa8de; detail with the owner"
+  },
+  {
+   "id": "FU-MKT-BRIEF-NOT-STORED",
+   "title": "The marketing brief is emailed and never stored, so nothing can read it back later",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOCIAL-PUBLISHED-ON-ALL-FAILED",
+   "title": "The post.published event fires when every channel of a social post failed, so listeners treat a failed post as published",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT",
+   "title": "Every plan declares socialPosts: 0 and nothing reads the limit (D-160: an advertised limit is enforced or removed)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "checked on main at 4293fa8de: besides plans.ts and its tests, one case of the subscriptions service limit check reads the key, and nothing calls that case"
+  },
+  {
+   "id": "FU-LEAD-FORM-DUPLICATE-RULE",
+   "title": "The lead form treats a submission as a duplicate by email only, so the same person with a phone number and no email, or a second email, becomes a second contact",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-PLAN-STALE-PREMISES",
+   "title": "Two v1 packets carry premises main no longer matches: W11-RELEASE0-INDEX-STALE (commit ee5eceecf of P293 already dropped the 20 stale entries; 9 remain) needs a recorded check, which waits on OQ-ALIAS2-02; RR-INTENT-PARSER-ONE-TOOL-LIST (the planner prompt is already filtered through the business's tool sight since KEY-TOOL-DOMAIN-HIDE) needs its scope cut to deleting the second hand-written list and the one name that is not a Flow tool",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "source": "plan against code check of 2026-12-04 (accepted by D-405); verified on main at 4293fa8de",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the two programme-plan premises (S3-E9-WATCHERS-WEB, H1-E4-ENFORCE-KEY-PROPOSALS) were corrected in docs wave P39"
+  },
+  {
+   "id": "FU-G-ALIAS-5-PENDING-WAVE",
+   "title": "Guard G-ALIAS-5 fires at a PR head for any v1 plan packet whose wave is not merged yet, because a wave record counts only after its merge; PR #473 is red on it in the gate-ledgers job. Fix in flight: an unmerged wave record on the ref excuses its own packets, on its own reviewed commits only",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P0",
+   "source": "PR #473 CI (gate-ledgers job), 2026-12-04",
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-G-ALIAS-5-PENDING-WAVE",
+    "state": "in-progress"
+   },
+   "note": "branch pkt/V1-FU-G-ALIAS-5-PENDING-WAVE; the R&D record docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md is being written on that branch"
+  },
+  {
+   "id": "FU-STATUS-STORE-FRAME-RECHECK",
+   "title": "SWP-STORE-FRAME reads in progress after its merge (PR #471, merge 693e509e2): its NOT_FOUND check in V1-VERIFICATION.json was recorded at f57b9667d, before the packet was built. Re-check it at current main and replace the verdict",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "docs wave P39, status.mjs at the wave head, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "same class as FU-STATUS-PARTIAL-RECHECK"
+  },
+  {
+   "id": "FU-TIMELINE-CHECK-IN-CI",
+   "title": "node scripts/agent-memory/master-timeline.mjs --check runs in no workflow and no spec, so MASTER-TIMELINE.json, MASTER-TIMELINE.md and PACKET-MAP.md go stale unnoticed whenever V1-STATUS, the ledger or a plan changes. Wire it where the other generated-file checks run, in a way that does not turn a wave red for regenerating V1-STATUS alone",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "source": "docs wave P39 correctness review, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "not wired in P39: a spec over the committed files would fail every open wave that regenerates V1-STATUS; the command is named in docs/development/agent-memory/README.md"
+  },
+  {
+   "id": "FU-ROADMAP-PROGRAMME-STATUS-CHECK",
+   "title": "roadmap.mjs and programme-status.mjs have no --check mode: passing --check rewrites the files. Give both a --check that writes nothing and exits 1 when the files on disk are stale",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "docs wave P39 correctness review, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-D405-ACCEPTED-PACKETS",
+   "title": "D-405 (a): the owner accepted the evidence pack, whose 12 coverage packets and 5 uncovered-principle packets go into the next docs wave as todo rows. Docs wave P39 adds none of them; add them, each through the R&D loop where D-398 asks for it",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405, #273 7420565355); docs wave P39 correctness review",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
   }
  ],
  "owner_queue": [
@@ -5556,6 +5970,190 @@
    "default": "yes; until ruled only part 2 of V1-STATUS-RECORDED-DELIVERY (the delivered_by route) waits; part 1 is not blocked",
    "blocking": [],
    "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-R0",
+   "question": "Arena 1 admission: is the social media baseline the first product track after v1, and do its proposed packets enter the plan? (D-263 keeps the v1 launch gate on the launch track only; D-403 releases only phase 6 firm packets already in the plan.)",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: Arena 1 stays out of the v1 launch gate and becomes the first phase 6 product track; slices 0 and 1 are admitted as firm and released, slices 2 to 5 as provisional; non-healthcare businesses first",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-MKT-00",
+   "question": "Arena 1 scope (MKT-00): which hidden marketing modules return, for which businesses, in which channel order, and what is the highest KEY stage each action may reach?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a per-business return behind the entitlement switch; Facebook, Instagram, Google Business Profile and WhatsApp templates first (D-381), then LinkedIn, YouTube, and X only if its cost is accepted; a person approves every post (D-387)",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-R1",
+   "question": "Arena 1 packages: what are the packages, their quotas and prices, and how is one bought?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: four packages (Social Setup, Social Baseline, Brand and Logo, Faceless Creator); the owner names prices and quotas, and a package with no ruled price shows as not yet available; activation as D-335; the business owner always creates their own social accounts",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-R2",
+   "question": "Arena 1 AI media providers: which image, voice and video providers, on what terms and under what cost ceiling?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: one image provider chosen from a drafted comparison; the existing speech providers with stock voices only; no generated video before slice 4; unit costs recorded with dated evidence",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-R3",
+   "question": "Arena 1 personas: may a business publish through an invented AI persona, what likeness rules apply, and how is AI-made media disclosed?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: always label AI-made media; no persona that poses as a real person; a real person's name or likeness only with a recorded consent; off for healthcare-tier businesses; a person approves every post",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A1-R4",
+   "question": "Arena 1 AI generation while KEY is off: may a person press generate for a logo, an image or a voiceover when KEY is switched off?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a generation a person starts is a tool, not KEY: allowed after v1, only through the media gateway, never from KEY chat and never on a schedule; KEY's own social tools stay off until Stage 3; with the AI or KEY switch set to disabled, generation refuses; healthcare-tier businesses get no AI generation until their admission gate and counsel sign-off",
+   "blocking": [],
+   "source": "Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-01",
+   "question": "May a business-type profile switch on its listed engines and v1-hidden modules for any business of that type, and who applies it? (See also OQ-ALA-R1 on D-386 (18).)",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: standard types self-serve at sign-up; strict types by the platform admin after the health-data gate is green; D-386 (18) stays for everything not in a profile; all paid plans during the pilot",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-02",
+   "question": "TOUCHES THE v1 LAUNCH TRACK. Hold medical sign-ups until the health-data gate is green, and put the one packet that does it on the v1 launch track?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes to both (2 proposed packets, 2.5 points)",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-03",
+   "question": "Strict-tier notes: keep the D-395 short notes with a length cap, or allow no notes at all? Which note rule for salons and spas? Are review requests sent for a medical business?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep D-395 with a 280-character cap and containment; care notes for salons and spas; review requests off by default for strict-tier businesses",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-04",
+   "question": "One go-live gate per business type, and in which order?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: salon, doctor's office, trade, clinic, then enterprise; medical go-live waits on counsel",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-05",
+   "question": "Admit the proposed Arena 2 packets and the five re-pointed dependencies to the plan?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes, released under the D-403 rules",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-06",
+   "question": "What may a lab collection point, a pharmacy front office and a dental practice hold?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a queue ticket and a payment only; these sub-types are held at sign-up until ruled",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-A2-07",
+   "question": "May KEY ever be switched on for a medical business?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: not before Stage 3 is signed off for a standard-tier business; then confirm-only on schedule, money and stock",
+   "blocking": [],
+   "source": "Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALA-R1",
+   "question": "D-386 (18) says no hidden area returns before the beta ends, yet several proposals return hidden modules and the healthcare profile already switches some on for one business. Does a per-business profile override D-386 (18)?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep D-386 (18) for a general return; a per-business profile may switch a hidden module on only after that module's proof packet is green; recorded in R23-HIDDEN-DOMAINS-RULING",
+   "blocking": [],
+   "source": "alignment audit A of the proposed packets (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALA-R3",
+   "question": "D-280 after KEY is switched on: may KEY read inbound customer messages to draft a reply, quote or booking?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: D-280 stays for v1; from Stage 3, per business, KEY may read inbound messages to draft only, inside the untrusted-content fence",
+   "blocking": [],
+   "source": "alignment audit A of the proposed packets (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALA-R4",
+   "question": "Rule-based protective actions before Stage 5: may a fixed rule with no model act unattended (for example pause an ad on overspend, or a kill switch), given D-387 (J5)?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: a fixed rule with no model is a system rule, allowed, and always alerts the owner; anything KEY decides waits for Stage 5",
+   "blocking": [],
+   "source": "alignment audit A of the proposed packets (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALA-R8",
+   "question": "Should KEYFLOWOS run its own company on its own product, as business number one?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes, as a normal tenant with KEY off until Stage 3 (D-388)",
+   "blocking": [],
+   "source": "alignment audit A of the proposed packets (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALA-R9",
+   "question": "Client money (trust accounts) for professional services: build it?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: no build before a ruling packet with counsel and an accountant",
+   "blocking": [],
+   "source": "alignment audit A of the proposed packets (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALB-01",
+   "question": "ALB-R1, for the owner and counsel: may a strict-tier business show the name of a service on anything that leaves the business (messages, documents, links, syncs)?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a neutral public name on everything that leaves the business; an outbound path that cannot carry the neutral name stays off for the strict tier until it can; the plan text of MD-PARTY-ROLES-SERVER is amended to match",
+   "blocking": [],
+   "source": "alignment audit B of the workforce census (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALB-02",
+   "question": "ALB-R2: may KEY ever read private notes on a strict-tier business? (D-395 says they are never sent to AI; D-396 (6) says later, after the owner switches KEY on.)",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: notes stay blind to KEY through Stage 4; revisit with counsel sign-off",
+   "blocking": [],
+   "source": "alignment audit B of the workforce census (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALB-03",
+   "question": "ALB-R3: re-open statutory payroll (NIS, PAYE, health surcharge, payslips), which four proposals ask for, or keep inputs and export only?",
+   "default": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep the D-399 answer to OQ-MD-07 for every business: approved pay inputs and one export format; the four proposals merge into the existing packet",
+   "blocking": [],
+   "source": "alignment audit B of the workforce census (private, with the owner), 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-TLP-D11-BOUND",
+   "question": "Two Release 0 bound race cases (d11-sibling-writes D11-S14 and D11-S15) are short of their worst-case wait. May their timeouts be raised (mechanics only, titles and assertions unchanged, one r0_register AMEND row)?",
+   "default": "restrictive until ruled: the file stays untouched. Recommended answer: yes, ruled together with OQ-R0-RACE-BARRIER-MECHANICS",
+   "blocking": [],
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204"
+  },
+  {
+   "status": "open",
+   "id": "OQ-SOW-ORDER-CURRENCY",
+   "question": "Store order screens print money in the currency stored on the order. Should they use the currency in the business settings instead?",
+   "default": "restrictive until ruled: no change, the screens keep printing the currency stored on the order. Recommended answer: keep it (D-13: one currency per business, so the two agree)",
+   "blocking": [],
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926"
   }
  ]
 }
