@@ -19,6 +19,12 @@ export function tryShow(root, ref, path) {
   }
 }
 
+/**
+ * FU-STATUS-SHALLOW-CLONE: true when this clone is shallow. History is cut at the boundary commit, which then appears
+ * to add every file, so the status derived from it is silently wrong (RND-STATUS-ID-ALIAS section 1.4).
+ */
+export const isShallowRepository = (root) => git(['rev-parse', '--is-shallow-repository'], root).trim() === 'true';
+
 /** The commit on `ref` that added `path`, or null. */
 export function firstCommitAdding(root, ref, path) {
   const out = git(['log', '--diff-filter=A', '--format=%H', ref, '--', path], root).trim().split('\n').filter(Boolean);

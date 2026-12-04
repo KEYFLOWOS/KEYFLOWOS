@@ -13,12 +13,19 @@
 // as "no recorded checks"), and the committed files are not written while the working tree's plan, verification
 // file or journey census differs from the ref's: the status would not count what the tree records. A file absent on
 // both sides is not a difference (the census is absent at refs from before it existed). Line endings are ignored.
-// --stdout and --check are never refused.
+// --stdout and --check are never refused for that.
+//
+// FU-STATUS-SHALLOW-CLONE (RND-STATUS-ID-ALIAS section 1.4, OQ-ALIAS-03 default): on a shallow clone the history is
+// cut, so the status is silently wrong (33 done instead of 282 on main). A write and --check are refused there;
+// --stdout prints with a warning on stderr (CI's default checkout is shallow, and lib.spec.mjs runs --stdout there).
+//
+// STATUS-ID-ALIAS (option B): WORK-LEDGER.json at the ref supplies the in-flight rows' aliases, so it is an input like
+// the plan: read at the ref, and the write is refused while the working tree's copy differs.
 import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches } from './git.mjs';
+import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository } from './git.mjs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
   const mainSha = revParse(root, ref);
@@ -41,7 +48,10 @@ export function generate(root, ref, { withBranches = false } = {}) {
   const censusText = tryShow(root, ref, CENSUS_PATH);
   const census = censusText ? JSON.parse(censusText) : null;
   const commitsAfterRun = census?.recorded_run?.sha ? revListAfter(root, census.recorded_run.sha, ref) : null;
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun });
+  // STATUS-ID-ALIAS: the ledger committed at the ref; absent at refs from before it existed (no aliases then).
+  const ledgerText = tryShow(root, ref, LEDGER_PATH);
+  const ledger = ledgerText ? JSON.parse(ledgerText) : null;
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger });
 }
 
 // Kept apart from the import block above so it merges cleanly with HB-PLAN-TRUTH's rewrite of those lines.
@@ -82,6 +92,14 @@ function main() {
   if (withBranches && !stdout) fail('--with-branches needs --stdout: the committed file must be a function of main alone.');
   // A commit that changes the plan generates the status it carries from its own tree: --ref HEAD (Codex review of #221).
   const root = repoRoot();
+  if (isShallowRepository(root)) {
+    const msg = 'this clone is shallow, so status.mjs sees only part of history and would report a wrong status. Fix: git fetch --unshallow origin';
+    if (!stdout) {
+      console.error(`status.mjs: refusing to ${args.includes('--check') ? 'check' : 'write'} the status files: ${msg}`);
+      process.exit(1);
+    }
+    console.error(`warning: ${msg} (--stdout prints it anyway).`);
+  }
   const status = generate(root, ref, { withBranches });
   const json = JSON.stringify(status, null, 1) + '\n';
   const md = renderStatusMd(status);
@@ -99,7 +117,7 @@ function main() {
     );
     process.exit(current ? 0 : 1);
   }
-  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH]);
+  const mismatches = treeRefMismatches(root, ref, [PLAN_PATH, VERIFICATION_PATH, CENSUS_PATH, LEDGER_PATH]);
   if (mismatches.length) {
     console.error(statusInputMismatchError(ref, status._generated.main_sha, mismatches));
     process.exit(1);
