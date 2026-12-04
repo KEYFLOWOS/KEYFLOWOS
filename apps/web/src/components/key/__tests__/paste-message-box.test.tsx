@@ -899,3 +899,17 @@ describe("minors: the AI-tools flag is read again on each new form, not kept for
     expect(business.reads).toBe(1);
   });
 });
+
+describe("minors: the box after a business switch", () => {
+  it("the pasted text and what the box said go with the business they were for", async () => {
+    client.quoteFromConversation.mockResolvedValue({ data: null, error: "Too many requests" });
+    const { rerender } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft("a message for the first business");
+    expect((await screen.findByRole("alert")).textContent).toMatch(/too many requests/i);
+    rerender(<PasteMessageBox businessId={BIZ2} products={[]} onDraft={vi.fn(() => "")} />);
+    const box = (await screen.findByRole("textbox", { name: /paste the customer's message/i })) as HTMLTextAreaElement;
+    await waitFor(() => expect(box.value).toBe(""));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+});
