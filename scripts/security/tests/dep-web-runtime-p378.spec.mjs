@@ -42,7 +42,8 @@ const LOCK = readFileSync(join(ROOT, 'pnpm-lock.yaml'), 'utf8');
 const ROOT_PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 /** The root manifest's override map, as pnpm 9.15 builds it. */
 function rootOverrides(pkg) {
-  return pkg.pnpm.overrides;
+  // getOptionsFromRootManifest: { ...manifest.resolutions, ...manifest.pnpm?.overrides }
+  return { ...(pkg.resolutions ?? {}), ...(pkg.pnpm?.overrides ?? {}) };
 }
 const OVERRIDES = rootOverrides(ROOT_PKG);
 const SNAP = JSON.parse(
@@ -118,6 +119,13 @@ function interval(range) {
         tighten(v, true, v, true);
     }
   }
+  if (out.hi) {
+    const c = cmp(out.lo, out.hi);
+    assert.ok(
+      c < 0 || (c === 0 && out.loInc && out.hiInc),
+      `empty range ${range} is not supported`,
+    );
+  }
   return out;
 }
 function contains(iv, v) {
@@ -170,7 +178,7 @@ function packageOf(spec, fallback) {
  * follow `@` or a space).
  */
 function parseKey(key) {
-  const parts = key.split(/(?<![@\s])>(?!=)/);
+  const parts = key.split(/(?<![@\s|])>(?!=)/);
   assert.ok(parts.length <= 2, `unsupported override key ${key}`);
   const one = (s) => {
     const at = s.indexOf('@', 1);
