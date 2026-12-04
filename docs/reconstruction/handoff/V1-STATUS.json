@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "68f873fb6cc4d5c5e6664ce9935b65e1d41574e5",
-  "main_commit_date": "2026-12-04T20:07:19Z",
+  "main_sha": "16f6561059e750db539029b827bbe18491fecd43",
+  "main_commit_date": "2026-12-04T22:33:00Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -56,9 +56,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 286,
-    "points": 426,
-    "pct_by_points": 74.7
+    "packets": 287,
+    "points": 427,
+    "pct_by_points": 74.8
    },
    "in-progress": {
     "packets": 16,
@@ -66,9 +66,9 @@
     "pct_by_points": 4.2
    },
    "todo": {
-    "packets": 94,
-    "points": 120.5,
-    "pct_by_points": 21.1
+    "packets": 93,
+    "points": 119.5,
+    "pct_by_points": 20.9
    }
   },
   "by_step": {
@@ -97,9 +97,9 @@
     "total": 149
    },
    "4": {
-    "done": 43,
+    "done": 44,
     "in-progress": 2,
-    "todo": 8,
+    "todo": 7,
     "total": 53
    },
    "5": {
@@ -141,18 +141,18 @@
     "total": 255
    },
    "follow-on": {
-    "done": 4,
+    "done": 5,
     "in-progress": 1,
-    "todo": 49,
+    "todo": 48,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 52,
+   "prior-status-file": 51,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
-   "code-commit-subject": 9,
+   "code-commit-subject": 10,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
@@ -163,6 +163,7 @@
   },
   "uncertain": [
    "DECIMALS-WEB",
+   "SWP-STORE-OPS-WEB",
    "KEY-PASTE-BOX",
    "W11-WEB-INVENTORY-REFUSALS",
    "SWP-CALENDAR-TRUTH",
@@ -172,7 +173,7 @@
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
    "RR-KEY-SAFETY-POLICY"
   ],
-  "todo_with_dependencies_met": 59,
+  "todo_with_dependencies_met": 60,
   "todo_with_dependencies_met_launch": 24,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
@@ -326,6 +327,18 @@
    "on_critical_path": false,
    "unblocks": 2,
    "ready_since": "2026-11-26T22:21:32Z",
+   "stalled": false
+  },
+  {
+   "id": "SALES-ORDERS-TAB",
+   "step": 4,
+   "priority": "P1",
+   "size": "M",
+   "lane": "web",
+   "track": "follow-on",
+   "on_critical_path": false,
+   "unblocks": 1,
+   "ready_since": "2026-12-04T19:01:21Z",
    "stalled": false
   },
   {
@@ -2635,15 +2648,20 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "83f6321b"
+   ],
+   "via": [
+    "wave:v1-swp-store-ops-web"
+   ],
    "depends_on": [
     "SWP-STORE-FRAME"
    ],
    "title": "Store operations: order cards say which order; amounts in the business currency",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SALES-ORDERS-TAB",
@@ -2658,10 +2676,11 @@
    "evidence": [],
    "depends_on": [
     "MOUNT-QUOTES",
-    "SWP-STORE-OPS-WEB"
+    "SWP-STORE-OPS-WEB",
+    "WEDGE-HIDE-STORE"
    ],
    "title": "Sales > Orders: store orders and quick sales on /app/commerce for businesses that sell products",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-INV-MONEY-TOTALS",
@@ -3803,7 +3822,8 @@
    "depends_on": [
     "QUICK-SALE-SERVER",
     "NAV-A1",
-    "SALES-ORDERS-TAB"
+    "SALES-ORDERS-TAB",
+    "WEDGE-HIDE-STORE"
    ],
    "title": "+ New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR",
    "deps_met": false
