@@ -132,3 +132,27 @@ describe("the customer's page: a refused status change says why", () => {
     expect(toastError.mock.calls.map((c) => c[0])).toEqual(["That status could not be saved. Pick Lead, Prospect, Client or Lost."]);
   });
 });
+
+describe("the customer's page: the reason is shown in the form (hardening 3)", () => {
+  it("RED-BEFORE: 409 duplicate phone: an alert inside the dialog, and the phone field marked invalid", async () => {
+    Element.prototype.scrollIntoView = () => {};
+    updateContact.mockResolvedValue({
+      data: null, error: "A contact with this phone number already exists in this business", status: 409,
+      rawError: { code: "contact_phone_taken", message: "A contact with this phone number already exists in this business" },
+    });
+    await renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /edit/i }));
+    await screen.findByText("Edit Contact");
+    fireEvent.change(field("phone"), { target: { value: "+18685550202" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    });
+    await waitFor(() => expect(updateContact).toHaveBeenCalledTimes(1));
+    await settle();
+    const alert = screen.getByTestId("contact-form-refusal");
+    expect(alert).toHaveAttribute("role", "alert");
+    expect(alert).toHaveTextContent("Another customer already has this phone number. Nothing was saved.");
+    expect(screen.getByRole("dialog", { name: /edit contact/i }).contains(alert)).toBe(true);
+    expect(field("phone")).toHaveAttribute("aria-invalid", "true");
+  });
+});

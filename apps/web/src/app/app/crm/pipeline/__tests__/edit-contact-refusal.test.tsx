@@ -15,7 +15,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { useState } from "react";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Contact, ContactDetail } from "@/lib/client";
 
 const updateContact = vi.fn();
@@ -224,5 +224,85 @@ describe("Customers > the panel's status change: a refused change is not shown a
     expect(toastSuccess).toHaveBeenCalledWith("Status updated");
     expect(screen.getByTestId("row-status").textContent).toBe("PROSPECT");
     expect(screen.getByTestId("panel-status").textContent).toBe("PROSPECT");
+  });
+});
+
+/**
+ * Hardening 3: the reason is in the form too. While the form is open every sibling of it under <body> is
+ * aria-hidden, the toast region included, so a toast alone is not announced; and the toast goes away while the field
+ * it names may be scrolled out of sight. The form shows the reason beside Save in a role="alert" inside the dialog,
+ * and for a phone or an email it marks that field invalid, says why under it, and brings it into view.
+ */
+describe("Customers > edit a contact (the full form): the reason is shown in the form", () => {
+  const scrolled: Element[] = [];
+  beforeEach(() => {
+    scrolled.length = 0;
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) { scrolled.push(this); };
+  });
+
+  const dialog = () => screen.getByRole("dialog", { name: /edit contact/i });
+  const inlineAlert = () => within(dialog()).getByTestId("contact-form-refusal");
+  const describedBy = (input: HTMLElement) => document.getElementById(input.getAttribute("aria-describedby") ?? "none");
+
+  it("RED-BEFORE: 409 phone: an alert inside the dialog says why; the phone field is marked invalid, says why, and is brought into view", async () => {
+    updateContact.mockResolvedValue(refused(409, "A contact with this phone number already exists in this business", "contact_phone_taken"));
+    await editAndSave();
+    expect(inlineAlert()).toHaveAttribute("role", "alert");
+    expect(inlineAlert()).toHaveTextContent("Another customer already has this phone number. Nothing was saved.");
+    expect(inlineAlert().closest("[aria-hidden='true']")).toBeNull();
+    expect(field("phone")).toHaveAttribute("aria-invalid", "true");
+    expect(describedBy(field("phone"))).toHaveTextContent("Another customer already has this phone number.");
+    expect(scrolled).toContain(field("phone"));
+    expect(field("email")).not.toHaveAttribute("aria-invalid");
+    // The toast stays.
+    expect(refusalsSaid()).toEqual(["Another customer already has this phone number. Nothing was saved."]);
+  });
+
+  it("RED-BEFORE: 409 email: the email field is the one marked", async () => {
+    updateContact.mockResolvedValue(refused(409, "A contact with this email already exists in this business", "contact_email_taken"));
+    await editAndSave();
+    expect(inlineAlert()).toHaveTextContent("Another customer already has this email address. Nothing was saved.");
+    expect(field("email")).toHaveAttribute("aria-invalid", "true");
+    expect(describedBy(field("email"))).toHaveTextContent("Another customer already has this email address.");
+    expect(scrolled).toContain(field("email"));
+    expect(field("phone")).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("RED-BEFORE: 400 email: the email field is marked as not valid", async () => {
+    updateContact.mockResolvedValue(refused(400, ["email must be an email"]));
+    await editAndSave();
+    expect(inlineAlert()).toHaveTextContent("That email address is not valid. Check it and save again.");
+    expect(field("email")).toHaveAttribute("aria-invalid", "true");
+    expect(describedBy(field("email"))).toHaveTextContent("This email address is not valid.");
+  });
+
+  it("RED-BEFORE: 403: the alert gives the reason and no field is marked", async () => {
+    updateContact.mockResolvedValue(refused(403, "Insufficient permissions: crm requires write access (you have read)"));
+    await editAndSave();
+    expect(inlineAlert()).toHaveTextContent("You can't edit customers in this business: it needs crm write access.");
+    expect(inlineAlert()).toHaveTextContent("Ask the owner for access.");
+    expect(dialog().querySelectorAll("[aria-invalid='true']")).toHaveLength(0);
+    expect(scrolled).toEqual([]);
+  });
+
+  it("RED-BEFORE: typing in the marked field removes its mark; a save the server then accepts removes the alert and closes the form", async () => {
+    updateContact.mockResolvedValueOnce(refused(409, "A contact with this phone number already exists in this business", "contact_phone_taken"));
+    await editAndSave();
+    expect(field("phone")).toHaveAttribute("aria-invalid", "true");
+    fireEvent.change(field("phone"), { target: { value: "+18685550203" } });
+    await waitFor(() => expect(field("phone")).not.toHaveAttribute("aria-invalid"));
+    updateContact.mockResolvedValueOnce({ data: { ...STORED }, error: null });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    });
+    await waitFor(() => expect(screen.queryByText("Edit Contact")).not.toBeInTheDocument());
+    expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
+  });
+
+  it("CONTROL: before any save there is no alert in the form", async () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await screen.findByText("Edit Contact");
+    expect(within(dialog()).queryByTestId("contact-form-refusal")).toBeNull();
   });
 });
