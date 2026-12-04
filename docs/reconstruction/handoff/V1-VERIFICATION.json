@@ -4,8 +4,11 @@
   "rules": [
    "A verdict is VERIFIED only when the scope and the tests its definition of done names are on main; a commit subject alone never counts.",
    "Each PARTIAL or NOT_FOUND gets a follow-up in WORK-LEDGER.json naming what is missing.",
-   "A reviewed_deviation records a suite edit or an unmet r0_impact that was read and accepted after the merge; it does not change the verdict."
-  ]
+   "A reviewed_deviation records a suite edit or an unmet r0_impact that was read and accepted after the merge; it does not change the verdict.",
+   "A MOOT check on a packet no commit delivers (todo) must carry ruling: \"D-nnn\", a ruled row of BUILD-MAP-001.md section (g) that names the packet id; it then counts done (STATUS-RECORDED-DELIVERY part 1, RND-STATUS-ID-ALIAS P2.5). Any other MOOT on a todo packet, or a ruling that does not name the packet, stops status.mjs.",
+   "A NOT_FOUND on a todo packet changes no status. Guard G-ALIAS-5 (status.mjs --guard) reads it as 'named, not delivered': a commit mentions the packet but delivers none of it. The packet itself is the open work, so it needs no separate follow-up."
+  ],
+  "g_alias_5_acknowledged": "Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6): the not-done packets with no check that delivery-strength evidence on main named when the guard landed. Each waits for its recorded check (P2.5 item 4: VERIFIED with delivered_by once OQ-ALIAS2-02 is ruled, else NOT_FOUND citing the merge; for the Antigravity candidates, after the owning lane's re-check). This list may only shrink (scripts/os/ledger-sizes.mjs, v1.g_alias_5_acknowledged): an entry leaves when its check lands, a new entry fails gate-ledger-monotonic, and an entry that no longer fires stops the guard. A new hit is cleared only by a check."
  },
  "checks": [
   {
@@ -1341,6 +1344,96 @@
    "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
    "missing": "web half: the definition of done says \"dates in business zone\", but finance/ledger/page.tsx:208-211 formats dates with formatDateSafe, which is toLocaleDateString with no timeZone (lib/date-safe.ts), so dates show in the viewer's zone",
    "note": "Compacted commits touched the server only. Follow-up: RND-C packet 8 (LEDGER-ZONED-DATES-WEB), which re-records this VERIFIED. status.mjs does not re-derive compacted packets (FU-L-078), so this record does not move the count by itself."
+  },
+  {
+   "id": "SWP-STORE-FRAME",
+   "verdict": "NOT_FOUND",
+   "checked_at_main": "f57b9667d",
+   "checked_on": "2026-12-04",
+   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
+   "missing": "all of it: named in a commit body only",
+   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of 602a1f063 (feat, the journey step census) names it among the packets with no track; that commit delivers nothing of it. No commit on main delivers any of its scope; it stays todo."
+  },
+  {
+   "id": "NAV-B-HIDE",
+   "verdict": "NOT_FOUND",
+   "checked_at_main": "f57b9667d",
+   "checked_on": "2026-12-04",
+   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
+   "missing": "all of it: named in a commit body only",
+   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the bodies of 1c4870d5d (fix, WA-HELPER: '/me/refer (V1.3, NAV-B-HIDE)' as a census exemption) and 254b16a34 (feat, USAGE-COUNT-SCRIPT: 'NAV-B-HIDE(-2)' in a route list) name it; neither delivers it. No commit on main delivers any of its scope; it stays todo."
+  },
+  {
+   "id": "GATE-JOURNEY-RUN",
+   "verdict": "NOT_FOUND",
+   "checked_at_main": "f57b9667d",
+   "checked_on": "2026-12-04",
+   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
+   "missing": "all of it: named in a commit body only",
+   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of 02e498e8c (fix, gate-harness review repair) says GATE-JOURNEY-RUN will dispatch with an input it adds; that commit does not run the journeys. No commit on main delivers any of its scope; it stays todo."
+  },
+  {
+   "id": "GATE-SCHEDULER-RUN",
+   "verdict": "NOT_FOUND",
+   "checked_at_main": "f57b9667d",
+   "checked_on": "2026-12-04",
+   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
+   "missing": "all of it: named in a commit body only",
+   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of d5219fe6a (feat, GATE-HARNESS) names a helper as GATE-SCHEDULER-RUN's; that commit does not run the scheduler journey. No commit on main delivers any of its scope; it stays todo."
+  }
+ ],
+ "g_alias_5_acknowledged": [
+  {
+   "id": "FU-CI-MERGE-QUEUE",
+   "reason": "Named by merged PR #241 (8dbcb03cb): RED 393d953bb, a217a9caf (ci: merge_group in the five required workflows); docs half 61a2d13f5 in #240 (293d7f391). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
+  },
+  {
+   "id": "FU-COA-SEEDER-AND-INPUT",
+   "reason": "Named by merged PR #280 (2baa961da): P146, 48c95b03b and 72cb6d15d. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-CONTACTS-AUDIT-FLAKE",
+   "reason": "Named by merged PR #278 (d54b3e15a): P142, 2fc46d57e and 42cdc01cf; partial, its 10/10 full-suite load run is the open proof item. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
+   "reason": "Named by merged PR #261 (M39) (d0ce114fb): P119, RED 567b9fa48 and fix 07c5b9797. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-HEALTH-MONEY-SCOPE",
+   "reason": "Named by merged PR #253 (M27) (d2fc23606): P101, 54f77b5d5. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+   "reason": "Named by merged PR #283 (M67) (f9c8966b7): P153, f50467b35. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-NMS-SERVER-METADATA",
+   "reason": "Named by merged PR #298 (M91) (25a54d5fc); its two test(config) commits eb45f1ae9 and a76384071 name the id (the merge message names NMS-METADATA). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-PRESENCE-REVENUE-SCOPE",
+   "reason": "Named by merged PR #253 (M27) (d2fc23606): P100, 473ab276c and 8ac1e7f8d; its plan glob is one level too shallow for modules/site/presence/. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "FU-VITEST-DECORATOR-METADATA",
+   "reason": "Named by merged PR #239 (M10) (45d302ef6): fix e3741f5eb names the id in its body; RED 720b06fe9. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
+  },
+  {
+   "id": "RR-INDEX-COVERAGE-REPORT",
+   "reason": "Named by merged PR #292 (M81) (ee6501155): one test(prisma) commit f17e324fb for a tests-only write set. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "RR-JOB-TENANT-CONTEXT",
+   "reason": "Named by merged PR #282 (178ef4005): P148, 4ca815178. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "TOF-CI-PYTHON-HARVESTER",
+   "reason": "Named by merged PR #301 (M95) (b8debee29): 745709155 and c19e1086e (ci:, the subject names the id). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+  },
+  {
+   "id": "TOF-KNOWLEDGE-UPLOAD",
+   "reason": "Named by merged PR #257 (c1cf1b41f): P110, 5d155a0c0 and 3da1f88f2; its journey K step is not checked. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
   }
  ]
 }

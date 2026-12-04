@@ -68,7 +68,7 @@ export function reviewedWaveCommits(root, merge, reviewedHead) {
 
 /** Newest-first first-parent history of `ref`: [{ sha, subject }]. */
 export function firstParentLog(root, ref) {
-  return git(['log', '--first-parent', '--format=%H%x00%s', ref], root)
+  return git(['--no-replace-objects', 'log', '--first-parent', '--format=%H%x00%s', ref], root)
     .split('\n')
     .filter(Boolean)
     .map((l) => {
@@ -147,5 +147,28 @@ export function treeRefMismatches(root, ref, paths) {
     const lf = (t) => (t === null ? null : t.replace(/\r\n/g, '\n'));
     if (lf(atRef) !== lf(inTree)) out.push({ path: p, atRef: atRef === null ? 'absent' : 'present', inTree: inTree === null ? 'absent' : 'present' });
   }
+  return out;
+}
+
+/**
+ * Guard G-ALIAS-5: every commit reachable from `ref` (all of history), newest first: [{ sha, parents, subject, body }].
+ * Fields are split on NUL (-z, and %x00 between fields): git refuses NUL in a commit message, so a message cannot forge
+ * a record, unlike \x1e or \x1f, which it keeps. Fails closed: each record has exactly four fields, a 40-hex sha, and
+ * the record count equals git rev-list --count.
+ */
+export function historyWithParents(root, ref) {
+  // --no-replace-objects: git replace refs or grafts cannot rewrite the history the guard reads.
+  const raw = git(['--no-replace-objects', 'log', '-z', '--format=%H%x00%P%x00%s%x00%b', ref], root);
+  const parts = raw.split('\0');
+  if (parts.at(-1) === '') parts.pop();
+  if (parts.length % 4 !== 0) throw new Error(`git log ${ref}: ${parts.length} fields is not a whole number of commit records`);
+  const out = [];
+  for (let i = 0; i < parts.length; i += 4) {
+    const sha = parts[i].replace(/^\n/, '');
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`git log ${ref}: a record starts with ${JSON.stringify(sha.slice(0, 50))}, not a commit sha`);
+    out.push({ sha, parents: parts[i + 1].split(' ').filter(Boolean), subject: parts[i + 2], body: parts[i + 3] });
+  }
+  const count = Number(git(['--no-replace-objects', 'rev-list', '--count', ref], root).trim());
+  if (out.length !== count) throw new Error(`git log ${ref}: read ${out.length} commits, rev-list counts ${count}`);
   return out;
 }

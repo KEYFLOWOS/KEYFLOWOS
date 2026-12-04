@@ -192,6 +192,43 @@ a branch rebased on main, not one that merged main in (a wave merged into main m
 tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-cd.yml`), on its default shallow
 checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
+`BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1). A MOOT check in `V1-VERIFICATION.json` on a
+packet nothing delivers must carry `ruling: "D-nnn"`. That must be a row under a "### Owner rulings" heading of
+section (g) (a dated "Owner rulings, YYYY-MM-DD" heading; fences and HTML comments ignored), not marked WITHDRAWN, holding a sentence of exactly the form
+"<ids> is moot." or "<ids> are moot." with the packet id among the ids (D-394: "`S0-SEC-LANE-DEPLOY` is moot.").
+Any other wording, or a row that only names the packet, does not count. No word list can catch every withdrawal, so the check must also carry `later_rows_read`: exactly the later ruled
+rows of section (g) (higher D numbers) that cite the ruling or name the packet, each read and found not to undo it.
+A new such row makes the list stale and stops the script until it is re-read. For S0-SEC-LANE-DEPLOY under D-394
+that is `["D-397", "D-399"]` today. A cited ruling must have exactly one row. One that any other sentence names
+with a withdrawal or reversal word cannot be cited even if listed: that test ignores direction (D-247 "WITHDRAWN as
+moot by D-248" also spends D-248), which only fails closed. Write the moot sentence as plain text: bold or
+italics around it ("**`X` is moot.**") hide it. The form is positive, so a
+qualifier in a separate sentence ("`X` is moot. Only if Y.") is not seen: the reviewer of the MOOT check reads the
+whole row. The packet then reads done
+(`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the script. Commit a
+rulings edit before regenerating the status, and use `--ref HEAD`: the write is refused while the tree's build map
+differs from the ref's.
+
+Guard G-ALIAS-5 ("named but not counted", RND-STATUS-ID-ALIAS P2.6): `status.mjs --guard` (and `--check`) fails when
+a packet that does not read done and has no check is named, over the ref's full history, by:
+- a first-parent PR merge message from before PR #419 (`PR_MERGE_CUTOFF` in status.mjs; later merges are counted
+  through their wave records, and PR CI never sees a merge message, so a title cannot turn main red after merge);
+- a `pkt/V1-<id>` merge;
+- a `test` subject;
+- a fix, feat, refactor, perf, ci or build subject or body.
+
+Notes:
+- "Not done" includes in progress: a packet held in progress (journey red, one side delivered) that a commit names
+  fires too.
+- Reverting a packet's commits makes the guard fire on the original commits, so the revert PR must carry a check.
+- Only a recorded check clears a hit (any verdict; for a cross-reference, a NOT_FOUND whose note names the mention).
+- The verification file's `g_alias_5_acknowledged` list holds the hits found when the guard landed. It may only
+  shrink (`ledger-sizes.mjs`; adding an entry fails `gate-ledger-monotonic`). An entry leaves when its check lands,
+  and an entry that no longer fires stops the guard.
+- CI runs `status.mjs --guard --ref HEAD` and the guard's spec in the `gate-ledgers` job, which checks out full
+  history. A shallow clone is refused.
+- Do not name a not-done plan id in a code or test commit unless the commit delivers it.
+
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the
 brief and runbook. It follows the schema's required fields and lists its departures at the end of every bundle. Its

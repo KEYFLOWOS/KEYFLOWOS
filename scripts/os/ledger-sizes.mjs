@@ -128,6 +128,9 @@ export const LEDGERS = [
   { name: 'journeys.census_known_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule3', kind: 'json-array', direction: 'shrink' },
   { name: 'journeys.census_known_rule4', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule4', kind: 'json-array', direction: 'shrink' },
   { name: 'journeys.census_rulings_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'rulings.rule3', kind: 'json-array', direction: 'shrink' },
+  // STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6): packets guard G-ALIAS-5 may find named but not
+  // counted without a recorded check. Each entry leaves when its check lands; the list only shrinks.
+  { name: 'v1.g_alias_5_acknowledged', file: 'docs/reconstruction/handoff/V1-VERIFICATION.json', property: 'g_alias_5_acknowledged', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

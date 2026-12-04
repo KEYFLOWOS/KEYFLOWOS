@@ -1016,6 +1016,17 @@ jobs:
           GITHUB_BEFORE_SHA: ${{ github.event.before }}
         run: node scripts/ci/gate-ledger-monotonic.mjs
 
+      # STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6, FU-STATUS-CHECK-IN-CI): guard G-ALIAS-5, a not-done
+      # v1 packet with no recorded check that a PR merge, a pkt/V1 merge, a RED test or a code commit names. It reads
+      # all of history, so it runs here on the full checkout above; status.mjs refuses it on a shallow clone.
+      - name: Check no v1 packet is named but not counted (G-ALIAS-5)
+        run: node scripts/agent-memory/status.mjs --guard --ref HEAD
+
+      # Its spec runs in the Type Check job too, but that checkout is shallow, so there GA5-06 only proves the
+      # refusal. Here it also pins the rule against the record's 17 ids at f57b9667d.
+      - name: Check the G-ALIAS-5 rule on full history
+        run: node --test scripts/agent-memory/tests/status-recorded-delivery.spec.mjs
+
   # RR-CI-REQUIRED-JOBS-AGGREGATE (REC-ANTI-FAKE-GREEN, D-239): the one check
   # that is red when any gating job failed, was skipped or was cancelled.
   # scripts/ci/ci-verdict.spec.mjs pins the shape (a job added to this file

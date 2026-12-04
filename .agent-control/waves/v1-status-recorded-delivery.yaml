@@ -1,0 +1,18 @@
+wave_branch: "wave/v1-status-recorded-delivery"
+reviewed_head: "3c6721674844f5e26ebbea1024279cf20198f7c6"
+control_room_issue: 273
+packets:
+  - "V1-STATUS-RECORDED-DELIVERY"
+return_comments:
+  - 7418925030
+  - 7419014079
+  - 7420707367
+reviews:
+  - reviewer_id: "claude-srd-correctness-merge2"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "3c6721674844f5e26ebbea1024279cf20198f7c6"
+  - reviewer_id: "claude-srd-security-merge2"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "3c6721674844f5e26ebbea1024279cf20198f7c6"
