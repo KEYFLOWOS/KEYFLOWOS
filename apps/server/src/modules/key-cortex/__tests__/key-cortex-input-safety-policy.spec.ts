@@ -555,7 +555,7 @@ describe('P161 R2 review repairs: fail closed on every unrecognised or contradic
     expect(decision.mode).toBe('enforce');
   });
 
-  it('[P161-R2-02] an unsafe result whose findings are empty or unmapped withholds tools in enforce mode', async () => {
+  it('[P161-R2-02] an unsafe result at high or low severity whose findings are empty or unmapped withholds tools in enforce mode (medium: see R3-03)', async () => {
     const { evaluateInputSafetyPolicy, normalizeSafetyFindings } = await import('../key-cortex-input-safety-policy');
     for (const result of [
       { safe: false, severity: 'high' as const, findings: [] },
@@ -664,5 +664,49 @@ describe('P161 R2 review repairs: fail closed on every unrecognised or contradic
     expect(line).toContain('mode=detect');
     expect(line).toContain('pii');
     expect(line).not.toContain('123-45-6789');
+  });
+});
+
+// P161 R3 confirmation-review repairs (A-1, A-2, B-1, B-2 at 86c115ef8). RED before the fix.
+describe('P161 R3: contradictory results, invalid rules and missing classes fail closed', () => {
+  it('[P161-R3-01] an unsafe high-severity result whose findings only map to continue still blocks or withholds in enforce mode', async () => {
+    const { evaluateInputSafetyPolicy, normalizeSafetyFindings } = await import('../key-cortex-input-safety-policy');
+    const decision = evaluateInputSafetyPolicy(
+      normalizeSafetyFindings({
+        safe: false,
+        severity: 'high',
+        findings: [{ findingClass: 'pii', severity: 'medium', reason: 'p' }],
+      }),
+    );
+    expect(decision.action).not.toBe('continue');
+    expect(decision.mode).toBe('enforce');
+  });
+
+  it('[P161-R3-02] a rule whose action or mode is not a known value is treated as unmapped (withhold, enforce)', async () => {
+    const { evaluateInputSafetyPolicy } = await import('../key-cortex-input-safety-policy');
+    for (const rule of [{ action: 'deny', mode: 'enforce' }, { action: 'block', mode: 'shadow' }]) {
+      const decision = evaluateInputSafetyPolicy(
+        [{ findingClass: 'x' as never, severity: 'high', reason: 'r' }],
+        { x: rule } as never,
+      );
+      expect(decision.action).toBe('withhold_tools');
+      expect(decision.mode).toBe('enforce');
+    }
+  });
+
+  it('[P161-R3-03] pin: an unsafe medium-severity result with no findings is classifier_medium, continue in detect mode (D-343 table), recorded', async () => {
+    const { evaluateInputSafetyPolicy, normalizeSafetyFindings } = await import('../key-cortex-input-safety-policy');
+    const decision = evaluateInputSafetyPolicy(normalizeSafetyFindings({ safe: false, severity: 'medium', findings: [] }));
+    expect(decision.findingClasses).toEqual(['classifier_medium']);
+    expect(decision.action).toBe('continue');
+    expect(decision.mode).toBe('detect');
+  });
+
+  it('[P161-R3-04] a finding with no class is recorded as unsafe_unclassified and withholds tools', async () => {
+    const { evaluateInputSafetyPolicy } = await import('../key-cortex-input-safety-policy');
+    const decision = evaluateInputSafetyPolicy([{ severity: 'high', reason: 'r' } as never]);
+    expect(decision.findingClasses).toEqual(['unsafe_unclassified']);
+    expect(decision.action).toBe('withhold_tools');
+    expect(decision.mode).toBe('enforce');
   });
 });
