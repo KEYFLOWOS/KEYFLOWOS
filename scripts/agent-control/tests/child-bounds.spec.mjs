@@ -39,7 +39,7 @@ import { EventEmitter } from 'node:events';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stopChild } from './helpers/stop-child.mjs';
-import { yesNo } from './helpers/powershell.mjs';
+import { yesNo, ranToEnd } from './helpers/child-result.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const TESTS = 'scripts/agent-control/tests';
@@ -356,6 +356,22 @@ test('yesNo: 0 is yes, 1 is no, and anything else (a timeout, a signal, another 
   assert.throws(() => yesNo({ status: null, signal: 'SIGKILL' }, 'task KF-T exists'), /task KF-T exists.*SIGKILL/s);
   assert.throws(() => yesNo({ status: 2, stderr: 'boom' }, 'task KF-T exists'), /task KF-T exists.*exit 2.*boom/s);
   assert.throws(() => yesNo({ status: 0, error: new Error('spawn powershell ENOENT') }, 'task KF-T exists'), /ENOENT/);
+});
+
+test('ranToEnd: a result that ran to its end is returned; a timeout, a spawn error or a signal throws naming the call', { timeout: 30000 }, () => {
+  const ok = { status: 3, signal: null, stdout: 'x' };
+  assert.equal(ranToEnd(ok, 'worker -Once'), ok);
+  const timedOut = { status: null, signal: 'SIGTERM', error: Object.assign(new Error('spawnSync powershell ETIMEDOUT'), { code: 'ETIMEDOUT' }) };
+  assert.throws(() => ranToEnd(timedOut, 'worker -Once'), /worker -Once.*ETIMEDOUT/s);
+  assert.throws(() => ranToEnd({ status: null, signal: 'SIGKILL' }, 'worker -Once'), /worker -Once.*SIGKILL/s);
+  assert.throws(() => ranToEnd({ status: null, error: new Error('spawn powershell ENOENT') }, 'worker -Once'), /ENOENT/);
+});
+
+test('the Windows harness reads every worker run through ranToEnd', { timeout: 30000 }, () => {
+  const src = mask(read(`${TESTS}/windows/harness.mjs`));
+  const body = /export function worker\([^)]*\)\s*\{([\s\S]*?)\n\}/.exec(src);
+  assert.ok(body, 'harness.mjs has no worker() function');
+  assert.match(body[1], /ranToEnd\s*\(\s*spawnSync\s*\(/, 'worker() must pass its spawnSync result through ranToEnd: a timed-out tick must not read as "nothing happened"');
 });
 
 test('scanner: the import closure follows relative imports and fails on one that resolves to nothing', { timeout: 30000 }, () => {

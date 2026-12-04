@@ -17,7 +17,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { requireWindows, TEST_TIMEOUT_MS, yesNo } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
+import { yesNo } from '../helpers/child-result.mjs';
 
 const WORKER = 'scripts/agent-control/claude-worker.ps1';
 const INSTALL = 'scripts/agent-control/install-claude-worker.ps1';
