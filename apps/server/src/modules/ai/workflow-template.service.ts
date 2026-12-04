@@ -140,7 +140,9 @@ export class WorkflowTemplateService {
       changed = false;
       for (const step of payloadSteps) {
         if (dropped.has(step.order)) continue;
-        const refused = step.toolName ? toolSight.refusal(step.toolName, step.inputPayload) !== null : false;
+        // The executor runs `toolName ?? action`, so a step with no tool is judged by its action (review round 1).
+        const runs = step.toolName ?? step.action;
+        const refused = runs ? toolSight.refusal(runs, step.inputPayload) !== null : false;
         if (refused || step.dependsOnOrders.some((o) => dropped.has(o))) {
           dropped.add(step.order);
           changed = true;

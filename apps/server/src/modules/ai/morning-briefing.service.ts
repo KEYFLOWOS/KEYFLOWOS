@@ -105,7 +105,7 @@ export class MorningBriefingService implements OnModuleInit {
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
     });
     if (existing) {
-      return this.forViewer(this.formatBriefingResult(existing), viewer);
+      return this.forViewer(await this.storedWithinSight(existing, businessId), viewer);
     }
 
     const cards: BriefingCard[] = [];
@@ -192,7 +192,7 @@ export class MorningBriefingService implements OnModuleInit {
     }, BRIEFING_WRITE_TX_OPTIONS);
     // A concurrent read wrote today's briefing first: answer that one, and emit nothing (it did).
     if (!written.created) {
-      return this.forViewer(this.formatBriefingResult(written.plan), viewer);
+      return this.forViewer(await this.storedWithinSight(written.plan, businessId), viewer);
     }
     const plan = written.plan;
 
@@ -409,7 +409,28 @@ export class MorningBriefingService implements OnModuleInit {
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
     });
     if (!plan) return null;
-    return this.formatBriefingResult(plan);
+    return this.storedWithinSight(plan, businessId);
+  }
+
+  /**
+   * GUARD-KEY-TOOL-SIGHT (review round 1): a stored briefing (written earlier today, before this check existed, or
+   * before the business's sight shrank) is served without the cards its tool sight now refuses. The steps stay
+   * stored; the plan executor's step check fails any it reaches.
+   */
+  private async storedWithinSight(plan: any, businessId: string): Promise<BriefingResult> {
+    const result = this.formatBriefingResult(plan);
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const cards = result.cards.filter((card) => !card.toolName || toolSight.refusal(card.toolName, card.args) === null);
+    return {
+      ...result,
+      totalCards: cards.length,
+      highImpactCards: cards.filter((c) => c.impact === 'HIGH').length,
+      totalAtStake: cards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0),
+      cards,
+    };
   }
 
   private formatBriefingResult(plan: any): BriefingResult {

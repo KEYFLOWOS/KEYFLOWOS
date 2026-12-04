@@ -12,7 +12,7 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
-import { keyToolSightInvocationRefusal } from './key-tool-sight';
+import { keyToolSightInvocationRefusal, keyToolSightRefusal } from './key-tool-sight';
 
 export interface PlanExecutionResult {
   planId: string;
@@ -354,10 +354,13 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     toolName: string,
     inputPayload?: unknown,
   ): Promise<{ allowed: boolean; reason: string; requiresFormalApproval: boolean; requiresAdminApproval: boolean }> {
-    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals and this business's tool sight, so a step
-    // stored before its writer read the sight (or for a module the business no longer sees) is failed here, before
-    // a proposal, an approval item or the queue.
-    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, toolName, inputPayload);
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals and this business's tool sight, and the
+    // argument gates of the step's tool with its arguments (review round 1), so a step stored before its writer read
+    // the sight (or for a module the business no longer sees) is failed here, before a proposal, an approval item or
+    // the queue.
+    const v1Refusal =
+      (await keyToolSightInvocationRefusal(this.prisma, businessId, toolName, inputPayload)) ??
+      (await keyToolSightRefusal(this.prisma, businessId, toolName, inputPayload));
     if (v1Refusal) {
       return {
         allowed: false,

@@ -12,14 +12,20 @@
  * callbacks and conditionals in the same file. A value the census cannot follow is counted as a writer, never
  * dropped.
  *
- * WHAT IT REQUIRES. Each writer is pinned in `K7_WRITERS` by file, function and model: either with the sight check its
- * function calls (a named sight API, a `.refusal` / `.offered` / `.invocationRefusal` member call, or a same-file
- * function that makes one), which must be called before the write completes, or as an exemption with its reason. The
- * found set and the table must match both ways, so the exemptions only shrink.
+ * WHAT IT REQUIRES. Each writer is pinned in `K7_WRITERS` by file, function, model and number of write sites: either with
+ * the sight check its function calls before the write completes (a named sight API, a `.refusal` / `.offered` /
+ * `.invocationRefusal` member call, or a same-file function that makes one; a member call counts only when a sight API
+ * is also called, directly or through one same-file hop), or as an exemption with its reason. The found set and the
+ * table must match both ways, and the exemptions have a ceiling, so they only shrink. Updates count when they set any
+ * field a reader takes the tool from (`TOOL_IDENTITY_FIELDS`), not only `toolName`.
  *
  * KNOWN LIMITS (published, RND-KTDH-NESTED-PLAN section 7). A tool name held inside JSON (for example
  * `BusinessGoal.actions`) is not a step and is not counted: a reader that turns it into a step passes a listed writer.
- * Data built in another file, or returned by another function, is counted as unresolved (a writer), not followed.
+ * Data built in another file, or returned by another function, is counted as unresolved (a writer), not followed;
+ * a variable is matched by name, and a mutation of it (`x.k = v`, `x[k] = v`, `Object.assign(x, ...)`) counts only in
+ * the function that makes it. Data of a model the census cannot read is counted only for the models that carry plans
+ * or KEY rows (`unresolvedCarriers`), and is then pinned in `K7_UNREADABLE_HUB_DATA`. A write inside a named nested
+ * arrow is checked against that arrow, not its outer function (fails closed: a false alarm, never a false pass).
  * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
  * exact check for each site, and the behaviour of the fixed writers is proved on real Postgres
  * (`test/key-tool-sight-writers.integration.test.ts`).
@@ -88,6 +94,11 @@ export interface SchemaIndex {
    * that reaches a KEY model solely through its owning `business` or `user` relation is not counted (published limit).
    */
   unresolvedCarriers: Set<string>;
+  /**
+   * Per model, the KEY writer models its data can create or change through one or more relation fields, not passing
+   * through `Business` or `User`. Data of a carrier the census cannot read is counted as a possible writer of each.
+   */
+  keyReach: Map<string, string[]>;
 }
 
 export function parseSchema(schemaText: string): SchemaIndex {
@@ -157,7 +168,24 @@ export function parseSchema(schemaText: string): SchemaIndex {
       if (down.has(type) && !hubs.has(type)) unresolvedCarriers.add(model.name);
     }
   }
-  return { models, delegateToModel, reachesKeyModel, unresolvedCarriers };
+  const keyReach = new Map<string, string[]>();
+  for (const model of models.values()) {
+    const seen = new Set<string>();
+    const queue = [model.name];
+    const found = new Set<string>();
+    while (queue.length) {
+      const cur = models.get(queue.shift()!);
+      if (!cur) continue;
+      for (const type of cur.fields.values()) {
+        if (!models.has(type) || hubs.has(type) || seen.has(type)) continue;
+        seen.add(type);
+        if (keyModels.has(type)) found.add(type);
+        queue.push(type);
+      }
+    }
+    keyReach.set(model.name, [...found].sort());
+  }
+  return { models, delegateToModel, reachesKeyModel, unresolvedCarriers, keyReach };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -200,7 +228,11 @@ function staticKey(node: ts.PropertyName | ts.Expression): string | null {
 function memberName(node: ts.Expression): string | null {
   const n = unwrapExpr(node);
   if (ts.isPropertyAccessExpression(n)) return n.name.text;
-  if (ts.isElementAccessExpression(n)) return staticKey(unwrapExpr(n.argumentExpression));
+  if (ts.isElementAccessExpression(n)) {
+    // Only a literal key is static: `x[k]` names whatever `k` holds, not a member called "k".
+    const arg = unwrapExpr(n.argumentExpression);
+    return ts.isStringLiteral(arg) || ts.isNoSubstitutionTemplateLiteral(arg) || ts.isNumericLiteral(arg) ? arg.text : null;
+  }
   return null;
 }
 
@@ -234,7 +266,29 @@ function enclosingFunction(node: ts.Node, sf: ts.SourceFile): { node: ts.Node; l
   return { node: sf, label: '<module>' };
 }
 
-type Resolved = { objects: ts.ObjectLiteralExpression[]; unresolved: boolean };
+/**
+ * What an expression is known to hold: object literals, plus properties assigned to a variable after it was declared
+ * (`data.steps = ...`) and objects merged into it (`Object.assign(data, extra)`), and whether any part is unknown.
+ */
+type Resolved = {
+  objects: ts.ObjectLiteralExpression[];
+  unresolved: boolean;
+  extras: { key: string; value: ts.Expression }[];
+  spreads: ts.Expression[];
+};
+const nothing = (): Resolved => ({ objects: [], unresolved: false, extras: [], spreads: [] });
+const unknown = (): Resolved => ({ ...nothing(), unresolved: true });
+
+/**
+ * Per model, the fields a reader takes the stored tool from (the executor runs `toolName ?? action`; the proposal and
+ * approval checks read `toolName ?? actionType` and walk the payload for wrapped tools). An update that sets any of
+ * them changes the stored tool and is counted. The schema's tool-name columns are added to these.
+ */
+const TOOL_IDENTITY_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  AiPlanStep: ['toolName', 'action', 'inputPayload'],
+  KeyActionProposal: ['toolName', 'actionType', 'payload', 'inputPayload'],
+  AiApprovalItem: ['toolName', 'inputPayload'],
+};
 
 class FileScanner {
   readonly writes: Omit<KeyToolWrite, 'checksBefore'>[] = [];
@@ -242,6 +296,14 @@ class FileScanner {
   private readonly declarations = new Map<string, ts.Expression[]>();
   private readonly aliases = new Map<string, string>();
   private readonly localFunctions = new Map<string, ts.Node>();
+  /**
+   * Mutations, per variable name and the function they are made in (a variable is matched by name, so a mutation
+   * counts only for uses in the same function): `x.key = value` assignments, `Object.assign(x, a, b)` sources, and
+   * writes the census cannot read (`x[k] = v`, `x.a.b = v`).
+   */
+  private readonly assignedProps = new Map<string, { scope: ts.Node; key: string; value: ts.Expression }[]>();
+  private readonly assignedSpreads = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
+  private readonly mutatedUnknown = new Map<string, ts.Node[]>();
   private readonly keyModels = new Set<string>(KEY_TOOL_WRITER_MODELS);
   private readonly keyTables: Map<string, string>;
 
@@ -285,6 +347,46 @@ class FileScanner {
       list.push(node.right);
       this.declarations.set(node.left.text, list);
     }
+    // Data built by mutation (security review, round 1): `x.key = v` adds a property; anything else written into `x`
+    // (`x[k] = v` with a computed key, `x.a.b = v`) makes `x` unknown.
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      const left = unwrapExpr(node.left);
+      if (ts.isPropertyAccessExpression(left) || ts.isElementAccessExpression(left)) {
+        const base = unwrapExpr(left.expression);
+        const key = memberName(left);
+        const scope = enclosingFunction(node, this.sf).node;
+        if (ts.isIdentifier(base) && key !== null) {
+          const list = this.assignedProps.get(base.text) ?? [];
+          list.push({ scope, key, value: node.right });
+          this.assignedProps.set(base.text, list);
+        } else {
+          let root: ts.Expression = base;
+          while (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root)) root = unwrapExpr(root.expression);
+          if (ts.isIdentifier(root)) {
+            const list = this.mutatedUnknown.get(root.text) ?? [];
+            list.push(scope);
+            this.mutatedUnknown.set(root.text, list);
+          }
+        }
+      }
+    }
+    if (ts.isCallExpression(node)) {
+      const callee = unwrapExpr(node.expression);
+      const target = node.arguments[0] ? unwrapExpr(node.arguments[0]) : undefined;
+      if (
+        ts.isPropertyAccessExpression(callee) &&
+        callee.name.text === 'assign' &&
+        ts.isIdentifier(unwrapExpr(callee.expression)) &&
+        (unwrapExpr(callee.expression) as ts.Identifier).text === 'Object' &&
+        target &&
+        ts.isIdentifier(target)
+      ) {
+        const scope = enclosingFunction(node, this.sf).node;
+        const list = this.assignedSpreads.get(target.text) ?? [];
+        list.push(...node.arguments.slice(1).map((value) => ({ scope, value })));
+        this.assignedSpreads.set(target.text, list);
+      }
+    }
     if (ts.isFunctionDeclaration(node) && node.name) this.localFunctions.set(node.name.text, node);
     if (ts.isMethodDeclaration(node)) {
       const name = staticKey(node.name);
@@ -301,13 +403,15 @@ class FileScanner {
   }
 
   private resolve(expr: ts.Expression | undefined, depth = 0, seen = new Set<ts.Node>()): Resolved {
-    const out: Resolved = { objects: [], unresolved: false };
+    const out = nothing();
     if (!expr) return out;
-    if (depth > 12 || seen.has(expr)) return { objects: [], unresolved: true };
+    if (depth > 12 || seen.has(expr)) return unknown();
     seen.add(expr);
     const n = unwrapExpr(expr);
     const merge = (r: Resolved) => {
       out.objects.push(...r.objects);
+      out.extras.push(...r.extras);
+      out.spreads.push(...r.spreads);
       out.unresolved = out.unresolved || r.unresolved;
     };
     if (ts.isObjectLiteralExpression(n)) {
@@ -319,12 +423,19 @@ class FileScanner {
     } else if (ts.isIdentifier(n)) {
       if (n.text === 'undefined') return out;
       const decls = this.declarations.get(n.text);
-      if (!decls || decls.length === 0) return { objects: [], unresolved: true };
+      if (!decls || decls.length === 0) return unknown();
       for (const d of decls) merge(this.resolve(d, depth + 1, seen));
+      const scope = enclosingFunction(n, this.sf).node;
+      for (const m of this.assignedProps.get(n.text) ?? []) if (m.scope === scope) out.extras.push({ key: m.key, value: m.value });
+      for (const m of this.assignedSpreads.get(n.text) ?? []) if (m.scope === scope) out.spreads.push(m.value);
+      if ((this.mutatedUnknown.get(n.text) ?? []).includes(scope)) out.unresolved = true;
     } else if (ts.isConditionalExpression(n)) {
       merge(this.resolve(n.whenTrue, depth + 1, seen));
       merge(this.resolve(n.whenFalse, depth + 1, seen));
-    } else if (ts.isBinaryExpression(n) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(n.operatorToken.kind)) {
+    } else if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+      // `a && b` is `a` only when `a` is falsy, and a falsy value holds no object (spreading it adds nothing).
+      merge(this.resolve(n.right, depth + 1, seen));
+    } else if (ts.isBinaryExpression(n) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(n.operatorToken.kind)) {
       merge(this.resolve(n.left, depth + 1, seen));
       merge(this.resolve(n.right, depth + 1, seen));
     } else if (ts.isAwaitExpression(n)) {
@@ -335,29 +446,31 @@ class FileScanner {
       if (method && ['map', 'flatMap'].includes(method) && n.arguments[0]) {
         const cb = unwrapExpr(n.arguments[0]);
         if (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb)) merge(this.returnsOf(cb, depth + 1, seen));
-        else return { objects: [], unresolved: true };
+        else return unknown();
       } else if (method && ['filter', 'slice', 'concat', 'sort', 'reverse'].includes(method) && ts.isPropertyAccessExpression(callee)) {
         merge(this.resolve(callee.expression, depth + 1, seen));
         if (method === 'concat') for (const a of n.arguments) merge(this.resolve(a, depth + 1, seen));
       } else {
-        return { objects: [], unresolved: true };
+        return unknown();
       }
     } else if (n.kind === ts.SyntaxKind.NullKeyword || ts.isLiteralExpression(n) || ts.isPrefixUnaryExpression(n)) {
       return out;
     } else {
-      return { objects: [], unresolved: true };
+      return unknown();
     }
     return out;
   }
 
   private returnsOf(fn: ts.ArrowFunction | ts.FunctionExpression, depth: number, seen: Set<ts.Node>): Resolved {
-    const out: Resolved = { objects: [], unresolved: false };
+    const out = nothing();
     if (ts.isArrowFunction(fn) && !ts.isBlock(fn.body)) return this.resolve(fn.body, depth, seen);
     const walk = (node: ts.Node) => {
       if (node !== fn && ts.isFunctionLike(node)) return;
       if (ts.isReturnStatement(node) && node.expression) {
         const r = this.resolve(node.expression, depth, seen);
         out.objects.push(...r.objects);
+        out.extras.push(...r.extras);
+        out.spreads.push(...r.spreads);
         out.unresolved = out.unresolved || r.unresolved;
       }
       ts.forEachChild(node, walk);
@@ -373,6 +486,11 @@ class FileScanner {
     const seen = new Set<ts.Node>();
     const take = (r: Resolved, depth: number) => {
       unresolved = unresolved || r.unresolved;
+      props.push(...r.extras);
+      for (const spread of r.spreads) {
+        if (depth > 8) unresolved = true;
+        else take(this.resolve(spread), depth + 1);
+      }
       for (const obj of r.objects) {
         if (seen.has(obj)) continue;
         seen.add(obj);
@@ -405,7 +523,7 @@ class FileScanner {
   }
 
   private setsToolName(model: string, data: ts.Expression | undefined): boolean {
-    const fields = this.schema.models.get(model)?.toolNameFields ?? ['toolName'];
+    const fields = [...(this.schema.models.get(model)?.toolNameFields ?? []), ...(TOOL_IDENTITY_FIELDS[model] ?? ['toolName'])];
     const { props, unresolved } = this.properties(data);
     return unresolved || props.some((p) => fields.includes(p.key));
   }
@@ -418,14 +536,22 @@ class FileScanner {
     this.writeNodes.push({ write, call });
   }
 
+  /** Counts a value of `model` the census cannot read as a possible writer of each KEY model it can reach. */
+  private recordUnresolved(call: ts.Node, at: ts.Node, model: string, shape: string, skip?: string): void {
+    if (!this.schema.unresolvedCarriers.has(model)) return;
+    for (const key of this.schema.keyReach.get(model) ?? []) {
+      if (key === skip) continue;
+      this.record(call, at, key, `${shape} (via ${model}: unresolved, may hold a nested write)`);
+    }
+  }
+
   /** Walks a `data` value of `model`, following relation fields to nested writes. */
   private walkData(call: ts.Node, model: string, data: ts.Expression | undefined, path: string, depth: number): void {
     if (!data || depth > 10) return;
     const schemaModel = this.schema.models.get(model);
     const { props, unresolved } = this.properties(data);
-    if (unresolved && this.schema.unresolvedCarriers.has(model) && depth > 0) {
-      this.record(call, data, model, `${path} (unresolved data: may hold a nested write)`);
-    }
+    // A spread or value the census cannot read, at any depth (correctness review, round 1): counted, never dropped.
+    if (unresolved) this.recordUnresolved(call, data, model, path);
     for (const { key, value } of props) {
       const related = schemaModel?.fields.get(key);
       if (!related || !this.schema.models.has(related)) continue;
@@ -436,14 +562,14 @@ class FileScanner {
 
   private walkRelation(call: ts.Node, model: string, value: ts.Expression, path: string, depth: number): void {
     const isKey = this.keyModels.has(model);
-    const carrier = this.schema.unresolvedCarriers.has(model);
     const { props, unresolved } = this.properties(value);
-    if (unresolved && carrier) this.record(call, value, model, `${path} (unresolved nested write)`);
-    const items = (v: ts.Expression) => {
-      const r = this.resolve(v);
-      if (r.unresolved && carrier) this.record(call, v, model, `${path} (unresolved nested write)`);
-      return r.objects;
-    };
+    if (unresolved) {
+      if (isKey) this.record(call, value, model, `${path} (unresolved nested write)`);
+      this.recordUnresolved(call, value, model, path, isKey ? model : undefined);
+    }
+    // Each operation's value is read as the union of what it may hold (an object, or an array of them); a part
+    // that cannot be read is counted where it is walked (walkData), never dropped.
+    const items = (v: ts.Expression): ts.Expression[] => [v];
     for (const { key, value: opValue } of props) {
       switch (key) {
         case 'create':
@@ -470,7 +596,7 @@ class FileScanner {
         case 'update':
         case 'updateMany':
           for (const obj of items(opValue)) {
-            const hasData = this.properties(obj).props.some((p) => p.key === 'data');
+            const hasData = this.properties(obj).props.some((p) => p.key === 'data' || p.key === 'where');
             const data = hasData ? this.prop(obj, 'data').value : obj;
             if (isKey && this.setsToolName(model, data)) {
               this.record(call, obj, model, `nested ${path}: { ${key}: toolName }`);
@@ -499,16 +625,15 @@ class FileScanner {
     const label = `${delegate}.${method}`;
     if (this.keyModels.has(model)) {
       if (isCreate) this.record(node, node, model, label);
-      else if (this.setsToolName(model, this.prop(arg, 'data').value)) this.record(node, node, model, `${label} (sets toolName)`);
+      else if (this.setsToolName(model, this.prop(arg, 'data').value)) this.record(node, node, model, `${label} (sets a tool field)`);
       if (method === 'upsert' && this.setsToolName(model, this.prop(arg, 'update').value)) {
-        this.record(node, node, model, `${label} (update sets toolName)`);
+        this.record(node, node, model, `${label} (update sets a tool field)`);
       }
     }
     if (!this.schema.reachesKeyModel.has(model)) return;
-    const carrier = this.schema.unresolvedCarriers.has(model);
     const { unresolved } = this.properties(arg);
-    if (unresolved && carrier) {
-      this.record(node, node, model, `${label} (unresolved argument: may hold a nested write)`);
+    if (unresolved) {
+      this.recordUnresolved(node, node, model, label);
       return;
     }
     if (method === 'upsert') {
@@ -516,12 +641,8 @@ class FileScanner {
       this.walkData(node, model, this.prop(arg, 'update').value, `${delegate}.upsert.update`, 0);
     } else {
       const data = this.prop(arg, 'data');
-      if (carrier && (data.unresolved || (data.value && this.resolve(data.value).unresolved))) {
-        this.record(node, node, model, `${label} (unresolved data: may hold a nested write)`);
-      }
-      for (const obj of data.value ? this.resolve(data.value).objects : []) {
-        this.walkData(node, model, obj, delegate, 0);
-      }
+      if (data.unresolved) this.recordUnresolved(node, node, model, label);
+      this.walkData(node, model, data.value, delegate, 0);
     }
   }
 
@@ -550,14 +671,16 @@ class FileScanner {
     ts.forEachChild(node, this.visit);
   };
 
-  /** Whether calling `callee` (a call node's callee) reads the sight, directly or through one same-file hop. */
-  private sightCallee(call: ts.CallExpression, hop: number): string | null {
+  /**
+   * Whether a call reads the sight, directly or through one same-file hop. `api` is true when it (or the function it
+   * calls) calls a sight API, so a sight is actually resolved; a bare `.refusal` / `.offered` member call is not.
+   */
+  private sightCallee(call: ts.CallExpression, hop: number): { name: string; api: boolean } | null {
     const callee = unwrapExpr(call.expression);
     const direct = ts.isIdentifier(callee) ? callee.text : memberName(callee);
     if (!direct) return null;
-    if (ts.isIdentifier(callee) && SIGHT_API_NAMES.has(direct)) return direct;
-    if (!ts.isIdentifier(callee) && SIGHT_MEMBER_NAMES.has(direct)) return direct;
-    if (!ts.isIdentifier(callee) && SIGHT_API_NAMES.has(direct)) return direct;
+    if (SIGHT_API_NAMES.has(direct)) return { name: direct, api: true };
+    if (!ts.isIdentifier(callee) && SIGHT_MEMBER_NAMES.has(direct)) return { name: direct, api: false };
     if (hop > 0) return null;
     const local = this.localFunctions.get(direct);
     const isLocalCall =
@@ -565,28 +688,42 @@ class FileScanner {
       (ts.isPropertyAccessExpression(callee) && unwrapExpr(callee.expression).kind === ts.SyntaxKind.ThisKeyword);
     if (!local || !isLocalCall) return null;
     let reads = false;
+    let api = false;
     const walk = (n: ts.Node) => {
-      if (reads) return;
-      if (ts.isCallExpression(n) && this.sightCallee(n, hop + 1)) reads = true;
+      if (ts.isCallExpression(n)) {
+        const inner = this.sightCallee(n, hop + 1);
+        if (inner) {
+          reads = true;
+          api = api || inner.api;
+        }
+      }
       ts.forEachChild(n, walk);
     };
     walk(local);
-    return reads ? direct : null;
+    return reads ? { name: direct, api } : null;
   }
 
+  /**
+   * The sight checks called in the write's function before the write completes. Empty unless one of them resolves a
+   * sight (a sight API, or a same-file function that calls one): a `.refusal` on something else is not a check.
+   */
   private checksBefore(call: ts.Node): string[] {
     const { node: fn } = enclosingFunction(call, this.sf);
     const end = call.getEnd();
     const found = new Set<string>();
+    let api = false;
     const walk = (n: ts.Node) => {
       if (ts.isCallExpression(n) && n.getStart(this.sf) < end) {
-        const name = this.sightCallee(n, 0);
-        if (name) found.add(name);
+        const hit = this.sightCallee(n, 0);
+        if (hit) {
+          found.add(hit.name);
+          api = api || hit.api;
+        }
       }
       ts.forEachChild(n, walk);
     };
     walk(fn);
-    return [...found].sort();
+    return api ? [...found].sort() : [];
   }
 }
 
@@ -630,19 +767,20 @@ type K7Row =
 export const K7_EXEMPTION_CEILING = 3;
 
 export const K7_WRITERS: readonly K7Row[] = [
-  { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', check: 'keyToolSightRefusal' },
-  { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', check: 'refusal' },
-  { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', check: 'refusal' },
-  { file: 'modules/key-autonomy/key-action-proposal.service.ts', fn: 'KeyActionProposalService.create', model: 'KeyActionProposal', check: 'keyToolSightInvocationRefusal' },
-  { file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts', fn: 'KeyActionBoundaryService.prepare', model: 'KeyActionProposal', check: 'refusal' },
-  { file: 'modules/ai/planner.service.ts', fn: 'PlannerService.createPlan', model: 'AiPlanStep', check: 'registryToolName' },
-  { file: 'modules/ai/morning-briefing.service.ts', fn: 'MorningBriefingService.generateBriefing', model: 'AiPlanStep', check: 'refusal' },
-  { file: 'modules/ai/workflow-template.service.ts', fn: 'WorkflowTemplateService.instantiateWorkflow', model: 'AiPlanStep', check: 'refusal' },
-  { file: 'modules/ai/ai-oversight.service.ts', fn: 'AiOversightService.createApprovalItem', model: 'AiApprovalItem', check: 'keyToolSightInvocationRefusal' },
+  { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', sites: 1, check: 'keyToolSightRefusal' },
+  { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/key-autonomy/key-action-proposal.service.ts', fn: 'KeyActionProposalService.create', model: 'KeyActionProposal', sites: 1, check: 'keyToolSightInvocationRefusal' },
+  { file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts', fn: 'KeyActionBoundaryService.prepare', model: 'KeyActionProposal', sites: 1, check: 'refusal' },
+  { file: 'modules/ai/planner.service.ts', fn: 'PlannerService.createPlan', model: 'AiPlanStep', sites: 1, check: 'registryToolName' },
+  { file: 'modules/ai/morning-briefing.service.ts', fn: 'MorningBriefingService.generateBriefing', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/ai/workflow-template.service.ts', fn: 'WorkflowTemplateService.instantiateWorkflow', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/ai/ai-oversight.service.ts', fn: 'AiOversightService.createApprovalItem', model: 'AiApprovalItem', sites: 1, check: 'keyToolSightInvocationRefusal' },
   {
     file: 'modules/commerce/quote-stale.listener.ts',
     fn: 'QuoteStaleListener.handleQuoteStale',
     model: 'AiApprovalItem',
+    sites: 1,
     exempt:
       'stores only STALE_QUOTE_TOOL, a fixed v1 core tool (no hidden module, no v1 removal; pinned by K7-EXEMPT-01), so no business sight can refuse it',
   },
@@ -650,6 +788,7 @@ export const K7_WRITERS: readonly K7Row[] = [
     file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts',
     fn: 'KeyActionBoundaryService.sealIfUnsealed',
     model: 'KeyActionProposal',
+    sites: 1,
     exempt:
       'counted because its data is a spread the census cannot follow; it writes the seal of a stored proposal (sealProposal: capabilityName, capabilityVersion, executionSurface, requestedBy, proposedBy, actionEnvelope, actionFingerprint) and carriesMoney, never toolName; the stored tool is re-checked by the boundary admit (K5)',
   },
@@ -657,10 +796,33 @@ export const K7_WRITERS: readonly K7Row[] = [
     file: 'modules/key-autonomy/key-action-proposal.service.ts',
     fn: 'KeyActionProposalService.writeIfStatus',
     model: 'KeyActionProposal',
+    sites: 1,
     exempt:
       'counted because its data is a parameter the census cannot follow; its callers in the same file (reject, cancel, recordOutcome) pass status, rejection, outcome and carriesMoney fields only, never toolName',
   },
 ];
+
+/**
+ * Writes of `Business` data the census cannot read (computed column keys): `Business` has relations to KEY models
+ * (`aiPlans`, `aiApprovalItems`), so such data could in principle carry a nested write, and each is counted. Each was
+ * read: its keys come from a fixed list of scalar columns or typed DTO keys, and its values are strings, arrays or
+ * dates, never a relation write. Shrink-only (`K7_UNREADABLE_HUB_DATA_CEILING`), separate from the sight exemptions.
+ */
+const hubRows = (file: string, fn: string, sites: number, exempt: string): K7Row[] =>
+  (['AiApprovalItem', 'AiPlanStep'] as const).map((model) => ({ file, fn, model, sites, exempt }));
+
+export const K7_UNREADABLE_HUB_DATA: readonly K7Row[] = [
+  ...hubRows('core/connectors/google-suite.service.ts', 'GoogleSuiteService.handleCallback', 1,
+    'unreadable Business data: data[fields.email | access | refresh | expiry] set from the Google service column map (token and email columns), values strings or a date'),
+  ...hubRows('modules/business-genesis/business-genesis.service.ts', 'BusinessGenesisService.submitAnswers', 1,
+    'unreadable Business data: businessUpdate[column] over GENESIS_BUSINESS_ANSWER_COLUMNS (name, businessIntent, country, currency), values trimmed strings'),
+  ...hubRows('modules/connect/google-token.helper.ts', 'GoogleTokenHelper.getValidAccessToken', 2,
+    'unreadable Business data: { [fields.access]: token, [fields.expiry]: date }, fields typed as the access-token and expiry column names'),
+  ...hubRows('modules/identity/identity.service.ts', 'IdentityService.updateBusiness', 1,
+    'unreadable Business data: data[key] over typed profile DTO field lists (strings, string arrays, booleans, nullable trimmed strings), plus named scalar fields and metaData'),
+];
+/** Shrink-only: the number of functions in `K7_UNREADABLE_HUB_DATA`. */
+export const K7_UNREADABLE_HUB_DATA_CEILING = 4;
 
 const rowKey = (r: { file: string; fn: string; model: string }) => `${r.file} :: ${r.fn} :: ${r.model}`;
 
@@ -686,6 +848,10 @@ export function k7Violations(census: readonly KeyToolWrite[], rows: readonly K7R
   const stale = [...pinned].filter((k) => !found.has(k)).sort();
   const wrongRows: string[] = [];
   for (const row of rows) {
+    if (row.sites !== undefined) {
+      const lines = new Set(census.filter((w) => rowKey(w) === rowKey(row)).map((w) => w.line));
+      if (lines.size !== row.sites) wrongRows.push(`${rowKey(row)}: ${lines.size} write sites, pinned ${row.sites}`);
+    }
     if ('exempt' in row) {
       if (row.exempt.trim().length < 20) wrongRows.push(`${rowKey(row)}: exemption with no reason`);
       continue;
@@ -718,7 +884,8 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
     }
   });
 
-  const violations = k7Violations(census, K7_WRITERS);
+  const ALL_ROWS: readonly K7Row[] = [...K7_WRITERS, ...K7_UNREADABLE_HUB_DATA];
+  const violations = k7Violations(census, ALL_ROWS);
 
   it('[K7-CENSUS-01] every writer, nested relation writes included, calls a sight check before it writes, or is exempt with a reason', () => {
     for (const w of census) {
@@ -737,6 +904,11 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
 
   it('[K7-CENSUS-04] the exemptions only shrink (ceiling)', () => {
     expect(K7_WRITERS.filter((r) => 'exempt' in r).length).toBeLessThanOrEqual(K7_EXEMPTION_CEILING);
+  });
+
+  it('[K7-CENSUS-05] every pinned row states its number of write sites; the unreadable hub data list only shrinks', () => {
+    expect(ALL_ROWS.filter((r) => r.sites === undefined).map(rowKey)).toEqual([]);
+    expect(new Set(K7_UNREADABLE_HUB_DATA.map((r) => `${r.file} :: ${r.fn}`)).size).toBeLessThanOrEqual(K7_UNREADABLE_HUB_DATA_CEILING);
   });
 
   it('[K7-EXEMPT-01] the quote-stale listener stores a v1 core tool no sight can refuse', () => {
