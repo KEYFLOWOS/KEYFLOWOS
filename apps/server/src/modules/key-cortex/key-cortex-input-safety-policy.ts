@@ -71,6 +71,16 @@ const ACTION_PRECEDENCE: Readonly<Record<InputSafetyAction, number>> = {
   block: 2,
 };
 
+function isValidRule(rule: unknown): rule is InputSafetyRuleSpec {
+  if (!rule || typeof rule !== 'object') return false;
+  const { action, mode } = rule as { action?: unknown; mode?: unknown };
+  return (
+    typeof action === 'string' &&
+    Object.prototype.hasOwnProperty.call(ACTION_PRECEDENCE, action) &&
+    (mode === 'enforce' || mode === 'detect')
+  );
+}
+
 /**
  * Evaluate all input-safety findings against the policy table and return the
  * single effective decision for the turn.
@@ -100,15 +110,19 @@ export function evaluateInputSafetyPolicy(
     detect: { action: 'continue' },
   };
 
-  for (const finding of findings) {
-    if (!seen.has(finding.findingClass)) {
-      seen.add(finding.findingClass);
-      findingClasses.push(finding.findingClass);
+  for (const raw of findings) {
+    // P161 R3 (review B-2): a finding with no class is recorded as unsafe_unclassified.
+    const findingClass: InputSafetyFindingClass =
+      typeof raw?.findingClass === 'string' && raw.findingClass.length > 0 ? raw.findingClass : 'unsafe_unclassified';
+    const finding = { ...raw, findingClass };
+    if (!seen.has(findingClass)) {
+      seen.add(findingClass);
+      findingClasses.push(findingClass);
     }
 
-    const rule: InputSafetyRuleSpec = Object.prototype.hasOwnProperty.call(table, finding.findingClass)
-      ? table[finding.findingClass]
-      : UNMAPPED_FINDING_RULE;
+    const mapped = Object.prototype.hasOwnProperty.call(table, findingClass) ? table[findingClass] : undefined;
+    // P161 R3 (review A-2): a rule whose action or mode is not a known value is treated as unmapped.
+    const rule: InputSafetyRuleSpec = isValidRule(mapped) ? mapped : UNMAPPED_FINDING_RULE;
 
     const slot = best[rule.mode];
     const stronger = ACTION_PRECEDENCE[rule.action] > ACTION_PRECEDENCE[slot.action];
@@ -142,7 +156,24 @@ export function normalizeSafetyFindings(result: {
   findings?: readonly InputSafetyFinding[];
 }): InputSafetyFinding[] {
   if (Array.isArray(result.findings) && result.findings.length > 0) {
-    return [...result.findings];
+    const findings = [...result.findings];
+    // P161 R3 (review A-1): a result the checker marks unsafe at high severity is never read as
+    // clean because its findings only map to continue. classifier_high (block, enforce) is added
+    // unless a finding already blocks in enforce mode.
+    if (!result.safe && result.severity === 'high') {
+      const blocks = findings.some((f) => {
+        const rule = (INPUT_SAFETY_POLICY_TABLE as Record<string, InputSafetyRuleSpec | undefined>)[f?.findingClass];
+        return rule?.action === 'block' && rule.mode === 'enforce';
+      });
+      if (!blocks) {
+        findings.push({
+          findingClass: 'classifier_high',
+          severity: 'high',
+          reason: result.reason ?? 'Safety check flagged input as high risk.',
+        });
+      }
+    }
+    return findings;
   }
   if (!result.safe && result.severity === 'high') {
     return [
