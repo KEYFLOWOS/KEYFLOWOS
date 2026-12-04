@@ -14,8 +14,11 @@
  *     KEY-CORTEX-TOOL-SIGHT's), the planner prompt (`IntentParserService`);
  *   - executors: `FlowOrchestratorService.executeToolAction`, `KeyCortexToolRegistryService.execute`, and the KEY
  *     action boundary's `prepare` and `admit`;
- *   - writers: `KeyActionProposalService.create`, the boundary's proposal (`prepare`), and the plan-step writers
- *     (`PlannerService`, `FeedbackLoopService`, `JourneyOrchestratorService`, `KeyCortexPlannerService`).
+ *   - writers: `KeyActionProposalService.create`, the boundary's proposal (`prepare`), the plan-step writers
+ *     (`PlannerService`, `FeedbackLoopService`, `JourneyOrchestratorService`, `KeyCortexPlannerService`,
+ *     `MorningBriefingService.generateBriefing`, `WorkflowTemplateService.instantiateWorkflow`), the legacy approval
+ *     item (`AiOversightService.createApprovalItem`) and the plan executor's step check. The writer set is not this
+ *     list: it is the K7 census (`key-tool-sight-writers-census.spec.ts`), read from the code and the Prisma schema.
  *
  * COST AND FRESHNESS (RND-I-KEY-SURFACE I-6). A turn resolves the sight once and passes it down
  * (`KeyDispatchAction.toolSight`). The answer can shrink as well as grow (a delete takes a business off a module's
