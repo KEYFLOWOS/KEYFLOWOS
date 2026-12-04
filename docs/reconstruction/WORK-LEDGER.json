@@ -4375,7 +4375,8 @@
    "question": "Is a location a branch OrgUnit (with added fields) or a new BusinessLocation table?",
    "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it.",
    "blocking": [
-    "H1-E3-DISPATCH-SCHEMA"
+    "H1-E3-DISPATCH-SCHEMA",
+    "KP2-PORTAL-LOCATIONS-SERVER"
    ],
    "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
   },

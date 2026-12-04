@@ -202,7 +202,7 @@ These changes are applied to `PROGRAMME-PLAN-001.json` in wave V1-DOCS-P31 (2026
 | `H1-E3-DISPATCH-BOARD-WEB` | **L cut to M**; provisional to firm | Board and job sheet under `/app/bookings` (a "Field" view), not a new top-level area | As planned | `H1-E3-DISPATCH-BOARD-SERVER`, `H1-E3-DISPATCH-RESCHEDULE-SERVER`, `H1-FND-ENGINE-ENTITLEMENT-WEB` | M |
 | `H1-E3-DISPATCH-SETTINGS-WEB` | **new** (split from the board L) | Branch fields (time zone, daily cap, public, hours), crew-to-staff link, campaign list | RED: route absent. GREEN: unit tests per form and refusal; a member without settings write sees read-only | `H1-E3-DISPATCH-BOARD-SERVER`, `H1-FND-ENGINE-ENTITLEMENT-WEB` | S |
 | `H1-FND-METADATA-RETIRE` | one dependency added | | | adds `H1-E3-DISPATCH-RESCHEDULE-SERVER` | (unchanged) |
-| `KP2-PORTAL-LOCATIONS-SERVER` | provisional to **firm** | Locations are public branch org units with their `publicKey` (3.3) | As planned | unchanged | S |
+| `KP2-PORTAL-LOCATIONS-SERVER` | stays **provisional** until OQ-E3-01 is answered (it depends on `H1-E3-DISPATCH-SCHEMA`, which is provisional on the same question) | Locations are public branch org units with their `publicKey` (3.3) | As planned | unchanged | S |
 | `MD-CLINIC-RESOURCES-SERVER` | confirmed | Rooms belong to a branch `OrgUnit` | As planned | unchanged | L |
 | `H1-E3-CREW-MOBILE-WEB`, `H1-E3-PUBLIC-QR-BOOKING-WEB`, `H1-E3-KSV-DISPATCH-SERVER`, `KP2-BOOKING-TOKEN-SERVER`, `KP2-IA-DESIGN`, `MD-PARTY-ROLES-DESIGN` | confirmed, no change | | | | |
 

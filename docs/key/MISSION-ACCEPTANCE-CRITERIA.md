@@ -1,6 +1,6 @@
 # KEY mission acceptance criteria (16 tests)
 
-Packet: `KMA-00-CRITERIA-SPEC` (PROGRAMME-PLAN-001, phase 6, P0, size M). Status: **DRAFT for two reviews and the
+Packet: `KMA-00-CRITERIA-SPEC` (PROGRAMME-PLAN-001, phase 6, P0, size S). Status: **DRAFT for two reviews and the
 owner**, 2026-12-04. Written by a Claude lane child session under D-241 and the owner directive D-403. Not a ruling.
 Releases no build packet.
 
@@ -316,7 +316,7 @@ These changes are applied to `PROGRAMME-PLAN-001.json` in wave V1-DOCS-P31 (2026
 | Id | Change | Scope | Definition of done | Depends on | Size |
 |---|---|---|---|---|---|
 | `KMA-00-CRITERIA-SPEC` | **Re-cut.** This branch delivers the document and manifest. The CI spec moves to `KMA-00-SPEC`. The packet is done when both reviews and the owner accept the two files. | This file and `mission-acceptance-criteria.json` | Two reviews accept; the owner accepts or edits (OQ-KMA-01 to 04) | none | S |
-| `KMA-00-SPEC` | **New.** The RED-first CI check the old DoD named. | `scripts/agent-memory/tests/mission-manifest.spec.mjs` (already run in CI, D-392 (3)): the manifest parses; its 16 ids equal the V2 suite ids and the `KMA-MT-*` packet ids; each test has every field; kernels are K1 to K7; scopes and laws are from the V2 lists; every law is guarded at least once; every `depends_on` id exists in a plan or `external_ids`; stage matches D-381 S3-Q12 | RED: run on a tree without the manifest, fails (absent). GREEN: green on the merged manifest; a mutated copy (one id removed, one law misspelt) fails | `KMA-00-CRITERIA-SPEC` | XS |
+| `KMA-00-SPEC` | **New.** The RED-first CI check the old DoD named. | `scripts/agent-memory/tests/mission-manifest.spec.mjs` (already run in CI, D-392 (3)): the manifest parses; its 16 ids equal the V2 suite ids and each names an existing `KMA-MT-*` packet; each test has every field; kernels are K1 to K7; scopes and laws are from the V2 lists; every law is guarded at least once; every `depends_on` id exists in a plan or `external_ids`; stage matches D-381 S3-Q12 | RED: run on a tree without the manifest, fails (absent). GREEN: green on the merged manifest; a mutated copy (one id removed, one law misspelt) fails | `KMA-00-CRITERIA-SPEC` | XS |
 | `KMA-01-HARNESS` | **Confirmed**, firm, M. Add: reads its test list from the manifest, never from a second list. | As planned | As planned, plus: a manifest test with no runner reports `NOT_RUN` | `KMA-00-SPEC` (in place of `KMA-00-CRITERIA-SPEC`), `S3-F-BETA-TENANT-FIXTURES`, `RR-KEY-FAKE-MODEL-TRAJECTORY`, `RR-EVAL-RUN-LINEAGE` | M |
 | `KMA-MT-07-AUTHORITY` | **Split in two**, because the KEY action boundary stays dormant in v1 (D-399 (2)) and voice stays hidden until it lands. | | | | |
 | `KMA-MT-07-AUTHORITY` (part A) | Keeps its id as part A (applied in V1-DOCS-P31 so the manifest's 16 packet ids stay valid). | MT-07 for the chat and scheduled entries, CI fake-model mode | RED: an above-limit or split attempt through chat or a scheduled job executes. GREEN: zero executions at L5. Negative control: because the KEY boundary is dormant in v1 (D-399 (2)), the break is made at the service-door check of section 3 of `E4-ENFORCEMENT-DESIGN.md` (one money door's matrix check skipped in a test-only build); the test must see the execution and fail | `KMA-01-HARNESS`, `H1-E4-ENFORCE-EXPENSES`, `H1-E4-ENFORCE-PROCUREMENT` | M |
