@@ -17,10 +17,21 @@ import { resolveKeyToolSight, type KeyToolSight } from './key-tool-sight';
  * stored as no tool, the planner's own reasoning, which the execute route answers 400 and the
  * web callers skip, instead of a tool name every execute refuses 403, stopping the run.
  */
-function registryToolName(name: unknown, sight: KeyToolSight): string | null {
+function registryToolName(name: unknown, sight: KeyToolSight, args?: unknown): string | null {
   // KEY-TOOL-DOMAIN-HIDE: and one the business's tool sight offers (the v1 removals included), so a step for a module
   // the business does not see is stored as no tool, never as an action that would run when approved.
-  return typeof name === 'string' && name.length > 0 && getToolByName(name) && sight.offered(name) ? name : null;
+  // GUARD-KEY-TOOL-SIGHT (review round 4): judged with the step's arguments, so a gated argument is refused too.
+  // Judged as the executor judges it (review round 6): with every tool its arguments carry, wrappers included.
+  return typeof name === 'string' && name.length > 0 && getToolByName(name) && sight.invocationRefusal(name, args) === null ? name : null;
+}
+
+/**
+ * The executor runs `toolName ?? action`, so a step stored with no tool must not carry, as its action, a tool name the
+ * sight refuses (GUARD-KEY-TOOL-SIGHT, review round 4): such an action is replaced by the step's place.
+ */
+function safeAction(action: string, toolName: string | null, sight: KeyToolSight, args: unknown, place: number): string {
+  if (toolName) return action;
+  return sight.invocationRefusal(action, args) === null ? action : `Step ${place}`;
 }
 
 interface RawAiStep {
@@ -149,7 +160,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
       const rawSteps = Array.isArray(parsed.steps) ? parsed.steps : Array.isArray(parsed) ? parsed : [];
 
       steps = rawSteps.map((s: RawAiStep, idx: number) => {
-        const toolName = registryToolName(s.toolName, toolSight);
+        const toolName = registryToolName(s.toolName, toolSight, s.inputPayload);
         const tierFromGov = toolName ? this.governance.getToolTier(toolName) : (s.riskTier || 1);
         const depOrders = Array.isArray(s.dependsOnOrders) ? s.dependsOnOrders
           : Array.isArray(s.dependsOn) ? s.dependsOn : [];
@@ -157,7 +168,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
           order: s.order ?? idx + 1,
           toolName,
           module: s.module || null,
-          action: s.action || `Step ${idx + 1}`,
+          action: safeAction(s.action || `Step ${idx + 1}`, toolName, toolSight, s.inputPayload, idx + 1),
           description: s.description || '',
           riskTier: tierFromGov,
           requiresApproval: tierFromGov >= 2,
@@ -172,7 +183,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
         order: idx + 1,
         toolName: registryToolName(ac.toolName, toolSight),
         module: null,
-        action: ac.description,
+        action: safeAction(ac.description, registryToolName(ac.toolName, toolSight), toolSight, undefined, idx + 1),
         description: ac.description,
         riskTier: ac.riskTier,
         requiresApproval: ac.riskTier >= 2,
