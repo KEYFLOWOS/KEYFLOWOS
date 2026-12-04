@@ -98,7 +98,7 @@ back unchanged.
 
 | Option | What | Verdict |
 |---|---|---|
-| a. **Web sends `contactId` only when the member changed the customer** | the stored contact is not re-judged, because it is not sent | **Chosen.** `contactId` is optional on the server already. Applied to the editor and to Extend. |
+| a. **Web sends `contactId` only when the member changed the customer** | an edit that leaves the customer alone does not name the customer | **Chosen.** `contactId` is optional on the server already. Applied to the editor and to Extend. |
 | b. Server tolerates the stored contact when trashed | server change | Not needed once (a) is in. |
 
 ### 3.3 A, who is offered Edit

@@ -203,6 +203,9 @@ export default function QuotesPanel({
   const startBuilderOpen = useCallback(() => {
     builderOpenRef.current += 1;
     catalogAddedRef.current = new Map();
+    // A refilled sheet is another quote, so its create mints its own Idempotency-Key (V1-45b: one key per fill, kept
+    // for the retries of that fill). A create already in flight has read its key.
+    createKeyRef.current = null;
   }, []);
   useEffect(() => {
     if (!showQuoteBuilder) createKeyRef.current = null;
