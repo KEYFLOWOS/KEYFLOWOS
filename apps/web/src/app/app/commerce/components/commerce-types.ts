@@ -11,6 +11,8 @@ export type ProductForm = {
   isActive: boolean;
   inventoryMode?: "tracked" | "untracked" | "virtual";
   outOfStockBehavior?: "hide" | "show_oos" | "allow_backorder";
+  /** CATALOG-GAPS (journey B1, D-402 (4)): a new Tracked product's opening stock, as typed (never sent with the product). */
+  stock?: string;
 };
 
 export type InvoiceLineItem = {

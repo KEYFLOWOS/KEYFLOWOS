@@ -2294,6 +2294,31 @@ export async function createProduct(input: {
   return { data: null, error: res.error ?? "Failed to create product", status: res.status };
 }
 
+/**
+ * CATALOG-GAPS (FU-L-064, journey B1; owner ruling D-402 (4)): a new Tracked product's opening stock, written through
+ * the existing inventory door after the create: POST /marketplace/businesses/:b/inventory { productId, warehouseId,
+ * quantity } (a SET with its stock movement, storefront write). The door needs a warehouse: the business's first one,
+ * or, for a business with none, one named "Main" made through the existing warehouse door. The product is already
+ * stored when this runs, so a refusal here is reported by the caller and the product is kept.
+ */
+export async function setOpeningStock(
+  businessId: string,
+  productId: string,
+  quantity: number,
+): Promise<{ error: string | null }> {
+  const base = `/marketplace/businesses/${encodeURIComponent(businessId)}`;
+  const listed = await apiGetSimple<Array<{ id?: string }>>(`${base}/warehouses`);
+  if (listed.error) return { error: listed.error };
+  let warehouseId = Array.isArray(listed.data) ? listed.data.find((w) => typeof w?.id === "string")?.id : undefined;
+  if (!warehouseId) {
+    const made = await apiPost<{ id?: string }>({ path: `${base}/warehouses`, body: { name: "Main" } });
+    if (made.error || typeof made.data?.id !== "string") return { error: made.error ?? "No warehouse to hold the stock" };
+    warehouseId = made.data.id;
+  }
+  const set = await apiPost<unknown>({ path: `${base}/inventory`, body: { productId, warehouseId, quantity } });
+  return { error: set.error ?? null };
+}
+
 export async function updateProduct(input: {
   businessId?: string;
   productId: string;
