@@ -85,7 +85,7 @@ export function readWaves(root, ref) {
     const merged = mergedText ? parse(mergedText, `${merge.slice(0, 9)}^2`) : null;
     const usable = merged && merged.wave_branch === rec.wave_branch;
     const packets = usable && Array.isArray(merged.packets) ? merged.packets.filter((x) => typeof x === 'string') : [];
-    const kind = rec?.kind === 'docs' || merged?.kind === 'docs' ? 'docs' : (merged?.kind ?? rec?.kind);
+    const kind = rec?.kind === 'docs' || merged?.kind === 'docs' ? 'docs' : null;
     const commits = usable ? reviewedWaveCommits(root, merge, merged.reviewed_head) : [];
     return { name, ...(kind ? { kind } : {}), packets, commits };
   });

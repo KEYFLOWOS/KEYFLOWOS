@@ -57,7 +57,8 @@ export function statusInputMismatchError(ref, sha, mismatches) {
 export function applyVerification(derived, check) {
   if (!check) return derived;
   // A packet with no commit naming it can be found partly built under other packets' commits: a recorded PARTIAL
-  // moves it to in-progress. It is never moved to done without a commit naming it.
+  // moves it to in-progress. A recorded check never moves it to done: only a commit does (one naming it, a ledger alias of
+  // it, or, under option D (D-404), a reviewed commit of an admitted wave merge whose record lists it).
   if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
     return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
   }
@@ -950,7 +951,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         reverted: 'todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.',
         'prior-status-file': 'done or todo as V1-STATUS-2026-11-20.json recorded it ("merged-main" or "todo"). Certain for done; todo means no later evidence was found.',
         'prior-status-file+wave-2b-commit': 'done: the prior file said "wave-2b" and the wave 2b commit is on main. Certain.',
-        'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id (or a ledger alias of it: see via) and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
+        'code-commit-subject': 'done: an un-reverted fix/feat commit on main names the packet id (or a ledger alias of it), or is a reviewed commit of an admitted wave merge whose record lists the packet (see via), and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.',
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
