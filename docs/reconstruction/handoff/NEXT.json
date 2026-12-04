@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "5125ccf3936c4dd8f508559dae2bf907cb62ebba"
+  "v1_main_sha": "1b43e9ce5712ced74327524c06ff2ee8202ad584"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "merge queue merges PR #460 (B1) and PR #461 (K2); then a live run records B1 and K2, and the remaining red steps of RND-N-JOURNEYS-RED-18 are cut as packets (SWP-STORE-FRAME waits on CATALOG-1, which closes once B1 and B3 are green)"
+     "next_action": "the live run on main (e2e-live, on every push) records B1 and K2; then the remaining red steps of RND-N-JOURNEYS-RED-18 in the order of its section 6, then e2e-live joins the gating verdict"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -19,10 +19,28 @@
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     },
     {
-     "id": "V1-TEST-LOCK-PROBE-HELPER",
+     "id": "V1-FU-CI-WINDOWS-PROOF-HANG",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "child fixes the task probe RED first, delta reviews, RETURN; then a wave PR, merged only on a green Windows worker proof at the exact head"
+    },
+    {
+     "id": "V1-STATUS-RECORDED-DELIVERY",
+     "priority": "P1",
+     "stage": "changes_requested",
+     "next_action": "child requires an explicit moot marker in the cited row, RED first, delta reviews, RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02"
+    },
+    {
+     "id": "V1-FU-OVERLAY-LAYER-TABLE",
      "priority": "P2",
      "stage": "claimed",
-     "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR"
+     "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR"
+    },
+    {
+     "id": "V1-TEST-LOCK-PROBE-HELPER",
+     "priority": "P2",
+     "stage": "review",
+     "next_action": "two orchestrator acceptance reviews at 291f8d3be (running), RETURN on #273, then a wave PR"
     }
    ],
    "blocked": [
@@ -119,19 +137,26 @@
    ]
   },
   "pc": {
-   "now": [
-    {
-     "id": "V1-GUARD-KEY-TOOL-SIGHT",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "merge queue merges PR #464; follow-ups FU-GUARD-* tracked separately"
-    }
-   ],
+   "now": [],
    "blocked": []
   }
  },
  "owner": {
   "blocking": [
+   {
+    "id": "OQ-ALIAS2-01",
+    "blocks": [
+     "S0-DEPENDABOT-FREEZE"
+    ],
+    "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo"
+   },
+   {
+    "id": "OQ-ALIAS2-02",
+    "blocks": [
+     "V1-STATUS-RECORDED-DELIVERY"
+    ],
+    "default": "yes"
+   },
    {
     "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
     "blocks": [
@@ -449,19 +474,7 @@
   ]
  },
  "rnd_needed": {
-  "RND-STATUS-ID-ALIAS": [
-   {
-    "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
-    "priority": "P1",
-    "state": "needed"
-   }
-  ],
   "unclustered": [
-   {
-    "id": "FU-CI-WINDOWS-PROOF-HANG",
-    "priority": "P1",
-    "state": "needed"
-   },
    {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
@@ -648,11 +661,6 @@
     "state": "not_needed"
    },
    {
-    "id": "FU-CI-MERGE-QUEUE-STATUS",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-D256-CITATION",
     "priority": "P3",
     "state": "needed"
@@ -684,6 +692,11 @@
    },
    {
     "id": "FU-GUARD-CENSUS-BACKSTOP",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-GUARD-DELEGATION-RETRY",
     "priority": "P3",
     "state": "needed"
    },
@@ -766,8 +779,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 17,
-  "follow_ups_todo": 151,
-  "owner_open": 34
+  "in_flight_open": 19,
+  "follow_ups_todo": 147,
+  "owner_open": 36
  }
 }
