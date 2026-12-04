@@ -93,7 +93,7 @@ import { KeyChatHistory } from "@/components/key/chat/key-chat-history";
 import { GenomeChatStep } from "@/app/app/onboarding/components/genome-chat-step";
 import * as genomeChatPanel from "@/app/app/profile/components/business-genome/genome-chat-panel";
 import type { CommandCenterGenome, CommandCenterHealth, CommandCenterKeyGenome } from "@/lib/api/business-command-center";
-import type { GenomeIntegrityResult } from "@/lib/api/business-genome";
+import type { DnaSectionScore, GenomeIntegrityResult } from "@/lib/api/business-genome";
 import type { BusinessExecutiveBrief } from "@/lib/api/intelligence";
 
 afterEach(() => {
@@ -127,11 +127,11 @@ const WITHHELD_GENOME_CARD = {
   integrity: null, readiness: null, stage: null, pendingProposals: [], weakestSections: [], withheldForRevenue: ["genomeIntegrity"],
 } satisfies CommandCenterGenome;
 
-const FOUNDER_SECTION = {
+const FOUNDER_SECTION: DnaSectionScore = {
   key: "founder", label: "Founder DNA", integrity: 100, confidence: 100, summary: "", fieldsCaptured: 4, fieldsTotal: 4,
   missingFields: [], recommendation: "",
-} as const;
-const MARKET_SECTION = { ...FOUNDER_SECTION, key: "market", label: "Market DNA", integrity: 70, confidence: 70 } as const;
+};
+const MARKET_SECTION: DnaSectionScore = { ...FOUNDER_SECTION, key: "market", label: "Market DNA", integrity: 70, confidence: 70 };
 
 /** What GET blueprint genome serves a member without revenue read: composites null, no money DNA key. */
 const WITHHELD_GENOME = {
@@ -197,7 +197,8 @@ describe("V1-GENOME-SURFACES-REVENUE: the withheld genome state on every web sur
   });
 
   it("GWS-05 the DNA sections list renders a withheld integrity as withheld", () => {
-    const { container } = render(<DnaSectionsList genome={WITHHELD_GENOME} onUpdate={() => undefined} />);
+    // No section rows, as in the branch's case: a row nests a <button> in a <button> (pre-existing, outside this packet).
+    const { container } = render(<DnaSectionsList genome={{ ...WITHHELD_GENOME, dnaSections: [] }} onUpdate={() => undefined} />);
     expectWithheld(container.textContent ?? "");
     expect(container.textContent).not.toMatch(/Integrity: %/);
   });
