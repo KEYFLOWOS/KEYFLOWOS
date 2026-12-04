@@ -896,7 +896,7 @@ export default function PublicProfilePage() {
       )}
 
       {editingEndorsement && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setEditingEndorsement(null)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setEditingEndorsement(null)}>
           <div className="w-full max-w-md mx-4 kf-card rounded-2xl border border-border/50 p-6 space-y-4" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold flex items-center gap-2">
@@ -953,7 +953,7 @@ export default function PublicProfilePage() {
       )}
 
       {endorseModalSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={closeEndorseModal}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={closeEndorseModal}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}

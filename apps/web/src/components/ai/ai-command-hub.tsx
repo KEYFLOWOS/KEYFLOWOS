@@ -337,7 +337,7 @@ export function AiCommandHub({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className="fixed right-4 bottom-20 w-[380px] max-h-[calc(100vh-140px)] rounded-2xl border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl shadow-black/40 overflow-hidden flex flex-col z-50"
+      className="fixed right-4 bottom-20 w-[380px] max-h-[calc(100vh-140px)] rounded-2xl border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl shadow-black/40 overflow-hidden flex flex-col z-[var(--kf-z-fab)]"
     >
       <div className="px-4 py-3 border-b border-border/30 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
@@ -623,7 +623,7 @@ export function AiHubTrigger({
           ai.refreshSuggestions();
         }
       }}
-      className={`fixed right-4 bottom-4 z-50 flex items-center gap-2 pl-3.5 pr-4 py-2.5 rounded-2xl border shadow-lg shadow-black/30 transition-all ${
+      className={`fixed right-4 bottom-4 z-[var(--kf-z-fab)] flex items-center gap-2 pl-3.5 pr-4 py-2.5 rounded-2xl border shadow-lg shadow-black/30 transition-all ${
         ai.panelOpen
           ? "border-[hsl(var(--kf-accent1))]/40 bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] shadow-[hsl(var(--kf-accent1))]/10"
           : "border-border/50 bg-card/90 backdrop-blur-xl hover:border-[hsl(var(--kf-accent1))]/30 text-foreground/80 hover:text-foreground hover:shadow-xl"

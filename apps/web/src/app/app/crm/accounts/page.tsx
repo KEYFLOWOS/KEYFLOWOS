@@ -252,7 +252,7 @@ export default function AccountsPage() {
       )}
 
       {mergeOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => !mergeBusy && setMergeOpen(false)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/50 flex items-center justify-center p-4" onClick={() => !mergeBusy && setMergeOpen(false)}>
           <div className="bg-background border border-border rounded-lg w-full max-w-2xl max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="p-4 border-b border-border">
               <h2 className="font-semibold">Merge contact companies into accounts</h2>

@@ -333,7 +333,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex ${isMobile ? "items-end" : "items-start justify-center p-4 pt-6 sm:pt-8"} overflow-y-auto`}
+      className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-modal)] flex ${isMobile ? "items-end" : "items-start justify-center p-4 pt-6 sm:pt-8"} overflow-y-auto`}
       onClick={(e) => e.target === e.currentTarget && handleCancel()}
       role="dialog"
       aria-modal="true"

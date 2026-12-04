@@ -118,6 +118,9 @@ export const LEDGERS = [
   // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
   { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
+  // V1-FU-CI-WINDOWS-PROOF-HANG (RND-CI-WINDOWS-HANG): spawnSync/execSync/execFileSync calls without a timeout in
+  // scripts/agent-control/tests outside the Windows proofs, their helpers and the stop path (those must all pass one).
+  { name: 'agent_control.unbounded_child_calls', file: 'scripts/agent-control/tests/child-bounds.spec.mjs', constant: 'UNBOUNDED_CHILD_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   // JOURNEY-STEP-CENSUS (RND-D-V1-JOURNEYS G1): the census's known violations of rules 2 to 4 and its rule 3
   // rulings only shrink. `property` is a dotted path into the JSON object (json-array: a missing path at base is
   // a new ledger, at head an error; a non-object root fails closed).
@@ -131,6 +134,9 @@ export const LEDGERS = [
   { name: 'tests.lock_probe_hand_written_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'HAND_WRITTEN_PROBE_FILES', kind: 'strings', direction: 'shrink' },
   { name: 'tests.lock_probe_prisma_sql_regexes', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'PRISMA_SQL_REGEX_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_race_budget_short', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'RACE_BUDGET_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
+  // STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6): packets guard G-ALIAS-5 may find named but not
+  // counted without a recorded check. Each entry leaves when its check lands; the list only shrinks.
+  { name: 'v1.g_alias_5_acknowledged', file: 'docs/reconstruction/handoff/V1-VERIFICATION.json', property: 'g_alias_5_acknowledged', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

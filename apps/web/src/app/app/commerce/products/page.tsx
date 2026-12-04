@@ -343,7 +343,7 @@ function ProductsPageInner() {
 
       {archiveTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[var(--kf-z-modal)] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
           onClick={(e) => { if (e.target === e.currentTarget && !archiving) setArchiveTarget(null); }}
         >
           <div

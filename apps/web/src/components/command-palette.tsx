@@ -389,7 +389,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const getNextIdx = () => ++itemIdx;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm pt-[12vh]" role="presentation" onClick={onClose}>
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-start justify-center bg-black/60 backdrop-blur-sm pt-[12vh]" role="presentation" onClick={onClose}>
       <div
         ref={dialogRef}
         role="dialog"

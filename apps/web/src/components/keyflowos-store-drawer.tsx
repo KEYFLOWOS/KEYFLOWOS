@@ -214,7 +214,7 @@ export function KeyflowOSStoreDrawer({ open, onClose }: KeyflowOSStoreDrawerProp
     <>
       {open && (
         <div
-          className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] bg-black/50 backdrop-blur-sm transition-opacity"
           onClick={onClose}
         />
       )}
@@ -222,7 +222,7 @@ export function KeyflowOSStoreDrawer({ open, onClose }: KeyflowOSStoreDrawerProp
       <div
         ref={drawerRef}
         className={cn(
-          "fixed top-0 right-0 z-[61] h-full w-full sm:w-[460px] bg-card border-l border-border shadow-2xl transition-transform duration-300 ease-out flex flex-col",
+          "fixed top-0 right-0 z-[var(--kf-z-stacked)] h-full w-full sm:w-[460px] bg-card border-l border-border shadow-2xl transition-transform duration-300 ease-out flex flex-col",
           open ? "translate-x-0" : "translate-x-full"
         )}
       >

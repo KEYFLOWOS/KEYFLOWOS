@@ -27,7 +27,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, blocked, setComments, setTranscripts,
   install, tick, invocations, posts, cursor, git, samePath,
@@ -84,7 +84,7 @@ const attempts = (world) => {
   return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')).entries || [];
 };
 
-test('path budget: a long directive id still gets a worktree whose longest tracked path fits', () => {
+test('path budget: a long directive id still gets a worktree whose longest tracked path fits', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -117,7 +117,7 @@ test('path budget: a long directive id still gets a worktree whose longest track
   }
 });
 
-test('path budget: an id that fits keeps its full name', () => {
+test('path budget: an id that fits keeps its full name', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -135,7 +135,7 @@ test('path budget: an id that fits keeps its full name', () => {
   }
 });
 
-test('shortened name: a retry resumes in the same worktree, and another long id gets its own', () => {
+test('shortened name: a retry resumes in the same worktree, and another long id gets its own', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -175,7 +175,7 @@ function dropLongPath(world) {
   git(scratch, 'push', '-q', 'origin', 'impl/long-path');
 }
 
-test('shortened name: a retry still resumes in the first worktree after the base loses its longest path', () => {
+test('shortened name: a retry still resumes in the first worktree after the base loses its longest path', { timeout: TEST_TIMEOUT_MS }, () => {
   // How much of the id fits depends on the base's longest tracked path. If a
   // retry recomputed the name, deleting that path between attempts would give
   // it a different directory and strand the first attempt's work. Found by
@@ -210,7 +210,7 @@ test('shortened name: a retry still resumes in the first worktree after the base
   }
 });
 
-test('shortened name: two directories carrying one directive\'s tag are a counted failure, not a guess', () => {
+test('shortened name: two directories carrying one directive\'s tag are a counted failure, not a guess', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -235,7 +235,7 @@ test('shortened name: two directories carrying one directive\'s tag are a counte
   }
 });
 
-test('full-id worktree: one made under the whole id is found again, not replaced by a shortened one', () => {
+test('full-id worktree: one made under the whole id is found again, not replaced by a shortened one', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -259,7 +259,7 @@ test('full-id worktree: one made under the whole id is found again, not replaced
   }
 });
 
-test('worktree failure: a worktree that cannot be made is counted, held after two, escalated once, and never wakes claude', () => {
+test('worktree failure: a worktree that cannot be made is counted, held after two, escalated once, and never wakes claude', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -300,7 +300,7 @@ test('worktree failure: a worktree that cannot be made is counted, held after tw
   }
 });
 
-test('worktree failure: a directory in the way that is not a worktree is counted the same way and left alone', () => {
+test('worktree failure: a directory in the way that is not a worktree is counted the same way and left alone', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -323,7 +323,7 @@ test('worktree failure: a directory in the way that is not a worktree is counted
   }
 });
 
-test('a failed fetch is the network\'s: it is not counted against the directive and nothing is escalated', () => {
+test('a failed fetch is the network\'s: it is not counted against the directive and nothing is escalated', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

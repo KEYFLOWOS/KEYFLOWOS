@@ -425,7 +425,7 @@ export default function OutputTemplatesPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
             onClick={(e) => { if (e.target === e.currentTarget) setShowForm(false); }}
           >
             <motion.div

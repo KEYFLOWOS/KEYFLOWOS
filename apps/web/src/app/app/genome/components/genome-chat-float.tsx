@@ -31,7 +31,7 @@ export function GenomeChatFloat({ inline }: GenomeChatFloatProps) {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(true)}
-        className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-40 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center"
+        className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-[var(--kf-z-fab)] w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center"
         aria-label="Open Genome Chat"
       >
         <MessageSquare className="w-5 h-5" />

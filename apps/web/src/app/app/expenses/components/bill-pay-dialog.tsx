@@ -209,7 +209,7 @@ export function BillPayDialog({
         : null;
 
   return (
-    <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bill-pay-title">
+    <div ref={overlayRef} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bill-pay-title">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={busy ? undefined : onClose} aria-hidden="true" />
       <form
         ref={formRef}

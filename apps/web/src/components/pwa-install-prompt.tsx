@@ -81,7 +81,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div
-      className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[380px] z-50"
+      className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[380px] z-[var(--kf-z-fab)]"
       style={{
         animation: "pwaSlideUp 500ms cubic-bezier(0.16,1,0.3,1) forwards",
       }}

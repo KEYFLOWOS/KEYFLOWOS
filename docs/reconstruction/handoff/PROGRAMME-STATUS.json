@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "5125ccf3936c4dd8f508559dae2bf907cb62ebba",
+  "v1_main_sha": "28d9c290eea090f5b517f27257c33096f1d6eb3d",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released.",
   "board_included": true
  },
@@ -11,11 +11,11 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 284,
-   "done_points": 421,
-   "in_progress": 17,
+   "done": 286,
+   "done_points": 426,
+   "in_progress": 15,
    "todo": 95,
-   "pct_done_by_points": 73.8
+   "pct_done_by_points": 74.7
   },
   {
    "key": "board",
@@ -66,15 +66,15 @@
  "total": {
   "packets": 1170,
   "points": 1683.5,
-  "done": 423,
-  "done_points": 546,
-  "in_progress": 35,
+  "done": 425,
+  "done_points": 551,
+  "in_progress": 33,
   "todo": 712,
-  "pct_done_by_points": 32.4
+  "pct_done_by_points": 32.7
  },
  "proven": {
-  "points": 531,
-  "pct_by_points": 31.5,
+  "points": 536,
+  "pct_by_points": 31.8,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {

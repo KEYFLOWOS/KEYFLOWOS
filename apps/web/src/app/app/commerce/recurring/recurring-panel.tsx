@@ -1008,7 +1008,7 @@ export default function RecurringPanel({ businessId, contacts, products, trigger
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end"
+            className="fixed inset-0 z-[var(--kf-z-drawer)] bg-black/60 backdrop-blur-sm flex justify-end"
             onClick={closeHistory}
             data-testid="recurring-history-drawer"
           >

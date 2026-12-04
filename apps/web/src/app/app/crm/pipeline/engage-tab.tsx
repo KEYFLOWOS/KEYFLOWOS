@@ -386,7 +386,7 @@ function FilterDropdown({
       </button>
       {open && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => setOpen(false)} />
           <div className="absolute left-0 top-full mt-1 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 rounded-xl shadow-lg py-1 min-w-[140px]">
             {options.map((opt) => (
               <button

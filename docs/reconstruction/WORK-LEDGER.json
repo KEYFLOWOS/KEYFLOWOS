@@ -40,10 +40,11 @@
     "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272",
     "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)",
     "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them",
-    "D-404 (5) (#273 7410377580), 2026-12-04: OQ-TG18H-KEY-LEG answered: option (a) of the private R9 brief; R9 is no longer held on it"
+    "D-404 (5) (#273 7410377580), 2026-12-04: OQ-TG18H-KEY-LEG answered: option (a) of the private R9 brief; R9 is no longer held on it",
+    "work order for R9: #273 7397754106 (Claude lane, 2026-12-04), together with the R8 review 7394957405"
    ],
    "blocked_by": [],
-   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405 (R8 review) and 7397754106 (R9 work order); scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it",
    "since": "2026-12-02"
   },
   {
@@ -501,10 +502,12 @@
     "KEY-JOURNEY-K merged in wave v1-key-journey-k, PR #452, merge 5f4b9555b (2026-12-04), partial: K3 and K4 land (desktop More without KEY, D-402 (7); K3 detector, D-402 (8); K4 at most one), K2 stays red; reviewed head c9dd37f21 (branch pkt/V1-KEY-JOURNEY-K); RETURN #273 7406901172; K2 waits for OQ-KJK-K2-RAIL-LINK",
     "BOOKING-DEPOSIT-ISSUED (F4) merged in wave v1-booking-deposit-issued, PR #454, merge cc72ffd04 (2026-12-04); reviewed head 76c4e5aad (branch pkt/V1-BOOKING-DEPOSIT-ISSUED; RETURN #273 7406991734, addenda 7407133499 and 7407804185: CI type check of server tests fixed, typing only); owner questions OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT; follow-ups FU-BDI-BOOKING-TIMING-LINK, FU-BDI-ISSUED-LIFECYCLE-SUITE, FU-BDI-WEBHOOK-NOTE",
     "D-404 (#273 7410377580), 2026-12-04: OQ-B1-TAX-STOCK and OQ-KJK-K2-RAIL-LINK answered with option (a); B1 and K2 are no longer blocked by the owner",
-    "slices B1 (spec, wave v1-journeys-b1-spec, PR #460) and K2 (desktop rail KEY link removed, D-404 (1), wave v1-journeys-k2-rail, PR #461) reviewed and in the merge queue on 2026-12-04 (K3 and K4 landed in PR #452); the other red steps of RND-N-JOURNEYS-RED-18 stay open"
+    "slices B1 (spec, wave v1-journeys-b1-spec, PR #460) and K2 (desktop rail KEY link removed, D-404 (1), wave v1-journeys-k2-rail, PR #461) reviewed and in the merge queue on 2026-12-04 (K3 and K4 landed in PR #452); the other red steps of RND-N-JOURNEYS-RED-18 stay open",
+    "K2 rail merged in wave v1-journeys-k2-rail (PR #461, merge 4209ec285) and the B1 spec in wave v1-journeys-b1-spec (PR #460, merge e23ece189), 2026-12-04",
+    "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7"
    ],
    "blocked_by": [],
-   "next_action": "merge queue merges PR #460 (B1) and PR #461 (K2); then a live run records B1 and K2, and the remaining red steps of RND-N-JOURNEYS-RED-18 are cut as packets (SWP-STORE-FRAME waits on CATALOG-1, which closes once B1 and B3 are green)",
+   "next_action": "build in the order of RND-N section 6: SWP-STORE-FRAME (G9, child session building), then SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1119,18 +1122,19 @@
    "lane": "server",
    "priority": "P1",
    "party": "claude",
-   "stage": "queued",
-   "waiting_on": "pc",
+   "stage": "merged",
+   "waiting_on": "claude",
    "branch": "pkt/V1-GUARD-KEY-TOOL-SIGHT",
    "head": "dd0a21fc8",
    "evidence": [
     "child session session_017o9EBgHNZ6gkWWsTD2FheV (D-241), 2026-12-04: building on branch pkt/V1-GUARD-KEY-TOOL-SIGHT; R&D done (docs/reconstruction/rnd/RND-KTDH-NESTED-PLAN.md)",
     "server-lane work held by the Claude lane under D-350 (same files as KTDH), as the follow-up row says",
     "claude WIP: with this row the Claude lane has four rows at stage claimed against its limit of three (_about.wip_limits, D-391); recorded as it is, the limit is not raised",
-    "returned and reviewed: RETURN #273 7414182037 at f84b8cd77 (correctness and security CONFIRMED); CI found the K7 census ceilings unregistered in ledger-sizes.mjs (RR-GATE-LEDGER-CENSUS); fix dd0a21fc8 with delta reviews CONFIRMED, addendum #273 7414588878; wave v1-guard-key-tool-sight, PR #464, in the merge queue"
+    "returned and reviewed: RETURN #273 7414182037 at f84b8cd77 (correctness and security CONFIRMED); CI found the K7 census ceilings unregistered in ledger-sizes.mjs (RR-GATE-LEDGER-CENSUS); fix dd0a21fc8 with delta reviews CONFIRMED, addendum #273 7414588878; wave v1-guard-key-tool-sight, PR #464, in the merge queue",
+    "merged in wave v1-guard-key-tool-sight, PR #464, merge 88b16b022 (2026-12-04)"
    ],
    "blocked_by": [],
-   "next_action": "merge queue merges PR #464; follow-ups FU-GUARD-* tracked separately",
+   "next_action": "none: merged in wave v1-guard-key-tool-sight (PR #464, merge 88b16b022); follow-ups FU-GUARD-* tracked separately",
    "since": "2026-12-04",
    "aliases": [
     "GUARD-KEY-TOOL-SIGHT",
@@ -1167,21 +1171,167 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "changes_requested",
    "waiting_on": "claude",
    "branch": "pkt/V1-TEST-LOCK-PROBE-HELPER",
-   "head": null,
+   "head": "291f8d3be",
    "evidence": [
-    "child session session_017o9EBhFNn6ceGWzsUcv8Mq (D-241), 2026-12-04: building on branch pkt/V1-TEST-LOCK-PROBE-HELPER; R&D done (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md, pass 2, second reader ACCEPT at 562a99cac); Release 0 bound race suites untouched and allow-listed whole until OQ-R0-RACE-BARRIER-MECHANICS is ruled"
+    "child session session_017o9EBhFNn6ceGWzsUcv8Mq (D-241), 2026-12-04: building on branch pkt/V1-TEST-LOCK-PROBE-HELPER; R&D done (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md, pass 2, second reader ACCEPT at 562a99cac); Release 0 bound race suites untouched and allow-listed whole until OQ-R0-RACE-BARRIER-MECHANICS is ruled",
+    "child RETURN 2026-12-04: 8 commits, head 291f8d3be; helper test/helpers/pg-lock-probe.js, census pg-lock-probe-census.spec.ts with four shrink-only lists (mixed 7/10 -> 6/9, hand-written 17 -> 16, Prisma-text regexes 3 -> 2); no Release 0 bound file edited; its own two reviews ACCEPT at 291f8d3be",
+    "orchestrator acceptance: security ACCEPT; correctness CHANGES_REQUESTED at 291f8d3be (the widened packet 2 of RND-G P2.6 also holds raceBudget, the race-budget census and BCS-01 per trial, which the orchestrator brief had left out; BCS-01 is not Release 0 bound, so it moves onto waitForLockWaiter and the Prisma-text list goes 2 -> 1); sent back to the child, 2026-12-04"
    ],
    "blocked_by": [],
-   "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR",
+   "next_action": "child adds raceBudget, the race-budget census and BCS-01 per trial on waitForLockWaiter, RED first; delta reviews; RETURN; then a wave PR. onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
    "since": "2026-12-04",
    "aliases": [
     "TEST-LOCK-PROBE-HELPER",
     "FU-L-098",
     "FU-L-099"
    ]
+  },
+  {
+   "id": "V1-JOURNEYS-B1-SPEC",
+   "title": "Journey step B1 drops the per-product tax lines and selects Tracked before Stock (D-404 (4))",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-JOURNEYS-B1-SPEC",
+   "head": "405dba206",
+   "evidence": [
+    "merged in wave v1-journeys-b1-spec, PR #460, merge e23ece189 (2026-12-04); reviewed head 405dba206",
+    "the first merge-group run hung in the Windows proof suites job and the queue removed #460 at its check timeout; re-queued (FU-CI-WINDOWS-PROOF-HANG)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged; the live run on main records B1 under JOURNEYS-GREEN",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-JOURNEYS-K2-RAIL",
+   "title": "The desktop rail drops its KEY link and KON-04 is amended to match (D-404 (1))",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-JOURNEYS-K2-RAIL",
+   "head": "956be97c3",
+   "evidence": [
+    "merged in wave v1-journeys-k2-rail, PR #461, merge 4209ec285 (2026-12-04); reviewed head 956be97c3"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged; the live run on main records K2 under JOURNEYS-GREEN",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-KEY-PASTE-BOX-MINORS",
+   "title": "KEY paste box minors ruled by D-404 (6)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-KEY-PASTE-BOX-MINORS",
+   "head": "7c8c244be",
+   "evidence": [
+    "merged in wave v1-fu-key-paste-box-minors, PR #463, merge d2927131c (2026-12-04); reviewed head 7c8c244be; RETURN #273 7413675267"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged; FU-KPB-* tracked separately",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-BOOKING-PAY-METHOD-MINORS",
+   "title": "Booking page pay-method minors ruled by D-404 (7)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-BOOKING-PAY-METHOD-MINORS",
+   "head": "7a4c32769",
+   "evidence": [
+    "merged in wave v1-fu-booking-pay-method-minors, PR #462, merge f57b9667d (2026-12-04); reviewed head 7a4c32769; RETURN #273 7413513814"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged; FU-BPM-* tracked separately",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-CI-WINDOWS-PROOF-HANG",
+   "title": "Bound every wait in the Windows worker proofs so a hang fails fast inside the merge queue timeout (RND-CI-WINDOWS-HANG)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "queued",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-CI-WINDOWS-PROOF-HANG",
+   "head": "0a786db83",
+   "evidence": [
+    "child session session_017o9EBdugXcU7YuodFreFbW (D-241), 2026-12-04: 6 commits (RED first), suites job 20 min, proof step 15 min with --test-timeout 600000, shards 30 min; child-bounds census (strict set 9 -> 0 unbounded sync calls, 3 -> 0 awaited exits, 47 -> 0 Windows tests without a timeout; ceiling 32 for the rest of tests/, shrink-only); its own two reviews ACCEPT at 97e997609",
+    "orchestrator acceptance: correctness ACCEPT; security CHANGES_REQUESTED (a timed-out task probe in install.spec.mjs reads as no task, so two uninstall assertions could pass on a timeout); sent back to the child, 2026-12-04",
+    "child pushed the task-probe fix RED first (8e13a8e67) then GREEN (26e7a4916), 2026-12-04; its delta RETURN and delta reviews are awaited",
+    "delta RETURN at 74c7500cb (child): the task probe and the harness worker runner read a timed-out run as an answer, fixed RED first; acceptance delta reviews ACCEPT both lenses; RETURN #273 7417935174; wave PR #467",
+    "#467 merge-group-style PR run: Windows proof suites failed one test with EBUSY reading worker.log in a settle poll (a race older than the packet); fixed RED first by the Claude lane (78560cca7, 0a786db83: polls read through readWhileWritten, assertions stay strict); delta reviews ACCEPT both lenses; RETURN addendum #273 7418251530; PR comment 7418201851; wave rebuilt at 0a786db83"
+   ],
+   "blocked_by": [],
+   "next_action": "PR #467 merges on green CI at its head (Windows worker proof included); then record merged",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-STATUS-RECORDED-DELIVERY",
+   "title": "Status counts recorded deliveries: MOOT ruling route and guard G-ALIAS-5, part 1 (RND-STATUS-ID-ALIAS pass 2)",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "changes_requested",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-STATUS-RECORDED-DELIVERY",
+   "head": "4d7faadc2",
+   "evidence": [
+    "child session session_017o9EBds6FRw4tEhgaiVXG7 (D-241), 2026-12-04: 12 commits (RED first); G-ALIAS-5 finds the record's 17 (4 cleared by NOT_FOUND, 13 acknowledged, shrink-only); counts unchanged 284/17/95; its own two reviews ACCEPT at 4d7faadc2",
+    "orchestrator acceptance: security CHANGES_REQUESTED (the MOOT route accepts any section (g) row that names the packet, including a ruling that orders it built); sent back to the child, 2026-12-04",
+    "orchestrator acceptance, correctness lens: CHANGES_REQUESTED (a PR title naming a not-done packet is invisible to PR CI and would turn main red after merge; README says an acknowledgement entry clears a hit although the list is shrink-only); sent back with the security fixes, 2026-12-04"
+   ],
+   "blocked_by": [],
+   "next_action": "child fixes the MOOT marker (security), limits the PR-merge evidence form to merges before per-file wave records (correctness M1) and corrects the README (M2), RED first; delta reviews; RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-OVERLAY-LAYER-TABLE",
+   "title": "Page-level overlays join the shell layer table (FU-OVERLAY-LAYER-TABLE)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "review",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-OVERLAY-LAYER-TABLE",
+   "head": "d57600ea1",
+   "evidence": [
+    "child session session_017o9EBe9A8zHuBjEEEzMob4 (D-241), started 2026-12-04",
+    "child RETURN 2026-12-04: head d57600ea1; 210 fixed z-index literals off the layer table in 135 files -> 0 (static guard overlay-layer-guard.test.ts); table gains action-bar 37, popover 45, stacked 70, tour 90; web unit 597 files / 6509 tests, typecheck, next build, live e2e sweep-overlays 14 passed with a recorded RED; its own reviews ACCEPT at d57600ea1"
+   ],
+   "blocked_by": [],
+   "next_action": "two orchestrator acceptance reviews at d57600ea1 (running), RETURN on #273, then a wave PR",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-SWP-STORE-FRAME",
+   "title": "Widgets and the in-app store preview can be framed per D-186 (SWP-STORE-FRAME, journey step G9)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-SWP-STORE-FRAME",
+   "head": null,
+   "evidence": [
+    "child session session_017o9EBgvRW7XHf33ZzdvKaG (D-241), started 2026-12-04; CATALOG-1 closes with the census recorded at 9f1b0189a (B1 and B3 green)"
+   ],
+   "blocked_by": [],
+   "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR",
+   "since": "2026-12-04"
   }
  ],
  "follow_ups": [
@@ -3477,7 +3627,7 @@
    "note": "built as STATUS-ID-ALIAS (follow-up row, R&D done); the shallow-clone class is FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); owner questions OQ-ALIAS-01 to OQ-ALIAS-04; the record's section 8 sweep lists 22 merged items that still read not done, whose data edits go with STATUS-ID-ALIAS"
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -3488,13 +3638,13 @@
    "size": "S",
    "priority": "P3",
    "source": "KEY-PASTE-BOX round-2 reviews, 2026-12-04",
-   "note": "Owner rulings D-404 (6) (#273 7410377580). Behaviour changes, each RED first: OQ-KPB-01 yes: an ambiguous numeric date (both parts 12 or less, such as 03/04) reads as DD/MM (merged readDate in apps/web/src/components/key/paste-message-box.tsx returns no date when the numbers do not say which is the day, so this is a change); OQ-KPB-02 yes: a bare clock time without am/pm reads as PM when that falls within business hours (merged readTime reads 'h:mm' as 24h and does not read a bare hour, so this is a change; the business-hours source is the packet's to name). No change: OQ-KPB-03 no: the Draft reminder stays on overdue rows only (merged today-blocks.tsx renders it only when the row is overdue). The other minors in the title need no ruling",
+   "note": "Owner rulings D-404 (6) (#273 7410377580). Behaviour changes, each RED first: OQ-KPB-01 yes: an ambiguous numeric date (both parts 12 or less, such as 03/04) reads as DD/MM (merged readDate in apps/web/src/components/key/paste-message-box.tsx returns no date when the numbers do not say which is the day, so this is a change); OQ-KPB-02 yes: a bare clock time without am/pm reads as PM when that falls within business hours (merged readTime reads 'h:mm' as 24h and does not read a bare hour, so this is a change; the business-hours source is the packet's to name). No change: OQ-KPB-03 no: the Draft reminder stays on overdue rows only (merged today-blocks.tsx renders it only when the row is overdue). The other minors in the title need no ruling; merged in wave v1-fu-key-paste-box-minors (PR #463)",
    "evidence": [
     "built as V1-FU-KEY-PASTE-BOX-MINORS: reviewed head 7c8c244be (lane review B-1 fixed RED first: PM wins when both halves are inside the hours; delta reviews CONFIRMED); RETURN #273 7413675267; wave v1-fu-key-paste-box-minors, PR #463, in the merge queue (2026-12-04)"
    ]
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -3505,7 +3655,7 @@
    "size": "S",
    "priority": "P3",
    "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04",
-   "note": "Owner rulings D-404 (7) (#273 7410377580). Behaviour change, RED first: OQ-BPM-01 yes: show every pay link when a services-only booking has several (merged order-confirmation.tsx shows only the first token link, bookingResults.find, so this is a change). No change: OQ-BPM-02 yes: the same-tab redirect when there is exactly one pay link is intended (merged book/[slug]/page.tsx opens it with _self); OQ-BPM-03 yes: mixed service-and-product carts stay outside D-244 for v1. The other minors in the title need no ruling",
+   "note": "Owner rulings D-404 (7) (#273 7410377580). Behaviour change, RED first: OQ-BPM-01 yes: show every pay link when a services-only booking has several (merged order-confirmation.tsx shows only the first token link, bookingResults.find, so this is a change). No change: OQ-BPM-02 yes: the same-tab redirect when there is exactly one pay link is intended (merged book/[slug]/page.tsx opens it with _self); OQ-BPM-03 yes: mixed service-and-product carts stay outside D-244 for v1. The other minors in the title need no ruling; merged in wave v1-fu-booking-pay-method-minors (PR #462)",
    "evidence": [
     "built as V1-FU-BOOKING-PAY-METHOD-MINORS: reviewed head 7a4c32769 (correctness and security CONFIRMED); RETURN #273 7413513814; wave v1-fu-booking-pay-method-minors, PR #462, in the merge queue (2026-12-04)"
    ]
@@ -3731,12 +3881,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
-    "state": "needed"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Pass 2 (record section P2.5): packet STATUS-RECORDED-DELIVERY (gate, S) in two parts. Part 1, no ruling needed: a MOOT check with a ruling row that names the packet settles a todo packet (folds in FU-STATUS-MOOT-PACKETS; S0-SEC-LANE-DEPLOY on D-394), and guard G-ALIAS-5 'named but not counted' runs in --check on full history (17 ids on main today, 4 of them body-mention false positives cleared by NOT_FOUND). Part 2, only once OQ-ALIAS2-02 is ruled yes: a VERIFIED check in V1-VERIFICATION.json may carry delivered_by (PR, first-parent merge, commits), and status.mjs verifies each commit mechanically: in merge^1..merge^2 (or [merge] for a single-parent commit); not reverted; fix/feat/refactor/perf/ci/build, or docs for a docs-only write set; touches an own path-form path that no sibling (a plan id named by the merge message) holds; names no other plan id. It then counts it as recorded-delivery+verified (data: FU-VITEST-DECORATOR-METADATA #239 45d302ef6 e3741f5eb, FU-CI-MERGE-QUEUE #241 8dbcb03cb a217a9caf, RR-OWNER-RULINGS-RECORD #408 1be773a82 5e1404f2e). If ruled no: NOT_FOUND acknowledgements, closed by option E or an id-naming commit. RED SRD-01 to SRD-08 (SID-09 amended). S0-DEPENDABOT-FREEZE goes MOOT only after the owner answers OQ-ALIAS2-01 in a D row naming it"
    },
-   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title"
+   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title; R&D pass 2 (RND-STATUS-ID-ALIAS section P2, branch rnd/RND-STATUS-ID-ALIAS-2): delivered in PR #239 (merge 45d302ef6, fix e3741f5eb, whose body names the id); the same class covers FU-CI-MERGE-QUEUE, RR-OWNER-RULINGS-RECORD and all 8 Antigravity 'Starts next' items (candidates, definitions of done not re-checked); built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
   },
   {
    "id": "FU-STATUS-ALIAS-GUARDS",
@@ -3760,13 +3912,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Record sections 1.4 and 7 (OQ-ALIAS-03 default, ruled D-404); split from FU-STATUS-SHALLOW-CLONE, whose refusal half shipped with STATUS-ID-ALIAS"
-   }
+   },
+   "note": "built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
   },
   {
    "id": "FU-STATUS-PARTIAL-RECHECK",
@@ -3790,13 +3943,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Record section 8, 'Adjacent, a different class': record D-394 as a MOOT verdict the status can apply to a todo packet, or take S0-SEC-LANE-DEPLOY out of the plan (plan edit with --ref HEAD, D-347)"
-   }
+   },
+   "note": "built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
   },
   {
    "status": "todo",
@@ -3953,10 +4107,12 @@
    "note": "suggested: noopener,noreferrer; show the invoice line only when there are no links"
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-CI-WINDOWS-HANG",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-CI-WINDOWS-HANG.md",
+    "recommendation": "V1-FU-CI-WINDOWS-PROOF-HANG (gate, S, P1): RED first a workflow contract (suites job <=20 min, step <=15 min with --test-timeout strictly below it, shards <=30, all under the queue's 90) and a child-bounds census over the Windows proofs and the modules their stop path imports (every spawnSync/exec has a timeout, killTree's taskkill included, every test a timeout, one stopChild helper replaces await exited in worker-lock.spec.mjs); hang locus a test of worker-lock.spec.mjs, which one not established"
    },
    "id": "FU-CI-WINDOWS-PROOF-HANG",
    "title": "A Windows proof suites job (merge-group run for PR #460, job 145085062220) hung in its proof step for over 85 minutes where the same job takes about 4 minutes, so the merge queue held every PR behind it until its 90-minute CI timeout removed #460 (2026-12-04)",
@@ -3964,13 +4120,15 @@
    "size": "XS",
    "priority": "P1",
    "source": "Claude lane, merge queue watch, 2026-12-04",
-   "note": "root cause not yet read (the job log is served only once the job ends). Candidate guard: a timeout-minutes on the job well under the queue timeout, so a hang fails fast and the queue moves; RED a workflow contract spec"
+   "note": "the job already had timeout-minutes 90, equal to the queue timeout; the queue removed #460 at its check timeout (15:06:20Z), before the job's own cancel (15:09:59Z), about 91 minutes after run 47345161939 was created; job 145085062220 ran 86.5 minutes where sibling runs take 3 to 6. R&D: RND-CI-WINDOWS-HANG. Build: V1-FU-CI-WINDOWS-PROOF-HANG (in flight)"
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-STATUS-ID-ALIAS",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Pass 2 (record section P2.5): packet STATUS-RECORDED-DELIVERY (gate, S) in two parts. Part 1, no ruling needed: a MOOT check with a ruling row that names the packet settles a todo packet (folds in FU-STATUS-MOOT-PACKETS; S0-SEC-LANE-DEPLOY on D-394), and guard G-ALIAS-5 'named but not counted' runs in --check on full history (17 ids on main today, 4 of them body-mention false positives cleared by NOT_FOUND). Part 2, only once OQ-ALIAS2-02 is ruled yes: a VERIFIED check in V1-VERIFICATION.json may carry delivered_by (PR, first-parent merge, commits), and status.mjs verifies each commit mechanically: in merge^1..merge^2 (or [merge] for a single-parent commit); not reverted; fix/feat/refactor/perf/ci/build, or docs for a docs-only write set; touches an own path-form path that no sibling (a plan id named by the merge message) holds; names no other plan id. It then counts it as recorded-delivery+verified (data: FU-VITEST-DECORATOR-METADATA #239 45d302ef6 e3741f5eb, FU-CI-MERGE-QUEUE #241 8dbcb03cb a217a9caf, RR-OWNER-RULINGS-RECORD #408 1be773a82 5e1404f2e). If ruled no: NOT_FOUND acknowledgements, closed by option E or an id-naming commit. RED SRD-01 to SRD-08 (SID-09 amended). S0-DEPENDABOT-FREEZE goes MOOT only after the owner answers OQ-ALIAS2-01 in a D row naming it"
    },
    "id": "FU-CI-MERGE-QUEUE-STATUS",
    "title": "FU-CI-MERGE-QUEUE is offered as new work although the required workflows already run on merge_group and the merge queue merges waves (PRs #456 to #459, 2026-12-04)",
@@ -3978,7 +4136,35 @@
    "size": "XS",
    "priority": "P3",
    "source": "Claude lane, merge queue watch, 2026-12-04",
-   "note": "status mis-tracking in the same class as FU-STATUS-VITEST-DECORATOR-MERGED: needs a recorded mapping or a commit naming it"
+   "note": "status mis-tracking in the same class as FU-STATUS-VITEST-DECORATOR-MERGED: needs a recorded mapping or a commit naming it; built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
+  },
+  {
+   "id": "FU-GUARD-DELEGATION-RETRY",
+   "title": "The KEY delegation loop would retry every 5 minutes on a refusal if a delegation tool's tier were raised (unreachable today)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "GUARD-KEY-TOOL-SIGHT reviews, RETURN #273 7414182037",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "carried over by the P36 correctness review (L4)"
+  },
+  {
+   "id": "FU-AGENTS-SERVER-LANE-START",
+   "title": "The server lane takes its work order from #273 and NEXT.md at session start instead of an owner relay",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "Claude lane, owner intervention review, 2026-12-04",
+   "status": "done",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "AGENTS.md section \"Server lane (Antigravity) session start\", docs wave P37; the owner tells Antigravity once to follow it"
   }
  ],
  "owner_queue": [
@@ -5352,6 +5538,24 @@
    "default": "the current pattern stays until ruled",
    "blocking": [],
    "source": "FU-BPM-PAYLINK-HOSTS, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS2-01",
+   "question": "S0-DEPENDABOT-FREEZE: is it superseded by D-332 (2) (triage and close, done under P305)?",
+   "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo",
+   "blocking": [
+    "S0-DEPENDABOT-FREEZE"
+   ],
+   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ALIAS2-02",
+   "question": "May a VERIFIED check that names the delivering merge and commits make a packet done, when every listed commit passes the mechanical checks of RND-STATUS-ID-ALIAS P2.5 item 2 (extends D-404 (3) from wave records to recorded checks)?",
+   "default": "yes; until ruled only part 2 of V1-STATUS-RECORDED-DELIVERY (the delivered_by route) waits; part 1 is not blocked",
+   "blocking": [],
+   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
   }
  ]
 }

@@ -226,7 +226,7 @@ function LeadScoreTooltip() {
       </button>
       {open && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => setOpen(false)} />
           <div className="absolute z-50 left-0 top-full mt-1 w-52 p-3 rounded-xl bg-slate-900/95 backdrop-blur-xl border border-border/60 shadow-2xl">
             <p className="text-xs font-medium mb-2">Score Factors</p>
             <div className="space-y-1">

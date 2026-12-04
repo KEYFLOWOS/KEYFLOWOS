@@ -309,8 +309,8 @@ function PipelineToolbarInner({
             </button>
             {showSort && (
               <>
-                <div className="fixed inset-0 z-40" onClick={() => { setShowSort(false); setFocusedSortIndex(-1); }} />
-                <div role="listbox" aria-label="Sort options" onKeyDown={handleSortKeyDown} className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-1 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-1 sm:w-44 max-h-[80vh] overflow-y-auto">
+                <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => { setShowSort(false); setFocusedSortIndex(-1); }} />
+                <div role="listbox" aria-label="Sort options" onKeyDown={handleSortKeyDown} className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-1 z-[var(--kf-z-popover)] bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-1 sm:w-44 max-h-[80vh] overflow-y-auto">
                   {SORT_OPTIONS.map((opt, idx) => (
                     <button
                       key={opt.value}
@@ -658,12 +658,12 @@ function AddContactControl({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.15 }}
-        className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[var(--kf-z-stacked)] bg-black/60 backdrop-blur-sm"
         onClick={() => setOpen(false)}
       />
       <div
         key="dialog-wrap"
-        className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
+        className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
       >
         <motion.div
           ref={dialogRef}

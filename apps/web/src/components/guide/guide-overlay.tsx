@@ -13,28 +13,28 @@ function Spotlight({ rect }: { rect: DOMRect | null }) {
     <>
       {/* Top shade */}
       <div
-        className="fixed inset-x-0 top-0 bg-black/60 backdrop-blur-sm z-[90] transition-all duration-500"
+        className="fixed inset-x-0 top-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
         style={{ height: Math.max(0, rect.top - padding) }}
       />
       {/* Bottom shade */}
       <div
-        className="fixed inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm z-[90] transition-all duration-500"
+        className="fixed inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
         style={{ top: rect.bottom + padding }}
       />
       {/* Left shade */}
       <div
-        className="fixed left-0 bg-black/60 backdrop-blur-sm z-[90] transition-all duration-500"
+        className="fixed left-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
         style={{ top: Math.max(0, rect.top - padding), height: rect.height + padding * 2, width: Math.max(0, rect.left - padding) }}
       />
       {/* Right shade */}
       <div
-        className="fixed right-0 bg-black/60 backdrop-blur-sm z-[90] transition-all duration-500"
+        className="fixed right-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
         style={{ top: Math.max(0, rect.top - padding), height: rect.height + padding * 2, width: `calc(100% - ${rect.right + padding}px)` }}
       />
       {/* Highlight ring */}
       <motion.div
         layoutId="guide-spotlight-ring"
-        className="fixed rounded-xl border-2 border-[hsl(var(--kf-accent1))] z-[91] pointer-events-none shadow-[0_0_30px_hsl(var(--kf-accent1))/0.3]"
+        className="fixed rounded-xl border-2 border-[hsl(var(--kf-accent1))] z-[var(--kf-z-tour)] pointer-events-none shadow-[0_0_30px_hsl(var(--kf-accent1))/0.3]"
         style={{
           left: rect.left - padding,
           top: rect.top - padding,
@@ -47,7 +47,7 @@ function Spotlight({ rect }: { rect: DOMRect | null }) {
       />
       {/* Pulsing dot */}
       <motion.div
-        className="fixed z-[92] w-3 h-3 rounded-full bg-[hsl(var(--kf-accent1))]"
+        className="fixed z-[var(--kf-z-tour)] w-3 h-3 rounded-full bg-[hsl(var(--kf-accent1))]"
         style={{
           left: rect.left + rect.width / 2 - 6,
           top: rect.top + rect.height / 2 - 6,
@@ -81,7 +81,7 @@ function GuideTooltip({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[95] w-[90vw] max-w-md"
+      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[var(--kf-z-tour)] w-[90vw] max-w-md"
     >
       <div className="bg-card border border-border/40 rounded-2xl shadow-2xl p-5 space-y-3">
         {/* Header */}
@@ -198,7 +198,7 @@ export function GuideOverlay() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90]"
+          className="fixed inset-0 z-[var(--kf-z-tour)]"
         >
           <Spotlight rect={targetRect} />
           {currentStep && (

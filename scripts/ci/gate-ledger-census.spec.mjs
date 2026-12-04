@@ -77,6 +77,10 @@ export const EXEMPT = Object.freeze({
     'UI error-matching regex CEILING_REFUSAL for authority-ceiling refusal copy, not a gate debt ledger.',
   'scripts/agent-memory/journey-census.mjs':
     'JOURNEY-STEP-CENSUS tool enforcing known_violations and rulings.rule3 in docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json (already measured by journeys.census_* in ledger-sizes.mjs).',
+  'scripts/agent-memory/lib.mjs':
+    'Guard G-ALIAS-5 (namedButNotCounted) enforcing g_alias_5_acknowledged in docs/reconstruction/handoff/V1-VERIFICATION.json (already measured by v1.g_alias_5_acknowledged in ledger-sizes.mjs).',
+  'scripts/agent-memory/tests/status-recorded-delivery.spec.mjs':
+    'Gate spec verifying v1.g_alias_5_acknowledged is registered in ledger-sizes.mjs and that the guard rejects stale entries (not a debt ledger itself).',
   'scripts/agent-memory/tests/journey-step-census.spec.mjs':
     'Gate spec verifying journeys.census_* registered in ledger-sizes.mjs and enforced by gate-ledger-monotonic (not a debt ledger itself).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
