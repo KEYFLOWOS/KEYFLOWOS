@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "28d9c290eea090f5b517f27257c33096f1d6eb3d",
+  "v1_main_sha": "68e61be41e30d2b9190d802524565f93023924dc",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1150,
+  "points_remaining": 1166.5,
   "points_done": 438.5,
-  "pct_done": 27.6
+  "pct_done": 27.3
  },
  "milestones": [
   {
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 20,
+   "in_flight": 18,
    "uncertain_done": 9,
-   "owner_questions_open": 36,
+   "owner_questions_open": 59,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -104,7 +104,7 @@
     "Customer pages by private link; tier pricing; per-business settings (step 6)",
     "Team and permissions: each member sees only what their role allows (D-100 money sight)",
     "KEY switched fully off for the platform or one business, with nothing left showing (KEY stage 1, Contained)",
-    "The four-part gate passes: journeys A to L, owner test, sweep, release evidence (step 8)"
+    "The four-part gate passes: launch journeys A to F and H to J (D-263), owner test, sweep, release evidence (step 8)"
    ],
    "window": {
     "earliest": "2026-12-09",
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 197,
+   "packets_remaining": 222,
    "packets_done": 4,
-   "points_remaining": 197,
+   "points_remaining": 213.5,
    "points_remaining_range": [
-    197,
-    197
+    213.5,
+    213.5
    ],
    "points_done": 4,
-   "pct_done": 2,
+   "pct_done": 1.8,
    "build_weeks": [
-    1.5,
-    3.9
+    1.7,
+    4.2
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-19",
-    "latest": "2027-01-12"
+    "earliest": "2026-12-21",
+    "latest": "2027-01-14"
    }
   },
   {
@@ -234,37 +234,37 @@
    "kernels": [
     {
      "id": "K1",
-     "name": "Tenant genesis and identity",
+     "name": "Self, constitution and authority",
      "packets": 3
     },
     {
      "id": "K2",
-     "name": "Human authority and organisation",
+     "name": "Reality and epistemic integrity",
      "packets": 2
     },
     {
      "id": "K3",
-     "name": "KEY authority and governance",
+     "name": "Memory, world model and time",
      "packets": 2
     },
     {
      "id": "K4",
-     "name": "Business knowledge",
+     "name": "Cognition",
      "packets": 2
     },
     {
      "id": "K5",
-     "name": "Capability fabric",
+     "name": "Executive, judgment and specialization",
      "packets": 3
     },
     {
      "id": "K6",
-     "name": "State transitions",
+     "name": "Agency, execution and coordination",
      "packets": 2
     },
     {
      "id": "K7",
-     "name": "Time, events and workflow",
+     "name": "Adaptation, viability and learning",
      "packets": 3
     }
    ],
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-01",
-    "latest": "2027-04-17"
+    "earliest": "2027-02-02",
+    "latest": "2027-04-19"
    }
   },
   {
@@ -367,32 +367,32 @@
    "kernels": [
     {
      "id": "K1",
-     "name": "Tenant genesis and identity",
+     "name": "Self, constitution and authority",
      "packets": 6
     },
     {
      "id": "K2",
-     "name": "Human authority and organisation",
+     "name": "Reality and epistemic integrity",
      "packets": 10
     },
     {
      "id": "K3",
-     "name": "KEY authority and governance",
+     "name": "Memory, world model and time",
      "packets": 5
     },
     {
      "id": "K5",
-     "name": "Capability fabric",
+     "name": "Executive, judgment and specialization",
      "packets": 8
     },
     {
      "id": "K6",
-     "name": "State transitions",
+     "name": "Agency, execution and coordination",
      "packets": 6
     },
     {
      "id": "K7",
-     "name": "Time, events and workflow",
+     "name": "Adaptation, viability and learning",
      "packets": 2
     }
    ],
@@ -415,8 +415,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-19",
-    "latest": "2027-07-28"
+    "earliest": "2027-03-20",
+    "latest": "2027-07-30"
    }
   },
   {
@@ -476,37 +476,37 @@
    "kernels": [
     {
      "id": "K1",
-     "name": "Tenant genesis and identity",
+     "name": "Self, constitution and authority",
      "packets": 40
     },
     {
      "id": "K2",
-     "name": "Human authority and organisation",
+     "name": "Reality and epistemic integrity",
      "packets": 32
     },
     {
      "id": "K3",
-     "name": "KEY authority and governance",
+     "name": "Memory, world model and time",
      "packets": 40
     },
     {
      "id": "K4",
-     "name": "Business knowledge",
+     "name": "Cognition",
      "packets": 23
     },
     {
      "id": "K5",
-     "name": "Capability fabric",
+     "name": "Executive, judgment and specialization",
      "packets": 33
     },
     {
      "id": "K6",
-     "name": "State transitions",
+     "name": "Agency, execution and coordination",
      "packets": 31
     },
     {
      "id": "K7",
-     "name": "Time, events and workflow",
+     "name": "Adaptation, viability and learning",
      "packets": 60
     }
    ],
@@ -528,8 +528,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-04-01",
-    "latest": "2027-09-18"
+    "earliest": "2027-04-02",
+    "latest": "2027-09-21"
    }
   }
  ],

@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "f7d06bbdff3a9dc12ad16066be1d2a986cd080ce",
-  "main_commit_date": "2026-12-04T18:35:20Z",
+  "main_sha": "68e61be41e30d2b9190d802524565f93023924dc",
+  "main_commit_date": "2026-12-04T20:04:55Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -61,14 +61,14 @@
     "pct_by_points": 74.7
    },
    "in-progress": {
-    "packets": 15,
-    "points": 23,
-    "pct_by_points": 4
+    "packets": 16,
+    "points": 24,
+    "pct_by_points": 4.2
    },
    "todo": {
-    "packets": 95,
-    "points": 121.5,
-    "pct_by_points": 21.3
+    "packets": 94,
+    "points": 120.5,
+    "pct_by_points": 21.1
    }
   },
   "by_step": {
@@ -98,8 +98,8 @@
    },
    "4": {
     "done": 43,
-    "in-progress": 1,
-    "todo": 9,
+    "in-progress": 2,
+    "todo": 8,
     "total": 53
    },
    "5": {
@@ -142,18 +142,19 @@
    },
    "follow-on": {
     "done": 4,
-    "in-progress": 0,
-    "todo": 50,
+    "in-progress": 1,
+    "todo": 49,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 53,
+   "prior-status-file": 52,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-subject": 9,
    "code-commit-one-side+verified": 1,
+   "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
    "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
@@ -171,7 +172,7 @@
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
    "RR-KEY-SAFETY-POLICY"
   ],
-  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met": 59,
   "todo_with_dependencies_met_launch": 24,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
@@ -301,18 +302,6 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-28T05:45:15Z",
-   "stalled": false
-  },
-  {
-   "id": "SWP-STORE-FRAME",
-   "step": 4,
-   "priority": "P1",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 3,
-   "ready_since": "2026-11-25T15:17:54Z",
    "stalled": false
   },
   {
@@ -2625,10 +2614,12 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+not_found",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "66672fb1"
+   ],
    "depends_on": [
     "CATALOG-1",
     "NAV-A1",

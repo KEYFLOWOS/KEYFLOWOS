@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "28d9c290eea090f5b517f27257c33096f1d6eb3d"
+  "v1_main_sha": "68e61be41e30d2b9190d802524565f93023924dc"
  },
  "actions": {
   "claude": {
@@ -19,34 +19,22 @@
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     },
     {
-     "id": "V1-FU-CI-WINDOWS-PROOF-HANG",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "PR #467 merges on green CI at its head (Windows worker proof included); then record merged"
-    },
-    {
-     "id": "V1-STATUS-RECORDED-DELIVERY",
-     "priority": "P1",
-     "stage": "changes_requested",
-     "next_action": "child fixes the MOOT marker (security), limits the PR-merge evidence form to merges before per-file wave records (correctness M1) and corrects the README (M2), RED first; delta reviews; RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02"
-    },
-    {
-     "id": "V1-SWP-STORE-FRAME",
+     "id": "V1-SALES-ORDERS-TAB",
      "priority": "P1",
      "stage": "claimed",
-     "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR"
-    },
-    {
-     "id": "V1-FU-OVERLAY-LAYER-TABLE",
-     "priority": "P2",
-     "stage": "review",
-     "next_action": "two orchestrator acceptance reviews at d57600ea1 (running), RETURN on #273, then a wave PR"
+     "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR after #473 merges"
     },
     {
      "id": "V1-TEST-LOCK-PROBE-HELPER",
      "priority": "P2",
-     "stage": "changes_requested",
-     "next_action": "child adds raceBudget, the race-budget census and BCS-01 per trial on waitForLockWaiter, RED first; delta reviews; RETURN; then a wave PR. onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS"
+     "stage": "queued",
+     "next_action": "PR #472 merges on green CI at its head; then record merged. Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS"
+    },
+    {
+     "id": "V1-SWP-STORE-OPS-WEB",
+     "priority": "P3",
+     "stage": "queued",
+     "next_action": "PR #473 merges on green CI at its head once FU-G-ALIAS-5-PENDING-WAVE lands; then record merged. Follow-ups FU-SOW-*; owner question OQ-SOW-ORDER-CURRENCY"
     }
    ],
    "blocked": [
@@ -250,6 +238,27 @@
    }
   ],
   "on_default": [
+   "OQ-A1-MKT-00",
+   "OQ-A1-R0",
+   "OQ-A1-R1",
+   "OQ-A1-R2",
+   "OQ-A1-R3",
+   "OQ-A1-R4",
+   "OQ-A2-01",
+   "OQ-A2-02",
+   "OQ-A2-03",
+   "OQ-A2-04",
+   "OQ-A2-05",
+   "OQ-A2-06",
+   "OQ-A2-07",
+   "OQ-ALA-R1",
+   "OQ-ALA-R3",
+   "OQ-ALA-R4",
+   "OQ-ALA-R8",
+   "OQ-ALA-R9",
+   "OQ-ALB-01",
+   "OQ-ALB-02",
+   "OQ-ALB-03",
    "OQ-ALIAS2-02",
    "OQ-BPM-PAYLINK-HOSTS",
    "OQ-E3-04",
@@ -264,8 +273,10 @@
    "OQ-KPB-NEXT-DAY",
    "OQ-PROOF-MUTATED-TIMEOUT",
    "OQ-R0-RACE-BARRIER-MECHANICS",
+   "OQ-SOW-ORDER-CURRENCY",
    "OQ-STORE-STOCK-COUNT",
    "OQ-TG18C-TITLE-MANIFEST",
+   "OQ-TLP-D11-BOUND",
    "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
   "no_default": [
@@ -475,6 +486,11 @@
  "rnd_needed": {
   "unclustered": [
    {
+    "id": "FU-D405-ACCEPTED-PACKETS",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
@@ -506,6 +522,16 @@
    },
    {
     "id": "FU-KTDH-READ-FAMILY",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STATUS-STORE-FRAME-RECHECK",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
+    "id": "FU-TIMELINE-CHECK-IN-CI",
     "priority": "P1",
     "state": "needed"
    },
@@ -595,12 +621,47 @@
     "state": "needed"
    },
    {
+    "id": "FU-PLAN-STALE-PREMISES",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-REVIEW-REQUEST-CONSENT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-ROADMAP-PROGRAMME-STATUS-CHECK",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
     "priority": "P2",
     "state": "needed"
    },
    {
+    "id": "FU-SOCIAL-PUBLISHED-ON-ALL-FAILED",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOW-FULFILMENT-STATUS-SET",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-STORE-DETAIL-STEPPER-CAP",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WIN-AUTOPILOT-SWEEP-FLAKE",
     "priority": "P2",
     "state": "needed"
    },
@@ -750,12 +811,27 @@
     "state": "needed"
    },
    {
+    "id": "FU-LEAD-FORM-DUPLICATE-RULE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-MKT-BRIEF-NOT-STORED",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-PAYLINK-TOKEN-HASH",
     "priority": "P3",
     "state": "needed"
    },
    {
     "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT",
     "priority": "P3",
     "state": "needed"
    },
@@ -770,7 +846,67 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-SOW-CARD-TOTAL-AFTER-FULFIL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOW-DOD-TAB-DEEPLINKS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOW-FULFILLMENT-TAB-UNUSED",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SRD-MOOT-ROUTE-PARSER",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SRD-NO-REPLACE-OBJECTS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SSF-PREVIEW-CHECKOUT-TOP-LEVEL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SSF-WIDGET-MESSAGE-TARGET",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SSF-WIDGET-REDIRECT-HTTPS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SSF-WIDGET-RETURN-URL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-STATUS-LEGEND-ONE-SIDE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TLP-CENSUS-NESTED-HOLDERS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TLP-CENSUS-POLL-SHAPES",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TLP-REVIEW-PRIVATE-DB",
     "priority": "P3",
     "state": "needed"
    }
@@ -778,8 +914,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 20,
-  "follow_ups_todo": 147,
-  "owner_open": 36
+  "in_flight_open": 18,
+  "follow_ups_todo": 172,
+  "owner_open": 59
  }
 }
