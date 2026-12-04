@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-04 UTC (with docs wave P32) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `63782475a`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444 and P31 #449; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448, merged). Nothing in the merge queue. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-04 UTC (with docs wave P33) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `cc72ffd04`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449 and P32 #450; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454, merged). Nothing in the merge queue. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -39,10 +39,10 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 
 | Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
-| 1 | JOURNEYS-GREEN, RND-N section 6 slice BOOKING-DEPOSIT-ISSUED (F4): child session `session_017o9EBfodh8vvonCswKdvdt` (D-241) building on `pkt/V1-BOOKING-DEPOSIT-ISSUED` | both | ledger row `JOURNEYS-GREEN`; RND-N sections 3.2 and 6; D-402 (5) | read the child's report (`list_events`), two reviews by delta, then a wave without any `.agent-control` commit |
-| 2 | JOURNEYS-GREEN, RND-N section 6 slice KEY-JOURNEY-K (K2, K3, K4): child session `session_017o9EBeLpsg75prkxEpbGNM` (D-241) building on `pkt/V1-KEY-JOURNEY-K` | web | ledger row `JOURNEYS-GREEN`; RND-N section 6 | read the child's report, two reviews by delta, then a wave; SWP-STORE-FRAME (G9) stays NOT READY until CATALOG-1 closes (B1 and B3 recorded green, RND-N lines 86-90); B1 still waits for `OQ-B1-TAX-STOCK` |
-| 3 | BOARD-REFRESH: child session `session_017o9EBfGhbe9d8C7nZx4kEP` (D-241) building `scripts/agent-memory/board.mjs` (BOARD.md generated from the ledger) on `pkt/V1-BOARD-REFRESH` | docs | ledger row `BOARD-REFRESH` | read the child's report, two reviews, then a docs wave; `programme-status.mjs` must keep `board_included: true` |
-| 4 | Review minors of the waves merged 2026-12-04: FU-KEY-PASTE-BOX-MINORS waits for `OQ-KPB-01` to `OQ-KPB-03`; FU-BOOKING-PAY-METHOD-MINORS waits for `OQ-BPM-01` to `OQ-BPM-03` | web | ledger follow-ups and owner_queue | ask the owner with the next batch; nothing changes the merged behaviour until ruled |
+| 1 | Docs wave V1-DOCS-P33 (this ledger, state and generated files at main `cc72ffd04`) | docs | branch `pkt/V1-DOCS-P33` | two reviews, then a docs wave PR; merge under D-239 once CI is green at the exact head |
+| 2 | R&D children (D-241, D-398): FU-STATUS-GENOME-ID-ALIAS (`session_017o9EBgEq1vMRdfYow14oE7`, `rnd/FU-STATUS-GENOME-ID-ALIAS`), FU-L-093 (`session_017o9EBdmeamq6M843hpSMgE`, `rnd/FU-L-093`), FU-KTDH-NESTED-PLAN (`session_017o9EBfY9YJHXetAYBDmdGF`, `rnd/FU-KTDH-NESTED-PLAN`) | docs, web, server | ledger follow-ups (`rnd.state` in-progress) | read each child's report (`list_events`), review the record (a second reader checks evidence and recommendation), then a docs wave; the alias record decides how FU-GENOME-SURFACES-REVENUE, RR-KEY-SAFETY-POLICY and FU-VITEST-DECORATOR-METADATA read done (no one marks them done by hand) |
+| 3 | JOURNEYS-GREEN: F4 (#454) and K3, K4 (#452) merged; K2 waits for `OQ-KJK-K2-RAIL-LINK`, B1 for `OQ-B1-TAX-STOCK` | web | ledger row `JOURNEYS-GREEN`; RND-N section 6 | ask the owner with the next batch; SWP-STORE-FRAME (G9) stays NOT READY until CATALOG-1 closes (B1 and B3 recorded green, RND-N lines 86-90) |
+| 4 | Review minors of the waves merged 2026-12-04: FU-KEY-PASTE-BOX-MINORS waits for `OQ-KPB-01` to `OQ-KPB-03`; FU-BOOKING-PAY-METHOD-MINORS waits for `OQ-BPM-01` to `OQ-BPM-03`; the F4 and K follow-ups (FU-BDI-*, FU-KJK-MORE-PANEL-LOCATOR) and FU-BOARD-PROGRAMME-STATUS-SOURCE go through R&D first (D-398) | web, server, docs | ledger follow-ups and owner_queue | ask the owner with the next batch; nothing changes the merged behaviour until ruled |
 | 5 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head. P443 R3 must keep P161's tools-withheld gate | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
@@ -51,7 +51,7 @@ accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover; the tick of 03:20Z scheduled 05:22Z) (each tick is a new task id; find the pending one by name): each tick first schedules
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover); the next tick is pending for about 2026-12-04T11:25Z (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -75,12 +75,20 @@ only this file.**
    P161 #443 (wave `v1-p161`, reviewed head `4ce9fe837`, merge `53ad9637b`), JOURNEYS-GREEN CATALOG-GAPS #446 (B2, B3;
    reviewed head `d2e298c36`, merge `9341078ba`), KEY-PASTE-BOX #447 (reviewed head `c0b068577`, merge `2ba9b8188`),
    docs wave P31 #449 (PHASE6-P0-DESIGNS and the plan re-cut; reviewed head `76ff8a02e`, merge `e8850488b`) and
-   FU-BOOKING-PAGE-PAYMENT-METHOD #448 (reviewed head `50e46c302`, merge `63782475a`).
+   FU-BOOKING-PAGE-PAYMENT-METHOD #448 (reviewed head `50e46c302`, merge `63782475a`), docs wave P32 #450 (merge `34d98e85c`), then
+   KEY-JOURNEY-K #452 (partial: K3 and K4 land, K2 stays red; reviewed head `c9dd37f21`, merge `5f4b9555b`),
+   BOARD-REFRESH #453 (reviewed head `55dc0582c`, merge `7758afc82`; it replaced the closed #451, because the secret scan
+   reads every commit in the range) and BOOKING-DEPOSIT-ISSUED (F4) #454 (reviewed head `76c4e5aad`, merge `cc72ffd04`).
    Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
    (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
    wraps a thrown message, so tests compare the words, not the layout. From M221 and M222: a new server test file
    with `any` bindings can push test lint over its warning cap (type them, never raise the cap); when the reviewed
    head moves, rebuild the wave from the new head (the gate wants it on the first-parent chain).
+   From #451 to #454 (now in `CHECKLISTS.md` section B): a credential-shaped test fixture is built at run time from the
+   first commit, because the secret scan reads every commit in the range; a review that claims server test files
+   type-check runs `pnpm --filter server typecheck:tests` (or a shard over the changed test files) and says which,
+   because `apps/server/tsconfig.json` excludes tests. The identity-boundary bare-flag marker case can race its 1s
+   margin under CI load (failed once on #453, passed on re-run): FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE.
 2. **Control room after M220:** the ledger fold, merge grants and the local worker read every issue in
    `scripts/agent-control/control-room.json` (`[80, 273]`); #80 is read-only history. The owner restarts the local
    worker from updated main (ledger row `OWNER-WORKER-RESTART`); `FU-WORKER-LOCK-ROLLOVER` makes later rollovers safe.
@@ -94,8 +102,8 @@ only this file.**
    run (#273 7392015145, 7392015547). P441, P443 and P444 returned R2 on 2026-12-03 and were sent back by reviews read and not run (#273 7388844706, 7388845113, 7388845596); P161 is merged (#443), so P443 R3 must keep its tools-withheld gate.
 4. **Next for the Claude lane (builds wait for the resume point above):** reviews of IA-012 B1 and B2 stay blocked on A (ledger row IA-012-B; B is stacked on the old A head `5f87e114c` and is reviewed once A is accepted and B is rebased on it; without the private B brief this account reviews afresh by reading, as it did for A, so ask the owner to paste `IA-012-R7-PACKET-B-FIX-BRIEF.md`); delta reviews as the server lane returns
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
-   (RND-N, nine packets in order, section 6); CATALOG-GAPS merged (#446), BOOKING-DEPOSIT-ISSUED and KEY-JOURNEY-K
-   building in child sessions (resume rows 1 and 2), SWP-STORE-FRAME next;
+   (RND-N, nine packets in order, section 6); CATALOG-GAPS (#446), F4 (#454) and K3, K4 (#452) merged; K2 and B1 wait
+   for the owner; SWP-STORE-FRAME NOT READY until CATALOG-1 closes; the three R&D children (resume row 2);
    V1-GENOME-SURFACES-REVENUE web half merged (#445); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
    FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
@@ -192,9 +200,10 @@ None. Everything to D-403 is on main with docs wave P30 (D-403: #273 7398338492)
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `63782475a`. The ledger holds every row; this table is the summary. Merged on 2026-12-04 and dropped from
+Main is at `cc72ffd04`. The ledger holds every row; this table is the summary. Merged on 2026-12-04 and dropped from
 this table (evidence in the ledger rows and the PRs): P161 #443, JOURNEYS-GREEN CATALOG-GAPS #446, KEY-PASTE-BOX #447,
-FU-BOOKING-PAGE-PAYMENT-METHOD #448, PHASE6-P0-DESIGNS (docs wave P31) #449, V1-GENOME-SURFACES-REVENUE #445.
+FU-BOOKING-PAGE-PAYMENT-METHOD #448, PHASE6-P0-DESIGNS (docs wave P31) #449, V1-GENOME-SURFACES-REVENUE #445,
+KEY-JOURNEY-K #452, BOARD-REFRESH #453, BOOKING-DEPOSIT-ISSUED (F4) #454.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -202,9 +211,11 @@ FU-BOOKING-PAGE-PAYMENT-METHOD #448, PHASE6-P0-DESIGNS (docs wave P31) #449, V1-
 | IA-012 A (server lane) | `pkt/IA-012-R5A-ACTION-BOUNDARY-CORE` `33c1a2f75` | R8 sent back 2026-12-03 (#273 7394957405); the R9 private brief was rebuilt 2026-12-04 from two fresh reviews (verdict REJECT, MAJOR findings) and saved to the owner's Drive | server lane R9 per `IA-012-R9-PACKET-A-FIX-BRIEF.md` (owner relays it); TG-18h waits for `OQ-TG18H-KEY-LEG` |
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `1efeab052`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `7e2234fcd` | both sent back 2026-12-03 (reviews read, not run; #273 7392015145, 7392015547) | server lane R3 of LEGAL-OWNERSHIP (one blocker; D-402 (1): restore the assertion), then POOL-CONTENTION R2; then two reviews and the proof run |
-| JOURNEYS-GREEN: BOOKING-DEPOSIT-ISSUED (Claude lane, both) | `pkt/V1-BOOKING-DEPOSIT-ISSUED` | claimed: child session `session_017o9EBfodh8vvonCswKdvdt` building (F4, RND-N 3.2 and 6, D-402 (5)) | read the report, two reviews by delta, then a wave |
-| JOURNEYS-GREEN: KEY-JOURNEY-K (Claude lane, web) | `pkt/V1-KEY-JOURNEY-K` | claimed: child session `session_017o9EBeLpsg75prkxEpbGNM` building (K2, K3, K4) | read the report, two reviews by delta, then a wave; SWP-STORE-FRAME stays NOT READY until CATALOG-1 closes (B1 and B3 green); B1 waits for `OQ-B1-TAX-STOCK` |
-| BOARD-REFRESH (Claude lane, docs) | `pkt/V1-BOARD-REFRESH` | claimed: child session `session_017o9EBfGhbe9d8C7nZx4kEP` building `scripts/agent-memory/board.mjs` | read the report, two reviews, then a docs wave; keep `board_included: true` |
+| JOURNEYS-GREEN (Claude lane, web) | none open | claimed: F4 and K3, K4 merged; K2 waits for `OQ-KJK-K2-RAIL-LINK`, B1 for `OQ-B1-TAX-STOCK` | ask the owner; SWP-STORE-FRAME stays NOT READY until CATALOG-1 closes (B1 and B3 green) |
+| R&D FU-STATUS-GENOME-ID-ALIAS (Claude lane, docs) | `rnd/FU-STATUS-GENOME-ID-ALIAS` | in progress: child session `session_017o9EBgEq1vMRdfYow14oE7` | read the report, review the record, then a docs wave |
+| R&D FU-L-093 (web) | `rnd/FU-L-093` | in progress: child session `session_017o9EBdmeamq6M843hpSMgE` | read the report, review the record, then a docs wave |
+| R&D FU-KTDH-NESTED-PLAN (server) | `rnd/FU-KTDH-NESTED-PLAN` | in progress: child session `session_017o9EBfY9YJHXetAYBDmdGF` | read the report, review the record, then a docs wave |
+| Docs wave V1-DOCS-P33 (Claude lane, docs) | `pkt/V1-DOCS-P33` | built: ledger, this file, generated status files and board, CHECKLISTS.md section B | two reviews, then a docs wave PR |
 | FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
@@ -228,9 +239,10 @@ a default took it. Open on 2026-12-03:
   last two have defaults that permit spend, so they wait for the owner and block packet B of RND-P (packet A, the
   census, may proceed once P443 R3 is merged). The site-level detail of RND-P is in a private brief with the owner
   (`RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md`), not in the repository.
-- **Open, no default, block work (2026-12-04):** OQ-B1-TAX-STOCK (journey step B1: drop the spec's tax lines and
-  choose Tracked before Stock, or default new products to Tracked; blocks B1 of JOURNEYS-GREEN; recommended: the
-  first) and OQ-TG18H-KEY-LEG (IA-012 A, a second Release 0 case affected by the D-402 (1) pin; restrictive: no edit,
+- **Open, no default, block work (2026-12-04):** OQ-B1-TAX-STOCK (journey step B1: (a) drop the spec's tax lines and
+  choose Tracked before Stock, or (b) default new products to Tracked; blocks B1 of JOURNEYS-GREEN, and through
+  CATALOG-1 also SWP-STORE-FRAME; recommended: option (a)) and OQ-TG18H-KEY-LEG (IA-012 A, a second Release 0 case
+  affected by the D-402 (1) pin; recommended: option (a) of the private R9 brief; restrictive until ruled: no edit,
   R9 stops and asks; detail in the private R9 brief).
 - **Open, new from the waves merged 2026-12-04, no default, restrictive until ruled (the merged behaviour holds):**
   from KEY-PASTE-BOX, blocking FU-KEY-PASTE-BOX-MINORS: OQ-KPB-01 (read ambiguous numeric dates as day/month?),
@@ -238,6 +250,12 @@ a default took it. Open on 2026-12-03:
   Ready-to-send rows too?); from FU-BOOKING-PAGE-PAYMENT-METHOD, blocking FU-BOOKING-PAY-METHOD-MINORS: OQ-BPM-01
   (a services-only booking with several pay links: show all of them?), OQ-BPM-02 (is the same-tab redirect to the
   single pay link intended?), OQ-BPM-03 (should mixed service-and-product carts stay outside D-244?).
+- **Open, new from the waves merged 2026-12-04 (#452, #454):** OQ-BDI-REBOOK-RELEASE (a SENT deposit from a public
+  booking blocks the same customer re-booking the same slot; restrictive default holds: keep refusing, pinned by
+  BDI-07; blocks nothing), OQ-BDI-CANCEL-OPEN-DEPOSIT (a cancelled booking leaves its unpaid SENT deposit payable, in
+  receivables on accrual; default: no automatic change, the owner voids it by hand, D-26; blocks nothing) and
+  OQ-KJK-K2-RAIL-LINK (journey K2: (a) remove the desktop rail KEY link and amend KON-04, or (b) let K2 accept the
+  rail link; touches D-263 and KON-04; no default, restrictive until ruled; blocks K2 of JOURNEYS-GREEN).
 - **Open from docs wave P31 (with defaults):** OQ-E3-01 to OQ-E3-05, OQ-E4-01 to OQ-E4-04, OQ-KMA-01 to OQ-KMA-04;
   and OQ-GENOME-F7 (private D-233 display question, owner call).
 - **Open, new with D-402:** OQ-TG18C-TITLE-MANIFEST (may the amended Release 0 case change its title and manifest
@@ -248,8 +266,9 @@ a default took it. Open on 2026-12-03:
   and a returning packet is reviewed against it; a default that permits or adds something waits. `NEXT.md` prints a
   count "on their default until ruled"; read it with this rule.
 - **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
-  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers earlier commits of the
-  docs branch for wave P29 (follow-up FU-DOCS-P29-ORPHAN-COMMITS; detail and ids with the owner).
+  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers the old pre-squash
+  commits of the docs branches for waves P29 and P30 and of the phase-6 designs branch (follow-up
+  FU-DOCS-P29-ORPHAN-COMMITS; detail and ids with the owner).
 - **Lesson (2026-12-04):** a record about an open gap is reviewed by the security lens BEFORE its
   branch is pushed; site-level detail of an open gap goes to a private brief held by the owner, and the public
   ledger never says where such detail was. A public branch cannot be unpublished; a rebuild only removes the ref.
