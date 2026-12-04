@@ -2679,7 +2679,11 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     try {
       await this.commerce.issuePublicBookingDeposit(businessId, bookingId);
     } catch (e) {
-      this.logger.warn(`Deposit invoice ${invoiceId} of booking ${bookingId} was not issued: ${(e as Error).message}`);
+      // A race the workflow refused (another move won) or a row gone meanwhile
+      // is expected; anything else is a fault the owner's logs should show.
+      const message = `Deposit invoice ${invoiceId} of booking ${bookingId} was not issued: ${(e as Error).message}`;
+      if (e instanceof ConflictException || e instanceof NotFoundException) this.logger.warn(message);
+      else this.logger.error(message);
     }
   }
 

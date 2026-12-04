@@ -5965,10 +5965,13 @@ export class CommerceService {
    * DRAFT; anything else is left as it is and answers false.
    *
    * No new notification: the move goes through the invoice workflow (the
-   * compare-and-set and the accrual posting of a Send), and the invoice.sent
-   * event it queues is dropped, so no invoice_sent email, automation, KEY or
-   * activity listener runs for it. The customer already has the link in the
-   * booking's answer.
+   * compare-and-set and the accrual posting of a Send, with no actor), and the
+   * invoice.sent event it queues is dropped. So none of its consumers runs for
+   * it: the customer's invoice_sent email, automation playbooks and flows,
+   * KEY's listener, the activity feed entry, the CRM revenue-event row, the
+   * calendar projection and the business's outbound invoice.sent webhook. The
+   * customer already has the link in the booking's answer; sentAt is stamped.
+   * The deposit has no dueDate, so no overdue or due-soon reminder picks it up.
    */
   async issuePublicBookingDeposit(businessId: string, bookingId: string): Promise<boolean> {
     const booking = await this.prisma.client.booking.findFirst({
