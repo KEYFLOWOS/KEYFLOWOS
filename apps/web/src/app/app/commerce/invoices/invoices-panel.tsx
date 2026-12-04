@@ -1384,7 +1384,7 @@ export default function InvoicesPanel({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-modal)] flex items-center justify-center p-4"
           onClick={(e) => e.target === e.currentTarget && setPaymentModal(null)}
         >
           <motion.div
@@ -1543,7 +1543,7 @@ export default function InvoicesPanel({
 
       {paymentPlanFor && (
         <div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setPaymentPlanFor(null)}
         >
           <div

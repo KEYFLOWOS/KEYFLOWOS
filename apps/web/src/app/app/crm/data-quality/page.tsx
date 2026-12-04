@@ -429,7 +429,7 @@ export default function DataQualityPage() {
       </div>
 
       {showSettings && (
-        <div className="fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4" onClick={() => setShowSettings(false)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/40 flex items-center justify-center p-4" onClick={() => setShowSettings(false)}>
           <div className="bg-background rounded-lg shadow-xl p-4 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-semibold">Data quality settings</h2>
@@ -531,7 +531,7 @@ function CleanWizard({ businessId, onClose }: { businessId: string; onClose: () 
   const empty = !loading && items.length === 0;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-background rounded-xl shadow-2xl p-5 w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-semibold flex items-center gap-2">

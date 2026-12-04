@@ -568,7 +568,7 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      {(isInCart || !notForSale) && <div data-buy-bar className="fixed bottom-0 left-0 right-0 md:hidden z-30 p-4 backdrop-blur-xl border-t border-gray-200" style={{ backgroundColor: `${ts.pageBg}ee` }}>
+      {(isInCart || !notForSale) && <div data-buy-bar className="fixed bottom-0 left-0 right-0 md:hidden z-[var(--kf-z-fab)] p-4 backdrop-blur-xl border-t border-gray-200" style={{ backgroundColor: `${ts.pageBg}ee` }}>
         {isInCart ? (
           <button
             onClick={() => removeFromCart(item.id, item.itemType)}

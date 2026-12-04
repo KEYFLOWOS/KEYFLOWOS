@@ -1763,7 +1763,7 @@ function PublicBookingPageInner() {
         />
       </div>
 
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-2">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[var(--kf-z-fab)] pointer-events-none flex items-center gap-2">
         {/* WEDGE-HIDE-STORE part 2: Find Your Match recommends packages to buy, so it is drawn only when the store
             checkout is offered. */}
         {storeOffered === true && !showGuidedSelector && !guidedIntake && !checkoutMode && !success && (

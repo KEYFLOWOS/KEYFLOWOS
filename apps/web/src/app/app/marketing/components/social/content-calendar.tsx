@@ -251,7 +251,7 @@ function EventDetailPopover({
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className="fixed z-50 w-64 rounded-xl border p-3 space-y-2 shadow-xl"
+      className="fixed z-[var(--kf-z-popover)] w-64 rounded-xl border p-3 space-y-2 shadow-xl"
       style={{
         background: "hsl(var(--kf-card))",
         borderColor: "hsl(var(--kf-border))",
@@ -716,7 +716,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
       <AnimatePresence>
         {popoverEvent && (
           <>
-            <div className="fixed inset-0 z-40" onClick={() => setPopoverEvent(null)} />
+            <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => setPopoverEvent(null)} />
             <EventDetailPopover
               event={popoverEvent.event}
               position={popoverEvent.pos}

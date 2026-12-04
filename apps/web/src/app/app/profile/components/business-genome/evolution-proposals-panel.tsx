@@ -280,7 +280,7 @@ export function EvolutionProposalsPanel({ onGenomeUpdate }: EvolutionProposalsPa
       )}
 
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4 bg-black/50">
           <div className="kf-card w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-4">
             <h4 className="text-base font-semibold">Edit Proposal</h4>
             <div className="space-y-2">

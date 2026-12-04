@@ -362,7 +362,7 @@ export default function ApprovalsPage() {
 
       {/* Create modal */}
       {activeTab === "manual" && showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/50 p-4">
           <div className="bg-background rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-auto">
             <div className="flex items-center justify-between px-6 py-4 border-b">
               <h2 className="text-lg font-semibold">New Approval Request</h2>

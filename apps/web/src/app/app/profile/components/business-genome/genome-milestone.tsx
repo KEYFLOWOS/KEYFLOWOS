@@ -84,11 +84,11 @@ export function GenomeMilestone({ businessId, integrity }: GenomeMilestoneProps)
           initial={{ opacity: 0, scale: 0.92, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -8 }}
-          className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+          className="fixed inset-0 z-[var(--kf-z-toast)] flex items-center justify-center pointer-events-none"
         >
           <div className="absolute inset-0 bg-black/20" />
           <motion.div
-            className="relative pointer-events-auto rounded-2xl px-8 py-6 text-center shadow-2xl"
+            className="relative pointer-events-none rounded-2xl px-8 py-6 text-center shadow-2xl"
             style={{
               background: "linear-gradient(135deg, hsl(var(--kf-card)) 0%, hsl(var(--kf-muted) / 0.2) 100%)",
               border: "1px solid hsl(var(--kf-accent1) / 0.3)",

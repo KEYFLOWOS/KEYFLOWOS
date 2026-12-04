@@ -91,12 +91,12 @@ export function ContactScanButton({ businessId, onScanSuccess }: ContactScanButt
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.15 }}
-        className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[var(--kf-z-stacked)] bg-black/60 backdrop-blur-sm"
         onClick={handleClose}
       />
       <div
         key="scan-wrap"
-        className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
+        className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
       >
         <motion.div
           ref={dialogRef}

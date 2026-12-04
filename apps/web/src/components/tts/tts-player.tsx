@@ -35,7 +35,7 @@ export function TtsPlayer() {
   const voiceOptions = currentProvider?.voices || [];
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-[hsl(20_14%_8%)]/95 px-3 py-2 shadow-2xl backdrop-blur-sm max-w-[calc(100vw-2rem)]">
+    <div className="fixed bottom-4 left-4 z-[var(--kf-z-action-bar)] flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-[hsl(20_14%_8%)]/95 px-3 py-2 shadow-2xl backdrop-blur-sm max-w-[calc(100vw-2rem)]">
       <button
         onClick={() => engine.toggleMuted()}
         title={state.muted ? "Unmute" : "Mute"}

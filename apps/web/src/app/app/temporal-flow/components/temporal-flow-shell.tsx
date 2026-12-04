@@ -273,7 +273,7 @@ export function TemporalFlowShell() {
       </div>
 
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
           <Surface className="w-full max-w-md p-5 space-y-4 shadow-2xl">
             <h3 className="font-display text-title font-semibold text-foreground">Add Temporal Event</h3>
             <form onSubmit={handleCreate} className="space-y-4">

@@ -48,7 +48,7 @@ export function CookieConsentBanner() {
     <div
       ref={dialogRef}
       className={cn(
-        "fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-3 shadow-lg",
+        "fixed bottom-0 left-0 right-0 z-[var(--kf-z-action-bar)] border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-3 shadow-lg",
         "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3",
       )}
       role="dialog"

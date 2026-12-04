@@ -265,7 +265,7 @@ export function MergeContactsModal({ open, left, right, onClose, onMerge, loadPr
 
   return (
     <AnimatePresence>
-      <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="merge-title">
+      <div ref={dialogRef} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="merge-title">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

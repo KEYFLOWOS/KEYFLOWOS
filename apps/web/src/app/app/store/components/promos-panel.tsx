@@ -118,7 +118,7 @@ function PromoFormModal({ initial, onSave, onClose }: { initial?: PromoFormState
   const update = (partial: Partial<PromoFormState>) => setForm((p) => ({ ...p, ...partial }));
 
   return (
-    <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="promo-form-title" style={{ background: "hsl(var(--kf-background)/0.7)" }}>
+    <div ref={dialogRef} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="promo-form-title" style={{ background: "hsl(var(--kf-background)/0.7)" }}>
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}

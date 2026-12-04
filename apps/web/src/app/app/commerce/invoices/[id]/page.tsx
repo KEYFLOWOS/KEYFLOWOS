@@ -912,7 +912,7 @@ export default function InvoiceDetailPage() {
 
       {/* Payment Modal */}
       {showPaymentForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/40 p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-card border border-border rounded-xl p-6 w-full max-w-md shadow-xl space-y-4">
             <h3 className="text-lg font-semibold">Record Payment</h3>
             <div className="space-y-3">
@@ -935,7 +935,7 @@ export default function InvoiceDetailPage() {
 
       {/* Send Review Modal */}
       {showSendReview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/40 p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-card border border-border rounded-xl p-6 w-full max-w-lg shadow-xl space-y-4">
             <h3 className="text-lg font-semibold">Send Invoice</h3>
             <div className="space-y-3 text-sm">

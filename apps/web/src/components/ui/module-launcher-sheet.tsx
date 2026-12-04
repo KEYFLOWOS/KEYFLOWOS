@@ -312,7 +312,7 @@ export function ModuleLauncherSheet({
         <div ref={layerRef} className="contents">
           {/* Mobile bottom sheet */}
           <div
-            className="fixed inset-0 z-[60] flex items-end md:hidden"
+            className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={title}
@@ -351,7 +351,7 @@ export function ModuleLauncherSheet({
 
           {/* Desktop centered dialog */}
           <div
-            className="fixed inset-0 z-[60] hidden md:flex items-center justify-center p-4"
+            className="fixed inset-0 z-[var(--kf-z-stacked)] hidden md:flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
             aria-label={title}

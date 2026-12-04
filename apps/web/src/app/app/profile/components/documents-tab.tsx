@@ -609,7 +609,7 @@ export default function DocumentsTab({ businessId }: DocumentsTabProps) {
       )}
 
       {showGenerator && selectedType && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => setShowGenerator(false)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/60 flex items-center justify-center p-4" onClick={() => setShowGenerator(false)}>
           <div className="bg-[hsl(var(--card))] rounded-2xl border border-[hsl(var(--border))] p-6 max-w-lg w-full space-y-5" onClick={(e) => e.stopPropagation()}>
             <div>
               <div className="flex items-center gap-3 mb-2">
@@ -705,7 +705,7 @@ export default function DocumentsTab({ businessId }: DocumentsTabProps) {
       )}
 
       {showPreview && previewDoc && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => { setShowPreview(false); setPreviewDoc(null); }}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/60 flex items-center justify-center p-4" onClick={() => { setShowPreview(false); setPreviewDoc(null); }}>
           <div
             className="bg-[hsl(var(--card))] rounded-2xl border border-[hsl(var(--border))] max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
@@ -797,7 +797,7 @@ export default function DocumentsTab({ businessId }: DocumentsTabProps) {
       )}
 
       {showDrivePicker && businessId && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => setShowDrivePicker(false)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/60 flex items-center justify-center p-4" onClick={() => setShowDrivePicker(false)}>
           <div
             className="bg-[hsl(var(--background))] rounded-2xl border border-[hsl(var(--border))] w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}

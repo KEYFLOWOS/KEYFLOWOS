@@ -223,7 +223,7 @@ export function TemplatePicker({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-start justify-center overflow-y-auto py-8 px-4"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[var(--kf-z-modal)] flex items-start justify-center overflow-y-auto py-8 px-4"
             onClick={() => setPreviewing(null)}
           >
             <motion.div

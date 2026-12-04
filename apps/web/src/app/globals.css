@@ -66,37 +66,54 @@
     --kf-info-foreground: 0 0% 100%;
     --kf-neutral: 215 16% 47%;
 
-    /* ─── Layers: the one z-index table (SWP-LAYERS) ───
-       Side sheets, menus, drawers and toasts take their z-index from here
-       (z-[var(--kf-z-…)] or style zIndex), bottom to top. Equal layers paint
-       in document order, so two overlays never share one. Nothing covers a
-       primary button and nothing opens by itself: KEY has no floating bubble
-       and opens only from the header's Ask KEY or Cmd/Ctrl+J.
-         fab        a page's own floating buttons (the store's cart)
-         chrome     the phone's bottom bar
-         header     the app header and every menu it opens (New,
-                    notifications, account): its stacking context holds
-                    them, so they sit over the page and the bottom bar
-         drawer     side sheets, bottom sheets and record drawers: they
-                    cover the header and the bottom bar, so no sheet's
-                    footer button is ever under either
-         modal      dialogs and the phone's navigation drawer
-         key-panel  KEY's chat drawer, opened on request only, so it shows
-                    over whatever is open when it is asked for
-         toast      toasts, over every layer, so feedback is always seen
-       Pages still set z-index literals of their own, not on this table yet,
-       and the table keeps the order the shell had against them (review
-       LAY-CR-2): the header is 40, the z-40 of page dialogs' backdrops and
-       dropdown click-catchers, which come later in the document and so still
-       cover it (a click there closes what is open, never opens a header menu
-       over it); the bottom bar is under them; KEY's drawer is over page
-       modals at z-[70] and z-[90]; toasts are over every literal (up to
-       z-[101]). */
+    /* ─── Layers: the one z-index table (SWP-LAYERS, FU-OVERLAY-LAYER-TABLE) ───
+       Every fixed element, the shell's and the pages', takes its z-index from
+       here (z-[var(--kf-z-…)] or style zIndex "var(--kf-z-…)"), bottom to top;
+       a fixed element sets no z-index literal of 30 or more of its own
+       (components/__tests__/overlay-layer-guard.test.ts). z-0 to z-20 stay for
+       local stacking inside one overlay or card. Equal layers paint in
+       document order (a backdrop before its dialog, a click-catcher before its
+       menu). Nothing covers a primary button and nothing opens by itself: KEY
+       has no floating bubble and opens only from the header's Ask KEY or
+       Cmd/Ctrl+J.
+         fab         a page's own floating buttons and panels that sit clear
+                     of the phone's bottom bar (KEY's voice button, the
+                     store's cart): under the header and every menu it opens
+         chrome      the phone's bottom bar
+         action-bar  a page's own bottom bar that lies across the phone's
+                     bottom bar while it shows (a selection's bulk actions,
+                     the read-aloud player): over the bottom bar, under the
+                     header and its menus
+         header      the app header and every menu it opens (New,
+                     notifications, account): its stacking context holds
+                     them, so they sit over the page's floating buttons and
+                     bars and over the bottom bar
+         popover     a page's own dropdowns and their click-catchers: over the
+                     header, so a click there closes the dropdown and never
+                     opens a header menu over it
+         drawer      side sheets, bottom sheets and record drawers: they
+                     cover the header and the bottom bar, so no sheet's
+                     footer button is ever under either
+         modal       dialogs, the pages' and the phone's navigation drawer:
+                     over sheets, and over the header (a click there lands on
+                     the backdrop)
+         stacked     a dialog or sheet that opens over a dialog or sheet (a
+                     confirmation, a picker, the scan, the notes drawer)
+         tour        the guided tour's dimming and its card
+         key-panel   KEY's chat drawer, opened on request only, so it shows
+                     over whatever is open when it is asked for
+         toast       toasts, the offline banner and passing notices and
+                     celebrations, over every layer, so feedback is always
+                     seen */
     --kf-z-fab: 30;
     --kf-z-chrome: 35;
+    --kf-z-action-bar: 37;
     --kf-z-header: 40;
+    --kf-z-popover: 45;
     --kf-z-drawer: 50;
     --kf-z-modal: 60;
+    --kf-z-stacked: 70;
+    --kf-z-tour: 90;
     --kf-z-key-panel: 95;
     --kf-z-toast: 200;
 
