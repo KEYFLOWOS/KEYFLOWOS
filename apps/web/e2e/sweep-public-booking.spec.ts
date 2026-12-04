@@ -142,8 +142,20 @@ async function placeWith(page: Page, method: RegExp): Promise<void> {
   await placeOrder.click();
 }
 
-/** The page's visible text, whitespace folded. */
-const bodyText = async (page: Page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
+/**
+ * FU-BOOKING-PAY-METHOD-MINORS: the confirmation card's visible text, whitespace folded. The check is scoped to the
+ * card (the innermost block holding its heading and its Continue Shopping button), not the whole page, so store
+ * chrome elsewhere on the page neither passes nor fails it.
+ */
+async function confirmationText(page: Page): Promise<string> {
+  const card = page
+    .locator("div")
+    .filter({ has: page.getByRole("heading", { name: "Booking Confirmed!" }) })
+    .filter({ has: page.getByRole("button", { name: /continue shopping/i }) })
+    .last();
+  await expect(card).toBeVisible();
+  return (await card.innerText()).replace(/\s+/g, " ");
+}
 
 test.describe("FU-BOOKING-PAGE-PAYMENT-METHOD: the booking page sends its method and slug, and never confirms a payment that has not happened", () => {
   test("a TTD store without PayPal: no PayPal is offered, the Cash booking names CASH and the store's slug, and nothing says PayPal", async ({ page }) => {
@@ -154,7 +166,10 @@ test.describe("FU-BOOKING-PAGE-PAYMENT-METHOD: the booking page sends its method
     await expect(page.getByRole("heading", { name: "Booking Confirmed!" })).toBeVisible();
     expect(bookings).toHaveLength(1);
     expect(bookings[0]).toMatchObject({ paymentMethod: "CASH", storefrontSlug: SLUG, serviceId: SERVICE.id });
-    expect(await bodyText(page)).not.toMatch(/paypal/i);
+    const confirmation = await confirmationText(page);
+    // The scope holds the confirmation's Payment row (Cash), so the check below reads the right block.
+    expect(confirmation).toMatch(/Payment Cash \/ Manual/);
+    expect(confirmation).not.toMatch(/paypal/i);
   });
 
   test("a TTD store without PayPal offered PayPal anyway: the route refuses it, the customer is asked to choose another method, and no 'Payment: PayPal' is shown", async ({ page }) => {

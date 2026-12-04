@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817"
+  "v1_main_sha": "5125ccf3936c4dd8f508559dae2bf907cb62ebba"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "Two slices, both unblocked by D-404: (1) B1 spec edit, D-404 (4): journey step B1 drops the per-product tax lines and selects Tracked before filling Stock (Untracked stays the default), named in its commit, two reviews; (2) K2 product change, D-404 (1): remove the desktop rail KEY link (desktop-sidebar.tsx) and amend KON-04 in key-off-nav.test.tsx to match (the rail no longer shows a KEY link when keyDisabled is false; the KEY section still shows where D-402 (7) keeps it), RED first; KON-01 to KON-03 and other tests unchanged. SWP-STORE-FRAME stays NOT READY: it depends on CATALOG-1, which closes only once journey steps B1 and B3 are recorded green (RND-N lines 86-90)"
+     "next_action": "merge queue merges PR #460 (B1) and PR #461 (K2); then a live run records B1 and K2, and the remaining red steps of RND-N-JOURNEYS-RED-18 are cut as packets (SWP-STORE-FRAME waits on CATALOG-1, which closes once B1 and B3 are green)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -19,20 +19,8 @@
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     },
     {
-     "id": "V1-GUARD-KEY-TOOL-SIGHT",
-     "priority": "P1",
-     "stage": "claimed",
-     "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR"
-    },
-    {
-     "id": "V1-STATUS-ID-ALIAS",
-     "priority": "P1",
-     "stage": "claimed",
-     "next_action": "child session builds option B and, under D-404 (3), option D restricted to the packet's write set, with FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); RED first, two reviews, RETURN on #273; then a wave PR"
-    },
-    {
-     "id": "V1-WEB-RUNTIME-ADVISORY-FLOORS",
-     "priority": "P1",
+     "id": "V1-TEST-LOCK-PROBE-HELPER",
+     "priority": "P2",
      "stage": "claimed",
      "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR"
     }
@@ -131,7 +119,14 @@
    ]
   },
   "pc": {
-   "now": [],
+   "now": [
+    {
+     "id": "V1-GUARD-KEY-TOOL-SIGHT",
+     "priority": "P1",
+     "stage": "queued",
+     "next_action": "merge queue merges PR #464; follow-ups FU-GUARD-* tracked separately"
+    }
+   ],
    "blocked": []
   }
  },
@@ -231,16 +226,22 @@
    }
   ],
   "on_default": [
+   "OQ-BPM-PAYLINK-HOSTS",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
+   "OQ-GUARD-BRIEFING-CARD",
+   "OQ-IDENTITY-RACE-WAIT",
    "OQ-KMA-01",
    "OQ-KMA-02",
    "OQ-KMA-03",
    "OQ-KMA-04",
+   "OQ-KPB-NEXT-DAY",
    "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-R0-RACE-BARRIER-MECHANICS",
    "OQ-STORE-STOCK-COUNT",
-   "OQ-TG18C-TITLE-MANIFEST"
+   "OQ-TG18C-TITLE-MANIFEST",
+   "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
   "no_default": [
    "OQ-HB-03",
@@ -251,7 +252,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 1,
   "antigravity": 5
  },
  "pull": {
@@ -448,33 +449,6 @@
   ]
  },
  "rnd_needed": {
-  "RND-G-DATA-INTEGRITY": [
-   {
-    "id": "FU-L-096",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-097",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-100",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-098",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-L-099",
-    "priority": "P3",
-    "state": "needed"
-   }
-  ],
   "RND-STATUS-ID-ALIAS": [
    {
     "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
@@ -483,6 +457,11 @@
    }
   ],
   "unclustered": [
+   {
+    "id": "FU-CI-WINDOWS-PROOF-HANG",
+    "priority": "P1",
+    "state": "needed"
+   },
    {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
@@ -529,6 +508,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-BPM-PAYLINK-HOSTS",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-CAL-DRAWER-REFRESH",
     "priority": "P2",
     "state": "needed"
@@ -547,6 +531,16 @@
     "id": "FU-EBUSY-WORKER-LOCK-HANG",
     "priority": "P2",
     "state": "needed"
+   },
+   {
+    "id": "FU-GUARD-BRIEFING-BOOKINGS-CARD",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-GUARD-CHAT-APPROVAL-HONESTY",
+    "priority": "P2",
+    "state": "not_needed"
    },
    {
     "id": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE",
@@ -604,6 +598,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-WORKFLOW-TEMPLATE-TOOLS",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
     "id": "V1-FU-K12-P41-CLONE",
     "priority": "P2",
     "state": "needed"
@@ -629,7 +628,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-BOOKING-PAY-METHOD-MINORS",
+    "id": "FU-BPM-ORDER-DETAILS-NOOPENER",
     "priority": "P3",
     "state": "not_needed"
    },
@@ -647,6 +646,11 @@
     "id": "FU-CATALOG-GAPS-MINORS",
     "priority": "P3",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-CI-MERGE-QUEUE-STATUS",
+    "priority": "P3",
+    "state": "needed"
    },
    {
     "id": "FU-D256-CITATION",
@@ -679,19 +683,44 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-GUARD-CENSUS-BACKSTOP",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-GUARD-ENQUEUE-PLAN-BUSINESS",
+    "priority": "P3",
+    "state": "not_needed"
+   },
+   {
+    "id": "FU-GUARD-FLOW-EXECUTE-403",
+    "priority": "P3",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-K12-CENSUS-LIMITS",
     "priority": "P3",
     "state": "needed"
    },
    {
-    "id": "FU-KEY-PASTE-BOX-MINORS",
+    "id": "FU-KJK-MORE-PANEL-LOCATOR",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-KPB-BARE-ZERO-HOUR",
     "priority": "P3",
     "state": "not_needed"
    },
    {
-    "id": "FU-KJK-MORE-PANEL-LOCATOR",
+    "id": "FU-KPB-DISCOUNT-COUNT",
     "priority": "P3",
-    "state": "needed"
+    "state": "not_needed"
+   },
+   {
+    "id": "FU-KPB-NEXT-DAY",
+    "priority": "P3",
+    "state": "not_needed"
    },
    {
     "id": "FU-KTDH-DETECTOR-RESIDUALS",
@@ -737,8 +766,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 142,
-  "owner_open": 28
+  "in_flight_open": 17,
+  "follow_ups_todo": 151,
+  "owner_open": 34
  }
 }

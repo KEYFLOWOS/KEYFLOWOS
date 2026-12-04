@@ -32,7 +32,7 @@ import { InvoiceLineItem, generateItemId, getDueDateFromTerms, PAYMENT_TERMS } f
 import { useLineItemHandlers, linePickerValue, SERVICE_OPTION_PREFIX } from "../../hooks/use-line-item-handlers";
 import { useLineServices } from "../../hooks/use-line-services";
 import { newPaymentAttemptKey } from "../../../finance/components/payment-record-modal";
-import { PasteMessageBox, draftedLinesSentence, type QuoteDraft } from "@/components/key/paste-message-box";
+import { PasteMessageBox, discountThatFits, draftedLinesSentence, subtotalWithDraft, type QuoteDraft } from "@/components/key/paste-message-box";
 
 interface DuplicateInvoiceDraft {
   contactId?: string;
@@ -146,13 +146,15 @@ export default function NewInvoicePage() {
         ? { id: generateItemId(), productId: product.id, description: product.name, quantity: String(line.quantity), unitPrice: String(product.price) }
         : { id: generateItemId(), productId: "", description: line.description, quantity: String(line.quantity), unitPrice: String(line.unitPrice) };
     });
+    const kept = items.filter((i) => i.description || i.unitPrice || i.productId || i.isNewItem);
     setItems((prev) => [...prev.filter((i) => i.description || i.unitPrice || i.productId || i.isNewItem), ...drafted]);
-    if (draft.discount) {
-      setDiscountType(draft.discount.type);
-      setDiscountValue(String(draft.discount.value));
+    const { discount, leftOut } = discountThatFits(draft.discount, subtotalWithDraft(kept, draft.lines, products));
+    if (discount) {
+      setDiscountType(discount.type);
+      setDiscountValue(String(discount.value));
     }
     if (draft.contactId && !contactId && contacts.some((c) => c.id === draft.contactId)) setContactId(draft.contactId);
-    return draftedLinesSentence(draft.lines.length, draft.discount);
+    return draftedLinesSentence(draft.lines.length, discount, leftOut);
   }
 
   async function handleSave(send = false) {

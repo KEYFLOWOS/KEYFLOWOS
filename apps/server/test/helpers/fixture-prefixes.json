@@ -1840,6 +1840,11 @@
       "prefix": "v28d_",
       "owner": "apps/server/test/public-booking-deposit-issued.integration.test.ts",
       "packet": "V1-28 (BOOKING-DEPOSIT-ISSUED, JOURNEYS-GREEN F4, D-402 (5))"
+    },
+    {
+      "prefix": "v67g_",
+      "owner": "apps/server/test/key-tool-sight-writers.integration.test.ts",
+      "packet": "V1-67 (GUARD-KEY-TOOL-SIGHT, FU-KTDH-NESTED-PLAN; follow-up of KEY-TOOL-DOMAIN-HIDE)"
     }
   ],
   "pendingRenames": [],

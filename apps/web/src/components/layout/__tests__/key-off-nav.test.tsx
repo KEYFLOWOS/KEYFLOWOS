@@ -6,9 +6,9 @@
  * the More menus (nav-config buildSections "key": Chat, Inbox, Worker, Autonomy, Modes, Data Inbox, Capture, shown
  * by the desktop More drawer, the mobile drawer and the module launcher) did not.
  *
- * The rule is the one useKeyEnabled sets (fail closed): the KEY rail link and the KEY section show only once GET
- * /identity/me has answered keyDisabled: false; while that read is in flight, when it fails and when it says
- * keyDisabled: true, neither renders.
+ * The rule is the one useKeyEnabled sets (fail closed): the KEY section shows only once GET /identity/me has
+ * answered keyDisabled: false; while that read is in flight, when it fails and when it says keyDisabled: true, it
+ * does not render. The rail's KEY link is gone in every state (owner ruling D-404 (1); KON-04).
  *
  * Mounted on the real sidebar, drawer and bottom nav with the real nav-config sections and the real client; only
  * `fetch` and the router are stubbed (the pattern of operations-nav-scope.test.tsx).
@@ -16,7 +16,9 @@
  *   KON-01 RED-BEFORE  keyDisabled true: no link named KEY and no link into a KEY section page, on any surface
  *   KON-02 RED-BEFORE  /identity/me still in flight: the same (no flash of KEY before the answer)
  *   KON-03 RED-BEFORE  /identity/me failed: the same
- *   KON-04             keyDisabled false: the desktop rail's KEY link and the KEY section show
+ *   KON-04 RED-BEFORE  keyDisabled false: the KEY section shows (phone drawer), and the desktop rail has no KEY link
+ *                      (owner ruling D-404 (1), OQ-KJK-K2-RAIL-LINK option (a): under D-263 and journey K2, KEY opens
+ *                      only from the header button or Ctrl+J / Cmd+J; this case used to pin the rail link, D-368)
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
@@ -199,11 +201,25 @@ describe("V1-KEY-OFF-NAV: no KEY door in the nav unless the server said KEY is o
     expect(keyDoors()).toEqual([]);
   });
 
-  it("KON-04: keyDisabled false: the desktop rail's KEY link and the KEY section show", async () => {
+  it("KON-04 RED-BEFORE: keyDisabled false: the KEY section shows, and the desktop rail has no KEY link (D-404 (1))", async () => {
     serve({ keyDisabled: false });
     renderNav();
-    await waitFor(() => expect(document.querySelector('a[aria-label="KEY"][href="/app/key/chat"]')).not.toBeNull());
-    const hrefs = Array.from(document.querySelectorAll("a")).map((a) => a.getAttribute("href"));
-    expect(hrefs).toContain("/app/key-autonomy");
+    // The server's answer has landed: the KEY section (phone drawer) shows, so a missing rail link is not a timing gap.
+    await waitFor(() => {
+      const hrefs = Array.from(document.querySelectorAll("a")).map((a) => a.getAttribute("href"));
+      expect(hrefs).toContain("/app/key-autonomy");
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    const rail = document.querySelector('aside[aria-label="Main navigation"]');
+    expect(rail).not.toBeNull();
+    // The rail itself still renders its hub links (not an empty render).
+    expect(rail!.querySelectorAll("a").length).toBeGreaterThan(0);
+    const railKeyLinks = Array.from(rail!.querySelectorAll("a"))
+      .filter((a) => /^KEY$/i.test((a.getAttribute("aria-label") ?? a.textContent ?? "").trim()) || a.getAttribute("href") === "/app/key/chat")
+      .map((a) => `${(a.getAttribute("aria-label") ?? a.textContent ?? "").trim()} -> ${a.getAttribute("href")}`);
+    expect(railKeyLinks).toEqual([]);
+    expect(document.querySelector('a[aria-label="KEY"][href="/app/key/chat"]')).toBeNull();
   });
 });

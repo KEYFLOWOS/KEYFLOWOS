@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-booking-pay-method-minors"
+reviewed_head: "7a4c3276941aa052ef126dbc25025ebef109498c"
+control_room_issue: 273
+packets:
+  - "V1-FU-BOOKING-PAY-METHOD-MINORS"
+return_comments:
+  - 7413513814
+reviews:
+  - reviewer_id: "claude-bpm-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "7a4c3276941aa052ef126dbc25025ebef109498c"
+  - reviewer_id: "claude-bpm-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "7a4c3276941aa052ef126dbc25025ebef109498c"

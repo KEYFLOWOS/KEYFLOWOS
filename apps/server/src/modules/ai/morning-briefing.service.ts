@@ -7,6 +7,7 @@ import { RoleEngineService, BusinessRole } from './role-engine.service';
 import { AiOversightService } from './ai-oversight.service';
 import { WorkloadAggregatorService } from './workload-aggregator.service';
 import { filterVisibleActivity, type TimelineViewer } from '../timeline/timeline-visibility';
+import { resolveKeyToolSight } from './key-tool-sight';
 
 export interface BriefingCard {
   stepOrder: number;
@@ -104,7 +105,7 @@ export class MorningBriefingService implements OnModuleInit {
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
     });
     if (existing) {
-      return this.forViewer(this.formatBriefingResult(existing), viewer);
+      return this.forViewer(await this.storedWithinSight(existing, businessId), viewer);
     }
 
     const cards: BriefingCard[] = [];
@@ -126,11 +127,20 @@ export class MorningBriefingService implements OnModuleInit {
       }
     }
 
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a card whose tool this business does not see (a module v1
+    // hides from it, or a v1 removal) is dropped before the top 10 are chosen, so it is never stored as an approved
+    // step, shown, or run, and takes no place. The sight is resolved once (fail-closed on a failed read).
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const visibleCards = cards.filter((card) => toolSight.invocationRefusal(card.toolName, card.args) === null);
+
     // Sort by impact score descending
-    cards.sort((a, b) => b.impactScore - a.impactScore);
+    visibleCards.sort((a, b) => b.impactScore - a.impactScore);
 
     // Take top 10
-    const topCards = cards.slice(0, 10);
+    const topCards = visibleCards.slice(0, 10);
 
     if (topCards.length === 0) {
       this.logger.log(`No briefing cards generated for business ${businessId}`);
@@ -182,7 +192,7 @@ export class MorningBriefingService implements OnModuleInit {
     }, BRIEFING_WRITE_TX_OPTIONS);
     // A concurrent read wrote today's briefing first: answer that one, and emit nothing (it did).
     if (!written.created) {
-      return this.forViewer(this.formatBriefingResult(written.plan), viewer);
+      return this.forViewer(await this.storedWithinSight(written.plan, businessId), viewer);
     }
     const plan = written.plan;
 
@@ -399,7 +409,29 @@ export class MorningBriefingService implements OnModuleInit {
       include: { steps: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } },
     });
     if (!plan) return null;
-    return this.formatBriefingResult(plan);
+    return this.storedWithinSight(plan, businessId);
+  }
+
+  /**
+   * GUARD-KEY-TOOL-SIGHT (review round 1): a stored briefing (written earlier today, before this check existed, or
+   * before the business's sight shrank) is served without the cards its tool sight now refuses. The steps stay
+   * stored; a step the executor reaches (including one execute-all marks approved) goes through its step check
+   * (`PlanExecutorService.evaluateStep`), which fails it.
+   */
+  private async storedWithinSight(plan: any, businessId: string): Promise<BriefingResult> {
+    const result = this.formatBriefingResult(plan);
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const cards = result.cards.filter((card) => !card.toolName || toolSight.invocationRefusal(card.toolName, card.args) === null);
+    return {
+      ...result,
+      totalCards: cards.length,
+      highImpactCards: cards.filter((c) => c.impact === 'HIGH').length,
+      totalAtStake: cards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0),
+      cards,
+    };
   }
 
   private formatBriefingResult(plan: any): BriefingResult {

@@ -24,7 +24,12 @@ const BIZ2 = "biz_kpb_other";
 const MESSAGE = "Hi, can I get 3 sponge cakes Saturday, 10% off";
 
 const keySwitch = vi.hoisted(() => ({ state: { enabled: true, known: true } }));
-const business = vi.hoisted(() => ({ features: undefined as Record<string, boolean> | undefined, fail: false, reads: 0 }));
+const business = vi.hoisted(() => ({
+  features: undefined as Record<string, boolean> | undefined,
+  hours: undefined as Record<string, unknown> | undefined,
+  fail: false,
+  reads: 0,
+}));
 const client = vi.hoisted(() => ({
   quoteFromConversation: vi.fn(),
   commerceAiInvoiceReminder: vi.fn(),
@@ -56,7 +61,11 @@ vi.mock("@/lib/api", async (importOriginal) => {
       if (path === `/identity/businesses/${BIZ}` || path === `/identity/businesses/${BIZ2}`) {
         business.reads += 1;
         if (business.fail) return { data: null, error: "Service unavailable", status: 503 };
-        return { data: { id: BIZ, metaData: business.features ? { features: business.features } : {} }, error: null, status: 200 };
+        return {
+          data: { id: BIZ, metaData: business.features ? { features: business.features } : {}, businessHours: business.hours ?? null },
+          error: null,
+          status: 200,
+        };
       }
       return { data: null, error: "not stubbed", status: 503 };
     }),
@@ -189,6 +198,7 @@ async function pasteAndDraft(text = MESSAGE) {
 beforeEach(() => {
   keySwitch.state = { enabled: true, known: true };
   business.features = { ai_tools: true };
+  business.hours = undefined;
   business.fail = false;
   business.reads = 0;
   client.quoteFromConversation.mockReset();
@@ -508,8 +518,8 @@ describe("readBookingWhen", () => {
     ["tomorrow 10:30am", { date: "2026-12-03", time: "10:30" }],
     ["today at 14:00", { date: "2026-12-02", time: "14:00" }],
     ["next wednesday 9am", { date: "2026-12-09", time: "09:00" }],
-    // 12/10 is 12 October or 10 December: not guessed, the owner picks it.
-    ["on 12/10 at 4 pm", { date: null, time: "16:00" }],
+    // 12/10 could be 12 October or 10 December: read as DD/MM since owner ruling D-404 (OQ-KPB-01).
+    ["on 12/10 at 4 pm", { date: "2027-10-12", time: "16:00" }],
     ["on 20/12", { date: "2026-12-20", time: null }],
     ["15 Dec, noon", { date: "2026-12-15", time: "12:00" }],
     ["sometime soon", { date: null, time: null }],
@@ -541,6 +551,8 @@ describe("review round 1: an answer that arrives late", () => {
     await act(async () => {
       answer.resolve(parsedSpongeCakes());
     });
+    // The switch cleared the box (FU-KEY-PASTE-BOX-MINORS); a message pasted for the new business can be drafted.
+    fireEvent.change(await screen.findByRole("textbox", { name: /paste the customer's message/i }), { target: { value: MESSAGE } });
     const button = await screen.findByRole("button", { name: /draft from message/i });
     await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
     expect(onDraft).not.toHaveBeenCalled();
@@ -655,5 +667,477 @@ describe("review round 1: the manual New invoice still totals by hand under KEY_
     fireEvent.change(lineNumbers()[3], { target: { value: "50" } });
     await waitFor(() => expect(screen.getAllByText(/250\.00/).length).toBeGreaterThan(0));
     expect(pasteBox()).toBeNull();
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS (owner ruling D-404 (6); round-2 nits)     */
+/* ------------------------------------------------------------------ */
+
+describe("OQ-KPB-01 (D-404): an ambiguous numeric date reads as DD/MM", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    ["can I come 03/04?", "2027-04-03"], // 3 April, not 4 March
+    ["on 05/12 please", "2026-12-05"], // 5 December
+    ["on 11/12", "2026-12-11"],
+    ["on 1/12", "2027-12-01"], // 1 December has passed this year: next year's
+    // Unambiguous forms are unchanged: the number over 12 is the day.
+    ["on 13/04", "2027-04-13"],
+    ["on 04/13", "2027-04-13"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+
+  it("still refuses an impossible date", () => {
+    expect(readBookingWhen("on 31/04", wed).date).toBeNull(); // April has 30 days
+    expect(readBookingWhen("on 30/02", wed).date).toBeNull();
+    expect(readBookingWhen("on 00/04", wed).date).toBeNull();
+  });
+});
+
+describe("minors: fraction-like numbers and typed years", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    // A small fraction is an amount, not a date, now that 1/2 could read as 1 February.
+    ["1/2 a tray of pastelles", null],
+    ["can I get 3/4 of the cake", null],
+    ["about 1/3 chocolate and 2/3 vanilla", null],
+    ["2/3 cake saturday", "2026-12-05"],
+    // ...unless it is written as a date: after "on", with a leading zero, or with a year.
+    ["on 3/4", "2027-04-03"],
+    ["03/04", "2027-04-03"],
+    // A typed year is the year read, not dropped.
+    ["on 03/04/2027", "2027-04-03"],
+    ["on 03/04/27", "2027-04-03"],
+    ["on 25/12/2026", "2026-12-25"],
+    ["on 3/4/2028", "2028-04-03"],
+    // A typed date that has passed, a year of three digits, or a day the year does not have is not read.
+    ["on 03/04/2026", null],
+    ["on 03/04/202", null],
+    ["on 29/02/2027", null],
+    ["on 29/02/2028", "2028-02-29"],
+    // More than three numbers is not a date.
+    ["code 1/2/3/4", null],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+describe("minors: a refused date is skipped also when a word stands between the refusal and the date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    ["not tomorrow, saturday", "2026-12-05"],
+    ["can't do tomorrow, saturday works", "2026-12-05"],
+    ["can’t do tomorrow, saturday works", "2026-12-05"],
+    ["cannot make friday, saturday instead", "2026-12-05"],
+    ["I'm not free tomorrow, friday?", "2026-12-04"],
+    ["not this saturday, sunday", "2026-12-06"],
+    ["won't make it on friday, saturday ok", "2026-12-05"],
+    ["not on 03/04, 05/04 instead", "2027-04-05"],
+    // A refusal of something else is not a refusal of the date.
+    ["not sure yet, maybe saturday", "2026-12-05"],
+    ["nothing fancy, saturday at 3pm", "2026-12-05"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+describe("OQ-KPB-02 (D-404): a bare clock time reads as PM when that falls within business hours", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  const time = (text: string, hours?: unknown) => readBookingWhen(text, wed, hours).time;
+
+  describe("a business with no hours set: the default window, 09:00 to 18:00", () => {
+    it.each([
+      ["saturday at 3", "15:00"], // a bare hour, PM inside the window
+      ["saturday at 3:30", "15:30"],
+      ["saturday 1:15", "13:15"],
+      ["can I come at 3 o'clock", "15:00"],
+      ["3 o'clock friday", "15:00"],
+      ["@4 tomorrow", "16:00"],
+      ["at 10 tomorrow", "10:00"], // already inside as AM: stays AM
+      ["tomorrow 10:30", "10:30"],
+      ["at 12", "12:00"],
+      ["12:30 friday", "12:30"],
+      // Explicit forms are respected.
+      ["saturday at 3pm", "15:00"],
+      ["saturday at 3am", "03:00"],
+      ["saturday at 15:30", "15:30"],
+      ["saturday at 03:30", "03:30"],
+      ["at 0:30", "00:30"],
+      // Neither AM nor PM inside the window: a bare hour is not read; h:mm keeps its 24h reading.
+      ["at 7", null],
+      ["at 7:30", "07:30"],
+      // A number that is not after "at", "@", "around" or before "o'clock" is not a time.
+      ["3 cakes saturday", null],
+      ["for 3 people at 2", "14:00"],
+      ["at 3 people", null],
+      ["at 15", null],
+    ])("%s", (text, expected) => {
+      expect(time(text)).toBe(expected);
+    });
+  });
+
+  it("reads the hours of the day asked for (sun..sat or sunday..saturday keys)", () => {
+    const hours = { sat: { open: "14:00", close: "22:00" }, monday: { open: "07:00", close: "12:00" } };
+    expect(time("saturday at 8", hours)).toBe("20:00");
+    expect(time("saturday at 10", hours)).toBeNull(); // 10:00 and 22:00 are both outside 14:00 to 22:00
+    expect(time("monday at 9", hours)).toBe("09:00");
+    expect(time("monday at 3", hours)).toBeNull(); // 03:00 and 15:00 are both outside 07:00 to 12:00
+  });
+
+  it("with no day read, or a closed day, any day's hours are the window", () => {
+    const hours = { sat: { closed: true }, mon: { open: "12:00", close: "20:00" } };
+    expect(time("at 7", hours)).toBe("19:00");
+    expect(time("saturday at 7", hours)).toBe("19:00");
+  });
+
+  it("a day that runs past midnight is read across it", () => {
+    const hours = { fri: { open: "18:00", close: "02:00" } };
+    expect(time("friday at 11", hours)).toBe("23:00");
+    expect(time("friday at 1", hours)).toBe("01:00"); // 13:00 is outside 18:00 to 02:00, 01:00 is inside: as said
+  });
+
+  it("hours that are not a valid shape fall back to the default window", () => {
+    expect(time("at 3", { sat: { open: "3pm", close: "late" } })).toBe("15:00");
+    expect(time("at 3", "closed")).toBe("15:00");
+  });
+
+  it("New booking reads the business's own hours from the business read: 'Saturday at 7' is 7:00 PM", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2, 10, 0, 0));
+    business.hours = { sat: { open: "12:00", close: "21:00" } };
+    client.quoteFromConversation.mockResolvedValue({ data: { draftQuote: { items: [] } }, error: null });
+    render(
+      <BookingForm
+        services={[{ id: "s_cut", name: "Haircut", durationMins: 30, price: 80, sourceProductId: null }] as never}
+        staff={[{ id: "st_1", name: "Dee" }] as never}
+        contacts={[]}
+        onSubmit={vi.fn()}
+        onCancel={vi.fn()}
+        formError={null}
+      />,
+    );
+    await pasteAndDraft("Can I come Saturday at 7?");
+    await waitFor(() => expect(screen.getByRole("radio", { name: "7:00 PM" }).getAttribute("aria-checked")).toBe("true"));
+    expect(screen.getByRole("radio", { name: "Saturday, December 5" }).getAttribute("aria-checked")).toBe("true");
+  });
+});
+
+describe("OQ-KPB-03 (D-404, no change): Draft reminder stays on overdue rows only", () => {
+  const NOW = "2026-12-04T14:00:00.000Z";
+  const reminder = (id: string, ref: string) => ({
+    kind: "invoice", id, contactId: "c_9", customerName: "Gina Links", whatsappUrl: null, messageText: `Reminder for ${ref}`,
+    dueAt: NOW, reference: ref, amountDue: 200, currency: "TTD",
+  });
+  const data = {
+    businessId: BIZ,
+    generatedAt: NOW,
+    timezone: "America/Port_of_Spain",
+    needsYou: { items: [], totalCount: 0, hasMore: false },
+    today: {
+      bookings: [],
+      invoices: [
+        { id: "inv_9", invoiceNumber: "INV-0009", status: "OVERDUE", isOverdue: true, dueDate: "2026-11-20T00:00:00.000Z", remaining: 200, currency: "TTD", customerName: "Gina Links", contactId: "c_9" },
+        { id: "inv_10", invoiceNumber: "INV-0010", status: "SENT", isOverdue: false, dueDate: "2026-12-04T00:00:00.000Z", remaining: 90, currency: "TTD", customerName: "Gina Links", contactId: "c_9" },
+      ],
+      acceptedQuotes: [],
+      tasks: [],
+      orders: [],
+      // Both invoices are Ready to send.
+      reminders: [reminder("inv_9", "INV-0009"), reminder("inv_10", "INV-0010")],
+      counts: { bookings: 0, invoices: 2, acceptedQuotes: 0, tasks: 0, orders: 0, reminders: 2, total: 4 },
+    },
+    pulseStatus: "RESTRICTED",
+    pulse: null,
+    getSetUp: { complete: true, steps: [] },
+  } as never;
+
+  it.each([
+    ["KEY on", false],
+    ["KEY off", true],
+  ])("%s: one Draft reminder, on the overdue invoice's row; none on the due-today row or in Ready to send", async (_, keyDisabled) => {
+    if (keyDisabled) keySwitch.state = { enabled: false, known: true };
+    render(<TodayBlocks businessId={BIZ} data={data} loading={false} error={null} keyDisabled={keyDisabled} onRefresh={vi.fn()} />);
+    if (!keyDisabled) await waitFor(() => expect(business.reads).toBe(1));
+    const buttons = screen.getAllByRole("button", { name: /draft reminder/i });
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0].closest("li")?.textContent).toMatch(/INV-0009/);
+    expect(buttons[0].closest("li")?.textContent).not.toMatch(/INV-0010/);
+    const readyList = screen.getByText("Ready to send").parentElement as HTMLElement;
+    expect(within(readyList).queryByRole("button", { name: /draft reminder/i })).toBeNull();
+  });
+});
+
+describe("minors: the AI-tools flag is read again on each new form, not kept for the tab", () => {
+  it("AI switched off for the business after a form showed the box: the next form shows none", async () => {
+    const { unmount } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    expect(await screen.findByRole("textbox", { name: /paste the customer's message/i })).toBeTruthy();
+    unmount();
+    business.features = { ai_tools: false };
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await waitFor(() => expect(business.reads).toBe(2));
+    await waitFor(() => expect(pasteBox()).toBeNull());
+  });
+
+  it("AI switched on after a form showed none: the next form shows the box", async () => {
+    business.features = { ai_tools: false };
+    const { unmount } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await waitFor(() => expect(business.reads).toBe(1));
+    unmount();
+    business.features = { ai_tools: true };
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    expect(await screen.findByRole("textbox", { name: /paste the customer's message/i })).toBeTruthy();
+  });
+
+  it("rows mounted together share one read", async () => {
+    render(
+      <>
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+      </>,
+    );
+    await waitFor(() => expect(screen.getAllByRole("textbox", { name: /paste the customer's message/i })).toHaveLength(3));
+    expect(business.reads).toBe(1);
+  });
+});
+
+describe("minors: the box after a business switch", () => {
+  it("the pasted text and what the box said go with the business they were for", async () => {
+    client.quoteFromConversation.mockResolvedValue({ data: null, error: "Too many requests" });
+    const { rerender } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft("a message for the first business");
+    expect((await screen.findByRole("alert")).textContent).toMatch(/too many requests/i);
+    rerender(<PasteMessageBox businessId={BIZ2} products={[]} onDraft={vi.fn(() => "")} />);
+    const box = (await screen.findByRole("textbox", { name: /paste the customer's message/i })) as HTMLTextAreaElement;
+    await waitFor(() => expect(box.value).toBe(""));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+});
+
+describe("minors: an answer from before a business switch", () => {
+  it("does not stop the spinner of a draft asked for since", async () => {
+    const first = deferred<unknown>();
+    const second = deferred<unknown>();
+    client.quoteFromConversation.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    const { rerender } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft();
+    rerender(<PasteMessageBox businessId={BIZ2} products={[]} onDraft={vi.fn(() => "")} />);
+    await pasteAndDraft("a message for the second business");
+    const button = screen.getByRole("button", { name: /draft from message/i }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    await act(async () => {
+      first.resolve(parsedSpongeCakes());
+    });
+    expect(button.disabled).toBe(true);
+    await act(async () => {
+      second.resolve({ data: null, error: "Too many requests" });
+    });
+    await waitFor(() => expect(button.disabled).toBe(false));
+  });
+});
+
+describe("minors: the box takes what the parse reads", () => {
+  it("at most 5,000 characters: the server's parse reads no more (sanitizeAiInput(conversationText, 5000))", async () => {
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    const box = (await screen.findByRole("textbox", { name: /paste the customer's message/i })) as HTMLTextAreaElement;
+    expect(box.maxLength).toBe(5000);
+  });
+});
+
+describe("minors: a fixed discount larger than the lines' total is left out (the server refuses it)", () => {
+  const withFixed = (value: number) => {
+    const parsed = parsedSpongeCakes() as { data: { draftQuote: Record<string, unknown> } };
+    parsed.data.draftQuote.suggestedDiscount = { type: "FIXED", value, reason: "asked" };
+    return parsed;
+  };
+
+  it("New quote: 3 x 45 is 135, so 500 off is left out and the box says why", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(500));
+    render(<NewQuoteHarness />);
+    await pasteAndDraft();
+    await waitFor(() => expect(formState().items.some((i) => i.productId === "p_sponge")).toBe(true));
+    expect(formState().discountValue).toBe("");
+    expect(screen.getByRole("status").textContent).toMatch(/left out the 500 off/i);
+    expect(screen.getByRole("status").textContent).not.toMatch(/and 500 off/i);
+  });
+
+  it("New quote: 35 off 135 is kept", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(35));
+    render(<NewQuoteHarness />);
+    await pasteAndDraft();
+    await waitFor(() => expect(formState()).toMatchObject({ discountType: "FIXED", discountValue: "35" }));
+    expect(screen.getByRole("status").textContent).toMatch(/and 35 off/i);
+  });
+
+  it("New quote: the lines the owner already has count toward the total", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(200));
+    render(<NewQuoteHarness />);
+    fireEvent.change(screen.getByPlaceholderText("Item description"), { target: { value: "Owner's own line" } });
+    const numbers = () => screen.getAllByRole("spinbutton");
+    fireEvent.change(numbers()[0], { target: { value: "1" } });
+    fireEvent.change(numbers()[1], { target: { value: "100" } });
+    await pasteAndDraft();
+    // 100 + 135 = 235: 200 off fits.
+    await waitFor(() => expect(formState()).toMatchObject({ discountType: "FIXED", discountValue: "200" }));
+  });
+
+  it("New invoice: 500 off 135 is left out and the box says why", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(500));
+    render(<NewInvoicePage />);
+    await pasteAndDraft();
+    await waitFor(() => expect((screen.getAllByPlaceholderText("Item description")[0] as HTMLInputElement).value).toBe("Sponge cake"));
+    const discount = screen.getAllByRole("spinbutton").at(-1) as HTMLInputElement;
+    expect(discount.value).not.toBe("500");
+    expect(screen.getByRole("status").textContent).toMatch(/left out the 500 off/i);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS review round 1 (correctness)               */
+/* ------------------------------------------------------------------ */
+
+describe("minors review COR-1: a number after at/about/around is a time only where it is said as one", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["it takes about 2 hours", null],
+    ["around 10 minutes late", null],
+    ["about 3 weeks ago i came, can i come saturday", null],
+    ["we will be about 5 kids and 2 adults on saturday", null],
+    ["at 3 years old", null],
+    ["2 kids haircuts at 5 each", null],
+    ["at 4 per head", null],
+    ["at 2 locations", null],
+    ["at 10 to 3", null],
+    // Said as a time: still read.
+    ["saturday at 3", "15:00"],
+    ["at 3, saturday", "15:00"],
+    ["at 3 on saturday", "15:00"],
+    ["at 3 or 4", "15:00"],
+    ["at 3 tomorrow please", "15:00"],
+    ["at 4 saturday", "16:00"],
+    ["around 3 o'clock", "15:00"],
+    ["around 4?", "16:00"],
+  ])("%s", (text, time) => {
+    expect(readBookingWhen(text, wed).time).toBe(time);
+  });
+});
+
+describe("minors review COR-2/COR-3: the first time said wins; 12 can be midnight", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it("the time asked for comes before a time told about", () => {
+    expect(readBookingWhen("can i come at 4? last time i came at 2:30 it was full", wed).time).toBe("16:00");
+    expect(readBookingWhen("10:30 please, not 2pm", wed).time).toBe("10:30");
+  });
+  it("12 is midnight when noon is outside the hours and midnight inside", () => {
+    expect(readBookingWhen("friday at 12", wed, { fri: { open: "18:00", close: "02:00" } }).time).toBe("00:00");
+    expect(readBookingWhen("friday 12:30", wed, { fri: { open: "18:00", close: "02:00" } }).time).toBe("00:30");
+  });
+});
+
+describe("minors review COR-7: more refusals before a date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["I'm not coming monday, tuesday?", "2026-12-08"],
+    ["don't do saturday, friday ok", "2026-12-04"],
+    ["saturday doesn't work, friday", "2026-12-05"], // a refusal after the date is not read: unchanged
+    ["monday isn't working, not going friday either, saturday", "2026-12-07"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+describe("minors review COR-5: the lines' total is worked out in cents, as the form and the server do", () => {
+  it("3 x 0.70 is 2.10, so 2.10 off fits", async () => {
+    const { subtotalWithDraft, discountThatFits } = await import("@/components/key/paste-message-box");
+    const total = subtotalWithDraft([], [{ productId: null, description: "Sticker", quantity: 3, unitPrice: 0.7 }], []);
+    expect(total).toBe(2.1);
+    expect(discountThatFits({ type: "FIXED", value: 2.1 }, total).discount).toEqual({ type: "FIXED", value: 2.1 });
+    expect(subtotalWithDraft([{ quantity: "1.5", unitPrice: "3.33" }], [], [])).toBe(5);
+  });
+});
+
+describe("minors review SEC-1: durations and prices are not times", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    "I'll be there in about 5 minutes",
+    "about 2 hours long please",
+    "around 3 weeks from now",
+    "10 cupcakes at 5 each",
+    "at 4 euros each",
+  ])("%s", (text) => {
+    expect(readBookingWhen(text, wed).time).toBeNull();
+  });
+});
+
+describe("minors review SEC-2: a typed year far ahead is not a booking date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["on 31/12/99", null], // 2099, more likely a typo or 1999
+    ["on 03/04/2032", null],
+    ["on 03/04/2031", "2031-04-03"], // up to 5 years ahead
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS review round 2                              */
+/* ------------------------------------------------------------------ */
+
+describe("minors review round 2: the first time that reads is the one, and a refused or date-day number is not", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    // COR2-1: a number that does not read as a time does not hide a later time.
+    ["i can't do at 8, 3pm?", "15:00"],
+    ["at 8, no, 4pm", "16:00"],
+    ["at 8 tomorrow? or 2:30", "14:30"],
+    ["at 13, 3pm", "15:00"],
+    ["2 haircuts at 50, saturday at 3", "15:00"],
+    ["not at 8, at 3", "15:00"],
+    // SEC2 nit: a refused time is skipped, as a refused date is.
+    ["can't do 3pm, at 4 works", "16:00"],
+    ["not 2:30, 4pm", "16:00"],
+    // COR2-2: the day of a "D Month" date is not also an hour.
+    ["can we do the party at 5 june?", null],
+    ["deliver at 10 dec please", null],
+    // COR2-3: "for" after the hour says it is a time.
+    ["can you come at 3 for 2 people", "15:00"],
+  ])("%s", (text, time) => {
+    expect(readBookingWhen(text, wed).time).toBe(time);
+  });
+
+  it("the date of 'at 5 june' is still read", () => {
+    expect(readBookingWhen("can we do the party at 5 june?", wed).date).toBe("2027-06-05");
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS lane review B-1                             */
+/* ------------------------------------------------------------------ */
+
+describe("lane review B-1 (D-404 OQ-KPB-02): when both halves are inside the hours, PM wins", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  const all = (open: string, close: string) =>
+    Object.fromEntries(["sun", "mon", "tue", "wed", "thu", "fri", "sat"].map((d) => [d, { open, close }]));
+  it.each([
+    ["at 1", all("12:00", "02:00"), "13:00"],
+    ["at 10", all("10:00", "23:00"), "22:00"],
+    ["at 9", all("08:00", "21:30"), "21:00"],
+    ["at 6", all("06:00", "20:00"), "18:00"],
+    ["6:30", all("06:00", "20:00"), "18:30"],
+    ["at 1:15", all("12:00", "02:00"), "13:15"],
+    // 12: noon when inside, also when midnight is inside too.
+    ["at 12", all("10:00", "02:00"), "12:00"],
+    ["12:30", all("10:00", "02:00"), "12:30"],
+    // Only the written half inside: as written.
+    ["at 10", all("09:00", "18:00"), "10:00"],
+    ["at 1", all("18:00", "02:00"), "01:00"],
+    // Explicit forms are as written.
+    ["at 10am", all("10:00", "23:00"), "10:00"],
+    ["at 09:00", all("08:00", "21:30"), "09:00"],
+  ])("%s", (text, hours, time) => {
+    expect(readBookingWhen(text, wed, hours).time).toBe(time);
   });
 });

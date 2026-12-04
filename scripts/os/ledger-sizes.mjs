@@ -63,6 +63,9 @@ export const LEDGERS = [
   { name: 'prisma.paged_order_allow_listed', file: 'apps/server/src/core/prisma/paged-order-census.spec.ts', constant: 'ALLOW_LISTED', kind: 'object-keys', direction: 'shrink' },
   { name: 'tenant.acknowledged_unindexed', file: 'apps/server/src/core/prisma/tenant-index-coverage.spec.ts', constant: 'ACKNOWLEDGED_UNINDEXED', kind: 'object-keys', direction: 'shrink' },
   { name: 'ai.direct_provider_census', file: 'apps/server/src/modules/ai/direct-provider-census.ts', constant: 'DIRECT_PROVIDER_CENSUS', kind: 'array-elements', direction: 'shrink' },
+  // GUARD-KEY-TOOL-SIGHT (K7): the stored-tool census's two shrink-only ceilings.
+  { name: 'ai.key_tool_sight_exemption_ceiling', file: 'apps/server/src/modules/ai/key-tool-sight-writers-census.spec.ts', constant: 'K7_EXEMPTION_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'ai.key_tool_sight_unreadable_hub_ceiling', file: 'apps/server/src/modules/ai/key-tool-sight-writers-census.spec.ts', constant: 'K7_UNREADABLE_HUB_DATA_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'ai.dispatcher_id_allowlist', file: 'apps/server/src/modules/ai/flow-dispatcher-tenant.spec.ts', constant: 'ID_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'ai.dispatcher_service_binds_allowlist', file: 'apps/server/src/modules/ai/flow-dispatcher-tenant.spec.ts', constant: 'SERVICE_BINDS_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'ai.dispatcher_relation_allowlist', file: 'apps/server/src/modules/ai/flow-dispatcher-tenant.spec.ts', constant: 'RELATION_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
