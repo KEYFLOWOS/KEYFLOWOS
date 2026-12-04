@@ -430,3 +430,52 @@ test('control: a workspace importer is a consumer, checked with its lockfile spe
 test('control: an unparsed snapshot header fails closed instead of inheriting the previous consumer', () => {
   assert.throws(() => lockConsumers(SNAP, SAMPLE_LOCK), /b@file/);
 });
+
+// ---- review round 2: partial versions, prereleases, peer-suffixed lines, alias values ----
+
+function failsOrThrows(fn) {
+  try {
+    return fn().length > 0;
+  } catch {
+    return true;
+  }
+}
+
+test('control: partial-version comparators are not misread (>7 is >=8.0.0, <=7 is <8.0.0, ^0 is <1.0.0)', () => {
+  const jsdom = [{ consumer: 'jsdom@29.1.1', dependency: 'undici', package: 'undici', declared: '^7.25.0' }];
+  assert.ok(
+    failsOrThrows(() => consumerFailures({ 'undici@>7': '^8.12.2' }, SNAP, jsdom)),
+    'a >7 key does not reach ^7.25.0 in pnpm; jsdom must not pass on it',
+  );
+  assert.ok(failsOrThrows(() => (applies('<=7', '^7.25.0') ? [] : ['no'])), '<=7 covers 7.x');
+  assert.deepEqual(interval('^0').hi, [1, 0, 0]);
+});
+
+test('control: prerelease versions fail closed', () => {
+  assert.throws(() => ver('7.30.1-rc.1'), /prerelease/);
+});
+
+const PEER_LOCK = [
+  "lockfileVersion: '9.0'",
+  'snapshots:',
+  '  a@1.0.0:',
+  '    dependencies:',
+  '      undici: 7.30.2(foo@1.0.0)',
+  '  b@1.0.0:',
+  '    optionalDependencies:',
+  '      undici8: undici@8.14.0(foo@1.0.0)',
+  '    transitivePeerDependencies:',
+  '      - foo',
+  '',
+].join('\n');
+
+test('control: dependency lines with a peer suffix are parsed, and unparsed ones fail closed', () => {
+  assert.deepEqual(lockConsumers(SNAP, PEER_LOCK), ['a@1.0.0|undici', 'b@1.0.0|undici8']);
+  const linked = PEER_LOCK.replace('undici: 7.30.2(foo@1.0.0)', 'tmp: link:../tmp');
+  assert.throws(() => lockConsumers(SNAP, linked), /tmp: link/);
+});
+
+test('control: an override whose value aliases a snapshot package is checked under any key', () => {
+  const b = floorFailures({ undici7: 'npm:undici@7.16.0' }, SNAP, []);
+  assert.equal(b.length, 1, `undici7 -> npm:undici@7.16.0 must fail (b): ${b.join('; ')}`);
+});
