@@ -32,8 +32,8 @@
  * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
  * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
  * with the real KeyActionProposalService.create (its sight check is its first statement). Stand-ins: the workload
- * aggregator (returns one overloaded member), the event emitter, the agent state machine and the BullMQ queue
- * (recorded, never run), the autonomy orchestrator (holds every step for approval), and, in KTSW-04 only, the
+ * aggregator (returns one overloaded member), the event emitter, the agent state machine, the timeline and the BullMQ
+ * queue (recorded, never run), the autonomy orchestrator (holds every step for approval), and, in KTSW-04 only, the
  * briefing's scans (spied to return planted cards).
  *
  * FIXTURES: prefix `v67g_` (test/helpers/fixture-prefixes.json), hard-deleted in beforeAll and afterAll.
@@ -138,7 +138,7 @@ beforeAll(async () => {
     proposalService: proposals,
     flowOrchestrator: {},
     executionLog: {},
-    timeline: {},
+    timeline: { recordEvent: vi.fn(async () => undefined) },
     queue: { enqueuePlanStep: vi.fn(async (job: unknown) => { enqueued.push(job); }) },
     stateMachine: { transition: vi.fn(async () => undefined) },
   }) as PlanExecutorService;

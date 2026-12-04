@@ -3,7 +3,8 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiMemoryService } from './ai-memory.service';
 import { getToolByName } from './flow-tool-registry';
-import { v1ToolRefusalReason, v1ToolRefusalReasonForInvocation } from './v1-tool-allowlist';
+import { v1ToolRefusalReason } from './v1-tool-allowlist';
+import { keyToolSightInvocationRefusal } from './key-tool-sight';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
 // W6-LOG-ADDRESSES-AND-DOCS repair (9B-D2, review SEC-W6LOG-1): redactContactDetails
 // redacts addresses (the shared redactAddresses) and phone-shaped numbers.
@@ -527,7 +528,9 @@ export class AiOversightService {
     planStepId?: string;
     module?: string;
   }) {
-    const v1Refusal = v1ToolRefusalReasonForInvocation(data.toolName, data.inputPayload);
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals and this business's tool sight, as the
+    // proposal writer checks them, so a tool v1 hides from the business is never put to it for approval here.
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, data.toolName, data.inputPayload);
     if (v1Refusal) {
       throw new ForbiddenException(v1Refusal);
     }

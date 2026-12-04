@@ -1,7 +1,8 @@
-import { Injectable, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PlannerService } from './planner.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { resolveKeyToolSight } from './key-tool-sight';
 
 export interface WorkflowTemplate {
   key: string;
@@ -112,19 +113,44 @@ export class WorkflowTemplateService {
     if (!template) throw new Error(`Workflow template '${templateKey}' not found`);
 
     // Resolve dependencies: convert dependsOnOrders (1-based) to step IDs
-    const stepsWithDeps = template.steps.map((step, idx) => ({
+    const stepsWithDeps = template.steps.map((step) => ({
       ...step,
       dependsOn: [] as string[], // Will be populated after creation
     }));
 
     // Build input payloads with overrides
-    const resolvedSteps = stepsWithDeps.map(step => {
+    const payloadSteps = stepsWithDeps.map(step => {
       const payload = { ...step.inputPayload };
       if (overrides?.contactId) payload.contactId = overrides.contactId;
       if (overrides?.projectId) payload.projectId = overrides.projectId;
       if (overrides?.amount) payload.amount = overrides.amount;
       return { ...step, inputPayload: payload };
     });
+
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a step whose tool this business does not see (a module v1
+    // hides from it, or a v1 removal) is not stored, and neither is a step that depends on a dropped one (followed to
+    // a fixed point). A template with no step left answers 400. Tool names the registry does not list are left as
+    // they are (FU-WORKFLOW-TEMPLATE-TOOLS decides them).
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const dropped = new Set<number>();
+    for (let changed = true; changed; ) {
+      changed = false;
+      for (const step of payloadSteps) {
+        if (dropped.has(step.order)) continue;
+        const refused = step.toolName ? toolSight.refusal(step.toolName, step.inputPayload) !== null : false;
+        if (refused || step.dependsOnOrders.some((o) => dropped.has(o))) {
+          dropped.add(step.order);
+          changed = true;
+        }
+      }
+    }
+    const resolvedSteps = payloadSteps.filter((step) => !dropped.has(step.order));
+    if (resolvedSteps.length === 0) {
+      throw new BadRequestException(`Workflow template '${template.name}' has no step this business can use`);
+    }
 
     const maxRiskTier = resolvedSteps.reduce((max, s) => Math.max(max, s.riskTier), 1);
 

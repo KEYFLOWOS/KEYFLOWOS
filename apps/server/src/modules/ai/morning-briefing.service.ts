@@ -7,6 +7,7 @@ import { RoleEngineService, BusinessRole } from './role-engine.service';
 import { AiOversightService } from './ai-oversight.service';
 import { WorkloadAggregatorService } from './workload-aggregator.service';
 import { filterVisibleActivity, type TimelineViewer } from '../timeline/timeline-visibility';
+import { resolveKeyToolSight } from './key-tool-sight';
 
 export interface BriefingCard {
   stepOrder: number;
@@ -126,11 +127,20 @@ export class MorningBriefingService implements OnModuleInit {
       }
     }
 
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a card whose tool this business does not see (a module v1
+    // hides from it, or a v1 removal) is dropped before the top 10 are chosen, so it is never stored as an approved
+    // step, shown, or run, and takes no place. The sight is resolved once (fail-closed on a failed read).
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const visibleCards = cards.filter((card) => toolSight.refusal(card.toolName, card.args) === null);
+
     // Sort by impact score descending
-    cards.sort((a, b) => b.impactScore - a.impactScore);
+    visibleCards.sort((a, b) => b.impactScore - a.impactScore);
 
     // Take top 10
-    const topCards = cards.slice(0, 10);
+    const topCards = visibleCards.slice(0, 10);
 
     if (topCards.length === 0) {
       this.logger.log(`No briefing cards generated for business ${businessId}`);
