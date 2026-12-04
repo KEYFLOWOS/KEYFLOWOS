@@ -3,6 +3,8 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { PlannerService } from './planner.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { resolveKeyToolSight } from './key-tool-sight';
+import { getToolByName } from './flow-tool-registry';
+import { V1_HIDDEN_MODULES, type V1HiddenModule } from '@keyflow/shared';
 
 export interface WorkflowTemplate {
   key: string;
@@ -142,7 +144,13 @@ export class WorkflowTemplateService {
         if (dropped.has(step.order)) continue;
         // The executor runs `toolName ?? action`, so a step with no tool is judged by its action (review round 1).
         const runs = step.toolName ?? step.action;
-        const refused = runs ? toolSight.refusal(runs, step.inputPayload) !== null : false;
+        let refused = runs ? toolSight.refusal(runs, step.inputPayload) !== null : false;
+        // A tool the registry does not list has no known effect, so in a module v1 hides it needs the module's full
+        // sight (review round 2); unregistered names in a v1 core module are left to FU-WORKFLOW-TEMPLATE-TOOLS.
+        const hidden = step.module ? (V1_HIDDEN_MODULES as readonly V1HiddenModule[]).find((m) => m.key === step.module) : undefined;
+        if (!refused && step.toolName && !getToolByName(step.toolName) && hidden && toolSight.moduleSight(hidden) !== 'full') {
+          refused = true;
+        }
         if (refused || step.dependsOnOrders.some((o) => dropped.has(o))) {
           dropped.add(step.order);
           changed = true;

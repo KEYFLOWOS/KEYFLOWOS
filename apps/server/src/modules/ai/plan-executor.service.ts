@@ -442,14 +442,20 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
       }
       this.logger.error(`Failed to create proposal for plan step ${step.id}: ${message}`);
       // Fallback to legacy governance item so the plan does not silently stall
-      await this.governance.createApprovalItem(businessId, {
-        toolName,
-        title: `Plan step: ${step.action}`,
-        description: step.description ?? undefined,
-        inputPayload: step.inputPayload,
-        planId,
-        planStepId: step.id,
-      });
+      try {
+        await this.governance.createApprovalItem(businessId, {
+          toolName,
+          title: `Plan step: ${step.action}`,
+          description: step.description ?? undefined,
+          inputPayload: step.inputPayload,
+          planId,
+          planStepId: step.id,
+        });
+      } catch (fallbackErr: unknown) {
+        // The legacy writer refused it too (review round 2): fail the step with that refusal, and go on.
+        if (fallbackErr instanceof ForbiddenException) return fallbackErr.message;
+        throw fallbackErr;
+      }
     }
     return null;
   }

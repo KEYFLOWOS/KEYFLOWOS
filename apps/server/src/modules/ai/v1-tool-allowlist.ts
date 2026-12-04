@@ -335,6 +335,16 @@ function ownProp(obj: Record<string, unknown>, key: string): unknown {
   return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
 }
 
+/** The arguments an invocation node carries beside its tool name (the first object-valued argument container). */
+const V1_INVOCATION_ARG_KEYS = ['inputPayload', 'toolParams', 'params', 'args', 'arguments', 'input', 'parameters'] as const;
+function invocationArgsOf(obj: Record<string, unknown>): unknown {
+  for (const key of V1_INVOCATION_ARG_KEYS) {
+    const value = ownProp(obj, key);
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  }
+  return undefined;
+}
+
 function isTraversableObject(value: unknown): value is object {
   if (!value || typeof value !== 'object') return false;
   if (value instanceof Date || value instanceof RegExp || ArrayBuffer.isView(value)) {
@@ -375,11 +385,13 @@ export function v1ToolRefusalReasonForInvocation(
   /**
    * KEY-TOOL-DOMAIN-HIDE: the per-name check applied to every name the walk finds. Defaults to the unconditional
    * v1 removals; a proposal or plan-step writer passes its business's sight (`KeyToolSight.refusal`).
+   * GUARD-KEY-TOOL-SIGHT (review round 2): it is also given the arguments found beside the name (the outer name gets
+   * the payload; a nested name its sibling argument container), so a check can apply the argument gates.
    */
-  nameRefusal: (name: string) => string | null = v1ToolRefusalReason,
+  nameRefusal: (name: string, args?: unknown) => string | null = v1ToolRefusalReason,
 ): string | null {
   if (typeof toolOrActionName === 'string') {
-    const direct = nameRefusal(toolOrActionName);
+    const direct = nameRefusal(toolOrActionName, payload);
     if (direct) return direct;
   }
   if (!isTraversableObject(payload)) {
@@ -428,9 +440,10 @@ export function v1ToolRefusalReasonForInvocation(
     let explicitlyNamesWrapper = false;
     let resolvedConcreteTool = false;
 
+    const siblingArgs = invocationArgsOf(obj);
     const toolNameVal = ownProp(obj, 'toolName');
     if (typeof toolNameVal === 'string' && toolNameVal.trim() !== '') {
-      const refusal = nameRefusal(toolNameVal);
+      const refusal = nameRefusal(toolNameVal, siblingArgs);
       if (refusal) return refusal;
       if (isWrapperToolName(toolNameVal)) {
         nodeInWrapper = true;
@@ -441,7 +454,7 @@ export function v1ToolRefusalReasonForInvocation(
     }
     const actionTypeVal = ownProp(obj, 'actionType');
     if (typeof actionTypeVal === 'string' && actionTypeVal.trim() !== '') {
-      const refusal = nameRefusal(actionTypeVal);
+      const refusal = nameRefusal(actionTypeVal, siblingArgs);
       if (refusal) return refusal;
       if (isWrapperToolName(actionTypeVal)) {
         nodeInWrapper = true;
@@ -458,7 +471,7 @@ export function v1ToolRefusalReasonForInvocation(
       for (const aliasKey of V1_WRAPPER_ALIAS_TOOL_KEYS) {
         const aliasVal = ownProp(obj, aliasKey);
         if (typeof aliasVal === 'string' && aliasVal.trim() !== '') {
-          const refusal = nameRefusal(aliasVal);
+          const refusal = nameRefusal(aliasVal, siblingArgs);
           if (refusal) return refusal;
           if (isWrapperToolName(aliasVal)) {
             explicitlyNamesWrapper = true;

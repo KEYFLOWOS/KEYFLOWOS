@@ -26,6 +26,11 @@
  * the function that makes it. Data of a model the census cannot read is counted only for the models that carry plans
  * or KEY rows (`unresolvedCarriers`), and is then pinned in `K7_UNREADABLE_HUB_DATA`. A write inside a named nested
  * arrow is checked against that arrow, not its outer function (fails closed: a false alarm, never a false pass).
+ * A delegate is followed through a property access or literal element access by its delegate name, a variable or
+ * class property that holds one, and destructuring; a delegate passed as an argument to another function, or reached
+ * through a non-literal key (`tx[model]`), is not. Today the only such write is
+ * `KeyCortexActionsService.handleUpdateCrm` (`prisma[modelName].update` over a fixed map of lead, contact, deal and
+ * customer, none a KEY model or a plan carrier); `FlowOrchestratorService.idWithinBusiness` reads only.
  * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
  * exact check for each site, and the behaviour of the fixed writers is proved on real Postgres
  * (`test/key-tool-sight-writers.integration.test.ts`).
@@ -78,6 +83,8 @@ export interface SchemaModel {
   fields: Map<string, string>;
   /** Field names whose column is `tool_name` (by name or by `@map`). */
   toolNameFields: string[];
+  /** Field name -> column name (`@map`, else the field name). */
+  columns: Map<string, string>;
 }
 
 export interface SchemaIndex {
@@ -111,7 +118,7 @@ export function parseSchema(schemaText: string): SchemaIndex {
     const line = raw.replace(/\/\/.*$/, '').trim();
     if (!current) {
       const m = /^model\s+(\w+)\s*\{/.exec(line);
-      if (m) current = { name: m[1], table: m[1], fields: new Map(), toolNameFields: [] };
+      if (m) current = { name: m[1], table: m[1], fields: new Map(), toolNameFields: [], columns: new Map() };
       continue;
     }
     if (line.startsWith('}')) {
@@ -133,6 +140,7 @@ export function parseSchema(schemaText: string): SchemaIndex {
       owningRelations.set(current.name, set);
     }
     const column = /@map\(\s*"([^"]+)"\s*\)/.exec(line)?.[1] ?? field[1];
+    current.columns.set(field[1], column);
     if (field[1] === 'toolName' || field[1] === 'tool_name' || column === 'tool_name') {
       current.toolNameFields.push(field[1]);
     }
@@ -221,7 +229,11 @@ function unwrapExpr(expr: ts.Expression): ts.Expression {
 function staticKey(node: ts.PropertyName | ts.Expression): string | null {
   if (ts.isIdentifier(node) || ts.isPrivateIdentifier(node)) return node.text;
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isComputedPropertyName(node)) return staticKey(unwrapExpr(node.expression));
+  if (ts.isComputedPropertyName(node)) {
+    // Only a literal is a static key: `{ [k]: v }` names whatever `k` holds (review round 2).
+    const inner = unwrapExpr(node.expression);
+    return ts.isStringLiteral(inner) || ts.isNoSubstitutionTemplateLiteral(inner) || ts.isNumericLiteral(inner) ? inner.text : null;
+  }
   return null;
 }
 
@@ -270,6 +282,26 @@ function enclosingFunction(node: ts.Node, sf: ts.SourceFile): { node: ts.Node; l
  * What an expression is known to hold: object literals, plus properties assigned to a variable after it was declared
  * (`data.steps = ...`) and objects merged into it (`Object.assign(data, extra)`), and whether any part is unknown.
  */
+/** Whether `outer` is `inner` or one of its ancestors. */
+function isAncestor(outer: ts.Node, inner: ts.Node): boolean {
+  for (let p: ts.Node | undefined = inner; p; p = p.parent) if (p === outer) return true;
+  return false;
+}
+
+function depthOf(node: ts.Node): number {
+  let d = 0;
+  for (let p: ts.Node | undefined = node; p; p = p.parent) d += 1;
+  return d;
+}
+
+/** The node a declaration is visible in: its block, function, loop, or the file. */
+function blockScopeOf(node: ts.Node): ts.Node {
+  for (let p: ts.Node | undefined = node.parent; p; p = p.parent) {
+    if (ts.isBlock(p) || ts.isSourceFile(p) || ts.isModuleBlock(p) || ts.isCaseBlock(p) || ts.isForStatement(p) || ts.isFunctionLike(p)) return p;
+  }
+  return node.getSourceFile();
+}
+
 type Resolved = {
   objects: ts.ObjectLiteralExpression[];
   unresolved: boolean;
@@ -293,8 +325,18 @@ const TOOL_IDENTITY_FIELDS: Readonly<Record<string, readonly string[]>> = {
 class FileScanner {
   readonly writes: Omit<KeyToolWrite, 'checksBefore'>[] = [];
   private readonly writeNodes: { write: Omit<KeyToolWrite, 'checksBefore'>; call: ts.Node }[] = [];
-  private readonly declarations = new Map<string, ts.Expression[]>();
+  /**
+   * Every binding of a name, with the scope it is visible in and what it was given: a variable's initializer, or null
+   * for a value the census cannot know (a parameter, a destructured name, a for-of / for-in variable, a catch
+   * variable, a variable declared with no initializer). A use reads the bindings of the nearest scope that holds it
+   * (review round 2: a name is no longer matched across the whole file).
+   */
+  private readonly bindings = new Map<string, { scope: ts.Node; init: ts.Expression | null }[]>();
+  /** `x = value` assignments, per name and the function they are made in. */
+  private readonly assignments = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
   private readonly aliases = new Map<string, string>();
+  /** Class properties that hold a delegate, read as `this.<name>`. */
+  private readonly thisAliases = new Map<string, string>();
   private readonly localFunctions = new Map<string, ts.Node>();
   /**
    * Mutations, per variable name and the function they are made in (a variable is matched by name, so a mutation
@@ -323,12 +365,35 @@ class FileScanner {
     return this.writeNodes.map(({ write, call }) => ({ ...write, checksBefore: this.checksBefore(call) }));
   }
 
+  private bind(name: ts.BindingName, scope: ts.Node, init: ts.Expression | null): void {
+    if (ts.isIdentifier(name)) {
+      const list = this.bindings.get(name.text) ?? [];
+      list.push({ scope, init });
+      this.bindings.set(name.text, list);
+      return;
+    }
+    for (const el of name.elements) {
+      if (ts.isBindingElement(el)) this.bind(el.name, scope, null);
+    }
+  }
+
   private collectDeclarations(node: ts.Node): void {
+    if (ts.isVariableDeclaration(node)) {
+      const list = node.parent;
+      const loop = list && list.parent && (ts.isForOfStatement(list.parent) || ts.isForInStatement(list.parent));
+      const scope = loop ? list.parent : blockScopeOf(node);
+      this.bind(node.name, scope, loop ? null : node.initializer ?? null);
+    }
+    if (ts.isParameter(node) && node.parent) this.bind(node.name, node.parent, null);
+    if (ts.isCatchClause(node) && node.variableDeclaration) this.bind(node.variableDeclaration.name, node, null);
+    if (ts.isPropertyDeclaration(node) && node.initializer) {
+      // A delegate held in a class property (`private steps = this.prisma.client.aiPlanStep`), read as `this.steps`.
+      const key = staticKey(node.name);
+      const model = this.delegateModel(node.initializer);
+      if (key && model) this.thisAliases.set(key, model);
+    }
     if (ts.isVariableDeclaration(node) && node.initializer) {
       if (ts.isIdentifier(node.name)) {
-        const list = this.declarations.get(node.name.text) ?? [];
-        list.push(node.initializer);
-        this.declarations.set(node.name.text, list);
         const model = this.delegateModel(node.initializer);
         if (model) this.aliases.set(node.name.text, model);
         if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
@@ -343,9 +408,12 @@ class FileScanner {
       }
     }
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
-      const list = this.declarations.get(node.left.text) ?? [];
-      list.push(node.right);
-      this.declarations.set(node.left.text, list);
+      const list = this.assignments.get(node.left.text) ?? [];
+      list.push({ scope: enclosingFunction(node, this.sf).node, value: node.right });
+      this.assignments.set(node.left.text, list);
+      // A delegate assigned to a variable after it was declared (`d = tx.aiPlanStep`).
+      const model = this.delegateModel(node.right);
+      if (model) this.aliases.set(node.left.text, model);
     }
     // Data built by mutation (security review, round 1): `x.key = v` adds a property; anything else written into `x`
     // (`x[k] = v` with a computed key, `x.a.b = v`) makes `x` unknown.
@@ -398,6 +466,10 @@ class FileScanner {
   private delegateModel(expr: ts.Expression): string | null {
     const n = unwrapExpr(expr);
     if (ts.isIdentifier(n)) return this.aliases.get(n.text) ?? null;
+    if (ts.isPropertyAccessExpression(n) && unwrapExpr(n.expression).kind === ts.SyntaxKind.ThisKeyword) {
+      const held = this.thisAliases.get(n.name.text);
+      if (held) return held;
+    }
     const name = memberName(n);
     return name ? this.schema.delegateToModel.get(name) ?? null : null;
   }
@@ -422,9 +494,15 @@ class FileScanner {
       }
     } else if (ts.isIdentifier(n)) {
       if (n.text === 'undefined') return out;
-      const decls = this.declarations.get(n.text);
-      if (!decls || decls.length === 0) return unknown();
-      for (const d of decls) merge(this.resolve(d, depth + 1, seen));
+      const visible = (this.bindings.get(n.text) ?? []).filter((b) => isAncestor(b.scope, n));
+      if (visible.length === 0) return unknown();
+      const nearest = visible.reduce((a, b) => (depthOf(b.scope) > depthOf(a.scope) ? b : a)).scope;
+      const own = visible.filter((b) => b.scope === nearest);
+      if (own.some((b) => b.init === null)) out.unresolved = true;
+      for (const b of own) if (b.init) merge(this.resolve(b.init, depth + 1, seen));
+      for (const a of this.assignments.get(n.text) ?? []) {
+        if (isAncestor(a.scope, n) || isAncestor(nearest, a.scope)) merge(this.resolve(a.value, depth + 1, seen));
+      }
       const scope = enclosingFunction(n, this.sf).node;
       for (const m of this.assignedProps.get(n.text) ?? []) if (m.scope === scope) out.extras.push({ key: m.key, value: m.value });
       for (const m of this.assignedSpreads.get(n.text) ?? []) if (m.scope === scope) out.spreads.push(m.value);
@@ -546,12 +624,12 @@ class FileScanner {
   }
 
   /** Walks a `data` value of `model`, following relation fields to nested writes. */
-  private walkData(call: ts.Node, model: string, data: ts.Expression | undefined, path: string, depth: number): void {
+  private walkData(call: ts.Node, model: string, data: ts.Expression | undefined, path: string, depth: number, skip?: string): void {
     if (!data || depth > 10) return;
     const schemaModel = this.schema.models.get(model);
     const { props, unresolved } = this.properties(data);
     // A spread or value the census cannot read, at any depth (correctness review, round 1): counted, never dropped.
-    if (unresolved) this.recordUnresolved(call, data, model, path);
+    if (unresolved) this.recordUnresolved(call, data, model, path, skip);
     for (const { key, value } of props) {
       const related = schemaModel?.fields.get(key);
       if (!related || !this.schema.models.has(related)) continue;
@@ -624,16 +702,20 @@ class FileScanner {
     const arg = node.arguments[0];
     const label = `${delegate}.${method}`;
     if (this.keyModels.has(model)) {
+      const data = this.prop(arg, 'data');
       if (isCreate) this.record(node, node, model, label);
-      else if (this.setsToolName(model, this.prop(arg, 'data').value)) this.record(node, node, model, `${label} (sets a tool field)`);
+      else if (this.properties(arg).unresolved || data.unresolved) this.record(node, node, model, `${label} (unreadable argument)`);
+      else if (this.setsToolName(model, data.value)) this.record(node, node, model, `${label} (sets a tool field)`);
       if (method === 'upsert' && this.setsToolName(model, this.prop(arg, 'update').value)) {
         this.record(node, node, model, `${label} (update sets a tool field)`);
       }
     }
     if (!this.schema.reachesKeyModel.has(model)) return;
+    // A KEY model's own unreadable write is recorded above; here only the other KEY models it could reach count.
+    const self = this.keyModels.has(model) ? model : undefined;
     const { unresolved } = this.properties(arg);
     if (unresolved) {
-      this.recordUnresolved(node, node, model, label);
+      this.recordUnresolved(node, node, model, label, self);
       return;
     }
     if (method === 'upsert') {
@@ -641,9 +723,16 @@ class FileScanner {
       this.walkData(node, model, this.prop(arg, 'update').value, `${delegate}.upsert.update`, 0);
     } else {
       const data = this.prop(arg, 'data');
-      if (data.unresolved) this.recordUnresolved(node, node, model, label);
-      this.walkData(node, model, data.value, delegate, 0);
+      if (data.unresolved) this.recordUnresolved(node, node, model, label, self);
+      this.walkData(node, model, data.value, delegate, 0, self);
     }
+  }
+
+  /** The columns a reader takes the tool from (TOOL_IDENTITY_FIELDS and the tool-name columns, through `@map`). */
+  private toolColumns(model: string): string[] {
+    const m = this.schema.models.get(model);
+    const fields = [...(m?.toolNameFields ?? []), ...(TOOL_IDENTITY_FIELDS[model] ?? ['toolName'])];
+    return [...new Set(fields.map((f) => m?.columns.get(f) ?? f))];
   }
 
   private visitSql(node: ts.Node): void {
@@ -659,8 +748,9 @@ class FileScanner {
       if (new RegExp(`\\b(?:INSERT\\s+INTO|MERGE\\s+INTO|COPY)\\s+${ident}`, 'i').test(sql)) {
         this.record(node, node, model, `raw SQL insert into ${table}`);
       }
-      if (new RegExp(`\\bUPDATE(?:\\s+ONLY)?\\s+${ident}[\\s\\S]*\\btool_name\\b`, 'i').test(sql)) {
-        this.record(node, node, model, `raw SQL update of ${table}.tool_name`);
+      const cols = this.toolColumns(model).join('|');
+      if (new RegExp(`\\bUPDATE(?:\\s+ONLY)?\\s+${ident}[\\s\\S]*\\b(?:${cols})\\b`, 'i').test(sql)) {
+        this.record(node, node, model, `raw SQL update of a tool column of ${table}`);
       }
     }
   }
@@ -819,7 +909,7 @@ export const K7_UNREADABLE_HUB_DATA: readonly K7Row[] = [
   ...hubRows('modules/connect/google-token.helper.ts', 'GoogleTokenHelper.getValidAccessToken', 2,
     'unreadable Business data: { [fields.access]: token, [fields.expiry]: date }, fields typed as the access-token and expiry column names'),
   ...hubRows('modules/identity/identity.service.ts', 'IdentityService.updateBusiness', 1,
-    'unreadable Business data: data[key] over typed profile DTO field lists (strings, string arrays, booleans, nullable trimmed strings), plus named scalar fields and metaData'),
+    'unreadable Business data: data[key] over typed profile DTO field lists (strings, string arrays, numbers, booleans, JSON columns such as businessHours and complianceData, nullable trimmed strings), plus named scalar fields and metaData; every key is a scalar or JSON column, never a relation'),
 ];
 /** Shrink-only: the number of functions in `K7_UNREADABLE_HUB_DATA`. */
 export const K7_UNREADABLE_HUB_DATA_CEILING = 4;
