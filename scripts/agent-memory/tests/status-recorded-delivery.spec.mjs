@@ -447,6 +447,12 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
       'No, S0-X is moot.',
       'Codex proposed this. "S0-X is moot." Rejected.',
       "Codex proposed this. 'S0-X is moot.' Rejected.",
+      'False, S0-X is moot.',
+      'We reject the claim that, e.g. `S0-X` is moot.',
+      'We reject the claim that, i.e. `S0-X` is moot.',
+      'WITHDRAWN by D-500. "`S0-X` is moot."',
+      'WITHDRAWN by D-500. `S0-X` is moot.',
+      '\u201c`S0-X` is moot.\u201d Rejected.',
     ].map((t) => [t, `| D-700 | ${t} | none |`]),
     // A qualifier in the effect cell belongs to the same ruling.
     ['a condition in the effect cell', '| D-700 | S0-X is moot | only if S0-A ships |'],
@@ -500,6 +506,11 @@ test('SRD-05e (F2): section (g) is the exact heading outside fenced blocks, and 
   assert.throws(() => build(p, { verification: v, buildMap: mapWith('<!--', 'end --> <!-- again', row, '-->') }), /section \(g\)/);
   assert.throws(() => build(p, { verification: v, buildMap: mapWith('   ## (h) Judge dispositions', row) }), /section \(g\)/);
   assert.throws(() => build(p, { verification: v, buildMap: mapWith('```', '    ```', row, '```') }), /section \(g\)/);
+  // Correctness re-review of 6cfe4046: a bare "##" and a setext heading close (g) too.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('##', row) }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('Appendix', '---', row) }), /section \(g\)/);
+  // A thematic break after a blank line is not a heading.
+  assert.equal(rowOf(build(p, { verification: v, buildMap: mapWith('', '---', '', row) }), 'S0-X').status, 'done');
   // A row under another ### heading in (g) is not a ruling.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Notes') }), /section \(g\)/);
 });
