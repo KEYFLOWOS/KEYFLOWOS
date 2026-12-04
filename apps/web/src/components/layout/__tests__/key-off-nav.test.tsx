@@ -6,9 +6,9 @@
  * the More menus (nav-config buildSections "key": Chat, Inbox, Worker, Autonomy, Modes, Data Inbox, Capture, shown
  * by the desktop More drawer, the mobile drawer and the module launcher) did not.
  *
- * The rule is the one useKeyEnabled sets (fail closed): the KEY rail link and the KEY section show only once GET
- * /identity/me has answered keyDisabled: false; while that read is in flight, when it fails and when it says
- * keyDisabled: true, neither renders.
+ * The rule is the one useKeyEnabled sets (fail closed): the KEY section shows only once GET /identity/me has
+ * answered keyDisabled: false; while that read is in flight, when it fails and when it says keyDisabled: true, it
+ * does not render. The rail's KEY link is gone in every state (owner ruling D-404 (1); KON-04).
  *
  * Mounted on the real sidebar, drawer and bottom nav with the real nav-config sections and the real client; only
  * `fetch` and the router are stubbed (the pattern of operations-nav-scope.test.tsx).

@@ -13,7 +13,6 @@ import {
   Lock,
   ChevronRight,
   ChevronDown,
-  Bot,
   LayoutGrid,
   User,
 } from "lucide-react";
@@ -22,7 +21,6 @@ import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import type { HubNavItem, NavItem, NavSection, DrawerSurface } from "@/lib/nav-config";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
 import { sectionsForDesktopMore } from "./key-nav";
-import { useKeyEnabled } from "@/hooks/use-key-enabled";
 
 interface DesktopSidebarProps {
   drawerSurface: DrawerSurface;
@@ -276,9 +274,7 @@ export function DesktopSidebar({
   // W7-WEB-OPS-SCOPE (D-40): no Purchasing entry for a member the server refuses operations; the cockpit stays (D-96).
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
-  const { enabled: keyEnabled } = useKeyEnabled();
   // KEY-JOURNEY-K (D-402 (7)): no KEY section in the desktop More menu, KEY on or off (off was D-368's rule).
-  // keyEnabled above still gates the rail's KEY link below (D-368); keep it.
   const visibleBuildSections = sectionsForDesktopMore(sectionsForOperationsAccess(buildSectionsIn, operationsAccess));
   const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
 
@@ -336,18 +332,7 @@ export function DesktopSidebar({
 
         <div className="w-8 h-[1px] bg-gradient-to-r from-transparent via-border to-transparent my-1" />
 
-        {/* V1-KEY-OFF-NAV (D-368): KEY's rail door only once the server said KEY is on (useKeyEnabled). */}
-        {keyEnabled && (
-          <Link
-            href="/app/key/chat"
-            className="w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all focus-ring"
-            aria-label="KEY"
-            onClick={() => setDrawerSurface(null)}
-          >
-            <Bot className="w-[18px] h-[18px]" aria-hidden="true" />
-            <span className="mt-0.5 text-[11px] leading-tight font-medium">KEY</span>
-          </Link>
-        )}
+        {/* D-404 (1): no KEY link on the rail; KEY opens from the header button or Ctrl+J / Cmd+J (D-263, journey K2). */}
 
         {(
           [
