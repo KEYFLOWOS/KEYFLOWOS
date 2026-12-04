@@ -666,3 +666,11 @@ test('control: a `>` after `|` is not a parent separator (pnpm DELIMITER_REGEX /
     parent: null,
   });
 });
+
+// ---- review round 4: malformed versions ----
+
+test('control: malformed versions fail closed (semver.validRange rejects them, so pnpm skips the key)', () => {
+  for (const bad of ['<8.0.', '8..0', '07.30.1', '7.1e1.0', '>=7.0.0 <8.0.']) {
+    assert.throws(() => interval(bad), /bad version/, bad);
+  }
+});
