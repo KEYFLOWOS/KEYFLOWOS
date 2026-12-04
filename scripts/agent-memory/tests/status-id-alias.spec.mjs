@@ -46,19 +46,20 @@ test('SIA-01: a commit naming the ledger row that aliases the plan id makes it d
   assert.deepEqual(r.evidence, ['11111111']);
 });
 
-test('SIA-01b: sibling plan ids on one row never count for each other; the row id counts for both', () => {
-  const p = plan(pk('A-ONE', { files: ['apps/server/s.ts'] }), pk('B-TWO', { files: ['apps/server/s.ts'] }));
+test('SIA-01b: sibling plan ids on one row never count for each other; the row id counts for each through its own paths', () => {
+  const p = plan(pk('A-ONE', { files: ['apps/server/s.ts', 'apps/server/a.ts'] }), pk('B-TWO', { files: ['apps/server/s.ts', 'apps/server/b.ts'] }));
   const l = ledgerOf(row('P444', ['A-ONE', 'B-TWO']));
   const sib = build(p, [c(1, 'fix(core): A-ONE only', ['apps/server/s.ts'])], l);
   assert.equal(rowOf(sib, 'A-ONE').status, 'done');
   assert.equal(rowOf(sib, 'A-ONE').via, undefined, 'a commit naming the plan id itself needs no via');
   assert.equal(rowOf(sib, 'B-TWO').status, 'todo', 'a commit naming a sibling plan id must not count');
-  const both = build(p, [c(2, 'fix(core): P444 R1', ['apps/server/s.ts'])], l);
+  // Round 2 (review 1, security F2): the shared row id needs a path only that packet holds (SIR-02).
+  const both = build(p, [c(2, 'fix(core): P444 R1', ['apps/server/a.ts', 'apps/server/b.ts'])], l);
   assert.equal(rowOf(both, 'A-ONE').status, 'done');
   assert.equal(rowOf(both, 'B-TWO').status, 'done');
 });
 
-test('SIA-02N: a commit that names no id counts for nothing, even when a wave merge brought it in (option D is off)', () => {
+test('SIA-02N: a commit that names no id counts for nothing without an admitted wave record listing the packet (option D needs the record: status-id-alias-r2)', () => {
   const p = plan(pk('X', { lane: 'web', files: ['apps/web/x.tsx'] }));
   const l = ledgerOf(row('V1-X-WEB-ROW', ['X']));
   const commits = [
