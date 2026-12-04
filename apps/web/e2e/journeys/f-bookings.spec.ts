@@ -194,8 +194,8 @@ async function depositBooking(request: APIRequestContext, owner: Tenant, b: Book
     deposit: true,
     amount: 30,
   });
-  // The public route draws the deposit invoice up as a DRAFT, which takes no payment (F4 asks for an
-  // issued one); the owner issues it here so this helper reaches what F7b and F7c test.
+  // The public route issues the deposit invoice (D-402 (5), F4). One it could not issue stays a DRAFT, which
+  // takes no payment; the owner issues it here so this helper reaches what F7b and F7c test.
   const deposit = await api<{ status: string }>(request, owner, "GET", `/commerce/businesses/${owner.businessId}/invoices/${booking.depositInvoiceId}`);
   if (deposit.status === "DRAFT") {
     await api(request, owner, "PATCH", `/commerce/invoices/${booking.depositInvoiceId}/status/sent`, { businessId: owner.businessId, status: "SENT" });
@@ -394,8 +394,14 @@ test.describe("journey F: take bookings", () => {
       const times = await offeredTimes(customer, b.staff.name, dayAhead(5));
       await pickTime(customer, times[0]);
       await customer.getByRole("button", { name: /^continue$/i }).filter({ visible: true }).first().click();
-      await expect(customer.getByText(/deposit/i).first()).toBeVisible();
-      await expect(customer.getByText(/30\.00/).first(), "25% of 120").toBeVisible();
+      // D-402 (8): read inside the checkout (the page's main region). Unscoped, the first /deposit/i is the page
+      // <title>, which carries the fixture's business name with the step title in it (RND-N section 1, F4).
+      const checkout = customer.getByRole("main");
+      await expect(checkout.getByText(/deposit/i).filter({ visible: true }).first()).toBeVisible();
+      await expect(checkout.getByText(/30\.00/).filter({ visible: true }).first(), "25% of 120").toBeVisible();
+      // D-402 (8): Place Order waits for the terms box (checkout-flow.tsx termsAccepted), as journey G ticks it.
+      await checkout.getByText(/i agree to the terms/i).filter({ visible: true }).first().click();
+      await expect(checkout.getByRole("checkbox", { name: /i agree to the terms/i })).toBeChecked();
       // The store books each service in the cart through the public booking route, which draws up the deposit.
       const placed = customer.waitForResponse((r) => r.request().method() === "POST" && /\/bookings\/public\/businesses\/[^/]+$/.test(new URL(r.url()).pathname));
       await customer.getByRole("button", { name: /place order/i }).first().click();
