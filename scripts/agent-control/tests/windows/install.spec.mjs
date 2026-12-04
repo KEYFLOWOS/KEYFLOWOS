@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS, yesNo } from '../helpers/powershell.mjs';
 
 const WORKER = 'scripts/agent-control/claude-worker.ps1';
 const INSTALL = 'scripts/agent-control/install-claude-worker.ps1';
@@ -143,8 +143,11 @@ test('Auto installs a Scheduled Task when allowed and falls back explicitly when
     const method = (r.out.match(/Installed via : (\w+)/) || [])[1];
     assert.ok(method === 'ScheduledTask' || method === 'Startup', r.out);
 
-    const taskExists = () =>
-      spawnSync('powershell', ['-NoProfile', '-Command', `if (Get-ScheduledTask -TaskName '${s.task}' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }`], { timeout: PS_TIMEOUT_MS }).status === 0;
+    // A probe that times out or fails is no answer and throws (yesNo): it must never read as "no task".
+    const taskExists = () => yesNo(
+      spawnSync('powershell', ['-NoProfile', '-Command', `if (Get-ScheduledTask -TaskName '${s.task}' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }`], { encoding: 'utf8', timeout: PS_TIMEOUT_MS }),
+      `does scheduled task ${s.task} exist (bounded at ${PS_TIMEOUT_MS / 1000} s)`,
+    );
 
     if (method === 'ScheduledTask') {
       assert.ok(taskExists(), 'the registered task must exist');

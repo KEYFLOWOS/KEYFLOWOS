@@ -62,7 +62,7 @@ function logTail(file) {
 function processes() {
   const run = IS_WINDOWS
     ? spawnSync('powershell', ['-NoProfile', '-Command', 'Get-Process powershell,pwsh,git,node -ErrorAction SilentlyContinue | Format-Table Id,ProcessName,StartTime -AutoSize | Out-String -Width 200'], { encoding: 'utf8', windowsHide: true, timeout: LISTING_TIMEOUT_MS })
-    : spawnSync('ps', ['-eo', 'pid,ppid,pgid,stat,etime,args'], { encoding: 'utf8', timeout: LISTING_TIMEOUT_MS });
+    : spawnSync('ps', ['-eo', 'pid,ppid,pgid,stat,etime,comm'], { encoding: 'utf8', timeout: LISTING_TIMEOUT_MS });
   const listing = (String(run.stdout || '').trim() || String(run.stderr || '').trim()).split(/\r?\n/).map((l) => l.slice(0, 200)).join('\n');
   return `--- processes still running${run.error ? ` (listing failed: ${run.error.code || run.error.message})` : ''}\n${listing}`;
 }

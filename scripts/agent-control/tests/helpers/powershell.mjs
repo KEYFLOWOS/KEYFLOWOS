@@ -33,12 +33,17 @@ if (!PS && process.env.KF_REQUIRE_POWERSHELL === '1') {
 export const TEST_TIMEOUT_MS = 300000;
 
 /**
- * The yes/no answer of a probe that exits 0 for yes and 1 for no.
- * RED: today's reading, `status === 0`.
+ * The yes/no answer of a spawnSync probe that exits 0 for yes and 1 for no (V1-FU-CI-WINDOWS-PROOF-HANG). Anything
+ * else is no answer and throws naming the probe: a timeout (status null, `error` ETIMEDOUT), a signal, another exit
+ * code, a spawn error. A bounded probe that timed out must never read as "no", or a negative assertion
+ * (`!taskExists()`) would pass on it. child-bounds.spec.mjs rule 4 keeps `.status` from being read off a call.
  */
 export function yesNo(run, what) {
-  void what;
-  return run.status === 0;
+  if (run.error) throw new Error(`${what}: the probe gave no answer (${run.error.code || run.error.message})`);
+  if (run.status === 0) return true;
+  if (run.status === 1) return false;
+  const how = run.status === null ? `signal ${run.signal}` : `exit ${run.status}`;
+  throw new Error(`${what}: the probe gave no answer (${how}): ${String(run.stderr || run.stdout || '').trim()}`);
 }
 
 /** node:test `skip` option for a PowerShell-backed proof. */
@@ -54,4 +59,4 @@ export function requireWindows(assert) {
   assert.ok(PS, 'Windows PowerShell must be available');
 }
 
-export default { PS, needsPowerShell, requireWindows, TEST_TIMEOUT_MS };
+export default { PS, needsPowerShell, requireWindows, TEST_TIMEOUT_MS, yesNo };
