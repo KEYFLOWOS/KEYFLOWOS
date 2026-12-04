@@ -230,6 +230,7 @@ export default function ContactHeader() {
             loading={savingEdit}
             initialValues={contactEdit.edit.initialValues}
             initialCustomFieldValues={contactEdit.edit.initialCustomFieldValues}
+            reservedCustomKeys={contactEdit.edit.reservedCustomKeys}
             // The form shows the custom fields of the business the edit writes to.
             businessId={contactEdit.businessId}
           />

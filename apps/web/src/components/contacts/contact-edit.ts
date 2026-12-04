@@ -32,10 +32,15 @@ export interface ContactEdit {
   /** The typed custom field values when it opened, by definition name. */
   initialCustomFieldValues: Record<string, unknown>;
   /**
-   * The entries of Contact.custom the form cannot show as text (objects the server keeps there, such as the
-   * relationship-health override). `custom` is written whole, so they are sent back as they were.
+   * The entries of Contact.custom the form does not offer as fields: the server's own keys (SERVER_OWNED_CUSTOM_KEYS)
+   * and anything that is not text, a number or a boolean. `custom` is written whole, so they are sent back as they
+   * were, and a free field may not take one of their names (customFieldKeyRefusal).
    */
   preservedCustom: Record<string, unknown>;
+  /** The names of the kept entries, for the form (one list per open edit, so its schema is built once). */
+  reservedCustomKeys: readonly string[];
+  /** Contact.custom as the form opened: an entry the member left as it was is written back with this value and type. */
+  openedCustom: Record<string, unknown>;
 }
 
 /** What an edit sends: the fields the member changed, in the update route's body. */
@@ -44,9 +49,60 @@ export type ContactUpdate = Omit<Parameters<typeof updateContact>[0], "businessI
 /** How saveContactEdit ended: sent and accepted, nothing to send, or refused by the server (and said). */
 export type ContactEditOutcome = "saved" | "unchanged" | "refused";
 
-/** Whether an entry of Contact.custom can be shown, and written back, as a text field. */
+/**
+ * The keys of Contact.custom the server writes or reads for itself (found by reading apps/server for writes into a
+ * contact's `custom`; the list and where each comes from are in RND-CONTACT-EDIT-DOOR.md, section 11). They are kept
+ * as they are and never offered as free custom fields: `custom` is written whole, so showing one as a text box would
+ * let any member with crm write change it and would write it back as text (a favourite read with `=== true` stopped
+ * being one; a referral credit was editable).
+ */
+export const SERVER_OWNED_CUSTOM_KEYS: ReadonlySet<string> = new Set([
+  // crm: the favourite toggle, the enrichment stamp, the manual relationship-health override
+  "isFavorite", "enrichment", "relationshipHealthOverride",
+  // read by the flow summary and the momentum birthday check
+  "leadScore", "birthday",
+  // conversion: referrals and their rewards, lead magnets, the sales rep
+  "referralCode", "referralSourceId", "referralRewardEarned", "referralRewardAmount", "referralRewardBalance",
+  "referralRewardsEarned", "referralRewardInvoiceId", "referralRewardReferrerId", "referralRewardReferrerAmount",
+  "leadMagnetSource", "leadMagnetConvertedAt", "salesRepId",
+  // public events: first-touch attribution
+  "firstSource", "utmMedium", "utmCampaign", "firstReferrer", "firstLandingPath",
+  // connect: where a form submission came from
+  "externalFormId", "submissionId", "googleFormId", "googleFormResponseId",
+]);
+
+/** Names an object would read as its own machinery, never as an entry. */
+const UNSAFE_KEYS: ReadonlySet<string> = new Set(["__proto__", "constructor", "prototype"]);
+
+/**
+ * Whether an entry of Contact.custom is offered as a free custom field: one the server does not own, holding text, a
+ * number or a boolean. Everything else (the server's keys, objects, lists, null, empty text) is kept as it is.
+ */
+function isOfferedEntry(key: string, value: unknown): boolean {
+  if (SERVER_OWNED_CUSTOM_KEYS.has(key) || UNSAFE_KEYS.has(key)) return false;
+  if (typeof value === "string") return value.trim() !== "";
+  return typeof value === "number" || typeof value === "boolean";
+}
+
+/** Whether the value of one of the form's own custom keys (a link, the referral) can be shown in its text field. */
 function isTextEntry(value: unknown): boolean {
   return value === null || value === undefined || typeof value === "string" || typeof value === "number" || typeof value === "boolean";
+}
+
+/** What the form says when a custom field is named after a key it must not write. */
+export const CUSTOM_KEY_REFUSAL = "This name is used by the system. Choose another name.";
+
+/**
+ * Why a free custom field may not have this name, or null when it may: the server's own keys, the keys the form has
+ * its own fields for, and (`kept`) the entries this customer holds that the form does not show. Writing one would
+ * replace a kept value with text.
+ */
+export function customFieldKeyRefusal(name: string, kept: Iterable<string> = []): string | null {
+  const key = name.trim();
+  if (!key) return null;
+  if (SERVER_OWNED_CUSTOM_KEYS.has(key) || UNSAFE_KEYS.has(key) || (RESERVED_CUSTOM_KEYS as readonly string[]).includes(key)) return CUSTOM_KEY_REFUSAL;
+  for (const keptKey of kept) if (keptKey === key) return CUSTOM_KEY_REFUSAL;
+  return null;
 }
 
 /** The form values for a stored customer, and the typed custom field values the detail read came with. */
@@ -54,10 +110,10 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
   const customObj = (c.custom && typeof c.custom === "object" && !Array.isArray(c.custom)) ? c.custom as Record<string, unknown> : {};
   const reservedKeys = new Set<string>(RESERVED_CUSTOM_KEYS);
   const customFields = Object.entries(customObj)
-    .filter(([k, value]) => !reservedKeys.has(k) && isTextEntry(value))
-    .map(([key, value]) => ({ key, value: String(value ?? "") }));
+    .filter(([k, value]) => !reservedKeys.has(k) && isOfferedEntry(k, value))
+    .map(([key, value]) => ({ key, value: String(value) }));
   const preservedCustom = Object.fromEntries(
-    Object.entries(customObj).filter(([k, value]) => !reservedKeys.has(k) && !isTextEntry(value)),
+    Object.entries(customObj).filter(([k, value]) => !reservedKeys.has(k) && !isOfferedEntry(k, value)),
   );
 
   const typedValues: Record<string, unknown> = {};
@@ -71,6 +127,8 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
     contactId: c.id,
     initialCustomFieldValues: typedValues,
     preservedCustom,
+    reservedCustomKeys: Object.keys(preservedCustom),
+    openedCustom: customObj,
     initialValues: {
       firstName: c.firstName || "", lastName: c.lastName || "",
       email: c.email || "", phone: c.phone || "",
@@ -115,14 +173,29 @@ function tagsOf(formData: ContactFormData): string[] {
   return formData.tags.split(",").map((t) => t.trim()).filter(Boolean);
 }
 
-/** What the form holds for Contact.custom: the social links, referral and next interaction, and the free custom fields. */
-function customOf(formData: ContactFormData): Record<string, unknown> {
+/**
+ * What the form holds for Contact.custom: the social links, referral and next interaction, and the free custom
+ * fields. With `opened` (an edit), an entry whose text is what the form opened with keeps the value and type it had
+ * (a stored `true` or `3` is not written back as "true" or "3"), and a field named after a kept key is left out.
+ */
+function customOf(formData: ContactFormData, opened?: { custom: Record<string, unknown>; kept: Record<string, unknown> }): Record<string, unknown> {
   const customData: Record<string, unknown> = {};
+  const put = (key: string, typed: string) => {
+    const was = opened && Object.prototype.hasOwnProperty.call(opened.custom, key) ? opened.custom[key] : undefined;
+    const unchanged = was !== undefined && was !== null && typeof was !== "object" && String(was).trim() === typed;
+    customData[key] = unchanged ? was : typed;
+  };
   for (const key of RESERVED_CUSTOM_KEYS) {
-    if (formData[key]) customData[key] = formData[key];
+    if (formData[key].trim()) put(key, formData[key].trim());
+    // One of these holding something its text field cannot show (not text) is kept, not dropped.
+    else if (opened && !isTextEntry(opened.custom[key])) customData[key] = opened.custom[key];
   }
   for (const cf of formData.customFields ?? []) {
-    if (cf.key.trim() && cf.value.trim()) customData[cf.key.trim()] = cf.value.trim();
+    const key = cf.key.trim();
+    if (!key || !cf.value.trim()) continue;
+    if (opened && customFieldKeyRefusal(key, Object.keys(opened.kept))) continue;
+    if (UNSAFE_KEYS.has(key)) continue;
+    put(key, cf.value.trim());
   }
   return customData;
 }
@@ -220,8 +293,10 @@ export function contactUpdateOf(edit: ContactEdit, formData: ContactFormData, ty
   const tags = tagsOf(formData);
   if (fingerprint(tags) !== fingerprint(tagsOf(before))) update.tags = tags;
 
-  const custom = customOf(formData);
-  if (fingerprint(custom) !== fingerprint(customOf(before))) update.custom = { ...edit.preservedCustom, ...custom };
+  const opened = { custom: edit.openedCustom, kept: edit.preservedCustom };
+  const custom = customOf(formData, opened);
+  // The kept entries last: nothing the form holds can replace one.
+  if (fingerprint(custom) !== fingerprint(customOf(before, opened))) update.custom = { ...custom, ...edit.preservedCustom };
 
   const changedTyped = Object.fromEntries(
     Object.entries(typedCustomFieldValues ?? {}).filter(([name, value]) => fingerprint(value) !== fingerprint(edit.initialCustomFieldValues[name])),

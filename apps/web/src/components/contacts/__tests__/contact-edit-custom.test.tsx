@@ -87,7 +87,7 @@ describe("(a) an untouched entry keeps its value and its type", () => {
 
   it("RED-BEFORE: a null or empty entry is not offered as a field, and is not dropped by another change", () => {
     const { initialValues } = openContactEdit(stored(custom), null);
-    expect(initialValues.customFields.map((f) => f.key).sort()).toEqual(["tier", "visits", "vip"]);
+    expect(initialValues.customFields.map((f) => f.key).sort()).toEqual(["tier", "vip", "visits"]);
   });
 
   it("RED-BEFORE: removing a free field removes that entry and nothing else", () => {

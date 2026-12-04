@@ -100,6 +100,7 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
     showAddForm, setShowAddForm,
     editingContact, setEditingContact,
     editingCustomFieldValues,
+    editingReservedCustomKeys,
     isPending,
     activeListId, setActiveListId,  setActiveListContactIds,
     searchInput, setSearchInput,
@@ -377,6 +378,7 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
             loading={isPending}
             initialValues={editingContact || undefined}
             initialCustomFieldValues={editingCustomFieldValues}
+            reservedCustomKeys={editingReservedCustomKeys}
             checkDuplicates={handleCheckDuplicates}
             // SEC-R015c-1 (R0-15d): the form shows the custom fields of the
             // business its submit writes to (handleSubmitContact), not whatever

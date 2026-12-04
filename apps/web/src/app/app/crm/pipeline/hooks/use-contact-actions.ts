@@ -582,6 +582,8 @@ export function useContactActions({
     showAddForm, setShowAddForm,
     editingContact: contactEdit?.initialValues ?? null,
     editingCustomFieldValues: contactEdit?.initialCustomFieldValues ?? NO_CUSTOM_FIELD_VALUES,
+    /** The custom entries of the customer being edited that the form keeps and does not show. */
+    editingReservedCustomKeys: contactEdit?.reservedCustomKeys,
     /** Only ever called with null, by the form's Cancel: the edit is over. */
     setEditingContact: useCallback((v: ContactFormData | null) => {
       if (!v) setContactEdit(null);

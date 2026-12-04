@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
@@ -35,7 +35,7 @@ import { validateEmail, validatePhone } from "@/lib/validators";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { ContactCustomFields } from "./contact-custom-fields";
-import { whatsappFollowsPhone } from "./contact-edit";
+import { customFieldKeyRefusal, whatsappFollowsPhone } from "./contact-edit";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   CONTACT_STATUSES,
@@ -92,6 +92,20 @@ const contactFormSchema = z.object({
   customFields: z.array(z.object({ key: z.string(), value: z.string() })),
 });
 
+/**
+ * The schema one open form validates with. `reservedCustomKeys` are the entries of this customer's custom data the
+ * form does not show; with the server's own keys they are names a free custom field may not take
+ * (customFieldKeyRefusal, FU-CONTACT-EDIT-DOOR).
+ */
+function contactFormSchemaFor(options: { reservedCustomKeys: readonly string[] }) {
+  return contactFormSchema.superRefine((data, ctx) => {
+    data.customFields.forEach((field, index) => {
+      const refusal = customFieldKeyRefusal(field.key, options.reservedCustomKeys);
+      if (refusal) ctx.addIssue({ code: "custom", message: refusal, path: ["customFields", index, "key"] });
+    });
+  });
+}
+
 export interface CustomFieldEntry {
   key: string;
   value: string;
@@ -116,7 +130,12 @@ interface ContactFormProps {
   checkDuplicates?: (data: ContactFormData) => Promise<DuplicateContact[]>;
   /** The business the contact belongs to; without it, the member's selected business (never biz_demo). */
   businessId?: string | null;
+  /** On an edit: the keys of the customer's custom data the form does not show (ContactEdit.preservedCustom). */
+  reservedCustomKeys?: readonly string[];
 }
+
+/** One list for "no kept keys", so the form's schema is not rebuilt on every render. */
+const NO_RESERVED_KEYS: readonly string[] = [];
 
 function SectionHeader({ label, icon: Icon, open, onToggle }: { label: string; icon: React.ElementType; open: boolean; onToggle: () => void }) {
   return (
@@ -137,7 +156,7 @@ function FieldError({ error }: { error?: string }) {
   return <p className="text-xs text-destructive mt-1">{error}</p>;
 }
 
-function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId }: ContactFormProps) {
+function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS }: ContactFormProps) {
   const isEditing = !!initialValues;
   const isMobile = useIsMobile();
   const modalRef = useRef<HTMLDivElement>(null);
@@ -185,6 +204,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     customFields: [],
   };
 
+  const resolver = useMemo(() => zodResolver(contactFormSchemaFor({ reservedCustomKeys })), [reservedCustomKeys]);
+
   const {
     register,
     handleSubmit: rhfHandleSubmit,
@@ -194,7 +215,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     reset,
     formState: { errors, isDirty },
   } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+    resolver,
     defaultValues: defaults,
   });
 
@@ -797,11 +818,12 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
           {sections.customFieldsSection && (
             <div className="space-y-3">
               {fields.map((field, index) => (
-                <div key={field.id} className="flex gap-2">
+                <div key={field.id} className="flex flex-wrap gap-2">
                   <input
                     placeholder="Field name"
                     {...register(`customFields.${index}.key` as const)}
-                    className="kf-input flex-1"
+                    aria-invalid={errors.customFields?.[index]?.key ? true : undefined}
+                    className={`kf-input flex-1 ${errors.customFields?.[index]?.key ? "border-destructive ring-1 ring-destructive" : ""}`}
                   />
                   <input
                     placeholder="Value"
@@ -815,6 +837,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
+                  {errors.customFields?.[index]?.key?.message && (
+                    <p role="alert" className="basis-full text-xs text-destructive">{errors.customFields[index]?.key?.message}</p>
+                  )}
                 </div>
               ))}
               <button
