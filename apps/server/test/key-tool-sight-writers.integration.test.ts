@@ -28,6 +28,11 @@
  *             not added to the shipped templates) naming a hidden-module write tool: the step is not stored, and a
  *             step that depends on it is dropped too; a template whose every step is refused answers 400 naming the
  *             template, with no plan written; a business that holds the module's rows keeps its READ step (control).
+ *   [KTSW-09] RED-BEFORE (review round 1): the argument gates (`people_assign_task` for a ProjectTask) are applied by
+ *             createApprovalItem and by the plan executor's step check, so neither files the action for approval.
+ *   [KTSW-10] RED-BEFORE (review round 1): a daily briefing stored before this packet (or before the business's sight
+ *             shrank) is served without the card the sight refuses; its step stays stored and is failed by the
+ *             executor's check.
  *
  * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
  * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
@@ -267,6 +272,48 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
 
     const stored = await oversight.createApprovalItem(ID.bizProj, { toolName: 'fetch_project_status', title: `${P}visible`, inputPayload: {} });
     expect(stored.toolName).toBe('fetch_project_status');
+  });
+
+  it('[KTSW-09] RED-BEFORE: the argument gates are applied by createApprovalItem and by the plan executor step check', async () => {
+    const before = await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } });
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'people_assign_task', title: `${P}gated`, inputPayload: { taskType: 'ProjectTask', taskId: 'x' } }),
+    ).rejects.toMatchObject({ status: 403, message: expect.stringMatching(HIDDEN_MESSAGE) });
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } })).toBe(before);
+
+    const plan = await db.aiPlan.create({
+      data: {
+        businessId: ID.bizExec, userId: ID.owner, objective: `${P}gated step`, rawInput: 'x', urgency: 'normal',
+        scope: ['x'], modules: ['people'], maxRiskTier: 2, status: 'approved',
+        steps: { create: [{ order: 1, status: 'pending', toolName: 'people_assign_task', module: 'people', action: 'Assign', riskTier: 2, requiresApproval: true, dependsOn: [], inputPayload: { taskType: 'ProjectTask', taskId: 'x' } }] },
+      },
+      include: { steps: true },
+    });
+    await executor.enqueuePlanSteps(plan.id, ID.bizExec);
+    expect(await db.keyActionProposal.count({ where: { businessId: ID.bizExec, planId: plan.id } })).toBe(0);
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec, planId: plan.id } })).toBe(0);
+    const step = await db.aiPlanStep.findUnique({ where: { id: plan.steps[0].id }, select: { status: true, errorMessage: true } });
+    expect(step?.status).toBe('failed');
+    expect(String(step?.errorMessage)).toMatch(HIDDEN_MESSAGE);
+  });
+
+  it('[KTSW-10] RED-BEFORE: a briefing already stored today is served without a card the sight refuses', async () => {
+    const today = new Date().toISOString().split('T')[0];
+    await db.aiPlan.create({
+      data: {
+        businessId: ID.bizTpl, userId: ID.owner, objective: `Daily Briefing — ${today}`, rawInput: 'Morning briefing auto-generated scan', urgency: 'normal',
+        scope: ['briefing'], modules: ['bookings', 'system'], maxRiskTier: 2, status: 'approved',
+        steps: {
+          create: [
+            { order: 1, status: 'pending', toolName: 'draft_campaign_bundle', module: 'bookings', action: 'Calendar utilization is only 0% this week', riskTier: 2, requiresApproval: false, dependsOn: [], inputPayload: { campaignType: 'promotion' }, role: 'operations' },
+            { order: 2, status: 'pending', toolName: 'fetch_business_summary', module: 'system', action: 'Review approval queue', riskTier: 1, requiresApproval: true, dependsOn: [], inputPayload: {}, role: 'general' },
+          ],
+        },
+      },
+    });
+    const served = await briefing.generateBriefing(ID.bizTpl);
+    expect(served?.cards.map((c) => c.toolName)).toEqual(['fetch_business_summary']);
+    expect(served?.totalCards).toBe(1);
   });
 
   it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {

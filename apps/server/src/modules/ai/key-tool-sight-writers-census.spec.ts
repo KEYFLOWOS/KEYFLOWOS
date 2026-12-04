@@ -623,8 +623,11 @@ function censusOfServer(schema: SchemaIndex): KeyToolWrite[] {
 // ---------------------------------------------------------------------------------------------------------------
 
 type K7Row =
-  | { file: string; fn: string; model: string; check: string }
-  | { file: string; fn: string; model: string; exempt: string };
+  | { file: string; fn: string; model: string; sites?: number; check: string }
+  | { file: string; fn: string; model: string; sites?: number; exempt: string };
+
+/** Shrink-only: the number of exemptions in `K7_WRITERS` may go down, never up, without a reviewed change here. */
+export const K7_EXEMPTION_CEILING = 3;
 
 export const K7_WRITERS: readonly K7Row[] = [
   { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', check: 'keyToolSightRefusal' },
@@ -732,6 +735,10 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
     expect(violations.wrongRows).toEqual([]);
   });
 
+  it('[K7-CENSUS-04] the exemptions only shrink (ceiling)', () => {
+    expect(K7_WRITERS.filter((r) => 'exempt' in r).length).toBeLessThanOrEqual(K7_EXEMPTION_CEILING);
+  });
+
   it('[K7-EXEMPT-01] the quote-stale listener stores a v1 core tool no sight can refuse', () => {
     expect(STALE_QUOTE_TOOL).toBe('commerce_send_quote_reminder');
     expect(v1HiddenModuleForTool(STALE_QUOTE_TOOL)).toBeNull();
@@ -822,6 +829,63 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
         'planted.service.ts:1 aiPlanStep.create in P.go: does not call refusal before the write',
         'gone.ts :: G.go :: AiPlanStep: exemption with no reason',
       ]);
+    });
+
+    it('[K7-NC-12] data built by mutation (property assignment, element assignment, Object.assign) is counted', () => {
+      expect(unchecked(`async function go(tx: any, rows: any[]) {
+        const data: any = { businessId: 'b' };
+        data.steps = { create: rows.map((r) => ({ toolName: r })) };
+        await tx.aiPlan.create({ data });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, t: string) {
+        const data: any = {};
+        data.toolName = t;
+        await p.client.aiPlanStep.update({ where: { id: 'x' }, data });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, k: string, v: any) {
+        const data: any = { businessId: 'b' };
+        data[k] = v;
+        await p.client.aiPlan.create({ data });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(p: any, extra: any) {
+        const data: any = { businessId: 'b' };
+        Object.assign(data, extra);
+        await p.client.aiPlan.create({ data });
+      }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-13] a spread the census cannot follow inside data, and an upsert create or update given by variable, are counted', () => {
+      expect(unchecked(`async function go(tx: any, input: any) { await tx.aiPlan.create({ data: { ...input, businessId: 'b' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(tx: any, input: any) { await tx.aiPlan.upsert({ where: { id: 'x' }, update: {}, create: input }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(tx: any, extra: any) { await tx.aiPlan.update({ where: { id: 'x' }, data: { status: 'draft', ...extra } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-14] an update that sets any field a reader takes the tool from (action, actionType, payload, inputPayload) is counted', () => {
+      for (const src of [
+        `async function go(p: any) { await p.client.aiPlanStep.update({ where: { id: 'x' }, data: { action: 'draft_campaign_bundle' } }); }`,
+        `async function go(p: any) { await p.client.aiPlanStep.update({ where: { id: 'x' }, data: { inputPayload: { toolName: 'x' } } }); }`,
+        `async function go(p: any) { await p.client.keyActionProposal.update({ where: { id: 'x' }, data: { actionType: 'EXECUTE_TOOL', payload: { toolName: 'x' } } }); }`,
+        `async function go(p: any, x: any) { await p.client.aiApprovalItem.updateMany({ where: { id: 'x' }, data: { inputPayload: x } }); }`,
+      ]) {
+        expect(unchecked(src).length, src).toBe(1);
+      }
+    });
+
+    it('[K7-NC-15] a member call named refusal on something that is not a resolved sight does not count as a check', () => {
+      const found = plant(`class S { async go(p: any) {
+        if (this.policy.refusal('t')) return;
+        await p.client.aiPlanStep.create({ data: { toolName: 't' } });
+      } }`);
+      expect(found.map((w) => w.checksBefore)).toEqual([[]]);
+    });
+
+    it('[K7-NC-16] a row pins its number of write sites, so a second write in an exempt or checked function fails', () => {
+      const two = plant(`class Q { async go(p: any) {
+        await p.client.aiApprovalItem.create({ data: { toolName: 'a' } });
+        await p.client.aiApprovalItem.create({ data: { toolName: 'b' } });
+      } }`);
+      const rows: K7Row[] = [{ file: 'planted.service.ts', fn: 'Q.go', model: 'AiApprovalItem', sites: 1, exempt: 'a fixed v1 core tool, pinned elsewhere by a test' }];
+      expect(k7Violations(two, rows).wrongRows).toEqual(['planted.service.ts :: Q.go :: AiApprovalItem: 2 write sites, pinned 1']);
     });
 
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
