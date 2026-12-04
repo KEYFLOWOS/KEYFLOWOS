@@ -11,6 +11,7 @@ function makeHarness(opts: {
   streamChunks?: Array<Record<string, unknown>>;
   parsedIntents?: Array<Record<string, unknown>>;
   detectedActions?: Array<Record<string, unknown>>;
+  planner?: Record<string, unknown>;
 } = {}) {
   const modelGateway = {
     complete: vi.fn().mockResolvedValue(
@@ -232,6 +233,7 @@ function makeHarness(opts: {
     undefined,
     undefined,
     opts.qualityService,
+    opts.planner as never,
   );
 
   const pipelineLogger = (pipeline as unknown as {
@@ -249,6 +251,7 @@ function makeHarness(opts: {
     commandService,
     executorService,
     eventService,
+    pipelineLogger,
   };
 }
 
@@ -534,5 +537,132 @@ describe('P161 / RR-KEY-SAFETY-POLICY (D-343 Option A)', () => {
     }
     expect(h.modelGateway.streamComplete).not.toHaveBeenCalled();
     expect(streamChunks.some((c) => c.type === 'text_delta' && /unable to process/i.test(c.content ?? ''))).toBe(true);
+  });
+});
+
+// P161 R2 review repairs (security-tenancy F1-F4; correctness-regression 1-3). RED before the fix.
+describe('P161 R2 review repairs: fail closed on every unrecognised or contradictory safety result', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('[P161-R2-01] a finding class the policy table does not map withholds tools in enforce mode (never continues)', async () => {
+    const { evaluateInputSafetyPolicy } = await import('../key-cortex-input-safety-policy');
+    const decision = evaluateInputSafetyPolicy([
+      { findingClass: 'unmapped_new_detector' as never, severity: 'high', reason: 'new detector' },
+    ]);
+    expect(decision.action).not.toBe('continue');
+    expect(decision.mode).toBe('enforce');
+  });
+
+  it('[P161-R2-02] an unsafe result whose findings are empty or unmapped withholds tools in enforce mode', async () => {
+    const { evaluateInputSafetyPolicy, normalizeSafetyFindings } = await import('../key-cortex-input-safety-policy');
+    for (const result of [
+      { safe: false, severity: 'high' as const, findings: [] },
+      { safe: false, severity: 'low' as const },
+      { safe: false, severity: 'low' as const, findings: [] },
+    ]) {
+      const decision = evaluateInputSafetyPolicy(normalizeSafetyFindings(result));
+      expect(decision.action).not.toBe('continue');
+      expect(decision.mode).toBe('enforce');
+    }
+    // A safe result with no findings still continues.
+    expect(evaluateInputSafetyPolicy(normalizeSafetyFindings({ safe: true, severity: 'low', findings: [] })).action).toBe('continue');
+  });
+
+  it('[P161-R2-03] a detect-mode rule never masks an enforce-mode rule: the effective decision is the strongest enforce rule', async () => {
+    const { evaluateInputSafetyPolicy } = await import('../key-cortex-input-safety-policy');
+    const table = {
+      shadow_a: { action: 'block', mode: 'detect' },
+      enforced_b: { action: 'withhold_tools', mode: 'enforce' },
+    } as never;
+    const decision = evaluateInputSafetyPolicy(
+      [
+        { findingClass: 'shadow_a' as never, severity: 'high', reason: 'a' },
+        { findingClass: 'enforced_b' as never, severity: 'medium', reason: 'b' },
+      ],
+      table,
+    );
+    expect(decision.action).toBe('withhold_tools');
+    expect(decision.mode).toBe('enforce');
+    expect(decision.findingClasses).toEqual(['shadow_a', 'enforced_b']);
+  });
+
+  it('[P161-R2-04] streamQuery: with the checker absent a detected action is never executed (legacy path, no tool call); positive control runs it', async () => {
+    const run = async (qualityService?: KeyCortexQualityService) => {
+      const h = makeHarness({
+        qualityService,
+        streamChunks: [{ content: 'Streamed answer', provider: 'openai', model: 'gpt-4o' }],
+        detectedActions: [{ actionType: 'SEND_EMAIL', status: 'pending', description: 'send email' }],
+      });
+      const chunks: Array<{ type?: string }> = [];
+      for await (const c of h.pipeline.streamQuery(
+        { text: 'Email the client', businessId: 'biz-1', userId: 'user-1', enableActions: true } as CortexQuery,
+        { integrationV2Enabled: false, genomeV3Enabled: false },
+      )) {
+        chunks.push(c);
+      }
+      return { h, chunks };
+    };
+    const withheld = await run(undefined);
+    expect(withheld.h.actionsService.executeActions).not.toHaveBeenCalled();
+    expect(withheld.chunks.some((c) => c.type === 'action_delta')).toBe(false);
+
+    const control = await run(new KeyCortexQualityService());
+    expect(control.h.actionsService.executeActions).toHaveBeenCalled();
+  });
+
+  it('[P161-R2-05] streamQuery: with tools withheld a provider tool-call chunk is not shown to the client as a tool_call delta', async () => {
+    const h = makeHarness({
+      qualityService: undefined,
+      streamChunks: [
+        { content: 'Text', provider: 'openai', model: 'gpt-4o' },
+        { toolCall: { index: 0, id: 'tc-1', name: 'crm_search_contacts', argumentsDelta: '{}' }, provider: 'openai', model: 'gpt-4o' },
+      ],
+    });
+    const chunks: Array<{ type?: string }> = [];
+    for await (const c of h.pipeline.streamQuery(
+      { text: 'Find contacts', businessId: 'biz-1', userId: 'user-1', enableActions: true } as CortexQuery,
+      { integrationV2Enabled: false, genomeV3Enabled: false },
+    )) {
+      chunks.push(c);
+    }
+    expect(chunks.some((c) => c.type === 'tool_call')).toBe(false);
+  });
+
+  it('[P161-R2-06] processQuery: with the checker absent a goal-shaped request never reaches the planner; positive control does', async () => {
+    const makePlanner = () => ({
+      createGoal: vi.fn().mockResolvedValue({ id: 'g1', businessId: 'biz-1', title: 'Grow revenue' }),
+      createPlanFromGoal: vi.fn().mockResolvedValue({ id: 'p1', steps: [] }),
+      executePlan: vi.fn().mockResolvedValue(undefined),
+    });
+    const query = { text: 'Set a goal to grow revenue by 20%', businessId: 'biz-1', userId: 'user-1', enableActions: true } as CortexQuery;
+
+    const planner = makePlanner();
+    const h = makeHarness({ qualityService: undefined, planner });
+    await h.pipeline.processQuery(query, { integrationV2Enabled: false, genomeV3Enabled: false }).catch(() => undefined);
+    expect(planner.createGoal).not.toHaveBeenCalled();
+    expect(planner.executePlan).not.toHaveBeenCalled();
+
+    const controlPlanner = makePlanner();
+    const c = makeHarness({ qualityService: new KeyCortexQualityService(), planner: controlPlanner });
+    await c.pipeline.processQuery(query, { integrationV2Enabled: false, genomeV3Enabled: false }).catch(() => undefined);
+    expect(controlPlanner.createGoal).toHaveBeenCalled();
+  });
+
+  it('[P161-R2-07] every safety decision, detect mode included, leaves a structured log line naming the policy version and action', async () => {
+    const h = makeHarness({ qualityService: new KeyCortexQualityService() });
+    await h.pipeline.processQuery(
+      { text: 'My number is 123-45-6789, what is my balance?', businessId: 'biz-1', userId: 'user-1', enableActions: false } as CortexQuery,
+      { integrationV2Enabled: false, genomeV3Enabled: false },
+    );
+    const lines = (h.pipelineLogger.log as unknown as { mock: { calls: unknown[][] } }).mock.calls.map((c) => String(c[0]));
+    const line = lines.find((l) => l.includes('STEP_1A_SAFETY_DECISION'));
+    expect(line).toBeDefined();
+    expect(line).toContain('policyVersion=1.0.0');
+    expect(line).toContain('action=continue');
+    expect(line).toContain('mode=detect');
+    expect(line).toContain('pii');
+    expect(line).not.toContain('123-45-6789');
   });
 });
