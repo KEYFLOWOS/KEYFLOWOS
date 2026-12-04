@@ -288,6 +288,9 @@ export function contactUpdateOf(edit: ContactEdit, formData: ContactFormData, ty
   for (const key of Object.keys(TEXT_FIELDS) as Array<keyof typeof TEXT_FIELDS>) {
     const now = formData[key].trim();
     if (now === before[key].trim()) continue;
+    // A WhatsApp number typed back as the number it was, in another spelling ("868 555 0101" for a stored
+    // "+18685550101"), is not a change: the member kept their number, so it is not sent.
+    if (key === "whatsappNumber" && samePhoneSpelling(now, before[key])) continue;
     // The clearing value is null for every field but `source`; the client's types name string | null for each.
     (update as Record<string, string | null>)[key] = now === "" ? TEXT_FIELDS[key] : now;
   }

@@ -296,7 +296,10 @@ is on main, a free field named `birthday`. Recommended default: a proper field, 
 - **B1, a WhatsApp number the member put back was overwritten.** The shared module copied a changed phone into
   `whatsappNumber` whenever that field was not in the update, and a WhatsApp field typed back to its opening value
   is not in the update. The rule now lives in one place, the form's WhatsApp field: what is sent is what the form
-  shows at Save.
+  shows at Save. Found in the browser proof of this round: the member types the old number back as they write it
+  ("868 555 0105"), not as it is stored ("+18685550105"), and that was sent as a change. A WhatsApp number that is
+  the same number as the form opened with, in another spelling (`samePhoneSpelling`), is now not sent. Limit: a
+  member cannot use this form to respell a stored WhatsApp number without changing the number.
 - **B2, a stored link that is not a URL blocked every save.** On an edit the three link boxes are text boxes with
   the URL keyboard; a link is checked ("Enter the full link, starting with https://", under its box) only when the
   member changed it. The add form's boxes keep their types, held by a test.
