@@ -261,10 +261,13 @@ describe("store order list: Complete offline reaches orders outside the latest p
   }, budget(5, 3 * WORK_MS)); // renders the latest 100 orders twice: see budget()
 });
 
-/** Renders the store's Operations mode over these marketplace-route orders and loads the snapshot. */
+/**
+ * Renders the store's Operations mode over these orders and loads the snapshot. SWP-STORE-OPS-WEB: the snapshot reads
+ * the money-scoped list (GET /site/businesses/:b/orders), no longer the marketplace route.
+ */
 async function renderOperations(orders: ApiOrder[]) {
   apiGet.mockImplementation(async (path: string) => {
-    if (path.startsWith(`/marketplace/businesses/${BIZ}/orders`)) return { data: { data: orders, total: orders.length }, error: null };
+    if (path.startsWith(`/site/businesses/${BIZ}/orders`)) return { data: { data: orders, total: orders.length }, error: null };
     return { data: null, error: null };
   });
 
