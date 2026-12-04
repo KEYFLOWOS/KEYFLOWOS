@@ -31,6 +31,7 @@ import { documentAmountsFromForm, formNumber, lineAmount, computeDocumentAmounts
 import { InvoiceLineItem, generateItemId, getDueDateFromTerms, PAYMENT_TERMS } from "../../components/commerce-types";
 import { useLineItemHandlers } from "../../hooks/use-line-item-handlers";
 import { newPaymentAttemptKey } from "../../../finance/components/payment-record-modal";
+import { PasteMessageBox, draftedLinesSentence, type QuoteDraft } from "@/components/key/paste-message-box";
 
 interface DuplicateInvoiceDraft {
   contactId?: string;
@@ -130,6 +131,27 @@ export default function NewInvoicePage() {
 
   const selectedContact = contacts.find(c => c.id === contactId);
 
+  /**
+   * KEY-PASTE-BOX: a draft from 'Paste the customer's message' replaces the blank lines with the drafted ones (a
+   * catalog line takes the catalog's name and price), and takes the discount and a matched client when none is
+   * chosen. Nothing is saved: the owner checks the form and saves it.
+   */
+  function applyDraft(draft: QuoteDraft): string {
+    const drafted: InvoiceLineItem[] = draft.lines.map((line) => {
+      const product = line.productId ? products.find((p) => p.id === line.productId) : undefined;
+      return product
+        ? { id: generateItemId(), productId: product.id, description: product.name, quantity: String(line.quantity), unitPrice: String(product.price) }
+        : { id: generateItemId(), productId: "", description: line.description, quantity: String(line.quantity), unitPrice: String(line.unitPrice) };
+    });
+    setItems((prev) => [...prev.filter((i) => i.description || i.unitPrice || i.productId || i.isNewItem), ...drafted]);
+    if (draft.discount) {
+      setDiscountType(draft.discount.type);
+      setDiscountValue(String(draft.discount.value));
+    }
+    if (draft.contactId && !contactId && contacts.some((c) => c.id === draft.contactId)) setContactId(draft.contactId);
+    return draftedLinesSentence(draft.lines.length, draft.discount);
+  }
+
   async function handleSave(send = false) {
     if (!businessId) return;
     setFormError(null);
@@ -201,6 +223,7 @@ export default function NewInvoicePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left — Editor */}
         <div className="lg:col-span-2 space-y-6">
+          <PasteMessageBox businessId={businessId} products={products} onDraft={applyDraft} />
           {/* Bill To + Dates */}
           <div className="rounded-xl border border-border bg-card shadow-sm p-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

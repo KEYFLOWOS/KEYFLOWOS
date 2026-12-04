@@ -16,6 +16,26 @@ import {
 import type { Service, StaffMember, Contact } from "./bookings-types";
 import { formatTime } from "./bookings-types";
 import { ContactSelect } from "@/components/contacts";
+import { PasteMessageBox, readBookingWhen, type QuoteDraft } from "@/components/key/paste-message-box";
+
+/**
+ * KEY-PASTE-BOX: the service a drafted line names: the service listed from that catalog product, else the one whose
+ * name the line's text is or contains (or that contains it).
+ */
+function serviceForDraft(draft: QuoteDraft, services: Service[]): Service | null {
+  for (const line of draft.lines) {
+    const byProduct = line.productId ? services.find((s) => s.sourceProductId && s.sourceProductId === line.productId) : undefined;
+    if (byProduct) return byProduct;
+    const text = line.description.trim().toLowerCase();
+    if (!text) continue;
+    const byName =
+      services.find((s) => s.name.trim().toLowerCase() === text) ??
+      services.find((s) => s.name.trim() && text.includes(s.name.trim().toLowerCase())) ??
+      services.find((s) => s.name.trim().toLowerCase().includes(text));
+    if (byName) return byName;
+  }
+  return null;
+}
 
 interface BookingFormProps {
   services: Service[];
@@ -170,6 +190,41 @@ export default function BookingForm({
     }
   }, [bookingTime]);
 
+  /**
+   * KEY-PASTE-BOX: 'Paste the customer's message' picks the service from the same parse as New quote, and reads the
+   * date and time from the message here (readBookingWhen). What it cannot read it says, and leaves for the owner.
+   * Nothing is booked until the owner books it.
+   */
+  const applyDraft = (draft: QuoteDraft, message: string): string => {
+    const said: string[] = [];
+    const service = serviceForDraft(draft, services);
+    if (service) {
+      setBookingServiceId(service.id);
+      said.push(`Service: ${service.name}.`);
+    } else {
+      said.push("KEY could not match a service from the message; pick one below.");
+    }
+    const when = readBookingWhen(message, new Date());
+    const todayStr = toDateStr(new Date());
+    if (when.date && when.date >= todayStr) {
+      setBookingDate(when.date);
+      setWeekBase(new Date(when.date + "T12:00:00"));
+      said.push(`Date: ${new Date(when.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}.`);
+    }
+    const slot = when.time ? TIME_SLOTS.find((t) => t.value === when.time) : undefined;
+    if (slot) {
+      setBookingTime(slot.value);
+      said.push(`Time: ${slot.label} ${slot.period}.`);
+    }
+    const missing = [!(when.date && when.date >= todayStr) && "a date", !slot && "a time"].filter(Boolean);
+    if (when.time && !slot) said.push("The time asked for is not one of the times below.");
+    if (missing.length > 0) {
+      said.push(`KEY could not read ${missing.join(" or ")} from the message; pick ${missing.length > 1 ? "them" : "it"} below.`);
+    }
+    said.push("Check them, then book.");
+    return said.join(" ");
+  };
+
   const isComplete = bookingDate && bookingTime && bookingServiceId && bookingStaffId;
 
   function handleSubmit() {
@@ -206,6 +261,7 @@ export default function BookingForm({
         )}
 
         <div className="p-4 space-y-4">
+          <PasteMessageBox businessId={null} products={null} onDraft={applyDraft} />
           <div>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5">

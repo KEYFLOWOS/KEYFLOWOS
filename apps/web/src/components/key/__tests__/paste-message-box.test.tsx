@@ -17,7 +17,7 @@
  */
 import React, { useState } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, within, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor, within, cleanup, fireEvent, act } from "@testing-library/react";
 
 const BIZ = "biz_kpb_paste";
 const MESSAGE = "Hi, can I get 3 sponge cakes Saturday, 10% off";
@@ -163,7 +163,7 @@ function NewQuoteHarness({ onSubmit = vi.fn() }: { onSubmit?: () => void }) {
         onNotesChange={setNotes}
         businessId={BIZ}
       />
-      <output data-testid="form-state">{JSON.stringify({ items, discountType, discountValue })}</output>
+      <pre data-testid="form-state">{JSON.stringify({ items, discountType, discountValue })}</pre>
     </>
   );
 }
@@ -179,7 +179,10 @@ const pasteBox = () => screen.queryByRole("textbox", { name: /paste the customer
 async function pasteAndDraft(text = MESSAGE) {
   const box = await screen.findByRole("textbox", { name: /paste the customer's message/i });
   fireEvent.change(box, { target: { value: text } });
-  fireEvent.click(screen.getByRole("button", { name: /draft from message/i }));
+  // The draft answers asynchronously: its updates land inside act.
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: /draft from message/i }));
+  });
 }
 
 beforeEach(() => {
