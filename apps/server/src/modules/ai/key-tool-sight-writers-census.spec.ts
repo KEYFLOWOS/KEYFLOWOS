@@ -470,6 +470,13 @@ class FileScanner {
     }
   }
 
+  /** The scope of the nearest binding of `id`'s name visible from it, if any. */
+  private bindingScope(id: ts.Identifier): ts.Node | undefined {
+    const visible = (this.bindings.get(id.text) ?? []).filter((b) => isAncestor(b.scope, id));
+    if (visible.length === 0) return undefined;
+    return visible.reduce((a, b) => (depthOf(b.scope) > depthOf(a.scope) ? b : a)).scope;
+  }
+
   /** Delegates named in a destructuring pattern, at any depth (`{ client: { aiPlanStep } }`). */
   private patternAliases(pattern: ts.BindingName, scope: ts.Node): void {
     if (ts.isIdentifier(pattern)) return;
@@ -521,7 +528,8 @@ class FileScanner {
       this.assignments.set(node.left.text, list);
       // A delegate assigned to a variable after it was declared (`d = tx.aiPlanStep`).
       const model = this.delegateModel(node.right);
-      if (model) this.aliases.set(node.left.text, model, enclosingFunction(node, this.sf).node);
+      // Stored at the scope of the binding it reassigns, so it joins that binding's aliases (review round 7).
+      if (model) this.aliases.set(node.left.text, model, this.bindingScope(node.left) ?? enclosingFunction(node, this.sf).node);
     }
     // A delegate assigned to a class property (`this.steps = prisma.client.aiPlanStep`, e.g. in the constructor).
     if (
@@ -1048,9 +1056,9 @@ type K7Row =
 export const K7_EXEMPTION_CEILING = 3;
 
 export const K7_WRITERS: readonly K7Row[] = [
-  { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', sites: 1, check: 'keyToolSightRefusal' },
+  { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', sites: 1, check: 'keyToolSightInvocationRefusal' },
   { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', sites: 1, check: 'refusal' },
-  { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', sites: 1, check: 'refusal' },
+  { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', sites: 1, check: 'invocationRefusal' },
   { file: 'modules/key-autonomy/key-action-proposal.service.ts', fn: 'KeyActionProposalService.create', model: 'KeyActionProposal', sites: 1, check: 'keyToolSightInvocationRefusal' },
   { file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts', fn: 'KeyActionBoundaryService.prepare', model: 'KeyActionProposal', sites: 1, check: 'refusal' },
   { file: 'modules/ai/planner.service.ts', fn: 'PlannerService.createPlan', model: 'AiPlanStep', sites: 1, check: 'registryToolName' },

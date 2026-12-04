@@ -415,7 +415,8 @@ export class MorningBriefingService implements OnModuleInit {
   /**
    * GUARD-KEY-TOOL-SIGHT (review round 1): a stored briefing (written earlier today, before this check existed, or
    * before the business's sight shrank) is served without the cards its tool sight now refuses. The steps stay
-   * stored; the plan executor's step check fails any it reaches.
+   * stored; a step the executor reaches (including one execute-all marks approved) goes through its step check
+   * (`PlanExecutorService.evaluateStep`), which fails it.
    */
   private async storedWithinSight(plan: any, businessId: string): Promise<BriefingResult> {
     const result = this.formatBriefingResult(plan);
