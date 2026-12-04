@@ -27,7 +27,7 @@ timestamp, and is only as fresh as that.
 | Semantic | Plan, rulings, state file, generated status | Plan and rulings yes; state file is a checkpoint; status is derived |
 | Procedural | The briefs and runbooks in this folder | They restate rulings; the rulings win |
 | Consolidation | The rewrite rules below | - |
-| Retrieval | `bundle.mjs`, `status.mjs` | No. Derived projections |
+| Retrieval | `bundle.mjs`, `status.mjs`, `next.mjs`, `board.mjs` | No. Derived projections |
 
 Research this is built on: issue #106 (the owner's memory-architecture research),
 `architecture/memory/KEY-MEMORY-CONTEXT-GENOME.md`, `docs/intelligence/research/contracts/CONTEXT-BUNDLE-SCHEMA.yaml`,
@@ -98,6 +98,7 @@ must be enough to rebuild every derived projection, and a projection links to au
 | `docs/reconstruction/BUILD-MAP-001.md` | Canonical: every owner ruling D-nnn, once recorded | Rulings commits |
 | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | Checkpoint, hand-written: only what cannot be generated | The orchestrator, on every event (section 5) |
 | `docs/reconstruction/handoff/V1-STATUS.json`, `V1-STATUS.md` | Derived, GENERATED: status of every packet, counts, critical path, ready list | `node scripts/agent-memory/status.mjs` |
+| `docs/reconstruction/handoff/BOARD.md` | Derived, GENERATED: the V1 board (who does what next) from `WORK-LEDGER.json`, with the control-room issue from `scripts/agent-control/control-room.json`. It is meant to replace the hand-kept board on branch `coord/board`; nobody hand-edits it. Not yet: `programme-status.mjs` reads `coord/board` and parses the hand-kept board's `| P123 |` rows; the generated board keeps only the few in-flight rows that carry a P number, in another column layout, so a copy would drop or misread those counts (FU-BOARD-PROGRAMME-STATUS-SOURCE). Run `status.mjs` before `board.mjs`: the board embeds the V1-STATUS main sha | `node scripts/agent-memory/board.mjs` |
 | `docs/reconstruction/V1-HANDOFF-2026-11-20.md`, `handoff/V1-STATUS-2026-11-20.json` | Dated records (20 Nov). Still the reference for build rules and local setup; their counts are superseded by `V1-STATUS.md` | Nobody: do not edit |
 
 Order of authority when two disagree: active control-room ruling (issue #273; archived predecessor: #80), then `BUILD-MAP-001.md` and the plan, then the state file,
@@ -171,6 +172,8 @@ node scripts/agent-memory/bundle.mjs <PACKET-ID>            # Markdown: what a w
 node scripts/agent-memory/bundle.mjs <PACKET-ID> --json     # the schema-shaped object
 node scripts/agent-memory/status.mjs                        # regenerate V1-STATUS.json and V1-STATUS.md
 node scripts/agent-memory/status.mjs --check                # exit 1 when the committed status is stale
+node scripts/agent-memory/board.mjs                         # regenerate handoff/BOARD.md from WORK-LEDGER.json (run status.mjs first)
+node scripts/agent-memory/board.mjs --check                 # exit 1 when the committed BOARD.md is stale
 node --test scripts/agent-memory/tests/*.spec.mjs           # the scripts' own tests
 ```
 

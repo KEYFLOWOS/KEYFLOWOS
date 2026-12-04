@@ -1,0 +1,18 @@
+wave_branch: "wave/v1-board-refresh-2"
+reviewed_head: "55dc0582cdd4a2137660b256525a6da798473887"
+control_room_issue: 273
+packets:
+  - "BOARD-REFRESH"
+return_comments:
+  - 7406777690
+  - 7406866718
+  - 7406973771
+reviews:
+  - reviewer_id: "claude-board-r4-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "55dc0582cdd4a2137660b256525a6da798473887"
+  - reviewer_id: "claude-board-r4-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "55dc0582cdd4a2137660b256525a6da798473887"
