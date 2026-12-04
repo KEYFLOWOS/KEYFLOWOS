@@ -865,3 +865,37 @@ describe("OQ-KPB-03 (D-404, no change): Draft reminder stays on overdue rows onl
     expect(within(readyList).queryByRole("button", { name: /draft reminder/i })).toBeNull();
   });
 });
+
+describe("minors: the AI-tools flag is read again on each new form, not kept for the tab", () => {
+  it("AI switched off for the business after a form showed the box: the next form shows none", async () => {
+    const { unmount } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    expect(await screen.findByRole("textbox", { name: /paste the customer's message/i })).toBeTruthy();
+    unmount();
+    business.features = { ai_tools: false };
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await waitFor(() => expect(business.reads).toBe(2));
+    await waitFor(() => expect(pasteBox()).toBeNull());
+  });
+
+  it("AI switched on after a form showed none: the next form shows the box", async () => {
+    business.features = { ai_tools: false };
+    const { unmount } = render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    await waitFor(() => expect(business.reads).toBe(1));
+    unmount();
+    business.features = { ai_tools: true };
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    expect(await screen.findByRole("textbox", { name: /paste the customer's message/i })).toBeTruthy();
+  });
+
+  it("rows mounted together share one read", async () => {
+    render(
+      <>
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+        <PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />
+      </>,
+    );
+    await waitFor(() => expect(screen.getAllByRole("textbox", { name: /paste the customer's message/i })).toHaveLength(3));
+    expect(business.reads).toBe(1);
+  });
+});
