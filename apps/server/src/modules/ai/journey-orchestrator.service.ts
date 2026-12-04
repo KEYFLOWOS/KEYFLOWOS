@@ -217,6 +217,9 @@ export class JourneyOrchestratorService implements OnModuleInit {
     // nor announced (review round 5).
     if (planSteps.length === 0) {
       this.logger.log(`Journey ${template.key} has no step this business can run`);
+      // Nothing is left open (review round 6): the empty plan and its journey are closed as failed.
+      await this.prisma.client.aiPlan.update({ where: { id: planResult.id }, data: { status: 'failed', completedAt: new Date() } });
+      await this.updateJourneyStatus(journeyInstance.id, 'failed');
       return null;
     }
 

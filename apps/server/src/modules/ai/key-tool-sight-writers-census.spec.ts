@@ -19,7 +19,15 @@
  * table must match both ways, and the exemptions have a ceiling, so they only shrink. Updates count when they set any
  * field a reader takes the tool from (`TOOL_IDENTITY_FIELDS`), not only `toolName`.
  *
- * KNOWN LIMITS (published, RND-KTDH-NESTED-PLAN section 7). A tool name held inside JSON (for example
+ * KNOWN LIMITS (published, RND-KTDH-NESTED-PLAN section 7). Tool columns are recognised by name (`toolName` /
+ * `tool_name`, K7-SCHEMA-01) plus `TOOL_IDENTITY_FIELDS`; models that keep a tool-like name under another column are
+ * not steps and are not counted: `CommandItem.executionTool` (CommandService.execute only marks the item executed) and
+ * `ProjectPlanEvent.automationTool` / `toolPayload` (the project plan executor has no executor wired). Writes that move
+ * a stored tool to another plan or business (`planId`, `plan: { connect }`, `steps: { connect }`, `businessId`) are
+ * not counted; none exists today. Rows stored before this guard are not filtered on read except the daily briefing's;
+ * the plan executor's step check fails any such step it reaches. A new write of Business or User data the census
+ * cannot read fails it on purpose: it is pinned in `K7_UNREADABLE_HUB_DATA` with a reviewed reason, and the ceiling
+ * is raised only in that same reviewed change. A tool name held inside JSON (for example
  * `BusinessGoal.actions`) is not a step and is not counted: a reader that turns it into a step passes a listed writer.
  * Data built in another file, or returned by another function, is counted as unresolved (a writer), not followed;
  * a variable is matched by name, and a mutation of it (`x.k = v`, `x[k] = v`, `Object.assign(x, ...)`) counts only in
@@ -108,7 +116,9 @@ export interface SchemaIndex {
    * `AiGoal` today), and the models with a relation of their own to one of those other than `Business` and `User`
    * (`ProjectPlan`, `AiPlanResult`, `JourneyInstance` today). Read from the schema, so a new carrier is followed.
    * Data of any other model is still followed when it can be read; only a write the census cannot read on a model
-   * that reaches a KEY model solely through its owning `business` or `user` relation is not counted (published limit).
+   * whose model is not a carrier is not counted (published limit): that includes models that reach a KEY model through
+   * other relation paths (e.g. `Project.projectPlans -> ProjectPlan.aiPlan -> AiPlan.steps`), whose readable data is
+   * still followed.
    */
   unresolvedCarriers: Set<string>;
   /**
@@ -292,6 +302,11 @@ function enclosingFunction(node: ts.Node, sf: ts.SourceFile): { node: ts.Node; l
  * What an expression is known to hold: object literals, plus properties assigned to a variable after it was declared
  * (`data.steps = ...`) and objects merged into it (`Object.assign(data, extra)`), and whether any part is unknown.
  */
+/** `=` and every compound or logical assignment (`??=`, `||=`, `&&=`, `+=`, ...), review round 6. */
+function isAssignmentOperator(kind: ts.SyntaxKind): boolean {
+  return kind >= ts.SyntaxKind.FirstAssignment && kind <= ts.SyntaxKind.LastAssignment;
+}
+
 /** Whether `outer` is `inner` or one of its ancestors. */
 function isAncestor(outer: ts.Node, inner: ts.Node): boolean {
   for (let p: ts.Node | undefined = inner; p; p = p.parent) if (p === outer) return true;
@@ -367,6 +382,32 @@ const TOOL_IDENTITY_FIELDS: Readonly<Record<string, readonly string[]>> = {
   AiApprovalItem: ['toolName', 'inputPayload'],
 };
 
+/**
+ * Delegate aliases per name, each with the scope it is visible in (a variable's block or function, a class for a
+ * class property). A use reads the aliases of the nearest visible scope; if that scope gives the name more than one
+ * model (reassigned), the one that can store a KEY tool wins (fails closed; review round 6).
+ */
+class ScopedAliases {
+  private readonly map = new Map<string, { scope: ts.Node; model: string }[]>();
+  set(name: string, model: string, scope: ts.Node): void {
+    const list = this.map.get(name) ?? [];
+    list.push({ scope, model });
+    this.map.set(name, list);
+  }
+  get(name: string, use: ts.Node): string | undefined {
+    const visible = (this.map.get(name) ?? []).filter((a) => isAncestor(a.scope, use));
+    if (visible.length === 0) return undefined;
+    const nearest = visible.reduce((a, b) => (depthOf(b.scope) > depthOf(a.scope) ? b : a)).scope;
+    const models = visible.filter((a) => a.scope === nearest).map((a) => a.model);
+    return models.find((m) => (KEY_TOOL_WRITER_MODELS as readonly string[]).includes(m)) ?? models[0];
+  }
+}
+
+function classOf(node: ts.Node): ts.Node {
+  for (let p: ts.Node | undefined = node.parent; p; p = p.parent) if (ts.isClassLike(p)) return p;
+  return node.getSourceFile();
+}
+
 class FileScanner {
   readonly writes: Omit<KeyToolWrite, 'checksBefore'>[] = [];
   private readonly writeNodes: { write: Omit<KeyToolWrite, 'checksBefore'>; call: ts.Node }[] = [];
@@ -379,9 +420,13 @@ class FileScanner {
   private readonly bindings = new Map<string, { scope: ts.Node; init: ts.Expression | null }[]>();
   /** `x = value` assignments, per name and the function they are made in. */
   private readonly assignments = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
-  private readonly aliases = new Map<string, string>();
-  /** Class properties that hold a delegate, read as `this.<name>`. */
-  private readonly thisAliases = new Map<string, string>();
+  /**
+   * Variables, and class properties read as `this.<name>`, that hold a delegate. A name can hold several (reused in
+   * another function or class of the file); a use is read as the one that can store a KEY tool, if any (fails closed;
+   * review round 6).
+   */
+  private readonly aliases = new ScopedAliases();
+  private readonly thisAliases = new ScopedAliases();
   private readonly localFunctions = new Map<string, ts.Node>();
   /**
    * Mutations, per variable name and the function they are made in (a variable is matched by name, so a mutation
@@ -426,17 +471,17 @@ class FileScanner {
   }
 
   /** Delegates named in a destructuring pattern, at any depth (`{ client: { aiPlanStep } }`). */
-  private patternAliases(pattern: ts.BindingName): void {
+  private patternAliases(pattern: ts.BindingName, scope: ts.Node): void {
     if (ts.isIdentifier(pattern)) return;
     for (const el of pattern.elements) {
       if (!ts.isBindingElement(el)) continue;
       if (!ts.isIdentifier(el.name)) {
-        this.patternAliases(el.name);
+        this.patternAliases(el.name, scope);
         continue;
       }
       const prop = el.propertyName ? staticKey(el.propertyName) : el.name.text;
       const model = prop ? this.schema.delegateToModel.get(prop) : undefined;
-      if (model) this.aliases.set(el.name.text, model);
+      if (model) this.aliases.set(el.name.text, model, scope);
     }
   }
 
@@ -450,47 +495,47 @@ class FileScanner {
     if (ts.isParameter(node) && node.parent) {
       this.bind(node.name, node.parent, null);
       // A delegate destructured from a parameter (`$transaction(async ({ aiPlanStep }) => ...)`, review round 5).
-      if (!ts.isIdentifier(node.name)) this.patternAliases(node.name);
+      if (!ts.isIdentifier(node.name)) this.patternAliases(node.name, node.parent);
     }
     if (ts.isCatchClause(node) && node.variableDeclaration) this.bind(node.variableDeclaration.name, node, null);
     if (ts.isPropertyDeclaration(node) && node.initializer) {
       // A delegate held in a class property (`private steps = this.prisma.client.aiPlanStep`), read as `this.steps`.
       const key = staticKey(node.name);
       const model = this.delegateModel(node.initializer);
-      if (key && model) this.thisAliases.set(key, model);
+      if (key && model) this.thisAliases.set(key, model, classOf(node));
     }
     if (ts.isVariableDeclaration(node) && node.initializer) {
       if (ts.isIdentifier(node.name)) {
         const model = this.delegateModel(node.initializer);
-        if (model) this.aliases.set(node.name.text, model);
+        if (model) this.aliases.set(node.name.text, model, blockScopeOf(node));
         if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
           this.localFunctions.set(node.name.text, node.initializer);
         }
       } else {
-        this.patternAliases(node.name);
+        this.patternAliases(node.name, blockScopeOf(node));
       }
     }
-    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
+    if (ts.isBinaryExpression(node) && isAssignmentOperator(node.operatorToken.kind) && ts.isIdentifier(node.left)) {
       const list = this.assignments.get(node.left.text) ?? [];
       list.push({ scope: enclosingFunction(node, this.sf).node, value: node.right });
       this.assignments.set(node.left.text, list);
       // A delegate assigned to a variable after it was declared (`d = tx.aiPlanStep`).
       const model = this.delegateModel(node.right);
-      if (model) this.aliases.set(node.left.text, model);
+      if (model) this.aliases.set(node.left.text, model, enclosingFunction(node, this.sf).node);
     }
     // A delegate assigned to a class property (`this.steps = prisma.client.aiPlanStep`, e.g. in the constructor).
     if (
       ts.isBinaryExpression(node) &&
-      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      isAssignmentOperator(node.operatorToken.kind) &&
       ts.isPropertyAccessExpression(unwrapExpr(node.left)) &&
       unwrapExpr((unwrapExpr(node.left) as ts.PropertyAccessExpression).expression).kind === ts.SyntaxKind.ThisKeyword
     ) {
       const model = this.delegateModel(node.right);
-      if (model) this.thisAliases.set((unwrapExpr(node.left) as ts.PropertyAccessExpression).name.text, model);
+      if (model) this.thisAliases.set((unwrapExpr(node.left) as ts.PropertyAccessExpression).name.text, model, classOf(node));
     }
     // Data built by mutation (security review, round 1): `x.key = v` adds a property; anything else written into `x`
     // (`x[k] = v` with a computed key, `x.a.b = v`) makes `x` unknown.
-    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+    if (ts.isBinaryExpression(node) && isAssignmentOperator(node.operatorToken.kind)) {
       const left = unwrapExpr(node.left);
       if (ts.isPropertyAccessExpression(left) || ts.isElementAccessExpression(left)) {
         const base = unwrapExpr(left.expression);
@@ -598,14 +643,14 @@ class FileScanner {
 
   private delegateModel(expr: ts.Expression): string | null {
     const n = unwrapExpr(expr);
-    if (ts.isIdentifier(n)) return this.aliases.get(n.text) ?? null;
+    if (ts.isIdentifier(n)) return this.aliases.get(n.text, n) ?? null;
     // A delegate chosen by a conditional (review round 3): either branch that is one.
     if (ts.isConditionalExpression(n)) return this.delegateModel(n.whenTrue) ?? this.delegateModel(n.whenFalse);
     if (ts.isBinaryExpression(n) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(n.operatorToken.kind)) {
       return this.delegateModel(n.left) ?? this.delegateModel(n.right);
     }
     if (ts.isPropertyAccessExpression(n) && unwrapExpr(n.expression).kind === ts.SyntaxKind.ThisKeyword) {
-      const held = this.thisAliases.get(n.name.text);
+      const held = this.thisAliases.get(n.name.text, n);
       if (held) return held;
     }
     const name = memberName(n);

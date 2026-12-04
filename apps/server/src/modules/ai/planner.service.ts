@@ -21,7 +21,8 @@ function registryToolName(name: unknown, sight: KeyToolSight, args?: unknown): s
   // KEY-TOOL-DOMAIN-HIDE: and one the business's tool sight offers (the v1 removals included), so a step for a module
   // the business does not see is stored as no tool, never as an action that would run when approved.
   // GUARD-KEY-TOOL-SIGHT (review round 4): judged with the step's arguments, so a gated argument is refused too.
-  return typeof name === 'string' && name.length > 0 && getToolByName(name) && sight.refusal(name, args) === null ? name : null;
+  // Judged as the executor judges it (review round 6): with every tool its arguments carry, wrappers included.
+  return typeof name === 'string' && name.length > 0 && getToolByName(name) && sight.invocationRefusal(name, args) === null ? name : null;
 }
 
 /**
@@ -30,7 +31,7 @@ function registryToolName(name: unknown, sight: KeyToolSight, args?: unknown): s
  */
 function safeAction(action: string, toolName: string | null, sight: KeyToolSight, args: unknown, place: number): string {
   if (toolName) return action;
-  return sight.refusal(action, args) === null ? action : `Step ${place}`;
+  return sight.invocationRefusal(action, args) === null ? action : `Step ${place}`;
 }
 
 interface RawAiStep {
