@@ -160,6 +160,22 @@ describe("what the form shows", () => {
     expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: "+18685550199" });
   });
 
+  it("RED-BEFORE (repair): the old number put back in another spelling is still the number it was; only the new phone is sent", async () => {
+    const { edit, submitted } = await openForm(stored());
+    fireEvent.change(phone(), { target: { value: "868 555 0199" } });
+    await waitFor(() => expect(whatsapp().value).toBe("868 555 0199"));
+    fireEvent.change(whatsapp(), { target: { value: "+1 868 555 0101" } });
+    await save();
+    await waitFor(() => expect(submitted).toHaveLength(1));
+    expect(contactUpdateOf(edit, submitted[0])).toEqual({ phone: "868 555 0199" });
+  });
+
+  it("a WhatsApp number retyped in another spelling, with nothing else changed, sends nothing", () => {
+    expect(updateFor(stored(), { whatsappNumber: "+1 868 555 0101" })).toEqual({});
+    // A different number is a change.
+    expect(updateFor(stored(), { whatsappNumber: "+1 868 555 0102" })).toEqual({ whatsappNumber: "+1 868 555 0102" });
+  });
+
   it("one number written two ways (spacing, a missing +) still follows", async () => {
     const { edit, submitted } = await openForm(stored({ phone: "868-555-0101", whatsappNumber: "+1 868 555 0101" }));
     fireEvent.change(phone(), { target: { value: "868 555 0199" } });
