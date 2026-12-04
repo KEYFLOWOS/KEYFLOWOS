@@ -29,6 +29,10 @@ vi.mock("@/lib/client", async (importOriginal) => ({
 
 import { useContactActions } from "../hooks/use-contact-actions";
 import { ContactForm } from "@/components/contacts/contact-form";
+import * as contactEditModule from "@/components/contacts/contact-edit";
+
+/** How long a door waits for its re-read after an accepted save (the module's bound; 4 s if it names none yet). */
+const REREAD_WAIT_MS = (contactEditModule as unknown as { REREAD_WAIT_MS?: number }).REREAD_WAIT_MS ?? 4000;
 
 const BUSINESS = "biz_1";
 const STORED = {
@@ -125,6 +129,60 @@ describe("Customers > edit a contact: the form never shows values from before a 
     await act(async () => { releaseRead(); await new Promise((resolve) => setTimeout(resolve, 20)); });
     await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
     expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
+    expect(await firstNameInForm()).toBe("Tamsin");
+  });
+});
+/**
+ * Repair round, items 5 and 6: the window between the accepted save and the panel's re-read.
+ * 5. The Save button stayed live in that window (the panel's `loading` is not tied to the submit): a second press
+ *    sent the same PATCH again. The form now holds its own button for the whole submit, whatever door it is behind.
+ * 6. A re-read that never answers left the form up for ever, and Cancel then asked whether to discard changes that
+ *    were already saved. The wait is bounded, and once the save is accepted the form holds nothing unsaved.
+ */
+describe("Customers > edit a contact: between the accepted save and the re-read", () => {
+  const saveButton = () => screen.getByRole("button", { name: /Save Changes|Saving/ }) as HTMLButtonElement;
+
+  it("RED-BEFORE (repair 5): Save pressed twice while the re-read is held sends one PATCH; the button is held and reads Saving...", async () => {
+    await saveRename();
+    expect(screen.getByText("Edit Contact")).toBeInTheDocument();
+    expect(saveButton().disabled).toBe(true);
+    expect(saveButton().textContent).toBe("Saving...");
+    await act(async () => { fireEvent.click(saveButton()); });
+    await act(async () => { fireEvent.submit(saveButton().closest("form")!); await new Promise((resolve) => setTimeout(resolve, 20)); });
+    expect(updateContact).toHaveBeenCalledTimes(1);
+    expect(toastSuccess).toHaveBeenCalledTimes(1);
+    await act(async () => { releaseRead(); });
+  });
+
+  it("RED-BEFORE (repair 6): Cancel while the re-read is held closes the form without asking to discard", async () => {
+    await saveRename();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByText("You have unsaved changes. Discard?")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
+    expect(screen.getByTestId("panel-name").textContent).toBe("Tamsin");
+  });
+
+  it("RED-BEFORE (repair 6): a re-read that never answers: the form closes after the bounded wait, on the saved name", async () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await screen.findByText("Edit Contact");
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin" } });
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+      await act(async () => { await vi.advanceTimersByTimeAsync(50); });
+      expect(updateContact).toHaveBeenCalledTimes(1);
+      expect(loadDetail).toHaveBeenCalledTimes(1);
+      expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
+      expect(screen.queryByText("Edit Contact")).not.toBeNull();
+      await act(async () => { await vi.advanceTimersByTimeAsync(REREAD_WAIT_MS - 100); });
+      expect(screen.queryByText("Edit Contact")).not.toBeNull();
+      await act(async () => { await vi.advanceTimersByTimeAsync(200); });
+      expect(screen.queryByText("Edit Contact")).toBeNull();
+      expect(screen.getByTestId("panel-name").textContent).toBe("Tamsin");
+    } finally {
+      vi.useRealTimers();
+    }
     expect(await firstNameInForm()).toBe("Tamsin");
   });
 });

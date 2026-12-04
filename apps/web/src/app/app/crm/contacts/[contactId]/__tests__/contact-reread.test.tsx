@@ -40,6 +40,10 @@ vi.mock("@/components/contacts/contact-avatar", () => ({ ContactAvatar: () => nu
 
 import ContactHeader from "../contact-header";
 import { ContactDetailProvider } from "../contact-detail-context";
+import * as contactEditModule from "@/components/contacts/contact-edit";
+
+/** How long a door waits for its re-read after an accepted save (the module's bound; 4 s if it names none yet). */
+const REREAD_WAIT_MS = (contactEditModule as unknown as { REREAD_WAIT_MS?: number }).REREAD_WAIT_MS ?? 4000;
 
 function Page() {
   return (
@@ -190,5 +194,61 @@ describe("7. the form never shows values from before a save", () => {
     expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
     expect(await firstNameInForm()).toBe("Tamsin");
     expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
+  });
+});
+/**
+ * Repair round, item 6, on the customer's page: a re-read that never answers. The save was accepted; the form must
+ * not sit on "Saving..." for ever, nor ask whether to discard what is already saved.
+ */
+describe("7b. a re-read that never answers", () => {
+  async function saveRenameWithReadHung() {
+    await renderPage();
+    fetchContactDetail.mockImplementation(() => new Promise(() => {}));
+    fireEvent.click(screen.getByRole("button", { name: /edit/i }));
+    await screen.findByText("Edit Contact");
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin" } });
+  }
+
+  it("RED-BEFORE (repair 6): the form closes after the bounded wait; the header and a reopened form show the saved name", async () => {
+    await saveRenameWithReadHung();
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+      await act(async () => { await vi.advanceTimersByTimeAsync(50); });
+      expect(updateContact).toHaveBeenCalledTimes(1);
+      expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
+      expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+      expect(screen.queryByText("Edit Contact")).not.toBeNull();
+      await act(async () => { await vi.advanceTimersByTimeAsync(REREAD_WAIT_MS - 100); });
+      expect(screen.queryByText("Edit Contact")).not.toBeNull();
+      await act(async () => { await vi.advanceTimersByTimeAsync(200); });
+      expect(screen.queryByText("Edit Contact")).toBeNull();
+      expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+    fireEvent.click(screen.getByRole("button", { name: /edit/i }));
+    await screen.findByText("Edit Contact");
+    await waitFor(() => expect(field("firstName").value).toBe("Tamsin"));
+  });
+
+  it("RED-BEFORE (repair 6): Cancel during the wait closes the form without asking to discard", async () => {
+    await saveRenameWithReadHung();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Save Changes" })); });
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Contact updated"));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByText("You have unsaved changes. Discard?")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
+    expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+  });
+
+  it("RED-BEFORE (repair 5): Save cannot be pressed again during the wait: one PATCH", async () => {
+    await saveRenameWithReadHung();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Save Changes" })); });
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Contact updated"));
+    const button = screen.getByRole("button", { name: /Save Changes|Saving/ }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    await act(async () => { fireEvent.submit(button.closest("form")!); await new Promise((resolve) => setTimeout(resolve, 20)); });
+    expect(updateContact).toHaveBeenCalledTimes(1);
   });
 });
