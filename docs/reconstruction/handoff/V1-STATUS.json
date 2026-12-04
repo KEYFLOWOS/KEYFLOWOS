@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "c2545a6ef7c4a7414beb49a2fd2ee4df8bfe30c8",
-  "main_commit_date": "2026-12-04T12:06:49Z",
+  "main_sha": "2ae60df12f03567de10e0fbceb5a3546ad781b64",
+  "main_commit_date": "2026-12-04T12:19:36Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -20,7 +20,7 @@
    "reverted": "todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.",
    "prior-status-file": "done or todo as V1-STATUS-2026-11-20.json recorded it (\"merged-main\" or \"todo\"). Certain for done; todo means no later evidence was found.",
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
-   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id (or a ledger alias of it: see via) and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id (or a ledger alias of it), or is a reviewed commit of an admitted wave merge whose record lists the packet (see via), and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
    "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
    "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
