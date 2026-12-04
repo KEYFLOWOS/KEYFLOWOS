@@ -442,7 +442,7 @@ export function TemplateCustomizer({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex"
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-[var(--kf-z-modal)] flex"
         >
           <div className="hidden lg:flex w-80 shrink-0 flex-col bg-[#111318] border-r border-white/[0.06] overflow-hidden">
             <div className="px-4 py-4 border-b border-white/[0.06] flex items-center justify-between">
@@ -686,7 +686,7 @@ export function TemplateCustomizer({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 bg-black/50 z-[60] lg:hidden"
+                  className="fixed inset-0 bg-black/50 z-[var(--kf-z-stacked)] lg:hidden"
                   onClick={() => setMobileDrawerOpen(false)}
                 />
                 <motion.div
@@ -698,7 +698,7 @@ export function TemplateCustomizer({
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}
                   transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                  className="fixed top-0 right-0 bottom-0 w-[min(85vw,340px)] bg-[#111318] border-l border-white/[0.06] z-[61] flex flex-col lg:hidden"
+                  className="fixed top-0 right-0 bottom-0 w-[min(85vw,340px)] bg-[#111318] border-l border-white/[0.06] z-[var(--kf-z-stacked)] flex flex-col lg:hidden"
                 >
                   <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
                     <div className="flex items-center gap-2">

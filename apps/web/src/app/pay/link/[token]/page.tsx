@@ -172,7 +172,7 @@ function ConfettiParticles() {
   });
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-[var(--kf-z-toast)] overflow-hidden">
       {particles.map((p) => (
         <div
           key={p.id}

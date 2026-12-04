@@ -503,10 +503,11 @@
     "BOOKING-DEPOSIT-ISSUED (F4) merged in wave v1-booking-deposit-issued, PR #454, merge cc72ffd04 (2026-12-04); reviewed head 76c4e5aad (branch pkt/V1-BOOKING-DEPOSIT-ISSUED; RETURN #273 7406991734, addenda 7407133499 and 7407804185: CI type check of server tests fixed, typing only); owner questions OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT; follow-ups FU-BDI-BOOKING-TIMING-LINK, FU-BDI-ISSUED-LIFECYCLE-SUITE, FU-BDI-WEBHOOK-NOTE",
     "D-404 (#273 7410377580), 2026-12-04: OQ-B1-TAX-STOCK and OQ-KJK-K2-RAIL-LINK answered with option (a); B1 and K2 are no longer blocked by the owner",
     "slices B1 (spec, wave v1-journeys-b1-spec, PR #460) and K2 (desktop rail KEY link removed, D-404 (1), wave v1-journeys-k2-rail, PR #461) reviewed and in the merge queue on 2026-12-04 (K3 and K4 landed in PR #452); the other red steps of RND-N-JOURNEYS-RED-18 stay open",
-    "K2 rail merged in wave v1-journeys-k2-rail (PR #461, merge 4209ec285) and the B1 spec in wave v1-journeys-b1-spec (PR #460, merge e23ece189), 2026-12-04"
+    "K2 rail merged in wave v1-journeys-k2-rail (PR #461, merge 4209ec285) and the B1 spec in wave v1-journeys-b1-spec (PR #460, merge e23ece189), 2026-12-04",
+    "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7"
    ],
    "blocked_by": [],
-   "next_action": "the live run on main (e2e-live, on every push) records B1 and K2; then the remaining red steps of RND-N-JOURNEYS-RED-18 in the order of its section 6, then e2e-live joins the gating verdict",
+   "next_action": "build in the order of RND-N section 6: SWP-STORE-FRAME (G9, child session building), then SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1170,16 +1171,17 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "review",
+   "stage": "changes_requested",
    "waiting_on": "claude",
    "branch": "pkt/V1-TEST-LOCK-PROBE-HELPER",
    "head": "291f8d3be",
    "evidence": [
     "child session session_017o9EBhFNn6ceGWzsUcv8Mq (D-241), 2026-12-04: building on branch pkt/V1-TEST-LOCK-PROBE-HELPER; R&D done (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md, pass 2, second reader ACCEPT at 562a99cac); Release 0 bound race suites untouched and allow-listed whole until OQ-R0-RACE-BARRIER-MECHANICS is ruled",
-    "child RETURN 2026-12-04: 8 commits, head 291f8d3be; helper test/helpers/pg-lock-probe.js, census pg-lock-probe-census.spec.ts with four shrink-only lists (mixed 7/10 -> 6/9, hand-written 17 -> 16, Prisma-text regexes 3 -> 2); no Release 0 bound file edited; its own two reviews ACCEPT at 291f8d3be"
+    "child RETURN 2026-12-04: 8 commits, head 291f8d3be; helper test/helpers/pg-lock-probe.js, census pg-lock-probe-census.spec.ts with four shrink-only lists (mixed 7/10 -> 6/9, hand-written 17 -> 16, Prisma-text regexes 3 -> 2); no Release 0 bound file edited; its own two reviews ACCEPT at 291f8d3be",
+    "orchestrator acceptance: security ACCEPT; correctness CHANGES_REQUESTED at 291f8d3be (the widened packet 2 of RND-G P2.6 also holds raceBudget, the race-budget census and BCS-01 per trial, which the orchestrator brief had left out; BCS-01 is not Release 0 bound, so it moves onto waitForLockWaiter and the Prisma-text list goes 2 -> 1); sent back to the child, 2026-12-04"
    ],
    "blocked_by": [],
-   "next_action": "two orchestrator acceptance reviews at 291f8d3be (running), RETURN on #273, then a wave PR",
+   "next_action": "child adds raceBudget, the race-budget census and BCS-01 per trial on waitForLockWaiter, RED first; delta reviews; RETURN; then a wave PR. onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
    "since": "2026-12-04",
    "aliases": [
     "TEST-LOCK-PROBE-HELPER",
@@ -1262,17 +1264,19 @@
    "lane": "gate",
    "priority": "P1",
    "party": "claude",
-   "stage": "changes_requested",
+   "stage": "queued",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-CI-WINDOWS-PROOF-HANG",
-   "head": "26e7a4916",
+   "head": "0a786db83",
    "evidence": [
     "child session session_017o9EBdugXcU7YuodFreFbW (D-241), 2026-12-04: 6 commits (RED first), suites job 20 min, proof step 15 min with --test-timeout 600000, shards 30 min; child-bounds census (strict set 9 -> 0 unbounded sync calls, 3 -> 0 awaited exits, 47 -> 0 Windows tests without a timeout; ceiling 32 for the rest of tests/, shrink-only); its own two reviews ACCEPT at 97e997609",
     "orchestrator acceptance: correctness ACCEPT; security CHANGES_REQUESTED (a timed-out task probe in install.spec.mjs reads as no task, so two uninstall assertions could pass on a timeout); sent back to the child, 2026-12-04",
-    "child pushed the task-probe fix RED first (8e13a8e67) then GREEN (26e7a4916), 2026-12-04; its delta RETURN and delta reviews are awaited"
+    "child pushed the task-probe fix RED first (8e13a8e67) then GREEN (26e7a4916), 2026-12-04; its delta RETURN and delta reviews are awaited",
+    "delta RETURN at 74c7500cb (child): the task probe and the harness worker runner read a timed-out run as an answer, fixed RED first; acceptance delta reviews ACCEPT both lenses; RETURN #273 7417935174; wave PR #467",
+    "#467 merge-group-style PR run: Windows proof suites failed one test with EBUSY reading worker.log in a settle poll (a race older than the packet); fixed RED first by the Claude lane (78560cca7, 0a786db83: polls read through readWhileWritten, assertions stay strict); delta reviews ACCEPT both lenses; RETURN addendum #273 7418251530; PR comment 7418201851; wave rebuilt at 0a786db83"
    ],
    "blocked_by": [],
-   "next_action": "read the child delta RETURN at 26e7a4916 (or later); delta acceptance reviews, RETURN on #273, then a wave PR, merged only on a green Windows worker proof at the exact head",
+   "next_action": "PR #467 merges on green CI at its head (Windows worker proof included); then record merged",
    "since": "2026-12-04"
   },
   {
@@ -1287,10 +1291,11 @@
    "head": "4d7faadc2",
    "evidence": [
     "child session session_017o9EBds6FRw4tEhgaiVXG7 (D-241), 2026-12-04: 12 commits (RED first); G-ALIAS-5 finds the record's 17 (4 cleared by NOT_FOUND, 13 acknowledged, shrink-only); counts unchanged 284/17/95; its own two reviews ACCEPT at 4d7faadc2",
-    "orchestrator acceptance: security CHANGES_REQUESTED (the MOOT route accepts any section (g) row that names the packet, including a ruling that orders it built); sent back to the child, 2026-12-04"
+    "orchestrator acceptance: security CHANGES_REQUESTED (the MOOT route accepts any section (g) row that names the packet, including a ruling that orders it built); sent back to the child, 2026-12-04",
+    "orchestrator acceptance, correctness lens: CHANGES_REQUESTED (a PR title naming a not-done packet is invisible to PR CI and would turn main red after merge; README says an acknowledgement entry clears a hit although the list is shrink-only); sent back with the security fixes, 2026-12-04"
    ],
    "blocked_by": [],
-   "next_action": "child requires an explicit moot marker in the cited row, RED first, delta reviews, RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02",
+   "next_action": "child fixes the MOOT marker (security), limits the PR-merge evidence form to merges before per-file wave records (correctness M1) and corrects the README (M2), RED first; delta reviews; RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02",
    "since": "2026-12-04"
   },
   {
@@ -1299,12 +1304,30 @@
    "lane": "web",
    "priority": "P2",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "review",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-OVERLAY-LAYER-TABLE",
+   "head": "d57600ea1",
+   "evidence": [
+    "child session session_017o9EBe9A8zHuBjEEEzMob4 (D-241), started 2026-12-04",
+    "child RETURN 2026-12-04: head d57600ea1; 210 fixed z-index literals off the layer table in 135 files -> 0 (static guard overlay-layer-guard.test.ts); table gains action-bar 37, popover 45, stacked 70, tour 90; web unit 597 files / 6509 tests, typecheck, next build, live e2e sweep-overlays 14 passed with a recorded RED; its own reviews ACCEPT at d57600ea1"
+   ],
+   "blocked_by": [],
+   "next_action": "two orchestrator acceptance reviews at d57600ea1 (running), RETURN on #273, then a wave PR",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-SWP-STORE-FRAME",
+   "title": "Widgets and the in-app store preview can be framed per D-186 (SWP-STORE-FRAME, journey step G9)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-SWP-STORE-FRAME",
    "head": null,
    "evidence": [
-    "child session session_017o9EBe9A8zHuBjEEEzMob4 (D-241), started 2026-12-04"
+    "child session session_017o9EBgvRW7XHf33ZzdvKaG (D-241), started 2026-12-04; CATALOG-1 closes with the census recorded at 9f1b0189a (B1 and B3 green)"
    ],
    "blocked_by": [],
    "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR",

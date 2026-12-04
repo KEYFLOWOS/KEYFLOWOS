@@ -381,7 +381,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] text-white font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+        className="fixed bottom-6 right-6 z-[var(--kf-z-fab)] flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] text-white font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-all"
       >
         <Sparkles className="w-5 h-5" />
         <span>Talk to KEY</span>
@@ -390,7 +390,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 w-[420px] max-w-[calc(100vw-2rem)] rounded-2xl border border-white/[0.08] bg-[hsl(20_14%_6%)] shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed bottom-6 right-6 z-[var(--kf-z-fab)] w-[420px] max-w-[calc(100vw-2rem)] rounded-2xl border border-white/[0.08] bg-[hsl(20_14%_6%)] shadow-2xl flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
         <div className="flex items-center gap-2.5">

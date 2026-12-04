@@ -64,7 +64,7 @@ export function ConfirmDialog({
   if (!open) return null;
 
   return (
-    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={messageId}>
+    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={messageId}>
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={cancel}

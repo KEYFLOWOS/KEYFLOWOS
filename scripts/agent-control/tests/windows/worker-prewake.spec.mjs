@@ -27,7 +27,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, blocked, setComments, setTranscripts,
   worker, install, tick, invocations, posts, cursor, git,
@@ -54,7 +54,7 @@ function ageOutage(world, minutes) {
 /** One tick with the failure count lowered to three; the 30 minutes are the worker's own. */
 const tick3 = (world) => worker(world, '-Once', '-MaxNetworkFailures', '3');
 
-test('a fetch that keeps failing: held only past the bound, ONE escalation naming the network fault, claude never woken', () => {
+test('a fetch that keeps failing: held only past the bound, ONE escalation naming the network fault, claude never woken', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -110,7 +110,7 @@ test('a fetch that keeps failing: held only past the bound, ONE escalation namin
   }
 });
 
-test('a network hold is released by the operator like any other', () => {
+test('a network hold is released by the operator like any other', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -139,7 +139,7 @@ test('a network hold is released by the operator like any other', () => {
   }
 });
 
-test('a short run of fetch failures, then the network returns: nothing is held and the directive is delivered once', () => {
+test('a short run of fetch failures, then the network returns: nothing is held and the directive is delivered once', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -169,7 +169,7 @@ test('a short run of fetch failures, then the network returns: nothing is held a
   }
 });
 
-test('two fetch failures an hour apart are not an outage', () => {
+test('two fetch failures an hour apart are not an outage', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -188,7 +188,7 @@ test('two fetch failures an hour apart are not an outage', () => {
   }
 });
 
-test('a tick that gets past the fetch starts the network count again, and leaves the attempt count alone', () => {
+test('a tick that gets past the fetch starts the network count again, and leaves the attempt count alone', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -234,7 +234,7 @@ test('a tick that gets past the fetch starts the network count again, and leaves
   }
 });
 
-test('more fetch failures than the attempt budget allows hold nothing while the network bound is not reached', () => {
+test('more fetch failures than the attempt budget allows hold nothing while the network bound is not reached', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -259,7 +259,7 @@ test('more fetch failures than the attempt budget allows hold nothing while the 
   }
 });
 
-test('a worktree root that cannot be made is a counted failure: held after two, escalated once, claude never woken', () => {
+test('a worktree root that cannot be made is a counted failure: held after two, escalated once, claude never woken', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -294,7 +294,7 @@ test('a worktree root that cannot be made is a counted failure: held after two, 
   }
 });
 
-test('a worktree root inside the checkout is a counted failure, and its escalation carries no Windows path separator', () => {
+test('a worktree root inside the checkout is a counted failure, and its escalation carries no Windows path separator', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

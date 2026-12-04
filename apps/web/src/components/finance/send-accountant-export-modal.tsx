@@ -191,7 +191,7 @@ export function SendAccountantExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4">
       <div data-testid="accountant-export-backdrop" className="absolute inset-0 bg-black/50" onClick={close} aria-hidden="true" />
       <div
         ref={dialogRef}

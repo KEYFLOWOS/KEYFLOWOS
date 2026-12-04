@@ -2,15 +2,14 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "aa3caf65bb85228d11a2d0af64314383742d1e10",
-  "main_commit_date": "2026-12-04T17:26:06Z",
+  "main_sha": "28d9c290eea090f5b517f27257c33096f1d6eb3d",
+  "main_commit_date": "2026-12-04T17:03:06Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
    "docs/reconstruction/handoff/V1-VERIFICATION.json",
    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
    "docs/reconstruction/WORK-LEDGER.json (in_flight aliases)",
-   "docs/reconstruction/BUILD-MAP-001.md (section (g) ruling rows, for MOOT checks)",
    ".agent-control/waves/*.yaml (reviewed commits of each admitted wave merge)",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
@@ -29,9 +28,6 @@
    "prior-status-file+partial": "in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
    "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
-   "no-evidence+moot": "done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
-   "prior-status-file+moot": "done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
-   "reverted+moot": "done: the packet's commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
    "code-commit-subject+moot": "done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+partial": "in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.",
    "code-commit-subject+not_found": "in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.",
@@ -56,14 +52,14 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 284,
-    "points": 421,
-    "pct_by_points": 73.8
+    "packets": 286,
+    "points": 426,
+    "pct_by_points": 74.7
    },
    "in-progress": {
-    "packets": 17,
-    "points": 28,
-    "pct_by_points": 4.9
+    "packets": 15,
+    "points": 23,
+    "pct_by_points": 4
    },
    "todo": {
     "packets": 95,
@@ -97,8 +93,8 @@
     "total": 149
    },
    "4": {
-    "done": 41,
-    "in-progress": 3,
+    "done": 43,
+    "in-progress": 1,
     "todo": 9,
     "total": 53
    },
@@ -135,8 +131,8 @@
     "total": 87
    },
    "launch": {
-    "done": 193,
-    "in-progress": 17,
+    "done": 195,
+    "in-progress": 15,
     "todo": 45,
     "total": 255
    },
@@ -151,11 +147,10 @@
    "prior-status-file": 53,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
-   "compacted-commit": 102,
+   "compacted-commit": 103,
    "code-commit-subject": 9,
-   "code-commit-one-side+verified+journey-red": 1,
+   "code-commit-one-side+verified": 1,
    "prior-status-file+partial": 1,
-   "compacted-commit+journey-red": 1,
    "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
    "no-evidence": 61,
@@ -172,8 +167,8 @@
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
    "RR-KEY-SAFETY-POLICY"
   ],
-  "todo_with_dependencies_met": 58,
-  "todo_with_dependencies_met_launch": 23,
+  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met_launch": 24,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
@@ -257,6 +252,18 @@
    "stalled": false
   },
   {
+   "id": "TOF-TIER-PRICING-WEB",
+   "step": 6,
+   "priority": "P2",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 7,
+   "ready_since": "2026-12-04T05:57:42Z",
+   "stalled": false
+  },
+  {
    "id": "S0-SEC-LANE-DEPLOY",
    "step": 0,
    "priority": "P0",
@@ -290,6 +297,18 @@
    "on_critical_path": false,
    "unblocks": 5,
    "ready_since": "2026-11-28T05:45:15Z",
+   "stalled": false
+  },
+  {
+   "id": "SWP-STORE-FRAME",
+   "step": 4,
+   "priority": "P1",
+   "size": "S",
+   "lane": "web",
+   "track": "follow-on",
+   "on_critical_path": false,
+   "unblocks": 3,
+   "ready_since": "2026-11-25T15:17:54Z",
    "stalled": false
   },
   {
@@ -952,6 +971,18 @@
    "on_critical_path": false,
    "unblocks": 7,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "TOF-TIER-PRICING-WEB",
+   "step": 6,
+   "priority": "P2",
+   "size": "M",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 7,
+   "ready_since": "2026-12-04T05:57:42Z",
    "stalled": false
   },
   {
@@ -2570,22 +2601,18 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side+verified+journey-red",
+   "status": "done",
+   "derived_from": "code-commit-one-side+verified",
    "uncertain": false,
    "evidence": [
     "c184f0cc"
-   ],
-   "journey_red": [
-    "B1",
-    "B3"
    ],
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
    ],
    "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-STORE-FRAME",
@@ -2604,7 +2631,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -2783,21 +2810,17 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "compacted-commit+journey-red",
+   "status": "done",
+   "derived_from": "compacted-commit",
    "uncertain": false,
    "evidence": [
     "6f3d2f9f"
-   ],
-   "journey_red": [
-    "B2",
-    "F4"
    ],
    "depends_on": [
     "SWP-STORE-OVERSELL"
    ],
    "title": "Services can require a deposit (fields persisted and edited); the deposit tip links to the editor",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-GENOME-RECS-DOMAIN",
@@ -4068,7 +4091,7 @@
     "KEY-PASTE-BOX"
    ],
    "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWEEP-RERUN-S6",

@@ -1268,7 +1268,7 @@ export default function QuotesPanel({
 
       <AnimatePresence>
         {showConvertModal && selected && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[var(--kf-z-modal)] p-4">
             <motion.div
               ref={convertDialogRef}
               role="dialog"
@@ -1368,7 +1368,7 @@ export default function QuotesPanel({
         )}
 
         {showAcceptPrompt && selected && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[var(--kf-z-modal)] p-4">
             <motion.div
               ref={acceptDialogRef}
               role="dialog"
@@ -1561,7 +1561,7 @@ export default function QuotesPanel({
 
       {followUpFor && (
         <div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setFollowUpFor(null)}
         >
           <div

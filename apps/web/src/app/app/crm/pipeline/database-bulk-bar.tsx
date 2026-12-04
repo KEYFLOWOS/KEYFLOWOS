@@ -159,7 +159,7 @@ function DatabaseBulkBarInner({
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 40 }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-2xl border border-border/50 bg-popover/95 backdrop-blur-xl shadow-2xl px-4 py-3 flex flex-col items-center gap-2 max-w-[95vw]"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[var(--kf-z-action-bar)] rounded-2xl border border-border/50 bg-popover/95 backdrop-blur-xl shadow-2xl px-4 py-3 flex flex-col items-center gap-2 max-w-[95vw]"
           role="toolbar"
           aria-label={`Bulk actions for ${selectedCount} selected contacts`}
         >
@@ -564,7 +564,7 @@ function DatabaseBulkBarInner({
     </AnimatePresence>
 
     {showDeleteConfirm && (
-      <div ref={deleteDialogRef} className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="db-bulk-delete-title" aria-describedby="db-bulk-delete-desc">
+      <div ref={deleteDialogRef} className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="db-bulk-delete-title" aria-describedby="db-bulk-delete-desc">
         <div
           className="absolute inset-0 bg-background/60 backdrop-blur-sm"
           onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmText(""); }}

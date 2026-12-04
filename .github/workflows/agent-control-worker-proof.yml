@@ -133,7 +133,11 @@ jobs:
     needs: [gate]
     if: needs.gate.outputs.run == 'true'
     runs-on: windows-latest
-    timeout-minutes: 90
+    # V1-FU-CI-WINDOWS-PROOF-HANG: bounded well inside the merge queue's 90-minute check timeout, so a hang fails
+    # here by name instead of the queue dropping the PR with none. Green runs take 3 to 6.3 minutes. The step's
+    # --test-timeout (10 min) is below the step's 15, so the runner names the stuck file before the step is killed;
+    # each Windows proof also has its own timeout (child-bounds.spec.mjs).
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -147,17 +151,20 @@ jobs:
         with:
           node-version: '20.18.1'
       - name: Portable and Windows proofs
+        timeout-minutes: 15
         shell: bash
         env:
           KF_REQUIRE_POWERSHELL: '1'
-        run: node --test scripts/agent-control/tests/*.spec.mjs scripts/agent-control/tests/windows/*.spec.mjs
+        run: node --test --test-timeout=600000 scripts/agent-control/tests/*.spec.mjs scripts/agent-control/tests/windows/*.spec.mjs
 
   negative-controls:
     name: Windows negative controls (shard ${{ matrix.shard }}/4)
     needs: [gate]
     if: needs.gate.outputs.run == 'true'
     runs-on: windows-latest
-    timeout-minutes: 90
+    # Each shard takes 5 to 7 minutes and every proof is bounded at 300 s by the supervisor; a cancelled shard or a
+    # missing report fails the aggregate (V1-FU-CI-WINDOWS-PROOF-HANG).
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

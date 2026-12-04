@@ -361,7 +361,7 @@ export function TemplateGallery({ onSelect, businessId }: TemplateGalleryProps) 
       )}
 
       {previewTemplate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.5)" }}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.5)" }}>
           <div className="bg-card border border-border/60 rounded-2xl w-full max-w-lg shadow-xl max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-border/40 sticky top-0 bg-card z-10">
               <h3 className="text-sm font-semibold flex items-center gap-2">

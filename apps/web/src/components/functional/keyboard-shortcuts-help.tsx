@@ -57,7 +57,7 @@ export function KeyboardShortcutsHelp() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[var(--kf-z-stacked)] bg-black/40 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
           <motion.div
@@ -66,7 +66,7 @@ export function KeyboardShortcutsHelp() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[71] w-full max-w-md mx-4"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[var(--kf-z-stacked)] w-full max-w-md mx-4"
           >
             <div className="kf-glass-key p-5 space-y-4">
               <div className="flex items-center justify-between">

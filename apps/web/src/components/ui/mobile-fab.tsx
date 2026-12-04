@@ -20,7 +20,7 @@ export function MobileFab() {
   if (!pathname?.startsWith("/app/")) return null;
 
   return (
-    <div className="md:hidden fixed bottom-[72px] right-4 z-[55]">
+    <div className="md:hidden fixed bottom-[72px] right-4 z-[var(--kf-z-fab)]">
       <AnimatePresence>
         {open && (
           <>

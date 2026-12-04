@@ -115,7 +115,7 @@ export default function VoiceSessionsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[var(--kf-z-stacked)]"
               onClick={() => setSelected(null)}
             />
             <motion.div
@@ -123,7 +123,7 @@ export default function VoiceSessionsPage() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 250 }}
-              className="fixed inset-x-0 bottom-0 z-[61] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[520px] flex flex-col rounded-t-3xl sm:rounded-3xl overflow-hidden"
+              className="fixed inset-x-0 bottom-0 z-[var(--kf-z-stacked)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[520px] flex flex-col rounded-t-3xl sm:rounded-3xl overflow-hidden"
               style={{
                 background: "hsl(var(--card))",
                 border: "1px solid hsl(var(--border))",

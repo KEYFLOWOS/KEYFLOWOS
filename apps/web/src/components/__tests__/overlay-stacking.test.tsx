@@ -44,8 +44,15 @@
  * hid while a sheet was open. The re-cut scope unmounts the bubble, so closing
  * a sheet restores KEY's door, the header's Ask KEY, and no bubble comes back.
  *
- * Review repair (LAY-CR-1, LAY-CR-2). The table sits among page-level z-index
- * literals it does not own yet (page dialogs' backdrops and dropdown
+ * FU-OVERLAY-LAYER-TABLE: the page-level literals the paragraph below names are
+ * gone; pages take the table's layers too (popover, modal, stacked, tour for
+ * their overlays; fab and action-bar for their floating buttons and bars,
+ * under the header's menus), and overlay-layer-guard.test.ts keeps a fixed
+ * element from setting a literal again. The cases below hold the same order
+ * on the table.
+ *
+ * Review repair (LAY-CR-1, LAY-CR-2). The table sat among page-level z-index
+ * literals it did not own yet (page dialogs' backdrops and dropdown
  * click-catchers at z-40, page modals at z-[70] and z-[90]); the shell's layers
  * keep the order they had against them before the table: a page's own
  * full-screen overlay still covers the header (and now the bottom bar), and
@@ -263,6 +270,29 @@ describe("SWP-LAYERS: one z-index layer table in app/globals.css", () => {
     expect(names.length, "a layer token defined twice").toBe(new Set(names).size);
   });
 
+  // FU-OVERLAY-LAYER-TABLE: the page-level layers join the shell's, so pages set no z-index literal of their own
+  // on a fixed element (overlay-layer-guard.test.ts) and the order between the shell and the pages is the table's.
+  it("lists every layer, the pages' with the shell's, bottom to top: floating buttons, the bottom bar, a page's bottom action bar, the header, a page's dropdowns, sheets, dialogs, a dialog over a dialog, the guided tour, KEY's drawer, toasts", () => {
+    const order = [
+      "--kf-z-fab",
+      "--kf-z-chrome",
+      "--kf-z-action-bar",
+      "--kf-z-header",
+      "--kf-z-popover",
+      "--kf-z-drawer",
+      "--kf-z-modal",
+      "--kf-z-stacked",
+      "--kf-z-tour",
+      "--kf-z-key-panel",
+      "--kf-z-toast",
+    ];
+    for (const name of order) expect(TABLE.has(name), `${name} is in the table`).toBe(true);
+    const values = order.map((n) => TABLE.get(n) as number);
+    expect([...values].sort((a, b) => a - b), `the layers rise in this order: ${order.join(" < ")}`).toEqual(values);
+    expect(new Set(values).size, "no two layers share a value").toBe(values.length);
+    expect(TABLE.size, "every layer the table defines is in this order").toBe(order.length);
+  });
+
   it("has no floating KEY layer: KEY has no bubble", () => {
     expect(TABLE.has("--kf-z-key-presence"), "the floating bubble's layer").toBe(false);
   });
@@ -389,49 +419,109 @@ describe("SWP-LAYERS: the app shell (app/app/layout.tsx)", { timeout: 30_000 }, 
     expect(within(header).getByRole("button", { name: /^new\b/i }), "New").toBeTruthy();
   });
 
-  // LAY-CR-2. Page dialogs' backdrops (crm/data-quality's settings dialog,
-  // the product import, the contacts export, the bulk-action menus) and page
-  // dropdowns' click-catchers still use the z-40 literal. They covered the
-  // header before the table and must still: a click on the header lands on the
-  // backdrop and closes what is open, never opens the header's New menu over an
-  // open dialog.
-  it("a page's own full-screen overlay at the z-40 literal covers the header and the phone's bottom bar; the header's menus still sit over the bottom bar", async () => {
-    const { header } = await renderShell(
-      <div>
-        <p>Data quality</p>
-        <div data-testid="page-overlay" className="fixed inset-0 z-40 bg-black/40" />
-      </div>,
-    );
-    const overlay = screen.getByTestId("page-overlay");
-    expect(paintsOver(overlay, header), `the page's overlay ${describeLayer(overlay)} over the header ${describeLayer(header)}`).toBe(true);
-    expect(paintsOver(overlay, bottomBar()), `the page's overlay ${describeLayer(overlay)} over the bottom bar ${describeLayer(bottomBar())}`).toBe(true);
-    expect(paintsOver(header, bottomBar()), `the header ${describeLayer(header)} (and so its menus) over the bottom bar ${describeLayer(bottomBar())}`).toBe(true);
-  });
+  // LAY-CR-2, on the table (FU-OVERLAY-LAYER-TABLE). Page dialogs' backdrops (crm/data-quality's settings dialog,
+  // the product import, the contacts export) take the modal layer, and page dropdowns' click-catchers (the bulk-action
+  // menus, the sort menus) the popover layer. Both are over the header, as the z-40 literal they had was (it came later
+  // in the document than the header's equal layer): a click on the header lands on the backdrop or catcher and closes
+  // what is open, never opens the header's New menu over an open dialog.
+  // Whole class names, never built from a template: Tailwind reads this file for class names, and a
+  // class built from a template literal would become a CSS rule no browser parses (it broke the production build).
+  for (const [what, layer, cls] of [
+    ["a page dialog's backdrop", "--kf-z-modal", "fixed inset-0 z-[var(--kf-z-modal)] bg-black/40"],
+    ["a page dropdown's click-catcher", "--kf-z-popover", "fixed inset-0 z-[var(--kf-z-popover)] bg-black/40"],
+  ] as const) {
+    it(`${what}, at the ${layer} layer, covers the header and the phone's bottom bar; the header's menus still sit over the bottom bar`, async () => {
+      const { header } = await renderShell(
+        <div>
+          <p>Data quality</p>
+          <div data-testid="page-overlay" className={cls} />
+        </div>,
+      );
+      const overlay = screen.getByTestId("page-overlay");
+      expect(rootLayer(overlay).z, `${what} is on the table`).toBe(TABLE.get(layer));
+      expect(paintsOver(overlay, header), `${what} ${describeLayer(overlay)} over the header ${describeLayer(header)}`).toBe(true);
+      expect(paintsOver(overlay, bottomBar()), `${what} ${describeLayer(overlay)} over the bottom bar ${describeLayer(bottomBar())}`).toBe(true);
+      expect(paintsOver(header, bottomBar()), `the header ${describeLayer(header)} (and so its menus) over the bottom bar ${describeLayer(bottomBar())}`).toBe(true);
+    });
+  }
 
-  // LAY-CR-2. KEY opens on request only (Ask KEY, Cmd/Ctrl+J), so when it is
-  // asked for it shows over whatever is open, as it did before the table: over
-  // a page modal at the z-[90] literal (KeyFlowStudio's) and over one at the
-  // z-[70] literal that a page portals to the end of the document (later than
-  // KEY's drawer, so a tie would go to the page).
+  // LAY-CR-2, on the table. KEY opens on request only (Ask KEY, Cmd/Ctrl+J), so when it is asked for it shows over
+  // whatever is open, as it did before the table: over a page's dialog, over a dialog opened over it (it had the z-[70]
+  // literal; this one is portaled to the end of the document, later than KEY's drawer, so a tie would go to the page),
+  // and over the guided tour (it had z-[90], as KeyFlowStudio's modal did).
   function PageModals() {
     return (
       <div>
-        <div data-testid="page-modal-90" className="fixed inset-0 z-[90] bg-black/60" />
-        {createPortal(<div data-testid="page-modal-70" className="fixed inset-0 z-[70]" />, document.body)}
+        <div data-testid="page-modal" className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/60" />
+        <div data-testid="page-tour" className="fixed inset-0 z-[var(--kf-z-tour)] bg-black/60" />
+        {createPortal(<div data-testid="page-stacked" className="fixed inset-0 z-[var(--kf-z-stacked)]" />, document.body)}
       </div>
     );
   }
 
-  it("KEY's drawer, opened with Ctrl+J over a page's modal at the z-[90] or z-[70] literal, paints over it", async () => {
+  it("KEY's drawer, opened with Ctrl+J over a page's dialog, a dialog over it or the guided tour, paints over each", async () => {
     await renderShell(<PageModals />);
     fireEvent.keyDown(window, { key: "j", ctrlKey: true });
     await waitFor(() => expect(keyDrawerHeading(), "Ctrl+J opens KEY's drawer").not.toBeNull());
     const key = keyDrawerHeading()!;
     const under: string[] = [];
-    for (const id of ["page-modal-90", "page-modal-70"]) {
+    for (const id of ["page-modal", "page-tour", "page-stacked"]) {
       const modal = screen.getByTestId(id);
+      expect(Number.isFinite(rootLayer(modal).z), `${id} is on the table`).toBe(true);
       if (!paintsOver(key, modal)) under.push(`${id} ${describeLayer(modal)} paints over KEY's drawer ${describeLayer(key)}`);
     }
     expect(under, "page modals over KEY's drawer").toEqual([]);
+  });
+
+  // FU-OVERLAY-LAYER-TABLE. A page's floating button (the Genome chat, the KEY voice button) and a page's bottom action
+  // bar (a selection's bulk actions) had z-40 and z-50 literals, so they painted over the header's menus: on a phone
+  // the notifications panel opens as a sheet from the bottom of the screen, under the floating button. On the table
+  // they sit under the header, and so under every menu it opens; the action bar stays over the phone's bottom bar,
+  // which it lies across while a selection is open.
+  it("the header's New menu and notifications panel paint over a page's floating button and bottom action bar; the action bar over the bottom bar", async () => {
+    const { header } = await renderShell(
+      <div>
+        <button type="button" aria-label="Open Genome Chat" className="fixed bottom-24 right-4 z-[var(--kf-z-fab)]" />
+        <div data-testid="action-bar" className="fixed bottom-6 left-1/2 z-[var(--kf-z-action-bar)]">
+          <button type="button">Delete selected</button>
+        </div>
+      </div>,
+    );
+    const fab = screen.getByRole("button", { name: "Open Genome Chat" });
+    const bar = screen.getByTestId("action-bar");
+    fireEvent.click(within(header).getByRole("button", { name: /^new\b/i }));
+    const contact = await within(header).findByRole("menuitem", { name: /contact/i });
+    fireEvent.click(within(header).getByRole("button", { name: "Notifications" }));
+    const notifications = await within(header).findByText("Notifications", { selector: "span" });
+    const over: string[] = [];
+    for (const [menu, el] of [["New > Contact", contact], ["the notifications panel", notifications]] as const) {
+      for (const [what, page] of [["the page's floating button", fab], ["the page's action bar", bar]] as const) {
+        if (!paintsOver(el, page)) over.push(`${what} ${describeLayer(page)} paints over ${menu} ${describeLayer(el)}`);
+      }
+    }
+    expect(over, "page floating controls over the header's menus").toEqual([]);
+    expect(paintsOver(bar, bottomBar()), `the action bar ${describeLayer(bar)} over the bottom bar ${describeLayer(bottomBar())}`).toBe(true);
+    expect(paintsOver(bottomBar(), fab), `the bottom bar ${describeLayer(bottomBar())} over a floating button ${describeLayer(fab)}`).toBe(true);
+  });
+
+  // The mounted page floating buttons (the bundle's pre-flight: jarvis-voice.tsx is mounted by app/key/page.tsx, the
+  // Genome chat by the Genome hub) take the floating-button layer, not a dialog's: the guard holds only that a fixed
+  // element names some layer, this holds which one.
+  // Review (security/regression, B-NB1): the toast layer is over every dialog, so nothing on it but the toaster may
+  // take a click. The Genome milestone card (a passing celebration, no control of its own) had pointer-events-auto:
+  // for 4.5 s it swallowed taps in the middle of whatever dialog was open.
+  it("the passing notices on the toast layer take no click: the Genome milestone card is pointer-events-none", () => {
+    const src = readFileSync(path.resolve(__dirname, "../../app/app/profile/components/business-genome/genome-milestone.tsx"), "utf8");
+    expect(src.includes("z-[var(--kf-z-toast)]"), "the milestone is on the toast layer").toBe(true);
+    expect(src.includes("pointer-events-auto"), "an element of the milestone takes clicks over an open dialog").toBe(false);
+  });
+
+  it("the mounted page floating buttons take the floating-button layer", () => {
+    const read = (rel: string) => readFileSync(path.resolve(__dirname, "../..", rel), "utf8");
+    const buttons: Array<[string, RegExp]> = [
+      ["app/app/genome/components/genome-chat-float.tsx", /className="fixed bottom-24 [^"]*z-\[var\(--kf-z-fab\)\][^"]*"\s*aria-label="Open Genome Chat"/],
+      ["app/app/keyflow-command/components/jarvis-voice.tsx", /"fixed bottom-24 [^"]*z-\[var\(--kf-z-fab\)\]/],
+    ];
+    for (const [file, pattern] of buttons) expect(pattern.test(read(file)), `${file}'s floating button is on --kf-z-fab`).toBe(true);
   });
 });

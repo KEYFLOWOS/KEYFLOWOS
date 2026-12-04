@@ -875,8 +875,8 @@ export const ProductImportModal = React.memo(function ProductImportModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" onClick={handleClose} />
-      <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-16 sm:pt-20 pointer-events-none">
+      <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/40 backdrop-blur-sm" onClick={handleClose} />
+      <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-start justify-center p-4 pt-16 sm:pt-20 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

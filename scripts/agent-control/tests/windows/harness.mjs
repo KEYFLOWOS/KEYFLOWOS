@@ -14,15 +14,26 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { ranToEnd } from '../helpers/child-result.mjs';
 
 const WORKER = path.resolve('scripts/agent-control/claude-worker.ps1');
 const STUB_GH = path.resolve('scripts/agent-control/fixtures/stub-gh.ps1');
 const STUB_CLAUDE = path.resolve('scripts/agent-control/fixtures/stub-claude.ps1');
 export const OWNER = 'SaCH-PRO';
 
+// Every git call is bounded (V1-FU-CI-WINDOWS-PROOF-HANG): a synchronous wait can only be bounded by its own
+// timeout, and an unbounded one held a Windows suites run for 86 minutes with no output.
+const GIT_TIMEOUT_MS = 60000;
+
+function gitRun(cwd, args) {
+  const run = spawnSync('git', args, { cwd, encoding: 'utf8', timeout: GIT_TIMEOUT_MS });
+  if (run.error?.code === 'ETIMEDOUT') throw new Error(`git ${args.join(' ')} timed out after ${GIT_TIMEOUT_MS / 1000} s in ${cwd}`);
+  return run;
+}
+
 export function git(cwd, ...args) {
-  const run = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd, encoding: 'utf8' });
-  if (run.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${run.stderr}`);
+  const run = gitRun(cwd, ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args]);
+  if (run.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${run.stderr || run.error?.message}`);
   return run.stdout.trim();
 }
 
@@ -76,8 +87,14 @@ export function makeWorld() {
 }
 
 export function cleanup(world) {
-  spawnSync('git', ['-C', world.root, 'worktree', 'prune'], { encoding: 'utf8' });
+  let timedOut = null;
+  try {
+    gitRun(world.tmp, ['-C', world.root, 'worktree', 'prune']);
+  } catch (error) {
+    timedOut = error;
+  }
   fs.rmSync(world.tmp, { recursive: true, force: true });
+  if (timedOut) throw timedOut;
 }
 
 let nextComment = 8000;
@@ -146,7 +163,8 @@ function workerEnv(world) {
 }
 
 export function worker(world, ...extra) {
-  const run = spawnSync('powershell', workerArgs(world, extra), { encoding: 'utf8', timeout: 180000, env: workerEnv(world) });
+  // A run that times out (or cannot start) throws, naming it: a hung tick must never read as "nothing happened".
+  const run = ranToEnd(spawnSync('powershell', workerArgs(world, extra), { encoding: 'utf8', timeout: 180000, env: workerEnv(world) }), `worker ${extra.join(' ')} (bounded at 180 s)`);
   return { status: run.status, out: (run.stdout || '') + (run.stderr || '') };
 }
 

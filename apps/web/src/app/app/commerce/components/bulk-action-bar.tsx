@@ -37,7 +37,7 @@ export function BulkActionBar({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 20 }}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/60 bg-card/95 backdrop-blur-md shadow-2xl"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[var(--kf-z-action-bar)] flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/60 bg-card/95 backdrop-blur-md shadow-2xl"
       >
         <div className="flex items-center gap-2 pr-3 border-r border-border/40">
           <CheckSquare className="w-3.5 h-3.5 text-[hsl(var(--kf-accent1))]" />
@@ -65,7 +65,7 @@ export function BulkActionBar({
             </button>
             {showStatusMenu && (
               <>
-                <div className="fixed inset-0 z-40" onClick={() => setShowStatusMenu(false)} />
+                <div className="fixed inset-0 z-10" onClick={() => setShowStatusMenu(false)} />
                 <div className="absolute bottom-full mb-1.5 left-0 z-50 w-40 rounded-xl border border-border/50 bg-card shadow-xl overflow-hidden">
                   <div className="p-1">
                     {statusOptions.map((opt) => (

@@ -451,14 +451,14 @@ export const ProductsPanel = React.memo(function ProductsPanel({
               <AnimatePresence>
                 {showSortMenu && (
                   <>
-                    <div className="fixed inset-0 z-40" onClick={() => setShowSortMenu(false)} />
+                    <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => setShowSortMenu(false)} />
                     <motion.div
                       ref={sortMenuRef}
                       initial={{ opacity: 0, y: -4, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -4, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-1 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-1 sm:w-44 max-h-[80vh] overflow-y-auto"
+                      className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-1 z-[var(--kf-z-popover)] bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-1 sm:w-44 max-h-[80vh] overflow-y-auto"
                       role="listbox"
                       aria-label="Sort options"
                     >
@@ -575,7 +575,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[var(--kf-z-action-bar)]"
           >
             <div className="flex items-center gap-3 px-5 py-3 rounded-2xl border border-border/60 bg-card/95 backdrop-blur-xl shadow-2xl">
               <span className="text-sm font-semibold text-[hsl(var(--kf-accent1))]">
@@ -857,7 +857,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
 
       {bulkArchiveAsk && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[var(--kf-z-modal)] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
           onClick={(e) => { if (e.target === e.currentTarget && !bulkLoading) setBulkArchiveAsk(false); }}
         >
           <div

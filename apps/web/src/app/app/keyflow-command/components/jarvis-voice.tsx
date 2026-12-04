@@ -306,7 +306,7 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
     <>
       <button
         onClick={() => setActive(true)}
-        className="fixed bottom-24 right-5 sm:bottom-8 sm:right-8 z-40 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-105"
+        className="fixed bottom-24 right-5 sm:bottom-8 sm:right-8 z-[var(--kf-z-fab)] w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-105"
         style={{
           background:
             "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))",
@@ -325,7 +325,7 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[var(--kf-z-stacked)]"
               onClick={() => setActive(false)}
             />
             <motion.div
@@ -333,7 +333,7 @@ export default function JarvisVoice({ businessId, pageContext }: Props) {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 250 }}
-              className="fixed inset-x-0 bottom-0 z-[61] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px] flex flex-col rounded-t-3xl sm:rounded-3xl overflow-hidden"
+              className="fixed inset-x-0 bottom-0 z-[var(--kf-z-stacked)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px] flex flex-col rounded-t-3xl sm:rounded-3xl overflow-hidden"
               style={{
                 background: "hsl(var(--card))",
                 border: "1px solid hsl(var(--border))",

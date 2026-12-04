@@ -91,7 +91,7 @@ export function InvoiceMobileActions({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm sm:hidden"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] bg-black/60 backdrop-blur-sm sm:hidden"
           onClick={(e) => e.target === e.currentTarget && onClose()}
           role="dialog"
           aria-modal="true"

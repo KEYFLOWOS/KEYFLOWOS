@@ -13,14 +13,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, blocked, setComments, setTranscripts,
   worker, install, tick, invocations, posts, cursor, git, samePath,
 } from './harness.mjs';
 
 
-test('two identical blocked runs: held, ONE escalation, no third invocation', () => {
+test('two identical blocked runs: held, ONE escalation, no third invocation', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -54,7 +54,7 @@ test('two identical blocked runs: held, ONE escalation, no third invocation', ()
   }
 });
 
-test('a changed blocker signature permits a new bounded attempt', () => {
+test('a changed blocker signature permits a new bounded attempt', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -77,7 +77,7 @@ test('a changed blocker signature permits a new bounded attempt', () => {
   }
 });
 
-test('the total-attempt backstop holds a blocker that never repeats itself', () => {
+test('the total-attempt backstop holds a blocker that never repeats itself', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -92,7 +92,7 @@ test('the total-attempt backstop holds a blocker that never repeats itself', () 
   }
 });
 
-test('a held directive is released by a newer directive or by the operator', () => {
+test('a held directive is released by a newer directive or by the operator', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

@@ -1370,7 +1370,7 @@ export default function DocumentDetailPage() {
       {doc.generationMeta && <AiInsightsPanel meta={doc.generationMeta} createdAt={doc.createdAt} />}
 
       {showDrivePicker && businessId && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setShowDrivePicker(false)}>
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/50 flex items-center justify-center p-4" onClick={() => setShowDrivePicker(false)}>
           <div
             className="bg-[hsl(var(--background))] rounded-2xl border border-[hsl(var(--border))] w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}

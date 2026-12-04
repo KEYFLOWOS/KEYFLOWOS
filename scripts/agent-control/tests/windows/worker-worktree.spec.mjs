@@ -12,14 +12,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, blocked, setComments, setTranscripts,
   worker, install, tick, invocations, posts, cursor, git, samePath,
 } from './harness.mjs';
 
 
-test('a wake runs in a dedicated worktree, never the interactive checkout', () => {
+test('a wake runs in a dedicated worktree, never the interactive checkout', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -40,7 +40,7 @@ test('a wake runs in a dedicated worktree, never the interactive checkout', () =
   }
 });
 
-test('cleanup never deletes uncommitted work, in the worktree or the checkout', () => {
+test('cleanup never deletes uncommitted work, in the worktree or the checkout', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -62,7 +62,7 @@ test('cleanup never deletes uncommitted work, in the worktree or the checkout', 
   }
 });
 
-test('cleanup never deletes commits that are on no remote', () => {
+test('cleanup never deletes commits that are on no remote', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -79,7 +79,7 @@ test('cleanup never deletes commits that are on no remote', () => {
   }
 });
 
-test('a retry reuses the same worktree, so partial work carries over', () => {
+test('a retry reuses the same worktree, so partial work carries over', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -97,7 +97,7 @@ test('a retry reuses the same worktree, so partial work carries over', () => {
   }
 });
 
-test('a worktree root inside the checkout is refused without waking claude', () => {
+test('a worktree root inside the checkout is refused without waking claude', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

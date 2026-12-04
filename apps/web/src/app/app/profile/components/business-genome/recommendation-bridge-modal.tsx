@@ -119,7 +119,7 @@ export function RecommendationBridgeModal({
   return (
     <AnimatePresence>
       {open && (
-        <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div ref={dialogRef} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

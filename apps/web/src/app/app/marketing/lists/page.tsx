@@ -276,7 +276,7 @@ export default function MarketingListsPage() {
       ))}
 
       {pushDialog && (
-        <div ref={pushDialogRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
+        <div ref={pushDialogRef} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
           <div className="kf-card kf-radius-lg w-full max-w-md p-5">
             <div className="flex items-start justify-between mb-3">
               <div>

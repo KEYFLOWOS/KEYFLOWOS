@@ -1,0 +1,17 @@
+wave_branch: "wave/v1-fu-ci-windows-proof-hang"
+reviewed_head: "0a786db83cbfcc88e5e5d5915b3bb2303d9ee1b3"
+control_room_issue: 273
+packets:
+  - "V1-FU-CI-WINDOWS-PROOF-HANG"
+return_comments:
+  - 7417935174
+  - 7418251530
+reviews:
+  - reviewer_id: "claude-winhang-correctness-delta2"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0a786db83cbfcc88e5e5d5915b3bb2303d9ee1b3"
+  - reviewer_id: "claude-winhang-security-delta2"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "0a786db83cbfcc88e5e5d5915b3bb2303d9ee1b3"
