@@ -28,7 +28,9 @@
  * arrow is checked against that arrow, not its outer function (fails closed: a false alarm, never a false pass).
  * A delegate is followed through a property access or literal element access by its delegate name, a variable or
  * class property that holds one, and destructuring; a delegate passed as an argument to another function, or reached
- * through a non-literal key (`tx[model]`), is not. Today the only such write is
+ * through a non-literal key (`tx[model]`), is not; nor a getter that returns a delegate, a method taken off a delegate
+ * (`const { create } = tx.aiPlanStep`, `.create.call(...)`, `.bind(...)`), or raw SQL whose table name is built by
+ * concatenation or interpolation (none exists in the server today). Today the only non-literal-key write is
  * `KeyCortexActionsService.handleUpdateCrm` (`prisma[modelName].update` over a fixed map of lead, contact, deal and
  * customer, none a KEY model or a plan carrier); `FlowOrchestratorService.idWithinBusiness` reads only.
  * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
@@ -318,7 +320,8 @@ const unknown = (): Resolved => ({ ...nothing(), unresolved: true });
  */
 const TOOL_IDENTITY_FIELDS: Readonly<Record<string, readonly string[]>> = {
   AiPlanStep: ['toolName', 'action', 'inputPayload'],
-  KeyActionProposal: ['toolName', 'actionType', 'payload', 'inputPayload'],
+  // The boundary takes the tool from capabilityName first and runs the action from its envelope (review round 3).
+  KeyActionProposal: ['toolName', 'actionType', 'payload', 'inputPayload', 'capabilityName', 'actionEnvelope'],
   AiApprovalItem: ['toolName', 'inputPayload'],
 };
 
@@ -346,6 +349,8 @@ class FileScanner {
   private readonly assignedProps = new Map<string, { scope: ts.Node; key: string; value: ts.Expression }[]>();
   private readonly assignedSpreads = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
   private readonly mutatedUnknown = new Map<string, ts.Node[]>();
+  /** Elements added to an array with `push` / `unshift`, per name and function (review round 3). */
+  private readonly pushedElements = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
   private readonly keyModels = new Set<string>(KEY_TOOL_WRITER_MODELS);
   private readonly keyTables: Map<string, string>;
 
@@ -415,6 +420,16 @@ class FileScanner {
       const model = this.delegateModel(node.right);
       if (model) this.aliases.set(node.left.text, model);
     }
+    // A delegate assigned to a class property (`this.steps = prisma.client.aiPlanStep`, e.g. in the constructor).
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isPropertyAccessExpression(unwrapExpr(node.left)) &&
+      unwrapExpr((unwrapExpr(node.left) as ts.PropertyAccessExpression).expression).kind === ts.SyntaxKind.ThisKeyword
+    ) {
+      const model = this.delegateModel(node.right);
+      if (model) this.thisAliases.set((unwrapExpr(node.left) as ts.PropertyAccessExpression).name.text, model);
+    }
     // Data built by mutation (security review, round 1): `x.key = v` adds a property; anything else written into `x`
     // (`x[k] = v` with a computed key, `x.a.b = v`) makes `x` unknown.
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
@@ -439,6 +454,22 @@ class FileScanner {
       }
     }
     if (ts.isCallExpression(node)) {
+      // An array built in place: `xs.push(a)` / `xs.unshift(a)` add elements; any other in-place change
+      // (`splice`, `fill`, `copyWithin`, `sort` with replacement) makes `xs` unknown.
+      const arrCallee = unwrapExpr(node.expression);
+      if (ts.isPropertyAccessExpression(arrCallee) && ts.isIdentifier(unwrapExpr(arrCallee.expression))) {
+        const name = (unwrapExpr(arrCallee.expression) as ts.Identifier).text;
+        const scope = enclosingFunction(node, this.sf).node;
+        if (arrCallee.name.text === 'push' || arrCallee.name.text === 'unshift') {
+          const list = this.pushedElements.get(name) ?? [];
+          for (const a of node.arguments) list.push({ scope, value: a });
+          this.pushedElements.set(name, list);
+        } else if (['splice', 'fill', 'copyWithin'].includes(arrCallee.name.text)) {
+          const list = this.mutatedUnknown.get(name) ?? [];
+          list.push(scope);
+          this.mutatedUnknown.set(name, list);
+        }
+      }
       const callee = unwrapExpr(node.expression);
       const target = node.arguments[0] ? unwrapExpr(node.arguments[0]) : undefined;
       if (
@@ -466,6 +497,11 @@ class FileScanner {
   private delegateModel(expr: ts.Expression): string | null {
     const n = unwrapExpr(expr);
     if (ts.isIdentifier(n)) return this.aliases.get(n.text) ?? null;
+    // A delegate chosen by a conditional (review round 3): either branch that is one.
+    if (ts.isConditionalExpression(n)) return this.delegateModel(n.whenTrue) ?? this.delegateModel(n.whenFalse);
+    if (ts.isBinaryExpression(n) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(n.operatorToken.kind)) {
+      return this.delegateModel(n.left) ?? this.delegateModel(n.right);
+    }
     if (ts.isPropertyAccessExpression(n) && unwrapExpr(n.expression).kind === ts.SyntaxKind.ThisKeyword) {
       const held = this.thisAliases.get(n.name.text);
       if (held) return held;
@@ -506,6 +542,9 @@ class FileScanner {
       const scope = enclosingFunction(n, this.sf).node;
       for (const m of this.assignedProps.get(n.text) ?? []) if (m.scope === scope) out.extras.push({ key: m.key, value: m.value });
       for (const m of this.assignedSpreads.get(n.text) ?? []) if (m.scope === scope) out.spreads.push(m.value);
+      for (const m of this.pushedElements.get(n.text) ?? []) {
+        if (m.scope === scope) merge(this.resolve(ts.isSpreadElement(m.value) ? m.value.expression : m.value, depth + 1, seen));
+      }
       if ((this.mutatedUnknown.get(n.text) ?? []).includes(scope)) out.unresolved = true;
     } else if (ts.isConditionalExpression(n)) {
       merge(this.resolve(n.whenTrue, depth + 1, seen));
@@ -749,7 +788,9 @@ class FileScanner {
         this.record(node, node, model, `raw SQL insert into ${table}`);
       }
       const cols = this.toolColumns(model).join('|');
-      if (new RegExp(`\\bUPDATE(?:\\s+ONLY)?\\s+${ident}[\\s\\S]*\\b(?:${cols})\\b`, 'i').test(sql)) {
+      // Only the SET list counts (review round 3): a tool column named in WHERE sets nothing.
+      const set = new RegExp(`\\bUPDATE(?:\\s+ONLY)?\\s+${ident}[\\s\\S]*?\\bSET\\b([\\s\\S]*?)(?:\\bWHERE\\b|\\bRETURNING\\b|\\bFROM\\b|;|$)`, 'i').exec(sql);
+      if (set && new RegExp(`\\b(?:${cols})\\b`, 'i').test(set[1])) {
         this.record(node, node, model, `raw SQL update of a tool column of ${table}`);
       }
     }
@@ -880,7 +921,7 @@ export const K7_WRITERS: readonly K7Row[] = [
     model: 'KeyActionProposal',
     sites: 1,
     exempt:
-      'counted because its data is a spread the census cannot follow; it writes the seal of a stored proposal (sealProposal: capabilityName, capabilityVersion, executionSurface, requestedBy, proposedBy, actionEnvelope, actionFingerprint) and carriesMoney, never toolName; the stored tool is re-checked by the boundary admit (K5)',
+      'counted because it writes the seal of a stored proposal (sealProposal: capabilityName, capabilityVersion, executionSurface, requestedBy, proposedBy, actionEnvelope, actionFingerprint) and carriesMoney; capabilityName and the envelope are derived from the proposal\'s own stored tool and arguments (resolveInvocation of the record), never toolName or a new tool; the stored tool is re-checked by the boundary admit (K5)',
   },
   {
     file: 'modules/key-autonomy/key-action-proposal.service.ts',

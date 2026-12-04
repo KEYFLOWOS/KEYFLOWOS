@@ -335,14 +335,18 @@ function ownProp(obj: Record<string, unknown>, key: string): unknown {
   return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
 }
 
-/** The arguments an invocation node carries beside its tool name (the first object-valued argument container). */
+/**
+ * Every argument container an invocation node carries beside its tool name (each object-valued one: an executor may
+ * run any of them, e.g. `cortex.execute_tool` runs `toolParams`; review round 3), or `[undefined]` when there is none.
+ */
 const V1_INVOCATION_ARG_KEYS = ['inputPayload', 'toolParams', 'params', 'args', 'arguments', 'input', 'parameters'] as const;
-function invocationArgsOf(obj: Record<string, unknown>): unknown {
+function invocationArgsOf(obj: Record<string, unknown>): unknown[] {
+  const found: unknown[] = [];
   for (const key of V1_INVOCATION_ARG_KEYS) {
     const value = ownProp(obj, key);
-    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+    if (value && typeof value === 'object' && !Array.isArray(value)) found.push(value);
   }
-  return undefined;
+  return found.length > 0 ? found : [undefined];
 }
 
 function isTraversableObject(value: unknown): value is object {
@@ -386,7 +390,8 @@ export function v1ToolRefusalReasonForInvocation(
    * KEY-TOOL-DOMAIN-HIDE: the per-name check applied to every name the walk finds. Defaults to the unconditional
    * v1 removals; a proposal or plan-step writer passes its business's sight (`KeyToolSight.refusal`).
    * GUARD-KEY-TOOL-SIGHT (review round 2): it is also given the arguments found beside the name (the outer name gets
-   * the payload; a nested name its sibling argument container), so a check can apply the argument gates.
+   * the payload; a nested name each of its sibling argument containers in turn), so a check can apply the argument
+   * gates.
    */
   nameRefusal: (name: string, args?: unknown) => string | null = v1ToolRefusalReason,
 ): string | null {
@@ -441,9 +446,16 @@ export function v1ToolRefusalReasonForInvocation(
     let resolvedConcreteTool = false;
 
     const siblingArgs = invocationArgsOf(obj);
+    const refuseName = (name: string): string | null => {
+      for (const args of siblingArgs) {
+        const refusal = nameRefusal(name, args);
+        if (refusal) return refusal;
+      }
+      return null;
+    };
     const toolNameVal = ownProp(obj, 'toolName');
     if (typeof toolNameVal === 'string' && toolNameVal.trim() !== '') {
-      const refusal = nameRefusal(toolNameVal, siblingArgs);
+      const refusal = refuseName(toolNameVal);
       if (refusal) return refusal;
       if (isWrapperToolName(toolNameVal)) {
         nodeInWrapper = true;
@@ -454,7 +466,7 @@ export function v1ToolRefusalReasonForInvocation(
     }
     const actionTypeVal = ownProp(obj, 'actionType');
     if (typeof actionTypeVal === 'string' && actionTypeVal.trim() !== '') {
-      const refusal = nameRefusal(actionTypeVal, siblingArgs);
+      const refusal = refuseName(actionTypeVal);
       if (refusal) return refusal;
       if (isWrapperToolName(actionTypeVal)) {
         nodeInWrapper = true;
@@ -471,7 +483,7 @@ export function v1ToolRefusalReasonForInvocation(
       for (const aliasKey of V1_WRAPPER_ALIAS_TOOL_KEYS) {
         const aliasVal = ownProp(obj, aliasKey);
         if (typeof aliasVal === 'string' && aliasVal.trim() !== '') {
-          const refusal = nameRefusal(aliasVal, siblingArgs);
+          const refusal = refuseName(aliasVal);
           if (refusal) return refusal;
           if (isWrapperToolName(aliasVal)) {
             explicitlyNamesWrapper = true;

@@ -131,8 +131,9 @@ export class WorkflowTemplateService {
 
     // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a step whose tool this business does not see (a module v1
     // hides from it, or a v1 removal) is not stored, and neither is a step that depends on a dropped one (followed to
-    // a fixed point). A template with no step left answers 400. Tool names the registry does not list are left as
-    // they are (FU-WORKFLOW-TEMPLATE-TOOLS decides them).
+    // a fixed point). A template with no step left answers 400. A tool name the registry does not list is dropped
+    // when its step's module is one v1 hides and the business does not see in full; in a v1 core module it is left as
+    // it is (FU-WORKFLOW-TEMPLATE-TOOLS decides those).
     const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
       onReadFailure: (part, error) =>
         this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),

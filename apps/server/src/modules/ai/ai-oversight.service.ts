@@ -4,7 +4,7 @@ import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiMemoryService } from './ai-memory.service';
 import { getToolByName } from './flow-tool-registry';
 import { v1ToolRefusalReason } from './v1-tool-allowlist';
-import { keyToolSightInvocationRefusal, keyToolSightRefusal } from './key-tool-sight';
+import { keyToolSightInvocationRefusal } from './key-tool-sight';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
 // W6-LOG-ADDRESSES-AND-DOCS repair (9B-D2, review SEC-W6LOG-1): redactContactDetails
 // redacts addresses (the shared redactAddresses) and phone-shaped numbers.
@@ -528,12 +528,10 @@ export class AiOversightService {
     planStepId?: string;
     module?: string;
   }) {
-    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals and this business's tool sight over every
-    // tool the item carries (wrappers included), and the argument gates of the tool with its arguments (review round
-    // 1), so a tool or an argument v1 hides from the business is never put to it for approval here.
-    const v1Refusal =
-      (await keyToolSightInvocationRefusal(this.prisma, businessId, data.toolName, data.inputPayload)) ??
-      (await keyToolSightRefusal(this.prisma, businessId, data.toolName, data.inputPayload));
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals, the argument gates and this business's tool
+    // sight over every tool the item carries (wrappers included, each with its arguments), so a tool or an argument
+    // v1 hides from the business is never put to it for approval here.
+    const v1Refusal = await keyToolSightInvocationRefusal(this.prisma, businessId, data.toolName, data.inputPayload);
     if (v1Refusal) {
       throw new ForbiddenException(v1Refusal);
     }
