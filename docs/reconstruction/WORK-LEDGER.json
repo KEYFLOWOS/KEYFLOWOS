@@ -2663,9 +2663,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "UPSERT-INSERT-IF-ABSENT (server, S, RND-G pass 2 packet 3): insertIfAbsent helper (createMany skipDuplicates + read, M191's shape) at 11 of the 13 sites; U3 and U8 pinned safe; none hides a lost update, the defect is Prisma's non-atomic SELECT-then-INSERT (P2002, aborts a caller's transaction; one dropped touchpoint); RED proven on main; census of empty-update upserts"
    }
   },
   {
@@ -2678,9 +2678,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Completion site closed by in-flight V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (proven on main: commits without the disclaimer, or fails with 25P02; green at 7e2234fc); TX-CAUGHT-ERRORS (server, XS, RND-G pass 2 packet 4, after LEGAL-OWNERSHIP): withSavepoint for the setup milestone and the auto-configure blueprint mirror, RED at the post-LEGAL-OWNERSHIP base, catch census"
    }
   },
   {
@@ -2693,9 +2693,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2, Claude lane, tests only, XS->S): find the waiter by held lock mode (measured: INSERT holds RowExclusiveLock, row-lock wait RowShareLock), census of Prisma-quoted SQL in tests (3); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default until ruled: file untouched; recommended yes)"
    }
   },
   {
@@ -2708,9 +2708,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "Folded into TEST-LOCK-PROBE-HELPER (RND-G packet 2): raceBudget helper and census (onboarding-manual-complete 30 s vs 60 s of waits, BCS-01 five trials in one case; reproduced: vitest timeout hides the barrier message and leaks the holder transaction); the Release 0 suite edit needs OQ-R0-RACE-BARRIER-MECHANICS (default until ruled: file untouched; recommended yes)"
    }
   },
   {
@@ -2723,9 +2723,9 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
-    "state": "needed",
-    "record": null,
-    "recommendation": "Raised by RND-G section 4 (M191 and M193 follow-ups that never reached the ledger); the next RND-G pass takes it; not blueprint-specific, so it may move to another cluster"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+    "recommendation": "TX-AFTER-COMMIT-EFFECTS (5a, server, M: runInTransaction plus afterCommit registry in core/prisma, hooks awaited and dropped on rollback or savepoint rollback, opener census; CRM logEvent with 20 tx call sites and auto-configure createProduct) then TX-AFTER-COMMIT-BLUEPRINT (5b, server, S: updateBlueprint and the disclaimer writer, after POOL-CONTENTION and RND-G packet 1); RED proven on main and at 7e2234fc"
    }
   },
   {
