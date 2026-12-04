@@ -201,7 +201,7 @@ message, a `pkt/V1-<id>` merge, a `test` subject, or a fix, feat, refactor, perf
 hit with a check (a NOT_FOUND whose note names the mention, for a cross-reference), or while its check is pending,
 an entry in the verification file's `g_alias_5_acknowledged` list, which may only shrink (`ledger-sizes.mjs`). CI
 runs `status.mjs --guard --ref HEAD` in the `gate-ledgers` job, which checks out full history; a shallow clone is
-refused. Do not name a not-done plan id in a code or test commit unless the commit delivers it.
+refused. Do not name a not-done plan id in a code or test commit unless the commit delivers it. An in-progress packet counts as not done here: a merge that leaves one in progress with no check fails `gate-ledgers` on main until a check or an entry lands.
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the

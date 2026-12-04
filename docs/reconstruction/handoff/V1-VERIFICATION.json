@@ -1385,7 +1385,7 @@
  "g_alias_5_acknowledged": [
   {
    "id": "FU-CI-MERGE-QUEUE",
-   "reason": "Named by merged PR #241 (8dbcb03cb): RED 393d953bb, a217a9caf (ci: merge_group in the five required workflows); docs half #240 (293d7f391). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
+   "reason": "Named by merged PR #241 (8dbcb03cb): RED 393d953bb, a217a9caf (ci: merge_group in the five required workflows); docs half 61a2d13f5 in #240 (293d7f391). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
   },
   {
    "id": "FU-COA-SEEDER-AND-INPUT",
