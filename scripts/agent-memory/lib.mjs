@@ -54,26 +54,64 @@ export function statusInputMismatchError(ref, sha, mismatches) {
   ].join('\n');
 }
 
+/** The exact heading that opens BUILD-MAP-001.md section (g); the next "## " heading closes it. */
+export const SECTION_G_HEADING = '## (g) Open decisions for the owner (and ChatGPT where marked)';
+const RULED_SUBHEADING_RE = /^Owner rulings\b/;
+
 /**
- * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g) (from its
- * "## (g)" heading to the next "## " heading), without the open-decisions table's question rows. Null in, null out.
+ * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g). The
+ * section opens at the exact SECTION_G_HEADING line and closes at the next "## " heading; lines inside fenced code
+ * blocks (``` or ~~~) are neither headings nor rows. Only rows under a "### Owner rulings..." subheading count, so the
+ * open-decisions question table is never a ruling. Null in, null out.
  */
 export function sectionGRulings(markdown) {
   if (typeof markdown !== 'string') return null;
-  const lines = markdown.split('\n');
-  const start = lines.findIndex((l) => /^##\s+\(g\)\s/.test(l));
-  if (start < 0) return [];
-  const next = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
-  const end = next < 0 ? lines.length : next; // 0-based index of the next "## " heading
-  return parseRulings(markdown).filter((r) => r.line - 1 > start && r.line - 1 < end && !OPEN_QUESTIONS_HEADING.test(r.heading));
+  const ruledLines = new Set();
+  let fence = null;
+  let inG = false;
+  let ruled = false;
+  markdown.split('\n').forEach((raw, i) => {
+    const line = raw.replace(/\r$/, '');
+    const f = line.match(/^\s*(```|~~~)/);
+    if (f) {
+      if (!fence) fence = f[1];
+      else if (f[1] === fence) fence = null;
+      return;
+    }
+    if (fence) return;
+    if (/^##\s/.test(line)) {
+      inG = line.trimEnd() === SECTION_G_HEADING;
+      ruled = false;
+      return;
+    }
+    const h3 = line.match(/^###\s+(.*)$/);
+    if (h3) {
+      ruled = inG && RULED_SUBHEADING_RE.test(h3[1].trim());
+      return;
+    }
+    if (inG && ruled) ruledLines.add(i + 1);
+  });
+  return parseRulings(markdown).filter((r) => ruledLines.has(r.line));
+}
+
+/**
+ * True when `text` rules `id` moot: one sentence (split at . ; ! ? and cell bars) names the id as a whole token and
+ * says "moot" as a word, is not a question, and does not negate it ("not moot", "no longer moot", "never moot").
+ * D-394 reads "`S0-SEC-LANE-DEPLOY` is moot.". A row that only names the packet (orders it built, D-172) is refused.
+ */
+export function rowRulesMoot(text, id) {
+  const sentences = String(text).match(/[^.;!?|]+[.;!?|]?/g) ?? [];
+  return sentences.some(
+    (s) => subjectNamesPacket(s, id) && /\bmoot\b/i.test(s) && !s.trim().endsWith('?') && !/\b(?:not|no longer|never)\s+moot\b/i.test(s),
+  );
 }
 
 const RULING_ID_RE = /^D-\d+$/;
 
 /**
  * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
- * id with a ruled row in section (g) whose text names the packet id as a whole token. `rulings` comes from
- * sectionGRulings (null: no build map was read, so nothing can be checked).
+ * id with a ruled row in section (g) one of whose sentences names the packet id as a whole token and rules it moot
+ * (rowRulesMoot). `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
  */
 export function mootRulingError(check, rulings) {
   const r = check.ruling;
@@ -83,6 +121,7 @@ export function mootRulingError(check, rulings) {
   const rows = rulings.filter((x) => x.id === r);
   if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
   if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
+  if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (one sentence naming it must say it is moot)`;
   return null;
 }
 
@@ -1011,9 +1050,9 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
-        'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
-        'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
-        'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row in BUILD-MAP-001.md section (g) names the packet. Certain.',
+        'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in a sentence that names it. Certain.',
+        'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in a sentence that names it. Certain.',
+        'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in a sentence that names it. Certain.',
         'code-commit-subject+moot': 'done: as code-commit-subject, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+partial': 'in-progress: a commit names the packet, but a recorded check found part of its definition of done missing on main (listed in V1-VERIFICATION.json). Certain.',
         'code-commit-subject+not_found': 'in-progress: a commit names the packet, but a recorded check found no evidence of its scope on main. Certain.',
