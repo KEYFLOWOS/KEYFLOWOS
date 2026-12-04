@@ -539,11 +539,50 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   );
 }
 
+/**
+ * The quote and invoice forms' subtotal once a draft is applied: the lines already on the form, and each drafted line
+ * at the price the form will give it (the catalog's for a catalog product, else the drafted price).
+ */
+export function subtotalWithDraft(
+  formLines: Array<{ quantity: string; unitPrice: string; description?: string; productId?: string }>,
+  draftLines: DraftLine[],
+  products: Array<Pick<Product, "id" | "price">>,
+): number {
+  const amount = (v: unknown) => {
+    const n = typeof v === "number" ? v : parseFloat(String(v));
+    return Number.isFinite(n) ? n : 0;
+  };
+  let total = 0;
+  for (const l of formLines) total += amount(l.quantity) * amount(l.unitPrice);
+  for (const l of draftLines) {
+    const product = l.productId ? products.find((p) => p.id === l.productId) : undefined;
+    total += l.quantity * (product ? amount(product.price) : l.unitPrice);
+  }
+  return total;
+}
+
+/**
+ * The drafted discount the form takes: a FIXED amount larger than the form's subtotal is left out, as the server
+ * refuses it ("Fixed discount cannot exceed the subtotal"); the owner can still type one.
+ */
+export function discountThatFits(
+  discount: QuoteDraft["discount"],
+  subtotal: number,
+): { discount: QuoteDraft["discount"]; leftOut: QuoteDraft["discount"] } {
+  if (discount?.type === "FIXED" && discount.value > subtotal) return { discount: null, leftOut: discount };
+  return { discount, leftOut: null };
+}
+
 /** The sentence the quote and invoice forms show after filling `count` lines. */
-export function draftedLinesSentence(count: number, discount: QuoteDraft["discount"]): string {
+export function draftedLinesSentence(
+  count: number,
+  discount: QuoteDraft["discount"],
+  leftOut: QuoteDraft["discount"] = null,
+): string {
   const lines = `${count} line${count === 1 ? "" : "s"}`;
   const off = discount ? (discount.type === "PERCENT" ? ` and ${discount.value}% off` : ` and ${discount.value} off`) : "";
-  return `KEY drafted ${lines}${off} below. Check ${count === 1 ? "it" : "them"}, then save.`;
+  const not = leftOut ? ` KEY left out the ${leftOut.value} off the message asks for: it is more than the lines' total.` : "";
+  return `KEY drafted ${lines}${off} below.${not} Check ${count === 1 ? "it" : "them"}, then save.`;
 }
 
 /* ------------------------------------------------------------------ */
