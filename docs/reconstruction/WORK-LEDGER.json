@@ -980,7 +980,8 @@
     "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3",
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
     "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending",
-    "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name"
+    "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name",
+    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, owner confirmation #273 7397709872); the old chain disabled, a new chain started (first tick 2026-12-04T03:20Z)"
    ],
    "blocked_by": [],
    "aliases": [
@@ -3012,21 +3013,40 @@
    "source": "P24 security confirmation review",
    "status": "todo",
    "rnd": {
-    "cluster": "RND-M-GENOME-SURFACES-REVENUE",
-    "state": "needed"
+    "cluster": "RND-O-CORTEX-AUDIT-ADMIN-SCOPE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-O-CORTEX-AUDIT-ADMIN-SCOPE.md",
+    "recommendation": "FU-AUDIT-DECISIONS-ADMIN-SCOPE (server, S, P1): the module scope guard with settings admin on the four audit routes, as the earlier fixes of the same class; built after FU-GENOME-EVOLUTION-SURFACES (same controller); the packet runs proof:release0 itself; does not start before OQ-AUDIT-ADMIN-R0-FIXTURE is ruled"
    }
   },
   {
    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
-   "title": "Meter the services that still call the model gateway directly (17 named in P443 R2 RETURN #273 7387561718, plus the tool-loop follow-up calls); gateway spend caps already count them",
+   "title": "Meter the services that still call the model gateway outside the usage service (RND-P packets B and C; packet A, the census, is FU-KEY-DIRECT-GATEWAY-METERING-A): 30 call sites in 17 files (16 live); the spend caps on main do not cover them (the P443 RETURN #273 7387561718 said otherwise); see RND-P",
    "lane": "server",
    "size": "M",
    "priority": "P1",
    "source": "P443 R2",
    "status": "todo",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-P-KEY-DIRECT-GATEWAY-METERING",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
+    "recommendation": "three server packets after P443 R3 merges (RND-P section 6; site-level detail in the private brief RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md): A a shrink-only census of direct gateway callers (S, the guard, first; may proceed once P443 R3 is merged); B the live sites behind the usage service with declared labels and the bounds of RND-P (M; blocked on OQ-RND-P-01 and OQ-RND-P-02); C the sites no test reaches removed and the two spend tables reconciled exactly (S to M; the KEY Cortex document service is pinned by Release 0 evidence: kept, never deleted, and put behind the usage service in B; the second half needs P441). Metering stays in the usage service, not inside the gateway"
+   }
+  },
+  {
+   "id": "FU-KEY-DIRECT-GATEWAY-METERING-A",
+   "title": "RND-P packet A: shrink-only census of direct model-gateway callers (the guard first; no behaviour change; the matcher unwraps receiver casts, including to any). Starts once P443 R3 is merged; needs no owner answer",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "P29 correctness review (split of FU-KEY-DIRECT-GATEWAY-METERING)",
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-P-KEY-DIRECT-GATEWAY-METERING",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
+    "recommendation": "RND-P section 6, packet A"
    }
   },
   {
@@ -3068,6 +3088,19 @@
    "rnd": {
     "cluster": null,
     "state": "needed"
+   }
+  },
+  {
+   "id": "FU-DOCS-P29-ORPHAN-COMMITS",
+   "title": "Earlier commits of the docs branch for wave P29 to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "P29 security review",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
    }
   }
  ],
@@ -4056,11 +4089,39 @@
   {
    "id": "OQ-TG18C-TITLE-MANIFEST",
    "question": "D-402 (1) amends Release 0 case TG-18c of test/pay-link-token-gate.integration.test.ts (it must now assert a refusal). Its title is a required-case string in the manifest pay-link-token-gate.json and still describes a send. May the title and the manifest string change to match the amended assertion?",
-   "default": "restrictive, holds now: title and manifest stay untouched; IA-012 A R9 stops and asks if the proof needs either changed",
-   "blocking": [
-    "IA-012-A"
-   ],
+   "default": "restrictive, holds now, so IA-012 A R9 is not blocked: title and manifest stay untouched; R9 stops and asks only if the proof needs either changed",
+   "blocking": [],
    "source": "P28 security review",
+   "status": "open"
+  },
+  {
+   "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
+   "question": "May one fixture line of the Release 0 bound test/cortex-audit-tenant.integration.test.ts change, so that its STAFF member of business A holds an explicit settings admin scope? No case title, assertion, required-case string or manifest changes. Without it the four audit routes cannot be closed to ordinary staff, because four Release 0 cases require a default STAFF member to read them. And may the new suite cortex-audit-admin-scope.integration.test.ts be bound by a new Release 0 manifest (required cases: default STAFF of A gets 403 on each route; an admin of A gets 200; default STAFF of A naming business B gets 403), so that the refusal of ordinary staff is proven by bound evidence?",
+   "default": "restrictive until ruled: the packet does not start and the four census rows stay open. Recommended answer: yes to both: that one fixture line only, with an r0_register AMEND row citing the ruling, reviewed like code, and proof:release0 run by the packet; and yes to the new manifest, which adds proof and edits no existing evidence",
+   "blocking": [
+    "FU-AUDIT-DECISIONS-ADMIN-SCOPE"
+   ],
+   "source": "RND-O section 8",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-P-01",
+   "question": "Is a member's AI action charged once, however many model calls it takes? Do `marketing_strategy` and `opportunities` get a credit weight, or stay unpriced?",
+   "default": "permits spend, so it waits for the owner (blocks packet B of RND-P; packet A may proceed once P443 R3 is merged). Recommended answer: yes, one charge, with extra calls as system rows under bounds (a) and (b) of RND-P; both labels get weight 1",
+   "blocking": [
+    "FU-KEY-DIRECT-GATEWAY-METERING"
+   ],
+   "source": "RND-P section 8",
+   "status": "open"
+  },
+  {
+   "id": "OQ-RND-P-02",
+   "question": "At the plan credit limit, does background AI work keep running? Over the spend cap the business set itself, does it stop?",
+   "default": "permits spend, so it waits for the owner (blocks packet B of RND-P). Recommended answer: keep running at the credit limit, under the ceiling of bound (c) of RND-P, and stop at the business's own spend cap (D-400)",
+   "blocking": [
+    "FU-KEY-DIRECT-GATEWAY-METERING"
+   ],
+   "source": "RND-P section 8",
    "status": "open"
   }
  ]
