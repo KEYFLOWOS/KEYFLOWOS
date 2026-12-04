@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "16f6561059e750db539029b827bbe18491fecd43",
+ "main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
  "totals": {
-  "packets": 1172,
-  "left": 836,
-  "ready": 207
+  "packets": 1177,
+  "left": 841,
+  "ready": 208
  },
  "milestones": [
   {
@@ -36,19 +36,19 @@
     "earliest": "2026-12-22",
     "latest": "2027-01-19"
    },
-   "packets": 310,
-   "left": 276,
-   "points_left": 258,
+   "packets": 315,
+   "left": 281,
+   "points_left": 261.5,
    "readiness": {
     "done": 34,
     "in flight": 21,
     "waits on an owner answer": 3,
-    "design or decision first (provisional)": 104,
+    "design or decision first (provisional)": 108,
     "waits on earlier packets": 12,
-    "ready to code": 136
+    "ready to code": 137
    },
-   "left_without_deterministic_dod": 114,
-   "left_without_record": 128,
+   "left_without_deterministic_dod": 122,
+   "left_without_record": 133,
    "max_depth": 8
   },
   {
@@ -215,7 +215,7 @@
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -257,7 +257,7 @@
     "PLAN-TABLE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 116
   },
   {
    "milestone": "M1",
@@ -485,7 +485,7 @@
     "NAV-B-HIDE",
     "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 109
+   "unlocks_all": 110
   },
   {
    "milestone": "M1",
@@ -1252,7 +1252,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 147
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -1448,7 +1448,7 @@
     "SWEEP-RERUN-S5",
     "VAT-BASICS"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -1538,9 +1538,10 @@
     "KP2-EVENTS-OWNER-WEB",
     "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
     "NAV-B-HIDE-2",
+    "NAV-B-HIDE-ALIASES",
     "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 70
+   "unlocks_all": 71
   },
   {
    "milestone": "M1",
@@ -1953,10 +1954,11 @@
    ],
    "unlocks_direct": [
     "HIDE-DEV-WEBHOOKS",
+    "NAV-B-HIDE-ALIASES",
     "NAV-B-LINKS",
     "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 53
+   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -2860,7 +2862,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -2900,7 +2902,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -2987,7 +2989,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -3568,7 +3570,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -3617,7 +3619,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -3981,7 +3983,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -4027,7 +4029,7 @@
     "SWEEP-RERUN-S4",
     "TOF-TIER-PRICING-WEB"
    ],
-   "unlocks_all": 142
+   "unlocks_all": 143
   },
   {
    "milestone": "M1",
@@ -4086,7 +4088,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -4170,7 +4172,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 129
+   "unlocks_all": 130
   },
   {
    "milestone": "M1",
@@ -4212,7 +4214,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -4253,7 +4255,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 189
+   "unlocks_all": 190
   },
   {
    "milestone": "M1",
@@ -4325,7 +4327,7 @@
    "unlocks_direct": [
     "RR-OWNER-RULINGS-RECORD"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 153
   },
   {
    "milestone": "M1",
@@ -4580,7 +4582,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 78
+   "unlocks_all": 79
   },
   {
    "milestone": "M1",
@@ -4619,7 +4621,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -4658,7 +4660,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -4700,7 +4702,7 @@
     "FU-LIST-CREDIT-AWARE-REMAINING",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -4738,7 +4740,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -4775,7 +4777,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 123
+   "unlocks_all": 124
   },
   {
    "milestone": "M1",
@@ -4821,7 +4823,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -4858,7 +4860,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -4989,7 +4991,7 @@
     "RR-ACTION-UNDERSTANDING-WEB",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 113
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -5041,7 +5043,7 @@
     "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -5076,7 +5078,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -5114,7 +5116,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -5152,7 +5154,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -5187,7 +5189,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 156
+   "unlocks_all": 157
   },
   {
    "milestone": "M1",
@@ -5222,7 +5224,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 149
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -5262,7 +5264,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -5655,7 +5657,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -7218,7 +7220,7 @@
     "RR-INTENT-PARSER-ONE-TOOL-LIST",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 147
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -7307,7 +7309,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -7569,7 +7571,7 @@
     "SWEEP-RERUN-S4",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -7615,7 +7617,7 @@
     "NAV-B-HIDE",
     "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 78
   },
   {
    "milestone": "M1",
@@ -7652,7 +7654,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 113
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -8257,7 +8259,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -8524,7 +8526,7 @@
     "FU-CONTACT-PANEL-PRUNE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 79
+   "unlocks_all": 80
   },
   {
    "milestone": "M1",
@@ -8561,7 +8563,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -8599,7 +8601,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -8678,7 +8680,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -8713,7 +8715,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -8756,7 +8758,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -8801,7 +8803,7 @@
     "BIZ-SWITCHER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 123
+   "unlocks_all": 124
   },
   {
    "milestone": "M1",
@@ -8917,7 +8919,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -8988,7 +8990,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 159
+   "unlocks_all": 160
   },
   {
    "milestone": "M1",
@@ -9027,7 +9029,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -9099,7 +9101,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -9140,7 +9142,7 @@
    "unlocks_direct": [
     "NAV-B-HIDE"
    ],
-   "unlocks_all": 151
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -9180,7 +9182,7 @@
     "FU-HEALTH-MONEY-SCOPE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 117
+   "unlocks_all": 118
   },
   {
    "milestone": "M1",
@@ -9215,7 +9217,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 119
+   "unlocks_all": 120
   },
   {
    "milestone": "M1",
@@ -9287,7 +9289,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 141
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -9328,7 +9330,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -9369,7 +9371,7 @@
     "RR-ACTION-UNDERSTANDING-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 119
+   "unlocks_all": 120
   },
   {
    "milestone": "M1",
@@ -9410,7 +9412,7 @@
     "RR-CASH-TARGET",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 119
+   "unlocks_all": 120
   },
   {
    "milestone": "M1",
@@ -9593,7 +9595,7 @@
    "unlocks_direct": [
     "NAV-B-HIDE"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -9868,7 +9870,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -9914,7 +9916,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 154
   },
   {
    "milestone": "M1",
@@ -11326,7 +11328,7 @@
     "SWEEP-RERUN-S5",
     "W11-WEB-ACTION-DETAIL-WRAP"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -11402,7 +11404,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11436,7 +11438,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -11475,7 +11477,7 @@
     "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -11509,7 +11511,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -11583,7 +11585,7 @@
     "BIZ-SWITCHER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -11616,7 +11618,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11656,7 +11658,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -11697,7 +11699,7 @@
     "SWEEP-RERUN-S3",
     "TOF-KNOWLEDGE-UPLOAD"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -11731,7 +11733,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -11911,7 +11913,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -11951,7 +11953,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -11986,7 +11988,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 117
+   "unlocks_all": 118
   },
   {
    "milestone": "M1",
@@ -12022,7 +12024,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -12096,7 +12098,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 158
+   "unlocks_all": 159
   },
   {
    "milestone": "M1",
@@ -12141,7 +12143,7 @@
     "PLAN-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -12219,7 +12221,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -12290,7 +12292,7 @@
     "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -12362,7 +12364,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -13327,7 +13329,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -13396,7 +13398,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 77
   },
   {
    "milestone": "M1",
@@ -13897,7 +13899,7 @@
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
-   "deterministic_dod": true,
+   "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
@@ -13970,7 +13972,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-CED-CUSTOM-SERVER-MERGE",
-   "title": "A contact's custom object is written whole from the copy the form took when it opened, and holds values the server owns: the server should own its entries, merge an edit per key and keep each stored value's type",
+   "title": "Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (root fix for FU-CONTACT-EDIT-DOOR; detail in RND-CONTACT-EDIT-DOOR)",
    "source": "WORK-LEDGER follow_ups",
    "lane": "server",
    "size": "S",
@@ -14065,6 +14067,32 @@
    "records": [],
    "areas": [
     "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-G-ALIAS-5-JOURNEY-HELD",
+   "title": "Guard G-ALIAS-5 and the journey step census disagree about a packet that derives done and is held in progress only by a journey step: the guard counts it as named but not done. Decide the rule for both cases, a step last recorded red before the delivery (stale run) and a step recorded red after it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -15441,6 +15469,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+   "title": "SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main in the step census and re-do the check (VERIFIED if journey step G7 is green at both widths, else PARTIAL naming what is red)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-STATUS-ALIAS-GUARDS",
    "title": "Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read done, alias tokens unique and id-shaped, stale PARTIAL warned), and the gate side of OQ-ALIAS-02: docs-wave records carry kind: docs and the wave-record validator accepts it. status.mjs today only throws on a bad token on a row that aliases a plan id, and skips kind: docs records; no existing docs-wave record carries the field; and option E (record section 6, going forward): finish-squash.sh and compact.sh write a \"Packet: <plan id>\" trailer that commitEvidence reads from the body",
    "source": "WORK-LEDGER follow_ups",
@@ -15744,32 +15798,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "NAV-B-HIDE-ALIASES",
-   "title": "Hidden modules stay hidden at their alias addresses too",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "S",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "PLAN-STATUS-RECONCILE",
    "title": "The plans agree with main: no done packet depends on an open one, and no premise is stale",
    "source": "WORK-LEDGER follow_ups",
@@ -15803,7 +15831,7 @@
    "size": "M",
    "priority": "P1",
    "kind": "new",
-   "status": "todo",
+   "status": "in-progress",
    "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": true,
@@ -15912,32 +15940,6 @@
     "KP2-PORTAL-PAUSE-PREVIEW-WEB"
    ],
    "unlocks_all": 6
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "VOICE-AGENT-BOUNDARY",
-   "title": "The separate voice worker hands a caller to a person through KEY's action boundary",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "server",
-   "size": "S",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
   },
   {
    "milestone": "M2",
@@ -16101,7 +16103,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-CED-CREATE-WHATSAPP-AUTOFILL",
-   "title": "The create door fills the WhatsApp number from the phone, so most customers hold the same number twice and a later change of the phone leaves the WhatsApp number behind: when the two were equal as the form opened, change both or ask",
+   "title": "The create door fills the WhatsApp number from the phone without saying so. The edit door now changes both when they were the same number and says so (hardening round of FU-CONTACT-EDIT-DOOR): give the create door the same rule and the same words",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -17596,7 +17598,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-SOT-FAILED-READ-EMPTY-LIST",
-   "title": "A failed orders read is shown as an empty list (\"no orders yet\") on the store page and on Sales > Orders: show a failed state with a retry instead",
+   "title": "A failed orders read is shown as an empty list (\"No orders found\") on the store page and on Sales > Orders: show a failed state with a retry instead",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -17613,6 +17615,32 @@
    "records": [],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-SOT-ORDERS-DOOR-SCOPE",
+   "title": "Sales > Orders is offered with the Sales area, and the store's own orders page with the storefront area: decide which member scope the Orders tab should follow, and make the tab and the orders read agree with it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: both"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -17934,7 +17962,7 @@
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
-   "deterministic_dod": true,
+   "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
@@ -18503,6 +18531,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "VOICE-AGENT-BOUNDARY",
+   "title": "The separate voice worker hands a caller to a person through KEY's action boundary",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "DEAD-PROVIDER-MODULES",
    "title": "Server modules that nothing calls are removed or given a consumer and an owner",
    "source": "WORK-LEDGER follow_ups",
@@ -18740,7 +18794,33 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-CED-EMAIL-CHECK-FULL-WIDTH",
-   "title": "The web's email check admits full-width characters and an over-long name that the server refuses (the refusal is now shown in plain words), and it re-checks a stored email that did not change: align the check with the server and skip an unchanged value",
+   "title": "The web's email check admits full-width characters and an over-long name that the server refuses (the refusal is shown in plain words): align the check with the server",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CED-LINK-BOX-URL-CHECK",
+   "title": "On a customer edit the three link boxes still use the browser's own URL check, so a stored link the browser does not take as a URL holds back the whole save, as a stored email did before the hardening round: check a link only when the member changed it",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -19893,6 +19973,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-SOT-LEGACY-READ-RETRY",
+   "title": "The legacy-module reader does not read again after a failed read until the page is mounted again, so a business that sells online can be without its Orders tab until it leaves the page and returns: retry the read, still failing closed while the answer is unknown",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-SOT-MOCKED-E2E-LEGACY-FIXTURE",
    "title": "The mocked browser specs answer the legacy-module read with an empty list, so none of them can open Sales > Orders: add a fixture for a business whose legacy answer names the store, and one spec that opens the tab",
    "source": "WORK-LEDGER follow_ups",
@@ -20347,7 +20453,7 @@
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
-   "deterministic_dod": true,
+   "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
@@ -21716,6 +21822,38 @@
     "KMA-MT-10-RECOVERY"
    ],
    "unlocks_all": 6
+  },
+  {
+   "milestone": "M2",
+   "wave": 3,
+   "id": "NAV-B-HIDE-ALIASES",
+   "title": "Hidden modules stay hidden at their alias addresses too",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-HIDE",
+    "NAV-B-HIDE-2"
+   ],
+   "unmet_deps": [
+    "NAV-B-HIDE",
+    "NAV-B-HIDE-2"
+   ],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M2",

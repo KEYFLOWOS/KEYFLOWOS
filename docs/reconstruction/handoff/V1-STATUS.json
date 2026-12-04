@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "16f6561059e750db539029b827bbe18491fecd43",
-  "main_commit_date": "2026-12-04T22:33:00Z",
+  "main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
+  "main_commit_date": "2026-12-04T23:03:59Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -61,14 +61,14 @@
     "pct_by_points": 74.8
    },
    "in-progress": {
-    "packets": 16,
-    "points": 24,
-    "pct_by_points": 4.2
+    "packets": 17,
+    "points": 26,
+    "pct_by_points": 4.6
    },
    "todo": {
-    "packets": 93,
-    "points": 119.5,
-    "pct_by_points": 20.9
+    "packets": 92,
+    "points": 117.5,
+    "pct_by_points": 20.6
    }
   },
   "by_step": {
@@ -98,8 +98,8 @@
    },
    "4": {
     "done": 44,
-    "in-progress": 2,
-    "todo": 7,
+    "in-progress": 3,
+    "todo": 6,
     "total": 53
    },
    "5": {
@@ -142,20 +142,20 @@
    },
    "follow-on": {
     "done": 5,
-    "in-progress": 1,
-    "todo": 48,
+    "in-progress": 2,
+    "todo": 47,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 51,
+   "prior-status-file": 50,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-subject": 10,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
-   "prior-status-file+partial": 1,
+   "prior-status-file+partial": 2,
    "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
    "no-evidence": 61,
@@ -173,7 +173,7 @@
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
    "RR-KEY-SAFETY-POLICY"
   ],
-  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met": 59,
   "todo_with_dependencies_met_launch": 24,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
@@ -327,18 +327,6 @@
    "on_critical_path": false,
    "unblocks": 2,
    "ready_since": "2026-11-26T22:21:32Z",
-   "stalled": false
-  },
-  {
-   "id": "SALES-ORDERS-TAB",
-   "step": 4,
-   "priority": "P1",
-   "size": "M",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 1,
-   "ready_since": "2026-12-04T19:01:21Z",
    "stalled": false
   },
   {
@@ -2670,8 +2658,8 @@
    "size": "M",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "prior-status-file+partial",
    "uncertain": false,
    "evidence": [],
    "depends_on": [

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "16f6561059e750db539029b827bbe18491fecd43"
+  "v1_main_sha": "fee929c61b728dcf38c2814a75326c13187f9410"
  },
  "actions": {
   "claude": {
@@ -10,19 +10,19 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "record the next live run after PR #476 merges (G7, G9); then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
+     "next_action": "docs wave P40 first, then PR #476 again; record the next live run after it merges (G7, G9) and re-do the SALES-ORDERS-TAB check; then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-CONTACT-EDIT-DOOR",
      "priority": "P0",
-     "stage": "fix",
-     "next_action": "finish the hardening round (RED first), delta reviews of both lenses at the new head, RETURN on #273, then a wave PR"
+     "stage": "review",
+     "next_action": "delta reviews of both lenses at b6cf48635, RETURN on #273, then a wave PR. Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD"
     },
     {
      "id": "V1-FU-QUOTE-EDIT-SAVE",
      "priority": "P0",
-     "stage": "fix",
-     "next_action": "finish the hardening round (RED first), delta reviews of both lenses at the new head, the server proof for the commerce change, RETURN on #273, then a wave PR"
+     "stage": "review",
+     "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -33,8 +33,8 @@
     {
      "id": "V1-SALES-ORDERS-TAB",
      "priority": "P1",
-     "stage": "queued",
-     "next_action": "PR #476 merges on green CI at its head; then record merged and the next live run (G7). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS; the plan now carries the D-300 edges (docs wave P40)"
+     "stage": "returned",
+     "next_action": "order: docs wave P40 merges first. Then merge main into wave/v1-sales-orders-tab, re-verify head, CI and scope, and queue PR #476 again; after its merge record a live run and re-do the check (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS"
     }
    ],
    "blocked": [
@@ -261,6 +261,7 @@
    "OQ-ALB-03",
    "OQ-ALIAS2-02",
    "OQ-BPM-PAYLINK-HOSTS",
+   "OQ-CONTACT-BIRTHDAY-FIELD",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
@@ -291,7 +292,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 2,
   "antigravity": 5
  },
  "pull": {
@@ -519,6 +520,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-G-ALIAS-5-JOURNEY-HELD",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-GENOME-CONCIERGE-PILLARS",
     "priority": "P1",
     "state": "needed"
@@ -564,6 +570,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-STATUS-STORE-FRAME-RECHECK",
     "priority": "P1",
     "state": "not_needed"
@@ -585,11 +596,6 @@
    },
    {
     "id": "PLAN-STATUS-RECONCILE",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "VOICE-AGENT-BOUNDARY",
     "priority": "P1",
     "state": "needed"
    },
@@ -744,6 +750,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-SOT-ORDERS-DOOR-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-SOT-STALE-ROWS-ON-SWITCH",
     "priority": "P2",
     "state": "needed"
@@ -814,6 +825,11 @@
     "state": "needed"
    },
    {
+    "id": "VOICE-AGENT-BOUNDARY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "WEB-HALVES-PAIRING",
     "priority": "P2",
     "state": "needed"
@@ -865,6 +881,11 @@
    },
    {
     "id": "FU-CED-EMAIL-CHECK-FULL-WIDTH",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-LINK-BOX-URL-CHECK",
     "priority": "P3",
     "state": "needed"
    },
@@ -1009,6 +1030,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-SOT-LEGACY-READ-RETRY",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-SOT-MOCKED-E2E-LEGACY-FIXTURE",
     "priority": "P3",
     "state": "needed"
@@ -1113,7 +1139,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 18,
-  "follow_ups_todo": 211,
-  "owner_open": 62
+  "follow_ups_todo": 216,
+  "owner_open": 63
  }
 }
