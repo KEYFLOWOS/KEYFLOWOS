@@ -193,7 +193,9 @@ tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-
 checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
 `BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1): a MOOT check in `V1-VERIFICATION.json` on a
-packet nothing delivers must carry `ruling: "D-nnn"`, a ruled row of section (g) that names the packet id, and it
+packet nothing delivers must carry `ruling: "D-nnn"`: a row under a "### Owner rulings" heading of section (g)
+(fenced blocks ignored), one of whose sentences names the packet id and says it is moot, not as a question or a
+negation (D-394: "`S0-SEC-LANE-DEPLOY` is moot."). A row that only names the packet does not count. It
 then reads done (`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the
 script. Guard G-ALIAS-5 ("named but not counted", RND-STATUS-ID-ALIAS P2.6): `status.mjs --guard` (and `--check`)
 fails when a not-done packet with no check is named, over the ref's full history, by a first-parent PR merge
