@@ -682,3 +682,31 @@ describe("OQ-KPB-01 (D-404): an ambiguous numeric date reads as DD/MM", () => {
     expect(readBookingWhen("on 00/04", wed).date).toBeNull();
   });
 });
+
+describe("minors: fraction-like numbers and typed years", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    // A small fraction is an amount, not a date, now that 1/2 could read as 1 February.
+    ["1/2 a tray of pastelles", null],
+    ["can I get 3/4 of the cake", null],
+    ["about 1/3 chocolate and 2/3 vanilla", null],
+    ["2/3 cake saturday", "2026-12-05"],
+    // ...unless it is written as a date: after "on", with a leading zero, or with a year.
+    ["on 3/4", "2027-04-03"],
+    ["03/04", "2027-04-03"],
+    // A typed year is the year read, not dropped.
+    ["on 03/04/2027", "2027-04-03"],
+    ["on 03/04/27", "2027-04-03"],
+    ["on 25/12/2026", "2026-12-25"],
+    ["on 3/4/2028", "2028-04-03"],
+    // A typed date that has passed, a year of three digits, or a day the year does not have is not read.
+    ["on 03/04/2026", null],
+    ["on 03/04/202", null],
+    ["on 29/02/2027", null],
+    ["on 29/02/2028", "2028-02-29"],
+    // More than three numbers is not a date.
+    ["code 1/2/3/4", null],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
