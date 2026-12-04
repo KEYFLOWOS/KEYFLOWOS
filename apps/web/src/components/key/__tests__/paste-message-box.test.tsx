@@ -820,3 +820,48 @@ describe("OQ-KPB-02 (D-404): a bare clock time reads as PM when that falls withi
     expect(screen.getByRole("radio", { name: "Saturday, December 5" }).getAttribute("aria-checked")).toBe("true");
   });
 });
+
+describe("OQ-KPB-03 (D-404, no change): Draft reminder stays on overdue rows only", () => {
+  const NOW = "2026-12-04T14:00:00.000Z";
+  const reminder = (id: string, ref: string) => ({
+    kind: "invoice", id, contactId: "c_9", customerName: "Gina Links", whatsappUrl: null, messageText: `Reminder for ${ref}`,
+    dueAt: NOW, reference: ref, amountDue: 200, currency: "TTD",
+  });
+  const data = {
+    businessId: BIZ,
+    generatedAt: NOW,
+    timezone: "America/Port_of_Spain",
+    needsYou: { items: [], totalCount: 0, hasMore: false },
+    today: {
+      bookings: [],
+      invoices: [
+        { id: "inv_9", invoiceNumber: "INV-0009", status: "OVERDUE", isOverdue: true, dueDate: "2026-11-20T00:00:00.000Z", remaining: 200, currency: "TTD", customerName: "Gina Links", contactId: "c_9" },
+        { id: "inv_10", invoiceNumber: "INV-0010", status: "SENT", isOverdue: false, dueDate: "2026-12-04T00:00:00.000Z", remaining: 90, currency: "TTD", customerName: "Gina Links", contactId: "c_9" },
+      ],
+      acceptedQuotes: [],
+      tasks: [],
+      orders: [],
+      // Both invoices are Ready to send.
+      reminders: [reminder("inv_9", "INV-0009"), reminder("inv_10", "INV-0010")],
+      counts: { bookings: 0, invoices: 2, acceptedQuotes: 0, tasks: 0, orders: 0, reminders: 2, total: 4 },
+    },
+    pulseStatus: "RESTRICTED",
+    pulse: null,
+    getSetUp: { complete: true, steps: [] },
+  } as never;
+
+  it.each([
+    ["KEY on", false],
+    ["KEY off", true],
+  ])("%s: one Draft reminder, on the overdue invoice's row; none on the due-today row or in Ready to send", async (_, keyDisabled) => {
+    if (keyDisabled) keySwitch.state = { enabled: false, known: true };
+    render(<TodayBlocks businessId={BIZ} data={data} loading={false} error={null} keyDisabled={keyDisabled} onRefresh={vi.fn()} />);
+    if (!keyDisabled) await waitFor(() => expect(business.reads).toBe(1));
+    const buttons = screen.getAllByRole("button", { name: /draft reminder/i });
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0].closest("li")?.textContent).toMatch(/INV-0009/);
+    expect(buttons[0].closest("li")?.textContent).not.toMatch(/INV-0010/);
+    const readyList = screen.getByText("Ready to send").parentElement as HTMLElement;
+    expect(within(readyList).queryByRole("button", { name: /draft reminder/i })).toBeNull();
+  });
+});
