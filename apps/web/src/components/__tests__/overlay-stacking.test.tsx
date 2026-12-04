@@ -44,8 +44,15 @@
  * hid while a sheet was open. The re-cut scope unmounts the bubble, so closing
  * a sheet restores KEY's door, the header's Ask KEY, and no bubble comes back.
  *
- * Review repair (LAY-CR-1, LAY-CR-2). The table sits among page-level z-index
- * literals it does not own yet (page dialogs' backdrops and dropdown
+ * FU-OVERLAY-LAYER-TABLE: the page-level literals the paragraph below names are
+ * gone; pages take the table's layers too (popover, modal, stacked, tour for
+ * their overlays; fab and action-bar for their floating buttons and bars,
+ * under the header's menus), and overlay-layer-guard.test.ts keeps a fixed
+ * element from setting a literal again. The cases below hold the same order
+ * on the table.
+ *
+ * Review repair (LAY-CR-1, LAY-CR-2). The table sat among page-level z-index
+ * literals it did not own yet (page dialogs' backdrops and dropdown
  * click-catchers at z-40, page modals at z-[70] and z-[90]); the shell's layers
  * keep the order they had against them before the table: a page's own
  * full-screen overlay still covers the header (and now the bottom bar), and

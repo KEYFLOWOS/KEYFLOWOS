@@ -123,7 +123,7 @@ export function DateRangeFilter({ value, onChange, className = "" }: DateRangeFi
 
       {open && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="fixed inset-0 z-[var(--kf-z-popover)]" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-full mt-1.5 z-50 w-56 rounded-xl border border-border/50 bg-card shadow-xl overflow-hidden">
             <div className="p-1.5">
               {PRESETS.map((p) => (

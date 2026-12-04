@@ -484,7 +484,7 @@ export function RevenueActionsTab({
 
       {aiPanel?.kind === "payment-plan" && (
         <div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setAiPanel(null)}
         >
           <div
@@ -505,7 +505,7 @@ export function RevenueActionsTab({
 
       {aiPanel?.kind === "quote-follow-up" && (
         <div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setAiPanel(null)}
         >
           <div

@@ -14,7 +14,7 @@ const policyIcons: Record<string, typeof FileText> = {
 
 function PolicyModal({ policy, onClose }: { policy: PolicyPage; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
         className="relative w-full max-w-2xl max-h-[85vh] bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-2xl flex flex-col"

@@ -842,7 +842,7 @@ export function KeyFlowStudio({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.1 }}
-            className="fixed z-[100] bg-[#1A1D21] border border-[#2A2D31] rounded-xl shadow-glass overflow-hidden min-w-[160px]"
+            className="fixed z-[var(--kf-z-popover)] bg-[#1A1D21] border border-[#2A2D31] rounded-xl shadow-glass overflow-hidden min-w-[160px]"
             style={{ left: ctxMenu.x, top: ctxMenu.y }}
           >
             <button
@@ -899,7 +899,7 @@ export function KeyFlowStudio({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-center justify-center"
+            className="fixed inset-0 z-[var(--kf-z-modal)] bg-black/60 backdrop-blur-sm flex items-center justify-center"
             onClick={() => setShowTemplates(false)}
           >
             <motion.div

@@ -123,7 +123,7 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
   return (
     <>
       {whatsAppSheet}
-      {!whatsAppOpen && <div className="fixed inset-0 z-40" onClick={onClose} />}
+      {!whatsAppOpen && <div className="fixed inset-0 z-10" onClick={onClose} />}
       {!whatsAppOpen && (
         <div ref={menuRef} className="absolute right-0 mt-1.5 w-56 kf-glass-surface p-1.5 z-50 max-h-[70vh] overflow-y-auto" role="menu">
           {items.map((action, idx) => {

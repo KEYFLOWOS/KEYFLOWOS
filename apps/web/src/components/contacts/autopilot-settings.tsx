@@ -118,7 +118,7 @@ export function AutopilotSettingsPanel({ open, onClose, businessId }: AutopilotS
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-drawer)]"
             onClick={onClose}
           />
           <motion.div
@@ -126,7 +126,7 @@ export function AutopilotSettingsPanel({ open, onClose, businessId }: AutopilotS
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 300 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed right-0 top-0 bottom-0 w-full max-w-md z-50 border-l border-border/50 bg-card/95 backdrop-blur-xl overflow-y-auto"
+            className="fixed right-0 top-0 bottom-0 w-full max-w-md z-[var(--kf-z-drawer)] border-l border-border/50 bg-card/95 backdrop-blur-xl overflow-y-auto"
           >
             <div className="p-5">
               <div className="flex items-center justify-between mb-6">

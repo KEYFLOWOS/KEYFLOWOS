@@ -8,7 +8,7 @@ const isDev = process.env.NODE_ENV === "development";
 function DevCredentialsBanner() {
   if (!isDev) return null;
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border border-[hsl(24_95%_53%/0.3)] bg-[hsl(24_95%_53%/0.08)] backdrop-blur-xl">
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[var(--kf-z-toast)] px-4 py-2.5 rounded-xl border border-[hsl(24_95%_53%/0.3)] bg-[hsl(24_95%_53%/0.08)] backdrop-blur-xl">
       {/* The seed password is generated per seed rather than committed to
           source, so it cannot be printed here. SeedService logs it once in the
           API boot banner; KEYFLOW_DEV_PASSWORD pins it if you would rather not

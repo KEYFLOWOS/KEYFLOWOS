@@ -29,7 +29,7 @@ export function ReasonPickerModal({ open, kind, reasons, onCancel, onSubmit }: R
   const filtered = reasons.filter((r) => r.kind === kind);
   const canSubmit = !busy && (reasonId !== "" || notes.trim().length > 0);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center bg-black/50 p-4">
       <div className="bg-background border border-border rounded-lg shadow-lg w-full max-w-md">
         <div className="flex items-center justify-between p-3 border-b border-border">
           <h2 className="text-sm font-semibold">{kind === "WON" ? "Mark deal as won" : "Mark deal as lost"}</h2>

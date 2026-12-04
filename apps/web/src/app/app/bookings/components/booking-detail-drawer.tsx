@@ -231,7 +231,7 @@ export default function BookingDetailDrawer({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-start justify-end"
+      className="fixed inset-0 z-[var(--kf-z-drawer)] flex items-start justify-end"
     >
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" onClick={onClose} />
       <motion.div

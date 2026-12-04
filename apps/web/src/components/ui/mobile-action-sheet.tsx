@@ -50,7 +50,7 @@ export function MobileActionSheet({ open, onClose, title, items }: MobileActionS
       {open && (
         <div
           ref={layerRef}
-          className="fixed inset-0 z-50 flex items-end sm:hidden"
+          className="fixed inset-0 z-[var(--kf-z-modal)] flex items-end sm:hidden"
           role="dialog"
           aria-modal="true"
           aria-label={title}

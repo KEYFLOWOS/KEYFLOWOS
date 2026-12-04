@@ -377,7 +377,7 @@ export default function DataInboxPage() {
       </div>
 
       {selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="absolute inset-0 bg-black/50" onClick={closeDetail} />
           <div className="relative w-full sm:max-w-3xl sm:max-h-[85vh] bg-[hsl(var(--kf-background))] rounded-t-2xl sm:rounded-2xl border shadow-xl flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between px-4 py-3 border-b">
@@ -510,7 +510,7 @@ export default function DataInboxPage() {
       )}
 
       {correctModalOpen && selectedItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => setCorrectModalOpen(false)} />
           <div className="relative w-full max-w-2xl bg-[hsl(var(--kf-background))] rounded-2xl border shadow-xl p-4 space-y-3">
             <h3 className="font-semibold">Correct proposed actions</h3>

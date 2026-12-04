@@ -445,7 +445,7 @@ function ContributingDrawer({
   }, [businessId, liability.id]);
 
   return (
-    <div className="fixed inset-0 z-50 flex">
+    <div className="fixed inset-0 z-[var(--kf-z-drawer)] flex">
       <div className="flex-1 bg-black/40" onClick={onClose} />
       <div className="w-full max-w-2xl bg-background border-l border-border shadow-xl overflow-y-auto">
         <div className="sticky top-0 bg-background border-b border-border px-4 py-3 flex items-center justify-between">

@@ -240,12 +240,12 @@ export function ContactsDatabase({
             {db.showViewsPicker && (
               <>
                 <div
-                  className="fixed inset-0 z-40"
+                  className="fixed inset-0 z-[var(--kf-z-popover)]"
                   onClick={() => { db.closeViewsPicker(); setShowSaveInput(false); setSavingViewName(""); }}
                   aria-hidden="true"
                 />
                 <div
-                  className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-2 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-72 max-h-[60vh] overflow-y-auto"
+                  className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-2 z-[var(--kf-z-popover)] bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-72 max-h-[60vh] overflow-y-auto"
                   role="group"
                   aria-label="Saved views"
                 >
@@ -355,12 +355,12 @@ export function ContactsDatabase({
             {db.showColumnPicker && (
               <>
                 <div
-                  className="fixed inset-0 z-40"
+                  className="fixed inset-0 z-[var(--kf-z-popover)]"
                   onClick={db.closeColumnPicker}
                   aria-hidden="true"
                 />
                 <div
-                  className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-2 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-80 max-h-[60vh] overflow-y-auto"
+                  className="fixed left-2 right-2 top-20 sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-2 z-[var(--kf-z-popover)] bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-80 max-h-[60vh] overflow-y-auto"
                   role="group"
                   aria-label="Toggle columns"
                 >
@@ -406,13 +406,13 @@ export function ContactsDatabase({
             {db.showExport && (
               <>
                 <div
-                  className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"
+                  className="fixed inset-0 z-[var(--kf-z-popover)] bg-black/30 backdrop-blur-sm"
                   onClick={db.closeExport}
                   aria-hidden="true"
                 />
                 <div
                   ref={exportDialogRef}
-                  className="fixed left-2 right-2 top-20 sm:left-1/2 sm:right-auto sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-64 max-h-[80vh] overflow-y-auto"
+                  className="fixed left-2 right-2 top-20 sm:left-1/2 sm:right-auto sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-[var(--kf-z-popover)] bg-popover/95 backdrop-blur-xl border border-border/50 shadow-xl rounded-xl py-2 sm:w-64 max-h-[80vh] overflow-y-auto"
                   role="dialog"
                   aria-modal="true"
                   aria-label="Export contacts"

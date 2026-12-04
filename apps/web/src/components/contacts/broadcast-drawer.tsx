@@ -63,7 +63,7 @@ export function BroadcastDrawer({ isOpen, onClose, selectedContacts, onDeselectA
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/50 z-50 flex items-end md:items-center justify-center"
+        className="fixed inset-0 bg-black/50 z-[var(--kf-z-modal)] flex items-end md:items-center justify-center"
         onClick={onClose}
       >
         <motion.div

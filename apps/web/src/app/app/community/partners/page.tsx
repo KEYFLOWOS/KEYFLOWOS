@@ -193,7 +193,7 @@ function ProposeModal({ businessId, onClose, onProposed }: { businessId: string;
   const selectedPartnerName = results.find((r) => r.id === form.partnerBusinessId)?.name;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" onClick={onClose}>
+    <div className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center p-4 bg-black/60" onClick={onClose}>
       <div className="kf-card rounded-2xl border border-border/30 w-full max-w-lg max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-border/30">
           <h2 className="text-sm font-semibold">Propose Partnership</h2>

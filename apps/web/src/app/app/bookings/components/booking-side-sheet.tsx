@@ -79,7 +79,7 @@ export default function BookingSideSheet({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={isMobile ? "fixed inset-0 z-50 flex items-end" : "fixed inset-0 z-50 flex items-start justify-end"}
+      className={isMobile ? "fixed inset-0 z-[var(--kf-z-drawer)] flex items-end" : "fixed inset-0 z-[var(--kf-z-drawer)] flex items-start justify-end"}
     >
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 

@@ -135,11 +135,12 @@ export function AppHeader({
   return (
     <header
       // The header layer (app/globals.css): the header is the stacking context
-      // of every menu it opens, so this layer is theirs: over the page and the
-      // phone's bottom bar, under sheets, drawers and dialogs (BUG-041). A
-      // page's own full-screen overlay at the z-40 literal (a dialog's
-      // backdrop, a dropdown's click-catcher) comes later in the document and
-      // so still covers it (LAY-CR-2).
+      // of every menu it opens, so this layer is theirs: over the page, its
+      // floating buttons and bottom action bars, and the phone's bottom bar;
+      // under sheets, drawers and dialogs (BUG-041). A page's own dropdown
+      // click-catcher (the popover layer) and dialog backdrop (the modal
+      // layer) are over it (LAY-CR-2, FU-OVERLAY-LAYER-TABLE). Inside the
+      // header, menus and their backdrops stack locally (z-10, z-20).
       className="h-12 border-b border-border px-3 md:px-5 flex items-center justify-between flex-shrink-0 z-[var(--kf-z-header)] relative"
       style={{
         background: "hsl(var(--kf-header-bg))",
@@ -283,13 +284,13 @@ export function AppHeader({
           <AnimatePresence>
             {notifOpen && (
               <>
-                <div className="fixed inset-0 z-[55] md:hidden bg-black/40" onClick={() => setNotifOpen(false)} />
+                <div className="fixed inset-0 z-10 md:hidden bg-black/40" onClick={() => setNotifOpen(false)} />
                 <motion.div
                   initial={{ opacity: 0, y: -8, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.15 }}
-                  className="fixed inset-x-0 bottom-0 top-auto md:absolute md:right-0 md:left-auto md:bottom-auto md:top-full mt-0 md:mt-2 w-full md:w-80 max-h-[70vh] md:max-h-96 overflow-y-auto rounded-t-2xl md:rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-xl z-[56]"
+                  className="fixed inset-x-0 bottom-0 top-auto md:absolute md:right-0 md:left-auto md:bottom-auto md:top-full mt-0 md:mt-2 w-full md:w-80 max-h-[70vh] md:max-h-96 overflow-y-auto rounded-t-2xl md:rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-xl z-20"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-border sticky top-0 bg-card z-10">
                     <span className="text-sm font-semibold">Notifications</span>

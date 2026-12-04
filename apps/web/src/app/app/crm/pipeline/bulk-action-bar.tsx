@@ -105,8 +105,8 @@ function BulkActionBarInner({
         </button>
         {showStatus && (
           <>
-            <div className="fixed inset-0 z-40 bg-background/30 backdrop-blur-sm" onClick={() => setShowStatus(false)} />
-            <div role="listbox" aria-label="Contact status options" className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-50 kf-card border border-border shadow-2xl rounded-xl py-2 sm:w-44 max-h-[80vh] overflow-y-auto">
+            <div className="fixed inset-0 z-[var(--kf-z-popover)] bg-background/30 backdrop-blur-sm" onClick={() => setShowStatus(false)} />
+            <div role="listbox" aria-label="Contact status options" className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-[var(--kf-z-popover)] kf-card border border-border shadow-2xl rounded-xl py-2 sm:w-44 max-h-[80vh] overflow-y-auto">
               {STATUSES.map((s) => (
                 <button
                   key={s}
@@ -137,8 +137,8 @@ function BulkActionBarInner({
         </button>
         {showTag && (
           <>
-            <div className="fixed inset-0 z-40 bg-background/30 backdrop-blur-sm" onClick={() => setShowTag(false)} />
-            <div className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-50 kf-card border border-border shadow-2xl rounded-xl p-4 sm:w-64 max-h-[80vh] overflow-y-auto">
+            <div className="fixed inset-0 z-[var(--kf-z-popover)] bg-background/30 backdrop-blur-sm" onClick={() => setShowTag(false)} />
+            <div className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-[var(--kf-z-popover)] kf-card border border-border shadow-2xl rounded-xl p-4 sm:w-64 max-h-[80vh] overflow-y-auto">
               <p className="text-xs font-semibold text-muted-foreground mb-2">Add Tag</p>
               <input
                 type="text"
@@ -177,8 +177,8 @@ function BulkActionBarInner({
           </button>
           {showList && (
             <>
-              <div className="fixed inset-0 z-40 bg-background/30 backdrop-blur-sm" onClick={() => setShowList(false)} />
-              <div role="listbox" aria-label="Available lists" className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-50 kf-card border border-border shadow-2xl rounded-xl py-2 sm:w-52 max-h-[80vh] overflow-y-auto">
+              <div className="fixed inset-0 z-[var(--kf-z-popover)] bg-background/30 backdrop-blur-sm" onClick={() => setShowList(false)} />
+              <div role="listbox" aria-label="Available lists" className="fixed left-2 right-2 top-20 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 z-[var(--kf-z-popover)] kf-card border border-border shadow-2xl rounded-xl py-2 sm:w-52 max-h-[80vh] overflow-y-auto">
                 {lists.map((l) => (
                   <button
                     key={l.id}
@@ -238,7 +238,7 @@ function BulkActionBarInner({
     </div>
 
     {showDeleteConfirm && (
-      <div ref={deleteDialogRef} className="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bulk-delete-title" aria-describedby="bulk-delete-desc">
+      <div ref={deleteDialogRef} className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="bulk-delete-title" aria-describedby="bulk-delete-desc">
         <div
           className="absolute inset-0 bg-background/60 backdrop-blur-sm"
           onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmText(""); }}

@@ -20,8 +20,8 @@ export function WishlistDrawer({ open, onClose, items, onRemove, onAddToCart, pr
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40" onClick={onClose} />
-      <div className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white/95 backdrop-blur-xl border-l border-gray-200 z-50 flex flex-col animate-slideInRight">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-drawer)]" onClick={onClose} />
+      <div className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white/95 backdrop-blur-xl border-l border-gray-200 z-[var(--kf-z-drawer)] flex flex-col animate-slideInRight">
         <div className="flex items-center justify-between p-5 border-b border-gray-200">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${primaryColor}15` }}>
