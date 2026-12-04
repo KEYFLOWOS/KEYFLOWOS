@@ -88,7 +88,7 @@ export function GenomeMilestone({ businessId, integrity }: GenomeMilestoneProps)
         >
           <div className="absolute inset-0 bg-black/20" />
           <motion.div
-            className="relative pointer-events-auto rounded-2xl px-8 py-6 text-center shadow-2xl"
+            className="relative pointer-events-none rounded-2xl px-8 py-6 text-center shadow-2xl"
             style={{
               background: "linear-gradient(135deg, hsl(var(--kf-card)) 0%, hsl(var(--kf-muted) / 0.2) 100%)",
               border: "1px solid hsl(var(--kf-accent1) / 0.3)",

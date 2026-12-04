@@ -212,5 +212,6 @@ describe("FU-OVERLAY-LAYER-TABLE: fixed elements take their layer from the table
     expect(files, "the guard read the source tree").toBeGreaterThan(500);
     const report = findings.map((f) => `${f.file}:${f.line} ${f.literal} (${f.why})`);
     expect(report, `${findings.length} fixed z-index literals off the layer table`).toEqual([]);
-  });
+    // It parses every source file with the TypeScript compiler: seconds on a CI runner, past vitest's 5 s default.
+  }, 60_000);
 });
