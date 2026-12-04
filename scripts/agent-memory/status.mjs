@@ -23,13 +23,12 @@
 // the plan: read at the ref, and the write is refused while the working tree's copy differs.
 // Option D (D-404, OQ-ALIAS-04): the wave records under .agent-control/waves/ at the ref, with the reviewed commits of
 // each admitted wave merge, are an input too (same rules; a record's `kind: docs` makes it count for nothing).
-import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildStatus, renderStatusMd, statusFilesCurrent, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
 import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, firstParentLog } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
-import { readdirSync } from 'node:fs';
 
 export function generate(root, ref, { withBranches = false } = {}) {
   const mainSha = revParse(root, ref);

@@ -208,6 +208,24 @@ export function waveRoutesByPacket(waves, packets, aliasesById) {
   return out;
 }
 
+/**
+ * The plan ids a subject names: a plan id, or a ledger alias token (the plan ids it resolves to), as a whole token;
+ * "V1-<id>" (the pkt/V1-<id> and V1-<id> forms) names <id> too. Over-reading here only stops the wave route, so it
+ * fails closed. Returns subject => Set of plan ids.
+ */
+export function planIdsNamedBy(packetById, aliasesById) {
+  const byToken = new Map();
+  for (const id of packetById.keys()) byToken.set(id, new Set([id]));
+  for (const [id, list] of aliasesById) for (const a of list) byToken.set(a.token, new Set([...(byToken.get(a.token) ?? []), id]));
+  return (subject) => {
+    const out = new Set();
+    for (const t of String(subject ?? '').split(/[^A-Za-z0-9-]+/)) {
+      for (const cand of t.startsWith('V1-') ? [t, t.slice(3)] : [t]) for (const id of byToken.get(cand) ?? []) out.add(id);
+    }
+    return out;
+  };
+}
+
 /** Conventional-commit type of a subject ("fix", "test", ...), or "merge", or "other". */
 export function subjectType(subject) {
   if (/^Merge /.test(subject)) return 'merge';
@@ -491,7 +509,7 @@ export function computeRevertedCommits(commits) {
  * Evidence for one packet in the commits that reached main after the prior status file.
  * commits: [{ sha, subject, body?, files }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null) {
+export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null) {
   const revertedBy = precomputedReverted ?? computeRevertedCommits(commits);
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
@@ -504,6 +522,8 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   // alias of it), counted only through a path of the packet's path-form write set.
   const waveRoute = (c) => {
     if (!packet) return [];
+    // D-404 counts a commit that names no id: one naming another plan packet (or a token only of others) is its work.
+    if (plansNamedBy && [...plansNamedBy(c.subject)].some((x) => x !== id)) return [];
     const key = String(c.sha ?? '').toLowerCase();
     return waveRoutes.filter((w) => w.shas.has(key) && touchesOwnWritePath(c, packet, siblingPackets(w.siblings))).map((w) => `wave:${w.name}`);
   };
@@ -577,8 +597,8 @@ export function wave2bMerged(commits) {
  * Derive one packet's status.
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
-export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null }) {
-  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById);
+export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null }) {
+  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById, plansNamedBy);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
@@ -812,6 +832,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
   const packetById = new Map(plan.packets.map((p) => [p.id, p]));
   const aliasesById = ledger ? planAliases(ledger, new Set(packetById.keys())) : new Map();
   const waveRoutesById = waveRoutesByPacket(waves, plan.packets, aliasesById);
+  const plansNamedBy = planIdsNamedBy(packetById, aliasesById);
   const checkById = new Map((verification?.checks ?? []).map((c) => [c.id, c]));
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
@@ -831,6 +852,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         aliases: aliasesById.get(p.id) ?? [],
         waveRoutes: waveRoutesById.get(p.id) ?? [],
         packetById,
+        plansNamedBy,
       }),
       checkById.get(p.id),
     );
@@ -839,7 +861,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       staleRun: census ? evidenceAfterRun(verified.evidence, commitsAfterRun) : false,
     });
     if (d.status === 'done') {
-      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById);
+      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById, plansNamedBy);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
       else if (d.derived_from.startsWith('code-commit-')) evidenceDateById[p.id] = newestCommitDate(ev.code);
