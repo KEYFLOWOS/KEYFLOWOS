@@ -1470,6 +1470,11 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
         class T { private steps = this.prisma.client.contact; async go() { await this.steps.create({ data: {} }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
     });
 
+    it('[K7-NC-34] a delegate variable reassigned in the same function to a KEY delegate is followed', () => {
+      expect(unchecked(`async function go(tx: any) { let d = tx.booking; d = tx.aiPlanStep; await d.create({ data: { toolName: 't' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`const go = async (tx: any) => { let d = tx.booking; d = tx.aiPlanStep; await d.create({ data: { toolName: 't' } }); };`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });

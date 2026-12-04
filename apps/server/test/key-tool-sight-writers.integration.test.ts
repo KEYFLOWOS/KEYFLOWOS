@@ -574,9 +574,9 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     expect(result).toBeNull();
     expect(plans).toHaveLength(1);
     const plan = await db.aiPlan.findUnique({ where: { id: plans[0] }, select: { status: true } });
-    expect(plan?.status).not.toBe('draft');
+    expect(plan?.status).toBe('failed');
     const instance = await db.journeyInstance.findFirst({ where: { planId: plans[0] }, select: { status: true } });
-    expect(instance?.status).not.toBe('running');
+    expect(instance?.status).toBe('failed');
   });
 
   it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {
