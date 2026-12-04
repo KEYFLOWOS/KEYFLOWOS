@@ -218,6 +218,7 @@ export function applyVerification(derived, check, { rulings = null } = {}) {
   if (!check) return derived;
   // STATUS-RECORDED-DELIVERY part 1 (FU-STATUS-MOOT-PACKETS): a cited ruling is always checked, whatever the packet's
   // derivation, so a bad citation is never silent.
+  if (check.later_rows_read !== undefined && check.ruling === undefined) throw new Error(`V1-VERIFICATION: ${check.id}: later_rows_read is allowed only with a ruling`);
   if (check.ruling !== undefined) {
     const err = mootRulingError(check, rulings);
     if (err) throw new Error(`V1-VERIFICATION: ${check.id}: ${err}`);
