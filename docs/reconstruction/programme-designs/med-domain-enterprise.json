@@ -221,7 +221,8 @@
    "packets": [
     "H1-E4-ENFORCE-EXPENSES (todo)",
     "H1-E4-ENFORCE-PROCUREMENT (todo)",
-    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo)",
+    "H1-E4-ENFORCE-REFUNDS (todo)",
+    "H1-E4-ENFORCE-PAYROLL-CREDIT (todo)",
     "OQ-SPEND-BATCH4 (open)"
    ],
    "scope": "KEYFLOWOS"
@@ -365,7 +366,8 @@
    "tests": "apps/server/test/commerce-refund, invoice-refund-balance, refund-gateway-refuse, credit-note-reversal (real DB)",
    "hidden_in_v1": null,
    "packets": [
-    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo) for approval of refunds"
+    "H1-E4-ENFORCE-REFUNDS (todo) for approval of refunds",
+    "H1-E4-ENFORCE-PAYROLL-CREDIT (todo) for approval of credit notes"
    ],
    "scope": "KEYFLOWOS"
   },
@@ -671,7 +673,7 @@
    "hidden_in_v1": "payroll",
    "packets": [
     "MD-HR-PAY-INPUTS-SERVER (new)",
-    "H1-E4-ENFORCE-OTHER-MONEY-OUT (todo)"
+    "H1-E4-ENFORCE-PAYROLL-CREDIT (todo)"
    ],
    "scope": "KEYFLOWOS"
   },
@@ -3038,7 +3040,7 @@
    "depends_on": [
     "MD-HR-ENGAGEMENTS-SERVER",
     "H1-E3-DISPATCH-BOARD-SERVER",
-    "H1-E4-ENFORCE-OTHER-MONEY-OUT"
+    "H1-E4-ENFORCE-PAYROLL-CREDIT"
    ],
    "extends": [
     "PayrollRun (payroll module)",
@@ -4110,7 +4112,9 @@
    "RR-CASH-TARGET (todo, V1-PLAN-RECUT)",
    "V1-E4-POLICY-STATES (claimed, WORK-LEDGER in flight)",
    "H1-BETA-IMPORT-DESIGN (todo, PROGRAMME-PLAN-001 phase 6)",
-   "H1-BETA-IMPORT-BATCH-SERVER (todo, PROGRAMME-PLAN-001 phase 6)"
+   "H1-BETA-IMPORT-BATCH-SERVER (todo, PROGRAMME-PLAN-001 phase 6)",
+   "H1-E4-HOLD-RELEASE-CORE (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)",
+   "H1-E4-ENFORCE-REFUNDS (todo, PROGRAMME-PLAN-001 phase 6; E4 re-cut 2026-12-04)"
   ],
   "first_day": [
    {
@@ -4939,12 +4943,12 @@
       "shared_with_chs_track": false
      },
      {
-      "id": "H1-E4-ENFORCE-OTHER-MONEY-OUT",
+      "id": "H1-E4-ENFORCE-PAYROLL-CREDIT",
       "size": "M",
       "points": 2,
       "lane": "server",
       "status": "todo",
-      "source": "PROGRAMME-PLAN-001 phase 6",
+      "source": "PROGRAMME-PLAN-001 phase 6 (E4 re-cut 2026-12-04)",
       "shared_with_chs_track": false
      },
      {

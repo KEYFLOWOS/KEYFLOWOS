@@ -189,7 +189,7 @@ strips metadata before the asset is accepted.
 
 ## 4. Packets
 
-Plan changes are proposed here; `PROGRAMME-PLAN-001.json` is not edited by this branch.
+These changes are applied to `PROGRAMME-PLAN-001.json` in wave V1-DOCS-P31 (2026-12-04).
 
 | Id | Change | Scope | Definition of done | Depends on | Size |
 |---|---|---|---|---|---|

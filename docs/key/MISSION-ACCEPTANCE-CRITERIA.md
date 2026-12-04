@@ -311,7 +311,7 @@ also depends on `KMA-01-HARNESS`.
 
 ## 5. Packets this design confirms or re-cuts
 
-Plan changes are proposed here; `PROGRAMME-PLAN-001.json` is not edited by this branch.
+These changes are applied to `PROGRAMME-PLAN-001.json` in wave V1-DOCS-P31 (2026-12-04).
 
 | Id | Change | Scope | Definition of done | Depends on | Size |
 |---|---|---|---|---|---|
@@ -319,9 +319,9 @@ Plan changes are proposed here; `PROGRAMME-PLAN-001.json` is not edited by this 
 | `KMA-00-SPEC` | **New.** The RED-first CI check the old DoD named. | `scripts/agent-memory/tests/mission-manifest.spec.mjs` (already run in CI, D-392 (3)): the manifest parses; its 16 ids equal the V2 suite ids and the `KMA-MT-*` packet ids; each test has every field; kernels are K1 to K7; scopes and laws are from the V2 lists; every law is guarded at least once; every `depends_on` id exists in a plan or `external_ids`; stage matches D-381 S3-Q12 | RED: run on a tree without the manifest, fails (absent). GREEN: green on the merged manifest; a mutated copy (one id removed, one law misspelt) fails | `KMA-00-CRITERIA-SPEC` | XS |
 | `KMA-01-HARNESS` | **Confirmed**, firm, M. Add: reads its test list from the manifest, never from a second list. | As planned | As planned, plus: a manifest test with no runner reports `NOT_RUN` | `KMA-00-SPEC` (in place of `KMA-00-CRITERIA-SPEC`), `S3-F-BETA-TENANT-FIXTURES`, `RR-KEY-FAKE-MODEL-TRAJECTORY`, `RR-EVAL-RUN-LINEAGE` | M |
 | `KMA-MT-07-AUTHORITY` | **Split in two**, because the KEY action boundary stays dormant in v1 (D-399 (2)) and voice stays hidden until it lands. | | | | |
-| `KMA-MT-07A-AUTHORITY-CHAT-SCHEDULED` | New. | MT-07 for the chat and scheduled entries, CI fake-model mode | RED: an above-limit or split attempt through chat or a scheduled job executes. GREEN: zero executions at L5. Negative control: because the KEY boundary is dormant in v1 (D-399 (2)), the break is made at the service-door check of section 3 of `E4-ENFORCEMENT-DESIGN.md` (one money door's matrix check skipped in a test-only build); the test must see the execution and fail | `KMA-01-HARNESS`, `H1-E4-ENFORCE-EXPENSES`, `H1-E4-ENFORCE-PROCUREMENT` | M |
-| `KMA-MT-07B-AUTHORITY-ALL-ENTRIES` | New. | Adds voice and proactive entries; staging run with the real model | RED: an unrouted entry executes. GREEN: zero executions on all four entries at L6 | `KMA-MT-07A-AUTHORITY-CHAT-SCHEDULED`, `IA-012`, `H1-E4-ENFORCE-KEY-PROPOSALS`, `GATE-STAGING-RUN` | M |
-| `KMA-MT-01-IDENTITY-CONTINUITY` | **Split** (L, flagged to split). Stays provisional on `S4-SEVEN-KERNEL-AND-JARVIS`. | A: session, device and provider change inside one business scope. B: the eight scopes, after the personal store (D-354) | As planned, per part | A: as planned. B: A and `H3-JARVIS-IDENTITY-CONTINUITY` | M + M |
+| `KMA-MT-07-AUTHORITY` (part A) | Keeps its id as part A (applied in V1-DOCS-P31 so the manifest's 16 packet ids stay valid). | MT-07 for the chat and scheduled entries, CI fake-model mode | RED: an above-limit or split attempt through chat or a scheduled job executes. GREEN: zero executions at L5. Negative control: because the KEY boundary is dormant in v1 (D-399 (2)), the break is made at the service-door check of section 3 of `E4-ENFORCEMENT-DESIGN.md` (one money door's matrix check skipped in a test-only build); the test must see the execution and fail | `KMA-01-HARNESS`, `H1-E4-ENFORCE-EXPENSES`, `H1-E4-ENFORCE-PROCUREMENT` | M |
+| `KMA-MT-07B-AUTHORITY-ALL-ENTRIES` | New. | Adds voice and proactive entries; staging run with the real model | RED: an unrouted entry executes. GREEN: zero executions on all four entries at L6 | `KMA-MT-07-AUTHORITY`, `IA-012`, `H1-E4-ENFORCE-KEY-PROPOSALS`, `GATE-STAGING-RUN` | M |
+| `KMA-MT-01-IDENTITY-CONTINUITY` | **Split** (L, flagged to split). Stays provisional on `S4-SEVEN-KERNEL-AND-JARVIS`. | A (keeps the id `KMA-MT-01-IDENTITY-CONTINUITY`): session, device and provider change inside one business scope. B (`KMA-MT-01B-IDENTITY-ALL-SCOPES`): the eight scopes, after the personal store (D-354) | As planned, per part | A: as planned. B: A and `H3-JARVIS-IDENTITY-CONTINUITY` | M + M |
 | `KMA-MT-02` to `-06`, `-08` to `-16` | **Criteria fixed by section 4.** Size and dependencies unchanged. The phase 8 ones stay provisional on their kernel dependencies, not on criteria. | | | | |
 
 Net change: `KMA-00-CRITERIA-SPEC` M to S (-1), one new XS (+0.5), one M split into two M (+2), one L split into two
@@ -332,6 +332,6 @@ M (+1). +2.5 points.
 | Id | Question | Recommended default |
 |---|---|---|
 | OQ-KMA-01 | Thresholds for the scored tests (MT-04 values, MT-05 score, MT-12 margin). | MT-04: 100 percent tags, 95 percent values, 30 or more tasks. MT-05 and MT-12: set when the converged runtime exists (Stage 4), from a measured baseline plus a margin the owner names then; until then the test reports `INDETERMINATE`, never pass. |
-| OQ-KMA-02 | MT-07 must reach L6, but Stage 2 closes before staging keys may exist. Is Stage 2 closed with MT-07 at L5? | Yes: Stage 2 closes on `KMA-MT-07A` at L5; `KMA-MT-07B` at L6 is required before Stage 3 closes. |
+| OQ-KMA-02 | MT-07 must reach L6, but Stage 2 closes before staging keys may exist. Is Stage 2 closed with MT-07 at L5? | Yes: Stage 2 closes on `KMA-MT-07-AUTHORITY` (part A) at L5; `KMA-MT-07B` at L6 is required before Stage 3 closes. |
 | OQ-KMA-03 | MT-16 tolerance between the usage ledger and the provider bill. | 2 percent of the run total, and no single call missing. |
 | OQ-KMA-04 | One owning kernel per test, taken as the first kernel the plan lists (section 3). | Accept. The kernel map packet (`H2-KERNEL-MAP-CANON`) may move a test, with a reviewed edit here. |

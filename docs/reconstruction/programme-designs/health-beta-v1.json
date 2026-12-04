@@ -22,7 +22,7 @@
    "must_med_dry_run": 44.5,
    "must_med_live": 9.5,
    "must_total": 119.0,
-   "should_total": 29.0,
+   "should_total": 31.0,
    "must_count": 69,
    "new_count": 8
   }
@@ -2204,15 +2204,33 @@
    "wave": null
   },
   {
-   "id": "H1-E4-ENFORCE-OTHER-MONEY-OUT",
+   "id": "H1-E4-ENFORCE-REFUNDS",
    "new": false,
-   "title": "Refunds, payroll and other money-out pass the matrix",
+   "title": "Refunds pass the matrix (replaces H1-E4-ENFORCE-OTHER-MONEY-OUT, E4 re-cut 2026-12-04)",
    "lane": "server",
    "size": "M",
    "points": 2,
    "phase_now": "6 todo",
    "depends_on": [
-    "H1-E4-ENFORCE-PROCUREMENT"
+    "H1-E4-ENFORCE-EXPENSES"
+   ],
+   "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
+   "must": false,
+   "track": "SHOULD",
+   "wave": null
+  },
+  {
+   "id": "H1-E4-ENFORCE-PAYROLL-CREDIT",
+   "new": false,
+   "title": "Payroll and credit notes pass the matrix (from H1-E4-ENFORCE-OTHER-MONEY-OUT, E4 re-cut 2026-12-04)",
+   "lane": "server",
+   "size": "M",
+   "points": 2,
+   "phase_now": "6 todo",
+   "depends_on": [
+    "H1-E4-ENFORCE-EXPENSES",
+    "H1-E4-ENFORCE-PROCUREMENT",
+    "H1-E4-ENFORCE-REFUNDS"
    ],
    "definition_of_done": "see docs/reconstruction/PROGRAMME-PLAN-001.json",
    "must": false,

@@ -141,7 +141,6 @@ agreement. D-388: these are the two businesses' own settings, not product behavi
 | Tier 3: 2,500.01 to 5,000 | [2] distinct approvers |
 | Above 5,000 | both founders |
 | Anti-splitting | on; 7 days rolling; match on [vendor and requester]; cap [5,000]; over the cap: [both founders], no auto-approve |
-
 | Reserved matters (both founders) | policy change; member approval tier raised; new contract or payer agreement over [5,000]; borrowing; sale of assets over [5,000]; [owner to add] |
 | Self-approval | blocked |
 | Related parties | from the register (`H1-E4-RELATED-PARTY-REGISTER`); recused |
@@ -181,7 +180,7 @@ approval routing, `modules/ai/approval-routing.service.ts:108`); any web screen 
 
 ## 6. Packets
 
-Plan changes are proposed here; `PROGRAMME-PLAN-001.json` is not edited by this branch. The in-flight server-lane item
+These changes are applied to `PROGRAMME-PLAN-001.json` in wave V1-DOCS-P31 (2026-12-04). The in-flight server-lane item
 `V1-E4-POLICY-STATES` (draft, confirmed, active; WORK-LEDGER, alias of `H1-E4-POLICY-SCHEMA`) is that schema packet.
 This design adds **one** scope line to it: the policy currency defaults to the business's own currency (4.3). The
 parent lane passes that line to the server lane; nothing else in the in-flight item changes.
