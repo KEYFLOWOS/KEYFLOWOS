@@ -39,7 +39,12 @@ import { fileURLToPath } from 'node:url';
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = join(HERE, '..', '..', '..');
 const LOCK = readFileSync(join(ROOT, 'pnpm-lock.yaml'), 'utf8');
-const OVERRIDES = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).pnpm.overrides;
+const ROOT_PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+/** The root manifest's override map, as pnpm 9.15 builds it. */
+function rootOverrides(pkg) {
+  return pkg.pnpm.overrides;
+}
+const OVERRIDES = rootOverrides(ROOT_PKG);
 const SNAP = JSON.parse(
   readFileSync(join(HERE, 'fixtures', 'dep-web-runtime-p378.snapshot.json'), 'utf8'),
 );
@@ -580,10 +585,8 @@ test('control: partial-version comparators are not misread (>7 is >=8.0.0, <=7 i
     failsOrThrows(() => consumerFailures({ 'undici@>7': '^8.12.2' }, SNAP, jsdom)),
     'a >7 key does not reach ^7.25.0 in pnpm; jsdom must not pass on it',
   );
-  assert.ok(
-    failsOrThrows(() => (applies('<=7', '^7.25.0') ? [] : ['no'])),
-    '<=7 covers 7.x',
-  );
+  // semver reads <=7 as <8.0.0: the honest outcomes are "applies" or "throws", never "does not apply".
+  assert.throws(() => interval('<=7'), /partial version/);
   assert.deepEqual(interval('^0').hi, [1, 0, 0]);
 });
 
@@ -614,4 +617,44 @@ test('control: dependency lines with a peer suffix are parsed, and unparsed ones
 test('control: an override whose value aliases a snapshot package is checked under any key', () => {
   const b = floorFailures({ undici7: 'npm:undici@7.16.0' }, SNAP, []);
   assert.equal(b.length, 1, `undici7 -> npm:undici@7.16.0 must fail (b): ${b.join('; ')}`);
+});
+
+// ---- review round 3: root resolutions, empty ranges, `|>` in keys ----
+
+/** The lockfile's `overrides:` block, which pnpm writes from every override source. */
+function lockOverrides(lock = LOCK) {
+  const start = lock.indexOf('\noverrides:\n');
+  assert.ok(start >= 0, 'lockfile has an overrides block');
+  const out = {};
+  for (const line of lock.slice(start + '\noverrides:\n'.length).split('\n')) {
+    if (!/^  \S/.test(line)) break;
+    const m = /^  ('?)(.+?)\1: ('?)(.+?)\3$/.exec(line);
+    assert.ok(m, `unparsed lockfile overrides line: ${line}`);
+    out[m[2]] = m[4];
+  }
+  return out;
+}
+
+test('the overrides the spec checks are exactly the ones the lockfile records', () => {
+  assert.deepEqual(lockOverrides(), OVERRIDES);
+});
+
+test('control: root resolutions are overrides too (pnpm merges them under pnpm.overrides)', () => {
+  const merged = rootOverrides({
+    resolutions: { 'undici@>=7.25.0 <7.26.0': '^7.25.0' },
+    pnpm: { overrides: { tmp: '^0.2.7' } },
+  });
+  assert.deepEqual(merged, { 'undici@>=7.25.0 <7.26.0': '^7.25.0', tmp: '^0.2.7' });
+});
+
+test('control: an empty range fails closed (it intersects nothing in semver)', () => {
+  assert.throws(() => interval('>=7.30.0 <7.26.0'), /empty/);
+});
+
+test('control: a `>` after `|` is not a parent separator (pnpm DELIMITER_REGEX /[^ |@]>/)', () => {
+  assert.deepEqual(parseKey('undici@<6||>7.1.0'), {
+    name: 'undici',
+    selector: '<6||>7.1.0',
+    parent: null,
+  });
 });
