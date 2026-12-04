@@ -53,7 +53,7 @@ const CHANNELS = ["WhatsApp", "Email", "SMS", "Call", "Instagram DM"] as const;
 const contactFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string(),
-  email: z.string().refine((v) => !v || !validateEmail(v), { message: "Invalid email" }),
+  email: z.string(),
   phone: z.string().refine((v) => !v || !validatePhone(v), { message: "Invalid phone" }),
   status: z.string(),
   source: z.string(),
@@ -69,7 +69,7 @@ const contactFormSchema = z.object({
   department: z.string(),
   industry: z.string(),
   segment: z.string(),
-  secondaryEmail: z.string().refine((v) => !v || !validateEmail(v), { message: "Invalid email" }),
+  secondaryEmail: z.string(),
   secondaryPhone: z.string().refine((v) => !v || !validatePhone(v), { message: "Invalid phone" }),
   whatsappNumber: z.string(),
   displayName: z.string(),
@@ -95,14 +95,22 @@ const contactFormSchema = z.object({
 /**
  * The schema one open form validates with. `reservedCustomKeys` are the entries of this customer's custom data the
  * form does not show; with the server's own keys they are names a free custom field may not take
- * (customFieldKeyRefusal, FU-CONTACT-EDIT-DOOR).
+ * (customFieldKeyRefusal, FU-CONTACT-EDIT-DOOR). `storedEmail` and `storedSecondaryEmail` are the addresses the form
+ * opened with on an edit: an address the member did not change is not checked (and is not sent), so a stored address
+ * this check would refuse, which the server holds all the same, does not block a rename.
  */
-function contactFormSchemaFor(options: { reservedCustomKeys: readonly string[] }) {
+function contactFormSchemaFor(options: { reservedCustomKeys: readonly string[]; storedEmail?: string; storedSecondaryEmail?: string }) {
   return contactFormSchema.superRefine((data, ctx) => {
     data.customFields.forEach((field, index) => {
       const refusal = customFieldKeyRefusal(field.key, options.reservedCustomKeys);
       if (refusal) ctx.addIssue({ code: "custom", message: refusal, path: ["customFields", index, "key"] });
     });
+    const emails = [["email", options.storedEmail], ["secondaryEmail", options.storedSecondaryEmail]] as const;
+    for (const [name, storedValue] of emails) {
+      const typed = data[name];
+      if (!typed || (storedValue && typed.trim() === storedValue.trim())) continue;
+      if (validateEmail(typed)) ctx.addIssue({ code: "custom", message: "Invalid email", path: [name] });
+    }
   });
 }
 
@@ -218,7 +226,16 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     customFields: [],
   };
 
-  const resolver = useMemo(() => zodResolver(contactFormSchemaFor({ reservedCustomKeys })), [reservedCustomKeys]);
+  // On an edit the email boxes are plain text boxes (with the email keyboard): a type="email" box makes the browser
+  // itself refuse the whole save, with its own bubble, for a stored address its syntax check does not take (a quoted
+  // local part), whatever the member was changing. The check below still runs on an address the member changed.
+  const emailInputType = isEditing ? "text" : "email";
+  const storedEmail = initialValues?.email;
+  const storedSecondaryEmail = initialValues?.secondaryEmail;
+  const resolver = useMemo(
+    () => zodResolver(contactFormSchemaFor({ reservedCustomKeys, storedEmail, storedSecondaryEmail })),
+    [reservedCustomKeys, storedEmail, storedSecondaryEmail],
+  );
 
   const {
     register,
@@ -469,7 +486,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label htmlFor="contact-form-email" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Email
                   </label>
-                  <input id="contact-form-email" type="email" placeholder="john@example.com" {...register("email", { onChange: () => unmarkField("email") })} aria-invalid={errors.email || refusedField("email") ? true : undefined} aria-describedby={errors.email || refusedField("email") ? "contact-form-email-error" : undefined} className={`kf-input w-full ${errors.email || refusedField("email") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <input id="contact-form-email" type={emailInputType} inputMode="email" placeholder="john@example.com" {...register("email", { onChange: () => unmarkField("email") })} aria-invalid={errors.email || refusedField("email") ? true : undefined} aria-describedby={errors.email || refusedField("email") ? "contact-form-email-error" : undefined} className={`kf-input w-full ${errors.email || refusedField("email") ? "border-destructive ring-1 ring-destructive" : ""}`} />
                   <FieldError id="contact-form-email-error" error={errors.email?.message ?? refusedField("email")} />
                 </div>
                 <div className="space-y-1.5">
@@ -666,7 +683,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Secondary Email
                   </label>
-                  <input id="contact-form-secondaryEmail" type="email" placeholder="alternate@example.com" {...register("secondaryEmail", { onChange: () => unmarkField("secondaryEmail") })} aria-invalid={errors.secondaryEmail || refusedField("secondaryEmail") ? true : undefined} aria-describedby={errors.secondaryEmail || refusedField("secondaryEmail") ? "contact-form-secondaryEmail-error" : undefined} className={`kf-input w-full ${errors.secondaryEmail || refusedField("secondaryEmail") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <input id="contact-form-secondaryEmail" type={emailInputType} inputMode="email" placeholder="alternate@example.com" {...register("secondaryEmail", { onChange: () => unmarkField("secondaryEmail") })} aria-invalid={errors.secondaryEmail || refusedField("secondaryEmail") ? true : undefined} aria-describedby={errors.secondaryEmail || refusedField("secondaryEmail") ? "contact-form-secondaryEmail-error" : undefined} className={`kf-input w-full ${errors.secondaryEmail || refusedField("secondaryEmail") ? "border-destructive ring-1 ring-destructive" : ""}`} />
                   <FieldError id="contact-form-secondaryEmail-error" error={errors.secondaryEmail?.message ?? refusedField("secondaryEmail")} />
                 </div>
                 <div className="space-y-1.5">
