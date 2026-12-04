@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "982dafbf08a27b8df0c8d7c922f027fa410445ff"
+  "v1_main_sha": "c2545a6ef7c4a7414beb49a2fd2ee4df8bfe30c8"
  },
  "actions": {
   "claude": {
@@ -276,6 +276,10 @@
    }
   ],
   "on_default": [
+   "OQ-ALIAS-01",
+   "OQ-ALIAS-02",
+   "OQ-ALIAS-03",
+   "OQ-ALIAS-04",
    "OQ-BDI-CANCEL-OPEN-DEPOSIT",
    "OQ-BDI-REBOOK-RELEASE",
    "OQ-E3-04",
@@ -522,13 +526,6 @@
     "state": "needed"
    }
   ],
-  "RND-H-HYGIENE": [
-   {
-    "id": "FU-L-093",
-    "priority": "P1",
-    "state": "in-progress"
-   }
-  ],
   "RND-STATUS-ID-ALIAS": [
    {
     "id": "FU-STATUS-VITEST-DECORATOR-MERGED",
@@ -568,19 +565,9 @@
     "state": "needed"
    },
    {
-    "id": "FU-KTDH-NESTED-PLAN",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
     "id": "FU-KTDH-READ-FAMILY",
     "priority": "P1",
     "state": "needed"
-   },
-   {
-    "id": "FU-STATUS-GENOME-ID-ALIAS",
-    "priority": "P1",
-    "state": "in-progress"
    },
    {
     "id": "FU-BOARD-PROGRAMME-STATUS-SOURCE",
@@ -802,7 +789,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 15,
-  "follow_ups_todo": 141,
-  "owner_open": 39
+  "follow_ups_todo": 146,
+  "owner_open": 43
  }
 }

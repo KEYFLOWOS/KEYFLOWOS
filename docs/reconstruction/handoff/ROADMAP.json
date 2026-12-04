@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "982dafbf08a27b8df0c8d7c922f027fa410445ff",
+  "v1_main_sha": "c2545a6ef7c4a7414beb49a2fd2ee4df8bfe30c8",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,7 +26,7 @@
   ]
  },
  "total": {
-  "points_remaining": 1152,
+  "points_remaining": 1155.5,
   "points_done": 433.5,
   "pct_done": 27.3
  },
@@ -65,7 +65,7 @@
    ],
    "in_flight": 15,
    "uncertain_done": 9,
-   "owner_questions_open": 39,
+   "owner_questions_open": 43,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 191,
+   "packets_remaining": 196,
    "packets_done": 4,
-   "points_remaining": 194,
+   "points_remaining": 197.5,
    "points_remaining_range": [
-    194,
-    194
+    197.5,
+    197.5
    ],
    "points_done": 4,
    "pct_done": 2,
    "build_weeks": [
     1.5,
-    3.8
+    3.9
    ],
    "beta_weeks": [
     0,
@@ -142,7 +142,7 @@
    ],
    "window": {
     "earliest": "2026-12-19",
-    "latest": "2027-01-12"
+    "latest": "2027-01-13"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-19",
-    "latest": "2027-07-28"
+    "latest": "2027-07-29"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-01",
-    "latest": "2027-09-18"
+    "latest": "2027-09-19"
    }
   }
  ],
