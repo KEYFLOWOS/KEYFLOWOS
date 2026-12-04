@@ -344,6 +344,7 @@ export function RevenueComposer({
         onDiscountValueChange={(v) => setQuoteForm((f) => ({ ...f, discountValue: v }))}
         notes={quoteForm.notes}
         onNotesChange={(v) => setQuoteForm((f) => ({ ...f, notes: v }))}
+        businessId={businessId}
       />
 
       <BillingFormModal
@@ -375,6 +376,7 @@ export function RevenueComposer({
         onDiscountValueChange={(v) => setInvoiceForm((f) => ({ ...f, discountValue: v }))}
         notes={invoiceForm.notes}
         onNotesChange={(v) => setInvoiceForm((f) => ({ ...f, notes: v }))}
+        businessId={businessId}
       />
     </>
   );
