@@ -20,7 +20,8 @@ interface Product {
 function providerUrl(url: string | undefined): string | null {
   if (!url) return null;
   try {
-    const { protocol } = new URL(url);
+    // Resolved against the widget's own address, so a relative redirect is kept (and stays on this origin).
+    const { protocol } = new URL(url, window.location.href);
     return protocol === 'https:' || protocol === 'http:' ? url : null;
   } catch {
     return null;
