@@ -19,7 +19,8 @@ import { crc32, deflateSync } from "node:zlib";
  * projects, in every variant (README.md in this folder).
  *
  *   B1  Sales > Products > New creates a product with name, price in the business
- *       currency, tax, optional SKU and stock; edit and archive work; a photo,
+ *       currency, optional SKU and, with the inventory mode set to Tracked, stock
+ *       (no per-product tax: D-399, D-404 (4)); edit and archive work; a photo,
  *       if offered, uploads to the server and shows on another device.
  *   B2  Schedule > Services > New creates a service with name, price, duration,
  *       staff and an optional deposit (read back: the price, duration and the
@@ -37,8 +38,8 @@ import { crc32, deflateSync } from "node:zlib";
  *   - Sales > Products is /app/commerce/products (CATALOG-1), reached from a
  *     "Products" door on Sales (/app/commerce); its create button is named
  *     "New product" (or "Add product"), its form fields are labelled Name,
- *     Price, Tax, SKU and Stock, and each product row offers Edit and Archive
- *     (directly or behind the row's More / Actions menu).
+ *     Price, SKU, Inventory mode and Stock, and each product row offers Edit
+ *     and Archive (directly or behind the row's More / Actions menu).
  *   - Schedule > Services is the services editor in Schedule; today it is
  *     Bookings > Setup (/app/bookings?tab=catalog), which SWP-SERVICE-DEPOSIT
  *     extends with the deposit fields; its create button is "New service" (or
@@ -230,7 +231,7 @@ async function openProducts(page: Page): Promise<void> {
 }
 
 test.describe("journey B: set up what I sell", () => {
-  test("B1 Sales > Products > New creates a product (name, price in the business currency, tax, SKU, stock); edit and archive work; a photo shows on another device", async ({
+  test("B1 Sales > Products > New creates a product (name, price in the business currency, SKU, stock when Tracked); edit and archive work; a photo shows on another device", async ({
     page,
     request,
     owner,
@@ -245,16 +246,15 @@ test.describe("journey B: set up what I sell", () => {
       await page.getByRole("button", { name: /new product|add product/i }).first().click();
     });
 
-    await test.step("create it with name, price, tax, SKU and stock; the price is in the business currency", async () => {
+    await test.step("create it with name, price, SKU and, once Tracked is chosen, stock; the price is in the business currency", async () => {
       const form = page.getByRole("dialog").filter({ visible: true }).last();
       await expect(form).toBeVisible();
       await field(form, /^name/i).fill(name);
       await field(form, /^price/i).fill("45");
       await expect(form.getByText(new RegExp(owner.currency)).first(), `the price is in ${owner.currency}`).toBeVisible();
-      const tax = field(form, /^tax/i);
-      if ((await tax.evaluate((el) => el.tagName)) === "SELECT") await tax.selectOption({ index: 1 });
-      else await tax.fill("12.5");
       await field(form, /^sku/i).fill(`SKU-${stamp()}`);
+      // D-404 (4): no per-product tax (D-399 removed it); Untracked stays the default, so Stock shows once Tracked is chosen.
+      await form.getByRole("combobox", { name: /^inventory mode/i }).selectOption("tracked");
       await field(form, /^stock/i).fill("12");
       const created = page.waitForResponse((r) => r.request().method() === "POST" && /\/products$/.test(new URL(r.url()).pathname));
       await form.getByRole("button", { name: /^(save|create|add)( product)?$/i }).click();

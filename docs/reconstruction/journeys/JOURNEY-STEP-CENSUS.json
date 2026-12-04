@@ -478,7 +478,7 @@
    "id": "B1",
    "file": "b-catalog.spec.ts",
    "line": 233,
-   "title": "B1 Sales > Products > New creates a product (name, price in the business currency, tax, SKU, stock); edit and archive work; a photo shows on another device",
+   "title": "B1 Sales > Products > New creates a product (name, price in the business currency, SKU, stock when Tracked); edit and archive work; a photo shows on another device",
    "tags": [],
    "owners": [
     "CATALOG-1"
