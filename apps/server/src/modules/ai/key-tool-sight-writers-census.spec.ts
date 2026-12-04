@@ -1060,6 +1060,38 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
       expect(k7Violations(two, rows).wrongRows).toEqual(['planted.service.ts :: Q.go :: AiApprovalItem: 2 write sites, pinned 1']);
     });
 
+    it('[K7-NC-17] a parameter, for-of or destructured name is unknown even when the file declares the same name elsewhere', () => {
+      const shapes = [
+        `class S { a() { const data = { status: 'done' }; return data; } async b(p: any, data: any) { await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); } }`,
+        `class S { a() { const data = { status: 'done' }; return data; } async b(tx: any, data: any) { await tx.aiPlan.create({ data }); } }`,
+        `class S { a() { const steps = { connect: [] }; return steps; } async b(tx: any, steps: any) { await tx.aiPlan.create({ data: { businessId: 'b', steps } }); } }`,
+        `class S { a() { const step = { status: 'x' }; return step; } async b(p: any, steps: any[]) { for (const step of steps) await p.client.aiPlanStep.update({ where: { id: 'x' }, data: step }); } }`,
+        `class S { a() { const data = { status: 'x' }; return data; } async b(p: any, input: any) { const { data } = input; await p.client.aiPlanStep.update({ where: { id: 'x' }, data }); } }`,
+      ];
+      for (const src of shapes) expect(unchecked(src).map((w) => w.model), src).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-18] a computed key that is not a literal is unknown', () => {
+      expect(unchecked(`async function go(tx: any, k: string) { await tx.aiPlan.create({ data: { [k]: { create: [] } } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`const STEPS = 'steps'; async function go(tx: any) { await tx.aiPlan.create({ data: { [STEPS]: { create: [] } } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-19] an update of a KEY model whose argument cannot be read is counted', () => {
+      expect(unchecked(`async function go(p: any, args: any) { await p.client.aiApprovalItem.update(args); }`).map((w) => w.model)).toEqual(['AiApprovalItem']);
+      expect(unchecked(`async function go(p: any, args: any) { await p.client.keyActionProposal.update({ ...args }); }`).map((w) => w.model)).toEqual(['KeyActionProposal']);
+    });
+
+    it('[K7-NC-20] a delegate held in a class property, or assigned to a variable later, is followed', () => {
+      expect(unchecked(`class S { private steps = this.prisma.client.aiPlanStep; async go() { await this.steps.create({ data: { toolName: 't' } }); } }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(unchecked(`async function go(tx: any) { let d: any; d = tx.aiPlanStep; await d.create({ data: { toolName: 't' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-21] raw SQL that updates any column a reader takes the tool from is counted', () => {
+      for (const sql of ['UPDATE ai_plan_steps SET action = $1', 'UPDATE "ai_plan_steps" SET input_payload = $1', 'UPDATE key_action_proposals SET payload = $1', 'UPDATE ai_approval_items SET input_payload = $1']) {
+        expect(unchecked('async function go(p: any) { await p.client.$executeRawUnsafe(`' + sql + '`); }').length, sql).toBe(1);
+      }
+    });
+
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
     });

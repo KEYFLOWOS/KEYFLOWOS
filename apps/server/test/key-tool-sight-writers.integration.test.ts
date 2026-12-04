@@ -33,6 +33,14 @@
  *   [KTSW-10] RED-BEFORE (review round 1): a daily briefing stored before this packet (or before the business's sight
  *             shrank) is served without the card the sight refuses; its step stays stored and is failed by the
  *             executor's check.
+ *   [KTSW-11] RED-BEFORE (review round 2): the argument gates also apply to a tool wrapped in `execute_tool` /
+ *             `cortex.execute_tool`, at createApprovalItem, and the proposal writer applies them at all (direct and
+ *             wrapped), so neither stores a gated action.
+ *   [KTSW-12] RED-BEFORE (review round 2): a template step whose tool is not in the registry but whose module is one
+ *             v1 hides from the business is not stored (an unknown effect needs the module's full sight); an
+ *             unregistered name in a v1 core module is left as it is (FU-WORKFLOW-TEMPLATE-TOOLS decides those).
+ *   [KTSW-13] RED-BEFORE (review round 2): when the proposal writer fails for another reason and the legacy fallback
+ *             refuses (403), the step is failed with the refusal and the executor goes on to the plan's next step.
  *
  * WHAT IS REAL: PrismaService and the Prisma client; MorningBriefingService (its scans over the database);
  * WorkflowTemplateService; AiOversightService.createApprovalItem and getToolTier; PlanExecutorService.enqueuePlanSteps
@@ -314,6 +322,87 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     const served = await briefing.generateBriefing(ID.bizTpl);
     expect(served?.cards.map((c) => c.toolName)).toEqual(['fetch_business_summary']);
     expect(served?.totalCards).toBe(1);
+  });
+
+  it('[KTSW-11] RED-BEFORE: argument gates apply to wrapped tools at createApprovalItem, and at the proposal writer', async () => {
+    const before = await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } });
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'execute_tool', title: `${P}wrapped gate`, inputPayload: { toolName: 'people_assign_task', params: { taskType: 'ProjectTask', taskId: 'x' } } }),
+    ).rejects.toMatchObject({ status: 403 });
+    await expect(
+      oversight.createApprovalItem(ID.bizExec, { toolName: 'cortex.execute_tool', title: `${P}wrapped gate 2`, inputPayload: { toolName: 'reconcile_sweep_statements', args: { source: 'drive' } } }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(await db.aiApprovalItem.count({ where: { businessId: ID.bizExec } })).toBe(before);
+
+    const { KeyActionProposalService } = await import('../src/modules/key-autonomy/key-action-proposal.service');
+    const proposals = Object.assign(Object.create(KeyActionProposalService.prototype), { prisma }) as InstanceType<typeof KeyActionProposalService>;
+    const proposalsBefore = await db.keyActionProposal.count({ where: { businessId: ID.bizExec } });
+    await expect(
+      proposals.create(ID.bizExec, { sourceType: 'AI_PLAN', title: `${P}gated proposal`, actionType: 'EXECUTE_TOOL', toolName: 'people_assign_task', payload: { toolName: 'people_assign_task', inputPayload: { taskType: 'ProjectTask', taskId: 'x' } } } as never),
+    ).rejects.toMatchObject({ status: 403 });
+    await expect(
+      proposals.create(ID.bizExec, { sourceType: 'AI_PLAN', title: `${P}gated wrapped proposal`, actionType: 'EXECUTE_TOOL', toolName: 'execute_tool', payload: { toolName: 'people_assign_task', params: { taskType: 'ProjectTask' } } } as never),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(await db.keyActionProposal.count({ where: { businessId: ID.bizExec } })).toBe(proposalsBefore);
+  });
+
+  it('[KTSW-12] RED-BEFORE: an unregistered template tool in a module the business does not fully see is not stored; one in a core module is left', async () => {
+    const step = (order: number, toolName: string, module: string) => ({
+      order, toolName, module, action: `${P}${toolName}`, description: 'd', riskTier: 1, dependsOnOrders: [] as number[], inputPayload: {}, expectedBenefit: 'b',
+    });
+    const tpl: WorkflowTemplate = {
+      key: `${P}unregistered`, name: `${P}Unregistered template`, description: 'd', category: 'crm',
+      steps: [step(1, 'crm_create_contact', 'crm'), step(2, 'projects_create_project', 'projects'), step(3, 'draft_welcome_email', 'crm')],
+    };
+    const lookup = vi.spyOn(templates, 'getTemplate').mockImplementation((key: string) => (key === tpl.key ? tpl : undefined));
+    try {
+      for (const businessId of [ID.bizClean, ID.bizTpl]) {
+        const made = await templates.instantiateWorkflow(businessId, tpl.key, ID.owner);
+        const rows = await db.aiPlanStep.findMany({ where: { planId: made.planId }, orderBy: { order: 'asc' }, select: { toolName: true } });
+        expect(rows.map((r) => r.toolName), businessId).toEqual(['crm_create_contact', 'draft_welcome_email']);
+      }
+    } finally {
+      lookup.mockRestore();
+    }
+  });
+
+  it('[KTSW-13] RED-BEFORE: a 403 from the legacy fallback fails the step and the executor goes on to the next step', async () => {
+    const { ForbiddenException } = await import('@nestjs/common');
+    const plan = await db.aiPlan.create({
+      data: {
+        businessId: ID.bizExec, userId: ID.owner, objective: `${P}fallback refused`, rawInput: 'x', urgency: 'normal',
+        scope: ['x'], modules: ['crm'], maxRiskTier: 2, status: 'approved',
+        steps: {
+          create: [
+            { order: 1, status: 'pending', toolName: 'create_task', module: 'crm', action: 'First', riskTier: 2, requiresApproval: true, dependsOn: [], inputPayload: { title: 'a' } },
+            { order: 2, status: 'pending', toolName: 'create_task', module: 'crm', action: 'Second', riskTier: 2, requiresApproval: true, dependsOn: [], inputPayload: { title: 'b' } },
+          ],
+        },
+      },
+      include: { steps: { orderBy: { order: 'asc' } } },
+    });
+    const internals = executor as unknown as { proposalService: unknown; governance: unknown };
+    const original = { proposalService: internals.proposalService, governance: internals.governance };
+    const proposalCreate = vi.fn(async () => { throw new Error('proposal store unavailable (test)'); });
+    let fallbackCalls = 0;
+    internals.proposalService = { create: proposalCreate };
+    internals.governance = Object.assign(Object.create(Object.getPrototypeOf(oversight)), oversight, {
+      createApprovalItem: vi.fn(async () => {
+        fallbackCalls += 1;
+        if (fallbackCalls === 1) throw new ForbiddenException('Refused by the legacy fallback (test)');
+        return { id: `${P}fallback_item` };
+      }),
+    });
+    try {
+      await executor.enqueuePlanSteps(plan.id, ID.bizExec);
+    } finally {
+      internals.proposalService = original.proposalService;
+      internals.governance = original.governance;
+    }
+    const rows = await db.aiPlanStep.findMany({ where: { planId: plan.id }, orderBy: { order: 'asc' }, select: { status: true, errorMessage: true } });
+    expect(rows[0]).toEqual({ status: 'failed', errorMessage: 'Refused by the legacy fallback (test)' });
+    expect(rows[1].status).toBe('awaiting_approval');
+    expect(proposalCreate).toHaveBeenCalledTimes(2);
   });
 
   it('[KTSW-08] RED-BEFORE: a template step for a hidden-module write is not stored, nor a step that depends on it; an all-refused template answers 400 and writes no plan; a READ step is kept where the module has rows', async () => {
