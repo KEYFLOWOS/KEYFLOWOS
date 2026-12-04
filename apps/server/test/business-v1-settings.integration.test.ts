@@ -1102,7 +1102,7 @@ describe('V1-63 a concurrent metaData writer cannot lose a setting (the business
     } finally {
       await resetBizA();
     }
-    // Three 10 s lock-waiter waits after the holder's 10 s maxWait: vitest's 5 s default would end the case
-    // first, with its own message and the holder still open (V1-TEST-LOCK-PROBE-HELPER, RND-G P2.4).
-  }, raceBudget({ waits: 3, barrierMs: 10_000, maxWaitMs: 10_000 }));
+    // Three 10 s lock-waiter waits and two 10 s maxWaits (the holder, the later writer): vitest's 5 s default would
+    // end the case first, with its own message and the holder still open (V1-TEST-LOCK-PROBE-HELPER, RND-G P2.4).
+  }, raceBudget({ waits: 3, barrierMs: 10_000, maxWaitMs: 2 * 10_000 }));
 });

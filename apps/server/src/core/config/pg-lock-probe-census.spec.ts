@@ -23,8 +23,11 @@
  *   3. PRISMA SQL TEXT: a regular-expression literal matching a Prisma-quoted
  *      identifier ("public"\.): PRISMA_SQL_REGEX_ALLOW_LIST, keyed
  *      `<file>::<constant>`.
- *   4. RACE BUDGET (RND-G P2.4), in the race suites (files with a lock probe
- *      or importing the helper): a case that waits (a polling function of any
+ *   4. RACE BUDGET (RND-G P2.4), in the race suites: exactly the files that
+ *      name pg_blocking_pids or import the helper. A lock race probed another
+ *      way (pg_stat_activity.wait_event_type = 'Lock', pg_locks) is not in
+ *      scope yet (V1-TEST-LOCK-PROBE-HELPER follow-up, e.g. credit-note-reversal
+ *      CN-14). In scope, a case that waits (a polling function of any
  *      name, or a helper wait; see raceCases for exactly what is read) has a
  *      timeout at least the time its waits and holders may take. raceBudget in
  *      the helper is the way to set it. Allowed short only on
@@ -870,7 +873,7 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
     for (const abs of walk(TEST_DIR).filter((f) => f.endsWith('.test.ts')).sort()) {
       const rel = relative(REPO, abs).split(sep).join('/');
       const text = readFileSync(abs, 'utf8');
-      // A race suite holds a lock and waits for backends to queue behind it.
+      // A race suite here: a file naming pg_blocking_pids or importing the helper (see the header for what is not yet in scope).
       if (!BLOCKING.test(text) && !text.includes('helpers/pg-lock-probe.js')) continue;
       all.push(...raceCases(rel, text, raceBudget));
     }
