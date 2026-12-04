@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import type { ContactFormData } from "@/components/contacts/contact-form";
+import type { ContactFormData, ContactFormRefusal } from "@/components/contacts/contact-form";
 import type { QuickActionType } from "@/components/contacts";
 import type { Contact, ContactDetail as ContactDetailAPI } from "@/lib/client";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
@@ -122,14 +122,15 @@ export function useContactActions({
     contactEditRef.current = contactEdit;
   });
 
-  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void> => {
+  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void | ContactFormRefusal> => {
     if (!businessId) return;
     try {
       const edit = contactEditRef.current;
       if (edit) {
         // FU-CONTACT-EDIT-DOOR: the mapping and the submit are the customer page's too (components/contacts/contact-edit.ts).
-        const outcome = await saveContactEdit({ businessId, edit, formData, typedCustomFieldValues });
-        if (outcome === "refused") return false;
+        let refusal: ContactFormRefusal | null = null;
+        const outcome = await saveContactEdit({ businessId, edit, formData, typedCustomFieldValues, onRefused: (said) => { refusal = said; } });
+        if (outcome === "refused") return refusal ?? false;
         setShowAddForm(false);
         setContactEdit(null);
         if (outcome === "saved") {

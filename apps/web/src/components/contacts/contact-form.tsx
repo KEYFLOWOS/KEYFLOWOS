@@ -120,9 +120,23 @@ interface DuplicateContact {
   phone?: string | null;
 }
 
+/**
+ * A refused save, for the form to show (FU-CONTACT-EDIT-DOOR): the reason, beside Save in a role="alert" inside the
+ * dialog (the toast region is aria-hidden while the form is open, and a toast goes away); and, when the refusal is
+ * about one field, that field and what to say under it.
+ */
+export interface ContactFormRefusal {
+  message: string;
+  field?: "phone" | "email" | "secondaryEmail";
+  fieldMessage?: string;
+}
+
 interface ContactFormProps {
-  /** Answers false when the save was refused: the form then keeps what was typed (SWP-CONTACT-QUICKADD, BUG-009). */
-  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean>;
+  /**
+   * Answers false, or the refusal to show, when the save was refused: the form then keeps what was typed
+   * (SWP-CONTACT-QUICKADD, BUG-009).
+   */
+  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean | ContactFormRefusal>;
   onCancel: () => void;
   loading?: boolean;
   initialValues?: Partial<ContactFormData>;
@@ -151,9 +165,9 @@ function SectionHeader({ label, icon: Icon, open, onToggle }: { label: string; i
   );
 }
 
-function FieldError({ error }: { error?: string }) {
+function FieldError({ error, id }: { error?: string; id?: string }) {
   if (!error) return null;
-  return <p className="text-xs text-destructive mt-1">{error}</p>;
+  return <p id={id} className="text-xs text-destructive mt-1">{error}</p>;
 }
 
 function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS }: ContactFormProps) {
@@ -289,9 +303,27 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     onCancel();
   };
 
+  /** The last save's refusal, shown until the next save; its field mark goes when the member types in that field. */
+  const [refusal, setRefusal] = useState<ContactFormRefusal | null>(null);
+  const refusedField = (name: NonNullable<ContactFormRefusal["field"]>) =>
+    refusal?.field === name ? (refusal.fieldMessage ?? refusal.message) : undefined;
+  const unmarkField = (name: NonNullable<ContactFormRefusal["field"]>) =>
+    setRefusal((shown) => (shown?.field === name ? { message: shown.message } : shown));
+
   const doSubmit = async (data: ContactFormData) => {
+    setRefusal(null);
     const saved = await onSubmit(data, customFieldValues);
     if (saved === false) return;
+    if (saved && typeof saved === "object") {
+      setRefusal(saved);
+      if (saved.field) {
+        // The field the refusal names may be scrolled out of the sheet: bring it into view and put the caret in it.
+        const input = document.getElementById(`contact-form-${saved.field}`);
+        input?.scrollIntoView?.({ block: "center" });
+        input?.focus();
+      }
+      return;
+    }
     reset({ ...defaults });
     setCustomFieldValues({});
     setDuplicateDialog({ open: false, duplicates: [] });
@@ -437,15 +469,15 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label htmlFor="contact-form-email" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Email
                   </label>
-                  <input id="contact-form-email" type="email" placeholder="john@example.com" {...register("email")} className={`kf-input w-full ${errors.email ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.email?.message} />
+                  <input id="contact-form-email" type="email" placeholder="john@example.com" {...register("email", { onChange: () => unmarkField("email") })} aria-invalid={errors.email || refusedField("email") ? true : undefined} aria-describedby={errors.email || refusedField("email") ? "contact-form-email-error" : undefined} className={`kf-input w-full ${errors.email || refusedField("email") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-email-error" error={errors.email?.message ?? refusedField("email")} />
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="contact-form-phone" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Phone className="w-3 h-3" /> Phone
                   </label>
-                  <input id="contact-form-phone" type="tel" placeholder="+1 868 123 4567" {...register("phone")} className={`kf-input w-full ${errors.phone ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.phone?.message} />
+                  <input id="contact-form-phone" type="tel" placeholder="+1 868 123 4567" {...register("phone", { onChange: () => unmarkField("phone") })} aria-invalid={errors.phone || refusedField("phone") ? true : undefined} aria-describedby={errors.phone || refusedField("phone") ? "contact-form-phone-error" : undefined} className={`kf-input w-full ${errors.phone || refusedField("phone") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-phone-error" error={errors.phone?.message ?? refusedField("phone")} />
                   {whatsappFollowNote && (
                     <p id="contact-form-phone-whatsapp-note" role="status" className="text-xs text-muted-foreground mt-1">{whatsappFollowNote}</p>
                   )}
@@ -634,8 +666,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Secondary Email
                   </label>
-                  <input type="email" placeholder="alternate@example.com" {...register("secondaryEmail")} className={`kf-input w-full ${errors.secondaryEmail ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.secondaryEmail?.message} />
+                  <input id="contact-form-secondaryEmail" type="email" placeholder="alternate@example.com" {...register("secondaryEmail", { onChange: () => unmarkField("secondaryEmail") })} aria-invalid={errors.secondaryEmail || refusedField("secondaryEmail") ? true : undefined} aria-describedby={errors.secondaryEmail || refusedField("secondaryEmail") ? "contact-form-secondaryEmail-error" : undefined} className={`kf-input w-full ${errors.secondaryEmail || refusedField("secondaryEmail") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-secondaryEmail-error" error={errors.secondaryEmail?.message ?? refusedField("secondaryEmail")} />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs text-muted-foreground flex items-center gap-1">
@@ -865,6 +897,12 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 rows={3}
               />
             </div>
+          )}
+
+          {refusal && (
+            <p role="alert" data-testid="contact-form-refusal" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {refusal.message}
+            </p>
           )}
 
           <div className="pt-2 flex items-center gap-3">

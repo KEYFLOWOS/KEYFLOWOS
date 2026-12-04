@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { statusLabel } from "@/lib/status-labels";
 import { useContactDetailContext } from "./contact-detail-context";
 import { ContactAvatar } from "@/components/contacts/contact-avatar";
-import { ContactForm, type ContactFormData } from "@/components/contacts/contact-form";
+import { ContactForm, type ContactFormData, type ContactFormRefusal } from "@/components/contacts/contact-form";
 import { openContactEdit, saveContactEdit, saveContactStatus, type ContactEdit } from "@/components/contacts/contact-edit";
 import { classifyContactsLoadError } from "@/app/app/crm/pipeline/hooks/use-contacts-data";
 
@@ -109,12 +109,13 @@ export default function ContactHeader() {
     setContactEdit({ businessId, edit: openContactEdit(contact, detail?.customFieldValues) });
   };
 
-  const handleSubmitEdit = async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean> => {
+  const handleSubmitEdit = async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | ContactFormRefusal> => {
     if (!contactEdit) return false;
     setSavingEdit(true);
     try {
-      const outcome = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues });
-      if (outcome === "refused") return false;
+      let refusal: ContactFormRefusal | null = null;
+      const outcome = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues, onRefused: (said) => { refusal = said; } });
+      if (outcome === "refused") return refusal ?? false;
       setContactEdit(null);
       if (outcome === "saved") {
         toast.success("Contact updated");

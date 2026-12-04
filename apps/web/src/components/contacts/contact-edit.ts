@@ -12,11 +12,11 @@
  * which is how the update route clears one. A new customer is still created from everything the form holds
  * (contactWriteBody).
  */
-import type { ContactFormData } from "./contact-form";
+import type { ContactFormData, ContactFormRefusal } from "./contact-form";
 import { updateContact, type ContactDetail } from "@/lib/client";
 import { toast } from "sonner";
 import { samePhoneSpelling } from "@/lib/phone-spelling";
-import { showRefusal, type ApiAnswer } from "@/lib/failure-kit";
+import { refusalMessage, refusalNextStep, showRefusal, type ApiAnswer } from "@/lib/failure-kit";
 
 type ContactRecord = NonNullable<ContactDetail["contact"]>;
 type TypedCustomFieldValues = ContactDetail["customFieldValues"];
@@ -338,14 +338,38 @@ export function contactRefusalWords(res: ContactWriteAnswer): string | null {
   return null;
 }
 
+/** The field a refusal is about, and what to say under it, for the refusals that name one. */
+function refusedFieldOf(res: NonNullable<ContactWriteAnswer>): Pick<ContactFormRefusal, "field" | "fieldMessage"> {
+  const code = refusalCodeOf(res);
+  if (code === "contact_phone_taken") return { field: "phone", fieldMessage: "Another customer already has this phone number." };
+  if (code === "contact_email_taken") return { field: "email", fieldMessage: "Another customer already has this email address." };
+  if (res.status === 400 && typeof res.error === "string") {
+    const reasons = res.error.split(";").map((reason) => reason.trim());
+    if (reasons.some((reason) => /^email must be an email$/i.test(reason))) return { field: "email", fieldMessage: "This email address is not valid." };
+    if (reasons.some((reason) => /^secondaryEmail must be an email$/i.test(reason))) return { field: "secondaryEmail", fieldMessage: "This email address is not valid." };
+  }
+  return {};
+}
+
 /**
- * The create door's refusal pattern (the failure kit's showRefusal), for a contact edit: shows the one refusal toast
- * and answers true when the write was refused, so the caller keeps its form open with what was typed and claims
- * nothing; answers false, and shows nothing, when it went through.
+ * The create door's refusal pattern (the failure kit's showRefusal), for a contact edit. When the write was refused
+ * it shows the one refusal toast and answers the refusal: the reason (and the next step, when the kit has one) for
+ * the form to show beside Save, and the field it is about, when it is about one. The caller keeps its form open with
+ * what was typed and claims nothing. Answers null, and shows nothing, when the write went through.
  */
-export function showContactRefusal(res: ContactWriteAnswer): boolean {
+export function sayContactRefusal(res: ContactWriteAnswer): ContactFormRefusal | null {
   const plain = contactRefusalWords(res);
-  return showRefusal(plain === null || !res ? res : { ...res, error: plain }, { what: "edit customers" });
+  const said = plain === null || !res ? res : { ...res, error: plain };
+  const ctx = { what: "edit customers" };
+  if (!showRefusal(said, ctx) || !res) return null;
+  const step = refusalNextStep(said);
+  const message = refusalMessage(said, ctx) ?? "That didn't go through.";
+  return { message: step ? `${message} ${step}` : message, ...refusedFieldOf(res) };
+}
+
+/** sayContactRefusal for a caller with no form to show the reason in: true when the write was refused (and said). */
+export function showContactRefusal(res: ContactWriteAnswer): boolean {
+  return sayContactRefusal(res) !== null;
 }
 
 /**
@@ -368,11 +392,17 @@ export async function saveContactEdit(input: {
   edit: ContactEdit;
   formData: ContactFormData;
   typedCustomFieldValues?: Record<string, unknown>;
+  /** Called with the refusal when the outcome is "refused", for the form to show (ContactForm's onSubmit answer). */
+  onRefused?: (refusal: ContactFormRefusal) => void;
 }): Promise<ContactEditOutcome> {
   const update = contactUpdateOf(input.edit, input.formData, input.typedCustomFieldValues);
   if (Object.keys(update).length === 0) return "unchanged";
   const res = await updateContact({ businessId: input.businessId, contactId: input.edit.contactId, ...update });
-  if (showContactRefusal(res)) return "refused";
+  const refusal = sayContactRefusal(res);
+  if (refusal) {
+    input.onRefused?.(refusal);
+    return "refused";
+  }
   // The one field the route cannot empty (TEXT_FIELDS): when the answer still holds the note, say so rather than
   // let "Contact updated" cover it. Everything else in the edit was saved.
   if (update.notesInternal === null && typeof res.data?.notesInternal === "string" && res.data.notesInternal.trim() !== "") {
