@@ -179,8 +179,18 @@ node --test scripts/agent-memory/tests/*.spec.mjs           # the scripts' own t
 
 Both scripts read `origin/main` through local git (`--ref <ref>` reads another ref, for example a wave branch whose
 rulings are not on main yet; `status.mjs` then needs `--stdout`, because the committed files come from origin/main
-only). No network, no database. Run `git fetch origin main` first. The tests cover the pure functions in
-`lib.mjs`; they are not wired into `package.json` or CI (CI was out of this packet's scope).
+only). No network, no database. Run `git fetch origin main` first, from a full-history clone: `status.mjs` refuses
+to write or `--check` on a shallow clone (`git fetch --unshallow origin`) and only warns under `--stdout`
+(FU-STATUS-SHALLOW-CLONE). Its inputs at the ref are the plan, the verification file, the journey census,
+`WORK-LEDGER.json` (in-flight rows' `aliases`) and the wave records under `.agent-control/waves/`
+(STATUS-ID-ALIAS, D-404): a commit that changes any of them generates the status with `--ref HEAD`, and the write is
+refused while the working tree's copy differs from the ref's. A packet built under another id reads done when a fix
+or feat commit names a ledger alias of it, or is a reviewed commit of an admitted wave merge whose record lists it
+and touches a path of its write set, naming no id-shaped token (FU-L-099, P161, D-399) that is not the packet's own
+(`via` in V1-STATUS.json names the route). Wave merges are found on the ref's first-parent history, so regenerate on
+a branch rebased on main, not one that merged main in (a wave merged into main meanwhile would be missed: it errs to todo). The
+tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-cd.yml`), on its default shallow
+checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the
