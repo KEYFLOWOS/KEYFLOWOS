@@ -24,7 +24,12 @@ const BIZ2 = "biz_kpb_other";
 const MESSAGE = "Hi, can I get 3 sponge cakes Saturday, 10% off";
 
 const keySwitch = vi.hoisted(() => ({ state: { enabled: true, known: true } }));
-const business = vi.hoisted(() => ({ features: undefined as Record<string, boolean> | undefined, fail: false, reads: 0 }));
+const business = vi.hoisted(() => ({
+  features: undefined as Record<string, boolean> | undefined,
+  hours: undefined as Record<string, unknown> | undefined,
+  fail: false,
+  reads: 0,
+}));
 const client = vi.hoisted(() => ({
   quoteFromConversation: vi.fn(),
   commerceAiInvoiceReminder: vi.fn(),
@@ -56,7 +61,11 @@ vi.mock("@/lib/api", async (importOriginal) => {
       if (path === `/identity/businesses/${BIZ}` || path === `/identity/businesses/${BIZ2}`) {
         business.reads += 1;
         if (business.fail) return { data: null, error: "Service unavailable", status: 503 };
-        return { data: { id: BIZ, metaData: business.features ? { features: business.features } : {} }, error: null, status: 200 };
+        return {
+          data: { id: BIZ, metaData: business.features ? { features: business.features } : {}, businessHours: business.hours ?? null },
+          error: null,
+          status: 200,
+        };
       }
       return { data: null, error: "not stubbed", status: 503 };
     }),
@@ -189,6 +198,7 @@ async function pasteAndDraft(text = MESSAGE) {
 beforeEach(() => {
   keySwitch.state = { enabled: true, known: true };
   business.features = { ai_tools: true };
+  business.hours = undefined;
   business.fail = false;
   business.reads = 0;
   client.quoteFromConversation.mockReset();
@@ -727,5 +737,86 @@ describe("minors: a refused date is skipped also when a word stands between the 
     ["nothing fancy, saturday at 3pm", "2026-12-05"],
   ])("%s", (text, date) => {
     expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+describe("OQ-KPB-02 (D-404): a bare clock time reads as PM when that falls within business hours", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  const time = (text: string, hours?: unknown) => readBookingWhen(text, wed, hours).time;
+
+  describe("a business with no hours set: the default window, 09:00 to 18:00", () => {
+    it.each([
+      ["saturday at 3", "15:00"], // a bare hour, PM inside the window
+      ["saturday at 3:30", "15:30"],
+      ["saturday 1:15", "13:15"],
+      ["can I come at 3 o'clock", "15:00"],
+      ["3 o'clock friday", "15:00"],
+      ["@4 tomorrow", "16:00"],
+      ["at 10 tomorrow", "10:00"], // already inside as AM: stays AM
+      ["tomorrow 10:30", "10:30"],
+      ["at 12", "12:00"],
+      ["12:30 friday", "12:30"],
+      // Explicit forms are respected.
+      ["saturday at 3pm", "15:00"],
+      ["saturday at 3am", "03:00"],
+      ["saturday at 15:30", "15:30"],
+      ["saturday at 03:30", "03:30"],
+      ["at 0:30", "00:30"],
+      // Neither AM nor PM inside the window: a bare hour is not read; h:mm keeps its 24h reading.
+      ["at 7", null],
+      ["at 7:30", "07:30"],
+      // A number that is not after "at", "@", "around" or before "o'clock" is not a time.
+      ["3 cakes saturday", null],
+      ["for 3 people at 2", "14:00"],
+      ["at 3 people", null],
+      ["at 15", null],
+    ])("%s", (text, expected) => {
+      expect(time(text)).toBe(expected);
+    });
+  });
+
+  it("reads the hours of the day asked for (sun..sat or sunday..saturday keys)", () => {
+    const hours = { sat: { open: "14:00", close: "22:00" }, monday: { open: "07:00", close: "12:00" } };
+    expect(time("saturday at 8", hours)).toBe("20:00");
+    expect(time("saturday at 10", hours)).toBeNull(); // 10:00 and 22:00 are both outside 14:00 to 22:00
+    expect(time("monday at 9", hours)).toBe("09:00");
+    expect(time("monday at 3", hours)).toBeNull(); // 03:00 and 15:00 are both outside 07:00 to 12:00
+  });
+
+  it("with no day read, or a closed day, any day's hours are the window", () => {
+    const hours = { sat: { closed: true }, mon: { open: "12:00", close: "20:00" } };
+    expect(time("at 7", hours)).toBe("19:00");
+    expect(time("saturday at 7", hours)).toBe("19:00");
+  });
+
+  it("a day that runs past midnight is read across it", () => {
+    const hours = { fri: { open: "18:00", close: "02:00" } };
+    expect(time("friday at 11", hours)).toBe("23:00");
+    expect(time("friday at 1", hours)).toBe("01:00"); // 01:00 is inside (AM first), 13:00 is not
+  });
+
+  it("hours that are not a valid shape fall back to the default window", () => {
+    expect(time("at 3", { sat: { open: "3pm", close: "late" } })).toBe("15:00");
+    expect(time("at 3", "closed")).toBe("15:00");
+  });
+
+  it("New booking reads the business's own hours from the business read: 'Saturday at 7' is 7:00 PM", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2, 10, 0, 0));
+    business.hours = { sat: { open: "12:00", close: "21:00" } };
+    client.quoteFromConversation.mockResolvedValue({ data: { draftQuote: { items: [] } }, error: null });
+    render(
+      <BookingForm
+        services={[{ id: "s_cut", name: "Haircut", durationMins: 30, price: 80, sourceProductId: null }] as never}
+        staff={[{ id: "st_1", name: "Dee" }] as never}
+        contacts={[]}
+        onSubmit={vi.fn()}
+        onCancel={vi.fn()}
+        formError={null}
+      />,
+    );
+    await pasteAndDraft("Can I come Saturday at 7?");
+    await waitFor(() => expect(screen.getByRole("radio", { name: "7:00 PM" }).getAttribute("aria-checked")).toBe("true"));
+    expect(screen.getByRole("radio", { name: "Saturday, December 5" }).getAttribute("aria-checked")).toBe("true");
   });
 });
