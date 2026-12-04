@@ -945,3 +945,51 @@ describe("minors: the box takes what the parse reads", () => {
     expect(box.maxLength).toBe(5000);
   });
 });
+
+describe("minors: a fixed discount larger than the lines' total is left out (the server refuses it)", () => {
+  const withFixed = (value: number) => {
+    const parsed = parsedSpongeCakes() as { data: { draftQuote: Record<string, unknown> } };
+    parsed.data.draftQuote.suggestedDiscount = { type: "FIXED", value, reason: "asked" };
+    return parsed;
+  };
+
+  it("New quote: 3 x 45 is 135, so 500 off is left out and the box says why", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(500));
+    render(<NewQuoteHarness />);
+    await pasteAndDraft();
+    await waitFor(() => expect(formState().items.some((i) => i.productId === "p_sponge")).toBe(true));
+    expect(formState().discountValue).toBe("");
+    expect(screen.getByRole("status").textContent).toMatch(/left out the 500 off/i);
+    expect(screen.getByRole("status").textContent).not.toMatch(/and 500 off/i);
+  });
+
+  it("New quote: 35 off 135 is kept", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(35));
+    render(<NewQuoteHarness />);
+    await pasteAndDraft();
+    await waitFor(() => expect(formState()).toMatchObject({ discountType: "FIXED", discountValue: "35" }));
+    expect(screen.getByRole("status").textContent).toMatch(/and 35 off/i);
+  });
+
+  it("New quote: the lines the owner already has count toward the total", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(200));
+    render(<NewQuoteHarness />);
+    fireEvent.change(screen.getByPlaceholderText("Item description"), { target: { value: "Owner's own line" } });
+    const numbers = () => screen.getAllByRole("spinbutton");
+    fireEvent.change(numbers()[0], { target: { value: "1" } });
+    fireEvent.change(numbers()[1], { target: { value: "100" } });
+    await pasteAndDraft();
+    // 100 + 135 = 235: 200 off fits.
+    await waitFor(() => expect(formState()).toMatchObject({ discountType: "FIXED", discountValue: "200" }));
+  });
+
+  it("New invoice: 500 off 135 is left out and the box says why", async () => {
+    client.quoteFromConversation.mockResolvedValue(withFixed(500));
+    render(<NewInvoicePage />);
+    await pasteAndDraft();
+    await waitFor(() => expect((screen.getAllByPlaceholderText("Item description")[0] as HTMLInputElement).value).toBe("Sponge cake"));
+    const discount = screen.getAllByRole("spinbutton").at(-1) as HTMLInputElement;
+    expect(discount.value).not.toBe("500");
+    expect(screen.getByRole("status").textContent).toMatch(/left out the 500 off/i);
+  });
+});
