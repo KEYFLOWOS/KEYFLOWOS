@@ -12,6 +12,26 @@ const STORE_LISTING_LOCK_NAMESPACE = 'store_listing_service';
 const UNIFORM_PRODUCT_NOT_FOUND_MSG = 'Product not found or does not belong to this business';
 const DUPLICATE_LISTING_CONFLICT_MSG = 'Product is already listed on the store by another service';
 const UNPAIRED_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+/** CATALOG-GAPS (journey B2): the most staff one service may name in one write. */
+const MAX_SERVICE_STAFF = 200;
+const SERVICE_STAFF_NOT_OURS_MSG = "Each staff member must be one of this business's staff";
+
+/**
+ * CATALOG-GAPS (FU-L-064, journey B2): the service's staff as the owner reads them, live staff of the service's own
+ * business only. The link table (_ServiceToStaffMember) does not check that both rows belong to one business (review
+ * PBSI-SEC F1), so the read names the business as the write checks it.
+ */
+function serviceStaffInclude(businessId: string) {
+  return {
+    staff: { where: { businessId, deletedAt: null }, orderBy: { name: 'asc' }, select: { id: true } },
+  } as const satisfies Prisma.ServiceInclude;
+}
+
+/** A service row with its staff as ids (`staffIds`), in place of the relation. */
+function withStaffIds<T extends { staff: Array<{ id: string }> }>(row: T): Omit<T, 'staff'> & { staffIds: string[] } {
+  const { staff, ...rest } = row;
+  return { ...rest, staffIds: staff.map((s) => s.id) };
+}
 
 import {
   ProductCreatedPayload,
@@ -115,6 +135,8 @@ export interface CatalogServiceInput {
   depositRequired?: boolean;
   depositType?: string | null;
   depositValue?: number | null;
+  /** CATALOG-GAPS (journey B2): the staff who perform the service; each must be a live staff member of the business. */
+  staffIds?: string[];
 }
 
 export interface CatalogServicePatch {
@@ -130,6 +152,8 @@ export interface CatalogServicePatch {
   depositRequired?: boolean;
   depositType?: string | null;
   depositValue?: number | null;
+  /** CATALOG-GAPS: replaces the service's staff ([] clears them); omitted leaves them as they are. */
+  staffIds?: string[];
 }
 
 /**
@@ -490,10 +514,41 @@ export class CatalogService {
   // ---------- Services ----------
 
   async listServices(businessId: string) {
-    return this.prisma.client.service.findMany({
+    // CATALOG-GAPS (journey B2): each service names its staff (staffIds), so Schedule > Services' Edit shows them.
+    const rows = await this.prisma.client.service.findMany({
       where: { businessId, deletedAt: null },
       orderBy: { name: 'asc' },
+      include: serviceStaffInclude(businessId),
     });
+    return rows.map(withStaffIds);
+  }
+
+  /**
+   * CATALOG-GAPS (FU-L-064, journey B2): the staffIds of a service write, read before anything is written. Undefined
+   * when the write does not name them; otherwise a list of distinct, non-empty ids, at most MAX_SERVICE_STAFF.
+   */
+  private readServiceStaffIds(raw: unknown): string[] | undefined {
+    if (raw === undefined) return undefined;
+    if (!Array.isArray(raw)) throw new BadRequestException('staffIds must be a list of staff ids');
+    if (raw.length > MAX_SERVICE_STAFF) {
+      throw new BadRequestException(`A service can name at most ${MAX_SERVICE_STAFF} staff members`);
+    }
+    for (const id of raw) {
+      if (typeof id !== 'string' || id.trim() === '' || id.length > 191 || id.includes('\u0000') || UNPAIRED_SURROGATE.test(id)) {
+        throw new BadRequestException('staffIds must be a list of staff ids');
+      }
+    }
+    return [...new Set(raw as string[])];
+  }
+
+  /**
+   * Every id is a live staff member of this business, or the write is a 400 (review PBSI-SEC F1: the link table checks
+   * no business). One message for another business's, an unknown and a deleted staff member: none is disclosed.
+   */
+  private async assertBusinessStaff(client: TransactionClient, businessId: string, staffIds: string[]): Promise<void> {
+    if (staffIds.length === 0) return;
+    const found = await client.staffMember.count({ where: { id: { in: staffIds }, businessId, deletedAt: null } });
+    if (found !== staffIds.length) throw new BadRequestException(SERVICE_STAFF_NOT_OURS_MSG);
   }
 
   async getService(businessId: string, serviceId: string) {
@@ -634,6 +689,8 @@ export class CatalogService {
       depositValue: input.depositValue ?? null,
     });
     const sourceProductId = this.normalizeSourceProductId(input.sourceProductId);
+    const staffIds = this.readServiceStaffIds(input.staffIds);
+    const staffConnect = staffIds && staffIds.length > 0 ? { staff: { connect: staffIds.map((id) => ({ id })) } } : {};
 
     const emitCreated = (service: Service) => {
       const servicePayload: CatalogServiceCreatedPayload = { service, businessId: input.businessId };
@@ -646,7 +703,8 @@ export class CatalogService {
 
     if (!sourceProductId) {
       const client = tx ?? this.prisma.client;
-      const service = await client.service.create({
+      if (staffIds) await this.assertBusinessStaff(client, input.businessId, staffIds);
+      const created = await client.service.create({
         data: {
           businessId: input.businessId,
           name: input.name,
@@ -659,8 +717,11 @@ export class CatalogService {
           depositRequired: deposit.depositRequired,
           depositType: deposit.depositType,
           depositValue: deposit.depositValue,
+          ...staffConnect,
         },
+        include: serviceStaffInclude(input.businessId),
       });
+      const service = withStaffIds(created);
       emitCreated(service);
       return service;
     }
@@ -672,6 +733,7 @@ export class CatalogService {
     const runCreate = async (txClient: TransactionClient) => {
       await this.lockStoreListing(txClient, input.businessId, sourceProductId);
       await this.assertLiveBusinessProduct(txClient, input.businessId, sourceProductId);
+      if (staffIds) await this.assertBusinessStaff(txClient, input.businessId, staffIds);
 
       const existingListing = await txClient.service.findFirst({
         where: {
@@ -698,6 +760,7 @@ export class CatalogService {
           depositRequired: deposit.depositRequired,
           depositType: deposit.depositType,
           depositValue: deposit.depositValue,
+          ...staffConnect,
         },
       });
       return { service: createdService, created: true };
@@ -720,6 +783,7 @@ export class CatalogService {
     if (input.price !== undefined && (typeof input.price !== 'number' || !Number.isFinite(input.price) || input.price < 0)) {
       throw new BadRequestException('Service price must be a non-negative number');
     }
+    const staffIds = this.readServiceStaffIds(input.staffIds);
     const hasSourceProductPatch = input.sourceProductId !== undefined;
     const normalizedSourceProductId = hasSourceProductPatch
       ? this.normalizeSourceProductId(input.sourceProductId)
@@ -787,10 +851,16 @@ export class CatalogService {
           data.depositValue = deposit.depositValue;
         }
       }
-      return txClient.service.update({
+      if (staffIds) {
+        await this.assertBusinessStaff(txClient, input.businessId, staffIds);
+        data.staff = { set: staffIds.map((id) => ({ id })) };
+      }
+      const updated = await txClient.service.update({
         where: { id: input.serviceId, businessId: input.businessId },
         data,
+        include: serviceStaffInclude(input.businessId),
       });
+      return withStaffIds(updated);
     };
 
     const service = normalizedSourceProductId && !tx

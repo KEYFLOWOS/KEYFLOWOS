@@ -2294,6 +2294,31 @@ export async function createProduct(input: {
   return { data: null, error: res.error ?? "Failed to create product", status: res.status };
 }
 
+/**
+ * CATALOG-GAPS (FU-L-064, journey B1; owner ruling D-402 (4)): a new Tracked product's opening stock, written through
+ * the existing inventory door after the create: POST /marketplace/businesses/:b/inventory { productId, warehouseId,
+ * quantity } (a SET with its stock movement, storefront write). The door needs a warehouse: the business's first one,
+ * or, for a business with none, one named "Main" made through the existing warehouse door. The product is already
+ * stored when this runs, so a refusal here is reported by the caller and the product is kept.
+ */
+export async function setOpeningStock(
+  businessId: string,
+  productId: string,
+  quantity: number,
+): Promise<{ error: string | null }> {
+  const base = `/marketplace/businesses/${encodeURIComponent(businessId)}`;
+  const listed = await apiGetSimple<Array<{ id?: string }>>(`${base}/warehouses`);
+  if (listed.error) return { error: listed.error };
+  let warehouseId = Array.isArray(listed.data) ? listed.data.find((w) => typeof w?.id === "string")?.id : undefined;
+  if (!warehouseId) {
+    const made = await apiPost<{ id?: string }>({ path: `${base}/warehouses`, body: { name: "Main" } });
+    if (made.error || typeof made.data?.id !== "string") return { error: made.error ?? "No warehouse to hold the stock" };
+    warehouseId = made.data.id;
+  }
+  const set = await apiPost<unknown>({ path: `${base}/inventory`, body: { productId, warehouseId, quantity } });
+  return { error: set.error ?? null };
+}
+
 export async function updateProduct(input: {
   businessId?: string;
   productId: string;
@@ -3458,6 +3483,8 @@ export type Service = {
   depositValue?: number | null;
   /** The product this service lists on the store ('Add to store'); null for a bookable service. */
   sourceProductId?: string | null;
+  /** CATALOG-GAPS (journey B2): the live staff of the business who perform the service (the owner's list read). */
+  staffIds?: string[];
 };
 
 export type StaffMember = {
@@ -3517,29 +3544,50 @@ export type Playbook = {
   createdAt: string;
 };
 
+/** One row of the owner's services read (fetchServices; fetchLineServices reads each row with it). */
+const serviceRowSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  durationMins: z.number().optional(),
+  duration: z.number().optional(),
+  price: z.number(),
+  currency: z.string().optional(),
+  description: z.string().nullable().optional(),
+  bufferMins: z.number().nullable().optional(),
+  leadTimeMins: z.number().nullable().optional(),
+  // SWP-SERVICE-DEPOSIT (BUG-048): kept, so the Setup editor shows the stored deposit. depositType stays a
+  // string here (the column is free text); the editor reads only PERCENT and FIXED.
+  depositRequired: z.boolean().optional(),
+  depositType: z.string().nullable().optional(),
+  depositValue: z.number().nullable().optional(),
+  // CATALOG-1 (BUG-106): kept, so a product's listing service is told from a bookable service.
+  sourceProductId: z.string().nullable().optional(),
+  // CATALOG-GAPS (journey B2): kept, so Schedule > Services' Edit shows the service's staff after a reload.
+  staffIds: z.array(z.string()).optional(),
+});
+
 export async function fetchServices(businessId: string = selectedBusinessId()) {
   return apiGet(
     `/bookings/businesses/${encodeURIComponent(businessId)}/services`,
-    z.array(z.object({
-      id: z.string(),
-      name: z.string(),
-      durationMins: z.number().optional(),
-      duration: z.number().optional(),
-      price: z.number(),
-      currency: z.string().optional(),
-      description: z.string().nullable().optional(),
-      bufferMins: z.number().nullable().optional(),
-      leadTimeMins: z.number().nullable().optional(),
-      // SWP-SERVICE-DEPOSIT (BUG-048): kept, so the Setup editor shows the stored deposit. depositType stays a
-      // string here (the column is free text); the editor reads only PERCENT and FIXED.
-      depositRequired: z.boolean().optional(),
-      depositType: z.string().nullable().optional(),
-      depositValue: z.number().nullable().optional(),
-      // CATALOG-1 (BUG-106): kept, so a product's listing service is told from a bookable service.
-      sourceProductId: z.string().nullable().optional(),
-    })),
+    z.array(serviceRowSchema),
     [],
   );
+}
+
+/**
+ * CATALOG-GAPS (FU-L-064, journey B3): the services a document's line picker offers. The picker is a convenience
+ * beside the products and a typed line, so this read is quiet: a failed read, or a row that is not a service, lists
+ * nothing and logs no schema error (fetchServices reports both).
+ */
+export async function fetchLineServices(businessId: string): Promise<ApiResult<Service[]>> {
+  const res = await apiGet<unknown>(`/bookings/businesses/${encodeURIComponent(businessId)}/services`);
+  if (res.error || !Array.isArray(res.data)) return { data: [], error: res.error };
+  const rows: Service[] = [];
+  for (const raw of res.data) {
+    const parsed = serviceRowSchema.safeParse(raw);
+    if (parsed.success) rows.push(parsed.data);
+  }
+  return { data: rows, error: null };
 }
 
 export async function createService(input: { businessId?: string; name: string; durationMins: number; price: number; description?: string; currency?: string; sourceProductId?: string }) {
@@ -3547,6 +3595,31 @@ export async function createService(input: { businessId?: string; name: string; 
   return apiPost<Service>({
     path: `/bookings/businesses/${encodeURIComponent(businessId)}/services`,
     body: { name: input.name, duration: input.durationMins, price: input.price, description: input.description, currency: input.currency ?? "TTD", sourceProductId: input.sourceProductId },
+  });
+}
+
+/**
+ * CATALOG-GAPS (FU-L-064, journey B2): Schedule > Services' New service. The body is exactly what the owner filled:
+ * name, duration (minutes), price, the staff ids and the deposit (the server's rule: catalog.service.ts
+ * normalizeServiceDeposit; depositRequired false sends no type or value). The service is priced in the business
+ * currency (Service has no currency of its own).
+ */
+export async function createBookableService(
+  input: {
+    name: string;
+    duration: number;
+    price: number;
+    /** Omitted: the service is made with no staff (the form omits it when the staff list could not be read). */
+    staffIds?: string[];
+    depositRequired: boolean;
+    depositType?: "PERCENT" | "FIXED";
+    depositValue?: number;
+  },
+  businessId: string = selectedBusinessId(),
+) {
+  return apiPost<Service>({
+    path: `/bookings/businesses/${encodeURIComponent(businessId)}/services`,
+    body: input,
   });
 }
 
@@ -3562,6 +3635,8 @@ export async function updateService(
     depositRequired?: boolean;
     depositType?: "PERCENT" | "FIXED" | null;
     depositValue?: number | null;
+    /** CATALOG-GAPS (journey B2): replaces the service's staff. */
+    staffIds?: string[];
   },
   businessId: string = selectedBusinessId(),
 ) {

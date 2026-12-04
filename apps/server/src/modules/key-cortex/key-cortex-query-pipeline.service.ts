@@ -83,6 +83,12 @@ import { KeyCortexGenomeContextService } from './key-cortex-genome-context.servi
 import { KeyCortexSystemPromptService } from './key-cortex-system-prompt.service';
 import { KeyCortexQualityService } from './key-cortex-quality.service';
 import {
+  INPUT_SAFETY_POLICY_VERSION,
+  evaluateInputSafetyPolicy,
+  normalizeSafetyFindings,
+  type InputSafetyPolicyDecision,
+} from './key-cortex-input-safety-policy';
+import {
   GenomeEnrichedContext,
   GenomeRecommendation,
   Suggestion,
@@ -231,16 +237,17 @@ export class KeyCortexQueryPipelineService {
     });
 
     const safetyCheck = await this.runSafetyCheck(query.text, query.businessId, correlationId);
-    if (safetyCheck?.blocked) {
+    if (safetyCheck.blocked) {
       return this.buildBlockedResponse(correlationId, safetyCheck.reason);
     }
+    const toolsWithheld = safetyCheck.withholdTools;
 
     try {
       const session = await this.sessionService.getOrCreateSession(query);
 
       // Phase 3: detect goal-oriented intents and delegate to the planner
       const goalIntent = this.detectGoalIntent(query.text);
-      if (goalIntent && this.planner) {
+      if (!toolsWithheld && goalIntent && this.planner) {
         try {
           const goal = await this.planner.createGoal(query.businessId, {
             title: goalIntent.title,
@@ -428,6 +435,7 @@ export class KeyCortexQueryPipelineService {
       }> = [];
 
       if (
+        !toolsWithheld &&
         routeDecision.includeActions &&
         flags.integrationV2Enabled &&
         this.commandService &&
@@ -658,7 +666,7 @@ export class KeyCortexQueryPipelineService {
         messages,
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: routeDecision.includeActions
+        tools: !toolsWithheld && routeDecision.includeActions
           ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
              ((await this.actionsService.buildToolDefinitions(
                query.businessId,
@@ -669,21 +677,23 @@ export class KeyCortexQueryPipelineService {
 
       // W10-CORTEX-CHAT-SCOPE review SEC-W10CCS-R1 (D-71, D-57): the model's tool calls run only as far
       // as the member may run them (memberToolLoop).
-      const toolLoopResult = await this.memberToolLoop(completionResult, query, 'processQuery', correlationId, (screened) =>
-        this.toolLoopService.handleToolCalls(
-          screened,
-          messages,
-          query,
-          {
-            ...routeDecision,
-            temperatureOverride: effectiveTemperature,
-          },
-          personalityConfig,
-          taskCategory,
-          turnIdentity,
-          this.MAX_CONTEXT_TOKENS,
-        ),
-      );
+      const toolLoopResult = toolsWithheld
+        ? undefined
+        : await this.memberToolLoop(completionResult, query, 'processQuery', correlationId, (screened) =>
+            this.toolLoopService.handleToolCalls(
+              screened,
+              messages,
+              query,
+              {
+                ...routeDecision,
+                temperatureOverride: effectiveTemperature,
+              },
+              personalityConfig,
+              taskCategory,
+              turnIdentity,
+              this.MAX_CONTEXT_TOKENS,
+            ),
+          );
 
       const latencyMs = Date.now() - startTime;
       const provider = completionResult.provider as CortexProvider;
@@ -877,11 +887,11 @@ export class KeyCortexQueryPipelineService {
           // the authority. Once one was, whatever the authority decided
           // (approved, denied, approval required, or failed closed) is final
           // for this turn and nothing else executes.
-          const detectedActions = query.enableActions
+          const detectedActions = !toolsWithheld && query.enableActions
             ? this.actionDetectionService.detectActions(completionResult.content ?? '')
             : [];
 
-          if (detectedActions.length > 0 && query.enableActions) {
+          if (!toolsWithheld && detectedActions.length > 0 && query.enableActions) {
             executedActions = await this.actionsService.executeActions(
               detectedActions,
               session as any,
@@ -1151,11 +1161,12 @@ export class KeyCortexQueryPipelineService {
     );
 
     const safetyCheck = await this.runSafetyCheck(query.text, query.businessId, correlationId);
-    if (safetyCheck?.blocked) {
+    if (safetyCheck.blocked) {
       yield { type: 'text_delta', content: this.buildBlockedMessage(safetyCheck.reason) };
       yield { type: 'done' };
       return;
     }
+    const toolsWithheld = safetyCheck.withholdTools;
 
     try {
       const session = await this.sessionService.getOrCreateSession(query);
@@ -1379,7 +1390,7 @@ export class KeyCortexQueryPipelineService {
         messages,
         temperature: effectiveTemperature,
         maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: routeDecision.includeActions
+        tools: !toolsWithheld && routeDecision.includeActions
           ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
              ((await this.actionsService.buildToolDefinitions(
                query.businessId,
@@ -1418,7 +1429,9 @@ export class KeyCortexQueryPipelineService {
           if (name) entry.name = name;
           if (argumentsDelta) entry.arguments += argumentsDelta;
 
-          if (entry.name) {
+          // P161 R2 (security review F4): with tools withheld none was offered and none runs,
+          // so a provider tool call is not shown to the client either.
+          if (entry.name && !toolsWithheld) {
             let params: Record<string, unknown> = {};
             try {
               params = JSON.parse(entry.arguments);
@@ -1478,7 +1491,7 @@ export class KeyCortexQueryPipelineService {
           },
         }));
 
-      if (collectedToolCalls.length > 0 && this.toolLoopService) {
+      if (!toolsWithheld && collectedToolCalls.length > 0 && this.toolLoopService) {
         try {
           // W10-CORTEX-CHAT-SCOPE review SEC-W10CCS-R1 (D-71, D-57): as processQuery (memberToolLoop).
           const toolLoopResult = await this.memberToolLoop({ toolCalls: collectedToolCalls }, query, 'streamQuery', correlationId, (screened) =>
@@ -1540,7 +1553,7 @@ export class KeyCortexQueryPipelineService {
         }
       }
 
-      const detectedActions = query.enableActions
+      const detectedActions = !toolsWithheld && query.enableActions
         ? this.actionDetectionService.detectActions(accumulatedText)
         : [];
 
@@ -2401,31 +2414,110 @@ export class KeyCortexQueryPipelineService {
     text: string,
     businessId: string,
     correlationId: string,
-  ): Promise<{ blocked: true; reason?: string } | undefined> {
+  ): Promise<{
+    blocked: boolean;
+    withholdTools: boolean;
+    unavailable: boolean;
+    reason?: string;
+    decision?: InputSafetyPolicyDecision;
+  }> {
     if (!this.qualityService) {
-      return undefined;
+      this.logger.warn(
+        `[runSafetyCheck][${correlationId}] Safety checker unavailable (not configured); withholding tools and parsed commands`,
+      );
+      await this.logEvent(correlationId, 'STEP_1A_SAFETY_UNAVAILABLE', {
+        policyVersion: INPUT_SAFETY_POLICY_VERSION,
+        reason: 'quality_service_absent',
+        action: 'withhold_tools',
+        mode: 'enforce',
+      });
+      return {
+        blocked: false,
+        withholdTools: true,
+        unavailable: true,
+        reason: 'Safety checker unavailable; tools and actions withheld.',
+      };
     }
+
     try {
       const safety = await this.qualityService.checkSafety({
         text,
         businessId,
       });
-      if (!safety.safe && safety.severity === 'high') {
+      const findings = normalizeSafetyFindings(safety);
+      const decision = evaluateInputSafetyPolicy(findings);
+
+      // P161 R2 (correctness review 2): the step log below carries no businessId, so the event
+      // service refuses it; this structured line is the record that always lands, detect mode
+      // included. Classes and action only: never the query text.
+      this.logger.log(
+        `[runSafetyCheck][${correlationId}] STEP_1A_SAFETY_DECISION policyVersion=${decision.policyVersion} ` +
+          `action=${decision.action} mode=${decision.mode} classes=${decision.findingClasses.join(',') || 'none'}`,
+      );
+      await this.logEvent(correlationId, 'STEP_1A_SAFETY_DECISION', {
+        policyVersion: decision.policyVersion,
+        findingClasses: decision.findingClasses,
+        action: decision.action,
+        mode: decision.mode,
+        ...(decision.reason ? { reason: decision.reason } : {}),
+      });
+
+      if (decision.action === 'block' && decision.mode === 'enforce') {
+        const blockReason = decision.reason ?? safety.reason;
         this.logger.warn(
-          `[processQuery][${correlationId}] Safety blocked query: ${safety.reason}`,
+          `[processQuery][${correlationId}] Safety blocked query: ${blockReason}`,
         );
         await this.logEvent(correlationId, 'STEP_1A_SAFETY_BLOCKED', {
-          reason: safety.reason,
+          policyVersion: decision.policyVersion,
+          findingClasses: decision.findingClasses,
+          reason: blockReason,
           severity: safety.severity,
         });
-        return { blocked: true, reason: safety.reason };
+        return {
+          blocked: true,
+          withholdTools: true,
+          unavailable: false,
+          reason: blockReason,
+          decision,
+        };
       }
+
+      if (decision.action === 'withhold_tools' && decision.mode === 'enforce') {
+        return {
+          blocked: false,
+          withholdTools: true,
+          unavailable: false,
+          reason: decision.reason,
+          decision,
+        };
+      }
+
+      return {
+        blocked: false,
+        withholdTools: false,
+        unavailable: false,
+        reason: decision.reason,
+        decision,
+      };
     } catch (err: any) {
+      const errorMessage = err instanceof Error ? err.message : String(err);
       this.logger.warn(
-        `[processQuery][${correlationId}] Safety check failed: ${err instanceof Error ? err.message : String(err)}`,
+        `[processQuery][${correlationId}] Safety check failed: ${errorMessage}`,
       );
+      await this.logEvent(correlationId, 'STEP_1A_SAFETY_UNAVAILABLE', {
+        policyVersion: INPUT_SAFETY_POLICY_VERSION,
+        reason: 'safety_check_threw',
+        error: errorMessage,
+        action: 'withhold_tools',
+        mode: 'enforce',
+      });
+      return {
+        blocked: false,
+        withholdTools: true,
+        unavailable: true,
+        reason: 'Safety checker failed; tools and actions withheld.',
+      };
     }
-    return undefined;
   }
 
   private buildBlockedMessage(reason?: string): string {

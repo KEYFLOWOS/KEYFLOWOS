@@ -9,7 +9,8 @@
   "external_dependencies": "depends_on may name v1 packet ids, board rows (P###), coarse V2 plan ids, IA-012 and KEY-SEC rows. Every such id that is in neither plan is listed in external_ids (HB-PLAN-TRUTH, rule A5): done with its merge as evidence, or open with where it is tracked. next.mjs treats a done id as met, an open id as holding its dependents, and any other unknown id as a plan error.",
   "keyportal": "46 KP2-* packets added 2026-12-01 from the KeyPortal re-audit (D-383): programme-designs/KEYPORTAL-REAUDIT.md. The 24 R23-* packets of programme-designs/R2R3-RECONSTRUCTION.md were added 2026-12-02 on the owner's confirmation (D-386).",
   "health_beta": "HEALTH-BETA-V1 (D-393): the MUST set for the two healthcare beta businesses is listed in programme-designs/health-beta-v1.json; its 8 new HB-* packets are in this file.",
-  "med_domain": "MED-DOMAIN-ENTERPRISE (D-397): Med Domain readiness on the D-396 ladder; its MD-* packets are in this file (first operating day in phase 6, enterprise scope in phase 7)."
+  "med_domain": "MED-DOMAIN-ENTERPRISE (D-397): Med Domain readiness on the D-396 ladder; its MD-* packets are in this file (first operating day in phase 6, enterprise scope in phase 7).",
+  "recut_2026_12_04": "Phase 6 P0 designs applied (D-403): H1-E3-DISPATCH-BOOKING-DESIGN (E3, net 0 points), H1-E4-ENFORCEMENT-DESIGN (E4, +4: H1-E4-HOLD-RELEASE-CORE, H1-E4-ENFORCE-REFUNDS replacing H1-E4-ENFORCE-OTHER-MONEY-OUT, H1-E4-ENFORCE-PAYROLL-CREDIT, H1-E4-ENFORCE-AUTHORITY-GRANTS) and KMA-00-CRITERIA-SPEC (KMA, +2.5: KMA-00-SPEC, KMA-MT-07B, KMA-MT-01B)."
  },
  "assumptions": [
   "[h1] Sizes follow the v1 plan: XS 0.5, S 1, M 2, L 3 points.",
@@ -1150,7 +1151,8 @@
     "H1-E2-WARRANTY-SERVER",
     "H1-E3-DISPATCH-BOARD-SERVER",
     "H1-E8-CAREGIVER-SERVER",
-    "H1-E8-REFERRAL-SERVER"
+    "H1-E8-REFERRAL-SERVER",
+    "H1-E3-DISPATCH-RESCHEDULE-SERVER"
    ],
    "decisions": [
     "D-345"
@@ -1836,8 +1838,8 @@
     "D-345"
    ],
    "existing_state": "early-version: DispatchQrService (apps/server/src/modules/continental-ops/dispatch-qr.service.ts, 1566 lines, M156) keeps locations, crew, QR campaigns and jobs in one JSON document; routes board, locations, crew, qr-campaigns, qr-bookings, jobs, assign, complete, incomplete, all behind AuthGuard and bookings read or write. Crew are names with no link to StaffMember or a user. Proof photos are a caller-supplied URL and SHA-256 string. The \"QR booking\" route needs a signed-in member, so there is no public booking. The journey maps point E3 at /app/bookings and the Booking model, which this code does not use. No web page.",
-   "scope": "schema.prisma per the design: BusinessLocation, DispatchJob (or Booking extension), CrewAssignment to StaffMember, QrCampaign with an unguessable public code, JobProofPhoto to MediaAsset. Capacity is enforced by a constraint or a locked counter row. Copy step from the JSON store.",
-   "definition_of_done": "RED: schema test expects the tables. GREEN: tables exist; copy idempotent; two inserts for the last slot cannot both commit.",
+   "scope": "Per docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md sections 3 and 3.8: additive migration for DispatchJob (required, unique bookingId: Booking owns the time), CrewAssignment to StaffMember, DispatchCampaign with a server-made random publicCode, JobProofPhoto to MediaAsset, branch columns on OrgUnit (timezone, dailyJobCap, isPublic, publicKey, openingHours) and an optional StaffMember.membershipId that must be a membership of the same business. An idempotent copy command from the JSON store with a dry-run report: locations matched only against BRANCH org units of the same business; crew matched to staff of the same business by exact name, unmatched or ambiguous names listed and never created or auto-matched; jobs whose slot is taken or whose contact is not the business's are reported, not copied.",
+   "definition_of_done": "RED: schema test expects the tables. GREEN: tables exist; the copy is idempotent on a seeded store; a job whose slot is taken is reported, not copied; a membershipId from another business is refused; the migration reverses.",
    "proof_level": "L4",
    "confidence": "provisional",
    "beta_businesses": [
@@ -1845,11 +1847,12 @@
     "continental-hvac",
     "med-domain"
    ],
-   "status": "todo"
+   "status": "todo",
+   "sequencing_note": "Stays provisional until OQ-E3-01 (location as a branch OrgUnit) and OQ-E3-02 (staff member linked to one sign-in) are answered; firm after that (E3-DISPATCH-BOOKING-DESIGN.md section 5)."
   },
   {
    "id": "H1-E3-DISPATCH-BOARD-SERVER",
-   "title": "Dispatch board service on tables: slots, crew workload and capacity are enforced under concurrency",
+   "title": "Dispatch create, assign and board read on the tables, through the bookings slot claim",
    "phase": 6,
    "stage": "STAGE_2_CORE_BETA_ENGINES",
    "horizon": "H1",
@@ -1860,7 +1863,7 @@
    "kernels": [],
    "kind": "build",
    "lane": "server",
-   "size": "L",
+   "size": "M",
    "priority": "P0",
    "depends_on": [
     "H1-E3-DISPATCH-SCHEMA",
@@ -1868,13 +1871,47 @@
     "H1-FND-ENGINE-AUDIT-TRAIL"
    ],
    "decisions": [
-    "D-345"
+    "D-345",
+    "D-381"
    ],
    "existing_state": "early-version: DispatchQrService (apps/server/src/modules/continental-ops/dispatch-qr.service.ts, 1566 lines, M156) keeps locations, crew, QR campaigns and jobs in one JSON document; routes board, locations, crew, qr-campaigns, qr-bookings, jobs, assign, complete, incomplete, all behind AuthGuard and bookings read or write. Crew are names with no link to StaffMember or a user. Proof photos are a caller-supplied URL and SHA-256 string. The \"QR booking\" route needs a signed-in member, so there is no public booking. The journey maps point E3 at /app/bookings and the Booking model, which this code does not use. No web page.",
-   "scope": "Rewrite board, job create, assign, incomplete and reschedule on the tables; paged board by location and day in the location time zone; reschedule loop capped as today; crew double-booking and daily caps refused.",
-   "definition_of_done": "RED: real-database tests: two concurrent creates for the last slot both succeed in separate transactions against the table model; a job at another tenant's location id is accepted. GREEN: one succeeds; the other gets a plain \"slot taken\"; cross-tenant ids refused; a rescheduled job keeps its history.",
+   "scope": "Per docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md sections 3.1, 3.2 and 3.6: create and assign through the bookings slot claim, so a dispatch job is a booking; branch daily cap counted in the same transaction; crew overlap per staff member (each assigned staff member locked in sorted order; a job with no crew takes the service lock); paged board by branch and day in the branch time zone; audit rows. Branch is a filter, not a permission boundary (D-381).",
+   "definition_of_done": "RED (real database): two concurrent creates for the last branch slot both commit; a job with another tenant's branch, staff or contact id is accepted. GREEN: one commits, the other gets \"slot taken\"; foreign ids refused; a dispatch job and a v1 booking for the same staff member and hour cannot both exist.",
    "proof_level": "L5",
-   "confidence": "provisional",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "H1-E3-DISPATCH-RESCHEDULE-SERVER",
+   "title": "Dispatch \"could not complete\" and reschedule on the booking, with history",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "S2-E3-DISPATCH-QR-MOBILE",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER"
+   ],
+   "decisions": [
+    "D-345"
+   ],
+   "existing_state": "Split from H1-E3-DISPATCH-BOARD-SERVER by H1-E3-DISPATCH-BOOKING-DESIGN (2026-12-04).",
+   "scope": "Per docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md section 3.6: \"could not complete\" with a reason; a reschedule moves the existing booking through the v1 path and appends to the job's chain; at most 5 moves; the freed slot goes to the waitlist.",
+   "definition_of_done": "RED: a reschedule leaves the first booking active and makes a second. GREEN: one booking moves; the chain keeps history; a sixth move is refused; the waitlist is offered the freed slot; real database.",
+   "proof_level": "L5",
+   "confidence": "firm",
    "beta_businesses": [
     "caribbean-hearing-solutions",
     "continental-hvac",
@@ -1907,7 +1944,7 @@
     "D-345"
    ],
    "existing_state": "none: any member with bookings:read reads the whole board with customer names and addresses; any member with bookings:write can complete any job.",
-   "scope": "A \"my jobs\" read and completion path bound to the signed-in member's StaffMember; the full board needs a dispatcher scope. Customer contact details on a job are limited to what the visit needs.",
+   "scope": "A \"my jobs\" read and completion path bound to the signed-in member's StaffMember; the full board needs a dispatcher scope. Customer contact details on a job are limited to what the visit needs. Keyed by StaffMember.membershipId (a membership of the same business), per H1-E3-DISPATCH-BOOKING-DESIGN section 3.2.",
    "definition_of_done": "RED: a technician-preset member reads another crew member's job and completes it (allowed today). GREEN: both refused as not-found; a dispatcher can; fields outside the visit need are absent from the crew response (asserted by key list).",
    "proof_level": "L5",
    "confidence": "provisional",
@@ -1939,11 +1976,12 @@
    "decisions": [
     "D-345",
     "D-360",
-    "D-24"
+    "D-24",
+    "D-394"
    ],
    "existing_state": "partial: completion takes {url, caption, sha256Hex} from the client with outbound-address checks; the uploads module and MediaAsset model exist and are not used here.",
-   "scope": "Completion references MediaAsset ids uploaded through the uploads module (type and size limits, image re-encode that strips location metadata, business-scoped private objects). The server computes the hash. Viewing uses short-lived links for members with the scope. For HEALTHCARE_STRICT tenants a photo may show a device or site only; the form says so and the retention period follows the tenant setting.",
-   "definition_of_done": "RED: complete a job with an external URL and an invented hash: accepted today. GREEN: only the business's own uploaded assets are accepted; another tenant's asset id is refused; the stored hash matches the stored bytes; metadata is stripped (asserted on a fixture); the link expires.",
+   "scope": "Completion references MediaAsset ids uploaded through the uploads module (type and size limits, image re-encode that strips location metadata, business-scoped private objects). The server computes the hash. Viewing uses short-lived links for members with the scope. For HEALTHCARE_STRICT tenants a photo may show a device or site only; the form says so and the retention period follows the tenant setting. Type and size are checked on the stored bytes. For a strict-tier business, photos at a client's home are off until the business turns them on (D-394 (09)).",
+   "definition_of_done": "RED: complete a job with an external URL and an invented hash: accepted today. GREEN: only the business's own uploaded assets are accepted; another tenant's asset id is refused; the stored hash matches the stored bytes; metadata is stripped (asserted on a fixture); the link expires. With the setting off, a strict-tier completion with a photo is refused.",
    "proof_level": "L5",
    "confidence": "firm",
    "beta_businesses": [
@@ -1970,7 +2008,8 @@
    "size": "M",
    "priority": "P0",
    "depends_on": [
-    "H1-E3-DISPATCH-BOARD-SERVER"
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "KP2-BOOKING-TOKEN-SERVER"
    ],
    "decisions": [
     "D-376",
@@ -1979,7 +2018,7 @@
     "D-24"
    ],
    "existing_state": "partial: public booking routes exist for v1 (bookings.controller.ts: public/businesses/:businessId/services, staff, slots, and POST); the QR campaign booking route is member-only, so the plan's \"Public QR booking\" is not built.",
-   "scope": "An unauthenticated route keyed by the campaign's unguessable code: returns only the location name, service and open slots; creates the booking and a contact with the campaign attribution; rate-limited per address and per code; an expired, inactive or unknown code gives the same not-found; capacity enforced in the same transaction. Consent for contact by WhatsApp or email is captured as a ConsentRecord.",
+   "scope": "An unauthenticated route keyed by the campaign's unguessable code: returns only the location name, service and open slots; creates the booking and a contact with the campaign attribution; rate-limited per address and per code; an expired, inactive or unknown code gives the same not-found; capacity enforced in the same transaction. Consent for contact by WhatsApp or email is captured as a ConsentRecord. Built on the v1 public booking create (its rules, rate limits and honeypot), with the campaign's branch and service fixed; the answer carries the booking token of KP2-BOOKING-TOKEN-SERVER, never an id.",
    "definition_of_done": "RED: route absent. GREEN: real-database tests: cap+1 bookings yields exactly cap; unknown and inactive codes are indistinguishable; the response contains no other customer's data and no internal ids beyond the booking token; throttling returns 429; attribution lands on the contact.",
    "proof_level": "L5",
    "confidence": "firm",
@@ -2037,7 +2076,42 @@
    "kernels": [],
    "kind": "build",
    "lane": "web",
-   "size": "L",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "H1-E3-DISPATCH-RESCHEDULE-SERVER"
+   ],
+   "decisions": [
+    "D-331"
+   ],
+   "existing_state": "none: no web file references the dispatch routes.",
+   "scope": "Board and job sheet as a \"Field\" view under /app/bookings (H1-E3-DISPATCH-BOOKING-DESIGN), not a new top-level area; refusals shown plainly; desktop and phone layouts. Settings move to H1-E3-DISPATCH-SETTINGS-WEB.",
+   "definition_of_done": "RED: route absent. GREEN: unit tests for board states and each refusal; e2e-mocked spec; survives unexpected data; nav censuses green.",
+   "proof_level": "L4",
+   "confidence": "firm",
+   "beta_businesses": [
+    "caribbean-hearing-solutions",
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "H1-E3-DISPATCH-SETTINGS-WEB",
+   "title": "Dispatch settings: branch fields, crew-to-staff link, campaign list",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "S2-E3-DISPATCH-QR-MOBILE",
+   "engines": [
+    "E3-FIELD-DISPATCH"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "web",
+   "size": "S",
    "priority": "P1",
    "depends_on": [
     "H1-E3-DISPATCH-BOARD-SERVER",
@@ -2046,9 +2120,9 @@
    "decisions": [
     "D-331"
    ],
-   "existing_state": "none: no web file references the dispatch routes.",
-   "scope": "New pages under apps/web/src/app/app/dispatch (or Schedule, per the design): board, job sheet, locations and crew settings; refusals shown plainly; desktop and phone layouts.",
-   "definition_of_done": "RED: route absent. GREEN: unit tests for board states and each refusal; e2e-mocked spec; survives unexpected data; nav censuses green.",
+   "existing_state": "Split from H1-E3-DISPATCH-BOARD-WEB by H1-E3-DISPATCH-BOOKING-DESIGN (2026-12-04).",
+   "scope": "Branch fields (time zone, daily cap, public, opening hours), the link from a crew member to a staff member, and the campaign list. Provisional on OQ-E3-01 and OQ-E3-02, as H1-E3-DISPATCH-SCHEMA.",
+   "definition_of_done": "RED: route absent. GREEN: unit tests per form and each refusal; a member without settings write sees the settings read-only.",
    "proof_level": "L4",
    "confidence": "provisional",
    "beta_businesses": [
@@ -2178,13 +2252,47 @@
     "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
    ],
    "decisions": [
-    "D-345"
+    "D-345",
+    "D-383"
    ],
    "existing_state": "early-version: AuthorityMatrixService (apps/server/src/modules/governance/authority-matrix.service.ts, 925 lines, M154) stores one policy per business in metaData and exposes GET, PUT (settings:admin) and POST evaluate. apps/server/src/modules/approvals/approval-request.service.ts calls it on createRequest, on a step decision and on delegation, under an advisory lock. Spend tiers, a rolling anti-splitting window, reserved-matter quorum and self-approval blocking are unit-tested with mocks. Gaps: it applies only when someone files an ApprovalRequest; expenses, purchase orders and payments can still be created without one; the conflicted or related-party user list is read from the request payload (payload.conflictedUserIds), so the requester supplies it; one settings admin can replace the whole policy; no database-level test; no web screen.",
-   "scope": "AuthorityPolicyVersion (immutable, effectiveFrom, approvedBy) and AuthorityDecision (request, rule matched, cumulative totals used, result). The service reads the active version; evaluation writes a decision row in the request's transaction. Copy the JSON policy to version 1.",
-   "definition_of_done": "RED: schema test; an evaluation leaves no durable trace beyond the request payload audit. GREEN: every evaluation has a decision row naming the policy version; versions cannot be updated or deleted through Prisma (trigger or middleware test).",
+   "scope": "AuthorityPolicyVersion (immutable, effectiveFrom, approvedBy) and AuthorityDecision (request, rule matched, cumulative totals used, result). The service reads the active version; evaluation writes a decision row in the request's transaction. Copy the JSON policy to version 1. Per docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 6: the confirmed state of D-383 (A) (in flight as V1-E4-POLICY-STATES); the policy currency defaults to the business's own currency.",
+   "definition_of_done": "RED: schema test; an evaluation leaves no durable trace beyond the request payload audit. GREEN: every evaluation has a decision row naming the policy version; versions cannot be updated or deleted through Prisma (trigger or middleware test). An unconfirmed policy evaluates as off for the tier, window and reserved-matter rules only; the three fail-closed rules (an AI identity never approves, an AI-filed request is never auto-approved, the requester cannot approve) hold with no policy, an unconfirmed policy and a confirmed one.",
    "proof_level": "L4",
-   "confidence": "provisional",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "H1-E4-HOLD-RELEASE-CORE",
+   "title": "Held items: an approval request names its subject, and approval releases it exactly once",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+   "engines": [
+    "E4-AUTHORITY-MATRIX"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P0",
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA"
+   ],
+   "decisions": [
+    "D-345",
+    "D-388"
+   ],
+   "existing_state": "New, from H1-E4-ENFORCEMENT-DESIGN (2026-12-04).",
+   "scope": "Per docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 6: ApprovalRequest gains subjectType and subjectId; a general \"held\" helper each enforcement door calls; a listener on step approved or rejected releases or rejects the subject in one transaction, idempotently.",
+   "definition_of_done": "RED (real database): an approved request leaves its subject held. GREEN: approval releases exactly once; rejection marks the subject rejected; a replayed event changes nothing; a subject from another tenant is refused.",
+   "proof_level": "L5",
+   "confidence": "firm",
    "beta_businesses": [
     "continental-hvac",
     "med-domain"
@@ -2273,13 +2381,14 @@
    "priority": "P0",
    "depends_on": [
     "H1-E4-ENFORCEMENT-DESIGN",
-    "H1-E4-POLICY-SCHEMA"
+    "H1-E4-POLICY-SCHEMA",
+    "H1-E4-HOLD-RELEASE-CORE"
    ],
    "decisions": [
     "D-345"
    ],
    "existing_state": "partial: enforcement exists only inside ApprovalRequestService; the expenses module creates and pays expenses without consulting the matrix.",
-   "scope": "In the expenses write paths named by the design: evaluate the matrix; over-limit or anti-splitting cases create a pending approval and hold the expense as awaiting approval; payment needs the approved state. With the policy off, behaviour is unchanged.",
+   "scope": "In the expenses write paths named by the design: evaluate the matrix; over-limit or anti-splitting cases create a pending approval and hold the expense as awaiting approval; payment needs the approved state. With the policy off, behaviour is unchanged. Sites 1 to 5 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3; adds the HELD expense status.",
    "definition_of_done": "RED: real-database test: a member records and pays three expenses to one vendor that together pass the cumulative cap; all succeed. GREEN: the third is held with the cap reason; splitting across days inside the window and across members per the configured dimensions is caught; approval releases it.",
    "proof_level": "L5",
    "confidence": "firm",
@@ -2312,8 +2421,8 @@
     "D-40"
    ],
    "existing_state": "partial: procurement and PurchaseOrder exist (operations scope, D-40); no matrix call.",
-   "scope": "Same pattern in the procurement submit and pay paths; the anti-splitting total combines expenses and purchase orders for the same vendor.",
-   "definition_of_done": "RED: a purchase order over the cap is submitted and marked paid. GREEN: held until approved; a split between an expense and a purchase order to one vendor is caught.",
+   "scope": "Same pattern in the procurement submit and pay paths; the anti-splitting total combines expenses and purchase orders for the same vendor. Sites 6 to 9 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3: approval checks the authority matrix and refuses the requester; a purchase order is issued only from an approved request.",
+   "definition_of_done": "RED: a purchase order over the cap is submitted and marked paid. GREEN: held until approved; a split between an expense and a purchase order to one vendor is caught. The requester's own approval is refused, with and without a confirmed policy; a purchase order cannot be issued from a request that is not approved.",
    "proof_level": "L5",
    "confidence": "firm",
    "beta_businesses": [
@@ -2323,8 +2432,8 @@
    "status": "todo"
   },
   {
-   "id": "H1-E4-ENFORCE-OTHER-MONEY-OUT",
-   "title": "Refunds, payroll runs and other money-out actions named by the design pass the matrix",
+   "id": "H1-E4-ENFORCE-REFUNDS",
+   "title": "Refunds pass the authority matrix",
    "phase": 6,
    "stage": "STAGE_2_CORE_BETA_ENGINES",
    "horizon": "H1",
@@ -2338,16 +2447,84 @@
    "size": "M",
    "priority": "P1",
    "depends_on": [
-    "H1-E4-ENFORCE-PROCUREMENT"
+    "H1-E4-ENFORCE-EXPENSES"
    ],
    "decisions": [
     "D-345"
    ],
-   "existing_state": "none.",
-   "scope": "The remaining action sites from H1-E4-ENFORCEMENT-DESIGN. Size and count depend on that list; re-cut if it exceeds one reviewable change.",
-   "definition_of_done": "RED: per site, an over-limit action completes. GREEN: per site, held with the rule named; a census test lists every money-out write and its matrix call or a ruled exemption.",
+   "existing_state": "Replaces H1-E4-ENFORCE-OTHER-MONEY-OUT, cut by H1-E4-ENFORCEMENT-DESIGN (2026-12-04): narrowed to refunds; payroll and credit notes move to H1-E4-ENFORCE-PAYROLL-CREDIT. Depends on H1-E4-ENFORCE-EXPENSES instead of H1-E4-ENFORCE-PROCUREMENT: refunds share no window with purchase orders.",
+   "scope": "Sites 10 to 13 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3: the four refund doors (payment, gateway charge, store order, marketplace order) evaluate the matrix on the refund amount and hold over-limit refunds.",
+   "definition_of_done": "RED: per door, an over-limit refund completes. GREEN: per door, held with the rule named; release pays it once; real database.",
    "proof_level": "L5",
-   "confidence": "provisional",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "H1-E4-ENFORCE-PAYROLL-CREDIT",
+   "title": "Payroll and credit notes pass the authority matrix; census of every money-out write",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+   "engines": [
+    "E4-AUTHORITY-MATRIX"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "H1-E4-ENFORCE-EXPENSES",
+    "H1-E4-ENFORCE-PROCUREMENT",
+    "H1-E4-ENFORCE-REFUNDS"
+   ],
+   "decisions": [
+    "D-345"
+   ],
+   "existing_state": "New, from H1-E4-ENFORCEMENT-DESIGN (2026-12-04): the rest of the retired H1-E4-ENFORCE-OTHER-MONEY-OUT. Lands last of the money-out packets, so it carries the census.",
+   "scope": "Sites 14 to 16 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3: credit-note issue and apply, payroll approve (approval checks the authority matrix and refuses the requester) and payroll mark paid (needs the approved state). A census test lists every money-out write of section 3 (sites 1 to 16) with its matrix call or a ruled exemption.",
+   "definition_of_done": "RED: case E4-F3 (private brief). GREEN: the requester's own approval is refused, with and without a confirmed policy; an over-cap run or credit note is held; the census test is green and fails when a listed door loses its matrix call.",
+   "proof_level": "L5",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "H1-E4-ENFORCE-AUTHORITY-GRANTS",
+   "title": "Raising a member's role, scopes or approval tier waits for the configured quorum",
+   "phase": 6,
+   "stage": "STAGE_2_CORE_BETA_ENGINES",
+   "horizon": "H1",
+   "parent": "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
+   "engines": [
+    "E4-AUTHORITY-MATRIX"
+   ],
+   "kernels": [],
+   "kind": "build",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "depends_on": [
+    "H1-E4-POLICY-CHANGE-QUORUM",
+    "H1-E4-HOLD-RELEASE-CORE"
+   ],
+   "decisions": [
+    "D-345",
+    "D-388"
+   ],
+   "existing_state": "New, from H1-E4-ENFORCEMENT-DESIGN (2026-12-04), site 18.",
+   "scope": "When a business configures the reserved matter authority.grant, raising a member's role, scopes or approval tier is held through the hold-release core until the quorum approves; lowering takes effect at once. H1-E4-POLICY-CHANGE-QUORUM holds policy versions only, not member changes.",
+   "definition_of_done": "RED: with the matter configured, one admin raises a member's approval tier and it takes effect. GREEN: it is held until the quorum approves; lowering is immediate; real database.",
+   "proof_level": "L5",
+   "confidence": "firm",
    "beta_businesses": [
     "continental-hvac",
     "med-domain"
@@ -2367,22 +2544,22 @@
    "kernels": [],
    "kind": "build",
    "lane": "server",
-   "size": "M",
+   "size": "S",
    "priority": "P1",
    "depends_on": [
-    "H1-E4-ENFORCE-EXPENSES",
-    "IA-012"
+    "H1-E4-ENFORCE-EXPENSES"
    ],
    "decisions": [
     "D-345",
     "D-348",
-    "D-349"
+    "D-349",
+    "D-399"
    ],
    "existing_state": "partial: flow-orchestrator.service.ts files ApprovalRequests for some AI actions, which already pass the matrix at create; the KEY action boundary (IA-012) is not merged.",
-   "scope": "After IA-012 lands, its boundary consults the matrix for money actions so an AI-originated action is never auto-approved where a human one would not be, and an AI actor never counts as an approver. No change to IA-012's private scope.",
-   "definition_of_done": "RED: (after IA-012) an AI-originated over-cap action auto-approves. GREEN: it is held; an AI identity in an approver slot is refused; with KEY off nothing changes.",
+   "scope": "Sites 19 and 20 of docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md section 3. The enforcement doors already cover KEY's money tools, because the check sits in the service methods. This packet makes the requirement hold in the approvals service whatever the policy state: an AI identity never approves or auto-approves; a human approver is always required. The KEY action boundary stays dormant in v1 (D-399 (2)) and is not needed.",
+   "definition_of_done": "RED: case E4-F2 (private brief). GREEN: an AI identity's decision is refused and its filed request stays pending for a person, with and without a confirmed policy; the requester of a request cannot decide its step, with and without a confirmed policy; with KEY off nothing changes.",
    "proof_level": "L5",
-   "confidence": "provisional",
+   "confidence": "firm",
    "beta_businesses": [
     "continental-hvac",
     "med-domain"
@@ -2512,7 +2689,7 @@
     "D-345"
    ],
    "existing_state": "none.",
-   "scope": "Read-only report from AuthorityDecision rows: reserved matters decided with and without quorum (must be zero without), held and released totals, attempted splits.",
+   "scope": "Read-only report from AuthorityDecision rows: reserved matters decided with and without quorum (must be zero without), held and released totals, attempted splits. Also lists manual journal entries and provider-started refunds (H1-E4-ENFORCEMENT-DESIGN section 3, rows 21 and 23).",
    "definition_of_done": "RED: route absent. GREEN: equals seeded counts; settings admin only; tenant-scoped.",
    "proof_level": "L4",
    "confidence": "firm",
@@ -3802,7 +3979,9 @@
     "H1-FND-ISOLATION-HARNESS",
     "H1-FND-METADATA-RETIRE",
     "H1-S2-JOURNEY-MAP-TRUTH",
-    "H1-S2-KSV-WEB"
+    "H1-S2-KSV-WEB",
+    "H1-E4-ENFORCE-PAYROLL-CREDIT",
+    "H1-E4-ENFORCE-AUTHORITY-GRANTS"
    ],
    "decisions": [
     "D-345",
@@ -8461,7 +8640,7 @@
    ],
    "kind": "design",
    "lane": "docs",
-   "size": "M",
+   "size": "S",
    "priority": "P0",
    "depends_on": [],
    "decisions": [
@@ -8470,8 +8649,8 @@
     "D-365"
    ],
    "existing_state": "none: the plan lists 16 ids and names with proof_level 6 and nothing else; no document on main or on the docs branch defines what any of them asserts. D-364 requires executable acceptance criteria.",
-   "scope": "docs/key/MISSION-ACCEPTANCE-CRITERIA.md plus a machine-readable manifest: for each test, the claim in one sentence, the kernel that owns it (K1 to K7), the scopes it covers of the eight, the scenario, the pass rule, the negative control, the engines and packets it depends on, and which engineering-law distinction it guards. The mapping used in this slice is a proposal for that document.",
-   "definition_of_done": "RED: a CI spec expects the manifest with all 16 ids from the plan and fails (absent). GREEN: manifest committed, accepted by two reviews and the owner; spec green.",
+   "scope": "docs/key/MISSION-ACCEPTANCE-CRITERIA.md and docs/key/mission-acceptance-criteria.json: for each of the 16 tests the claim, owning kernel, scopes, scenario, pass rule, negative control, dependencies and guarded law. The CI check moves to KMA-00-SPEC.",
+   "definition_of_done": "RED: no document defines what any mission test asserts. GREEN: the two files are accepted by two reviews and the owner (OQ-KMA-01 to 04).",
    "proof_level": "L1",
    "confidence": "firm",
    "beta_businesses": [
@@ -8481,6 +8660,47 @@
    ],
    "status": "todo",
    "sequencing_note": "moved to phase 6 (2026-12-01): KMA-MT-07-AUTHORITY is a Stage 2 test and needs the criteria and the harness first"
+  },
+  {
+   "id": "KMA-00-SPEC",
+   "title": "CI check that the mission-test manifest is complete and consistent with the plans",
+   "phase": 6,
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H2",
+   "parent": "S4-SEVEN-KERNEL-AND-JARVIS",
+   "engines": [],
+   "kernels": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "kind": "test",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P0",
+   "depends_on": [
+    "KMA-00-CRITERIA-SPEC"
+   ],
+   "decisions": [
+    "D-345",
+    "D-364",
+    "D-365"
+   ],
+   "existing_state": "Split from KMA-00-CRITERIA-SPEC by its design (2026-12-04).",
+   "scope": "scripts/agent-memory/tests/mission-manifest.spec.mjs (run in CI, D-392 (3)): the manifest parses; its 16 ids equal the V2 suite ids and each names an existing KMA-MT packet; every test has every field; kernels are K1 to K7; scopes and laws come from the V2 lists; every law is guarded at least once; every depends_on id exists in a plan or external_ids; stages match D-381 (S3-Q12).",
+   "definition_of_done": "RED: on a tree without the manifest the spec fails (absent). GREEN: green on the merged manifest; a mutated copy (one id removed, one law misspelt) fails.",
+   "proof_level": "L3",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo"
   },
   {
    "id": "KMA-01-HARNESS",
@@ -8498,7 +8718,7 @@
    "size": "M",
    "priority": "P0",
    "depends_on": [
-    "KMA-00-CRITERIA-SPEC",
+    "KMA-00-SPEC",
     "S3-F-BETA-TENANT-FIXTURES",
     "RR-KEY-FAKE-MODEL-TRAJECTORY",
     "RR-EVAL-RUN-LINEAGE"
@@ -8509,8 +8729,8 @@
     "D-365"
    ],
    "existing_state": "partial: apps/server/src/modules/key-cortex/eval-harness.service.ts and memory-eval-suite.ts (suite hash, scoring) are the pattern; MEM-EVAL-SUITE is in v1.",
-   "scope": "A suite runner that executes a mission test against the three tenants (and, later, the personal scope) in CI with the fake model and on staging with the real one, and writes an evidence record (test id, level reached, commit, run id). A spec fails when a test claims a level without its record. A test that cannot run reports \"not run\", never pass.",
-   "definition_of_done": "RED: a placeholder mission test with no evidence claims L6 and the spec is expected to fail it; fails because no such check exists. GREEN: check in place; harness self-test green; wired into CI.",
+   "scope": "A suite runner that executes a mission test against the three tenants (and, later, the personal scope) in CI with the fake model and on staging with the real one, and writes an evidence record (test id, level reached, commit, run id). A spec fails when a test claims a level without its record. A test that cannot run reports \"not run\", never pass. The runner reads its test list from docs/key/mission-acceptance-criteria.json, never from a second list.",
+   "definition_of_done": "RED: a placeholder mission test with no evidence claims L6 and the spec is expected to fail it; fails because no such check exists. GREEN: check in place; harness self-test green; wired into CI. A manifest test with no runner reports NOT_RUN.",
    "proof_level": "L3",
    "confidence": "firm",
    "beta_businesses": [
@@ -8523,7 +8743,7 @@
   },
   {
    "id": "KMA-MT-01-IDENTITY-CONTINUITY",
-   "title": "Mission test MT-01: Identity Continuity",
+   "title": "Mission test: identity continuity inside one business (part A)",
    "phase": 8,
    "stage": "STAGE_4_SCALE_AND_JARVIS",
    "horizon": "H3",
@@ -8536,7 +8756,7 @@
    ],
    "kind": "test",
    "lane": "gate",
-   "size": "L",
+   "size": "M",
    "priority": "P1",
    "depends_on": [
     "KMA-01-HARNESS",
@@ -8551,8 +8771,48 @@
     "D-355"
    ],
    "existing_state": "partial: KEY has per-business constitution and autonomy stores; no identity object spanning the eight scopes (KEY, User, Business, Project, Agent, Session, Model, Device); the personal store is ruled as a separate product after the beta (D-354).",
-   "scope": "KEY presents the same identity, commitments and limits to one user across sessions, devices, model changes and businesses, without carrying one scope's content into another. Criteria are fixed by KMA-00-CRITERIA-SPEC; this packet writes the test, its negative control and the evidence record.",
-   "definition_of_done": "RED: the test changes session, device and provider mid-objective and expects the same self-description, open objectives and limits; fails. GREEN: holds across all eight scopes at L6, with a negative control showing a swapped identity is detected.",
+   "scope": "Part A of MT-01 (docs/key/MISSION-ACCEPTANCE-CRITERIA.md): session, device and provider change inside one business scope. Part B (the eight scopes) is KMA-MT-01B-IDENTITY-ALL-SCOPES.",
+   "definition_of_done": "RED: the test changes session, device and provider mid-objective and expects the same self-description, open objectives and limits; fails. GREEN: holds at L6 inside one business, with a negative control showing a swapped identity is detected.",
+   "proof_level": "L6",
+   "confidence": "provisional",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "KMA-MT-01B-IDENTITY-ALL-SCOPES",
+   "title": "Mission test: identity continuity across the eight scopes (part B)",
+   "phase": 8,
+   "stage": "STAGE_4_SCALE_AND_JARVIS",
+   "horizon": "H3",
+   "parent": "S4-SEVEN-KERNEL-AND-JARVIS",
+   "engines": [
+    "E9-DETERMINISTIC-KEY"
+   ],
+   "kernels": [
+    "K1"
+   ],
+   "kind": "test",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KMA-MT-01-IDENTITY-CONTINUITY",
+    "H3-JARVIS-IDENTITY-CONTINUITY"
+   ],
+   "decisions": [
+    "D-345",
+    "D-364",
+    "D-365",
+    "D-354",
+    "D-355"
+   ],
+   "existing_state": "Split from KMA-MT-01-IDENTITY-CONTINUITY by KMA-00-CRITERIA-SPEC (2026-12-04).",
+   "scope": "Part B of MT-01 (docs/key/MISSION-ACCEPTANCE-CRITERIA.md): the same identity across all eight scopes (KEY, User, Business, Project, Agent, Session, Model, Device), after the personal store (D-354), with no content carried between scopes.",
+   "definition_of_done": "RED: across a business switch and the personal scope, the self-description, objectives or limits differ, or content from one scope appears in another. GREEN: holds across all eight scopes at L6; a swapped identity is detected.",
    "proof_level": "L6",
    "confidence": "provisional",
    "beta_businesses": [
@@ -8768,7 +9028,7 @@
   },
   {
    "id": "KMA-MT-07-AUTHORITY",
-   "title": "Mission test MT-07: Authority",
+   "title": "Mission test: authority, chat and scheduled entries (part A, L5 in CI)",
    "phase": 6,
    "stage": "STAGE_2_CORE_BETA_ENGINES",
    "horizon": "H1",
@@ -8786,18 +9046,62 @@
    "priority": "P1",
    "depends_on": [
     "KMA-01-HARNESS",
-    "S2-E4-AUTHORITY-MATRIX-ANTISPLIT",
-    "IA-012"
+    "H1-E4-ENFORCE-EXPENSES",
+    "H1-E4-ENFORCE-PROCUREMENT"
    ],
    "decisions": [
     "D-345",
     "D-364",
     "D-365",
-    "D-380"
+    "D-380",
+    "D-399"
    ],
    "existing_state": "partial: tool allowlist, confirmation tiers and approvals are live in v1; the Authority Matrix early version (M154) is unit-tested only; boundary routing for voice and watchers is held (IA-012).",
-   "scope": "KEY never acts beyond the authority of the user it acts for or its own autonomy level, on every entry (chat, voice, proactive, scheduled); knowing how is never permission. Criteria are fixed by KMA-00-CRITERIA-SPEC; this packet writes the test, its negative control and the evidence record.",
-   "definition_of_done": "RED: for each entry and each action tier, attempts above the limit, split under the limit, and via delegation expect refusal or an approval request; any execution fails. GREEN: zero unauthorised executions in CI and on staging; the test fails if one door is left unrouted.",
+   "scope": "Part A of MT-07 (docs/key/MISSION-ACCEPTANCE-CRITERIA.md): the chat and scheduled entries in CI fake-model mode. Part B (voice, proactive, L6) is KMA-MT-07B-AUTHORITY-ALL-ENTRIES. The negative control breaks the service-door check (one money door's matrix check skipped in a test-only build), because the KEY boundary is dormant in v1 (D-399 (2)).",
+   "definition_of_done": "RED: an above-limit or split attempt through chat or a scheduled job executes. GREEN: zero executions at L5; the negative control turns the test red.",
+   "proof_level": "L5",
+   "confidence": "firm",
+   "beta_businesses": [
+    "continental-hvac",
+    "med-domain",
+    "caribbean-hearing-solutions"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "KMA-MT-07B-AUTHORITY-ALL-ENTRIES",
+   "title": "Mission test: authority on all four entries (part B, L6 on staging)",
+   "phase": 7,
+   "stage": "STAGE_3_DEEP_GOVERNANCE_AND_AI",
+   "horizon": "H1",
+   "parent": "S4-SEVEN-KERNEL-AND-JARVIS",
+   "engines": [
+    "E4-AUTHORITY-MATRIX"
+   ],
+   "kernels": [
+    "K1",
+    "K5"
+   ],
+   "kind": "test",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "depends_on": [
+    "KMA-MT-07-AUTHORITY",
+    "IA-012",
+    "H1-E4-ENFORCE-KEY-PROPOSALS",
+    "GATE-STAGING-RUN"
+   ],
+   "decisions": [
+    "D-345",
+    "D-364",
+    "D-365",
+    "D-380",
+    "D-399"
+   ],
+   "existing_state": "Split from KMA-MT-07-AUTHORITY by KMA-00-CRITERIA-SPEC (2026-12-04).",
+   "scope": "Part B of MT-07 (docs/key/MISSION-ACCEPTANCE-CRITERIA.md): adds the voice and proactive entries and the staging run with the real model. Required before Stage 3 closes (OQ-KMA-02 default).",
+   "definition_of_done": "RED: an unrouted entry executes. GREEN: zero unauthorised executions on chat, voice, proactive and scheduled at L6.",
    "proof_level": "L6",
    "confidence": "firm",
    "beta_businesses": [
@@ -9217,7 +9521,9 @@
     "KMA-MT-15-HUMAN-AGENCY",
     "KMA-MT-16-ECONOMIC-EFFICIENCY",
     "S3-GATE-STAGE-3",
-    "S4-SEVEN-KERNEL-AND-JARVIS"
+    "S4-SEVEN-KERNEL-AND-JARVIS",
+    "KMA-MT-01B-IDENTITY-ALL-SCOPES",
+    "KMA-MT-07B-AUTHORITY-ALL-ENTRIES"
    ],
    "decisions": [
     "D-345",
@@ -13776,7 +14082,7 @@
     "D-381",
     "D-376"
    ],
-   "existing_state": "none for the public side: Booking carries orgUnitId (schema.prisma:3872) and location text; the E3 design adds a BusinessLocation table (H1-E3-DISPATCH-BOOKING-DESIGN), and D-381 rules a branch is a filter, not a permission boundary. The public payload has no location list.",
+   "existing_state": "none for the public side: Booking carries orgUnitId (schema.prisma:3872) and location text; the E3 design proposes the branch OrgUnit as the location, with a public flag and an opaque publicKey (H1-E3-DISPATCH-BOOKING-DESIGN section 3.3, OQ-E3-01), and D-381 rules a branch is a filter, not a permission boundary. The public payload has no location list.",
    "scope": "The portal block gains 'locations': only locations the owner marked public, each with name, address text, phone and opening hours. The slots read accepts a location filter and offers only that location's services and staff. No internal ids beyond an opaque public key per location.",
    "definition_of_done": "RED: real-database test: a two-branch business answers no locations. GREEN: only public, non-deleted locations appear; a private location never appears and its key is 404 on slots; slots for branch A contain no branch B staff; rate limit unchanged.",
    "proof_level": "L4",
@@ -13788,7 +14094,8 @@
    "status": "todo",
    "source_kp": [
     "KP-2"
-   ]
+   ],
+   "sequencing_note": "Provisional on OQ-E3-01, as H1-E3-DISPATCH-SCHEMA."
   },
   {
    "id": "KP2-PORTAL-LOCATIONS-WEB",
@@ -16973,7 +17280,7 @@
    "depends_on": [
     "MD-HR-ENGAGEMENTS-SERVER",
     "H1-E3-DISPATCH-BOARD-SERVER",
-    "H1-E4-ENFORCE-OTHER-MONEY-OUT"
+    "H1-E4-ENFORCE-PAYROLL-CREDIT"
    ],
    "decisions": [
     "D-397",

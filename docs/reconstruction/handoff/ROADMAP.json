@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "e0f3ef2187f64c939d491ccbc4481fbe569b9116",
+  "v1_main_sha": "63782475a39cecb6e1a7a1e49fc7bf5d6b5c3485",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,8 +26,8 @@
   ]
  },
  "total": {
-  "points_remaining": 1152,
-  "points_done": 421.5,
+  "points_remaining": 1161.5,
+  "points_done": 425.5,
   "pct_done": 26.8
  },
  "milestones": [
@@ -63,9 +63,9 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 19,
-   "uncertain_done": 5,
-   "owner_questions_open": 16,
+   "in_flight": 16,
+   "uncertain_done": 7,
+   "owner_questions_open": 36,
    "window": {
     "earliest": "2026-12-04",
     "latest": "2026-12-04"
@@ -79,18 +79,18 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 66,
-   "packets_done": 276,
-   "points_remaining": 99,
+   "packets_remaining": 64,
+   "packets_done": 278,
+   "points_remaining": 95,
    "points_remaining_range": [
-    99,
-    99
+    95,
+    95
    ],
-   "points_done": 409,
-   "pct_done": 80.5,
+   "points_done": 413,
+   "pct_done": 81.3,
    "build_weeks": [
-    0.8,
-    2
+    0.7,
+    1.9
    ],
    "beta_weeks": [
     0,
@@ -107,8 +107,8 @@
     "The four-part gate passes: journeys A to L, owner test, sweep, release evidence (step 8)"
    ],
    "window": {
-    "earliest": "2026-12-10",
-    "latest": "2026-12-18"
+    "earliest": "2026-12-09",
+    "latest": "2026-12-17"
    }
   },
   {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 183,
+   "packets_remaining": 191,
    "packets_done": 4,
-   "points_remaining": 188.5,
+   "points_remaining": 195.5,
    "points_remaining_range": [
-    188.5,
-    188.5
+    195.5,
+    195.5
    ],
    "points_done": 4,
-   "pct_done": 2.1,
+   "pct_done": 2,
    "build_weeks": [
     1.5,
-    3.7
+    3.9
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-20",
-    "latest": "2027-01-13"
+    "earliest": "2026-12-19",
+    "latest": "2027-01-14"
    }
   },
   {
@@ -152,18 +152,18 @@
     6
    ],
    "key_stage": 2,
-   "packets_remaining": 175,
+   "packets_remaining": 181,
    "packets_done": 5,
-   "points_remaining": 280,
+   "points_remaining": 283.5,
    "points_remaining_range": [
-    280,
-    280
+    283.5,
+    283.5
    ],
    "points_done": 2.5,
    "pct_done": 0.9,
    "build_weeks": [
     2.2,
-    5.5
+    5.6
    ],
    "beta_weeks": [
     4,
@@ -204,11 +204,11 @@
     },
     {
      "id": "E3-FIELD-DISPATCH",
-     "packets": 36
+     "packets": 38
     },
     {
      "id": "E4-AUTHORITY-MATRIX",
-     "packets": 33
+     "packets": 36
     },
     {
      "id": "E5-BOARD-PACK",
@@ -235,41 +235,41 @@
     {
      "id": "K1",
      "name": "Tenant genesis and identity",
-     "packets": 2
+     "packets": 3
     },
     {
      "id": "K2",
      "name": "Human authority and organisation",
-     "packets": 1
+     "packets": 2
     },
     {
      "id": "K3",
      "name": "KEY authority and governance",
-     "packets": 1
+     "packets": 2
     },
     {
      "id": "K4",
      "name": "Business knowledge",
-     "packets": 1
+     "packets": 2
     },
     {
      "id": "K5",
      "name": "Capability fabric",
-     "packets": 2
+     "packets": 3
     },
     {
      "id": "K6",
      "name": "State transitions",
-     "packets": 1
+     "packets": 2
     },
     {
      "id": "K7",
      "name": "Time, events and workflow",
-     "packets": 2
+     "packets": 3
     }
    ],
    "decisions_open": 7,
-   "provisional": 33,
+   "provisional": 29,
    "gates": [
     "H1-S1-ROTATION-REHEARSAL",
     "H1-S1-GATE",
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-02",
-    "latest": "2027-04-17"
+    "earliest": "2027-02-01",
+    "latest": "2027-04-19"
    }
   },
   {
@@ -303,12 +303,12 @@
     7
    ],
    "key_stage": 4,
-   "packets_remaining": 185,
+   "packets_remaining": 186,
    "packets_done": 6,
-   "points_remaining": 332.5,
+   "points_remaining": 334.5,
    "points_remaining_range": [
-    332.5,
-    332.5
+    334.5,
+    334.5
    ],
    "points_done": 3.5,
    "pct_done": 1,
@@ -345,7 +345,7 @@
     },
     {
      "id": "E4-AUTHORITY-MATRIX",
-     "packets": 2
+     "packets": 3
     },
     {
      "id": "E5-BOARD-PACK",
@@ -368,7 +368,7 @@
     {
      "id": "K1",
      "name": "Tenant genesis and identity",
-     "packets": 5
+     "packets": 6
     },
     {
      "id": "K2",
@@ -383,7 +383,7 @@
     {
      "id": "K5",
      "name": "Capability fabric",
-     "packets": 7
+     "packets": 8
     },
     {
      "id": "K6",
@@ -415,8 +415,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-20",
-    "latest": "2027-07-29"
+    "earliest": "2027-03-19",
+    "latest": "2027-07-30"
    }
   },
   {
@@ -426,18 +426,18 @@
     8
    ],
    "key_stage": 7,
-   "packets_remaining": 136,
+   "packets_remaining": 137,
    "packets_done": 5,
-   "points_remaining": 252,
+   "points_remaining": 253,
    "points_remaining_range": [
-    230.5,
-    377
+    231.5,
+    378
    ],
    "points_done": 2.5,
    "pct_done": 1,
    "build_weeks": [
     1.8,
-    7.4
+    7.5
    ],
    "beta_weeks": [
     0,
@@ -470,14 +470,14 @@
     },
     {
      "id": "E9-DETERMINISTIC-KEY",
-     "packets": 8
+     "packets": 9
     }
    ],
    "kernels": [
     {
      "id": "K1",
      "name": "Tenant genesis and identity",
-     "packets": 39
+     "packets": 40
     },
     {
      "id": "K2",
@@ -511,7 +511,7 @@
     }
    ],
    "decisions_open": 7,
-   "provisional": 94,
+   "provisional": 95,
    "gates": [
     "KMA-99-SUITE-GATE",
     "H2-CONVERGENCE-ISOLATION-GATE",
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-01",
-    "latest": "2027-09-18"
+    "latest": "2027-09-21"
    }
   }
  ],
@@ -540,19 +540,19 @@
    "after": "M1",
    "key_stage": 1,
    "note": "An overlay: it reuses packets from M2 and M3, so it is not added to the programme total; its window starts after M1.",
-   "packets_remaining": 68,
+   "packets_remaining": 70,
    "packets_done": 1,
    "unknown_ids": [],
-   "points_remaining": 118.5,
+   "points_remaining": 119.5,
    "points_remaining_range": [
-    118.5,
-    118.5
+    119.5,
+    119.5
    ],
    "points_done": 0.5,
    "pct_done": 0.4,
    "build_weeks": [
     0.9,
-    2.3
+    2.4
    ],
    "beta_weeks": [
     2,
@@ -567,7 +567,7 @@
     "Every capability is general and configured per business (D-388)"
    ],
    "window": {
-    "earliest": "2026-12-30",
+    "earliest": "2026-12-29",
     "latest": "2027-01-31"
    }
   },
@@ -577,19 +577,19 @@
    "after": "M1",
    "key_stage": 1,
    "note": "An overlay: it shares packets with the healthcare beta and M3, so it is not added to the programme total. The clinical-app integration and full enterprise scope follow in phase 7.",
-   "packets_remaining": 82,
+   "packets_remaining": 85,
    "packets_done": 0,
    "unknown_ids": [],
-   "points_remaining": 132.5,
+   "points_remaining": 135.5,
    "points_remaining_range": [
-    132.5,
-    132.5
+    135.5,
+    135.5
    ],
    "points_done": 0,
    "pct_done": 0,
    "build_weeks": [
-    1,
-    2.6
+    1.1,
+    2.7
    ],
    "beta_weeks": [
     2,
