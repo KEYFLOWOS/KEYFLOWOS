@@ -1021,6 +1021,11 @@ jobs:
       - name: Check no v1 packet is named but not counted (G-ALIAS-5)
         run: node scripts/agent-memory/status.mjs --guard --ref HEAD
 
+      # Its spec runs in the Type Check job too, but that checkout is shallow, so there GA5-06 only proves the
+      # refusal. Here it also pins the rule against the record's 17 ids at f57b9667d.
+      - name: Check the G-ALIAS-5 rule on full history
+        run: node --test scripts/agent-memory/tests/status-recorded-delivery.spec.mjs
+
   # RR-CI-REQUIRED-JOBS-AGGREGATE (REC-ANTI-FAKE-GREEN, D-239): the one check
   # that is red when any gating job failed, was skipped or was cancelled.
   # scripts/ci/ci-verdict.spec.mjs pins the shape (a job added to this file
