@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-03 (with docs wave P28) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `84f5fd171`
-(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, P23 #434, P24 #435, P25 #436, P26 #437 and P27 #438, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+Last written: 2026-12-04 UTC (with docs wave P29) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
+a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `d4e188fa5`
+(waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, and P23 #434 to P28 #439, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -88,8 +88,8 @@ only this file.**
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N: CATALOG-1 server and web are on main and `pkt/V1-CATALOG-1-WEB` holds nothing main lacks; nine packets in
    order, section 6; build waits for the resume point);
-   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D for follow-up FU-AUDIT-DECISIONS-ADMIN-SCOPE (the four audit routes at
-   `REST-READ-SCOPE-CENSUS.md:861-864`, which RND-M section 6.2 leaves open); the review follow-ups in the ledger, each through R&D first (D-398).
+   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
+   FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
    the owner before anything that touches the server or credentials. The server address is never written on GitHub.
@@ -170,11 +170,11 @@ only this file.**
 
 ## 2. Rulings not yet on main
 
-None once docs wave P28 merges: it carries D-402 (#273 7395303509). Everything to D-401 is on main.
+None. Everything to D-402 is on main (docs wave P28, #439; ruling #273 7395303509, addendum 7395867834).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `84f5fd171`. The ledger holds every row; this table is the summary.
+Main is at `d4e188fa5`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -203,15 +203,24 @@ a default took it. Open on 2026-12-03:
   to OQ-N-05 (the recommended answers of RND-N section 8), OQ-IA012-R8-SCOPE (the one human-called route stays
   unpinned with follow-up FU-IA012-HUMAN-ROUTE-UNPINNED; social publishing and sequence enrolment are pinned when KEY
   starts them).
+- **Open, new on 2026-12-04:** OQ-AUDIT-ADMIN-R0-FIXTURE (one fixture line of a Release 0 bound suite; until ruled the
+  packet does not start), OQ-RND-P-01 (one AI action, one charge) and OQ-RND-P-02 (background AI work at a limit); the
+  last two have defaults that permit spend, so they wait for the owner and block packet B of RND-P (packet A, the
+  census, may proceed once P443 R3 is merged). The site-level detail of RND-P is in a private brief with the owner
+  (`RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md`), not in the repository.
 - **Open, new with D-402:** OQ-TG18C-TITLE-MANIFEST (may the amended Release 0 case change its title and manifest
-  string; restrictive default holds: untouched, R9 stops if the proof needs either; blocks IA-012 A). The private
+  string; restrictive default holds: untouched, R9 stops if the proof needs either; it does not block R9). The private
   brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` as first handed over recommended amending the retitled cases too; D-402
   rules the narrower reading (TG-18c only), and the brief was corrected and sent again.
 - **Standing rule for a new question with a default, until the owner answers:** a default that restricts holds now
   and a returning packet is reviewed against it; a default that permits or adds something waits. `NEXT.md` prints a
   count "on their default until ruled"; read it with this rule.
 - **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
-  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept.
+  (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers earlier commits of the
+  docs branch for wave P29, which held site-level detail of RND-P before a security review moved it to the private
+  brief (follow-up FU-DOCS-P29-ORPHAN-COMMITS; the Claude lane has the ids and gives them to the owner in chat).
+- **Lesson (2026-12-04):** a record about an unmetered or unguarded path is reviewed by the security lens BEFORE its
+  branch is pushed. A public branch cannot be unpublished; a rebuild only removes the ref.
 - **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
   well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
