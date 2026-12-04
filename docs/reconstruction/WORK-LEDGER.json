@@ -3734,9 +3734,11 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
-    "state": "needed"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Pass 2 (record section P2.5): packet STATUS-RECORDED-DELIVERY (gate, S) in two parts. Part 1, no ruling needed: a MOOT check with a ruling row that names the packet settles a todo packet (folds in FU-STATUS-MOOT-PACKETS; S0-SEC-LANE-DEPLOY on D-394), and guard G-ALIAS-5 'named but not counted' runs in --check on full history (17 ids on main today, 4 of them body-mention false positives cleared by NOT_FOUND). Part 2, only once OQ-ALIAS2-02 is ruled yes: a VERIFIED check in V1-VERIFICATION.json may carry delivered_by (PR, first-parent merge, commits), and status.mjs verifies each commit mechanically: in merge^1..merge^2 (or [merge] for a single-parent commit); not reverted; fix/feat/refactor/perf/ci/build, or docs for a docs-only write set; touches an own path-form path that no sibling (a plan id named by the merge message) holds; names no other plan id. It then counts it as recorded-delivery+verified (data: FU-VITEST-DECORATOR-METADATA #239 45d302ef6 e3741f5eb, FU-CI-MERGE-QUEUE #241 8dbcb03cb a217a9caf, RR-OWNER-RULINGS-RECORD #408 1be773a82 5e1404f2e). If ruled no: NOT_FOUND acknowledgements, closed by option E or an id-naming commit. RED SRD-01 to SRD-08 (SID-09 amended). S0-DEPENDABOT-FREEZE goes MOOT only after the owner answers OQ-ALIAS2-01 in a D row naming it"
    },
-   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title"
+   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title; R&D pass 2 (RND-STATUS-ID-ALIAS section P2, branch rnd/RND-STATUS-ID-ALIAS-2): delivered in PR #239 (merge 45d302ef6, fix e3741f5eb, whose body names the id); the same class covers FU-CI-MERGE-QUEUE, RR-OWNER-RULINGS-RECORD and all 8 Antigravity 'Starts next' items (candidates, definitions of done not re-checked)"
   },
   {
    "id": "FU-STATUS-ALIAS-GUARDS",
