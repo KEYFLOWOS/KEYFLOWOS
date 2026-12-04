@@ -441,7 +441,15 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
       '`S0-X` is moot-court material.',
       'Ruled: S0-X is moot.',
       '`S0-X` is Moot.',
+      // Security re-review of 6cfe4046: a capitalised word is not an id, a quoted sentence is not a ruling.
+      'If S0-A lands, S0-X stays. Otherwise, S0-X is moot.',
+      'Arguably, S0-X is moot.',
+      'No, S0-X is moot.',
+      'Codex proposed this. "S0-X is moot." Rejected.',
+      "Codex proposed this. 'S0-X is moot.' Rejected.",
     ].map((t) => [t, `| D-700 | ${t} | none |`]),
+    // A qualifier in the effect cell belongs to the same ruling.
+    ['a condition in the effect cell', '| D-700 | S0-X is moot | only if S0-A ships |'],
   ];
   for (const [why, row] of refused) assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700')), buildMap: mapWith(row) }), /moot/, why);
 });
@@ -486,6 +494,12 @@ test('SRD-05e (F2): section (g) is the exact heading outside fenced blocks, and 
   // A fence closes only on a bare marker at least as long as the opener (CommonMark): rows inside stay fenced.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith('````', '```', row, '````') }), /section \(g\)/);
   assert.throws(() => build(p, { verification: v, buildMap: mapWith('```', '```yaml', row, '```') }), /section \(g\)/);
+  // Security re-review of 6cfe4046: comments are scanned in order on a line; an indented (up to 3 spaces) heading
+  // closes (g); a closing fence indented 4 or more spaces does not close the fence.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('<!-- a --> <!-- b', row, '-->') }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('<!--', 'end --> <!-- again', row, '-->') }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('   ## (h) Judge dispositions', row) }), /section \(g\)/);
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith('```', '    ```', row, '```') }), /section \(g\)/);
   // A row under another ### heading in (g) is not a ruling.
   assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Notes') }), /section \(g\)/);
 });
