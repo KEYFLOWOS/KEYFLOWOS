@@ -2,14 +2,15 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "6508c64a6770ad702fd376772f6118ae00074447",
-  "main_commit_date": "2026-12-04T11:33:51Z",
+  "main_sha": "a84790b987967e7c13f2ecf100ef713ce52c3fe7",
+  "main_commit_date": "2026-12-04T11:44:33Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
    "docs/reconstruction/handoff/V1-VERIFICATION.json",
    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
    "docs/reconstruction/WORK-LEDGER.json (in_flight aliases)",
+   ".agent-control/waves/*.yaml (reviewed commits of each admitted wave merge)",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
@@ -41,7 +42,7 @@
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
    "The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin \"+refs/heads/pkt/*:refs/remotes/origin/pkt/*\" && node scripts/agent-memory/status.mjs --with-branches --stdout",
-   "via (STATUS-ID-ALIAS): \"ledger:<row>\" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other). A commit that names no id never counts (option D, OQ-ALIAS-04, is not applied).",
+   "via (STATUS-ID-ALIAS): \"ledger:<row>\" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). \"wave:<record>\" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.",
    "Reverts are detected from standard `Revert \"...\"` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.",
    "The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later."
   ]
@@ -51,14 +52,14 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 283,
-    "points": 419,
-    "pct_by_points": 73.4
+    "packets": 284,
+    "points": 421,
+    "pct_by_points": 73.8
    },
    "in-progress": {
-    "packets": 18,
-    "points": 30,
-    "pct_by_points": 5.3
+    "packets": 17,
+    "points": 28,
+    "pct_by_points": 4.9
    },
    "todo": {
     "packets": 95,
@@ -86,8 +87,8 @@
     "total": 7
    },
    "3": {
-    "done": 113,
-    "in-progress": 2,
+    "done": 114,
+    "in-progress": 1,
     "todo": 34,
     "total": 149
    },
@@ -130,8 +131,8 @@
     "total": 87
    },
    "launch": {
-    "done": 192,
-    "in-progress": 18,
+    "done": 193,
+    "in-progress": 17,
     "todo": 45,
     "total": 255
    },
@@ -147,13 +148,12 @@
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 102,
-   "code-commit-subject": 8,
+   "code-commit-subject": 9,
    "code-commit-one-side+verified+journey-red": 1,
    "prior-status-file+partial": 1,
    "compacted-commit+journey-red": 1,
    "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
-   "code-commit-one-side": 1,
    "no-evidence": 61,
    "compacted-tests-only": 2
   },
@@ -549,7 +549,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-12-02T23:06:49Z",
+   "ready_since": "2026-12-03T01:59:10Z",
    "stalled": false
   },
   {
@@ -1151,7 +1151,7 @@
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-12-02T23:06:49Z",
+   "ready_since": "2026-12-03T01:59:10Z",
    "stalled": false
   },
   {
@@ -4139,7 +4139,11 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
+    "d32bd57e",
     "8941c65d"
+   ],
+   "via": [
+    "wave:v1-wave-m216"
    ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
@@ -5130,25 +5134,24 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side",
+   "status": "done",
+   "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
+    "4cad8222",
     "0ee9b7c1",
     "45848c7c",
     "13f3825d"
    ],
-   "missing_sides": [
-    "web"
-   ],
    "via": [
-    "ledger:P106-GENOME-SERVER"
+    "ledger:P106-GENOME-SERVER",
+    "wave:v1-genome-web"
    ],
    "depends_on": [
     "FU-GENOME-REVENUE-CLASSIFIER"
    ],
    "title": "The genome's other surfaces show finance and sales scores and rows only to revenue readers",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-PROPOSAL-REVENUE-SIGHT",
