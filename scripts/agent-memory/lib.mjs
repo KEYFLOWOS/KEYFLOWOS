@@ -185,7 +185,8 @@ export const WAVES_DIR = '.agent-control/waves/';
 
 /**
  * Option D: for each plan packet, the wave routes that can count for it: { name, shas: Set, siblings }. A wave counts
- * for X when its record lists X (siblings []) or an alias token of X (the token's siblings). Docs waves are skipped.
+ * for X when its record lists X or an alias token of X; siblings are the other plan packets the record resolves to.
+ * Docs waves are skipped.
  * `waves`: [{ name, kind?, packets: [...], commits: [sha...] }], the reviewed commits already resolved from git.
  */
 export function waveRoutesByPacket(waves, packets, aliasesById) {
@@ -195,14 +196,13 @@ export function waveRoutesByPacket(waves, packets, aliasesById) {
     const listed = new Set(Array.isArray(w?.packets) ? w.packets : []);
     const shas = new Set((w?.commits ?? []).map((x) => String(x).toLowerCase()));
     if (!listed.size || !shas.size) continue;
-    for (const p of packets) {
-      let siblings = null;
-      if (listed.has(p.id)) siblings = [];
-      else {
-        const hits = (aliasesById.get(p.id) ?? []).filter((a) => listed.has(a.token));
-        if (hits.length) siblings = hits.some((a) => !a.siblings.length) ? [] : [...new Set(hits.flatMap((a) => a.siblings))].sort();
-      }
-      if (siblings) out.set(p.id, [...(out.get(p.id) ?? []), { name: w.name, shas, siblings }]);
+    // Every plan packet the record resolves to, directly or through a ledger alias. They are each other's siblings
+    // (review 2, F1): a commit counts for one of them only through a write-set path none of the others holds, so a
+    // commit naming or touching another listed packet's work cannot read done for this one.
+    const resolved = packets.filter((p) => listed.has(p.id) || (aliasesById.get(p.id) ?? []).some((a) => listed.has(a.token))).map((p) => p.id);
+    for (const id of resolved) {
+      const siblings = resolved.filter((x) => x !== id).sort();
+      out.set(id, [...(out.get(id) ?? []), { name: w.name, shas, siblings }]);
     }
   }
   return out;

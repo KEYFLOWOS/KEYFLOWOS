@@ -73,7 +73,9 @@ export function readWaves(root, ref) {
     }
     const packets = Array.isArray(rec?.packets) ? rec.packets.filter((x) => typeof x === 'string') : [];
     const name = f.slice(WAVES_DIR.length).replace(/\.yaml$/, '');
-    return { name, ...(rec?.kind ? { kind: rec.kind } : {}), packets, commits: reviewedWaveCommits(root, firstParent, rec?.wave_branch, rec?.reviewed_head) };
+    // A record counts only for the wave its file is named after (review 2, F2: otherwise via would name another wave).
+    const commits = rec?.wave_branch === `wave/${name}` ? reviewedWaveCommits(root, firstParent, rec.wave_branch, rec?.reviewed_head) : [];
+    return { name, ...(rec?.kind ? { kind: rec.kind } : {}), packets, commits };
   });
 }
 
