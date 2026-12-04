@@ -496,8 +496,8 @@ export default function QuotesPanel({
 
   async function handleSaveQuote() {
     if (!businessId) return;
-    // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): a quote is to someone; say so at the client field and send nothing.
     setQuoteSaveError(null);
+    // SWP-QUOTE-COMPOSER-CONTACT (BUG-095): a quote is to someone; say so at the client field and send nothing.
     if (!quoteForm.contactId) { setQuoteContactError("Choose a client for this quote."); return; }
     // FU-QUOTE-EDIT-SAVE (C, D): the lines sent are the described ones. A 0.00 line is a line ("Free delivery"): the
     // filter was price > 0, which deleted it on any edit and sent nothing at all for a draft of free lines. A line
