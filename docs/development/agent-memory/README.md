@@ -99,6 +99,7 @@ must be enough to rebuild every derived projection, and a projection links to au
 | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | Checkpoint, hand-written: only what cannot be generated | The orchestrator, on every event (section 5) |
 | `docs/reconstruction/handoff/V1-STATUS.json`, `V1-STATUS.md` | Derived, GENERATED: status of every packet, counts, critical path, ready list | `node scripts/agent-memory/status.mjs` |
 | `docs/reconstruction/handoff/BOARD.md` | Derived, GENERATED: the V1 board (who does what next) from `WORK-LEDGER.json`, with the control-room issue from `scripts/agent-control/control-room.json`. It is meant to replace the hand-kept board on branch `coord/board`; nobody hand-edits it. Not yet: `programme-status.mjs` reads `coord/board` and parses the hand-kept board's `| P123 |` rows; the generated board keeps only the few in-flight rows that carry a P number, in another column layout, so a copy would drop or misread those counts (FU-BOARD-PROGRAMME-STATUS-SOURCE). Run `status.mjs` before `board.mjs`: the board embeds the V1-STATUS main sha | `node scripts/agent-memory/board.mjs` |
+| `docs/reconstruction/handoff/MASTER-TIMELINE.json`, `MASTER-TIMELINE.md`, `PACKET-MAP.md` | Derived, GENERATED (D-405): every packet of every plan in milestone and dependency order with its readiness, and the same packets by app and code area | `node scripts/agent-memory/master-timeline.mjs` |
 | `docs/reconstruction/V1-HANDOFF-2026-11-20.md`, `handoff/V1-STATUS-2026-11-20.json` | Dated records (20 Nov). Still the reference for build rules and local setup; their counts are superseded by `V1-STATUS.md` | Nobody: do not edit |
 
 Order of authority when two disagree: active control-room ruling (issue #273; archived predecessor: #80), then `BUILD-MAP-001.md` and the plan, then the state file,
@@ -174,6 +175,8 @@ node scripts/agent-memory/status.mjs                        # regenerate V1-STAT
 node scripts/agent-memory/status.mjs --check                # exit 1 when the committed status is stale
 node scripts/agent-memory/board.mjs                         # regenerate handoff/BOARD.md from WORK-LEDGER.json (run status.mjs first)
 node scripts/agent-memory/board.mjs --check                 # exit 1 when the committed BOARD.md is stale
+node scripts/agent-memory/master-timeline.mjs               # regenerate handoff/MASTER-TIMELINE.json, MASTER-TIMELINE.md and PACKET-MAP.md (run status.mjs and roadmap.mjs first)
+node scripts/agent-memory/master-timeline.mjs --check       # exit 1 when those three files are stale; no workflow runs it yet (FU-TIMELINE-CHECK-IN-CI), so run it in every docs wave
 node --test scripts/agent-memory/tests/*.spec.mjs           # the scripts' own tests
 ```
 
