@@ -52,8 +52,9 @@ interface Order {
    */
   total: number | null;
   /**
-   * SWP-STORE-OPS-WEB (BUG-105): the currency the order was placed in (MarketplaceOrder.currency, the business
-   * currency at checkout). Absent with the money when it is withheld.
+   * SWP-STORE-OPS-WEB (BUG-105): the currency the order's amounts are stored in (MarketplaceOrder.currency, which
+   * checkout stamps from the ordered products' currency), so a stored amount never prints under another code. Absent
+   * with the money when it is withheld.
    */
   currency: string | undefined;
   moneyWithheld: boolean;

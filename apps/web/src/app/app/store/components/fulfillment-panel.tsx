@@ -190,8 +190,9 @@ export function FulfillmentPanel({
   return (
     <div className="space-y-4">
       {/*
-        SWP-STORE-OPS-WEB (BUG-104): the card says which order it is. The total prints only when the order was served
-        with its money (FU-STORE-ORDERS-MONEY-SCOPE), in the order's currency (BUG-105).
+        SWP-STORE-OPS-WEB (BUG-104): the card says which order it is. The total prints only when the order carries its
+        money, in the order's currency (BUG-105). The caller must pass an order from a money-scoped read
+        (FU-STORE-ORDERS-MONEY-SCOPE): operations-mode.tsx reads GET /site/businesses/:b/orders.
       */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
