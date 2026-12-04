@@ -177,6 +177,16 @@ async function openDrawer(page: Page): Promise<string> {
 
 const isChatPost = (r: Request) => r.method() === "POST" && /\/ai\/businesses\/[^/]+\/(flow\/)?chat(\/stream)?$/.test(new URL(r.url()).pathname);
 
+/**
+ * Deep think's own route (D-402 (8), OQ-N-05): one GET to the reasoning stream with the text in the query
+ * (use-key-cognition.ts). Accepted for the Deep think leg only, and only when its `text` is exactly the typed text.
+ */
+const isDeepThinkStreamCarrying = (r: Request, text: string) => {
+  if (r.method() !== "GET") return false;
+  const url = new URL(r.url());
+  return /\/cortex\/conscious\/stream$/.test(url.pathname) && url.searchParams.get("text") === text;
+};
+
 /** Today for a fresh owner, settled; the drawer is left as the page leaves it (it may open by itself: K2 reports that). */
 async function openToday(page: Page): Promise<void> {
   await page.goto("/app/command-center");
@@ -397,10 +407,12 @@ test.describe("journey K: ask KEY (optional)", () => {
         const text = `who owes me (${way} ${stamp()})`;
         await expect(box, "KEY's message box").toBeEditable({ timeout: 15_000 });
         await box.fill(text);
-        const posted = page.waitForRequest((r) => isChatPost(r) && (r.postData() ?? "").includes(text), { timeout: 10_000 }).then(() => true).catch(() => false);
+        const carries = (r: Request) =>
+          (isChatPost(r) && (r.postData() ?? "").includes(text)) || (way === "Deep think" && isDeepThinkStreamCarrying(r, text));
+        const posted = page.waitForRequest(carries, { timeout: 10_000 }).then(() => true).catch(() => false);
         const pressed = await send().then(() => "").catch((e: Error) => e.message.split("\n")[0]);
         expect.soft(pressed, `${way} can be used in the KEY drawer`).toBe("");
-        expect.soft(await posted, `${way} posts '${text}' to KEY's chat (BUG-040: Send and Deep think send nothing)`).toBe(true);
+        expect.soft(await posted, `${way} sends '${text}' to KEY (${way === "Deep think" ? "its reasoning stream or " : ""}the chat; BUG-040: Send and Deep think send nothing)`).toBe(true);
         await page.waitForTimeout(1_000);
       });
     }
@@ -422,7 +434,8 @@ test.describe("journey K: ask KEY (optional)", () => {
         await page.waitForTimeout(10_000);
         const during = lists.length - before;
         test.info().annotations.push({ type: "session-lists", description: `open ${round}: ${during} GET .../flow/sessions in 10 s` });
-        expect.soft(during, `session-list requests during open ${round} (BUG-043: a loop, hundreds in 30 s)`).toBe(1);
+        // D-399 (4), OQ-JRN-04: at most one per open (P433 loads sessions when the chat shell mounts, not on each open).
+        expect.soft(during, `session-list requests during open ${round} (BUG-043: a loop, hundreds in 30 s)`).toBeLessThanOrEqual(1);
         await closeDrawer(page);
         await page.waitForTimeout(1_000);
       });
