@@ -2,15 +2,13 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "2ae60df12f03567de10e0fbceb5a3546ad781b64",
-  "main_commit_date": "2026-12-04T12:19:36Z",
+  "main_sha": "97e2002b841e651b6b6100ddb4e21225e7cf0fff",
+  "main_commit_date": "2026-12-04T11:36:50Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
    "docs/reconstruction/handoff/V1-VERIFICATION.json",
    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-   "docs/reconstruction/WORK-LEDGER.json (in_flight aliases)",
-   ".agent-control/waves/*.yaml (reviewed commits of each admitted wave merge)",
    "git log fa4eb1f3^..main (commits, bodies & changed files)"
   ],
   "how_status_is_derived": {
@@ -20,7 +18,7 @@
    "reverted": "todo: the packet had a matching FIX/compacted commit that was subsequently reverted and not re-landed. Certain.",
    "prior-status-file": "done or todo as V1-STATUS-2026-11-20.json recorded it (\"merged-main\" or \"todo\"). Certain for done; todo means no later evidence was found.",
    "prior-status-file+wave-2b-commit": "done: the prior file said \"wave-2b\" and the wave 2b commit is on main. Certain.",
-   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id (or a ledger alias of it), or is a reviewed commit of an admitted wave merge whose record lists the packet (see via), and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
+   "code-commit-subject": "done: an un-reverted fix/feat commit on main names the packet id and touches overlapping product files, but not in the compacted form. UNCERTAIN: the commit may be a partial or a repair.",
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
    "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
    "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
@@ -42,7 +40,6 @@
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
    "The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin \"+refs/heads/pkt/*:refs/remotes/origin/pkt/*\" && node scripts/agent-memory/status.mjs --with-branches --stdout",
-   "via (STATUS-ID-ALIAS): \"ledger:<row>\" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). \"wave:<record>\" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.",
    "Reverts are detected from standard `Revert \"...\"` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.",
    "The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later."
   ]
@@ -52,9 +49,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 284,
-    "points": 421,
-    "pct_by_points": 73.8
+    "packets": 282,
+    "points": 417,
+    "pct_by_points": 73.1
    },
    "in-progress": {
     "packets": 17,
@@ -62,9 +59,9 @@
     "pct_by_points": 4.9
    },
    "todo": {
-    "packets": 95,
-    "points": 121.5,
-    "pct_by_points": 21.3
+    "packets": 97,
+    "points": 125.5,
+    "pct_by_points": 22
    }
   },
   "by_step": {
@@ -87,9 +84,9 @@
     "total": 7
    },
    "3": {
-    "done": 114,
+    "done": 112,
     "in-progress": 1,
-    "todo": 34,
+    "todo": 36,
     "total": 149
    },
    "4": {
@@ -131,9 +128,9 @@
     "total": 87
    },
    "launch": {
-    "done": 193,
+    "done": 191,
     "in-progress": 17,
-    "todo": 45,
+    "todo": 47,
     "total": 255
    },
    "follow-on": {
@@ -148,13 +145,13 @@
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 102,
-   "code-commit-subject": 9,
+   "code-commit-subject": 7,
    "code-commit-one-side+verified+journey-red": 1,
    "prior-status-file+partial": 1,
    "compacted-commit+journey-red": 1,
-   "code-commit-subject+partial": 8,
-   "code-commit-one-side+partial": 6,
-   "no-evidence": 61,
+   "code-commit-subject+partial": 5,
+   "code-commit-one-side+partial": 9,
+   "no-evidence": 63,
    "compacted-tests-only": 2
   },
   "uncertain": [
@@ -164,12 +161,10 @@
    "SWP-CALENDAR-TRUTH",
    "SWP-STORE-PUBLIC-POLISH",
    "KEY-TOOL-DOMAIN-HIDE",
-   "FU-GENOME-SURFACES-REVENUE",
-   "FU-BOOKING-PAGE-PAYMENT-METHOD",
-   "RR-KEY-SAFETY-POLICY"
+   "FU-BOOKING-PAGE-PAYMENT-METHOD"
   ],
-  "todo_with_dependencies_met": 58,
-  "todo_with_dependencies_met_launch": 23,
+  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met_launch": 25,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
@@ -323,6 +318,18 @@
    "unblocks": 1,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
+  },
+  {
+   "id": "FU-GENOME-SURFACES-REVENUE",
+   "step": 3,
+   "priority": "P0",
+   "size": "M",
+   "lane": "both",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-22T06:44:33Z",
+   "stalled": false
   },
   {
    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
@@ -586,6 +593,18 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-26T21:05:17Z",
+   "stalled": false
+  },
+  {
+   "id": "RR-KEY-SAFETY-POLICY",
+   "step": 3,
+   "priority": "P2",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-23T07:54:10Z",
    "stalled": false
   },
   {
@@ -1011,6 +1030,18 @@
    "stalled": true
   },
   {
+   "id": "FU-GENOME-SURFACES-REVENUE",
+   "step": 3,
+   "priority": "P0",
+   "size": "M",
+   "lane": "both",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-22T06:44:33Z",
+   "stalled": false
+  },
+  {
    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
    "step": 3,
    "priority": "P1",
@@ -1165,6 +1196,18 @@
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
+  },
+  {
+   "id": "RR-KEY-SAFETY-POLICY",
+   "step": 3,
+   "priority": "P2",
+   "size": "M",
+   "lane": "server",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 0,
+   "ready_since": "2026-11-23T07:54:10Z",
+   "stalled": false
   },
   {
    "id": "RR-INDEX-COVERAGE-REPORT",
@@ -3375,11 +3418,7 @@
    "derived_from": "code-commit-subject",
    "uncertain": true,
    "evidence": [
-    "59525b07",
-    "61318ce0"
-   ],
-   "via": [
-    "ledger:V1-BOOKING-CANCEL-TRUTH"
+    "59525b07"
    ],
    "depends_on": [
     "W11-WEB-INVENTORY-REFUSALS"
@@ -3794,15 +3833,14 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "derived_from": "code-commit-one-side+partial",
    "uncertain": false,
    "evidence": [
-    "f899b6a3",
     "46b06599",
     "02590bc9"
    ],
-   "via": [
-    "ledger:PLAN-TABLE-WEB"
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "QUICK-SALE-SERVER",
@@ -5130,24 +5168,15 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
-   "evidence": [
-    "4cad8222",
-    "0ee9b7c1",
-    "45848c7c",
-    "13f3825d"
-   ],
-   "via": [
-    "ledger:P106-GENOME-SERVER",
-    "wave:v1-genome-web"
-   ],
+   "status": "todo",
+   "derived_from": "no-evidence",
+   "uncertain": false,
+   "evidence": [],
    "depends_on": [
     "FU-GENOME-REVENUE-CLASSIFIER"
    ],
    "title": "The genome's other surfaces show finance and sales scores and rows only to revenue readers",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "FU-PROPOSAL-REVENUE-SIGHT",
@@ -5870,15 +5899,14 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "derived_from": "code-commit-one-side+partial",
    "uncertain": false,
    "evidence": [
-    "a383224d",
     "4ee0d2ae",
     "6dfb89d6"
    ],
-   "via": [
-    "ledger:FU-REMINDER-HONESTY-WEB"
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-SEND-REMINDER-SERVER-GATE"
@@ -5946,23 +5974,15 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
-   "evidence": [
-    "4ce9fe83",
-    "ae8d5f64",
-    "86c115ef",
-    "9e0f10a4"
-   ],
-   "via": [
-    "ledger:P161"
-   ],
+   "status": "todo",
+   "derived_from": "no-evidence",
+   "uncertain": false,
+   "evidence": [],
    "depends_on": [
     "RR-REDACTION-BY-CONTENT"
    ],
    "title": "KEY cortex input-safety check becomes an explicit, versioned policy: every rule class is evaluated, each finding class maps to an action, and a missing or throwing checker withholds tools instead of passing the query",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "RR-UNTRUSTED-CONTENT-FENCE",
@@ -7682,14 +7702,13 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "derived_from": "code-commit-one-side+partial",
    "uncertain": false,
    "evidence": [
-    "122ec559",
     "ca760763"
    ],
-   "via": [
-    "ledger:FU-STORE-ORDERS-MONEY-SCOPE-WEB"
+   "missing_sides": [
+    "web"
    ],
    "depends_on": [
     "FU-SITE-ANALYTICS-REVENUE-SCOPE"
