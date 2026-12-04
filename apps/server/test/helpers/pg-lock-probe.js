@@ -110,8 +110,8 @@ export async function lockWaitersBehind(run, holderPid) {
  *  - it waits on exactly one lock, of a type in `spec.waitsOn` (a waited tuple
  *    lock must be on `spec.relation`);
  *  - it holds `spec.holds` on `spec.relation`;
- *  - it is at a row lock (holds or waits for a tuple lock on `spec.relation`)
- *    exactly when `spec.atRowLock` says so.
+ *  - with `spec.atRowLock`, it holds or waits for a tuple lock on
+ *    `spec.relation`; without, it holds or waits for no tuple lock at all.
  * The last test is what tells an INSERT waiter (no tuple lock) from a backend
  * whose transaction wrote the table earlier and now waits on a row lock.
  * @param {Array<{ locktype: string, relation: string | null, mode: string, granted: boolean }>} locks
@@ -128,8 +128,10 @@ export function matchesLockMode(locks, spec) {
   if (w.locktype === 'tuple' && w.relation !== spec.relation) return false;
   const holds = locks.some((l) => l.granted && l.locktype === 'relation' && l.relation === spec.relation && l.mode === spec.holds);
   if (!holds) return false;
-  const atRowLock = locks.some((l) => l.locktype === 'tuple' && l.relation === spec.relation);
-  return atRowLock === spec.atRowLock;
+  // At a row lock of the relation; and a backend not at a row lock holds or
+  // waits for no tuple lock at all (its transactionid wait names no table).
+  if (spec.atRowLock) return locks.some((l) => l.locktype === 'tuple' && l.relation === spec.relation);
+  return !locks.some((l) => l.locktype === 'tuple');
 }
 
 /**
@@ -228,6 +230,8 @@ export function sampleConfirmedHolders({ run, pids, states = IDLE_IN_TRANSACTION
       await new Promise((r) => setTimeout(r, intervalMs));
     }
   })();
+  // A sampling error is rethrown by stop(); until then it is not an unhandled rejection.
+  loop.catch(() => undefined);
   /** @type {Promise<{ samples: number, holders: string[] }> | undefined} */
   let stopped;
   return {

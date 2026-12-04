@@ -13,7 +13,8 @@
  * locks.
  *
  * WHAT IS SCANNED. Every .ts, .js and .mjs file under apps/server/test (the
- * TypeScript AST; string, template and regular-expression literals):
+ * TypeScript AST; string, template and regular-expression literals; a `+`
+ * chain and a template's same-file string constants are read as one statement):
  *   1. MIXED: a SQL literal naming pg_blocking_pids and pg_stat_activity and one
  *      of its state, query or wait_event* columns. Allowed only in the helper,
  *      or in a file on MIXED_PROBE_ALLOW_LIST (file -> number of statements).
@@ -117,10 +118,50 @@ interface FileScan {
   prismaRegexes: Array<{ name: string; line: number }>;
 }
 
-function literalText(node: ts.Node): string | null {
+/**
+ * The SQL text of a literal, a template (a substituted same-file string
+ * constant is read in place; anything else reads as `$X`) or a `+` chain with
+ * at least one literal part. Null for anything else.
+ */
+function sqlText(node: ts.Node, consts: ReadonlyMap<string, string>): string | null {
+  if (ts.isParenthesizedExpression(node)) return sqlText(node.expression, consts);
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isTemplateExpression(node)) return node.head.text + node.templateSpans.map((s) => ` $X ${s.literal.text}`).join('');
+  if (ts.isTemplateExpression(node)) {
+    return node.head.text + node.templateSpans
+      .map((s) => ` ${ts.isIdentifier(s.expression) ? consts.get(s.expression.text) ?? '$X' : '$X'} ${s.literal.text}`)
+      .join('');
+  }
+  if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    const parts: ts.Expression[] = [];
+    const flatten = (e: ts.Expression): void => {
+      if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+        flatten(e.left);
+        flatten(e.right);
+      } else {
+        parts.push(e);
+      }
+    };
+    flatten(node);
+    const texts = parts.map((p) => sqlText(p, consts));
+    if (texts.every((t) => t === null)) return null;
+    return texts.map((t, i) => t ?? (ts.isIdentifier(parts[i]) ? consts.get((parts[i] as ts.Identifier).text) ?? ' $X ' : ' $X ')).join('');
+  }
   return null;
+}
+
+/** Same-file `const NAME = <SQL text>` declarations, in source order. */
+function stringConstants(sf: ts.SourceFile): Map<string, string> {
+  const consts = new Map<string, string>();
+  const visit = (node: ts.Node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
+      && ts.isVariableDeclarationList(node.parent) && (node.parent.flags & ts.NodeFlags.Const) !== 0) {
+      const text = sqlText(node.initializer, consts);
+      if (text !== null) consts.set(node.name.text, text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return consts;
 }
 
 function enclosingName(node: ts.Node): string {
@@ -135,13 +176,14 @@ function enclosingName(node: ts.Node): string {
 export function scanSource(fileName: string, text: string): FileScan {
   const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
   const out: FileScan = { mixed: [], probe: false, prismaRegexes: [] };
+  const consts = stringConstants(sf);
   const line = (n: ts.Node) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
   const visit = (node: ts.Node) => {
     if (node.kind === ts.SyntaxKind.RegularExpressionLiteral) {
       if (PRISMA_QUOTED.test(node.getText(sf))) out.prismaRegexes.push({ name: enclosingName(node), line: line(node) });
       return;
     }
-    const sql = literalText(node);
+    const sql = sqlText(node, consts);
     if (sql !== null) {
       if (BLOCKING.test(sql)) {
         out.probe = true;
