@@ -508,8 +508,8 @@ describe("readBookingWhen", () => {
     ["tomorrow 10:30am", { date: "2026-12-03", time: "10:30" }],
     ["today at 14:00", { date: "2026-12-02", time: "14:00" }],
     ["next wednesday 9am", { date: "2026-12-09", time: "09:00" }],
-    // 12/10 is 12 October or 10 December: not guessed, the owner picks it.
-    ["on 12/10 at 4 pm", { date: null, time: "16:00" }],
+    // 12/10 could be 12 October or 10 December: read as DD/MM since owner ruling D-404 (OQ-KPB-01).
+    ["on 12/10 at 4 pm", { date: "2027-10-12", time: "16:00" }],
     ["on 20/12", { date: "2026-12-20", time: null }],
     ["15 Dec, noon", { date: "2026-12-15", time: "12:00" }],
     ["sometime soon", { date: null, time: null }],
@@ -655,5 +655,30 @@ describe("review round 1: the manual New invoice still totals by hand under KEY_
     fireEvent.change(lineNumbers()[3], { target: { value: "50" } });
     await waitFor(() => expect(screen.getAllByText(/250\.00/).length).toBeGreaterThan(0));
     expect(pasteBox()).toBeNull();
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS (owner ruling D-404 (6); round-2 nits)     */
+/* ------------------------------------------------------------------ */
+
+describe("OQ-KPB-01 (D-404): an ambiguous numeric date reads as DD/MM", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    ["can I come 03/04?", "2027-04-03"], // 3 April, not 4 March
+    ["on 05/12 please", "2026-12-05"], // 5 December
+    ["on 11/12", "2026-12-11"],
+    ["on 1/12", "2027-12-01"], // 1 December has passed this year: next year's
+    // Unambiguous forms are unchanged: the number over 12 is the day.
+    ["on 13/04", "2027-04-13"],
+    ["on 04/13", "2027-04-13"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+
+  it("still refuses an impossible date", () => {
+    expect(readBookingWhen("on 31/04", wed).date).toBeNull(); // April has 30 days
+    expect(readBookingWhen("on 30/02", wed).date).toBeNull();
+    expect(readBookingWhen("on 00/04", wed).date).toBeNull();
   });
 });
