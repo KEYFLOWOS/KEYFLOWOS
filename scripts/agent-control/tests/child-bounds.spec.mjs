@@ -14,7 +14,9 @@
  *      listener, no `once(<child>, 'exit')`, no `await <x>.exited`. Stop a child with stopChild;
  *   3. every test( in tests/windows/*.spec.mjs passes an options object with `timeout`. A test's timer can only
  *      end an async test whose event loop is free (worker-lock's live workers); a synchronous test is bounded by
- *      rule 1's timeouts and by the runner's --test-timeout on its file.
+ *      rule 1's timeouts and by the runner's --test-timeout on its file;
+ *   4. no sync call's `.status` is read straight off the call: a call that timed out has status null, and
+ *      `spawnSync(...).status === 0` would read the timeout as a "no" that a negative assertion accepts.
  * Over the rest of scripts/agent-control/tests (every .mjs, recursively), the calls of rule 1 without `timeout`
  * equal UNBOUNDED_CHILD_CALLS_CEILING: more fails, fewer fails too with the number to lower it to. The ceiling is
  * a shrink-only gate ledger in scripts/os/ledger-sizes.mjs (agent_control.unbounded_child_calls), so raising it
@@ -37,6 +39,7 @@ import { EventEmitter } from 'node:events';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stopChild } from './helpers/stop-child.mjs';
+import { yesNo } from './helpers/powershell.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const TESTS = 'scripts/agent-control/tests';
@@ -152,7 +155,7 @@ function calls(src, re) {
     const open = m.index + m[0].length - 1;
     const close = closeOf(masked, open);
     if (close < 0) throw new Error(`unbalanced call at line ${lineOf(src, m.index)}: ${m[0]}`);
-    found.push({ name: m[0].replace(/\s*\($/, ''), at: m.index, line: lineOf(src, m.index), args: masked.slice(open + 1, close), plainArgs: plain.slice(open + 1, close) });
+    found.push({ name: m[0].replace(/\s*\($/, ''), at: m.index, line: lineOf(src, m.index), args: masked.slice(open + 1, close), plainArgs: plain.slice(open + 1, close), after: masked.slice(close + 1, close + 200) });
   }
   return found;
 }
@@ -164,6 +167,15 @@ const HAS_TIMEOUT_RE = /(?<![\w$.])timeout\s*(?::(?!\s*(?:0|undefined|null)\s*[,
 /** Rule 1: spawnSync/execSync/execFileSync calls with no `timeout` in their own arguments. */
 export function unboundedCalls(src) {
   return calls(src, SYNC_CALL_RE).filter((c) => !HAS_TIMEOUT_RE.test(c.args)).map(({ name, line }) => ({ name, line }));
+}
+
+/**
+ * Rule 4: a sync call's `.status` read straight off the call. A bounded call that times out has status null, so
+ * `spawnSync(...).status === 0` reads a timeout as "no" (a missing task, a probe that said false) and a negative
+ * assertion passes. Keep the result and read it with yesNo (helpers/powershell.mjs) or check `error` first.
+ */
+export function statusReadOffCall(src) {
+  return calls(src, SYNC_CALL_RE).filter((c) => /^\s*\.\s*status(?![\w$])/.test(c.after)).map(({ name, line }) => ({ name, line }));
 }
 
 const EXIT_EVENT_RE = /(['"`])(?:exit|close)\1/;
@@ -323,6 +335,27 @@ test('scanner: rule 3 sees every test( call site and whether it passes { timeout
   ]);
 });
 
+test('scanner: rule 4 sees a status read straight off a sync call', { timeout: 30000 }, () => {
+  const src = [
+    "const yes = spawnSync('ps', [], { timeout: 1 }).status === 0;",
+    "const run = spawnSync('ps', [], { timeout: 1 });",
+    'const ok = run.status === 0;',
+    "spawnSync('a', [], { timeout: 1 })\n  .status;",
+    "const out = spawnSync('b', [], { timeout: 1 }).stdout;",
+  ].join('\n');
+  assert.deepEqual(statusReadOffCall(src), [{ name: 'spawnSync', line: 1 }, { name: 'spawnSync', line: 4 }]);
+});
+
+test('yesNo: 0 is yes, 1 is no, and anything else (a timeout, a signal, another code) throws naming the probe', { timeout: 30000 }, () => {
+  assert.equal(yesNo({ status: 0 }, 'probe'), true);
+  assert.equal(yesNo({ status: 1 }, 'probe'), false);
+  const timedOut = { status: null, signal: 'SIGTERM', error: Object.assign(new Error('spawnSync powershell ETIMEDOUT'), { code: 'ETIMEDOUT' }) };
+  assert.throws(() => yesNo(timedOut, 'task KF-T exists'), /task KF-T exists.*ETIMEDOUT/s);
+  assert.throws(() => yesNo({ status: null, signal: 'SIGKILL' }, 'task KF-T exists'), /task KF-T exists.*SIGKILL/s);
+  assert.throws(() => yesNo({ status: 2, stderr: 'boom' }, 'task KF-T exists'), /task KF-T exists.*exit 2.*boom/s);
+  assert.throws(() => yesNo({ status: 0, error: new Error('spawn powershell ENOENT') }, 'task KF-T exists'), /ENOENT/);
+});
+
 test('scanner: the import closure follows relative imports and fails on one that resolves to nothing', { timeout: 30000 }, () => {
   const closure = importClosure([STOP_HELPER]);
   assert.ok(closure.includes(STOP_HELPER));
@@ -351,6 +384,12 @@ test('rule 1: every spawnSync, execSync and execFileSync in the strict set passe
   }
   assert.ok(total > 0, 'the strict set has no sync child call at all: the scan looked at nothing');
   assert.deepEqual(found, [], `unbounded child waits (a synchronous wait can only be bounded by its own timeout):\n${fmt(found)}`);
+});
+
+test('rule 4: nothing in the strict set reads a sync call\'s status straight off the call', { timeout: 30000 }, () => {
+  const found = [];
+  for (const rel of strictFiles()) for (const c of statusReadOffCall(read(rel))) found.push(`${rel}:${c.line} ${c.name}(...).status`);
+  assert.deepEqual(found, [], `a timed-out call has status null; read the result with yesNo or check error first:\n${fmt(found)}`);
 });
 
 test('rule 2: nothing in the strict set awaits a child\'s exit outside stopChild', { timeout: 30000 }, () => {

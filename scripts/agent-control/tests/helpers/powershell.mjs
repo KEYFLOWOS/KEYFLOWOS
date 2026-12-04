@@ -32,6 +32,15 @@ if (!PS && process.env.KF_REQUIRE_POWERSHELL === '1') {
  */
 export const TEST_TIMEOUT_MS = 300000;
 
+/**
+ * The yes/no answer of a probe that exits 0 for yes and 1 for no.
+ * RED: today's reading, `status === 0`.
+ */
+export function yesNo(run, what) {
+  void what;
+  return run.status === 0;
+}
+
 /** node:test `skip` option for a PowerShell-backed proof. */
 export const needsPowerShell = PS ? false : 'no PowerShell available';
 
