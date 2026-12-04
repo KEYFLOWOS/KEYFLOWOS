@@ -1,0 +1,382 @@
+/**
+ * STATUS-RECORDED-DELIVERY, part 1 (RND-STATUS-ID-ALIAS pass 2, sections P2.5 and P2.6). Part 1 needs no owner
+ * ruling: the MOOT route and guard G-ALIAS-5. Part 2 (the `delivered_by` route, SRD-01 to SRD-04, SRD-06, SRD-08)
+ * waits on OQ-ALIAS2-02 and is not here.
+ *
+ * MOOT route (absorbs FU-STATUS-MOOT-PACKETS). A MOOT check in V1-VERIFICATION.json carries `ruling: "D-nnn"`. It
+ * settles a todo packet (done, `<derivation>+moot`, certain, the ruling shown) only when that ruling is a ruled row of
+ * BUILD-MAP-001.md section (g) at the ref, and the row names the packet id as a whole token. Anything else throws.
+ *
+ *   SRD-05   a MOOT check whose ruling row names the packet settles a todo packet; every other shape throws
+ *            (no ruling, a ruling absent from the build map, a row that does not name the packet: the D-332 shape,
+ *            a question row only, a row outside section (g), a malformed ruling, a ruling on another verdict, no
+ *            build map at all).
+ *   SRD-05b  existing verdict behaviour is unchanged (MOOT on a commit-named packet, PARTIAL and NOT_FOUND on todo).
+ *   SRD-05c  end to end: status.mjs reads the build map at the ref, lists it as an input, and refuses a write while
+ *            the working tree's build map differs from the ref's (D-347).
+ *   SRD-07   (moot half) the ready list and buildNext no longer offer a moot packet; its dependents become ready.
+ *
+ * Guard G-ALIAS-5, "named but not counted". A v1 packet that does not read done and has no check in
+ * V1-VERIFICATION.json is an error when main's full history holds delivery-strength evidence naming it as a whole
+ * token: a first-parent "Merge pull request #N" message (subject or body), a merge commit whose subject contains
+ * pkt/V1-<id>, a `test` commit subject, or a fix, feat, refactor, perf, ci or build commit's subject or body. docs and
+ * chore mentions do not count. Any check silences it, and so does an entry in V1-VERIFICATION.json's
+ * `g_alias_5_acknowledged` list, which may only shrink (registered in scripts/os/ledger-sizes.mjs): an entry
+ * that no longer fires is itself an error.
+ *
+ *   GA5-01  each evidence form fires.
+ *   GA5-02  docs, chore, test bodies, a non-first-parent PR merge, a prefix id, and a done packet do not fire.
+ *   GA5-03  any check, or an acknowledgement entry, silences it.
+ *   GA5-04  a stale or malformed acknowledgement entry is an error.
+ *   GA5-05  end to end: status.mjs --guard (and --check) fail on a hit and pass once it is acknowledged; a shallow
+ *           clone is refused, not passed.
+ *   GA5-06  the real repo: at f57b9667d the rule gives exactly the record's 17 ids; at HEAD the guard passes (on a
+ *           shallow clone, as in CI's Type Check job, the guard must refuse instead).
+ *   GA5-07  CI runs the guard on full history (FU-STATUS-CHECK-IN-CI): the gate-ledgers job checks out with
+ *           fetch-depth: 0 and runs status.mjs --guard --ref HEAD.
+ *   GA5-08  the acknowledgement list is registered in ledger-sizes.mjs with direction 'shrink'.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as lib from '../lib.mjs';
+import { buildNext } from '../next.mjs';
+
+const { buildStatus } = lib;
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..', '..');
+const STATUS_SCRIPT = path.join(here, '..', 'status.mjs');
+const env = { ...process.env, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.com' };
+
+const pk = (id, extra = {}) => ({ id, step: 3, priority: 'P1', size: 'S', lane: 'server', track: 'launch', depends_on: [], title: id, files: [`apps/server/${id.toLowerCase()}.ts`], ...extra });
+const plan = (...packets) => ({ packets, validation: { critical_path: [] } });
+const sha = (n) => String(n).repeat(40).slice(0, 40);
+const c = (n, subject, files, body = '') => ({ sha: sha(n), date: '2026-12-01T10:00:00Z', subject, body, files });
+const moot = (id, ruling, extra = {}) => ({ id, verdict: 'MOOT', ...(ruling === undefined ? {} : { ruling }), ...extra });
+const ver = (...checks) => ({ _about: {}, checks });
+const rowOf = (s, id) => s.packets.find((r) => r.id === id);
+
+/** A build map with an open-decisions table, a rulings table in section (g), and a section (h) after it. */
+const BUILD_MAP = [
+  '# Build map',
+  '',
+  '## (f) Coverage ledger',
+  '',
+  '| D-500 | `S0-X` is moot (outside section (g)). | none |',
+  '',
+  '## (g) Open decisions for the owner (and ChatGPT where marked)',
+  '',
+  '| Id | Decision | Gates |',
+  '|---|---|---|',
+  '| D-401 | **Question.** Is `S0-X` moot? | S0-X |',
+  '',
+  '### Owner rulings, 2026-12-02',
+  '',
+  '| Id | Ruling | Effect on the queue |',
+  '|---|---|---|',
+  '| D-332 | Triage the open Dependabot PRs to merge or close with a reason. | none |',
+  '| D-394 | "All recommended." `S0-X` is moot. | S0-X leaves the queue |',
+  '| D-395 | `S0-X-2` is moot. | none |',
+  '',
+  '## (h) Judge dispositions',
+  '',
+  '| D-600 | `S0-X` is moot (outside section (g)). | none |',
+  '',
+].join('\n');
+
+const build = (p, { commits = [], verification = null, buildMap = BUILD_MAP, prior = null } = {}) =>
+  buildStatus({ plan: p, prior, commits, branches: null, mainSha: 'f'.repeat(40), mainDate: '2026-12-04T00:00:00Z', baseSha: null, verification, buildMap });
+
+// ------------------------------------------------------------------------------------------------ MOOT route
+
+test('SRD-05: a MOOT check citing a section (g) ruling row that names the packet settles a todo packet', () => {
+  const s = build(plan(pk('S0-X')), { verification: ver(moot('S0-X', 'D-394')) });
+  const r = rowOf(s, 'S0-X');
+  assert.equal(r.status, 'done', JSON.stringify(r));
+  assert.equal(r.derived_from, 'no-evidence+moot');
+  assert.equal(r.uncertain, false);
+  assert.equal(r.ruling, 'D-394');
+  // A packet the prior status file recorded todo.
+  const prior = { packets: [{ id: 'S0-X', status: 'todo' }] };
+  const r2 = rowOf(build(plan(pk('S0-X')), { verification: ver(moot('S0-X', 'D-394')), prior }), 'S0-X');
+  assert.equal(r2.status, 'done');
+  assert.equal(r2.derived_from, 'prior-status-file+moot');
+  assert.equal(r2.ruling, 'D-394');
+  // The legend explains every new derivation.
+  const legend = s._generated.how_status_is_derived;
+  for (const k of ['no-evidence+moot', 'prior-status-file+moot', 'reverted+moot']) assert.ok(legend[k], k);
+  assert.ok(s._generated.inputs.some((i) => i.startsWith('docs/reconstruction/BUILD-MAP-001.md')), JSON.stringify(s._generated.inputs));
+});
+
+test('SRD-05: every other MOOT or ruling shape throws (fail closed)', () => {
+  const p = plan(pk('S0-X'), pk('S0-Y'));
+  const cases = [
+    ['no ruling', ver(moot('S0-X'))],
+    ['a ruling absent from the build map', ver(moot('S0-X', 'D-999'))],
+    ['a ruling row that does not name the packet (the D-332 shape)', ver(moot('S0-X', 'D-332'))],
+    ['a ruling row that names a longer id only', ver(moot('S0-Y', 'D-395'))],
+    ['a question row only, never ruled', ver(moot('S0-X', 'D-401'))],
+    ['a row before section (g)', ver(moot('S0-X', 'D-500'))],
+    ['a row after section (g)', ver(moot('S0-X', 'D-600'))],
+    ['a malformed ruling', ver(moot('S0-X', 'D-394; anything'))],
+    ['a ruling that is not a string', ver(moot('S0-X', 394))],
+    ['a ruling on a VERIFIED check', ver({ id: 'S0-X', verdict: 'VERIFIED', ruling: 'D-394' })],
+    ['a ruling on a NOT_FOUND check', ver({ id: 'S0-X', verdict: 'NOT_FOUND', ruling: 'D-394' })],
+  ];
+  for (const [why, v] of cases) assert.throws(() => build(p, { verification: v }), /ruling|MOOT/, why);
+  // No build map at all: the ruling cannot be checked, so it is refused.
+  assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-394')), buildMap: null }), /BUILD-MAP|build map/);
+  // The ruling is checked even where the packet is not todo (a commit names it): a bad citation is never silent.
+  const named = [c(1, 'fix(server): S0-X', ['apps/server/s0-x.ts'])];
+  assert.throws(() => build(p, { commits: named, verification: ver(moot('S0-X', 'D-332')) }), /ruling/);
+});
+
+test('SRD-05b: existing verdict behaviour is unchanged', () => {
+  const p = plan(pk('S0-X'));
+  const named = [c(1, 'fix(server): S0-X', ['apps/server/s0-x.ts'])];
+  // MOOT on a commit-named packet still settles it, with or without a ruling.
+  assert.equal(rowOf(build(p, { commits: named, verification: ver(moot('S0-X')), buildMap: null }), 'S0-X').derived_from, 'code-commit-subject+moot');
+  assert.equal(rowOf(build(p, { commits: named, verification: ver(moot('S0-X', 'D-394')) }), 'S0-X').derived_from, 'code-commit-subject+moot');
+  // PARTIAL on a todo packet still moves it to in-progress; NOT_FOUND on a todo packet changes nothing.
+  assert.equal(rowOf(build(p, { verification: ver({ id: 'S0-X', verdict: 'PARTIAL' }) }), 'S0-X').derived_from, 'no-evidence+partial');
+  const nf = rowOf(build(p, { verification: ver({ id: 'S0-X', verdict: 'NOT_FOUND' }) }), 'S0-X');
+  assert.equal(nf.status, 'todo');
+  assert.equal(nf.derived_from, 'no-evidence');
+  // No check, no change; and a todo packet with no check reads as before, build map or not.
+  assert.equal(rowOf(build(p, { buildMap: null }), 'S0-X').derived_from, 'no-evidence');
+});
+
+test('SRD-07 (moot half): a moot packet leaves the ready list and buildNext; its dependents become ready', () => {
+  const p = plan(pk('S0-X'), pk('S0-NEXT', { depends_on: ['S0-X'] }), pk('S0-Z'));
+  const before = build(p);
+  assert.deepEqual(before.ready.map((r) => r.id).sort(), ['S0-X', 'S0-Z']);
+  const s = build(p, { verification: ver(moot('S0-X', 'D-394')) });
+  assert.deepEqual(s.ready.map((r) => r.id).sort(), ['S0-NEXT', 'S0-Z']);
+  const ledger = { _about: { lane_to_party: { server: 'claude' }, wip_limits: { claude: 9 } }, in_flight: [], follow_ups: [], owner_queue: [] };
+  const n = buildNext({ ledger, v1Status: s, plan: { packets: [] } });
+  const offered = JSON.stringify(n.pull);
+  assert.ok(!offered.includes('"S0-X"'), offered);
+  assert.ok(offered.includes('"S0-NEXT"'), offered);
+});
+
+/** A git repo with a plan, a verification file and a build map at main. Returns { repo, git, put, commit }. */
+function fixtureRepo({ packets, checks = [], acknowledged = undefined, buildMap = BUILD_MAP }) {
+  const repo = fs.mkdtempSync(path.join(tmpdir(), 'kf-srd-'));
+  const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', env }).trim();
+  const put = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
+    fs.writeFileSync(path.join(repo, rel), text);
+  };
+  const commit = (msg, rel = null, text = null) => {
+    if (rel) put(rel, text ?? `${msg}\n`);
+    git('add', '-A');
+    git('commit', '-q', '--allow-empty', '-m', msg);
+    return git('rev-parse', 'HEAD');
+  };
+  git('init', '-q', '-b', 'main');
+  git('config', 'core.autocrlf', 'false');
+  put(lib.PLAN_PATH, `${JSON.stringify({ _about: { snapshot: '2026-12-01' }, validation: { critical_path: [] }, packets }, null, 1)}\n`);
+  put(lib.VERIFICATION_PATH, `${JSON.stringify({ _about: {}, checks, ...(acknowledged ? { g_alias_5_acknowledged: acknowledged } : {}) }, null, 1)}\n`);
+  if (buildMap !== null) put(lib.BUILD_MAP_PATH, buildMap);
+  commit('chore: init');
+  return { repo, git, put, commit };
+}
+const runStatus = (cwd, args) => spawnSync(process.execPath, [STATUS_SCRIPT, ...args], { cwd, encoding: 'utf8' });
+
+test('SRD-05c: status.mjs reads the build map at the ref and refuses a write while the tree copy differs', () => {
+  const f = fixtureRepo({ packets: [pk('S0-X')], checks: [moot('S0-X', 'D-394')] });
+  try {
+    const r = runStatus(f.repo, ['--ref', 'main']);
+    assert.equal(r.status, 0, r.stderr);
+    const s = JSON.parse(fs.readFileSync(path.join(f.repo, lib.STATUS_JSON_PATH), 'utf8'));
+    const x = s.packets.find((p) => p.id === 'S0-X');
+    assert.equal(x.status, 'done', JSON.stringify(x));
+    assert.equal(x.derived_from, 'no-evidence+moot');
+    // The build map in the working tree drops the ruling: the write is refused (D-347), --stdout still works.
+    f.put(lib.BUILD_MAP_PATH, BUILD_MAP.replace('`S0-X` is moot.', 'nothing.'));
+    const refused = runStatus(f.repo, ['--ref', 'main']);
+    assert.equal(refused.status, 1, refused.stdout);
+    assert.match(refused.stderr, /BUILD-MAP-001\.md/);
+    assert.equal(runStatus(f.repo, ['--ref', 'main', '--stdout']).status, 0);
+  } finally {
+    fs.rmSync(f.repo, { recursive: true, force: true });
+  }
+});
+
+// ------------------------------------------------------------------------------------------------ G-ALIAS-5
+
+/** A history entry for namedButNotCounted: newest first, like git log. */
+const h = (n, subject, { body = '', parents = 1 } = {}) => ({ sha: sha(n), parents: Array.from({ length: parents }, (_, i) => sha(`${n}${i}`)), subject, body });
+const guard = ({ packets, history, firstParent = [], verification = ver(), commits = [] }) => {
+  const p = plan(...packets);
+  const status = build(p, { commits, verification });
+  return lib.namedButNotCounted({ status, verification, history, firstParent: new Set(firstParent.map(sha)) });
+};
+const hitIds = (g) => g.unacknowledged.map((x) => x.id);
+
+test('GA5-01: each delivery-strength evidence form fires', () => {
+  const X = [pk('X-ONE')];
+  const forms = [
+    ['a first-parent PR merge subject', [h(1, 'Merge pull request #239 from org/X-ONE', { parents: 2 })], [1], 'pr-merge'],
+    ['a first-parent PR merge body', [h(1, 'Merge pull request #239 from org/wave/m10', { parents: 2, body: 'P3 (X-ONE)' })], [1], 'pr-merge'],
+    ['a merge whose subject holds pkt/V1-<id>, on any parent', [h(1, "Merge remote-tracking branch 'origin/pkt/V1-X-ONE' into wave/m10", { parents: 2 })], [], 'pkt-merge'],
+    ['a test subject', [h(1, 'test(server): RED X-ONE contract')], [], 'test'],
+    ['a fix subject', [h(1, 'fix(server): X-ONE')], [], 'fix'],
+    ['a feat body', [h(1, 'feat(server): something', { body: 'Delivers X-ONE.' })], [], 'feat'],
+    ['a ci subject', [h(1, 'ci(merge-queue): X-ONE merge_group')], [], 'ci'],
+    ['a build body', [h(1, 'build: bump', { body: 'for X-ONE' })], [], 'build'],
+    ['a refactor subject', [h(1, 'refactor: X-ONE')], [], 'refactor'],
+    ['a perf subject', [h(1, 'perf: X-ONE')], [], 'perf'],
+  ];
+  for (const [why, history, firstParent, form] of forms) {
+    const g = guard({ packets: X, history, firstParent });
+    assert.deepEqual(hitIds(g), ['X-ONE'], why);
+    assert.deepEqual(g.unacknowledged[0].evidence, [{ sha: sha(1), form }], why);
+  }
+});
+
+test('GA5-02: bookkeeping mentions, non-first-parent PR merges, prefix ids and done packets do not fire', () => {
+  const X = [pk('X-ONE')];
+  const quiet = [
+    ['a docs subject and body', [h(1, 'docs: record X-ONE', { body: 'X-ONE waits.' })], []],
+    ['a chore subject', [h(1, 'chore(agent-control): X-ONE claim')], []],
+    ['a test body only', [h(1, 'test(server): a spec', { body: 'X-ONE' })], []],
+    ['a PR merge that is not first-parent', [h(1, 'Merge pull request #5 from org/x', { parents: 2, body: 'X-ONE' })], []],
+    ['a non-PR first-parent merge body', [h(1, "Merge branch 'main' into pkt/V1-OTHER", { parents: 2, body: 'X-ONE' })], [1]],
+    ['a longer id', [h(1, 'fix(server): X-ONE-2')], []],
+    ['a revert', [h(1, 'Revert "fix(server): X-ONE"')], []],
+    ['a pkt/V1-<id> subject on a single-parent commit', [h(1, 'pkt/V1-X-ONE notes')], []],
+  ];
+  for (const [why, history, firstParent] of quiet) assert.deepEqual(hitIds(guard({ packets: X, history, firstParent })), [], why);
+  // A packet that reads done is never a hit, whatever names it.
+  const done = guard({ packets: X, history: [h(1, 'test(server): RED X-ONE')], commits: [c(2, 'fix(server): X-ONE', ['apps/server/x-one.ts'])] });
+  assert.deepEqual(hitIds(done), []);
+});
+
+test('GA5-03: any recorded check, or an acknowledgement entry, silences the rule', () => {
+  const X = [pk('X-ONE')];
+  const history = [h(1, 'test(server): RED X-ONE')];
+  for (const verdict of ['NOT_FOUND', 'PARTIAL', 'VERIFIED']) {
+    assert.deepEqual(hitIds(guard({ packets: X, history, verification: ver({ id: 'X-ONE', verdict }) })), [], verdict);
+  }
+  const acked = guard({ packets: X, history, verification: { ...ver(), g_alias_5_acknowledged: [{ id: 'X-ONE', reason: 'named by #239; awaits its recorded check' }] } });
+  assert.deepEqual(hitIds(acked), []);
+  assert.deepEqual(acked.acknowledged, ['X-ONE']);
+  assert.deepEqual(acked.errors, []);
+});
+
+test('GA5-04: a stale or malformed acknowledgement entry is an error', () => {
+  const X = [pk('X-ONE'), pk('Y-TWO')];
+  const history = [h(1, 'test(server): RED X-ONE')];
+  const ack = (...list) => ({ ...ver(), g_alias_5_acknowledged: list });
+  const reason = 'named by #239; awaits its recorded check';
+  const cases = [
+    ['an entry that no longer fires', ack({ id: 'X-ONE', reason }, { id: 'Y-TWO', reason }), /Y-TWO/],
+    ['an entry that also has a check', { ...ack({ id: 'X-ONE', reason }), checks: [{ id: 'X-ONE', verdict: 'NOT_FOUND' }] }, /X-ONE/],
+    ['an entry that is not a plan id', ack({ id: 'X-ONE', reason }, { id: 'NOPE-1', reason }), /NOPE-1/],
+    ['an entry with no reason', ack({ id: 'X-ONE' }), /X-ONE/],
+    ['a duplicate entry', ack({ id: 'X-ONE', reason }, { id: 'X-ONE', reason }), /X-ONE/],
+  ];
+  for (const [why, verification, re] of cases) {
+    const g = guard({ packets: X, history, verification });
+    assert.ok(g.errors.length >= 1, why);
+    assert.match(g.errors.join('\n'), re, why);
+  }
+  // The list must be an array when present.
+  assert.ok(guard({ packets: X, history, verification: { ...ver(), g_alias_5_acknowledged: { id: 'X-ONE' } } }).errors.length >= 1);
+});
+
+test('GA5-05: status.mjs --guard and --check fail on a hit, pass once acknowledged, and refuse a shallow clone', () => {
+  const f = fixtureRepo({ packets: [pk('X-ONE')] });
+  const base = path.dirname(f.repo);
+  const clones = [];
+  try {
+    f.git('checkout', '-q', '-b', 'wave/m10');
+    f.commit('test(server): a spec', 'apps/server/x.spec.ts', 'x\n');
+    f.git('checkout', '-q', 'main');
+    f.git('merge', '-q', '--no-ff', '-m', 'Merge pull request #239 from org/wave/m10\n\nP3 (X-ONE)', 'wave/m10');
+    const merge = f.git('rev-parse', 'HEAD');
+    const r = runStatus(f.repo, ['--guard', '--ref', 'main']);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout + r.stderr, new RegExp(`X-ONE[^\\n]*pr-merge ${merge.slice(0, 9)}`));
+    // --check reports it too (after writing current status files, so only the guard can fail it).
+    assert.equal(runStatus(f.repo, ['--ref', 'main']).status, 0);
+    const chk = runStatus(f.repo, ['--check', '--ref', 'main']);
+    assert.equal(chk.status, 1, chk.stdout + chk.stderr);
+    assert.match(chk.stdout + chk.stderr, /G-ALIAS-5/);
+    // Acknowledged at the ref: both pass.
+    const v = JSON.parse(fs.readFileSync(path.join(f.repo, lib.VERIFICATION_PATH), 'utf8'));
+    v.g_alias_5_acknowledged = [{ id: 'X-ONE', reason: 'named by #239; awaits its recorded check' }];
+    f.commit('docs: acknowledge', lib.VERIFICATION_PATH, `${JSON.stringify(v, null, 1)}\n`);
+    const ok = runStatus(f.repo, ['--guard', '--ref', 'main']);
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    assert.equal(runStatus(f.repo, ['--ref', 'main']).status, 0);
+    const chk2 = runStatus(f.repo, ['--check', '--ref', 'main']);
+    assert.equal(chk2.status, 0, chk2.stdout + chk2.stderr);
+    // A shallow clone is refused: a guard over part of history is not a verdict.
+    const shallow = path.join(base, `${path.basename(f.repo)}-shallow`);
+    clones.push(shallow);
+    execFileSync('git', ['clone', '-q', '--depth', '1', pathToFileURL(f.repo).href, shallow], { env });
+    const s = runStatus(shallow, ['--guard', '--ref', 'HEAD']);
+    assert.equal(s.status, 1, s.stdout + s.stderr);
+    assert.match(s.stderr, /shallow/);
+  } finally {
+    fs.rmSync(f.repo, { recursive: true, force: true });
+    for (const d of clones) fs.rmSync(d, { recursive: true, force: true });
+  }
+});
+
+const isShallow = () => execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: root, encoding: 'utf8' }).trim() === 'true';
+const RECORD_17 = [
+  'TOF-CI-PYTHON-HARVESTER', 'TOF-KNOWLEDGE-UPLOAD', 'FU-CORTEX-INSIGHT-CASH-TRUTH', 'FU-CONTACTS-AUDIT-FLAKE', 'FU-HEALTH-MONEY-SCOPE',
+  'FU-PRESENCE-REVENUE-SCOPE', 'FU-COA-SEEDER-AND-INPUT', 'RR-JOB-TENANT-CONTEXT', 'RR-INDEX-COVERAGE-REPORT', 'FU-VITEST-DECORATOR-METADATA',
+  'FU-NMS-SERVER-METADATA', 'FU-KEY-SEND-INVOICE-PAID-REFUSE', 'FU-CI-MERGE-QUEUE',
+  'SWP-STORE-FRAME', 'NAV-B-HIDE', 'GATE-JOURNEY-RUN', 'GATE-SCHEDULER-RUN',
+].sort();
+
+test('GA5-06: the real repo: 17 ids at f57b9667d, none unacknowledged at HEAD (a shallow clone refuses)', async () => {
+  if (isShallow()) {
+    // CI's Type Check job checks out one commit: the guard must refuse there, never pass. The full-history run is
+    // the gate-ledgers job (GA5-07).
+    const r = runStatus(root, ['--guard', '--ref', 'HEAD']);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /shallow/);
+    return;
+  }
+  const { guardAt } = await import('../status.mjs');
+  const at = guardAt(root, 'f57b9667d');
+  assert.deepEqual(at.unacknowledged.map((x) => x.id).sort(), RECORD_17);
+  // The four cross-reference false positives fire only from commit bodies.
+  const byId = new Map(at.unacknowledged.map((x) => [x.id, x.evidence]));
+  for (const [id, shas] of [['SWP-STORE-FRAME', ['602a1f063']], ['NAV-B-HIDE', ['1c4870d5d', '254b16a34']], ['GATE-JOURNEY-RUN', ['02e498e8c']], ['GATE-SCHEDULER-RUN', ['d5219fe6a']]]) {
+    assert.deepEqual(byId.get(id).map((e) => e.sha.slice(0, 9)).sort(), shas, id);
+  }
+  // S0-SEC-LANE-DEPLOY is not hit: its only mention is a non-first-parent merge body.
+  assert.ok(!byId.has('S0-SEC-LANE-DEPLOY'));
+  const now = guardAt(root, 'HEAD');
+  assert.deepEqual(now.unacknowledged, [], JSON.stringify(now.unacknowledged));
+  assert.deepEqual(now.errors, []);
+});
+
+test('GA5-07: CI runs the guard on full history (gate-ledgers job, fetch-depth: 0)', () => {
+  const wf = fs.readFileSync(path.join(root, '.github/workflows/ci-cd.yml'), 'utf8');
+  const start = wf.indexOf('\n  gate-ledgers:\n');
+  assert.ok(start > 0, 'gate-ledgers job');
+  const rest = wf.slice(start + 1);
+  const end = rest.search(/\n {2}[a-z][a-z0-9-]*:\n/);
+  const job = end > 0 ? rest.slice(0, end) : rest;
+  assert.match(job, /fetch-depth: 0/);
+  assert.match(job, /^\s+run: node scripts\/agent-memory\/status\.mjs --guard --ref HEAD\s*$/m);
+});
+
+test('GA5-08: the acknowledgement list is registered in ledger-sizes.mjs and may only shrink', async () => {
+  const { LEDGERS } = await import('../../os/ledger-sizes.mjs');
+  const entry = LEDGERS.find((l) => l.file === lib.VERIFICATION_PATH && l.property === 'g_alias_5_acknowledged');
+  assert.ok(entry, 'registered');
+  assert.equal(entry.kind, 'json-array');
+  assert.equal(entry.direction, 'shrink');
+});
