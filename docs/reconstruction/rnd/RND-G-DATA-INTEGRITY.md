@@ -789,7 +789,8 @@ because that case was impossible as written.
     its computed budget (`:129` or per case).
   - Unchanged: case titles, assertions and `onboarding-manual-complete.json`.
   - Recorded as one `r0_register` AMEND row.
-  - **Default until ruled: restrictive.** The file stays untouched, and `:955` stays on the census allow-lists.
+  - **Default until ruled: restrictive.** The file stays untouched, and the whole file (`:955`, `:995`, `:1055` and its
+    timeouts) stays on both censuses' allow-lists.
   - **Recommended answer: yes**: amend only what the change needs, and keep the titles and the manifest untouched.
     The TG-18c precedent is weaker here: that amendment was forced by impossibility, and this one is about mechanics
     and robustness. `OQ-TG18C-TITLE-MANIFEST` (whether a title or a required-case string may change) is still open,
@@ -816,3 +817,8 @@ search included), and nothing unsafe for a public repo. Applied in this revision
 7. The owner question states D-402 as ruled, and why the TG-18c precedent is weaker here.
 8. Packet 3's scope is worded correctly, with the `skipTenantIsolation` and READ COMMITTED risks of option (1).
 9. The scope of the empty-`update` census is stated.
+
+Second delta (reader ACCEPT): the owner question separates the default until ruled (restrictive) from the recommended
+answer; 5a's effects census allow-lists the two blueprint writers with 5b as owner; the `blueprint-concurrent-seed`
+citation roles are corrected; RED cases written by reading are listed; the Order claim is limited to ledger-tracked
+packets.
