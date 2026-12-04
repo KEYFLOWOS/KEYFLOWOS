@@ -31,15 +31,18 @@ import { getStoredBusinessId } from "@/lib/workspace";
 
 /** Per business id: whether its AI tools are on, once the business has been read. Kept in memory for the tab. */
 const aiToolsOn = new Map<string, boolean>();
+/** Per business id: its Business.businessHours as the same read answered it (unchecked: readBookingWhen checks it). */
+const businessHours = new Map<string, unknown>();
 const aiToolsReading = new Map<string, Promise<void>>();
 
 function readAiTools(businessId: string): Promise<void> {
   const inFlight = aiToolsReading.get(businessId);
   if (inFlight) return inFlight;
-  const read = apiGet<{ metaData?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
+  const read = apiGet<{ metaData?: unknown; businessHours?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
     .then(({ data, error }) => {
       // A failed read is not an answer: KEY stays off here and the next mount reads again.
       if (error || !data || typeof data !== "object") return;
+      businessHours.set(businessId, (data as { businessHours?: unknown }).businessHours ?? null);
       const meta = data.metaData;
       const features =
         meta && typeof meta === "object" && !Array.isArray(meta) ? (meta as Record<string, unknown>).features : undefined;
@@ -81,6 +84,7 @@ export function useKeyDrafting(businessId: string | null | undefined, keyEnabled
 /** Forgets every business read, as a new tab would start. For tests only. */
 export function resetKeyDraftingForTests(): void {
   aiToolsOn.clear();
+  businessHours.clear();
   aiToolsReading.clear();
 }
 
@@ -254,7 +258,83 @@ function readDate(text: string, now: Date): Date | null {
   return first?.date ?? null;
 }
 
-function readTime(text: string): string | null {
+/* ------------------------------------------------------------------ */
+/* The business's hours, for a time said without am or pm              */
+/* ------------------------------------------------------------------ */
+
+/** Minutes past midnight, open to close; a close at or before the open runs past midnight. */
+type Span = { open: number; close: number };
+
+/**
+ * The window a bare time is read against when the business has set no hours (owner ruling D-404, OQ-KPB-02): 09:00
+ * to 18:00. An assumption of this packet, not a business setting.
+ */
+export const DEFAULT_BUSINESS_HOURS: Span = { open: 9 * 60, close: 18 * 60 };
+
+const DAY_KEYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const HHMM = /^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/;
+
+function minutesOf(value: unknown, asClose = false): number | null {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (asClose && /^24:00(?::00)?$/.test(text)) return 24 * 60;
+  const m = HHMM.exec(text);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+/**
+ * One day of Business.businessHours, under either spelling it is saved with (sun..sat or sunday..saturday, as
+ * apps/web/src/app/book/[slug]/components/store-hours.ts reads it): "closed", its open span, or null when not set.
+ */
+function dayHours(hours: unknown, day: number): Span | "closed" | null {
+  if (!isRecord(hours)) return null;
+  const key = DAY_KEYS[day];
+  const raw = hours[key.slice(0, 3)] ?? hours[key];
+  if (!isRecord(raw)) return null;
+  if (raw.closed === true) return "closed";
+  if (raw.closed !== false && raw.closed !== undefined && raw.closed !== null) return null;
+  const open = minutesOf(raw.open);
+  const close = minutesOf(raw.close, true);
+  return open === null || close === null || open === close ? null : { open, close };
+}
+
+/**
+ * The spans a bare time is read against: the hours of the day asked for when that day is open; else every open day's
+ * hours; else, when the business has set none, DEFAULT_BUSINESS_HOURS.
+ */
+function openSpans(hours: unknown, date: Date | null): Span[] {
+  if (date) {
+    const day = dayHours(hours, date.getDay());
+    if (day && day !== "closed") return [day];
+  }
+  const all = DAY_KEYS.map((_, i) => dayHours(hours, i)).filter((d): d is Span => !!d && d !== "closed");
+  return all.length > 0 ? all : [DEFAULT_BUSINESS_HOURS];
+}
+
+const inside = (spans: Span[], t: number) =>
+  spans.some(({ open, close }) => (close > open ? t >= open && t < close : t >= open || t < close));
+
+/**
+ * A time said without am or pm, 1 to 12 o'clock (owner ruling D-404, OQ-KPB-02): as said when that is inside the
+ * business's hours ("10" is 10:00), else PM when that is ("3" is 15:00), else `outside`.
+ */
+function pickHalf(h: number, m: number, spans: Span[], outside: number | null): number | null {
+  const am = (h % 12 === 0 ? 12 : h) * 60 + m;
+  if (inside(spans, am)) return am;
+  if (h < 12 && inside(spans, (h + 12) * 60 + m)) return (h + 12) * 60 + m;
+  return outside;
+}
+
+const hhmm = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+
+/**
+ * A bare hour is read only where it is said as a time: after "at", "@", "around" or "about", or before "o'clock";
+ * never before a word that makes it an amount ("at 3 people").
+ */
+const BARE_HOUR =
+  /(?:(?:\bat|@|\baround|\babout)\s*(\d{1,2})(?:\s*o['\u2019]?clock)?|\b(\d{1,2})\s*o['\u2019]?clock)(?![\d:./%])(?!\s*(?:people|persons?|guests?|of\b|x\b|kg|lbs?\b|dozen|pieces?|pcs|items?|cakes?|st\b|nd\b|rd\b|th\b|%))/;
+
+function readTime(text: string, spans: Span[]): string | null {
   if (/\b(noon|midday)\b/.test(text)) return "12:00";
   const twelve = text.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
   if (twelve) {
@@ -271,16 +351,33 @@ function readTime(text: string): string | null {
     const h = Number(clock[1]);
     const m = Number(clock[2]);
     if (h > 23 || m > 59) return null;
-    return `${pad(h)}:${pad(m)}`;
+    // A 24h form (15:30, 03:30, 0:30) is as written; 1:00 to 12:59 is read against the business's hours.
+    if (h === 0 || h > 12 || clock[1].startsWith("0")) return `${pad(h)}:${pad(m)}`;
+    return hhmm(pickHalf(h, m, spans, h * 60 + m) as number);
+  }
+  const bare = BARE_HOUR.exec(text);
+  if (bare) {
+    const h = Number(bare[1] ?? bare[2]);
+    if (h < 1 || h > 12) return null;
+    const at = pickHalf(h, 0, spans, null);
+    return at === null ? null : hhmm(at);
   }
   return null;
 }
 
-/** The date (YYYY-MM-DD, local) and time (HH:MM, 24h) a booking message asks for; null for what it does not say. */
-export function readBookingWhen(text: string, now: Date = new Date()): { date: string | null; time: string | null } {
+/**
+ * The date (YYYY-MM-DD, local) and time (HH:MM, 24h) a booking message asks for; null for what it does not say.
+ * `hours` is the business's Business.businessHours as GET /identity/businesses/:id answers it (any shape: read
+ * defensively); a time said without am or pm is read against it, or against DEFAULT_BUSINESS_HOURS without it.
+ */
+export function readBookingWhen(
+  text: string,
+  now: Date = new Date(),
+  hours: unknown = null,
+): { date: string | null; time: string | null } {
   const lower = text.toLowerCase();
   const date = readDate(lower, now);
-  return { date: date ? ymd(date) : null, time: readTime(lower) };
+  return { date: date ? ymd(date) : null, time: readTime(lower, openSpans(hours, date)) };
 }
 
 /* ------------------------------------------------------------------ */
@@ -292,13 +389,16 @@ export interface PasteMessageBoxProps {
   businessId: string | null | undefined;
   /** The catalog the lines are checked against; null for New booking (it matches services by the draft). */
   products: Pick<Product, "id">[] | null;
-  /** Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not). */
-  onDraft: (draft: QuoteDraft, message: string) => string;
+  /**
+   * Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not).
+   * `hours` is the business's Business.businessHours from the read that showed the box, for readBookingWhen.
+   */
+  onDraft: (draft: QuoteDraft, message: string, hours: unknown) => string;
   /**
    * When the route refuses or finds no line: what the form can still read from the message itself (New booking's date
    * and time), and the sentence saying so. Without it the box says it found nothing to add.
    */
-  onNoDraft?: (message: string) => string;
+  onNoDraft?: (message: string, hours: unknown) => string;
   className?: string;
 }
 
@@ -342,6 +442,7 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   const draft = async () => {
     const text = message.trim();
     if (!text || busy) return;
+    const hours = businessHours.get(businessId) ?? null;
     const mine = ++request.current;
     setBusy(true);
     setSaid(null);
@@ -351,20 +452,20 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
       if (mine !== request.current) return;
       if (res.error || !res.data) {
         setRefused(`KEY could not draft from this message: ${res.error ?? "no answer"}.`);
-        const local = handlers.current.onNoDraft?.(text);
+        const local = handlers.current.onNoDraft?.(text, hours);
         if (local) setSaid(local);
         return;
       }
       const d = normalizeQuoteDraft(res.data, products);
       if (d.lines.length === 0) {
-        setSaid(handlers.current.onNoDraft?.(text) ?? NOTHING_FOUND);
+        setSaid(handlers.current.onNoDraft?.(text, hours) ?? NOTHING_FOUND);
         return;
       }
-      setSaid(handlers.current.onDraft(d, text));
+      setSaid(handlers.current.onDraft(d, text, hours));
     } catch (err) {
       if (mine !== request.current) return;
       setRefused(`KEY could not draft from this message: ${err instanceof Error ? err.message : "error"}.`);
-      const local = handlers.current.onNoDraft?.(text);
+      const local = handlers.current.onNoDraft?.(text, hours);
       if (local) setSaid(local);
     } finally {
       // Always, while the box is there: a switch of business mid-draft must not leave it spinning (review SEC-R1-1).

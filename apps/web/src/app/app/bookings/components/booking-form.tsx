@@ -200,10 +200,13 @@ export default function BookingForm({
    * date and time from the message here (readBookingWhen). What it cannot read it says, and leaves for the owner.
    * Nothing is booked until the owner books it.
    */
-  /** The date and time the message asks for, read here (readBookingWhen); the sentence says what was read and what was not. */
-  const applyWhen = (message: string): string[] => {
+  /**
+   * The date and time the message asks for, read here (readBookingWhen), a time without am or pm against the business's
+   * hours (owner ruling D-404, OQ-KPB-02); the sentence says what was read and what was not.
+   */
+  const applyWhen = (message: string, hours: unknown): string[] => {
     const said: string[] = [];
-    const when = readBookingWhen(message, new Date());
+    const when = readBookingWhen(message, new Date(), hours);
     const todayStr = toDateStr(new Date());
     const date = when.date && when.date >= todayStr ? when.date : null;
     if (date) {
@@ -229,12 +232,12 @@ export default function BookingForm({
    * date and time from the message here, also when the parse is refused or finds nothing (review COR-R1-2). What it
    * cannot read it says, and leaves for the owner. Nothing is booked until the owner books it.
    */
-  const applyDraft = (draft: QuoteDraft | null, message: string): string => {
+  const applyDraft = (draft: QuoteDraft | null, message: string, hours: unknown): string => {
     const service = draft ? serviceForDraft(draft, services) : null;
     if (service) setBookingServiceId(service.id);
     return [
       service ? `Service: ${service.name}.` : "KEY could not match a service from the message; pick one below.",
-      ...applyWhen(message),
+      ...applyWhen(message, hours),
       "Check them, then book.",
     ].join(" ");
   };
@@ -275,7 +278,7 @@ export default function BookingForm({
         )}
 
         <div className="p-4 space-y-4">
-          <PasteMessageBox businessId={null} products={null} onDraft={applyDraft} onNoDraft={(message) => applyDraft(null, message)} />
+          <PasteMessageBox businessId={null} products={null} onDraft={applyDraft} onNoDraft={(message, hours) => applyDraft(null, message, hours)} />
           <div>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5">
