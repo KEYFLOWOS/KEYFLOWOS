@@ -201,6 +201,14 @@ function customOf(formData: ContactFormData, opened?: { custom: Record<string, u
   return customData;
 }
 
+/**
+ * What is sent for Contact.custom on an edit: what the form holds, with the kept entries laid over it. The kept
+ * entries go last, so nothing the form holds can replace one, whatever let it through.
+ */
+export function customWithKept(formCustom: Record<string, unknown>, kept: Record<string, unknown>): Record<string, unknown> {
+  return { ...formCustom, ...kept };
+}
+
 /** Everything the form holds, as a contact write body: what a new customer is created with. */
 export function contactWriteBody(formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>) {
   const customData = customOf(formData);
@@ -292,8 +300,7 @@ export function contactUpdateOf(edit: ContactEdit, formData: ContactFormData, ty
 
   const opened = { custom: edit.openedCustom, kept: edit.preservedCustom };
   const custom = customOf(formData, opened);
-  // The kept entries last: nothing the form holds can replace one.
-  if (fingerprint(custom) !== fingerprint(customOf(before, opened))) update.custom = { ...custom, ...edit.preservedCustom };
+  if (fingerprint(custom) !== fingerprint(customOf(before, opened))) update.custom = customWithKept(custom, edit.preservedCustom);
 
   const changedTyped = Object.fromEntries(
     Object.entries(typedCustomFieldValues ?? {}).filter(([name, value]) => fingerprint(value) !== fingerprint(edit.initialCustomFieldValues[name])),

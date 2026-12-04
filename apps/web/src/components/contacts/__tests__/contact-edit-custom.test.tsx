@@ -173,6 +173,27 @@ describe("(c) a field named after a kept key is refused", () => {
     });
   });
 
+  // Two guards stand between a typed field and a kept entry; each is held on its own (repair round, item 7).
+  it("GUARD 1 (the name check): a field named after a kept entry is not part of what the form holds, so nothing is sent", () => {
+    const edit = openContactEdit(stored({ isFavorite: true, prefs: { colour: "teal" } }), null);
+    const customFields = [{ key: "isFavorite", value: "false" }, { key: " prefs ", value: "none" }];
+    // Without the name check the form's custom would differ from the opened one and `custom` would be sent.
+    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields })).toEqual({});
+  });
+
+  it("GUARD 1 (the name check): a field named after a server key this customer does not hold is left out of what is sent", () => {
+    const edit = openContactEdit(stored({ loyaltyNo: "L-7" }), null);
+    const customFields = [...edit.initialValues.customFields, { key: "referralRewardBalance", value: "500" }, { key: "shoe", value: "40" }];
+    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields })).toEqual({ custom: { loyaltyNo: "L-7", shoe: "40" } });
+  });
+
+  it("GUARD 2 (the kept entries go last): whatever the form holds under a kept name, the kept value is what is sent", () => {
+    const customWithKept = (contactEdit as unknown as { customWithKept: (form: Record<string, unknown>, kept: Record<string, unknown>) => Record<string, unknown> }).customWithKept;
+    expect(customWithKept({ isFavorite: "false", shoe: "40" }, { isFavorite: true, prefs: { colour: "teal" } })).toEqual({
+      isFavorite: true, shoe: "40", prefs: { colour: "teal" },
+    });
+  });
+
   function jsonResponse(body: unknown): Response {
     const text = JSON.stringify(body);
     return { ok: true, status: 200, statusText: "", json: async () => JSON.parse(text) as unknown, text: async () => text } as unknown as Response;

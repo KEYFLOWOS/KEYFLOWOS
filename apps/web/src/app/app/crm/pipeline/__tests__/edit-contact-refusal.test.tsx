@@ -253,6 +253,8 @@ describe("Customers > edit a contact (the full form): the reason is shown in the
     expect(field("phone")).toHaveAttribute("aria-invalid", "true");
     expect(describedBy(field("phone"))).toHaveTextContent("Another customer already has this phone number.");
     expect(scrolled).toContain(field("phone"));
+    // The caret is put in the field the refusal names (repair round, item 7).
+    expect(document.activeElement).toBe(field("phone"));
     expect(field("email")).not.toHaveAttribute("aria-invalid");
     // The toast stays.
     expect(refusalsSaid()).toEqual(["Another customer already has this phone number. Nothing was saved."]);
@@ -265,6 +267,7 @@ describe("Customers > edit a contact (the full form): the reason is shown in the
     expect(field("email")).toHaveAttribute("aria-invalid", "true");
     expect(describedBy(field("email"))).toHaveTextContent("Another customer already has this email address.");
     expect(scrolled).toContain(field("email"));
+    expect(document.activeElement).toBe(field("email"));
     expect(field("phone")).not.toHaveAttribute("aria-invalid");
   });
 
