@@ -380,3 +380,24 @@ test('GA5-08: the acknowledgement list is registered in ledger-sizes.mjs and may
   assert.equal(entry.kind, 'json-array');
   assert.equal(entry.direction, 'shrink');
 });
+
+test('GA5-09: a commit message holding record or field separator bytes cannot hide a commit from the guard', async () => {
+  const { historyWithParents } = await import('../git.mjs');
+  const f = fixtureRepo({ packets: [pk('X-ONE')] });
+  try {
+    fs.writeFileSync(path.join(f.repo, 'msg.txt'), `fix: thing\n\nbody \x1e${'d'.repeat(40)}\x1f\x1fdocs: fake\x1fdelivers X-ONE\n`);
+    f.git('commit', '-q', '--allow-empty', '-F', 'msg.txt');
+    const top = f.git('rev-parse', 'HEAD');
+    const hist = historyWithParents(f.repo, 'main');
+    assert.equal(hist.length, Number(f.git('rev-list', '--count', 'main')));
+    assert.ok(hist.every((c) => /^[0-9a-f]{40}$/.test(c.sha)));
+    assert.equal(hist[0].sha, top);
+    assert.equal(hist[0].subject, 'fix: thing');
+    assert.match(hist[0].body, /delivers X-ONE/);
+    const r = runStatus(f.repo, ['--guard', '--ref', 'main']);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, new RegExp(`X-ONE[^\\n]*fix ${top.slice(0, 9)}`));
+  } finally {
+    fs.rmSync(f.repo, { recursive: true, force: true });
+  }
+});
