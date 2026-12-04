@@ -178,7 +178,8 @@ function withdraws(text, id) {
 
 /**
  * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
- * id with a ruled row in section (g) that names the packet id and rules it moot in the exact form rowRulesMoot reads. `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
+ * id with a ruled row in section (g) that names the packet id and rules it moot in the exact form
+ * rowRulesMoot reads. `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
  */
 export function mootRulingError(check, rulings) {
   const r = check.ruling;

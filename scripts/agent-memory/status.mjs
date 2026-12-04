@@ -75,16 +75,16 @@ export const PR_MERGE_CUTOFF = '1e7df39159519aaf987682dc1c2d0aafc9b49800';
 
 /**
  * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6) at `ref`, over all of its history: { unacknowledged, acknowledged, errors }.
- * `status` may be passed when already generated for the same ref. A shallow clone throws.
+ * `status` may be passed when already generated for the same ref; `cutoff` is for tests. A shallow clone throws.
  */
-export function guardAt(root, ref, status = null) {
+export function guardAt(root, ref, status = null, { cutoff = PR_MERGE_CUTOFF } = {}) {
   // A guard over part of history is no verdict: refuse here too, not only in the CLI.
   if (isShallowRepository(root)) throw new Error('G-ALIAS-5: this clone is shallow, so the guard would read part of history. Fix: git fetch --unshallow origin');
   const s = status ?? generate(root, ref, { shallowChecked: true });
   const text = tryShow(root, ref, VERIFICATION_PATH);
   const verification = text ? JSON.parse(text) : null;
   const firstParent = new Set(firstParentLog(root, ref).map((c) => c.sha));
-  const prMergeEligible = firstParent.has(PR_MERGE_CUTOFF) ? new Set(firstParentLog(root, `${PR_MERGE_CUTOFF}^1`).map((c) => c.sha)) : undefined;
+  const prMergeEligible = firstParent.has(cutoff) ? new Set(firstParentLog(root, `${cutoff}^1`).map((c) => c.sha)) : undefined;
   return namedButNotCounted({ status: s, verification, history: historyWithParents(root, ref), firstParent, prMergeEligible });
 }
 
