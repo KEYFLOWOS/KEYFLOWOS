@@ -113,11 +113,13 @@ export default function ContactHeader() {
     if (!contactEdit) return false;
     setSavingEdit(true);
     try {
-      const saved = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues });
-      if (!saved) return false;
+      const outcome = await saveContactEdit({ ...contactEdit, formData, typedCustomFieldValues });
+      if (outcome === "refused") return false;
       setContactEdit(null);
-      toast.success("Contact updated");
-      refresh();
+      if (outcome === "saved") {
+        toast.success("Contact updated");
+        refresh();
+      }
       return true;
     } catch {
       toast.error("Failed to save contact");

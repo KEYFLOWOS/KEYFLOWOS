@@ -128,13 +128,15 @@ export function useContactActions({
       const edit = contactEditRef.current;
       if (edit) {
         // FU-CONTACT-EDIT-DOOR: the mapping and the submit are the customer page's too (components/contacts/contact-edit.ts).
-        const saved = await saveContactEdit({ businessId, edit, formData, typedCustomFieldValues });
-        if (!saved) return false;
+        const outcome = await saveContactEdit({ businessId, edit, formData, typedCustomFieldValues });
+        if (outcome === "refused") return false;
         setShowAddForm(false);
         setContactEdit(null);
-        void loadContacts();
-        void loadDetail(edit.contactId);
-        toast.success("Contact updated");
+        if (outcome === "saved") {
+          void loadContacts();
+          void loadDetail(edit.contactId);
+          toast.success("Contact updated");
+        }
       } else {
         const res = await createContact({
           businessId, ...contactWriteBody(formData, typedCustomFieldValues),

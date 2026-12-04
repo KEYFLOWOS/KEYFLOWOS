@@ -5,6 +5,12 @@
  * (app/app/crm/pipeline/hooks/use-contact-actions.ts) and from the header of the customer's own page
  * (app/app/crm/contacts/[contactId]/contact-header.tsx). Both open it with openContactEdit and save it with
  * saveContactEdit, so what the form is filled with and what is sent cannot differ between them.
+ *
+ * An edit sends only what the member changed (contactUpdateOf): the difference between what the form opened with and
+ * what it holds at Save. So a default or a derived value the member never chose is not written, an unchanged status
+ * is not resent (a row holding a legacy spelling would be refused), and a field the member emptied is sent as null,
+ * which is how the update route clears one. A new customer is still created from everything the form holds
+ * (contactWriteBody).
  */
 import type { ContactFormData } from "./contact-form";
 import { updateContact, type ContactDetail } from "@/lib/client";
@@ -23,6 +29,22 @@ export interface ContactEdit {
   initialValues: ContactFormData;
   /** The typed custom field values when it opened, by definition name. */
   initialCustomFieldValues: Record<string, unknown>;
+  /**
+   * The entries of Contact.custom the form cannot show as text (objects the server keeps there, such as the
+   * relationship-health override). `custom` is written whole, so they are sent back as they were.
+   */
+  preservedCustom: Record<string, unknown>;
+}
+
+/** What an edit sends: the fields the member changed, in the update route's body. */
+export type ContactUpdate = Omit<Parameters<typeof updateContact>[0], "businessId" | "contactId">;
+
+/** How saveContactEdit ended: sent and accepted, nothing to send, or refused by the server (and said). */
+export type ContactEditOutcome = "saved" | "unchanged" | "refused";
+
+/** Whether an entry of Contact.custom can be shown, and written back, as a text field. */
+function isTextEntry(value: unknown): boolean {
+  return value === null || value === undefined || typeof value === "string" || typeof value === "number" || typeof value === "boolean";
 }
 
 /** The form values for a stored customer, and the typed custom field values the detail read came with. */
@@ -30,8 +52,11 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
   const customObj = (c.custom && typeof c.custom === "object" && !Array.isArray(c.custom)) ? c.custom as Record<string, unknown> : {};
   const reservedKeys = new Set<string>(RESERVED_CUSTOM_KEYS);
   const customFields = Object.entries(customObj)
-    .filter(([k]) => !reservedKeys.has(k))
+    .filter(([k, value]) => !reservedKeys.has(k) && isTextEntry(value))
     .map(([key, value]) => ({ key, value: String(value ?? "") }));
+  const preservedCustom = Object.fromEntries(
+    Object.entries(customObj).filter(([k, value]) => !reservedKeys.has(k) && !isTextEntry(value)),
+  );
 
   const typedValues: Record<string, unknown> = {};
   if (Array.isArray(customFieldValues)) {
@@ -43,17 +68,19 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
   return {
     contactId: c.id,
     initialCustomFieldValues: typedValues,
+    preservedCustom,
     initialValues: {
       firstName: c.firstName || "", lastName: c.lastName || "",
       email: c.email || "", phone: c.phone || "",
       companyName: c.companyName || "", jobTitle: c.jobTitle || "",
       status: c.status || "LEAD", source: c.source || "",
-      preferredChannel: c.preferredChannel || "WhatsApp",
+      // No default for a customer with none: the form's own defaults are for a new customer.
+      preferredChannel: c.preferredChannel || "",
       lifecycleStage: c.lifecycleStage || "",
       tags: Array.isArray(c.tags) ? c.tags.join(", ") : "",
       initialNote: "",
       addressLine1: c.addressLine1 || "", city: c.city || "",
-      country: c.country || "Trinidad",
+      country: c.country || "",
       department: c.department || "", industry: c.industry || "",
       segment: c.segment || "", secondaryEmail: c.secondaryEmail || "",
       secondaryPhone: c.secondaryPhone || "", whatsappNumber: c.whatsappNumber || "",
@@ -66,14 +93,19 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
       ageGroup: c.ageGroup || "",
       relationshipType: c.relationshipType || "",
       priority: c.priority || "",
-      linkedinUrl: String(customObj.linkedinUrl ?? ""),
-      instagramUrl: String(customObj.instagramUrl ?? ""),
-      twitterUrl: String(customObj.twitterUrl ?? ""),
-      referredBy: String(customObj.referredBy ?? ""),
-      nextScheduledInteraction: String(customObj.nextScheduledInteraction ?? ""),
+      linkedinUrl: textOf(customObj.linkedinUrl),
+      instagramUrl: textOf(customObj.instagramUrl),
+      twitterUrl: textOf(customObj.twitterUrl),
+      referredBy: textOf(customObj.referredBy),
+      nextScheduledInteraction: textOf(customObj.nextScheduledInteraction),
       customFields,
     },
   };
+}
+
+/** A custom entry as the text a field shows; an entry that is not text shows as empty. */
+function textOf(value: unknown): string {
+  return isTextEntry(value) ? String(value ?? "") : "";
 }
 
 /** The tags field ("vip, repeat") as the list the server stores. */
@@ -119,6 +151,68 @@ export function contactWriteBody(formData: ContactFormData, typedCustomFieldValu
     custom: Object.keys(customData).length > 0 ? customData : undefined,
     customFieldValues: typedCustomFieldValues && Object.keys(typedCustomFieldValues).length > 0 ? typedCustomFieldValues : undefined,
   };
+}
+
+/**
+ * The text fields an edit can change, with what an emptied one is sent as. null clears a field on the update route
+ * (UpdateContactDto admits it and the service writes it); `source` is the exception, cleared by an empty string (a
+ * null source is read as unchanged). `notesInternal` is sent as null like the rest, but the route reads an empty
+ * internal note as unchanged, so that one field cannot be emptied until the server can clear it.
+ */
+const TEXT_FIELDS = {
+  lastName: null, email: null, phone: null, source: "",
+  companyName: null, jobTitle: null, preferredChannel: null, lifecycleStage: null,
+  addressLine1: null, addressLine2: null, city: null, state: null, postalCode: null, country: null,
+  department: null, industry: null, segment: null,
+  secondaryEmail: null, secondaryPhone: null, whatsappNumber: null,
+  displayName: null, language: null, timezone: null, notesInternal: null,
+  ageGroup: null, relationshipType: null, priority: null,
+} as const satisfies Partial<Record<keyof ContactFormData & keyof ContactUpdate, null | "">>;
+
+/** A stable reading of a value for "did it change": the same content gives the same text whatever the key order. */
+function fingerprint(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "undefined";
+  if (Array.isArray(value)) return `[${value.map(fingerprint).join(",")}]`;
+  const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${fingerprint(v)}`).join(",")}}`;
+}
+
+/**
+ * What an edit sends: only the fields whose value at Save differs from what the form opened with. Text is compared
+ * and sent trimmed. An emptied field is sent as its clearing value (TEXT_FIELDS); an emptied first name or status is
+ * never sent (the form requires a name, and a status is changed by picking another). `custom` is sent whole, with
+ * the entries the form cannot show, and only when one of its fields changed. An empty answer means nothing changed.
+ */
+export function contactUpdateOf(edit: ContactEdit, formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): ContactUpdate {
+  const before = edit.initialValues;
+  const update: ContactUpdate = {};
+
+  for (const key of ["firstName", "status"] as const) {
+    const now = formData[key].trim();
+    if (now !== "" && now !== before[key].trim()) update[key] = now;
+  }
+  for (const key of Object.keys(TEXT_FIELDS) as Array<keyof typeof TEXT_FIELDS>) {
+    const now = formData[key].trim();
+    if (now === before[key].trim()) continue;
+    // The clearing value is null for every field but `source`; the client's types name string | null for each.
+    (update as Record<string, string | null>)[key] = now === "" ? TEXT_FIELDS[key] : now;
+  }
+  for (const key of ["marketingOptIn", "doNotContact"] as const) {
+    if (formData[key] !== before[key]) update[key] = formData[key];
+  }
+
+  const tags = tagsOf(formData);
+  if (fingerprint(tags) !== fingerprint(tagsOf(before))) update.tags = tags;
+
+  const custom = customOf(formData);
+  if (fingerprint(custom) !== fingerprint(customOf(before))) update.custom = { ...edit.preservedCustom, ...custom };
+
+  const changedTyped = Object.fromEntries(
+    Object.entries(typedCustomFieldValues ?? {}).filter(([name, value]) => fingerprint(value) !== fingerprint(edit.initialCustomFieldValues[name])),
+  );
+  if (Object.keys(changedTyped).length > 0) update.customFieldValues = changedTyped;
+
+  return update;
 }
 
 /** An answer of the contact update route: the failure kit's answer, with the server's error body when there is one. */
@@ -174,19 +268,18 @@ export async function saveContactStatus(input: { businessId: string; contactId: 
 }
 
 /**
- * Save an open edit. Answers true when the customer was saved; the caller then closes the form, says so and re-reads
- * the customer. Answers false when the server refused: the refusal has been shown, and the form stays open.
+ * Save an open edit: send what changed (contactUpdateOf), and nothing when nothing did. "saved" and "unchanged" both
+ * let the caller close the form; on "saved" it says so and re-reads the customer. "refused" means the server said no:
+ * the refusal has been shown, and the form stays open with what was typed.
  */
 export async function saveContactEdit(input: {
   businessId: string;
   edit: ContactEdit;
   formData: ContactFormData;
   typedCustomFieldValues?: Record<string, unknown>;
-}): Promise<boolean> {
-  const res = await updateContact({
-    businessId: input.businessId,
-    contactId: input.edit.contactId,
-    ...contactWriteBody(input.formData, input.typedCustomFieldValues),
-  });
-  return !showContactRefusal(res);
+}): Promise<ContactEditOutcome> {
+  const update = contactUpdateOf(input.edit, input.formData, input.typedCustomFieldValues);
+  if (Object.keys(update).length === 0) return "unchanged";
+  const res = await updateContact({ businessId: input.businessId, contactId: input.edit.contactId, ...update });
+  return showContactRefusal(res) ? "refused" : "saved";
 }

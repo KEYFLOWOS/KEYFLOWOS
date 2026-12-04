@@ -197,14 +197,17 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     defaultValues: defaults,
   });
 
-  // Auto-fill WhatsApp from phone unless user has overridden it
+  // Auto-fill WhatsApp from phone unless user has overridden it. Only for a new contact: on an edit the phone is
+  // already there when the form opens, so the fill ran at once from the stored phone and a changed phone was then
+  // saved beside the OLD phone as the WhatsApp number (FU-CONTACT-EDIT-DOOR).
   const phoneValue = watch("phone");
   const whatsappValue = watch("whatsappNumber");
   useEffect(() => {
+    if (isEditing) return;
     if (phoneValue && !whatsappValue) {
       setValue("whatsappNumber", phoneValue, { shouldDirty: false });
     }
-  }, [phoneValue, whatsappValue, setValue]);
+  }, [isEditing, phoneValue, whatsappValue, setValue]);
 
   const { fields, append, remove } = useFieldArray({ control, name: "customFields" });
 
@@ -611,6 +614,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   control={control}
                   render={({ field }) => (
                     <select {...field} className="kf-input w-full">
+                      {/* An edit shows a customer with no channel as that, not as the first option (FU-CONTACT-EDIT-DOOR). */}
+                      {isEditing && <option value="">Not set</option>}
                       {CHANNELS.map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
