@@ -53,6 +53,8 @@ vi.mock("@/hooks/use-module-events", () => ({ useModuleEvent: () => {}, useModul
 vi.mock("@/lib/business-settings", () => ({
   useBusinessSettings: () => ({ businessId: "biz_1", status: "idle", error: null, sells: "both", advancedCrm: false, depth: {}, reload: async () => {} }),
 }));
+// And the store's legacy answer (D-300), whose real reader needs the two modules mocked above: answered, not legacy.
+vi.mock("@/lib/api/legacy-modules", () => ({ useLegacyModule: () => ({ known: true, has: false }) }));
 
 // The commerce page's unrelated children, reduced to nothing (as commerce-tab-follows-url.test.tsx does).
 vi.mock("@/lib/navigation-context", () => ({ useNavigationContext: () => ({ getOriginContext: () => null }) }));

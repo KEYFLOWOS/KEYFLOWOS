@@ -39,6 +39,7 @@ import { useModuleEvent } from "@/hooks/use-module-events";
 /* AI centralized in Cockpit */
 import { usePlan } from "@/hooks/use-plan";
 import { useBusinessSettings } from "@/lib/business-settings";
+import { useLegacyModule } from "@/lib/api/legacy-modules";
 
 import { useCommerceShell, type UseCommerceShellReturn } from "./hooks/use-commerce-shell";
 import { useBillingWorkspace } from "./hooks/use-billing-workspace";
@@ -63,8 +64,8 @@ import { StandalonePaymentRecorder } from "./components/standalone-payment-recor
 // invoices live at /app/commerce/invoices.
 //
 // SALES-ORDERS-TAB (journeys G7 and L5; D-150 hubs, D-155 quicksale): Orders is
-// the store's orders panel, shown only to a business that sells products (see
-// ORDERS_TAB below).
+// the store's orders panel, shown only to a business that sells products and
+// is on the store's legacy list (see hasOrdersTab in CommercePage).
 type RevenueTabKey = "snapshot" | "quotes" | "orders" | "collections" | "recurring";
 
 const REVENUE_TABS: { key: RevenueTabKey; label: string; icon: React.ElementType; tooltip?: string }[] = [
@@ -146,15 +147,28 @@ export default function CommercePage() {
   const { checkLimit } = usePlan();
 
   // SALES-ORDERS-TAB: Sales > Orders is for a business that sells products, or
-  // both. Until the business settings are read, what it sells is not known
-  // (the hook then holds its default, "both"), and the tab is not shown on a
-  // guess: the nav's rule (FU-NAV-A1-CODEX-224). The setting chooses what is
-  // shown and grants nothing; the server guards the orders read, and withholds
-  // each order's money from a member without revenue read (D-100, D-234).
+  // both, and that is on the store's legacy list. Two answers decide it, and
+  // the tab is never shown on a guess:
+  //  - what the business sells. Until the business settings are read it is
+  //    not known (the hook then holds its default, "both"): the nav's rule
+  //    (FU-NAV-A1-CODEX-224).
+  //  - the store gate (D-263 'wedge', D-300 'store-gate'): selling online is
+  //    not offered to a new business at launch; a business already selling
+  //    keeps it. That is the `store` key of the legacy answer, read as
+  //    WEDGE-HIDE-STORE reads it (useLegacyModule fails closed: not known,
+  //    refused or failed is not legacy).
+  // Both choose what is shown and grant nothing; the server guards the orders
+  // read, and withholds each order's money from a member without revenue read
+  // (D-100, D-234).
   const businessSettings = useBusinessSettings();
-  const hasOrdersTab =
+  const storeLegacy = useLegacyModule("store");
+  const sellsProducts =
     businessSettings.status === "ready" && (businessSettings.sells === "products" || businessSettings.sells === "both");
-  const ordersTabPending = businessSettings.status === "loading";
+  const hasOrdersTab = sellsProducts && storeLegacy.known && storeLegacy.has;
+  // Still to be answered: neither answer has said no yet, and one is not in.
+  const settingsSayNo = businessSettings.status !== "loading" && !sellsProducts;
+  const legacySaysNo = storeLegacy.known && !storeLegacy.has;
+  const ordersTabPending = !hasOrdersTab && !settingsSayNo && !legacySaysNo;
 
   const { businessId, businessCurrency, invoices, quotes } = shell;
 
@@ -186,7 +200,7 @@ export default function CommercePage() {
   }
 
   // The tab on screen. Orders asked for (?tab=orders, a stored link) by a
-  // business that has no Orders tab is the Snapshot; while the settings are
+  // business that has no Orders tab is the Snapshot; while its answers are
   // still being read it is neither, and the tab's frame shows as loading.
   const awaitingOrdersTab = activeTab === "orders" && !hasOrdersTab && ordersTabPending;
   const shownTab: RevenueTabKey = activeTab === "orders" && !hasOrdersTab && !ordersTabPending ? "snapshot" : activeTab;

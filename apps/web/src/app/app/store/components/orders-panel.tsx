@@ -164,7 +164,9 @@ function OrderDetailSheet({
   onStatusUpdate: (orderId: string, newStatus: OrderStatus) => void;
   onCompleteOffline: (orderId: string) => void;
 }) {
-  const offlinePayable = canCompleteOffline({
+  // A row served without money (no revenue read) offers no payment action: nothing is derived from payment
+  // fields it should not carry (SALES-ORDERS-TAB review N1). The server refuses the action as well.
+  const offlinePayable = !order.moneyWithheld && canCompleteOffline({
     status: order.apiStatus,
     type: order.type,
     paymentStatus: order.paymentStatus,
