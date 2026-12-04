@@ -266,7 +266,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
 
   // On an edit of a customer whose WhatsApp number is their phone, the WhatsApp field follows a changed phone until
   // the member types in it themselves: what is saved is what is shown, and a line under the phone says so
-  // (FU-CONTACT-EDIT-DOOR; the same rule is in contactUpdateOf).
+  // (FU-CONTACT-EDIT-DOOR). This field is the only place the rule lives: contactUpdateOf sends what the form holds.
   const openedPhone = initialValues?.phone ?? "";
   const openedWhatsapp = initialValues?.whatsappNumber ?? "";
   const whatsappFollows = isEditing && whatsappFollowsPhone({ phone: openedPhone, whatsappNumber: openedWhatsapp });
