@@ -1,7 +1,7 @@
 # Orchestrator state (live checkpoint)
 
-Last written: 2026-12-04 UTC (with docs wave P29) by the Claude lane (`session_017o9EBdXaznxECRGVsz38y9`, Claude Code on the web,
-a second Claude account; it took over from `session_01TnVBvFAnsdkiqtdcH2kV3W`, ACK #273 7381762189; the owner's confirmation was given in the new session's chat and relayed by that session on #273 as 7381800451, not posted by the owner). Main `d4e188fa5`
+Last written: 2026-12-04 UTC (with docs wave P29) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, confirmed by the owner in the new session's chat). Main `d4e188fa5`
 (waves M203 to M222, PRs #410 to #432, and docs waves P19 #425, P21 #430, P22 #433, and P23 #434 to P28 #439, merged). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
@@ -27,28 +27,28 @@ conversation that produced it. Read `docs/development/agent-memory/README.md` fi
 **Taking over from another account or session: read `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` first.**
 
 **Resume point (owner, 2026-12-03: "always have a point of reference", so that work starts from it without a gap).**
-The session that holds the lane now (`session_017o9EBdXaznxECRGVsz38y9`) cannot run product tests, type checks or live
-journeys: its cloud environment has no installed dependencies and refuses installs. It does R&D, reviews by reading
-(marked "read, not run"), records and docs waves.
-In such a session the only merges are docs-only waves. A code packet or code wave is not merged on reviews marked
-"read, not run" plus CI: it waits until a session that passes every check has run `WAVE-RUNBOOK.md` section 2 at the
-wave head, and no gate there or in section 5 is relaxed. The owner is creating the `keyflowos`
-environment (`SECOND-ACCOUNT-SETUP.md` section 2) and will start a session in it. That session takes over with the
-first message in `ORCHESTRATOR-TAKEOVER.md` section 2 (it runs the checks of section 0 there first), and starts here:
+The session that holds the lane now (`session_017o9EBgNyts2ZrVypgsj2uz`, in the `keyflowos` environment) passes every
+check of `ORCHESTRATOR-TAKEOVER.md` section 0 (2026-12-04): it runs proofs, so the rows below are worked from here.
+A session that fails a check does R&D, reviews by reading (marked "read, not run"), records and docs waves only, and
+merges only docs-only waves; a code packet or code wave waits until a session that passes every check has run
+`WAVE-RUNBOOK.md` section 2 at the wave head, and no gate there or in section 5 is relaxed.
+In a worktree, a server proof needs the database client generated and the shared packages built first
+(`npx prisma generate` in `packages/db`, then `pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build`);
+without them the build fails and nearly every test file fails to load, which is not a result (2026-12-04, twice).
 
-| Order | Waiting for a session that can run proofs | Lane | Start from | First command |
+| Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
 | 1 | Ready to build: V1-GENOME-SURFACES-REVENUE, the web half | web | `docs/reconstruction/rnd/RND-M-GENOME-SURFACES-REVENUE.md` section 6.1; the patch source is `origin/pkt/V1-FU-GENOME-SURFACES-REVENUE` (`aa1b5544c`) | section 9 of the record lists what to run first |
 | 2 | Ready to build: JOURNEYS-GREEN, the 18 steps still red, as nine packets in order (CATALOG-GAPS, BOOKING-DEPOSIT-ISSUED, CLAIM-LOOP web then VAT-BASICS web (both NOT READY in the plan until DECIMALS-SERVER closes or a plan note is recorded), SWP-STORE-FRAME, SWP-STORE-OPS-WEB, SALES-ORDERS-TAB, QUICK-SALE-WEB, KEY-JOURNEY-K); the owner questions are answered (D-402 (4) to (8)) | web, two with a server half | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` section 6; its "Not verified" list says what to run first | re-run the step locally before its RED commit |
-| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave; their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
+| 3 | Proof owed: reviews that were read and not run in this session: P441 R2 (#273 7388844706), P443 R2 (7388845113), P444 R2 (7388845596), V1-FU-BLUEPRINT-LEGAL-OWNERSHIP R2 (7392015145), V1-FU-BLUEPRINT-POOL-CONTENTION (7392015547), IA-012 A R8 (7394957405), all sent back for changes on 2026-12-03; and P161 (7394957090), accepted by reading and owed its proof run before any wave (run started 2026-12-04 at `4d6758585` in this session); their packets do not merge before this | any | each review on #273 says "read, not run" | re-run the packet proof at the reviewed head (`LIVE-PROOF-RUNBOOK.md`) |
 
 For the server lane (Antigravity): FU-GENOME-EVOLUTION-SURFACES (P0), record section 6.2. Whoever holds the lane
 keeps this table true in every docs wave: a row leaves when its packet returns, a row enters when an R&D record is
 accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
-row `CLAUDE-LANE-LOOP`. Since the takeover it is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBdXaznxECRGVsz38y9`, every two hours since 2026-12-03T16:42Z (each tick is a new task id; find the pending one by name): each tick first schedules
+row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (first task `trig_01RBFAJhfAPbVSy9TQtU3YeS`; the old session's chain was disabled at the takeover) (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -218,7 +218,7 @@ a default took it. Open on 2026-12-03:
 - **Owner call, no default:** an amended-away commit of the P161 branch is still fetchable from the public remote
   (follow-up FU-P161-ORPHAN-COMMIT): ask GitHub to purge it, or accept. The same call covers earlier commits of the
   docs branch for wave P29, which held site-level detail of RND-P before a security review moved it to the private
-  brief (follow-up FU-DOCS-P29-ORPHAN-COMMITS; the Claude lane has the ids and gives them to the owner in chat).
+  brief (follow-up FU-DOCS-P29-ORPHAN-COMMITS; the owner holds the ids, handed over in chat by the previous session).
 - **Lesson (2026-12-04):** a record about an unmetered or unguarded path is reviewed by the security lens BEFORE its
   branch is pushed. A public branch cannot be unpublished; a rebuild only removes the ref.
 - **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
@@ -236,7 +236,7 @@ Older numbered questions (1 to 50) are in this file's git history and on #80.
 The procedures themselves are in `docs/development/agent-memory/WAVE-RUNBOOK.md`. Kept here: what is specific to
 this machine and this week.
 
-- Node 22.23.4 at `/opt/node-22.23.4/bin` where it exists; this week's container has only `/opt/node22` (22.23.5). Load env for DB tests: `set -a; . /home/user/KEYFLOWOS/.env; set +a`.
+- Node 22.23.4 at `/opt/node-22.23.4/bin` (the `keyflowos` environment's setup script installs it; put it first on PATH). Load env for DB tests: `set -a; . /home/user/KEYFLOWOS/.env; set +a`.
 - One local Postgres and Redis: never run two DB suites at once, never edit a worktree while its suite runs. After a
   worker restart, `service postgresql start; service redis-server start`. An ECONNREFUSED run is not a result.
 - Proof at a head: `rm -f dist/.tsbuildinfo; pnpm build; pnpm vitest run; pnpm proof:release0 -- --skip-build` in

@@ -980,7 +980,8 @@
     "handoff check 2026-12-03; procedure: docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md section 3",
     "takeover 2026-12-03: ACK #273 7381762189 by session_017o9EBdXaznxECRGVsz38y9 (takes over from session_01TnVBvFAnsdkiqtdcH2kV3W); owner confirmation relayed on #273 7381800451 and repeated in the new session (\"Old session is done\")",
     "loop created in the new session: a self-rescheduling one-shot task every two hours (first tick trig_01NDhvkTm37pTYK4wMw4vP4Z, 2026-12-03T16:42Z); this tool set offers no recurring task that fires into an existing session, so each tick first schedules the next, unless one is already pending",
-    "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name"
+    "ticks ran 2026-12-03T16:42Z (docs wave P24, PR #435); each tick is a new task id, found by name",
+    "takeover 2026-12-04: ACK #273 7397603272 by session_017o9EBgNyts2ZrVypgsj2uz (takes over from session_017o9EBdXaznxECRGVsz38y9, stop notice 7397678016, confirmed by the owner in the new session); the old chain disabled, a new chain started (first task trig_01RBFAJhfAPbVSy9TQtU3YeS, 2026-12-04T03:20Z)"
    ],
    "blocked_by": [],
    "aliases": [
