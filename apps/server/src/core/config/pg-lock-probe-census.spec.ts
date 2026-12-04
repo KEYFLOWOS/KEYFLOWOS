@@ -258,6 +258,12 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       'const r = (db: any) => db.query(`${B} SELECT a.query FROM b JOIN pg_stat_activity a ON a.pid = b.pid`);',
     ].join('\n'));
     expect(split.mixed).toEqual([1, 3]);
+    const joined = scanSource('apps/server/test/joined.integration.test.ts', [
+      "const A = 'SELECT a.state FROM pg_stat_activity a ';",
+      "const W = 'WHERE 1 = ANY(pg_blocking_pids(a.pid))';",
+      'const j = (db: any) => db.query(A + W);',
+    ].join('\n'));
+    expect(joined.mixed).toEqual([3]);
     expect(split.probe).toBe(true);
 
     const clean = scanSource('apps/server/test/clean.integration.test.ts',
