@@ -126,7 +126,7 @@ async function createBusiness(id: string, extra: Record<string, unknown> = {}) {
 
 /** A seed at another seed's uncommitted unique key. */
 const SEED_AT_UNIQUE_KEY: LockModeSpec = {
-  relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'speculative token'], rowLockOn: null,
+  relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'spectoken'], rowLockOn: null,
 };
 /** A seed whose row is written, in its foreign-key check at the business row. */
 const SEED_AT_FOREIGN_KEY: LockModeSpec = {

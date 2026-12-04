@@ -1059,7 +1059,7 @@ describe('BIZ-SETTINGS-ADMIN-DOOR the owner or an ADMIN with settings admin chan
       await resetBizA();
     }
     // Above the default: a write that never queues fails the lock-waiter wait (10 s) and still commits the holder.
-  }, 30_000);
+  }, raceBudget({ waits: 3, barrierMs: 10_000, maxWaitMs: 10_000 }));
 });
 
 describe('V1-63 a concurrent metaData writer cannot lose a setting (the business row lock)', () => {

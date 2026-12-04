@@ -23,15 +23,20 @@
  *   3. PRISMA SQL TEXT: a regular-expression literal matching a Prisma-quoted
  *      identifier ("public"\.): PRISMA_SQL_REGEX_ALLOW_LIST, keyed
  *      `<file>::<constant>`.
+ *   4. RACE BUDGET (RND-G P2.4), in the race suites (files with a lock probe
+ *      or importing the helper): a case that waits (a polling function of any
+ *      name, or a helper wait; see raceCases for exactly what is read) has a
+ *      timeout at least the time its waits and holders may take. raceBudget in
+ *      the helper is the way to set it. Allowed short only on
+ *      RACE_BUDGET_ALLOW_LIST; a wait or loop it cannot read fails the census.
  * Each list is compared for exact equality, so a new site fails and so does a
- * fixed site still listed. The three are shrink-only and registered in
+ * fixed site still listed. The four are shrink-only and registered in
  * scripts/os/ledger-sizes.mjs (RR-GATE-LEDGER-CENSUS). RND-E section 9 form:
- * scanner self-tests (C01), a minimum-files-scanned assertion (C02), pinned
- *   4. RACE BUDGET (RND-G P2.4), in the race suites (files with a lock probe):
- *      a case that calls a barrier wait (waitFor*) has a timeout at least the
- *      time its waits may take (raceCases below; raceBudget in the helper is
- *      the way to set it). Allowed short only on RACE_BUDGET_ALLOW_LIST.
- * patterns (below), exact lists (C03 to C05, C08).
+ * scanner self-tests (C01, C08a, C08b), a minimum-files-scanned assertion
+ * (C02), pinned patterns (below), exact lists (C03 to C05, C08). The race
+ * scanner reads statically and under-reads what it cannot see (a wait inside
+ * an inline loop of the case body that is not a function, a holder opened in
+ * another file); what it reads, it does not round down.
  *
  * RELEASE 0. test/onboarding-manual-complete.integration.test.ts is Release 0
  * evidence (manifest onboarding-manual-complete.json). Its race cases change
@@ -40,16 +45,19 @@
  * suites hold a bare probe (pg_blocking_pids, no activity column) and stay on
  * HAND_WRITTEN_PROBE_FILES untouched; one of them,
  * payment-secrets-write-only (manifest whatsapp-config-authority.json), has
- * three race cases on vitest's 5 s default, outside that question.
+ * three race cases on vitest's 5 s default, and contacts-patch-visibility one
+ * case 10 s short, both outside that question.
  *
  * Measured on origin/main before this packet (41fbc962, and 9f1b0189 the
  * same): 7 files and 10 mixed statements, 17 probe files, 3 Prisma-text
- * regexes (as RND-G measured on f7341721e), 7 race cases short of their
- * budget. After it: business-meta-writers moved both its probes to the helper
+ * regexes (as RND-G measured on f7341721e), 15 race cases short of their
+ * budget as this scanner reads them. After it: business-meta-writers moved both its probes to the helper
  * (MW-06's sampler and waitersBehind); blueprint-lost-update finds its
  * fact-scoring waiter by lock mode; blueprint-concurrent-seed finds its seeds
- * by lock mode and runs BCS-01 one trial per case; business-v1-settings'
- * V63E-C01 takes its budget.
+ * by lock mode and runs BCS-01 one trial per case; the race cases of
+ * business-v1-settings (V63E-C01, V63E-AD09), booking-settlement (S-16, S-18,
+ * S-18b, S-19) and autonomy-profile-authority (SEC-V103-1, both pipelines)
+ * take their budget. Six race cases stay short, all in Release 0 bound suites.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -118,11 +126,13 @@ const RACE_BUDGET_ALLOW_LIST: Record<string, string> = {
   "apps/server/test/onboarding-manual-complete.integration.test.ts::with the blueprint row there, the mirror's write":
     'Release 0 bound: two 20 s waits and a 20 s maxWait under the file\'s 30 s; waits on OQ-R0-RACE-BARRIER-MECHANICS.',
   'apps/server/test/payment-secrets-write-only.integration.test.ts::[SEC2c-C01] RED-BEFORE: the owner clears a secre':
-    'Release 0 bound (whatsapp-config-authority.json): two 10 s waits on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
+    'Release 0 bound (whatsapp-config-authority.json): 30 s of waits and holder as read, on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
   'apps/server/test/payment-secrets-write-only.integration.test.ts::[SEC2c-C02] RED-BEFORE: a metaData writer that c':
-    'Release 0 bound (whatsapp-config-authority.json): one 10 s wait on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
+    'Release 0 bound (whatsapp-config-authority.json): 20 s of waits and holder as read, on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
   'apps/server/test/payment-secrets-write-only.integration.test.ts::[SEC2c-C03] RED-BEFORE: a storefront event (Site':
-    'Release 0 bound (whatsapp-config-authority.json): two 10 s waits on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
+    'Release 0 bound (whatsapp-config-authority.json): 30 s of waits and holder as read, on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
+  "apps/server/test/contacts-patch-visibility.integration.test.ts::NEGATIVE CONTROL: the owner's and a system (no a":
+    'Release 0 bound (contacts-patch-visibility.json): polling waits once per caller, 40 s as read, under 30 s; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
 };
 
 /** Files bound by Release 0 whose entries must name the open owner question. */
@@ -231,14 +241,24 @@ export interface RaceCase {
 /**
  * The race cases of one file (an `it` whose body calls a barrier wait) with
  * the time their waits may take and their timeout, read statically:
- *  - a wait costs its deadline: `Date.now() + X` in the same-file function it
- *    calls (X a literal, a constant, or a parameter: the call's argument or the
- *    parameter's default), followed into same-file functions that function
- *    calls; for a wait imported from the helper, its `timeoutMs` option (the
- *    last argument) or 20 s; any other wait is unresolved;
- *  - a `$transaction(callback, options)` whose callback waits adds its
- *    `maxWait` once (the holder may wait that long for its connection);
- *  - a `for` loop bounded by `i < N` multiplies its body;
+ *  - a wait is a call to a same-file function that polls (its own body has a
+ *    `Date.now() + X` deadline or a counted `for` loop, a loop and a
+ *    setTimeout sleep; a counted poll waits bound × sleep), whatever its
+ *    name, or to a waitFor* function imported from the helper; a waitFor*
+ *    call to anything else is a wait whose deadline is unresolved;
+ *  - a wait costs its deadline: X (a literal, a constant, or a parameter: the
+ *    call's argument or the parameter's default); for a helper wait, its
+ *    `timeoutMs` option (the last argument) or 20 s;
+ *  - a call to any other same-file function costs that function's body, so
+ *    waits and holders inside helpers count;
+ *  - a `$transaction(callback, options)` adds its `maxWait` (the holder may
+ *    wait that long for its connection) when its callback waits or a helper
+ *    opens it;
+ *  - `for` loops (`<` or `<=` a known bound, from a known start; `for…of` a
+ *    constant array) multiply their body; any other loop around a wait is
+ *    reported unresolved;
+ *  - a case is `it`, `test` or their .only/.concurrent/.sequential/.fails
+ *    forms (it.each is not read);
  *  - the timeout is the case's third argument (a number, a constant, or a
  *    raceBudget({...}) call), else the file's `testTimeout`, else vitest's 5 s.
  * A wait whose deadline cannot be read is reported in `unresolved`.
@@ -337,6 +357,23 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
       ts.forEachChild(n, visit);
     };
     visit(fn.body);
+    if (found === null) {
+      // A counted poll: `for (let i = 0; i < N; i++) { …; await sleep(M) }` waits about N × M.
+      const counted = (n: ts.Node) => {
+        if (ts.isForStatement(n)) {
+          const times = iterations(n);
+          let delay: number | null = null;
+          const sleepOf = (m: ts.Node) => {
+            if (ts.isCallExpression(m) && m.expression.getText(sf) === 'setTimeout' && m.arguments[1]) delay = num(m.arguments[1], scope);
+            ts.forEachChild(m, sleepOf);
+          };
+          sleepOf(n.statement);
+          if (times !== null && delay !== null) found = Math.max(found ?? 0, times * delay);
+        }
+        ts.forEachChild(n, counted);
+      };
+      counted(fn.body);
+    }
     return found;
   };
 
@@ -351,61 +388,135 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
     return t;
   })();
 
-  const costOf = (node: ts.Node, unresolved: string[]): number => {
-    if (ts.isForStatement(node) && node.condition && ts.isBinaryExpression(node.condition)
-      && node.condition.operatorToken.kind === ts.SyntaxKind.LessThanToken) {
-      const bound = num(node.condition.right);
-      const inner = costOf(node.statement, unresolved);
-      return bound !== null ? bound * inner : inner;
+  const lineOf = (n: ts.Node) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
+
+  /** A same-file function polls when its own body has a `Date.now() + X` deadline, a loop and a sleep. */
+  const pollMemo = new Map<string, boolean>();
+  const polls = (name: string): boolean => {
+    if (pollMemo.has(name)) return pollMemo.get(name)!;
+    const fn = fns.get(name);
+    let deadline = false;
+    let loop = false;
+    let sleep = false;
+    const visit = (n: ts.Node) => {
+      if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken
+        && ts.isCallExpression(n.left) && n.left.expression.getText(sf) === 'Date.now') deadline = true;
+      if (ts.isForStatement(n) || ts.isWhileStatement(n) || ts.isDoStatement(n)) loop = true;
+      if (ts.isForStatement(n) && iterations(n) !== null) deadline = true; // a counted poll
+      if (ts.isCallExpression(n) && n.expression.getText(sf) === 'setTimeout') sleep = true;
+      // A nested function's loop is its own.
+      if (n !== fn?.body && (ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n))) return;
+      ts.forEachChild(n, visit);
+    };
+    if (fn?.body) visit(fn.body);
+    const result = deadline && loop && sleep;
+    pollMemo.set(name, result);
+    return result;
+  };
+
+  interface Ctx { unresolved: string[]; waits: number; inHelper: boolean; stack: Set<string> }
+
+  /** How many times a loop runs, or null. */
+  const iterations = (loop: ts.ForStatement | ts.ForOfStatement): number | null => {
+    if (ts.isForOfStatement(loop)) {
+      let e: ts.Expression | undefined = loop.expression;
+      for (let i = 0; i < 8 && e; i++) {
+        if (ts.isIdentifier(e)) e = consts.get(e.text);
+        else if (ts.isAsExpression(e) || ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression(e)) e = e.expression;
+        else break;
+      }
+      return e && ts.isArrayLiteralExpression(e) ? e.elements.length : null;
+    }
+    const cond = loop.condition;
+    if (!cond || !ts.isBinaryExpression(cond)) return null;
+    const inclusive = cond.operatorToken.kind === ts.SyntaxKind.LessThanEqualsToken;
+    if (!inclusive && cond.operatorToken.kind !== ts.SyntaxKind.LessThanToken) return null;
+    const bound = num(cond.right);
+    if (bound === null) return null;
+    let start = 0;
+    const init = loop.initializer;
+    if (init && ts.isVariableDeclarationList(init) && init.declarations.length === 1 && init.declarations[0].initializer) {
+      const v = num(init.declarations[0].initializer);
+      if (v === null) return null;
+      start = v;
+    }
+    return Math.max(0, bound - start + (inclusive ? 1 : 0));
+  };
+
+  const costOf = (node: ts.Node, ctx: Ctx): number => {
+    if (ts.isForStatement(node) || ts.isForOfStatement(node)) {
+      const inner = costOf(node.statement, ctx);
+      if (inner === 0) return 0;
+      const times = iterations(node);
+      if (times === null) {
+        ctx.unresolved.push(`loop bound (line ${lineOf(node)})`);
+        return inner;
+      }
+      return times * inner;
+    }
+    if (ts.isWhileStatement(node) || ts.isDoStatement(node)) {
+      const inner = costOf(node.statement, ctx);
+      if (inner > 0) ctx.unresolved.push(`loop bound (line ${lineOf(node)})`);
+      return inner;
     }
     if (ts.isCallExpression(node)) {
       const name = calleeName(node);
-      const inArgs = node.arguments.reduce((sum, a) => sum + costOf(a, unresolved), 0);
-      if (BARRIER_WAIT.test(name)) {
+      const inArgs = node.arguments.reduce((sum, a) => sum + costOf(a, ctx), 0);
+      const local = ts.isIdentifier(node.expression) && fns.has(name);
+      const helperWait = ts.isIdentifier(node.expression) && fromHelper.has(name) && BARRIER_WAIT.test(name);
+      if ((local && polls(name)) || helperWait || (!local && !fromHelper.has(name) && ts.isIdentifier(node.expression) && BARRIER_WAIT.test(name))) {
+        ctx.waits += 1;
         let ms: number | null;
-        if (fns.has(name)) {
+        if (local) {
           ms = deadlineOf(name, node.arguments, new Set());
-        } else if (fromHelper.has(name)) {
+        } else if (helperWait) {
           const opts = node.arguments.length > 0 ? objectOf(node.arguments[node.arguments.length - 1]) : null;
           ms = opts && prop(opts, 'timeoutMs') ? num(prop(opts, 'timeoutMs')) : HELPER_WAIT_DEFAULT_MS;
         } else {
           ms = null;
         }
-        if (ms === null) unresolved.push(`${name} (line ${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1})`);
+        if (ms === null) ctx.unresolved.push(`${name} (line ${lineOf(node)})`);
         return (ms ?? 0) + inArgs;
       }
-      if (name === '$transaction' && node.arguments.length >= 2 && inArgs > 0) {
+      if (local && !ctx.stack.has(name)) {
+        // A same-file helper: its waits and the holders it opens are the case's.
+        const fn = fns.get(name)!;
+        ctx.stack.add(name);
+        const wasInHelper = ctx.inHelper;
+        ctx.inHelper = true;
+        const inner = fn.body ? costOf(fn.body, ctx) : 0;
+        ctx.inHelper = wasInHelper;
+        ctx.stack.delete(name);
+        return inArgs + inner;
+      }
+      if (name === '$transaction' && node.arguments.length >= 2 && (inArgs > 0 || ctx.inHelper)) {
+        // A holder: one whose callback waits, or one a helper opens and keeps open.
         const opts = objectOf(node.arguments[1]);
         return (opts ? num(prop(opts, 'maxWait')) ?? 0 : 0) + inArgs;
       }
-      return inArgs + costOf(node.expression, unresolved);
+      return inArgs + costOf(node.expression, ctx);
     }
     let sum = 0;
-    ts.forEachChild(node, (c) => { sum += costOf(c, unresolved); });
+    ts.forEachChild(node, (c) => { sum += costOf(c, ctx); });
     return sum;
   };
 
   const visit = (node: ts.Node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'it' && node.arguments.length >= 2) {
-      let waits = false;
-      const find = (n: ts.Node) => {
-        if (ts.isCallExpression(n) && BARRIER_WAIT.test(calleeName(n))) waits = true;
-        if (!waits) ts.forEachChild(n, find);
-      };
-      find(node.arguments[1]);
-      if (waits) {
-        const unresolved: string[] = [];
+    const callee = ts.isCallExpression(node) ? node.expression : null;
+    const isCase = !!callee && node.kind === ts.SyntaxKind.CallExpression && (
+      (ts.isIdentifier(callee) && (callee.text === 'it' || callee.text === 'test'))
+      || (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression)
+        && (callee.expression.text === 'it' || callee.expression.text === 'test')
+        && ['only', 'concurrent', 'sequential', 'fails'].includes(callee.name.text)));
+    if (isCase && ts.isCallExpression(node) && node.arguments.length >= 2) {
+      const ctx: Ctx = { unresolved: [], waits: 0, inHelper: false, stack: new Set() };
+      const budgetMs = costOf(node.arguments[1], ctx);
+      if (ctx.waits > 0) {
         const title = node.arguments[0];
         const titleText = ts.isStringLiteralLike(title) ? title.text : title.getText(sf).replace(/^`|`$/g, '');
         const timeout = node.arguments[2] ? num(node.arguments[2]) : fileTimeout ?? VITEST_DEFAULT_TIMEOUT_MS;
-        if (node.arguments[2] && timeout === null) unresolved.push('the case timeout');
-        cases.push({
-          key: `${fileName}::${titleText.slice(0, 48)}`,
-          line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1,
-          budgetMs: costOf(node.arguments[1], unresolved),
-          timeoutMs: timeout,
-          unresolved,
-        });
+        if (node.arguments[2] && timeout === null) ctx.unresolved.push('the case timeout');
+        cases.push({ key: `${fileName}::${titleText.slice(0, 48)}`, line: lineOf(node), budgetMs, timeoutMs: timeout, unresolved: ctx.unresolved });
       }
     }
     ts.forEachChild(node, visit);
@@ -546,8 +657,8 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       "import { waitForLockWaiter, raceBudget } from './helpers/pg-lock-probe.js';",
       'const BARRIER = 15_000;',
       'const TX = { maxWait: 10_000, timeout: 30_000 };',
-      'async function waitForA(pid: number, ms = 20_000) { const deadline = Date.now() + ms; return deadline + pid; }',
-      'async function waitFor<T>(p: () => T) { const d = Date.now() + BARRIER; return [d, p]; }',
+      'async function waitForA(pid: number, ms = 20_000) { const deadline = Date.now() + ms; while (Date.now() < deadline + pid) await new Promise((r) => setTimeout(r, 5)); }',
+      'async function waitFor<T>(p: () => T) { const d = Date.now() + BARRIER; for (;;) { if (Date.now() > d) return p; await new Promise((r) => setTimeout(r, 5)); } }',
       'async function waitForB() { return waitFor(() => 1); }',
       "it('loops', async () => { for (let i = 0; i < 5; i++) { await db.$transaction(async () => { await waitForB(); }, TX); } }, 60_000);",
       "it('two waits', async () => { await waitForA(1); await waitForA(2, 5_000); });",
@@ -574,16 +685,23 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       "it('inclusive', async () => { for (let i = 1; i <= 2; i++) await untilWaiting(i); }, 40_000);",
       "it('unknown bound', async () => { for (let i = 0; i < n(); i++) await untilWaiting(i); });",
       "it('not a wait', async () => { const later = new Date(Date.now() + 86_400_000); await save(later); });",
+      'async function untilBlocked(pid: number) { for (let i = 0; i < 400; i++) { if (await blocked(pid)) return; await new Promise((r) => setTimeout(r, 25)); } }',
+      "it('counted poll', async () => { await untilBlocked(1); });",
+      "test('test form', async () => { await untilBlocked(2); });",
+      "it.concurrent('concurrent form', async () => { await untilBlocked(3); }, 20_000);",
     ].join('\n'), raceBudget);
     expect(planted.map((c) => [c.key.split('::')[1], c.budgetMs, c.timeoutMs, c.unresolved])).toEqual([
       ['helper holder and until', 10_000 + 2 * 15_000, VITEST_DEFAULT_TIMEOUT_MS, []],
       ['for of', 3 * (10_000 + 15_000), 60_000, []],
       ['inclusive', 2 * 15_000, 40_000, []],
       ['unknown bound', 15_000, VITEST_DEFAULT_TIMEOUT_MS, ['loop bound (line 8)']],
+      ['counted poll', 400 * 25, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['test form', 400 * 25, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['concurrent form', 400 * 25, 20_000, []],
     ]);
   });
 
-  it('[C08] every race case has a timeout covering its barrier waits (RND-G P2.4)', () => {
+  it('[C08] every race case has a timeout covering its waits and holders, as raceCases reads them (RND-G P2.4)', () => {
     const all: RaceCase[] = [];
     for (const abs of walk(TEST_DIR).filter((f) => f.endsWith('.test.ts')).sort()) {
       const rel = relative(REPO, abs).split(sep).join('/');

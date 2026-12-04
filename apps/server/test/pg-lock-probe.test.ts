@@ -91,7 +91,7 @@ const SEED_AT_FOREIGN_KEY: PgLock[] = [
   lock('transactionid', null, 'ExclusiveLock', true),
 ];
 
-const INSERT = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'speculative token'], rowLockOn: null };
+const INSERT = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'spectoken'], rowLockOn: null };
 const INSERT_AT_FOREIGN_KEY = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'businesses' };
 const ROW_LOCK = { relation: 'business_blueprints', holds: 'RowShareLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'business_blueprints' };
 

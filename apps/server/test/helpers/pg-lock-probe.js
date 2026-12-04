@@ -31,7 +31,7 @@
  *
  * INSERT ... ON CONFLICT (Prisma's createMany with skipDuplicates) inserts
  * speculatively: a second inserter can wait on the first one's speculative
- * insertion token (pg_locks locktype 'speculative token') before it waits on
+ * insertion token (pg_locks locktype 'spectoken') before it waits on
  * its transaction id. A spec for such an INSERT names both. An INSERT whose
  * row is written can also stop in its foreign-key check, at the referenced row
  * (a tuple lock on that table): a separate spec, rowLockOn that table. The

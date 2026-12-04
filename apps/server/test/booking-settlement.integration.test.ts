@@ -144,6 +144,7 @@ import request from 'supertest';
 import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from 'vitest';
 import { EVENT_LISTENER_METADATA } from '@nestjs/event-emitter/dist/constants';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -1612,7 +1613,7 @@ describe('Trial-N repair round 2: the deposit recheck (RC-DEP-1, RC-DEP-2, RC-DE
     expect((await bookingRow(b.bookingId)).paymentStatus, 'refunded in full: nothing is held').toBe('UNPAID');
 
     expect(failures, 'no derivation failed (a lock timeout would be logged here)').not.toHaveBeenCalled();
-  });
+  }, raceBudget({ waits: 4, barrierMs: 15_000, maxWaitMs: 2 * 10_000 }));
 });
 
 describe('Trial-N repair round 2: the deposit recheck, still open after round 1 (F1, F3, F4)', () => {
@@ -1781,7 +1782,7 @@ describe('Trial-N repair round 2: the deposit recheck, still open after round 1 
     await deliverToPaymentStatusListener(a.depositInvoiceId!, REFUND_MOVES);
     expect(await bookingRow(a.bookingId)).toMatchObject({ status: 'CANCELLED', paymentStatus: 'UNPAID' });
     expect(forfeitRowsOf(a.bookingId)).toHaveLength(0);
-  });
+  }, raceBudget({ waits: 1, barrierMs: 15_000 }));
 
   it('S-18b F3: a refund issued right after the forfeit\'s read of the deposit waits for the forfeit, so what is forfeit was held when recorded; the owner\'s refund then follows it (D-26)', async () => {
     const listener = paymentStatusListener;
@@ -1820,7 +1821,7 @@ describe('Trial-N repair round 2: the deposit recheck, still open after round 1 
     expect(forfeitRowsOf(b.bookingId).map((e) => e.data.amount)).toEqual([25]);
 
     expect(failures, 'no derivation failed').not.toHaveBeenCalled();
-  });
+  }, raceBudget({ waits: 1, barrierMs: 15_000 }));
 
   it('S-19 F4: a refund landing right after the reinstatement\'s read of the deposit is not lost: the booking brought back from a forfeit ends UNPAID, not DEPOSIT_PAID with nothing held', async () => {
     const listener = paymentStatusListener;
@@ -1855,7 +1856,7 @@ describe('Trial-N repair round 2: the deposit recheck, still open after round 1 
     expect((await invoiceRow(b.depositInvoiceId!)).status).toBe('SENT');
     expect(await bookingRow(b.bookingId), 'refunded in full: nothing is held for the booking').toMatchObject({ status: 'CONFIRMED', paymentStatus: 'UNPAID' });
     expect(failures, 'no derivation failed').not.toHaveBeenCalled();
-  });
+  }, raceBudget({ waits: 1, barrierMs: 15_000 }));
 });
 
 describe('V1-28 the confirmation pages link the token receipt (D-07)', () => {
