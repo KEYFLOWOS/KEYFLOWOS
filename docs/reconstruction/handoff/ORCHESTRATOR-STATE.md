@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-04 UTC (with docs wave P39) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `4293fa8de`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450, P33 #455 and P34 #456; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454; docs waves P34 #456 and P35 #457; WEB-RUNTIME-ADVISORY-FLOORS #458; STATUS-ID-ALIAS #459; K2 rail #461; BOOKING-PAY-METHOD-MINORS #462; KEY-PASTE-BOX-MINORS #463; GUARD-KEY-TOOL-SIGHT #464; B1 spec #460; docs waves P36 #465, P37 #466 and P38 #468; V1-FU-CI-WINDOWS-PROOF-HANG #467; V1-FU-OVERLAY-LAYER-TABLE #469; V1-SWP-STORE-FRAME #471; V1-STATUS-RECORDED-DELIVERY part 1 #470, merged). Open: #472 (V1-TEST-LOCK-PROBE-HELPER) and #473 (SWP-STORE-OPS-WEB). Docs wave P39 is on branch `pkt/V1-DOCS-P39`: rulings D-405 to D-407, the master timeline generator, the research index of 2026-12-04, 26 follow-ups and 23 owner questions (each restrictive until ruled). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `08a9dfc23`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450, P33 #455 and P34 #456; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454; docs waves P34 #456 and P35 #457; WEB-RUNTIME-ADVISORY-FLOORS #458; STATUS-ID-ALIAS #459; K2 rail #461; BOOKING-PAY-METHOD-MINORS #462; KEY-PASTE-BOX-MINORS #463; GUARD-KEY-TOOL-SIGHT #464; B1 spec #460; docs waves P36 #465, P37 #466 and P38 #468; V1-FU-CI-WINDOWS-PROOF-HANG #467; V1-FU-OVERLAY-LAYER-TABLE #469; V1-SWP-STORE-FRAME #471; V1-STATUS-RECORDED-DELIVERY part 1 #470; V1-TEST-LOCK-PROBE-HELPER #472, merged). Open: #473 (SWP-STORE-OPS-WEB). Docs wave P39 is on branch `pkt/V1-DOCS-P39`: rulings D-405 to D-407, the master timeline generator, the research index of 2026-12-04, 26 follow-ups and 23 owner questions (each restrictive until ruled). **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -40,7 +40,7 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 | Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
 | 1 | Live journeys: the census holds the run at main `9f1b0189a` (11 red: E4 G7 G9 H3 L1 to L7). SWP-STORE-FRAME merged since (#471, G9), so record the next live run. Next in the order of RND-N section 6: SWP-STORE-OPS-WEB (PR #473), SALES-ORDERS-TAB (G7, child building), QUICK-SALE-WEB (L1 to L7); H3 and E4 web halves wait on DECIMALS-SERVER | web | ledger row `JOURNEYS-GREEN`; RND-N | `journey-census.mjs record` after the next live run |
-| 2 | Open wave PRs, auto-merge on: #472 V1-TEST-LOCK-PROBE-HELPER (reviewed head `3896abc0a`; one Windows run failed in a suite it does not touch, the re-run was green, FU-WIN-AUTOPILOT-SWEEP-FLAKE); #473 SWP-STORE-OPS-WEB (reviewed head `83f6321b9`; red in gate-ledgers on guard G-ALIAS-5, which fires for a packet whose wave is not merged yet: FU-G-ALIAS-5-PENDING-WAVE, P0, fix in flight on `pkt/V1-FU-G-ALIAS-5-PENDING-WAVE`) | gate, web | ledger rows `V1-TEST-LOCK-PROBE-HELPER`, `V1-SWP-STORE-OPS-WEB` | land the G-ALIAS-5 fix (R&D record, RED first, two reviews, a wave); then #473; record each merge in the ledger |
+| 2 | #472 V1-TEST-LOCK-PROBE-HELPER merged (`08a9dfc23`; one Windows run failed in a suite it does not touch, the re-run was green, FU-WIN-AUTOPILOT-SWEEP-FLAKE). Open wave PR, auto-merge on: #473 SWP-STORE-OPS-WEB (reviewed head `83f6321b9`; red in gate-ledgers on guard G-ALIAS-5, which fires for a packet whose wave is not merged yet: FU-G-ALIAS-5-PENDING-WAVE, P0, fix in flight on `pkt/V1-FU-G-ALIAS-5-PENDING-WAVE`) | gate, web | ledger row `V1-SWP-STORE-OPS-WEB` | land the G-ALIAS-5 fix (R&D record, RED first, two reviews, a wave); then #473; record the merge in the ledger |
 | 3 | Child in flight: V1-SALES-ORDERS-TAB (`session_017o9EBduDkAHB7wsXCXiYji`, `pkt/V1-SALES-ORDERS-TAB`, not pushed yet; journey step G7; builds on #473) | web | ledger row `V1-SALES-ORDERS-TAB`; `bundle.mjs SALES-ORDERS-TAB` | read its RETURN; acceptance reviews, then a wave |
 | 4 | IA-012-A R9 (server lane): OQ-TG18H-KEY-LEG answered, D-404 (5), option (a) of the private R9 brief; work order #273 7397754106 (cited by the ledger row with the R8 review 7394957405). The server lane now starts each session from AGENTS.md "Server lane (Antigravity) session start" (P37) | server | ledger row `IA-012-A`; the private brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` (owner relays it) | server lane R9; then two reviews and the proof run at the head |
 | 5 | RND-G pass 2 server packets, offered to the server lane in order: UPSERT-INSERT-IF-ABSENT (3), TX-CAUGHT-ERRORS (4, after LEGAL-OWNERSHIP), TX-AFTER-COMMIT-EFFECTS (5a), TX-AFTER-COMMIT-BLUEPRINT (5b, after 5a, POOL-CONTENTION and packet 1) | server | `docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md` section P2.6 | each RED first per the record; Release 0 bound suites are not edited |
@@ -110,7 +110,7 @@ only this file.**
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N, nine packets in order, section 6); CATALOG-GAPS (#446), F4 (#454) and K3, K4 (#452) merged; K2 (#461) and B1
    (#460) merged, the live run records them (resume row 1); CATALOG-1 closed and SWP-STORE-FRAME merged (#471); the review
-   minors merged (#462, #463); the four child packets of 2026-12-04 merged (#467, #469, #470 part 1, #471); #472 and #473 are open and SALES-ORDERS-TAB is building (resume rows 2, 3);
+   minors merged (#462, #463); five child packets of 2026-12-04 merged (#467, #469, #470 part 1, #471, #472); #473 is open and SALES-ORDERS-TAB is building (resume rows 2, 3);
    V1-GENOME-SURFACES-REVENUE web half merged (#445); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
    FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, uses a session of their own account, or shares the KEYFLOWOS folder with this account through Remote Control so this session can attach it, which the owner chose on 2026-12-04 for the deploy bootstrap):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
@@ -221,11 +221,11 @@ wave P35, #457).
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `4293fa8de` (the merge of #470). The ledger holds every row; this table is the summary. Merged on
+Main is at `08a9dfc23` (the merge of #472). The ledger holds every row; this table is the summary. Merged on
 2026-12-04 and dropped from this table (evidence in the ledger rows and the PRs): everything to docs wave P36 #465,
 then docs waves P37 #466 (`a5882e54a`) and P38 #468 (`cc93d8911`), V1-FU-CI-WINDOWS-PROOF-HANG #467 (`49206cab9`),
-V1-FU-OVERLAY-LAYER-TABLE #469 (`db3dbb09e`), V1-SWP-STORE-FRAME #471 (`693e509e2`) and V1-STATUS-RECORDED-DELIVERY
-part 1 #470 (`4293fa8de`).
+V1-FU-OVERLAY-LAYER-TABLE #469 (`db3dbb09e`), V1-SWP-STORE-FRAME #471 (`693e509e2`), V1-STATUS-RECORDED-DELIVERY
+part 1 #470 (`4293fa8de`) and V1-TEST-LOCK-PROBE-HELPER #472 (`08a9dfc23`).
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -234,7 +234,6 @@ part 1 #470 (`4293fa8de`).
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `1efeab052`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `7e2234fcd` | both sent back 2026-12-03 (reviews read, not run; #273 7392015145, 7392015547) | server lane R3 of LEGAL-OWNERSHIP (one blocker; D-402 (1): restore the assertion), then POOL-CONTENTION R2; then two reviews and the proof run |
 | JOURNEYS-GREEN (Claude lane, web) | none open | claimed: F4, K2 to K4, B1 and G9 merged; 11 red at the last recorded run (before #471) | resume row 1 |
-| V1-TEST-LOCK-PROBE-HELPER (Claude lane, gate) | `wave/v1-test-lock-probe-helper`, PR #472 | queued: reviews accepted at `3896abc0a`; RETURN #273 7421419204, 7421917554 | merges on green CI; then record merged |
 | SWP-STORE-OPS-WEB (Claude lane, web) | `wave/v1-swp-store-ops-web`, PR #473 | queued: reviews accepted at `83f6321b9`; RETURN #273 7422233926; red on guard G-ALIAS-5 | merges after FU-G-ALIAS-5-PENDING-WAVE lands |
 | FU-G-ALIAS-5-PENDING-WAVE (Claude lane, gate, P0) | `pkt/V1-FU-G-ALIAS-5-PENDING-WAVE` | in progress: R&D record and fix being written | two reviews, RETURN, a wave |
 | SALES-ORDERS-TAB (Claude lane, web) | `pkt/V1-SALES-ORDERS-TAB` (not pushed yet) | claimed: child session `session_017o9EBduDkAHB7wsXCXiYji` building | RETURN on #273, acceptance reviews, a wave after #473 |

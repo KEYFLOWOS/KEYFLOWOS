@@ -1171,7 +1171,7 @@
    "lane": "gate",
    "priority": "P2",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-TEST-LOCK-PROBE-HELPER",
    "head": "3896abc0a",
@@ -1180,10 +1180,11 @@
     "child RETURN 2026-12-04: 8 commits, head 291f8d3be; helper test/helpers/pg-lock-probe.js, census pg-lock-probe-census.spec.ts with four shrink-only lists (mixed 7/10 -> 6/9, hand-written 17 -> 16, Prisma-text regexes 3 -> 2); no Release 0 bound file edited; its own two reviews ACCEPT at 291f8d3be",
     "orchestrator acceptance: security ACCEPT; correctness CHANGES_REQUESTED at 291f8d3be (the widened packet 2 of RND-G P2.6 also holds raceBudget, the race-budget census and BCS-01 per trial, which the orchestrator brief had left out; BCS-01 is not Release 0 bound, so it moves onto waitForLockWaiter and the Prisma-text list goes 2 -> 1); sent back to the child, 2026-12-04",
     "child added raceBudget, the race census C08 and the per-trial BCS-01 move, RED first (RED 53e3cc5b, GREEN df4fb942, scope statement c12f2187): race cases short of budget 22 -> 6, all six allow-listed Release 0 bound cases; no bound file edited; RETURN #273 7421419204 and addendum 7421917554; reviews ACCEPT both lenses at wave reviewed head 3896abc0a",
-    "wave PR #472 open on 2026-12-04 (PR head 234025927), auto-merge on; one Windows run of the 40-PR sweep in autopilot-workflow.spec.mjs stopped at the 19th PR with exit 1 and no output, a suite this packet does not touch and that is green on main (FU-WIN-AUTOPILOT-SWEEP-FLAKE); the one re-run was green (run 47408854900)"
+    "wave PR #472 open on 2026-12-04 (PR head 234025927), auto-merge on; one Windows run of the 40-PR sweep in autopilot-workflow.spec.mjs stopped at the 19th PR with exit 1 and no output, a suite this packet does not touch and that is green on main (FU-WIN-AUTOPILOT-SWEEP-FLAKE); the one re-run was green (run 47408854900)",
+    "merged in wave v1-test-lock-probe-helper, PR #472, merge 08a9dfc23 (2026-12-04); reviewed head 3896abc0a"
    ],
    "blocked_by": [],
-   "next_action": "PR #472 merges on green CI at its head; then record merged. Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
+   "next_action": "none: merged (PR #472). Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
    "since": "2026-12-04",
    "aliases": [
     "TEST-LOCK-PROBE-HELPER",
