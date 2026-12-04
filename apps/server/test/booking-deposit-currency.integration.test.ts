@@ -495,6 +495,12 @@ beforeAll(async () => {
 
   commerce = moduleRef.get(CommerceService);
   workflow = moduleRef.get(InvoiceWorkflowService);
+  // BOOKING-DEPOSIT-ISSUED (D-402 (5)): the public create now issues the deposit (SENT). These cases are
+  // about a deposit still DRAFT (every deposit drawn before that ruling, and one whose issue failed), and
+  // send it themselves where a case needs it sent, so the create here leaves it DRAFT, as it was drawn.
+  // An own property, so vi.restoreAllMocks() leaves it; the issue itself is pinned by
+  // public-booking-deposit-issued.integration.test.ts.
+  commerce.issuePublicBookingDeposit = async () => false;
 
   await cleanup(); // in case a prior run aborted
   await clearRateLimits();
