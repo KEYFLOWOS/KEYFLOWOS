@@ -99,7 +99,16 @@ const contactFormSchema = z.object({
  * opened with on an edit: an address the member did not change is not checked (and is not sent), so a stored address
  * this check would refuse, which the server holds all the same, does not block a rename.
  */
-function contactFormSchemaFor(options: { reservedCustomKeys: readonly string[]; storedEmail?: string; storedSecondaryEmail?: string }) {
+function contactFormSchemaFor(options: {
+  reservedCustomKeys: readonly string[];
+  storedEmail?: string;
+  storedSecondaryEmail?: string;
+  /**
+   * On an edit: the links the form opened with. A link is then checked here, and only when the member changed it
+   * (on the add form the browser checks its type="url" boxes, as it always did).
+   */
+  storedLinks?: Readonly<Record<LinkField, string>>;
+}) {
   return contactFormSchema.superRefine((data, ctx) => {
     data.customFields.forEach((field, index) => {
       const refusal = customFieldKeyRefusal(field.key, options.reservedCustomKeys);
@@ -111,7 +120,30 @@ function contactFormSchemaFor(options: { reservedCustomKeys: readonly string[]; 
       if (!typed || (storedValue && typed.trim() === storedValue.trim())) continue;
       if (validateEmail(typed)) ctx.addIssue({ code: "custom", message: "Invalid email", path: [name] });
     }
+    if (options.storedLinks) {
+      for (const name of LINK_FIELDS) {
+        const typed = data[name].trim();
+        if (!typed || typed === options.storedLinks[name].trim()) continue;
+        if (!isFullLink(typed)) ctx.addIssue({ code: "custom", message: LINK_REFUSAL, path: [name] });
+      }
+    }
   });
+}
+
+/** The form's three link boxes. */
+const LINK_FIELDS = ["linkedinUrl", "instagramUrl", "twitterUrl"] as const;
+type LinkField = (typeof LINK_FIELDS)[number];
+
+/** What the form says under a link the member changed to something that is not one. */
+const LINK_REFUSAL = "Enter the full link, starting with https://";
+
+/** A link as a type="url" box takes it: an absolute URL. */
+function isFullLink(value: string): boolean {
+  try {
+    return Boolean(new URL(value));
+  } catch {
+    return false;
+  }
 }
 
 export interface CustomFieldEntry {
@@ -232,9 +264,18 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   const emailInputType = isEditing ? "text" : "email";
   const storedEmail = initialValues?.email;
   const storedSecondaryEmail = initialValues?.secondaryEmail;
+  // The same for the three link boxes: a stored entry that is not a URL (a handle, from an import) made the browser
+  // refuse every save of that customer. On an edit they are text boxes with the URL keyboard, checked when changed.
+  const linkInputType = isEditing ? "text" : "url";
+  const storedLinkedin = initialValues?.linkedinUrl ?? "";
+  const storedInstagram = initialValues?.instagramUrl ?? "";
+  const storedTwitter = initialValues?.twitterUrl ?? "";
   const resolver = useMemo(
-    () => zodResolver(contactFormSchemaFor({ reservedCustomKeys, storedEmail, storedSecondaryEmail })),
-    [reservedCustomKeys, storedEmail, storedSecondaryEmail],
+    () => zodResolver(contactFormSchemaFor({
+      reservedCustomKeys, storedEmail, storedSecondaryEmail,
+      storedLinks: isEditing ? { linkedinUrl: storedLinkedin, instagramUrl: storedInstagram, twitterUrl: storedTwitter } : undefined,
+    })),
+    [reservedCustomKeys, storedEmail, storedSecondaryEmail, isEditing, storedLinkedin, storedInstagram, storedTwitter],
   );
 
   const {
@@ -780,19 +821,22 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Linkedin className="w-3 h-3" /> LinkedIn URL
                 </label>
-                <input type="url" placeholder="https://linkedin.com/in/..." {...register("linkedinUrl")} className="kf-input w-full" />
+                <input id="contact-form-linkedinUrl" type={linkInputType} inputMode="url" placeholder="https://linkedin.com/in/..." {...register("linkedinUrl")} aria-invalid={errors.linkedinUrl ? true : undefined} aria-describedby={errors.linkedinUrl ? "contact-form-linkedinUrl-error" : undefined} className={`kf-input w-full ${errors.linkedinUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-linkedinUrl-error" error={errors.linkedinUrl?.message} />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Instagram className="w-3 h-3" /> Instagram URL
                 </label>
-                <input type="url" placeholder="https://instagram.com/..." {...register("instagramUrl")} className="kf-input w-full" />
+                <input id="contact-form-instagramUrl" type={linkInputType} inputMode="url" placeholder="https://instagram.com/..." {...register("instagramUrl")} aria-invalid={errors.instagramUrl ? true : undefined} aria-describedby={errors.instagramUrl ? "contact-form-instagramUrl-error" : undefined} className={`kf-input w-full ${errors.instagramUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-instagramUrl-error" error={errors.instagramUrl?.message} />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Twitter className="w-3 h-3" /> Twitter URL
                 </label>
-                <input type="url" placeholder="https://twitter.com/..." {...register("twitterUrl")} className="kf-input w-full" />
+                <input id="contact-form-twitterUrl" type={linkInputType} inputMode="url" placeholder="https://twitter.com/..." {...register("twitterUrl")} aria-invalid={errors.twitterUrl ? true : undefined} aria-describedby={errors.twitterUrl ? "contact-form-twitterUrl-error" : undefined} className={`kf-input w-full ${errors.twitterUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-twitterUrl-error" error={errors.twitterUrl?.message} />
               </div>
             </div>
           )}
