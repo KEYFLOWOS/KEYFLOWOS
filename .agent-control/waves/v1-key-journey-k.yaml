@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-key-journey-k"
+reviewed_head: "c9dd37f21f2b60a0206b4929980b7c7b815e043b"
+control_room_issue: 273
+packets:
+  - "KEY-JOURNEY-K"
+return_comments:
+  - 7406901172
+reviews:
+  - reviewer_id: "claude-kjk-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c9dd37f21f2b60a0206b4929980b7c7b815e043b"
+  - reviewer_id: "claude-kjk-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c9dd37f21f2b60a0206b4929980b7c7b815e043b"
