@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "97e2002b841e651b6b6100ddb4e21225e7cf0fff",
+  "v1_main_sha": "90aa17042bf1f23df4db9f8e039dfec0ff2af817",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1166,
-  "points_done": 425.5,
-  "pct_done": 26.7
+  "points_remaining": 1152.5,
+  "points_done": 433.5,
+  "pct_done": 27.3
  },
  "milestones": [
   {
@@ -64,7 +64,7 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 18,
-   "uncertain_done": 7,
+   "uncertain_done": 9,
    "owner_questions_open": 28,
    "window": {
     "earliest": "2026-12-04",
@@ -79,18 +79,18 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 64,
-   "packets_done": 278,
-   "points_remaining": 95,
+   "packets_remaining": 62,
+   "packets_done": 280,
+   "points_remaining": 91,
    "points_remaining_range": [
-    95,
-    95
+    91,
+    91
    ],
-   "points_done": 413,
-   "pct_done": 81.3,
+   "points_done": 417,
+   "pct_done": 82.1,
    "build_weeks": [
     0.7,
-    1.9
+    1.8
    ],
    "beta_weeks": [
     0,
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 197,
+   "packets_remaining": 192,
    "packets_done": 4,
-   "points_remaining": 200,
+   "points_remaining": 194.5,
    "points_remaining_range": [
-    200,
-    200
+    194.5,
+    194.5
    ],
    "points_done": 4,
    "pct_done": 2,
    "build_weeks": [
-    1.6,
-    3.9
+    1.5,
+    3.8
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-20",
-    "latest": "2027-01-14"
+    "earliest": "2026-12-19",
+    "latest": "2027-01-12"
    }
   },
   {
@@ -152,18 +152,18 @@
     6
    ],
    "key_stage": 2,
-   "packets_remaining": 181,
-   "packets_done": 5,
-   "points_remaining": 283.5,
+   "packets_remaining": 177,
+   "packets_done": 9,
+   "points_remaining": 279.5,
    "points_remaining_range": [
-    283.5,
-    283.5
+    279.5,
+    279.5
    ],
-   "points_done": 2.5,
-   "pct_done": 0.9,
+   "points_done": 6.5,
+   "pct_done": 2.3,
    "build_weeks": [
     2.2,
-    5.6
+    5.5
    ],
    "beta_weeks": [
     4,
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-02",
-    "latest": "2027-04-19"
+    "earliest": "2027-02-01",
+    "latest": "2027-04-17"
    }
   },
   {
@@ -415,8 +415,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-20",
-    "latest": "2027-07-30"
+    "earliest": "2027-03-19",
+    "latest": "2027-07-28"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-01",
-    "latest": "2027-09-21"
+    "latest": "2027-09-18"
    }
   }
  ],
@@ -540,19 +540,19 @@
    "after": "M1",
    "key_stage": 1,
    "note": "An overlay: it reuses packets from M2 and M3, so it is not added to the programme total; its window starts after M1.",
-   "packets_remaining": 70,
-   "packets_done": 1,
+   "packets_remaining": 67,
+   "packets_done": 4,
    "unknown_ids": [],
-   "points_remaining": 119.5,
+   "points_remaining": 116.5,
    "points_remaining_range": [
-    119.5,
-    119.5
+    116.5,
+    116.5
    ],
-   "points_done": 0.5,
-   "pct_done": 0.4,
+   "points_done": 3.5,
+   "pct_done": 2.9,
    "build_weeks": [
     0.9,
-    2.4
+    2.3
    ],
    "beta_weeks": [
     2,
@@ -568,7 +568,7 @@
    ],
    "window": {
     "earliest": "2026-12-29",
-    "latest": "2027-01-31"
+    "latest": "2027-01-30"
    }
   },
   {
@@ -577,19 +577,19 @@
    "after": "M1",
    "key_stage": 1,
    "note": "An overlay: it shares packets with the healthcare beta and M3, so it is not added to the programme total. The clinical-app integration and full enterprise scope follow in phase 7.",
-   "packets_remaining": 85,
-   "packets_done": 0,
+   "packets_remaining": 82,
+   "packets_done": 3,
    "unknown_ids": [],
-   "points_remaining": 135.5,
+   "points_remaining": 132.5,
    "points_remaining_range": [
-    135.5,
-    135.5
+    132.5,
+    132.5
    ],
-   "points_done": 0,
-   "pct_done": 0,
+   "points_done": 3,
+   "pct_done": 2.2,
    "build_weeks": [
-    1.1,
-    2.7
+    1,
+    2.6
    ],
    "beta_weeks": [
     2,
@@ -605,8 +605,8 @@
     "Everything works with KEY and AI off"
    ],
    "window": {
-    "earliest": "2026-12-31",
-    "latest": "2027-02-02"
+    "earliest": "2026-12-30",
+    "latest": "2027-02-01"
    }
   }
  ],
