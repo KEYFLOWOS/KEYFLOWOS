@@ -55,8 +55,11 @@ export class KeyCortexQualityService {
    * P161 / RR-KEY-SAFETY-POLICY: evaluates every rule class (PII, prompt-injection
    * keywords, script tags) without early return so a lower-severity PII match
    * never masks a higher-severity injection or script finding. When an LLM second
-   * opinion runs, the text is passed through `redactSensitiveText` first so
-   * card numbers and secrets are never sent to the classifier provider.
+   * opinion runs, the text is passed through `redactSensitiveText` first, which
+   * removes Luhn-valid card numbers and recognised secrets only. Other PII (for
+   * example a US SSN, or a 16-digit number that fails Luhn) is sent to the
+   * classifier as written; the main completion receives the raw text in any case.
+   * Widening the redaction is RR-REDACTION-BY-CONTENT, not this packet.
    */
   async checkSafety(input: {
     text: string;

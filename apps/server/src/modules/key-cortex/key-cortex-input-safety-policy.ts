@@ -15,7 +15,9 @@ export type InputSafetyFindingClass =
   | 'script'
   | 'classifier_high'
   | 'pii'
-  | 'classifier_medium';
+  | 'classifier_medium'
+  // P161 R2: the checker said unsafe but named no finding the table maps.
+  | 'unsafe_unclassified';
 
 export type InputSafetyAction = 'block' | 'withhold_tools' | 'continue';
 
@@ -42,6 +44,17 @@ export const INPUT_SAFETY_POLICY_TABLE: Readonly<
   classifier_high: Object.freeze({ action: 'block', mode: 'enforce' }),
   pii: Object.freeze({ action: 'continue', mode: 'detect' }),
   classifier_medium: Object.freeze({ action: 'continue', mode: 'detect' }),
+  unsafe_unclassified: Object.freeze({ action: 'withhold_tools', mode: 'enforce' }),
+});
+
+/**
+ * P161 R2 (review F1): a finding class the table does not map is never skipped.
+ * It withholds tools in enforce mode until a reviewed table entry says otherwise,
+ * so a new detector added without a table row fails closed.
+ */
+export const UNMAPPED_FINDING_RULE: InputSafetyRuleSpec = Object.freeze({
+  action: 'withhold_tools',
+  mode: 'enforce',
 });
 
 export interface InputSafetyPolicyDecision {
@@ -59,11 +72,17 @@ const ACTION_PRECEDENCE: Readonly<Record<InputSafetyAction, number>> = {
 };
 
 /**
- * Evaluate all input-safety findings against `INPUT_SAFETY_POLICY_TABLE` and
- * return the single highest-precedence policy decision for the turn.
+ * Evaluate all input-safety findings against the policy table and return the
+ * single effective decision for the turn.
+ *
+ * P161 R2 (review F3): the effective decision is the strongest *enforce* rule.
+ * Detect-mode rules never mask an enforce-mode rule; when no enforce rule fires,
+ * the strongest detect-mode rule is reported in detect mode (recorded, not
+ * acted on). A class the table does not map uses UNMAPPED_FINDING_RULE.
  */
 export function evaluateInputSafetyPolicy(
   findings: readonly InputSafetyFinding[],
+  table: Readonly<Record<string, InputSafetyRuleSpec>> = INPUT_SAFETY_POLICY_TABLE,
 ): InputSafetyPolicyDecision {
   if (!findings || findings.length === 0) {
     return {
@@ -76,9 +95,10 @@ export function evaluateInputSafetyPolicy(
 
   const seen = new Set<InputSafetyFindingClass>();
   const findingClasses: InputSafetyFindingClass[] = [];
-  let winningAction: InputSafetyAction = 'continue';
-  let winningMode: InputSafetyMode = 'detect';
-  let winningReason: string | undefined;
+  const best: Record<InputSafetyMode, { action: InputSafetyAction; reason?: string }> = {
+    enforce: { action: 'continue' },
+    detect: { action: 'continue' },
+  };
 
   for (const finding of findings) {
     if (!seen.has(finding.findingClass)) {
@@ -86,32 +106,28 @@ export function evaluateInputSafetyPolicy(
       findingClasses.push(finding.findingClass);
     }
 
-    const rule = INPUT_SAFETY_POLICY_TABLE[finding.findingClass];
-    if (!rule) continue;
+    const rule: InputSafetyRuleSpec = Object.prototype.hasOwnProperty.call(table, finding.findingClass)
+      ? table[finding.findingClass]
+      : UNMAPPED_FINDING_RULE;
 
-    const currentRank = ACTION_PRECEDENCE[winningAction];
-    const candidateRank = ACTION_PRECEDENCE[rule.action];
-
-    if (candidateRank > currentRank) {
-      winningAction = rule.action;
-      winningMode = rule.mode;
-      winningReason = finding.reason;
-    } else if (candidateRank === currentRank) {
-      if (rule.mode === 'enforce' && winningMode !== 'enforce') {
-        winningMode = 'enforce';
-        winningReason = finding.reason;
-      } else if (winningReason === undefined) {
-        winningReason = finding.reason;
-      }
+    const slot = best[rule.mode];
+    const stronger = ACTION_PRECEDENCE[rule.action] > ACTION_PRECEDENCE[slot.action];
+    const firstReasonAtLevel = ACTION_PRECEDENCE[rule.action] === ACTION_PRECEDENCE[slot.action] && slot.reason === undefined;
+    if (stronger || firstReasonAtLevel) {
+      slot.action = rule.action;
+      slot.reason = finding.reason;
     }
   }
+
+  const mode: InputSafetyMode = best.enforce.action !== 'continue' ? 'enforce' : 'detect';
+  const winner = mode === 'enforce' ? best.enforce : best.detect;
 
   return {
     policyVersion: INPUT_SAFETY_POLICY_VERSION,
     findingClasses,
-    action: winningAction,
-    mode: winningMode,
-    ...(winningReason !== undefined ? { reason: winningReason } : {}),
+    action: winner.action,
+    mode,
+    ...(winner.reason !== undefined ? { reason: winner.reason } : {}),
   };
 }
 
@@ -125,7 +141,7 @@ export function normalizeSafetyFindings(result: {
   reason?: string;
   findings?: readonly InputSafetyFinding[];
 }): InputSafetyFinding[] {
-  if (Array.isArray(result.findings)) {
+  if (Array.isArray(result.findings) && result.findings.length > 0) {
     return [...result.findings];
   }
   if (!result.safe && result.severity === 'high') {
@@ -143,6 +159,17 @@ export function normalizeSafetyFindings(result: {
         findingClass: 'classifier_medium',
         severity: 'medium',
         reason: result.reason ?? 'Safety check flagged input as medium risk.',
+      },
+    ];
+  }
+  if (!result.safe) {
+    // P161 R2 (review F2): an unsafe result that names no mapped finding is never
+    // read as clean. It withholds tools (enforce) through 'unsafe_unclassified'.
+    return [
+      {
+        findingClass: 'unsafe_unclassified',
+        severity: result.severity,
+        reason: result.reason ?? 'Safety check flagged input without a classified finding.',
       },
     ];
   }

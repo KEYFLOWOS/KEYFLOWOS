@@ -1429,7 +1429,9 @@ export class KeyCortexQueryPipelineService {
           if (name) entry.name = name;
           if (argumentsDelta) entry.arguments += argumentsDelta;
 
-          if (entry.name) {
+          // P161 R2 (security review F4): with tools withheld none was offered and none runs,
+          // so a provider tool call is not shown to the client either.
+          if (entry.name && !toolsWithheld) {
             let params: Record<string, unknown> = {};
             try {
               params = JSON.parse(entry.arguments);
@@ -2445,6 +2447,13 @@ export class KeyCortexQueryPipelineService {
       const findings = normalizeSafetyFindings(safety);
       const decision = evaluateInputSafetyPolicy(findings);
 
+      // P161 R2 (correctness review 2): the step log below carries no businessId, so the event
+      // service refuses it; this structured line is the record that always lands, detect mode
+      // included. Classes and action only: never the query text.
+      this.logger.log(
+        `[runSafetyCheck][${correlationId}] STEP_1A_SAFETY_DECISION policyVersion=${decision.policyVersion} ` +
+          `action=${decision.action} mode=${decision.mode} classes=${decision.findingClasses.join(',') || 'none'}`,
+      );
       await this.logEvent(correlationId, 'STEP_1A_SAFETY_DECISION', {
         policyVersion: decision.policyVersion,
         findingClasses: decision.findingClasses,
