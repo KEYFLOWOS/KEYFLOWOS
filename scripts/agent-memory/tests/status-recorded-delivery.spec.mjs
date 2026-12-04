@@ -126,6 +126,7 @@ test('SRD-05: every other MOOT or ruling shape throws (fail closed)', () => {
     ['a ruling that is not a string', ver(moot('S0-X', 394))],
     ['a ruling on a VERIFIED check', ver({ id: 'S0-X', verdict: 'VERIFIED', ruling: 'D-394' })],
     ['a ruling on a NOT_FOUND check', ver({ id: 'S0-X', verdict: 'NOT_FOUND', ruling: 'D-394' })],
+    ['later_rows_read with no ruling', ver({ id: 'S0-X', verdict: 'NOT_FOUND', later_rows_read: [] })],
   ];
   for (const [why, v] of cases) assert.throws(() => build(p, { verification: v }), /ruling|MOOT/, why);
   // No build map at all: the ruling cannot be checked, so it is refused.

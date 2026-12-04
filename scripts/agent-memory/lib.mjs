@@ -170,10 +170,14 @@ export function rowRulesMoot(text, id) {
 const RULING_ID_RE = /^D-\d+$/;
 const REVERSAL_RE = /\b(?:withdr[ae]w\w*|supersed\w*|revers\w*|revok\w*|revoc\w*|rescind\w*|overturn\w*|overrul\w*|replac\w*|undo\w*|undone|annul\w*|void\w*|retract\w*|cancel\w*|amend\w*)\b/i;
 
-/** True when a sentence of `text` names ruling `id` as a whole token and uses a withdrawal or reversal word. */
+/** True when `text` names ruling `id` as a whole token (D-70 is not D-700). */
+function mentionsRuling(text, id) {
+  return new RegExp(`(?<![A-Za-z0-9-])${escapeRe(id)}(?![0-9])`).test(text);
+}
+
+/** True when a sentence of `text` names ruling `id` and uses a withdrawal or reversal word: a fixed extra refusal. */
 function withdraws(text, id) {
-  const named = new RegExp(`(?<![A-Za-z0-9-])${escapeRe(id)}(?![0-9])`);
-  return rulingSentences(text).some((sentence) => named.test(sentence) && REVERSAL_RE.test(sentence));
+  return rulingSentences(text).some((sentence) => mentionsRuling(sentence, id) && REVERSAL_RE.test(sentence));
 }
 
 /**
@@ -188,10 +192,22 @@ export function mootRulingError(check, rulings) {
   if (!rulings) return `ruling ${r} cannot be checked: ${BUILD_MAP_PATH} was not read`;
   const rows = rulings.filter((x) => x.id === r);
   if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
+  if (rows.length > 1) return `ruling ${r} has ${rows.length} ruled rows in ${BUILD_MAP_PATH} section (g); a cited ruling must have one`;
   if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
   // A ruling that another section (g) row withdraws, supersedes or reverses is spent (D-331 withdrew D-327 that way).
   const spent = rulings.find((x) => x.id !== r && withdraws(`${x.text} | ${x.effect}`, r));
   if (spent) return `ruling ${r} is withdrawn, superseded or reversed by ${spent.id} in ${BUILD_MAP_PATH} section (g)`;
+  // No list of withdrawal words is complete ("is lifted", "no longer applies", "falls away"), so every later ruled row
+  // that cites the ruling or names the packet must be listed in the check: a reader attests it was read and does
+  // not undo the ruling. A new later row changes the set and stops the check until it is re-read.
+  const num = (id) => Number(String(id).slice(2));
+  const later = [...new Set(rulings.filter((x) => num(x.id) > num(r) && (mentionsRuling(`${x.text} | ${x.effect}`, r) || subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))).map((x) => x.id))].sort((a, b) => num(a) - num(b));
+  const listed = check.later_rows_read ?? [];
+  if (!Array.isArray(listed) || !listed.every((x) => typeof x === 'string' && RULING_ID_RE.test(x))) return `later_rows_read must be a list of D-nnn ids`;
+  const listedSorted = [...new Set(listed)].sort((a, b) => num(a) - num(b));
+  if (listed.length !== listedSorted.length || listedSorted.join() !== later.join()) {
+    return `later_rows_read is [${listed.join(', ')}], but the later ruled rows of section (g) that cite ${r} or name ${check.id} are [${later.join(', ')}]: read each and list exactly those`;
+  }
   if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (it needs a sentence of exactly the form "${check.id} is moot.")`;
   return null;
 }
