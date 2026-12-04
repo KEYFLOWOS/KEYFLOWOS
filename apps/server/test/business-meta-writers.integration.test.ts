@@ -114,6 +114,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { pgRunner, prismaRunner, sampleConfirmedHolders, waitersBehind as waitersBehindOn } from './helpers/pg-lock-probe.js';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -247,19 +248,11 @@ function pausingPrisma(client: any) {
  * How many backends wait in Postgres on a lock backend `pid` holds, directly
  * or queued behind another such waiter (pg_blocking_pids, followed
  * transitively). A backend waiting on anything else (another suite's lock on
- * another row, an advisory lock) is not counted.
+ * another row, an advisory lock) is not counted. The probe is
+ * test/helpers/pg-lock-probe.js's (V1-TEST-LOCK-PROBE-HELPER).
  */
-async function waitersBehind(pid: number): Promise<number> {
-  const rows = await db.$queryRawUnsafe(
-    `WITH RECURSIVE behind(pid) AS (
-       SELECT a.pid FROM pg_stat_activity a WHERE $1::int = ANY(pg_blocking_pids(a.pid))
-       UNION
-       SELECT a.pid FROM pg_stat_activity a JOIN behind b ON b.pid = ANY(pg_blocking_pids(a.pid))
-     )
-     SELECT count(*)::int AS n FROM behind`,
-    pid,
-  );
-  return Number(rows[0]?.n ?? 0);
+function waitersBehind(pid: number): Promise<number> {
+  return waitersBehindOn(prismaRunner(db), pid);
 }
 
 /** Wait until `n` backends wait behind the lock(s) backend `pid` holds. */
@@ -644,44 +637,24 @@ describe('FOLLOW3-D12 the public storefront event under a flood (review D12-ST-1
    * pool's backends seen idle in transaction while another of the pool's
    * backends waits on a lock they hold (pg_blocking_pids). Only this process's
    * backends are looked at, so another suite's work on the same database is
-   * not counted. stop() ends the sampling (and rethrows a sampling error) and
-   * answers the distinct transactions seen (backend pid @ transaction start:
-   * its last statement) and the number of samples taken.
+   * not counted. A transaction counts only when two consecutive samples agree
+   * on it (backend pid @ transaction start) and its state: pg_stat_activity is
+   * a per-transaction snapshot while pg_blocking_pids reads the live lock
+   * table, so one sample can pair a stale state with a live lock graph
+   * (RND-G-DATA-INTEGRITY 2.3; sampleConfirmedHolders in
+   * test/helpers/pg-lock-probe.js). stop() ends the sampling (and rethrows a
+   * sampling error) and answers the confirmed transactions (with their last
+   * statement) and the number of samples taken.
    */
   async function sampleIdleLockHolders(pool: { _clients: Array<{ processID: number | null }> }) {
     const { Client } = requireFromDb()('pg');
     const sampler = new Client({ connectionString: process.env.DATABASE_URL });
     await sampler.connect();
-    const seen = new Map<string, string>();
-    let samples = 0;
-    let running = true;
-    const loop = (async () => {
-      while (running) {
-        const pids = pool._clients.map((c) => c.processID).filter((pid): pid is number => typeof pid === 'number');
-        const { rows } = await sampler.query(
-          `SELECT h.pid, h.xact_start::text AS xs, left(h.query, 100) AS query
-             FROM pg_stat_activity h
-            WHERE h.pid = ANY ($1::int[])
-              AND h.state IN ('idle in transaction', 'idle in transaction (aborted)')
-              AND EXISTS (SELECT 1 FROM pg_stat_activity w
-                           WHERE w.pid = ANY ($1::int[]) AND h.pid = ANY (pg_blocking_pids(w.pid)))`,
-          [pids],
-        );
-        samples += 1;
-        for (const r of rows) seen.set(`${r.pid}@${r.xs}`, String(r.query));
-        await new Promise((r) => setTimeout(r, 10));
-      }
-    })();
-    let stopped: Promise<{ samples: number; holders: string[] }> | undefined;
-    return {
-      stop() {
-        running = false;
-        stopped ??= loop
-          .finally(() => sampler.end())
-          .then(() => ({ samples, holders: [...seen].map(([tx, query]) => `${tx}: ${query}`) }));
-        return stopped;
-      },
-    };
+    return sampleConfirmedHolders({
+      run: pgRunner(sampler),
+      pids: () => pool._clients.map((c) => c.processID).filter((pid): pid is number => typeof pid === 'number'),
+      close: () => sampler.end(),
+    });
   }
 
   it(`[MW-06] RED-BEFORE: ${FLOOD} concurrent storefront events on a business already holding ${SEEDED_EVENTS} events, sent with another tenant's read and the owner's PATCH clearing stripeSecretKey: every event is recorded (newest ${SEEDED_EVENTS} kept), none fails, the other tenant's read and the PATCH succeed and the clear holds`, async () => {
@@ -754,7 +727,7 @@ describe('FOLLOW3-D12 the public storefront event under a flood (review D12-ST-1
       // What each event holds (W4-FLAKE-HARDEN review repair: SEC-FH-1, CR-FH-1).
       expect(transactions, 'the storefront events open no transaction (D12-ST-1: one atomic statement each)').toEqual([]);
       expect(sampled.samples, 'the sampler ran while the flood was in flight').toBeGreaterThan(1);
-      expect(sampled.holders.length, `transactions seen idle in transaction holding a lock another pooled backend waited on (only the owner's PATCH may be): ${JSON.stringify(sampled.holders)}`)
+      expect(sampled.holders.length, `transactions seen (on two consecutive samples) idle in transaction holding a lock another pooled backend waited on (only the owner's PATCH may be): ${JSON.stringify(sampled.holders)}`)
         .toBeLessThanOrEqual(1);
 
       const meta = await storedMeta();

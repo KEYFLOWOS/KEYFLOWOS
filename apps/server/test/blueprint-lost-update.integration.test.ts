@@ -69,6 +69,7 @@ import path from 'path';
 import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { matchesLockMode, prismaRunner, waitForLockWaiter, type LockWaiter } from './helpers/pg-lock-probe.js';
 import type { BlueprintService } from '../src/modules/blueprint/blueprint.service';
 import type { KeyGenomeBackfillService } from '../src/modules/business-genome/key-genome/key-genome-backfill.service';
 import type { TemporalFlowService } from '../src/modules/temporal-flow/temporal-flow.service';
@@ -143,8 +144,14 @@ interface Waiter { pid: number; query: string; blockedBy: number[] }
  * fix a writer waited in its UPDATE of the sections, its read already made.
  */
 const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business_id = \$1 FOR NO KEY UPDATE/;
-/** The statement the fact scoring waits in when a genome_facts row is held. */
-const FACT_SCORE_UPDATE = /^UPDATE "public"\."genome_facts" SET/;
+/**
+ * Where the fact scoring waits when a genome_facts row is held, by its locks
+ * rather than Prisma's SQL text (V1-TEST-LOCK-PROBE-HELPER, RND-G P2.3): it
+ * holds RowExclusiveLock on genome_facts (it writes the table) and waits at the
+ * held row (a tuple lock on genome_facts, waiting on the holder's transaction
+ * or queued on the tuple lock).
+ */
+const FACT_SCORE_WAIT = { relation: 'genome_facts', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'genome_facts' };
 
 /**
  * Backends blocked by `holderPid`, directly or behind a backend that is. The
@@ -417,10 +424,17 @@ describe('BLU-03: two writers patch different keys of the same section', () => {
 });
 
 describe("BLU-04 and BLU-05: a writer outside any transaction meets a caller transaction's uncommitted write", () => {
-  /** The caller's transaction writes `brand.voice` and stays open until `finish` is called. */
+  /**
+   * The caller's transaction writes `brand.voice` and stays open until `finish`
+   * is called. Each case calls `finish` in a `finally` (RND-G 2.4), so a case
+   * that fails before it does not leave the transaction open, holding its row
+   * lock and a connection until TX_OPTIONS.timeout. `wrote` rejects if the
+   * transaction fails before its write is made.
+   */
   function openCallerTransaction(businessId: string, end: 'commit' | 'rollback') {
     let announce: (pid: number) => void = () => undefined;
-    const wrote = new Promise<number>((resolve) => { announce = resolve; });
+    let failed: (err: unknown) => void = () => undefined;
+    const wrote = new Promise<number>((resolve, reject) => { announce = resolve; failed = reject; });
     let finish: () => void = () => undefined;
     const gate = new Promise<void>((resolve) => { finish = resolve; });
     const done = db.$transaction(async (tx) => {
@@ -430,7 +444,7 @@ describe("BLU-04 and BLU-05: a writer outside any transaction meets a caller tra
       await gate;
       if (end === 'rollback') throw new Error('v92x: the caller rolls its transaction back');
     }, TX_OPTIONS);
-    done.catch(() => undefined);
+    done.catch((err: unknown) => failed(err));
     return { wrote, finish, done };
   }
 
@@ -441,11 +455,16 @@ describe("BLU-04 and BLU-05: a writer outside any transaction meets a caller tra
     expect(seededBrand).toMatchObject({ primaryColor: '#112233' });
 
     const caller = openCallerTransaction(businessId, 'commit');
-    const callerPid = await caller.wrote;
-    const outside = service.updateBlueprint(businessId, { brand: { tone: 'plain' } });
-    outside.catch(() => undefined);
-    const outsideWait = await waitForNewWaiter(callerPid, BLUEPRINT_WRITE_WAIT, [], "the outside writer's write");
-    caller.finish();
+    let outside: Promise<unknown>;
+    let outsideWait: Waiter;
+    try {
+      const callerPid = await caller.wrote;
+      outside = service.updateBlueprint(businessId, { brand: { tone: 'plain' } });
+      outside.catch(() => undefined);
+      outsideWait = await waitForNewWaiter(callerPid, BLUEPRINT_WRITE_WAIT, [], "the outside writer's write");
+    } finally {
+      caller.finish();
+    }
 
     // Not vacuous: the outside writer waited behind the caller's open
     // transaction (directly, or behind the fact-sync stamp the caller's own
@@ -465,11 +484,16 @@ describe("BLU-04 and BLU-05: a writer outside any transaction meets a caller tra
     expect(seededBrand).toMatchObject({ primaryColor: '#112233' });
 
     const caller = openCallerTransaction(businessId, 'rollback');
-    const callerPid = await caller.wrote;
-    const outside = service.updateBlueprint(businessId, { brand: { tone: 'plain' } });
-    outside.catch(() => undefined);
-    const outsideWait = await waitForNewWaiter(callerPid, BLUEPRINT_WRITE_WAIT, [], "the outside writer's write");
-    caller.finish();
+    let outside: Promise<unknown>;
+    let outsideWait: Waiter;
+    try {
+      const callerPid = await caller.wrote;
+      outside = service.updateBlueprint(businessId, { brand: { tone: 'plain' } });
+      outside.catch(() => undefined);
+      outsideWait = await waitForNewWaiter(callerPid, BLUEPRINT_WRITE_WAIT, [], "the outside writer's write");
+    } finally {
+      caller.finish();
+    }
 
     expect(outsideWait.blockedBy.length).toBeGreaterThan(0);
     expect(outsideWait.query).toMatch(BLUEPRINT_WRITE_WAIT);
@@ -491,7 +515,7 @@ describe('BLU-06: a writer stalled while it scores the genome facts', () => {
     const fact = await db.genomeFact.findFirstOrThrow({ where: { businessId }, select: { id: true }, orderBy: { id: 'asc' } });
 
     let mirror: Promise<unknown> | undefined;
-    let mirrorWait: Waiter | undefined;
+    let mirrorWait: LockWaiter | undefined;
     let holder = 0;
     let rowLockDuringStall: string | undefined;
     await db.$transaction(async (holderTx) => {
@@ -500,7 +524,7 @@ describe('BLU-06: a writer stalled while it scores the genome facts', () => {
 
       mirror = service.inferFromOnboarding(businessId, { tagline: 'Fresh daily' });
       mirror.catch(() => undefined);
-      mirrorWait = await waitForNewWaiter(holder, FACT_SCORE_UPDATE, [], "the mirror's fact scoring");
+      mirrorWait = await waitForLockWaiter(prismaRunner(db), holder, FACT_SCORE_WAIT, { timeoutMs: BARRIER_TIMEOUT_MS, what: "the mirror's fact scoring" });
 
       // The blueprint row is free while the mirror scores facts: NOWAIT would
       // raise 55P03 if any backend held it.
@@ -515,7 +539,7 @@ describe('BLU-06: a writer stalled while it scores the genome facts', () => {
 
     // Not vacuous: the mirror was held in the fact scoring, behind the test's fact row.
     expect(mirrorWait!.blockedBy).toContain(holder);
-    expect(mirrorWait!.query).toMatch(FACT_SCORE_UPDATE);
+    expect(matchesLockMode(mirrorWait!.locks, FACT_SCORE_WAIT), JSON.stringify(mirrorWait!.locks)).toBe(true);
     expect(rowLockDuringStall).toBe('free');
 
     expect(await outcome(mirror!)).toBe('written');
