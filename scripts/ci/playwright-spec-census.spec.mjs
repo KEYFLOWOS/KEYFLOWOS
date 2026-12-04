@@ -39,6 +39,7 @@ const REQUIRED_MOCKED_SPECS = [
   'sweep-sidesheet-phone.spec.ts',
   'sweep-studio-scope.spec.ts',
   'sweep-wa-inbound-capture.spec.ts',
+  'sweep-public-booking.spec.ts',
 ];
 
 async function loadCensus() {

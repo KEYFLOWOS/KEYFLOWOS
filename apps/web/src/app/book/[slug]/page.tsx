@@ -139,6 +139,23 @@ function orderItemsOf(raw: unknown): CartItem[] {
   });
 }
 
+/** FU-BOOKING-PAGE-PAYMENT-METHOD: the method's name as the checkout offers it, for a refusal. */
+function paymentMethodLabel(method: PaymentMethod | null): string {
+  if (method === "paypal") return "PayPal";
+  if (method === "wipay") return "WiPay";
+  if (method === "bank_transfer") return "Bank transfer";
+  if (method === "cash") return "Cash";
+  return "This payment method";
+}
+
+/**
+ * D-244 (D-07: token links only): the customer's own invoice pay link, an http(s) or same-site
+ * /public/invoice/<token> URL, as OrderConfirmation opens it; anything else is never navigated to.
+ */
+function isTokenInvoiceLink(url: string | undefined): url is string {
+  return typeof url === "string" && /^(https?:\/\/[^/\s]+)?\/public\/invoice\/[A-Za-z0-9_-]+$/.test(url);
+}
+
 /** SWP-BOOKING-SLOTS (round 5): a restored record's payment method, only one the storefront offers. */
 function paymentMethodOf(raw: unknown): PaymentMethod | undefined {
   return raw === "wipay" || raw === "paypal" || raw === "bank_transfer" || raw === "cash" ? raw : undefined;
@@ -923,6 +940,15 @@ function PublicBookingPageInner() {
     }
     const bookingRefs: BookingRef[] = reusable ? [...completedBookingResults] : [];
 
+    // FU-BOOKING-PAGE-PAYMENT-METHOD (D-245): the method the customer chose, as the server names it, for the bookings
+    // and the store order alike (W11-STOREFRONT-PAYPAL-LIST: the map is reused, never edited).
+    const paymentMethodMap: Record<PaymentMethod, string> = {
+      wipay: "WIPAY",
+      paypal: "PAYPAL",
+      bank_transfer: "BANK_TRANSFER",
+      cash: "CASH",
+    };
+
     if (bookingRefs.length === 0) {
       for (const si of serviceItemsInCart) {
         const bd = data.serviceBookings[`${si.id}_${si.itemType}`];
@@ -935,7 +961,7 @@ function PublicBookingPageInner() {
 
         for (let q = 0; q < si.quantity; q++) {
           const trimmedLocation = bd.location?.trim() || undefined;
-          const { data: resData, error: err } = await apiPost<{
+          const { data: resData, error: err, rawError } = await apiPost<{
             bookingId: string;
             invoiceId?: string;
             invoiceUrl?: string;
@@ -954,15 +980,24 @@ function PublicBookingPageInner() {
               location: trimmedLocation,
               locationPlaceId: trimmedLocation ? bd.locationPlaceId ?? undefined : undefined,
               locationLatLng: trimmedLocation ? bd.locationLatLng ?? undefined : undefined,
-              // CHECKOUT-GETTING-PAID (FU-L-061): an offline method the customer chose (Cash or Bank transfer) is
-              // sent, so the server checks it against Settings > Getting paid (400 PAYMENT_METHOD_NOT_OFFERED when
-              // the business does not take it). A provider method is not sent here, as before: the booking's
-              // invoice pay link takes that payment (D-244).
-              paymentMethod: data.paymentMethod === "cash" ? "CASH" : data.paymentMethod === "bank_transfer" ? "BANK_TRANSFER" : undefined,
+              // FU-BOOKING-PAGE-PAYMENT-METHOD (D-245; CHECKOUT-GETTING-PAID FU-L-061 for Cash and Bank transfer):
+              // the method the customer chose, every one of them, so the server's gate (SWP-BOOKING-PAYMENT-GATE)
+              // checks it: 400 PAYMENT_METHOD_NOT_OFFERED when the business does not take it. A provider method is
+              // taken only through the store's own slug, so the route's slug goes as it is, never rewritten. No
+              // method (every method off) sends none. Nothing is paid here: a provider method's payment is the
+              // booking's invoice pay link (D-244, below).
+              paymentMethod: data.paymentMethod ? paymentMethodMap[data.paymentMethod] : undefined,
+              storefrontSlug: slug,
             },
           });
 
-          if (err) throw new Error(err);
+          if (err) {
+            // The refusal names no reason; the customer is asked to choose another method and nothing is confirmed.
+            if (rawError?.code === "PAYMENT_METHOD_NOT_OFFERED") {
+              throw new Error(`${paymentMethodLabel(data.paymentMethod)} is not offered by ${business.name}: please choose another payment method.`);
+            }
+            throw new Error(err);
+          }
           // CR-V28-3: the create answers the customer's token link, invoiceUrl
           // for a service invoiced at booking or depositInvoiceUrl for its
           // deposit (as public/book reads it); the confirmation opens it.
@@ -1009,12 +1044,6 @@ function PublicBookingPageInner() {
     let storeOrder: StoreOrderResponse | null = null;
 
     if (nonBookingItems.length > 0) {
-      const paymentMethodMap: Record<PaymentMethod, string> = {
-        wipay: "WIPAY",
-        paypal: "PAYPAL",
-        bank_transfer: "BANK_TRANSFER",
-        cash: "CASH",
-      };
       // Guarded above: an order always names a method.
       const orderMethod: PaymentMethod = data.paymentMethod ?? "cash";
 
@@ -1042,9 +1071,14 @@ function PublicBookingPageInner() {
       // The order is placed: the next checkout gets its own key.
       checkoutKeyring.reset();
     } else {
+      // D-244: a booking takes no payment here. With a provider method (PayPal, WiPay) the customer pays on the
+      // booking's invoice pay link, so the confirmation never names that method as a payment; with one link, the
+      // customer is taken there. With none yet, the confirmation says no payment was taken.
+      const providerMethod = data.paymentMethod === "paypal" || data.paymentMethod === "wipay";
+      const payLinks = providerMethod ? [...new Set(bookingRefs.map((br) => br.invoiceUrl).filter(isTokenInvoiceLink))] : [];
       setConfirmedOrderItems([...cart]);
       setConfirmedOrderTotal(cartTotal);
-      setConfirmedPaymentMethod(data.paymentMethod ?? undefined);
+      setConfirmedPaymentMethod(providerMethod ? undefined : data.paymentMethod ?? undefined);
       setConfirmedOrderNumber(null);
       setConfirmedOrderId(null);
       setConfirmedEstimatedDelivery(null);
@@ -1061,6 +1095,7 @@ function PublicBookingPageInner() {
       clearCheckedOutCart();
       handleRemovePromo();
       if (business?.id) trackStoreEvent(business.id, 'checkout_complete');
+      if (payLinks.length === 1 && typeof window !== "undefined") window.open(payLinks[0], "_self");
     }
   };
 

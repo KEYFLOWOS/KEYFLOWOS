@@ -663,6 +663,7 @@ jobs:
           e2e/sweep-sidesheet-phone.spec.ts
           e2e/sweep-studio-scope.spec.ts
           e2e/sweep-public-site.spec.ts
+          e2e/sweep-public-booking.spec.ts
           e2e/sweep-wa-inbound-capture.spec.ts
           e2e/ui-copy.spec.ts
         env:

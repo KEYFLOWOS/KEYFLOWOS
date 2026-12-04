@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-docs-p31"
+reviewed_head: "76ff8a02ef8682bff799051fc4086d52d9784075"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P31"
+return_comments:
+  - 7403901717
+reviews:
+  - reviewer_id: "claude-p31-r3-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "76ff8a02ef8682bff799051fc4086d52d9784075"
+  - reviewer_id: "claude-p31-r3-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "76ff8a02ef8682bff799051fc4086d52d9784075"

@@ -126,6 +126,8 @@ export default function BookingsPage() {
   const { checkLimit } = usePlan();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [services, setServices] = useState<Service[]>([]);
+  // Review F1 (CATALOG-GAPS): whether the staff list is the business's staff (its read answered).
+  const [staffLoaded, setStaffLoaded] = useState(true);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [stats, setStats] = useState<BookingStats | null>(null);
@@ -318,6 +320,12 @@ export default function BookingsPage() {
   const handleServiceUpdated = useCallback((updated: Service) => {
     setServices((prev) => prev.map((s) => (s.id === updated.id ? { ...s, ...updated } : s)));
   }, []);
+  // CATALOG-GAPS (journey B2): a service made with New service joins the list, in name order as the read returns it.
+  const handleServiceCreated = useCallback((created: Service) => {
+    setServices((prev) =>
+      [...prev.filter((s) => s.id !== created.id), created].sort((a, b) => a.name.localeCompare(b.name)),
+    );
+  }, []);
 
   useEffect(() => {
     const initWorkspace = async () => {
@@ -347,6 +355,10 @@ export default function BookingsPage() {
       setBookings(bookingsRes.data ?? []);
       setServices(servicesRes.data ?? []);
       setStaff(staffRes.data ?? []);
+      // Review R2 F1: loaded means the read answered. apiGet's every answer that worked carries error null; a failed
+      // read with no message carries its statusText, which is "" over HTTP/2 (a gateway 502/503/504), so the
+      // truthiness of the error text cannot decide it.
+      setStaffLoaded(staffRes.error == null);
       setContacts(contactsRes.data?.contacts ?? []);
       setStats(statsRes.data ?? null);
       setScheduleHealth(healthRes.data ?? null);
@@ -358,6 +370,9 @@ export default function BookingsPage() {
     } catch (e) {
       logError("Failed to load bookings data", e);
       setError("Failed to load data. Please try refreshing.");
+      setStaffLoaded(false);
+      // Review R2 F2: no staff list from an earlier load stands in for the business's staff after a failed one.
+      setStaff([]);
     } finally {
       setLoading(false);
     }
@@ -909,6 +924,7 @@ export default function BookingsPage() {
             <CatalogCapacityTab
               services={services}
               staff={staff}
+              staffLoaded={staffLoaded}
               bookings={bookings}
               staffForm={staffForm}
               setStaffForm={setStaffForm}
@@ -924,6 +940,7 @@ export default function BookingsPage() {
               focusServiceId={focusServiceId}
               onFocusServiceHandled={handleFocusServiceHandled}
               onServiceUpdated={handleServiceUpdated}
+              onServiceCreated={handleServiceCreated}
             />
             </div>
           )}

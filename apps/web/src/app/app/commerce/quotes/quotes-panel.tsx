@@ -76,6 +76,7 @@ import { useQuoteForm } from "../hooks/use-quote-form";
 import { useBusinessPreview } from "../hooks/use-business-preview";
 import { useBulkSelection } from "../hooks/use-bulk-selection";
 import { useLineItemHandlers } from "../hooks/use-line-item-handlers";
+import { useLineServices } from "../hooks/use-line-services";
 import { useModuleEmit } from "@/hooks/use-module-events";
 import { registerInterruptedTask, markTaskCompleted } from "@/lib/resume-task-registry";
 import { useNavigationContext } from "@/lib/navigation-context";
@@ -379,9 +380,12 @@ export default function QuotesPanel({
     () => typeof window !== "undefined" && localStorage.getItem("kf_auto_convert_quote") === "true",
   );
 
+  // CATALOG-GAPS (journey B3): the New Quote sheet offers the business's bookable services beside its products.
+  const lineServices = useLineServices(businessId);
   const { addItem: addQuoteItem, removeItem: removeQuoteItem, updateItem: updateQuoteItem, selectProduct: selectProductForQuoteItem } = useLineItemHandlers(
     (updater) => setQuoteForm((f) => ({ ...f, items: updater(f.items) })),
     products,
+    lineServices,
   );
 
   function isQuoteExpired(quote: Quote): boolean {
@@ -865,6 +869,7 @@ export default function QuotesPanel({
         isEditing={!!editingQuoteId}
         contacts={contacts}
         products={products}
+        services={lineServices}
         currency={currency}
         contactId={quoteForm.contactId}
         onContactChange={(id) => { setQuoteContactError(null); setQuoteForm((f) => ({ ...f, contactId: id })); }}

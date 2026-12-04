@@ -6,6 +6,7 @@ import { BillingFormModal } from "../../commerce/components/billing-form-modal";
 import { useQuoteForm } from "../../commerce/hooks/use-quote-form";
 import { useInvoiceForm } from "../../commerce/hooks/use-invoice-form";
 import { useLineItemHandlers } from "../../commerce/hooks/use-line-item-handlers";
+import { useLineServices } from "../../commerce/hooks/use-line-services";
 import { newPaymentAttemptKey } from "./payment-record-modal";
 import {
   createQuote,
@@ -70,12 +71,15 @@ export function RevenueComposer({
     [setQuoteForm],
   );
 
+  // CATALOG-GAPS (journey B3): the business's bookable services are offered beside its products.
+  const lineServices = useLineServices(businessId);
+
   const {
     addItem: addQuoteItem,
     removeItem: removeQuoteItem,
     updateItem: updateQuoteItem,
     selectProduct: selectProductForQuoteItem,
-  } = useLineItemHandlers(setQuoteItems, products);
+  } = useLineItemHandlers(setQuoteItems, products, lineServices);
 
   /* ─── Invoice form ─── */
   const {
@@ -100,7 +104,7 @@ export function RevenueComposer({
     removeItem: removeInvoiceItem,
     updateItem: updateInvoiceItem,
     selectProduct: selectProductForInvoiceItem,
-  } = useLineItemHandlers(setInvoiceItems, products);
+  } = useLineItemHandlers(setInvoiceItems, products, lineServices);
 
   /* ─── Trigger new from props ─── */
   const quoteTriggerRef = useRef(triggerNewQuote);
@@ -320,6 +324,7 @@ export function RevenueComposer({
         saving={savingQuote}
         contacts={contacts}
         products={products}
+        services={lineServices}
         currency={currency}
         contactId={quoteForm.contactId}
         onContactChange={(id) => { setQuoteContactError(null); setQuoteForm((f) => ({ ...f, contactId: id })); }}
@@ -350,6 +355,7 @@ export function RevenueComposer({
         saving={savingInvoice}
         contacts={contacts}
         products={products}
+        services={lineServices}
         currency={currency}
         contactId={invoiceForm.contactId}
         onContactChange={(id) => { setInvoiceContactError(null); setInvoiceForm((f) => ({ ...f, contactId: id })); }}
