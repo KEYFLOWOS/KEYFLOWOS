@@ -428,3 +428,224 @@ Fixes applied:
 - part D is now stated as a rule change with its own owner question (OQ-ALIAS-04) and restricted to path-form write
   sets;
 - G-ALIAS-1, 2 and 3 are corrected; SIA-02 states how it gets wave membership.
+
+# Pass 2 (2026-12-04): packets delivered with no id-naming commit
+
+Read against `origin/main` `f57b9667d` (PR #462); the sweep scripts ran at `4209ec285` (PR #461), and the two heads
+differ in no input that changes a row below. Full history (`git rev-parse --is-shallow-repository`: `false`).
+Follow-ups: FU-STATUS-VITEST-DECORATOR-MERGED (ledger, R&D needed) and FU-CI-MERGE-QUEUE-STATUS (only on the unmerged
+docs wave P36, branch `wave/v1-docs-p36`, PR #465; not in the ledger on main). **The generators were run; product
+code was traced, not run.** No code, plan, verification or `.agent-control` file was changed. Nothing here is decided.
+
+## P2.0 Summary
+
+- **The class is wider than pass 1 saw.** STATUS-ID-ALIAS (PR #459) counts a commit when its subject names the plan id
+  or a ledger alias, or when a per-file wave record lists the packet (option D). None of these reaches work merged
+  before per-file wave records (M212) whose commits name only a board P-number, name the id only in the body, or are
+  not of a code type (`ci:`, `docs:`). Pass 1's sweep (iii) read subjects only; pass 2 also read commit bodies and
+  merge messages.
+- **The Claude lane's "Starts next" list (8 items):** 3 are delivered (FU-VITEST-DECORATOR-METADATA, FU-CI-MERGE-QUEUE,
+  RR-OWNER-RULINGS-RECORD), 1 is moot by ruling (S0-SEC-LANE-DEPLOY), 1 is superseded by a ruling
+  (S0-DEPENDABOT-FREEZE), and 3 are really open (SWEEP-RERUN-S2, FU-ARCH-MAP-REFRESH, FU-OVERLAY-LAYER-TABLE).
+- **The Antigravity lane's list has the same defect, and worse:** all 8 of its "Starts next" items have a merged PR
+  that names them (section P2.3). These are candidates: their definitions of done were not re-checked here.
+- **Recommendation (P2.5).** One packet, STATUS-RECORDED-DELIVERY (gate, S). A `V1-VERIFICATION.json` check may carry
+  `delivered_by` (the merge and the delivering commits). status.mjs verifies every listed commit mechanically and
+  counts it through the existing evidence rules. A MOOT check that cites a ruling settles a todo packet. Guard
+  G-ALIAS-5 ("named but not counted") makes every remaining case visible. It fires on 15 plan ids on main today.
+
+## P2.1 Why these packets read todo
+
+| Cause | Where | Hits |
+|---|---|---|
+| A fix commit names the id only in its body | `commitEvidence` (`lib.mjs:524`) matches `c.subject` only. `commitsSince` already returns `c.body`. | FU-VITEST-DECORATOR-METADATA: `e3741f5eb` subject "fix(server): vitest emits decorator metadata via unplugin-swc in every config"; the body's first line is the id. |
+| The delivering commit is not a code type | `CODE_TYPES` = fix, feat, refactor, perf (`lib.mjs:248`). | FU-CI-MERGE-QUEUE: `a217a9caf` is `ci(merge-queue): ...`; TOF-CI-PYTHON-HARVESTER: `745709155`, `c19e1086e` are `ci:` and name the id. RR-OWNER-RULINGS-RECORD: `docs:` only. |
+| The commits name a board P-number that no ledger row aliases | `planAliases` reads ledger in-flight rows. The P1xx board rows of November live on `coord/board`, not in the ledger. | FU-VITEST (P3), FU-CI-MERGE-QUEUE (P38), and the Antigravity items (P100, P101, P110, P119, P142, P146, P148, P153). |
+| No per-file wave record lists the packet | Option D reads `.agent-control/waves/*.yaml` only, and those begin at M212 (RND-J). The old single `wave-reviews.yaml` is not read, and its history has no M10 or M12 entry anyway. | Every pre-M212 merge: #239 (M10), #241 (M12), #253, #257, #261, #278, #280, #282, #283, #292, #298, #301. |
+| A docs packet is delivered by a ruling row, and the commit names the ruling | The commit names D-336, not the packet. A `docs:` type is never code. | RR-OWNER-RULINGS-RECORD. |
+| A moot ruling has no place to go | `applyVerification` ignores MOOT unless the derivation is `code-commit-*` (`lib.mjs:65`). | S0-SEC-LANE-DEPLOY (FU-STATUS-MOOT-PACKETS), S0-DEPENDABOT-FREEZE. |
+
+What the evidence does have, in every delivered case: a first-parent merge "Merge pull request #N" whose message names
+the plan id, and inside that merge a RED test commit naming the id or a commit naming the P-number that the merge
+message pairs with the id ("P101 (FU-HEALTH-MONEY-SCOPE)"). That is enough to find the cases mechanically. It is not
+enough to count them without a reader: merge messages are free text and were not reviewed as records.
+
+## P2.2 Per-packet findings: the Claude lane's "Starts next" list on main
+
+| Plan id | V1-STATUS | Finding | Evidence |
+|---|---|---|---|
+| S0-SEC-LANE-DEPLOY | todo, prior-status-file | **Moot by owner ruling** (D-394; OQ-S0-SEC-LANE-MOOT answered "moot"). Owner-run by design, never delivered. Tracked as FU-STATUS-MOOT-PACKETS. | BUILD-MAP-001.md D-394 ("`S0-SEC-LANE-DEPLOY` is moot"). |
+| SWEEP-RERUN-S2 | todo, prior-status-file | **Really open.** All seven step-2 packets except this one are done and its dependencies are met. `docs/reconstruction/sweep-checkpoints/` does not exist, and no commit names the id. The live journey runs of JOURNEYS-GREEN overlap it, but no ruling replaces it (D-172 lists it in the redeploy gate). | `git log --all --grep SWEEP-RERUN-S2`: nothing. |
+| FU-VITEST-DECORATOR-METADATA | todo, no-evidence | **Delivered.** PR #239 (wave M10), merge `45d302ef6` (2026-11-25 02:11Z). RED `720b06fe9` (harness spec). Fix `e3741f5eb` (vitest.transform.config.ts plus the five configs; the body names the id). Triage fixes `44151d245` and `e033a76ad`. Review rounds `48d4f1c5c` to `83b6dfc80`. The Release 0 AMENDs are recorded in `8508da0be` under D-272/D-273. The merge message reads "P3 (FU-VITEST-DECORATOR-METADATA)", and `b30b42262` merges `pkt/V1-FU-VITEST-DECORATOR-METADATA`. | `git rev-list 45d302ef6^1..45d302ef6^2` holds all of these. `e3741f5eb` touches `apps/server/vitest.config.ts` (`touchesOwnWritePath`: true). |
+| RR-OWNER-RULINGS-RECORD | todo, no-evidence | **Delivered.** Ruling D-336 answers OQ-5 (A/B), OQ-13 (A), OQ-19 (A), OQ-30 (B), MIG-1 (A) and MIG-2 (A). MIG-1 and MIG-2 are the two RR migration approvals (RR-MIGRATION-UNDO-TABLE, RR-MIGRATION-CASH-TARGET), per #273 comment 7243886908. Every answer is the recommended option, so no packet needs re-cutting. The packet's own RED (`grep 'OQ-' BUILD-MAP-001.md`: no match) now matches. Two deviations: the link is #273, not #80, because the control room moved (D-319); and the row is one D row, not six. Neither changes the substance. | `054f5dff8` (2026-11-28, "docs: record owner ruling D-336"), first on main inside `5e1404f2e` (docs compacted), PR #408, merge `1be773a82` (2026-12-02). Held for nothing since then: RR-DB-CRYPTO-PROD-GUARD, RR-CONNECTOR-CONFORMANCE, RR-ERASE-BUSINESS-TWO-STEP, RR-MIGRATION-UNDO-TABLE, RR-MIGRATION-CASH-TARGET. |
+| S0-DEPENDABOT-FREEZE | todo, prior-status-file | **Superseded by a ruling.** D-332 (2) (2026-11-28) replaced the freeze-by-label with triage: "triage the open Dependabot PRs (#203-#213) to merge or close with a reason". Under P305 (DEP-HIGH-TRIAGE) #203 to #207 were closed unmerged with a reason on 2026-11-29. Dependabot itself closed #199 to #202 on 2026-11-13 as up to date. No Dependabot PR has merged since. Not done: the npm `open-pull-requests-limit` is still 5 (`.github/dependabot.yml`), no `frozen-until-v1-gate` label exists, and new Dependabot PRs are open (#353 to #357, #379). The definition of done cannot be met as written, because the nine PRs are closed. | GitHub REST, read only: `pulls/199` to `pulls/207` (state, closed_at, comments). OQ-ALIAS2-01 below. |
+| FU-ARCH-MAP-REFRESH | todo, no-evidence | **Really open, and unblocked.** D-394 answers OQ-STATE-27 "yes, after 3k lands", which is the owner authority the packet's definition of done asks for. The "3k" branch (`origin/wave/v1-wave-3k`) never merged under that name; its work was re-cut into the M waves, so the condition is spent. The maps were last regenerated on 2026-11-13 (`e918f7fd9`). RR-ARCH-SCAN-CI waits on it. | `git log -- architecture/dependencies.json architecture/inventory.json`. |
+| FU-OVERLAY-LAYER-TABLE | todo, prior-status-file | **Really open.** Page-level fixed z-index literals remain in the four files the plan names (`genome-chat-float.tsx:34` z-40; `jarvis-voice.tsx:309,328,336`; `contact-scan-button.tsx:94,99`; `pipeline-toolbar.tsx:312,313,661,666`). `overlay-stacking.test.tsx:395-430` still asserts the z-40, z-[70] and z-[90] literals. There is no static guard spec. D-394 keeps the narrowed definition of done (OQ-STATE-38). | grep on main; about 118 files under `apps/web/src` hold a `fixed ... z-` literal of 30 or more. |
+| FU-CI-MERGE-QUEUE | todo, no-evidence | **Delivered, both halves.** Workflow half: PR #241 (wave M12), merge `8dbcb03cb` (2026-11-25). RED `393d953bb` ("pure RED merge_group contract spec for FU-CI-MERGE-QUEUE (P38, D-278)"). `a217a9caf` (`ci(merge-queue)`: merge_group and event-SHA fallbacks in the five required workflows). Review fix `b7a2ba8e4`. Later hardening: `d774bce50` (D-278), `e2415afba` (P317a), `ddf1183d1` (P288). Docs half: `61a2d13f5` ("KEYFLOWOS/KEYFLOWOS references"; WAVE-RUNBOOK "Once the merge queue is on (D-278)"), PR #240, merge `293d7f391`. Today seven workflows carry `merge_group`. `scripts/ci/merge-queue.spec.mjs` runs in `ci-cd.yml:70` and passes 3/3 on main. The queue merges waves: the P36 ledger records #456 to #459. | `git log -S merge_group -- .github/workflows`; `node --test scripts/ci/merge-queue.spec.mjs`. |
+
+Effect, simulated as in pass 1 (scratch script: the delivering commit's subject is rewritten to name the id as a fix,
+then the real `buildStatus` runs on `4209ec285`). Recording `e3741f5eb`, `a217a9caf` and `5e1404f2e` moves the counts
+from 284 / 17 / 95 to 287 / 17 / 92, and changes no other packet's status. Three items leave the ready list. Six become ready:
+RR-MIGRATION-CASH-TARGET, RR-MIGRATION-UNDO-TABLE, RR-DB-CRYPTO-PROD-GUARD, RR-CONNECTOR-CONFORMANCE,
+RR-ERASE-BUSINESS-TWO-STEP and FU-BARE-400-AUDIT.
+
+## P2.3 Extended sweep: other not-done plan ids named by a merged PR
+
+Method: for every v1 packet that does not read done, every first-parent "Merge pull request #N" whose message names
+the id; inside `merge^1..merge^2`, the fix, feat, refactor, perf, ci or build commits that name the id (subject or
+body) or a P-number the message pairs with it; then whether each touches the packet's write set
+(`touchesOwnWritePath`). **Candidates only: no definition of done was re-checked.**
+
+| Plan id (lane list) | V1-STATUS | PR, merge | Delivering commits (touch the write set) |
+|---|---|---|---|
+| FU-CORTEX-INSIGHT-CASH-TRUTH (Antigravity 1) | todo, no-evidence | #261 (M39), `d0ce114fb` | P119: `07c5b9797`. The plan also names churn risk; P119 covers cash-in and remaining balance. Re-check. |
+| FU-HEALTH-MONEY-SCOPE (Antigravity 2) | todo, no-evidence | #253 (M27), `d2fc23606` | P101: `54f77b5d5` |
+| FU-PRESENCE-REVENUE-SCOPE (Antigravity 3) | todo, no-evidence | #253 (M27), `d2fc23606` | P100: `473ab276c`, `8ac1e7f8d`. These touch `modules/site/presence/`, which the plan glob `apps/server/src/modules/*/presence*.ts` does not match: a write-set glob one level too shallow. |
+| TOF-KNOWLEDGE-UPLOAD (Antigravity 4) | todo, prior-status-file | #257, `c1cf1b41f` | P110: `5d155a0c0`, `3da1f88f2` |
+| RR-JOB-TENANT-CONTEXT (Antigravity 5) | todo, no-evidence | #282, `178ef4005` | P148: `4ca815178` |
+| FU-COA-SEEDER-AND-INPUT (Antigravity 6) | todo, no-evidence | #280, `2baa961da` | P146: `48c95b03b`, `72cb6d15d` |
+| FU-CONTACTS-AUDIT-FLAKE (Antigravity 7) | todo, no-evidence | #278, `d54b3e15a` | P142: `2fc46d57e`, `42cdc01cf` |
+| FU-KEY-SEND-INVOICE-PAID-REFUSE (Antigravity 8) | todo, no-evidence | #283 (M67), `f9c8966b7` | P153: `f50467b35` |
+| TOF-CI-PYTHON-HARVESTER | todo, prior-status-file | #301 (M95), `b8debee29` | `745709155`, `c19e1086e` (`ci:`, subject names the id) |
+| RR-INDEX-COVERAGE-REPORT | todo, no-evidence | #292 (M81), `ee6501155` | `f17e324fb`, one `test(prisma)` commit for a tests-only write set. Only compact.sh's RED subject counts for a tests-only packet. |
+| FU-NMS-SERVER-METADATA | todo, no-evidence | #298 (M91), `25a54d5fc` | `eb45f1ae9`, `a76384071` (`test(config)`). Its files carry "(new)", so it is not read as tests-only. |
+
+The same simulation, with the commits that touch the write set recorded, moves 9 packets to done (284 / 17 / 95 to
+293 / 17 / 86): the 7 Antigravity items that have such commits, TOF-CI-PYTHON-HARVESTER and FU-VITEST. All 9 leave the
+ready list. No other packet's
+status changes; DECIMALS-SERVER changes derivation only, and stays in-progress on its PARTIAL. All 8 Antigravity
+"Starts next" items would be offered as new work although a merged PR names them.
+
+## P2.4 Options
+
+| | Option | Reaches | Cost and risk |
+|---|---|---|---|
+| 1 | **Recorded mapping file** (a new `V1-DELIVERED.json`: id, PR, merge, commits), verified by status.mjs and a spec | Every case, including `ci:`, `docs:` and body-only | A fourth hand-kept input next to the plan, the verification file and the ledger. It says "delivered" without saying the definition of done was read. |
+| 2 | **VERIFIED route for no-evidence packets** (`applyVerification` lets VERIFIED move todo to done) | Every case | **Rejected as stated.** A packet would read done with no commit at all, and nothing ties the verdict to a merge. It breaks the rule pass 1 kept ("never done without a commit"). |
+| 3 | **Ledger `delivered_by` field** | Follow-up rows; not plan packets merged before the ledger existed | The ledger is for in-flight work. Retro rows for M10 or M12 would enter `takenIds` and WIP logic, and pass 1 section 8 C showed the ledger already drifts when reconciled by hand. Wrong home for plan packets. |
+| 4 | **Reuse option D on merge messages** (each pre-M212 PR merge becomes a synthetic wave: packets and P-number aliases parsed from its message, commits `merge^1..merge^2`) | 9 of the 14 merged-PR cases in P2.2 and P2.3, mechanically (counting commit bodies) | It would be a second rule change after D-404 (3). It needs a ruling. Merge messages are free text and were not reviewed as records. "P101 (X)" parsing is fragile. `waveRoute` skips commits naming any foreign id (P101, D-278), so it would also need the P-number aliases. It misses `docs:` and tests-only cases. |
+| **1+2** | **`delivered_by` on a VERIFIED check in `V1-VERIFICATION.json`** (recommended) | Every case | Reuses the file, its reader, its error check and its review norm (a VERIFIED verdict means the scope and tests the definition of done names were read on main). Adds evidence that is checked mechanically. The rule "never done without a commit" holds: the commit is named by a reviewed record instead of a subject, the same provenance argument D-404 (3) accepted for wave records. |
+
+What option D's code gives the recommended option: `reviewedWaveCommits`'s range rule (`merge^1..head`, an ancestor
+check, fail closed), the first-parent log, `touchesOwnWritePath` (the path-form write-set rule of D-404 (3)),
+`planIdsNamedBy` (sibling exclusion), `computeRevertedCommits`, the `via` field and the input write guard
+(`treeRefMismatches` already covers `V1-VERIFICATION.json`). Option 4's parser is reused as the guard's detector
+(P2.6), not as evidence.
+
+## P2.5 Recommendation
+
+**Packet STATUS-RECORDED-DELIVERY.** Lane gate (`scripts/agent-memory`, the Claude lane). Size S. Proof level: script
+specs in CI. Release 0: none. Respects D-391 (derived lists, recorded checks), D-347 (`--ref HEAD` when an input
+changes), D-404 (3) (path-form write set) and D-398. Folds in FU-STATUS-MOOT-PACKETS, which is the same mechanism for
+MOOT. **Rule change:** it lets a reviewed record name the commit. That is the same relaxation D-404 (3) ruled in for
+wave records, so OQ-ALIAS2-02 asks to confirm it, with a default of yes.
+
+1. **Data shape.** A check may carry
+   `delivered_by: [{ "pr": 239, "merge": "<40-hex>", "commits": ["<40-hex>", ...] }]` (a list, because
+   FU-CI-MERGE-QUEUE landed in two PRs). This is allowed only with verdict VERIFIED. A MOOT check on a packet with no
+   code evidence must carry `ruling: "D-nnn"`.
+2. **Verification in status.mjs, failing closed** (each failure throws, like `verificationErrors`):
+   - `merge` is on the ref's first-parent history. Either it has two parents (the range is `merge^1..merge^2`), or it
+     is a single-parent squash or compacted commit (then `commits` must be `[merge]`). No branch-name matching is
+     needed, so the pre-PR merge subjects ("Merge PR #240: ...", "Merge v1 wave 3a ...") work too.
+   - Every listed commit is in that range and is not reverted.
+   - Its type is fix, feat, refactor, perf, ci or build. `docs` is allowed only for a packet whose path-form write set
+     is all doc paths (RR-OWNER-RULINGS-RECORD).
+   - It touches a path-form write-set path no sibling holds (`touchesOwnWritePath`, plus a doc-path variant for docs
+     packets). A prose-only write set records nothing.
+   - Its subject names no other plan id (`planIdsNamedBy`).
+   - The ruling of a MOOT check exists as a `| D-nnn |` row in `BUILD-MAP-001.md` at the ref.
+3. **Derivation.** The verified commits join `ev.code` with `via: ["recorded:V1-VERIFICATION"]`. The one-side rule
+   still applies. New `derived_from` values: `recorded-delivery+verified` (done, certain), and `no-evidence+moot` /
+   `prior-status-file+moot` (done, certain, the ruling shown). Each gets a legend entry (FU-STATUS-LEGEND-ONE-SIDE is
+   the same kind of edit).
+4. **Data, in the same docs wave, each after reading the definition of done:**
+   - FU-VITEST-DECORATOR-METADATA: VERIFIED, `delivered_by` #239 `45d302ef6`: `e3741f5eb`.
+   - FU-CI-MERGE-QUEUE: VERIFIED, #241 `8dbcb03cb`: `a217a9caf`. The docs half (#240, `61a2d13f5`) is cited in the
+     note; it is a `docs:` commit of a non-docs packet.
+   - RR-OWNER-RULINGS-RECORD: VERIFIED, #408 `1be773a82`: `5e1404f2e`, with the #273-not-#80 deviation noted.
+   - S0-SEC-LANE-DEPLOY: MOOT, ruling D-394.
+   - S0-DEPENDABOT-FREEZE: MOOT, ruling D-332, if OQ-ALIAS2-01 takes its default.
+   - The P2.3 candidates: VERIFIED with `delivered_by`, PARTIAL or NOT_FOUND, each after a phase-1 style re-check by
+     the lane that owns it. FU-PRESENCE-REVENUE-SCOPE also needs its plan glob widened (`modules/**/presence*.ts`,
+     with `--ref HEAD`). RR-INDEX-COVERAGE-REPORT and FU-NMS-SERVER-METADATA need the tests-only rule to accept a
+     recorded test commit (item 2's type list gains `test` for a tests-only write set).
+
+**Failing tests first** (a new `scripts/agent-memory/tests/status-recorded-delivery.spec.mjs`; pure `buildStatus`
+fixtures in the style of `status-id-alias-r2.spec.mjs`, with `delivered_by` resolved to commit lists as option D's
+`waves` are):
+
+- **SRD-01 (RED on main).** Gate packet X, files `.github/workflows/ci.yml`. Commit
+  `ci(x): add merge_group (P38)` touches it, inside merge M. A VERIFIED check carries `delivered_by` [M: that commit].
+  Expect done, `recorded-delivery+verified`, `via: ["recorded:V1-VERIFICATION"]`. Today: `todo / no-evidence`
+  (`delivered_by` is ignored).
+- **SRD-02 (RED).** The FU-VITEST shape: a `fix` commit whose subject names no id, and whose body names it, recorded.
+  Expect done.
+- **SRD-03 (RED).** Docs packet D, files `docs/x.md`. A `docs:` commit touching `docs/x.md` is recorded. Expect done.
+  The same commit recorded for a non-docs packet throws.
+- **SRD-04 (guard).** Each of these throws: a recorded commit outside `merge^1..merge^2`, a merge not on the first
+  parent, a reverted commit, a commit touching no own path, a commit naming a sibling plan id, a commit of type
+  `chore`, and `delivered_by` with a verdict other than VERIFIED.
+- **SRD-05 (RED).** A MOOT check with `ruling: "D-394"` on a todo packet gives `prior-status-file+moot`, done. Without
+  `ruling`, or with a ruling absent from the build map, it throws.
+- **SRD-06 (real repo, flips SID-09).** Once the data lands, FU-VITEST-DECORATOR-METADATA reads done through
+  `recorded:`. SID-09 (`status-id-alias-r2.spec.mjs:173`) pins today's todo "so the gap is visible". It is amended in
+  the commit that records the check, and that commit names the amendment. No other SID or SIA test changes.
+- **SRD-07 (next).** On fixtures, the ready list and `buildNext` no longer offer a packet with a recorded delivery or a
+  moot ruling. NX-08 stays green.
+
+GREEN: SRD-01 to SRD-07 pass, and on main the four Claude-lane items of P2.5 item 4 (five, if OQ-ALIAS2-01 takes its
+default) leave NEXT.md. No other status
+changes beyond the recorded checks.
+
+## P2.6 Guard: G-ALIAS-5, "named but not counted"
+
+A `--check` rule, added to the G-ALIAS-1 to 4 set of FU-STATUS-ALIAS-GUARDS. It is run in CI on full history: it needs
+FU-STATUS-CHECK-IN-CI's `fetch-depth: 0`, and on a shallow clone it must fail, not pass.
+
+- **Rule.** A v1 packet that does not read done, and has no check in `V1-VERIFICATION.json`, is an error when main
+  holds delivery-strength evidence naming it (as a whole token, the `pkt/V1-` form included):
+  - a first-parent "Merge pull request #N" message;
+  - a merge of `pkt/V1-<id>`;
+  - a `test` commit subject (a RED proof);
+  - a fix, feat, refactor, perf, ci or build commit's subject or body.
+
+  `docs`, `chore` and plan commits do not count, because they mention ids as bookkeeping. A NOT_FOUND check
+  acknowledges "named, not delivered" and changes no status (`applyVerification` leaves a todo row alone).
+- **RED on main today: 15 ids.** S0-SEC-LANE-DEPLOY, TOF-CI-PYTHON-HARVESTER, TOF-KNOWLEDGE-UPLOAD, SWP-STORE-FRAME (a
+  feat body names it as waiting), FU-CORTEX-INSIGHT-CASH-TRUTH, FU-CONTACTS-AUDIT-FLAKE, FU-HEALTH-MONEY-SCOPE,
+  FU-PRESENCE-REVENUE-SCOPE, FU-COA-SEEDER-AND-INPUT, RR-JOB-TENANT-CONTEXT, RR-INDEX-COVERAGE-REPORT,
+  FU-VITEST-DECORATOR-METADATA, FU-NMS-SERVER-METADATA, FU-KEY-SEND-INVOICE-PAID-REFUSE, FU-CI-MERGE-QUEUE. The test
+  is a fixture spec (each evidence form fires; docs and chore mentions do not; any check silences it) plus the real
+  repo, as SID-09 does.
+- **What it does not catch.** A docs packet delivered under a ruling id (RR-OWNER-RULINGS-RECORD's commits name D-336
+  only). The prevention for that, and for the whole class going forward, is option E from pass 1: `finish-squash.sh`
+  and `compact.sh` write a `Packet: <plan id>` trailer, and the docs-wave commit that records a ruling names the
+  packets it closes.
+
+**Pre-M212 waves.** They have no wave record, and none is written after the fact: a record claims reviews, and a
+retro record would be fabricated provenance. They are handled by the recorded check. Its `merge` is the
+first-parent merge commit, whatever its subject form, and its range is `merge^1..merge^2`, which is the merged head
+those waves were reviewed at. G-ALIAS-5 finds them, because every pre-M212 delivery in this sweep has a PR merge
+message or a RED subject naming the id. Merges from M212 on keep option D as built.
+
+## P2.7 Owner questions
+
+Neither blocks the packet. Both have defaults.
+
+- **OQ-ALIAS2-01.** S0-DEPENDABOT-FREEZE: is it superseded by D-332 (2) (triage and close, done under P305)?
+  **Default:** yes. Record MOOT citing D-332. The residual npm `open-pull-requests-limit: 0` is not built, because no
+  non-security Dependabot PR has merged since and D-332 chose triage over a freeze. Answer no to have the limit and
+  label built as the packet says.
+- **OQ-ALIAS2-02.** May a VERIFIED check that names the delivering merge and commits make a packet done, when every
+  listed commit passes the mechanical checks of P2.5 item 2? It extends D-404 (3) from wave records to recorded
+  checks. **Default:** yes. The check is a reviewed record on main, and it is stronger than a subject line because a
+  reader confirmed the definition of done.
+
+## P2.8 Ledger state after this pass
+
+- FU-STATUS-VITEST-DECORATOR-MERGED: `rnd.state` done, record this file, recommendation as P2.5.
+- FU-CI-MERGE-QUEUE-STATUS exists only on `wave/v1-docs-p36` (PR #465, open). It is not on main, so this branch does
+  not add it; adding it here would give a duplicate id when P36 merges. When P36 lands, its `rnd` becomes
+  `{"cluster": "RND-STATUS-ID-ALIAS", "state": "done", "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+  "recommendation": <the same line>}`. The cluster is set too: P36 has `cluster: null`.

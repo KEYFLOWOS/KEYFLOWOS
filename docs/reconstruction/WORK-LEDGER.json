@@ -3696,9 +3696,11 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
-    "state": "needed"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+    "recommendation": "Pass 2 (record section P2.5): packet STATUS-RECORDED-DELIVERY (gate, S): a VERIFIED check in V1-VERIFICATION.json may carry delivered_by (PR, first-parent merge, commits); status.mjs verifies each commit mechanically (in merge^1..merge^2, not reverted, fix/feat/refactor/perf/ci/build or docs for a docs-only write set, touches an own path-form write-set path, names no sibling plan id) and counts it as recorded-delivery+verified; a MOOT check with a ruling settles a todo packet (folds in FU-STATUS-MOOT-PACKETS); RED SRD-01 to SRD-07 (SID-09 amended); guard G-ALIAS-5 'named but not counted' in --check on full history (15 ids on main today); data: FU-VITEST-DECORATOR-METADATA #239 45d302ef6 e3741f5eb, FU-CI-MERGE-QUEUE #241 8dbcb03cb a217a9caf, RR-OWNER-RULINGS-RECORD #408 1be773a82 5e1404f2e, S0-SEC-LANE-DEPLOY MOOT D-394, S0-DEPENDABOT-FREEZE MOOT D-332 (OQ-ALIAS2-01); owner questions OQ-ALIAS2-01, OQ-ALIAS2-02"
    },
-   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title"
+   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title; R&D pass 2 (RND-STATUS-ID-ALIAS section P2, branch rnd/RND-STATUS-ID-ALIAS-2): delivered in PR #239 (merge 45d302ef6, fix e3741f5eb, whose body names the id); the same class covers FU-CI-MERGE-QUEUE, RR-OWNER-RULINGS-RECORD and all 8 Antigravity 'Starts next' items (candidates, definitions of done not re-checked)"
   },
   {
    "id": "FU-STATUS-ALIAS-GUARDS",
