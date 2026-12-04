@@ -76,6 +76,7 @@ export const LEDGERS = [
   { name: 'commerce.invoice_status_allowlist_ceiling', file: 'apps/server/src/modules/commerce/invoice-status-writers.spec.ts', constant: 'ALLOWLIST_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'web.link_targets_acknowledged', file: 'apps/web/src/lib/__tests__/link-targets.spec.ts', constant: 'ACKNOWLEDGED', kind: 'object-keys', direction: 'shrink' },
   { name: 'web.invoice_link_outside', file: 'apps/web/src/lib/__tests__/link-targets.spec.ts', constant: 'INVOICE_LINK_OUTSIDE_WRITE_SET', kind: 'object-keys', direction: 'shrink' },
+  { name: 'web.genome_withheld_allowlist', file: 'apps/web/src/__tests__/genome-withheld-census.test.ts', constant: 'ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'web.unencoded_invoice_detail_outside', file: 'apps/web/src/lib/__tests__/link-targets.spec.ts', constant: 'UNENCODED_INVOICE_DETAIL_OUTSIDE_WRITE_SET', kind: 'object-keys', direction: 'shrink' },
   { name: 'web.unencoded_invoice_detail_outside_sites', file: 'apps/web/src/lib/__tests__/link-targets.spec.ts', constant: 'UNENCODED_INVOICE_DETAIL_OUTSIDE_WRITE_SET', kind: 'record-count-sum', direction: 'shrink' },
   { name: 'web.nav_page_title_outside', file: 'apps/web/src/lib/__tests__/nav-labels-agree.spec.ts', constant: 'PAGE_TITLE_OUTSIDE_WRITE_SET', kind: 'object-keys', direction: 'shrink' },
