@@ -171,6 +171,13 @@ const WEEKDAYS: Array<[RegExp, number]> = [
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 
+/**
+ * A refusal that ends right before a date: "not", "cannot", "can't", "won't" or "unable to", then only the small words
+ * that can stand between it and the date ("can't do", "not free on", "won't make it on", "not this").
+ */
+const REFUSED_BEFORE =
+  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bunable\s+to)\s+(?:(?:do|make|come|be|free|available|able|to|it|in|on|this|that|for)\s+)*$/;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
@@ -203,8 +210,8 @@ function onTypedDate(now: Date, typedYear: string, month: number, day: number): 
 }
 
 /**
- * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
- * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
+ * Every date the message names, with where it names it; the first one the message does not refuse ("not tomorrow,
+ * saturday", "can't do tomorrow, saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
  * phrase ("may 2 of us", "march 3 people" are not dates). A numeric date is read day first (03/04 is 3 April, owner
  * ruling D-404 OQ-KPB-01), unless only the first number can be the month (04/13 is 13 April), and in the year typed
  * when there is one (03/04/27); never "24/7", "1/2 dozen" or a small fraction such as "3/4 of the cake" ("on 3/4" is
@@ -242,7 +249,7 @@ function readDate(text: string, now: Date): Date | null {
     // The coming one; the same weekday as today means next week's.
     return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
   });
-  const negated = (at: number) => /\bnot\s+(?:on\s+)?$/.test(text.slice(Math.max(0, at - 12), at));
+  const negated = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
   const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
   return first?.date ?? null;
 }
