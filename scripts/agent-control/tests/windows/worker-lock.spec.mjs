@@ -46,6 +46,12 @@ const logOf = (world) => (fs.existsSync(logFile(world)) ? fs.readFileSync(logFil
 // A live worker is stopped within this bound, or the proof fails naming it (V1-FU-CI-WINDOWS-PROOF-HANG).
 const STOP_MS = 30000;
 const stopWorker = (child, world) => stopChild(child, `live worker for ${world.root}`, STOP_MS, { log: logFile(world) });
+/** Stop the live worker and remove every world even when the stop fails; then raise the stop's failure. */
+async function teardown(live, worlds) {
+  const failed = live ? await live.stop().then(() => null, (error) => error) : null;
+  for (const w of worlds) cleanup(w);
+  if (failed) throw failed;
+}
 const readLock = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const errors = (out) => out.split(/\r?\n/).filter((l) => l.includes('[ERROR]'));
 
@@ -109,9 +115,7 @@ test('two checkouts, one issue: the second worker refuses to start and names the
     assert.ok(status.out.includes(`held by pid ${first.pid} `), `-Status does not show the owner:\n${status.out}`);
     assert.ok(status.out.toLowerCase().includes(`repo root ${a.root.toLowerCase()},`), `-Status does not show the owner's repo root:\n${status.out}`);
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
@@ -132,9 +136,7 @@ test('a different issue number is a different lock: both workers run', { timeout
     assert.deepEqual(fs.readdirSync(a.lockRoot), [MACHINE_LOCK], 'the other issue\'s lock is released and the first is untouched');
     assert.equal(readLock(machineLock(a)).pid, first.pid);
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
@@ -163,9 +165,7 @@ test('the modes that never wake claude take no machine lock and run beside a liv
     assert.deepEqual(fs.readdirSync(a.lockRoot), [MACHINE_LOCK]);
     assert.equal(readLock(machineLock(a)).pid, first.pid, 'the live worker still holds its lock');
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
@@ -233,9 +233,7 @@ test('a checkout lock written before start times were recorded is respected whil
     assert.equal(fs.readFileSync(repoLock(b), 'utf8'), old, 'the old worker\'s lock was rewritten or removed');
     assert.ok(!fs.existsSync(machineLock(b)), 'a refused worker must not keep the machine lock');
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 

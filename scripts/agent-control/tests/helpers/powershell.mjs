@@ -26,8 +26,9 @@ if (!PS && process.env.KF_REQUIRE_POWERSHELL === '1') {
 
 /**
  * Each Windows proof's own bound, passed as `{ timeout: TEST_TIMEOUT_MS }` (V1-FU-CI-WINDOWS-PROOF-HANG): a stuck
- * test fails by its name, not the file's. The slowest seen took 67 s. child-bounds.spec.mjs holds every test( in
- * tests/windows to an options object with `timeout`.
+ * async test fails by its name, not the file's. The slowest seen took 67 s. A synchronous test cannot be interrupted
+ * by its timer; its child calls carry their own timeouts and the runner's --test-timeout bounds its file.
+ * child-bounds.spec.mjs holds every test( in tests/windows to an options object with `timeout`.
  */
 export const TEST_TIMEOUT_MS = 300000;
 

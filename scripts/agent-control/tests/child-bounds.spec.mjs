@@ -12,7 +12,9 @@
  *   1. every spawnSync, execSync and execFileSync call passes `timeout` in its own argument list;
  *   2. outside the stop helper, nothing awaits a child's exit: no `new Promise` around an 'exit' or 'close'
  *      listener, no `once(<child>, 'exit')`, no `await <x>.exited`. Stop a child with stopChild;
- *   3. every test( in tests/windows/*.spec.mjs passes an options object with `timeout`.
+ *   3. every test( in tests/windows/*.spec.mjs passes an options object with `timeout`. A test's timer can only
+ *      end an async test whose event loop is free (worker-lock's live workers); a synchronous test is bounded by
+ *      rule 1's timeouts and by the runner's --test-timeout on its file.
  * Over the rest of scripts/agent-control/tests (every .mjs, recursively), the calls of rule 1 without `timeout`
  * equal UNBOUNDED_CHILD_CALLS_CEILING: more fails, fewer fails too with the number to lower it to. The ceiling is
  * a shrink-only gate ledger in scripts/os/ledger-sizes.mjs (agent_control.unbounded_child_calls), so raising it
@@ -156,7 +158,8 @@ function calls(src, re) {
 }
 
 const SYNC_CALL_RE = /(?<![\w$])(?<!function\s+)(?:spawnSync|execSync|execFileSync)\s*\(/g;
-const HAS_TIMEOUT_RE = /(?<![\w$.])timeout(?![\w$])/;
+// A `timeout:` key with a value other than a literal 0, undefined or null, or the shorthand `{ timeout }`.
+const HAS_TIMEOUT_RE = /(?<![\w$.])timeout\s*(?::(?!\s*(?:0|undefined|null)\s*[,}])|(?=[,}]))/;
 
 /** Rule 1: spawnSync/execSync/execFileSync calls with no `timeout` in their own arguments. */
 export function unboundedCalls(src) {
@@ -188,7 +191,7 @@ export function testSites(src) {
   return calls(src, TEST_CALL_RE).map((c) => {
     const args = splitArgs(c.args);
     const options = args.length >= 3 ? args[1].text.trim() : '';
-    const bounded = options.startsWith('{') && /(?<![\w$.])timeout\s*[:,}]/.test(options.slice(1, -1) + '}');
+    const bounded = options.startsWith('{') && HAS_TIMEOUT_RE.test(options);
     return { line: c.line, bounded };
   });
 }
