@@ -319,7 +319,7 @@ describe('BLU-01: the profile mirror writes first, then a writer inside a caller
 
     let mirror: Promise<unknown> | undefined;
     let caller: ReturnType<typeof writerInTransaction> | undefined;
-    let mirrorWait: LockWaiter | undefined;
+    let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let holder = 0;
     await holdingBlueprintRow(businessId, async (holderPid) => {
@@ -357,7 +357,7 @@ describe('BLU-02: a caller transaction writes and commits first, then the profil
 
     let mirror: Promise<unknown> | undefined;
     let caller: ReturnType<typeof writerInTransaction> | undefined;
-    let mirrorWait: LockWaiter | undefined;
+    let mirrorWait: Waiter | undefined;
     let callerWait: Waiter | undefined;
     let callerPid = 0;
     let holder = 0;
