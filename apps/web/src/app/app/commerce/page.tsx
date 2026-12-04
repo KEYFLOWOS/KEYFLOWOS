@@ -199,11 +199,28 @@ export default function CommercePage() {
     }
   }
 
-  // The tab on screen. Orders asked for (?tab=orders, a stored link) by a
-  // business that has no Orders tab is the Snapshot; while its answers are
-  // still being read it is neither, and the tab's frame shows as loading.
-  const awaitingOrdersTab = activeTab === "orders" && !hasOrdersTab && ordersTabPending;
-  const shownTab: RevenueTabKey = activeTab === "orders" && !hasOrdersTab && !ordersTabPending ? "snapshot" : activeTab;
+  // Orders asked for (?tab=orders, a stored link), or open, when the business
+  // has no Orders tab:
+  //  - while an answer is still being read, the door waits: the tab's frame
+  //    shows as loading, and the shell's selected tab is the Snapshot, a tab
+  //    the list has, so the tablist stays reachable by keyboard;
+  //  - once both answers are in and one says no, the page settles on the
+  //    Snapshot, in its state and (the effect below) in the URL, so an answer
+  //    that changes later (a settings retry, the business joining the list)
+  //    does not move the screen to Orders by itself.
+  const ordersRefused = !hasOrdersTab && !ordersTabPending;
+  if (activeTab === "orders" && ordersRefused) setActiveTab("snapshot");
+  const awaitingOrdersTab = activeTab === "orders" && ordersTabPending;
+  const shownTab: RevenueTabKey = activeTab === "orders" && ordersRefused ? "snapshot" : activeTab;
+  const shellTab: RevenueTabKey = awaitingOrdersTab ? "snapshot" : shownTab;
+
+  useEffect(() => {
+    if (!ordersRefused || paramTab !== "orders") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    url.searchParams.delete("view");
+    window.history.replaceState({}, "", url.toString());
+  }, [ordersRefused, paramTab]);
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
@@ -273,6 +290,8 @@ export default function CommercePage() {
     if (!paramTab) return;
     const landing = landingFor(paramTab, paramView);
     if (!landing) return;
+    // A refused Orders door is taken out of the URL above; it is not written back here.
+    if (landing === "orders" && ordersRefused) return;
     if (landing === "invoices") {
       // MOUNT-QUOTES: the invoices left this page for their own list.
       router.replace(INVOICES_ROUTE);
@@ -287,7 +306,7 @@ export default function CommercePage() {
       url.searchParams.delete("view");
       window.history.replaceState({}, "", url.toString());
     }
-  }, [paramTab, paramView, router]);
+  }, [paramTab, paramView, router, ordersRefused]);
 
   // WEDGE-WA-INBOUND-CAPTURE (D-263): New quote for a customer from another screen ("+ New > From WhatsApp") is the
   // Quotes door with ?contactId=<id>: the Quotes tab opens the New quote form with that customer chosen. It follows
@@ -479,7 +498,7 @@ export default function CommercePage() {
       title={NAV_ROUTE_LABELS["/app/commerce"]}
       subtitle="Quotes, invoices, collections, and cashflow actions."
       tabs={tabsForShell}
-      activeTab={shownTab}
+      activeTab={shellTab}
       onTabChange={(k) => handleTabChange(k)}
       tabLayoutId="revenue-tabs"
       tabVariant="pill"
@@ -572,8 +591,9 @@ export default function CommercePage() {
           /site/businesses/:b/orders) and prints each total in the order's own
           currency; quick sales are rows of the same list. */}
       {shownTab === "orders" && (
-        <TabFrame loading={awaitingOrdersTab} error={null}>
-          <OrdersPanel />
+        <TabFrame loading={!hasOrdersTab} error={null}>
+          {/* The panel is mounted, and reads, only with the tab: not left to the frame dropping its children. */}
+          {hasOrdersTab && <OrdersPanel />}
         </TabFrame>
       )}
 
