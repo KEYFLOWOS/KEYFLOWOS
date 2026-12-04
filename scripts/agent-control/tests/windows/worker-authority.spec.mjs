@@ -13,14 +13,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, blocked, setComments, setTranscripts,
   worker, install, tick, invocations, posts, cursor, git, samePath,
 } from './harness.mjs';
 
 
-test('a ChatGPT directive from SaCH-PRO wakes the worker exactly once', () => {
+test('a ChatGPT directive from SaCH-PRO wakes the worker exactly once', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -40,7 +40,7 @@ test('a ChatGPT directive from SaCH-PRO wakes the worker exactly once', () => {
   }
 });
 
-test('senderless, claude-authored and forged directives never wake the worker', () => {
+test('senderless, claude-authored and forged directives never wake the worker', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -61,7 +61,7 @@ test('senderless, claude-authored and forged directives never wake the worker', 
 });
 
 
-test('without the hardened install record the worker is a no-op', () => {
+test('without the hardened install record the worker is a no-op', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -85,7 +85,7 @@ test('without the hardened install record the worker is a no-op', () => {
   }
 });
 
-test('a paused worker is a no-op until resumed', () => {
+test('a paused worker is a no-op until resumed', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

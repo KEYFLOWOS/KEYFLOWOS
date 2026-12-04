@@ -17,16 +17,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 
 const WORKER = 'scripts/agent-control/claude-worker.ps1';
 const INSTALL = 'scripts/agent-control/install-claude-worker.ps1';
 const UNINSTALL = 'scripts/agent-control/uninstall-claude-worker.ps1';
+// Every PowerShell call is bounded (V1-FU-CI-WINDOWS-PROOF-HANG), as ps() always was.
+const PS_TIMEOUT_MS = 180000;
 
 function ps(file, ...args) {
   const run = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.resolve(file), ...args], {
     encoding: 'utf8',
-    timeout: 180000,
+    timeout: PS_TIMEOUT_MS,
   });
   return { status: run.status, out: (run.stdout || '') + (run.stderr || '') };
 }
@@ -43,7 +45,7 @@ function sandbox() {
 const launcher = (s) => path.join(s.startup, 'KEYFLOWOS-Claude-Worker.vbs');
 const record = (s) => path.join(s.root, '.agent-control', '.worker', 'install.json');
 
-test('every cmdlet the worker scripts invoke actually resolves on Windows', () => {
+test('every cmdlet the worker scripts invoke actually resolves on Windows', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   // The install script shipped calling New-ScheduledTaskSettings, which is not
   // a cmdlet (the real one is New-ScheduledTaskSettingsSet). It parsed fine and
@@ -71,23 +73,23 @@ test('every cmdlet the worker scripts invoke actually resolves on Windows', () =
     }
     if ($missing.Count) { $missing -join "; "; exit 1 } else { exit 0 }
   `;
-  const run = spawnSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' });
+  const run = spawnSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8', timeout: PS_TIMEOUT_MS });
   assert.equal(run.status, 0, `unresolvable commands: ${run.stdout.trim()} ${run.stderr.trim()}`);
 });
 
-test('the ScheduledTask install path names only cmdlets the ScheduledTasks module exports', () => {
+test('the ScheduledTask install path names only cmdlets the ScheduledTasks module exports', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const run = spawnSync(
     'powershell',
     ['-NoProfile', '-Command', "Import-Module ScheduledTasks -ErrorAction Stop; foreach ($c in 'Get-ScheduledTask','Register-ScheduledTask','Unregister-ScheduledTask','New-ScheduledTaskAction','New-ScheduledTaskTrigger','New-ScheduledTaskSettingsSet','Stop-ScheduledTask') { if (-not (Get-Command $c -Module ScheduledTasks -ErrorAction SilentlyContinue)) { \"missing $c\"; exit 1 } }; exit 0"],
-    { encoding: 'utf8' },
+    { encoding: 'utf8', timeout: PS_TIMEOUT_MS },
   );
   assert.equal(run.status, 0, run.stdout + run.stderr);
   const text = fs.readFileSync(INSTALL, 'utf8');
   assert.match(text, /New-ScheduledTaskSettingsSet/);
 });
 
-test('-WhatIfOnly creates nothing', () => {
+test('-WhatIfOnly creates nothing', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const s = sandbox();
   try {
@@ -101,7 +103,7 @@ test('-WhatIfOnly creates nothing', () => {
   }
 });
 
-test('the non-elevated Startup fallback is explicit, recorded and fully reversible', () => {
+test('the non-elevated Startup fallback is explicit, recorded and fully reversible', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const s = sandbox();
   try {
@@ -129,7 +131,7 @@ test('the non-elevated Startup fallback is explicit, recorded and fully reversib
   }
 });
 
-test('Auto installs a Scheduled Task when allowed and falls back explicitly when denied', () => {
+test('Auto installs a Scheduled Task when allowed and falls back explicitly when denied', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   // Both branches are asserted: which one runs depends on whether this shell
   // may register tasks (a CI runner may; the operator's non-admin shell may
@@ -142,7 +144,7 @@ test('Auto installs a Scheduled Task when allowed and falls back explicitly when
     assert.ok(method === 'ScheduledTask' || method === 'Startup', r.out);
 
     const taskExists = () =>
-      spawnSync('powershell', ['-NoProfile', '-Command', `if (Get-ScheduledTask -TaskName '${s.task}' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }`]).status === 0;
+      spawnSync('powershell', ['-NoProfile', '-Command', `if (Get-ScheduledTask -TaskName '${s.task}' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }`], { timeout: PS_TIMEOUT_MS }).status === 0;
 
     if (method === 'ScheduledTask') {
       assert.ok(taskExists(), 'the registered task must exist');
@@ -159,12 +161,12 @@ test('Auto installs a Scheduled Task when allowed and falls back explicitly when
     assert.ok(!fs.existsSync(launcher(s)), 'uninstall removes the launcher');
     assert.ok(!fs.existsSync(record(s)));
   } finally {
-    spawnSync('powershell', ['-NoProfile', '-Command', `Unregister-ScheduledTask -TaskName '${s.task}' -Confirm:$false -ErrorAction SilentlyContinue`]);
+    spawnSync('powershell', ['-NoProfile', '-Command', `Unregister-ScheduledTask -TaskName '${s.task}' -Confirm:$false -ErrorAction SilentlyContinue`], { timeout: PS_TIMEOUT_MS });
     fs.rmSync(s.tmp, { recursive: true, force: true });
   }
 });
 
-test('a forced ScheduledTask install fails loudly instead of silently falling back', () => {
+test('a forced ScheduledTask install fails loudly instead of silently falling back', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const s = sandbox();
   try {
@@ -177,7 +179,7 @@ test('a forced ScheduledTask install fails loudly instead of silently falling ba
     assert.ok(!fs.existsSync(launcher(s)), 'a forced ScheduledTask never writes the Startup fallback');
     ps(UNINSTALL, '-RepoRoot', s.root, '-StartupDir', s.startup, '-TaskName', s.task);
   } finally {
-    spawnSync('powershell', ['-NoProfile', '-Command', `Unregister-ScheduledTask -TaskName '${s.task}' -Confirm:$false -ErrorAction SilentlyContinue`]);
+    spawnSync('powershell', ['-NoProfile', '-Command', `Unregister-ScheduledTask -TaskName '${s.task}' -Confirm:$false -ErrorAction SilentlyContinue`], { timeout: PS_TIMEOUT_MS });
     fs.rmSync(s.tmp, { recursive: true, force: true });
   }
 });
