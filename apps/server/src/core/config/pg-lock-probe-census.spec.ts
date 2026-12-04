@@ -701,6 +701,36 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
     ]);
   });
 
+  it('[C08c] race-budget scanner self-test: an inline poll loop, a poll sleeping through a sleep() helper and a wait called as a property are costed or reported; testTimeout is read from vi.setConfig only', () => {
+    const planted = raceCases('apps/server/test/planted3.integration.test.ts', [
+      "import * as probe from './helpers/pg-lock-probe.js';",
+      'const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));',
+      'async function whileRowHeld(pid: number) { for (let i = 0; i < 40; i++) { if (await free(pid)) return; await sleep(50); } }',
+      "const OPTS = { testTimeout: 99_000 };",
+      "it('inline deadline poll', async () => { await db.$transaction(async () => { const deadline = Date.now() + 5_000; while (Date.now() < deadline) { if (await seen()) break; await new Promise((r) => setTimeout(r, 25)); } }, { maxWait: 10_000 }); });",
+      "it('inline counted poll', async () => { for (let i = 0; i < 100; i++) { if (await seen()) break; await sleep(20); } });",
+      "it('sleep helper poll', async () => { await whileRowHeld(1); await whileRowHeld(2); });",
+      "it('namespace wait', async () => { await probe.waitForLockWaiter(run, 1, spec, { timeoutMs: 7_000 }); });",
+      "it('other property wait', async () => { await other.waitForThing(1); });",
+      "it('inline poll, deadline unread', async () => { while (!(await seen())) await sleep(10); });",
+    ].join('\n'), raceBudget);
+    expect(planted.map((c) => [c.key.split('::')[1], c.budgetMs, c.timeoutMs, c.unresolved])).toEqual([
+      ['inline deadline poll', 10_000 + 5_000, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['inline counted poll', 100 * 20, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['sleep helper poll', 2 * 40 * 50, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['namespace wait', 7_000, VITEST_DEFAULT_TIMEOUT_MS, []],
+      ['other property wait', 0, VITEST_DEFAULT_TIMEOUT_MS, ['other.waitForThing (line 9)']],
+      ['inline poll, deadline unread', 0, VITEST_DEFAULT_TIMEOUT_MS, ['poll loop (line 10)']],
+    ]);
+    // A file's testTimeout is the one vi.setConfig sets, not any object's.
+    expect(raceCases('apps/server/test/planted4.integration.test.ts', [
+      'vi.setConfig({ testTimeout: 30_000 });',
+      'const LATER = { testTimeout: 1 };',
+      "it('a', async () => { for (let i = 0; i < 10; i++) await sleep(10); });",
+      'const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));',
+    ].join('\n'), raceBudget).map((c) => c.timeoutMs)).toEqual([30_000]);
+  });
+
   it('[C08] every race case has a timeout covering its waits and holders, as raceCases reads them (RND-G P2.4)', () => {
     const all: RaceCase[] = [];
     for (const abs of walk(TEST_DIR).filter((f) => f.endsWith('.test.ts')).sort()) {
@@ -711,6 +741,10 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       all.push(...raceCases(rel, text, raceBudget));
     }
     expect(all.length, 'race cases found (the scan looked)').toBeGreaterThanOrEqual(20);
+    // Keys name a case by file and title prefix: two cases must not share one, or one entry could cover both.
+    const seen = new Map<string, number>();
+    const duplicates = all.flatMap((c) => (seen.has(c.key) ? [`${c.key} (:${seen.get(c.key)} and :${c.line})`] : (seen.set(c.key, c.line), [])));
+    expect(duplicates, 'race cases sharing a key').toEqual([]);
     expect(all.flatMap((c) => c.unresolved.map((u) => `${c.key}: ${u}`)), 'barrier waits whose deadline could not be read').toEqual([]);
     const under = all.filter((c) => c.timeoutMs === null || c.timeoutMs < c.budgetMs);
     expect(Object.fromEntries(under.map((c) => [c.key, `:${c.line} needs ${c.budgetMs} ms, has ${c.timeoutMs}`])))
