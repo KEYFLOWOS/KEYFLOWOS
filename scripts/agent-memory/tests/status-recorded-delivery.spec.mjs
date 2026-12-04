@@ -454,10 +454,25 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
       'WITHDRAWN by D-500. `S0-X` is moot.',
       '\u201c`S0-X` is moot.\u201d Rejected.',
     ].map((t) => [t, `| D-700 | ${t} | none |`]),
+    // Security re-review of 52663f20: markdown strike, emphasis or HTML wrappers close a sentence, not open a ruling.
+    ...['~~Old view. S0-X is moot.~~ Now needed.', '<del>Old view. S0-X is moot.</del>', '*Proposal. S0-X is moot.* Rejected.', '_Draft. S0-X is moot._'].map((t) => [t, `| D-700 | ${t} | none |`]),
     // A qualifier in the effect cell belongs to the same ruling.
     ['a condition in the effect cell', '| D-700 | S0-X is moot | only if S0-A ships |'],
   ];
   for (const [why, row] of refused) assert.throws(() => build(p, { verification: ver(moot('S0-X', 'D-700')), buildMap: mapWith(row) }), /moot/, why);
+});
+
+test('SRD-05f: a ruling that another section (g) row withdraws, supersedes or reverses cannot be cited', () => {
+  const p = plan(pk('S0-X'));
+  const v = ver(moot('S0-X', 'D-700'));
+  const row = '| D-700 | `S0-X` is moot. | none |';
+  for (const later of ['D-700 is withdrawn.', 'The owner withdraws D-700.', 'D-700 is superseded by D-720.', 'Reverses D-700: build it.', 'D-700 is revoked.', 'D-700 is rescinded.', 'This overturns D-700.', 'D-700 is replaced.']) {
+    assert.throws(() => build(p, { verification: v, buildMap: mapWith(row, `| D-720 | ${later} | none |`) }), /D-720/, later);
+  }
+  // A later row that only cites the ruling (D-397 and D-399 cite D-394) does not undo it.
+  assert.equal(rowOf(build(p, { verification: v, buildMap: mapWith(row, '| D-720 | As D-700 ruled, the queue moves on. | none |') }), 'S0-X').status, 'done');
+  // The heading must be a dated "Owner rulings, YYYY-MM-DD" heading.
+  assert.throws(() => build(p, { verification: v, buildMap: mapWith(row).replace('### Owner rulings, 2026-12-02', '### Owner rulings proposed (not ruled)') }), /section \(g\)/);
 });
 
 test('SRD-05d (F1): the real build map: D-394 rules S0-SEC-LANE-DEPLOY moot, D-172 does not', () => {
