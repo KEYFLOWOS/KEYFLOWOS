@@ -53,3 +53,4 @@ export declare function sampleConfirmedHolders(opts: {
   intervalMs?: number;
   close?: () => Promise<unknown> | unknown;
 }): { stop(): Promise<{ samples: number; holders: string[] }> };
+export declare function raceBudget(opts: { waits: number; barrierMs: number; maxWaitMs?: number; trials?: number; slackMs?: number }): number;

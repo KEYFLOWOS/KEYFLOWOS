@@ -130,6 +130,7 @@ export const LEDGERS = [
   { name: 'tests.lock_probe_mixed_statements', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-sum', direction: 'shrink' },
   { name: 'tests.lock_probe_hand_written_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'HAND_WRITTEN_PROBE_FILES', kind: 'strings', direction: 'shrink' },
   { name: 'tests.lock_probe_prisma_sql_regexes', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'PRISMA_SQL_REGEX_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
+  { name: 'tests.lock_probe_race_budget_short', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'RACE_BUDGET_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

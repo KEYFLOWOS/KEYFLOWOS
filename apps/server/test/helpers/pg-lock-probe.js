@@ -244,3 +244,21 @@ export function sampleConfirmedHolders({ run, pids, states = IDLE_IN_TRANSACTION
     },
   };
 }
+
+/**
+ * The timeout a race case needs (RND-G P2.4): each trial may wait `maxWaitMs`
+ * for its holder transaction's connection and then up to `barrierMs` in each of
+ * its `waits` barrier waits; `slackMs` covers the rest of the case. A case whose
+ * timeout is below this fails with vitest's "Test timed out" instead of the
+ * barrier's own error, and leaves its holder transaction and row lock open into
+ * the next case. Pass it as the case's timeout.
+ * @param {{ waits: number, barrierMs: number, maxWaitMs?: number, trials?: number, slackMs?: number }} opts
+ * @returns {number}
+ */
+export function raceBudget({ waits, barrierMs, maxWaitMs = 0, trials = 1, slackMs = 10_000 }) {
+  const whole = (n, min) => Number.isInteger(n) && n >= min;
+  if (!whole(waits, 1) || !whole(barrierMs, 1) || !whole(maxWaitMs, 0) || !whole(trials, 1) || !whole(slackMs, 0)) {
+    throw new TypeError('raceBudget: waits, barrierMs and trials must be positive integers; maxWaitMs and slackMs non-negative integers');
+  }
+  return trials * (maxWaitMs + waits * barrierMs) + slackMs;
+}

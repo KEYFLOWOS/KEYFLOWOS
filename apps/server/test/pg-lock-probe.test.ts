@@ -5,14 +5,18 @@
  * - Holders (RND-G 2.3): a holder counts only when two consecutive samples
  *   agree on backend, transaction start and state. A holder seen once (a stale
  *   activity row paired with a live lock graph) is not counted.
- * - Lock modes (RND-G P2.3): the lock sets are those read from pg_locks on main
- *   with a real seed stopped in its INSERT and a writer stopped at the blueprint
- *   row lock. A backend whose transaction wrote the table earlier and now waits
- *   at a row lock is not taken for an INSERT waiter; a second backend queued on
- *   the tuple lock is found.
+ * - Lock modes (RND-G P2.3): the lock sets are those read from pg_locks with a
+ *   real seed stopped in its INSERT and a writer stopped at the blueprint row
+ *   lock (RND-G P2.3), and those of BCS-01's eight seeds (read for this packet
+ *   on Postgres: one stopped in its foreign-key check at the business row, the
+ *   others at the first one's uncommitted unique key). A backend whose
+ *   transaction wrote the table earlier and now waits at a row lock is not
+ *   taken for an INSERT waiter; a second backend queued on the tuple lock is
+ *   found.
+ * - Race budget (RND-G P2.4): a budget for two waits never falls below them.
  */
 import { describe, expect, it } from 'vitest';
-import { confirmedHolders, createHolderTally, matchesLockMode, type PgLock } from './helpers/pg-lock-probe.js';
+import { confirmedHolders, createHolderTally, matchesLockMode, raceBudget, type PgLock } from './helpers/pg-lock-probe.js';
 
 const IDLE = 'idle in transaction';
 
@@ -69,8 +73,27 @@ const QUEUED_ON_TUPLE: PgLock[] = [
   lock('tuple', 'business_blueprints', 'ExclusiveLock', false),
 ];
 
-const INSERT = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], atRowLock: false };
-const ROW_LOCK = { relation: 'business_blueprints', holds: 'RowShareLock', waitsOn: ['transactionid', 'tuple'], atRowLock: true };
+/** BCS-01: a seed (INSERT … ON CONFLICT DO NOTHING) at another seed's uncommitted unique key. */
+const SEED_AT_UNIQUE_KEY: PgLock[] = [
+  lock('relation', 'business_blueprints_business_id_key', 'RowExclusiveLock', true),
+  lock('relation', 'business_blueprints_pkey', 'RowExclusiveLock', true),
+  lock('relation', 'business_blueprints', 'RowExclusiveLock', true),
+  lock('transactionid', null, 'ShareLock', false),
+];
+/** BCS-01: the first seed, its row written, stopped in its foreign-key check at the held business row. */
+const SEED_AT_FOREIGN_KEY: PgLock[] = [
+  lock('relation', 'businesses_pkey', 'RowShareLock', true),
+  lock('relation', 'businesses', 'RowShareLock', true),
+  lock('relation', 'business_blueprints_business_id_key', 'RowExclusiveLock', true),
+  lock('relation', 'business_blueprints', 'RowExclusiveLock', true),
+  lock('tuple', 'businesses', 'AccessShareLock', true),
+  lock('transactionid', null, 'ShareLock', false),
+  lock('transactionid', null, 'ExclusiveLock', true),
+];
+
+const INSERT = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'speculative token'], rowLockOn: null };
+const INSERT_AT_FOREIGN_KEY = { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'businesses' };
+const ROW_LOCK = { relation: 'business_blueprints', holds: 'RowShareLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'business_blueprints' };
 
 describe('pg-lock-probe: waiters by lock mode', () => {
   it('a backend whose transaction wrote the table earlier and now waits at a row lock is not taken for an INSERT waiter', () => {
@@ -91,6 +114,8 @@ describe('pg-lock-probe: waiters by lock mode', () => {
 
   it('a second backend queued on the tuple lock is found; an INSERT waiter is not a row-lock waiter', () => {
     expect(matchesLockMode(QUEUED_ON_TUPLE, ROW_LOCK)).toBe(true);
+    // Queued on the tuple lock of the table its spec names, not another's.
+    expect(matchesLockMode(QUEUED_ON_TUPLE, { ...ROW_LOCK, rowLockOn: 'genome_facts' })).toBe(false);
     expect(matchesLockMode(ROW_LOCK_WAITER, ROW_LOCK)).toBe(true);
     expect(matchesLockMode(INSERT_WAITER, ROW_LOCK)).toBe(false);
     // Waiting on a tuple lock of another table, or not waiting at all, is not a match.
@@ -100,7 +125,35 @@ describe('pg-lock-probe: waiters by lock mode', () => {
     expect(matchesLockMode(QUEUED_ON_TUPLE, { ...ROW_LOCK, waitsOn: ['transactionid'] })).toBe(false);
   });
 
+  it("BCS-01's seeds: one at its unique key and one in its foreign-key check are each found by their spec and not by the other's", () => {
+    expect(matchesLockMode(SEED_AT_UNIQUE_KEY, INSERT)).toBe(true);
+    expect(matchesLockMode(SEED_AT_FOREIGN_KEY, INSERT_AT_FOREIGN_KEY)).toBe(true);
+    expect(matchesLockMode(SEED_AT_UNIQUE_KEY, INSERT_AT_FOREIGN_KEY)).toBe(false);
+    expect(matchesLockMode(SEED_AT_FOREIGN_KEY, INSERT)).toBe(false);
+    // A row-lock waiter on the business row that wrote no blueprint row is no seed.
+    expect(matchesLockMode(SEED_AT_FOREIGN_KEY.filter((l) => !l.relation?.startsWith('business_blueprints')), INSERT_AT_FOREIGN_KEY)).toBe(false);
+    // INSERT … ON CONFLICT can wait on another inserter's speculative-insertion token (pg_locks).
+    expect(matchesLockMode([lock('relation', 'business_blueprints', 'RowExclusiveLock', true), lock('speculative token', null, 'ShareLock', false)], INSERT)).toBe(true);
+  });
+
   it('refuses an incomplete spec rather than matching everything', () => {
     expect(() => matchesLockMode(INSERT_WAITER, { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: [] } as never)).toThrow(TypeError);
+    expect(() => matchesLockMode(INSERT_WAITER, { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid'] } as never)).toThrow(TypeError);
+  });
+});
+
+describe('pg-lock-probe: race budget', () => {
+  it('a budget for two 20 s waits and a 20 s maxWait never falls below them (the RND-G P2.4 reproduction ran them under 30 s)', () => {
+    const budget = raceBudget({ waits: 2, barrierMs: 20_000, maxWaitMs: 20_000 });
+    expect(budget).toBeGreaterThanOrEqual(60_000);
+    expect(budget).toBeGreaterThan(30_000);
+    expect(raceBudget({ waits: 2, barrierMs: 20_000, slackMs: 0 })).toBe(40_000);
+  });
+
+  it('trials multiply the whole trial, and bad input is refused', () => {
+    expect(raceBudget({ waits: 1, barrierMs: 15_000, maxWaitMs: 15_000, trials: 5, slackMs: 0 })).toBe(150_000);
+    expect(() => raceBudget({ waits: 0, barrierMs: 1 })).toThrow(TypeError);
+    expect(() => raceBudget({ waits: 1, barrierMs: 1.5 })).toThrow(TypeError);
+    expect(() => raceBudget({ waits: 1, barrierMs: 1, trials: 0 })).toThrow(TypeError);
   });
 });
