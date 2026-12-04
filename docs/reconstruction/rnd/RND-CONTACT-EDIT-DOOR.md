@@ -214,3 +214,67 @@ each side (`x` or `y`); it was not examined here.
 
 None blocking. For the record: should the internal note be clearable (a one-line server change), and should rows
 holding a legacy status be migrated? Recommended default: yes to both, as separate small packets.
+
+## 11. Hardening round: the keys the server keeps in `Contact.custom`
+
+`custom` is one JSON column, written whole by the update route. Found by reading `apps/server/src` for reads and
+writes of `custom.<key>`, `custom?.<key>` and objects spread into `custom` (tests and DTOs left out). The edit form
+never offers these as free fields, writes them back untouched whenever it sends `custom`, and refuses a free field
+that takes one of their names (`SERVER_OWNED_CUSTOM_KEYS` in `components/contacts/contact-edit.ts`).
+
+| Key | Where | Server |
+| --- | --- | --- |
+| `isFavorite` | `modules/crm/crm-stats.service.ts`, `modules/crm/crm-ai.service.ts` | writes and reads (`=== true`) |
+| `enrichment` | `modules/crm/enrichment/*`, `modules/ai/flow-orchestrator.service.ts` | writes and reads |
+| `relationshipHealthOverride` | `modules/crm/crm-relationship-health.service.ts`, `modules/crm/crm.service.ts` | writes and reads |
+| `leadScore` | `modules/flow/flow.service.ts`, `modules/flow/cross-module-agent.service.ts` | reads only; no writer found |
+| `birthday` | `modules/momentum/client-momentum.service.ts`, `modules/momentum/momentum-ai.service.ts` | reads only; no writer found |
+| `referralCode` | `modules/identity/identity.service.ts` | writes and reads |
+| `referralSourceId` | `modules/conversion/referral-reward.service.ts` | reads only (also as a JSON path filter); no writer found |
+| `referralRewardEarned`, `referralRewardAmount`, `referralRewardBalance`, `referralRewardsEarned`, `referralRewardInvoiceId`, `referralRewardReferrerId`, `referralRewardReferrerAmount` | `modules/conversion/referral-reward.service.ts` | writes and reads |
+| `leadMagnetSource`, `leadMagnetConvertedAt` | `modules/conversion/lead-magnet.service.ts` | writes |
+| `salesRepId` | `modules/conversion/sales-team.service.ts` | writes and reads |
+| `firstSource`, `utmMedium`, `utmCampaign`, `firstReferrer`, `firstLandingPath` | `modules/public-events/public-events.service.ts`, `public-events.ingest.service.ts` | writes |
+| `externalFormId`, `submissionId` | `modules/connect/connector-form-mapping.service.ts`, `modules/connect/connect.controller.ts` | writes |
+| `googleFormId`, `googleFormResponseId` | `modules/connect/google-forms-mapping.service.ts` | writes |
+
+Any other entry that is not text, a number or a boolean (an object, a list, null) is kept the same way; text,
+number and boolean entries outside this list are the member's free fields, and an untouched one goes back with the
+value and type it had.
+
+Limit to know: `birthday`, `leadScore` and `referralSourceId` are read by the server and written by nothing found
+in it. Before this round a member could type them as free fields in this form; now they cannot, so the form is no
+longer a way to set a birthday. A stored one is kept. Whether the birthday should be a proper field is an owner
+question (section 13). The list is by reading, at the merge base of this round; a key added to the server later is
+not on it until someone adds it, and a per-key merge on the server would remove the need for the list.
+
+## 12. Hardening round: what changed
+
+1. WhatsApp follows the phone when they were the same number (compared by `samePhoneSpelling`, now in
+   `lib/phone-spelling.ts`): a changed phone sends the same value as `whatsappNumber`, an emptied phone empties it,
+   and the form says "WhatsApp number will change too" under the phone. A WhatsApp number that differed, or that
+   the member typed, is left alone.
+2. `custom`: section 11.
+3. A refused save says why inside the form as well as in the toast: an alert beside Save, and for a phone or email
+   another customer holds, or an email the server calls invalid, the field is marked invalid with its own words and
+   brought into view. The mark goes when the member types in the field.
+4. The board's refused moves (drag, keyboard, each one's Undo) are held by tests; no code change was needed.
+5. A stored email the web check would refuse no longer blocks other edits. Two causes: the form's check ran on an
+   unchanged email, and the browser's own check on a `type="email"` box refused the whole form. On an edit the
+   email boxes are text boxes with the email keyboard, and the check runs on an email the member changed. The
+   three link boxes are still `type="url"`: a stored link the browser does not take as a URL would block a save the
+   same way. Not changed here.
+6. The customer's page reads again when the selected business changes (this tab or another), and a re-read
+   answered not found or no access takes the customer off the screen. Listening for the business change was
+   needed for the clearing to be reachable: a save after a switch is refused, and a refused save reads nothing.
+7. After a save the page and the Customers panel show the customer the server answered with at once, and the form
+   stays up until the customer has been read again, so Edit never opens on values from before the save.
+8. New test files use reserved email domains and invented names.
+9. A vitest case holds the phone-width fix of section 9 by the rule that makes it right (the sheet's last target
+   names every property it started with); jsdom does not run the animation, so the browser proof stays the check
+   that it is seen.
+
+## 13. Owner questions after the hardening round
+
+None blocking. Should a customer's birthday be a proper field of the form (the reminders read `custom.birthday`
+and nothing in the product writes it)? Recommended default: yes, as its own small packet.
