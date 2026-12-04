@@ -54,6 +54,10 @@ const { SERVICE, PRODUCT } = vi.hoisted(() => ({
 
 const net = vi.hoisted(() => ({
   bookingAnswer: {} as Record<string, unknown>,
+  /** FU-BOOKING-PAY-METHOD-MINORS: answers for the booking POSTs in order; once empty, bookingAnswer answers. */
+  bookingAnswers: [] as Array<Record<string, unknown>>,
+  /** FU-BOOKING-PAY-METHOD-MINORS: the route refuses a booking that names no method, with this message. */
+  refuseUnnamedWith: null as string | null,
   /** What POST /site/storefront/public/:slug/checkout (the store order) answers. */
   orderAnswer: null as Record<string, unknown> | null,
   posts: [] as Array<{ path: string; body: unknown }>,
@@ -98,7 +102,11 @@ vi.mock("@/lib/api", () => ({
         const rawError = { code: "PAYMENT_METHOD_NOT_OFFERED", message: `${sent} is not offered by this business: choose another payment method` };
         return { data: null, error: rawError.message, status: 400, rawError };
       }
-      return { data: net.bookingAnswer, error: null };
+      if (sent === undefined && net.refuseUnnamedWith) {
+        const rawError = { code: "PAYMENT_METHOD_NOT_OFFERED", message: net.refuseUnnamedWith };
+        return { data: null, error: rawError.message, status: 400, rawError };
+      }
+      return { data: net.bookingAnswers.shift() ?? net.bookingAnswer, error: null };
     }
     if (path === `/site/storefront/public/${SLUG}/checkout` && net.orderAnswer) return { data: net.orderAnswer, error: null };
     return { data: null, error: `not stubbed: ${path}` };
@@ -191,6 +199,8 @@ let openSpy: MockInstance<typeof window.open>;
 beforeEach(() => {
   net.posts = [];
   net.bookingAnswer = {};
+  net.bookingAnswers = [];
+  net.refuseUnnamedWith = null;
   net.orderAnswer = null;
   net.storeCheckout = false;
   net.refusedMethods = [];
@@ -576,6 +586,155 @@ describe("FU-BOOKING-PAGE-PAYMENT-METHOD: the booking POST names the chosen meth
     await placeTheBooking();
     await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
     expect(screen.getByText("Cash / Manual")).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * FU-BOOKING-PAY-METHOD-MINORS (owner ruling D-404 (7); the FU-BOOKING-PAGE-PAYMENT-METHOD reviews' minors).
+ * - OQ-BPM-01 (ruled yes, a behaviour change): a services-only booking with several pay links shows every one of
+ *   them on the confirmation, each with its own label; the merged page showed only the first.
+ * - OQ-BPM-02 (ruled yes, no change): exactly one pay link opens in the same tab (BPM-04 above and BPM-09 below).
+ * - OQ-BPM-03 (ruled yes, no change): a mixed service-and-product cart stays outside D-244.
+ * - The pay-link check (D-07: token links only): a link that is not an http(s) or same-site /public/invoice/<token>
+ *   page is never shown and never followed, whatever the method.
+ * - The custom refusal text names a method only when the customer chose one.
+ * The token-like links are built at run time (no credential-shaped literal in the source).
+ */
+describe("FU-BOOKING-PAY-METHOD-MINORS: every pay link a booking has, only token pay links, and an honest refusal", () => {
+  const ORIGIN = ["https://app", "v95q", "test"].join(".");
+  const tokenLink = (n: number) => `${ORIGIN}/public/invoice/${["v95q", "Minors", "Link", String(n), "Abcdefgh"].join("")}`;
+  const answer = (n: number, invoiceUrl?: string) => ({ success: true, bookingId: `v95q_bk_min_${n}`, invoiceId: `v95q_inv_min_${n}`, invoiceUrl });
+  /** The cart's one service, booked `quantity` times (one booking POST each). */
+  const serviceTimes = (quantity: number) => window.localStorage.setItem(`kf_cart_${SLUG}`, JSON.stringify([{ ...SERVICE, quantity }]));
+  async function placeTheBookings(count: number) {
+    render(<PublicBookingPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Checkout" }, { timeout: 3000 }));
+    await clickAndSettle(await screen.findByRole("button", { name: "Place booking" }));
+    await waitFor(() => expect(bookingPosts()).toHaveLength(count));
+  }
+  const invoiceButtons = () => screen.queryAllByRole("button", { name: /^View invoice and receipt/ });
+
+  for (const ui of ["paypal", "wipay", "cash"] as const) {
+    it(`BPM-07 OQ-BPM-01 ${ui}: a services-only booking with two pay links stays on the confirmation and shows both, each labelled and opening its own link`, async () => {
+      Object.assign(form, { paymentMethod: ui });
+      serviceTimes(2);
+      net.bookingAnswers = [answer(1, tokenLink(1)), answer(2, tokenLink(2))];
+      await placeTheBookings(2);
+      await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
+      // Several links: the customer is not taken to one of them.
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(invoiceButtons()).toHaveLength(2);
+      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt, booking 1 of 2" }));
+      expect(openSpy).toHaveBeenLastCalledWith(tokenLink(1), "_blank", "noopener,noreferrer");
+      fireEvent.click(screen.getByRole("button", { name: "View invoice and receipt, booking 2 of 2" }));
+      expect(openSpy).toHaveBeenLastCalledWith(tokenLink(2), "_blank", "noopener,noreferrer");
+      expect(openSpy).toHaveBeenCalledTimes(2);
+      if (ui !== "cash") expect(screen.queryByText(ui === "paypal" ? "PayPal" : "WiPay (Card)")).not.toBeInTheDocument();
+    });
+  }
+
+  it("BPM-08 OQ-BPM-01: three bookings, two with pay links and one with none: the two links are shown as 1 of 2 and 2 of 2", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    serviceTimes(3);
+    net.bookingAnswers = [answer(1, tokenLink(1)), answer(2), answer(3, tokenLink(3))];
+    await placeTheBookings(3);
+    await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(invoiceButtons().map((b) => b.getAttribute("aria-label"))).toEqual([
+      "View invoice and receipt, booking 1 of 2",
+      "View invoice and receipt, booking 2 of 2",
+    ]);
+    fireEvent.click(invoiceButtons()[1]);
+    expect(openSpy).toHaveBeenCalledWith(tokenLink(3), "_blank", "noopener,noreferrer");
+  });
+
+  it("BPM-09 OQ-BPM-02: two bookings answering the same pay link are one link: the customer is taken there in the same tab, as with one booking", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    serviceTimes(2);
+    net.bookingAnswers = [answer(1, tokenLink(1)), answer(2, tokenLink(1))];
+    await placeTheBookings(2);
+    await waitFor(() => expect(openSpy).toHaveBeenCalledWith(tokenLink(1), "_self"));
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    // The confirmation underneath offers the one link, labelled as before.
+    expect(invoiceButtons()).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "View invoice and receipt" })).toBeInTheDocument();
+  });
+
+  /** Links the pay-link check refuses: off the invoice token page, off http(s), or a malformed token. */
+  const refused = (): Array<[string, string]> => [
+    ["a provider page, not the invoice token page", `${["https://pay", "v95q", "test"].join(".")}/checkout/${"v95qSession" + "Abcdefgh"}`],
+    ["a protocol-relative link", `//${["elsewhere", "v95q", "test"].join(".")}/public/invoice/${"v95qToken" + "Abcdefgh"}`],
+    ["a javascript: link", ["javascript", ":void(0)//public/invoice/x"].join("")],
+    ["a non-http scheme", `${["ftp", "//app.v95q.test"].join(":")}/public/invoice/${"v95qToken" + "Abcdefgh"}`],
+    ["a token with a query", `${tokenLink(1)}?next=${encodeURIComponent(["https://elsewhere", "v95q", "test"].join("."))}`],
+    ["a path past the token", `${tokenLink(1)}/../../elsewhere`],
+    ["a token with a disallowed character", `${ORIGIN}/public/invoice/${"v95q.Token" + "%2F"}`],
+    ["an empty token", `${ORIGIN}/public/invoice/`],
+  ];
+
+  for (const ui of ["paypal", "cash"] as const) {
+    it(`BPM-10 ${ui}: a refused link (off-site or malformed) is never shown or followed`, async () => {
+      for (const [, link] of refused()) {
+        cleanup();
+        net.posts = [];
+        window.localStorage.setItem(`kf_cart_${SLUG}`, JSON.stringify([SERVICE]));
+        Object.assign(form, { paymentMethod: ui });
+        net.bookingAnswer = answer(1, link);
+        await placeTheBookings(1);
+        await screen.findByRole("heading", { name: "Booking Confirmed!" }, { timeout: 3000 });
+        expect(invoiceButtons()).toHaveLength(0);
+      }
+      expect(openSpy).not.toHaveBeenCalled();
+    });
+  }
+
+  it("BPM-11 OQ-BPM-01 with refused links: of three links, the off-site and malformed ones are dropped, so the one valid link is followed alone", async () => {
+    const [[, offSite], , , , [, withQuery]] = refused();
+    Object.assign(form, { paymentMethod: "paypal" });
+    serviceTimes(3);
+    net.bookingAnswers = [answer(1, offSite), answer(2, tokenLink(2)), answer(3, withQuery)];
+    await placeTheBookings(3);
+    await waitFor(() => expect(openSpy).toHaveBeenCalledWith(tokenLink(2), "_self"));
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(invoiceButtons()).toHaveLength(1);
+  });
+
+  it("BPM-12 a refusal of a booking that named no method shows the server's own message, not the custom one naming a method", async () => {
+    Object.assign(form, { paymentMethod: "" });
+    const serverText = "This business needs a payment method for bookings: choose one to continue";
+    net.refuseUnnamedWith = serverText;
+    await placeTheBookings(1);
+    const alert = await screen.findByRole("alert", {}, { timeout: 3000 });
+    expect(alert).toHaveTextContent(serverText);
+    expect(alert).not.toHaveTextContent(/This payment method is not offered/);
+    expect(screen.queryByRole("heading", { name: "Booking Confirmed!" })).not.toBeInTheDocument();
+  });
+
+  it("BPM-13 control: a refusal of a chosen method still names it (PayPal) and the business", async () => {
+    Object.assign(form, { paymentMethod: "paypal" });
+    net.refusedMethods = ["PAYPAL"];
+    await placeTheBookings(1);
+    expect(await screen.findByRole("alert", {}, { timeout: 3000 })).toHaveTextContent(
+      `PayPal is not offered by ${BUSINESS.name}: please choose another payment method.`,
+    );
+  });
+
+  it("BPM-14 OQ-BPM-03 a mixed service-and-product cart with PayPal stays outside D-244: the booking and the order both name PAYPAL, the order is confirmed, and the booking's pay link is not followed", async () => {
+    net.storeCheckout = true;
+    window.localStorage.setItem(`kf_cart_${SLUG}`, JSON.stringify([SERVICE, PRODUCT]));
+    Object.assign(form, { paymentMethod: "paypal" });
+    net.bookingAnswer = answer(1, tokenLink(1));
+    net.orderAnswer = storeOrder({ status: "PAID" });
+    render(<PublicBookingPage />);
+    await checkOut();
+    await waitFor(() => expect(orderPosts()).toHaveLength(1));
+    await screen.findByRole("heading", { name: "Order Placed!" }, { timeout: 3000 });
+    expect(bookingPosts()).toHaveLength(1);
+    expect(bookingPosts()[0].body).toMatchObject({ paymentMethod: "PAYPAL", storefrontSlug: SLUG });
+    expect(orderPosts()[0].body).toMatchObject({ paymentMethod: "PAYPAL" });
+    // The order took the payment: the page names it, and no booking pay link is opened.
+    expect(screen.getByText("PayPal")).toBeInTheDocument();
     expect(openSpy).not.toHaveBeenCalled();
   });
 });
