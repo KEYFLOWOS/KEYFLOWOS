@@ -14,6 +14,7 @@
  */
 import type { ContactFormData } from "./contact-form";
 import { updateContact, type ContactDetail } from "@/lib/client";
+import { toast } from "sonner";
 import { showRefusal, type ApiAnswer } from "@/lib/failure-kit";
 
 type ContactRecord = NonNullable<ContactDetail["contact"]>;
@@ -281,5 +282,11 @@ export async function saveContactEdit(input: {
   const update = contactUpdateOf(input.edit, input.formData, input.typedCustomFieldValues);
   if (Object.keys(update).length === 0) return "unchanged";
   const res = await updateContact({ businessId: input.businessId, contactId: input.edit.contactId, ...update });
-  return showContactRefusal(res) ? "refused" : "saved";
+  if (showContactRefusal(res)) return "refused";
+  // The one field the route cannot empty (TEXT_FIELDS): when the answer still holds the note, say so rather than
+  // let "Contact updated" cover it. Everything else in the edit was saved.
+  if (update.notesInternal === null && typeof res.data?.notesInternal === "string" && res.data.notesInternal.trim() !== "") {
+    toast.warning("The internal note could not be emptied. Everything else was saved.");
+  }
+  return "saved";
 }

@@ -21,6 +21,7 @@
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { toast } from "sonner";
 import type { ContactDetail } from "@/lib/client";
 import { updateContact } from "@/lib/client";
 import { contactUpdateOf, openContactEdit, saveContactEdit } from "../contact-edit";
@@ -149,6 +150,30 @@ describe("(a) an emptied field is sent, so the server clears it", () => {
     const bodies = stubWire();
     await updateContact({ businessId: "biz_1", contactId: "c_1", email: " ", phone: "", firstName: "Cara" });
     expect(bodies).toEqual([{ firstName: "Cara" }]);
+  });
+});
+
+describe("(a) limit: the route cannot empty the internal note", () => {
+  it("an emptied note is sent as null; when the answer still holds the note the member is told, not only 'updated'", async () => {
+    const warned = vi.spyOn(toast, "warning").mockImplementation(() => "t");
+    const bodies: unknown[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)));
+      return jsonResponse(200, { id: "c_1", notesInternal: "call after 5" });
+    }));
+    const edit = openContactEdit(stored({ notesInternal: "call after 5" }), null);
+    const outcome = await saveContactEdit({ businessId: "biz_1", edit, formData: { ...edit.initialValues, notesInternal: "" } });
+    expect(bodies).toEqual([{ notesInternal: null }]);
+    expect(outcome).toBe("saved");
+    expect(warned).toHaveBeenCalledWith("The internal note could not be emptied. Everything else was saved.");
+  });
+
+  it("no warning once the server clears it (the answer holds no note)", async () => {
+    const warned = vi.spyOn(toast, "warning").mockImplementation(() => "t");
+    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(200, { id: "c_1", notesInternal: null })));
+    const edit = openContactEdit(stored({ notesInternal: "call after 5" }), null);
+    await saveContactEdit({ businessId: "biz_1", edit, formData: { ...edit.initialValues, notesInternal: "" } });
+    expect(warned).not.toHaveBeenCalled();
   });
 });
 
