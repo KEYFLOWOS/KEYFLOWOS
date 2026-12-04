@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "c8902a72a83d05765168000794389199b8679a15"
+  "v1_main_sha": "28d9c290eea090f5b517f27257c33096f1d6eb3d"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "the live run on main (e2e-live, on every push) records B1 and K2; then the remaining red steps of RND-N-JOURNEYS-RED-18 in the order of its section 6, then e2e-live joins the gating verdict"
+     "next_action": "build in the order of RND-N section 6: SWP-STORE-FRAME (G9, child session building), then SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -21,26 +21,32 @@
     {
      "id": "V1-FU-CI-WINDOWS-PROOF-HANG",
      "priority": "P1",
-     "stage": "changes_requested",
-     "next_action": "read the child delta RETURN at 26e7a4916 (or later); delta acceptance reviews, RETURN on #273, then a wave PR, merged only on a green Windows worker proof at the exact head"
+     "stage": "queued",
+     "next_action": "PR #467 merges on green CI at its head (Windows worker proof included); then record merged"
     },
     {
      "id": "V1-STATUS-RECORDED-DELIVERY",
      "priority": "P1",
      "stage": "changes_requested",
-     "next_action": "child requires an explicit moot marker in the cited row, RED first, delta reviews, RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02"
+     "next_action": "child fixes the MOOT marker (security), limits the PR-merge evidence form to merges before per-file wave records (correctness M1) and corrects the README (M2), RED first; delta reviews; RETURN; then a wave PR. Part 2 waits on OQ-ALIAS2-02"
     },
     {
-     "id": "V1-FU-OVERLAY-LAYER-TABLE",
-     "priority": "P2",
+     "id": "V1-SWP-STORE-FRAME",
+     "priority": "P1",
      "stage": "claimed",
      "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR"
     },
     {
-     "id": "V1-TEST-LOCK-PROBE-HELPER",
+     "id": "V1-FU-OVERLAY-LAYER-TABLE",
      "priority": "P2",
      "stage": "review",
-     "next_action": "two orchestrator acceptance reviews at 291f8d3be (running), RETURN on #273, then a wave PR"
+     "next_action": "two orchestrator acceptance reviews at d57600ea1 (running), RETURN on #273, then a wave PR"
+    },
+    {
+     "id": "V1-TEST-LOCK-PROBE-HELPER",
+     "priority": "P2",
+     "stage": "changes_requested",
+     "next_action": "child adds raceBudget, the race-budget census and BCS-01 per trial on waitForLockWaiter, RED first; delta reviews; RETURN; then a wave PR. onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS"
     }
    ],
    "blocked": [
@@ -301,6 +307,12 @@
     "source": "v1"
    },
    {
+    "id": "TOF-TIER-PRICING-WEB",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
     "id": "S0-DEPENDABOT-FREEZE",
     "lane": "gate",
     "priority": "P2",
@@ -360,13 +372,6 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
-   },
-   {
-    "id": "FU-L-013",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -773,7 +778,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 19,
+  "in_flight_open": 20,
   "follow_ups_todo": 147,
   "owner_open": 36
  }
