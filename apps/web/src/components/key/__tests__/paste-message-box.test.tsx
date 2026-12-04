@@ -937,3 +937,11 @@ describe("minors: an answer from before a business switch", () => {
     await waitFor(() => expect(button.disabled).toBe(false));
   });
 });
+
+describe("minors: the box takes what the parse reads", () => {
+  it("at most 5,000 characters: the server's parse reads no more (sanitizeAiInput(conversationText, 5000))", async () => {
+    render(<PasteMessageBox businessId={BIZ} products={[]} onDraft={vi.fn(() => "")} />);
+    const box = (await screen.findByRole("textbox", { name: /paste the customer's message/i })) as HTMLTextAreaElement;
+    expect(box.maxLength).toBe(5000);
+  });
+});
