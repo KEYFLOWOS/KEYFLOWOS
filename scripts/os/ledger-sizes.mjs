@@ -122,6 +122,11 @@ export const LEDGERS = [
   { name: 'journeys.census_known_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule3', kind: 'json-array', direction: 'shrink' },
   { name: 'journeys.census_known_rule4', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'known_violations.rule4', kind: 'json-array', direction: 'shrink' },
   { name: 'journeys.census_rulings_rule3', file: 'docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json', property: 'rulings.rule3', kind: 'json-array', direction: 'shrink' },
+  // V1-TEST-LOCK-PROBE-HELPER (RND-G 2.3, P2.3): hand-written lock probes in the server tests only shrink.
+  { name: 'tests.lock_probe_mixed_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-keys', direction: 'shrink' },
+  { name: 'tests.lock_probe_mixed_statements', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-sum', direction: 'shrink' },
+  { name: 'tests.lock_probe_hand_written_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'HAND_WRITTEN_PROBE_FILES', kind: 'strings', direction: 'shrink' },
+  { name: 'tests.lock_probe_prisma_sql_regexes', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'PRISMA_SQL_REGEX_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
