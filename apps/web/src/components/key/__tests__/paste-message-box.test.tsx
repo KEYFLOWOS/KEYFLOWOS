@@ -993,3 +993,67 @@ describe("minors: a fixed discount larger than the lines' total is left out (the
     expect(screen.getByRole("status").textContent).toMatch(/left out the 500 off/i);
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS review round 1 (correctness)               */
+/* ------------------------------------------------------------------ */
+
+describe("minors review COR-1: a number after at/about/around is a time only where it is said as one", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["it takes about 2 hours", null],
+    ["around 10 minutes late", null],
+    ["about 3 weeks ago i came, can i come saturday", null],
+    ["we will be about 5 kids and 2 adults on saturday", null],
+    ["at 3 years old", null],
+    ["2 kids haircuts at 5 each", null],
+    ["at 4 per head", null],
+    ["at 2 locations", null],
+    ["at 10 to 3", null],
+    // Said as a time: still read.
+    ["saturday at 3", "15:00"],
+    ["at 3, saturday", "15:00"],
+    ["at 3 on saturday", "15:00"],
+    ["at 3 or 4", "15:00"],
+    ["at 3 tomorrow please", "15:00"],
+    ["at 4 saturday", "16:00"],
+    ["around 3 o'clock", "15:00"],
+    ["around 4?", "16:00"],
+  ])("%s", (text, time) => {
+    expect(readBookingWhen(text, wed).time).toBe(time);
+  });
+});
+
+describe("minors review COR-2/COR-3: the first time said wins; 12 can be midnight", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it("the time asked for comes before a time told about", () => {
+    expect(readBookingWhen("can i come at 4? last time i came at 2:30 it was full", wed).time).toBe("16:00");
+    expect(readBookingWhen("10:30 please, not 2pm", wed).time).toBe("10:30");
+  });
+  it("12 is midnight when noon is outside the hours and midnight inside", () => {
+    expect(readBookingWhen("friday at 12", wed, { fri: { open: "18:00", close: "02:00" } }).time).toBe("00:00");
+    expect(readBookingWhen("friday 12:30", wed, { fri: { open: "18:00", close: "02:00" } }).time).toBe("00:30");
+  });
+});
+
+describe("minors review COR-7: more refusals before a date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  it.each([
+    ["I'm not coming monday, tuesday?", "2026-12-08"],
+    ["don't do saturday, friday ok", "2026-12-04"],
+    ["saturday doesn't work, friday", "2026-12-05"], // a refusal after the date is not read: unchanged
+    ["monday isn't working, not going friday either, saturday", "2026-12-07"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
+describe("minors review COR-5: the lines' total is worked out in cents, as the form and the server do", () => {
+  it("3 x 0.70 is 2.10, so 2.10 off fits", async () => {
+    const { subtotalWithDraft, discountThatFits } = await import("@/components/key/paste-message-box");
+    const total = subtotalWithDraft([], [{ productId: null, description: "Sticker", quantity: 3, unitPrice: 0.7 }], []);
+    expect(total).toBe(2.1);
+    expect(discountThatFits({ type: "FIXED", value: 2.1 }, total).discount).toEqual({ type: "FIXED", value: 2.1 });
+    expect(subtotalWithDraft([{ quantity: "1.5", unitPrice: "3.33" }], [], [])).toBe(5);
+  });
+});
