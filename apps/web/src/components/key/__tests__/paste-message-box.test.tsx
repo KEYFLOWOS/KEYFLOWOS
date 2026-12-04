@@ -710,3 +710,22 @@ describe("minors: fraction-like numbers and typed years", () => {
     expect(readBookingWhen(text, wed).date).toBe(date);
   });
 });
+
+describe("minors: a refused date is skipped also when a word stands between the refusal and the date", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    ["not tomorrow, saturday", "2026-12-05"],
+    ["can't do tomorrow, saturday works", "2026-12-05"],
+    ["can’t do tomorrow, saturday works", "2026-12-05"],
+    ["cannot make friday, saturday instead", "2026-12-05"],
+    ["I'm not free tomorrow, friday?", "2026-12-04"],
+    ["not this saturday, sunday", "2026-12-06"],
+    ["won't make it on friday, saturday ok", "2026-12-05"],
+    ["not on 03/04, 05/04 instead", "2027-04-05"],
+    // A refusal of something else is not a refusal of the date.
+    ["not sure yet, maybe saturday", "2026-12-05"],
+    ["nothing fancy, saturday at 3pm", "2026-12-05"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
