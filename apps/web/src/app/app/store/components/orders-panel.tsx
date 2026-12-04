@@ -14,6 +14,7 @@ import {
 } from "@/lib/api/store";
 import { canCompleteOffline } from "./fulfillment-panel";
 import { MoneyWithheldNote } from "./money-withheld";
+import { formatCurrency } from "@/lib/currency";
 import {
   Search,
   Filter,
@@ -50,6 +51,11 @@ interface Order {
    * the order without its money and payment fields (a member without revenue read).
    */
   total: number | null;
+  /**
+   * SWP-STORE-OPS-WEB (BUG-105): the currency the order was placed in (MarketplaceOrder.currency, the business
+   * currency at checkout). Absent with the money when it is withheld.
+   */
+  currency: string | undefined;
   moneyWithheld: boolean;
   status: OrderStatus;
   paymentMethod: string;
@@ -109,6 +115,7 @@ function fromApi(o: StoreOrder): Order {
       total: hasMoney && typeof i.total === "number" ? i.total : null,
     })),
     total: hasMoney ? o.total : null,
+    currency: hasMoney ? o.currency : undefined,
     moneyWithheld: !hasMoney,
     status: statusFromApi(o.status),
     paymentMethod: o.paymentMethod ?? "—",
@@ -208,7 +215,7 @@ function OrderDetailSheet({
                   <span className="font-medium">{item.name}</span>
                   <span className="text-muted-foreground ml-1">× {item.quantity}</span>
                 </div>
-                {item.total != null && <span className="font-semibold">${item.total.toFixed(2)}</span>}
+                {item.total != null && <span className="font-semibold">{formatCurrency(item.total, order.currency)}</span>}
               </div>
             ))}
           </div>
@@ -219,7 +226,7 @@ function OrderDetailSheet({
           ) : (
             <div className="pt-2 flex items-center justify-between font-bold text-sm" style={{ borderTop: "1px solid hsl(var(--kf-border)/0.3)" }}>
               <span>Total</span>
-              <span>${order.total.toFixed(2)}</span>
+              <span>{formatCurrency(order.total, order.currency)}</span>
             </div>
           )}
         </div>
@@ -517,7 +524,7 @@ export function OrdersPanel() {
               </div>
               {order.total != null && (
                 <div className="text-right flex-shrink-0">
-                  <p className="text-sm font-bold">${order.total.toFixed(2)}</p>
+                  <p className="text-sm font-bold">{formatCurrency(order.total, order.currency)}</p>
                   <p className="text-[10px] text-muted-foreground">{order.paymentMethod}</p>
                 </div>
               )}
