@@ -150,7 +150,7 @@ function jsonResponse(status: number, body: unknown): Response {
   return { ok: status < 400, status, statusText: status >= 400 ? "Error" : "OK", json: async () => JSON.parse(text) as unknown, text: async () => text } as unknown as Response;
 }
 
-type Call = { method: string; path: string; body: Record<string, unknown> | null };
+type Call = { method: string; path: string; body: Record<string, unknown> | null; key: string | null };
 type Answer = { status: number; body: unknown };
 
 /** The API at the network edge. `answers` are served to the quote PATCHes in order; once spent, a PATCH saves. */
@@ -165,7 +165,7 @@ function installServer(quotes: Quote[], answers: Answer[] = []) {
     const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://localhost");
     const method = (init?.method ?? "GET").toUpperCase();
     const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null;
-    calls.push({ method, path: url.pathname, body });
+    calls.push({ method, path: url.pathname, body, key: new Headers(init?.headers).get("Idempotency-Key") });
     const m = url.pathname.match(/^\/commerce\/businesses\/biz_qes\/quotes\/([^/]+)$/);
     const isCreate = method === "POST" && url.pathname === "/commerce/businesses/biz_qes/quotes";
     if ((m && method === "PATCH") || isCreate) {
@@ -624,7 +624,9 @@ describe("FU-QUOTE-EDIT-SAVE hardening 2: behaviours that had no test", () => {
     create();
     await waitFor(() => expect(queryCreator()).toBeNull());
     expect(server.creates()).toHaveLength(2);
-    // The retry is the same create: one Idempotency-Key for the open of the form (V1-45b), not checked here.
+    // The retry is the same create: one Idempotency-Key for the fill of the form (V1-45b).
+    expect(server.creates()[0]!.key).toBeTruthy();
+    expect(server.creates()[1]!.key).toBe(server.creates()[0]!.key);
     expect(toastMock.success).toHaveBeenCalledWith("Quote created");
   });
 });
@@ -776,6 +778,18 @@ describe("FU-QUOTE-EDIT-SAVE final round: a refilled sheet is a new open; a late
       expect(queryCreator()).not.toBeNull();
       expect(firstDescription()).toBe(refilled);
       expect(within(creator()).queryByRole("alert")).toBeNull();
+      // The refilled sheet is another quote: its Create goes out under its own Idempotency-Key. Under the key of the
+      // create answered above the server would refuse it as a reused key.
+      const sheet = creator();
+      fireEvent.click(within(sheet).getByRole("button", { name: "Choose another client" }));
+      fireEvent.change(within(sheet).getAllByPlaceholderText("Item description")[0]!, { target: { value: "Second quote" } });
+      fireEvent.change(within(sheet).getAllByPlaceholderText("0.00")[0]!, { target: { value: "60" } });
+      create();
+      await waitFor(() => expect(server.creates()).toHaveLength(2));
+      const [first, second] = server.creates();
+      expect(first!.key).toBeTruthy();
+      expect(second!.key).toBeTruthy();
+      expect(second!.key).not.toBe(first!.key);
     });
   }
 
@@ -793,6 +807,11 @@ describe("FU-QUOTE-EDIT-SAVE final round: a refilled sheet is a new open; a late
     expect(firstDescription()).toBe("Prefilled line");
     expect(within(creator()).queryByRole("alert")).toBeNull();
     expect(toastMock.error).toHaveBeenCalledTimes(1);
+    // Also after a refused create: the refilled sheet does not retry the earlier fill's create.
+    create();
+    await waitFor(() => expect(server.creates()).toHaveLength(2));
+    expect(server.creates()[1]!.key).toBeTruthy();
+    expect(server.creates()[1]!.key).not.toBe(server.creates()[0]!.key);
   });
 
   it("QES-26 RED-BEFORE: a refusal that arrives after Cancel is 'Quote not saved.' and the reason; it does not say 'Your changes are still here'", async () => {

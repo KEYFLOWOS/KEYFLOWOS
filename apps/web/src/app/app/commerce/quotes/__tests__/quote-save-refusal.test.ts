@@ -3,7 +3,7 @@
  *
  *   QSR-01  RED-BEFORE  a request that never reached the server (any browser's wording, a timeout) is one plain sentence
  *   QSR-02  RED-BEFORE  a 401 says the session expired and to sign in again
- *   QSR-03  RED-BEFORE  "Product not found" names the line it is about, by position and description
+ *   QSR-03  RED-BEFORE  "Product not found" names the line it is about, by its description
  *   QSR-04  RED-BEFORE  Extend has its own sentence and never says "Your changes are still here"
  *   QSR-06  RED-BEFORE  after Cancel (the sheet is gone) the sentence does not say "Your changes are still here"
  *   QSR-05  pin         scope refusal, contact, quote, 409, 400 field messages, 5xx, a client-side refusal, no message
