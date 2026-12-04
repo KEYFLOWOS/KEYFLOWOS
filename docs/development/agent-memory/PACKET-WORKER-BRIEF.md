@@ -9,7 +9,9 @@ You are a KEYFLOWOS v1 packet worker. Your packet: <PACKET-ID>. Follow docs/deve
 ```
 
 Add to that prompt only what is specific to this assignment (a ruling not yet on main, a base other than
-origin/main, a premise already known to be false). Do not restate the brief.
+origin/main, a premise already known to be false, and, when other agents work on the same machine, the worker's own
+scratch subfolder, database, Redis database index and ports: `LIVE-PROOF-RUNBOOK.md` section 4). Do not restate the
+brief.
 
 `<ORCHESTRATOR-SESSION-ID>` belongs to that prompt, not to the brief: it tells the worker where "the orchestrator
 session" in the brief's REPORT step is.

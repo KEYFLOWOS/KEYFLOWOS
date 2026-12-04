@@ -1380,6 +1380,15 @@
    "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
    "missing": "all of it: named in a commit body only",
    "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of d5219fe6a (feat, GATE-HARNESS) names a helper as GATE-SCHEDULER-RUN's; that commit does not run the scheduler journey. No commit on main delivers any of its scope; it stays todo."
+  },
+  {
+   "id": "SALES-ORDERS-TAB",
+   "verdict": "PARTIAL",
+   "checked_at_main": "aeb66eb44",
+   "checked_on": "2026-12-04",
+   "batch": "docs wave P40 (G-ALIAS-5 on the merge queue commit of PR #476)",
+   "missing": "the merge itself (nothing of the packet is on main at aeb66eb44), and the definition of done's journey G step \"order shows in Sales > Orders\" green at both widths in a recorded e2e-live run on main after the merge. Follow-up: FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+   "note": "Recorded before the code is on main. The Orders tab, its store gate (D-263, D-300) and the unit tests SOT-01 to SOT-18 are delivered by wave/v1-sales-orders-tab (PR #476, reviewed head e4a170ece0d077af2fd0a7ec1cad22713ee31b43, two reviews CONFIRMED) and are not on main at checked_at_main. Why now: on the merge queue commit of PR #476 (run 47440881634) the packet derived done from the wave and was held in progress by its journey step, which the census records red at a run older than the delivery, so guard G-ALIAS-5 fired and the queue removed the PR; no journey run on main can exist before the merge. Re-do this check as VERIFIED, or keep it PARTIAL, once a live run on main after the merge is recorded in the step census. The rule itself is FU-G-ALIAS-5-JOURNEY-HELD."
   }
  ],
  "g_alias_5_acknowledged": [

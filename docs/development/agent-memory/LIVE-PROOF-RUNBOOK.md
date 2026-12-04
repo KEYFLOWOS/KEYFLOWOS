@@ -40,6 +40,9 @@ written here. The local JWT secret is a random string you generate once.
   Ubuntu, `apt-get install -y lsof`). Without it section 3 stops before any run.
 - **The local JWT secret** for the live harness. Generate it once:
   `openssl rand -hex 32 > ~/.kf-e2e-jwt-secret`.
+- **The database client in a fresh worktree:** `pnpm db:generate` can replay a turbo cache hit recorded in another
+  worktree and generate nothing. Before the first build there, run `npx prisma generate --schema=./prisma/schema.prisma`
+  in `packages/db` (WAVE-RUNBOOK.md section 2; FU-TURBO-DB-GENERATE-CACHE).
 
 ## 1. Server proof at one exact head (D-265)
 
@@ -176,3 +179,7 @@ symlinked dependencies. They never check out, stash or commit in anyone else's w
 - Close every real finding tests-first, then get a confirmation review of the delta
   (`CONFIRMATION-REVIEW-BRIEF.md`).
 - While a server proof is running, reviewers must not run server integration tests: they share the database.
+- **Agents working at the same time share nothing they write to.** Each investigation, reviewer or builder gets its
+  own scratch subfolder, its own database, its own Redis database index and its own ports for the API and the web
+  server, named in its brief. Two investigations overwrote each other's files in one shared scratch folder on
+  2026-12-04. The orchestrator hands these out; an agent that was given none asks before it writes.
