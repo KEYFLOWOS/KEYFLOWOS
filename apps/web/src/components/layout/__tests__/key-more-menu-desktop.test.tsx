@@ -2,8 +2,8 @@
  * KEY-JOURNEY-K (JOURNEYS-GREEN slice; RND-N-JOURNEYS-RED-18 section 6 item 9; owner ruling D-402 (7), OQ-N-04):
  * the desktop More menu loses its KEY section. KEY opens from the header button and Ctrl+J. The ruling is desktop only:
  * the phone drawer keeps KEY's section, and under KEY_DISABLED nothing changes (key-off-nav.test.tsx, KON-01 to KON-04,
- * still holds). Scope: the More panel only. The desktop rail's own KEY link (desktop-sidebar.tsx, pinned by KON-04) is
- * not covered by D-402 (7) and is not tested here; journey K2's "no KEY door outside the header" also sees that link.
+ * still holds). Scope: the More panel only. The desktop rail's own KEY link was removed separately by owner ruling
+ * D-404 (1) (OQ-KJK-K2-RAIL-LINK; KON-04 in key-off-nav.test.tsx asserts it is gone) and is not tested here.
  *
  * Mounted on the real sidebar and drawer with the real nav-config sections and the real client, KEY on (GET
  * /identity/me answers keyDisabled: false); only `fetch` and the router are stubbed (the pattern of key-off-nav).

@@ -102,7 +102,7 @@ async function signIn(page: Page, access: unknown, capture: Capture = SAVED): Pr
     if (/wa\.me|whatsapp\.com|graph\.facebook\.com/.test(req.url())) sent.offsite.push(req.url());
     const url = new URL(req.url());
     const path = url.pathname;
-    // API calls only: the web origin's own route prefetches (the sidebar's /app/key/chat link) are not KEY traffic.
+    // API calls only: the web origin's own route prefetches (any /app/... link in view; the rail's KEY link is gone under D-404 (1)) are not KEY traffic.
     if (sent.watching && url.host === "api.test.local" && KEY_OR_AI.test(path)) sent.keyOrAi.push(`${req.method()} ${path}`);
     if (path.endsWith("/my-access")) sent.myAccess += 1;
   });
