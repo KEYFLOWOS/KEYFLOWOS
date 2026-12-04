@@ -7,20 +7,22 @@
  * so: `tmp: ^0.2.6` sits inside GHSA-7c78-jf6q-g5cm (>=0.2.6 <0.2.7), and
  * `undici@>=7.0.0 <7.16.0: ^7.16.0` sits inside nine undici 7 highs. That
  * undici key also never reaches jsdom 29 (`^7.25.0`) or e2b 2.35 (`^7.28.0`):
- * pnpm applies a ranged selector only when the range a dependency declares lies
- * inside it, so those two copies were held by their own ranges and the lockfile
- * alone. A regenerated lockfile could land on a vulnerable version that every
+ * pnpm 9.15 applies a ranged selector only when it intersects the range a
+ * dependency declares, and `>=7.0.0 <7.16.0` shares no version with either, so
+ * those two copies were held by their own ranges and the lockfile alone. A regenerated lockfile could land on a vulnerable version that every
  * declared range still admits.
  *
  * What it holds, offline, over a committed snapshot of npm's high and critical
  * ranges for the tmp and undici lines (fixtures/dep-web-runtime-p378.snapshot.json):
  *   (a) each snapshot package is held by at least one root `pnpm.overrides` key;
- *   (b) no override floor for those packages is inside a snapshot high range;
- *   (c) no version the lockfile resolves for them is inside one;
- *   (d) for each lockfile consumer, the floor that actually reaches it (the
- *       override's floor when an override applies to the declared range, by
- *       pnpm's rule; otherwise the declared range's own minimum) is outside every
- *       snapshot high range, and the consumer list matches the lockfile.
+ *   (b) no override for those packages (generic, ranged, aliased or
+ *       parent-scoped) has a range that admits a snapshot high, floor or above;
+ *   (c) no version the lockfile resolves for them is inside a snapshot high range;
+ *   (d) for each lockfile consumer (packages, from a fixture of their declared
+ *       ranges that must match the lockfile; workspace importers, from the
+ *       lockfile's own specifiers), every range that can reach it by pnpm's rule
+ *       (each override key that applies; the declared range when none surely
+ *       does) admits no snapshot high.
  * Negative controls show (b) and (d) fail on the floors main had, and that
  * raising only the value of the old `<7.16.0` undici key does not pass (d).
  *
@@ -95,14 +97,15 @@ function contains(iv, v) {
   const hi = cmp(v, iv.hi);
   return hi < 0 || (hi === 0 && iv.hiInc);
 }
-/** a is a subset of b (semver.subset for the interval forms used here). */
-function subset(a, b) {
-  const lo = cmp(a.lo, b.lo);
-  if (lo < 0 || (lo === 0 && a.loInc && !b.loInc)) return false;
-  if (!b.hi) return true;
-  if (!a.hi) return false;
-  const hi = cmp(a.hi, b.hi);
-  return hi < 0 || (hi === 0 && (!a.hiInc || b.hiInc));
+/** a and b share at least one version (semver.intersects for the interval forms used here). */
+function intersects(a, b) {
+  const below = (x, y) => {
+    // x's upper bound lies below y's lower bound: no overlap
+    if (!x.hi) return false;
+    const c = cmp(x.hi, y.lo);
+    return c < 0 || (c === 0 && !(x.hiInc && y.loInc));
+  };
+  return !below(a, b) && !below(b, a);
 }
 /** The lowest version a range admits (ranges here always have an inclusive floor). */
 function floor(range) {
@@ -118,68 +121,102 @@ function highsAt(pkg, v, snap = SNAP) {
     .filter((a) => a.package === pkg && contains(interval(a.vulnerable), v))
     .map((a) => a.id);
 }
+/** High advisories of `pkg` that share any version with `range`. */
+function highsIn(pkg, range, snap = SNAP) {
+  const iv = interval(range);
+  return snap.advisories
+    .filter((a) => a.package === pkg && intersects(interval(a.vulnerable), iv))
+    .map((a) => a.id);
+}
+/** The package a specifier installs: the alias target for `npm:pkg@range`, else `fallback`. */
+function packageOf(spec, fallback) {
+  const m = /^npm:((?:@[^/]+\/)?[^@]+)@/.exec(spec);
+  return m ? m[1] : fallback;
+}
 
-/** Root override keys that target `name` (the dependency name, alias included). */
+/**
+ * An override key: `name`, `name@selector`, or parent-scoped `parent[@sel]>name[@sel]`.
+ * The parent separator is a `>` that is not part of a `>=`/`>` comparator (those
+ * follow `@` or a space).
+ */
+function parseKey(key) {
+  const parts = key.split(/(?<![@\s])>(?!=)/);
+  assert.ok(parts.length <= 2, `unsupported override key ${key}`);
+  const one = (s) => {
+    const at = s.indexOf('@', 1);
+    return at > 0 ? { name: s.slice(0, at), selector: s.slice(at + 1) } : { name: s, selector: '' };
+  };
+  const child = one(parts[parts.length - 1]);
+  return { ...child, parent: parts.length === 2 ? one(parts[0]) : null };
+}
+/** Generic (not parent-scoped) root override keys that target `name`. */
 function overrideKeys(overrides, name) {
   return Object.keys(overrides).filter((k) => {
-    return nameOf(k) === name;
+    const p = parseKey(k);
+    return !p.parent && p.name === name;
   });
 }
-/** `name` or `name@selector`; null for a parent-scoped key (`parent>child`). */
-function splitKey(key) {
-  const at = key.indexOf('@', 1);
-  const name = at > 0 ? key.slice(0, at) : key;
-  if (name.includes('>')) return null;
-  return { name, selector: at > 0 ? key.slice(at + 1) : '' };
-}
-function nameOf(key) {
-  return splitKey(key)?.name ?? null;
-}
-function selectorOf(key) {
-  return splitKey(key).selector;
+
+/**
+ * pnpm 9.15's rule (read-package-hook, isIntersectingRange): a key with a selector
+ * applies when the selector and the declared specifier are both valid semver
+ * ranges and intersect; a key without one always applies. An `npm:` alias is not
+ * a valid range, so only an unselected key (or the identical string) reaches it.
+ */
+function applies(selector, declared) {
+  if (selector === '' || selector === declared) return true;
+  if (declared.startsWith('npm:')) return false;
+  return intersects(interval(selector), interval(declared));
 }
 
-/** (b): every override floor for a snapshot package that sits in a high range. */
-function floorFailures(overrides, snap = SNAP) {
+function describeHits(pkg, range, snap) {
+  const f = floor(range);
+  const atFloor = highsAt(pkg, f, snap);
+  const above = highsIn(pkg, range, snap).filter((id) => !atFloor.includes(id));
+  const parts = [];
+  if (atFloor.length) parts.push(`floor ${show(f)} is inside ${atFloor.join(', ')}`);
+  if (above.length) parts.push(`range ${atFloor.length ? 'also ' : ''}admits ${above.join(', ')}`);
+  return parts.length ? parts.join('; ') : null;
+}
+
+/** (b): every override (generic or parent-scoped) for a snapshot line whose range admits a high. */
+function floorFailures(overrides, snap = SNAP, edges = allEdges(snap)) {
   const out = [];
-  for (const pkg of snap.packages) {
-    for (const key of overrideKeys(overrides, pkg)) {
-      const f = floor(overrides[key]);
-      const ids = highsAt(pkg, f, snap);
-      if (ids.length) out.push(`${key} -> ${overrides[key]}: floor ${show(f)} is inside ${ids.join(', ')}`);
-    }
-  }
-  for (const e of snap.consumers.edges) {
-    if (e.dependency === e.package) continue;
-    for (const key of overrideKeys(overrides, e.dependency)) {
-      const f = floor(overrides[key]);
-      const ids = highsAt(e.package, f, snap);
-      if (ids.length) out.push(`${key} -> ${overrides[key]}: floor ${show(f)} is inside ${ids.join(', ')}`);
-    }
+  const aliases = new Map(edges.filter((e) => e.dependency !== e.package).map((e) => [e.dependency, e.package]));
+  for (const key of Object.keys(overrides)) {
+    const { name } = parseKey(key);
+    const target = snap.packages.includes(name) ? name : aliases.get(name);
+    if (!target) continue;
+    const value = overrides[key];
+    const pkg = packageOf(value, target);
+    const hit = describeHits(pkg, value, snap);
+    if (hit) out.push(`${key} -> ${value}: ${hit}`);
   }
   return out;
 }
 
-/** (d): the floor that reaches each consumer, by pnpm's selector rule. */
+/** (d): every range that can reach each consumer, by pnpm's rule. */
 function consumerFailures(overrides, snap = SNAP, edges = allEdges(snap)) {
   const out = [];
   for (const e of edges) {
-    const declared = interval(e.declared);
-    const applying = overrideKeys(overrides, e.dependency).filter((k) => {
-      const sel = selectorOf(k);
-      return sel === '' || subset(declared, interval(sel));
-    });
-    if (applying.length > 1) {
-      out.push(`${e.consumer} -> ${e.dependency} ${e.declared}: more than one override applies (${applying.join(', ')})`);
-      continue;
+    const consumerName = e.consumer.replace(/^(@?[^@]+)@.*$/, '$1');
+    const generic = [];
+    const scoped = [];
+    for (const key of Object.keys(overrides)) {
+      const p = parseKey(key);
+      if (p.name !== e.dependency || !applies(p.selector, e.declared)) continue;
+      if (!p.parent) generic.push(key);
+      else if (p.parent.name === consumerName) scoped.push(key);
     }
-    const f = applying.length ? floor(overrides[applying[0]]) : floor(e.declared);
-    const ids = highsAt(e.package, f, snap);
-    if (ids.length) {
-      out.push(
-        `${e.consumer} -> ${e.dependency} ${e.declared}: effective floor ${show(f)}` +
-          `${applying.length ? ` (override ${applying[0]})` : ' (no override applies)'} is inside ${ids.join(', ')}`,
-      );
+    // Every candidate is checked (pnpm picks one; the spec does not guess which).
+    // The declared range is checked too when no key is sure to apply.
+    const reach = [...generic, ...scoped].map((k) => ({ via: `override ${k}`, range: overrides[k] }));
+    if (!generic.length && scoped.every((k) => parseKey(k).parent.selector !== '')) {
+      reach.push({ via: generic.length + scoped.length ? 'declared, if no scoped key applies' : 'no override applies', range: e.declared });
+    }
+    for (const r of reach) {
+      const hit = describeHits(packageOf(r.range, e.package), r.range, snap);
+      if (hit) out.push(`${e.consumer} -> ${e.dependency} ${e.declared}: ${r.range} (${r.via}): ${hit}`);
     }
   }
   return out;
@@ -203,6 +240,7 @@ function lockConsumers(snap = SNAP, lock = LOCK) {
   for (const line of body.split('\n')) {
     const h = /^  '?((?:@[^/@\s]+\/)?[^@'(\s]+)@(\d+\.\d+\.\d+[^:('\s]*)/.exec(line);
     if (h) { head = `${h[1]}@${h[2]}`; continue; }
+    if (/^  \S/.test(line)) throw new Error(`unparsed lockfile snapshots header: ${line.trim()}`);
     const d = /^      ('?)((?:@[^/@]+\/)?[^:']+)\1: (?:(\S+)@)?(\d+\.\d+\.\d+)/.exec(line);
     if (!d || !head) continue;
     const pkg = d[3] ?? d[2];
@@ -213,7 +251,24 @@ function lockConsumers(snap = SNAP, lock = LOCK) {
 
 /** Workspace importers' direct dependencies on a snapshot package (not yet parsed). */
 function importerEdges(snap = SNAP, lock = LOCK) {
-  return [];
+  const start = lock.indexOf('\nimporters:\n');
+  assert.ok(start >= 0, 'lockfile has an importers section');
+  const end = lock.indexOf('\npackages:\n', start);
+  const lines = lock.slice(start, end < 0 ? undefined : end).split('\n');
+  const out = [];
+  let importer = null;
+  let dep = null;
+  for (const line of lines) {
+    let m;
+    if ((m = /^  (\S[^:]*):$/.exec(line))) { importer = m[1].replace(/^'|'$/g, ''); dep = null; continue; }
+    if ((m = /^      '?([^:']+)'?:$/.exec(line))) { dep = m[1]; continue; }
+    if (dep && importer && (m = /^        specifier: '?([^']+?)'?$/.exec(line))) {
+      const pkg = packageOf(m[1], dep);
+      if (snap.packages.includes(pkg)) out.push({ consumer: `importer ${importer}`, dependency: dep, package: pkg, declared: m[1] });
+      dep = null;
+    }
+  }
+  return out;
 }
 function allEdges(snap = SNAP) {
   return [...snap.consumers.edges, ...importerEdges(snap)];
@@ -241,7 +296,7 @@ test('(a) each snapshot package is held by a root override', () => {
   }
 });
 
-test('(b) no override floor for tmp or undici is inside a snapshot high range', () => {
+test('(b) no override range for tmp or undici admits a snapshot high', () => {
   assert.deepEqual(floorFailures(OVERRIDES), []);
 });
 
@@ -258,9 +313,10 @@ test('(c) no version the lockfile resolves for tmp or undici is inside a snapsho
   assert.deepEqual(bad, []);
 });
 
-test('(d) the floor that reaches each consumer is outside every snapshot high range', () => {
+test('(d) no range that can reach a consumer (packages and workspace importers) admits a snapshot high', () => {
   const listed = SNAP.consumers.edges.map((e) => `${e.consumer}|${e.dependency}`).sort();
   assert.deepEqual(lockConsumers(), listed, 'the consumer fixture matches the lockfile consumers of tmp and undici');
+  assert.ok(importerEdges().some((e) => e.consumer === 'importer apps/server' && e.dependency === 'undici'), 'apps/server declares undici');
   assert.deepEqual(consumerFailures(OVERRIDES), []);
 });
 
@@ -290,11 +346,21 @@ test('negative controls: the floors main had fail (b) and (d); a value-only undi
   );
 });
 
-test('the selector rule: a ranged key applies only when the declared range lies inside it', () => {
-  assert.equal(subset(interval('^7.25.0'), interval('>=7.0.0 <7.16.0')), false);
-  assert.equal(subset(interval('^7.25.0'), interval('>=7.0.0 <8.0.0')), true);
-  assert.equal(subset(interval('5.28.4'), interval('<7.0.0')), true);
-  assert.equal(subset(interval('npm:undici@8.8.0'), interval('^8')), true);
+test('the selector rule: a ranged key applies when it intersects the declared range; never to an npm: alias', () => {
+  assert.equal(applies('>=7.0.0 <7.16.0', '^7.25.0'), false);
+  assert.equal(applies('>=7.0.0 <8.0.0', '^7.25.0'), true);
+  assert.equal(applies('>=7.0.0 <8.0.0', '^7.28.0'), true);
+  assert.equal(applies('>=7.20.0 <7.26.0', '^7.25.0'), true, 'overlap without containment applies');
+  assert.equal(applies('<7.0.0', '5.28.4'), true);
+  assert.equal(applies('<7.0.0', '^6.29.1'), true);
+  assert.equal(applies('^8', '^7.28.0'), false);
+  assert.equal(applies('^8', 'npm:undici@8.8.0'), false);
+  assert.equal(applies('', 'npm:undici@8.8.0'), true);
+  assert.equal(intersects(interval('<7.0.0'), interval('>=7.0.0')), false);
+  assert.equal(intersects(interval('<=7.0.0'), interval('>=7.0.0')), true);
+  assert.deepEqual(parseKey('undici@>=7.0.0 <8.0.0'), { name: 'undici', selector: '>=7.0.0 <8.0.0', parent: null });
+  assert.deepEqual(parseKey('@eslint/eslintrc>ajv'), { name: 'ajv', selector: '', parent: { name: '@eslint/eslintrc', selector: '' } });
+  assert.deepEqual(parseKey('foo@1>undici@^7'), { name: 'undici', selector: '^7', parent: { name: 'foo', selector: '1' } });
   assert.deepEqual(floor('^0.2.7'), [0, 2, 7]);
   assert.deepEqual(interval('^0.2.0').hi, [0, 3, 0]);
 });
@@ -325,8 +391,8 @@ test('control: a high range above an override floor but inside its range fails',
     ...SNAP,
     advisories: [...SNAP.advisories, { package: 'undici', id: 'GHSA-xxxx-xxxx-xxxx', severity: 'high', vulnerable: '>=7.31.0 <7.32.0' }],
   };
-  const b = floorFailures(OVERRIDES, snap);
-  assert.ok(b.some((s) => s.includes('GHSA-xxxx-xxxx-xxxx')), `^7.30.1 admits 7.31.x: ${b.join('; ')}`);
+  const b = floorFailures({ 'undici@>=7.0.0 <8.0.0': '^7.30.1' }, snap);
+  assert.deepEqual(b, ['undici@>=7.0.0 <8.0.0 -> ^7.30.1: range admits GHSA-xxxx-xxxx-xxxx'], '^7.30.1 admits 7.31.x');
 });
 
 const SAMPLE_LOCK = [

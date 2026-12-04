@@ -1,5 +1,5 @@
 {
-  "description": "Snapshot of the high and critical advisory ranges npm reports for the undici and tmp lines (P378 / FU-L-093). Package names, advisory ids, severities and vulnerable ranges only. Read once from npm bulk advisory endpoint over every published non-prerelease version of each package; the spec never reads the network. Refresh by re-reading the endpoint and replacing the advisories list.",
+  "description": "Snapshot of the high and critical advisory ranges npm reports for the undici and tmp lines (P378 / FU-L-093). Package names, advisory ids, severities and vulnerable ranges only. Severity cut: high and critical only; moderate and low advisories are deliberately left out (they belong to FU-L-092's register), so a refresh keeps that cut. Read once from npm bulk advisory endpoint over every published non-prerelease version of each package; the spec never reads the network. Refresh by re-reading the endpoint and replacing the advisories list.",
   "read_on": "2026-12-04",
   "source": "npm bulk advisory endpoint (/-/npm/v1/security/advisories/bulk), the source pnpm audit reads",
   "packages": [
