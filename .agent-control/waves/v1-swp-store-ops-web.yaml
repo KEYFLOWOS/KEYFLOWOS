@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-swp-store-ops-web"
+reviewed_head: "83f6321b9f1cdec699f49afff44f4adac0f88a7e"
+control_room_issue: 273
+packets:
+  - "SWP-STORE-OPS-WEB"
+return_comments:
+  - 7422233926
+reviews:
+  - reviewer_id: "claude-sow-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "83f6321b9f1cdec699f49afff44f4adac0f88a7e"
+  - reviewer_id: "claude-sow-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "83f6321b9f1cdec699f49afff44f4adac0f88a7e"
