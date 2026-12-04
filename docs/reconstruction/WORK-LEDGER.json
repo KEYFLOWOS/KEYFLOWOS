@@ -39,10 +39,11 @@
     "RETURN R7 #273 7355559444 (RED 4a9fa1d0, FIX 5f87e114c; based on dd6fdb05a, 478 commits behind main on 2026-12-03)",
     "R7 reviews CHANGES_REQUESTED (correctness and security), #273 7378854844; D-401 #273 7380141272",
     "R8 RETURN #273 7385790229 at 33c1a2f75 (RED e40208668; merged main 7d857607e); reviews by reading (read, not run) #273 7394957405: CHANGES_REQUESTED in both lenses; every R8 fix item verified in code; required R8A-C1, R8A-S1, R8A-S2 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md, handed to the owner in chat on 2026-12-03) and R8A-R0 (Release 0 proofs break at this head: three files)",
-    "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them"
+    "D-402 (1) and (9): only case TG-18c is amended (assert the refusal and that nothing is sent); the other two bound-suite edits are undone; the one human-called route stays unpinned with a follow-up; social publishing and sequence enrolment are pinned when KEY starts them",
+    "D-404 (5) (#273 7410377580), 2026-12-04: OQ-TG18H-KEY-LEG answered: option (a) of the private R9 brief; R9 is no longer held on it"
    ],
    "blocked_by": [],
-   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0",
+   "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405; scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it",
    "since": "2026-12-02"
   },
   {
@@ -494,10 +495,11 @@
     "CATALOG-GAPS slice (B2, B3) merged in wave v1-journeys-catalog, PR #446, merge 9341078ba (2026-12-04); reviewed head d2e298c36 (branch pkt/JOURNEYS-GREEN-CATALOG-GAPS-R2); B1 waits for OQ-B1-TAX-STOCK",
     "child sessions (D-241), 2026-12-04: BOOKING-DEPOSIT-ISSUED session_017o9EBfodh8vvonCswKdvdt (branch pkt/V1-BOOKING-DEPOSIT-ISSUED), KEY-JOURNEY-K session_017o9EBeLpsg75prkxEpbGNM (branch pkt/V1-KEY-JOURNEY-K)",
     "KEY-JOURNEY-K merged in wave v1-key-journey-k, PR #452, merge 5f4b9555b (2026-12-04), partial: K3 and K4 land (desktop More without KEY, D-402 (7); K3 detector, D-402 (8); K4 at most one), K2 stays red; reviewed head c9dd37f21 (branch pkt/V1-KEY-JOURNEY-K); RETURN #273 7406901172; K2 waits for OQ-KJK-K2-RAIL-LINK",
-    "BOOKING-DEPOSIT-ISSUED (F4) merged in wave v1-booking-deposit-issued, PR #454, merge cc72ffd04 (2026-12-04); reviewed head 76c4e5aad (branch pkt/V1-BOOKING-DEPOSIT-ISSUED; RETURN #273 7406991734, addenda 7407133499 and 7407804185: CI type check of server tests fixed, typing only); owner questions OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT; follow-ups FU-BDI-BOOKING-TIMING-LINK, FU-BDI-ISSUED-LIFECYCLE-SUITE, FU-BDI-WEBHOOK-NOTE"
+    "BOOKING-DEPOSIT-ISSUED (F4) merged in wave v1-booking-deposit-issued, PR #454, merge cc72ffd04 (2026-12-04); reviewed head 76c4e5aad (branch pkt/V1-BOOKING-DEPOSIT-ISSUED; RETURN #273 7406991734, addenda 7407133499 and 7407804185: CI type check of server tests fixed, typing only); owner questions OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT; follow-ups FU-BDI-BOOKING-TIMING-LINK, FU-BDI-ISSUED-LIFECYCLE-SUITE, FU-BDI-WEBHOOK-NOTE",
+    "D-404 (#273 7410377580), 2026-12-04: OQ-B1-TAX-STOCK and OQ-KJK-K2-RAIL-LINK answered with option (a); B1 and K2 are no longer blocked by the owner"
    ],
    "blocked_by": [],
-   "next_action": "F4 (PR #454) and the K slices (PR #452, K3 and K4) are merged; K2 waits for the owner (OQ-KJK-K2-RAIL-LINK); B1 waits for OQ-B1-TAX-STOCK; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90)",
+   "next_action": "Two slices, both unblocked by D-404: (1) B1 spec edit, D-404 (4): journey step B1 drops the per-product tax lines and selects Tracked before filling Stock (Untracked stays the default), named in its commit, two reviews; (2) K2 product change, D-404 (1): remove the desktop rail KEY link (desktop-sidebar.tsx) and amend KON-04 in key-off-nav.test.tsx to match (the rail no longer shows a KEY link when keyDisabled is false; the KEY section still shows where D-402 (7) keeps it), RED first; KON-01 to KON-03 and other tests unchanged. SWP-STORE-FRAME stays NOT READY: it depends on CATALOG-1, which closes only once journey steps B1 and B3 are recorded green (RND-N lines 86-90)",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1082,6 +1084,74 @@
    "aliases": [],
    "next_action": "none: merged in wave v1-booking-pay-method (PR #448); FU-BOOKING-PAY-METHOD-MINORS is tracked separately",
    "since": "2026-12-04"
+  },
+  {
+   "id": "V1-WEB-RUNTIME-ADVISORY-FLOORS",
+   "title": "Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed versions; raise them and pin the floors with a deterministic spec (re-cut of P378a)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS",
+   "head": null,
+   "evidence": [
+    "child session session_017o9EBgLGRwVYemcgzAHg5a (D-241), 2026-12-04: building on branch pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS; R&D done (docs/reconstruction/rnd/RND-H-HYGIENE.md)",
+    "claude WIP: with this row the Claude lane has four rows at stage claimed against its limit of three (_about.wip_limits, D-391); recorded as it is, the limit is not raised"
+   ],
+   "blocked_by": [],
+   "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR",
+   "since": "2026-12-04",
+   "aliases": [
+    "WEB-RUNTIME-ADVISORY-FLOORS",
+    "FU-L-093"
+   ]
+  },
+  {
+   "id": "V1-GUARD-KEY-TOOL-SIGHT",
+   "title": "Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet 3, rules K1 to K7), with K7 widened to nested plan-step writes and AiApprovalItem (FU-KTDH-NESTED-PLAN)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-GUARD-KEY-TOOL-SIGHT",
+   "head": null,
+   "evidence": [
+    "child session session_017o9EBgHNZ6gkWWsTD2FheV (D-241), 2026-12-04: building on branch pkt/V1-GUARD-KEY-TOOL-SIGHT; R&D done (docs/reconstruction/rnd/RND-KTDH-NESTED-PLAN.md)",
+    "server-lane work held by the Claude lane under D-350 (same files as KTDH), as the follow-up row says",
+    "claude WIP: with this row the Claude lane has four rows at stage claimed against its limit of three (_about.wip_limits, D-391); recorded as it is, the limit is not raised"
+   ],
+   "blocked_by": [],
+   "next_action": "child session builds it (RED first, two reviews, RETURN on #273); then a wave PR",
+   "since": "2026-12-04",
+   "aliases": [
+    "GUARD-KEY-TOOL-SIGHT",
+    "FU-KTDH-NESTED-PLAN"
+   ]
+  },
+  {
+   "id": "V1-STATUS-ID-ALIAS",
+   "title": "status.mjs counts work merged under a ledger alias or inside an admitted wave merge, so plan ids built under another id (FU-GENOME-SURFACES-REVENUE, RR-KEY-SAFETY-POLICY) stop reading todo and leave NEXT.md",
+   "lane": "gate",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "claimed",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-STATUS-ID-ALIAS",
+   "head": null,
+   "evidence": [
+    "child session session_017o9EBgtEo1AmnsazxV8eA3 (D-241), 2026-12-04: building on branch pkt/V1-STATUS-ID-ALIAS; R&D done (docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md)",
+    "claude WIP: with this row the Claude lane has four rows at stage claimed against its limit of three (_about.wip_limits, D-391); recorded as it is, the limit is not raised"
+   ],
+   "blocked_by": [],
+   "next_action": "child session builds option B and, under D-404 (3), option D restricted to the packet's write set, with FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); RED first, two reviews, RETURN on #273; then a wave PR",
+   "since": "2026-12-04",
+   "aliases": [
+    "STATUS-ID-ALIAS",
+    "FU-STATUS-SHALLOW-CLONE",
+    "FU-STATUS-GENOME-ID-ALIAS"
+   ]
   }
  ],
  "follow_ups": [
@@ -3340,7 +3410,8 @@
    "lane": "web",
    "size": "S",
    "priority": "P3",
-   "source": "KEY-PASTE-BOX round-2 reviews, 2026-12-04"
+   "source": "KEY-PASTE-BOX round-2 reviews, 2026-12-04",
+   "note": "Owner rulings D-404 (6) (#273 7410377580). Behaviour changes, each RED first: OQ-KPB-01 yes: an ambiguous numeric date (both parts 12 or less, such as 03/04) reads as DD/MM (merged readDate in apps/web/src/components/key/paste-message-box.tsx returns no date when the numbers do not say which is the day, so this is a change); OQ-KPB-02 yes: a bare clock time without am/pm reads as PM when that falls within business hours (merged readTime reads 'h:mm' as 24h and does not read a bare hour, so this is a change; the business-hours source is the packet's to name). No change: OQ-KPB-03 no: the Draft reminder stays on overdue rows only (merged today-blocks.tsx renders it only when the row is overdue). The other minors in the title need no ruling"
   },
   {
    "status": "todo",
@@ -3353,7 +3424,8 @@
    "lane": "web",
    "size": "S",
    "priority": "P3",
-   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04",
+   "note": "Owner rulings D-404 (7) (#273 7410377580). Behaviour change, RED first: OQ-BPM-01 yes: show every pay link when a services-only booking has several (merged order-confirmation.tsx shows only the first token link, bookingResults.find, so this is a change). No change: OQ-BPM-02 yes: the same-tab redirect when there is exactly one pay link is intended (merged book/[slug]/page.tsx opens it with _self); OQ-BPM-03 yes: mixed service-and-product carts stay outside D-244 for v1. The other minors in the title need no ruling"
   },
   {
    "status": "todo",
@@ -3494,7 +3566,7 @@
    ]
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -3507,10 +3579,13 @@
    "size": "S",
    "priority": "P1",
    "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
-   "note": "priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none). Part D waits on OQ-ALIAS-04; OQ-ALIAS-01 and OQ-ALIAS-02 shape its data edits and G-ALIAS-1"
+   "note": "priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none). Part D waits on OQ-ALIAS-04; OQ-ALIAS-01 and OQ-ALIAS-02 shape its data edits and G-ALIAS-1. D-404 (3) (#273 7410377580): OQ-ALIAS-01 to 04 take their defaults, so option D is in scope (restricted to commits that touch a path in the packet's write set, OQ-ALIAS-04), docs waves carry kind: docs in the wave record (OQ-ALIAS-02), and the three phase-6 design packets are done with PR #449 as evidence (OQ-ALIAS-01)",
+   "evidence": [
+    "child session session_017o9EBgtEo1AmnsazxV8eA3 (D-241), 2026-12-04: building on branch pkt/V1-STATUS-ID-ALIAS"
+   ]
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -3523,10 +3598,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
-   "note": "follows OQ-ALIAS-03 (default yes). Priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none; it says the class is more urgent than it looks)"
+   "note": "follows OQ-ALIAS-03 (default yes). Priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none; it says the class is more urgent than it looks). Ruled in by D-404 (3) (OQ-ALIAS-03, #273 7410377580); built with STATUS-ID-ALIAS by its child session",
+   "evidence": [
+    "child session session_017o9EBgtEo1AmnsazxV8eA3 (D-241), 2026-12-04: built with STATUS-ID-ALIAS on branch pkt/V1-STATUS-ID-ALIAS"
+   ]
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
     "state": "done",
@@ -3539,10 +3617,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "R&D RND-H-HYGIENE section 6 (FU-L-093), 2026-12-04",
-   "note": "priority taken from FU-L-093 (the record names none). Independent of RND-F packet 5 (DEP-ADVISORY-REGISTER, FU-L-092): whichever lands second folds the snapshot into the other. Proof also covers the server build and unit suite (undici 7 and tmp reach apps/server)"
+   "note": "priority taken from FU-L-093 (the record names none). Independent of RND-F packet 5 (DEP-ADVISORY-REGISTER, FU-L-092): whichever lands second folds the snapshot into the other. Proof also covers the server build and unit suite (undici 7 and tmp reach apps/server)",
+   "evidence": [
+    "child session session_017o9EBgLGRwVYemcgzAHg5a (D-241), 2026-12-04: building on branch pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS"
+   ]
   },
   {
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": "RND-KTDH-NESTED-PLAN",
     "state": "done",
@@ -3555,7 +3636,10 @@
    "size": "S",
    "priority": "P1",
    "source": "R&D RND-KTDH-NESTED-PLAN (FU-KTDH-NESTED-PLAN) and RND-I-KEY-SURFACE packet 3, 2026-12-04",
-   "note": "Claude lane under D-350 (same files as KTDH). Size S is for K7 and the writers; the rest of K1 to K6 keeps RND-I's sizing. Not in V1-PLAN-RECUT.json or PROGRAMME-PLAN-001 before this row"
+   "note": "Claude lane under D-350 (same files as KTDH). Size S is for K7 and the writers; the rest of K1 to K6 keeps RND-I's sizing. Not in V1-PLAN-RECUT.json or PROGRAMME-PLAN-001 before this row",
+   "evidence": [
+    "child session session_017o9EBgHNZ6gkWWsTD2FheV (D-241), 2026-12-04: building on branch pkt/V1-GUARD-KEY-TOOL-SIGHT"
+   ]
   }
  ],
  "owner_queue": [
@@ -4579,24 +4663,26 @@
    "status": "open"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-B1-TAX-STOCK",
    "question": "Journey step B1: the spec fills a per-product Tax field that D-399 removed, then fills Stock without choosing an inventory mode while new products default to Untracked (CATALOG-1 review). May the spec drop the tax lines and choose Tracked before Stock, or should new products default to Tracked?",
    "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)",
    "blocking": [
     "JOURNEYS-GREEN"
    ],
-   "source": "JOURNEYS-GREEN CATALOG-GAPS child session, 2026-12-04"
+   "source": "JOURNEYS-GREEN CATALOG-GAPS child session, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): option (a): journey step B1 drops the per-product tax lines and selects Tracked before filling Stock; Untracked stays the default for new products"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-TG18H-KEY-LEG",
    "question": "IA-012 A: a second Release 0 required case is affected by the D-402 (1) pin; how may R9 treat it? (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
    "default": "no edit; R9 stops and asks (restrictive, holds now)",
    "blocking": [
     "IA-012-A"
    ],
-   "source": "IA-012 R9 private brief, 2026-12-04"
+   "source": "IA-012 R9 private brief, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): option (a) of the private R9 brief; unblocks IA-012-A R9"
   },
   {
    "status": "open",
@@ -4746,83 +4832,91 @@
    "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-KPB-01",
    "question": "KEY paste box: should an ambiguous numeric date (both parts 12 or less, such as 03/04) be read as day/month?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-KEY-PASTE-BOX-MINORS"
    ],
-   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): yes: an ambiguous numeric date (for example 03/04) is read as DD/MM"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-KPB-02",
    "question": "KEY paste box: should a bare clock time without am/pm be read as PM when that falls within business hours?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-KEY-PASTE-BOX-MINORS"
    ],
-   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): yes: a bare clock time without am/pm is read as PM when that falls within business hours"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-KPB-03",
    "question": "KEY paste box: should the Draft reminder action show on Ready-to-send rows too, not only on overdue rows?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-KEY-PASTE-BOX-MINORS"
    ],
-   "source": "KEY-PASTE-BOX reviews, 2026-12-04"
+   "source": "KEY-PASTE-BOX reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): no: the Draft reminder stays on overdue rows only"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BPM-01",
    "question": "Booking page payment method: when a services-only booking has several pay links, should the page show all of them?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-BOOKING-PAY-METHOD-MINORS"
    ],
-   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): yes: show all pay links when a services-only booking has several"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BPM-02",
    "question": "Booking page payment method: is the same-tab redirect to the single pay link intended?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-BOOKING-PAY-METHOD-MINORS"
    ],
-   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): yes: the same-tab redirect to a single pay link is intended"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BPM-03",
    "question": "Booking page payment method: should mixed service-and-product carts stay outside D-244?",
    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)",
    "blocking": [
     "FU-BOOKING-PAY-METHOD-MINORS"
    ],
-   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+   "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): yes: mixed service-and-product carts stay outside D-244 for v1"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BDI-REBOOK-RELEASE",
    "question": "Public booking deposit: a SENT deposit from a public booking blocks the same customer re-booking the same slot (it fails closed: no web client sends a replace id today, and BDI-07 pins the behaviour). Keep refusing, or release the slot on a re-booking?",
    "default": "keep refusing (restrictive, holds now; BDI-07 pins it). Recommended: the default",
    "blocking": [],
-   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): keep refusing (the default); BDI-07 stays pinned"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BDI-CANCEL-OPEN-DEPOSIT",
    "question": "Public booking deposit: a cancelled booking leaves its unpaid SENT deposit payable (on accrual it stays in receivables; D-26 says nothing moves automatically). Change it automatically on cancel, or leave it to the owner?",
    "default": "no automatic change; the owner voids it by hand (D-26). Recommended: the default",
    "blocking": [],
-   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): leave unpaid deposits untouched on cancel; the owner voids them by hand (the default, D-26)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-KJK-K2-RAIL-LINK",
    "question": "Journey K2 stays red: the desktop rail's KEY link (pinned by KON-04) still counts as a KEY entry outside the header, and D-402 (7) covers only the More menu. (a) remove the desktop rail KEY link and amend KON-04, or (b) let journey K2 accept the rail link and keep KON-04 as is? Touches D-263 and KON-04.",
    "default": "none: owner call; restrictive until ruled (K2 stays red; the rail link and KON-04 stay as they are)",
@@ -4833,39 +4927,44 @@
    "blocking": [
     "JOURNEYS-GREEN"
    ],
-   "source": "KEY-JOURNEY-K RETURN (CONTRADICTION), #273 7406901172, 2026-12-04"
+   "source": "KEY-JOURNEY-K RETURN (CONTRADICTION), #273 7406901172, 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): option (a): remove the desktop rail KEY link and amend KON-04 to match D-263 and D-402 (7); K2 turns green through a product change, not a spec edit"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS-01",
    "question": "Are the three phase-6 design packets (H1-E3-DISPATCH-BOOKING-DESIGN, H1-E4-ENFORCEMENT-DESIGN, KMA-00-CRITERIA-SPEC) done now that their designs merged in PR #449, while the owner questions they raised are open? This is the orchestrator's call under D-403, not the owner's, unless a design is reopened by the answers.",
    "default": "done, with the merge as evidence; the open questions stay in owner_queue and block the dependent build packets through their own rows. Recommended: the default",
    "blocking": [],
-   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): the default: the three phase-6 design packets are done, with PR #449 as evidence"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS-02",
    "question": "Should docs waves (V1-DOCS-P*) carry a ledger row, or a marker in the wave record, so that guard G-ALIAS-1 (every merged wave's packets resolve) can hold?",
    "default": "a kind: docs field in the wave record, with no ledger row needed. Recommended: the default",
    "blocking": [],
-   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): the default: docs waves carry kind: docs in the wave record"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS-03",
    "question": "Should status.mjs refuse to write, and warn under --stdout, when the checkout is a shallow clone, and should CI run status.mjs --check on a full-history checkout?",
    "default": "yes to both, as follow-up FU-STATUS-SHALLOW-CLONE (gate, XS), with a test in a shallow temporary repo. Recommended: the default",
    "blocking": [],
-   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): the default: status.mjs refuses a shallow clone, and CI checks status on full history (FU-STATUS-SHALLOW-CLONE is ruled in)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS-04",
    "question": "May a commit that names no id count for a packet because it is inside an admitted wave merge whose record lists the packet (option D)? It relaxes the rule that a packet is never done without a commit naming it (lib.mjs).",
    "default": "yes, restricted to commits that touch a path in the packet's path-form write set (record section 5). Recommended: the default. If not ruled in, STATUS-ID-ALIAS ships option B alone",
    "blocking": [],
-   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section 7 (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
+   "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): the default: option D, restricted to commits that touch a path in the packet's write set"
   }
  ]
 }
