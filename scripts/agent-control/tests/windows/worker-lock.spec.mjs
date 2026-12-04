@@ -30,6 +30,7 @@ import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import { stopChild } from '../helpers/stop-child.mjs';
+import { readWhileWritten } from '../helpers/shared-file.mjs';
 import {
   makeWorld, cleanup, comment, done, setComments, setTranscripts,
   worker, startWorker, install, tick, invocations,
@@ -43,6 +44,8 @@ const machineLock = (world) => path.join(world.lockRoot, MACHINE_LOCK);
 const repoLock = (world) => path.join(world.root, '.agent-control', '.worker', 'worker.lock');
 const logFile = (world) => path.join(world.root, '.agent-control', '.worker', 'worker.log');
 const logOf = (world) => (fs.existsSync(logFile(world)) ? fs.readFileSync(logFile(world), 'utf8') : '');
+// A poll reads the log while the worker may hold it (EBUSY on Windows): null means "not yet", look again.
+const peekLog = (world) => readWhileWritten(logFile(world));
 // A live worker is stopped within this bound, or the proof fails naming it (V1-FU-CI-WINDOWS-PROOF-HANG).
 const STOP_MS = 30000;
 const stopWorker = (child, world) => stopChild(child, `live worker for ${world.root}`, STOP_MS, { log: logFile(world) });
@@ -80,7 +83,7 @@ async function live(world, ...extra) {
     stop: () => stopWorker(child, world),
   };
   const deadline = Date.now() + 60000;
-  while (!/no unprocessed directive/.test(logOf(world))) {
+  while (!/no unprocessed directive/.test(peekLog(world) ?? '')) {
     if (child.exitCode !== null || Date.now() > deadline) {
       await handle.stop();
       throw new Error(`the live worker did not reach its first idle tick (exit ${child.exitCode})\n${logOf(world)}`);
@@ -278,7 +281,7 @@ test('four workers started at once from four checkouts: exactly one serves the i
       const child = startWorker(w);
       children.push({ child, world: w });
     }
-    const settled = (c) => c.child.exitCode !== null || /no unprocessed directive/.test(logOf(c.world));
+    const settled = (c) => c.child.exitCode !== null || /no unprocessed directive/.test(peekLog(c.world) ?? '');
     const deadline = Date.now() + 90000;
     while (!children.every(settled)) {
       assert.ok(Date.now() < deadline, 'the workers did not settle');
