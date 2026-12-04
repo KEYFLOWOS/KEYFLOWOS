@@ -40,7 +40,7 @@ start with another root.
 - **Two tables.** The usage service writes `AiUsageLog`. The gateway writes the cost table `LLMProviderCost`. A
   call through the door writes one row in each. A direct call writes no usage log row.
 - **Main.** Spend for a cap is the usage log alone (`ai/model-gateway.service.ts:2043-2060`), so the caps do not
-  cover direct calls. Cap enforcement at dispatch is checked in packet A's census. The unmerged P441 branch takes a
+  cover direct calls. The unmerged P441 branch takes a
   `max` over both tables, which undercounts because they hold partly different rows (P441 review, minor 2).
 - **Who it affects.** A business on a capped plan, one that set its own spend cap (D-400), and the platform.
 
