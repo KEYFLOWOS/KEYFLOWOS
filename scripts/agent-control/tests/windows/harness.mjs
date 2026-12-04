@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { ranToEnd } from '../helpers/child-result.mjs';
 
 const WORKER = path.resolve('scripts/agent-control/claude-worker.ps1');
 const STUB_GH = path.resolve('scripts/agent-control/fixtures/stub-gh.ps1');
@@ -162,7 +163,8 @@ function workerEnv(world) {
 }
 
 export function worker(world, ...extra) {
-  const run = spawnSync('powershell', workerArgs(world, extra), { encoding: 'utf8', timeout: 180000, env: workerEnv(world) });
+  // A run that times out (or cannot start) throws, naming it: a hung tick must never read as "nothing happened".
+  const run = ranToEnd(spawnSync('powershell', workerArgs(world, extra), { encoding: 'utf8', timeout: 180000, env: workerEnv(world) }), `worker ${extra.join(' ')} (bounded at 180 s)`);
   return { status: run.status, out: (run.stdout || '') + (run.stderr || '') };
 }
 

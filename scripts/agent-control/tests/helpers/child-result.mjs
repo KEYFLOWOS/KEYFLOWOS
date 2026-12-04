@@ -15,16 +15,16 @@ export function yesNo(run, what) {
   if (run.error) throw new Error(`${what}: the probe gave no answer (${run.error.code || run.error.message})`);
   if (run.status === 0) return true;
   if (run.status === 1) return false;
-  const how = run.status === null ? `signal ${run.signal}` : `exit ${run.status}`;
+  const how = run.status === null ? `signal ${run.signal || 'unknown'}` : `exit ${run.status}`;
   throw new Error(`${what}: the probe gave no answer (${how}): ${String(run.stderr || run.stdout || '').trim()}`);
 }
 
 /**
  * The result of a call that must run to its own end: returned unchanged, or a throw naming the call when it timed
  * out, could not start, or was ended by a signal. Its exit status is then the caller's to assert.
- * RED: returns the result unchanged.
  */
 export function ranToEnd(run, what) {
-  void what;
+  if (run.error) throw new Error(`${what}: did not run to its end (${run.error.code || run.error.message})`);
+  if (run.signal) throw new Error(`${what}: ended by signal ${run.signal}`);
   return run;
 }
