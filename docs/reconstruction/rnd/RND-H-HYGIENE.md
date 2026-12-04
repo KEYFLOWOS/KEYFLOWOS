@@ -17,6 +17,9 @@ Gaps in this record:
 - **FU-L-025** (P3, docs, source S2): "Retire sweep S3 in writing".
 - **FU-L-059** (P2, both, source D-394): "Rename continental-ops to trade-ops (option A of TENANT-NAMED-SURFACES.md),
   old routes and module key kept as aliases, `business_events` rows never rewritten (D-394, OQ-HB-13, D-388)".
+- **FU-L-093** (P1, web, source this record's 2.1): "P378: high runtime dependency advisories on apps/web paths, held
+  back from sweep wave S3 behind a CONTRADICTION; in no ledger or plan, and its branch is stale against today's
+  lockfile". Worked on 2026-12-04 in section 6, with its own second reader.
 
 ## 0. Summary
 
@@ -298,3 +301,193 @@ Verdict: **REVISE**, 2026-12-02. Applied in this revision:
 - Packet 2's write set adds `REST-SCOPE-CENSUS-2026-11-13.md` and `REST-READ-SCOPE-CENSUS.md`; it overlaps in-flight
   IA-012-A, IA-012-B and P443, and is ordered after RND-A packet 2 (receipts read scopes).
 - Product-file count corrected to 48 lines, not 47.
+
+## 6. FU-L-093: P378's high runtime advisories, re-measured (2026-12-04)
+
+Sources, all read on 2026-12-04:
+- code on `origin/main` at `34d98e85c`, with `pnpm install --frozen-lockfile` and pnpm 9.15.0;
+- `pnpm audit --json` and `pnpm audit --prod --json` on that tree (npm's bulk advisory endpoint, live), and two
+  direct reads of the same endpoint for the override floors (package names and versions only);
+- P378's branch `pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING` at `b37b5bc9e` (no branch name contains "P378"; the board
+  row names this branch);
+- the board branch `coord/board` at `066c5e5b2` (rows P302, P305, P317, P378, P400 to P404, P416, P417);
+- #273 comments 7252511660 (the CONTRADICTION), 7252733560 and 7253339011 (P378a R1 RETURN and addendum) and
+  7268687162 (the sweep plan).
+
+No `package.json` or lockfile was changed. The RED below was run in a scratch worktree and not committed.
+
+### 6.1 Evidence
+
+**P378's high advisories are all closed on main.** `pnpm audit --audit-level high` exits 0 at `34d98e85c`.
+
+| Measure at `34d98e85c` | critical | high | moderate | low |
+|---|---|---|---|---|
+| `pnpm audit` (all workspaces, dev included) | 0 | 0 | 49 | 6 |
+| `pnpm audit --prod` | 0 | 0 | 40 | 4 |
+
+Each high that the P378 board row named (P302 R2 review B, 2026-11-29), with what main resolves today:
+
+| Package (P378 version) | Advisory (high unless marked) | Path | Runtime or dev | Fixed | Main resolves | Held by |
+|---|---|---|---|---|---|---|
+| prosemirror-view (<1.42.3) | GHSA-c8x8-7fp4-3x9w | web > @tiptap/pm | runtime | 1.42.3 | 1.44.0 | override `prosemirror-view: ^1.42.3` |
+| markdown-it (14.x) | GHSA-r7fv-28h4-cvq7, GHSA-gfr2-rv44-r23c | web > @tiptap (markdown) | runtime | 14.3.3 | 14.3.3 | override `^14.3.3` |
+| linkify-it (5.0.0) | GHSA-22p9-wv53-3rq4, GHSA-v245-v573-v5vm | via markdown-it | runtime | 5.0.2 | 5.0.2 | override `^5.0.2` |
+| lodash 4.17.23 | GHSA-r5fr-rjxr-66jc | web > recharts | runtime | above 4.17.23 | 4.18.1 | override `^4.18.0` |
+| zod 3.25.76 | GHSA-mrhx-c7xc-m3w5 | web direct | runtime | 4.6.6 | 4.6.7 | P305d (`da51b513a`, PR #376); pinned by `dep-high-p305d.spec.mjs` |
+| undici 6.25.0 (6 highs per P378; 5 today) | GHSA-rfgv-xxqx-mfg5, -xjj6-f33q-929c, -2m5v-pch6-74hx, -qrxm-fqhp-jwvm, -vxpw-j846-p89q | web > isomorphic-dompurify > jsdom | runtime | 6.29.1 | 6.29.1 (6.x), 7.30.2 (jsdom 29's line), 8.14.0 | overrides `undici@<7.0.0`, `undici@>=7.0.0 <7.16.0`, `undici@^8` |
+| brace-expansion | GHSA-3jxr-9vmj-r5cp, -mh99-v99m-4gvg, -rgw5-rvv9-x895, -6j4f-fj2g-mc7p, -qhr7-859c-m2p7 | via exceljs and minimatch | runtime and dev | 1.1.20 / 2.1.6 / 5.0.11 | 1.1.22, 2.1.8, 5.1.0 | three ranged overrides |
+| tmp | GHSA-ph9p-34f9-6g65 | web > exceljs | runtime | 0.2.6 | 0.2.7 | override `tmp: ^0.2.6` |
+| source-map-js 1.2.1 | GHSA-68fv-2mgg-jv7q | via css-tree (P378 row) | runtime (build) | 1.2.2 | 1.2.4 | override `source-map-js@>=1.0.0 <1.2.2` |
+| browserslist | GHSA-c83g-rgw3-j3cx, GHSA-73wf-gq98-2v4g | next > styled-jsx (P378 row) | runtime (build) | 4.28.7 | 4.29.6 | override `^4.28.7` |
+| vitest 2.1.9 (critical) | GHSA-5xrq-8626-4rwp | web dev | dev | 3.2.6 | 3.2.7 | web `devDependencies` |
+| tinypool 1.1.1 (2 critical) | — | via vitest | dev | 2.x | 2.2.0 | override `^2.1.2` |
+| vite 5.4.21 | GHSA-587h-7wmj-h5pm | via @vitejs/plugin-react | dev | 6.4.4 | 6.4.6 | — |
+| flatted, js-yaml, form-data | (P400's list) | eslint, jsdom 24 | dev | — | 3.4.4; 3.15.2 and 4.3.2; 4.0.6 | overrides |
+
+The overrides first appear on main in the merge of PR #359 (`49c9914d2`, wave M133, 2026-11-29: the P305 triage) by
+`git log -S` on `package.json` in this clone. P302 (merged in wave M55a) closed sanitize-html, @sentry/nextjs and jspdf, the
+three criticals of the CONTRADICTION; P303 closed the server's. P305a to P305d took the repository's highs from 98 to
+0 (board row P305), and P317b (`15215f3ec`, PR #376) then made the audit blocking.
+
+**Why main is green: no allowlist, the advisories are closed.** Security Scan runs `pnpm audit --audit-level high`
+with no ignore flag (`.github/workflows/ci-cd.yml:313-318`) and fails the job on any non-zero exit
+(`ci-cd.yml:386-427`, P317b, D-331). Within the pnpm workspace nothing could hide a finding: the root `package.json` has
+`pnpm.overrides` and `patchedDependencies` but no `auditConfig` (`ignoreCves` or `ignoreGhsas`); `pnpm-workspace.yaml`
+lists only the packages; the root `.npmrc` sets only `prod=false`. The job is honest at high for the pnpm workspace, including dev paths.
+The npm lockfile `artifacts/mockup-sandbox/package-lock.json` is outside `pnpm audit` (FU-L-092 covers it).
+
+**What is not honest: two override floors sit inside live high advisories.** On main the fix for two lines is held
+only by the lockfile. The override's own floor, and the parent's declared range, still admit a vulnerable version:
+
+| Line | Override on main (`package.json` `pnpm.overrides`) | Parent's declared range | High advisories at the floor (npm, 2026-12-04) | Resolved |
+|---|---|---|---|---|
+| tmp (web > exceljs; also apps/server > exceljs) | `"tmp": "^0.2.6"` | exceljs 4.4.0: `^0.2.0` | GHSA-7c78-jf6q-g5cm (`>=0.2.6 <0.2.7`) | 0.2.7 |
+| undici 7 (web > isomorphic-dompurify > jsdom 29.1.1; apps/server > @e2b/code-interpreter 2.6.1 > e2b 2.35.1; jsdom 29 as vitest's peer, dev) | `"undici@>=7.0.0 <7.16.0": "^7.16.0"` | jsdom 29.1.1: `^7.25.0`; e2b 2.35.1: `^7.28.0` | 9 highs at 7.16.0, the last fixed in 7.30.1 (GHSA-4w7w-5xrc-9h26, -2m5v-pch6-74hx, -qrxm-fqhp-jwvm, and -f269, -vrm6, -v9p9, -4cwx, -rfgv, -vxpw); 6 at jsdom's 7.25.0 and 5 at e2b's 7.28.0 | 7.30.2 |
+
+The floors match earlier fixes (tmp's GHSA-ph9p-34f9-6g65, fixed in 0.2.6); later advisories moved the fix up
+(publication dates not verified here: GitHub's advisory API is refused in this session). Today the audit is clean because the lockfile
+resolves 0.2.7 and 7.30.2. A lockfile regenerated with dedupe to an older copy, or a `pnpm install` with a resolution
+cache, may land on 0.2.6 or 7.25 to 7.30.0, inside the range that both the override and the parent declare. The live
+audit would then turn the next CI run red, so this is not an open advisory. It is a floor that does not say what
+the packet that wrote it meant, and no deterministic check pins it: no spec names the tmp or undici advisories
+(`git grep` on main). P378's zod id is pinned by `scripts/security/tests/dep-high-p305d.spec.mjs:7,51`, and vitest's id
+appears only in `apps/server/src/core/config/dev-tooling-deps-p304.spec.ts`.
+
+The undici 7 override does not reach jsdom at all. pnpm applies a ranged selector only when the range the dependency
+asks for falls inside it. In a scratch project (pnpm 9.15.0, `--lockfile-only`), `"undici@>=7.0.0 <7.16.0": "7.16.0"`
+leaves a `^7.25.0` dependency at 7.30.3, while `"undici@>=7.0.0 <8.0.0": "7.16.0"` forces 7.16.0. So jsdom's undici
+on main is held only by jsdom's `^7.25.0` and the lockfile, and raising that key's value alone would change nothing.
+The GREEN below changes the selector and checks `pnpm why undici`, not only the value.
+
+**The P378 trail.**
+- Branch `pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING` at `b37b5bc9e` (2026-11-29): 10 commits ahead, 832 behind main.
+  It changes `package.json`, `pnpm-lock.yaml` and two tests: `apps/web/src/lib/__tests__/patched-web-advisories.test.ts`
+  (P378a's per-line pin: override floor, lockfile and installed version) and `tiptap-runtime.test.ts` (TT-01 to 04,
+  the behaviour pin P402 names). Neither test is on main. Its overrides conflict with main's (it predates P305), so it
+  cannot be merged; it can only be retired.
+- The CONTRADICTION (#273 7252511660) asked whether to widen P378a R1 to the in-range criticals (sanitize-html,
+  @sentry/nextjs) and moderates, and to file jspdf. The addendum 7253339011 cites "the ruling on CONTRADICTION
+  7252511660, option (c)", which is not itself in #273. The addendum fixed fflate, baseline-browser-mapping and
+  @babel/core on the branch. The sweep plan (#273 7268687162) then held P378 for "a re-scope, since P303-P305c
+  already cover part of it". It was never re-scoped, and the board row stays `returned`.
+- Its follow-up rows: P400 (dev and test, `deferred to R2`) has no high or critical left on main (vitest 3.2.7,
+  tinypool 2.2.0, vite 6.4.6), only moderates. P401 (zod 4) was done by P305d, yet its row is still `open`. P402,
+  P403, P404, P416 and P417 are moderates.
+- `BUILD-MAP-001.md` has no P378 entry in section (g) or anywhere else. P378 appears only in `WORK-LEDGER.json` and
+  this record.
+
+**Residual moderate and low advisories on web and root runtime paths** (`pnpm audit --prod`; out of FU-L-093's high
+scope, listed for FU-L-092):
+- @tiptap/core 2.27.2, GHSA-cp6q-959q-f8rh (moderate). npm now reports it fixed in **2.27.3**, inside the web's
+  `^2.11.0`. P402's premise ("fixed only in 3.30.4, the tiptap 3 migration") is stale.
+- uuid 9.0.1 via exceljs, GHSA-w5hq-g745-h8pq (moderate; fixed 11.1.1, outside exceljs's range; P403).
+- fflate 0.8.2 via jspdf (moderate; fix 0.8.3 in range).
+- baseline-browser-mapping 2.9.19 (moderate; 2.11.0 in range, the root override's `^2.8.32` floor is too low).
+- @babel/core 7.29.0 (low; 7.29.6 in range).
+  These three are the ones P378's addendum had already fixed on its branch.
+- glob 13.0.6 and minimatch 10.2.5 via the root's @sentry/nextjs bundler plugin (P416, P417); terser 5.47.1 via
+  webpack (moderate).
+- qs 6.15.1 via the root's @sentry/nestjs (server's path).
+
+### 6.2 Root cause
+
+- P378 was cut on 2026-11-29 from one `pnpm audit` read. Within hours P305a to P305d fixed the same lines across the
+  repository with their own overrides, and P378's branch was not rebased or retired. Two trackers did the same work,
+  and the board row was never closed (the class that section 2.1's BOARD-REFRESH guard covers).
+- The P305 overrides were written as "floor = the first fixed version known that day". Nothing re-checks a floor when
+  a new advisory moves the fix up: the live audit only checks the resolved version. P378a's per-line pin (floor,
+  lockfile, installed) was the check that would have caught it, and it stayed on the unmerged branch.
+
+### 6.3 Prior art
+
+- Inside:
+  - `scripts/security/tests/dep-high-p305d.spec.mjs` (lockfile and workspace-floor pin for zod and deepmerge-ts);
+  - `dep-tar.spec.mjs`, `dep-ws.spec.mjs`, `dep-cross-spawn.spec.mjs` and `dep-dompurify.spec.mjs` (one pin per line);
+  - P378a's `patched-web-advisories.test.ts` on the stale branch (floor, lockfile, installed);
+  - RND-F packet 5 `DEP-ADVISORY-REGISTER` (FU-L-092), whose (b) is the general form of this check: no override
+    targets a range a snapshot high advisory covers, on a committed snapshot fixture;
+  - RND-F packet 1's watchdog W4 (live advisory read, hourly).
+- Outside:
+  - pnpm `overrides`, with version-ranged selectors: <https://pnpm.io/package_json#pnpmoverrides>;
+  - npm's bulk advisory endpoint, the source `pnpm audit` reads:
+    <https://docs.npmjs.com/cli/v10/commands/npm-audit#audit-endpoints>;
+  - OWASP's guidance on vulnerable and outdated components (A06:2021), which asks for continuous inventory, not
+    one-off fixes: <https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/>.
+
+### 6.4 Options
+
+| Option | What | Risk |
+|---|---|---|
+| (1) Upgrade within the parents' ranges only | Nothing to do: the lockfile already resolves 0.2.7 and 7.30.2 | Leaves the two floors admitting vulnerable versions; a pass that proves less than it claims (D-331 (3)) |
+| (2) Raise the two override floors, with a deterministic pin (recommended) | `tmp` to `^0.2.7`; undici 7 under a selector that covers every 7.x consumer, at `^7.30.1`; a spec over a committed snapshot of P378's high ranges | A lockfile change limited to the `overrides:` block (no resolved version moves). A new advisory still needs a new snapshot row, and W4 or the live audit finds it |
+| (3) Replace the dependencies | exceljs (tmp, uuid 9) and isomorphic-dompurify (jsdom, undici) out of the web | Much larger (export round-trips, server-side sanitising); no high is open today to justify it |
+| (4) Register with an exit date | List the two lines as accepted until a date | Nothing to accept: the fix exists and is in range. A register entry for a fixable high would be an exemption without a ruling (D-331 (3)) |
+
+### 6.5 Recommendation: packet `WEB-RUNTIME-ADVISORY-FLOORS` (option 2)
+
+| Field | Value |
+|---|---|
+| Id | `WEB-RUNTIME-ADVISORY-FLOORS` (FU-L-093, re-cut of P378a; supersedes P378) |
+| Lane | web (dependency overrides at the root; the Claude lane, which held P378) |
+| Size | XS |
+| RED (fails on main) | `scripts/security/tests/dep-web-runtime-p378.spec.mjs` (node:test, deterministic, no network). It reads a committed snapshot of npm's high advisory ranges for P378's lines (2026-12-04, package names, ids and ranges only) and checks: (a) each line is held by a root override; (b) no override floor for those lines is inside a snapshot high range; (c) no lockfile-resolved version is; (d) over a committed fixture of each consumer's declared range (jsdom 29.1.1 `undici ^7.25.0`, e2b 2.35.1 `undici ^7.28.0`, exceljs 4.4.0 `tmp ^0.2.0`), the floor that actually reaches the consumer (the override's floor when the declared range lies inside the selector, pnpm's rule; otherwise the declared range's minimum) is outside every snapshot high range. Negative controls: a fixture floor inside a range must fail (b), and a value-only raise of the `<7.16.0` key must fail (d). Proven on main in a scratch worktree, (b) and (d) fail, (a) and (c) pass (`# pass 2 # fail 2`): `'undici@>=7.0.0 <7.16.0 -> ^7.16.0: floor 7.16.0 is inside GHSA-f269-vfmq-vjvj, GHSA-vrm6-8vpv-qv8q, GHSA-v9p9-hfj2-hcw8, GHSA-4cwx-7wf7-3272, GHSA-rfgv-xxqx-mfg5, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm, GHSA-vxpw-j846-p89q'`, `'tmp -> ^0.2.6: floor 0.2.6 is inside GHSA-7c78-jf6q-g5cm'`, `'jsdom@29.1.1 -> undici ^7.25.0: effective floor 7.25.0 is inside GHSA-4cwx-7wf7-3272, ...'` (6 ids), `'e2b@2.35.1 -> undici ^7.28.0: effective floor 7.28.0 is inside ...'` (5 ids) and `'exceljs@4.4.0 -> tmp ^0.2.0: effective floor 0.2.6 is inside GHSA-7c78-jf6q-g5cm'`. In copies of the tree: tmp raised and the undici key's value only raised gives `# pass 3 # fail 1` ((d) still fails for jsdom and e2b, the no-op caught); tmp raised and the undici selector re-keyed to `>=7.0.0 <8.0.0` at `^7.30.1` gives `# pass 4 # fail 0` |
+| GREEN | `tmp` override `^0.2.7`. undici 7 re-keyed to a selector that covers jsdom's `^7.25.0` and e2b's `^7.28.0` (for example `undici@>=7.0.0 <8.0.0`) at `^7.30.1`, with (d) green and `pnpm why -r undici` showing both copies held by it. Resolved versions unchanged (tmp 0.2.7, undici 7.30.2): no `resolution` or version line changes in `pnpm-lock.yaml`, only `overrides:` and registry metadata (the reviewer's `--lockfile-only` run also added a `deprecated:` note under `@sentry/cli@2.58.5`). `pnpm install --frozen-lockfile` and `pnpm audit --audit-level high` exit 0. The spec runs in Security Scan's `Security script specs` step (`ci-cd.yml:330-333`, every `scripts/security/tests/*.spec.mjs`) and `pnpm test:security`. Paperwork: board P378 closed as superseded (highs closed on main by P305 and P302); the branch `pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING` retired, not merged; P401 closed (P305d); P400 restated as moderates only; P402 updated (2.27.3 in range). The board and ledger lines go through H1-S1-SWEEP-RECONCILE and BOARD-REFRESH |
+| Proof level | Deterministic spec, plus `pnpm install --frozen-lockfile`, `pnpm audit --audit-level high`, and the web suite and build plus the server build and unit suite (undici 7 and tmp also reach apps/server), because the lockfile is touched |
+| Rulings | D-331 (no false green: the floor must say what it claims; the high level stays blocking); P317b; D-332 (2); D-175 and S0-DEPENDABOT-FREEZE (the freeze holds non-security updates; this is a security floor that moves no resolved version, so it falls under the exception); D-398 |
+| Not in it | The moderates (6.1's list) go to FU-L-092 / RND-F packet 5's per-advisory register. Two facts for that register: @tiptap/core 2.27.3 fixes P402's advisory inside 2.x, so the tiptap 3 major that S0-DEPENDABOT-FREEZE holds is not needed for it; and P378's addendum already has in-range fixes for fflate, baseline-browser-mapping and @babel/core. Packet 5's measure of pins inside a high range ("1, `tar`") is stale: tar is fixed and this record finds two (tmp, undici 7), so its count is refreshed when it is cut |
+| Order | Independent of RND-F packet 5. If packet 5 lands first, its snapshot fixture takes these rows and this spec folds into its (b). If this packet lands first, packet 5's (b) seeds from this spec's snapshot |
+
+### 6.6 Guard
+
+| Class | Guard | Fails when | Measured today |
+|---|---|---|---|
+| A high advisory on any path, including web runtime | Security Scan `pnpm audit --audit-level high`, blocking (existing, `ci-cd.yml:313-318, 386-427`) | Any high or critical, at the next CI run on a PR, merge group or main push | 0 high, 0 critical |
+| A high published between runs | RND-F packet 1 W4 (hourly live read, its own issue) | A high or critical on any tracked lockfile | Not on main (packet 1 open) |
+| An override floor inside a high range (fix held only by the lockfile) | This packet's spec, then RND-F packet 5 (b) for every override | A floor, or a resolved version, inside a snapshot high range | 2 floors (tmp, undici 7) |
+| A high left unregistered | D-331 (3) with packet 5's register: a high is fixed, never accepted, unless the owner rules an exemption; the register records any such exemption with an exit | An override key without a register entry, or a high with no fix or ruling | 63 override keys unlisted (packet 5's count) |
+| Work lost between trackers (P378 and its rows) | BOARD-REFRESH's import check (section 4) | An open board row with no ledger row or retirement | P378, P400 to P404, P416, P417 open on the board |
+
+### 6.7 Owner question
+
+None. D-331 settles that a fixable high is fixed rather than registered. The freeze exception settles whether a
+security floor may land. Whether P378's work is lost is answered here: P305 and P302 did it on main.
+
+### Second reader (FU-L-093)
+
+Verdict: **REVISE**, 2026-12-04 (independent reviewer subagent; it re-ran the audits, the bulk endpoint, the pnpm
+selector experiment and the RED in its own scratch worktree, and checked the board rows, the branch and the #273
+comments). No BLOCKER. It confirmed the core finding: P378's highs are closed on main, there is no allowlist, two floors
+sit inside live high ranges, option 2 is right, the rulings say what the record claims, "no owner question" is
+justified, the tiptap 2.27.3 fix is real, and nothing public-unsafe is written. Applied in this revision:
+- MAJOR: the RED passed on the no-op fix (raising only the `<7.16.0` key's value). Check (d) added: the floor that
+  reaches each consumer, over a fixture of declared ranges. Re-proven: main `# pass 2 # fail 2`, value-only raise
+  `# pass 3 # fail 1`, re-keyed `# pass 4 # fail 0`.
+- MAJOR: undici 7 (e2b 2.35.1, `^7.28.0`) and tmp (exceljs) also reach apps/server; both consumers named, and the
+  server build and unit suite added to the proof level.
+- MINOR: 9 undici highs at the 7.16.0 floor, not 7 (GHSA-vrm6-8vpv-qv8q and GHSA-v9p9-hfj2-hcw8 added).
+- MINOR: the spec census corrected (zod's id is pinned by `dep-high-p305d.spec.mjs`; the vitest spec's path fixed).
+- MINOR: the lockfile claim narrowed to "no resolution or version line changes".
+- MINOR: "nothing could hide a finding" limited to the pnpm workspace; the sandbox npm lockfile named.
+- MINOR: the unverified publication-date claim softened.
+- NIT: `ci-cd.yml` lines corrected to 313-318 and 386-427; undici 6 count "6 per P378, 5 today"; RND-F packet 5's
+  stale pin count noted.
