@@ -1112,3 +1112,32 @@ describe("minors review round 2: the first time that reads is the one, and a ref
     expect(readBookingWhen("can we do the party at 5 june?", wed).date).toBe("2027-06-05");
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* FU-KEY-PASTE-BOX-MINORS lane review B-1                             */
+/* ------------------------------------------------------------------ */
+
+describe("lane review B-1 (D-404 OQ-KPB-02): when both halves are inside the hours, PM wins", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  const all = (open: string, close: string) =>
+    Object.fromEntries(["sun", "mon", "tue", "wed", "thu", "fri", "sat"].map((d) => [d, { open, close }]));
+  it.each([
+    ["at 1", all("12:00", "02:00"), "13:00"],
+    ["at 10", all("10:00", "23:00"), "22:00"],
+    ["at 9", all("08:00", "21:30"), "21:00"],
+    ["at 6", all("06:00", "20:00"), "18:00"],
+    ["6:30", all("06:00", "20:00"), "18:30"],
+    ["at 1:15", all("12:00", "02:00"), "13:15"],
+    // 12: noon when inside, also when midnight is inside too.
+    ["at 12", all("10:00", "02:00"), "12:00"],
+    ["12:30", all("10:00", "02:00"), "12:30"],
+    // Only the written half inside: as written.
+    ["at 10", all("09:00", "18:00"), "10:00"],
+    ["at 1", all("18:00", "02:00"), "01:00"],
+    // Explicit forms are as written.
+    ["at 10am", all("10:00", "23:00"), "10:00"],
+    ["at 09:00", all("08:00", "21:30"), "09:00"],
+  ])("%s", (text, hours, time) => {
+    expect(readBookingWhen(text, wed, hours).time).toBe(time);
+  });
+});
