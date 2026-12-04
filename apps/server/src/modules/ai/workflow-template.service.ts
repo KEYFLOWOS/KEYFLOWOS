@@ -1,7 +1,10 @@
-import { Injectable, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PlannerService } from './planner.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { resolveKeyToolSight } from './key-tool-sight';
+import { getToolByName } from './flow-tool-registry';
+import { V1_HIDDEN_MODULES, type V1HiddenModule } from '@keyflow/shared';
 
 export interface WorkflowTemplate {
   key: string;
@@ -112,19 +115,53 @@ export class WorkflowTemplateService {
     if (!template) throw new Error(`Workflow template '${templateKey}' not found`);
 
     // Resolve dependencies: convert dependsOnOrders (1-based) to step IDs
-    const stepsWithDeps = template.steps.map((step, idx) => ({
+    const stepsWithDeps = template.steps.map((step) => ({
       ...step,
       dependsOn: [] as string[], // Will be populated after creation
     }));
 
     // Build input payloads with overrides
-    const resolvedSteps = stepsWithDeps.map(step => {
+    const payloadSteps = stepsWithDeps.map(step => {
       const payload = { ...step.inputPayload };
       if (overrides?.contactId) payload.contactId = overrides.contactId;
       if (overrides?.projectId) payload.projectId = overrides.projectId;
       if (overrides?.amount) payload.amount = overrides.amount;
       return { ...step, inputPayload: payload };
     });
+
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a step whose tool this business does not see (a module v1
+    // hides from it, or a v1 removal) is not stored, and neither is a step that depends on a dropped one (followed to
+    // a fixed point). A template with no step left answers 400. A tool name the registry does not list is dropped
+    // when its step's module is one v1 hides and the business does not see in full; in a v1 core module it is left as
+    // it is (FU-WORKFLOW-TEMPLATE-TOOLS decides those).
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
+      onReadFailure: (part, error) =>
+        this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
+    });
+    const dropped = new Set<number>();
+    for (let changed = true; changed; ) {
+      changed = false;
+      for (const step of payloadSteps) {
+        if (dropped.has(step.order)) continue;
+        // The executor runs `toolName ?? action`, so a step with no tool is judged by its action (review round 1).
+        const runs = step.toolName ?? step.action;
+        let refused = runs ? toolSight.invocationRefusal(runs, step.inputPayload) !== null : false;
+        // A tool the registry does not list has no known effect, so in a module v1 hides it needs the module's full
+        // sight (review round 2); unregistered names in a v1 core module are left to FU-WORKFLOW-TEMPLATE-TOOLS.
+        const hidden = step.module ? (V1_HIDDEN_MODULES as readonly V1HiddenModule[]).find((m) => m.key === step.module) : undefined;
+        if (!refused && step.toolName && !getToolByName(step.toolName) && hidden && toolSight.moduleSight(hidden) !== 'full') {
+          refused = true;
+        }
+        if (refused || step.dependsOnOrders.some((o) => dropped.has(o))) {
+          dropped.add(step.order);
+          changed = true;
+        }
+      }
+    }
+    const resolvedSteps = payloadSteps.filter((step) => !dropped.has(step.order));
+    if (resolvedSteps.length === 0) {
+      throw new BadRequestException(`Workflow template '${template.name}' has no step this business can use`);
+    }
 
     const maxRiskTier = resolvedSteps.reduce((max, s) => Math.max(max, s.riskTier), 1);
 

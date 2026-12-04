@@ -2040,7 +2040,10 @@ describe('W6-BRIEFINGS-SCOPE (D-63): the end-of-day and daily briefings follow t
         ],
       });
       // The leads the CRM scan finds are the suite's three live contacts (status LEAD, never contacted).
-      // The bookings scan finds the week empty (one calendar card); nothing else is seeded.
+      // The bookings scan finds the week empty, but its only card names draft_campaign_bundle, a marketing write tool
+      // this business does not see (no marketing rows; marketing rows give 'read' only), so GUARD-KEY-TOOL-SIGHT
+      // (FU-KTDH-NESTED-PLAN, D-399) stores no such card: the case is re-pointed, never weakened, and asserts it is
+      // absent below. Nothing else is seeded.
 
       type Card = { module: string; title: string; args: Record<string, any> };
       const keyOf = (card: Card): string => {
@@ -2054,17 +2057,18 @@ describe('W6-BRIEFINGS-SCOPE (D-63): the end-of-day and daily briefings follow t
         const body = res.body as { planId: string; totalCards: number; highImpactCards: number; totalAtStake: number; cards: Card[] };
         return { body, keys: body.cards.map(keyOf).sort(), text: JSON.stringify(body) };
       };
-      const ALL = ['inv:v84a-INV-OD1', 'inv:v84a-INV-OD2', `lead:${ID.cPriv}`, `lead:${ID.cTeam}`, `lead:${ID.cStaff}`, 'bookings'].sort();
+      const ALL = ['inv:v84a-INV-OD1', 'inv:v84a-INV-OD2', `lead:${ID.cPriv}`, `lead:${ID.cTeam}`, `lead:${ID.cStaff}`].sort();
 
       // The first call of the day writes the briefing (the business's, run as the owner, D-93) and answers it.
       const first = await read(ID.staffRevNone);
-      const revNoneKeys = [`lead:${ID.cTeam}`, 'bookings'].sort();
+      const revNoneKeys = [`lead:${ID.cTeam}`].sort();
       expect(first.keys, 'staffRevNone (written briefing): cards').toEqual(revNoneKeys);
-      expect(first.body.totalCards).toBe(2);
+      expect(first.body.totalCards).toBe(1);
       expect(first.body.totalAtStake).toBe(0);
       const plan = await db.aiPlan.findUnique({ where: { id: first.body.planId }, select: { businessId: true, userId: true, steps: { select: { id: true } } } });
       expect(plan).toMatchObject({ businessId: ID.bizA, userId: ID.owner });
       expect(plan.steps).toHaveLength(ALL.length);
+      expect(await db.aiPlanStep.count({ where: { planId: first.body.planId, toolName: 'draft_campaign_bundle' } }), 'the hidden campaign card is not stored').toBe(0);
 
       // OWNER control: the stored briefing, every card (numbers, totals and contacts included).
       const owner = await read(ID.owner);
@@ -2082,8 +2086,8 @@ describe('W6-BRIEFINGS-SCOPE (D-63): the end-of-day and daily briefings follow t
         // crm_view 'owned', revenue read: its own contact's invoice and lead only.
         ['staffOwned', ID.staffOwned, ['inv:v84a-INV-OD2', `lead:${ID.cStaff}`].sort()],
         // view-all ADMIN: not the cards of the PRIVATE contacts it may not open.
-        ['admin', ID.admin, ['inv:v84a-INV-OD1', `lead:${ID.cTeam}`, 'bookings'].sort()],
-        // crm 'none': no card naming a contact (every invoice card names one), no bookings read.
+        ['admin', ID.admin, ['inv:v84a-INV-OD1', `lead:${ID.cTeam}`].sort()],
+        // crm 'none': no card naming a contact (every invoice card names one).
         ['staffCrmNone', ID.staffCrmNone, []],
       ];
       for (const [name, user, keys] of expected) {

@@ -14,8 +14,11 @@
  *     KEY-CORTEX-TOOL-SIGHT's), the planner prompt (`IntentParserService`);
  *   - executors: `FlowOrchestratorService.executeToolAction`, `KeyCortexToolRegistryService.execute`, and the KEY
  *     action boundary's `prepare` and `admit`;
- *   - writers: `KeyActionProposalService.create`, the boundary's proposal (`prepare`), and the plan-step writers
- *     (`PlannerService`, `FeedbackLoopService`, `JourneyOrchestratorService`, `KeyCortexPlannerService`).
+ *   - writers: `KeyActionProposalService.create`, the boundary's proposal (`prepare`), the plan-step writers
+ *     (`PlannerService`, `FeedbackLoopService`, `JourneyOrchestratorService`, `KeyCortexPlannerService`,
+ *     `MorningBriefingService.generateBriefing`, `WorkflowTemplateService.instantiateWorkflow`), the legacy approval
+ *     item (`AiOversightService.createApprovalItem`) and the plan executor's step check. The writer set is not this
+ *     list: it is the K7 census (`key-tool-sight-writers-census.spec.ts`), read from the code and the Prisma schema.
  *
  * COST AND FRESHNESS (RND-I-KEY-SURFACE I-6). A turn resolves the sight once and passes it down
  * (`KeyDispatchAction.toolSight`). The answer can shrink as well as grow (a delete takes a business off a module's
@@ -35,7 +38,9 @@ import type { PrismaService } from '../../core/prisma/prisma.service';
 import { LegacyModulesService } from '../identity/legacy-modules.service';
 import {
   v1HiddenModuleForTool,
+  v1ToolArgumentRefusalReason,
   v1ToolNeedsSight,
+  v1ToolRefusalReason,
   v1ToolRefusalReasonForInvocation,
   v1ToolSightRefusal,
 } from './v1-tool-allowlist';
@@ -97,7 +102,7 @@ export function keyToolSightOf(
     refusal,
     offered: (toolName: string) => refusal(toolName) === null,
     invocationRefusal: (toolOrActionName: string | null | undefined, payload?: unknown) =>
-      v1ToolRefusalReasonForInvocation(toolOrActionName, payload, undefined, undefined, (name) => refusal(name)),
+      v1ToolRefusalReasonForInvocation(toolOrActionName, payload, undefined, undefined, (name, args) => refusal(name, args)),
   });
 }
 
@@ -266,7 +271,15 @@ export async function keyToolSightInvocationRefusal(
   given?: KeyToolSight | null,
   options?: ResolveKeyToolSightOptions,
 ): Promise<string | null> {
-  const unconditional = v1ToolRefusalReasonForInvocation(toolOrActionName, payload);
+  // The unconditional removals and the argument gates of every name the invocation carries, with its arguments
+  // (GUARD-KEY-TOOL-SIGHT, review round 2: a wrapped tool's gated argument is refused as a direct one is).
+  const unconditional = v1ToolRefusalReasonForInvocation(
+    toolOrActionName,
+    payload,
+    undefined,
+    undefined,
+    (name, args) => v1ToolRefusalReason(name) ?? v1ToolArgumentRefusalReason(name, args),
+  );
   if (unconditional) return unconditional;
   const needsSight =
     v1ToolRefusalReasonForInvocation(toolOrActionName, payload, undefined, undefined, (name) =>

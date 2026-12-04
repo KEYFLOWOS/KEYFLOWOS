@@ -8,7 +8,7 @@ import { AiExecutionLogService } from './ai-execution-log.service';
 import { PlannerService } from './planner.service';
 import { AiOversightService } from './ai-oversight.service';
 import { AiUsageService } from './ai-usage.service';
-import { keyToolSightRefusal } from './key-tool-sight';
+import { keyToolSightInvocationRefusal } from './key-tool-sight';
 
 export interface FeedbackContext {
   businessId: string;
@@ -106,9 +106,13 @@ export class FeedbackLoopService {
 
     // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): a suggested step for a tool this business does not see (or a v1
     // removal) is not stored, so it is never shown, approved or run.
-    const suggestedTool = analysis.suggestedNextStep?.toolName;
-    const suggestionRefused = suggestedTool
-      ? await keyToolSightRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep?.inputPayload)
+    // GUARD-KEY-TOOL-SIGHT (review round 7): judged as the plan executor judges it, `toolName ?? action` with every
+    // tool its arguments carry (wrappers included).
+    // An empty name is no name (review round 8), and a suggestion is always judged: with no name the payload is still
+    // walked for the tools it carries.
+    const suggestedTool = analysis.suggestedNextStep?.toolName || analysis.suggestedNextStep?.action || null;
+    const suggestionRefused = analysis.suggestedNextStep
+      ? await keyToolSightInvocationRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep.inputPayload)
       : null;
     if (suggestionRefused) {
       this.logger.log(`Suggested step ${suggestedTool} not added to plan ${ctx.planId}: ${suggestionRefused}`);

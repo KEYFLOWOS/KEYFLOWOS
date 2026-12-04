@@ -24,22 +24,38 @@ import { apiGet } from "@/lib/api";
 import { commerceAiInvoiceReminder, quoteFromConversation, type Product } from "@/lib/client";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { lineAmount, roundMoney } from "@/lib/finance/document-amounts";
 
 /* ------------------------------------------------------------------ */
 /* Whether KEY may draft for a business                                */
 /* ------------------------------------------------------------------ */
 
-/** Per business id: whether its AI tools are on, once the business has been read. Kept in memory for the tab. */
+/**
+ * Per business id: whether its AI tools are on, as the latest read answered. Each new form reads the business again
+ * (an owner who switches AI off or on in settings sees it on the next form, not the next tab); this answer is what the
+ * form shows while that read is out. Forms mounted together share one read.
+ */
 const aiToolsOn = new Map<string, boolean>();
+/** Per business id: its Business.businessHours as the same read answered it (unchecked: readBookingWhen checks it). */
+const businessHours = new Map<string, unknown>();
 const aiToolsReading = new Map<string, Promise<void>>();
+
+function forget(businessId: string): void {
+  aiToolsOn.delete(businessId);
+  businessHours.delete(businessId);
+}
 
 function readAiTools(businessId: string): Promise<void> {
   const inFlight = aiToolsReading.get(businessId);
   if (inFlight) return inFlight;
-  const read = apiGet<{ metaData?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
+  const read = apiGet<{ metaData?: unknown; businessHours?: unknown }>(`/identity/businesses/${encodeURIComponent(businessId)}`)
     .then(({ data, error }) => {
-      // A failed read is not an answer: KEY stays off here and the next mount reads again.
-      if (error || !data || typeof data !== "object") return;
+      // A failed read is not an answer: KEY is off here (an earlier answer is forgotten) and the next mount reads again.
+      if (error || !data || typeof data !== "object") {
+        forget(businessId);
+        return;
+      }
+      businessHours.set(businessId, (data as { businessHours?: unknown }).businessHours ?? null);
       const meta = data.metaData;
       const features =
         meta && typeof meta === "object" && !Array.isArray(meta) ? (meta as Record<string, unknown>).features : undefined;
@@ -50,7 +66,7 @@ function readAiTools(businessId: string): Promise<void> {
       aiToolsOn.set(businessId, flag !== false);
     })
     .catch(() => {
-      /* failed: KEY stays off */
+      forget(businessId); // failed: KEY is off
     })
     .finally(() => {
       aiToolsReading.delete(businessId);
@@ -66,7 +82,7 @@ function readAiTools(businessId: string): Promise<void> {
 export function useKeyDrafting(businessId: string | null | undefined, keyEnabled: boolean): boolean {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
-    if (!keyEnabled || !businessId || aiToolsOn.has(businessId)) return;
+    if (!keyEnabled || !businessId) return;
     let live = true;
     void readAiTools(businessId).then(() => {
       if (live) rerender();
@@ -81,6 +97,7 @@ export function useKeyDrafting(businessId: string | null | undefined, keyEnabled
 /** Forgets every business read, as a new tab would start. For tests only. */
 export function resetKeyDraftingForTests(): void {
   aiToolsOn.clear();
+  businessHours.clear();
   aiToolsReading.clear();
 }
 
@@ -171,6 +188,13 @@ const WEEKDAYS: Array<[RegExp, number]> = [
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH_WORD = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 
+/**
+ * A refusal that ends right before a date: "not", "cannot", "can't", "won't", "don't", "doesn't" or "unable to", then only the small words
+ * that can stand between it and the date ("can't do", "not free on", "won't make it on", "not this").
+ */
+const REFUSED_BEFORE =
+  /(?:\bnot|\bcannot|\bcan['\u2019]?t|\bwon['\u2019]?t|\bdon['\u2019]?t|\bdoesn['\u2019]?t|\bunable\s+to)\s+(?:(?:do|doing|make|come|coming|go|going|be|free|available|able|to|it|in|on|at|this|that|for)\s+)*$/;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
@@ -191,10 +215,26 @@ function upcoming(now: Date, month: number, day: number): Date | null {
 }
 
 /**
- * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
- * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
- * phrase ("may 2 of us", "march 3 people" are not dates). A numeric d/m is read only when the numbers say which is
- * the day (12/10 is not guessed), and never "24/7" or a fraction such as "1/2 dozen".
+ * A date written with its year (2 or 4 digits; 27 is 2027): that day, if the year has it, it has not passed and the
+ * year is at most 5 years ahead (31/12/99 is not 2099).
+ */
+function onTypedDate(now: Date, typedYear: string, month: number, day: number): Date | null {
+  if (typedYear.length !== 2 && typedYear.length !== 4) return null;
+  const year = typedYear.length === 2 ? 2000 + Number(typedYear) : Number(typedYear);
+  if (year > now.getFullYear() + 5) return null;
+  if (month < 0 || month > 11 || day < 1 || day > 31) return null;
+  const d = new Date(year, month, day);
+  if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) return null;
+  return d < new Date(now.getFullYear(), now.getMonth(), now.getDate()) ? null : d;
+}
+
+/**
+ * Every date the message names, with where it names it; the first one the message does not refuse ("not tomorrow,
+ * saturday", "can't do tomorrow, saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
+ * phrase ("may 2 of us", "march 3 people" are not dates). A numeric date is read day first (03/04 is 3 April, owner
+ * ruling D-404 OQ-KPB-01), unless only the first number can be the month (04/13 is 13 April), and in the year typed
+ * when there is one (03/04/27); never "24/7", "1/2 dozen" or a small fraction such as "3/4 of the cake" ("on 3/4" is
+ * a date).
  */
 function readDate(text: string, now: Date): Date | null {
   const found: Array<{ at: number; date: Date | null }> = [];
@@ -209,13 +249,18 @@ function readDate(text: string, now: Date): Date | null {
   each(new RegExp(`\\b${MONTH_WORD}\\s+(\\d{1,2})(?:(?:st|nd|rd|th)\\b|(?=\\s*(?:$|[,.!?;)]|at\\b|@)))`), (m) =>
     upcoming(now, MONTHS.indexOf(m[1].slice(0, 3)), Number(m[2])),
   );
-  each(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
+  each(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d+))?(?![\d/])(?!\s*(?:dozen|of|cup|kg|lb|hour|hr))/, (m) => {
     const a = Number(m[1]);
     const b = Number(m[2]);
     if ((a === 24 && b === 7) || a === 0 || b === 0) return null;
-    if (a > 12 && b <= 12) return upcoming(now, b - 1, a);
-    if (b > 12 && a <= 12) return upcoming(now, a - 1, b);
-    return null;
+    // A small fraction (1/2, 3/4, 2/3) is an amount, unless it is written as a date: after "on", or with a year.
+    const fraction = /^[1-7]$/.test(m[1]) && /^[2-8]$/.test(m[2]) && a < b && m[3] === undefined;
+    if (fraction && !/\bon\s+$/.test(text.slice(Math.max(0, (m.index ?? 0) - 4), m.index ?? 0))) return null;
+    // Day first, also when both numbers could be the month (03/04 is 3 April: owner ruling D-404, OQ-KPB-01), unless
+    // only the first can be the month (04/13).
+    const [month, day] = b > 12 && a <= 12 ? [a - 1, b] : [b - 1, a];
+    if (m[3] === undefined) return upcoming(now, month, day);
+    return onTypedDate(now, m[3], month, day);
   });
   each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
     const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
@@ -223,38 +268,155 @@ function readDate(text: string, now: Date): Date | null {
     // The coming one; the same weekday as today means next week's.
     return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
   });
-  const negated = (at: number) => /\bnot\s+(?:on\s+)?$/.test(text.slice(Math.max(0, at - 12), at));
+  const negated = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
   const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
   return first?.date ?? null;
 }
 
-function readTime(text: string): string | null {
-  if (/\b(noon|midday)\b/.test(text)) return "12:00";
-  const twelve = text.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/);
-  if (twelve) {
-    let h = Number(twelve[1]);
-    const m = twelve[2] ? Number(twelve[2]) : 0;
-    if (h < 1 || h > 12 || m > 59) return null;
-    const pm = twelve[3].startsWith("p");
-    if (pm && h !== 12) h += 12;
-    if (!pm && h === 12) h = 0;
-    return `${pad(h)}:${pad(m)}`;
-  }
-  const clock = text.match(/\b(\d{1,2}):(\d{2})\b/);
-  if (clock) {
-    const h = Number(clock[1]);
-    const m = Number(clock[2]);
-    if (h > 23 || m > 59) return null;
-    return `${pad(h)}:${pad(m)}`;
-  }
-  return null;
+/* ------------------------------------------------------------------ */
+/* The business's hours, for a time said without am or pm              */
+/* ------------------------------------------------------------------ */
+
+/** Minutes past midnight, open to close; a close at or before the open runs past midnight. */
+type Span = { open: number; close: number };
+
+/**
+ * The window a bare time is read against when the business has set no hours (owner ruling D-404, OQ-KPB-02): 09:00
+ * to 18:00. An assumption of this packet, not a business setting.
+ */
+export const DEFAULT_BUSINESS_HOURS: Span = { open: 9 * 60, close: 18 * 60 };
+
+const DAY_KEYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const HHMM = /^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/;
+
+function minutesOf(value: unknown, asClose = false): number | null {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (asClose && /^24:00(?::00)?$/.test(text)) return 24 * 60;
+  const m = HHMM.exec(text);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
-/** The date (YYYY-MM-DD, local) and time (HH:MM, 24h) a booking message asks for; null for what it does not say. */
-export function readBookingWhen(text: string, now: Date = new Date()): { date: string | null; time: string | null } {
+/**
+ * One day of Business.businessHours, under either spelling it is saved with (sun..sat or sunday..saturday, as
+ * apps/web/src/app/book/[slug]/components/store-hours.ts reads it): "closed", its open span, or null when not set.
+ */
+function dayHours(hours: unknown, day: number): Span | "closed" | null {
+  if (!isRecord(hours)) return null;
+  const key = DAY_KEYS[day];
+  const raw = hours[key.slice(0, 3)] ?? hours[key];
+  if (!isRecord(raw)) return null;
+  if (raw.closed === true) return "closed";
+  if (raw.closed !== false && raw.closed !== undefined && raw.closed !== null) return null;
+  const open = minutesOf(raw.open);
+  const close = minutesOf(raw.close, true);
+  return open === null || close === null || open === close ? null : { open, close };
+}
+
+/**
+ * The spans a bare time is read against: the hours of the day asked for when that day is open; else every open day's
+ * hours; else, when the business has set none, DEFAULT_BUSINESS_HOURS.
+ */
+function openSpans(hours: unknown, date: Date | null): Span[] {
+  if (date) {
+    const day = dayHours(hours, date.getDay());
+    if (day && day !== "closed") return [day];
+  }
+  const all = DAY_KEYS.map((_, i) => dayHours(hours, i)).filter((d): d is Span => !!d && d !== "closed");
+  return all.length > 0 ? all : [DEFAULT_BUSINESS_HOURS];
+}
+
+const inside = (spans: Span[], t: number) =>
+  spans.some(({ open, close }) => (close > open ? t >= open && t < close : t >= open || t < close));
+
+/**
+ * A time said without am or pm, 1 to 12 o'clock (owner ruling D-404, OQ-KPB-02: read as PM when that falls within
+ * business hours). 1 to 11: PM when that is inside the business's hours ("3" is 15:00; "10" is 22:00 for a business
+ * open to 23:00), else as said when that is inside ("10" is 10:00 for a business closing at 18:00), else `outside`.
+ * 12: noon when inside, else midnight when inside, else `outside`.
+ */
+function pickHalf(h: number, m: number, spans: Span[], outside: number | null): number | null {
+  const asSaid = h * 60 + m; // 12 is noon
+  if (h === 12) {
+    if (inside(spans, asSaid)) return asSaid;
+    return inside(spans, m) ? m : outside; // midnight
+  }
+  const pm = (h + 12) * 60 + m;
+  if (inside(spans, pm)) return pm;
+  if (inside(spans, asSaid)) return asSaid;
+  return outside;
+}
+
+const hhmm = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+
+/**
+ * A bare hour is read only where it is said as a time: after "at", "@" or "around", or before "o'clock"; and only when
+ * what follows it says so too: the end of the message, punctuation, "o'clock", or a word that goes with a time ("on",
+ * "or", "and", "for", "please", "today", "tomorrow", "tonight", "this", "next", "ish", "works", "ok", "fine", "good",
+ * "instead", "then", "if", a weekday). "about 2 hours",
+ * "at 5 each", "at 10 to 3" and "at 3 years old" are not times, and neither is the day of a date ("at 5 june").
+ */
+const AFTER_HOUR = `(?=\\s*(?:$|[,!?;)\\-]|[.:](?!\\d)|(?:on|or|and|for|please|pls|today|tomorrow|tonight|this|next|ish|works?|ok|okay|fine|good|instead|then|if|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*)\\b))`;
+const BARE_HOUR = new RegExp(
+  `(?:(?:\\bat|@|\\baround)\\s*(\\d{1,2})(?:\\s*o['\u2019]?clock\\b|${AFTER_HOUR})|\\b(\\d{1,2})\\s*o['\u2019]?clock\\b)`,
+);
+
+/**
+ * Every time the message says, with where it says it; the first one that reads as a time and is not refused ("can't do
+ * 3pm, at 4") wins: the time asked for, not one told about. A number that does not read as a time ("at 8" outside the
+ * hours, "13pm") does not hide a later one.
+ */
+function readTime(text: string, spans: Span[]): string | null {
+  const found: Array<{ at: number; time: string | null }> = [];
+  for (const m of text.matchAll(/\b(noon|midday)\b/g)) found.push({ at: m.index ?? 0, time: "12:00" });
+  const twelveAt = new Set<number>();
+  for (const m of text.matchAll(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/g)) {
+    const at = m.index ?? 0;
+    twelveAt.add(at);
+    const said = Number(m[1]);
+    const min = m[2] ? Number(m[2]) : 0;
+    const pm = m[3].startsWith("p");
+    const h = pm ? (said === 12 ? 12 : said + 12) : said === 12 ? 0 : said;
+    found.push({ at, time: said >= 1 && said <= 12 && min <= 59 ? `${pad(h)}:${pad(min)}` : null });
+  }
+  for (const m of text.matchAll(/\b(\d{1,2}):(\d{2})\b/g)) {
+    const at = m.index ?? 0;
+    // An h:mm that is the start of an am/pm time ("3:30pm") is that time, read above.
+    if (twelveAt.has(at)) continue;
+    const h = Number(m[1]);
+    const min = Number(m[2]);
+    let time: string | null = null;
+    if (h <= 23 && min <= 59) {
+      // A 24h form (15:30, 03:30, 0:30) is as written; 1:00 to 12:59 is read against the business's hours, and keeps
+      // its 24h reading when neither half is inside them (as merged: an h:mm is a clock time either way, a bare hour
+      // is not, so a bare hour outside the hours is not read).
+      time = h === 0 || h > 12 || m[1].startsWith("0") ? `${pad(h)}:${pad(min)}` : hhmm(pickHalf(h, min, spans, h * 60 + min) as number);
+    }
+    found.push({ at, time });
+  }
+  for (const m of text.matchAll(new RegExp(BARE_HOUR.source, "g"))) {
+    const h = Number(m[1] ?? m[2]);
+    const at = h >= 1 && h <= 12 ? pickHalf(h, 0, spans, null) : null;
+    found.push({ at: m.index ?? 0, time: at === null ? null : hhmm(at) });
+  }
+  const refused = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
+  const first = found.filter((f) => f.time && !refused(f.at)).sort((x, y) => x.at - y.at)[0];
+  return first?.time ?? null;
+}
+
+/**
+ * The date (YYYY-MM-DD, local) and time (HH:MM, 24h) a booking message asks for; null for what it does not say.
+ * `hours` is the business's Business.businessHours as GET /identity/businesses/:id answers it (any shape: read
+ * defensively); a time said without am or pm is read against it, or against DEFAULT_BUSINESS_HOURS without it.
+ */
+export function readBookingWhen(
+  text: string,
+  now: Date = new Date(),
+  hours: unknown = null,
+): { date: string | null; time: string | null } {
   const lower = text.toLowerCase();
   const date = readDate(lower, now);
-  return { date: date ? ymd(date) : null, time: readTime(lower) };
+  return { date: date ? ymd(date) : null, time: readTime(lower, openSpans(hours, date)) };
 }
 
 /* ------------------------------------------------------------------ */
@@ -266,17 +428,22 @@ export interface PasteMessageBoxProps {
   businessId: string | null | undefined;
   /** The catalog the lines are checked against; null for New booking (it matches services by the draft). */
   products: Pick<Product, "id">[] | null;
-  /** Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not). */
-  onDraft: (draft: QuoteDraft, message: string) => string;
+  /**
+   * Fills the form below from the draft, and answers the sentence the box shows (what was filled, what was not).
+   * `hours` is the business's Business.businessHours from the read that showed the box, for readBookingWhen.
+   */
+  onDraft: (draft: QuoteDraft, message: string, hours: unknown) => string;
   /**
    * When the route refuses or finds no line: what the form can still read from the message itself (New booking's date
    * and time), and the sentence saying so. Without it the box says it found nothing to add.
    */
-  onNoDraft?: (message: string) => string;
+  onNoDraft?: (message: string, hours: unknown) => string;
   className?: string;
 }
 
-const MAX_MESSAGE = 10000;
+/** What the parse reads: the route accepts 10,000 characters, but its model is given only the first 5,000
+ * (CommerceAiService.quoteFromConversation: sanitizeAiInput(conversationText, 5000)). */
+const MAX_MESSAGE = 5000;
 const NOTHING_FOUND = "KEY could not find anything to add from this message. Fill in the form below as usual.";
 
 /** 'Paste the customer's message': renders nothing unless KEY may draft for this business. */
@@ -299,9 +466,17 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   useEffect(() => {
     handlers.current = { onDraft, onNoDraft };
   }, [onDraft, onNoDraft]);
+  const shownFor = useRef(businessId);
   useEffect(() => {
     // An answer for another business, or after the box is gone, fills nothing.
     request.current += 1;
+    // The text pasted, and what the box said, were for the business before the switch: they go with it.
+    if (shownFor.current === businessId) return;
+    shownFor.current = businessId;
+    setMessage("");
+    setBusy(false);
+    setSaid(null);
+    setRefused(null);
   }, [businessId]);
   useEffect(() => {
     mounted.current = true;
@@ -316,6 +491,7 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   const draft = async () => {
     const text = message.trim();
     if (!text || busy) return;
+    const hours = businessHours.get(businessId) ?? null;
     const mine = ++request.current;
     setBusy(true);
     setSaid(null);
@@ -325,24 +501,25 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
       if (mine !== request.current) return;
       if (res.error || !res.data) {
         setRefused(`KEY could not draft from this message: ${res.error ?? "no answer"}.`);
-        const local = handlers.current.onNoDraft?.(text);
+        const local = handlers.current.onNoDraft?.(text, hours);
         if (local) setSaid(local);
         return;
       }
       const d = normalizeQuoteDraft(res.data, products);
       if (d.lines.length === 0) {
-        setSaid(handlers.current.onNoDraft?.(text) ?? NOTHING_FOUND);
+        setSaid(handlers.current.onNoDraft?.(text, hours) ?? NOTHING_FOUND);
         return;
       }
-      setSaid(handlers.current.onDraft(d, text));
+      setSaid(handlers.current.onDraft(d, text, hours));
     } catch (err) {
       if (mine !== request.current) return;
       setRefused(`KEY could not draft from this message: ${err instanceof Error ? err.message : "error"}.`);
-      const local = handlers.current.onNoDraft?.(text);
+      const local = handlers.current.onNoDraft?.(text, hours);
       if (local) setSaid(local);
     } finally {
-      // Always, while the box is there: a switch of business mid-draft must not leave it spinning (review SEC-R1-1).
-      if (mounted.current) setBusy(false);
+      // Only the latest request's: a switch of business already stopped the spinner (review SEC-R1-1), and an answer
+      // from before the switch must not stop the spinner of a draft asked for since.
+      if (mounted.current && mine === request.current) setBusy(false);
     }
   };
 
@@ -389,11 +566,56 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
   );
 }
 
+/**
+ * The quote and invoice forms' subtotal once a draft is applied: the lines already on the form, and each drafted line
+ * at the price the form will give it (the catalog's for a catalog product, else the drafted price).
+ */
+export function subtotalWithDraft(
+  formLines: Array<{ quantity: string; unitPrice: string; description?: string; productId?: string }>,
+  draftLines: DraftLine[],
+  products: Array<Pick<Product, "id" | "price">>,
+): number {
+  const amount = (v: unknown) => {
+    const n = typeof v === "number" ? v : parseFloat(String(v));
+    return Number.isFinite(n) ? n : 0;
+  };
+  // Each line in cents, as the form's totals and the server's are (lineAmount), and the sum rounded to cents.
+  const line = (q: unknown, p: unknown) => {
+    const a = lineAmount(amount(q), amount(p));
+    return Number.isFinite(a) ? a : 0;
+  };
+  let total = 0;
+  for (const l of formLines) total += line(l.quantity, l.unitPrice);
+  for (const l of draftLines) {
+    const product = l.productId ? products.find((p) => p.id === l.productId) : undefined;
+    total += line(l.quantity, product ? product.price : l.unitPrice);
+  }
+  return roundMoney(total);
+}
+
+/**
+ * The drafted discount the form takes: a FIXED amount larger than the form's subtotal is left out. The server refuses
+ * one on an invoice ("Fixed discount cannot exceed the subtotal"), and a quote with one could not become an invoice;
+ * the owner can still type one.
+ */
+export function discountThatFits(
+  discount: QuoteDraft["discount"],
+  subtotal: number,
+): { discount: QuoteDraft["discount"]; leftOut: QuoteDraft["discount"] } {
+  if (discount?.type === "FIXED" && discount.value > subtotal) return { discount: null, leftOut: discount };
+  return { discount, leftOut: null };
+}
+
 /** The sentence the quote and invoice forms show after filling `count` lines. */
-export function draftedLinesSentence(count: number, discount: QuoteDraft["discount"]): string {
+export function draftedLinesSentence(
+  count: number,
+  discount: QuoteDraft["discount"],
+  leftOut: QuoteDraft["discount"] = null,
+): string {
   const lines = `${count} line${count === 1 ? "" : "s"}`;
   const off = discount ? (discount.type === "PERCENT" ? ` and ${discount.value}% off` : ` and ${discount.value} off`) : "";
-  return `KEY drafted ${lines}${off} below. Check ${count === 1 ? "it" : "them"}, then save.`;
+  const not = leftOut ? ` KEY left out the ${leftOut.value} off the message asks for: it is more than the lines' total.` : "";
+  return `KEY drafted ${lines}${off} below.${not} Check ${count === 1 ? "it" : "them"}, then save.`;
 }
 
 /* ------------------------------------------------------------------ */
