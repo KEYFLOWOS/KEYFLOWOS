@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "68f873fb6cc4d5c5e6664ce9935b65e1d41574e5"
+  "v1_main_sha": "fee929c61b728dcf38c2814a75326c13187f9410"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,19 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "build in the order of RND-N section 6: SWP-STORE-FRAME (G9, child session building), then SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
+     "next_action": "docs wave P40 first, then PR #476 again; record the next live run after it merges (G7, G9) and re-do the SALES-ORDERS-TAB check; then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
+    },
+    {
+     "id": "V1-FU-CONTACT-EDIT-DOOR",
+     "priority": "P0",
+     "stage": "review",
+     "next_action": "delta reviews of both lenses at b6cf48635, RETURN on #273, then a wave PR. Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD"
+    },
+    {
+     "id": "V1-FU-QUOTE-EDIT-SAVE",
+     "priority": "P0",
+     "stage": "review",
+     "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -21,14 +33,8 @@
     {
      "id": "V1-SALES-ORDERS-TAB",
      "priority": "P1",
-     "stage": "claimed",
-     "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR after #473 merges"
-    },
-    {
-     "id": "V1-SWP-STORE-OPS-WEB",
-     "priority": "P3",
-     "stage": "queued",
-     "next_action": "PR #473 merges on green CI at its head once FU-G-ALIAS-5-PENDING-WAVE lands; then record merged. Follow-ups FU-SOW-*; owner question OQ-SOW-ORDER-CURRENCY"
+     "stage": "returned",
+     "next_action": "order: docs wave P40 merges first. Then merge main into wave/v1-sales-orders-tab, re-verify head, CI and scope, and queue PR #476 again; after its merge record a live run and re-do the check (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS"
     }
    ],
    "blocked": [
@@ -255,6 +261,7 @@
    "OQ-ALB-03",
    "OQ-ALIAS2-02",
    "OQ-BPM-PAYLINK-HOSTS",
+   "OQ-CONTACT-BIRTHDAY-FIELD",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
@@ -266,7 +273,10 @@
    "OQ-KMA-04",
    "OQ-KPB-NEXT-DAY",
    "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-QUOTE-EDIT-AFTER-SEND",
+   "OQ-QUOTE-SEND-REMOVED-CUSTOMER",
    "OQ-R0-RACE-BARRIER-MECHANICS",
+   "OQ-SALES-ORDERS-WRITE-ACTIONS",
    "OQ-SOW-ORDER-CURRENCY",
    "OQ-STORE-STOCK-COUNT",
    "OQ-TG18C-TITLE-MANIFEST",
@@ -282,7 +292,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 5
  },
  "pull": {
@@ -480,7 +490,22 @@
  "rnd_needed": {
   "unclustered": [
    {
-    "id": "FU-D405-ACCEPTED-PACKETS",
+    "id": "AUTH-RESET-JOURNEY",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "DOD-DETERMINISM-PASS",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-CUSTOM-SERVER-MERGE",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-JOURNEY-C-EDIT-STEPS",
     "priority": "P1",
     "state": "needed"
    },
@@ -491,6 +516,11 @@
    },
    {
     "id": "FU-E4-PRIVATE-FINDING-1",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-G-ALIAS-5-JOURNEY-HELD",
     "priority": "P1",
     "state": "needed"
    },
@@ -520,6 +550,31 @@
     "state": "needed"
    },
    {
+    "id": "FU-P39-ORPHAN-COMMITS",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
+    "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QES-JOURNEY-D2-EXTENSION",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QES-ZERO-TOTAL-DOWNSTREAM",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-STATUS-STORE-FRAME-RECHECK",
     "priority": "P1",
     "state": "not_needed"
@@ -527,6 +582,26 @@
    {
     "id": "FU-TIMELINE-CHECK-IN-CI",
     "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "JOURNEY-H-BOOKS",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "NAV-B-HIDE-ALIASES",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "PLAN-STATUS-RECONCILE",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "CANON-TRUTH-LABEL-LINT",
+    "priority": "P2",
     "state": "needed"
    },
    {
@@ -550,6 +625,21 @@
     "state": "needed"
    },
    {
+    "id": "FU-CED-CREATE-WHATSAPP-AUTOFILL",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-DRAWER-ANIMATION-PHONE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-SERVER-CLEAR-INTERNAL-NOTE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-CHILD-BRIEF-AGENT-CONTROL",
     "priority": "P2",
     "state": "not_needed"
@@ -561,6 +651,11 @@
    },
    {
     "id": "FU-EBUSY-WORKER-LOCK-HANG",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-G-ALIAS-5-TEST-PINS",
     "priority": "P2",
     "state": "needed"
    },
@@ -620,6 +715,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-QES-QUOTES-TAB-CRM-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QES-TODAY-DRAWER-OPEN-QUOTE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-REVIEW-REQUEST-CONSENT",
     "priority": "P2",
     "state": "needed"
@@ -640,6 +745,26 @@
     "state": "needed"
    },
    {
+    "id": "FU-SOT-FAILED-READ-EMPTY-LIST",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-ORDERS-DOOR-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-STALE-ROWS-ON-SWITCH",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-SOW-FULFILMENT-STATUS-SET",
     "priority": "P2",
     "state": "needed"
@@ -651,6 +776,11 @@
    },
    {
     "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TURBO-DB-GENERATE-CACHE",
     "priority": "P2",
     "state": "needed"
    },
@@ -670,8 +800,43 @@
     "state": "not_needed"
    },
    {
+    "id": "JOURNEY-SETTINGS-CRM-HYGIENE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "RR-CASH-TARGET-WEB",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "RR-PROPERTY-TESTS-MONEY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "SCHEMA-DEAD-MODELS-CENSUS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "V1-FU-K12-P41-CLONE",
     "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "VOICE-AGENT-BOUNDARY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "WEB-HALVES-PAIRING",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "DEAD-PROVIDER-MODULES",
+    "priority": "P3",
     "state": "needed"
    },
    {
@@ -713,6 +878,16 @@
     "id": "FU-CATALOG-GAPS-MINORS",
     "priority": "P3",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-CED-EMAIL-CHECK-FULL-WIDTH",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-LINK-BOX-URL-CHECK",
+    "priority": "P3",
+    "state": "needed"
    },
    {
     "id": "FU-D256-CITATION",
@@ -830,6 +1005,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-QES-COMPOSER-EDIT-MODE-UNREACHABLE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QES-CUSTOMER-PAGE-QUOTE-CARDS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-RECEIPT-LINK-RACE",
     "priority": "P3",
     "state": "needed"
@@ -838,6 +1023,31 @@
     "id": "FU-SERVER-TEST-LINT-HEADROOM",
     "priority": "P3",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-LEGACY-READ-RETRY",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-MOCKED-E2E-LEGACY-FIXTURE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-ROW-MARKUP-NESTING",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SOT-SHORTCUT-NUMBER",
+    "priority": "P3",
+    "state": "needed"
    },
    {
     "id": "FU-SOW-CARD-TOTAL-AFTER-FULFIL",
@@ -903,13 +1113,33 @@
     "id": "FU-TLP-REVIEW-PRIVATE-DB",
     "priority": "P3",
     "state": "needed"
+   },
+   {
+    "id": "GAMIFY-EVIDENCE-ONLY",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "HIDDEN-MODULE-FATE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "NETWORK-RANKING-INVARIANTS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "RND-SOURCE-FRESHNESS",
+    "priority": "P3",
+    "state": "needed"
    }
   ]
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 17,
-  "follow_ups_todo": 172,
-  "owner_open": 59
+  "in_flight_open": 18,
+  "follow_ups_todo": 216,
+  "owner_open": 63
  }
 }
