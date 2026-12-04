@@ -205,7 +205,7 @@ export default function CommercePage() {
   //    shows as loading, and the shell's selected tab is the Snapshot, a tab
   //    the list has, so the tablist stays reachable by keyboard;
   //  - once both answers are in and one says no, the page settles on the
-  //    Snapshot, in its state and (the effect below) in the URL, so an answer
+  //    Snapshot, in its state and (an effect further down) in the URL, so an answer
   //    that changes later (a settings retry, the business joining the list)
   //    does not move the screen to Orders by itself.
   const ordersRefused = !hasOrdersTab && !ordersTabPending;
@@ -213,14 +213,6 @@ export default function CommercePage() {
   const awaitingOrdersTab = activeTab === "orders" && ordersTabPending;
   const shownTab: RevenueTabKey = activeTab === "orders" && ordersRefused ? "snapshot" : activeTab;
   const shellTab: RevenueTabKey = awaitingOrdersTab ? "snapshot" : shownTab;
-
-  useEffect(() => {
-    if (!ordersRefused || paramTab !== "orders") return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete("tab");
-    url.searchParams.delete("view");
-    window.history.replaceState({}, "", url.toString());
-  }, [ordersRefused, paramTab]);
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
@@ -290,8 +282,6 @@ export default function CommercePage() {
     if (!paramTab) return;
     const landing = landingFor(paramTab, paramView);
     if (!landing) return;
-    // A refused Orders door is taken out of the URL above; it is not written back here.
-    if (landing === "orders" && ordersRefused) return;
     if (landing === "invoices") {
       // MOUNT-QUOTES: the invoices left this page for their own list.
       router.replace(INVOICES_ROUTE);
@@ -306,7 +296,19 @@ export default function CommercePage() {
       url.searchParams.delete("view");
       window.history.replaceState({}, "", url.toString());
     }
-  }, [paramTab, paramView, router, ordersRefused]);
+  }, [paramTab, paramView, router]);
+
+  // SALES-ORDERS-TAB: a refused Orders door leaves the URL (see ordersRefused
+  // above). Declared after the effect above on purpose: effects run in order,
+  // and that one rewrites a door to the tab it landed on (?tab=orders&view=x
+  // to ?tab=orders); this one then takes the refused tab out.
+  useEffect(() => {
+    if (!ordersRefused || paramTab !== "orders") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    url.searchParams.delete("view");
+    window.history.replaceState({}, "", url.toString());
+  }, [ordersRefused, paramTab]);
 
   // WEDGE-WA-INBOUND-CAPTURE (D-263): New quote for a customer from another screen ("+ New > From WhatsApp") is the
   // Quotes door with ?contactId=<id>: the Quotes tab opens the New quote form with that customer chosen. It follows
