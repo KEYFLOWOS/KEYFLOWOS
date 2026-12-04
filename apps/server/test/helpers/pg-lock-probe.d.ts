@@ -12,7 +12,8 @@ export interface LockModeSpec {
   relation: string;
   holds: string;
   waitsOn: string[];
-  atRowLock: boolean;
+  /** The relation whose row the backend is at (a tuple lock held or waited on it), or null for none. */
+  rowLockOn: string | null;
 }
 
 export interface LockWaiter {
@@ -34,11 +35,19 @@ export declare function pgRunner(client: { query: (sql: string, params?: unknown
 export declare function waitersBehind(run: SqlRunner, pid: number): Promise<number>;
 export declare function lockWaitersBehind(run: SqlRunner, holderPid: number): Promise<LockWaiter[]>;
 export declare function matchesLockMode(locks: PgLock[], spec: LockModeSpec): boolean;
+export interface WaitOptions { known?: number[]; pid?: number; timeoutMs?: number; intervalMs?: number; what?: string }
+export declare function waitForLockWaiters(
+  run: SqlRunner,
+  holderPid: number,
+  specs: LockModeSpec | LockModeSpec[],
+  n: number,
+  opts?: WaitOptions,
+): Promise<LockWaiter[]>;
 export declare function waitForLockWaiter(
   run: SqlRunner,
   holderPid: number,
-  spec: LockModeSpec,
-  opts?: { known?: number[]; timeoutMs?: number; intervalMs?: number; what?: string },
+  specs: LockModeSpec | LockModeSpec[],
+  opts?: WaitOptions,
 ): Promise<LockWaiter>;
 export declare function createHolderTally(): {
   record(rows: HolderRow[]): void;

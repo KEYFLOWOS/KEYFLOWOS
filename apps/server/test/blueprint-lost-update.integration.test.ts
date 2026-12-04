@@ -151,7 +151,7 @@ const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business
  * held row (a tuple lock on genome_facts, waiting on the holder's transaction
  * or queued on the tuple lock).
  */
-const FACT_SCORE_WAIT = { relation: 'genome_facts', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], atRowLock: true };
+const FACT_SCORE_WAIT = { relation: 'genome_facts', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'genome_facts' };
 
 /**
  * Backends blocked by `holderPid`, directly or behind a backend that is. The

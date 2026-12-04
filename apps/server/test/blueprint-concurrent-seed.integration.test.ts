@@ -18,8 +18,9 @@
  * -------------------
  *   BCS-01  eight seed calls for one fresh business, all held at the INSERT
  *           behind one barrier and released together: none rejects, exactly
- *           one row exists, every caller gets that row. Five trials, each on
- *           its own business.
+ *           one row exists, every caller gets that row. Five trials, each its
+ *           own case on its own business, each with a timeout covering its
+ *           waits (raceBudget, RND-G P2.4).
  *   BCS-02  a caller that loses the race INSIDE its own $transaction keeps a
  *           usable transaction: the seed read resolves, the write it makes
  *           afterwards succeeds and the transaction commits.
@@ -36,18 +37,26 @@
  * BCS-01: the test holds ITS business row FOR UPDATE in its own transaction.
  * The INSERT's foreign-key check needs FOR KEY SHARE on that row, so every
  * caller stops inside the INSERT, after any existence read it makes. The test
- * waits until pg_blocking_pids() shows eight backends blocked behind its own
- * backend (directly, or behind another caller's uncommitted row for the same
- * business), then commits, and asserts that each of the eight was waiting in
- * an INSERT into business_blueprints.
+ * waits until eight backends are blocked behind its own backend (directly, or
+ * behind another caller's uncommitted row for the same business), each found
+ * by its locks as a seed of business_blueprints, then commits.
  * BCS-02: the winner seeds first, through the service, inside a transaction
  * the test keeps open: its uncommitted row holds this business's unique key.
  * The transactional caller then seeds; its backend pid is read inside its own
  * transaction, and the test waits until THAT backend is blocked by the
  * winner's backend, then commits the winner. The transactional caller is the
- * loser every time, and the case asserts that it was observed waiting in its
- * INSERT into business_blueprints behind the winner, so it cannot pass without
+ * loser every time, and the case asserts that it was observed waiting, as a
+ * seed of business_blueprints, behind the winner, so it cannot pass without
  * the loser having reached the INSERT.
+ *
+ * HOW A SEED IS RECOGNISED (V1-TEST-LOCK-PROBE-HELPER, RND-G P2.3): by its
+ * locks (test/helpers/pg-lock-probe.js), not by Prisma's SQL text. A seed is
+ * INSERT ... ON CONFLICT DO NOTHING: it holds RowExclusiveLock on
+ * business_blueprints, and it waits either at another seed's uncommitted
+ * unique key (on that transaction, or its speculative-insertion token; no
+ * tuple lock) or, its row written, in its foreign-key check at the held
+ * business row (a tuple lock on businesses). Both shapes were read on
+ * Postgres in BCS-01 (test/pg-lock-probe.test.ts).
  *
  * Fixtures: prefix `v92w_` (registered in test/helpers/fixture-prefixes.json);
  * hard-deleted by raw SQL in beforeAll and afterAll. The barrier needs
@@ -61,6 +70,7 @@ import path from 'path';
 import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { matchesLockMode, prismaRunner, raceBudget, waitForLockWaiter, waitForLockWaiters, type LockModeSpec, type LockWaiter } from './helpers/pg-lock-probe.js';
 import type { BlueprintService } from '../src/modules/blueprint/blueprint.service';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
@@ -114,82 +124,16 @@ async function createBusiness(id: string, extra: Record<string, unknown> = {}) {
   });
 }
 
-interface Waiter { pid: number; query: string; blockedBy: number[] }
-
-/** The statement a seed waits in, on the old and the new code alike. */
-const BLUEPRINT_INSERT = /^INSERT INTO "public"\."business_blueprints"/;
-
-/**
- * Backends blocked by `holderPid`, directly or behind a backend that is. The
- * holder's only contended locks are this suite's fixture rows, so these are
- * backends waiting on this fixture and no other suite's.
- */
-async function blockedBehind(holderPid: number): Promise<Waiter[]> {
-  return db.$queryRaw<Waiter[]>`
-    WITH RECURSIVE blocked(pid) AS (
-      SELECT a.pid FROM pg_stat_activity a WHERE ${holderPid}::int = ANY(pg_blocking_pids(a.pid))
-      UNION
-      SELECT a.pid FROM pg_stat_activity a JOIN blocked b ON b.pid = ANY(pg_blocking_pids(a.pid))
-    )
-    SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
-      FROM blocked b JOIN pg_stat_activity a ON a.pid = b.pid
-     ORDER BY a.pid`;
-}
-
-/** Polls `probe` until it returns a value; throws `what` if the barrier never forms. */
-async function waitFor<T>(what: () => string, probe: () => Promise<T | null>): Promise<T> {
-  const deadline = Date.now() + BARRIER_TIMEOUT_MS;
-  while (Date.now() < deadline) {
-    const found = await probe();
-    if (found !== null) return found;
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  }
-  throw new Error(`barrier did not form: ${what()}`);
-}
-
-/**
- * Resolves with the `expected` backends waiting behind `holderPid`, each seen
- * in `statement`.
- *
- * One sample is not enough to read the statement: `pg_blocking_pids` reads the
- * live lock table, while `pg_stat_activity.query` comes from the activity
- * snapshot the sampling statement took a moment earlier. A backend that sent
- * BEGIN and then its INSERT between the two reads shows as blocked with the
- * text "BEGIN" (seen in CI, merge-queue run 46708215222). Each poll is a new
- * statement and so a new snapshot; the barrier has formed only when every
- * waiter is both blocked and shown in the statement it waits in. A waiter
- * that never reaches that statement makes the wait throw.
- */
-async function waitForBlocked(holderPid: number, expected: number, statement: RegExp): Promise<Waiter[]> {
-  let seen: Waiter[] = [];
-  return waitFor(
-    () => `${seen.filter((w) => statement.test(w.query)).length} of ${expected} callers blocked in ${statement} behind backend ${holderPid}; `
-      + `waiting now: ${JSON.stringify(seen.map((w) => [w.pid, w.query.slice(0, 60)]))}`,
-    async () => {
-      seen = await blockedBehind(holderPid);
-      const inStatement = seen.filter((w) => statement.test(w.query));
-      return inStatement.length >= expected ? inStatement : null;
-    },
-  );
-}
-
-/**
- * Resolves once backend `pid` itself is blocked by `holderPid` and shown in
- * `statement` (same two-reads rule as waitForBlocked).
- */
-async function waitForBackendBlockedBy(pid: number, holderPid: number, statement: RegExp): Promise<Waiter> {
-  let last: Waiter | undefined;
-  return waitFor(
-    () => `backend ${pid} never waited in ${statement} behind backend ${holderPid}; last seen: ${JSON.stringify(last ? [last.blockedBy, last.query.slice(0, 60)] : null)}`,
-    async () => {
-      const rows = await db.$queryRaw<Waiter[]>`
-        SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
-          FROM pg_stat_activity a WHERE a.pid = ${pid}::int`;
-      last = rows[0];
-      return last?.blockedBy.includes(holderPid) && statement.test(last.query) ? last : null;
-    },
-  );
-}
+/** A seed at another seed's uncommitted unique key. */
+const SEED_AT_UNIQUE_KEY: LockModeSpec = {
+  relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'speculative token'], rowLockOn: null,
+};
+/** A seed whose row is written, in its foreign-key check at the business row. */
+const SEED_AT_FOREIGN_KEY: LockModeSpec = {
+  relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'], rowLockOn: 'businesses',
+};
+const SEED_WAITS = [SEED_AT_UNIQUE_KEY, SEED_AT_FOREIGN_KEY];
+const isSeedWait = (w: LockWaiter) => SEED_WAITS.some((spec) => matchesLockMode(w.locks, spec));
 
 async function backendPid(client: { $queryRaw: Db['$queryRaw'] }): Promise<number> {
   const rows = await client.$queryRaw<Array<{ pid: number }>>`SELECT pg_backend_pid()::int AS pid`;
@@ -222,25 +166,31 @@ afterAll(async () => {
 });
 
 describe('BCS-01: concurrent seeds for one fresh business', () => {
-  it(`${CALLERS} callers released together: none rejects, one row, every caller gets it (${TRIALS} trials)`, async () => {
-    for (let trial = 0; trial < TRIALS; trial++) {
+  for (let trial = 0; trial < TRIALS; trial++) {
+    it(`${CALLERS} callers released together: none rejects, one row, every caller gets it (trial ${trial + 1} of ${TRIALS})`, async () => {
       const businessId = ID.race(trial);
       await createBusiness(businessId);
 
       let settled: Promise<Array<PromiseSettledResult<SeedRow>>> | undefined;
-      let held: Waiter[] = [];
-      await db.$transaction(async (holder) => {
-        const holderPid = await backendPid(holder);
-        await holder.$queryRaw`SELECT id FROM businesses WHERE id = ${businessId} FOR UPDATE`;
-        settled = Promise.allSettled(Array.from({ length: CALLERS }, () => service.seedFromBusiness(businessId)));
-        held = await waitForBlocked(holderPid, CALLERS, BLUEPRINT_INSERT);
-      }, TX_OPTIONS);
+      let held: LockWaiter[] = [];
+      try {
+        await db.$transaction(async (holder) => {
+          const holderPid = await backendPid(holder);
+          await holder.$queryRaw`SELECT id FROM businesses WHERE id = ${businessId} FOR UPDATE`;
+          settled = Promise.allSettled(Array.from({ length: CALLERS }, () => service.seedFromBusiness(businessId)));
+          held = await waitForLockWaiters(prismaRunner(db), holderPid, SEED_WAITS, CALLERS, {
+            timeoutMs: BARRIER_TIMEOUT_MS,
+            what: `trial ${trial}: ${CALLERS} seeds held behind the business row`,
+          });
+        }, TX_OPTIONS);
+      } finally {
+        await settled; // allSettled: never rejects, so no seed is left running into the next case
+      }
       const results = await settled!;
 
-      // Not vacuous: all CALLERS were held, each inside its INSERT of this business's row.
+      // Not vacuous: all CALLERS were held, each a seed of this business's row.
       expect(held, `trial ${trial}: callers held in the INSERT`).toHaveLength(CALLERS);
-      expect(held.map((w) => BLUEPRINT_INSERT.test(w.query)), `trial ${trial}: ${JSON.stringify(held.map((w) => w.query.slice(0, 60)))}`)
-        .toEqual(Array(CALLERS).fill(true));
+      expect(held.map(isSeedWait), `trial ${trial}: ${JSON.stringify(held.map((w) => w.locks))}`).toEqual(Array(CALLERS).fill(true));
 
       const rejections = results.flatMap((r) => (r.status === 'rejected' ? [messageOf(r.reason)] : []));
       expect(rejections, `trial ${trial}: rejected seed calls`).toEqual([]);
@@ -250,8 +200,8 @@ describe('BCS-01: concurrent seeds for one fresh business', () => {
 
       const returnedIds = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value.id] : []));
       expect(returnedIds, `trial ${trial}: ids returned to the callers`).toEqual(Array(CALLERS).fill(rows[0].id));
-    }
-  });
+    }, raceBudget({ waits: 1, barrierMs: BARRIER_TIMEOUT_MS, maxWaitMs: TX_OPTIONS.maxWait }));
+  }
 });
 
 describe('BCS-02: a seed that loses the race inside a caller transaction', () => {
@@ -263,7 +213,7 @@ describe('BCS-02: a seed that loses the race inside a caller transaction', () =>
     let loser: Promise<{ name: string | undefined } | null> | undefined;
     let winnerRowId = '';
     let winnerPid = 0;
-    let loserWait: Waiter | undefined;
+    let loserWait: LockWaiter | undefined;
     let announceLoserPid: (pid: number) => void = () => undefined;
     const loserPid = new Promise<number>((resolve) => { announceLoserPid = resolve; });
 
@@ -297,13 +247,17 @@ describe('BCS-02: a seed that loses the race inside a caller transaction', () =>
       }, TX_OPTIONS);
       loser.catch(() => undefined); // judged below; never an unhandled rejection
 
-      loserWait = await waitForBackendBlockedBy(await loserPid, winnerPid, BLUEPRINT_INSERT);
+      loserWait = await waitForLockWaiter(prismaRunner(db), winnerPid, SEED_WAITS, {
+        pid: await loserPid,
+        timeoutMs: BARRIER_TIMEOUT_MS,
+        what: 'the transactional caller\'s seed behind the winner',
+      });
     }, TX_OPTIONS);
 
     // Not vacuous: the transactional caller's own backend was waiting, behind
     // the winner, in its INSERT of this business's row when the winner committed.
     expect(loserWait?.blockedBy).toContain(winnerPid);
-    expect(loserWait?.query).toMatch(BLUEPRINT_INSERT);
+    expect(loserWait && isSeedWait(loserWait), JSON.stringify(loserWait?.locks)).toBe(true);
 
     const outcome = await loser!.then(
       (value) => ({ committed: true as const, value }),

@@ -26,8 +26,16 @@
  * no tuple lock. Caveat: relation locks belong to the transaction, not to the
  * statement. RowExclusiveLock means "this transaction has written the table",
  * not "is waiting in a write now". So a probe matches four things: the relation,
- * the mode held on it, the lock waited on, and whether the backend is at a row
- * lock (holds or waits for a tuple lock on that relation).
+ * the mode held on it, the lock waited on, and the row the backend is at, if any
+ * (the relation it holds or waits for a tuple lock on: `rowLockOn`).
+ *
+ * INSERT ... ON CONFLICT (Prisma's createMany with skipDuplicates) inserts
+ * speculatively: a second inserter can wait on the first one's speculative
+ * insertion token (pg_locks locktype 'speculative token') before it waits on
+ * its transaction id. A spec for such an INSERT names both. An INSERT whose
+ * row is written can also stop in its foreign-key check, at the referenced row
+ * (a tuple lock on that table): a separate spec, rowLockOn that table. The
+ * shapes BCS-01's seeds take were read on Postgres (test/pg-lock-probe.test.ts).
  *
  * The probes take a runner, `(sql, params) => Promise<rows>`, so the same code
  * serves Prisma (prismaRunner) and a pg Client of its own (pgRunner).
@@ -108,54 +116,78 @@ export async function lockWaitersBehind(run, holderPid) {
  * Whether one backend's locks (pg_locks rows: locktype, relation name, mode,
  * granted) match `spec`:
  *  - it waits on exactly one lock, of a type in `spec.waitsOn` (a waited tuple
- *    lock must be on `spec.relation`);
+ *    lock must be on `spec.rowLockOn`);
  *  - it holds `spec.holds` on `spec.relation`;
- *  - with `spec.atRowLock`, it holds or waits for a tuple lock on
- *    `spec.relation`; without, it holds or waits for no tuple lock at all.
+ *  - with `spec.rowLockOn` a relation, every tuple lock it holds or waits for
+ *    is on that relation, and there is one; with `spec.rowLockOn` null, it
+ *    holds or waits for no tuple lock at all.
  * The last test is what tells an INSERT waiter (no tuple lock) from a backend
  * whose transaction wrote the table earlier and now waits on a row lock.
  * @param {Array<{ locktype: string, relation: string | null, mode: string, granted: boolean }>} locks
- * @param {{ relation: string, holds: string, waitsOn: string[], atRowLock: boolean }} spec
+ * @param {{ relation: string, holds: string, waitsOn: string[], rowLockOn: string | null }} spec
  */
 export function matchesLockMode(locks, spec) {
-  if (!spec || !spec.relation || !spec.holds || !Array.isArray(spec.waitsOn) || spec.waitsOn.length === 0 || typeof spec.atRowLock !== 'boolean') {
-    throw new TypeError('matchesLockMode: spec needs relation, holds, waitsOn and atRowLock');
+  if (!spec || !spec.relation || !spec.holds || !Array.isArray(spec.waitsOn) || spec.waitsOn.length === 0
+    || !(spec.rowLockOn === null || (typeof spec.rowLockOn === 'string' && spec.rowLockOn.length > 0))) {
+    throw new TypeError('matchesLockMode: spec needs relation, holds, waitsOn and rowLockOn (a relation or null)');
   }
   const waiting = locks.filter((l) => !l.granted);
   if (waiting.length !== 1) return false;
   const [w] = waiting;
   if (!spec.waitsOn.includes(w.locktype)) return false;
-  if (w.locktype === 'tuple' && w.relation !== spec.relation) return false;
   const holds = locks.some((l) => l.granted && l.locktype === 'relation' && l.relation === spec.relation && l.mode === spec.holds);
   if (!holds) return false;
-  // At a row lock of the relation; and a backend not at a row lock holds or
-  // waits for no tuple lock at all (its transactionid wait names no table).
-  if (spec.atRowLock) return locks.some((l) => l.locktype === 'tuple' && l.relation === spec.relation);
-  return !locks.some((l) => l.locktype === 'tuple');
+  const tuples = locks.filter((l) => l.locktype === 'tuple');
+  if (spec.rowLockOn === null) return tuples.length === 0;
+  return tuples.length > 0 && tuples.every((l) => l.relation === spec.rowLockOn);
+}
+
+/** Whether the locks match any of `specs` (one spec or several). */
+function matchesAny(locks, specs) {
+  return (Array.isArray(specs) ? specs : [specs]).some((spec) => matchesLockMode(locks, spec));
+}
+
+function shownLocks(waiters) {
+  return waiters.map((w) => [w.pid, w.locks.filter((l) => l.locktype !== 'virtualxid').map((l) => `${l.locktype}:${l.relation ?? ''}:${l.mode}:${l.granted ? 'held' : 'waiting'}`)]);
 }
 
 /**
- * Poll until a backend behind `holderPid`, not one of `known`, matches `spec`
- * (matchesLockMode); throw a barrier error naming what waits there if none does
- * within `timeoutMs`.
+ * Poll until `n` backends behind `holderPid`, none of them in `known` (and,
+ * with `pid`, only that backend), match one of `specs` (matchesLockMode).
+ * Resolves with them; throws a barrier error naming what waits there if they
+ * do not within `timeoutMs`.
  * @param {(sql: string, params?: unknown[]) => Promise<any[]>} run
  * @param {number} holderPid
- * @param {{ relation: string, holds: string, waitsOn: string[], atRowLock: boolean }} spec
- * @param {{ known?: number[], timeoutMs?: number, intervalMs?: number, what?: string }} [opts]
+ * @param {object | object[]} specs
+ * @param {number} n
+ * @param {{ known?: number[], pid?: number, timeoutMs?: number, intervalMs?: number, what?: string }} [opts]
  */
-export async function waitForLockWaiter(run, holderPid, spec, opts = {}) {
-  const { known = [], timeoutMs = 20_000, intervalMs = 20, what = 'a lock waiter' } = opts;
+export async function waitForLockWaiters(run, holderPid, specs, n, opts = {}) {
+  const { known = [], pid, timeoutMs = 20_000, intervalMs = 20, what = 'lock waiters' } = opts;
+  if (!Number.isInteger(n) || n < 1) throw new TypeError('waitForLockWaiters: n must be a positive integer');
   const deadline = Date.now() + timeoutMs;
   for (;;) {
     const seen = await lockWaitersBehind(run, holderPid);
-    const found = seen.find((w) => !known.includes(w.pid) && matchesLockMode(w.locks, spec));
-    if (found) return found;
+    const found = seen.filter((w) => !known.includes(w.pid) && (pid === undefined || w.pid === pid) && matchesAny(w.locks, specs));
+    if (found.length >= n) return found;
     if (Date.now() > deadline) {
-      const shown = seen.map((w) => [w.pid, w.locks.filter((l) => l.locktype !== 'virtualxid').map((l) => `${l.locktype}:${l.relation ?? ''}:${l.mode}:${l.granted ? 'held' : 'waiting'}`)]);
-      throw new Error(`barrier did not form: ${what} (${JSON.stringify(spec)}); waiting behind backend ${holderPid} now: ${JSON.stringify(shown)}`);
+      throw new Error(`barrier did not form: ${what}: ${found.length} of ${n} (${JSON.stringify(specs)}); waiting behind backend ${holderPid} now: ${JSON.stringify(shownLocks(seen))}`);
     }
     await new Promise((r) => setTimeout(r, intervalMs));
   }
+}
+
+/**
+ * The first backend behind `holderPid` matching one of `specs`
+ * (waitForLockWaiters with n = 1).
+ * @param {(sql: string, params?: unknown[]) => Promise<any[]>} run
+ * @param {number} holderPid
+ * @param {object | object[]} specs
+ * @param {{ known?: number[], pid?: number, timeoutMs?: number, intervalMs?: number, what?: string }} [opts]
+ */
+export async function waitForLockWaiter(run, holderPid, specs, opts = {}) {
+  const [first] = await waitForLockWaiters(run, holderPid, specs, 1, { what: 'a lock waiter', ...opts });
+  return first;
 }
 
 /**
