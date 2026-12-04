@@ -1834,7 +1834,7 @@
     {
       "prefix": "v64o_",
       "owner": "apps/server/test/service-staff-link.integration.test.ts",
-      "packet": "FU-L-064 (CATALOG-GAPS, journey B2)"
+      "packet": "V1-64 (JOURNEYS-GREEN CATALOG-GAPS, FU-L-064, journey B2)"
     }
   ],
   "pendingRenames": [],
