@@ -371,6 +371,8 @@ test('GA5-07: CI runs the guard on full history (gate-ledgers job, fetch-depth: 
   const job = end > 0 ? rest.slice(0, end) : rest;
   assert.match(job, /fetch-depth: 0/);
   assert.match(job, /^\s+run: node scripts\/agent-memory\/status\.mjs --guard --ref HEAD\s*$/m);
+  // The real-repo pin (GA5-06) needs full history too: the Type Check job's shallow checkout only proves the refusal.
+  assert.match(job, /^\s+run: node --test scripts\/agent-memory\/tests\/status-recorded-delivery\.spec\.mjs\s*$/m);
 });
 
 test('GA5-08: the acknowledgement list is registered in ledger-sizes.mjs and may only shrink', async () => {
