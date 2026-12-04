@@ -794,7 +794,7 @@ describe("OQ-KPB-02 (D-404): a bare clock time reads as PM when that falls withi
   it("a day that runs past midnight is read across it", () => {
     const hours = { fri: { open: "18:00", close: "02:00" } };
     expect(time("friday at 11", hours)).toBe("23:00");
-    expect(time("friday at 1", hours)).toBe("01:00"); // 01:00 is inside (AM first), 13:00 is not
+    expect(time("friday at 1", hours)).toBe("01:00"); // 13:00 is outside 18:00 to 02:00, 01:00 is inside: as said
   });
 
   it("hours that are not a valid shape fall back to the default window", () => {

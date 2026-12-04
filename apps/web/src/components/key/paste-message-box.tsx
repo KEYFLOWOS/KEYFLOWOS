@@ -330,14 +330,20 @@ const inside = (spans: Span[], t: number) =>
   spans.some(({ open, close }) => (close > open ? t >= open && t < close : t >= open || t < close));
 
 /**
- * A time said without am or pm, 1 to 12 o'clock (owner ruling D-404, OQ-KPB-02): as said when that is inside the
- * business's hours ("10" is 10:00), else PM when that is ("3" is 15:00; "12" is midnight), else `outside`.
+ * A time said without am or pm, 1 to 12 o'clock (owner ruling D-404, OQ-KPB-02: read as PM when that falls within
+ * business hours). 1 to 11: PM when that is inside the business's hours ("3" is 15:00; "10" is 22:00 for a business
+ * open to 23:00), else as said when that is inside ("10" is 10:00 for a business closing at 18:00), else `outside`.
+ * 12: noon when inside, else midnight when inside, else `outside`.
  */
 function pickHalf(h: number, m: number, spans: Span[], outside: number | null): number | null {
   const asSaid = h * 60 + m; // 12 is noon
-  const other = (h === 12 ? 0 : h + 12) * 60 + m; // PM, or midnight for 12
+  if (h === 12) {
+    if (inside(spans, asSaid)) return asSaid;
+    return inside(spans, m) ? m : outside; // midnight
+  }
+  const pm = (h + 12) * 60 + m;
+  if (inside(spans, pm)) return pm;
   if (inside(spans, asSaid)) return asSaid;
-  if (inside(spans, other)) return other;
   return outside;
 }
 
