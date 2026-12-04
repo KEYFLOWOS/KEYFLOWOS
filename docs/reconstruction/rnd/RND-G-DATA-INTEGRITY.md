@@ -371,7 +371,7 @@ and then deleted (not committed). The failures are quoted. Production was not co
 | FU-L-097 | Confirmed: two outcomes, both wrong. (a) An error raised before any SQL on the transaction, such as fact scoring failing on a pooled connection, is swallowed, and onboarding completes with no recorded disclaimer acceptance. (b) An SQL error inside the blueprint write aborts the transaction, and completion fails with `25P02` instead of the real cause. The in-flight LEGAL-OWNERSHIP branch removes this catch (case (a) is green at `7e2234fc`). Four more sites of the same class remain | `TX-CAUGHT-ERRORS` (new, server, XS), after LEGAL-OWNERSHIP |
 | FU-L-098 | Confirmed: 3 test regexes match Prisma-generated SQL text, one of them in a Release 0 suite. A waiter can be identified by the lock it holds instead (measured) | Folded into RND-G packet 2, `TEST-LOCK-PROBE-HELPER` (XS → S) |
 | FU-L-099 | Confirmed, in the Release 0 suite `onboarding-manual-complete`. Two race cases have 30 s while their waits can take 60 s. Reproduced: vitest's timeout replaces the barrier's diagnostic, and the holder's transaction and row lock outlive the case. A second instance, in a suite not bound by Release 0, is a loop of five trials | Folded into `TEST-LOCK-PROBE-HELPER`. The Release 0 part needs owner question `OQ-R0-RACE-BARRIER-MECHANICS` |
-| FU-L-100 | Confirmed and active. `updateBlueprint(…, tx)` fires four side effects, and `CrmTimelineService.logEvent(…, tx)` (21 call sites with a transaction) fires two, while the caller's transaction is still open. They fire even when it then rolls back. The in-flight branches defer them for the disclaimer path only | `TX-AFTER-COMMIT-EFFECTS` (new, server, M) |
+| FU-L-100 | Confirmed and active. `updateBlueprint(…, tx)` fires four side effects, and `CrmTimelineService.logEvent(…, tx)` (20 call sites with a transaction) fires two, while the caller's transaction is still open. They fire even when it then rolls back. The in-flight branches defer them for the disclaimer path only | `TX-AFTER-COMMIT-EFFECTS` (5a, new, server, M) and `TX-AFTER-COMMIT-BLUEPRINT` (5b, new, server, S) |
 
 ## P2.1 FU-L-096: thirteen `upsert` calls with an empty `update`
 
@@ -417,7 +417,9 @@ and then deleted (not committed). The failures are quoted. Production was not co
   ```
 - **Root cause.** Prisma uses a database upsert only under conditions it documents; with an empty `update` it does not,
   as measured above. The shape reads as atomic. M191 fixed the one call that broke a Release 0 journey (the blueprint
-  seed) and listed the other twelve. No census stops a new one: M191 counted twelve besides the seed it fixed, and main has thirteen.
+  seed) and listed the other twelve. No census stops a new one: M191 counted twelve besides the seed it fixed, and main has thirteen. Prisma documents
+  other conditions that also fall back to SELECT then INSERT (for example a nested write, or a `where` value that
+  differs from `create`); the empty-`update` census below does not see those, and says so in its doc.
 - **Prior art inside.**
   - M191's seed: `createMany({ skipDuplicates: true })`, then a read on the same client (`blueprint.service.ts:1530-1560` doc, `:1651-1652` the call).
   - The chart-of-accounts savepoint (`chart-of-accounts-seeder.service.ts:351-373`).
@@ -434,6 +436,9 @@ and then deleted (not committed). The failures are quoted. Production was not co
     safe in and out of a transaction.
     - Risk: `ON CONFLICT DO NOTHING` with no target skips a conflict on any unique key, not only the one meant. Each of
       the 11 sites has one natural key plus a generated id, so this is acceptable, and the helper's doc says so.
+    - Risk: U2 needs `skipTenantIsolation` on both the insert and the read that follows it.
+    - Risk: the read after the insert sees the winner's row only at READ COMMITTED (a new snapshot per statement), not
+      under REPEATABLE READ or SERIALIZABLE. All 11 sites run at READ COMMITTED; the helper's doc states the limit.
   - (2) Savepoint plus a catch of P2002 at every site (the U8 shape). It works, but it is three statements and a catch
     per site, and outside a transaction it buys nothing.
   - (3) A non-empty `update` (for example, touch `updatedAt`) to get Prisma's native `ON CONFLICT DO UPDATE`. That
@@ -511,15 +516,23 @@ and then deleted (not committed). The failures are quoted. Production was not co
 - **Recommendation**, packet `TX-CAUGHT-ERRORS`.
   - Lane: server. Size: XS. It follows LEGAL-OWNERSHIP, which already applies (1) to the disclaimer.
   - The packet:
-    - applies (2) through one helper, `withSavepoint(tx, name, fn)`, to `:1442` and `:593`;
+    - applies (2) through one helper, `withSavepoint(tx, name, fn)`, to `awardSetupMilestone` and to auto-configure's
+      `inferFromOnboarding` call (main `:1442` and `:593`; `:1438` and `:604` on the in-flight branches);
     - applies (1) to `catalog.service.ts:956` when a transaction is passed;
     - leaves `crm-timeline.service.ts:393` to `TX-AFTER-COMMIT-EFFECTS`, which rewrites that method.
-  - RED: scratch cases (a) and (b) above, moved into a new suite, plus a case per remaining site: a forced failure in
-    the milestone write inside completion still completes, records the disclaimer, and raises no `25P02`. On main
-    that case fails the same way as (b). And the census.
+  - RED, written against the post-LEGAL-OWNERSHIP base. At that base (a) is already green, so (a) and (b) stay only
+    as regression pins, with (b) rewritten for `recordLegalDisclaimerAccepted`. The RED cases:
+    - a forced SQL failure in the milestone write inside completion: completion still completes, records the
+      disclaimer, and raises no `25P02` (at the base it fails with `25P02`, as (b) does on main);
+    - a forced SQL failure in auto-configure's blueprint mirror: auto-configure still commits its products and hours
+      (at the base it fails with `25P02`);
+    - the census.
   - GREEN: the census allow-list is empty in `src` except `crm-timeline.service.ts:393`, which is listed with its
     owner packet.
   - Proof level: Postgres integration.
+  - Rulings: D-331, D-388 (one helper), and D-11 and ST-R032-1 for the disclaimer record that completion must keep.
+  - Interaction with packet 5: the savepoint around auto-configure's mirror wraps `updateBlueprint(…, tx)`, whose
+    effects packet 5 defers. Packet 5's registry must drop hooks registered inside a savepoint that is rolled back.
   - Release 0 impact: code only. `onboarding-manual-complete.json` (33 required cases, including the disclaimer actor
     row) must stay green, and no bound suite is edited.
 
@@ -548,6 +561,11 @@ and then deleted (not committed). The failures are quoted. Production was not co
   ```
   An INSERT, UPDATE or DELETE takes `RowExclusiveLock` on its table. `SELECT … FOR UPDATE` and its variants take
   `RowShareLock`. A plain SELECT takes `AccessShareLock`. These modes are documented and do not depend on the ORM.
+  **Caveat (second reader).** Relation locks belong to the transaction, not to the statement. `RowExclusiveLock`
+  means "this transaction has written the table", not "is waiting in an INSERT now". A second waiter queued behind a
+  first waits on a `tuple ExclusiveLock` (not granted), not on `transactionid`; that is /complete queued behind the
+  mirror in `onboarding-manual-complete:1055`. So the probe must match three things: the relation, the mode held, and
+  the lock waited on (`transactionid` or `tuple`).
 - **Root cause.** The barrier helpers identify the waiter by `pg_stat_activity.query` because that was at hand. The
   helper-less probes (RND-G 2.3) copied the pattern.
 - **Prior art.**
@@ -556,7 +574,9 @@ and then deleted (not committed). The failures are quoted. Production was not co
     and `pg_locks`, <https://www.postgresql.org/docs/current/view-pg-locks.html>.
 - **Options.**
   - (1) Identify the waiter by relation and lock mode, in the planned helper:
-    `waitForWaiter(holderPid, { relation: 'business_blueprints', holds: 'RowExclusiveLock' })`.
+    `waitForWaiter(holderPid, { relation: 'business_blueprints', holds: 'RowExclusiveLock', waitsOn: ['transactionid', 'tuple'] })`.
+    Two helper self-tests go with it. A waiter whose transaction wrote the table earlier, and now waits on a row
+    lock, is not taken for an INSERT waiter. A second waiter queued on a tuple lock is found.
   - (2) Loosen the regexes (for example `/INSERT INTO\s+\S*business_blueprints/`). Less brittle, but still text, and
     it still reads a snapshot that can be stale (RND-G 2.3).
   - (3) Keep them and pin the Prisma version. That hides the problem until the upgrade.
@@ -631,16 +651,19 @@ and then deleted (not committed). The failures are quoted. Production was not co
   × CrmTimelineService.logEvent(…, tx): no Activity row and no crm.contact_event.logged for a caller transaction that rolls back
   ```
   The commit case is the quiet one. `genomeBackfill.backfill` reads the blueprint on a pooled connection
-  (`key-genome-backfill.service.ts:108`) before the caller commits. It syncs the facts from the **old** sections and
-  then stamps `lastGenomeSyncAt` (`:153`) once the row lock is released. The fact kernel misses the write, and
-  nothing retries it.
+  (`key-genome-backfill.service.ts:108`) before the caller commits. The real backfill runs its read
+  asynchronously, so it **can** sync the facts from the old sections. Whether it does depends on timing: the scratch
+  case used recording stubs. It then stamps `lastGenomeSyncAt` (`:153`) once the row lock is released, the fact kernel
+  misses the write, and nothing retries it. There is a second failure mode: if the blueprint row was seeded in the
+  same uncommitted transaction, the read returns null, and the `NotFoundException` (`:113`) is swallowed as a warning
+  (`blueprint.service.ts:277-281`).
 - **Census** (AST of `apps/server/src`, 1445 files: functions taking a transaction client that call an emitter, joined
   to their call sites that pass a transaction):
 
   | Writer | Effects fired before commit | Called with a caller's transaction | State |
   |---|---|---|---|
   | `blueprint.service.ts:257` `updateBlueprint` | fact backfill (`:277`), `temporal.emit` (`:284`), readiness (`:290`), `genome.integrity_changed` (`:296`), whose listener writes the blueprint (`genome-integrity-change.listener.ts:45-51`) | completion (`onboarding-concierge.service.ts:1424`); `inferFromOnboarding` (`blueprint.service.ts:1121`) from auto-configure (`:593`) and the concierge answers (`:902`) | **active** |
-  | `crm/crm-timeline.service.ts:318` `logEvent` | `timeline.recordEvent` (`:371`, an Activity row on a pooled connection) and `crm.contact_event.logged` (`:404`, four async listeners) | 21 sites in `crm.service.ts`, `crm-timeline.service.ts` and `crm-network.service.ts` | **active** |
+  | `crm/crm-timeline.service.ts:318` `logEvent` | `timeline.recordEvent` (`:371`, an Activity row on a pooled connection) and `crm.contact_event.logged` (`:404`, four async listeners) | 20 sites: `crm.service.ts` (10), `crm-timeline.service.ts` (8), `crm-network.service.ts` (2) | **active** |
   | `catalog/catalog.service.ts:385` `createProduct` (buffer optional) | `catalog.product.created`, `product.created` (`:432-433`) | auto-configure `onboarding-concierge.service.ts:516`, **without** a buffer. The gamification listener then sets `firstProductCreated` in its own transaction (`gamification.listener.ts:91-105`), even if auto-configure rolls back | **active** |
   | `catalog.service.ts` `updateProduct`, `restoreProduct`, `deleteProduct`, `deactivateProduct`, `updateService`, `restoreService`, `deleteService`, `batchServices`, `linkServiceToProduct` | catalog events | no caller passes a transaction today | latent |
   | `commerce/invoice-workflow.service.ts:806` `transition`, `:573` `reconcileFromPayments` | invoice events | every caller with a transaction passes `eventBuffer` (`recurring-invoice.service.ts:763-766`, `store-order.service.ts:2012-2013`, `commerce.service.ts:4093, :4795`) | guarded by convention |
@@ -686,20 +709,33 @@ and then deleted (not committed). The failures are quoted. Production was not co
   - (3) Transactional outbox: a table written in the same transaction, and a dispatcher. This is durable and
     at-least-once. It needs a migration, a worker and idempotent listeners. It is the right tool for an e-mail or
     webhook that must not be lost, and there are none on these paths today.
-- **Recommendation: (2)**, packet `TX-AFTER-COMMIT-EFFECTS`.
-  - Lane: server. Size: M.
-  - RED: the three scratch cases above (proven), moved into a new suite, and an auto-configure case: a rollback after
-    `createProduct` leaves `firstProductCreated` unset. And the census below.
-  - GREEN:
-    - `updateBlueprint`, `logEvent` (including its `lastContactedAt` catch, from P2.2) and `createProduct` defer their
-      effects through `afterCommit`;
-    - completion, auto-configure and the CRM transaction openers use `runInTransaction`;
-    - LEGAL-OWNERSHIP's `deferAfterCommit` folds into the registry;
-    - the census allow-list holds only the latent catalog and invoice sites, shrink-only.
-  - Proof level: Postgres integration.
-  - Order: after V1-FU-BLUEPRINT-POOL-CONTENTION, which rewrites the same post-write path, and after
-    `BLUEPRINT-SECTION-WRITERS` (packet 1) on `blueprint.service.ts`. The CRM and catalog halves do not depend on them
-    and may land first as their own wave.
+- **Recommendation: (2)**, in two packets. The second reader judged one M packet too small for all of it.
+  - **5a `TX-AFTER-COMMIT-EFFECTS`** (server, M): the registry, the CRM half and the catalog half.
+    - The registry:
+      - `runInTransaction` awaits its hooks, in order, before it resolves, so a route answers after its effects have
+        run. The bound `contacts-*` suites may read Activity right after the response;
+      - a hook's error is logged and does not fail the request, whose transaction has already committed;
+      - hooks registered inside a savepoint that is rolled back are dropped (packet 4's `withSavepoint` opens a
+        savepoint scope).
+    - RED:
+      - the CRM scratch case (proven);
+      - an auto-configure case: a rollback after `createProduct` leaves `firstProductCreated` unset;
+      - a savepoint case: an effect registered inside a rolled-back savepoint does not run;
+      - the effects census;
+      - an **opener census**: every `$transaction` whose callback reaches a migrated writer (`logEvent`,
+        `createProduct`, later `updateBlueprint`) is opened by `runInTransaction`. This census keeps the fail-closed
+        `afterCommit` from turning a missed opener into a production error.
+    - GREEN:
+      - `logEvent` (including its `lastContactedAt` catch, from P2.2) and `createProduct` defer through `afterCommit`;
+      - the CRM and auto-configure openers use `runInTransaction`;
+      - both censuses are green, with the latent catalog and invoice sites on a shrink-only allow-list.
+  - **5b `TX-AFTER-COMMIT-BLUEPRINT`** (server, S).
+    - `updateBlueprint` and `recordLegalDisclaimerAccepted` defer through the registry, and LEGAL-OWNERSHIP's
+      `deferAfterCommit` folds into it.
+    - RED: the two blueprint scratch cases (proven on main and at `7e2234fc`).
+    - Order: after 5a, after V1-FU-BLUEPRINT-POOL-CONTENTION (the same post-write path), and after
+      `BLUEPRINT-SECTION-WRITERS` (packet 1).
+  - Proof level: Postgres integration for both.
   - Rulings: D-331, D-388.
   - Release 0 impact: code only. The bound CRM suites (`contacts-*` manifests) and `onboarding-manual-complete` must
     stay green, and no bound suite is edited. A listener that today relies on seeing an event before the commit
@@ -711,15 +747,20 @@ and then deleted (not committed). The failures are quoted. Production was not co
 |---|---|---|---|---|---|---|---|---|
 | 2 (widened) | `TEST-LOCK-PROBE-HELPER` | server tests; Claude lane, tests only | XS → S | FU-L-022 (c), FU-L-023 helper, **FU-L-098, FU-L-099** | As in section 3, plus: a census of Prisma-quoted SQL in test regexes (3 on main); the race-budget census (flags `onboarding-manual-complete:995, :1055` and BCS-01 on main); the budget helper's self-test | Lock-mode waiter probe in `pg-lock-probe.js`; `raceBudget`; BCS-01 per trial; holders end in `finally`; Release 0 file only on the owner's yes | unit + integration | `onboarding-manual-complete` is bound: `OQ-R0-RACE-BARRIER-MECHANICS` |
 | 3 | `UPSERT-INSERT-IF-ABSENT` | server | S | FU-L-096 | Barrier case on `mergeConnectorMetadata`, pooled and in a transaction (proven); U12's two first touchpoints both recorded; census: empty-`update` upserts in `src` (13 on main), allow-list U3 and U8 | `insertIfAbsent` helper (createMany skipDuplicates plus read) at 11 sites; U4's blanket catch removed | Postgres integration | none edited |
-| 4 | `TX-CAUGHT-ERRORS` | server | XS | FU-L-097 | Scratch (a) and (b) (proven), plus the milestone-failure case; census of non-rethrowing catches over a transaction statement (on main: 4 sites by AST, 1 more by reading) | Completion fixed by LEGAL-OWNERSHIP (verified at `7e2234fc` for (a)); `withSavepoint` at `:593` and `:1442`; `batchServices` rethrows inside a transaction; allow-list holds only `crm-timeline:393` (owner: packet 5) | Postgres integration | none edited; `onboarding-manual-complete.json` stays green |
-| 5 | `TX-AFTER-COMMIT-EFFECTS` | server | M | FU-L-100 | Three scratch cases (proven), the auto-configure case, and a census of emitters inside writers that take a transaction (3 active writers on main) | `runInTransaction` and `afterCommit` in `core/prisma`; the three active writers migrated; `deferAfterCommit` and `eventBuffer` folded in; latent sites on a shrink-only allow-list | Postgres integration | none edited; bound CRM and onboarding suites stay green |
+| 4 | `TX-CAUGHT-ERRORS` | server | XS | FU-L-097 | At the post-LEGAL-OWNERSHIP base: the milestone-failure and auto-configure-mirror cases, with (a) and (b) as regression pins (proven on main); census of non-rethrowing catches over a transaction statement (on main: 4 sites by AST, 1 more by reading) | Completion fixed by LEGAL-OWNERSHIP (verified at `7e2234fc` for (a)); `withSavepoint` in `awardSetupMilestone` and around auto-configure's mirror; `batchServices` rethrows inside a transaction; allow-list holds only `crm-timeline:393` (owner: packet 5) | Postgres integration | none edited; `onboarding-manual-complete.json` stays green |
+| 5a | `TX-AFTER-COMMIT-EFFECTS` | server | M | FU-L-100 (CRM, catalog) | CRM scratch case (proven), auto-configure case, savepoint case; effects census (3 active writers on main); opener census | `runInTransaction` (hooks awaited before it resolves, dropped on rollback and on savepoint rollback) and `afterCommit`; `logEvent` and `createProduct` migrated with their openers; `eventBuffer` folded in; latent sites on a shrink-only allow-list | Postgres integration | none edited; bound CRM suites stay green |
+| 5b | `TX-AFTER-COMMIT-BLUEPRINT` | server | S | FU-L-100 (blueprint) | Two blueprint scratch cases (proven on main and at `7e2234fc`) | `updateBlueprint` and `recordLegalDisclaimerAccepted` defer through the registry; `deferAfterCommit` folded in | Postgres integration | none edited; `onboarding-manual-complete` stays green |
 
 **Order.**
 - Packet 2 is independent.
-- Packet 3 is independent: it touches seeders and connectors only.
+- Packet 3 is independent. Besides the seeders and connectors it touches feature-flags, founding-membership, the
+  autopilot defaults, the genome outcome service, intelligence rules, templates and growth-intelligence; no open
+  packet or wave branch touches those files.
 - Packet 4 follows LEGAL-OWNERSHIP, which edits the same method.
-- Packet 5 follows POOL-CONTENTION and packet 1 for its blueprint half. Its CRM and catalog half is independent.
-- The server lane holds 3 to 5 (D-391). Packet 2 stays with the Claude lane, as section 3 placed it.
+- Packet 5a is independent of the blueprint packets. It lands before packet 4 or with it, because of the savepoint
+  scope.
+- Packet 5b follows 5a, POOL-CONTENTION and packet 1.
+- The server lane holds packets 3, 4, 5a and 5b (D-391). Packet 2 stays with the Claude lane, as section 3 placed it.
 
 **Guards** (each in the RND-E section 9 form: a scanner self-test as the RED, a minimum-files-scanned assertion,
 pinned patterns, shrink-only allow-lists registered in `scripts/os/ledger-sizes.mjs`):
@@ -728,10 +769,12 @@ pinned patterns, shrink-only allow-lists registered in `scripts/os/ledger-sizes.
 |---|---|---|---|
 | Non-atomic insert-if-absent | `core/prisma/upsert-empty-update.spec.ts` (3) | An `upsert` with an empty `update` outside the allow-list | 13 in `src`; allow-list U3 and U8 |
 | Swallowed error in a transaction | `core/prisma/tx-catch-census.spec.ts` (4) | A `try` or `.catch` over a statement on a transaction client, with no rethrow and no `withSavepoint` | 4 by AST (its 1 false positive, `recurring-invoice:588`, excluded by a pinned pattern), plus `crm-timeline:393` found by reading |
-| Effect before commit | `core/prisma/tx-effects-census.spec.ts` (5) | A function taking a transaction client calls an emitter (`*.emit`, `temporal.emit`, `*.recordEvent`, queue `add`, mail or webhook send) other than through `afterCommit` | 3 active writers; 11 latent |
+| Effect before commit | `core/prisma/tx-effects-census.spec.ts` and the opener census (5a) | A function taking a transaction client calls an emitter (`*.emit`, `temporal.emit`, `*.recordEvent`, queue `add`, mail or webhook send) other than through `afterCommit` | 3 active writers; 11 latent |
 | Brittle or under-budget race tests | `pg-lock-probe` censuses (2) | A test regex matching Prisma-quoted SQL; a race case whose timeout is below its computed budget | 3 regexes; 3 cases |
 
-**Owner question** (Release 0, as D-402's `OQ-R0-BOUND-SUITE-EDITS` requires for any edit to a bound suite):
+**Owner question** (Release 0). A bound suite changes only on an owner ruling. D-402 (`OQ-R0-BOUND-SUITE-EDITS`,
+`BUILD-MAP-001.md:1407`) ruled no amendment for LEGAL-OWNERSHIP and POOL-CONTENTION, with one exception, TG-18c,
+because that case was impossible as written.
 
 - **`OQ-R0-RACE-BARRIER-MECHANICS`.** May `test/onboarding-manual-complete.integration.test.ts` change only the
   mechanics of its two `V1-FU-BLUEPRINT-CONCURRENT-SEED` race cases?
@@ -739,10 +782,29 @@ pinned patterns, shrink-only allow-lists registered in `scripts/os/ledger-sizes.
     its computed budget (`:129` or per case).
   - Unchanged: case titles, assertions and `onboarding-manual-complete.json`.
   - Recorded as one `r0_register` AMEND row.
-  - **Recommended default: yes**. That is the D-402 TG-18c precedent: amend only what the change needs, and keep
-    titles and the manifest untouched.
+  - **Recommended default: yes**: amend only what the change needs, and keep the titles and the manifest untouched.
+    The TG-18c precedent is weaker here: that amendment was forced by impossibility, and this one is about mechanics
+    and robustness. `OQ-TG18C-TITLE-MANIFEST` (whether a title or a required-case string may change) is still open,
+    and this question asks for neither.
   - If the answer is no, both cases keep their text matcher and their 30 s, and the two censuses list the file on a
     frozen allow-list citing the ruling. The cost is a loud failure on a Prisma upgrade, and a slow CI run can fail
     the case after a race case.
 
 ## P2.7 Second reader (D-398)
+
+Verdict: **REVISE**, 2026-12-04. The reader re-ran both scratch suites on the origin/main worktree, and every quoted
+RED reproduced. It found every cited line right, the 13 upsert classifications right, no missing site (multi-line
+search included), and nothing unsafe for a public repo. Applied in this revision:
+1. The `logEvent` count is 20, not 21 (P2.0, the P2.5 census, the ledger row).
+2. Lock-mode probe: the caveat that relation locks belong to the transaction, and that a queued second waiter waits on
+   a tuple lock. The probe matches the relation, the mode held and the lock waited on, with two self-tests (P2.3).
+3. Packet 4: its RED is written against the post-LEGAL-OWNERSHIP base, with (a) and (b) kept as pins. Sites are named
+   by function. A Rulings line is added.
+4. Packets 4 and 5: hooks inside a rolled-back savepoint are dropped, with a RED case.
+5. Packet 5 is split into 5a (registry, CRM, catalog; M) and 5b (blueprint; S). It adds an opener census and states
+   that hooks are awaited before `runInTransaction` resolves.
+6. The P2.5 commit case says "can sync from the old sections", and names the seeded-in-the-same-transaction failure
+   mode.
+7. The owner question states D-402 as ruled, and why the TG-18c precedent is weaker here.
+8. Packet 3's scope is worded correctly, with the `skipTenantIsolation` and READ COMMITTED risks of option (1).
+9. The scope of the empty-`update` census is stated.

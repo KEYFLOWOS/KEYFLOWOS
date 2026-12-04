@@ -2635,7 +2635,7 @@
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
-    "recommendation": "Completion site closed by in-flight V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (proven on main: commits without the disclaimer, or fails with 25P02; green at 7e2234fc); TX-CAUGHT-ERRORS (server, XS, RND-G pass 2 packet 4, after LEGAL-OWNERSHIP): withSavepoint for the milestone and auto-configure mirror, catch census"
+    "recommendation": "Completion site closed by in-flight V1-FU-BLUEPRINT-LEGAL-OWNERSHIP (proven on main: commits without the disclaimer, or fails with 25P02; green at 7e2234fc); TX-CAUGHT-ERRORS (server, XS, RND-G pass 2 packet 4, after LEGAL-OWNERSHIP): withSavepoint for the setup milestone and the auto-configure blueprint mirror, RED at the post-LEGAL-OWNERSHIP base, catch census"
    }
   },
   {
@@ -2680,7 +2680,7 @@
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
-    "recommendation": "TX-AFTER-COMMIT-EFFECTS (server, M, RND-G pass 2 packet 5, blueprint half after POOL-CONTENTION and packet 1): runInTransaction plus afterCommit registry in core/prisma; updateBlueprint, crm logEvent (21 tx call sites) and auto-configure createProduct fire effects before commit (RED proven on main and at 7e2234fc); census of emitters in tx writers"
+    "recommendation": "TX-AFTER-COMMIT-EFFECTS (5a, server, M: runInTransaction plus afterCommit registry in core/prisma, hooks awaited and dropped on rollback or savepoint rollback, opener census; CRM logEvent with 20 tx call sites and auto-configure createProduct) then TX-AFTER-COMMIT-BLUEPRINT (5b, server, S: updateBlueprint and the disclaimer writer, after POOL-CONTENTION and RND-G packet 1); RED proven on main and at 7e2234fc"
    }
   },
   {
