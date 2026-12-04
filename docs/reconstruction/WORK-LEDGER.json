@@ -289,15 +289,17 @@
    "lane": "docs",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
-   "branch": "pkt/V1-BOARD-REFRESH",
-   "head": null,
+   "branch": "pkt/V1-BOARD-REFRESH-2",
+   "head": "55dc0582c",
    "evidence": [
-    "child session session_017o9EBfGhbe9d8C7nZx4kEP (D-241), 2026-12-04: building scripts/agent-memory/board.mjs on branch pkt/V1-BOARD-REFRESH"
+    "child session session_017o9EBfGhbe9d8C7nZx4kEP (D-241), 2026-12-04: building scripts/agent-memory/board.mjs on branch pkt/V1-BOARD-REFRESH",
+    "reviews CONFIRMED both lenses at 00a9f5389 and 5cd8e7b23 (test fixture built at run time); the closed wave PR #451 was superseded because the secret scan reads every commit in the range: history rewritten on pkt/V1-BOARD-REFRESH-2 (same tree as 5cd8e7b23), round-4 reviews CONFIRMED both lenses at 55dc0582c",
+    "merged in wave v1-board-refresh-2, PR #453, merge 7758afc82 (2026-12-04), replacing the closed PR #451; reviewed head 55dc0582c; the generated board is not yet copied onto coord/board (FU-BOARD-PROGRAMME-STATUS-SOURCE)"
    ],
    "blocked_by": [],
-   "next_action": "child session session_017o9EBfGhbe9d8C7nZx4kEP builds scripts/agent-memory/board.mjs (generate BOARD.md from WORK-LEDGER.json) on pkt/V1-BOARD-REFRESH; then two reviews and a docs wave",
+   "next_action": "none: merged in wave v1-board-refresh-2 (PR #453); switching programme-status.mjs to the generated board and copying it onto coord/board is FU-BOARD-PROGRAMME-STATUS-SOURCE",
    "since": "2026-12-04"
   },
   {
@@ -490,10 +492,12 @@
     "two-lens reviews ACCEPT at 840265716, dad96816 and 1973eace (staff links kept when the staff read fails, including an empty-message gateway error: SVC-07, PSR-01, PSR-02); RETURN #273 7402847981",
     "wave CI fixes: fixture-prefix label V1-64 (7b95c2f93) and typed integration harness under the test-lint ceiling (d2e298c36); reviews ACCEPT; RETURN addendum #273 7403391180",
     "CATALOG-GAPS slice (B2, B3) merged in wave v1-journeys-catalog, PR #446, merge 9341078ba (2026-12-04); reviewed head d2e298c36 (branch pkt/JOURNEYS-GREEN-CATALOG-GAPS-R2); B1 waits for OQ-B1-TAX-STOCK",
-    "child sessions (D-241), 2026-12-04: BOOKING-DEPOSIT-ISSUED session_017o9EBfodh8vvonCswKdvdt (branch pkt/V1-BOOKING-DEPOSIT-ISSUED), KEY-JOURNEY-K session_017o9EBeLpsg75prkxEpbGNM (branch pkt/V1-KEY-JOURNEY-K)"
+    "child sessions (D-241), 2026-12-04: BOOKING-DEPOSIT-ISSUED session_017o9EBfodh8vvonCswKdvdt (branch pkt/V1-BOOKING-DEPOSIT-ISSUED), KEY-JOURNEY-K session_017o9EBeLpsg75prkxEpbGNM (branch pkt/V1-KEY-JOURNEY-K)",
+    "KEY-JOURNEY-K merged in wave v1-key-journey-k, PR #452, merge 5f4b9555b (2026-12-04), partial: K3 and K4 land (desktop More without KEY, D-402 (7); K3 detector, D-402 (8); K4 at most one), K2 stays red; reviewed head c9dd37f21 (branch pkt/V1-KEY-JOURNEY-K); RETURN #273 7406901172; K2 waits for OQ-KJK-K2-RAIL-LINK",
+    "BOOKING-DEPOSIT-ISSUED (F4) merged in wave v1-booking-deposit-issued, PR #454, merge cc72ffd04 (2026-12-04); reviewed head 76c4e5aad (branch pkt/V1-BOOKING-DEPOSIT-ISSUED; RETURN #273 7406991734, addenda 7407133499 and 7407804185: CI type check of server tests fixed, typing only); owner questions OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT; follow-ups FU-BDI-BOOKING-TIMING-LINK, FU-BDI-ISSUED-LIFECYCLE-SUITE, FU-BDI-WEBHOOK-NOTE"
    ],
    "blocked_by": [],
-   "next_action": "the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90); B1 waits for OQ-B1-TAX-STOCK",
+   "next_action": "F4 (PR #454) and the K slices (PR #452, K3 and K4) are merged; K2 waits for the owner (OQ-KJK-K2-RAIL-LINK); B1 waits for OQ-B1-TAX-STOCK; SWP-STORE-FRAME is NOT READY: it depends on CATALOG-1, which stays open until journey steps B1 and B3 are recorded green (RND-N lines 86-90)",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -2495,10 +2499,13 @@
    "status": "todo",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
-    "state": "needed",
+    "state": "in-progress",
     "record": null,
     "recommendation": "Re-measure P378's high runtime advisories on apps/web paths on main first, then fix each or register it with an exit; kept apart from RND-F DEP-ADVISORY-REGISTER (FU-L-092), whose RED and GREEN do not cover it"
-   }
+   },
+   "evidence": [
+    "R&D child session session_017o9EBdmeamq6M843hpSMgE (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-L-093"
+   ]
   },
   {
    "id": "FU-L-094",
@@ -2674,8 +2681,11 @@
    "status": "todo",
    "rnd": {
     "cluster": null,
-    "state": "needed"
-   }
+    "state": "in-progress"
+   },
+   "evidence": [
+    "R&D child session session_017o9EBfY9YJHXetAYBDmdGF (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-KTDH-NESTED-PLAN"
+   ]
   },
   {
    "id": "FU-KTDH-CENSUS",
@@ -3300,14 +3310,17 @@
    "status": "todo",
    "rnd": {
     "cluster": null,
-    "state": "not_needed"
+    "state": "in-progress"
    },
    "id": "FU-STATUS-GENOME-ID-ALIAS",
-   "title": "Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work: FU-GENOME-SURFACES-REVENUE (merged in #445 as V1-GENOME-SURFACES-REVENUE) and RR-KEY-SAFETY-POLICY (merged in #443 as P161); map the aliases or record the done commits so they read done",
+   "title": "Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work: FU-GENOME-SURFACES-REVENUE (merged in #445 as V1-GENOME-SURFACES-REVENUE) and RR-KEY-SAFETY-POLICY (merged in #443 as P161) and FU-VITEST-DECORATOR-METADATA (merged in #239, wave M10, under its own id, still todo); map the aliases or record the done commits so they read done",
    "lane": "docs",
    "size": "S",
    "priority": "P1",
-   "source": "P31 fix pass, 2026-12-04"
+   "source": "P31 fix pass, 2026-12-04",
+   "evidence": [
+    "R&D child session session_017o9EBgEq1vMRdfYow14oE7 (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-STATUS-GENOME-ID-ALIAS"
+   ]
   },
   {
    "status": "todo",
@@ -3360,6 +3373,118 @@
    "size": "XS",
    "priority": "P2",
    "source": "V1-DOCS-P31 review, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-BOARD-PROGRAMME-STATUS-SOURCE",
+   "title": "programme-status.mjs still parses the hand-kept BOARD.md on coord/board: switch it to the generated board (docs/reconstruction/handoff/BOARD.md from board.mjs), then copy the generated board onto coord/board",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P2",
+   "source": "BOARD-REFRESH reviews, 2026-12-04",
+   "note": "board review nits to fold in (from the BOARD-REFRESH reviews): C-N1 board.mjs --check reads STALE after status.mjs moves the main sha until board.mjs is re-run (order documented, coupling remains); C-N4 CLOSED_STAGES is defined in both board.mjs and next.mjs; C-N5 --check compares bytes, so a CRLF checkout reads STALE; S-N1 and S-N2 narrow hardening of the leak guard's address scan (detail in the security review)"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-BDI-BOOKING-TIMING-LINK",
+   "title": "For a BOOKING-timing full invoice, the public booking response's invoice link points at a DRAFT invoice",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-BDI-ISSUED-LIFECYCLE-SUITE",
+   "title": "No suite completes or cancels a booking whose deposit the public booking path issued (SENT)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-BDI-WEBHOOK-NOTE",
+   "title": "The business's outbound invoice.sent webhook does not fire for deposits the public booking path issues (documented in code); decide whether it should fire",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-KJK-MORE-PANEL-LOCATOR",
+   "title": "The test helper desktopMorePanel() finds the desktop More panel through a layout CSS class (it fails loudly if the layout changes); locate it by role or test id",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "KEY-JOURNEY-K RETURN, #273 7406901172, 2026-12-04"
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "id": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE",
+   "title": "identity-boundary integration test, bare-flag logout marker case: waiting until writtenBy + 1 races the 1s margin of logoutRevocationCutoff, so a token minted 'after' the write can be refused under CI load; failed once in CI on PR #453 (Release 0 proof), passed on one re-run",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "PR #453 CI (Release 0 proof), 2026-12-04",
+   "note": "analysis (2026-12-04, traced, not run): apps/server/test/identity-boundary.integration.test.ts (about line 847) waits untilAfterSecond(writtenBy + 1). logoutRevocationCutoff (apps/server/src/core/auth/auth.middleware.ts, about line 122) recovers the bare-flag write time from the key's PTTL, which identity-password.service.ts reads before it takes Date.now(), so the recovered time lands later than the real write by that delay, and then adds 1s. When the write lands late in a second and the request is slow, the cutoff becomes writtenBy + 2 and a token minted in second writtenBy + 2 is refused. Fix in the test only: wait until writtenBy + 2. The product rule (fail toward refusing) stays. R&D record not yet written"
+  },
+  {
+   "status": "done",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-REVIEW-TESTS-TYPECHECK",
+   "title": "apps/server/tsconfig.json excludes test files, so a review's 'tsc --noEmit clean' does not cover server tests; only pnpm --filter server typecheck:tests (CI step 'Type check server tests') does. That let a TS2339 in a new test reach PR #454. A review that claims server test files type-check must run typecheck:tests or an equivalent shard over the changed test files, and say which it ran",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "source": "BOOKING-DEPOSIT-ISSUED RETURN addendum, #273 7407804185, 2026-12-04",
+   "evidence": [
+    "fixed in docs wave V1-DOCS-P33: docs/development/agent-memory/CHECKLISTS.md section B step 6 (Review)"
+   ]
+  },
+  {
+   "status": "done",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "id": "FU-SECRET-SCAN-FIXTURES",
+   "title": "The secret scan reads every commit in a PR range, so a fake credential-shaped test fixture in any intermediate commit fails the PR even after a later fix (PR #451 was closed and replaced by #453); such fixtures are built at run time from the first commit",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "BOARD-REFRESH wave, PRs #451 and #453, 2026-12-04",
+   "evidence": [
+    "fixed in docs wave V1-DOCS-P33: docs/development/agent-memory/CHECKLISTS.md section B step 3 (RED)"
+   ]
   }
  ],
  "owner_queue": [
@@ -4608,6 +4733,36 @@
     "FU-BOOKING-PAY-METHOD-MINORS"
    ],
    "source": "FU-BOOKING-PAGE-PAYMENT-METHOD reviews, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-BDI-REBOOK-RELEASE",
+   "question": "Public booking deposit: a SENT deposit from a public booking blocks the same customer re-booking the same slot (it fails closed: no web client sends a replace id today, and BDI-07 pins the behaviour). Keep refusing, or release the slot on a re-booking?",
+   "default": "keep refusing (restrictive, holds now; BDI-07 pins it). Recommended: the default",
+   "blocking": [],
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-BDI-CANCEL-OPEN-DEPOSIT",
+   "question": "Public booking deposit: a cancelled booking leaves its unpaid SENT deposit payable (on accrual it stays in receivables; D-26 says nothing moves automatically). Change it automatically on cancel, or leave it to the owner?",
+   "default": "no automatic change; the owner voids it by hand (D-26). Recommended: the default",
+   "blocking": [],
+   "source": "BOOKING-DEPOSIT-ISSUED (F4) RETURN, #273 7406991734, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-KJK-K2-RAIL-LINK",
+   "question": "Journey K2 stays red: the desktop rail's KEY link (pinned by KON-04) still counts as a KEY entry outside the header, and D-402 (7) covers only the More menu. (a) remove the desktop rail KEY link and amend KON-04, or (b) let journey K2 accept the rail link and keep KON-04 as is? Touches D-263 and KON-04.",
+   "default": "none: owner call; restrictive until ruled (K2 stays red; the rail link and KON-04 stay as they are)",
+   "options": [
+    "(a) remove the desktop rail KEY link and amend KON-04",
+    "(b) journey K2 accepts the rail link; KON-04 unchanged"
+   ],
+   "blocking": [
+    "JOURNEYS-GREEN"
+   ],
+   "source": "KEY-JOURNEY-K RETURN (CONTRADICTION), #273 7406901172, 2026-12-04"
   }
  ]
 }
