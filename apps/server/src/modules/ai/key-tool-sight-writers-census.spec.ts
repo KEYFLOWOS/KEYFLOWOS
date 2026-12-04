@@ -36,7 +36,11 @@
  * .safeUpdate` (`client[camelCase(model)].update`, limited to `UPDATABLE_MODELS` and their scalar fields), and
  * `IdentityService`'s `upsertFor(delegate)` (the four guidance-profile delegates); `FlowOrchestratorService
  * .idWithinBusiness` reads only. A variable handed to another function before the write is unknown, except to the
- * read-only callees in `READ_ONLY_CALLEES`.
+ * read-only callees in `READ_ONLY_CALLEES` (judged by source position: a call after the write does not count; a
+ * variable handed over inside an object or array literal, or to `new`, counts too). A mutation made in the use's
+ * function or in any function nested in it counts. `KeyCortexActionsService.handleUpdateRecord`'s fallback
+ * (`prisma[String(recordType)].update`) is a fifth unfollowed write: `PrismaService` exposes only `.client`, so it
+ * reaches no model at all.
  * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
  * exact check for each site, and the behaviour of the fixed writers is proved on real Postgres
  * (`test/key-tool-sight-writers.integration.test.ts`).
@@ -314,6 +318,28 @@ type Resolved = {
   extras: { key: string; value: ts.Expression }[];
   spreads: ts.Expression[];
 };
+/**
+ * The variables an argument list hands over: a bare identifier, or one inside an object or array literal argument (a
+ * property value, a shorthand property, an element, a spread), at any depth (review round 5).
+ */
+function handedIdentifiers(args: readonly ts.Expression[]): ts.Identifier[] {
+  const out: ts.Identifier[] = [];
+  const visit = (e: ts.Expression) => {
+    const n = unwrapExpr(ts.isSpreadElement(e) ? e.expression : e);
+    if (ts.isIdentifier(n)) out.push(n);
+    else if (ts.isArrayLiteralExpression(n)) n.elements.forEach(visit);
+    else if (ts.isObjectLiteralExpression(n)) {
+      for (const p of n.properties) {
+        if (ts.isPropertyAssignment(p)) visit(p.initializer);
+        else if (ts.isShorthandPropertyAssignment(p)) out.push(p.name);
+        else if (ts.isSpreadAssignment(p)) visit(p.expression);
+      }
+    }
+  };
+  args.forEach(visit);
+  return out;
+}
+
 /** Callees that only read their arguments: passing a variable to one does not make it unknown. */
 const READ_ONLY_CALLEES: readonly RegExp[] = [
   /^JSON\.stringify$/,
@@ -323,7 +349,7 @@ const READ_ONLY_CALLEES: readonly RegExp[] = [
   /^Array\.isArray$/,
   /^(String|Number|Boolean|BigInt)$/,
   /^structuredClone$/,
-  /\.(push|unshift|includes|indexOf|has|get)$/,
+  /\.(includes|indexOf)$/,
 ];
 
 const nothing = (): Resolved => ({ objects: [], unresolved: false, extras: [], spreads: [] });
@@ -364,7 +390,8 @@ class FileScanner {
    */
   private readonly assignedProps = new Map<string, { scope: ts.Node; key: string; value: ts.Expression }[]>();
   private readonly assignedSpreads = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
-  private readonly mutatedUnknown = new Map<string, ts.Node[]>();
+  /** `at`: for a variable handed to a call, the call's position (only a call before the use counts). */
+  private readonly mutatedUnknown = new Map<string, { scope: ts.Node; at?: number }[]>();
   /** Elements added to an array with `push` / `unshift`, per name and function (review round 3). */
   private readonly pushedElements = new Map<string, { scope: ts.Node; value: ts.Expression }[]>();
   private readonly keyModels = new Set<string>(KEY_TOOL_WRITER_MODELS);
@@ -398,6 +425,21 @@ class FileScanner {
     }
   }
 
+  /** Delegates named in a destructuring pattern, at any depth (`{ client: { aiPlanStep } }`). */
+  private patternAliases(pattern: ts.BindingName): void {
+    if (ts.isIdentifier(pattern)) return;
+    for (const el of pattern.elements) {
+      if (!ts.isBindingElement(el)) continue;
+      if (!ts.isIdentifier(el.name)) {
+        this.patternAliases(el.name);
+        continue;
+      }
+      const prop = el.propertyName ? staticKey(el.propertyName) : el.name.text;
+      const model = prop ? this.schema.delegateToModel.get(prop) : undefined;
+      if (model) this.aliases.set(el.name.text, model);
+    }
+  }
+
   private collectDeclarations(node: ts.Node): void {
     if (ts.isVariableDeclaration(node)) {
       const list = node.parent;
@@ -405,7 +447,11 @@ class FileScanner {
       const scope = loop ? list.parent : blockScopeOf(node);
       this.bind(node.name, scope, loop ? null : node.initializer ?? null);
     }
-    if (ts.isParameter(node) && node.parent) this.bind(node.name, node.parent, null);
+    if (ts.isParameter(node) && node.parent) {
+      this.bind(node.name, node.parent, null);
+      // A delegate destructured from a parameter (`$transaction(async ({ aiPlanStep }) => ...)`, review round 5).
+      if (!ts.isIdentifier(node.name)) this.patternAliases(node.name);
+    }
     if (ts.isCatchClause(node) && node.variableDeclaration) this.bind(node.variableDeclaration.name, node, null);
     if (ts.isPropertyDeclaration(node) && node.initializer) {
       // A delegate held in a class property (`private steps = this.prisma.client.aiPlanStep`), read as `this.steps`.
@@ -420,12 +466,8 @@ class FileScanner {
         if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
           this.localFunctions.set(node.name.text, node.initializer);
         }
-      } else if (ts.isObjectBindingPattern(node.name)) {
-        for (const el of node.name.elements) {
-          const prop = el.propertyName ? staticKey(el.propertyName) : ts.isIdentifier(el.name) ? el.name.text : null;
-          const model = prop ? this.schema.delegateToModel.get(prop) : undefined;
-          if (model && ts.isIdentifier(el.name)) this.aliases.set(el.name.text, model);
-        }
+      } else {
+        this.patternAliases(node.name);
       }
     }
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
@@ -469,7 +511,7 @@ class FileScanner {
           while (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root)) root = unwrapExpr(root.expression);
           if (ts.isIdentifier(root)) {
             const list = this.mutatedUnknown.get(root.text) ?? [];
-            list.push(scope);
+            list.push({ scope });
             this.mutatedUnknown.set(root.text, list);
           }
         }
@@ -480,12 +522,12 @@ class FileScanner {
       // (`splice`, `fill`, `copyWithin`, `sort` with replacement) makes `xs` unknown.
       const arrCallee = unwrapExpr(node.expression);
       const scopeOfCall = enclosingFunction(node, this.sf).node;
-      const markUnknown = (expr: ts.Expression | undefined) => {
+      const markUnknown = (expr: ts.Expression | undefined, at?: number) => {
         let root = expr ? unwrapExpr(expr) : undefined;
         while (root && (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root))) root = unwrapExpr(root.expression);
         if (root && ts.isIdentifier(root)) {
           const list = this.mutatedUnknown.get(root.text) ?? [];
-          list.push(scopeOfCall);
+          list.push({ scope: scopeOfCall, at });
           this.mutatedUnknown.set(root.text, list);
         }
       };
@@ -506,10 +548,7 @@ class FileScanner {
         (TOP_LEVEL_CREATE_METHODS.has(memberName(arrCallee) ?? '') || TOP_LEVEL_UPDATE_METHODS.has(memberName(arrCallee) ?? '')) &&
         this.delegateModel(arrCallee.expression) !== null;
       if (!isWrite && !READ_ONLY_CALLEES.some((re) => re.test(calleeText)) && !(calleeText === 'Object.assign')) {
-        for (const a of node.arguments) {
-          const arg = unwrapExpr(ts.isSpreadElement(a) ? a.expression : a);
-          if (ts.isIdentifier(arg)) markUnknown(arg);
-        }
+        for (const id of handedIdentifiers(node.arguments)) markUnknown(id, node.getStart(this.sf));
       }
       if (ts.isPropertyAccessExpression(arrCallee) && ts.isIdentifier(unwrapExpr(arrCallee.expression))) {
         const name = (unwrapExpr(arrCallee.expression) as ts.Identifier).text;
@@ -520,7 +559,7 @@ class FileScanner {
           this.pushedElements.set(name, list);
         } else if (['splice', 'fill', 'copyWithin'].includes(arrCallee.name.text)) {
           const list = this.mutatedUnknown.get(name) ?? [];
-          list.push(scope);
+          list.push({ scope });
           this.mutatedUnknown.set(name, list);
         }
       }
@@ -538,6 +577,15 @@ class FileScanner {
         const list = this.assignedSpreads.get(target.text) ?? [];
         list.push(...node.arguments.slice(1).map((value) => ({ scope, value })));
         this.assignedSpreads.set(target.text, list);
+      }
+    }
+    // A variable handed to a constructor may be changed there too (review round 5).
+    if (ts.isNewExpression(node) && node.arguments) {
+      const scope = enclosingFunction(node, this.sf).node;
+      for (const id of handedIdentifiers(node.arguments)) {
+        const list = this.mutatedUnknown.get(id.text) ?? [];
+        list.push({ scope, at: node.getStart(this.sf) });
+        this.mutatedUnknown.set(id.text, list);
       }
     }
     if (ts.isFunctionDeclaration(node) && node.name) this.localFunctions.set(node.name.text, node);
@@ -594,12 +642,15 @@ class FileScanner {
         if (isAncestor(a.scope, n) || isAncestor(nearest, a.scope)) merge(this.resolve(a.value, depth + 1, seen));
       }
       const scope = enclosingFunction(n, this.sf).node;
-      for (const m of this.assignedProps.get(n.text) ?? []) if (m.scope === scope) out.extras.push({ key: m.key, value: m.value });
-      for (const m of this.assignedSpreads.get(n.text) ?? []) if (m.scope === scope) out.spreads.push(m.value);
+      // A mutation counts when it is made in the use's function or in a function nested in it (review round 5).
+      const inScope = (m: { scope: ts.Node }) => m.scope === scope || isAncestor(scope, m.scope);
+      const useAt = n.getStart(this.sf);
+      for (const m of this.assignedProps.get(n.text) ?? []) if (inScope(m)) out.extras.push({ key: m.key, value: m.value });
+      for (const m of this.assignedSpreads.get(n.text) ?? []) if (inScope(m)) out.spreads.push(m.value);
       for (const m of this.pushedElements.get(n.text) ?? []) {
-        if (m.scope === scope) merge(this.resolve(ts.isSpreadElement(m.value) ? m.value.expression : m.value, depth + 1, seen));
+        if (inScope(m)) merge(this.resolve(ts.isSpreadElement(m.value) ? m.value.expression : m.value, depth + 1, seen));
       }
-      if ((this.mutatedUnknown.get(n.text) ?? []).includes(scope)) out.unresolved = true;
+      if ((this.mutatedUnknown.get(n.text) ?? []).some((m) => inScope(m) && (m.at === undefined || m.at < useAt))) out.unresolved = true;
     } else if (ts.isConditionalExpression(n)) {
       merge(this.resolve(n.whenTrue, depth + 1, seen));
       merge(this.resolve(n.whenFalse, depth + 1, seen));

@@ -108,7 +108,16 @@ export class JourneyOrchestratorService implements OnModuleInit {
     const toolSight = await this.resolveToolSight(businessId);
     for (let i = 0; i < template.steps.length; i++) {
       const step = template.steps[i];
-      const sightRefusal = toolSight.refusal(step.toolName);
+      let sightRefusal = toolSight.refusal(step.toolName);
+      // GUARD-KEY-TOOL-SIGHT (review round 5): judged with the arguments it would map, before any plan is written,
+      // so a journey whose every step is refused writes no plan (the step loop below judges them again).
+      if (!sightRefusal && this.shouldExecuteStep(step, boundPayload, previousResults)) {
+        try {
+          sightRefusal = toolSight.invocationRefusal(step.toolName, step.inputMapping(boundPayload, previousResults));
+        } catch {
+          /* a mapping that throws here is judged again when the step is stored */
+        }
+      }
       const shouldRun = !sightRefusal && this.shouldExecuteStep(step, boundPayload, previousResults);
       stepStates.push(sightRefusal ? { stepIndex: i, status: 'skipped', error: sightRefusal } : { stepIndex: i, status: shouldRun ? 'pending' : 'skipped' });
       if (!shouldRun) {
@@ -203,6 +212,12 @@ export class JourneyOrchestratorService implements OnModuleInit {
     }
     if (refusedAfterMapping) {
       await this.prisma.client.journeyInstance.update({ where: { id: journeyInstance.id }, data: { steps: stepStates as any } });
+    }
+    // Every step was refused once its arguments were mapped: the plan holds nothing to run, so it is neither approved
+    // nor announced (review round 5).
+    if (planSteps.length === 0) {
+      this.logger.log(`Journey ${template.key} has no step this business can run`);
+      return null;
     }
 
     // Auto-approve the plan if all steps are within risk tolerance

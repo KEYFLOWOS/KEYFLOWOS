@@ -182,7 +182,7 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
         order: idx + 1,
         toolName: registryToolName(ac.toolName, toolSight),
         module: null,
-        action: ac.description,
+        action: safeAction(ac.description, registryToolName(ac.toolName, toolSight), toolSight, undefined, idx + 1),
         description: ac.description,
         riskTier: ac.riskTier,
         requiresApproval: ac.riskTier >= 2,

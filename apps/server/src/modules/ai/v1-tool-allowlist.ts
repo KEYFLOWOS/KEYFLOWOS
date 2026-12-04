@@ -396,8 +396,21 @@ export function v1ToolRefusalReasonForInvocation(
   nameRefusal: (name: string, args?: unknown) => string | null = v1ToolRefusalReason,
 ): string | null {
   if (typeof toolOrActionName === 'string') {
-    const direct = nameRefusal(toolOrActionName, payload);
-    if (direct) return direct;
+    // The outer name is judged with the payload itself and with every argument container in it, or in its `payload`
+    // envelope (`payload.inputPayload` / `payload.parameters`, as the boundary's resolveInvocation reads them).
+    const outerArgs: unknown[] = [payload];
+    if (isTraversableObject(payload) && !Array.isArray(payload)) {
+      const obj = payload as Record<string, unknown>;
+      outerArgs.push(...invocationArgsOf(obj).filter((a) => a !== undefined));
+      const envelope = ownProp(obj, 'payload');
+      if (isTraversableObject(envelope) && !Array.isArray(envelope)) {
+        outerArgs.push(...invocationArgsOf(envelope as Record<string, unknown>).filter((a) => a !== undefined));
+      }
+    }
+    for (const args of outerArgs) {
+      const direct = nameRefusal(toolOrActionName, args);
+      if (direct) return direct;
+    }
   }
   if (!isTraversableObject(payload)) {
     return null;
