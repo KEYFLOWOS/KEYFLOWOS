@@ -1,0 +1,831 @@
+/**
+ * GUARD-KEY-TOOL-SIGHT, rule K7 (RND-I-KEY-SURFACE section 3, widened by RND-KTDH-NESTED-PLAN option C;
+ * FU-KTDH-NESTED-PLAN; D-399, D-388, D-392).
+ *
+ * WHAT IT COUNTS. Every write in the server's sources that can store a KEY tool name: a row of a model listed in
+ * `KEY_TOOL_WRITER_MODELS` created directly (`create`, `createMany`, `createManyAndReturn`, `upsert`), created through
+ * a nested relation write at any depth (`create`, `createMany`, `connectOrCreate`, `upsert` inside a relation field,
+ * the relation map read from `packages/db/prisma/schema.prisma`, so a new relation path is followed with no code
+ * change), an update whose data sets `toolName`, and raw SQL that inserts into, or sets `tool_name` on, their tables.
+ * The delegate is recognised through any receiver (`this.prisma.client`, a transaction client, element access, an
+ * alias, destructuring), and a `data` object is followed through variables, spreads, shorthand properties, `.map`
+ * callbacks and conditionals in the same file. A value the census cannot follow is counted as a writer, never
+ * dropped.
+ *
+ * WHAT IT REQUIRES. Each writer is pinned in `K7_WRITERS` by file, function and model: either with the sight check its
+ * function calls (a named sight API, a `.refusal` / `.offered` / `.invocationRefusal` member call, or a same-file
+ * function that makes one), which must be called before the write completes, or as an exemption with its reason. The
+ * found set and the table must match both ways, so the exemptions only shrink.
+ *
+ * KNOWN LIMITS (published, RND-KTDH-NESTED-PLAN section 7). A tool name held inside JSON (for example
+ * `BusinessGoal.actions`) is not a step and is not counted: a reader that turns it into a step passes a listed writer.
+ * Data built in another file, or returned by another function, is counted as unresolved (a writer), not followed.
+ * "Calls the check before the write" is checked by source position, not by data flow: the pinned table names the
+ * exact check for each site, and the behaviour of the fixed writers is proved on real Postgres
+ * (`test/key-tool-sight-writers.integration.test.ts`).
+ */
+import * as fs from 'fs';
+import * as path from 'path';
+import * as ts from 'typescript';
+import { STALE_QUOTE_TOOL } from '../commerce/quote-stale.listener';
+import { v1HiddenModuleForTool, v1ToolRefusalReason } from './v1-tool-allowlist';
+
+const REPO_ROOT = path.resolve(__dirname, '../../../../..');
+const SERVER_SRC_DIR = path.join(REPO_ROOT, 'apps/server/src');
+const SCHEMA_PATH = path.join(REPO_ROOT, 'packages/db/prisma/schema.prisma');
+
+const SOURCE_FILE_EXT_RE = /\.(?:[cm]?ts|tsx)$/;
+const TEST_OR_DECL_EXT_RE = /\.(?:spec|test|e2e-spec)\.(?:[cm]?ts|tsx)$|\.d\.[cm]?ts$/;
+
+/** The models that store a KEY tool name a later reader shows, approves or runs: their writers must read the sight. */
+export const KEY_TOOL_WRITER_MODELS = ['AiPlanStep', 'KeyActionProposal', 'AiApprovalItem'] as const;
+
+/** Models with a tool-name column that are records of what already ran, with the reason they need no sight. */
+export const KEY_TOOL_RECORD_MODELS: Readonly<Record<string, string>> = {
+  AiExecutionLog:
+    'a log of a tool execution that already happened (written by the executor after its own sight check); never shown as an action to approve or run',
+  ToolOutcomeScore:
+    'an aggregate score of past outcomes per tool name; never read as an action to approve or run',
+};
+
+/** Sight APIs of `key-tool-sight.ts`; a call to one counts as reading the sight. */
+const SIGHT_API_NAMES: ReadonlySet<string> = new Set([
+  'resolveKeyToolSight',
+  'keyToolSightRefusal',
+  'keyToolSightFor',
+  'keyToolSightInvocationRefusal',
+]);
+/** Members of a `KeyToolSight`; a call to one counts as reading the sight. */
+const SIGHT_MEMBER_NAMES: ReadonlySet<string> = new Set(['refusal', 'offered', 'invocationRefusal']);
+
+const TOP_LEVEL_CREATE_METHODS: ReadonlySet<string> = new Set(['create', 'createMany', 'createManyAndReturn', 'upsert']);
+const TOP_LEVEL_UPDATE_METHODS: ReadonlySet<string> = new Set(['update', 'updateMany', 'updateManyAndReturn']);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Schema
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface SchemaModel {
+  name: string;
+  table: string;
+  /** Scalar and relation fields: field name -> type name (without `[]` / `?`). */
+  fields: Map<string, string>;
+  /** Field names whose column is `tool_name` (by name or by `@map`). */
+  toolNameFields: string[];
+}
+
+export interface SchemaIndex {
+  models: Map<string, SchemaModel>;
+  delegateToModel: Map<string, string>;
+  /** Models from which a KEY writer model can be reached through relation fields (themselves included). */
+  reachesKeyModel: Set<string>;
+  /**
+   * Models whose data, when the census cannot follow it, is counted as a possible writer: the KEY models, the models
+   * that reach one through list relations or the non-owning side of a relation (`Business`, `User`, `AiPlan`,
+   * `AiGoal` today), and the models with a relation of their own to one of those other than `Business` and `User`
+   * (`ProjectPlan`, `AiPlanResult`, `JourneyInstance` today). Read from the schema, so a new carrier is followed.
+   * Data of any other model is still followed when it can be read; only a write the census cannot read on a model
+   * that reaches a KEY model solely through its owning `business` or `user` relation is not counted (published limit).
+   */
+  unresolvedCarriers: Set<string>;
+}
+
+export function parseSchema(schemaText: string): SchemaIndex {
+  const models = new Map<string, SchemaModel>();
+  /** Per model, its relation fields that hold the foreign key (`@relation(fields: [...])`) and are not lists. */
+  const owningRelations = new Map<string, Set<string>>();
+  const lines = schemaText.split(/\r?\n/);
+  let current: SchemaModel | null = null;
+  for (const raw of lines) {
+    const line = raw.replace(/\/\/.*$/, '').trim();
+    if (!current) {
+      const m = /^model\s+(\w+)\s*\{/.exec(line);
+      if (m) current = { name: m[1], table: m[1], fields: new Map(), toolNameFields: [] };
+      continue;
+    }
+    if (line.startsWith('}')) {
+      models.set(current.name, current);
+      current = null;
+      continue;
+    }
+    const map = /^@@map\(\s*"([^"]+)"\s*\)/.exec(line);
+    if (map) {
+      current.table = map[1];
+      continue;
+    }
+    const field = /^(\w+)\s+(\w+)(\[\])?(\?)?/.exec(line);
+    if (!field || line.startsWith('@@')) continue;
+    current.fields.set(field[1], field[2]);
+    if (!field[3] && /@relation\([^)]*fields\s*:/.test(line)) {
+      const set = owningRelations.get(current.name) ?? new Set<string>();
+      set.add(field[1]);
+      owningRelations.set(current.name, set);
+    }
+    const column = /@map\(\s*"([^"]+)"\s*\)/.exec(line)?.[1] ?? field[1];
+    if (field[1] === 'toolName' || field[1] === 'tool_name' || column === 'tool_name') {
+      current.toolNameFields.push(field[1]);
+    }
+  }
+  const delegateToModel = new Map<string, string>();
+  for (const name of models.keys()) delegateToModel.set(name[0].toLowerCase() + name.slice(1), name);
+
+  const keyModels = new Set<string>(KEY_TOOL_WRITER_MODELS);
+  const closure = (follows: (owner: SchemaModel, field: string) => boolean): Set<string> => {
+    const reached = new Set<string>(keyModels);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const model of models.values()) {
+        if (reached.has(model.name)) continue;
+        for (const [field, type] of model.fields) {
+          if (reached.has(type) && follows(model, field)) {
+            reached.add(model.name);
+            grew = true;
+            break;
+          }
+        }
+      }
+    }
+    return reached;
+  };
+  const reachesKeyModel = closure(() => true);
+  const down = closure((owner, field) => !owningRelations.get(owner.name)?.has(field) || keyModels.has(owner.fields.get(field)!));
+  const hubs = new Set(['Business', 'User']);
+  const unresolvedCarriers = new Set(down);
+  for (const model of models.values()) {
+    for (const type of model.fields.values()) {
+      if (down.has(type) && !hubs.has(type)) unresolvedCarriers.add(model.name);
+    }
+  }
+  return { models, delegateToModel, reachesKeyModel, unresolvedCarriers };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Source scan
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface KeyToolWrite {
+  file: string;
+  line: number;
+  model: string;
+  /** How the row is written, for the report. */
+  shape: string;
+  /** The enclosing named function (`Class.method`, `function`, or `<module>`). */
+  fn: string;
+  /** Sight-check callee names called in that function before the write completes. */
+  checksBefore: string[];
+}
+
+function unwrapExpr(expr: ts.Expression): ts.Expression {
+  let cur = expr;
+  while (
+    ts.isParenthesizedExpression(cur) ||
+    ts.isNonNullExpression(cur) ||
+    ts.isAsExpression(cur) ||
+    ts.isSatisfiesExpression(cur) ||
+    ts.isTypeAssertionExpression(cur)
+  ) {
+    cur = cur.expression;
+  }
+  return cur;
+}
+
+function staticKey(node: ts.PropertyName | ts.Expression): string | null {
+  if (ts.isIdentifier(node) || ts.isPrivateIdentifier(node)) return node.text;
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isComputedPropertyName(node)) return staticKey(unwrapExpr(node.expression));
+  return null;
+}
+
+function memberName(node: ts.Expression): string | null {
+  const n = unwrapExpr(node);
+  if (ts.isPropertyAccessExpression(n)) return n.name.text;
+  if (ts.isElementAccessExpression(n)) return staticKey(unwrapExpr(n.argumentExpression));
+  return null;
+}
+
+function functionLabel(node: ts.Node, sf: ts.SourceFile): string | null {
+  const className = (): string => {
+    let p: ts.Node | undefined = node.parent;
+    while (p && !ts.isClassLike(p)) p = p.parent;
+    return p && (p as ts.ClassLikeDeclaration).name ? `${(p as ts.ClassLikeDeclaration).name!.text}.` : '';
+  };
+  if (ts.isMethodDeclaration(node) || ts.isGetAccessorDeclaration(node) || ts.isSetAccessorDeclaration(node)) {
+    return `${className()}${staticKey(node.name) ?? '?'}`;
+  }
+  if (ts.isConstructorDeclaration(node)) return `${className()}constructor`;
+  if (ts.isFunctionDeclaration(node)) return node.name ? node.name.text : '<default>';
+  if ((ts.isArrowFunction(node) || ts.isFunctionExpression(node)) && node.parent) {
+    const p = node.parent;
+    if (ts.isVariableDeclaration(p) && ts.isIdentifier(p.name)) return p.name.text;
+    if (ts.isPropertyDeclaration(p)) return `${className()}${staticKey(p.name) ?? '?'}`;
+  }
+  void sf;
+  return null;
+}
+
+function enclosingFunction(node: ts.Node, sf: ts.SourceFile): { node: ts.Node; label: string } {
+  let p: ts.Node | undefined = node.parent;
+  while (p) {
+    const label = functionLabel(p, sf);
+    if (label) return { node: p, label };
+    p = p.parent;
+  }
+  return { node: sf, label: '<module>' };
+}
+
+type Resolved = { objects: ts.ObjectLiteralExpression[]; unresolved: boolean };
+
+class FileScanner {
+  readonly writes: Omit<KeyToolWrite, 'checksBefore'>[] = [];
+  private readonly writeNodes: { write: Omit<KeyToolWrite, 'checksBefore'>; call: ts.Node }[] = [];
+  private readonly declarations = new Map<string, ts.Expression[]>();
+  private readonly aliases = new Map<string, string>();
+  private readonly localFunctions = new Map<string, ts.Node>();
+  private readonly keyModels = new Set<string>(KEY_TOOL_WRITER_MODELS);
+  private readonly keyTables: Map<string, string>;
+
+  constructor(
+    private readonly sf: ts.SourceFile,
+    private readonly file: string,
+    private readonly schema: SchemaIndex,
+  ) {
+    this.keyTables = new Map(
+      [...this.keyModels].map((m) => [schema.models.get(m)?.table ?? m, m] as [string, string]),
+    );
+  }
+
+  scan(): KeyToolWrite[] {
+    this.collectDeclarations(this.sf);
+    this.visit(this.sf);
+    return this.writeNodes.map(({ write, call }) => ({ ...write, checksBefore: this.checksBefore(call) }));
+  }
+
+  private collectDeclarations(node: ts.Node): void {
+    if (ts.isVariableDeclaration(node) && node.initializer) {
+      if (ts.isIdentifier(node.name)) {
+        const list = this.declarations.get(node.name.text) ?? [];
+        list.push(node.initializer);
+        this.declarations.set(node.name.text, list);
+        const model = this.delegateModel(node.initializer);
+        if (model) this.aliases.set(node.name.text, model);
+        if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
+          this.localFunctions.set(node.name.text, node.initializer);
+        }
+      } else if (ts.isObjectBindingPattern(node.name)) {
+        for (const el of node.name.elements) {
+          const prop = el.propertyName ? staticKey(el.propertyName) : ts.isIdentifier(el.name) ? el.name.text : null;
+          const model = prop ? this.schema.delegateToModel.get(prop) : undefined;
+          if (model && ts.isIdentifier(el.name)) this.aliases.set(el.name.text, model);
+        }
+      }
+    }
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
+      const list = this.declarations.get(node.left.text) ?? [];
+      list.push(node.right);
+      this.declarations.set(node.left.text, list);
+    }
+    if (ts.isFunctionDeclaration(node) && node.name) this.localFunctions.set(node.name.text, node);
+    if (ts.isMethodDeclaration(node)) {
+      const name = staticKey(node.name);
+      if (name) this.localFunctions.set(name, node);
+    }
+    ts.forEachChild(node, (c) => this.collectDeclarations(c));
+  }
+
+  private delegateModel(expr: ts.Expression): string | null {
+    const n = unwrapExpr(expr);
+    if (ts.isIdentifier(n)) return this.aliases.get(n.text) ?? null;
+    const name = memberName(n);
+    return name ? this.schema.delegateToModel.get(name) ?? null : null;
+  }
+
+  private resolve(expr: ts.Expression | undefined, depth = 0, seen = new Set<ts.Node>()): Resolved {
+    const out: Resolved = { objects: [], unresolved: false };
+    if (!expr) return out;
+    if (depth > 12 || seen.has(expr)) return { objects: [], unresolved: true };
+    seen.add(expr);
+    const n = unwrapExpr(expr);
+    const merge = (r: Resolved) => {
+      out.objects.push(...r.objects);
+      out.unresolved = out.unresolved || r.unresolved;
+    };
+    if (ts.isObjectLiteralExpression(n)) {
+      out.objects.push(n);
+    } else if (ts.isArrayLiteralExpression(n)) {
+      for (const el of n.elements) {
+        merge(this.resolve(ts.isSpreadElement(el) ? el.expression : el, depth + 1, seen));
+      }
+    } else if (ts.isIdentifier(n)) {
+      if (n.text === 'undefined') return out;
+      const decls = this.declarations.get(n.text);
+      if (!decls || decls.length === 0) return { objects: [], unresolved: true };
+      for (const d of decls) merge(this.resolve(d, depth + 1, seen));
+    } else if (ts.isConditionalExpression(n)) {
+      merge(this.resolve(n.whenTrue, depth + 1, seen));
+      merge(this.resolve(n.whenFalse, depth + 1, seen));
+    } else if (ts.isBinaryExpression(n) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(n.operatorToken.kind)) {
+      merge(this.resolve(n.left, depth + 1, seen));
+      merge(this.resolve(n.right, depth + 1, seen));
+    } else if (ts.isAwaitExpression(n)) {
+      merge(this.resolve(n.expression, depth + 1, seen));
+    } else if (ts.isCallExpression(n)) {
+      const callee = unwrapExpr(n.expression);
+      const method = memberName(callee);
+      if (method && ['map', 'flatMap'].includes(method) && n.arguments[0]) {
+        const cb = unwrapExpr(n.arguments[0]);
+        if (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb)) merge(this.returnsOf(cb, depth + 1, seen));
+        else return { objects: [], unresolved: true };
+      } else if (method && ['filter', 'slice', 'concat', 'sort', 'reverse'].includes(method) && ts.isPropertyAccessExpression(callee)) {
+        merge(this.resolve(callee.expression, depth + 1, seen));
+        if (method === 'concat') for (const a of n.arguments) merge(this.resolve(a, depth + 1, seen));
+      } else {
+        return { objects: [], unresolved: true };
+      }
+    } else if (n.kind === ts.SyntaxKind.NullKeyword || ts.isLiteralExpression(n) || ts.isPrefixUnaryExpression(n)) {
+      return out;
+    } else {
+      return { objects: [], unresolved: true };
+    }
+    return out;
+  }
+
+  private returnsOf(fn: ts.ArrowFunction | ts.FunctionExpression, depth: number, seen: Set<ts.Node>): Resolved {
+    const out: Resolved = { objects: [], unresolved: false };
+    if (ts.isArrowFunction(fn) && !ts.isBlock(fn.body)) return this.resolve(fn.body, depth, seen);
+    const walk = (node: ts.Node) => {
+      if (node !== fn && ts.isFunctionLike(node)) return;
+      if (ts.isReturnStatement(node) && node.expression) {
+        const r = this.resolve(node.expression, depth, seen);
+        out.objects.push(...r.objects);
+        out.unresolved = out.unresolved || r.unresolved;
+      }
+      ts.forEachChild(node, walk);
+    };
+    walk(fn.body);
+    return out;
+  }
+
+  /** Each own property of the resolved objects (spreads followed). `unresolved` when any part could not be read. */
+  private properties(expr: ts.Expression | undefined): { props: { key: string; value: ts.Expression }[]; unresolved: boolean } {
+    const props: { key: string; value: ts.Expression }[] = [];
+    let unresolved = false;
+    const seen = new Set<ts.Node>();
+    const take = (r: Resolved, depth: number) => {
+      unresolved = unresolved || r.unresolved;
+      for (const obj of r.objects) {
+        if (seen.has(obj)) continue;
+        seen.add(obj);
+        for (const p of obj.properties) {
+          if (ts.isPropertyAssignment(p)) {
+            const key = staticKey(p.name);
+            if (key === null) unresolved = true;
+            else props.push({ key, value: p.initializer });
+          } else if (ts.isShorthandPropertyAssignment(p)) {
+            props.push({ key: p.name.text, value: p.name });
+          } else if (ts.isSpreadAssignment(p)) {
+            if (depth > 8) unresolved = true;
+            else take(this.resolve(p.expression), depth + 1);
+          }
+        }
+      }
+    };
+    take(this.resolve(expr), 0);
+    return { props, unresolved };
+  }
+
+  private prop(expr: ts.Expression | undefined, key: string): { value: ts.Expression | undefined; unresolved: boolean } {
+    const { props, unresolved } = this.properties(expr);
+    const found = props.filter((p) => p.key === key);
+    if (found.length === 0) return { value: undefined, unresolved };
+    if (found.length === 1) return { value: found[0].value, unresolved };
+    const arr = ts.factory.createArrayLiteralExpression(found.map((f) => f.value));
+    // Keep the synthesized array resolvable: its elements are real nodes of this file.
+    return { value: arr, unresolved };
+  }
+
+  private setsToolName(model: string, data: ts.Expression | undefined): boolean {
+    const fields = this.schema.models.get(model)?.toolNameFields ?? ['toolName'];
+    const { props, unresolved } = this.properties(data);
+    return unresolved || props.some((p) => fields.includes(p.key));
+  }
+
+  private record(call: ts.Node, at: ts.Node, model: string, shape: string): void {
+    const { line } = this.sf.getLineAndCharacterOfPosition(at.getStart(this.sf));
+    const fn = enclosingFunction(call, this.sf).label;
+    const write = { file: this.file, line: line + 1, model, shape, fn };
+    if (this.writeNodes.some((w) => w.write.line === write.line && w.write.model === model && w.write.shape === shape)) return;
+    this.writeNodes.push({ write, call });
+  }
+
+  /** Walks a `data` value of `model`, following relation fields to nested writes. */
+  private walkData(call: ts.Node, model: string, data: ts.Expression | undefined, path: string, depth: number): void {
+    if (!data || depth > 10) return;
+    const schemaModel = this.schema.models.get(model);
+    const { props, unresolved } = this.properties(data);
+    if (unresolved && this.schema.unresolvedCarriers.has(model) && depth > 0) {
+      this.record(call, data, model, `${path} (unresolved data: may hold a nested write)`);
+    }
+    for (const { key, value } of props) {
+      const related = schemaModel?.fields.get(key);
+      if (!related || !this.schema.models.has(related)) continue;
+      if (!this.schema.reachesKeyModel.has(related)) continue;
+      this.walkRelation(call, related, value, `${path}.${key}`, depth + 1);
+    }
+  }
+
+  private walkRelation(call: ts.Node, model: string, value: ts.Expression, path: string, depth: number): void {
+    const isKey = this.keyModels.has(model);
+    const carrier = this.schema.unresolvedCarriers.has(model);
+    const { props, unresolved } = this.properties(value);
+    if (unresolved && carrier) this.record(call, value, model, `${path} (unresolved nested write)`);
+    const items = (v: ts.Expression) => {
+      const r = this.resolve(v);
+      if (r.unresolved && carrier) this.record(call, v, model, `${path} (unresolved nested write)`);
+      return r.objects;
+    };
+    for (const { key, value: opValue } of props) {
+      switch (key) {
+        case 'create':
+          if (isKey) this.record(call, opValue, model, `nested ${path}: { create }`);
+          for (const obj of items(opValue)) this.walkData(call, model, obj, `${path}.create`, depth);
+          break;
+        case 'createMany':
+          if (isKey) this.record(call, opValue, model, `nested ${path}: { createMany }`);
+          break;
+        case 'connectOrCreate':
+        case 'upsert':
+          if (isKey) this.record(call, opValue, model, `nested ${path}: { ${key} }`);
+          for (const obj of items(opValue)) {
+            this.walkData(call, model, this.prop(obj, 'create').value, `${path}.${key}.create`, depth);
+            if (key === 'upsert') {
+              const upd = this.prop(obj, 'update').value;
+              if (isKey && upd && this.setsToolName(model, upd)) {
+                this.record(call, upd, model, `nested ${path}: { upsert: { update: toolName } }`);
+              }
+              this.walkData(call, model, upd, `${path}.upsert.update`, depth);
+            }
+          }
+          break;
+        case 'update':
+        case 'updateMany':
+          for (const obj of items(opValue)) {
+            const hasData = this.properties(obj).props.some((p) => p.key === 'data');
+            const data = hasData ? this.prop(obj, 'data').value : obj;
+            if (isKey && this.setsToolName(model, data)) {
+              this.record(call, obj, model, `nested ${path}: { ${key}: toolName }`);
+            }
+            this.walkData(call, model, data, `${path}.${key}`, depth);
+          }
+          break;
+        default:
+          break;
+      }
+    }
+  }
+
+  private visitCall(node: ts.CallExpression): void {
+    const callee = unwrapExpr(node.expression);
+    if (!ts.isPropertyAccessExpression(callee) && !ts.isElementAccessExpression(callee)) return;
+    const method = memberName(callee);
+    if (!method) return;
+    const isCreate = TOP_LEVEL_CREATE_METHODS.has(method);
+    const isUpdate = TOP_LEVEL_UPDATE_METHODS.has(method);
+    if (!isCreate && !isUpdate) return;
+    const model = this.delegateModel(callee.expression);
+    if (!model) return;
+    const delegate = model[0].toLowerCase() + model.slice(1);
+    const arg = node.arguments[0];
+    const label = `${delegate}.${method}`;
+    if (this.keyModels.has(model)) {
+      if (isCreate) this.record(node, node, model, label);
+      else if (this.setsToolName(model, this.prop(arg, 'data').value)) this.record(node, node, model, `${label} (sets toolName)`);
+      if (method === 'upsert' && this.setsToolName(model, this.prop(arg, 'update').value)) {
+        this.record(node, node, model, `${label} (update sets toolName)`);
+      }
+    }
+    if (!this.schema.reachesKeyModel.has(model)) return;
+    const carrier = this.schema.unresolvedCarriers.has(model);
+    const { unresolved } = this.properties(arg);
+    if (unresolved && carrier) {
+      this.record(node, node, model, `${label} (unresolved argument: may hold a nested write)`);
+      return;
+    }
+    if (method === 'upsert') {
+      this.walkData(node, model, this.prop(arg, 'create').value, `${delegate}.upsert.create`, 0);
+      this.walkData(node, model, this.prop(arg, 'update').value, `${delegate}.upsert.update`, 0);
+    } else {
+      const data = this.prop(arg, 'data');
+      if (carrier && (data.unresolved || (data.value && this.resolve(data.value).unresolved))) {
+        this.record(node, node, model, `${label} (unresolved data: may hold a nested write)`);
+      }
+      for (const obj of data.value ? this.resolve(data.value).objects : []) {
+        this.walkData(node, model, obj, delegate, 0);
+      }
+    }
+  }
+
+  private visitSql(node: ts.Node): void {
+    let text: string | null = null;
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) text = node.text;
+    else if (ts.isTemplateExpression(node)) {
+      text = [node.head.text, ...node.templateSpans.map((s) => ` $EXPR ${s.literal.text}`)].join('');
+    }
+    if (!text) return;
+    const sql = text.replace(/\/\*[\s\S]*?\*\/|--[^\n]*/g, ' ');
+    for (const [table, model] of this.keyTables) {
+      const ident = `(?:["\`]?\\w+["\`]?\\s*\\.\\s*)?["\`]?${table}["\`]?(?![A-Za-z0-9_])`;
+      if (new RegExp(`\\b(?:INSERT\\s+INTO|MERGE\\s+INTO|COPY)\\s+${ident}`, 'i').test(sql)) {
+        this.record(node, node, model, `raw SQL insert into ${table}`);
+      }
+      if (new RegExp(`\\bUPDATE(?:\\s+ONLY)?\\s+${ident}[\\s\\S]*\\btool_name\\b`, 'i').test(sql)) {
+        this.record(node, node, model, `raw SQL update of ${table}.tool_name`);
+      }
+    }
+  }
+
+  private visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) this.visitCall(node);
+    this.visitSql(node);
+    ts.forEachChild(node, this.visit);
+  };
+
+  /** Whether calling `callee` (a call node's callee) reads the sight, directly or through one same-file hop. */
+  private sightCallee(call: ts.CallExpression, hop: number): string | null {
+    const callee = unwrapExpr(call.expression);
+    const direct = ts.isIdentifier(callee) ? callee.text : memberName(callee);
+    if (!direct) return null;
+    if (ts.isIdentifier(callee) && SIGHT_API_NAMES.has(direct)) return direct;
+    if (!ts.isIdentifier(callee) && SIGHT_MEMBER_NAMES.has(direct)) return direct;
+    if (!ts.isIdentifier(callee) && SIGHT_API_NAMES.has(direct)) return direct;
+    if (hop > 0) return null;
+    const local = this.localFunctions.get(direct);
+    const isLocalCall =
+      ts.isIdentifier(callee) ||
+      (ts.isPropertyAccessExpression(callee) && unwrapExpr(callee.expression).kind === ts.SyntaxKind.ThisKeyword);
+    if (!local || !isLocalCall) return null;
+    let reads = false;
+    const walk = (n: ts.Node) => {
+      if (reads) return;
+      if (ts.isCallExpression(n) && this.sightCallee(n, hop + 1)) reads = true;
+      ts.forEachChild(n, walk);
+    };
+    walk(local);
+    return reads ? direct : null;
+  }
+
+  private checksBefore(call: ts.Node): string[] {
+    const { node: fn } = enclosingFunction(call, this.sf);
+    const end = call.getEnd();
+    const found = new Set<string>();
+    const walk = (n: ts.Node) => {
+      if (ts.isCallExpression(n) && n.getStart(this.sf) < end) {
+        const name = this.sightCallee(n, 0);
+        if (name) found.add(name);
+      }
+      ts.forEachChild(n, walk);
+    };
+    walk(fn);
+    return [...found].sort();
+  }
+}
+
+export function scanKeyToolWrites(source: string, file: string, schema: SchemaIndex): KeyToolWrite[] {
+  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  return new FileScanner(sf, file, schema).scan();
+}
+
+function listServerSources(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      out.push(...listServerSources(full));
+    } else if (SOURCE_FILE_EXT_RE.test(entry.name) && !TEST_OR_DECL_EXT_RE.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function censusOfServer(schema: SchemaIndex): KeyToolWrite[] {
+  const writes: KeyToolWrite[] = [];
+  for (const file of listServerSources(SERVER_SRC_DIR)) {
+    const rel = path.relative(SERVER_SRC_DIR, file).split(path.sep).join('/');
+    writes.push(...scanKeyToolWrites(fs.readFileSync(file, 'utf8'), rel, schema));
+  }
+  return writes;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The pinned table (shrink-only for exemptions)
+// ---------------------------------------------------------------------------------------------------------------
+
+type K7Row =
+  | { file: string; fn: string; model: string; check: string }
+  | { file: string; fn: string; model: string; exempt: string };
+
+export const K7_WRITERS: readonly K7Row[] = [
+  { file: 'modules/ai/feedback-loop.service.ts', fn: 'FeedbackLoopService.applyFeedbackToPlan', model: 'AiPlanStep', check: 'keyToolSightRefusal' },
+  { file: 'modules/ai/journey-orchestrator.service.ts', fn: 'JourneyOrchestratorService.executeJourney', model: 'AiPlanStep', check: 'refusal' },
+  { file: 'modules/key-cortex/key-cortex-planner.service.ts', fn: 'KeyCortexPlannerService.replanIfNeeded', model: 'AiPlanStep', check: 'refusal' },
+  { file: 'modules/key-autonomy/key-action-proposal.service.ts', fn: 'KeyActionProposalService.create', model: 'KeyActionProposal', check: 'keyToolSightInvocationRefusal' },
+  { file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts', fn: 'KeyActionBoundaryService.prepare', model: 'KeyActionProposal', check: 'refusal' },
+  { file: 'modules/ai/planner.service.ts', fn: 'PlannerService.createPlan', model: 'AiPlanStep', check: 'registryToolName' },
+  { file: 'modules/ai/morning-briefing.service.ts', fn: 'MorningBriefingService.generateBriefing', model: 'AiPlanStep', check: 'refusal' },
+  { file: 'modules/ai/workflow-template.service.ts', fn: 'WorkflowTemplateService.instantiateWorkflow', model: 'AiPlanStep', check: 'refusal' },
+  { file: 'modules/ai/ai-oversight.service.ts', fn: 'AiOversightService.createApprovalItem', model: 'AiApprovalItem', check: 'keyToolSightInvocationRefusal' },
+  {
+    file: 'modules/commerce/quote-stale.listener.ts',
+    fn: 'QuoteStaleListener.handleQuoteStale',
+    model: 'AiApprovalItem',
+    exempt:
+      'stores only STALE_QUOTE_TOOL, a fixed v1 core tool (no hidden module, no v1 removal; pinned by K7-EXEMPT-01), so no business sight can refuse it',
+  },
+  {
+    file: 'modules/key-autonomy/action-boundary/key-action-boundary.service.ts',
+    fn: 'KeyActionBoundaryService.sealIfUnsealed',
+    model: 'KeyActionProposal',
+    exempt:
+      'counted because its data is a spread the census cannot follow; it writes the seal of a stored proposal (sealProposal: capabilityName, capabilityVersion, executionSurface, requestedBy, proposedBy, actionEnvelope, actionFingerprint) and carriesMoney, never toolName; the stored tool is re-checked by the boundary admit (K5)',
+  },
+  {
+    file: 'modules/key-autonomy/key-action-proposal.service.ts',
+    fn: 'KeyActionProposalService.writeIfStatus',
+    model: 'KeyActionProposal',
+    exempt:
+      'counted because its data is a parameter the census cannot follow; its callers in the same file (reject, cancel, recordOutcome) pass status, rejection, outcome and carriesMoney fields only, never toolName',
+  },
+];
+
+const rowKey = (r: { file: string; fn: string; model: string }) => `${r.file} :: ${r.fn} :: ${r.model}`;
+
+export interface K7Violations {
+  /** Writers whose function calls no sight check before the write and that are not exempt. */
+  unchecked: string[];
+  /** Writers found that are not in the table. */
+  unpinned: string[];
+  /** Table rows no writer matches (the table only shrinks with the code). */
+  stale: string[];
+  /** Rows whose named check is not called before a write, and exemptions with no reason. */
+  wrongRows: string[];
+}
+
+export function k7Violations(census: readonly KeyToolWrite[], rows: readonly K7Row[]): K7Violations {
+  const exempt = new Set(rows.filter((r) => 'exempt' in r).map(rowKey));
+  const pinned = new Set(rows.map(rowKey));
+  const found = new Set(census.map(rowKey));
+  const unchecked = census
+    .filter((w) => w.checksBefore.length === 0 && !exempt.has(rowKey(w)))
+    .map((w) => `${w.file}:${w.line} ${w.shape} in ${w.fn}`);
+  const unpinned = [...found].filter((k) => !pinned.has(k)).sort();
+  const stale = [...pinned].filter((k) => !found.has(k)).sort();
+  const wrongRows: string[] = [];
+  for (const row of rows) {
+    if ('exempt' in row) {
+      if (row.exempt.trim().length < 20) wrongRows.push(`${rowKey(row)}: exemption with no reason`);
+      continue;
+    }
+    for (const site of census.filter((w) => rowKey(w) === rowKey(row))) {
+      if (!site.checksBefore.includes(row.check)) {
+        wrongRows.push(`${site.file}:${site.line} ${site.shape} in ${site.fn}: does not call ${row.check} before the write`);
+      }
+    }
+  }
+  return { unchecked, unpinned, stale, wrongRows };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------------------------------------------
+
+describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the business tool sight', () => {
+  const schema = parseSchema(fs.readFileSync(SCHEMA_PATH, 'utf8'));
+  const census = censusOfServer(schema);
+
+  it('[K7-SCHEMA-01] every model with a tool-name column is a KEY writer model or a record exempt with a reason', () => {
+    const withToolName = [...schema.models.values()].filter((m) => m.toolNameFields.length > 0).map((m) => m.name).sort();
+    const classified = new Set<string>([...KEY_TOOL_WRITER_MODELS, ...Object.keys(KEY_TOOL_RECORD_MODELS)]);
+    expect(withToolName.filter((m) => !classified.has(m))).toEqual([]);
+    for (const m of KEY_TOOL_WRITER_MODELS) expect(schema.models.has(m), m).toBe(true);
+    for (const [m, reason] of Object.entries(KEY_TOOL_RECORD_MODELS)) {
+      expect(schema.models.has(m), m).toBe(true);
+      expect(reason.trim().length, m).toBeGreaterThan(20);
+    }
+  });
+
+  const violations = k7Violations(census, K7_WRITERS);
+
+  it('[K7-CENSUS-01] every writer, nested relation writes included, calls a sight check before it writes, or is exempt with a reason', () => {
+    for (const w of census) {
+      console.log(`CENSUS ${w.file}:${w.line} ${w.model} ${w.shape} in ${w.fn} checks=[${w.checksBefore.join(',')}]`);
+    }
+    expect(violations.unchecked).toEqual([]);
+  });
+
+  it('[K7-CENSUS-02] the writers found are exactly the pinned table (a new writer must be added; a gone one removed)', () => {
+    expect({ unpinned: violations.unpinned, stale: violations.stale }).toEqual({ unpinned: [], stale: [] });
+  });
+
+  it('[K7-CENSUS-03] each pinned writer calls its named sight check before the write, and each exemption has a reason', () => {
+    expect(violations.wrongRows).toEqual([]);
+  });
+
+  it('[K7-EXEMPT-01] the quote-stale listener stores a v1 core tool no sight can refuse', () => {
+    expect(STALE_QUOTE_TOOL).toBe('commerce_send_quote_reminder');
+    expect(v1HiddenModuleForTool(STALE_QUOTE_TOOL)).toBeNull();
+    expect(v1ToolRefusalReason(STALE_QUOTE_TOOL)).toBeNull();
+  });
+
+  describe('negative controls: planted writers are found (and flagged unchecked), a false positive is not', () => {
+    const plant = (src: string) => scanKeyToolWrites(src, 'planted.service.ts', schema);
+    const unchecked = (src: string) => plant(src).filter((w) => w.checksBefore.length === 0);
+
+    it('[K7-NC-01] a nested aiPlan.create({ steps: { create } }) through a transaction client', () => {
+      const found = unchecked(`class S { async go(tx: any) {
+        await this.prisma.client.$transaction(async (tx) => tx.aiPlan.create({ data: { businessId: 'b', steps: { create: [{ order: 1, toolName: 't' }] } } }));
+      } }`);
+      expect(found.map((w) => [w.model, w.fn])).toEqual([['AiPlanStep', 'S.go']]);
+    });
+
+    it("[K7-NC-02] tx['aiPlan']['upsert'] with create.steps.createMany", () => {
+      const found = unchecked(`async function go(tx: any) {
+        await tx['aiPlan']['upsert']({ where: { id: 'x' }, update: {}, create: { steps: { createMany: { data: [{ toolName: 't' }] } } } });
+      }`);
+      expect(found.map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-03] aiPlanStep.createMany', () => {
+      expect(unchecked(`async function go(p: any) { await p.client.aiPlanStep.createMany({ data: [] }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-04] business.update({ aiPlans: { create: { steps: { create } } } })', () => {
+      const found = unchecked(`async function go(p: any) {
+        await p.client.business.update({ where: { id: 'b' }, data: { aiPlans: { create: { objective: 'o', steps: { create: { toolName: 't' } } } } } });
+      }`);
+      expect(found.map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-05] an aliased delegate, and data passed by variable, spread and shorthand', () => {
+      const found = unchecked(`async function go(tx: any, rows: any[]) {
+        const plans = tx.aiPlan;
+        const steps = { create: rows.map((r) => ({ toolName: r.t })) };
+        const base = { businessId: 'b' };
+        const data = { ...base, steps };
+        await plans.create({ data });
+      }`);
+      expect(found.map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-06] raw SQL INSERT INTO ai_plan_steps', () => {
+      const found = unchecked('async function go(p: any) { await p.client.$executeRawUnsafe(`INSERT INTO "ai_plan_steps" (id, tool_name) VALUES ($1, $2)`); }');
+      expect(found.map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-07] an aiPlanStep.update whose data sets toolName (and one that does not is not a writer)', () => {
+      expect(unchecked(`async function go(p: any) { await p.client.aiPlanStep.update({ where: { id: 'x' }, data: { toolName: 'y' } }); }`).map((w) => w.model)).toEqual(['AiPlanStep']);
+      expect(plant(`async function go(p: any) { await p.client.aiPlanStep.update({ where: { id: 'x' }, data: { status: 'failed' } }); }`)).toEqual([]);
+    });
+
+    it('[K7-NC-08] a writer whose sight call comes after the write is unchecked', () => {
+      const found = plant(`async function go(p: any) {
+        await p.client.keyActionProposal.create({ data: { toolName: 't' } });
+        const sight = await resolveKeyToolSight(p, 'b');
+        sight.refusal('t');
+      }`);
+      expect(found.map((w) => [w.model, w.checksBefore.length])).toEqual([['KeyActionProposal', 0]]);
+      const checked = plant(`async function go(p: any) {
+        const sight = await resolveKeyToolSight(p, 'b');
+        if (sight.refusal('t')) return;
+        await p.client.keyActionProposal.create({ data: { toolName: 't' } });
+      }`);
+      expect(checked.map((w) => w.checksBefore)).toEqual([['refusal', 'resolveKeyToolSight']]);
+    });
+
+    it('[K7-NC-09] a nested write whose data cannot be followed is counted, not dropped', () => {
+      const found = unchecked(`async function go(p: any, steps: any) { await p.client.aiPlan.create({ data: { businessId: 'b', steps } }); }`);
+      expect(found.map((w) => w.model)).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-11] the table checks catch an unpinned writer, a stale row, a wrong check and an exemption with no reason', () => {
+      const site = plant(`class P { async go(p: any) { await p.client.aiPlanStep.create({ data: { toolName: 't' } }); } }`);
+      expect(k7Violations(site, []).unpinned).toEqual(['planted.service.ts :: P.go :: AiPlanStep']);
+      expect(k7Violations(site, []).unchecked).toHaveLength(1);
+      const rows: K7Row[] = [
+        { file: 'planted.service.ts', fn: 'P.go', model: 'AiPlanStep', check: 'refusal' },
+        { file: 'gone.ts', fn: 'G.go', model: 'AiPlanStep', exempt: '' },
+      ];
+      const v = k7Violations(site, rows);
+      expect(v.stale).toEqual(['gone.ts :: G.go :: AiPlanStep']);
+      expect(v.wrongRows).toEqual([
+        'planted.service.ts:1 aiPlanStep.create in P.go: does not call refusal before the write',
+        'gone.ts :: G.go :: AiPlanStep: exemption with no reason',
+      ]);
+    });
+
+    it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
+      expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
+    });
+  });
+});
