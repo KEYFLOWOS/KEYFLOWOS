@@ -144,9 +144,8 @@ export function matchesLockMode(locks, spec) {
 export async function waitForLockWaiter(run, holderPid, spec, opts = {}) {
   const { known = [], timeoutMs = 20_000, intervalMs = 20, what = 'a lock waiter' } = opts;
   const deadline = Date.now() + timeoutMs;
-  let seen = [];
   for (;;) {
-    seen = await lockWaitersBehind(run, holderPid);
+    const seen = await lockWaitersBehind(run, holderPid);
     const found = seen.find((w) => !known.includes(w.pid) && matchesLockMode(w.locks, spec));
     if (found) return found;
     if (Date.now() > deadline) {

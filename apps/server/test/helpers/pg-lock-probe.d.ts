@@ -1,4 +1,5 @@
-export type SqlRunner = (sql: string, params?: unknown[]) => Promise<any[]>;
+export type SqlRow = Record<string, unknown>;
+export type SqlRunner = (sql: string, params?: unknown[]) => Promise<SqlRow[]>;
 
 export interface PgLock {
   locktype: string;
@@ -29,7 +30,7 @@ export interface HolderRow {
 
 export declare const IDLE_IN_TRANSACTION: readonly string[];
 export declare function prismaRunner(db: { $queryRawUnsafe: (sql: string, ...params: unknown[]) => Promise<unknown> }): SqlRunner;
-export declare function pgRunner(client: { query: (sql: string, params?: unknown[]) => Promise<{ rows: any[] }> }): SqlRunner;
+export declare function pgRunner(client: { query: (sql: string, params?: unknown[]) => Promise<{ rows: SqlRow[] }> }): SqlRunner;
 export declare function waitersBehind(run: SqlRunner, pid: number): Promise<number>;
 export declare function lockWaitersBehind(run: SqlRunner, holderPid: number): Promise<LockWaiter[]>;
 export declare function matchesLockMode(locks: PgLock[], spec: LockModeSpec): boolean;
