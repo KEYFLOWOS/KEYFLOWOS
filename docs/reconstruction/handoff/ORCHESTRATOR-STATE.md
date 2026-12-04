@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-04 UTC (with docs wave P31) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `368b9ed48`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440 and P30 #444; CI repair V1-FU-DOMPURIFY-ADVISORY #442, merged). In the merge queue: P161 #443, genome web #445; journeys catalog #446 in CI. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `aa1a3cd46`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440 and P30 #444; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE), merged). In the merge queue: P161 #443; journeys catalog #446 in CI. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -39,7 +39,7 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 
 | Order | Work that needed a session that can run proofs | Lane | Start from | First command |
 | --- | --- | --- | --- | --- |
-| 1 | Merge queue: P161 (#443, wave head `aa42c3127`, reviewed head `4ce9fe837`) and V1-GENOME-SURFACES-REVENUE web (#445, wave head `13c8aa396`, reviewed head `19db51a75`); both CI green at the exact head | server, web | ledger rows; RETURNs and addenda on #273 | confirm each merged; if one leaves the queue, read why, fix on the packet branch, re-review the delta, rebuild the wave |
+| 1 | Merge queue: P161 (#443, wave head `aa42c3127`, reviewed head `4ce9fe837`), CI green at the exact head. V1-GENOME-SURFACES-REVENUE web merged (#445, merge `aa1a3cd46`) | server | ledger row P161; RETURNs and addenda on #273 | confirm it merged; if one leaves the queue, read why, fix on the packet branch, re-review the delta, rebuild the wave |
 | 2 | JOURNEYS-GREEN catalog gaps: PR #446 (wave head `820ba5b5b`, reviewed head `d2e298c36`, branch `pkt/JOURNEYS-GREEN-CATALOG-GAPS-R2`) in CI; B1 waits for `OQ-B1-TAX-STOCK` | web | ledger row `JOURNEYS-GREEN`; RETURN 7402847981, addendum 7403391180 | CI green at the exact head, then enqueue; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6 |
 | 3 | V1-DOCS-P31 (`pkt/V1-DOCS-P31`): the phase-6 P0 designs (`ed015441e`, three review rounds) plus the plan re-cut (520 packets, 879.5 points) and this ledger update with 14 new owner questions | docs | ledger row `PHASE6-P0-DESIGNS` | two reviews, then `wave/v1-docs-p31` |
 | 4 | Child builds (D-241) returned 2026-12-04: FU-BOOKING-PAGE-PAYMENT-METHOD (`session_017o9EBfDGUUGe2iGFzMp4DU`, branch head `a3462691c`) and KEY-PASTE-BOX (`session_017o9EBfdmd6UCfZZmGkvGSs`, `c0b068577`, waiting for an answer) | web | ledger rows; each child's report is in its session (`list_events`) | read each report, two reviews by delta, wave without any `.agent-control` commit |
@@ -91,7 +91,7 @@ only this file.**
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N: CATALOG-1 server and web are on main and `pkt/V1-CATALOG-1-WEB` holds nothing main lacks; nine packets in
    order, section 6; build waits for the resume point);
-   V1-GENOME-SURFACES-REVENUE (R&D done: RND-M; build the web half); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
+   V1-GENOME-SURFACES-REVENUE web half merged (#445); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
    FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, or uses a session of their own account):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
@@ -187,7 +187,7 @@ None. Everything to D-403 is on main with docs wave P30 (D-403: #273 7398338492)
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `e0f3ef218`. The ledger holds every row; this table is the summary.
+Main is at `aa1a3cd46`. The ledger holds every row; this table is the summary.
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ Main is at `e0f3ef218`. The ledger holds every row; this table is the summary.
 | IA-012 B1, B2 (server lane) | `pkt/IA-012-R7B1-*` `402d05e22`, `pkt/IA-012-R7B2-*` `32e8977c5` | returned (R7) | Claude lane reviews against the private B brief |
 | Blueprint legal ownership and pool contention (server lane) | `pkt/V1-FU-BLUEPRINT-LEGAL-OWNERSHIP` `1efeab052`, `pkt/V1-FU-BLUEPRINT-POOL-CONTENTION` `7e2234fcd` | both sent back 2026-12-03 (reviews read, not run; #273 7392015145, 7392015547) | server lane R3 of LEGAL-OWNERSHIP (one blocker; D-402 (1): restore the assertion), then POOL-CONTENTION R2; then two reviews and the proof run |
 | JOURNEYS-GREEN (Claude lane) | `pkt/JOURNEYS-GREEN-CATALOG-GAPS` `72cdccc48` | CATALOG-GAPS built by a child session: B2 and B3 green in a local live run, B1 red until `OQ-B1-TAX-STOCK` | two reviews, then a web wave; then F4 and the rest of RND-N section 6 |
-| V1-GENOME-SURFACES-REVENUE (Claude lane, web) | `pkt/V1-GENOME-SURFACES-REVENUE-WEB` `ef679c5ea` | built by a child session (web 6273 tests, tsc and lint clean) | two reviews, then a web wave |
+| V1-GENOME-SURFACES-REVENUE (Claude lane, web) | `pkt/V1-GENOME-SURFACES-REVENUE-WEB-R2` `19db51a75` | merged in wave v1-genome-web (PR #445, merge `aa1a3cd46`) | none; the server follow-up FU-GENOME-EVOLUTION-SURFACES is its own row |
 | PHASE6-P0-DESIGNS (Claude lane, docs; D-403) | `pkt/PHASE6-P0-DESIGNS` `9bdfcb151` | E3, E4 and KMA-00 design records written by a child session | two reviews by reading; then a docs wave applying the re-cuts to the plan |
 | FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |

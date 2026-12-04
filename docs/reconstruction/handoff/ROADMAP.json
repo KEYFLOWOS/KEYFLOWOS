@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-04",
-  "v1_main_sha": "368b9ed4805f72571101230b2abb374e177afddf",
+  "v1_main_sha": "aa1a3cd4689a2f46f0b98fe7d7ebf030228bddb1",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 21,
+   "in_flight": 20,
    "uncertain_done": 5,
    "owner_questions_open": 30,
    "window": {
@@ -540,19 +540,19 @@
    "after": "M1",
    "key_stage": 1,
    "note": "An overlay: it reuses packets from M2 and M3, so it is not added to the programme total; its window starts after M1.",
-   "packets_remaining": 68,
+   "packets_remaining": 70,
    "packets_done": 1,
    "unknown_ids": [],
-   "points_remaining": 116.5,
+   "points_remaining": 119.5,
    "points_remaining_range": [
-    116.5,
-    116.5
+    119.5,
+    119.5
    ],
    "points_done": 0.5,
    "pct_done": 0.4,
    "build_weeks": [
     0.9,
-    2.3
+    2.4
    ],
    "beta_weeks": [
     2,
@@ -568,7 +568,7 @@
    ],
    "window": {
     "earliest": "2026-12-30",
-    "latest": "2027-01-31"
+    "latest": "2027-02-01"
    }
   },
   {

@@ -908,7 +908,7 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-GENOME-SURFACES-REVENUE-WEB-R2",
    "head": "19db51a75",
@@ -919,14 +919,15 @@
     "RND-M accepted in docs wave P24 (PR #435, merge 85ef61b8a); resume point row 1 in ORCHESTRATOR-STATE.md section 0",
     "child session session_017o9EBeiGU1Gtp5y6o6dWs1 (D-241), 2026-12-04: RED 3f2510d9a (17 of 20 fail on main), fixture fix 242b6cdf9, GREEN 4cad8222c; web 586 files / 6273 tests, tsc 0, lint 0 errors; no new dependency",
     "two-lens review ACCEPT at 4cad8222c; RETURN #273 7402554169",
-    "wave CI found the census ALLOWLIST unmeasured (RR-GATE-LEDGER-CENSUS): registered as shrink-only ledger web.genome_withheld_allowlist (19db51a75); review ACCEPT both lenses; RETURN addendum #273 7402734024; CI 35 green, enqueued 2026-12-04"
+    "wave CI found the census ALLOWLIST unmeasured (RR-GATE-LEDGER-CENSUS): registered as shrink-only ledger web.genome_withheld_allowlist (19db51a75); review ACCEPT both lenses; RETURN addendum #273 7402734024; CI 35 green, enqueued 2026-12-04",
+    "merged in wave v1-genome-web, PR #445, merge aa1a3cd46 (2026-12-04)"
    ],
    "blocked_by": [],
    "aliases": [
     "FU-GENOME-SURFACES-REVENUE"
    ],
-   "next_action": "merge queue (PR #445, wave head 13c8aa396, CI green at the exact head)",
-   "since": "2026-12-03"
+   "next_action": "none: merged in wave v1-genome-web (PR #445); FU-GENOME-EVOLUTION-SURFACES (server lane) is tracked separately",
+   "since": "2026-12-04"
   },
   {
    "id": "V1-MONEY-OVERVIEW-OWED",
