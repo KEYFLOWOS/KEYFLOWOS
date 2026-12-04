@@ -126,6 +126,8 @@ export default function BookingsPage() {
   const { checkLimit } = usePlan();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [services, setServices] = useState<Service[]>([]);
+  // Review F1 (CATALOG-GAPS): whether the staff list is the business's staff (its read answered).
+  const [staffLoaded, setStaffLoaded] = useState(true);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [stats, setStats] = useState<BookingStats | null>(null);
@@ -353,6 +355,7 @@ export default function BookingsPage() {
       setBookings(bookingsRes.data ?? []);
       setServices(servicesRes.data ?? []);
       setStaff(staffRes.data ?? []);
+      setStaffLoaded(!staffRes.error);
       setContacts(contactsRes.data?.contacts ?? []);
       setStats(statsRes.data ?? null);
       setScheduleHealth(healthRes.data ?? null);
@@ -364,6 +367,7 @@ export default function BookingsPage() {
     } catch (e) {
       logError("Failed to load bookings data", e);
       setError("Failed to load data. Please try refreshing.");
+      setStaffLoaded(false);
     } finally {
       setLoading(false);
     }
@@ -915,6 +919,7 @@ export default function BookingsPage() {
             <CatalogCapacityTab
               services={services}
               staff={staff}
+              staffLoaded={staffLoaded}
               bookings={bookings}
               staffForm={staffForm}
               setStaffForm={setStaffForm}

@@ -40,6 +40,8 @@ const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 interface CatalogCapacityTabProps {
   services: Service[];
   staff: StaffMember[];
+  /** Review F1: false when the page's staff read failed (the service form then keeps a service's stored staff). */
+  staffLoaded?: boolean;
   bookings: Booking[];
   staffForm: { name: string; email: string };
   setStaffForm: (fn: (f: { name: string; email: string }) => { name: string; email: string }) => void;
@@ -892,6 +894,7 @@ function EmptyServicesState({ loading }: { loading: boolean }) {
 export default function CatalogCapacityTab({
   services,
   staff,
+  staffLoaded = true,
   bookings,
   staffForm,
   setStaffForm,
@@ -1094,6 +1097,7 @@ export default function CatalogCapacityTab({
             open={serviceForm.open}
             service={serviceForm.service}
             staff={staff}
+            staffLoaded={staffLoaded}
             businessId={businessId}
             currency={money}
             onClose={closeServiceForm}

@@ -24,7 +24,8 @@ export type ServiceFormValues = {
   name: string;
   duration: number;
   price: number;
-  staffIds: string[];
+  /** Omitted when the staff list could not be read and the owner chose none: the stored links are kept (review F1). */
+  staffIds?: string[];
   depositRequired: boolean;
   depositType?: DepositType;
   depositValue?: number;
@@ -55,6 +56,7 @@ export function ServiceFormDialog({
   open,
   service,
   staff,
+  staffLoaded = true,
   businessId,
   currency,
   onClose,
@@ -64,6 +66,11 @@ export function ServiceFormDialog({
   /** The service to edit; null makes a new one. */
   service: Service | null;
   staff: StaffMember[];
+  /**
+   * Review F1: false when the page's staff read failed, so `staff` is not the business's staff. The form then sends
+   * no staffIds (unless the owner changed the selection) and the service keeps its stored staff.
+   */
+  staffLoaded?: boolean;
   businessId?: string | null;
   currency: string;
   onClose: () => void;
@@ -80,6 +87,7 @@ export function ServiceFormDialog({
   const [priceText, setPriceText] = useState(service ? String(service.price) : "");
   const [durationText, setDurationText] = useState(service ? String(service.durationMins ?? service.duration ?? 60) : "60");
   const [staffIds, setStaffIds] = useState<string[]>(() => initialStaffIds(service, staff));
+  const [staffTouched, setStaffTouched] = useState(false);
   const [depositRequired, setDepositRequired] = useState(service?.depositRequired === true);
   const [depositType, setDepositType] = useState<DepositType>(storedType);
   const [depositText, setDepositText] = useState(
@@ -99,6 +107,7 @@ export function ServiceFormDialog({
       setPriceText(service ? String(service.price) : "");
       setDurationText(service ? String(service.durationMins ?? service.duration ?? 60) : "60");
       setStaffIds(initialStaffIds(service, staff));
+      setStaffTouched(false);
       setDepositRequired(service?.depositRequired === true);
       setDepositType(storedType);
       setDepositText(typeof service?.depositValue === "number" && service.depositRequired ? String(service.depositValue) : "");
@@ -127,11 +136,14 @@ export function ServiceFormDialog({
 
   const values = (): ServiceFormValues => {
     const known = new Set(staff.map((s) => s.id));
+    // Review F1: the staff are sent only from a list that was read, or as the owner chose them; otherwise a failed
+    // staff read (an empty list) would send [] and clear every stored link.
+    const sendStaff = staffLoaded || staffTouched;
     const base = {
       name: name.trim(),
       duration: Number(durationText),
       price,
-      staffIds: staffIds.filter((id) => known.has(id)),
+      ...(sendStaff ? { staffIds: staffIds.filter((id) => known.has(id)) } : {}),
     };
     return depositRequired
       ? { ...base, depositRequired: true, depositType, depositValue: Number(depositText.trim()) }
@@ -159,7 +171,7 @@ export function ServiceFormDialog({
         id: row.id ?? service?.id ?? "",
         name: row.name ?? payload.name,
         price: typeof row.price === "number" ? row.price : payload.price,
-        staffIds: Array.isArray(row.staffIds) ? row.staffIds : payload.staffIds,
+        staffIds: Array.isArray(row.staffIds) ? row.staffIds : (payload.staffIds ?? service?.staffIds),
       };
       toast.success(editing ? "Service saved" : "Service created");
       onSaved(saved, !editing);
@@ -175,6 +187,7 @@ export function ServiceFormDialog({
 
   const toggleStaff = (id: string, on: boolean) => {
     setRefusal(null);
+    setStaffTouched(true);
     setStaffIds((prev) => (on ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((x) => x !== id)));
   };
 
@@ -268,7 +281,12 @@ export function ServiceFormDialog({
 
           <div role="group" aria-labelledby={`${ids}-staff`} className="space-y-1">
             <span id={`${ids}-staff`} className={labelClass}>Staff</span>
-            {staff.length === 0 ? (
+            {!staffLoaded && (
+              <p role="status" className="text-[11px]" style={{ color: "hsl(var(--kf-warning))" }}>
+                Staff could not be loaded, so this service keeps the staff it has. Reload the page to change them.
+              </p>
+            )}
+            {!staffLoaded && staff.length === 0 ? null : staff.length === 0 ? (
               <p className="text-[11px] text-muted-foreground">No staff yet. Add staff in the Staff tab, then choose who performs this service.</p>
             ) : (
               <div className="flex flex-wrap gap-x-4 gap-y-1">

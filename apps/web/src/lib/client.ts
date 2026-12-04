@@ -3609,7 +3609,8 @@ export async function createBookableService(
     name: string;
     duration: number;
     price: number;
-    staffIds: string[];
+    /** Omitted: the service is made with no staff (the form omits it when the staff list could not be read). */
+    staffIds?: string[];
     depositRequired: boolean;
     depositType?: "PERCENT" | "FIXED";
     depositValue?: number;
