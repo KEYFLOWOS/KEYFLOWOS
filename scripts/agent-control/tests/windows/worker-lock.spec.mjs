@@ -46,11 +46,19 @@ const logOf = (world) => (fs.existsSync(logFile(world)) ? fs.readFileSync(logFil
 // A live worker is stopped within this bound, or the proof fails naming it (V1-FU-CI-WINDOWS-PROOF-HANG).
 const STOP_MS = 30000;
 const stopWorker = (child, world) => stopChild(child, `live worker for ${world.root}`, STOP_MS, { log: logFile(world) });
-/** Stop the live worker and remove every world even when the stop fails; then raise the stop's failure. */
+/** Stop the live worker and remove every world even when a step fails; then raise every failure. */
 async function teardown(live, worlds) {
-  const failed = live ? await live.stop().then(() => null, (error) => error) : null;
-  for (const w of worlds) cleanup(w);
-  if (failed) throw failed;
+  const failures = [];
+  if (live) await live.stop().catch((error) => failures.push(error));
+  for (const w of worlds) {
+    try {
+      cleanup(w);
+    } catch (error) {
+      failures.push(error);
+    }
+  }
+  if (failures.length === 1) throw failures[0];
+  if (failures.length > 1) throw new AggregateError(failures, failures.map((e) => e.message).join('\n'));
 }
 const readLock = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const errors = (out) => out.split(/\r?\n/).filter((l) => l.includes('[ERROR]'));
@@ -288,7 +296,14 @@ test('four workers started at once from four checkouts: exactly one serves the i
     // Every worker is stopped and every world removed even when one stop fails; the first failure is then raised.
     const failures = [];
     for (const c of children) await stopWorker(c.child, c.world).catch((error) => failures.push(error));
-    for (const w of worlds) cleanup(w);
-    if (failures.length) throw failures[0];
+    for (const w of worlds) {
+      try {
+        cleanup(w);
+      } catch (error) {
+        failures.push(error);
+      }
+    }
+    if (failures.length === 1) throw failures[0];
+    if (failures.length > 1) throw new AggregateError(failures, failures.map((e) => e.message).join('\n'));
   }
 });

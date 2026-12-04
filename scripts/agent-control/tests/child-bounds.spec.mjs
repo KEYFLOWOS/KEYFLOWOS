@@ -7,8 +7,8 @@
  * scripts/ci/worker-proof-workflow.spec.mjs; this census holds the waits, so the next stuck wait fails by name.
  *
  * Over the strict set: scripts/agent-control/tests/windows/*.mjs, scripts/agent-control/tests/helpers/*.mjs, and
- * every module the stop helper (helpers/stop-child.mjs) imports, followed transitively by this spec (so a new import
- * is covered too), comments and string contents masked:
+ * every module any of them imports (the stop helper's killTree included), followed transitively by this spec (so a
+ * new import is covered too), comments and string contents masked:
  *   1. every spawnSync, execSync and execFileSync call passes `timeout` in its own argument list;
  *   2. outside the stop helper, nothing awaits a child's exit: no `new Promise` around an 'exit' or 'close'
  *      listener, no `once(<child>, 'exit')`, no `await <x>.exited`. Stop a child with stopChild;
@@ -247,7 +247,9 @@ export function importClosure(start) {
 }
 
 export function strictFiles() {
-  return [...new Set([...listMjs(`${TESTS}/windows`, false), ...listMjs(`${TESTS}/helpers`, false), ...importClosure([STOP_HELPER])])].sort();
+  // Every relative module any of them imports is held too, transitively: the stop path (killTree) and anything a
+  // Windows proof or helper reaches outside tests/windows and tests/helpers.
+  return importClosure([...listMjs(`${TESTS}/windows`, false), ...listMjs(`${TESTS}/helpers`, false), STOP_HELPER]);
 }
 
 const fmt = (rows) => rows.map((r) => `  ${r}`).join('\n');
@@ -372,6 +374,11 @@ test('the strict set holds the Windows proofs, their helpers and the stop path, 
   for (const rel of [`${TESTS}/windows/harness.mjs`, `${TESTS}/windows/worker-lock.spec.mjs`, `${TESTS}/helpers/powershell.mjs`, STOP_HELPER, 'scripts/agent-control/proof-supervisor.mjs']) {
     assert.ok(strict.includes(rel), `${rel} is not in the strict set:\n${fmt(strict)}`);
   }
+});
+
+test('the strict set is closed under relative imports', { timeout: 30000 }, () => {
+  const strict = strictFiles();
+  assert.deepEqual(importClosure(strict), strict);
 });
 
 test('rule 1: every spawnSync, execSync and execFileSync in the strict set passes a timeout', { timeout: 30000 }, () => {

@@ -2,7 +2,8 @@
  * Stops a child process the proofs started, within a bound (V1-FU-CI-WINDOWS-PROOF-HANG, RND-CI-WINDOWS-HANG).
  *
  * `child.kill(); await exited` waited forever when the exit never came: one Windows suites run in about a hundred
- * hung 86 minutes in worker-lock.spec.mjs with no output. stopChild(child, label, ms) never waits longer than `ms`:
+ * hung 86 minutes in worker-lock.spec.mjs with no output. stopChild(child, label, ms) waits for the exit at most `ms`;
+ * the Windows tree kill can add up to about 1 s, and the failure report's process listing up to 15 s:
  *
  *   1. the first kill: child.kill() (SIGTERM on POSIX; TerminateProcess on Windows), then wait up to half the bound;
  *   2. the tree kill: killTree (proof-supervisor.mjs: `taskkill /T /F` on Windows, the process group elsewhere, which
