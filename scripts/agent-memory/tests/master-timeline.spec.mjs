@@ -95,3 +95,100 @@ test('MT-08 code areas come from paths only, and unlocks count everything downst
   assert.match(map, /A business runs its day/);
   for (const p of t.packets) assert.match(map, new RegExp(`\\| ${p.id} \\|`));
 });
+
+const base = () => ({
+  v1Plan: { packets: [] }, v1Status: { packets: [] }, ledger: {}, plan: { packets: [] }, roadmap: {}, records: [],
+});
+const v1 = (id, extra = {}) => ({ id, title: id, lane: 'web', size: 'S', priority: 'P1', depends_on: [], decisions: [], definition_of_done: '', ...extra });
+
+test('MT-09 an open in-flight row holds its id and every alias it carries; a closed row holds nothing', () => {
+  const t2 = build({ ...base(),
+    v1Plan: { packets: [v1('RR-A'), v1('RR-B'), v1('RR-C'), v1('RR-D'), v1('RR-E')] },
+    ledger: { in_flight: [
+      { id: 'P900', stage: 'changes_requested', aliases: ['RR-A', 'RR-B'] },
+      { id: 'V1-RR-C', stage: 'claimed' },
+      { id: 'P901', stage: 'merged', aliases: ['RR-D'] },
+    ] },
+  });
+  const r = (id) => t2.packets.find((p) => p.id === id).readiness;
+  assert.equal(r('RR-A'), READINESS.IN_FLIGHT);
+  assert.equal(r('RR-B'), READINESS.IN_FLIGHT);
+  assert.equal(r('RR-C'), READINESS.IN_FLIGHT);
+  assert.equal(r('RR-D'), READINESS.READY);
+  assert.equal(r('RR-E'), READINESS.READY);
+  assert.equal(t2.totals.ready, 2);
+});
+
+test('MT-10 names that plain objects inherit are not external ids, sizes or phases', () => {
+  const t2 = build({ ...base(),
+    v1Plan: { packets: [v1('C-1', { depends_on: ['constructor', '__proto__'], size: 'constructor' })] },
+    plan: { external_ids: {}, packets: [{ id: 'C-2', title: 'x', phase: 'constructor', lane: 'web', size: 'S', priority: 'P1', kind: 'build', status: 'todo', confidence: 'firm', definition_of_done: '' }] },
+  });
+  assert.deepEqual(t2.problems.unknown_dependencies, [{ id: 'C-1', unknown: ['constructor', '__proto__'] }]);
+  const md = renderMd(t2);
+  assert.doesNotMatch(md, /native code|NaN|undefined/);
+  assert.deepEqual(t2.problems.unplaced_phase, [{ id: 'C-2', phase: 'constructor' }]);
+});
+
+test('MT-11 a phase outside 6 to 8 lands in a named catch-all, is counted there and is reported', () => {
+  const t2 = build({ ...base(), plan: { packets: [{ id: 'Z-1', title: 'late', phase: 9, lane: 'web', size: 'S', priority: 'P1', kind: 'build', status: 'todo', confidence: 'firm', definition_of_done: '' }] } });
+  assert.equal(t2.packets[0].milestone, 'UNPLACED');
+  assert.deepEqual(t2.problems.unplaced_phase, [{ id: 'Z-1', phase: 9 }]);
+  const m = t2.milestones.find((x) => x.id === 'UNPLACED');
+  assert.equal(m.packets, 1);
+  assert.match(renderMd(t2), /\| Z-1 \|/);
+  // With every phase placed, the catch-all does not appear.
+  assert.equal(t.milestones.some((x) => x.id === 'UNPLACED'), false);
+  assert.deepEqual(t.problems.unplaced_phase, []);
+});
+
+test('MT-12 a follow-up status the generator does not know is not done, and is reported', () => {
+  const t2 = build({ ...base(), ledger: { follow_ups: [
+    { id: 'FU-A', title: 'a', lane: 'gate', size: 'XS', priority: 'P2', status: 'blocked', rnd: { state: 'not_needed' } },
+    { id: 'FU-B', title: 'b', lane: 'gate', size: 'XS', priority: 'P2', status: 'done', rnd: { state: 'not_needed' } },
+  ] } });
+  const a = t2.packets.find((p) => p.id === 'FU-A');
+  assert.equal(a.status, 'todo');
+  assert.notEqual(a.readiness, READINESS.DONE);
+  assert.equal(t2.totals.left, 1);
+  assert.deepEqual(t2.problems.unknown_statuses, [{ id: 'FU-A', status: 'blocked' }]);
+  assert.deepEqual(t.problems.unknown_statuses, []);
+});
+
+test('MT-13 table cells escape backslashes and pipes, in titles, ids, lanes and area headings', async () => {
+  const { renderPacketMap } = await import('../master-timeline.mjs');
+  const t2 = build({ ...base(), v1Plan: { packets: [v1('E|1', { title: 'a \\| b | c\\', lane: 'we|b' })] } });
+  const md = renderMd(t2);
+  const row = md.split('\n').find((l) => l.includes('E\\|1'));
+  assert.ok(row, 'the id is escaped');
+  assert.match(row, /a \\\\\\\| b \\\| c\\\\ \|/);
+  assert.match(row, /\| we\\\|b \|/);
+  // every unescaped pipe in the row is a column separator: 14 columns give 15
+  assert.equal(row.replace(/\\[\\|]/g, '').split('|').length - 1, 15);
+  const map = renderPacketMap(t2, {});
+  assert.match(map, /^## lane: we\\\|b$/m);
+});
+
+test('MT-14 ids sort by code point, the same on every machine', () => {
+  const t2 = build({ ...base(), v1Plan: { packets: [v1('a-1'), v1('B-1'), v1('A-2')] } });
+  assert.deepEqual(t2.packets.map((p) => p.id), ['A-2', 'B-1', 'a-1']);
+});
+
+test('MT-15 unlocks_all counts only the packets downstream that are not done', () => {
+  const t2 = build({ ...base(),
+    v1Plan: { packets: [v1('U-1'), v1('U-2', { depends_on: ['U-1'] }), v1('U-3', { depends_on: ['U-2'] }), v1('U-4', { depends_on: ['U-1'] })] },
+    v1Status: { packets: [{ id: 'U-2', status: 'done' }] },
+  });
+  const u = t2.packets.find((p) => p.id === 'U-1');
+  assert.equal(u.unlocks_all, 2); // U-3 (through the done U-2) and U-4
+  assert.deepEqual(u.unlocks_direct, ['U-4']);
+});
+
+test('MT-16 a record that writes V1-<id> or pkt/V1-<id> names the packet; a longer id still does not', () => {
+  const idx = recordIndex([
+    { file: 'a.md', text: 'see V1-X-1 for detail' },
+    { file: 'b.md', text: 'branch pkt/V1-X-1' },
+    { file: 'c.md', text: 'V1-X-1-B and FU-X-1' },
+  ], ['X-1']);
+  assert.deepEqual(idx.get('X-1'), ['a.md', 'b.md']);
+});
