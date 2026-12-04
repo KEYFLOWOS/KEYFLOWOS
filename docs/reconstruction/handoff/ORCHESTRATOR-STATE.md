@@ -1,8 +1,8 @@
 # Orchestrator state (live checkpoint)
 
 Last written: 2026-12-04 UTC (with docs wave P35) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
-in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `1acd7ce5c`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450 and P33 #455; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454, merged), and this file is written for main after #456 (docs wave P34, in the merge queue at writing, wave branch `wave/v1-docs-p34`, reviewed head `74d026a72`). Docs wave P35 (D-404) is built on P34's head, branch `pkt/V1-DOCS-P35`. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `97e2002b8`
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450, P33 #455 and P34 #456; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454, merged). Docs wave P35 (D-404) is on branch `pkt/V1-DOCS-P35`, with main `97e2002b8` merged in. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -45,7 +45,7 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 | 4 | FU-BOOKING-PAY-METHOD-MINORS (D-404 (7)): BPM-01 show every pay link is a behaviour change; BPM-02 and BPM-03 no change | web | ledger follow-up note; `apps/web/src/app/book/[slug]/components/order-confirmation.tsx` | RED test for BPM-01 first (the confirmation shows only the first link today), then the other minors of the title |
 | 5 | IA-012-A R9 (server lane): OQ-TG18H-KEY-LEG answered, D-404 (5), option (a) of the private R9 brief | server | ledger row `IA-012-A`; the private brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` (owner relays it) | server lane R9; then two reviews and the proof run at the head |
 | 6 | Three child sessions in flight (D-241): WEB-RUNTIME-ADVISORY-FLOORS (`session_017o9EBgLGRwVYemcgzAHg5a`, `pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS`), GUARD-KEY-TOOL-SIGHT (`session_017o9EBgHNZ6gkWWsTD2FheV`, `pkt/V1-GUARD-KEY-TOOL-SIGHT`), STATUS-ID-ALIAS with option D and FU-STATUS-SHALLOW-CLONE, D-404 (3) (`session_017o9EBgtEo1AmnsazxV8eA3`, `pkt/V1-STATUS-ID-ALIAS`) | web, server, gate | ledger rows `V1-WEB-RUNTIME-ADVISORY-FLOORS`, `V1-GUARD-KEY-TOOL-SIGHT`, `V1-STATUS-ID-ALIAS` (stage claimed) | read each RETURN on #273; acceptance reviews, then a wave each; the Claude lane holds four claimed rows against its limit of three, so start nothing new until one returns |
-| 7 | Docs wave V1-DOCS-P35 (D-404 in BUILD-MAP-001, the ledger, this file, generated files) | docs | branch `pkt/V1-DOCS-P35` (on P34's head) | after #456 merges, merge main in; two reviews, then a docs wave PR; merge under D-239 once CI is green at the exact head |
+| 7 | Docs wave V1-DOCS-P35 (D-404 in BUILD-MAP-001, the ledger, this file, generated files) | docs | branch `pkt/V1-DOCS-P35` (main `97e2002b8` merged in) | two reviews accepted; docs wave PR; merge under D-239 once CI is green at the exact head |
 | 8 | Review follow-ups of the waves merged 2026-12-04: the F4 and K follow-ups (FU-BDI-*, FU-KJK-MORE-PANEL-LOCATOR) and FU-BOARD-PROGRAMME-STATUS-SOURCE go through R&D first (D-398) | web, server, docs | ledger follow-ups | R&D record per cluster, then build |
 | 9 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head. P443 R3 must keep P161's tools-withheld gate | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
 
@@ -83,8 +83,7 @@ only this file.**
    KEY-JOURNEY-K #452 (partial: K3 and K4 land, K2 stays red; reviewed head `c9dd37f21`, merge `5f4b9555b`),
    BOARD-REFRESH #453 (reviewed head `55dc0582c`, merge `7758afc82`; it replaced the closed #451, because the secret scan
    reads every commit in the range), BOOKING-DEPOSIT-ISSUED (F4) #454 (reviewed head `76c4e5aad`, merge `cc72ffd04`),
-   docs wave P33 #455 (merge `1acd7ce5c`) and docs wave P34 #456 (the three R&D records; reviewed head `74d026a72`;
-   in the merge queue at writing, so read "after #456" for anything that assumes it).
+   docs wave P33 #455 (merge `1acd7ce5c`) and docs wave P34 #456 (the three R&D records; reviewed head `74d026a72`; merge `97e2002b8`).
    Lessons from M218 to M220: a new `NEXT_PUBLIC_FF_*` flag needs `.env.example` and turbo `web#build.env`
    (env-documented.spec); web lint refuses a synchronous setState inside an effect; pwsh on the CI runner colours and
    wraps a thrown message, so tests compare the words, not the layout. From M221 and M222: a new server test file
@@ -208,11 +207,11 @@ that wave merges. Everything to D-403 is on main (D-403 with docs wave P30, #273
 
 ## 3. Work in flight (what git on main cannot show)
 
-Main is at `1acd7ce5c`, and at the merge of #456 after it. The ledger holds every row; this table is the summary. Merged
+Main is at `97e2002b8` (the merge of #456). The ledger holds every row; this table is the summary. Merged
 on 2026-12-04 and dropped from this table (evidence in the ledger rows and the PRs): P161 #443, JOURNEYS-GREEN
 CATALOG-GAPS #446, KEY-PASTE-BOX #447, FU-BOOKING-PAGE-PAYMENT-METHOD #448, PHASE6-P0-DESIGNS (docs wave P31) #449,
 V1-GENOME-SURFACES-REVENUE #445, KEY-JOURNEY-K #452, BOARD-REFRESH #453, BOOKING-DEPOSIT-ISSUED (F4) #454, docs wave
-P33 #455 (merge `1acd7ce5c`); and, once it merges, docs wave P34 #456 (the three R&D records).
+P33 #455 (merge `1acd7ce5c`); and docs wave P34 #456 (the three R&D records, merge `97e2002b8`).
 
 | Work | Branch | State | Next action |
 | --- | --- | --- | --- |
@@ -224,8 +223,8 @@ P33 #455 (merge `1acd7ce5c`); and, once it merges, docs wave P34 #456 (the three
 | WEB-RUNTIME-ADVISORY-FLOORS (Claude lane, web) | `pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS` | claimed: child session `session_017o9EBgLGRwVYemcgzAHg5a` building (R&D `RND-H-HYGIENE.md` section 6) | RETURN on #273, acceptance reviews, a wave |
 | GUARD-KEY-TOOL-SIGHT (Claude lane under D-350, server) | `pkt/V1-GUARD-KEY-TOOL-SIGHT` | claimed: child session `session_017o9EBgHNZ6gkWWsTD2FheV` building (R&D `RND-KTDH-NESTED-PLAN.md`; K7 widened) | RETURN on #273, acceptance reviews, a wave |
 | STATUS-ID-ALIAS with FU-STATUS-SHALLOW-CLONE (Claude lane, gate) | `pkt/V1-STATUS-ID-ALIAS` | claimed: child session `session_017o9EBgtEo1AmnsazxV8eA3` building; D-404 (3) brings option D (write-set restricted) into scope and rules the shallow-clone refusal in | RETURN on #273, acceptance reviews, a wave; the 22 sweep data edits (record section 8) and the three phase-6 design packets read done (OQ-ALIAS-01) go with it |
-| Docs wave V1-DOCS-P34 (Claude lane, docs) | `wave/v1-docs-p34` (reviewed head `74d026a72`), PR #456 | in the merge queue at writing | none: once merged, P35 merges main in |
-| Docs wave V1-DOCS-P35 (Claude lane, docs) | `pkt/V1-DOCS-P35` | built: D-404 in BUILD-MAP-001 section (g), the ledger, this file, generated files | two reviews, then a docs wave PR after #456 |
+| Docs wave V1-DOCS-P34 (Claude lane, docs) | `wave/v1-docs-p34` (reviewed head `74d026a72`), PR #456 | merged (`97e2002b8`) | none |
+| Docs wave V1-DOCS-P35 (Claude lane, docs) | `pkt/V1-DOCS-P35` | built: D-404 in BUILD-MAP-001 section (g), the ledger, this file, generated files; two reviews accepted at `20f67320c` | docs wave PR, merge under D-239 |
 | FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
