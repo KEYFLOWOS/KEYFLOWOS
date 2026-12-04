@@ -193,8 +193,9 @@ function upcoming(now: Date, month: number, day: number): Date | null {
 /**
  * Every date the message names, with where it names it; the first one the message does not negate ("not tomorrow,
  * saturday") wins. A month word is read only with a day beside it: "2 May", "May 5th", or "May 5" at the end of a
- * phrase ("may 2 of us", "march 3 people" are not dates). A numeric d/m is read only when the numbers say which is
- * the day (12/10 is not guessed), and never "24/7" or a fraction such as "1/2 dozen".
+ * phrase ("may 2 of us", "march 3 people" are not dates). A numeric date is read day first (03/04 is 3 April, owner
+ * ruling D-404 OQ-KPB-01), unless only the first number can be the month (04/13 is 13 April); never "24/7" or a
+ * fraction such as "1/2 dozen".
  */
 function readDate(text: string, now: Date): Date | null {
   const found: Array<{ at: number; date: Date | null }> = [];
@@ -213,9 +214,9 @@ function readDate(text: string, now: Date): Date | null {
     const a = Number(m[1]);
     const b = Number(m[2]);
     if ((a === 24 && b === 7) || a === 0 || b === 0) return null;
-    if (a > 12 && b <= 12) return upcoming(now, b - 1, a);
     if (b > 12 && a <= 12) return upcoming(now, a - 1, b);
-    return null;
+    // Day first otherwise, also when both numbers could be the month (03/04 is 3 April: owner ruling D-404, OQ-KPB-01).
+    return upcoming(now, b - 1, a);
   });
   each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
     const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
