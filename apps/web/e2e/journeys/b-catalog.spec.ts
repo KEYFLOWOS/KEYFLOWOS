@@ -38,8 +38,8 @@ import { crc32, deflateSync } from "node:zlib";
  *   - Sales > Products is /app/commerce/products (CATALOG-1), reached from a
  *     "Products" door on Sales (/app/commerce); its create button is named
  *     "New product" (or "Add product"), its form fields are labelled Name,
- *     Price, SKU, Inventory mode and Stock, and each product row offers Edit and Archive
- *     (directly or behind the row's More / Actions menu).
+ *     Price, SKU, Inventory mode and Stock, and each product row offers Edit
+ *     and Archive (directly or behind the row's More / Actions menu).
  *   - Schedule > Services is the services editor in Schedule; today it is
  *     Bookings > Setup (/app/bookings?tab=catalog), which SWP-SERVICE-DEPOSIT
  *     extends with the deposit fields; its create button is "New service" (or
