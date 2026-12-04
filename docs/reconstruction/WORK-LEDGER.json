@@ -2136,7 +2136,8 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "E2E-LIVE-VISIBLE (gate, S, P0), after JOURNEY-STEP-CENSUS: alarm on newly red steps, README fixed; merge-queue ratchet waits on OQ-JRN-02; plain required check once launch steps are green"
-   }
+   },
+   "note": "also carries the Release 0 live-prefix part moved here from FU-L-065 (RND-D-V1-JOURNEYS): --workers=1 on both Release 0 steps of e2e-live.yml, so the live prefix includes the worker; FU-L-065 closed for its spec part only (STATUS-ID-ALIAS, RND-STATUS-ID-ALIAS section 8 C)"
   },
   {
    "id": "FU-L-068",
