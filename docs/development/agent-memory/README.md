@@ -194,9 +194,12 @@ checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
 `BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1). A MOOT check in `V1-VERIFICATION.json` on a
 packet nothing delivers must carry `ruling: "D-nnn"`. That must be a row under a "### Owner rulings" heading of
-section (g) (fences and HTML comments ignored), not marked WITHDRAWN, holding a sentence of exactly the form
+section (g) (a dated "Owner rulings, YYYY-MM-DD" heading; fences and HTML comments ignored), not marked WITHDRAWN, holding a sentence of exactly the form
 "<ids> is moot." or "<ids> are moot." with the packet id among the ids (D-394: "`S0-SEC-LANE-DEPLOY` is moot.").
-Any other wording, or a row that only names the packet, does not count. The packet then reads done
+Any other wording, or a row that only names the packet, does not count. A ruling that another section (g) row
+withdraws, supersedes or reverses (a sentence naming it with such a word) cannot be cited. The form is positive, so a
+qualifier in a separate sentence ("`X` is moot. Only if Y.") is not seen: the reviewer of the MOOT check reads the
+whole row. The packet then reads done
 (`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the script. Commit a
 rulings edit before regenerating the status, and use `--ref HEAD`: the write is refused while the tree's build map
 differs from the ref's.
