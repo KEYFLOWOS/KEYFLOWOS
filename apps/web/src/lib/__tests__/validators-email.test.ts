@@ -1,11 +1,12 @@
 /**
  * FU-CONTACT-EDIT-DOOR, part 3 (e): the contact form's email check agrees with the server's.
  *
- * The form accepted anything shaped `x@y.z` (`^[^\s@]+@[^\s@]+\.[^\s@]+$`); the contact routes validate with
- * class-validator's @IsEmail(), which is validator.js isEmail with its defaults. `cara@shop.c` passed the form and
+ * The form accepted anything shaped `name@host.tld` (`^[^\s@]+@[^\s@]+\.[^\s@]+$`); the contact routes validate with
+ * class-validator's @IsEmail(), which is validator.js isEmail with its defaults. `tessa@example.c` passed the form and
  * was refused by the server with a 400. The expected column below was produced once by running validator.js
  * 13.15.26 isEmail on each address (the version the server resolves); the server stays the authority, and a
- * mismatch is still said as a refusal.
+ * mismatch is still said as a refusal. Every address is on a reserved domain (example.com, .test, .example,
+ * .invalid) or, where the case is the host's own syntax, is a host no mailbox can have.
  *
  * Rows tagged RED-BEFORE fail on the packet's source base.
  */
@@ -13,33 +14,33 @@ import { describe, it, expect } from "vitest";
 import { validateEmail } from "../validators";
 
 const SERVER_ACCEPTS: Array<[string, boolean, string]> = [
-  ["cara@shop.co", true, ""],
-  ["a+tag@d.co.tt", true, ""],
-  ["a@sub.d.co", true, ""],
-  ["a@b.museum", true, ""],
-  ["o'brien@d.com", true, ""],
-  ["ü@d.com", true, ""],
-  ["a@ü.com", true, ""],
-  ["a@d.xn--p1ai", true, ""],
-  ["a@b", false, ""],
-  ["a b@c.com", false, ""],
-  ["a@d.com.", false, "RED-BEFORE: a trailing dot on the host"],
-  ["cara@shop.c", false, "RED-BEFORE: a one-letter top-level domain"],
-  ["a@b.c1", false, "RED-BEFORE: a digit in the top-level domain"],
-  ["a@d.c0m", false, "RED-BEFORE: a digit in the top-level domain"],
-  ["a@c.123", false, "RED-BEFORE: a numeric top-level domain"],
-  ["a..b@c.com", false, "RED-BEFORE: two dots together"],
-  [".a@c.com", false, "RED-BEFORE: a leading dot"],
-  ["a.@c.com", false, "RED-BEFORE: a trailing dot in the name"],
-  ["a@-c.com", false, "RED-BEFORE: a host label starting with a hyphen"],
-  ["a@c-.com", false, "RED-BEFORE: a host label ending with a hyphen"],
-  ["a@c_d.com", false, "RED-BEFORE: an underscore in the host"],
-  ["a@d..com", false, "RED-BEFORE: an empty host label"],
-  ["a,b@d.com", false, "RED-BEFORE: a comma in the name"],
-  ["a@[1.2.3.4]", false, "RED-BEFORE: an address literal"],
-  [`a@${"x".repeat(64)}.com`, false, "RED-BEFORE: a host label over 63 characters"],
-  [`${"x".repeat(65)}@d.com`, false, "RED-BEFORE: a name over 64 characters"],
-  [`a@${"x".repeat(60)}.${"y".repeat(60)}.${"z".repeat(60)}.${"w".repeat(60)}.abcdefghij.com`, false, "RED-BEFORE: over 254 characters"],
+  ["tessa@example.com", true, ""],
+  ["t+tag@example.co.test", true, ""],
+  ["t@sub.example.com", true, ""],
+  ["t@example.invalid", true, ""],
+  ["o'quill@example.com", true, ""],
+  ["ü@example.com", true, ""],
+  ["t@bücher.example", true, ""],
+  ["t@example.xn--kf-test", true, ""],
+  ["t@example", false, ""],
+  ["t q@example.com", false, ""],
+  ["t@example.com.", false, "RED-BEFORE: a trailing dot on the host"],
+  ["tessa@example.c", false, "RED-BEFORE: a one-letter top-level domain"],
+  ["t@example.c1", false, "RED-BEFORE: a digit in the top-level domain"],
+  ["t@example.c0m", false, "RED-BEFORE: a digit in the top-level domain"],
+  ["t@example.123", false, "RED-BEFORE: a numeric top-level domain"],
+  ["t..q@example.com", false, "RED-BEFORE: two dots together"],
+  [".t@example.com", false, "RED-BEFORE: a leading dot"],
+  ["t.@example.com", false, "RED-BEFORE: a trailing dot in the name"],
+  ["t@-example.com", false, "RED-BEFORE: a host label starting with a hyphen"],
+  ["t@example-.com", false, "RED-BEFORE: a host label ending with a hyphen"],
+  ["t@exa_mple.com", false, "RED-BEFORE: an underscore in the host"],
+  ["t@example..com", false, "RED-BEFORE: an empty host label"],
+  ["t,q@example.com", false, "RED-BEFORE: a comma in the name"],
+  ["t@[192.0.2.1]", false, "RED-BEFORE: an address literal"],
+  [`t@${"x".repeat(64)}.example.com`, false, "RED-BEFORE: a host label over 63 characters"],
+  [`${"x".repeat(65)}@example.com`, false, "RED-BEFORE: a name over 64 characters"],
+  [`t@${"x".repeat(60)}.${"y".repeat(60)}.${"z".repeat(60)}.${"w".repeat(60)}.abcdefghij.example`, false, "RED-BEFORE: over 254 characters"],
 ];
 
 describe("validateEmail agrees with the server's isEmail", () => {
@@ -54,14 +55,14 @@ describe("validateEmail agrees with the server's isEmail", () => {
   });
 
   it("RED-BEFORE: spaces around an address are not an error: the client trims before it sends", () => {
-    expect(validateEmail("  cara@shop.co ")).toBeNull();
+    expect(validateEmail("  tessa@example.com ")).toBeNull();
   });
 
   it("LIMIT: a quoted name, which the server accepts, is refused by the form", () => {
-    expect(validateEmail('"a b"@d.com')).not.toBeNull();
+    expect(validateEmail('"front desk"@example.com')).not.toBeNull();
   });
 
   it("RED-BEFORE: a refused address is said in plain words", () => {
-    expect(validateEmail("cara@shop.c")).toBe("Please enter a valid email address");
+    expect(validateEmail("tessa@example.c")).toBe("Please enter a valid email address");
   });
 });

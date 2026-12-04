@@ -37,7 +37,7 @@ import ContactHeader from "../contact-header";
 import { ContactDetailProvider } from "../contact-detail-context";
 
 const STORED = {
-  id: "c_1", businessId: "biz_1", firstName: "Ada", lastName: "Lovelace", email: "ada@example.test",
+  id: "c_1", businessId: "biz_1", firstName: "Tessa", lastName: "Quill", email: "tessa@example.test",
   phone: "+18685550101", status: "LEAD", tags: [], createdAt: "2026-11-01T00:00:00.000Z", updatedAt: "2026-11-01T00:00:00.000Z",
 };
 
@@ -47,7 +47,7 @@ async function renderPage() {
       <ContactHeader />
     </ContactDetailProvider>,
   );
-  await screen.findByRole("heading", { name: "Ada Lovelace" });
+  await screen.findByRole("heading", { name: "Tessa Quill" });
 }
 
 function field(id: string): HTMLInputElement {

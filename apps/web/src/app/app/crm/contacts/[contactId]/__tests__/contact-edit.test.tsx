@@ -52,7 +52,7 @@ function detailOf(row: Row) {
 
 async function renderPage() {
   render(<Page />);
-  await screen.findByRole("heading", { name: "Ada Lovelace" });
+  await screen.findByRole("heading", { name: "Tessa Quill" });
 }
 
 async function openEdit() {
@@ -72,7 +72,7 @@ async function save() {
 
 beforeEach(() => {
   server.row = {
-    id: "c_1", businessId: "biz_1", firstName: "Ada", lastName: "Lovelace", email: "ada@example.test",
+    id: "c_1", businessId: "biz_1", firstName: "Tessa", lastName: "Quill", email: "tessa@example.test",
     phone: "+18685550101", status: "LEAD", tags: ["vip"], createdAt: "2026-11-01T00:00:00.000Z", updatedAt: "2026-11-01T00:00:00.000Z",
   };
   fetchContactDetail.mockImplementation(async () => ({ data: detailOf(server.row), error: null }));
@@ -100,26 +100,26 @@ describe("the customer's page: an Edit door in the header", () => {
   it("RED-BEFORE: Edit opens the contact form holding the customer's values", async () => {
     await renderPage();
     await openEdit();
-    expect(field("firstName").value).toBe("Ada");
-    expect(field("lastName").value).toBe("Lovelace");
-    expect(field("email").value).toBe("ada@example.test");
+    expect(field("firstName").value).toBe("Tessa");
+    expect(field("lastName").value).toBe("Quill");
+    expect(field("email").value).toBe("tessa@example.test");
     expect(field("phone").value).toBe("+18685550101");
   });
 
   it("RED-BEFORE: Save sends the changed name, email and phone for this customer, once, and the header shows the new values", async () => {
     await renderPage();
     await openEdit();
-    fireEvent.change(field("firstName"), { target: { value: "Grace" } });
-    fireEvent.change(field("email"), { target: { value: "grace@example.test" } });
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin" } });
+    fireEvent.change(field("email"), { target: { value: "tamsin@example.test" } });
     fireEvent.change(field("phone"), { target: { value: "+18685550199" } });
     await save();
 
     await waitFor(() => expect(updateContact).toHaveBeenCalledTimes(1));
     expect(updateContact).toHaveBeenCalledWith(expect.objectContaining({
-      businessId: "biz_1", contactId: "c_1", firstName: "Grace", email: "grace@example.test", phone: "+18685550199",
+      businessId: "biz_1", contactId: "c_1", firstName: "Tamsin", email: "tamsin@example.test", phone: "+18685550199",
     }));
-    expect(await screen.findByRole("heading", { name: "Grace Lovelace" })).toBeInTheDocument();
-    expect(screen.getByText("grace@example.test")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+    expect(screen.getByText("tamsin@example.test")).toBeInTheDocument();
     expect(screen.getByText("+18685550199")).toBeInTheDocument();
     expect(screen.queryByText("Edit Contact")).not.toBeInTheDocument();
     expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
@@ -156,7 +156,7 @@ describe("the customer's page: the header follows a status change", () => {
     fireEvent.click(screen.getByRole("button", { name: "Prospect" }));
     await waitFor(() => expect(fetchContactDetail).toHaveBeenCalledTimes(2));
     // The re-read is in flight: the customer is still on screen.
-    expect(screen.getByRole("heading", { name: "Ada Lovelace" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tessa Quill" })).toBeInTheDocument();
     await act(async () => { release?.(); });
     expect(await screen.findByRole("button", { name: "Prospect" })).toBeInTheDocument();
   });
