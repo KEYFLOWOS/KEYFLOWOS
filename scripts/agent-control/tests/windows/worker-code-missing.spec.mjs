@@ -23,7 +23,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
 import {
   makeWorld, cleanup, comment, done, setComments, setTranscripts,
   worker, install, tick, invocations, posts, cursor,
@@ -45,7 +45,7 @@ function ownWorkerCode(world) {
 }
 
 for (const gone of ['select-directive.ps1', 'select-directive.mjs', 'evaluate-run.ps1']) {
-  test(`a worker whose ${gone} is gone waits for the operator and wakes nobody`, () => {
+  test(`a worker whose ${gone} is gone waits for the operator and wakes nobody`, { timeout: TEST_TIMEOUT_MS }, () => {
     requireWindows(assert);
     const w = makeWorld();
     try {
@@ -81,7 +81,7 @@ for (const gone of ['select-directive.ps1', 'select-directive.mjs', 'evaluate-ru
   });
 }
 
-test('a selector that answers with a banner is reported as that, with its exit code, and wakes nobody', () => {
+test('a selector that answers with a banner is reported as that, with its exit code, and wakes nobody', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -108,7 +108,7 @@ test('a selector that answers with a banner is reported as that, with its exit c
   }
 });
 
-test('unreadable output is not a decision even when the selector exits 0', () => {
+test('unreadable output is not a decision even when the selector exits 0', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {

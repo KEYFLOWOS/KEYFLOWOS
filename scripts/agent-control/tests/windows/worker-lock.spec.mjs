@@ -28,7 +28,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { requireWindows } from '../helpers/powershell.mjs';
+import { requireWindows, TEST_TIMEOUT_MS } from '../helpers/powershell.mjs';
+import { stopChild } from '../helpers/stop-child.mjs';
+import { readWhileWritten } from '../helpers/shared-file.mjs';
 import {
   makeWorld, cleanup, comment, done, setComments, setTranscripts,
   worker, startWorker, install, tick, invocations,
@@ -40,10 +42,27 @@ const MACHINE_LOCK = 'worker-sach-pro_keyflowos-issue-273.lock';
 
 const machineLock = (world) => path.join(world.lockRoot, MACHINE_LOCK);
 const repoLock = (world) => path.join(world.root, '.agent-control', '.worker', 'worker.lock');
-const logOf = (world) => {
-  const f = path.join(world.root, '.agent-control', '.worker', 'worker.log');
-  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-};
+const logFile = (world) => path.join(world.root, '.agent-control', '.worker', 'worker.log');
+const logOf = (world) => (fs.existsSync(logFile(world)) ? fs.readFileSync(logFile(world), 'utf8') : '');
+// A poll reads the log while the worker may hold it (EBUSY on Windows): null means "not yet", look again.
+const peekLog = (world) => readWhileWritten(logFile(world));
+// A live worker is stopped within this bound, or the proof fails naming it (V1-FU-CI-WINDOWS-PROOF-HANG).
+const STOP_MS = 30000;
+const stopWorker = (child, world) => stopChild(child, `live worker for ${world.root}`, STOP_MS, { log: logFile(world) });
+/** Stop the live worker and remove every world even when a step fails; then raise every failure. */
+async function teardown(live, worlds) {
+  const failures = [];
+  if (live) await live.stop().catch((error) => failures.push(error));
+  for (const w of worlds) {
+    try {
+      cleanup(w);
+    } catch (error) {
+      failures.push(error);
+    }
+  }
+  if (failures.length === 1) throw failures[0];
+  if (failures.length > 1) throw new AggregateError(failures, failures.map((e) => e.message).join('\n'));
+}
 const readLock = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const errors = (out) => out.split(/\r?\n/).filter((l) => l.includes('[ERROR]'));
 
@@ -59,14 +78,12 @@ function writeLock(file, pid, processStartedAt, root) {
 async function live(world, ...extra) {
   install(world);
   const child = startWorker(world, ...extra);
-  const exited = new Promise((resolve) => { child.on('exit', (code) => resolve(code)); });
   const handle = {
     pid: child.pid,
-    exited,
-    stop: async () => { child.kill(); await exited; },
+    stop: () => stopWorker(child, world),
   };
   const deadline = Date.now() + 60000;
-  while (!/no unprocessed directive/.test(logOf(world))) {
+  while (!/no unprocessed directive/.test(peekLog(world) ?? '')) {
     if (child.exitCode !== null || Date.now() > deadline) {
       await handle.stop();
       throw new Error(`the live worker did not reach its first idle tick (exit ${child.exitCode})\n${logOf(world)}`);
@@ -76,7 +93,7 @@ async function live(world, ...extra) {
   return handle;
 }
 
-test('two checkouts, one issue: the second worker refuses to start and names the owner', async () => {
+test('two checkouts, one issue: the second worker refuses to start and names the owner', { timeout: TEST_TIMEOUT_MS }, async () => {
   requireWindows(assert);
   const a = makeWorld();
   const b = makeWorld();
@@ -109,13 +126,11 @@ test('two checkouts, one issue: the second worker refuses to start and names the
     assert.ok(status.out.includes(`held by pid ${first.pid} `), `-Status does not show the owner:\n${status.out}`);
     assert.ok(status.out.toLowerCase().includes(`repo root ${a.root.toLowerCase()},`), `-Status does not show the owner's repo root:\n${status.out}`);
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
-test('a different issue number is a different lock: both workers run', async () => {
+test('a different issue number is a different lock: both workers run', { timeout: TEST_TIMEOUT_MS }, async () => {
   requireWindows(assert);
   const a = makeWorld();
   const b = makeWorld();
@@ -132,13 +147,11 @@ test('a different issue number is a different lock: both workers run', async () 
     assert.deepEqual(fs.readdirSync(a.lockRoot), [MACHINE_LOCK], 'the other issue\'s lock is released and the first is untouched');
     assert.equal(readLock(machineLock(a)).pid, first.pid);
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
-test('the modes that never wake claude take no machine lock and run beside a live worker', async () => {
+test('the modes that never wake claude take no machine lock and run beside a live worker', { timeout: TEST_TIMEOUT_MS }, async () => {
   requireWindows(assert);
   const a = makeWorld();
   const b = makeWorld();
@@ -163,13 +176,11 @@ test('the modes that never wake claude take no machine lock and run beside a liv
     assert.deepEqual(fs.readdirSync(a.lockRoot), [MACHINE_LOCK]);
     assert.equal(readLock(machineLock(a)).pid, first.pid, 'the live worker still holds its lock');
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
-test('a stale machine lock from a dead process is reclaimed', () => {
+test('a stale machine lock from a dead process is reclaimed', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -188,7 +199,7 @@ test('a stale machine lock from a dead process is reclaimed', () => {
   }
 });
 
-test('PID reuse: a lock whose PID is alive but started at another time is reclaimed, in the checkout and on the machine', () => {
+test('PID reuse: a lock whose PID is alive but started at another time is reclaimed, in the checkout and on the machine', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -210,7 +221,7 @@ test('PID reuse: a lock whose PID is alive but started at another time is reclai
   }
 });
 
-test('a checkout lock written before start times were recorded is respected while its worker lives', async () => {
+test('a checkout lock written before start times were recorded is respected while its worker lives', { timeout: TEST_TIMEOUT_MS }, async () => {
   requireWindows(assert);
   const a = makeWorld();
   const b = makeWorld();
@@ -233,13 +244,11 @@ test('a checkout lock written before start times were recorded is respected whil
     assert.equal(fs.readFileSync(repoLock(b), 'utf8'), old, 'the old worker\'s lock was rewritten or removed');
     assert.ok(!fs.existsSync(machineLock(b)), 'a refused worker must not keep the machine lock');
   } finally {
-    if (first) await first.stop();
-    cleanup(a);
-    cleanup(b);
+    await teardown(first, [a, b]);
   }
 });
 
-test('both locks are released on a normal exit, and the next worker starts', () => {
+test('both locks are released on a normal exit, and the next worker starts', { timeout: TEST_TIMEOUT_MS }, () => {
   requireWindows(assert);
   const w = makeWorld();
   try {
@@ -261,7 +270,7 @@ test('both locks are released on a normal exit, and the next worker starts', () 
   }
 });
 
-test('four workers started at once from four checkouts: exactly one serves the issue', async () => {
+test('four workers started at once from four checkouts: exactly one serves the issue', { timeout: TEST_TIMEOUT_MS }, async () => {
   requireWindows(assert);
   const worlds = [0, 1, 2, 3].map(() => makeWorld());
   for (const w of worlds) w.lockRoot = worlds[0].lockRoot;
@@ -270,9 +279,9 @@ test('four workers started at once from four checkouts: exactly one serves the i
     for (const w of worlds) install(w);
     for (const w of worlds) {
       const child = startWorker(w);
-      children.push({ child, world: w, exited: new Promise((resolve) => { child.on('exit', (code) => resolve(code)); }) });
+      children.push({ child, world: w });
     }
-    const settled = (c) => c.child.exitCode !== null || /no unprocessed directive/.test(logOf(c.world));
+    const settled = (c) => c.child.exitCode !== null || /no unprocessed directive/.test(peekLog(c.world) ?? '');
     const deadline = Date.now() + 90000;
     while (!children.every(settled)) {
       assert.ok(Date.now() < deadline, 'the workers did not settle');
@@ -287,10 +296,17 @@ test('four workers started at once from four checkouts: exactly one serves the i
     }
     assert.equal(readLock(machineLock(worlds[0])).pid, serving[0].child.pid, 'the lock names the worker that is running');
   } finally {
-    for (const c of children) {
-      if (c.child.exitCode === null) c.child.kill();
-      await c.exited;
+    // Every worker is stopped and every world removed even when one stop fails; the first failure is then raised.
+    const failures = [];
+    for (const c of children) await stopWorker(c.child, c.world).catch((error) => failures.push(error));
+    for (const w of worlds) {
+      try {
+        cleanup(w);
+      } catch (error) {
+        failures.push(error);
+      }
     }
-    for (const w of worlds) cleanup(w);
+    if (failures.length === 1) throw failures[0];
+    if (failures.length > 1) throw new AggregateError(failures, failures.map((e) => e.message).join('\n'));
   }
 });

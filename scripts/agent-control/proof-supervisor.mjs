@@ -26,13 +26,14 @@ import { fileURLToPath } from 'node:url';
 const IS_WINDOWS = process.platform === 'win32';
 
 /**
- * Ends `pid` and every process below it. Never throws. Returns null, or what went wrong (Windows: taskkill's failure;
- * the caller then falls back to ending the shell alone).
+ * Ends `pid` and every process below it. Never throws. Returns null, or what went wrong (Windows: taskkill's failure,
+ * a timeout included; the caller then falls back to ending the shell alone). taskkill itself is bounded by
+ * `timeoutMs` (V1-FU-CI-WINDOWS-PROOF-HANG): a stop must never become the wait that hangs.
  */
-export function killTree(pid) {
+export function killTree(pid, timeoutMs = 30000) {
   if (!pid) return null;
   if (IS_WINDOWS) {
-    const r = spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true });
+    const r = spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: Math.max(1, Math.floor(timeoutMs)) });
     if (r.status === 0) return null;
     return `taskkill /PID ${pid} /T /F failed (${r.error?.code || `exit ${r.status}`}): ${String(r.stderr || r.stdout || '').trim()}`;
   }
