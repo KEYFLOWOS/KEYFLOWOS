@@ -15,6 +15,7 @@
 import type { ContactFormData } from "./contact-form";
 import { updateContact, type ContactDetail } from "@/lib/client";
 import { toast } from "sonner";
+import { samePhoneSpelling } from "@/lib/phone-spelling";
 import { showRefusal, type ApiAnswer } from "@/lib/failure-kit";
 
 type ContactRecord = NonNullable<ContactDetail["contact"]>;
@@ -170,6 +171,14 @@ const TEXT_FIELDS = {
   ageGroup: null, relationshipType: null, priority: null,
 } as const satisfies Partial<Record<keyof ContactFormData & keyof ContactUpdate, null | "">>;
 
+/**
+ * Whether a customer's WhatsApp number is their phone, as the form opened: the same number in either spelling
+ * (samePhoneSpelling). Then a change of the phone that leaves the WhatsApp field alone is a change of both.
+ */
+export function whatsappFollowsPhone(opened: Pick<ContactFormData, "phone" | "whatsappNumber">): boolean {
+  return samePhoneSpelling(opened.phone, opened.whatsappNumber);
+}
+
 /** A stable reading of a value for "did it change": the same content gives the same text whatever the key order. */
 function fingerprint(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "undefined";
@@ -197,6 +206,12 @@ export function contactUpdateOf(edit: ContactEdit, formData: ContactFormData, ty
     if (now === before[key].trim()) continue;
     // The clearing value is null for every field but `source`; the client's types name string | null for each.
     (update as Record<string, string | null>)[key] = now === "" ? TEXT_FIELDS[key] : now;
+  }
+  // The WhatsApp number follows the phone when they were one number and the member left the WhatsApp field alone:
+  // every sender prefers the WhatsApp number, so a replaced or emptied phone alone would keep messages going to the
+  // old number. The form says so and shows the field in step (contact-form.tsx).
+  if ("phone" in update && !("whatsappNumber" in update) && whatsappFollowsPhone(before)) {
+    update.whatsappNumber = update.phone;
   }
   for (const key of ["marketingOptIn", "doNotContact"] as const) {
     if (formData[key] !== before[key]) update[key] = formData[key];

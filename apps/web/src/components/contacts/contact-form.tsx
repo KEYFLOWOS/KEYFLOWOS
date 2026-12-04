@@ -35,6 +35,7 @@ import { validateEmail, validatePhone } from "@/lib/validators";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { ContactCustomFields } from "./contact-custom-fields";
+import { whatsappFollowsPhone } from "./contact-edit";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   CONTACT_STATUSES,
@@ -210,6 +211,24 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   }, [isEditing, phoneValue, whatsappValue, setValue]);
 
   const { fields, append, remove } = useFieldArray({ control, name: "customFields" });
+
+  // On an edit of a customer whose WhatsApp number is their phone, the WhatsApp field follows a changed phone until
+  // the member types in it themselves: what is saved is what is shown, and a line under the phone says so
+  // (FU-CONTACT-EDIT-DOOR; the same rule is in contactUpdateOf).
+  const openedPhone = initialValues?.phone ?? "";
+  const openedWhatsapp = initialValues?.whatsappNumber ?? "";
+  const whatsappFollows = isEditing && whatsappFollowsPhone({ phone: openedPhone, whatsappNumber: openedWhatsapp });
+  const [whatsappOwn, setWhatsappOwn] = useState(false);
+  const phoneChanged = (phoneValue ?? "").trim() !== openedPhone.trim();
+  const whatsappInStep = whatsappFollows && !whatsappOwn;
+  useEffect(() => {
+    if (!whatsappInStep) return;
+    const shown = phoneChanged ? phoneValue : openedWhatsapp;
+    if (whatsappValue !== shown) setValue("whatsappNumber", shown, { shouldDirty: true });
+  }, [whatsappInStep, phoneChanged, phoneValue, whatsappValue, openedWhatsapp, setValue]);
+  const whatsappFollowNote = whatsappInStep && phoneChanged
+    ? ((phoneValue ?? "").trim() ? "WhatsApp number will change too" : "WhatsApp number will be removed too")
+    : null;
 
   // Sync initialValues when they change (edit mode)
   useEffect(() => {
@@ -406,6 +425,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   </label>
                   <input id="contact-form-phone" type="tel" placeholder="+1 868 123 4567" {...register("phone")} className={`kf-input w-full ${errors.phone ? "border-destructive ring-1 ring-destructive" : ""}`} />
                   <FieldError error={errors.phone?.message} />
+                  {whatsappFollowNote && (
+                    <p id="contact-form-phone-whatsapp-note" role="status" className="text-xs text-muted-foreground mt-1">{whatsappFollowNote}</p>
+                  )}
                 </div>
               </div>
 
@@ -606,7 +628,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <MessageSquare className="w-3 h-3" /> WhatsApp Number
                 </label>
-                <input type="tel" placeholder="+1 868 123 4567" {...register("whatsappNumber")} className="kf-input w-full" />
+                <input id="contact-form-whatsappNumber" type="tel" placeholder="+1 868 123 4567" {...register("whatsappNumber", { onChange: () => setWhatsappOwn(true) })} className="kf-input w-full" />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
