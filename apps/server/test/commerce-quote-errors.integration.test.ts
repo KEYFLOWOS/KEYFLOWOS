@@ -739,6 +739,27 @@ describe('PATCH /commerce/businesses/:businessId/quotes/:quoteId (edit errors)',
       expect(await quoteState(quoteId)).toBe(before);
     });
 
+    it("QE-HELD-WHOLE-UNITS (review NB-3): a held product that is stock-tracked and archived since keeps the whole-unit rule on an edit: 1.5 of it -> 400 'Stock-tracked products must be billed in whole units', nothing written; 4 of it -> 200", async () => {
+      const tracked = `${P}heldTrackedB`;
+      await db.product.create({ data: { id: tracked, businessId: ID.bizB, name: 'V53A Held Tracked Product', price: 40, inventoryMode: 'tracked' } });
+      const quoteId = await seedQuote(ID.bizB, ID.contactB, 'DRAFT');
+      await db.$executeRawUnsafe(`UPDATE quote_items SET product_id = $1 WHERE quote_id = $2`, tracked, quoteId);
+      await db.$executeRawUnsafe(`UPDATE products SET deleted_at = now() WHERE id = $1`, tracked);
+      const before = await quoteState(quoteId);
+
+      const part = await patchOnB(quoteId, { items: [line({ quantity: 1.5, unitPrice: 40, productId: tracked })] });
+      expect(part.status, JSON.stringify(part.body)).toBe(400);
+      expect(messages(part.body)).toContain('Stock-tracked products must be billed in whole units');
+      expect(await quoteState(quoteId)).toBe(before);
+      expect(recordedEvents.filter((e) => e.name.startsWith('quote.'))).toEqual([]);
+
+      const whole = await patchOnB(quoteId, { items: [line({ quantity: 4, unitPrice: 40, productId: tracked })] });
+      expect(whole.status, JSON.stringify(whole.body)).toBe(200);
+      expect(whole.body).toMatchObject({ subtotal: 160, total: 160 });
+      const items: Array<{ product_id: string; quantity: number }> = await db.$queryRawUnsafe(`SELECT product_id, quantity FROM quote_items WHERE quote_id = $1`, quoteId);
+      expect(items).toEqual([{ product_id: tracked, quantity: 4 }]);
+    });
+
     it("QE-CLEAR (pin, what the web's editor now sends): a 0.00 line is stored beside a priced one, notes '' clears the notes and expiryDate null clears the expiry, with no contactId in the body -> 200; the contact is unchanged", async () => {
       const quoteId = await seedQuote(ID.bizB, ID.contactB, 'DRAFT', { notes: `${P}old notes`, expiryDate: new Date('2026-12-31T00:00:00.000Z') });
       const res = await patchOnB(quoteId, {
