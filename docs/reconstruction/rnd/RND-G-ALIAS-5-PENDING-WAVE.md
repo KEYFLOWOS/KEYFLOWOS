@@ -14,6 +14,8 @@ of PR #473 (`wave/v1-swp-store-ops-web` at `ab5787f35`). Local git only. Nothing
   merge. PR #473 is the first case: `SWP-STORE-OPS-WEB`, `test d5e47919a`.
 - Fix (this packet): the guard, and only the guard, leaves out the commits an unmerged wave will deliver, for the
   packets its record lists. The status files do not change. Everything else fires as before.
+- The cost: a wave whose merged record would not make the packet read done is no longer stopped at its pull
+  request. It is found in the merge queue or on main (section 8).
 
 ## 1. Evidence
 
@@ -62,53 +64,74 @@ A merge gate should judge the result of the merge, not only the branch. GitHub b
 
 ## 6. Recommendation: option D, as built
 
-At a ref, a record is **pending** when all hold: its file is `<name>.yaml` and it says `wave_branch: wave/<name>`; it
-is not `kind: docs`; the ref's first-parent line holds no admitted merge of that wave (two or more is not pending
-either); it lists packets; and `reviewed_head` is a full sha in one of two shapes:
+The rule was hardened after two independent reviews of `81cf258dc` (both accepted it; their tightening points are in).
 
-- **branch head:** `reviewed_head` is on the ref's first-parent line;
-- **pull request merge commit:** the ref's tip has two parents and is titled exactly "Merge <second parent> into
-  <first parent>", `reviewed_head` is on the second parent's first-parent line and is not in the first parent's
-  history.
+**The base of the change** is read from the ref's tip alone:
 
-Its **pending commits** are those reachable from `reviewed_head` and not from the **base line**. The base line is the
-history of every "Merge pull request #N" merge commit the ref holds (on any parent), of the first parent in the
-second shape, and of `origin/main` where the clone has that ref. A commit is left out for a packet only when it is a
-pending commit of a record that lists the packet's plan id exactly. `status.mjs --guard` prints each one as
-"not a hit".
+- **pull request merge commit:** the tip has two parents and is titled exactly "Merge <second parent> into <first
+  parent>" with full shas. The base is the first parent, always;
+- **branch head:** any other tip. The base is `origin/main`. In a clone without that ref the base cannot be known,
+  and nothing is pending: the guard behaves as it did before this packet.
+
+At a ref with a known base, a record is **pending** when all hold: the change itself brings it (its file is absent at
+the base, or differs from the base's copy); its file is `<name>.yaml` and it says `wave_branch: wave/<name>`; it is
+not `kind: docs`; the ref's first-parent line holds no admitted merge of that wave (two or more is not pending
+either); it lists packets; and `reviewed_head` is a full sha on the first-parent line of the branch head (at a pull
+request merge commit: of the second parent).
+
+Its **pending commits** are those reachable from `reviewed_head` and not from the **base line**: the history of the
+base, of `origin/main` where the clone has it, and of every "Merge pull request #N" merge commit the ref holds (on
+any parent). A commit is left out for a packet only when it is a pending commit of a record that lists the packet's
+plan id exactly. `status.mjs --guard` prints each one as "not a hit". A git error stops the guard.
 
 Why it is safe:
 
-- Old history cannot be excused. Main is a chain of pull request merges, so everything main holds is under one and
-  is base line. A `reviewed_head` on main gives no pending commits.
-- Main is not excused. There every record is merged, or its commits came under a pull request merge. A wave pushed
-  straight onto main with no merge commit has the shape of a branch head; CI on main has `origin/main` equal to the
-  ref, which makes everything base line.
+- Nothing the base holds can be excused, whatever main's history looks like (direct pushes included): the base's
+  whole history is excluded by commit, not by a title.
+- A record main already holds excuses nothing in a later change. A stale record (a wave that was squash-merged, or
+  merged under another name) therefore cannot be reused by a branch built on its old `reviewed_head`.
+- Main is not excused in CI. There the ref is `origin/main`, so the base is the ref: every record is the base's own
+  and every commit is base line.
 - Nothing after `reviewed_head`, no packet the record does not list, no ledger alias, no docs wave.
 - After the merge nothing changes: the merged record decides. If the packet does not read done then, main fires.
 
-RED first: GA5-14 to GA5-18 in `scripts/agent-memory/tests/status-recorded-delivery.spec.mjs` (5 of 27 fail on the
-base). GREEN: all 27 pass, and the generated status is byte-identical before and after at main, at the head of PR
-#473 and at this branch.
+RED first, twice. GA5-14 to GA5-18 in `scripts/agent-memory/tests/status-recorded-delivery.spec.mjs` (5 of 27 fail on
+main's code). GA5-19 to GA5-23 for the hardening (4 of 32 fail on `81cf258dc`'s code; GA5-20 and half of GA5-19 close
+gaps the reviewers found by mutation). GREEN: all 32 pass, and the generated status is byte-identical with and
+without the change.
 
 ## 7. Guard
 
-The spec above runs in the `gate-ledgers` job on full history and in the Type Check job. GA5-15 and GA5-16 are the
-negative controls: each case must still fire.
+The spec above runs in the `gate-ledgers` job on full history and in the Type Check job. GA5-15, GA5-16 and GA5-19 to
+GA5-22 are the negative controls: each case must still fire.
 
 ## 8. Limits
 
-- The rule trusts the record as much as the wave gate does. A pull request can write its own record; the two reviews
-  and `verify-agent-control-wave.mjs` are what check it. A record under another wave's name is not counted after the
-  merge, so main fires then.
-- A pull request can pass here and main can fire after the merge, when the merged record does not make the packet
-  read done (no fix touches its write set, or its journey is red). That was already true for a wave with no RED test
-  commit. The answer is a check recorded on main, where it is true.
-- A wave that holds its own nested "Merge pull request" commits gets no excuse for the commits under them: they are
-  taken for base line. The guard then fires as it did before this packet.
-- A record that lists a ledger alias instead of the plan id is counted after the merge but not excused before it.
-- In a clone without `origin/main`, a wave pushed straight onto main is excused until the next pull request merge
-  lands on top of it. CI clones have `origin/main`.
+- **The trade.** For a wave whose merged record would not make the packet read done (no fix touches its write set,
+  or its journey is red), the guard used to stop the wave's pull request. Now the pull request passes and the failure
+  is found later. That is prevention at pull request time turned into detection at merge time. The safety net is
+  the `merge_group` run of the same job: the queue's commit carries the admitted title
+  ("Merge pull request #N from <owner>/<wave branch>"), so the wave reads merged there and the merged record decides
+  before main moves. This is inferred from the titles of main's merges; a queue commit was not observed. With a
+  direct merge, main turns red and needs a check recorded on main. (A wave with no commit naming the packet is a
+  different case: the guard fires for it nowhere, before or after this packet.)
+- **Follow-up idea, not built:** excuse a packet only when it would read done after the merge (evaluate the record
+  as if merged, for the guard only). That would make the pull request's verdict equal the queue's.
+- The rule trusts the record as much as the wave gate does. A pull request writes its own record; the two reviews
+  and `verify-agent-control-wave.mjs` are what check it.
+- Honest shapes that still fire, as before this packet:
+  - main merged into the wave "backwards" (first parent main), which takes `reviewed_head` off the first-parent line;
+  - a packet pull request merged into the wave ("Merge pull request #N" inside the wave): the commits under it are
+    taken for base line;
+  - a wave name reused after one admitted merge of that name is on main;
+  - a record that lists a ledger alias instead of the plan id (counted after the merge, not excused before it).
+- Pre-existing and unchanged: at a wave branch head that has merged main, another wave's packet that is done on main
+  only through its wave record reads todo (that wave's merge is not on this branch's first-parent line), so the
+  guard can fire for the other wave. The pull request merge commit, which CI checks, is not affected. A local
+  `--guard --ref HEAD` on a wave branch can mislead in this way.
+- The base line also uses `origin/main` where the clone has it; CI clones do (`fetch-depth: 0`; inferred, not
+  observed in a run). A branch head depends on that ref being current: a stale `origin/main` in a local clone
+  excludes less than CI would. The pull request merge commit does not depend on it.
 
 ## 9. Owner question
 
