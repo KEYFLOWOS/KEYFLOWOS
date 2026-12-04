@@ -37,6 +37,7 @@ import { storeCheckoutOffered, withoutStoreLines, STORE_CHECKOUT_NOT_OFFERED, ST
 import { TrustBar, SecurityFooter } from "./components/trust-bar";
 import { StoreSectionWrapper } from "./components/store-section-wrapper";
 import { OrderConfirmation } from "./components/order-confirmation";
+import { tokenPayLinks } from "./components/pay-link";
 import { FaqSection } from "./components/faq-section";
 import { PoliciesFooterLinks } from "./components/policies-section";
 import { ContactSection } from "./components/contact-section";
@@ -140,20 +141,11 @@ function orderItemsOf(raw: unknown): CartItem[] {
 }
 
 /** FU-BOOKING-PAGE-PAYMENT-METHOD: the method's name as the checkout offers it, for a refusal. */
-function paymentMethodLabel(method: PaymentMethod | null): string {
+function paymentMethodLabel(method: PaymentMethod): string {
   if (method === "paypal") return "PayPal";
   if (method === "wipay") return "WiPay";
   if (method === "bank_transfer") return "Bank transfer";
-  if (method === "cash") return "Cash";
-  return "This payment method";
-}
-
-/**
- * D-244 (D-07: token links only): the customer's own invoice pay link, an http(s) or same-site
- * /public/invoice/<token> URL, as OrderConfirmation opens it; anything else is never navigated to.
- */
-function isTokenInvoiceLink(url: string | undefined): url is string {
-  return typeof url === "string" && /^(https?:\/\/[^/\s]+)?\/public\/invoice\/[A-Za-z0-9_-]+$/.test(url);
+  return "Cash";
 }
 
 /** SWP-BOOKING-SLOTS (round 5): a restored record's payment method, only one the storefront offers. */
@@ -993,7 +985,9 @@ function PublicBookingPageInner() {
 
           if (err) {
             // The refusal names no reason; the customer is asked to choose another method and nothing is confirmed.
-            if (rawError?.code === "PAYMENT_METHOD_NOT_OFFERED") {
+            // FU-BOOKING-PAY-METHOD-MINORS: only a method the customer chose is named; a booking that named none
+            // shows the server's own message.
+            if (rawError?.code === "PAYMENT_METHOD_NOT_OFFERED" && data.paymentMethod) {
               throw new Error(`${paymentMethodLabel(data.paymentMethod)} is not offered by ${business.name}: please choose another payment method.`);
             }
             throw new Error(err);
@@ -1075,7 +1069,9 @@ function PublicBookingPageInner() {
       // booking's invoice pay link, so the confirmation never names that method as a payment; with one link, the
       // customer is taken there. With none yet, the confirmation says no payment was taken.
       const providerMethod = data.paymentMethod === "paypal" || data.paymentMethod === "wipay";
-      const payLinks = providerMethod ? [...new Set(bookingRefs.map((br) => br.invoiceUrl).filter(isTokenInvoiceLink))] : [];
+      // FU-BOOKING-PAY-METHOD-MINORS (OQ-BPM-01, OQ-BPM-02): one link is followed in the same tab; several stay on
+      // the confirmation, which shows each of them (the same shared check, tokenPayLinks).
+      const payLinks = providerMethod ? tokenPayLinks(bookingRefs) : [];
       setConfirmedOrderItems([...cart]);
       setConfirmedOrderTotal(cartTotal);
       setConfirmedPaymentMethod(providerMethod ? undefined : data.paymentMethod ?? undefined);

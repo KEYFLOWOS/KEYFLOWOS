@@ -19,6 +19,7 @@ import { ShareButtons } from "./share-buttons";
 import type { CartItem, PaymentMethod } from "./types";
 import type { GettingPaidBankDetails } from "@keyflow/shared";
 import Image from "next/image";
+import { tokenPayLinks } from "./pay-link";
 
 type Props = {
   isOrder: boolean;
@@ -116,11 +117,6 @@ const paymentMethodLabels: Record<string, string> = {
   bank_transfer: "Bank transfer",
 };
 
-/** Only the customer's token page is opened: an http(s) or same-site /public/invoice/<token> URL. */
-function isTokenInvoiceUrl(url: string | undefined): url is string {
-  return typeof url === "string" && /^(https?:\/\/[^/\s]+)?\/public\/invoice\/[A-Za-z0-9_-]+$/.test(url);
-}
-
 export function OrderConfirmation({
   isOrder,
   businessName,
@@ -151,12 +147,21 @@ export function OrderConfirmation({
   formatTime,
 }: Props) {
   const steps = isOrder ? orderTimelineSteps : timelineSteps;
-  const bookingInvoiceUrl = bookingResults.map((br) => br.invoiceUrl).find(isTokenInvoiceUrl);
+  // Only the customer's token pages are opened (the shared pay-link check). FU-BOOKING-PAY-METHOD-MINORS
+  // (OQ-BPM-01): a booking with several pay links shows every one of them, each labelled "booking n of N".
+  const bookingInvoiceUrls = tokenPayLinks(bookingResults);
   // V1-AR-ACCESS-1 (C-1): the public order read is keyed by the order id AND the customer's email.
   const orderLink =
     orderId && customerEmail
       ? `${apiBase}/site/storefront/public/order/${encodeURIComponent(orderId)}?email=${encodeURIComponent(customerEmail)}`
       : null;
+
+  const linkButtonStyle = {
+    backgroundColor: calendarUrl ? "transparent" : primaryColor,
+    color: calendarUrl ? primaryColor : "white",
+    border: calendarUrl ? `1.5px solid ${primaryColor}25` : "none",
+    boxShadow: calendarUrl ? "none" : `0 8px 32px ${primaryColor}30`,
+  };
 
   if (paymentPending) {
     return (
@@ -540,29 +545,34 @@ export function OrderConfirmation({
         )}
         {/* V1-AR-ACCESS-1 (C-1, D-373): the public order read needs the customer's email (404 without it), so an
             order without one offers no order link; a booking still offers its invoice token page. */}
-        {(bookingInvoiceUrl || orderLink) && (
+        {orderLink ? (
           <button
-            onClick={() => {
-              if (orderLink) {
-                window.open(orderLink, "_blank");
-              } else if (bookingInvoiceUrl) {
-                // V1-28 (D-07): the customer's token page (payment state and
-                // receipt), never the operator's authenticated receipt (401).
-                window.open(bookingInvoiceUrl, "_blank", "noopener,noreferrer");
-              }
-            }}
-            aria-label={orderLink ? "View order details" : "View invoice and receipt"}
+            onClick={() => window.open(orderLink, "_blank")}
+            aria-label="View order details"
             className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
-            style={{
-              backgroundColor: calendarUrl ? "transparent" : primaryColor,
-              color: calendarUrl ? primaryColor : "white",
-              border: calendarUrl ? `1.5px solid ${primaryColor}25` : "none",
-              boxShadow: calendarUrl ? "none" : `0 8px 32px ${primaryColor}30`,
-            }}
+            style={linkButtonStyle}
           >
             <FileText className="w-4 h-4" />
-            {orderLink ? "View Order Details" : "View Invoice & Receipt"}
+            View Order Details
           </button>
+        ) : (
+          bookingInvoiceUrls.map((url, idx) => {
+            const of = bookingInvoiceUrls.length > 1 ? ` (${idx + 1} of ${bookingInvoiceUrls.length})` : "";
+            return (
+              <button
+                key={url}
+                // V1-28 (D-07): the customer's token page (payment state and receipt), never the operator's
+                // authenticated receipt (401).
+                onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
+                aria-label={of ? `View invoice and receipt, booking ${idx + 1} of ${bookingInvoiceUrls.length}` : "View invoice and receipt"}
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
+                style={linkButtonStyle}
+              >
+                <FileText className="w-4 h-4" />
+                {`View Invoice & Receipt${of}`}
+              </button>
+            );
+          })
         )}
 
         <div className="space-y-2.5 pt-1">
