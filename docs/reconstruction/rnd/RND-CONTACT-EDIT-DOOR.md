@@ -151,7 +151,8 @@ Packet **FU-CONTACT-EDIT-DOOR** (web, M). Tests first for each part.
    accept (400), no permission (403: the failure kit's words for a module scope refusal, the server's own for any
    other), and the server's words or the kit's fallback for anything else. No success toast; the form stays open
    with what was typed; a refused status move is put back.
-   RED: `pipeline/__tests__/edit-contact-refusal.test.tsx` with `updateContact` answering 409, 400 and 403.
+   RED: `pipeline/__tests__/edit-contact-refusal.test.tsx` with `updateContact` answering 409, 400 and 403, and
+   `contacts/[contactId]/__tests__/contact-edit-refusal.test.tsx` for the page's door and status menu.
 3. **Payload.** Only changed fields are sent. A field emptied is sent as `null` (`source` as `""`); the
    `updateContact` client lets `null` through for email and phone. The mapping no longer invents `country` or
    `preferredChannel`; the form offers "Not set" for the channel on edit and does not fill the WhatsApp number on
@@ -159,7 +160,8 @@ Packet **FU-CONTACT-EDIT-DOOR** (web, M). Tests first for each part.
    the entries the form cannot show. Nothing changed means nothing is sent. `validateEmail` follows validator.js
    `isEmail` defaults for unquoted addresses (length limits, dot placement, host labels, a top-level domain of two
    or more letters).
-   RED: `components/contacts/__tests__/contact-edit.test.ts` (a-d on the module, c also on the form) and
+   RED: `components/contacts/__tests__/contact-edit-payload.test.tsx` (a-d on the module, b and c also on the
+   form) and
    `lib/__tests__/validators-email.test.ts` (e: a table checked once against validator.js 13.15.26).
 
 Proof level: unit (vitest), then the full stack in a real browser at both widths.
@@ -179,9 +181,12 @@ scope; no production, no provider traffic.
 
 ## 8. Limits
 
-- The internal note cannot be emptied (section 1.4): the service treats an empty note as "unchanged". The web
-  sends `null` for an emptied note, as for every other field, and the server ignores it. Fixing it is one line in
-  `crm.service.ts`, outside this packet's allowed scope (the server route is not to be changed).
+- The internal note cannot be emptied (section 1.4): the service treats an empty note as "unchanged" (checked on
+  the built API: `PATCH { notesInternal: null }` and `{ notesInternal: "" }` both answer 200 with the note still
+  stored). The web sends `null` for an emptied note, as for every other field; when the answer still holds the
+  note it says "The internal note could not be emptied. Everything else was saved." instead of letting "Contact
+  updated" cover it. Fixing it is one line in `crm.service.ts`, outside this packet's allowed scope (the server
+  route is not to be changed).
 - No client-side `crm` write check is added, because none exists for any contact write control. A member without
   `crm` write sees Edit and is told on Save that the action needs crm write access and to ask the owner.
 - A contact whose stored status is a legacy spelling is editable again, because the status is no longer resent.
@@ -192,7 +197,20 @@ scope; no production, no provider traffic.
 - Typed custom field values are sent only when changed; the server's write of them is best-effort (it logs and
   continues on failure, `crm.service.ts:1500-1504`), which this packet does not change.
 
-## 9. Owner question
+## 9. Found while proving it: the form was invisible on a phone
+
+The browser proof at 375x812 showed the contact form open (focus trapped, fields fillable by automation) and not
+visible: its sheet stayed at `opacity: 0`, `transform: matrix(0.95, 0, 0, 0.95, 0, 0)` two seconds after opening,
+from the page's Edit and from the list panel's Edit alike, so it predates this packet and affects Add contact's
+full form too. Cause: `useIsMobile` answers false on the first render and true after its effect; the sheet mounts
+from the desktop `initial` (`scale 0.95, opacity 0`) and its phone `animate` was only `{ y: 0 }`
+(`contact-form.tsx:346-348`), so nothing raised the opacity. Fixed in this packet by naming `y`, `scale` and
+`opacity` in the target; after: `opacity: 1`, `transform: none`, the sheet inside the viewport. The earlier
+investigation's "works at 375" was measured by automation, which fills an element at opacity 0.
+`components/ui/record-detail-drawer.tsx:198-200` switches `initial` on the same hook but animates one property on
+each side (`x` or `y`); it was not examined here.
+
+## 10. Owner question
 
 None blocking. For the record: should the internal note be clearable (a one-line server change), and should rows
 holding a legacy status be migrated? Recommended default: yes to both, as separate small packets.
