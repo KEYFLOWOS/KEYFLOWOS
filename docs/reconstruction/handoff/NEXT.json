@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "aa1a3cd4689a2f46f0b98fe7d7ebf030228bddb1"
+  "v1_main_sha": "63782475a39cecb6e1a7a1e49fc7bf5d6b5c3485"
  },
  "actions": {
   "claude": {
@@ -9,26 +9,8 @@
     {
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
-     "stage": "review",
-     "next_action": "CI on PR #446 (wave head 820ba5b5b) then merge queue; B1 waits for OQ-B1-TAX-STOCK; then BOOKING-DEPOSIT-ISSUED (F4) per RND-N section 6"
-    },
-    {
-     "id": "PHASE6-P0-DESIGNS",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "two reviews of V1-DOCS-P31 (designs ed015441e plus the plan re-cut and ledger), then a docs wave"
-    },
-    {
-     "id": "BOARD-REFRESH",
-     "priority": "P1",
-     "stage": "ready",
-     "next_action": "generate the board from WORK-LEDGER.json instead of hand edits"
-    },
-    {
-     "id": "P161",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "merge queue (PR #443, wave head aa42c3127, CI green at the exact head); then the later of P161 and P443 keeps the tools-withheld gate: P443 R3 must keep it"
+     "stage": "claimed",
+     "next_action": "the remaining RND-N section 6 slices: BOOKING-DEPOSIT-ISSUED (child session session_017o9EBfodh8vvonCswKdvdt, branch pkt/V1-BOOKING-DEPOSIT-ISSUED) and KEY-JOURNEY-K (child session session_017o9EBeLpsg75prkxEpbGNM, branch pkt/V1-KEY-JOURNEY-K) are building; SWP-STORE-FRAME next, now unblocked; B1 waits for OQ-B1-TAX-STOCK"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -37,16 +19,10 @@
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
     },
     {
-     "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+     "id": "BOARD-REFRESH",
      "priority": "P1",
-     "stage": "returned",
-     "next_action": "read the child report (finished 05:48Z), then two reviews and a wave"
-    },
-    {
-     "id": "KEY-PASTE-BOX",
-     "priority": "P1",
-     "stage": "returned",
-     "next_action": "read the child report (it is waiting for input since 06:13Z), answer it, then two reviews and a wave"
+     "stage": "claimed",
+     "next_action": "child session session_017o9EBfGhbe9d8C7nZx4kEP builds scripts/agent-memory/board.mjs (generate BOARD.md from WORK-LEDGER.json) on pkt/V1-BOARD-REFRESH; then two reviews and a docs wave"
     }
    ],
    "blocked": [
@@ -164,6 +140,27 @@
     "default": "none: a journey spec edit outside D-402 (8) needs the owner. Recommended: drop the tax lines and have the spec choose Tracked (keeps the Untracked default)"
    },
    {
+    "id": "OQ-BPM-01",
+    "blocks": [
+     "FU-BOOKING-PAY-METHOD-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
+    "id": "OQ-BPM-02",
+    "blocks": [
+     "FU-BOOKING-PAY-METHOD-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
+    "id": "OQ-BPM-03",
+    "blocks": [
+     "FU-BOOKING-PAY-METHOD-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
     "id": "OQ-E3-01",
     "blocks": [
      "H1-E3-DISPATCH-SCHEMA",
@@ -228,6 +225,27 @@
     "default": "pin in Packet B"
    },
    {
+    "id": "OQ-KPB-01",
+    "blocks": [
+     "FU-KEY-PASTE-BOX-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
+    "id": "OQ-KPB-02",
+    "blocks": [
+     "FU-KEY-PASTE-BOX-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
+    "id": "OQ-KPB-03",
+    "blocks": [
+     "FU-KEY-PASTE-BOX-MINORS"
+    ],
+    "default": "none: owner call; restrictive until ruled (the merged behaviour holds and the follow-up does not change it)"
+   },
+   {
     "id": "OQ-RND-P-01",
     "blocks": [
      "FU-KEY-DIRECT-GATEWAY-METERING"
@@ -277,7 +295,7 @@
   ]
  },
  "capacity": {
-  "claude": 3,
+  "claude": 1,
   "antigravity": 5
  },
  "pull": {
@@ -367,11 +385,11 @@
     "source": "v1"
    },
    {
-    "id": "BOOKING-DEPOSIT-ISSUED",
-    "lane": "both",
+    "id": "FU-L-065",
+    "lane": "web",
     "priority": "P0",
     "source": "follow-up",
-    "title": "A deposit invoice created by a public-page booking stays a draft and takes no payment; issue it in the public booking path, and fix journey F4's two spec defects with it"
+    "title": "JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index (needs owner ruling: Release 0 evidence edit)"
    }
   ],
   "antigravity": [
@@ -395,6 +413,12 @@
    },
    {
     "id": "TOF-KNOWLEDGE-UPLOAD",
+    "lane": "server",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "RR-KEY-SAFETY-POLICY",
     "lane": "server",
     "priority": "P2",
     "source": "v1"
@@ -462,13 +486,6 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "One commerce insights route needs revenue read (D-100; private detail, D-24)"
-   },
-   {
-    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open"
    }
   ]
  },
@@ -742,8 +759,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 20,
-  "follow_ups_todo": 142,
-  "owner_open": 30
+  "in_flight_open": 16,
+  "follow_ups_todo": 141,
+  "owner_open": 36
  }
 }

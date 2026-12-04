@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "aa1a3cd4689a2f46f0b98fe7d7ebf030228bddb1",
-  "main_commit_date": "2026-12-04T06:05:53Z",
+  "main_sha": "63782475a39cecb6e1a7a1e49fc7bf5d6b5c3485",
+  "main_commit_date": "2026-12-04T07:48:58Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -49,9 +49,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 280,
-    "points": 413,
-    "pct_by_points": 72.4
+    "packets": 282,
+    "points": 417,
+    "pct_by_points": 73.1
    },
    "in-progress": {
     "packets": 17,
@@ -59,9 +59,9 @@
     "pct_by_points": 4.9
    },
    "todo": {
-    "packets": 99,
-    "points": 129.5,
-    "pct_by_points": 22.7
+    "packets": 97,
+    "points": 125.5,
+    "pct_by_points": 22
    }
   },
   "by_step": {
@@ -96,15 +96,15 @@
     "total": 53
    },
    "5": {
-    "done": 64,
+    "done": 65,
     "in-progress": 7,
-    "todo": 21,
+    "todo": 20,
     "total": 92
    },
    "6": {
-    "done": 28,
+    "done": 29,
     "in-progress": 5,
-    "todo": 7,
+    "todo": 6,
     "total": 40
    },
    "7": {
@@ -128,9 +128,9 @@
     "total": 87
    },
    "launch": {
-    "done": 189,
+    "done": 191,
     "in-progress": 17,
-    "todo": 49,
+    "todo": 47,
     "total": 255
    },
    "follow-on": {
@@ -141,28 +141,30 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 54,
+   "prior-status-file": 53,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 102,
-   "code-commit-subject": 5,
+   "code-commit-subject": 7,
    "code-commit-one-side+verified+journey-red": 1,
    "prior-status-file+partial": 1,
    "compacted-commit+journey-red": 1,
    "code-commit-subject+partial": 5,
    "code-commit-one-side+partial": 9,
-   "no-evidence": 64,
+   "no-evidence": 63,
    "compacted-tests-only": 2
   },
   "uncertain": [
    "DECIMALS-WEB",
+   "KEY-PASTE-BOX",
    "W11-WEB-INVENTORY-REFUSALS",
    "SWP-CALENDAR-TRUTH",
    "SWP-STORE-PUBLIC-POLISH",
-   "KEY-TOOL-DOMAIN-HIDE"
+   "KEY-TOOL-DOMAIN-HIDE",
+   "FU-BOOKING-PAGE-PAYMENT-METHOD"
   ],
-  "todo_with_dependencies_met": 62,
-  "todo_with_dependencies_met_launch": 27,
+  "todo_with_dependencies_met": 60,
+  "todo_with_dependencies_met_launch": 25,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
@@ -205,7 +207,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 30,
+   "unblocks": 28,
    "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
@@ -231,18 +233,6 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": "2026-12-03T09:10:37Z",
-   "stalled": false
-  },
-  {
-   "id": "KEY-PASTE-BOX",
-   "step": 5,
-   "priority": "P1",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-12-02T19:09:04Z",
    "stalled": false
   },
   {
@@ -339,18 +329,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-22T06:44:33Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
-   "step": 6,
-   "priority": "P1",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-30T15:50:23Z",
    "stalled": false
   },
   {
@@ -951,7 +929,7 @@
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 30,
+   "unblocks": 28,
    "ready_since": "2026-11-26T04:11:16Z",
    "stalled": false
   },
@@ -977,18 +955,6 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": "2026-12-03T09:10:37Z",
-   "stalled": false
-  },
-  {
-   "id": "KEY-PASTE-BOX",
-   "step": 5,
-   "priority": "P1",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-12-02T19:09:04Z",
    "stalled": false
   },
   {
@@ -1073,18 +1039,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-22T06:44:33Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
-   "step": 6,
-   "priority": "P1",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-30T15:50:23Z",
    "stalled": false
   },
   {
@@ -3315,10 +3269,13 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "c0b06857",
+    "4cec713f"
+   ],
    "depends_on": [
     "TODAY-4BLOCK",
     "MOUNT-QUOTES",
@@ -3327,7 +3284,7 @@
     "DECIMALS-WEB"
    ],
    "title": "KEY where the work is: 'Paste the customer's message' on New quote, New invoice and New booking; 'Draft reminder' on overdue rows; every form still works with KEY off",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-CONTACT-DETAIL",
@@ -5296,16 +5253,18 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "a3462691"
+   ],
    "depends_on": [
     "SWP-BOOKING-PAYMENT-GATE",
     "W11-STOREFRONT-PAYPAL-LIST"
    ],
    "title": "The booking page sends the chosen payment method and its own slug, and never confirms a payment that has not happened",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-CONTRACT-FETCH-OUTBOUND-GUARD",
