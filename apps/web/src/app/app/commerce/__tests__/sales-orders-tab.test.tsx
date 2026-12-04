@@ -25,6 +25,20 @@
  *   SOT-09  RED-BEFORE  the orders are read from the money-scoped list only; the marketplace list is never asked
  *   SOT-10  RED-BEFORE  ?tab=orders arriving before the settings are read opens Orders once they say products
  *
+ * The store gate (owner rulings D-263 'wedge' and D-300 'store-gate'; lane review repair): selling online is not
+ * offered to a new business at launch, so Sales > Orders is shown only to a business whose legacy answer names
+ * `store` (useLegacyModule("store"), lib/api/legacy-modules.ts, as WEDGE-HIDE-STORE reads it). Fail closed: until
+ * the answer is known, and when it does not name the store, there is no tab, no shortcut and no orders read.
+ *
+ *   SOT-11  RED-BEFORE  a products business off the store list has no Orders tab; ?tab=orders is the Snapshot; no order is read
+ *   SOT-12  RED-BEFORE  while the legacy answer is not known there is no Orders tab and no order is read; ?tab=orders
+ *                       waits, then opens Orders once the answer names the store
+ *   SOT-13  RED-BEFORE  the answer asked for is the `store` module's, and another module's answer opens nothing
+ *   SOT-14  RED-BEFORE  the Orders keyboard shortcut exists only with the tab
+ *
+ * SOT-08 also pins (review N1) that a row served without money offers no "Complete offline", whatever payment fields
+ * it carries.
+ *
  * The page's other children are stubbed to markers, as commerce-no-pipeline-tab.test.tsx does; the orders panel is
  * the real one, over a mocked api client.
  */
@@ -44,7 +58,10 @@ vi.mock("next/navigation", () => ({
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn() }) }));
 vi.mock("@/lib/navigation-context", () => ({ useNavigationContext: () => ({ getOriginContext: () => null }) }));
 vi.mock("@/lib/use-return-navigation", () => ({ useReturnNavigation: () => ({ getReturnLabel: () => "Back", navigateBack: vi.fn() }) }));
-vi.mock("@/hooks/use-keyboard-shortcuts", () => ({ useKeyboardShortcuts: () => {} }));
+const shortcuts = vi.hoisted(() => ({ groups: [] as Array<{ shortcuts: Array<{ key: string; description: string }> }> }));
+vi.mock("@/hooks/use-keyboard-shortcuts", () => ({
+  useKeyboardShortcuts: (groups: Array<{ shortcuts: Array<{ key: string; description: string }> }>) => { shortcuts.groups = groups; },
+}));
 vi.mock("@/components/email/compose-context", () => ({ useCompose: () => ({ open: () => {} }) }));
 vi.mock("@/hooks/use-module-events", () => ({ useModuleEvent: () => {}, useModuleEmit: () => vi.fn() }));
 vi.mock("@/hooks/use-plan", () => ({ usePlan: () => ({ checkLimit: () => ({ allowed: true }) }) }));
@@ -109,6 +126,15 @@ vi.mock("@/lib/business-settings", () => ({
     sells: settings.status === "ready" ? settings.sells : "both",
     advancedCrm: false, depth: {}, reload: vi.fn(),
   }),
+}));
+
+// The store gate: the legacy answer of the business on screen (WEDGE-HIDE-STORE's reader), per module key.
+const legacy = vi.hoisted(() => ({ known: true, modules: ["store"] as string[], asked: [] as string[] }));
+vi.mock("@/lib/api/legacy-modules", () => ({
+  useLegacyModule: (key: string) => {
+    legacy.asked.push(key);
+    return { known: legacy.known, has: legacy.known && legacy.modules.includes(key) };
+  },
 }));
 
 // The orders panel is the real one; its api client is mocked.
@@ -215,6 +241,10 @@ beforeEach(() => {
   serve([order()]);
   settings.status = "ready";
   settings.sells = "products";
+  legacy.known = true;
+  legacy.modules = ["store"];
+  legacy.asked = [];
+  shortcuts.groups = [];
 });
 afterEach(cleanup);
 
@@ -333,6 +363,8 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
       expect(body).not.toContain("BANK_TRANSFER");
       expect(body).not.toContain("PARTIALLY_PAID");
       expect(body).toContain(MONEY_WITHHELD_TEXT);
+      // Review N1: no payment affordance is derived from the payment fields of a row served without money.
+      expect(screen.queryByText(/complete offline/i)).toBeNull();
     };
     noMoney();
     // The order's detail sheet withholds the same.
@@ -363,5 +395,85 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
     expect(tabNames()).toContain("Orders");
     expect(activeTab()).toBe("orders");
     expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
+  });
+
+  const ordersNotOffered = (label: string) => {
+    expect(tabNames(), label).toEqual(["Snapshot", "Quotes", "Collections", "Recurring"]);
+    expect(screen.queryByRole("tab", { name: /orders/i }), label).toBeNull();
+    expect(screen.queryByLabelText("Search orders"), label).toBeNull();
+    expect(pathsRead().filter((p) => p.includes("/orders")), label).toEqual([]);
+  };
+  const shortcutNames = () => shortcuts.groups.flatMap((g) => g.shortcuts.map((sc) => sc.description));
+
+  it("SOT-11 RED-BEFORE: a products business off the store list has no Orders tab; ?tab=orders is the Snapshot; no order is read", () => {
+    for (const sells of ["products", "both"] as const) {
+      settings.sells = sells;
+      legacy.modules = [];
+      openAt("/app/commerce");
+      ordersNotOffered(sells);
+      expect(shown(), sells).toEqual(["snapshot"]);
+      cleanup();
+
+      openAt("/app/commerce?tab=orders");
+      ordersNotOffered(`${sells} ?tab=orders`);
+      expect(activeTab(), sells).toBe("snapshot");
+      expect(shown(), sells).toEqual(["snapshot"]);
+      cleanup();
+    }
+  });
+
+  it("SOT-12 RED-BEFORE: while the legacy answer is not known there is no Orders tab and no order is read; ?tab=orders waits, then opens Orders", async () => {
+    legacy.known = false;
+    openAt("/app/commerce");
+    ordersNotOffered("unknown");
+    expect(shown()).toEqual(["snapshot"]);
+    cleanup();
+
+    const { rerender } = openAt("/app/commerce?tab=orders");
+    ordersNotOffered("unknown ?tab=orders");
+    expect(shown()).toEqual([]);
+    expect(screen.getByTestId("tab-loading")).toBeTruthy();
+
+    legacy.known = true;
+    act(() => rerender(<CommercePage />));
+    expect(tabNames()).toContain("Orders");
+    expect(activeTab()).toBe("orders");
+    expect(await rowOf("MKT-V1SOT-0001", "Benne balls")).toBeTruthy();
+    cleanup();
+
+    // The answer arriving without the store: the Snapshot, and still nothing read.
+    apiGet.mockClear();
+    legacy.known = false;
+    const second = openAt("/app/commerce?tab=orders");
+    legacy.known = true;
+    legacy.modules = [];
+    act(() => second.rerender(<CommercePage />));
+    ordersNotOffered("answered without the store");
+    expect(activeTab()).toBe("snapshot");
+    expect(shown()).toEqual(["snapshot"]);
+  });
+
+  it("SOT-13 RED-BEFORE: the answer asked for is the store module's; another module's answer opens nothing", () => {
+    legacy.modules = ["marketplace", "inventory"];
+    openAt("/app/commerce?tab=orders");
+    expect(legacy.asked).toContain("store");
+    expect(new Set(legacy.asked)).toEqual(new Set(["store"]));
+    ordersNotOffered("other modules");
+  });
+
+  it("SOT-14 RED-BEFORE: the Orders keyboard shortcut exists only with the tab", () => {
+    openAt("/app/commerce");
+    expect(shortcutNames()).toContain("Orders");
+    cleanup();
+
+    legacy.modules = [];
+    openAt("/app/commerce");
+    expect(shortcutNames()).toEqual(["Snapshot", "Quotes", "Collections", "Recurring"]);
+    cleanup();
+
+    legacy.modules = ["store"];
+    settings.sells = "services";
+    openAt("/app/commerce");
+    expect(shortcutNames()).toEqual(["Snapshot", "Quotes", "Collections", "Recurring"]);
   });
 });
