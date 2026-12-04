@@ -733,7 +733,7 @@ describe('V1-28 the completion invoice nets the deposit (CF-43)', () => {
     vi.restoreAllMocks();
     expect(r.body.invoiceError).toContain('v28a contact has no billing address');
     expect(r.body.invoiceErrorCode).toBe('INVOICE_NOT_CREATED');
-  });
+  }, raceBudget({ waits: 1, barrierMs: 5_000, maxWaitMs: 10_000 }));
 });
 
 describe('V1-28 Booking.paymentStatus follows the invoices (M42: no writer)', () => {
