@@ -192,19 +192,34 @@ a branch rebased on main, not one that merged main in (a wave merged into main m
 tests (`scripts/agent-memory/tests/*.spec.mjs`) run in CI's Type Check job (`ci-cd.yml`), on its default shallow
 checkout; no CI job runs `status.mjs --check` yet (FU-STATUS-CHECK-IN-CI).
 
-`BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1): a MOOT check in `V1-VERIFICATION.json` on a
-packet nothing delivers must carry `ruling: "D-nnn"`: a row under a "### Owner rulings" heading of section (g)
-(fenced blocks and HTML comments ignored) with a sentence in exactly the form "<ids> is moot." or "<ids> are
-moot.", the packet id among the ids (D-394: "`S0-SEC-LANE-DEPLOY` is moot."). Any other wording, or a row that only
-names the packet, does not count. It
-then reads done (`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the
-script. Guard G-ALIAS-5 ("named but not counted", RND-STATUS-ID-ALIAS P2.6): `status.mjs --guard` (and `--check`)
-fails when a not-done packet with no check is named, over the ref's full history, by a first-parent PR merge
-message, a `pkt/V1-<id>` merge, a `test` subject, or a fix, feat, refactor, perf, ci or build subject or body. Clear a
-hit with a check (a NOT_FOUND whose note names the mention, for a cross-reference), or while its check is pending,
-an entry in the verification file's `g_alias_5_acknowledged` list, which may only shrink (`ledger-sizes.mjs`). CI
-runs `status.mjs --guard --ref HEAD` in the `gate-ledgers` job, which checks out full history; a shallow clone is
-refused. Do not name a not-done plan id in a code or test commit unless the commit delivers it. An in-progress packet counts as not done here: a merge that leaves one in progress with no check fails `gate-ledgers` on main until a check or an entry lands.
+`BUILD-MAP-001.md` is an input too (STATUS-RECORDED-DELIVERY part 1). A MOOT check in `V1-VERIFICATION.json` on a
+packet nothing delivers must carry `ruling: "D-nnn"`. That must be a row under a "### Owner rulings" heading of
+section (g) (fences and HTML comments ignored), not marked WITHDRAWN, holding a sentence of exactly the form
+"<ids> is moot." or "<ids> are moot." with the packet id among the ids (D-394: "`S0-SEC-LANE-DEPLOY` is moot.").
+Any other wording, or a row that only names the packet, does not count. The packet then reads done
+(`no-evidence+moot`, `prior-status-file+moot`, `ruling` in the row); any other shape stops the script. Commit a
+rulings edit before regenerating the status, and use `--ref HEAD`: the write is refused while the tree's build map
+differs from the ref's.
+
+Guard G-ALIAS-5 ("named but not counted", RND-STATUS-ID-ALIAS P2.6): `status.mjs --guard` (and `--check`) fails when
+a packet that does not read done and has no check is named, over the ref's full history, by:
+- a first-parent PR merge message from before PR #419 (`PR_MERGE_CUTOFF` in status.mjs; later merges are counted
+  through their wave records, and PR CI never sees a merge message, so a title cannot turn main red after merge);
+- a `pkt/V1-<id>` merge;
+- a `test` subject;
+- a fix, feat, refactor, perf, ci or build subject or body.
+
+Notes:
+- "Not done" includes in progress: a packet held in progress (journey red, one side delivered) that a commit names
+  fires too.
+- Reverting a packet's commits makes the guard fire on the original commits, so the revert PR must carry a check.
+- Only a check clears a hit: a NOT_FOUND whose note names the mention, for a cross-reference.
+- The verification file's `g_alias_5_acknowledged` list holds the hits found when the guard landed. It may only
+  shrink (`ledger-sizes.mjs`; adding an entry fails `gate-ledger-monotonic`). An entry leaves when its check lands,
+  and an entry that no longer fires stops the guard.
+- CI runs `status.mjs --guard --ref HEAD` and the guard's spec in the `gate-ledgers` job, which checks out full
+  history. A shallow clone is refused.
+- Do not name a not-done plan id in a code or test commit unless the commit delivers it.
 
 A bundle holds: the packet entry; the full text of each ruling it cites, with the `BUILD-MAP-001.md` line; its
 `r0_register` rows; its write set with which files exist; its dependencies' status; and paths (not contents) of the

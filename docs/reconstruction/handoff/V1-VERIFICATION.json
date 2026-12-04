@@ -8,7 +8,7 @@
    "A MOOT check on a packet no commit delivers (todo) must carry ruling: \"D-nnn\", a ruled row of BUILD-MAP-001.md section (g) that names the packet id; it then counts done (STATUS-RECORDED-DELIVERY part 1, RND-STATUS-ID-ALIAS P2.5). Any other MOOT on a todo packet, or a ruling that does not name the packet, stops status.mjs.",
    "A NOT_FOUND on a todo packet changes no status. Guard G-ALIAS-5 (status.mjs --guard) reads it as 'named, not delivered': a commit mentions the packet but delivers none of it. The packet itself is the open work, so it needs no separate follow-up."
   ],
-  "g_alias_5_acknowledged": "Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6): not-done packets with no check that delivery-strength evidence on main names. Each waits for its recorded check (P2.5 item 4: VERIFIED with delivered_by once OQ-ALIAS2-02 is ruled, else NOT_FOUND citing the merge; for the Antigravity candidates, after the owning lane's re-check). This list may only shrink (scripts/os/ledger-sizes.mjs, v1.g_alias_5_acknowledged): an entry leaves when its check lands, and an entry that no longer fires stops the guard."
+  "g_alias_5_acknowledged": "Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6): the not-done packets with no check that delivery-strength evidence on main named when the guard landed. Each waits for its recorded check (P2.5 item 4: VERIFIED with delivered_by once OQ-ALIAS2-02 is ruled, else NOT_FOUND citing the merge; for the Antigravity candidates, after the owning lane's re-check). This list may only shrink (scripts/os/ledger-sizes.mjs, v1.g_alias_5_acknowledged): an entry leaves when its check lands, a new entry fails gate-ledger-monotonic, and an entry that no longer fires stops the guard. A new hit is cleared only by a check."
  },
  "checks": [
   {
