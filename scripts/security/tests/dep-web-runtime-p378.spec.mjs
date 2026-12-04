@@ -161,9 +161,9 @@ function floorFailures(overrides, snap = SNAP) {
 }
 
 /** (d): the floor that reaches each consumer, by pnpm's selector rule. */
-function consumerFailures(overrides, snap = SNAP) {
+function consumerFailures(overrides, snap = SNAP, edges = allEdges(snap)) {
   const out = [];
-  for (const e of snap.consumers.edges) {
+  for (const e of edges) {
     const declared = interval(e.declared);
     const applying = overrideKeys(overrides, e.dependency).filter((k) => {
       const sel = selectorOf(k);
@@ -195,8 +195,8 @@ function resolved(name) {
 }
 
 /** Lockfile snapshot entries that depend on a snapshot package: "consumer@ver|dependency". */
-function lockConsumers(snap = SNAP) {
-  const body = LOCK.slice(LOCK.indexOf('\nsnapshots:\n'));
+function lockConsumers(snap = SNAP, lock = LOCK) {
+  const body = lock.slice(lock.indexOf('\nsnapshots:\n'));
   assert.ok(body.length > 20, 'lockfile has a snapshots section');
   const out = new Set();
   let head = null;
@@ -209,6 +209,14 @@ function lockConsumers(snap = SNAP) {
     if (snap.packages.includes(pkg)) out.add(`${head}|${d[2]}`);
   }
   return [...out].sort();
+}
+
+/** Workspace importers' direct dependencies on a snapshot package (not yet parsed). */
+function importerEdges(snap = SNAP, lock = LOCK) {
+  return [];
+}
+function allEdges(snap = SNAP) {
+  return [...snap.consumers.edges, ...importerEdges(snap)];
 }
 
 // ---- tests ----
@@ -289,4 +297,70 @@ test('the selector rule: a ranged key applies only when the declared range lies 
   assert.equal(subset(interval('npm:undici@8.8.0'), interval('^8')), true);
   assert.deepEqual(floor('^0.2.7'), [0, 2, 7]);
   assert.deepEqual(interval('^0.2.0').hi, [0, 3, 0]);
+});
+
+// ---- review round 1: gaps in the model, each shown by a control ----
+
+test('control: a ranged key that only intersects the declared range still applies (pnpm 9.15 isIntersectingRange)', () => {
+  const edges = [{ consumer: 'x@1.0.0', dependency: 'undici', package: 'undici', declared: '^7.30.1' }];
+  const d = consumerFailures({ 'undici@>=7.30.0 <7.31.0': '7.16.0' }, SNAP, edges);
+  assert.equal(d.length, 1, `an intersecting key with a vulnerable floor must fail (d): ${d.join('; ')}`);
+});
+
+test('control: a ranged key never applies to an npm: alias dependency', () => {
+  const edges = [{ consumer: 'e2b@2.35.1', dependency: 'undici8', package: 'undici', declared: 'npm:undici@8.8.0' }];
+  const d = consumerFailures({ 'undici8@^8': 'npm:undici@8.12.2' }, SNAP, edges);
+  assert.equal(d.length, 1, `the alias keeps its declared 8.8.0, which must fail (d): ${d.join('; ')}`);
+  assert.equal(consumerFailures({ undici8: 'npm:undici@^8.12.2' }, SNAP, edges).length, 0);
+});
+
+test('control: a parent-scoped key with a vulnerable floor fails', () => {
+  const o = { ...OVERRIDES, 'exceljs>tmp': '0.2.6' };
+  const all = [...floorFailures(o), ...consumerFailures(o)];
+  assert.ok(all.some((s) => s.includes('exceljs>tmp')), `exceljs>tmp 0.2.6 must fail (b) or (d): ${all.join('; ')}`);
+});
+
+test('control: a high range above an override floor but inside its range fails', () => {
+  const snap = {
+    ...SNAP,
+    advisories: [...SNAP.advisories, { package: 'undici', id: 'GHSA-xxxx-xxxx-xxxx', severity: 'high', vulnerable: '>=7.31.0 <7.32.0' }],
+  };
+  const b = floorFailures(OVERRIDES, snap);
+  assert.ok(b.some((s) => s.includes('GHSA-xxxx-xxxx-xxxx')), `^7.30.1 admits 7.31.x: ${b.join('; ')}`);
+});
+
+const SAMPLE_LOCK = [
+  "lockfileVersion: '9.0'",
+  'importers:',
+  '  apps/x:',
+  '    dependencies:',
+  '      undici:',
+  '        specifier: ^6.0.0',
+  '        version: 6.29.1',
+  '      left-pad:',
+  '        specifier: ^1.0.0',
+  '        version: 1.3.0',
+  'packages:',
+  '  undici@6.29.1:',
+  '    resolution: {integrity: sha512-x}',
+  'snapshots:',
+  '  a@1.0.0:',
+  '    dependencies:',
+  '      tmp: 0.2.7',
+  "  b@file:../b:",
+  '    dependencies:',
+  '      tmp: 0.2.7',
+  '',
+].join('\n');
+
+test('control: a workspace importer is a consumer, checked with its lockfile specifier', () => {
+  const edges = importerEdges(SNAP, SAMPLE_LOCK);
+  assert.deepEqual(edges, [{ consumer: 'importer apps/x', dependency: 'undici', package: 'undici', declared: '^6.0.0' }]);
+  const o = { ...OVERRIDES };
+  delete o['undici@<7.0.0'];
+  assert.equal(consumerFailures(o, SNAP, edges).length, 1, 'importer ^6.0.0 with no undici 6 override must fail (d)');
+});
+
+test('control: an unparsed snapshot header fails closed instead of inheriting the previous consumer', () => {
+  assert.throws(() => lockConsumers(SNAP, SAMPLE_LOCK), /b@file/);
 });
