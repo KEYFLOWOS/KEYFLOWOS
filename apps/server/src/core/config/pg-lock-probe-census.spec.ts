@@ -121,7 +121,7 @@ interface FileScan {
 /**
  * The SQL text of a literal, a template (a substituted same-file string
  * constant is read in place; anything else reads as `$X`) or a `+` chain with
- * at least one literal part. Null for anything else.
+ * at least one literal or same-file string constant part. Null for anything else.
  */
 function sqlText(node: ts.Node, consts: ReadonlyMap<string, string>): string | null {
   if (ts.isParenthesizedExpression(node)) return sqlText(node.expression, consts);
@@ -142,9 +142,9 @@ function sqlText(node: ts.Node, consts: ReadonlyMap<string, string>): string | n
       }
     };
     flatten(node);
-    const texts = parts.map((p) => sqlText(p, consts));
+    const texts = parts.map((p) => sqlText(p, consts) ?? (ts.isIdentifier(p) ? consts.get(p.text) ?? null : null));
     if (texts.every((t) => t === null)) return null;
-    return texts.map((t, i) => t ?? (ts.isIdentifier(parts[i]) ? consts.get((parts[i] as ts.Identifier).text) ?? ' $X ' : ' $X ')).join('');
+    return texts.map((t) => t ?? ' $X ').join('');
   }
   return null;
 }
