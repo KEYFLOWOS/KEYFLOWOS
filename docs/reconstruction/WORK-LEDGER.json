@@ -3759,6 +3759,22 @@
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Record section 8, 'Adjacent, a different class': record D-394 as a MOOT verdict the status can apply to a todo packet, or take S0-SEC-LANE-DEPLOY out of the plan (plan edit with --ref HEAD, D-347)"
    }
+  },
+  {
+   "status": "todo",
+   "rnd": {
+    "cluster": "RND-CI-WINDOWS-HANG",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-CI-WINDOWS-HANG.md",
+    "recommendation": "V1-FU-CI-WINDOWS-PROOF-HANG (gate, S, P1): RED first a workflow contract (suites job <=20 min, step <=15 min with --test-timeout, shards <=30, all under the queue's 90) and a child-bounds census (every spawnSync/exec in the Windows proofs has a timeout, every test a timeout, one stopChild helper with killTree replaces await exited in worker-lock.spec.mjs); hang locus worker-lock.spec.mjs live-worker tests, probably test 718"
+   },
+   "id": "FU-CI-WINDOWS-PROOF-HANG",
+   "title": "A Windows proof suites job (merge-group run for PR #460, job 145085062220) hung in its proof step for over 85 minutes where the same job takes about 4 minutes, so the merge queue held every PR behind it until its 90-minute CI timeout removed #460 (2026-12-04)",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "source": "Claude lane, merge queue watch, 2026-12-04",
+   "note": "root cause not yet read (the job log is served only once the job ends). Candidate guard: a timeout-minutes on the job well under the queue timeout, so a hang fails fast and the queue moves; RED a workflow contract spec"
   }
  ],
  "owner_queue": [
