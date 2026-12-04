@@ -414,7 +414,7 @@ test('SRD-05d (F1): the ruling row must rule the packet moot in the sentence tha
   const p = plan(pk('S0-X'), pk('S0-A'));
   const ok = (row, id = 'S0-X') => rowOf(build(p, { verification: ver(moot(id, 'D-700')), buildMap: mapWith(row) }), id);
   assert.equal(ok('| D-700 | "All recommended." `S0-X` is moot. | none |').status, 'done');
-  assert.equal(ok('| D-700 | `S0-A` and `S0-X` are moot | none |').status, 'done');
+  assert.equal(ok('| D-700 | `S0-A` and `S0-X` are moot. | none |').status, 'done');
   assert.equal(ok('| D-700 | S0-X is moot; S0-A stays. | none |').status, 'done');
   assert.equal(ok('| D-700 | Earlier text. S0-A, `S0-X` and S0-B are moot. | none |').status, 'done');
   const refused = [

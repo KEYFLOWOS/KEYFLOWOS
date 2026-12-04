@@ -54,17 +54,21 @@ export function statusInputMismatchError(ref, sha, mismatches) {
   ].join('\n');
 }
 
-/** The exact heading that opens BUILD-MAP-001.md section (g); the next "## " heading closes it. */
+/** The exact heading that opens BUILD-MAP-001.md section (g); the next level-1 or level-2 heading closes it. */
 export const SECTION_G_HEADING = '## (g) Open decisions for the owner (and ChatGPT where marked)';
 const RULED_SUBHEADING_RE = /^Owner rulings\b/;
 
 /**
- * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g). The
- * section opens at the first line that is exactly SECTION_G_HEADING and closes at the next level-1 or level-2 heading.
- * Inside it, only rows under a heading reading "Owner rulings..." count; any other heading ends them, so the
- * open-decisions question table is never a ruling. Lines inside a fenced code block (a closing fence is a bare
- * marker of the same character, at least as long as the opener) or an HTML comment are neither headings nor rows.
- * Null in, null out.
+ * STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.5): the ruled rows of BUILD-MAP-001.md section (g).
+ * - The section opens at the first line that is exactly SECTION_G_HEADING. It closes at the next level-1 or level-2
+ *   heading: ATX with up to 3 spaces of indent, a bare "##", or a setext underline under a text line.
+ * - Inside it, only rows under a heading reading "Owner rulings..." count. Any other heading ends them, so the
+ *   open-decisions question table is never a ruling.
+ * - Lines inside a fenced code block are neither headings nor rows. A fence opens and closes with up to 3 spaces of
+ *   indent; a closing fence is a bare marker of the same character, at least as long as the opener.
+ * - HTML comments are scanned in order along each line: a line that is in a comment, or holds any part of one, is
+ *   neither a heading nor a row.
+ * Every doubt drops a row, which makes its ruling uncitable: it fails closed. Null in, null out.
  */
 export function sectionGRulings(markdown) {
   if (typeof markdown !== 'string') return null;
@@ -73,36 +77,49 @@ export function sectionGRulings(markdown) {
   let comment = false;
   let state = 'before'; // before -> in -> after: only the first exact heading opens (g)
   let ruled = false;
+  let prev = '';
+  const level12 = () => {
+    if (state === 'in') state = 'after';
+    ruled = false;
+  };
   markdown.split('\n').forEach((raw, i) => {
     const line = raw.replace(/\r$/, '');
+    const before = prev;
+    prev = line;
     if (fence) {
-      const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
+      const close = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
       if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
       return;
     }
-    if (comment) {
-      if (line.includes('-->')) comment = false;
-      return;
+    // Comments, in order along the line.
+    let touched = comment;
+    for (let at = 0; ; ) {
+      const next = comment ? line.indexOf('-->', at) : line.indexOf('<!--', at);
+      if (next < 0) break;
+      touched = true;
+      comment = !comment;
+      at = next + (comment ? 4 : 3);
     }
-    const open = line.match(/^\s*(`{3,}|~{3,})/);
+    if (touched) return;
+    const open = line.match(/^ {0,3}(`{3,}|~{3,})/);
     if (open) {
       fence = open[1];
       return;
     }
-    if (line.includes('<!--')) {
-      if (!line.slice(line.indexOf('<!--')).includes('-->')) comment = true;
-      // A line holding a comment is never a heading or a row.
+    const atx = line.match(/^ {0,3}(#{1,6})(?:\s+(.*?))?\s*$/);
+    if (atx) {
+      if (atx[1].length <= 2) {
+        const opens = state === 'before' && line.trimEnd() === SECTION_G_HEADING;
+        level12();
+        if (opens) state = 'in';
+      } else {
+        ruled = state === 'in' && RULED_SUBHEADING_RE.test(atx[2] ?? '');
+      }
       return;
     }
-    const h = line.match(/^(#{1,6})\s+(.*?)\s*$/);
-    if (h) {
-      if (h[1].length <= 2) {
-        if (state === 'in') state = 'after';
-        else if (state === 'before' && line.trimEnd() === SECTION_G_HEADING) state = 'in';
-        ruled = false;
-      } else {
-        ruled = state === 'in' && RULED_SUBHEADING_RE.test(h[2]);
-      }
+    // A setext underline under a text line (not a table row, not blank) makes that line a level-1 or 2 heading.
+    if (/^ {0,3}(?:=+|-+)\s*$/.test(line) && before.trim() && !before.trimStart().startsWith('|')) {
+      level12();
       return;
     }
     if (state === 'in' && ruled) ruledLines.add(i + 1);
@@ -110,23 +127,42 @@ export function sectionGRulings(markdown) {
   return parseRulings(markdown).filter((r) => ruledLines.has(r.line));
 }
 
-/** One id in a moot sentence, bare or in backticks. */
-const MOOT_ITEM = '`?[A-Z0-9][A-Za-z0-9-]*`?';
-/** A whole sentence that only lists ids and says they are moot: "`X` is moot.", "A, B and C are moot;". */
-const MOOT_SENTENCE_RE = new RegExp(`^[\\s"'\u201d\u2019)\\]]*(${MOOT_ITEM}(?:(?:\\s*,\\s*|\\s*,?\\s+and\\s+)${MOOT_ITEM})*)\\s+(?:is|are)\\s+moot\\s*[.;|]?\\s*$`);
+/** One packet id in a moot sentence: upper-case words joined by "-", bare or in backticks. */
+const MOOT_ITEM = '`?[A-Z0-9]+(?:-[A-Z0-9]+)+`?';
+/** A whole sentence that only lists packet ids and says they are moot: "`X` is moot.", "A, B and C are moot;". */
+const MOOT_SENTENCE_RE = new RegExp(`^\\s*(${MOOT_ITEM}(?:(?:\\s*,\\s*|\\s*,?\\s+and\\s+)${MOOT_ITEM})*)\\s+(?:is|are)\\s+moot\\s*[.;]?\\s*$`);
+/** A sentence ending in one of these is not a sentence end: "e.g.", "i.e.", "etc.", a single letter. */
+const ABBREVIATION_END_RE = /(?:^|[^A-Za-z])(?:[A-Za-z]|e\.g|i\.e|etc|cf|vs|viz|al|approx|incl|no|nos|pp|ver)\.$/i;
+
+/** Sentences of a ruling's text, split at . ; ! ? followed by space or the end, rejoined across abbreviations. */
+function rulingSentences(text) {
+  // A closing quote or bracket after the stop belongs to the sentence it closes, so the next one starts clean.
+  const parts = String(text).match(/[^.;!?]+(?:[.;!?]+["'\u201d\u2019)\]]*|$)/g) ?? [];
+  const out = [];
+  for (const part of parts) {
+    if (out.length && ABBREVIATION_END_RE.test(out[out.length - 1].trimEnd())) out[out.length - 1] += part;
+    else out.push(part);
+  }
+  return out;
+}
 
 /**
- * True when `text` rules `id` moot in the one exact form: a sentence (split at . ; ! ? and cell bars) that holds
- * nothing but a list of ids, one of them `id`, followed by "is moot" or "are moot" (lower case). D-394 reads
- * "`S0-SEC-LANE-DEPLOY` is moot.". A positive form, not a filter: "isn't moot", "not yet moot", "whether X is moot",
- * "X will be moot after Y", "X is moot only if ..." and a row that only names the packet are all refused.
+ * True when the ruling `text` rules `id` moot in the one exact form: a sentence that holds nothing but a list of
+ * packet ids (upper-case words joined by "-", bare or in backticks, joined by "," or "and"), one of them `id`,
+ * followed by "is moot" or "are moot" (lower case). D-394 reads "`S0-SEC-LANE-DEPLOY` is moot.".
+ * - It is a positive form, not a filter: "isn't moot", "not yet moot", "whether X is moot", "Otherwise, X is moot",
+ *   "X is moot only if ..." and a row that only names the packet are all refused.
+ * - A quoted sentence is refused, because a quote mark is neither an id nor space.
+ * - A row marked WITHDRAWN rules nothing.
+ * - The ruling text and its effect cell are read as one text with no split at the cell bar, so a condition in the
+ *   effect cell spoils the sentence: end the moot sentence with "." or ";" inside its cell.
  */
 export function rowRulesMoot(text, id) {
-  const sentences = String(text).match(/[^.;!?|]+[.;!?|]?/g) ?? [];
-  return sentences.some((s) => {
-    const m = s.match(MOOT_SENTENCE_RE);
+  if (/\bWITHDRAWN\b/.test(String(text))) return false;
+  return rulingSentences(text).some((sentence) => {
+    const m = sentence.match(MOOT_SENTENCE_RE);
     if (!m) return false;
-    return m[1].split(/\s*,\s*|\s+and\s+/).map((x) => x.replace(/`/g, '').replace(/^and\s+/, '').trim()).includes(id);
+    return m[1].split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.replace(/`/g, '').trim()).includes(id);
   });
 }
 
@@ -134,8 +170,7 @@ const RULING_ID_RE = /^D-\d+$/;
 
 /**
  * Why a check's `ruling` cannot be applied, or null. A `ruling` is allowed on a MOOT check only; it must be one D-nnn
- * id with a ruled row in section (g) one of whose sentences names the packet id as a whole token and rules it moot
- * (rowRulesMoot). `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
+ * id with a ruled row in section (g) that names the packet id and rules it moot in the exact form rowRulesMoot reads. `rulings` comes from sectionGRulings (null: no build map was read, so nothing can be checked).
  */
 export function mootRulingError(check, rulings) {
   const r = check.ruling;
@@ -145,7 +180,7 @@ export function mootRulingError(check, rulings) {
   const rows = rulings.filter((x) => x.id === r);
   if (!rows.length) return `ruling ${r} has no ruled row in ${BUILD_MAP_PATH} section (g)`;
   if (!rows.some((x) => subjectNamesPacket(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) does not name ${check.id}`;
-  if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (one sentence naming it must say it is moot)`;
+  if (!rows.some((x) => rowRulesMoot(`${x.text} | ${x.effect}`, check.id))) return `ruling ${r}'s row in ${BUILD_MAP_PATH} section (g) names ${check.id} but does not rule it moot (it needs a sentence of exactly the form "${check.id} is moot.")`;
   return null;
 }
 
@@ -1703,10 +1738,12 @@ const PR_MERGE_RE = /^Merge pull request #\d+\b/;
  * only shrink.
  *
  * `status`: buildStatus output. `history`: every commit of the ref, [{ sha, parents: [sha], subject, body }].
- * `firstParent`: Set of the ref's first-parent shas.
+ * `firstParent`: Set of the ref's first-parent shas. `prMergeEligible` (optional Set): the PR merges whose message may
+ * count. status.mjs passes the merges before PR_MERGE_CUTOFF, because a later merge message is written at merge time
+ * and PR CI never sees it; later merges are counted through their wave records (D-404 (3)). Omitted: every one counts.
  * Returns { unacknowledged: [{ id, status, derived_from, evidence: [{ sha, form }] }], acknowledged: [id], errors: [msg] }.
  */
-export function namedButNotCounted({ status, verification, history, firstParent }) {
+export function namedButNotCounted({ status, verification, history, firstParent, prMergeEligible = undefined }) {
   const rows = status.packets;
   const planIds = new Set(rows.map((r) => r.id));
   const checked = new Set((verification?.checks ?? []).map((c) => c.id));
@@ -1729,7 +1766,7 @@ export function namedButNotCounted({ status, verification, history, firstParent 
     const body = String(c.body ?? '');
     const isMerge = (c.parents ?? []).length > 1;
     const type = subjectType(subject);
-    const prMerge = isMerge && PR_MERGE_RE.test(subject) && firstParent.has(c.sha);
+    const prMerge = isMerge && PR_MERGE_RE.test(subject) && firstParent.has(c.sha) && (!prMergeEligible || prMergeEligible.has(c.sha));
     const code = G5_CODE_TYPES.has(type);
     if (!prMerge && !isMerge && type !== 'test' && !code) continue;
     // Tokens once per commit; a token "V1-<id>" may be the pkt/V1-<id> form, which subjectNamesPacket confirms.
@@ -1771,7 +1808,7 @@ export function namedButNotCounted({ status, verification, history, firstParent 
 /** The guard's report, one line per problem. Empty when it passes. */
 export function namedButNotCountedReport(result) {
   const lines = result.unacknowledged.map(
-    (x) => `G-ALIAS-5: ${x.id} (${x.status}, ${x.derived_from}) is named but not counted: ${x.evidence.map((e) => `${e.form} ${e.sha.slice(0, 9)}`).join(', ')}. Record a check in ${VERIFICATION_PATH}.`,
+    (x) => `G-ALIAS-5: ${x.id} (${x.status}, ${x.derived_from}) is named but not done (counted todo or in progress): ${x.evidence.map((e) => `${e.form} ${e.sha.slice(0, 9)}`).join(', ')}. Record a check in ${VERIFICATION_PATH}.`,
   );
   return [...lines, ...result.errors.map((e) => `G-ALIAS-5: ${e}`)];
 }

@@ -66,6 +66,14 @@ export function generate(root, ref, { withBranches = false, shallowChecked = fal
 }
 
 /**
+ * G-ALIAS-5's PR-merge form counts only merges before this one: the first-parent merge of PR #419 (wave M212), which
+ * brought the first per-file wave record (.agent-control/waves/*.yaml). From it on, a wave's record counts its commits
+ * (D-404 (3)), and a merge message is written only at merge time, so PR CI could never see it and a bad title would
+ * turn main red after merge. When the ref's history does not hold this commit, every PR merge counts (stricter).
+ */
+export const PR_MERGE_CUTOFF = '1e7df39159519aaf987682dc1c2d0aafc9b49800';
+
+/**
  * Guard G-ALIAS-5 (RND-STATUS-ID-ALIAS P2.6) at `ref`, over all of its history: { unacknowledged, acknowledged, errors }.
  * `status` may be passed when already generated for the same ref. A shallow clone throws.
  */
@@ -76,7 +84,8 @@ export function guardAt(root, ref, status = null) {
   const text = tryShow(root, ref, VERIFICATION_PATH);
   const verification = text ? JSON.parse(text) : null;
   const firstParent = new Set(firstParentLog(root, ref).map((c) => c.sha));
-  return namedButNotCounted({ status: s, verification, history: historyWithParents(root, ref), firstParent });
+  const prMergeEligible = firstParent.has(PR_MERGE_CUTOFF) ? new Set(firstParentLog(root, `${PR_MERGE_CUTOFF}^1`).map((c) => c.sha)) : undefined;
+  return namedButNotCounted({ status: s, verification, history: historyWithParents(root, ref), firstParent, prMergeEligible });
 }
 
 /** Option D: the wave records at `ref`, each with the reviewed commits of its admitted merge. A malformed record throws. */
