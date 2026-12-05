@@ -1485,7 +1485,7 @@
     "owner defect report, 2026-12-04; investigation on the full local stack at phone and desktop widths (16 scenarios); R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md on the packet branch (not on main yet)",
     "branch pushed, head 3db246abe: RED b8e42f6fb (server) and e98dcfe0f (web), then the fixes; one narrow server change, no schema change; lane reviews ACCEPT both lenses at 3db246abe with non-blocking findings (follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND)",
     "hardening round done on the non-blocking findings, RED first (c4590610c), head 9cb2e7e02 (main merged in): one save at a time, a held item shown by name, a refusal said once in the sheet, a refused retry does not add a catalog item twice, plain words for an unreachable server, and a server test for the whole-unit rule on a held item (01e5c9aec); delta reviews in progress",
-    "reviewed head 7399d44f7, correctness and security CONFIRMED; RETURN #273 7427518669; merged in wave v1-fu-quote-edit-save, PR #478, merge 42786019d (2026-12-05)"
+    "reviewed head 7399d44f7, correctness and security CONFIRMED (wave record .agent-control/waves/v1-fu-quote-edit-save.yaml); RETURN #273 7427518669 and the PR #478 body name the earlier head c2e8067a2; merged in wave v1-fu-quote-edit-save, PR #478, merge 42786019d (2026-12-05)"
    ],
    "blocked_by": [],
    "next_action": "none: merged (PR #478). Follow-ups FU-QES-*; owner questions answered by D-409 (FU-QUOTE-EDIT-DRAFTS-ONLY, FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER)",
@@ -1555,7 +1555,7 @@
     "V1-STATUS reads CLAIM-LOOP in progress (code-commit-one-side+partial, server-side evidence a3204575, missing side: web); journey H3 red at e2e-live run 47450606132 (main 4fb162609)",
     "branch pkt/V1-CLAIM-LOOP-WEB on origin: RED 0b863ddad, then 1c9db860c (2026-12-05)",
     "fix 293eaa6d7 (invoice number as text); review round 1 at 293eaa6d7: correctness REJECTED (the Confirm toast named the listed amount, not the recorded one, and the test answer was not server-shaped), security CONFIRMED; RED 401a6893d and fix 0bf75d2e4 (the toast names the payment the server recorded, a replay says already recorded, no answer says the result is unknown); round 2 at 0bf75d2e4 CONFIRMED by both lenses; RETURN #273 7436870344 (2026-12-05)",
-    "both reviewers found the web half reads no line quantity and does not depend on DECIMALS-SERVER: the plan edge serialises the server halves on commerce.service.ts and fixture-prefixes.json, neither in the web diff; plan note on CLAIM-LOOP (web_half_wave_note, V1-PLAN-RECUT.json) and BUILD-MAP-001.md section (g), docs wave P42, release the wave hold for this web half only"
+    "the correctness reviewer (both rounds) found, and the docs wave P42 security reviewer confirmed from the whole web diff, that the web half reads no line quantity (RETURN 7436870344 said both reviewers; corrected on #273) and does not depend on DECIMALS-SERVER: the plan edge serialises the server halves on commerce.service.ts and fixture-prefixes.json, neither in the web diff; plan note on CLAIM-LOOP (web_half_wave_note, V1-PLAN-RECUT.json) and BUILD-MAP-001.md section (g), docs wave P42, release the wave hold for this web half only"
    ],
    "blocked_by": [],
    "next_action": "wave after docs wave P42 merges (its plan note releases the DECIMALS-SERVER hold for this web half only): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main (H3). Follow-ups FU-CLW-*",
@@ -1595,17 +1595,17 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "ready",
+   "stage": "claimed",
    "waiting_on": "claude",
    "branch": "pkt/V1-VAT-BASICS-WEB",
-   "head": null,
+   "head": "eddc56731",
    "evidence": [
     "#273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408: VAT-BASICS (lane both) is cut into its server and web halves; this row is the web half",
     "V1-STATUS reads VAT-BASICS in progress (code-commit-one-side+partial, server-side evidence 8345e5d2, missing side: web); journey E4 red at e2e-live run 47450606132 (main 4fb162609)",
     "branch pkt/V1-VAT-BASICS-WEB on origin: RED eff9a7276, then eddc56731 (as read 2026-12-05); not reviewed yet"
    ],
    "blocked_by": [],
-   "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)",
+   "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: the plan's dependency edges keep the VAT-BASICS web half from waving until then (JOURNEYS-GREEN)",
    "since": "2026-12-05",
    "aliases": [
     "VAT-BASICS"
@@ -1641,13 +1641,14 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "ready",
+   "stage": "claimed",
    "waiting_on": "claude",
    "branch": "pkt/V1-SWP-STORE-FRAME-R2",
-   "head": null,
+   "head": "055f0fb6d",
    "evidence": [
     "#273 7436053235, ruling D-408",
-    "SWP-STORE-FRAME merged in PR #471 (merge 693e509e2, row V1-SWP-STORE-FRAME); e2e-live run 47450606132 at main 4fb162609: G9 failed on desktop in the ai-disabled job, passed on phone and in the key-disabled job"
+    "SWP-STORE-FRAME merged in PR #471 (merge 693e509e2, row V1-SWP-STORE-FRAME); e2e-live run 47450606132 at main 4fb162609: G9 failed on desktop in the ai-disabled job, passed on phone and in the key-disabled job",
+    "test commit 055f0fb6d (G9 spec race) on pkt/V1-SWP-STORE-FRAME-R2; the same change travels as 7c572269d on pkt/V1-FU-E2E-H1-F1-REGRESSION (reviewed at 36d0c2723, RETURN #273 7436695126)"
    ],
    "blocked_by": [],
    "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK",
@@ -5844,6 +5845,20 @@
     "state": "not_needed"
    },
    "note": "its content reached main through docs wave P41 (PR #480)",
+   "status": "todo"
+  },
+  {
+   "id": "FU-CLAIM-LOOP-CHECK-REDO",
+   "title": "After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names the web half as missing); keep it PARTIAL while DECIMALS-SERVER, which CLAIM-LOOP depends on, is open, so CLAIM-LOOP cannot read done ahead of it",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "docs wave P42 correctness review N2, 2026-12-05",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
    "status": "todo"
   }
  ],
