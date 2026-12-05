@@ -190,10 +190,16 @@ desktop.
   (a throwaway edit, reverted; no app change is committed). Round 3 changes no runtime wait except one added absence
   (below), so the stack was not rerun.
 - **Guard mutations (round 4).** Each of these, made alone, fails the guard (1 failed, 47 passed): the `await` dropped
-  from a wait in `expectTodayLoaded`; the `await` dropped from H3's, L5's, C6's alert and C6's header
-  `recorded-payment-row`/inline waits (four mutations, each alone); smoke's wait wrapped in an un-awaited
+  from a wait in `expectTodayLoaded`; the `await` dropped from H3's and L5's `recorded-payment-row` waits and from
+  C6's alert and header waits (four mutations, each alone; a reviewer also dropped C6's loading-line `await`, caught);
+  smoke's wait wrapped in an un-awaited
   `test.step("wait", async () => { await expectTodayLoaded(page); })`; a `page && await expect(...)` short-circuit
   in `expectTodayLoaded`. Round 4 changes only the guard, so the stack was not rerun.
+- **Guard mutations (round 5).** Each fails the guard alone (1 failed, 47 passed): M10, H3's pinned wait behind a comma
+  (`await expect(main).toBeVisible(), expect(…recorded-payment-row…).toBeVisible()`); M11, C6's alert wait behind
+  `||`; M13, an un-awaited `expect.poll(…)` in `expectTodayLoaded`; N8, a closure holding Overview's banner wait,
+  fired un-awaited (`rest();`); N9, `.then(() => undefined, () => undefined)` on a Today wait; N11, L5's pinned wait
+  nested after a comma inside another `await expect(`. Guard only; no stack run.
 
 ## Options
 
@@ -252,9 +258,11 @@ follow-up for the Open rows.
 `apps/web/src/__tests__/journey-specs-settle-readiness.test.ts` (vitest, no Playwright runtime):
 
 - each readiness helper asserts with `expect(...)`, has no `.catch(`, no sleep, no `toPass`, no `expect.soft` and no
-  timeout override, no `return`, `if (`, `try` or `catch`, and no `&&`, `||` or ternary (an early return, a
-  condition or a short-circuit cannot skip a wait), and every `expect(` in it is awaited (an un-awaited assertion
-  floats, and the step's read then runs on whatever is drawn), so a screen that never loads fails in it;
+  timeout override, no `return`, `if (`, `try`, `catch` or `.then(`, no `&&`, `||` or ternary (an early return, a
+  condition, a short-circuit or a rejection handler cannot skip or swallow a wait), no nested function (`=>` or
+  `function` after its signature: a closure fired un-awaited would float its waits), and every `expect(` and
+  `expect.poll(` in it is awaited (an un-awaited assertion floats, and the step's read then runs on whatever is
+  drawn), so a screen that never loads fails in it;
 - each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
   (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
   banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
@@ -262,11 +270,13 @@ follow-up for the Open rows.
 - each fixed step: between its last `settle(`/`goto(`/`reload(`/`openMoney(` (or the start of its helper) and the read
   stands its wait, and nothing in that stretch can swallow it: no `catch`, `try`, `toPass(` or `.then(` (`return` is
   allowed: B4's `listings()` returns its counts), and no un-awaited wrapper around the wait (an un-awaited
-  `test.step(`, an async IIFE, a `void`ed call, `Promise.allSettled` or `race`) (comments stripped, so a wait named
+  `test.step(`, an async IIFE, a `void`ed call, `Promise.allSettled` or `race`), and every `expect(` and
+  `expect.poll(` in it is awaited (`expect.soft(` is not matched, so L5's synchronous `expect.soft(text, …)` read is
+  untouched) (comments stripped, so a wait named
   only in a comment does not count); H10's four screens each have theirs; C6 its header, loading-line and
-  `role=alert` waits and H3 and L5 their `recorded-payment-row` wait, each pinned as `await expect(`. The step slices
-  are not held to "every expect awaited" (J9 and L5 make synchronous `expect.soft(text, …)` checks there) nor to a
-  short-circuit ban (G1 and smoke use one legitimately);
+  `role=alert` waits and H3 and L5 their `recorded-payment-row` wait, each pinned as `await expect(` with no `;` or
+  `,` before the pinned locator (a comma or `||` cannot hide an un-awaited pinned wait). The step slices are not held
+  to a short-circuit ban (G1 and smoke use one legitimately);
 - each marker the helpers wait on (and H3/L5's `recorded-payment-row`) is looked up in the app source that draws it:
   `command-center/today/today-blocks.tsx` (Needs you, "Loading…", `today-unavailable`), `command-center/page.tsx`
   (`command-queue-unavailable`, `data-key-read`), `components/command/command-queue-v2.tsx` (Refresh, disabled while
@@ -294,8 +304,24 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   check. (Possible close: ban `expect.configure` in `journey-helpers.ts`.)
 - N7: false reds. `code()` strips whole-line `//` and block comments only, so a trailing `// try …` comment, or the
   words `try`, `catch` or `if (` inside a string in a slice or helper, fail the guard: loud, never hiding.
+  Also loud false reds: `SHORT_CIRCUIT` fires on an optional parameter or type (`opts?: X`), a regex quantifier or a
+  `?` ending a message string in a helper; the awaited-expect check fires on a deferred `const p = expect(…); await p`
+  and on `await` followed by a line break or two spaces before `expect(` (Prettier emits neither); the floating-wrapper
+  check fires on `return test.step(` and on any `fn(async () => …)` in a slice (`page.evaluate(async …)`,
+  `.map(async …)`).
 - At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,
   and G1's and smoke's short-circuits, are legitimate).
+- R3: a named async arrow defined in a step and called without `await` (`const w = async () => { await
+  expectTodayLoaded(page); }; w();`) is not caught.
+- M12: `(0, expect)(…)` or another alias of `expect`, un-awaited, in a helper is not caught (with N6).
+- N10: other step-level floating promises (`Promise.any`, an event handler, a named closure as in R3) are not caught.
+- X8: an extra un-awaited helper call appended inside another helper is not caught (harmless: the pinned waits stay
+  awaited).
+
+The guard approximates with regexes what a type-aware lint rule checks exactly. Follow-up
+**FU-E2E-LINT-FLOATING-PROMISES**: enable `@typescript-eslint/no-floating-promises` (or `eslint-plugin-playwright`'s
+`missing-playwright-await`) on `apps/web/e2e`; it would close R3, M12, N8, N10 and X8 and the floating-await class
+as a whole.
 
 ## Open
 
@@ -310,6 +336,7 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   permission error. An app follow-up (draw Due this week only for a member who can read operations, or show nothing
   rather than the error), FU-WEB-TODAY-DUE-PERMISSION. Until it lands, I6 is red for a real reason; do not relax it.
 - C6 on the contact tabs other than the header and timeline: FU-WEB-CONTACT-TAB-SILENT-ERRORS (see Known limits).
+- FU-E2E-LINT-FLOATING-PROMISES: a type-aware floating-promise lint on `apps/web/e2e` (see the guard's known limits).
 - L3 (ledger revenue 0 after a quick sale) fails at the merge base too on a local stack; not a settle-class read,
   not investigated here.
 - J9's wait names the member's email, which the step then also checks softly: if My account does not show it, the
