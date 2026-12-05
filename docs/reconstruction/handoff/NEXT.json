@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "86d8f6b5033bad0ec51eb77fb5c26787c5d441fc"
+  "v1_main_sha": "e0e97d0a622e0e1eb9e10f92dfc0b4fdfa99b4b0"
  },
  "actions": {
   "claude": {
@@ -28,7 +28,7 @@
      "id": "V1-VAT-BASICS-WEB",
      "priority": "P0",
      "stage": "review",
-     "next_action": "two lens reviews at the branch head (in progress; the owner OK of the journey E4 spec change is given, D-411); waves only after DECIMALS-SERVER merges: the plan has VAT-BASICS depend on DECIMALS-SERVER and on CLAIM-LOOP (V1-CLAIM-LOOP-WEB merged in #484), so the VAT-BASICS web half does not wave until then (JOURNEYS-GREEN)"
+     "next_action": "two lens reviews at the branch head (in progress; the owner OK of the journey E4 spec change is given, D-411); waves only after DECIMALS-SERVER merges: the plan has VAT-BASICS depend on CLAIM-LOOP (V1-CLAIM-LOOP-WEB merged in #484), which depends on DECIMALS-SERVER, so the VAT-BASICS web half does not wave until DECIMALS-SERVER merges (JOURNEYS-GREEN)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -58,7 +58,7 @@
      "id": "V1-DECIMALS-SERVER",
      "priority": "P0",
      "stage": "ready",
-     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Third in the server-lane order of D-411 (work order #273 7444225908), after V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER and before IA-012-A R9"
+     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Third of the three server rows in the order of work order #273 7444225908 (the ledger's order of work under D-411 and D-408), after V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER; IA-012-A R9 is taken when a server-lane slot is free"
     },
     {
      "id": "V1-FU-REPORTS-ZONED-RANGE-SERVER",
@@ -509,11 +509,6 @@
    },
    {
     "id": "FU-CED-JOURNEY-C-EDIT-STEPS",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-CI-SPEC-SUITE-THROW-EXITS-0",
     "priority": "P1",
     "state": "needed"
    },
@@ -1149,6 +1144,11 @@
    },
    {
     "id": "FU-RECEIPT-LINK-RACE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
     "priority": "P3",
     "state": "needed"
    },

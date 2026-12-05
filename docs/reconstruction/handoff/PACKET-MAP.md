@@ -33,7 +33,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 55 | 10 | 45 |
 | lane: gate | 75 | 5 | 70 |
-| lane: server | 207 | 38 | 169 |
+| lane: server | 208 | 38 | 170 |
 | lane: web | 162 | 22 | 140 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
@@ -1196,7 +1196,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | MEM-EVAL-SUITE | The memory leak suite and the KEY memory task suite, with recorded baselines | M1 | done | K | 2 (next: H2-CONVERGENCE-ISOLATION-GATE, RW-R7-HIGHER-ORDER-BENCHMARK) |
 | FU-L-067 | Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth) | M2 | todo | - | - |
 | DOD-DETERMINISM-PASS | Every open packet has a definition of done a machine can run | M2 | todo | - | - |
-| FU-CI-SPEC-SUITE-THROW-EXITS-0 | scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at s... | M2 | todo | - | - |
+| FU-CI-SPEC-SUITE-THROW-EXITS-0 | scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at s... | M2 | in-progress | - | - |
 | FU-DOCS-P29-ORPHAN-COMMITS | Earlier commits of the docs branches for waves P29 and P30 and of the phase-6 designs branch to be purged from the pu... | M2 | todo | - | - |
 | FU-G-ALIAS-5-JOURNEY-HELD | Guard G-ALIAS-5 and the journey step census disagree about a packet that derives done and is held in progress only by... | M2 | todo | - | - |
 | FU-L-089 | PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked ... | M2 | todo | - | - |
@@ -1389,6 +1389,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-MKT-BRIEF-NOT-STORED | The marketing brief is emailed and never stored, so nothing can read it back later | M2 | todo | - | - |
 | FU-PAYLINK-TOKEN-HASH | Pay-link and receipt-link tokens are stored in plain text; consider storing a hash (owner call) | M2 | todo | - | - |
 | FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT | Every plan declares socialPosts: 0 and nothing reads the limit (D-160: an advertised limit is enforced or removed) | M2 | todo | - | - |
+| FU-SERVER-TEST-ID-MASK-LITERAL-KEY | The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as "<id#1>" can s... | M2 | todo | - | - |
 | FU-SERVER-VAT-NUMBER-FORMAT | The business VAT number is accepted as any string of up to 64 characters, with no format check | M2 | todo | - | - |
 | GAMIFY-EVIDENCE-ONLY | Progress awards come only from audited events, never from a self-reported count | M2 | todo | - | - |
 | RR-FORWARDREF-RATCHET | forwardRef ratchet: the count of forwardRef module/provider cycles in server source may fall, never rise, and no new ... | M2 | todo | - | - |
@@ -1562,7 +1563,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CED-EMAIL-CHECK-FULL-WIDTH | The web's email check admits full-width characters and an over-long name that the server refuses (the refusal is show... | M2 | todo | - | - |
 | FU-CED-LINK-BOX-URL-CHECK | On a customer edit the three link boxes still use the browser's own URL check, so a stored link the browser does not ... | M2 | todo | - | - |
 | FU-D7-CENSUS-AND-PROFIT-LABEL | D7 census row still lists /app/money and line 513 (refreshed on the next census record); PROFIT label regex should ac... | M2 | todo | - | - |
-| FU-E2E-UNTILSTILL-INFINITE-ANIMATION | The e2e untilStill wait (FU-E2E-G5-CART-QTY-PHONE, #493) cannot settle on an infinite animation: it times out instead... | M2 | todo | - | - |
+| FU-E2E-UNTILSTILL-INFINITE-ANIMATION | The e2e untilStill wait (FU-E2E-G5-CART-QTY-PHONE, #493) ignores infinite animations (apps/web/e2e/journeys/journey-h... | M2 | todo | - | - |
 | FU-GENOME-WEB-MINORS | Genome web minors: the constitution version history shows Withheld for a withheld version; the profile badge keeps nu... | M2 | todo | - | - |
 | FU-KJK-MORE-PANEL-LOCATOR | The test helper desktopMorePanel() finds the desktop More panel through a layout CSS class (it fails loudly if the la... | M2 | todo | - | - |
 | FU-KPB-BARE-ZERO-HOUR | A bare "at 09" reads as PM while the h:mm reader treats "09:00" as 24-hour; and no test pins PM across several open d... | M2 | todo | - | - |
@@ -3406,7 +3407,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-319 of 360 packets left.
+320 of 361 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

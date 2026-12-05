@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "86d8f6b5033bad0ec51eb77fb5c26787c5d441fc",
+ "main_sha": "e0e97d0a622e0e1eb9e10f92dfc0b4fdfa99b4b0",
  "totals": {
-  "packets": 1222,
-  "left": 880,
+  "packets": 1223,
+  "left": 881,
   "ready": 210
  },
  "milestones": [
@@ -36,19 +36,19 @@
     "earliest": "2026-12-25",
     "latest": "2027-01-23"
    },
-   "packets": 360,
-   "left": 319,
-   "points_left": 287.5,
+   "packets": 361,
+   "left": 320,
+   "points_left": 288,
    "readiness": {
     "done": 41,
-    "in flight": 30,
+    "in flight": 31,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 137,
     "waits on earlier packets": 11,
     "ready to code": 140
    },
-   "left_without_deterministic_dod": 157,
-   "left_without_record": 164,
+   "left_without_deterministic_dod": 158,
+   "left_without_record": 165,
    "max_depth": 8
   },
   {
@@ -14119,8 +14119,8 @@
    "size": "S",
    "priority": "P1",
    "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
+   "status": "in-progress",
+   "readiness": "in flight",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
@@ -19931,7 +19931,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-E2E-UNTILSTILL-INFINITE-ANIMATION",
-   "title": "The e2e untilStill wait (FU-E2E-G5-CART-QTY-PHONE, #493) cannot settle on an infinite animation: it times out instead of reporting it",
+   "title": "The e2e untilStill wait (FU-E2E-G5-CART-QTY-PHONE, #493) ignores infinite animations (apps/web/e2e/journeys/journey-helpers.ts drops animations whose endTime is Infinity), so it returns at once and a sheet that animates without end passes unreported",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -20914,6 +20914,32 @@
    "records": [],
    "areas": [
     "lane: both"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
+   "title": "The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as \"<id#1>\" can still collide with a masked key; the helper should throw on a collision",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
