@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "fee929c61b728dcf38c2814a75326c13187f9410"
+  "v1_main_sha": "263cb2116630cfe3d770478616f5e3b3639a692d"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "docs wave P40 first, then PR #476 again; record the next live run after it merges (G7, G9) and re-do the SALES-ORDERS-TAB check; then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
+     "next_action": "re-do the SALES-ORDERS-TAB check now that G7 is green (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); record the next live run after each wave; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-CONTACT-EDIT-DOOR",
@@ -25,16 +25,40 @@
      "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND"
     },
     {
+     "id": "V1-CLAIM-LOOP-WEB",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "build on the branch against the CLAIM-LOOP server contract in the plan (tests first, two lens reviews); waves only after DECIMALS-SERVER merges: NEXT.md holds the CLAIM-LOOP web half NOT READY until then (JOURNEYS-GREEN)"
+    },
+    {
+     "id": "V1-FU-E2E-H1-F1-REGRESSION",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)"
+    },
+    {
+     "id": "V1-QUICK-SALE-WEB",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); builds against the QUICK-SALE-SERVER contract in the plan and posts the exact server gap it finds on #273 (row V1-QUICK-SALE-SERVER); meets guard G-ALIAS-5 at its merge as SALES-ORDERS-TAB did (FU-G-ALIAS-5-JOURNEY-HELD)"
+    },
+    {
+     "id": "V1-SWP-STORE-FRAME-R2",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
+    },
+    {
+     "id": "V1-VAT-BASICS-WEB",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3: JOURNEYS-GREEN, V1-CLAIM-LOOP-WEB and V1-FU-E2E-H1-F1-REGRESSION hold them); builds against the VAT-BASICS server contract in the plan on its branch, and waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)"
+    },
+    {
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
-    },
-    {
-     "id": "V1-SALES-ORDERS-TAB",
-     "priority": "P1",
-     "stage": "returned",
-     "next_action": "order: docs wave P40 merges first. Then merge main into wave/v1-sales-orders-tab, re-verify head, CI and scope, and queue PR #476 again; after its merge record a live run and re-do the check (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS"
     }
    ],
    "blocked": [
@@ -53,6 +77,24 @@
      "priority": "P0",
      "stage": "changes_requested",
      "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405 (R8 review) and 7397754106 (R9 work order); scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it"
+    },
+    {
+     "id": "V1-DECIMALS-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Takes the next free server-lane slot after IA-012-A"
+    },
+    {
+     "id": "V1-FU-REPORTS-ZONED-RANGE-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273"
+    },
+    {
+     "id": "V1-QUICK-SALE-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it"
     },
     {
      "id": "P441",
@@ -145,13 +187,6 @@
     "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo"
    },
    {
-    "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
-    "blocks": [
-     "FU-AUDIT-DECISIONS-ADMIN-SCOPE"
-    ],
-    "default": "restrictive until ruled: the packet does not start and the four census rows stay open. Recommended answer: yes to both: that one fixture line only, with an r0_register AMEND row citing the ruling, reviewed like code, and proof:release0 run by the packet; and yes to the new manifest, which adds proof and edits no existing evidence"
-   },
-   {
     "id": "OQ-E3-01",
     "blocks": [
      "H1-E3-DISPATCH-SCHEMA",
@@ -202,20 +237,6 @@
     "default": "Only when configured; listed in both starter tables."
    },
    {
-    "id": "OQ-IA012-HUMAN-ROUTE",
-    "blocks": [
-     "FU-IA012-HUMAN-ROUTE-UNPINNED"
-    ],
-    "default": "phone-voice outbound is the human-called route"
-   },
-   {
-    "id": "OQ-IA012-LOOP-SENDS",
-    "blocks": [
-     "IA-012-B"
-    ],
-    "default": "pin in Packet B"
-   },
-   {
     "id": "OQ-RND-P-01",
     "blocks": [
      "FU-KEY-DIRECT-GATEWAY-METERING"
@@ -260,27 +281,15 @@
    "OQ-ALB-02",
    "OQ-ALB-03",
    "OQ-ALIAS2-02",
-   "OQ-BPM-PAYLINK-HOSTS",
-   "OQ-CONTACT-BIRTHDAY-FIELD",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
-   "OQ-GUARD-BRIEFING-CARD",
-   "OQ-IDENTITY-RACE-WAIT",
    "OQ-KMA-01",
    "OQ-KMA-02",
    "OQ-KMA-03",
    "OQ-KMA-04",
-   "OQ-KPB-NEXT-DAY",
    "OQ-PROOF-MUTATED-TIMEOUT",
-   "OQ-QUOTE-EDIT-AFTER-SEND",
-   "OQ-QUOTE-SEND-REMOVED-CUSTOMER",
-   "OQ-R0-RACE-BARRIER-MECHANICS",
-   "OQ-SALES-ORDERS-WRITE-ACTIONS",
-   "OQ-SOW-ORDER-CURRENCY",
-   "OQ-STORE-STOCK-COUNT",
    "OQ-TG18C-TITLE-MANIFEST",
-   "OQ-TLP-D11-BOUND",
    "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
   "no_default": [
@@ -292,7 +301,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 5
  },
  "pull": {
@@ -318,12 +327,6 @@
    {
     "id": "RR-OWNER-RULINGS-RECORD",
     "lane": "docs",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "TOF-TIER-PRICING-WEB",
-    "lane": "web",
     "priority": "P2",
     "source": "v1"
    },
@@ -387,6 +390,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -488,6 +498,18 @@
   ]
  },
  "rnd_needed": {
+  "RND-REPORTS-ZONED-RANGE": [
+   {
+    "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-REPORTS-ASOF-ZONED",
+    "priority": "P1",
+    "state": "needed"
+   }
+  ],
   "unclustered": [
    {
     "id": "AUTH-RESET-JOURNEY",
@@ -513,6 +535,11 @@
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+    "priority": "P1",
+    "state": "needed"
    },
    {
     "id": "FU-E4-PRIVATE-FINDING-1",
@@ -645,6 +672,11 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-CONTACT-BIRTHDAY-FIELD",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-EBUSY-SUPERVISOR-HARNESS",
     "priority": "P2",
     "state": "needed"
@@ -725,6 +757,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-QUOTE-EDIT-DRAFTS-ONLY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-REVIEW-REQUEST-CONSENT",
     "priority": "P2",
     "state": "needed"
@@ -771,6 +813,11 @@
    },
    {
     "id": "FU-STORE-DETAIL-STEPPER-CAP",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STORE-STOCK-COUNT-LOW-ONLY",
     "priority": "P2",
     "state": "needed"
    },
@@ -1138,8 +1185,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
-  "follow_ups_todo": 216,
-  "owner_open": 63
+  "in_flight_open": 25,
+  "follow_ups_todo": 223,
+  "owner_open": 48
  }
 }
