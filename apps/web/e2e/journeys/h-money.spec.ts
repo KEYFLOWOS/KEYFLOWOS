@@ -363,6 +363,9 @@ test.describe("journey H: know my money", () => {
     await openMoney(page, "Money in");
     // Read (and its tabs counted) once Money in has loaded, not on its "Loading payments…" (FU-E2E-SETTLE-READINESS).
     await expectMoneyInLoaded(page);
+    // The payments recorded by hand come from a read of their own, with no loading line (while it is out the list says
+    // there are none): wait for their rows (FU-E2E-SETTLE-READINESS).
+    await expect(page.locator("main").first().getByTestId("recorded-payment-row").first(), "Money in has loaded the recorded payments").toBeVisible();
     // Money in may split its list over tabs: read every tab it offers.
     let text = await mainText(page);
     const tabs = page.locator("main").first().getByRole("tab").filter({ visible: true });

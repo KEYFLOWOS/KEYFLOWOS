@@ -80,25 +80,51 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     });
   }
 
-  it("expectTodayLoaded waits for the Needs you block, its answered read, and the settled KEY switch read", () => {
+  it("expectTodayLoaded waits for the Needs you block, Today's read, the command queue, Due this week and the KEY switch read, and rejects their error notices", () => {
     const body = helper("expectTodayLoaded");
     expect(body).toMatch(/getByRole\("region",\s*\{\s*name:\s*\/\^needs you\$\/i\s*\}\)[\s\S]*?toBeVisible\(\)/);
     expect(body).toMatch(/getByText\("Loading…",\s*\{\s*exact:\s*true\s*\}\)[\s\S]*?toHaveCount\(0\)/);
+    expect(body, "a failed GET .../today is not loaded").toMatch(/getByTestId\("today-unavailable"\)[\s\S]*?toHaveCount\(0\)/);
+    expect(body, "the queue's Refresh is disabled while its read is out").toMatch(/getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)[\s\S]*?toBeVisible\(\)/);
+    expect(body).toMatch(/getByTestId\("command-queue-unavailable"\)[\s\S]*?toHaveCount\(0\)/);
+    expect(body).toMatch(/getByText\("Checking what is due…"[\s\S]*?toHaveCount\(0\)/);
+    expect(body).toMatch(/getByText\(\/\^Could not load what is due\/\)[\s\S]*?toHaveCount\(0\)/);
     expect(body).toMatch(/\[data-key-read="settled"\][\s\S]*?toBeAttached\(\)/);
   });
 
-  it("expectMoneyInLoaded waits for the page (its tab) before it waits for 'Loading payments…' to go", () => {
-    const body = helper("expectMoneyInLoaded");
-    const drawn = body.search(/getByRole\("tab"[\s\S]*?toBeVisible\(\)/);
-    const answered = body.search(/getByText\("Loading payments…"[\s\S]*?toHaveCount\(0\)/);
+  it("expectStorePageLoaded waits for the page's h1, then rejects the error boundary, not-found and offline h1s", () => {
+    const body = helper("expectStorePageLoaded");
+    const drawn = body.search(/getByRole\("heading",\s*\{\s*level:\s*1\s*\}\)\.first\(\)[\s\S]*?toBeVisible\(\)/);
+    const notError = body.search(/getByRole\("heading",\s*\{\s*level:\s*1,\s*name:\s*STORE_PAGE_NOT_LOADED\s*\}\)[\s\S]*?toHaveCount\(0\)/);
     expect(drawn).toBeGreaterThanOrEqual(0);
-    expect(answered, "an absence alone passes before the page is drawn").toBeGreaterThan(drawn);
+    expect(notError, "an absence alone passes on the loading screen").toBeGreaterThan(drawn);
+    const constant = code("journey-helpers.ts").match(/export const STORE_PAGE_NOT_LOADED = \/(.*)\/i;/);
+    expect(constant, "STORE_PAGE_NOT_LOADED is a case-insensitive regex literal").not.toBeNull();
+    const re = new RegExp(constant![1], "i");
+    for (const notice of ["Something went wrong", "Page Not Found", "This store is temporarily unavailable"]) expect(re.test(notice), notice).toBe(true);
   });
 
-  it("expectYourPageLoaded waits for Your page's own doors inside main (the off-screen KF Store drawer is outside it)", () => {
+  it("expectMoneyOverviewLoaded waits for the Cash Balance tile and rejects the failed-read banner", () => {
+    const body = helper("expectMoneyOverviewLoaded");
+    expect(body).toMatch(/getByText\(\/\^cash balance\$\/i\)\.first\(\)[\s\S]*?toBeVisible\(\)/);
+    expect(body).toMatch(/getByText\(\/\^Some data failed to load:\/\)[\s\S]*?toHaveCount\(0\)/);
+  });
+
+  it("expectMoneyInLoaded waits for the page (its tab) before it waits for 'Loading payments…' and 'Reading payment claims…' to go", () => {
+    const body = helper("expectMoneyInLoaded");
+    const drawn = body.search(/getByRole\("tab",\s*\{\s*name:\s*\/\^recent activity\/i\s*\}\)[\s\S]*?toBeVisible\(\)/);
+    const answered = body.search(/getByText\("Loading payments…"[\s\S]*?toHaveCount\(0\)/);
+    const claims = body.search(/getByText\("Reading payment claims…"[\s\S]*?toHaveCount\(0\)/);
+    expect(drawn).toBeGreaterThanOrEqual(0);
+    expect(answered, "an absence alone passes before the page is drawn").toBeGreaterThan(drawn);
+    expect(claims, "the claims read is waited for, after the page is drawn").toBeGreaterThan(drawn);
+  });
+
+  it("expectYourPageLoaded waits for Your page's own doors (tabs or buttons named Share, Launch, Design or Preview) inside main", () => {
     const body = helper("expectYourPageLoaded");
-    expect(body).toMatch(/getByRole\("main"\)/);
-    expect(body).toMatch(/toBeVisible\(\)/);
+    expect(body).toMatch(/const main = page\.getByRole\("main"\);/);
+    expect(body).toContain("const doors = /^(share|launch|design)|preview/i;");
+    expect(body).toMatch(/main\.getByRole\("tab",\s*\{\s*name:\s*doors\s*\}\)\.or\(main\.getByRole\("button",\s*\{\s*name:\s*doors\s*\}\)\)[\s\S]*?toBeVisible\(\)/);
   });
 
   it("settle() is unchanged: networkidle plus its fixed wait, the readiness lives in the steps", () => {
@@ -117,14 +143,14 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp }> = [
     id: "C6 raw labels on each customer tab (absences)",
     file: "c-customer.spec.ts",
     read: "const text = await page.locator(\"body\").innerText();\n      for (const m of text.match(/\\b[A-Z][a-z]+\\.[A-Z][a-z]+\\b/g)",
-    wait: /getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[\s\S]*?toBeVisible\(\)[\s\S]*?getByText\(\/\^Loading\\b[\s\S]*?toHaveCount\(0\)/,
+    wait: /getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[\s\S]*?toBeVisible\(\)[\s\S]*?getByText\(\/\^Loading\\b[\s\S]*?toHaveCount\(0\)[\s\S]*?getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
   },
   { id: "C7 trash's Contacts filter (branch)", file: "c-customer.spec.ts", read: "if (await contacts.count()) await contacts.first().click();", wait: /await expect\(contacts\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
   { id: "D rowOf (branch on a structural row)", file: "d-quote-deposit.spec.ts", read: "if (await structural.count()) return structural.last();", wait: /await expect\(page\.getByText\(text\)[\s\S]*?\.toBeVisible\(\)/ },
   { id: "F1 Your page shares /book/<slug> (branch, and an absence)", file: "f-bookings.spec.ts", read: "if (await share.count()) {", wait: /await expectYourPageLoaded\(page\)/ },
   { id: "G1 the store's cards (counted)", file: "g-sell-online.spec.ts", read: "const cards = await cardTexts(shop, product.name);", wait: /await expectStorePageLoaded\(shop\)/ },
   { id: "G10 no unearned badge (absence)", file: "g-sell-online.spec.ts", read: 'const unearned = ["Verified Business"', wait: /await expectStorePageLoaded\(shop\)/ },
-  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\)/ },
+  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
   { id: "I openToday (I1 count, I5 and I6 absences)", file: "i-today.spec.ts", read: "const blockHeading = main.getByRole(\"heading\")", wait: /await expectTodayLoaded\(page\)/ },
   { id: "I4 Money > Overview's figures", file: "i-today.spec.ts", read: "const overviewText =", wait: /await expectMoneyOverviewLoaded\(page\)/ },
   { id: "J4 the Team screen's Members tab (branch)", file: "j-team.spec.ts", read: "if (await membersTab.count()) await membersTab.first().click();", wait: /await expect\(membersTab\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
@@ -132,7 +158,8 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp }> = [
   { id: "K openToday (doors counted, absences)", file: "k-key.spec.ts", read: "async function todayDrawerClosed", wait: /await expectTodayLoaded\(page\)/ },
   { id: "K1 Today under KEY_DISABLED (absence)", file: "k-key.spec.ts", read: "const findings = await keyUiFindings(page);\n        const paste", wait: /if \(path === "\/app\/command-center"\) await expectTodayLoaded\(page\)/ },
   { id: "smoke: no KEY UI on Today (absence)", file: "smoke.spec.ts", read: "const findings = await keyUiFindings(page);", wait: /await expectTodayLoaded\(page\)/ },
-  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\)/ },
+  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
+  { id: "L pickItem's search box (branch)", file: "l-quick-sale.spec.ts", read: "if (await search.count()) await search.first().fill(item.name);", wait: /await expect\(search\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
 ];
 
 describe("each AT-RISK step waits, web-first, for its screen between its navigation and its read", () => {
@@ -140,7 +167,7 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
     it(id, () => {
       const between = beforeRead(file, read);
       expect(between, `${file}: ${id} waits for its screen before it reads`).toMatch(wait);
-      expect(between, `${file}: ${id}: the wait is not caught`).not.toMatch(/\.toBeVisible\([^)]*\)\s*\.catch\(/);
+      expect(between, `${file}: ${id}: nothing between the navigation and the read is caught`).not.toMatch(/\.catch\(/);
     });
   }
 

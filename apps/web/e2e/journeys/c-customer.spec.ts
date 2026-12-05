@@ -451,6 +451,7 @@ test.describe("journey C: one customer record", () => {
       // check below is an absence, so the loading state would pass them all (FU-E2E-SETTLE-READINESS).
       await expect(page.getByRole("heading", { level: 1, name: `Jade ${last}` }), `${href} has loaded (its header)`).toBeVisible();
       await expect(page.locator("main").first().getByText(/^Loading\b.*(\.\.\.|…)$/), `${href} has loaded (its tab's read has answered)`).toHaveCount(0);
+      await expect(page.locator("main").first().getByRole("alert"), `${href} has loaded: no error notice`).toHaveCount(0);
       const text = await page.locator("body").innerText();
       for (const m of text.match(/\b[A-Z][a-z]+\.[A-Z][a-z]+\b/g) ?? []) findings.push(`${href}: event code "${m}"`);
       for (const m of text.match(/\b[A-Z]+_[A-Z_]+\b/g) ?? []) findings.push(`${href}: stored value "${m}"`);

@@ -198,7 +198,7 @@ async function openToday(page: Page): Promise<Locator> {
   await expectTodayLoaded(page);
   const main = page.locator("main").first();
   const blockHeading = main.getByRole("heading").filter({ hasText: /^\s*(needs you|today|pulse|get set up)\s*$/i });
-  await blockHeading.first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => undefined);
+  await blockHeading.first().waitFor({ state: "visible", timeout: 15_000 });
   let last = -1;
   for (let round = 0; round < 12; round += 1) {
     const now = await main.getByRole("heading").filter({ visible: true }).count();

@@ -163,8 +163,11 @@ async function openQuickSale(page: Page): Promise<void> {
 /** Picks `qty` of an item on the quick-sale screen: its quantity field, else its + (the first press adds it). */
 async function pickItem(page: Page, item: Item, qty: number): Promise<void> {
   const search = page.getByRole("searchbox").or(page.getByPlaceholder(/search|find|item|product/i)).filter({ visible: true });
-  if (await search.count()) await search.first().fill(item.name);
   const row = page.locator("li, [role=listitem], [role=row], tr, article, div").filter({ hasText: item.name }).filter({ has: page.locator("button, input") }).last();
+  // The search box is counted once the form has loaded (its search, or the item's row), not on its "Loading…"
+  // (FU-E2E-SETTLE-READINESS).
+  await expect(search.or(row).first(), "the quick sale form has loaded (its search or the item's row)").toBeVisible();
+  if (await search.count()) await search.first().fill(item.name);
   await expect(row, `the quick sale lists '${item.name}'`).toBeVisible();
   const qtyField = row.getByRole("spinbutton").or(row.locator('input[type="number"]')).filter({ visible: true });
   if (await qtyField.count()) {
@@ -363,6 +366,8 @@ test.describe("journey L: quick counter sale", () => {
       await settle(page, 1_500);
       // Read once Money in has loaded, not on its "Loading payments…" (FU-E2E-SETTLE-READINESS).
       await expectMoneyInLoaded(page);
+      // The quick sale's payment is listed by a read of its own, with no loading line: wait for its rows.
+      await expect(page.locator("main").first().getByTestId("recorded-payment-row").first(), "Money in has loaded the recorded payments").toBeVisible();
       const text = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
       expect.soft(text, "the 22.00 cash payment in Money in").toMatch(/22\.00/);
     });
