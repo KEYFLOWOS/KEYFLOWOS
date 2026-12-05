@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
@@ -35,6 +35,7 @@ import { validateEmail, validatePhone } from "@/lib/validators";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { ContactCustomFields } from "./contact-custom-fields";
+import { customFieldKeyRefusal, whatsappFollowsPhone } from "./contact-edit";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   CONTACT_STATUSES,
@@ -52,7 +53,7 @@ const CHANNELS = ["WhatsApp", "Email", "SMS", "Call", "Instagram DM"] as const;
 const contactFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string(),
-  email: z.string().refine((v) => !v || !validateEmail(v), { message: "Invalid email" }),
+  email: z.string(),
   phone: z.string().refine((v) => !v || !validatePhone(v), { message: "Invalid phone" }),
   status: z.string(),
   source: z.string(),
@@ -68,7 +69,7 @@ const contactFormSchema = z.object({
   department: z.string(),
   industry: z.string(),
   segment: z.string(),
-  secondaryEmail: z.string().refine((v) => !v || !validateEmail(v), { message: "Invalid email" }),
+  secondaryEmail: z.string(),
   secondaryPhone: z.string().refine((v) => !v || !validatePhone(v), { message: "Invalid phone" }),
   whatsappNumber: z.string(),
   displayName: z.string(),
@@ -91,6 +92,60 @@ const contactFormSchema = z.object({
   customFields: z.array(z.object({ key: z.string(), value: z.string() })),
 });
 
+/**
+ * The schema one open form validates with. `reservedCustomKeys` are the entries of this customer's custom data the
+ * form does not show; with the server's own keys they are names a free custom field may not take
+ * (customFieldKeyRefusal, FU-CONTACT-EDIT-DOOR). `storedEmail` and `storedSecondaryEmail` are the addresses the form
+ * opened with on an edit: an address the member did not change is not checked (and is not sent), so a stored address
+ * this check would refuse, which the server holds all the same, does not block a rename.
+ */
+function contactFormSchemaFor(options: {
+  reservedCustomKeys: readonly string[];
+  storedEmail?: string;
+  storedSecondaryEmail?: string;
+  /**
+   * On an edit: the links the form opened with. A link is then checked here, and only when the member changed it
+   * (on the add form the browser checks its type="url" boxes, as it always did).
+   */
+  storedLinks?: Readonly<Record<LinkField, string>>;
+}) {
+  return contactFormSchema.superRefine((data, ctx) => {
+    data.customFields.forEach((field, index) => {
+      const refusal = customFieldKeyRefusal(field.key, options.reservedCustomKeys);
+      if (refusal) ctx.addIssue({ code: "custom", message: refusal, path: ["customFields", index, "key"] });
+    });
+    const emails = [["email", options.storedEmail], ["secondaryEmail", options.storedSecondaryEmail]] as const;
+    for (const [name, storedValue] of emails) {
+      const typed = data[name];
+      if (!typed || (storedValue && typed.trim() === storedValue.trim())) continue;
+      if (validateEmail(typed)) ctx.addIssue({ code: "custom", message: "Invalid email", path: [name] });
+    }
+    if (options.storedLinks) {
+      for (const name of LINK_FIELDS) {
+        const typed = data[name].trim();
+        if (!typed || typed === options.storedLinks[name].trim()) continue;
+        if (!isFullLink(typed)) ctx.addIssue({ code: "custom", message: LINK_REFUSAL, path: [name] });
+      }
+    }
+  });
+}
+
+/** The form's three link boxes. */
+const LINK_FIELDS = ["linkedinUrl", "instagramUrl", "twitterUrl"] as const;
+type LinkField = (typeof LINK_FIELDS)[number];
+
+/** What the form says under a link the member changed to something that is not one. */
+const LINK_REFUSAL = "Enter the full link, starting with https://";
+
+/** A link as a type="url" box takes it: an absolute URL. */
+function isFullLink(value: string): boolean {
+  try {
+    return Boolean(new URL(value));
+  } catch {
+    return false;
+  }
+}
+
 export interface CustomFieldEntry {
   key: string;
   value: string;
@@ -105,9 +160,33 @@ interface DuplicateContact {
   phone?: string | null;
 }
 
+/**
+ * A refused save, for the form to show (FU-CONTACT-EDIT-DOOR): the reason, beside Save in a role="alert" inside the
+ * dialog (the toast region is aria-hidden while the form is open, and a toast goes away); and, when the refusal is
+ * about one field, that field and what to say under it.
+ */
+export interface ContactFormRefusal {
+  message: string;
+  field?: "phone" | "email" | "secondaryEmail";
+  fieldMessage?: string;
+}
+
+/**
+ * An accepted save whose door is still finishing (reading the customer again before it closes the form). From here
+ * the form holds nothing unsaved: Cancel closes it without asking, and Save stays held until `closing` settles.
+ */
+export interface ContactFormAccepted {
+  accepted: true;
+  closing: Promise<unknown>;
+}
+
 interface ContactFormProps {
-  /** Answers false when the save was refused: the form then keeps what was typed (SWP-CONTACT-QUICKADD, BUG-009). */
-  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean>;
+  /**
+   * Answers false, or the refusal to show, when the save was refused: the form then keeps what was typed
+   * (SWP-CONTACT-QUICKADD, BUG-009). Answers ContactFormAccepted when the save went through and the door closes the
+   * form a moment later.
+   */
+  onSubmit: (data: ContactFormData, customFieldValues?: Record<string, unknown>) => Promise<void | boolean | ContactFormRefusal | ContactFormAccepted>;
   onCancel: () => void;
   loading?: boolean;
   initialValues?: Partial<ContactFormData>;
@@ -115,7 +194,12 @@ interface ContactFormProps {
   checkDuplicates?: (data: ContactFormData) => Promise<DuplicateContact[]>;
   /** The business the contact belongs to; without it, the member's selected business (never biz_demo). */
   businessId?: string | null;
+  /** On an edit: the keys of the customer's custom data the form does not show (ContactEdit.preservedCustom). */
+  reservedCustomKeys?: readonly string[];
 }
+
+/** One list for "no kept keys", so the form's schema is not rebuilt on every render. */
+const NO_RESERVED_KEYS: readonly string[] = [];
 
 function SectionHeader({ label, icon: Icon, open, onToggle }: { label: string; icon: React.ElementType; open: boolean; onToggle: () => void }) {
   return (
@@ -131,12 +215,12 @@ function SectionHeader({ label, icon: Icon, open, onToggle }: { label: string; i
   );
 }
 
-function FieldError({ error }: { error?: string }) {
+function FieldError({ error, id }: { error?: string; id?: string }) {
   if (!error) return null;
-  return <p className="text-xs text-destructive mt-1">{error}</p>;
+  return <p id={id} className="text-xs text-destructive mt-1">{error}</p>;
 }
 
-function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId }: ContactFormProps) {
+function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS }: ContactFormProps) {
   const isEditing = !!initialValues;
   const isMobile = useIsMobile();
   const modalRef = useRef<HTMLDivElement>(null);
@@ -184,6 +268,26 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     customFields: [],
   };
 
+  // On an edit the email boxes are plain text boxes (with the email keyboard): a type="email" box makes the browser
+  // itself refuse the whole save, with its own bubble, for a stored address its syntax check does not take (a quoted
+  // local part), whatever the member was changing. The check below still runs on an address the member changed.
+  const emailInputType = isEditing ? "text" : "email";
+  const storedEmail = initialValues?.email;
+  const storedSecondaryEmail = initialValues?.secondaryEmail;
+  // The same for the three link boxes: a stored entry that is not a URL (a handle, from an import) made the browser
+  // refuse every save of that customer. On an edit they are text boxes with the URL keyboard, checked when changed.
+  const linkInputType = isEditing ? "text" : "url";
+  const storedLinkedin = initialValues?.linkedinUrl ?? "";
+  const storedInstagram = initialValues?.instagramUrl ?? "";
+  const storedTwitter = initialValues?.twitterUrl ?? "";
+  const resolver = useMemo(
+    () => zodResolver(contactFormSchemaFor({
+      reservedCustomKeys, storedEmail, storedSecondaryEmail,
+      storedLinks: isEditing ? { linkedinUrl: storedLinkedin, instagramUrl: storedInstagram, twitterUrl: storedTwitter } : undefined,
+    })),
+    [reservedCustomKeys, storedEmail, storedSecondaryEmail, isEditing, storedLinkedin, storedInstagram, storedTwitter],
+  );
+
   const {
     register,
     handleSubmit: rhfHandleSubmit,
@@ -193,20 +297,41 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     reset,
     formState: { errors, isDirty },
   } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+    resolver,
     defaultValues: defaults,
   });
 
-  // Auto-fill WhatsApp from phone unless user has overridden it
+  // Auto-fill WhatsApp from phone unless user has overridden it. Only for a new contact: on an edit the phone is
+  // already there when the form opens, so the fill ran at once from the stored phone and a changed phone was then
+  // saved beside the OLD phone as the WhatsApp number (FU-CONTACT-EDIT-DOOR).
   const phoneValue = watch("phone");
   const whatsappValue = watch("whatsappNumber");
   useEffect(() => {
+    if (isEditing) return;
     if (phoneValue && !whatsappValue) {
       setValue("whatsappNumber", phoneValue, { shouldDirty: false });
     }
-  }, [phoneValue, whatsappValue, setValue]);
+  }, [isEditing, phoneValue, whatsappValue, setValue]);
 
   const { fields, append, remove } = useFieldArray({ control, name: "customFields" });
+
+  // On an edit of a customer whose WhatsApp number is their phone, the WhatsApp field follows a changed phone until
+  // the member types in it themselves: what is saved is what is shown, and a line under the phone says so
+  // (FU-CONTACT-EDIT-DOOR). This field is the only place the rule lives: contactUpdateOf sends what the form holds.
+  const openedPhone = initialValues?.phone ?? "";
+  const openedWhatsapp = initialValues?.whatsappNumber ?? "";
+  const whatsappFollows = isEditing && whatsappFollowsPhone({ phone: openedPhone, whatsappNumber: openedWhatsapp });
+  const [whatsappOwn, setWhatsappOwn] = useState(false);
+  const phoneChanged = (phoneValue ?? "").trim() !== openedPhone.trim();
+  const whatsappInStep = whatsappFollows && !whatsappOwn;
+  useEffect(() => {
+    if (!whatsappInStep) return;
+    const shown = phoneChanged ? phoneValue : openedWhatsapp;
+    if (whatsappValue !== shown) setValue("whatsappNumber", shown, { shouldDirty: true });
+  }, [whatsappInStep, phoneChanged, phoneValue, whatsappValue, openedWhatsapp, setValue]);
+  const whatsappFollowNote = whatsappInStep && phoneChanged
+    ? ((phoneValue ?? "").trim() ? "WhatsApp number will change too" : "WhatsApp number will be removed too")
+    : null;
 
   // Sync initialValues when they change (edit mode)
   useEffect(() => {
@@ -246,15 +371,59 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     onCancel();
   };
 
+  /** The last save's refusal, shown until the next save; its field mark goes when the member types in that field. */
+  const [refusal, setRefusal] = useState<ContactFormRefusal | null>(null);
+  const refusedField = (name: NonNullable<ContactFormRefusal["field"]>) =>
+    refusal?.field === name ? (refusal.fieldMessage ?? refusal.message) : undefined;
+  const unmarkField = (name: NonNullable<ContactFormRefusal["field"]>) =>
+    setRefusal((shown) => (shown?.field === name ? { message: shown.message } : shown));
+
+  /**
+   * One submit at a time, held by the form itself for the whole of it (the request, and the door's wait before it
+   * closes the form): the `loading` prop is the door's and is not always tied to the submit, and a disabled button
+   * does not stop a second submit from the keyboard.
+   */
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+
   const doSubmit = async (data: ContactFormData) => {
+    setRefusal(null);
     const saved = await onSubmit(data, customFieldValues);
     if (saved === false) return;
+    if (saved && typeof saved === "object" && "accepted" in saved) {
+      // Saved. What the form holds is now what is stored: nothing to discard while the door finishes.
+      reset(data);
+      await saved.closing;
+      return;
+    }
+    if (saved && typeof saved === "object") {
+      setRefusal(saved);
+      if (saved.field) {
+        // The field the refusal names may be scrolled out of the sheet: bring it into view and put the caret in it.
+        const input = document.getElementById(`contact-form-${saved.field}`);
+        input?.scrollIntoView?.({ block: "center" });
+        input?.focus();
+      }
+      return;
+    }
     reset({ ...defaults });
     setCustomFieldValues({});
     setDuplicateDialog({ open: false, duplicates: [] });
   };
 
   const onFormSubmit = async (data: ContactFormData) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      await submitOnce(data);
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
+  };
+
+  const submitOnce = async (data: ContactFormData) => {
     if (!isEditing && checkDuplicates && (data.email.trim() || data.phone.trim())) {
       setCheckingDuplicates(true);
       try {
@@ -341,7 +510,10 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     >
       <motion.div
         initial={isMobile ? { y: "100%" } : { scale: 0.95, opacity: 0 }}
-        animate={isMobile ? { y: 0 } : { scale: 1, opacity: 1 }}
+        // The target names every property either `initial` sets. useIsMobile answers false on the first render and
+        // true after its effect, so on a phone the sheet mounts from the desktop `initial` (scale 0.95, opacity 0):
+        // a phone target of only { y: 0 } left it at opacity 0, an open form nobody could see (FU-CONTACT-EDIT-DOOR).
+        animate={{ y: 0, scale: 1, opacity: 1 }}
         exit={isMobile ? { y: "100%" } : { scale: 0.95, opacity: 0 }}
         transition={isMobile ? { type: "spring", damping: 30, stiffness: 300 } : undefined}
         className={`w-full bg-card border border-border shadow-2xl flex flex-col ${isMobile ? "rounded-t-2xl max-h-[90vh]" : "max-w-lg rounded-2xl max-h-[85vh] mb-4"}`}
@@ -391,15 +563,18 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label htmlFor="contact-form-email" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Email
                   </label>
-                  <input id="contact-form-email" type="email" placeholder="john@example.com" {...register("email")} className={`kf-input w-full ${errors.email ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.email?.message} />
+                  <input id="contact-form-email" type={emailInputType} inputMode="email" placeholder="john@example.com" {...register("email", { onChange: () => unmarkField("email") })} aria-invalid={errors.email || refusedField("email") ? true : undefined} aria-describedby={errors.email || refusedField("email") ? "contact-form-email-error" : undefined} className={`kf-input w-full ${errors.email || refusedField("email") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-email-error" error={errors.email?.message ?? refusedField("email")} />
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="contact-form-phone" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Phone className="w-3 h-3" /> Phone
                   </label>
-                  <input id="contact-form-phone" type="tel" placeholder="+1 868 123 4567" {...register("phone")} className={`kf-input w-full ${errors.phone ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.phone?.message} />
+                  <input id="contact-form-phone" type="tel" placeholder="+1 868 123 4567" {...register("phone", { onChange: () => unmarkField("phone") })} aria-invalid={errors.phone || refusedField("phone") ? true : undefined} aria-describedby={errors.phone || refusedField("phone") ? "contact-form-phone-error" : undefined} className={`kf-input w-full ${errors.phone || refusedField("phone") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-phone-error" error={errors.phone?.message ?? refusedField("phone")} />
+                  {whatsappFollowNote && (
+                    <p id="contact-form-phone-whatsapp-note" role="status" className="text-xs text-muted-foreground mt-1">{whatsappFollowNote}</p>
+                  )}
                 </div>
               </div>
 
@@ -585,8 +760,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   <label className="text-xs text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Secondary Email
                   </label>
-                  <input type="email" placeholder="alternate@example.com" {...register("secondaryEmail")} className={`kf-input w-full ${errors.secondaryEmail ? "border-destructive ring-1 ring-destructive" : ""}`} />
-                  <FieldError error={errors.secondaryEmail?.message} />
+                  <input id="contact-form-secondaryEmail" type={emailInputType} inputMode="email" placeholder="alternate@example.com" {...register("secondaryEmail", { onChange: () => unmarkField("secondaryEmail") })} aria-invalid={errors.secondaryEmail || refusedField("secondaryEmail") ? true : undefined} aria-describedby={errors.secondaryEmail || refusedField("secondaryEmail") ? "contact-form-secondaryEmail-error" : undefined} className={`kf-input w-full ${errors.secondaryEmail || refusedField("secondaryEmail") ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                  <FieldError id="contact-form-secondaryEmail-error" error={errors.secondaryEmail?.message ?? refusedField("secondaryEmail")} />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs text-muted-foreground flex items-center gap-1">
@@ -600,7 +775,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <MessageSquare className="w-3 h-3" /> WhatsApp Number
                 </label>
-                <input type="tel" placeholder="+1 868 123 4567" {...register("whatsappNumber")} className="kf-input w-full" />
+                <input id="contact-form-whatsappNumber" type="tel" placeholder="+1 868 123 4567" {...register("whatsappNumber", { onChange: () => setWhatsappOwn(true) })} className="kf-input w-full" />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
@@ -611,6 +786,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   control={control}
                   render={({ field }) => (
                     <select {...field} className="kf-input w-full">
+                      {/* An edit shows a customer with no channel as that, not as the first option (FU-CONTACT-EDIT-DOOR). */}
+                      {isEditing && <option value="">Not set</option>}
                       {CHANNELS.map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
@@ -680,19 +857,22 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Linkedin className="w-3 h-3" /> LinkedIn URL
                 </label>
-                <input type="url" placeholder="https://linkedin.com/in/..." {...register("linkedinUrl")} className="kf-input w-full" />
+                <input id="contact-form-linkedinUrl" type={linkInputType} inputMode="url" placeholder="https://linkedin.com/in/..." {...register("linkedinUrl")} aria-invalid={errors.linkedinUrl ? true : undefined} aria-describedby={errors.linkedinUrl ? "contact-form-linkedinUrl-error" : undefined} className={`kf-input w-full ${errors.linkedinUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-linkedinUrl-error" error={errors.linkedinUrl?.message} />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Instagram className="w-3 h-3" /> Instagram URL
                 </label>
-                <input type="url" placeholder="https://instagram.com/..." {...register("instagramUrl")} className="kf-input w-full" />
+                <input id="contact-form-instagramUrl" type={linkInputType} inputMode="url" placeholder="https://instagram.com/..." {...register("instagramUrl")} aria-invalid={errors.instagramUrl ? true : undefined} aria-describedby={errors.instagramUrl ? "contact-form-instagramUrl-error" : undefined} className={`kf-input w-full ${errors.instagramUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-instagramUrl-error" error={errors.instagramUrl?.message} />
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs text-muted-foreground flex items-center gap-1">
                   <Twitter className="w-3 h-3" /> Twitter URL
                 </label>
-                <input type="url" placeholder="https://twitter.com/..." {...register("twitterUrl")} className="kf-input w-full" />
+                <input id="contact-form-twitterUrl" type={linkInputType} inputMode="url" placeholder="https://twitter.com/..." {...register("twitterUrl")} aria-invalid={errors.twitterUrl ? true : undefined} aria-describedby={errors.twitterUrl ? "contact-form-twitterUrl-error" : undefined} className={`kf-input w-full ${errors.twitterUrl ? "border-destructive ring-1 ring-destructive" : ""}`} />
+                <FieldError id="contact-form-twitterUrl-error" error={errors.twitterUrl?.message} />
               </div>
             </div>
           )}
@@ -767,11 +947,12 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
           {sections.customFieldsSection && (
             <div className="space-y-3">
               {fields.map((field, index) => (
-                <div key={field.id} className="flex gap-2">
+                <div key={field.id} className="flex flex-wrap gap-2">
                   <input
                     placeholder="Field name"
                     {...register(`customFields.${index}.key` as const)}
-                    className="kf-input flex-1"
+                    aria-invalid={errors.customFields?.[index]?.key ? true : undefined}
+                    className={`kf-input flex-1 ${errors.customFields?.[index]?.key ? "border-destructive ring-1 ring-destructive" : ""}`}
                   />
                   <input
                     placeholder="Value"
@@ -785,6 +966,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
+                  {errors.customFields?.[index]?.key?.message && (
+                    <p role="alert" className="basis-full text-xs text-destructive">{errors.customFields[index]?.key?.message}</p>
+                  )}
                 </div>
               ))}
               <button
@@ -812,13 +996,19 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
             </div>
           )}
 
+          {refusal && (
+            <p role="alert" data-testid="contact-form-refusal" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {refusal.message}
+            </p>
+          )}
+
           <div className="pt-2 flex items-center gap-3">
             <button
               type="submit"
-              disabled={loading || checkingDuplicates || pendingSubmit || !firstName.trim() || hasErrors}
+              disabled={loading || submitting || checkingDuplicates || pendingSubmit || !firstName.trim() || hasErrors}
               className="kf-btn-primary flex-1 disabled:opacity-50"
             >
-              {loading || checkingDuplicates || pendingSubmit ? "Saving..." : isEditing ? "Save Changes" : "Add Contact"}
+              {loading || submitting || checkingDuplicates || pendingSubmit ? "Saving..." : isEditing ? "Save Changes" : "Add Contact"}
             </button>
             <button
               type="button"

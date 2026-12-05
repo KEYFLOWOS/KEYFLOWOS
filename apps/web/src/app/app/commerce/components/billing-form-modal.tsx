@@ -196,6 +196,12 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [savingTemplate, setSavingTemplate] = useState(false);
   const [templateRefusal, setTemplateRefusal] = useState<string | null>(null);
+  // FU-QUOTE-EDIT-SAVE: a refusal is brought into view when it is first said (Update is in the footer, so on a
+  // phone the top of a long sheet is off screen when it is pressed).
+  const formErrorRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (formError) formErrorRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [formError]);
   const [showPreview, setShowPreview] = useState(false);
   const [previewTemplate, setPreviewTemplate] = useState<TemplateId>("classic");
   const [previewView, setPreviewView] = useState<"desktop" | "mobile" | "print">("desktop");
@@ -498,6 +504,9 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                 )}
                 {formError && (
                   <motion.div
+                    // FU-QUOTE-EDIT-SAVE: a refusal is announced.
+                    role="alert"
+                    ref={formErrorRef}
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-200 mb-3"

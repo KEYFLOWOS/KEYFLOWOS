@@ -1,8 +1,8 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
-  "today": "2026-12-04",
-  "v1_main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
+  "today": "2026-12-05",
+  "v1_main_sha": "b560f9d14762e9292a982f0af25f385902ba3364",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1202.5,
+  "points_remaining": 1221.5,
   "points_done": 439.5,
-  "pct_done": 26.8
+  "pct_done": 26.5
  },
  "milestones": [
   {
@@ -63,12 +63,12 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 18,
-   "uncertain_done": 10,
-   "owner_questions_open": 63,
+   "in_flight": 21,
+   "uncertain_done": 9,
+   "owner_questions_open": 48,
    "window": {
-    "earliest": "2026-12-04",
-    "latest": "2026-12-04"
+    "earliest": "2026-12-05",
+    "latest": "2026-12-05"
    }
   },
   {
@@ -79,15 +79,15 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 60,
-   "packets_done": 282,
-   "points_remaining": 86,
+   "packets_remaining": 61,
+   "packets_done": 281,
+   "points_remaining": 88,
    "points_remaining_range": [
-    86,
-    86
+    88,
+    88
    ],
-   "points_done": 422,
-   "pct_done": 83.1,
+   "points_done": 420,
+   "pct_done": 82.7,
    "build_weeks": [
     0.7,
     1.7
@@ -107,8 +107,8 @@
     "The four-part gate passes: launch journeys A to F and H to J (D-263), owner test, sweep, release evidence (step 8)"
    ],
    "window": {
-    "earliest": "2026-12-09",
-    "latest": "2026-12-16"
+    "earliest": "2026-12-10",
+    "latest": "2026-12-17"
    }
   },
   {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 265,
-   "packets_done": 5,
-   "points_remaining": 249.5,
+   "packets_remaining": 290,
+   "packets_done": 6,
+   "points_remaining": 266.5,
    "points_remaining_range": [
-    249.5,
-    249.5
+    266.5,
+    266.5
    ],
-   "points_done": 5,
-   "pct_done": 2,
+   "points_done": 7,
+   "pct_done": 2.6,
    "build_weeks": [
-    1.9,
-    4.9
+    2.1,
+    5.3
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-22",
-    "latest": "2027-01-19"
+    "earliest": "2026-12-25",
+    "latest": "2027-01-23"
    }
   },
   {
@@ -292,8 +292,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-04",
-    "latest": "2027-04-24"
+    "earliest": "2027-02-06",
+    "latest": "2027-04-28"
    }
   },
   {
@@ -415,8 +415,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-03-22",
-    "latest": "2027-08-04"
+    "earliest": "2027-03-24",
+    "latest": "2027-08-08"
    }
   },
   {
@@ -528,8 +528,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-04-03",
-    "latest": "2027-09-25"
+    "earliest": "2027-04-06",
+    "latest": "2027-09-29"
    }
   }
  ],
@@ -567,8 +567,8 @@
     "Every capability is general and configured per business (D-388)"
    ],
    "window": {
-    "earliest": "2026-12-29",
-    "latest": "2027-01-29"
+    "earliest": "2026-12-30",
+    "latest": "2027-01-30"
    }
   },
   {
@@ -605,8 +605,8 @@
     "Everything works with KEY and AI off"
    ],
    "window": {
-    "earliest": "2026-12-30",
-    "latest": "2027-01-31"
+    "earliest": "2026-12-31",
+    "latest": "2027-02-01"
    }
   }
  ],

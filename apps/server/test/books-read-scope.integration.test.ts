@@ -88,6 +88,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { FIGURES, ADJUSTED_FIGURES, REFUSED_READ_TEXT, SIBLING_TEXT, OWNER_TEXT } from './helpers/books-read-figures.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -440,7 +441,7 @@ describe('FOLLOW3-A6 (BRS-01..06): a revenue:none member reads no revenue or cas
       const res = await get(read.route(), ID.staffNone);
       expect(res.status, JSON.stringify(res.body)).toBe(403);
       expect(res.body).toMatchObject({ code: 'FORBIDDEN', message: REVENUE_DENIED });
-      expect(JSON.stringify(res.body), 'no revenue or cash figure is served').not.toMatch(/345\.67|54\.33|"rows"|"balance"|"totals"|"cashBalance"|"revenueThisMonth"|"invoicedTotal"/);
+      expect(JSON.stringify(res.body), 'no revenue or cash figure is served').not.toMatch(REFUSED_READ_TEXT);
       expect(SPY[read.spy], `${read.spy} never runs for a refused read`).not.toHaveBeenCalled();
       // The overview seeded the default Cash and Bank accounts and upserted the
       // overdue invoice's revenue action on its first read; a refused read writes nothing.
@@ -471,7 +472,7 @@ describe('FOLLOW3-A6 (BRS-08): a non-member is refused on every Books read', () 
       const res = await get(route, ID.outsider);
       expect(res.status, `${route}: ${JSON.stringify(res.body)}`).toBe(403);
       expect(res.body).toMatchObject({ code: 'FORBIDDEN', message: 'No access to this business' });
-      expect(JSON.stringify(res.body)).not.toMatch(/345\.67|54\.33/);
+      expect(JSON.stringify(res.body)).not.toMatch(FIGURES);
     }
     for (const [name, spy] of Object.entries(SPY)) expect(spy, name).not.toHaveBeenCalled();
   }, 30_000);
@@ -555,7 +556,7 @@ describe('FOLLOW3-A6 review SEC-A5A6-02 (BRS-09): the routes that serve the gate
       const res = await sibling.call(ID.staffNone);
       expect(res.status, JSON.stringify(res.body)).toBe(403);
       expect(res.body).toMatchObject({ code: 'FORBIDDEN', message: REVENUE_DENIED });
-      expect(servedFigures(res.body)).not.toMatch(/345\.67|54\.33|12\.34|"items"|"entries"|could add/);
+      expect(servedFigures(res.body)).not.toMatch(SIBLING_TEXT);
       for (const [name, spy] of Object.entries(SPY)) expect(spy, `${name} never runs for a refused read`).not.toHaveBeenCalled();
     }, 30_000);
   }
@@ -584,7 +585,7 @@ describe('FOLLOW3-A6 review SEC-A5A6-04 (BRS-11): a SUPER_ADMIN with no Membersh
       const res = await get(route, ID.superAdmin);
       expect(res.status, `${route}: ${JSON.stringify(res.body)}`).toBe(403);
       expect(res.body).toMatchObject({ code: 'FORBIDDEN', message: 'No access to this business' });
-      expect(servedFigures(res.body)).not.toMatch(/345\.67|54\.33|12\.34/);
+      expect(servedFigures(res.body)).not.toMatch(ADJUSTED_FIGURES);
     }
     for (const [name, spy] of Object.entries(SPY)) expect(spy, name).not.toHaveBeenCalled();
   }, 30_000);
@@ -605,7 +606,7 @@ describe('FOLLOW3-A6 review CR-A6-02 / SEC-A5A6-03 (BRS-12): the distinguished o
         const res = await get(route, ID.distOwner);
         expect(res.status, `${route}: ${JSON.stringify(res.body)}`).toBe(403);
         expect(res.body, route).toMatchObject({ code: 'FORBIDDEN', message: 'No access to this business' });
-        expect(servedFigures(res.body)).not.toMatch(/345\.67|54\.33|12\.34|"items"/);
+        expect(servedFigures(res.body)).not.toMatch(OWNER_TEXT);
       }
       for (const [name, spy] of Object.entries(SPY)) expect(spy, name).not.toHaveBeenCalled();
 

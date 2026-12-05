@@ -2081,39 +2081,44 @@ export async function mergeContacts(input: { businessId?: string; contactId: str
   });
 }
 
+/**
+ * PATCH a contact with the fields given. A field left out is unchanged; a field given as null is cleared
+ * (FU-CONTACT-EDIT-DOOR: the edit form sends null for a field the member emptied). An empty-string email or phone is
+ * still left out, as before, for the callers that pass a form value straight through.
+ */
 export async function updateContact(input: {
   businessId?: string;
   contactId: string;
   firstName?: string;
-  lastName?: string;
-  email?: string;
-  phone?: string;
+  lastName?: string | null;
+  email?: string | null;
+  phone?: string | null;
   status?: string;
   source?: string;
   tags?: string[];
 
   custom?: Record<string, unknown>;
   customFieldValues?: Record<string, unknown>;
-  displayName?: string;
-  companyName?: string;
-  jobTitle?: string;
-  preferredChannel?: string;
-  lifecycleStage?: string;
-  segment?: string;
-  notesInternal?: string;
-  addressLine1?: string;
-  addressLine2?: string;
-  city?: string;
-  state?: string;
-  postalCode?: string;
-  country?: string;
-  department?: string;
-  industry?: string;
-  secondaryEmail?: string;
-  secondaryPhone?: string;
-  whatsappNumber?: string;
-  language?: string;
-  timezone?: string;
+  displayName?: string | null;
+  companyName?: string | null;
+  jobTitle?: string | null;
+  preferredChannel?: string | null;
+  lifecycleStage?: string | null;
+  segment?: string | null;
+  notesInternal?: string | null;
+  addressLine1?: string | null;
+  addressLine2?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postalCode?: string | null;
+  country?: string | null;
+  department?: string | null;
+  industry?: string | null;
+  secondaryEmail?: string | null;
+  secondaryPhone?: string | null;
+  whatsappNumber?: string | null;
+  language?: string | null;
+  timezone?: string | null;
   marketingOptIn?: boolean;
   doNotContact?: boolean;
   ageGroup?: string | null;
@@ -2128,10 +2133,10 @@ export async function updateContact(input: {
 }) {
   const businessId = input.businessId ?? selectedBusinessId();
   const { businessId: _businessId, contactId: _contactId, ...body } = input;
-  if (body.email !== undefined) {
+  if (typeof body.email === "string") {
     body.email = body.email.trim() || undefined;
   }
-  if (body.phone !== undefined) {
+  if (typeof body.phone === "string") {
     body.phone = body.phone.trim() || undefined;
   }
   return apiPatch<Contact>(

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import type { ContactFormData } from "@/components/contacts/contact-form";
+import type { ContactFormAccepted, ContactFormData, ContactFormRefusal } from "@/components/contacts/contact-form";
 import type { QuickActionType } from "@/components/contacts";
 import type { Contact, ContactDetail as ContactDetailAPI } from "@/lib/client";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
@@ -15,7 +15,6 @@ import {
   reopenContactTask,
   createContact,
   deleteContact,
-  updateContact,
   importContactsFromFile,
   importContactsFromLink,
   logContactEvent,
@@ -29,6 +28,10 @@ import {
 import { moduleEvents } from "@/lib/module-events";
 import { showRefusal } from "@/lib/failure-kit";
 import { deleteContactsWithUndo } from "./contacts-bulk-delete";
+import { contactWriteBody, openContactEdit, saveContactEdit, saveContactStatus, settledWithin, withSavedContact, type ContactEdit } from "@/components/contacts/contact-edit";
+
+/** One object for "no typed custom field values", so the form's props do not change between renders. */
+const NO_CUSTOM_FIELD_VALUES: Record<string, unknown> = {};
 
 /**
  * FU-CONTACT-SEND-QUOTE-DOOR (review SEC-SQD-1): whether a member with `levels` (useMemberModuleLevels) is offered a
@@ -102,14 +105,12 @@ export function useContactActions({
   const loadFlowDataRef = useRef(loadFlowData);
 
   const [showAddForm, setShowAddForm] = useState(false);
-  const [editingContact, setEditingContact] = useState<ContactFormData | null>(null);
-  const [editingCustomFieldValues, setEditingCustomFieldValues] = useState<Record<string, unknown>>({});
+  /** The edit the full form is open for, or null when it is adding a customer (or closed). */
+  const [contactEdit, setContactEdit] = useState<ContactEdit | null>(null);
+  const contactEditRef = useRef(contactEdit);
   const [showBroadcast, setShowBroadcast] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [confirmState, setConfirmState] = useState<{ open: boolean; action: () => void }>({ open: false, action: () => {} });
-
-  const [editingContactId, setEditingContactId] = useState<string | null>(null);
-  const editingContactIdRef = useRef(editingContactId);
 
   useEffect(() => {
     contactsRef.current = contacts;
@@ -118,62 +119,48 @@ export function useContactActions({
     contactDetailRef.current = contactDetail;
     loadContactsRef.current = loadContacts;
     loadFlowDataRef.current = loadFlowData;
-    editingContactIdRef.current = editingContactId;
+    contactEditRef.current = contactEdit;
   });
 
-  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void> => {
+  const handleSubmitContact = useCallback(async (formData: ContactFormData, typedCustomFieldValues?: Record<string, unknown>): Promise<boolean | void | ContactFormRefusal | ContactFormAccepted> => {
     if (!businessId) return;
-    const tagsArray = formData.tags.split(",").map((t) => t.trim()).filter(Boolean);
-
-    const customData: Record<string, unknown> = {};
-    if (formData.linkedinUrl) customData.linkedinUrl = formData.linkedinUrl;
-    if (formData.instagramUrl) customData.instagramUrl = formData.instagramUrl;
-    if (formData.twitterUrl) customData.twitterUrl = formData.twitterUrl;
-    if (formData.referredBy) customData.referredBy = formData.referredBy;
-    if (formData.nextScheduledInteraction) customData.nextScheduledInteraction = formData.nextScheduledInteraction;
-    if (formData.customFields && formData.customFields.length > 0) {
-      for (const cf of formData.customFields) {
-        if (cf.key.trim() && cf.value.trim()) {
-          customData[cf.key.trim()] = cf.value.trim();
-        }
-      }
-    }
-    const shared = {
-      firstName: formData.firstName, lastName: formData.lastName,
-      email: formData.email || undefined, phone: formData.phone || undefined,
-      status: formData.status, source: formData.source || undefined,
-      companyName: formData.companyName || undefined, jobTitle: formData.jobTitle || undefined,
-      preferredChannel: formData.preferredChannel || undefined,
-      lifecycleStage: formData.lifecycleStage || undefined, tags: tagsArray,
-      addressLine1: formData.addressLine1 || undefined, city: formData.city || undefined,
-      country: formData.country || undefined,
-      department: formData.department || undefined, industry: formData.industry || undefined,
-      segment: formData.segment || undefined, secondaryEmail: formData.secondaryEmail || undefined,
-      secondaryPhone: formData.secondaryPhone || undefined, whatsappNumber: formData.whatsappNumber || undefined,
-      displayName: formData.displayName || undefined, language: formData.language || undefined,
-      addressLine2: formData.addressLine2 || undefined, state: formData.state || undefined,
-      postalCode: formData.postalCode || undefined, timezone: formData.timezone || undefined,
-      marketingOptIn: formData.marketingOptIn, doNotContact: formData.doNotContact,
-      notesInternal: formData.notesInternal || undefined,
-      ageGroup: formData.ageGroup || null,
-      relationshipType: formData.relationshipType || null,
-      priority: formData.priority || null,
-      custom: Object.keys(customData).length > 0 ? customData : undefined,
-      customFieldValues: typedCustomFieldValues && Object.keys(typedCustomFieldValues).length > 0 ? typedCustomFieldValues : undefined,
-    };
     try {
-      const cid = editingContactIdRef.current;
-      if (cid) {
-        await updateContact({ businessId, contactId: cid, ...shared });
+      const edit = contactEditRef.current;
+      if (edit) {
+        // FU-CONTACT-EDIT-DOOR: the mapping and the submit are the customer page's too (components/contacts/contact-edit.ts).
+        let refusal: ContactFormRefusal | null = null;
+        const outcome = await saveContactEdit({
+          businessId, edit, formData, typedCustomFieldValues,
+          onRefused: (said) => { refusal = said; },
+          // The row and the panel show the saved customer at once, from the server's answer.
+          onSaved: (saved) => {
+            setContacts((prev) => prev.map((c) => (c.id === edit.contactId ? withSavedContact(c, saved) : c)));
+            const shown = contactDetailRef.current;
+            if (shown?.contact && shown.contact.id === edit.contactId) {
+              setContactDetail({ ...shown, contact: withSavedContact(shown.contact, saved) });
+            }
+          },
+        });
+        if (outcome === "refused") return refusal ?? false;
+        if (outcome === "saved") {
+          void loadContacts();
+          toast.success("Contact updated");
+          // The form stays up until the panel has read the customer again, so Edit cannot be opened on values from
+          // before the save. The wait is bounded (REREAD_WAIT_MS): should the read fail or never answer, the panel
+          // already shows what the save answered (onSaved), and the form closes on that.
+          const closing = settledWithin(loadDetail(edit.contactId)).then(() => {
+            // Only this edit's form: the member may have closed it and opened another meanwhile.
+            if (contactEditRef.current !== edit) return;
+            setShowAddForm(false);
+            setContactEdit(null);
+          });
+          return { accepted: true, closing };
+        }
         setShowAddForm(false);
-        setEditingContact(null);
-        setEditingContactId(null);
-        void loadContacts();
-        void loadDetail(cid);
-        toast.success("Contact updated");
+        setContactEdit(null);
       } else {
         const res = await createContact({
-          businessId, ...shared,
+          businessId, ...contactWriteBody(formData, typedCustomFieldValues),
           source: formData.source || "manual",
         });
         // SWP-CONTACT-QUICKADD (BUG-009, the full form's door): a refused save says why; the form stays open.
@@ -190,7 +177,7 @@ export function useContactActions({
     } catch {
       toast.error("Failed to save contact");
     }
-  }, [businessId, loadContacts, loadDetail, loadFlowData]);
+  }, [businessId, loadContacts, loadDetail, loadFlowData, setContacts, setContactDetail]);
 
   const handleAddNote = useCallback(async (body: string, source?: string) => {
     const cid = selectedContactIdRef.current;
@@ -297,7 +284,8 @@ export function useContactActions({
     const cd = contactDetailRef.current;
     if (!cid || !businessId) return;
     try {
-      await updateContact({ businessId, contactId: cid, status });
+      // FU-CONTACT-EDIT-DOOR: a refused change is said, and the row and the panel keep the stored status.
+      if (!(await saveContactStatus({ businessId, contactId: cid, status }))) return;
       setContacts((prev) => prev.map((c) => (c.id === cid ? { ...c, status } : c)));
       if (cd) {
         setContactDetail({
@@ -324,55 +312,8 @@ export function useContactActions({
   const handleEditContact = useCallback(() => {
     const c = contactDetailRef.current?.contact;
     if (!c) return;
-    setEditingContactId(c.id);
     setSelectedContactId(c.id);
-
-    const customObj = (c.custom && typeof c.custom === "object" && !Array.isArray(c.custom)) ? c.custom as Record<string, unknown> : {};
-    const reservedKeys = new Set(["linkedinUrl", "instagramUrl", "twitterUrl", "referredBy", "nextScheduledInteraction"]);
-    const customFields = Object.entries(customObj)
-      .filter(([k]) => !reservedKeys.has(k))
-      .map(([key, value]) => ({ key, value: String(value ?? "") }));
-
-    const typedValues: Record<string, unknown> = {};
-    const cfv = contactDetailRef.current?.customFieldValues;
-    if (Array.isArray(cfv)) {
-      for (const v of cfv) {
-        if (v.definition?.name) {
-          typedValues[v.definition.name] = v.value;
-        }
-      }
-    }
-    setEditingCustomFieldValues(typedValues);
-    setEditingContact({
-      firstName: c.firstName || "", lastName: c.lastName || "",
-      email: c.email || "", phone: c.phone || "",
-      companyName: c.companyName || "", jobTitle: c.jobTitle || "",
-      status: c.status || "LEAD", source: c.source || "",
-      preferredChannel: c.preferredChannel || "WhatsApp",
-      lifecycleStage: c.lifecycleStage || "",
-      tags: Array.isArray(c.tags) ? c.tags.join(", ") : "",
-      initialNote: "",
-      addressLine1: c.addressLine1 || "", city: c.city || "",
-      country: c.country || "Trinidad",
-      department: c.department || "", industry: c.industry || "",
-      segment: c.segment || "", secondaryEmail: c.secondaryEmail || "",
-      secondaryPhone: c.secondaryPhone || "", whatsappNumber: c.whatsappNumber || "",
-      displayName: c.displayName || "", language: c.language || "",
-      addressLine2: c.addressLine2 || "", state: c.state || "",
-      postalCode: c.postalCode || "", timezone: c.timezone || "",
-      marketingOptIn: c.marketingOptIn ?? false,
-      doNotContact: c.doNotContact ?? false,
-      notesInternal: c.notesInternal || "",
-      ageGroup: c.ageGroup || "",
-      relationshipType: c.relationshipType || "",
-      priority: c.priority || "",
-      linkedinUrl: String(customObj.linkedinUrl ?? ""),
-      instagramUrl: String(customObj.instagramUrl ?? ""),
-      twitterUrl: String(customObj.twitterUrl ?? ""),
-      referredBy: String(customObj.referredBy ?? ""),
-      nextScheduledInteraction: String(customObj.nextScheduledInteraction ?? ""),
-      customFields,
-    });
+    setContactEdit(openContactEdit(c, contactDetailRef.current?.customFieldValues));
     setShowMobileDetail(false);
     setShowAddForm(true);
   }, [setSelectedContactId, setShowMobileDetail]);
@@ -660,12 +601,13 @@ export function useContactActions({
 
   return {
     showAddForm, setShowAddForm,
-    editingContact,
-    editingCustomFieldValues,
+    editingContact: contactEdit?.initialValues ?? null,
+    editingCustomFieldValues: contactEdit?.initialCustomFieldValues ?? NO_CUSTOM_FIELD_VALUES,
+    /** The custom entries of the customer being edited that the form keeps and does not show. */
+    editingReservedCustomKeys: contactEdit?.reservedCustomKeys,
+    /** Only ever called with null, by the form's Cancel: the edit is over. */
     setEditingContact: useCallback((v: ContactFormData | null) => {
-      setEditingContact(v);
-      setEditingCustomFieldValues({});
-      if (!v) setEditingContactId(null);
+      if (!v) setContactEdit(null);
     }, []),
     showBroadcast, setShowBroadcast,
     showGuide, setShowGuide,

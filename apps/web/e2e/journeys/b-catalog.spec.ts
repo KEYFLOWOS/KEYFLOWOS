@@ -268,7 +268,12 @@ test.describe("journey B: set up what I sell", () => {
       await (await rowAction(page, rowOf(page, name), /^edit/i)).click();
       const form = page.getByRole("dialog").filter({ visible: true }).last();
       await field(form, /^price/i).fill("50");
+      // Wait for the update to be answered before the reload: a reload sent at once can cancel it (FU-E2E-B1-KEY-DISABLED-PHONE).
+      const updated = page.waitForResponse((r) => r.request().method() !== "GET" && new URL(r.url()).pathname.endsWith(`/products/${productId}`));
       await form.getByRole("button", { name: /^(save|update)/i }).click();
+      const res = await updated;
+      expect(res.ok(), await res.text()).toBe(true);
+      await expect(form, "the product edit dialog closes after saving").toHaveCount(0);
       await page.reload();
       await expect(rowOf(page, name)).toContainText(/50/);
     });
@@ -327,9 +332,13 @@ test.describe("journey B: set up what I sell", () => {
     });
 
     await test.step("archive it; it leaves the active list", async () => {
+      // Wait for the archive to be answered before the reload (the same race as the price edit).
+      const archived = page.waitForResponse((r) => r.request().method() !== "GET" && new URL(r.url()).pathname.endsWith(`/products/${productId}`));
       await (await rowAction(page, rowOf(page, name), /^archive/i)).click();
       const confirm = page.getByRole("button", { name: /^(archive|confirm|yes)/i }).filter({ visible: true });
       if (await confirm.count()) await confirm.first().click();
+      const res = await archived;
+      expect(res.ok(), await res.text()).toBe(true);
       await page.reload();
       await expect(rowOf(page, name)).toHaveCount(0);
     });
@@ -531,9 +540,13 @@ test.describe("journey B: set up what I sell", () => {
 
     await test.step("archive it in Sales > Products", async () => {
       await openProducts(page);
+      // Wait for the archive to be answered before leaving the page: a navigation sent at once can cancel it (FU-E2E-B6-ARCHIVE-RACE).
+      const archived = page.waitForResponse((r) => r.request().method() !== "GET" && new URL(r.url()).pathname.endsWith(`/products/${product.id}`));
       await (await rowAction(page, rowOf(page, product.name), /^archive/i)).click();
       const confirm = page.getByRole("button", { name: /^(archive|confirm|yes)/i }).filter({ visible: true });
       if (await confirm.count()) await confirm.first().click();
+      const res = await archived;
+      expect(res.ok(), await res.text()).toBe(true);
     });
 
     await test.step("New invoice no longer offers it (and still offers the active product)", async () => {

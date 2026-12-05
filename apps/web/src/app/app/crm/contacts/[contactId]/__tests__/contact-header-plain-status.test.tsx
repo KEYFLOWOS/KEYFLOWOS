@@ -21,6 +21,7 @@ vi.mock("../contact-detail-context", () => ({
     detail: null,
     loading: false,
     error: null,
+    refresh: () => {},
   }),
 }));
 

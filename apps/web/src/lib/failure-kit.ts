@@ -159,6 +159,10 @@ export function readState(res: ApiAnswer, ctx: RefusalContext = {}): ReadState {
 }
 
 /** The next step a refusal toast offers, if there is one to offer. */
+export function refusalNextStep(res: ApiAnswer): string | undefined {
+  return nextStep(res);
+}
+
 function nextStep(res: ApiAnswer): string | undefined {
   if (scopeRefusalOf(res)) return ASK_THE_OWNER;
   if (res && typeof res.status === "number" && res.status >= 500) return TRY_AGAIN;

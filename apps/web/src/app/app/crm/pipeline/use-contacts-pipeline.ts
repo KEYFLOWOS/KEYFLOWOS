@@ -233,6 +233,7 @@ export function useContactsPipeline() {
     showAddForm: actions.showAddForm, setShowAddForm: actions.setShowAddForm,
     editingContact: actions.editingContact, setEditingContact: actions.setEditingContact,
     editingCustomFieldValues: actions.editingCustomFieldValues,
+    editingReservedCustomKeys: actions.editingReservedCustomKeys,
     showMobileDetail, setShowMobileDetail,
     showBroadcast: actions.showBroadcast, setShowBroadcast: actions.setShowBroadcast,
     showGuide: actions.showGuide, setShowGuide: actions.setShowGuide,

@@ -848,6 +848,7 @@ export class CommerceService {
     items: ReadonlyArray<{ quantity: number; productId?: string | null }>,
     businessId: string,
     client: Prisma.TransactionClient = this.prisma.client as unknown as Prisma.TransactionClient,
+    heldProductIds?: ReadonlySet<string>,
   ): Promise<void> {
     for (let i = 0; i < items.length; i++) {
       assertValidLineQuantity(items[i]?.quantity, `items.${i}.quantity`);
@@ -867,7 +868,22 @@ export class CommerceService {
       },
     });
     if (products.length !== productIds.length) {
-      throw new NotFoundException('Product not found');
+      // FU-QUOTE-EDIT-SAVE (B1): an id the live read did not find is refused,
+      // unless the document already holds it (`heldProductIds`, quote edit
+      // only). Those lines are held to the stored-line rule convert applies:
+      // the tenant on the raw row, so the business's own product archived
+      // since it was quoted passes and another tenant's still answers 404.
+      const live = new Set(products.map((p) => p.id));
+      const missing = new Set(productIds.filter((id) => !live.has(id)));
+      for (const id of missing) {
+        if (!heldProductIds?.has(id)) throw new NotFoundException('Product not found');
+      }
+      await this.assertStoredLineProductsInBusiness(
+        items
+          .filter((item) => typeof item.productId === 'string' && missing.has(item.productId))
+          .map((item) => ({ productId: item.productId as string, quantity: item.quantity })),
+        businessId,
+      );
     }
     const trackedIds = new Set(
       products
@@ -899,11 +915,12 @@ export class CommerceService {
   private async assertQuoteLines(
     items: ReadonlyArray<{ quantity: number; productId?: string | null }> | undefined,
     businessId: string,
+    heldProductIds?: ReadonlySet<string>,
   ): Promise<void> {
     if (!Array.isArray(items) || items.length === 0) {
       throw new BadRequestException('items must contain at least 1 elements');
     }
-    await this.assertDocumentLineItems(items, businessId);
+    await this.assertDocumentLineItems(items, businessId, undefined, heldProductIds);
   }
 
   /**
@@ -3482,10 +3499,17 @@ export class CommerceService {
     if (input.notes !== undefined) updateData.notes = input.notes;
     // V1-53: replacement lines obey the create rules (at least one, each
     // product inside the tenant), checked before anything is written.
-    if (input.items !== undefined) await this.assertQuoteLines(input.items, input.businessId);
-    
+    // FU-QUOTE-EDIT-SAVE (B1): the editor sends every line back, so a line that
+    // keeps a product this quote already holds is not refused because the
+    // product was archived since; a new or changed productId is checked as on
+    // create.
+    const storedItems = await this.prisma.client.quoteItem.findMany({ where: { quoteId: input.quoteId } });
+    if (input.items !== undefined) {
+      await this.assertQuoteLines(input.items, input.businessId, new Set(lineProductIds(storedItems)));
+    }
+
     // Get items for recalculating totals
-    const currentItems = input.items ?? (await this.prisma.client.quoteItem.findMany({ where: { quoteId: input.quoteId } }));
+    const currentItems = input.items ?? storedItems;
     // V1-22 (D-13): each line is quantity x unitPrice in cents, as stored below.
     const lineTotals = currentItems.map((item) => lineAmount(item.quantity, item.unitPrice));
 

@@ -102,6 +102,39 @@ async function onHand(request: APIRequestContext, owner: Tenant, productId: stri
   return rows.filter((r) => (r.productId ?? r.product?.id) === productId).reduce((s, r) => s + Number(r.quantity ?? 0), 0);
 }
 
+const alreadySelling = new Set<string>();
+
+/**
+ * The store gate (D-263 'wedge', D-300 'store-gate'; owner answer OQ-N-03, D-402): Quick sale is offered only to a
+ * business that already sells (the `store` legacy answer: a store order or a quick sale on record), so journey L's
+ * business gets one earlier sale before its first step, as journey G's does (D-305, `g-sell-online.spec.ts`
+ * seedPastSale): a cash counter sale of an untracked product, made through the same POST the screen uses. A brand-new
+ * business is not offered Quick sale at all; that case is pinned in the web unit test
+ * (app/app/commerce/quick-sale/__tests__/quick-sale.test.tsx, QSW-02 and QSW-03), not here. Seeded before any count a
+ * step reads (L6 reads the invoice cap after it).
+ */
+async function seedPastSale(request: APIRequestContext, owner: Tenant): Promise<void> {
+  if (alreadySelling.has(owner.businessId)) return;
+  // The Set lasts one worker process. A retry or another worker reads the business's orders first, so the business
+  // gets one earlier sale, not one per process.
+  const earlier = rowsOf(await api(request, owner, "GET", `/site/businesses/${owner.businessId}/orders`), "orders");
+  if (earlier.length > 0) {
+    alreadySelling.add(owner.businessId);
+    return;
+  }
+  const product = await api<{ id: string }>(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, {
+    name: `Earlier sale ${stamp()}`,
+    price: 10,
+    currency: owner.currency,
+    category: "PRODUCT",
+  });
+  await api(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/quick-sales`, {
+    items: [{ productId: product.id, quantity: 1 }],
+    paymentMethod: "cash",
+  });
+  alreadySelling.add(owner.businessId);
+}
+
 /** Presses a primary button, failing with what covers it when something does. */
 async function press(button: Locator, what: string): Promise<void> {
   await expect(button, what).toBeVisible();
@@ -185,6 +218,9 @@ function orderOf(result: QuickSaleResult): { id: string; orderNumber: string; in
 
 test.describe("journey L: quick counter sale", () => {
   test.use({ tenantOptions: { sells: "products" } });
+  test.beforeEach(async ({ request, owner }) => {
+    await seedPastSale(request, owner);
+  });
 
   test("L1 + New > Quick sale: pick items and quantities, take cash or a bank transfer; a customer is optional", async ({ page, request, owner }) => {
     test.setTimeout(6 * 60_000);

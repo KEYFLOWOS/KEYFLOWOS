@@ -13,10 +13,12 @@ import {
   Zap,
   Megaphone,
   MessageCircle,
+  ShoppingBag,
 } from "lucide-react";
 import { featureFlags as dormantFeatureFlags } from "@/lib/feature-flags";
 import type { ModuleLevels } from "@/lib/nav-config";
 import { useBusinessSettings } from "@/lib/business-settings";
+import { useLegacyModule } from "@/lib/api/legacy-modules";
 import { NewFromWhatsAppSheet, mayCaptureFromWhatsApp } from "@/components/whatsapp/new-from-whatsapp";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 
@@ -34,6 +36,11 @@ type MenuItem = {
  * customers; their access unknown hides nothing (the server refuses a capture without crm write). The access is the
  * shell's own answer (useAppLayout's moduleLevels, handed down by AppHeader): opening the menu asks no my-access read,
  * and a member known to hold crm read never sees the door, not even while the menu opens (review COR-4).
+ *
+ * QUICK-SALE-WEB (journey L; D-155 'quicksale'): Quick sale opens the counter-sale screen (/app/commerce/quick-sale).
+ * The store gate (D-263 'wedge', D-300 'store-gate'): it is offered only to a business whose legacy answer names
+ * `store` (useLegacyModule, lib/api/legacy-modules.ts), and fails closed: while that answer is not in, or when its read
+ * was refused or failed, there is no entry. The screen carries the same gate for its own address.
  */
 export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void; levels?: ModuleLevels }) {
   const router = useRouter();
@@ -45,6 +52,8 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
   const businessSettings = useBusinessSettings();
   const sells = businessSettings.status === "ready" ? businessSettings.sells : null;
   const offerWhatsApp = mayCaptureFromWhatsApp(levels);
+  const storeLegacy = useLegacyModule("store");
+  const offerQuickSale = storeLegacy.known && storeLegacy.has;
   const items = useMemo<MenuItem[]>(() => {
     const base: MenuItem[] = [
       // ?action=new opens the contacts page's quick-add form; the bare list
@@ -64,10 +73,12 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
         { label: "Post", icon: MessageCircle, href: "/app/marketing?tab=social" },
       );
     }
+    // After Invoice: a counter sale, for a business that already sells (the store gate above).
+    if (offerQuickSale) base.splice(2, 0, { label: "Quick sale", icon: ShoppingBag, href: "/app/commerce/quick-sale" });
     // Next to Contact: a customer who wrote on WhatsApp.
     if (offerWhatsApp) base.splice(1, 0, { label: "From WhatsApp", icon: MessageCircle, action: "whatsapp" });
     return base;
-  }, [offerWhatsApp]);
+  }, [offerWhatsApp, offerQuickSale]);
 
   const choose = useCallback(
     (item: MenuItem) => {

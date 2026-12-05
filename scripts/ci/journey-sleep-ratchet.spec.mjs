@@ -64,7 +64,7 @@ const HELPERS = 'journey-helpers.ts';
 /** `settle(` call sites in the journeys; shrink-only. */
 export const SETTLE_CALLS_CEILING = 82;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
-export const WAIT_FOR_TIMEOUT_CEILING = 28;
+export const WAIT_FOR_TIMEOUT_CEILING = 27;
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;
