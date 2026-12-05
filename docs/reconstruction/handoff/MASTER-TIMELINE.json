@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "1596bf5df29c37e78515bcdfa36aa06b7185e978",
+ "main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
  "totals": {
-  "packets": 1198,
-  "left": 862,
-  "ready": 209
+  "packets": 1199,
+  "left": 863,
+  "ready": 210
  },
  "milestones": [
   {
@@ -36,19 +36,19 @@
     "earliest": "2026-12-24",
     "latest": "2027-01-23"
    },
-   "packets": 336,
-   "left": 301,
-   "points_left": 275.5,
+   "packets": 337,
+   "left": 302,
+   "points_left": 276,
    "readiness": {
     "done": 35,
     "in flight": 24,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 126,
     "waits on earlier packets": 11,
-    "ready to code": 139
+    "ready to code": 140
    },
-   "left_without_deterministic_dod": 140,
-   "left_without_record": 147,
+   "left_without_deterministic_dod": 141,
+   "left_without_record": 148,
    "max_depth": 8
   },
   {
@@ -14084,6 +14084,32 @@
    "records": [],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CLAIM-LOOP-CHECK-REDO",
+   "title": "After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names the web half as missing); keep it PARTIAL while DECIMALS-SERVER, which CLAIM-LOOP depends on, is open, so CLAIM-LOOP cannot read done ahead of it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
    ],
    "journeys": [],
    "unlocks_direct": [],

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "1596bf5df29c37e78515bcdfa36aa06b7185e978"
+  "v1_main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8"
  },
  "actions": {
   "claude": {
@@ -33,14 +33,14 @@
     {
      "id": "V1-SWP-STORE-FRAME-R2",
      "priority": "P0",
-     "stage": "ready",
+     "stage": "claimed",
      "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
     },
     {
      "id": "V1-VAT-BASICS-WEB",
      "priority": "P0",
-     "stage": "ready",
-     "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)"
+     "stage": "claimed",
+     "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: the plan's dependency edges keep the VAT-BASICS web half from waving until then (JOURNEYS-GREEN)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -289,7 +289,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 5
  },
  "pull": {
@@ -518,6 +518,11 @@
     "id": "FU-CED-JOURNEY-C-EDIT-STEPS",
     "priority": "P1",
     "state": "needed"
+   },
+   {
+    "id": "FU-CLAIM-LOOP-CHECK-REDO",
+    "priority": "P1",
+    "state": "not_needed"
    },
    {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
@@ -1229,7 +1234,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 23,
-  "follow_ups_todo": 234,
+  "follow_ups_todo": 235,
   "owner_open": 48
  }
 }

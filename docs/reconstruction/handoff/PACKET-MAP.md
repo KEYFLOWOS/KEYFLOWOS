@@ -31,7 +31,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K6 | 39 | 2 | 37 |
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
-| lane: docs | 54 | 10 | 44 |
+| lane: docs | 55 | 10 | 45 |
 | lane: gate | 70 | 5 | 65 |
 | lane: server | 202 | 37 | 165 |
 | lane: web | 149 | 18 | 131 |
@@ -1132,6 +1132,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
+| FU-CLAIM-LOOP-CHECK-REDO | After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names... | M2 | todo | - | - |
 | FU-L-076 | Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.... | M2 | todo | - | - |
 | FU-QUICK-SALE-WEB-JOURNEY-L-RECORD | QUICK-SALE-WEB carries a PARTIAL check recorded before its merge: after its wave merges, record a live run on main in... | M2 | todo | - | - |
 | FU-STATUS-GENOME-ID-ALIAS | Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work... | M2 | todo | - | - |
@@ -3382,7 +3383,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-301 of 336 packets left.
+302 of 337 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
