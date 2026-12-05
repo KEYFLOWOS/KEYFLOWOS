@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-ratchet-bypasses"
+reviewed_head: "116fb30dd7047e5a0553a2e9953e3b99105e35c9"
+control_room_issue: 273
+packets:
+  - "FU-E2E-RATCHET-BYPASSES"
+return_comments:
+  - 7444321031
+reviews:
+  - reviewer_id: "claude-rb-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "116fb30dd7047e5a0553a2e9953e3b99105e35c9"
+  - reviewer_id: "claude-rb-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "116fb30dd7047e5a0553a2e9953e3b99105e35c9"
