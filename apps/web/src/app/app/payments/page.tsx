@@ -719,10 +719,7 @@ function PendingClaims({
                       {[`${claimMethodLabel(c.method)}, not yet confirmed`, `said ${new Date(c.createdAt).toLocaleDateString()}`, c.customerName]
                         .filter(Boolean)
                         .join(" · ")}
-                      {" · "}
-                      <Link href={`/app/commerce/invoices/${encodeURIComponent(c.invoiceId)}`} className="text-violet-600 hover:underline">
-                        Invoice {c.invoiceNumber}
-                      </Link>
+                      {` · Invoice ${c.invoiceNumber}`}
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
