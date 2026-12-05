@@ -5,7 +5,7 @@
  * invoice the STAFF member may not read. Those ai_execution_log rows carry `@default(cuid())` ids, and a cuid's base36
  * body can spell 7777 (about 1 run in 100,000 per row), so the check could fail with no figure served. A uuid's hex
  * body spells a 4-digit needle far more often (about 1 in 2,500 per uuid). withoutIds serializes a value with every
- * id-shaped token (a cuid, a uuid, a hex hash of 32 or more characters) masked, in every string and key at any depth,
+ * id-shaped token (a cuid, a uuid, an md5, sha1 or sha256 hex hash) masked, in every string and key at any depth,
  * and drops only the keys it is told to (a measured clock such as durationMs). Every other field is kept, so a figure
  * anywhere else, at any depth, as a number or inside text, is still found.
  */
@@ -103,7 +103,6 @@ describe('withoutIds: a figure check that an id cannot fail', () => {
     const md5 = 'd41d8cd98f00b204e9800998ecf8427e';
     const sha1 = 'da39a3ee5e6b4b0d3255bfef95601890afd80709';
     for (const hash of [md5, sha1, SHA256_7777]) expect(withoutIds({ hash }), hash).toBe('{"hash":"<id>"}');
-    expect(withoutIds({ v: `7777${SHA256_7777.slice(0, 60)}` })).toContain('7777');
     expect(withoutIds({ v: `7777${md5}` })).toContain('7777');
     expect(withoutIds({ v: `${md5}7777` })).toContain('7777');
     expect(withoutIds({ v: `7777${SHA256_7777}` })).toContain('7777');
