@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-cover-spec-margin"
+reviewed_head: "028c4d21e4b245cad307f7e1df04a55ed4bab5fb"
+control_room_issue: 273
+packets:
+  - "FU-E2E-COVER-SPEC-MARGIN"
+return_comments:
+  - 7443281171
+reviews:
+  - reviewer_id: "claude-margin-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "028c4d21e4b245cad307f7e1df04a55ed4bab5fb"
+  - reviewer_id: "claude-margin-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "028c4d21e4b245cad307f7e1df04a55ed4bab5fb"
