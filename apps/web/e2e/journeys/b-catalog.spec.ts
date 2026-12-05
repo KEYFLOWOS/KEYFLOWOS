@@ -540,9 +540,13 @@ test.describe("journey B: set up what I sell", () => {
 
     await test.step("archive it in Sales > Products", async () => {
       await openProducts(page);
+      // Wait for the archive to be answered before leaving the page: a navigation sent at once can cancel it (FU-E2E-B6-ARCHIVE-RACE).
+      const archived = page.waitForResponse((r) => r.request().method() !== "GET" && new URL(r.url()).pathname.endsWith(`/products/${product.id}`));
       await (await rowAction(page, rowOf(page, product.name), /^archive/i)).click();
       const confirm = page.getByRole("button", { name: /^(archive|confirm|yes)/i }).filter({ visible: true });
       if (await confirm.count()) await confirm.first().click();
+      const res = await archived;
+      expect(res.ok(), await res.text()).toBe(true);
     });
 
     await test.step("New invoice no longer offers it (and still offers the active product)", async () => {
