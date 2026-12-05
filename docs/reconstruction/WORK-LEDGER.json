@@ -1822,7 +1822,7 @@
     "merged in wave v1-fu-e2e-cover-helper-scroll, PR #490, merge 84f235af2 (2026-12-05T17:02Z); reviewed head 31fed3c95 (wave record .agent-control/waves/v1-fu-e2e-cover-helper-scroll.yaml). No e2e-live run on main recorded since the merge"
    ],
    "blocked_by": [],
-   "next_action": "none: merged (PR #490); the next recorded e2e-live run on main reads F9. Open review notes: FU-E2E-COVER-SPEC-MARGIN",
+   "next_action": "none: merged (PR #490); FU-E2E-F9-PLACE-ORDER-COVERED is done once a recorded e2e-live run on main shows F9 green in both jobs. Open review notes: FU-E2E-COVER-SPEC-MARGIN",
    "since": "2026-12-05"
   }
  ],
@@ -6094,10 +6094,10 @@
     "record": "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md",
     "recommendation": "V1-FU-E2E-COVER-HELPER-SCROLL (web e2e, XS): coveringElement scrolls instantly, waits for a still box and hit-tests in the same evaluate, for every caller; RED a setContent helper spec with a slowed smooth scroll; guard: the helper spec in CI and the journey sleep ratchet"
    },
-   "status": "done",
-   "note": "The census holds run 47534053375 (the newest completed run on main), where F9 passed; F9 is red only in the scheduled run, recorded here. Claude-lane R&D diagnosis (2026-12-05, high confidence; the record goes into docs/reconstruction/rnd/ with its second reader): a spec race, not a product defect. The journey helper coveringElement (apps/web/e2e/journeys/journey-helpers.ts) scrolls the button into view, waits a fixed 150 ms, reads its box and then samples the points in a separate call; the app scrolls smoothly (html scroll-behavior smooth in globals.css), so on a slow runner the box is read mid-scroll and the points land below the button, reporting its own parent column as the cover. Reproduced locally with a shorter wait (same element, same x points); F9 passed 5/5 on desktop at main locally and failed 1 of the last 10 desktop CI runs. Fix in build: V1-FU-E2E-COVER-HELPER-SCROLL (scroll instantly, wait for a stable box, sample in the same evaluate, for every caller of the helper)",
+   "status": "in-progress",
+   "note": "The census holds run 47534053375 (the newest completed run on main), where F9 passed; F9 is red only in the scheduled run, recorded here. Claude-lane R&D diagnosis (2026-12-05, high confidence; the record goes into docs/reconstruction/rnd/ with its second reader): a spec race, not a product defect. The journey helper coveringElement (apps/web/e2e/journeys/journey-helpers.ts) scrolls the button into view, waits a fixed 150 ms, reads its box and then samples the points in a separate call; the app scrolls smoothly (html scroll-behavior smooth in globals.css), so on a slow runner the box is read mid-scroll and the points land below the button, reporting its own parent column as the cover. Reproduced locally with a shorter wait (same element, same x points); F9 passed 5/5 on desktop at main locally and failed 1 of the last 10 desktop CI runs. Fixed by V1-FU-E2E-COVER-HELPER-SCROLL, merged in #490 (84f235af2): the helper scrolls instantly, waits for a still box and hit-tests the current points on every sample, for every caller of the helper. Done once an e2e-live run on main shows F9 green in both jobs (run 47545438292 at 84f235af2 was still in progress when docs wave P45 was written)",
    "evidence": [
-    "R&D record added in docs wave P45; closed by V1-FU-E2E-COVER-HELPER-SCROLL, merged in wave v1-fu-e2e-cover-helper-scroll, PR #490, merge 84f235af2 (2026-12-05; reviewed head 31fed3c95, both lenses CONFIRMED, RETURN #273 7441251599); a recorded e2e-live run on main showing F9 green in both jobs after the merge is still owed"
+    "R&D record added in docs wave P45; fixed by V1-FU-E2E-COVER-HELPER-SCROLL, merged in wave v1-fu-e2e-cover-helper-scroll, PR #490, merge 84f235af2 (2026-12-05; reviewed head 31fed3c95, both lenses CONFIRMED, RETURN #273 7441251599); a recorded e2e-live run on main showing F9 green in both jobs after the merge is still owed"
    ]
   },
   {
@@ -6116,7 +6116,7 @@
    "status": "in-progress",
    "note": "the census owner of F7b is SWP-CALENDAR-TRUTH (launch); the R&D record decides between a spec race (the deposit confirmation read before it lands) and a product defect. The SWP-CALENDAR-TRUTH check is PARTIAL on F7b (docs wave P44, V1-VERIFICATION.json) and is re-done once a recorded run shows journey F green in both jobs",
    "evidence": [
-    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. The booking status is read once right after the payment POST answers, before the post-commit invoice.paid listener confirms the booking; six intermittent failures on main 2026-12-03 to 2026-12-05, all in the key-disabled job; reproduced on demand by holding the booking row. Fix in build in the Claude lane: poll the same read until CONFIRMED (assertion unchanged)"
+    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. The booking status is read once right after the payment POST answers, before the post-commit invoice.paid listener confirms the booking; six intermittent failures on main 2026-12-03 to 2026-12-05, all in the key-disabled job; reproduced on demand by holding the booking row. Fix in build in the Claude lane: poll the same read until CONFIRMED (assertion unchanged); branch pkt/FU-E2E-F7B-DEPOSIT-PENDING pushed at e1cfd3194, no RETURN or review yet"
    ]
   },
   {
@@ -6135,7 +6135,7 @@
    "status": "in-progress",
    "note": "G5 is a follow-on step with no census owner; the R&D record decides between a spec race (the increase clicked before the cart is ready) and a product defect",
    "evidence": [
-    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. + is pressed while the cart sheet is still animating in (slideUp 300 ms), so the release lands elsewhere and the click never reaches +; one occurrence in 84 job logs; the CI signature reproduced with a harness. Fix in build in the Claude lane: openCart waits for the sheet's finite animations (assertion unchanged)"
+    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. + is pressed while the cart sheet is still animating in (slideUp 300 ms), so the release lands elsewhere and the click never reaches +; one occurrence in 84 job logs; the CI signature reproduced with a harness. Fix in build in the Claude lane: openCart waits for the sheet's finite animations (assertion unchanged); no branch on origin yet"
    ]
   },
   {
