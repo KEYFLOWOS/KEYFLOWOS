@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-ci-spec-suite-throw-exits-0"
+reviewed_head: "e04f7ddb0a4342e5a1296232f2aa76f5145bebef"
+control_room_issue: 273
+packets:
+  - "FU-CI-SPEC-SUITE-THROW-EXITS-0"
+return_comments:
+  - 7444798482
+reviews:
+  - reviewer_id: "claude-st-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e04f7ddb0a4342e5a1296232f2aa76f5145bebef"
+  - reviewer_id: "claude-st-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e04f7ddb0a4342e5a1296232f2aa76f5145bebef"

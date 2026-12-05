@@ -10,7 +10,7 @@
  * No external dependencies: runs before `pnpm install` in ci-cd.yml's
  * `lint-and-typecheck` job.
  */
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -205,9 +205,16 @@ export function census(matchedFiles, registeredFiles, exempt = EXEMPT) {
 }
 
 describe('RR-GATE-LEDGER-CENSUS: every shrink-only ledger/ratchet is measured by ledger-sizes.mjs or exempt with a reason', () => {
-  const matched = matchingFiles();
-  const rows = readLedgerRows();
-  const registeredFiles = [...new Set(rows.map((r) => r.file))];
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let matched;
+  let rows;
+  let registeredFiles;
+  before(() => {
+    matched = matchingFiles();
+    rows = readLedgerRows();
+    registeredFiles = [...new Set(rows.map((r) => r.file))];
+  });
 
   it('ledger-sizes.mjs exits 0 with all 14 original ledgers plus KNOWN_BROKEN, lint ceilings, trpc.broken_ctx_business, and site counts', () => {
     const byName = new Map(rows.map((r) => [r.name, r]));
