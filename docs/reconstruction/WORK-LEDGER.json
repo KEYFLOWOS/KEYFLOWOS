@@ -6069,7 +6069,7 @@
     "state": "needed"
    },
    "status": "todo",
-   "note": "the census owner of F7b is SWP-CALENDAR-TRUTH (launch); the R&D record decides between a spec race (the deposit confirmation read before it lands) and a product defect"
+   "note": "the census owner of F7b is SWP-CALENDAR-TRUTH (launch); the R&D record decides between a spec race (the deposit confirmation read before it lands) and a product defect. The SWP-CALENDAR-TRUTH check is PARTIAL on F7b (docs wave P44, V1-VERIFICATION.json) and is re-done once a recorded run shows journey F green in both jobs"
   },
   {
    "id": "FU-E2E-G5-CART-QTY-PHONE",
