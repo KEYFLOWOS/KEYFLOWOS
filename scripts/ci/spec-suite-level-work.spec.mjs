@@ -10,12 +10,14 @@
  * made the ratchet exit 0: a broken gate passed. The same throw in an `it` or
  * a `before` hook exits 1 (checked below against fixtures).
  *
- * What it holds: every tracked scripts/**\/*.spec.mjs that names `describe`
- * or `suite` is loaded under scripts/ci/suite-build-probe/register.mjs, which
- * builds every suite and runs no test or hook. While a suite callback runs,
- * the probe records any throw out of it and every node:fs or
- * node:child_process call it makes (directly or through a helper). Each such
- * finding fails, naming the suite and the spec line. Read inputs inside the
+ * What it holds: every tracked scripts/**\/*.spec.mjs is loaded under
+ * scripts/ci/suite-build-probe/register.mjs, which builds every suite and runs
+ * no test or hook (node:test reached by import, require or
+ * process.getBuiltinModule alike). While a suite callback runs, the probe
+ * records any throw out of it and every node:fs or node:child_process call it
+ * makes (directly or through a helper); a process.exit call while the spec
+ * loads is recorded too and fails the probe. Each such finding fails, naming
+ * the suite and the spec line. Read inputs inside the
  * `it` that asserts on them (or a shared lazy loader called from each `it`),
  * or in a `before` hook; build only constant test tables at suite level.
  *
@@ -41,7 +43,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PROBE = path.join(ROOT, 'scripts', 'ci', 'suite-build-probe', 'register.mjs');
 const REPORT_MARK = 'SUITE_BUILD_PROBE_REPORT ';
-const SUITE_WORD = /\b(?:describe|suite)\b/;
 const TIMEOUT_MS = 120_000;
 const CONCURRENCY = Math.max(2, Math.min(8, os.availableParallelism?.() ?? 4));
 
@@ -52,15 +53,31 @@ function childEnv() {
   return env;
 }
 
-/** Tracked scripts/**\/*.spec.mjs that name describe or suite, repo-relative with forward slashes. */
+/**
+ * Every tracked scripts/**\/*.spec.mjs, repo-relative with forward slashes.
+ * Not filtered on the words describe or suite (FU-CI-SUITE-PROBE-HARDEN, R3):
+ * a computed name (`nt['desc' + 'ribe']`) builds a suite without either word,
+ * and a spec with no suite costs one module load.
+ */
 export function suiteSpecs() {
   const r = spawnSync('git', ['ls-files', '-z', '--', 'scripts/*.spec.mjs'], { cwd: ROOT, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`git ls-files failed: ${r.stderr || r.error}`);
-  return r.stdout
-    .split('\0')
-    .filter(Boolean)
-    .filter((rel) => SUITE_WORD.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')))
-    .sort();
+  return r.stdout.split('\0').filter(Boolean).sort();
+}
+
+/**
+ * The lines of a child's stderr that say what went wrong: from just before the
+ * first `...Error:` line (`TypeError: x`, `Error [CODE]: x`) to the frame after it, or the last five lines; never
+ * the `Node.js vX` banner or blank lines (LOW-2).
+ */
+export function stderrSummary(stderr) {
+  const lines = String(stderr || '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^Node\.js v\d+\./.test(l));
+  const e = lines.findIndex((l) => /^(?:[A-Za-z_$][\w$.]*)?(?:Error|Exception)(?: \[\w+\])?:/.test(l));
+  const pick = e >= 0 ? lines.slice(Math.max(0, e - 3), e + 2) : lines.slice(-5);
+  return pick.join(' | ') || '<empty>';
 }
 
 /** Load one spec under the probe. Resolves { file, status, findings (null if no report), stderr }. */
@@ -94,13 +111,17 @@ export function probeSpec(file, cwd = ROOT) {
  * per suite, naming its first call and the count).
  */
 export function problemsOf({ file, status, findings, stderr }) {
-  if (status !== 0 || !Array.isArray(findings)) {
-    return [`${file}: the suite-build probe did not complete (exit ${status}); stderr: ${stderr.trim().split('\n').slice(-3).join(' | ')}`];
+  const exited = Array.isArray(findings) && findings.some((f) => f.kind === 'exit');
+  if (!Array.isArray(findings) || (status !== 0 && !exited)) {
+    return [`${file}: the suite-build probe did not complete (exit ${status}); stderr: ${stderrSummary(stderr)}`];
   }
   const out = [];
   const io = new Map();
   for (const f of findings) {
-    if (f.kind === 'throw') {
+    if (f.kind === 'exit') {
+      const where = f.suite === '<module level>' ? 'module-level code' : `suite "${f.suite}"`;
+      out.push(`${file}: ${where} calls ${f.detail} at ${f.at} while the suites are built; under node --test the file would stop there and the suites not yet built would not count`);
+    } else if (f.kind === 'throw') {
       out.push(`${file}: suite "${f.suite}" throws while it is built (${f.detail}) at ${f.at}; node --test would report fail 0 and exit 0`);
     } else if (io.has(f.suite)) {
       io.get(f.suite).count += 1;
@@ -193,6 +214,36 @@ describe('helper', () => {
 import './no-such-module.mjs';
 describe('never built', () => {});
 `,
+  'require-node-test.spec.mjs': `import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const { describe, it } = createRequire(import.meta.url)('node:test');
+describe('via createRequire', () => {
+  const text = fs.readFileSync(new URL('./data.txt', import.meta.url), 'utf8');
+  it('uses it', () => text);
+});
+`,
+  'builtin-node-test.spec.mjs': `const nt = process.getBuiltinModule('node:test');
+nt['desc' + 'ribe']('via getBuiltinModule', () => {
+  JSON.parse('{ not json');
+});
+`,
+  'exits-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+import fs from 'node:fs';
+describe('exits while built', () => {
+  process.exit(0);
+});
+describe('never built', () => {
+  fs.readFileSync(new URL('./data.txt', import.meta.url));
+  it('x', () => {});
+});
+`,
+  'exits-at-module-level.spec.mjs': `import { describe } from 'node:test';
+import fs from 'node:fs';
+if (fs) process.exit(0);
+describe('never built', () => {
+  fs.readFileSync(new URL('./data.txt', import.meta.url));
+});
+`,
 };
 
 describe('suite-build probe: fixtures', () => {
@@ -261,6 +312,39 @@ describe('suite-build probe: fixtures', () => {
     assert.match(problemsOf(r)[0], /did not complete/);
   });
 
+  it('FU-CI-SUITE-PROBE-HARDEN (LOW-2): the did-not-complete message shows the real error, not the Node.js banner', () => {
+    const [msg] = problemsOf(results['does-not-load.spec.mjs']);
+    assert.match(msg, /ERR_MODULE_NOT_FOUND/, msg);
+    assert.match(msg, /no-such-module\.mjs/, msg);
+    assert.doesNotMatch(msg, /Node\.js v\d/, msg);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R1): node:test loaded with createRequire is the probe shim, so its suites are probed', () => {
+    const r = results['require-node-test.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite, f.detail.split('(')[0]]), [['io', 'via createRequire', 'fs.readFileSync']]);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R2): node:test loaded with process.getBuiltinModule is the probe shim, so its suites are probed', () => {
+    const r = results['builtin-node-test.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite]), [['throw', 'via getBuiltinModule']]);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R5): process.exit while suites are built fails the probe, with a finding', () => {
+    for (const [name, suite] of [
+      ['exits-in-describe.spec.mjs', 'exits while built'],
+      ['exits-at-module-level.spec.mjs', '<module level>'],
+    ]) {
+      const r = results[name];
+      assert.notEqual(r.status, 0, `${name}: the probe exited 0`);
+      assert.deepEqual(r.findings.map((f) => [f.kind, f.suite, f.detail]), [['exit', suite, 'process.exit(0)']], name);
+      const found = problemsOf(r);
+      assert.equal(found.length, 1, found.join('\n'));
+      assert.match(found[0], /calls process\.exit\(0\)/, found[0]);
+    }
+  });
+
   it('the fix pattern fails the run: a throw in an it or a before hook exits node --test non-zero', () => {
     // (The hazard itself, a throw in a describe callback exiting 0, is Node's
     // behaviour on 22.23.4 and is not pinned here: if Node starts failing the
@@ -283,6 +367,14 @@ describe('suite-build probe: fixtures', () => {
 // The real specs
 
 describe('FU-CI-SPEC-SUITE-THROW-EXITS-0: no scripts spec does work or throws while its suites are built', () => {
+  it('FU-CI-SUITE-PROBE-HARDEN (R3): probes every tracked scripts spec, not only those whose text names describe or suite', () => {
+    const r = spawnSync('git', ['ls-files', '-z', '--', 'scripts/*.spec.mjs'], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const tracked = r.stdout.split('\0').filter(Boolean).sort();
+    assert.ok(tracked.some((f) => !/\b(?:describe|suite)\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))), 'some tracked spec names neither describe nor suite');
+    assert.deepEqual(suiteSpecs(), tracked);
+  });
+
   it('every tracked scripts spec with a describe or suite builds its suites without I/O or a throw', async () => {
     const files = suiteSpecs();
     assert.ok(files.length >= 20, `only ${files.length} specs found: the census is vacuous`);

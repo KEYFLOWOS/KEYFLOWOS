@@ -59,6 +59,15 @@
  *      exact statement ALLOWED_WATCHDOG, alone on the marked line, is allowed;
  *      any other timer under the marker is a finding, and the marker then
  *      fails as well.
+ *   8. (FU-E2E-RATCHET-BYPASSES-2) Every call form above also matches a
+ *      TypeScript non-null assertion (`setTimeout!(`, `settle!(`,
+ *      `page.waitForTimeout!(`, `AbortSignal!.timeout(`, `window!["setTimeout"](`)
+ *      and a parenthesised or comma callee (`(setTimeout)(`, `(0, setTimeout)(`,
+ *      `(0, page.waitForTimeout)(`); `global` is an owner like `globalThis`
+ *      (`global.setTimeout(`, `global.setInterval(`); and rule 6 flags
+ *      `process.nextTick(`. Comments are stripped by scripts/os/lib.mjs
+ *      stripComments, where a line comment ends at any JS line terminator
+ *      (LF, CR, U+2028, U+2029), so code after a lone CR or U+2028 is scanned.
  *
  * Known limits (code review covers them): a sleep reached through an alias
  * (`const nap = settle`, `const w = page.waitForTimeout`, `const A = AbortSignal`,
@@ -72,7 +81,13 @@
  * `watchdog` signal awaited as a sleep elsewhere in its block, a read assigned
  * to a variable and asserted later, a regex literal with an unbalanced `(` or
  * `,` inside an expect's first argument (it can only widen the argument, so
- * it errs toward a finding).
+ * it errs toward a finding), a regex literal that stripComments takes for
+ * division (after `)`, as in `if (x) /\/*\/.test(s)`), so a `/*` inside it
+ * hides code up to the next `*\/` (the lexer does not parse regex literals
+ * fully; a full parse needs a dependency this pre-install gate cannot have),
+ * chained or cast owners
+ * (`globalThis.globalThis.setTimeout(`, `(globalThis as any).setTimeout(`),
+ * and unicode escapes in identifiers (`set\u0054imeout(`).
  *
  * The scanner is checked against in-memory sources and against a planted copy
  * of the real folder below, so the ratchet cannot pass vacuously. node:
@@ -101,12 +116,16 @@ export const ALLOW_MARKER = 'journey-sleep-ratchet allow: coveringElement frame 
 export const ALLOWED_WATCHDOG = 'const watchdog = AbortSignal.timeout(2_000);';
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
-/** An optional `?.` before a call's `(`: `f?.(x)`. */
-const CALL = String.raw`\s*(?:\?\.\s*)?\(`;
-/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]` (the quote is group 1). */
-const member = (name) => String.raw`(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
-/** `name(` bare, or on `globalThis`, `window` or `self`; optional chaining included. */
-const globalCall = (name) => new RegExp(String.raw`(?<![\w$.])${name}${CALL}|(?<![\w$.])(?:globalThis|window|self)\s*${member(name)}${CALL}`, 'g');
+/**
+ * A call's `(`, after any TypeScript non-null `!` and any `)` that closes a
+ * parenthesised or comma callee, then an optional `?.`: `f(x)`, `f?.(x)`,
+ * `f!(x)`, `(f)(x)`, `(0, f)(x)` (FU-E2E-RATCHET-BYPASSES-2).
+ */
+const CALL = String.raw`(?:\s*[!)])*\s*(?:\?\.\s*)?\(`;
+/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]`, each optionally after a non-null `!` (the quote is group 1). */
+const member = (name) => String.raw`(?:!\s*)?(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
+/** `name(` bare, or on `globalThis`, `window`, `self` or `global`; optional chaining and the CALL forms included. */
+const globalCall = (name) => new RegExp(String.raw`(?<![\w$.])${name}${CALL}|(?<![\w$.])(?:globalThis|window|self|global)\s*${member(name)}${CALL}`, 'g');
 /** `Owner.name(` with the owner not part of a longer name; optional chaining included. */
 const memberCall = (owner, name) => new RegExp(String.raw`(?<![\w$])${owner}\s*${member(name)}${CALL}`, 'g');
 
@@ -121,6 +140,7 @@ const TIMER_SLEEPS = [
   ['queueMicrotask', globalCall('queueMicrotask')],
   ['Atomics.wait', memberCall('Atomics', 'wait|waitAsync')],
   ['scheduler.wait', memberCall('scheduler', 'wait')],
+  ['process.nextTick', memberCall('process', 'nextTick')],
   ['timers/promises', /(["'`])(?:node:)?timers\/promises\1/g],
   ['timers', /(["'`])(?:node:)?timers\1/g],
 ];
@@ -451,6 +471,46 @@ describe('JOURNEY-SPEC-RACES: planted self-test (a copy of the real folder with 
     assert.ok(settled.some((p) => p.startsWith('settle( call sites:') && p.includes('above the ceiling')), settled.join('\n'));
   });
 
+  it('FU-CI-SUITE-PROBE-HARDEN: non-null, global, parenthesised and comma callees and process.nextTick fail', () => {
+    for (const [line, want] of [
+      ['await new Promise((r) => setTimeout!(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => globalThis!.setTimeout(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => window!["setTimeout"](r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => global.setTimeout(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => global?.["setTimeout"](r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => (setTimeout)(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => (0, setTimeout)(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => (0, globalThis.setTimeout)(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => ((setTimeout))!(r, 900));', 'a bare setTimeout sleep'],
+      ['await new Promise((r) => global.setInterval(r, 500));', 'a timer sleep (setInterval)'],
+      ['await new Promise((r) => (0, setInterval)(r, 500));', 'a timer sleep (setInterval)'],
+      ['await new Promise((r) => AbortSignal!.timeout(500).onabort = r);', 'a timer sleep (AbortSignal.timeout)'],
+      ['await new Promise((r) => AbortSignal.timeout!(500).onabort = r);', 'a timer sleep (AbortSignal.timeout)'],
+      ['await new Promise((r) => (0, AbortSignal.timeout)(500).onabort = r);', 'a timer sleep (AbortSignal.timeout)'],
+      ['await new Promise((r) => process.nextTick(r));', 'a timer sleep (process.nextTick)'],
+      ['await new Promise((r) => process?.["nextTick"]!(r));', 'a timer sleep (process.nextTick)'],
+      ['await new Promise((r) => global.setImmediate(r));', 'a timer sleep (setImmediate)'],
+    ]) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `${line}\n`));
+      assert.deepEqual(added(found), [`planted.spec.ts:1: ${want}`], line);
+    }
+    for (const call of ['await page.waitForTimeout!(500);', 'await page!.waitForTimeout!(500);', 'await (0, page.waitForTimeout)(500);', 'await (page.waitForTimeout)(500);']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `export async function f(page) { ${call} }\n`));
+      assert.ok(found.some((p) => p.startsWith('waitForTimeout( calls outside settle:') && p.includes('above the ceiling')), `${call}\n${found.join('\n')}`);
+    }
+    for (const call of ['await settle!(page, 500);', 'await (settle)(page, 500);', 'await (0, settle)(page, 500);']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `export async function f(page) { ${call} }\n`));
+      assert.ok(found.some((p) => p.startsWith('settle( call sites:') && p.includes('above the ceiling')), `${call}\n${found.join('\n')}`);
+    }
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN: a line comment ends at U+2028, U+2029 or a lone CR, as in JS, so code after it is scanned', () => {
+    for (const end of ['\u2028', '\u2029', '\r']) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `// a note${end}await new Promise((r) => setTimeout(r, 900));\n`));
+      assert.deepEqual(added(found), ['planted.spec.ts:1: a bare setTimeout sleep'], JSON.stringify(end));
+    }
+  });
+
   it('FU-E2E-RATCHET-BYPASSES: the allow marker is pinned to the watchdog text, not its position (N2)', () => {
     const swap = (to) => plant((tmp) => {
       const p = path.join(tmp, HELPERS);
@@ -620,6 +680,44 @@ describe('JOURNEY-SPEC-RACES: the scanner against in-memory sources', () => {
       assert.ok(r.timerSleeps.length >= 1 && r.timerSleeps.every((t) => t.startsWith(`${HELPERS}:6: a timer sleep (`) && t.includes('under the allow marker')), `${line}\n${r.timerSleeps.join('\n')}`);
       assert.ok(problems(r, { settle: 0, wait: 0 }).length >= 2, line);
     }
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN: flags non-null, global, parenthesised and comma callees and process.nextTick, not lookalikes', () => {
+    const r = scan(memory([
+      'setTimeout!(r, 1);',
+      'global.setTimeout(r, 1);',
+      '(0, setTimeout)(r, 1);',
+      '(globalThis.setTimeout)(r, 1);',
+      'myglobal.setTimeout(r, 1);',
+      'global.setTimeoutish(r, 1);',
+      'const t = setTimeout;',
+      'x(setTimeout);',
+      'if (a !== setTimeout) b();',
+    ].join('\n')));
+    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3', 'x0.spec.ts:4']);
+    const t = scan(memory([
+      'process.nextTick(r);',
+      'globalThis.process.nextTick(r);',
+      'AbortSignal!.timeout(1);',
+      'global!.setInterval(r, 1);',
+      'myprocess.nextTick(r);',
+      'process.nextTickish(r);',
+      'process.env.nextTick;',
+    ].join('\n')));
+    assert.deepEqual(t.timerSleeps, [
+      'x0.spec.ts:1: a timer sleep (process.nextTick)',
+      'x0.spec.ts:2: a timer sleep (process.nextTick)',
+      'x0.spec.ts:3: a timer sleep (AbortSignal.timeout)',
+      'x0.spec.ts:4: a timer sleep (setInterval)',
+    ]);
+    const w = scan(memory('await page.waitForTimeout!(1);\nawait (0, page.waitForTimeout)(1);\nawait settle!(page);\nawait (settle)(page);\nconst s = settle;\n'));
+    assert.equal(w.waitForTimeoutCalls, 2);
+    assert.equal(w.settleCalls, 2);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN: a line comment ends at U+2028, U+2029 or a lone CR, and not at another character', () => {
+    const r = scan(memory('// a\u2028setTimeout(r, 1);\n// b\u2029setTimeout(r, 1);\n// c\rsetTimeout(r, 1);\n// d\u0085setTimeout(r, 1);\n// e\tsetTimeout(r, 1);\n'));
+    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3']);
   });
 
   it('counts waitForTimeout however it is called, but not a longer name', () => {
