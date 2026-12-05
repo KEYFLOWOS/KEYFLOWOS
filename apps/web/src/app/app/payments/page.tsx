@@ -263,22 +263,43 @@ export default function PaymentsPage() {
       return next;
     });
     try {
-      const { data, error } = await apiPost<{ amount?: unknown; currency?: string; idempotentReplay?: boolean }>({
+      // The server's confirm answer (confirmPaymentClaim -> recordPayment / replayRecordedPayment): the payment it
+      // recorded, which may differ from the listed claim (min(declared, remaining) at confirm time). Name that figure,
+      // never the row's (D-100).
+      const { data, error, status } = await apiPost<{
+        payment?: { amount?: unknown; currency?: string | null } | null;
+        invoice?: { currency?: string | null } | null;
+        idempotentReplay?: boolean;
+      }>({
         path: `${claimsPath(businessId)}/${encodeURIComponent(c.id)}/${action}`,
         body: {},
       });
       if (error || !data) {
-        const message = error ?? (action === "confirm" ? "The payment was not recorded." : "The claim was not updated.");
+        // No HTTP answer at all (a network failure): the server may have recorded it. Say so, never "not done".
+        const unknown = action === "confirm" && status === undefined;
+        const message = unknown
+          ? "We could not tell whether the payment was recorded. Refresh to check; confirming again will not record it twice."
+          : error ?? (action === "confirm" ? "The payment was not recorded." : "The claim was not updated.");
         setClaimErrors((prev) => ({ ...prev, [c.id]: message }));
         await loadClaims();
         return;
       }
       if (action === "confirm") {
-        const amount = Number(data.amount);
-        const recorded = formatCurrency(Number.isFinite(amount) ? Math.abs(amount) : c.amount, data.currency || c.currency);
-        toast.success(`Recorded ${recorded} for invoice ${c.invoiceNumber}`, {
-          description: `${claimMethodLabel(c.method)} confirmed. The payment is on the invoice.`,
-        });
+        const amount = Number(data.payment?.amount);
+        const currency = data.payment?.currency || data.invoice?.currency || c.currency;
+        if (Number.isFinite(amount)) {
+          const recorded = formatCurrency(Math.abs(amount), currency);
+          toast.success(
+            data.idempotentReplay
+              ? `Already recorded: ${recorded} for invoice ${c.invoiceNumber}`
+              : `Recorded ${recorded} for invoice ${c.invoiceNumber}`,
+            { description: `${claimMethodLabel(c.method)} confirmed. The payment is on the invoice.` },
+          );
+        } else {
+          toast.success(`Payment recorded for invoice ${c.invoiceNumber}`, {
+            description: `${claimMethodLabel(c.method)} confirmed. The payment is on the invoice.`,
+          });
+        }
         await Promise.all([loadClaims(), loadRecorded()]);
       } else {
         toast.info(`Not yet: invoice ${c.invoiceNumber} stays open`, {
