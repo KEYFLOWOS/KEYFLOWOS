@@ -2,7 +2,7 @@
 
 Last written: 2026-12-05 UTC (with docs wave P41) by the Claude lane (`session_017o9EBgNyts2ZrVypgsj2uz`, Claude Code on the web,
 in the owner's `keyflowos` environment; it took over from `session_017o9EBdXaznxECRGVsz38y9`, ACK #273 7397603272, stop notice of the old session 7397678016, owner confirmation 7397709872). Main `004acce85`
-(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450, P33 #455 and P34 #456; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454; docs waves P34 #456 and P35 #457; WEB-RUNTIME-ADVISORY-FLOORS #458; STATUS-ID-ALIAS #459; K2 rail #461; BOOKING-PAY-METHOD-MINORS #462; KEY-PASTE-BOX-MINORS #463; GUARD-KEY-TOOL-SIGHT #464; B1 spec #460; docs waves P36 #465, P37 #466 and P38 #468; V1-FU-CI-WINDOWS-PROOF-HANG #467; V1-FU-OVERLAY-LAYER-TABLE #469; V1-SWP-STORE-FRAME #471; V1-STATUS-RECORDED-DELIVERY part 1 #470; V1-TEST-LOCK-PROBE-HELPER #472; docs wave P39 #474; V1-FU-G-ALIAS-5-PENDING-WAVE #475; SWP-STORE-OPS-WEB #473; docs wave P40 #477; SALES-ORDERS-TAB #476, merged). Docs wave P41 is on branch `docs/v1-docs-p41`: ruling D-408 (lane split by layer, #273 7436053235) and the ledger rows that carry it. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
+(waves M203 to M222, PRs #410 to #432; docs waves P19 #425, P21 #430, P22 #433, P23 #434 to P28 #439, P29 #440, P30 #444, P31 #449, P32 #450, P33 #455 and P34 #456; CI repair V1-FU-DOMPURIFY-ADVISORY #442; genome web #445 (V1-GENOME-SURFACES-REVENUE); P161 #443; journeys catalog #446; KEY paste box #447; booking page payment method #448; KEY journey K #452; board refresh #453; booking deposit issued (F4) #454; docs waves P34 #456 and P35 #457; WEB-RUNTIME-ADVISORY-FLOORS #458; STATUS-ID-ALIAS #459; K2 rail #461; BOOKING-PAY-METHOD-MINORS #462; KEY-PASTE-BOX-MINORS #463; GUARD-KEY-TOOL-SIGHT #464; B1 spec #460; docs waves P36 #465, P37 #466 and P38 #468; V1-FU-CI-WINDOWS-PROOF-HANG #467; V1-FU-OVERLAY-LAYER-TABLE #469; V1-SWP-STORE-FRAME #471; V1-STATUS-RECORDED-DELIVERY part 1 #470; V1-TEST-LOCK-PROBE-HELPER #472; docs wave P39 #474; V1-FU-G-ALIAS-5-PENDING-WAVE #475; SWP-STORE-OPS-WEB #473; docs wave P40 #477; SALES-ORDERS-TAB #476, merged). Docs wave P41 is on branch `docs/v1-docs-p41`: rulings D-408 (lane split by layer, #273 7436053235) and D-409 (16 owner answers, #273 7436361548), and the ledger rows that carry them. **Production: last confirmed `5547810c` (owner redeploy 2026-12-01);
 the redeploy of a newer main waits for the owner (`DEPLOY-dd6fdb05a`, behind `DEPLOY-BY-APPROVAL-BOOTSTRAP`).** The
 plan of execution is `docs/reconstruction/EXECUTION-PLAN-001.md` (D-378). Rewrite in place on every merge, packet
 return or owner ruling; never append. What you remove stays in git history and on issues #80 and #273.
@@ -44,7 +44,7 @@ A worktree has no `.env` (it is ignored by git): copy the main checkout's `.env`
 | 3 | Owner defect reports of 2026-12-04, both built and pushed, each accepted by both lane reviews, hardened on the non-blocking findings and now in delta review: V1-FU-CONTACT-EDIT-DOOR (`pkt/V1-FU-CONTACT-EDIT-DOOR`, `b6cf48635`, web; "cannot edit a contact") and V1-FU-QUOTE-EDIT-SAVE (`pkt/V1-FU-QUOTE-EDIT-SAVE`, `9cb2e7e02`, web and one narrow server change; "cannot edit a draft quote"). Their R&D records are on their branches | web, both | ledger rows `V1-FU-CONTACT-EDIT-DOOR`, `V1-FU-QUOTE-EDIT-SAVE` | read the delta reviews at those heads, RETURN on #273, then a wave each (the quote wave needs the server proof) |
 | 4 | IA-012-A R9 (server lane): OQ-TG18H-KEY-LEG answered, D-404 (5), option (a) of the private R9 brief; work order #273 7397754106 (cited by the ledger row with the R8 review 7394957405). The server lane now starts each session from AGENTS.md "Server lane (Antigravity) session start" (P37) | server | ledger row `IA-012-A`; the private brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` (owner relays it) | server lane R9; then two reviews and the proof run at the head |
 | 5 | RND-G pass 2 server packets, offered to the server lane in order: UPSERT-INSERT-IF-ABSENT (3), TX-CAUGHT-ERRORS (4, after LEGAL-OWNERSHIP), TX-AFTER-COMMIT-EFFECTS (5a), TX-AFTER-COMMIT-BLUEPRINT (5b, after 5a, POOL-CONTENTION and packet 1) | server | `docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md` section P2.6 | each RED first per the record; Release 0 bound suites are not edited |
-| 6 | Owner questions open from 2026-12-04. Process: OQ-R0-RACE-BARRIER-MECHANICS, OQ-TLP-D11-BOUND, OQ-IDENTITY-RACE-WAIT, OQ-KPB-NEXT-DAY, OQ-GUARD-BRIEFING-CARD, OQ-WORKFLOW-TEMPLATE-TOOLS, OQ-BPM-PAYLINK-HOSTS, OQ-ALIAS2-01, OQ-ALIAS2-02, OQ-SOW-ORDER-CURRENCY; new with docs wave P40: OQ-QUOTE-SEND-REMOVED-CUSTOMER, OQ-QUOTE-EDIT-AFTER-SEND, OQ-SALES-ORDERS-WRITE-ACTIONS, OQ-CONTACT-BIRTHDAY-FIELD. Priority arenas (D-407): OQ-A1-R0, OQ-A1-MKT-00, OQ-A1-R1 to R4 (Arena 1); OQ-A2-01 to 07 (Arena 2; OQ-A2-02 touches the v1 launch track); OQ-ALA-R1, R3, R4, R8, R9 and OQ-ALB-01 to 03 (alignment audits). Every question of 2026-12-04 from the arenas, the audits and docs wave P40 is restrictive until ruled: no change, nothing admitted or released; its recommended answer is advice, not a default in force | owner | ledger `owner_queue`; `docs/reconstruction/research/RESEARCH-2026-12-04.md` | ask the owner in chat, together |
+| 6 | Owner questions still open (16 were answered on 2026-12-05 by D-409, #273 7436361548). Process: OQ-WORKFLOW-TEMPLATE-TOOLS, OQ-ALIAS2-01, OQ-ALIAS2-02; OQ-STATE-19 (facts not known to the owner; open). Priority arenas (D-407): OQ-A1-R0, OQ-A1-MKT-00, OQ-A1-R1 to R4 (Arena 1); OQ-A2-01 to 07 (Arena 2; OQ-A2-02 touches the v1 launch track); OQ-ALA-R1, R3, R4, R8, R9 and OQ-ALB-01 to 03 (alignment audits). Every open question of 2026-12-04 from the arenas and the audits is restrictive until ruled: no change, nothing admitted or released; its recommended answer is advice, not a default in force | owner | ledger `owner_queue`; `docs/reconstruction/research/RESEARCH-2026-12-04.md` | ask the owner in chat, together |
 | 7 | Review follow-ups of the waves merged 2026-12-04 (FU-GUARD-*, FU-KPB-*, FU-BPM-*, FU-BDI-*, FU-TLP-*, FU-SOW-*, FU-SOT-*, FU-CED-*, FU-QES-*, FU-G-ALIAS-5-TEST-PINS, FU-SRD-*, FU-SSF-*, FU-KJK-MORE-PANEL-LOCATOR, FU-BOARD-PROGRAMME-STATUS-SOURCE, FU-WORKFLOW-TEMPLATE-TOOLS) and the status re-check FU-STATUS-STORE-FRAME-RECHECK (SWP-STORE-FRAME reads in progress until its stale NOT_FOUND check is replaced) and the defects the research of 2026-12-04 found (FU-REVIEW-REQUEST-CONSENT, FU-SOCIAL-PUBLISHED-ON-ALL-FAILED, FU-MKT-BRIEF-NOT-STORED, FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT, FU-LEAD-FORM-DUPLICATE-RULE, FU-PLAN-STALE-PREMISES); D-405 (a) done in docs wave P40: the 12 coverage and 5 principle packets the owner accepted are follow-up rows with R&D needed, each with dependencies and a definition of done (RED and GREEN for 14; for three the R&D record must name the failing check first); none is released (D-398 and D-403 hold); generated-file checks not in CI (FU-TIMELINE-CHECK-IN-CI, FU-ROADMAP-PROGRAMME-STATUS-CHECK): through R&D first where the ledger says needed (D-398) | web, server, gate | ledger follow-ups | R&D record per cluster, then build |
 | 8 | Proof owed: the server lane returns sent back on 2026-12-03 by reviews read and not run (P441, P443, P444, LEGAL-OWNERSHIP, POOL-CONTENTION, IA-012 A); each is re-run at its next returned head. P443 R3 must keep P161's tools-withheld gate | any | each review on #273 says "read, not run" | re-run the packet proof at the returned head (`LIVE-PROOF-RUNBOOK.md`) |
 
@@ -54,7 +54,7 @@ accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover); the next tick is pending for 2026-12-04T23:31Z and re-arms every 120 minutes (each tick is a new task id; find the pending one by name): each tick first schedules
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover); the next tick is pending for 2026-12-05T11:31Z (checked with list_triggers on 2026-12-05) and re-arms every 120 minutes (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
@@ -110,8 +110,8 @@ only this file.**
    (IA-012 A R9, and R3 of P441, P443, P444, LEGAL-OWNERSHIP, then POOL-CONTENTION R2); JOURNEYS-GREEN: R&D done
    (RND-N, nine packets in order, section 6); CATALOG-GAPS (#446), F4 (#454) and K3, K4 (#452) merged; K2 (#461) and B1
    (#460) merged, the live run records them (resume row 1); CATALOG-1 closed and SWP-STORE-FRAME merged (#471); the review
-   minors merged (#462, #463); five child packets of 2026-12-04 merged (#467, #469, #470 part 1, #471, #472), then #474 (docs wave P39), #475 (the G-ALIAS-5 pending-wave fix) and #473 (SWP-STORE-OPS-WEB); #476 (SALES-ORDERS-TAB) left the merge queue on guard G-ALIAS-5 and goes again after docs wave P40 (resume row 2); the two owner-defect fixes are hardened and in delta review (resume row 3); QUICK-SALE-WEB is next for the web lane;
-   V1-GENOME-SURFACES-REVENUE web half merged (#445); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; waits for OQ-AUDIT-ADMIN-R0-FIXTURE) and for
+   minors merged (#462, #463); five child packets of 2026-12-04 merged (#467, #469, #470 part 1, #471, #472), then #474 (docs wave P39), #475 (the G-ALIAS-5 pending-wave fix) and #473 (SWP-STORE-OPS-WEB); docs wave P40 merged (#477, `4fb162609`) and SALES-ORDERS-TAB merged (#476, `004acce85`, 2026-12-05T09:47:43Z); the lane split D-408 is resume row 2; the two owner-defect fixes are hardened and in delta review (resume row 3); the web slices of the live journeys are in the ledger under D-408 (resume row 1);
+   V1-GENOME-SURFACES-REVENUE web half merged (#445); R&D done for FU-AUDIT-DECISIONS-ADMIN-SCOPE (RND-O; OQ-AUDIT-ADMIN-R0-FIXTURE answered yes by D-409) and for
    FU-KEY-DIRECT-GATEWAY-METERING (RND-P; three server packets after P443 R3), both for the server lane; the review follow-ups in the ledger, each through R&D first (D-398).
 5. **Owner's machine (not reachable from the second account; the owner relays, uses a session of their own account, or shares the KEYFLOWOS folder with this account through Remote Control so this session can attach it, which the owner chose on 2026-12-04 for the deploy bootstrap):** the Remote Control session `session_01TnVBvFZiFvLXoVVSxdintS` ("KEYFLOWOS ops (owner PC)",
    environment `env_01EEJmDXNJZhPzGEiNYc1JRG`); send tasks with `send_message`, read results with `list_events`. It asks
@@ -215,8 +215,9 @@ only this file.**
 
 ## 2. Rulings not yet on main
 
-D-408 (owner, 2026-12-05, lane split by layer; #273 7436053235) is recorded in `BUILD-MAP-001.md` on branch
-`docs/v1-docs-p41` (docs wave P41) and reaches main with it. Everything to D-407 is on main.
+D-408 (owner, 2026-12-05, lane split by layer; #273 7436053235) and D-409 (owner, 2026-12-05, "B&C. All
+recommended": 16 owner questions answered as recommended; #273 7436361548) are recorded in `BUILD-MAP-001.md` on
+branch `docs/v1-docs-p41` (docs wave P41) and reach main with it. Everything to D-407 is on main.
 
 ## 3. Work in flight (what git on main cannot show)
 
@@ -249,41 +250,32 @@ How every proof was run is in `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.
 ## 4. Open questions waiting for the owner (ask together)
 
 The list is `owner_queue` in `WORK-LEDGER.json` (status `open`); `NEXT.md` prints it. Under D-399 every question with
-a default took it. Open on 2026-12-04 (63 in the ledger; every one below is still open):
+a default took it. Open on 2026-12-05 (47 in the ledger after D-409; the bullets below list the open ones and the recent answers):
 - **With no default (facts only the owner has, asked in the private fielding form):** OQ-HB-03 (counsel and
-  advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings),
+  advisers), OQ-HB-10, OQ-HB-11, OQ-HB-12 (operating facts and starting data), OQ-STATE-19 (two production settings; on 2026-12-05 the owner said the
+  facts are not known to them, and the Claude lane recommends treating both RR packets as P0 until shown otherwise; open),
   OQ-SPEND-BATCH4 (spend-approval facts; blocks V1-E4-POLICY-STATES).
-- **Answered 2026-12-04 by D-404 (OWNER-DIR-OQ-BATCH-2026-12-04, #273 7410377580), 15 questions:** OQ-KJK-K2-RAIL-LINK
-  (a), OQ-BDI-REBOOK-RELEASE and OQ-BDI-CANCEL-OPEN-DEPOSIT (the defaults), OQ-ALIAS-01 to OQ-ALIAS-04 (the defaults,
-  04 restricted to the write set), OQ-B1-TAX-STOCK (a), OQ-TG18H-KEY-LEG (a) of the private brief, OQ-KPB-01 and 02 yes,
-  OQ-KPB-03 no, OQ-BPM-01 to 03 yes. Earlier answers (D-401, D-402) are in the ledger rows.
-- **Open (2026-12-04):** OQ-AUDIT-ADMIN-R0-FIXTURE (one fixture line of a Release 0 bound suite; until ruled the
-  packet does not start), OQ-RND-P-01 (one AI action, one charge) and OQ-RND-P-02 (background AI work at a limit); the
-  last two have defaults that permit spend, so they wait for the owner and block packet B of RND-P (packet A, the
+- **Answered 2026-12-05 by D-409 (OWNER-DIR-OQ-BATCH-2026-12-05, #273 7436361548, "B&C. All recommended"), 16
+  questions, each as recommended:** OQ-TG18C-TITLE-MANIFEST, OQ-AUDIT-ADMIN-R0-FIXTURE, OQ-R0-RACE-BARRIER-MECHANICS,
+  OQ-IDENTITY-RACE-WAIT and OQ-TLP-D11-BOUND yes (each one r0_register AMEND row in its packet); OQ-IA012-HUMAN-ROUTE
+  and OQ-IA012-LOOP-SENDS as the private brief recommends; OQ-SALES-ORDERS-WRITE-ACTIONS keep; OQ-CONTACT-BIRTHDAY-FIELD
+  yes; OQ-QUOTE-EDIT-AFTER-SEND drafts only (expiry extension excepted); OQ-QUOTE-SEND-REMOVED-CUSTOMER refuse with a
+  message; OQ-STORE-STOCK-COUNT low stock only; OQ-SOW-ORDER-CURRENCY the order's currency; OQ-BPM-PAYLINK-HOSTS own
+  origins and named providers; OQ-KPB-NEXT-DAY the coming Friday; OQ-GUARD-BRIEFING-CARD no card in v1. New
+  follow-ups: FU-CONTACT-BIRTHDAY-FIELD, FU-STORE-STOCK-COUNT-LOW-ONLY, FU-QUOTE-EDIT-DRAFTS-ONLY,
+  FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER. Noted with it: for GATE-OWNER-TEST the owner will run the journeys.
+  Earlier answers (D-401, D-402, D-404) are in the ledger rows.
+- **Open (2026-12-04):** OQ-RND-P-01 (one AI action, one charge) and OQ-RND-P-02 (background AI work at a limit); the
+  both have defaults that permit spend, so they wait for the owner and block packet B of RND-P (packet A, the
   census, may proceed once P443 R3 is merged). The site-level detail of RND-P is in a private brief with the owner
   (`RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md`), not in the repository.
-- **Open, new with docs wave P40 (nothing is admitted or released until the owner rules; each recommendation is
-  advice only):** OQ-QUOTE-SEND-REMOVED-CUSTOMER (sending a quote whose customer can no longer be contacted;
-  recommended: refuse with a plain reason, the draft stays editable), OQ-QUOTE-EDIT-AFTER-SEND (which quote states
-  accept edits; recommended: drafts only, extending the expiry excepted, which also removes Edit from the row menu for
-  sent and rejected quotes), OQ-SALES-ORDERS-WRITE-ACTIONS (until ruled Sales > Orders stays as built in #476, with
-  the store list's write actions, each refused by the server without the scope; the restrictive option is a read-only
-  view; recommended: keep), OQ-CONTACT-BIRTHDAY-FIELD (until ruled stored birthdays are kept and the form does not
-  set one; recommended: a proper field, as its own small packet).
-- **Open, process and review questions of 2026-12-04:** OQ-R0-RACE-BARRIER-MECHANICS, OQ-TLP-D11-BOUND,
-  OQ-IDENTITY-RACE-WAIT, OQ-KPB-NEXT-DAY, OQ-GUARD-BRIEFING-CARD, OQ-WORKFLOW-TEMPLATE-TOOLS, OQ-BPM-PAYLINK-HOSTS,
-  OQ-ALIAS2-01, OQ-ALIAS2-02 (blocks V1-STATUS-RECORDED-DELIVERY part 2), OQ-SOW-ORDER-CURRENCY.
+- **Open, process and review questions of 2026-12-04:** OQ-WORKFLOW-TEMPLATE-TOOLS, OQ-ALIAS2-01, OQ-ALIAS2-02
+  (blocks V1-STATUS-RECORDED-DELIVERY part 2).
 - **Open, priority arenas and alignment audits (D-407; each restrictive until ruled; detail private, with the
   owner):** OQ-A1-R0, OQ-A1-MKT-00, OQ-A1-R1 to R4 (Arena 1); OQ-A2-01 to 07 (Arena 2; OQ-A2-02 touches the v1 launch
   track); OQ-ALA-R1, R3, R4, R8, R9 and OQ-ALB-01 to 03 (alignment audits).
-- **Open, from the IA-012 R9 private brief (with defaults; detail in the brief):** OQ-IA012-LOOP-SENDS (blocks
-  IA-012-B) and OQ-IA012-HUMAN-ROUTE (blocks FU-IA012-HUMAN-ROUTE-UNPINNED).
 - **Open from docs wave P31 (with defaults):** OQ-E3-01 to OQ-E3-05, OQ-E4-01 to OQ-E4-04, OQ-KMA-01 to OQ-KMA-04;
   and OQ-GENOME-F7 (private D-233 display question, owner call).
-- **Open, new with D-402:** OQ-TG18C-TITLE-MANIFEST (may the amended Release 0 case change its title and manifest
-  string; restrictive default holds: untouched, R9 stops if the proof needs either; it does not block R9). The private
-  brief `IA-012-R9-PACKET-A-FIX-BRIEF.md` as first handed over recommended amending the retitled cases too; D-402
-  rules the narrower reading (TG-18c only), and the brief was corrected and sent again.
 - **Standing rule for a new question with a default, until the owner answers:** a default that restricts holds now
   and a returning packet is reviewed against it; a default that permits or adds something waits. `NEXT.md` prints a
   count "on their default until ruled"; read it with this rule.
@@ -295,8 +287,6 @@ a default took it. Open on 2026-12-04 (63 in the ledger; every one below is stil
 - **Lesson (2026-12-04):** a record about an open gap is reviewed by the security lens BEFORE its
   branch is pushed; site-level detail of an open gap goes to a private brief held by the owner, and the public
   ledger never says where such detail was. A public branch cannot be unpublished; a rebuild only removes the ref.
-- **OQ-STORE-STOCK-COUNT** (from M219): the store cart names the exact stock count at the cap, also for
-  well-stocked products. Recommended: show the number only for low stock, as the product grid does.
 - **OQ-PROOF-MUTATED-TIMEOUT** (from M214): a proof stopped by its timeout once the defect is restored still counts
   LIVE. Recommended: treat it as HARNESS unless the manifest declares the timeout as the expected failure.
 - **Owner actions that follow D-399 answers:** OQ-RND-F-02 (turn on private vulnerability reporting in the repository

@@ -1542,7 +1542,7 @@
    "stage": "claimed",
    "waiting_on": "claude",
    "branch": "pkt/V1-CLAIM-LOOP-WEB",
-   "head": null,
+   "head": "1c9db860c",
    "evidence": [
     "#273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408: CLAIM-LOOP (lane both) is cut into its server and web halves; this row is the web half",
     "V1-STATUS reads CLAIM-LOOP in progress (code-commit-one-side+partial, server-side evidence a3204575, missing side: web); journey H3 red at e2e-live run 47450606132 (main 4fb162609)",
@@ -1611,7 +1611,8 @@
    "head": null,
    "evidence": [
     "#273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408",
-    "journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609); plan depends_on QUICK-SALE-SERVER, NAV-A1, SALES-ORDERS-TAB, WEDGE-HIDE-STORE"
+    "journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609); plan depends_on QUICK-SALE-SERVER, NAV-A1, SALES-ORDERS-TAB, WEDGE-HIDE-STORE",
+    "plan dependency SALES-ORDERS-TAB merged in PR #476 (004acce85); V1-STATUS still reads it in progress until its G7 check is re-done (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD), so QUICK-SALE-WEB does not read ready in V1-STATUS yet"
    ],
    "blocked_by": [],
    "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); builds against the QUICK-SALE-SERVER contract in the plan and posts the exact server gap it finds on #273 (row V1-QUICK-SALE-SERVER); meets guard G-ALIAS-5 at its merge as SALES-ORDERS-TAB did (FU-G-ALIAS-5-JOURNEY-HELD)",
@@ -4351,7 +4352,7 @@
    "size": "S",
    "priority": "P2",
    "source": "V1-GUARD-KEY-TOOL-SIGHT reviews (#273 7414182037), 2026-12-04",
-   "note": "needs OQ-GUARD-BRIEFING-CARD"
+   "note": "needs OQ-GUARD-BRIEFING-CARD; owner answer D-409 (#273 7436361548): no replacement card in v1"
   },
   {
    "status": "todo",
@@ -4379,7 +4380,7 @@
    "size": "XS",
    "priority": "P3",
    "source": "V1-FU-KEY-PASTE-BOX-MINORS reviews (#273 7413675267), 2026-12-04",
-   "note": "needs OQ-KPB-NEXT-DAY"
+   "note": "needs OQ-KPB-NEXT-DAY; owner answer D-409 (#273 7436361548): the coming Friday (2 days) (FU-KPB-NEXT-DAY)"
   },
   {
    "status": "todo",
@@ -4421,7 +4422,7 @@
    "size": "XS",
    "priority": "P2",
    "source": "V1-FU-BOOKING-PAY-METHOD-MINORS reviews (#273 7413513814), 2026-12-04",
-   "note": "needs OQ-BPM-PAYLINK-HOSTS (custom-domain storefronts)"
+   "note": "needs OQ-BPM-PAYLINK-HOSTS (custom-domain storefronts); owner answer D-409 (#273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)"
   },
   {
    "status": "todo",
@@ -5592,6 +5593,61 @@
     "state": "needed"
    },
    "note": "same class as FU-REPORTS-ZONED-RANGE-SERVER (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md section 6); its own fix still needs R&D"
+  },
+  {
+   "id": "FU-CONTACT-BIRTHDAY-FIELD",
+   "title": "A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already use a stored birthday",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "owner answer D-409 (#273 7436361548), 2026-12-05, OQ-CONTACT-BIRTHDAY-FIELD",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "its R&D record says whether the server needs a change; if it does, that half is a FU-CONTACT-BIRTHDAY-FIELD-SERVER follow-up for the server lane (D-408). Builds after FU-CONTACT-EDIT-DOOR merges"
+  },
+  {
+   "id": "FU-STORE-STOCK-COUNT-LOW-ONLY",
+   "title": "The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line at the cap says \"No more in stock\"",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "owner answer D-409 (#273 7436361548), 2026-12-05, OQ-STORE-STOCK-COUNT",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QUOTE-EDIT-DRAFTS-ONLY",
+   "title": "Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit on sent and rejected quotes",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "owner answer D-409 (#273 7436361548), 2026-12-05, OQ-QUOTE-EDIT-AFTER-SEND",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "after FU-QUOTE-EDIT-SAVE merges (it adds Edit on the draft's detail only)"
+  },
+  {
+   "id": "FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER",
+   "title": "A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure requested) is refused with a plain reason; the draft stays editable",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "owner answer D-409 (#273 7436361548), 2026-12-05, OQ-QUOTE-SEND-REMOVED-CUSTOMER",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "server lane under D-408; the web shows the server's reason (FU-QUOTE-EDIT-SAVE shows a refusal's reason), so a web half is needed only if the R&D record finds one"
   }
  ],
  "owner_queue": [
@@ -5791,7 +5847,8 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "open",
+   "note": "2026-12-05 (#273 7436361548, noted with D-409, not an answer): the owner does not know the two production facts. The Claude lane recommends treating RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT as P0 until shown otherwise; the decision stays open"
   },
   {
    "id": "OQ-STATE-20",
@@ -6465,7 +6522,8 @@
    "default": "show the number only for low stock, as the grid does; well-stocked lines say \"No more in stock\" at the cap",
    "blocking": [],
    "source": "PR #428 security review (low)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): show the number for low stock only, as the grid does (follow-up FU-STORE-STOCK-COUNT-LOW-ONLY)"
   },
   {
    "id": "OQ-IA012-D389-SCOPE",
@@ -6582,7 +6640,8 @@
    "default": "restrictive, holds now, so IA-012 A R9 is not blocked: title and manifest stay untouched; R9 stops and asks only if the proof needs either changed",
    "blocking": [],
    "source": "P28 security review",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the amended case's title and its manifest string may change to match the amended assertion, as one r0_register AMEND row"
   },
   {
    "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
@@ -6592,7 +6651,8 @@
     "FU-AUDIT-DECISIONS-ADMIN-SCOPE"
    ],
    "source": "RND-O section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes to both, as recommended: that one fixture line only, with an r0_register AMEND row, reviewed like code and proof:release0 run by the packet; and the new manifest"
   },
   {
    "id": "OQ-RND-P-01",
@@ -6637,24 +6697,26 @@
    "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): option (a) of the private R9 brief; unblocks IA-012-A R9"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-IA012-LOOP-SENDS",
    "question": "IA-012 B: scope question under D-389 (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
    "default": "pin in Packet B",
    "blocking": [
     "IA-012-B"
    ],
-   "source": "IA-012 R9 private brief, 2026-12-04"
+   "source": "IA-012 R9 private brief, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): as recommended in the private brief"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-IA012-HUMAN-ROUTE",
    "question": "Which route is the one human-called route of D-402 (9)(i)? (detail in the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md)",
    "default": "phone-voice outbound is the human-called route",
    "blocking": [
     "FU-IA012-HUMAN-ROUTE-UNPINNED"
    ],
-   "source": "IA-012 R9 private brief, 2026-12-04"
+   "source": "IA-012 R9 private brief, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): as recommended in the private brief"
   },
   {
    "status": "open",
@@ -6919,36 +6981,40 @@
    "answer": "D-404 (owner, 2026-12-04, Claude lane session; #273 7410377580): the default: option D, restricted to commits that touch a path in the packet's write set"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-R0-RACE-BARRIER-MECHANICS",
    "question": "May the two Release 0 bound V1-FU-BLUEPRINT-CONCURRENT-SEED race cases (onboarding-manual-complete) change mechanics only: find the waiter by lock mode instead of Prisma SQL text, and raise each case timeout to its computed budget, with titles, assertions and the manifest unchanged, as one r0_register AMEND row?",
    "default": "restrictive until ruled: the file stays untouched and wholly on both censuses' allow-lists. Recommended answer: yes",
    "blocking": [],
-   "source": "RND-G pass 2 section P2.6 (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md), 2026-12-04"
+   "source": "RND-G pass 2 section P2.6 (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md), 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: mechanics only (waiter found by lock mode, timeouts raised to the computed budget), titles, assertions and manifest unchanged, one r0_register AMEND row"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-IDENTITY-RACE-WAIT",
    "question": "May the Release 0 bound identity-boundary bare-flag logout marker case wait until writtenBy + 2 (instead of + 1) so it clears logoutRevocationCutoff's 1 s margin under CI load, as one r0_register AMEND row?",
    "default": "no change until ruled. Recommended answer: yes",
    "blocking": [],
-   "source": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE, 2026-12-04"
+   "source": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the case waits until writtenBy + 2, one r0_register AMEND row"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-KPB-NEXT-DAY",
    "question": "On a Wednesday, does \"next friday\" in a pasted message mean the coming Friday (2 days) or the following week's (9 days)?",
    "default": "the coming day, except after \"this <day>\" was refused. Recommended: the default",
    "blocking": [],
-   "source": "FU-KPB-NEXT-DAY, 2026-12-04"
+   "source": "FU-KPB-NEXT-DAY, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): the coming Friday (2 days) (FU-KPB-NEXT-DAY)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-GUARD-BRIEFING-CARD",
    "question": "After K7 the morning briefing has no bookings card that can show in v1. Should v1 get a replacement card (for example a calendar-utilisation card on a module the business can see)?",
    "default": "no new card until ruled; a quiet business may get an empty briefing",
    "blocking": [],
-   "source": "FU-GUARD-BRIEFING-BOOKINGS-CARD, 2026-12-04"
+   "source": "FU-GUARD-BRIEFING-BOOKINGS-CARD, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): no replacement card in v1"
   },
   {
    "status": "open",
@@ -6959,12 +7025,13 @@
    "source": "FU-WORKFLOW-TEMPLATE-TOOLS, 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-BPM-PAYLINK-HOSTS",
    "question": "Which hosts may a booking pay link point to: only the app's own origins and named providers, or also businesses' custom-domain storefronts?",
    "default": "the current pattern stays until ruled",
    "blocking": [],
-   "source": "FU-BPM-PAYLINK-HOSTS, 2026-12-04"
+   "source": "FU-BPM-PAYLINK-HOSTS, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)"
   },
   {
    "status": "open",
@@ -7153,52 +7220,58 @@
    "source": "alignment audit B of the workforce census (private, with the owner), 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-TLP-D11-BOUND",
    "question": "Two Release 0 bound race cases (d11-sibling-writes D11-S14 and D11-S15) are short of their worst-case wait. May their timeouts be raised (mechanics only, titles and assertions unchanged, one r0_register AMEND row)?",
    "default": "restrictive until ruled: the file stays untouched. Recommended answer: yes, ruled together with OQ-R0-RACE-BARRIER-MECHANICS",
    "blocking": [],
-   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204"
+   "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the two timeouts are raised, mechanics only, titles and assertions unchanged, one r0_register AMEND row"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-SOW-ORDER-CURRENCY",
    "question": "Store order screens print money in the currency stored on the order. Should they use the currency in the business settings instead?",
    "default": "restrictive until ruled: no change, the screens keep printing the currency stored on the order. Recommended answer: keep it (D-13: one currency per business, so the two agree)",
    "blocking": [],
-   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926"
+   "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): the currency stored on the order (as built; no change)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-QUOTE-SEND-REMOVED-CUSTOMER",
    "question": "What should a manual send or a mark-as-sent do when the quote's customer can no longer be contacted (removed, opted out, or erasure requested)?",
    "default": "restrictive until ruled: no change; nothing is admitted or released until the owner rules. Recommended answer: refuse with a plain reason; the draft stays editable",
    "blocking": [],
-   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04"
+   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): refuse, with a message; the draft stays editable (follow-up FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-QUOTE-EDIT-AFTER-SEND",
    "question": "Which quote states should accept edits: drafts only (extending the expiry excepted), or more? Today the quote list's row menu offers Edit on quotes that are not accepted and not invoiced; the new detail button offers it on drafts only. A yes to drafts-only also removes Edit from the row menu for sent and rejected quotes. Detail in RND-QUOTE-EDIT-SAVE.",
    "default": "restrictive until ruled: no change; nothing is admitted or released until the owner rules. Recommended answer: drafts only, extending the expiry excepted",
    "blocking": [],
-   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04"
+   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): drafts only, extending the expiry excepted (follow-up FU-QUOTE-EDIT-DRAFTS-ONLY)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-SALES-ORDERS-WRITE-ACTIONS",
    "question": "Sales > Orders carries the store list's write actions (status, cancel, refund, complete offline), each guarded by the server. Keep them, or make the Sales view read-only?",
    "default": "in force until ruled: the tab stays as built in PR #476, so the write actions are offered and the server refuses each one without the scope; nothing further is admitted or released until the owner rules. The restrictive option is a read-only Sales view. Recommended answer: keep them",
    "blocking": [],
-   "source": "SALES-ORDERS-TAB RETURN #273 7424868990"
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): keep the write actions (as built in PR #476)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-CONTACT-BIRTHDAY-FIELD",
    "question": "Should a customer's birthday be a proper field of the customer form? The reminders read a stored birthday, and since the contact hardening round the form no longer offers it as a free custom field.",
    "default": "restrictive until ruled: stored birthdays are kept and the form does not set one; nothing is admitted or released until the owner rules. Recommended answer: yes, as its own small packet",
    "blocking": [],
-   "source": "FU-CONTACT-EDIT-DOOR hardening round at b6cf48635 (RND-CONTACT-EDIT-DOOR section 13), 2026-12-04"
+   "source": "FU-CONTACT-EDIT-DOOR hardening round at b6cf48635 (RND-CONTACT-EDIT-DOOR section 13), 2026-12-04",
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes, a proper field of the customer form (follow-up FU-CONTACT-BIRTHDAY-FIELD)"
   }
  ]
 }
