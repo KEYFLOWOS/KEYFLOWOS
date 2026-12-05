@@ -1383,12 +1383,21 @@
   },
   {
    "id": "SALES-ORDERS-TAB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "ced35490b",
+   "checked_on": "2026-12-05",
+   "batch": "docs wave P42 (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD)",
+   "missing": null,
+   "note": "Re-done after the merge; replaces the PARTIAL recorded before the merge in docs wave P40 (checked at aeb66eb44, kept in git history). The Orders tab on /app/commerce, its store gate (D-263, D-300) and the unit tests SOT-01 to SOT-18 (apps/web/src/app/app/commerce/__tests__/sales-orders-tab.test.tsx) are on main by wave v1-sales-orders-tab, PR #476, merge 004acce85 (reviewed head e4a170ece, two reviews CONFIRMED, RETURN #273 7424868990); read on main, tests not executed by this check. The definition of done's journey G step 'order shows in Sales > Orders' (G7) is green at both widths in both jobs at e2e-live run 47506069894 on main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json in docs wave P41. The census also gives this packet journey step L5 (with QUICK-SALE-WEB), which the definition of done does not name and which stays red until a quick sale shows in Sales > Orders and Money in (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD); until then status.mjs reads the packet in progress (+journey-red), as its rules say."
+  },
+  {
+   "id": "QUICK-SALE-WEB",
    "verdict": "PARTIAL",
-   "checked_at_main": "aeb66eb44",
-   "checked_on": "2026-12-04",
-   "batch": "docs wave P40 (G-ALIAS-5 on the merge queue commit of PR #476)",
-   "missing": "the merge itself (nothing of the packet is on main at aeb66eb44), and the definition of done's journey G step \"order shows in Sales > Orders\" green at both widths in a recorded e2e-live run on main after the merge. Follow-up: FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
-   "note": "Recorded before the code is on main. The Orders tab, its store gate (D-263, D-300) and the unit tests SOT-01 to SOT-18 are delivered by wave/v1-sales-orders-tab (PR #476, reviewed head e4a170ece0d077af2fd0a7ec1cad22713ee31b43, two reviews CONFIRMED) and are not on main at checked_at_main. Why now: on the merge queue commit of PR #476 (run 47440881634) the packet derived done from the wave and was held in progress by its journey step, which the census records red at a run older than the delivery, so guard G-ALIAS-5 fired and the queue removed the PR; no journey run on main can exist before the merge. Re-do this check as VERIFIED, or keep it PARTIAL, once a live run on main after the merge is recorded in the step census. The rule itself is FU-G-ALIAS-5-JOURNEY-HELD."
+   "checked_at_main": "ced35490b",
+   "checked_on": "2026-12-05",
+   "batch": "docs wave P42 (G-ALIAS-5 at the merge of the QUICK-SALE-WEB wave)",
+   "missing": "the merge itself (nothing of the packet is on main at ced35490b), and the definition of done's journey L spec green at 375px and 1440px under KEY_DISABLED in a recorded e2e-live run on main after the merge (steps L1 to L7). Two steps need work outside this packet's write set: L3 needs server work (the quick-sale answer's order carries no invoiceId; #273 7436681134, row V1-QUICK-SALE-SERVER), and L5 needs a web fix (Money in lists only hand-recorded payments through isManualPayment, which hides a quick_sale_ payment). Follow-up: FU-QUICK-SALE-WEB-JOURNEY-L-RECORD",
+   "note": "Recorded before the code is on main, as for SALES-ORDERS-TAB in docs wave P40. The + New > Quick sale entry behind the store gate (D-263, D-300), the one-confirm sale showing the business tax as the server records it, the WhatsApp and QR receipt and the unit tests QSW-01 to QSW-17 are delivered by branch pkt/V1-QUICK-SALE-WEB (reviewed head 7e0ee5473f26297bfeb6a3c01f79d7d4becbab03, two reviews CONFIRMED, RETURN #273 7436939591) and are not on main at checked_at_main. Why now: at the merge of its wave the packet derives done from its commit subjects and is held in progress by journey L, which the census records red at a run older than the delivery, so guard G-ALIAS-5 fires (FU-G-ALIAS-5-JOURNEY-HELD); no journey run on main can exist before the merge. Re-do this check as VERIFIED, or keep it PARTIAL naming what is red, once a live run on main after the merge is recorded in the step census."
   }
  ],
  "g_alias_5_acknowledged": [

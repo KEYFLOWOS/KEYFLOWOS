@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "263cb2116630cfe3d770478616f5e3b3639a692d"
+  "v1_main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8"
  },
  "actions": {
   "claude": {
@@ -10,49 +10,37 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "re-do the SALES-ORDERS-TAB check now that G7 is green (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); record the next live run after each wave; then e2e-live joins the gating verdict"
-    },
-    {
-     "id": "V1-FU-CONTACT-EDIT-DOOR",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "delta reviews of both lenses at b6cf48635, RETURN on #273, then a wave PR. Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD"
-    },
-    {
-     "id": "V1-FU-QUOTE-EDIT-SAVE",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND"
+     "next_action": "after docs wave P42 merges: wave QUICK-SALE-WEB (L1, L2, L4, L6, L7; L3 waits on V1-QUICK-SALE-SERVER, L5 on a Money in fix) and CLAIM-LOOP-WEB (H3); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); G9 (V1-SWP-STORE-FRAME-R2); record the next live run after each wave; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-CLAIM-LOOP-WEB",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "build on the branch against the CLAIM-LOOP server contract in the plan (tests first, two lens reviews); waves only after DECIMALS-SERVER merges: NEXT.md holds the CLAIM-LOOP web half NOT READY until then (JOURNEYS-GREEN)"
+     "stage": "returned",
+     "next_action": "wave after docs wave P42 merges (its plan note releases the DECIMALS-SERVER hold for this web half only): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main (H3). Follow-ups FU-CLW-*"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)"
+     "stage": "returned",
+     "next_action": "waits: waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then); keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave)"
     },
     {
      "id": "V1-QUICK-SALE-WEB",
      "priority": "P0",
-     "stage": "ready",
-     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); builds against the QUICK-SALE-SERVER contract in the plan and posts the exact server gap it finds on #273 (row V1-QUICK-SALE-SERVER); meets guard G-ALIAS-5 at its merge as SALES-ORDERS-TAB did (FU-G-ALIAS-5-JOURNEY-HELD)"
+     "stage": "returned",
+     "next_action": "wave after docs wave P42 merges (its PARTIAL check lets guard G-ALIAS-5 pass at the merge): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main and re-do the check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-ups FU-QSW-*"
     },
     {
      "id": "V1-SWP-STORE-FRAME-R2",
      "priority": "P0",
-     "stage": "ready",
+     "stage": "claimed",
      "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
     },
     {
      "id": "V1-VAT-BASICS-WEB",
      "priority": "P0",
-     "stage": "ready",
-     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3: JOURNEYS-GREEN, V1-CLAIM-LOOP-WEB and V1-FU-E2E-H1-F1-REGRESSION hold them); builds against the VAT-BASICS server contract in the plan on its branch, and waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)"
+     "stage": "claimed",
+     "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: the plan's dependency edges keep the VAT-BASICS web half from waving until then (JOURNEYS-GREEN)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -94,7 +82,7 @@
      "id": "V1-QUICK-SALE-SERVER",
      "priority": "P0",
      "stage": "ready",
-     "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it"
+     "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it; include the L3 gap posted on #273 7436681134 (the quick-sale answer's order carries no invoiceId)"
     },
     {
      "id": "P441",
@@ -532,6 +520,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-CLAIM-LOOP-CHECK-REDO",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
@@ -597,7 +590,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+    "id": "FU-QUICK-SALE-WEB-JOURNEY-L-RECORD",
     "priority": "P1",
     "state": "not_needed"
    },
@@ -647,6 +640,11 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-BRANCH-P41-CENSUS-DELETE",
+    "priority": "P2",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-CAL-DRAWER-REFRESH",
     "priority": "P2",
     "state": "needed"
@@ -662,6 +660,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-CED-LATE-CLOSE-TEST",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CED-LINK-SCHEME",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-CED-SERVER-CLEAR-INTERNAL-NOTE",
     "priority": "P2",
     "state": "needed"
@@ -670,6 +678,21 @@
     "id": "FU-CHILD-BRIEF-AGENT-CONTROL",
     "priority": "P2",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-CLW-DISMISS-NETWORK-COPY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CLW-GATEWAY-5XX-UNKNOWN",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CLW-UNKNOWN-REREAD-PAYMENTS",
+    "priority": "P2",
+    "state": "needed"
    },
    {
     "id": "FU-CONTACT-BIRTHDAY-FIELD",
@@ -753,6 +776,31 @@
    },
    {
     "id": "FU-QES-TODAY-DRAWER-OPEN-QUOTE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QSW-11B-COMMENT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QSW-HIDDEN-QTY-REASON",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QSW-RATE-STALE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QSW-SWITCH-MIDSEND",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QSW-TAX-COMMENT",
     "priority": "P2",
     "state": "needed"
    },
@@ -1185,8 +1233,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 25,
-  "follow_ups_todo": 223,
+  "in_flight_open": 23,
+  "follow_ups_todo": 235,
   "owner_open": 48
  }
 }

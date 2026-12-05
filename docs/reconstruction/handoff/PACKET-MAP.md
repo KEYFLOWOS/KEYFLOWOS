@@ -31,10 +31,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K6 | 39 | 2 | 37 |
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
-| lane: docs | 53 | 9 | 44 |
-| lane: gate | 69 | 5 | 64 |
+| lane: docs | 55 | 10 | 45 |
+| lane: gate | 70 | 5 | 65 |
 | lane: server | 202 | 37 | 165 |
-| lane: web | 139 | 18 | 121 |
+| lane: web | 149 | 18 | 131 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1132,8 +1132,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
+| FU-CLAIM-LOOP-CHECK-REDO | After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names... | M2 | todo | - | - |
 | FU-L-076 | Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.... | M2 | todo | - | - |
-| FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD | SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main i... | M2 | todo | - | - |
+| FU-QUICK-SALE-WEB-JOURNEY-L-RECORD | QUICK-SALE-WEB carries a PARTIAL check recorded before its merge: after its wave merges, record a live run on main in... | M2 | todo | - | - |
 | FU-STATUS-GENOME-ID-ALIAS | Status derivation: plan ids built and merged under another ledger id still read todo, so NEXT.md offers finished work... | M2 | todo | - | - |
 | FU-STATUS-MOOT-PACKETS | The plan has no field for a moot packet: S0-SEC-LANE-DEPLOY (D-394 moot; OQ-S0-SEC-LANE-MOOT answered) reads todo (pr... | M2 | in-progress | - | - |
 | FU-STATUS-PARTIAL-RECHECK | Re-check PLAN-TABLE, FU-REMINDER-HONESTY and FU-STORE-ORDERS-MONEY-SCOPE in V1-VERIFICATION.json at current main (the... | M2 | todo | - | - |
@@ -1151,6 +1152,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | NETWORK-RANKING-INVARIANTS | Business-network ranking is explainable and fair, and promotion cannot buy trust | M2 | todo | - | - |
 | FU-AGENTS-SERVER-LANE-START | The server lane takes its work order from #273 and NEXT.md at session start instead of an owner relay | M2 | done | - | - |
 | FU-D405-ACCEPTED-PACKETS | D-405 (a): the owner accepted the evidence pack, whose 12 coverage packets and 5 uncovered-principle packets go into ... | M2 | done | - | - |
+| FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD | SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main i... | M2 | done | - | - |
 | FU-REVIEW-TESTS-TYPECHECK | apps/server/tsconfig.json excludes test files, so a review's 'tsc --noEmit clean' does not cover server tests; only p... | M2 | done | - | - |
 | FU-RNDF-STALE-RAW-NOTE | RND-F-PIPELINE said the docs branch tip still held raw values; no longer true after #425 | M2 | done | - | - |
 | FU-SECRET-SCAN-FIXTURES | The secret scan reads every commit in a PR range, so a fake credential-shaped test fixture in any intermediate commit... | M2 | done | - | - |
@@ -1206,6 +1208,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | JOURNEY-H-BOOKS | Every Books page linked from the Money menu is driven by a journey step or hidden | M2 | todo | - | - |
 | STATUS-ID-ALIAS | status.mjs counts work merged under a ledger alias or inside an admitted wave merge, so plan ids built under another ... | M2 | in-progress | - | - |
 | CANON-TRUTH-LABEL-LINT | Canon and product status lines carry a truth label and a date, checked in CI | M2 | todo | - | - |
+| FU-BRANCH-P41-CENSUS-DELETE | The superseded branch docs/v1-docs-p41-census (2d287cb26) is still on the remote: the cloud session could not delete ... | M2 | todo | - | - |
 | FU-EBUSY-SUPERVISOR-HARNESS | A proof supervisor failure (exit 2, or spawn E2BIG) is labelled VACUOUS when it should be HARNESS | M2 | todo | - | - |
 | FU-EBUSY-WORKER-LOCK-HANG | The worker-lock proof that hung for its 300 s timeout (the cause of the Windows EBUSY) | M2 | todo | - | - |
 | FU-G-ALIAS-5-TEST-PINS | The pending-wave rule of guard G-ALIAS-5 has four lines that no test pins (removing any one fails no test) and two se... | M2 | todo | - | - |
@@ -1502,6 +1505,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CAL-DRAWER-REFRESH | Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload | M2 | todo | - | - |
 | FU-CED-CREATE-WHATSAPP-AUTOFILL | The create door fills the WhatsApp number from the phone without saying so. The edit door now changes both when they ... | M2 | todo | - | - |
 | FU-CED-DRAWER-ANIMATION-PHONE | The record detail drawer chooses its opening animation the way the contact form did before its phone-width fix (the f... | M2 | todo | - | - |
+| FU-CED-LATE-CLOSE-TEST | Contact edit: the guards that let each door close only its own edit (the panel door and the page header door) have no... | M2 | todo | - | - |
+| FU-CED-LINK-SCHEME | Contact links: when a link is changed, accept only web addresses (http and https), as the refusal message already say... | M2 | todo | - | - |
+| FU-CLW-DISMISS-NETWORK-COPY | Money in: a claim's Not yet with no answer shows the transport's raw message: say plainly that the result is unknown ... | M2 | todo | - | - |
+| FU-CLW-GATEWAY-5XX-UNKNOWN | Money in: a claim's Confirm answered by a gateway error (502, 503, 504) says "Not done" although the payment may have... | M2 | todo | - | - |
+| FU-CLW-UNKNOWN-REREAD-PAYMENTS | Money in: when a claim's Confirm gets no answer, only the claims are read again, so a payment that did land is missin... | M2 | todo | - | - |
 | FU-CONTACT-BIRTHDAY-FIELD | A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already us... | M2 | todo | - | - |
 | FU-GUARD-BRIEFING-BOOKINGS-CARD | The morning briefing bookings scan has no card that can show in v1 after K7, so a quiet business can get an empty bri... | M2 | todo | - | - |
 | FU-L-012 | Accountant box: focus after refused send, unclosable while sending, 503 wording | M2 | todo | - | - |
@@ -1518,6 +1526,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-103 | Web error reporting re-cut (sweep S3, old P323): the web Sentry setup never runs; re-cut from main with replay off an... | M2 | todo | - | - |
 | FU-MONEY-TILES-REFUSED-ZERO | Money > Overview: Cash Balance, Overdue and Net Profit still show "TTD 0" on a refused or failed read (older than M22... | M2 | todo | - | - |
 | FU-QES-TODAY-DRAWER-OPEN-QUOTE | The Today record drawer's "Open in Quotes" switches to the Quotes tab and does not open the quote: open the quote it ... | M2 | todo | - | - |
+| FU-QSW-11B-COMMENT | Quick sale test QSW-11b: its comment names the wrong figures and its prices do not round, so the rounding control doe... | M2 | todo | - | - |
+| FU-QSW-HIDDEN-QTY-REASON | Quick sale: a refused quantity in a row the search has filtered out of view leaves Complete sale disabled with no vis... | M2 | todo | - | - |
+| FU-QSW-RATE-STALE | Quick sale: the business tax rate is read once per mount, so a rate changed while the screen is open makes the total ... | M2 | todo | - | - |
+| FU-QSW-SWITCH-MIDSEND | Quick sale: a business switch while a sale is being sent remounts the form, so a sale the first business recorded sho... | M2 | todo | - | - |
+| FU-QSW-TAX-COMMENT | Quick sale: the page comment and the QSW-13 title say the business tax rate is withheld from a member without revenue... | M2 | todo | - | - |
 | FU-QUOTE-EDIT-DRAFTS-ONLY | Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit o... | M2 | todo | - | - |
 | FU-SOT-FAILED-READ-EMPTY-LIST | A failed orders read is shown as an empty list ("No orders found") on the store page and on Sales > Orders: show a fa... | M2 | todo | - | - |
 | FU-SOT-STALE-ROWS-ON-SWITCH | The store orders list keeps the previous business's rows after a business switch made in another browser tab, until t... | M2 | todo | - | - |
@@ -2739,7 +2752,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-INV-FORM-UX | Invoice forms: line totals visible, client required with a plain message, not-found edit page, no dead template picker | M1 | done | E | 141 (next: SWEEP-RERUN-S4) |
 | SWP-INV-REFUND-UI | Refund a manual payment from the invoice and the Payments hub | M1 | done | E | 140 (next: CLAIM-LOOP, SWEEP-RERUN-S4) |
 | SALES-ORDERS-TAB | Sales > Orders: store orders and quick sales on /app/commerce for businesses that sell products | M2 | in-progress | G, L | 3 (next: KP2-OWNER-OVERVIEW-WEB, QUICK-SALE-WEB) |
-| QUICK-SALE-WEB | + New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR | M2 | todo | L | - |
+| QUICK-SALE-WEB | + New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR | M2 | in-progress | L | - |
 
 ## web: /app/communicate
 
@@ -3349,7 +3362,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | RR-ADMIN-SHELL-SERVER-GATE | /admin pages are refused at the edge without an unexpired admin session cookie (the API stays the authority) | M1 | done | - | - |
 | SWP-CRM-WEB-POLISH | Contacts web: Table view honours the main search; CRM dashboard readable in dark mode with the right group label | M1 | done | C | 77 (next: SWEEP-RERUN-S5) |
 | RR-CHANGE-ORDER-APPROVE-COMMAND | Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a dec... | M2 | todo | - | - |
-| QUICK-SALE-WEB | + New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR | M2 | todo | L | - |
+| QUICK-SALE-WEB | + New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR | M2 | in-progress | L | - |
 | SWP-STORE-FRAME | Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route) | M2 | in-progress | G | 6 (next: KP2-PORTAL-EMBED-WEB, KP2-PORTAL-PAUSE-PREVIEW-WEB) |
 | RR-ACTION-UNDERSTANDING-WEB | Web renders KEY proposals from the server's ActionUnderstanding: real block reason, 'done' vs 'verified', confirm vs ... | M2 | todo | K | - |
 
@@ -3370,7 +3383,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-290 of 324 packets left.
+302 of 337 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
