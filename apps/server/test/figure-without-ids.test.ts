@@ -99,6 +99,23 @@ describe('withoutIds: a figure check that an id cannot fail', () => {
     expect(JSON.parse(text)).toEqual({ '<id#1>': 1, '<id#2>': 2, '<id#3>': 3 });
   });
 
+  it('a masked key that collides with a key already in the output fails closed (throws) rather than dropping a value', () => {
+    const cuidA = 'cmibq0x3k0001abcdzq4lh2vd';
+    const cuidB = 'cmibq0x3k0002efghzq4lh2ve';
+    const collision = /withoutIds: masked key .* collides/;
+    // A literal `<id#n>` key in the payload, before or after the id key it collides with.
+    expect(() => withoutIds({ '<id#1>': 7777, [cuidA]: 1 })).toThrow(collision);
+    expect(() => withoutIds({ [cuidA]: 7777, '<id#1>': 1 })).toThrow(collision);
+    expect(() => withoutIds({ [cuidA]: 1, '<id#2>': 7777, [cuidB]: 2 })).toThrow(collision);
+    // An id glued into a key, beside a literal key of the masked form.
+    expect(() => withoutIds({ [`total_${cuidA}`]: 7777, 'total_<id#1>': 1 })).toThrow(collision);
+    // Nested and inside a top-level array: still checked per object.
+    expect(() => withoutIds([{ outputSummary: { [cuidA]: 7777, '<id#1>': 1 } }])).toThrow(collision);
+    // No collision: a literal `<id>` key, and the same `<id#1>` in two different objects, keep every value.
+    expect(JSON.parse(withoutIds({ '<id>': 7777, [cuidA]: 1 }))).toEqual({ '<id>': 7777, '<id#1>': 1 });
+    expect(JSON.parse(withoutIds({ a: { [cuidA]: 7777 }, b: { [cuidB]: 1 } }))).toEqual({ a: { '<id#1>': 7777 }, b: { '<id#1>': 1 } });
+  });
+
   it('a hash is masked only as a 32-, 40- or 64-character hex run with an a-f letter; a figure glued to it, or a long digit run, stays', () => {
     const md5 = 'd41d8cd98f00b204e9800998ecf8427e';
     const sha1 = 'da39a3ee5e6b4b0d3255bfef95601890afd80709';
