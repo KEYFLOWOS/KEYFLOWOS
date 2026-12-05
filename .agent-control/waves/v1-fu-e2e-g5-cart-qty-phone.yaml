@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-g5-cart-qty-phone"
+reviewed_head: "beec73dbc437ffb061cb26fb66a84a0cd69ef398"
+control_room_issue: 273
+packets:
+  - "FU-E2E-G5-CART-QTY-PHONE"
+return_comments:
+  - 7442045862
+reviews:
+  - reviewer_id: "claude-g5-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "beec73dbc437ffb061cb26fb66a84a0cd69ef398"
+  - reviewer_id: "claude-g5-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "beec73dbc437ffb061cb26fb66a84a0cd69ef398"
