@@ -6,6 +6,7 @@ import {
   anonymousContext,
   coveredButtonFindings,
   settle,
+  untilStill,
   type Tenant,
 } from "./journey-helpers";
 import { offeredPaymentMethods } from "./journey-text";
@@ -224,6 +225,8 @@ async function toScheduleStep(page: Page, b: Bookable): Promise<void> {
   await page.getByRole("button", { name: /^add to cart$/i }).filter({ visible: true }).first().click();
   await closeItemDetail(page);
   await page.getByRole("button", { name: /open cart/i }).filter({ visible: true }).first().click();
+  // The cart slides in (cart-drawer.tsx slideUp 300 ms): nothing in it is pressed until it is still (FU-E2E-SWEEP-OPENCART-STILL).
+  await untilStill(page.getByRole("dialog", { name: /shopping cart/i }), "the cart");
   await page.getByRole("button", { name: /proceed to checkout/i }).filter({ visible: true }).first().click();
   await page.getByPlaceholder("John", { exact: true }).fill("Nadia");
   await page.getByPlaceholder("Doe", { exact: true }).fill(`Customer${stamp()}`);
@@ -633,6 +636,8 @@ test.describe("journey F: take bookings", () => {
       await add.click();
       await closeItemDetail(customer);
       await customer.getByRole("button", { name: /open cart/i }).filter({ visible: true }).first().click();
+      // measure's still-box poll can pass while the slide's start is pending (FU-E2E-SWEEP-OPENCART-STILL).
+      await untilStill(customer.getByRole("dialog", { name: /shopping cart/i }), "the cart");
       const proceed = customer.getByRole("button", { name: /proceed to checkout/i }).filter({ visible: true }).first();
       await measure("Proceed to Checkout", proceed);
       await proceed.click();
