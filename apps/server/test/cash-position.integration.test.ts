@@ -247,6 +247,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { withoutIds } from './helpers/without-ids.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -1758,7 +1759,8 @@ describe('W11-RUNWAY-LEDGER-CASH: every runway alarm reads the ledger cash in th
       expect(mirrored.filter((m) => m.type === 'FIN_CASHFLOW_RISK').map((m) => m.detail)).toEqual([counted]);
       commands = await commandRows(ID.bizK);
       expect(commands.length).toBe(1);
-      for (const text of [JSON.stringify(rows[0]), JSON.stringify(mirrored), JSON.stringify(commands)]) {
+      // Ids masked: the rows carry cuids, which can spell 4242. Every other field, at any depth, is checked.
+      for (const text of [withoutIds(rows[0]), withoutIds(mirrored), withoutIds(commands)]) {
         expect(text).not.toMatch(/URGENT|WIRE|4242/);
       }
     } finally {
@@ -2458,7 +2460,7 @@ describe('W11-RUNWAY-BURN-CURRENCY (D-135): runway burn counts business-currency
       const riskInj = await cashRiskRows(bizN2);
       expect(riskInj[0].body).toContain('1 amount held under a label that is not a currency code (label not shown)');
       expect(riskInj[0].evidence).toMatchObject({ otherCurrencyExpensesNotListed: 1 });
-      expect(JSON.stringify(riskInj[0])).not.toMatch(/URGENT|WIRE|4242/);
+      expect(withoutIds(riskInj[0]), 'ids masked: a cuid can spell 4242').not.toMatch(/URGENT|WIRE|4242/);
 
       const mmInj = await moneyMovesRoute(bizN2, ownerN2);
       const moveInj = (mmInj.body ?? []).find((m: any) => m.title === 'Protect cash runway');
