@@ -7,16 +7,26 @@ touched and no provider traffic was sent.
 
 ## Verdict
 
-`settle()` is not a page-loaded signal, and 26 journey steps or helpers treat it as one: they count, read or branch
-once on page state right after it (or right after a navigation) with no web-first wait for the state they read. 16 of
+`settle()` is not a page-loaded signal, and 30 journey steps or helpers treat it as one: they count, read or branch
+once on page state right after it (or right after a navigation) with no web-first wait for the state they read. 17 of
 them can **pass falsely** (an absence read off the loading state, or a branch that skips the check it guards); the
-other 10 can only **fail spuriously** (a presence read off the loading state). This packet adds a web-first wait for
-the screen's own loaded state to 18 of them (11 false-pass, 7 spurious-fail), through five shared readiness helpers and
-step-local waits, and pins each in a guard test. The other 8 (5 false-pass, 3 spurious-fail) need a loaded marker the
-app does not draw, or a wait that would also be the step's assertion; they are listed under Open.
+other 13 can only **fail spuriously** (a presence read off the loading state). This packet adds a web-first wait for
+the screen's own loaded state to 19 of them (11 false-pass, 8 spurious-fail), through five shared readiness helpers and
+step-local waits, and pins each in a guard test. The other 11 (6 false-pass, 5 spurious-fail) need a loaded marker the
+app does not draw, or a wait that would also be the step's assertion; they are listed under Open. (Round 1 of this
+record counted 26: it bundled three steps into O8 as one, and missed L `pickItem` and the public-booking sweep's
+Payment step; review round 2 found both.)
 
-One of the fixed false passes is live on main: H10 passes on a Money > Overview that has crashed (React error #31,
-see Local proof). With the wait H10 fails, as it should; the crash is an app defect for a follow-up.
+"Loaded" means the screen's reads have answered **without an error**: each helper waits for the loaded state and then
+rejects the screen's own error state (see Recommendation). Two of the fixed false passes are live on main:
+
+- H10 passes on a Money > Overview that has crashed (React error #31, see Local proof). With the wait H10 fails, as it
+  should; the crash is being fixed separately as FU-WEB-MONEY-OVERVIEW-RECS-CRASH.
+- I6 passes on a staff member's Today whose "Due this week" block shows "Could not load what is due: Insufficient
+  permissions: operations requires read access (you have none)". With the wait (which rejects that error) I6 fails,
+  as it should: I6 claims a staff member sees only tiles for their modules, and this tile is for a module the member
+  has no access to. An app defect (Today draws Due this week without checking the member's operations scope,
+  `command-center/page.tsx:443-450`), outside a test-side packet: see Open.
 
 ## Mechanism
 
@@ -56,24 +66,25 @@ exist in all; most follow a web-first wait or an action and are out of scope (se
 
 | # | Step (file:line on `cfe8e59af`) | Read | Without the wait | Wait added |
 |---|---|---|---|---|
-| 1 | A8 day one, `a-start-business.spec.ts:478` | Today's `main.innerText()`; every check is an absence (%, risks, red badge, "you owe 0") | false pass | `expectTodayLoaded` |
-| 2 | B4/B5 `listings()`, `b-catalog.spec.ts:460-461` | `count()` of the product on `/book/<slug>`; 1 and 0 asserted | false pass (the 0 after Remove from store), spurious fail (the 1) | `expectStorePageLoaded` |
-| 3 | C6 raw labels, `c-customer.spec.ts:450` | each customer tab's `body.innerText()`; every check is an absence | false pass | the tab's header (`Jade <last>`) visible, then its "Loading …" line gone |
+| 1 | A8 day one, `a-start-business.spec.ts:478` | Today's `main.innerText()`; every check is an absence (%, risks, red badge, "you owe 0") | false pass | `expectTodayLoaded` (all three reads answered, no error notice, KEY switch settled) |
+| 2 | B4/B5 `listings()`, `b-catalog.spec.ts:460-461` | `count()` of the product on `/book/<slug>`; 1 and 0 asserted | false pass (the 0 after Remove from store), spurious fail (the 1) | `expectStorePageLoaded` (an h1 that is not an error, 404 or offline h1) |
+| 3 | C6 raw labels, `c-customer.spec.ts:450` | each customer tab's `body.innerText()`; every check is an absence | false pass | the tab's header (`Jade <last>`) visible, then its "Loading …" line gone and no error notice (`role=alert`) in `main` |
 | 4 | C7 trash, `c-customer.spec.ts:567` | `if (await contacts.count())` Contacts filter | branch skipped; the row wait then fails or reads the wrong list | Contacts filter or the trashed row visible |
 | 5 | D `rowOf`, `d-quote-deposit.spec.ts:188` (D2, D3, D6, D8, D9) | `if (await structural.count())` | branch: the fallback locator, row actions then not found (spurious) | the row's text visible |
 | 6 | F1 "Your page shares /book/<slug>", `f-bookings.spec.ts:301` | `if (await share.count())`, then `main` text, links and fields; "never /book/<business id>" is an absence | false pass (the absence), spurious fail (the presence) | `expectYourPageLoaded` (G9's doors in `main`) |
 | 7 | G1 cards, `g-sell-online.spec.ts:465` | `cardTexts()` (an `evaluate`) | spurious fail | `expectStorePageLoaded` |
-| 8 | G10 no unearned badge, `g-sell-online.spec.ts:907` | `body.innerText()`; an absence | false pass | `expectStorePageLoaded` |
-| 9 | H3 Money in, `h-money.spec.ts:353-355` | `mainText()`, then `tabs.count()` | spurious fail; tabs not read | `expectMoneyInLoaded` |
+| 8 | G10 no unearned badge, `g-sell-online.spec.ts:907` | `body.innerText()`; an absence | false pass | `expectStorePageLoaded` (an h1 that is not an error, 404 or offline h1) |
+| 9 | H3 Money in, `h-money.spec.ts:353-355` | `mainText()`, then `tabs.count()` | spurious fail; tabs not read | `expectMoneyInLoaded` (payments and claims reads answered), then a `recorded-payment-row` visible (the recorded payments are a read of their own with no loading line) |
 | 10 | H10 no invented figures, `h-money.spec.ts:704` (4 screens) | `mainText()`; every check is an absence | false pass | Overview: `expectMoneyOverviewLoaded`; Expenses & bills: the seeded expense listed; the expense's page: its heading (the vendor); Reports: `expectReportsLoaded` (tabs drawn, "Generating your … report..." gone) |
-| 11 | I `openToday`, `i-today.spec.ts:195-203` (every I test that opens Today) | its heading wait matches "Needs you" and "Today", which the loading state already draws; the stability loop can then settle on the loading state | false pass (I5 and I6 absences: I6's "no Pulse" holds on every loading Today, Pulse is drawn only with data), spurious fail (I1) | `expectTodayLoaded` first |
-| 12 | I4 Money > Overview, `i-today.spec.ts:425` | `main.innerText()` figures | spurious fail | `expectMoneyOverviewLoaded` |
+| 11 | I `openToday`, `i-today.spec.ts:195-203` (every I test that opens Today) | its heading wait matches "Needs you" and "Today", which the loading state already draws; the stability loop can then settle on the loading state | false pass (I5 and I6 absences: I6's "no Pulse" holds on every loading Today, Pulse is drawn only with data), spurious fail (I1) | `expectTodayLoaded` first (the heading wait's `.catch` removed: the helper has already waited) |
+| 12 | I4 Money > Overview, `i-today.spec.ts:425` | `main.innerText()` figures | spurious fail | `expectMoneyOverviewLoaded` (Cash Balance drawn, no "Some data failed to load:" banner) |
 | 13 | J4 invite pending, `j-team.spec.ts:325` | `if (await membersTab.count())` | branch skipped; the row wait then fails | Members tab or the invite's row visible |
 | 14 | J9 My account, `j-team.spec.ts:482-484` | `main.innerText()`; "not the business's profile" is an absence | false pass | the member's email visible ("Signed in as <email>") |
 | 15 | K `openToday`, `k-key.spec.ts:191-194` (every K leg that starts on Today) | header KEY door counted (`openDrawer`, `:163`), `keyDoorsOutsideHeader()`, "no push-to-talk under KEY_DISABLED" (`toHaveCount(0)`) | false pass (absences), spurious fail (door not found) | `expectTodayLoaded` (includes `data-key-read="settled"`) |
 | 16 | K1 Today under KEY_DISABLED, `k-key.spec.ts:242` | `keyUiFindings()`; an absence | false pass | `expectTodayLoaded` for the Today screen |
 | 17 | smoke "no KEY UI", `smoke.spec.ts:45` | `keyUiFindings()`; an absence (required under key-disabled) | false pass | `expectTodayLoaded` |
-| 18 | L5 Money in, `l-quick-sale.spec.ts:363-364` | `main.innerText()` | spurious fail | `expectMoneyInLoaded` |
+| 18 | L5 Money in, `l-quick-sale.spec.ts:363-364` | `main.innerText()`; the 22.00 cash payment is a presence | spurious fail | `expectMoneyInLoaded`, then a `recorded-payment-row` visible (a quick sale's payment is listed among the recorded payments, `payments/page.tsx:833`) |
+| 19 | L `pickItem`, `l-quick-sale.spec.ts:165` (L1, L2, L3, L4, L5, L7) | `if (await search.count())` on the quick-sale form while it says "Loading…" (`commerce/quick-sale/page.tsx:122`) | branch: the search is not filled, the item's row may then not be listed (spurious) | the search box or the item's row visible |
 
 (Rows 10, 11 and 15 each cover several reads: H10 four screens, every I test and every K leg that opens Today.)
 
@@ -88,7 +99,10 @@ exist in all; most follow a web-first wait or an action and are out of scope (se
 | O5 | A4 desktop hubs, `a-start-business.spec.ts:362` | `toHaveCount(0)` for Schedule on a products business | false pass | Before the business's settings are known the menu already hides Schedule (`lib/nav-config.ts hubsForSells(null)`), so the menu shows no difference to wait for. Needs an app marker. |
 | O6 | A4 phone bottom bar, `a-start-business.spec.ts:351-355` | `evaluateAll` of the bar's names, `toEqual` five | spurious fail (before the settings are known the bar has no hub slots, `bottomBarFor(null)`) | A wait for five entries would be the assertion itself. |
 | O7 | J5 a member's hubs, `j-team.spec.ts:343` (`menuNames`) | the menu's names, `toEqual` three hubs | spurious fail (unknown access hides nothing, D-276) | Same as O6: no marker for "the member's access has answered". |
-| O8 | J8 removed member, `j-team.spec.ts:447`; J9 account menu, `:471`; L4 receipt, `l-quick-sale.spec.ts:337` | `body`/`main` text, presence only; `if (await accountMenu.count())` | spurious fail only | Fails loudly, never passes falsely; each needs its own screen's loaded marker. Left for a follow-up. |
+| O8 | J8 removed member, `j-team.spec.ts:447` | `body` text, presence only | spurious fail only | Fails loudly, never passes falsely; needs its screen's loaded marker. Left for a follow-up. |
+| O9 | J9 account menu, `j-team.spec.ts:471` | `if (await accountMenu.count())` | spurious fail only | As O8. |
+| O10 | L4 receipt, `l-quick-sale.spec.ts:337` | `main` text, presence only | spurious fail only | As O8. |
+| O11 | Public booking sweep, "once the answer arrives", `sweep-public-booking-methods.spec.ts:206-207` | `paymentChoices(shop)` (a one-shot read) after `settle(shop, 500)`, `toEqual(["cash"])` | false pass (a Payment step that has not yet applied the released gateway answer still shows cash only, which is the expected value) | The step waits for every held read to be answered (`:204-205`), but nothing on the Payment step says the answer has been applied. A wait for `["cash"]` would be the assertion itself. Needs an app marker on the Payment step. |
 
 G9 (`g-sell-online.spec.ts:807`, `door.all()` after `settle`) is the same class and is fixed on
 `pkt/V1-SWP-STORE-FRAME-R2` (RND-E2E-G9-DESKTOP, option A). This branch does not touch G9;
@@ -126,6 +140,12 @@ after Remove, Void, Accept, Delete: `b-catalog.spec.ts:339`, `:486`, `:547`; `c-
 `:773`; `j-team.spec.ts:137`). They race the dialog, not the page's loading state. They were not censused here; a
 follow-up can apply the same rule (wait for the dialog or for the action's own answer).
 
+Absences read off an **event log** the test collects (network calls or console errors), not off page state: G2's
+"no call answers 404" (`g-sell-online.spec.ts:498-500`, the `calls` array after the product heading is visible) and
+H8's "no page errors while switching report tabs" (`h-money.spec.ts:592`, the `errors` array). A late request or
+error after the read is missed, so they can pass falsely, but no page marker bounds them: the honest bound is the
+request itself (`waitForResponse` for the reads the step expects). Another class, left open (see Open).
+
 ## Local proof
 
 A private stack built from this branch's head (production standalone web build, real API with `NODE_ENV=test`,
@@ -143,8 +163,25 @@ desktop.
   impact}") in the console. `financial-flow/page.tsx:812` renders each of the forecast's `recommendations` as a React
   child, and the forecast answer sends objects. On main H10 passes on both projects (run against the same stack:
   2 passed), because it reads the crash page and finds no invented figure on it. With the readiness wait it fails, as
-  it should. This is an app defect, outside a test-side packet: a follow-up for the Money lane (render each
-  recommendation's title and description, and a test that the overview renders a forecast with recommendations).
+  it should. This is an app defect, outside a test-side packet, being fixed separately as
+  FU-WEB-MONEY-OVERVIEW-RECS-CRASH. Until it lands H10 is red on this branch for that reason; nothing here is loosened
+  for it.
+- **Round 2 (review fixes), a fresh database, ai-disabled, phone and desktop.** Smoke, A8, B4, C6, G1, G10, H3, I1,
+  I4, I5, I6, K1 to K4 (K2b included), L1 to L5: 36 pass, 2 skip (K1 runs only under key-disabled), 4 fail:
+  - I6 on both projects, at `expectTodayLoaded`'s "no Due this week error": the staff member's Today shows "Could not
+    load what is due: Insufficient permissions: operations requires read access (you have none)". A real defect the
+    stricter readiness exposes (see Verdict); before round 2 (no Due-this-week check) I6 passed on the same build.
+  - L3 on both projects, at "the sale posted: 3 x 15" (ledger revenue 0). Not caused here: L3 fails identically with
+    `l-quick-sale.spec.ts` at the merge base `cfe8e59af` on the same stack (2 failed). L3 reads the general ledger
+    through the API and has no settle-class read; outside this packet.
+- **Round 2, key-disabled** (API restarted with `KEY_DISABLED=1`): smoke, A8 and K1 to K4 on phone and desktop: 8 pass,
+  6 skip (the KEY-on legs), 0 fail. K1 and smoke read "no KEY UI" only after `data-key-read="settled"`.
+- **Guard mutations (round 2).** Each of these, made alone on this branch's code, fails the guard (1 failed, 29
+  passed): `today-unavailable` dropped from `expectTodayLoaded`; the store's error-h1 exclusion dropped; a
+  `.catch(() => undefined)` on A8's `expectTodayLoaded` call; `expectYourPageLoaded`'s doors widened to `/./`; the
+  "Reading payment claims…" wait dropped; L5's `recorded-payment-row` wait dropped. Earlier (round 2, before this
+  record's update): `.catch` on a helper call, the store h1 replaced by `body` visible, Cash Balance replaced by
+  `locator("*")`; each failed the guard.
 
 ## Options
 
@@ -159,12 +196,30 @@ desktop.
 
 Option A, test-side only, on `pkt/FU-E2E-SETTLE-READINESS`:
 
-- `journey-helpers.ts`: `expectTodayLoaded` (Needs you block drawn, its "Loading…" gone, `data-key-read="settled"`),
-  `expectStorePageLoaded` (`/book/<slug>`'s level-1 heading: drawn only after the business, storefront and catalog
-  reads, `book/[slug]/page.tsx:1127`), `expectMoneyOverviewLoaded` (the Cash Balance tile, drawn only after the
-  overview reads, `financial-flow/page.tsx:650`), `expectMoneyInLoaded` (its Recent activity tab drawn, then
-  "Loading payments…" gone, `payments/page.tsx:444`), `expectYourPageLoaded` (G9's doors inside `main`). Each is a
-  web-first `expect` with the configured timeout; none is caught.
+- `journey-helpers.ts`, each helper a positive wait for the loaded state, then the screen's error states absent:
+  - `expectTodayLoaded`: the Needs you block drawn and its "Loading…" gone; no `today-unavailable` notice ("Today
+    could not be loaded" / "No business selected"); the command queue's Refresh enabled (it is disabled while the
+    queue's read is out, `components/command/command-queue-v2.tsx`) and no `command-queue-unavailable`; Due this week
+    answered (no "Checking what is due…") without an error (no "Could not load what is due",
+    `command-center/components/due-obligations-panel.tsx:107`); `data-key-read="settled"`.
+  - `expectStorePageLoaded`: `/book/<slug>`'s level-1 heading (drawn only after the business, storefront and catalog
+    reads, `book/[slug]/page.tsx:1127`), and no level-1 heading that is the error boundary's, the not-found page's or
+    the offline notice's (`STORE_PAGE_NOT_LOADED`: "Something went wrong", "Page not found", "Temporarily
+    unavailable"; `book/[slug]/error.tsx:57`, `book/[slug]/page.tsx:1153`, `:1167`).
+  - `expectMoneyOverviewLoaded`: the Cash Balance tile (drawn only after the overview reads,
+    `financial-flow/page.tsx:650`), and no "Some data failed to load:" banner (`:637`). Without the banner check a
+    failed read would count as loaded: the tile then shows a cash balance of 0.
+  - `expectMoneyInLoaded`: its Recent activity tab drawn, then "Loading payments…" (`payments/page.tsx:444`) and
+    "Reading payment claims…" (`:722`) gone. The payments recorded by hand and quick sales are a read of their own
+    with no loading line (`:821`, `:833`); a step that reads them waits for a `recorded-payment-row` (H3, L5).
+  - `expectYourPageLoaded`: G9's doors (Share, Launch, Design, Preview) inside `main`.
+  Each is a web-first `expect` with the configured timeout; none is caught.
+- Known limits: C6 counts a tab as loaded when its loading line is gone and `main` has no `role=alert`; a tab that
+  draws an error some other way would count as loaded. `expectMoneyInLoaded` counts an in-page read error as loaded:
+  a failed activity read is a toast and an empty list (`payments/page.tsx:172-177`), and a failed claims or recorded
+  read draws "… could not be read" in place of its list (`:721`, `:819`), none of which the helper rejects. The
+  steps that use it read presences (H3's payments, L5's 22.00), and H3 and L5 wait for a `recorded-payment-row`, so
+  such an error fails them, never passes them.
 - The steps in the "fixed" table call them, or wait for their own marker, between the navigation and the read.
   `settle()` is unchanged.
 - No assertion was removed, softened, made conditional, caught or retried; no expected value changed. Every wait is
@@ -181,20 +236,29 @@ follow-up for the Open rows.
 `apps/web/src/__tests__/journey-specs-settle-readiness.test.ts` (vitest, no Playwright runtime):
 
 - each readiness helper asserts with `expect(...)`, has no `.catch(`, no sleep, no `toPass`, no `expect.soft` and no
-  timeout override, so a screen that never loads fails in it; `expectTodayLoaded` checks all three of its markers;
-  `expectMoneyInLoaded` waits for the page before the absence;
+  timeout override, so a screen that never loads fails in it;
+- each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
+  (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
+  banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
 - each fixed step: between its last `settle(`/`goto(`/`reload(`/`openMoney(` (or the start of its helper) and the read
-  stands its wait, not caught (comments stripped, so a wait named only in a comment does not count); H10's four
-  screens each have theirs.
+  stands its wait, and no `.catch(` at all in that stretch (comments stripped, so a wait named only in a comment does
+  not count); H10's four screens each have theirs; C6 its `role=alert` check; H3 and L5 their `recorded-payment-row`.
 
-RED on `cfe8e59af`: 26 of 27 cases fail (the 27th pins `settle()` unchanged). GREEN on this branch: 27 of 27.
+RED on `cfe8e59af`: 29 of 30 cases fail (the 30th pins `settle()` unchanged). GREEN on this branch: 30 of 30.
 
 ## Open
 
 - O1 to O3 (K1): an app packet to draw `data-key-read` in the shell (the header holds the KEY door on every screen),
   then K1 waits for it on each screen.
-- O4 to O8: each needs its screen's loaded marker; O5 to O7 need a marker for "the business's settings / the member's
-  access have answered" in the navigation.
-- The action-then-dialog reads under "Not in scope".
+- O4 to O11: each needs its screen's loaded marker; O5 to O7 need a marker for "the business's settings / the member's
+  access have answered" in the navigation; O11 a marker that the Payment step has applied the gateway answer.
+- The action-then-dialog reads and the event-log absences (G2, H8) under "Not in scope".
 - H10 now fails on the Money > Overview crash (`financial-flow/page.tsx:812` renders forecast recommendation objects as
-  React children): an app follow-up in the Money lane. Until it lands, H10 is RED for a real reason.
+  React children), being fixed as FU-WEB-MONEY-OVERVIEW-RECS-CRASH. Until it lands, H10 is red for a real reason.
+- I6 now fails on a staff member's Today: Due this week is drawn for a member without operations access and shows its
+  permission error. An app follow-up (draw Due this week only for a member who can read operations, or show nothing
+  rather than the error). Until it lands, I6 is red for a real reason.
+- L3 (ledger revenue 0 after a quick sale) fails at the merge base too on a local stack; not a settle-class read,
+  not investigated here.
+- J9's wait names the member's email, which the step then also checks softly: if My account does not show it, the
+  step now stops at the wait instead of recording it and reading the rest of the page.
