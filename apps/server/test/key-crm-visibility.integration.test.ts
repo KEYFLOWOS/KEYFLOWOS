@@ -109,6 +109,7 @@ vi.mock('@keyflow/shared', async (importOriginal) => {
 });
 import { ForbiddenException } from '@nestjs/common';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { withoutIds } from './helpers/without-ids.js';
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -1382,7 +1383,8 @@ describe('W5-EXEC-LOGS-VISIBILITY (D-74, D-93): GET ai/execution-logs serves a m
       expect(ownRow, 'their own commerce_list_invoices row').toBeDefined();
       expect(ownRow).toMatchObject({ toolName: 'commerce_list_invoices', success: true, outputSummary: null });
       expect(JSON.stringify(staff.logs)).not.toContain(noteSecret);
-      expect(JSON.stringify(staff.logs)).not.toContain('7777');
+      // Ids masked (a cuid can spell 7777) and the measured durationMs dropped; every other field, at any depth, is checked.
+      expect(withoutIds(staff.logs, { dropKeys: ['durationMs'] })).not.toContain('7777');
       expectNoHidden(staff.logs);
 
       const admin = await executionLogs(ID.admin);
