@@ -59,6 +59,15 @@
  *      exact statement ALLOWED_WATCHDOG, alone on the marked line, is allowed;
  *      any other timer under the marker is a finding, and the marker then
  *      fails as well.
+ *   8. (FU-E2E-RATCHET-BYPASSES-2) Every call form above also matches a
+ *      TypeScript non-null assertion (`setTimeout!(`, `settle!(`,
+ *      `page.waitForTimeout!(`, `AbortSignal!.timeout(`, `window!["setTimeout"](`)
+ *      and a parenthesised or comma callee (`(setTimeout)(`, `(0, setTimeout)(`,
+ *      `(0, page.waitForTimeout)(`); `global` is an owner like `globalThis`
+ *      (`global.setTimeout(`, `global.setInterval(`); and rule 6 flags
+ *      `process.nextTick(`. Comments are stripped by scripts/os/lib.mjs
+ *      stripComments, where a line comment ends at any JS line terminator
+ *      (LF, CR, U+2028, U+2029), so code after a lone CR or U+2028 is scanned.
  *
  * Known limits (code review covers them): a sleep reached through an alias
  * (`const nap = settle`, `const w = page.waitForTimeout`, `const A = AbortSignal`,
@@ -72,7 +81,13 @@
  * `watchdog` signal awaited as a sleep elsewhere in its block, a read assigned
  * to a variable and asserted later, a regex literal with an unbalanced `(` or
  * `,` inside an expect's first argument (it can only widen the argument, so
- * it errs toward a finding).
+ * it errs toward a finding), a regex literal that stripComments takes for
+ * division (after `)`, as in `if (x) /\/*\/.test(s)`), so a `/*` inside it
+ * hides code up to the next `*\/` (the lexer does not parse regex literals
+ * fully; a full parse needs a dependency this pre-install gate cannot have),
+ * chained or cast owners
+ * (`globalThis.globalThis.setTimeout(`, `(globalThis as any).setTimeout(`),
+ * and unicode escapes in identifiers (`set\u0054imeout(`).
  *
  * The scanner is checked against in-memory sources and against a planted copy
  * of the real folder below, so the ratchet cannot pass vacuously. node:
@@ -101,12 +116,16 @@ export const ALLOW_MARKER = 'journey-sleep-ratchet allow: coveringElement frame 
 export const ALLOWED_WATCHDOG = 'const watchdog = AbortSignal.timeout(2_000);';
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
-/** An optional `?.` before a call's `(`: `f?.(x)`. */
-const CALL = String.raw`\s*(?:\?\.\s*)?\(`;
-/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]` (the quote is group 1). */
-const member = (name) => String.raw`(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
-/** `name(` bare, or on `globalThis`, `window` or `self`; optional chaining included. */
-const globalCall = (name) => new RegExp(String.raw`(?<![\w$.])${name}${CALL}|(?<![\w$.])(?:globalThis|window|self)\s*${member(name)}${CALL}`, 'g');
+/**
+ * A call's `(`, after any TypeScript non-null `!` and any `)` that closes a
+ * parenthesised or comma callee, then an optional `?.`: `f(x)`, `f?.(x)`,
+ * `f!(x)`, `(f)(x)`, `(0, f)(x)` (FU-E2E-RATCHET-BYPASSES-2).
+ */
+const CALL = String.raw`(?:\s*[!)])*\s*(?:\?\.\s*)?\(`;
+/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]`, each optionally after a non-null `!` (the quote is group 1). */
+const member = (name) => String.raw`(?:!\s*)?(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
+/** `name(` bare, or on `globalThis`, `window`, `self` or `global`; optional chaining and the CALL forms included. */
+const globalCall = (name) => new RegExp(String.raw`(?<![\w$.])${name}${CALL}|(?<![\w$.])(?:globalThis|window|self|global)\s*${member(name)}${CALL}`, 'g');
 /** `Owner.name(` with the owner not part of a longer name; optional chaining included. */
 const memberCall = (owner, name) => new RegExp(String.raw`(?<![\w$])${owner}\s*${member(name)}${CALL}`, 'g');
 
@@ -121,6 +140,7 @@ const TIMER_SLEEPS = [
   ['queueMicrotask', globalCall('queueMicrotask')],
   ['Atomics.wait', memberCall('Atomics', 'wait|waitAsync')],
   ['scheduler.wait', memberCall('scheduler', 'wait')],
+  ['process.nextTick', memberCall('process', 'nextTick')],
   ['timers/promises', /(["'`])(?:node:)?timers\/promises\1/g],
   ['timers', /(["'`])(?:node:)?timers\1/g],
 ];

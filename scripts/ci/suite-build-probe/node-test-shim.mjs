@@ -3,7 +3,8 @@
  * `suite` and their .skip/.only/.todo forms, also as `test.describe`) run
  * their callback at once, inside the probe's suite-build scope; tests and
  * hooks are recorded nowhere and never run. Everything else is the real
- * module (`mock`, `run`, `snapshot`, ...).
+ * module (`mock`, `run`, `snapshot`, ...). The default export also stands
+ * for the CommonJS module (`require('node:test')`, register.mjs).
  */
 import realTest from 'node:test';
 
@@ -32,4 +33,8 @@ export const beforeEach = noop;
 export const afterEach = noop;
 
 Object.assign(test, { describe, suite, it, test, before, after, beforeEach, afterEach, mock: realTest.mock });
+// The rest of the real module's properties, so `require('node:test')` and
+// `process.getBuiltinModule('node:test')`, which register.mjs answer with this
+// object, see the same names an import does.
+for (const key of Object.keys(realTest)) if (!(key in test)) test[key] = realTest[key];
 export default test;
