@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-server-test-ts-figures-sweep"
+reviewed_head: "ee6e11ff67562ceee84d4bbb5576625f7e5c63a3"
+control_room_issue: 273
+packets:
+  - "FU-SERVER-TEST-TS-FIGURES-SWEEP"
+return_comments:
+  - 7443503128
+reviews:
+  - reviewer_id: "claude-tss-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ee6e11ff67562ceee84d4bbb5576625f7e5c63a3"
+  - reviewer_id: "claude-tss-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ee6e11ff67562ceee84d4bbb5576625f7e5c63a3"

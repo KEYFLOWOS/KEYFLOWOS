@@ -16,6 +16,18 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+/**
+ * A busy runner, made deterministic: React's scheduler (which posts its tasks with setImmediate under Node, captured
+ * when React loads) runs each task 4 ms late, on the real clock (so tests that fake setTimeout do not freeze it). On CI
+ * the edit form's effect cleanup, which takes aria-hidden off the page, sometimes ran after the test's next assertion
+ * (FU-WEB-CONTACT-REREAD-ARIA-RACE); here it always does, so a test that asserts on the next tick fails every run.
+ */
+vi.hoisted(() => {
+  const realSetTimeout = globalThis.setTimeout;
+  globalThis.setImmediate = ((cb: (...a: unknown[]) => void, ...a: unknown[]) =>
+    realSetTimeout(() => cb(...a), 4)) as unknown as typeof globalThis.setImmediate;
+});
+
 type Row = Record<string, unknown>;
 const server = vi.hoisted(() => ({ row: {} as Record<string, unknown> }));
 const updateContact = vi.fn();
@@ -183,7 +195,8 @@ describe("7. the form never shows values from before a save", () => {
     const release = await saveRenameWithReadHeld(() => ({ data: detailOf(server.row), error: null }));
     await release();
     await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
-    expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+    // The form leaves the DOM first; its effect cleanup gives the page back to the accessibility tree a task later.
+    expect(await screen.findByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
     expect(await firstNameInForm()).toBe("Tamsin");
   });
 
@@ -191,7 +204,8 @@ describe("7. the form never shows values from before a save", () => {
     const release = await saveRenameWithReadHeld(() => refusedRead(500, "Internal server error"));
     await release();
     await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
-    expect(screen.getByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
+    // The form leaves the DOM first; its effect cleanup gives the page back to the accessibility tree a task later.
+    expect(await screen.findByRole("heading", { name: "Tamsin Quill" })).toBeInTheDocument();
     expect(await firstNameInForm()).toBe("Tamsin");
     expect(toastSuccess).toHaveBeenCalledWith("Contact updated");
   });

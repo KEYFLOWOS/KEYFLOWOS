@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-sweep-opencart-still"
+reviewed_head: "cb5915e8822396ff92374810fb46137159dfbda7"
+control_room_issue: 273
+packets:
+  - "FU-E2E-SWEEP-OPENCART-STILL"
+return_comments:
+  - 7444005811
+reviews:
+  - reviewer_id: "claude-sc-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "cb5915e8822396ff92374810fb46137159dfbda7"
+  - reviewer_id: "claude-sc-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "cb5915e8822396ff92374810fb46137159dfbda7"
