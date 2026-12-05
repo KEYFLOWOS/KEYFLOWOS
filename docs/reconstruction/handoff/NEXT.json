@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "8cdc327a7c7c7383827200330f9301960bd12a16"
+  "v1_main_sha": "263cb2116630cfe3d770478616f5e3b3639a692d"
  },
  "actions": {
   "claude": {
@@ -289,6 +289,7 @@
    "OQ-KMA-03",
    "OQ-KMA-04",
    "OQ-PROOF-MUTATED-TIMEOUT",
+   "OQ-TG18C-TITLE-MANIFEST",
    "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
   "no_default": [
@@ -1186,6 +1187,6 @@
  "counts": {
   "in_flight_open": 25,
   "follow_ups_todo": 223,
-  "owner_open": 47
+  "owner_open": 48
  }
 }
