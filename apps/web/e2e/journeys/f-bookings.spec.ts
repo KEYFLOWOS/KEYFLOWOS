@@ -159,6 +159,25 @@ async function bookingById(request: APIRequestContext, owner: Tenant, id: string
   return rows.find((r) => r.id === id);
 }
 
+/** A booking's status and paymentStatus, read together from the owner's list (BookingsService.listBookings returns every column). */
+async function bookingState(request: APIRequestContext, owner: Tenant, id: string) {
+  const read = await bookingById(request, owner, id);
+  return { status: read?.status, paymentStatus: read?.paymentStatus };
+}
+
+/**
+ * Waits, within a bound, until a paid deposit has settled on the booking. Both writes are invoice.paid listeners
+ * that run after the payment request has answered: FlowListener.handleInvoicePaid confirms the booking
+ * (BookingsService.confirmBookingForPaidInvoice) and BookingPaymentStatusListener.onInvoicePaid records
+ * DEPOSIT_PAID. Each read is fresh; a booking that never settles fails at the bound naming what it last read
+ * (FU-E2E-F7-SETTLE-HARDEN).
+ */
+async function untilDepositSettled(request: APIRequestContext, owner: Tenant, id: string, message: string) {
+  await expect
+    .poll(() => bookingState(request, owner, id), { message, timeout: 15_000 })
+    .toEqual({ status: "CONFIRMED", paymentStatus: "DEPOSIT_PAID" });
+}
+
 /**
  * A booking whose 25% deposit (30.00 of 120) was taken and paid: the service
  * is set to take the deposit (Schedule > Services; read back, so BUG-048, the
@@ -201,6 +220,12 @@ async function depositBooking(request: APIRequestContext, owner: Tenant, b: Book
   if (deposit.status === "DRAFT") {
     await api(request, owner, "PATCH", `/commerce/invoices/${booking.depositInvoiceId}/status/sent`, { businessId: owner.businessId, status: "SENT" });
   }
+  // Before the payment the booking waits for its deposit: PENDING (the column's default; the public route writes no
+  // status) and UNPAID. So the CONFIRMED and DEPOSIT_PAID the tests await afterwards are the payment's doing.
+  expect(await bookingState(request, owner, booking.bookingId), "before its deposit is paid the booking waits for it").toEqual({
+    status: "PENDING",
+    paymentStatus: "UNPAID",
+  });
   await api(request, owner, "POST", `/commerce/businesses/${owner.businessId}/invoices/${booking.depositInvoiceId}/payments`, {
     amount: 30,
     method: "Cash",
@@ -537,10 +562,10 @@ test.describe("journey F: take bookings", () => {
     await test.step("Complete (a paid deposit has already confirmed the booking)", async () => {
       // A paid deposit confirms the booking in a listener on invoice.paid that runs after the payment request has
       // answered (CommerceService.recordPayment emits; FlowListener.handleInvoicePaid confirms), so one read right
-      // after the payment can come first. The same end state, awaited within a bound (FU-E2E-F7B-DEPOSIT-PENDING).
-      await expect
-        .poll(async () => (await bookingById(request, owner, booked.id))?.status, { message: "a paid deposit confirms the booking", timeout: 15_000 })
-        .toBe("CONFIRMED");
+      // after the payment can come first. The same end state, awaited within a bound (FU-E2E-F7B-DEPOSIT-PENDING),
+      // together with the deposit recorded as paid; depositBooking read PENDING and UNPAID before the payment
+      // (FU-E2E-F7-SETTLE-HARDEN).
+      await untilDepositSettled(request, owner, booked.id, "a paid deposit confirms the booking and records the deposit paid");
       await act(page, booked.customer, /^(complete|mark (as )?complete)/i);
     });
 
@@ -557,6 +582,11 @@ test.describe("journey F: take bookings", () => {
     test.setTimeout(5 * 60_000);
     const b = await seedBookable(request, owner, "f7c");
     const booked = await depositBooking(request, owner, b, dayAhead(3), "13:00", "Vera");
+
+    await test.step("the paid deposit has settled: CONFIRMED and DEPOSIT_PAID (the invoice.paid listeners have run)", async () => {
+      // The cancel must not race the listeners that confirm the booking and record the deposit (see F7b).
+      await untilDepositSettled(request, owner, booked.id, "a paid deposit confirms the booking and records the deposit paid");
+    });
 
     await test.step("Cancel, as the customer's cancellation (D-26, D-65)", async () => {
       // Once BUG-048 is fixed this write answers 400 although the forfeit commits (review SEC-GJ-2; header).
@@ -584,6 +614,11 @@ test.describe("journey F: take bookings", () => {
     test.setTimeout(5 * 60_000);
     const b = await seedBookable(request, owner, "f7e");
     const booked = await depositBooking(request, owner, b, dayAhead(3), "15:00", "Wren");
+
+    await test.step("the paid deposit has settled: CONFIRMED and DEPOSIT_PAID (the invoice.paid listeners have run)", async () => {
+      // The cancel must not race the listeners that confirm the booking and record the deposit (see F7b).
+      await untilDepositSettled(request, owner, booked.id, "a paid deposit confirms the booking and records the deposit paid");
+    });
 
     await test.step("Cancel, as the business's cancellation (V1-84)", async () => {
       await cancelBooking(page, booked.customer, "business");
