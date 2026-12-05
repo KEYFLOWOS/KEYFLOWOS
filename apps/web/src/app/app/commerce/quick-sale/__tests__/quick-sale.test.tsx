@@ -15,7 +15,9 @@
  * entry, and the screen reached by its address shows no form and reads nothing behind it.
  *
  *   QSW-01  RED-BEFORE  + New offers Quick sale (to /app/commerce/quick-sale) to a business whose answer names `store`
- *   QSW-02  control     a business whose answer does not name `store`, a failed read, and an answer not in yet: no entry
+ *   QSW-02  control     a business whose answer does not name `store`, a refused read, a malformed answer, and an answer
+ *                       not in yet: no entry (a network failure is the helper's own case, legacy-modules.test.tsx
+ *                       WHS-W*: here its client's retries would outlive the test)
  *   QSW-03  RED-BEFORE  the screen, for a business off the store list: no form, no products or customers read
  *   QSW-04  RED-BEFORE  the screen while the answer is not in: no form and nothing read; the form once it names `store`
  *   QSW-05  RED-BEFORE  a cash sale with no customer: 3 and 2 picked, one press sends one POST with ids, quantities and
@@ -94,7 +96,7 @@ const SALE = {
   replayed: false,
 };
 
-type Legacy = { status: number; body: unknown } | "network" | "hold";
+type Legacy = { status: number; body: unknown } | "hold";
 interface Call { method: string; path: string; body: unknown }
 
 /** Stubs fetch: the legacy answer, the products list and the quick-sale write (answers in order, last repeats). */
@@ -108,7 +110,6 @@ function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknow
     const method = (init?.method ?? "GET").toUpperCase();
     calls.push({ method, path: pathname, body: init?.body ? JSON.parse(String(init.body)) : undefined });
     if (pathname.endsWith(`/identity/businesses/${BIZ}/legacy-modules`)) {
-      if (legacy === "network") throw new TypeError("Failed to fetch");
       if (legacy === "hold") {
         await new Promise<void>((resolve) => { release = resolve; });
         return jsonResponse(200, ["store"]);
@@ -177,7 +178,7 @@ describe("QUICK-SALE-WEB: + New > Quick sale (store gate)", () => {
   for (const [what, legacy] of [
     ["an answer without the store", NOT_STORE],
     ["a refused read", { status: 403, body: { message: "Forbidden" } }],
-    ["a failed read", "network"],
+    ["a malformed answer", { status: 200, body: { modules: ["store"] } }],
   ] as const) {
     it(`QSW-02 control: ${what} offers no Quick sale (the other doors stay)`, async () => {
       serve(legacy as Legacy);
