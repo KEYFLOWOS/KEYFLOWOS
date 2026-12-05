@@ -12,7 +12,7 @@ import { MetricCard } from "@/components/ui/metric-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { apiGet } from "@/lib/api";
-import { fetchReserveBuckets, createReserveBucket, deleteReserveBucket, type ReserveBucket } from "@/lib/api/finance";
+import { fetchReserveBuckets, createReserveBucket, deleteReserveBucket, type CashflowForecast, type CashflowSeriesPoint, type ReserveBucket } from "@/lib/api/finance";
 import { fetchRoleFlowQueue, resolveFlowSignal, type FlowSignal } from "@/lib/api/flow-signal";
 import { apiPost } from "@/lib/api";
 import { moduleReadRefusal, moduleWriteRefusal } from "@/lib/module-access";
@@ -110,13 +110,22 @@ const runStatusLabel = (status: string) => (status === "DRAFT" ? "Draft" : statu
 const countLine = (count: number | undefined, noun: string) =>
   typeof count === "number" && Number.isFinite(count) ? `${count} ${noun}${count === 1 ? "" : "s"}` : undefined;
 
+/** A forecast scenario's closing cash: its last day's (FU-WEB-MONEY-OVERVIEW-RECS-CRASH); none when it has no days. */
+const closingCash = (series: CashflowSeriesPoint[]) => {
+  const last = series[series.length - 1];
+  return last && Number.isFinite(last.cash) ? last.cash : null;
+};
+
+/** A forecast day (YYYY-MM-DD) as a local date: never shifted a day back by the viewer's zone. */
+const forecastDay = (day: string) => new Date(`${day.slice(0, 10)}T00:00:00`).toLocaleDateString();
+
 export default function FinancialFlowPage() {
   const router = useRouter();
   const businessId = getStoredBusinessId() ?? "";
   const [loading, setLoading] = useState(true);
   const [overview, setOverview] = useState<FinancialOverview | null>(null);
   const [safe, setSafe] = useState<SafeToSpend | null>(null);
-  const [forecast, setForecast] = useState<{ days: number; expected: number; conservative: number; optimistic: number; dangerDate: string | null; recommendations: string[] } | null>(null);
+  const [forecast, setForecast] = useState<CashflowForecast | null>(null);
   const [buckets, setBuckets] = useState<ReserveBucket[]>([]);
   // PR195-KEY-GATES review repair (CRR-P195KG-1): GET reserves needs revenue read (D-146); a refusal is said in the
   // reserves card, never as "No reserve buckets yet".
@@ -368,7 +377,7 @@ export default function FinancialFlowPage() {
       const [ovRes, safeRes, fcRes, bucketRes] = await Promise.all([
         withTimeout(apiGet<FinancialOverview>(`/finance/businesses/${businessId}/overview`), 'Overview'),
         withTimeout(apiGet<SafeToSpend>(`/finance/businesses/${businessId}/safe-to-spend`), 'Safe-to-spend'),
-        withTimeout(apiGet<NonNullable<typeof forecast>>(`/finance/businesses/${businessId}/cashflow-forecast?days=90`), 'Forecast'),
+        withTimeout(apiGet<CashflowForecast>(`/finance/businesses/${businessId}/cashflow-forecast?days=90`), 'Forecast'),
         withTimeout(
           // An error answer is an error, never an empty list (CRR-P195KG-1): the refusal reaches the reserves card.
           fetchReserveBuckets(businessId).then(
@@ -420,7 +429,7 @@ export default function FinancialFlowPage() {
         const [ovRes, safeRes, fcRes, bucketRes] = await Promise.all([
           withTimeout(apiGet<FinancialOverview>(`/finance/businesses/${businessId}/overview`), 'Overview'),
           withTimeout(apiGet<SafeToSpend>(`/finance/businesses/${businessId}/safe-to-spend`), 'Safe-to-spend'),
-          withTimeout(apiGet<NonNullable<typeof forecast>>(`/finance/businesses/${businessId}/cashflow-forecast?days=90`), 'Forecast'),
+          withTimeout(apiGet<CashflowForecast>(`/finance/businesses/${businessId}/cashflow-forecast?days=90`), 'Forecast'),
           withTimeout(
             fetchReserveBuckets(businessId).then(
               (r) => ({ error: r.error, status: r.status, data: r.error ? null : (r.data?.items ?? []) }) as { error: string | null; status?: number; data: ReserveBucket[] | null },
@@ -782,38 +791,47 @@ export default function FinancialFlowPage() {
         </SectionCard>
       )}
 
-      {/* Cashflow Forecast */}
+      {/* Cashflow Forecast: as CashflowForecastService.forecast answers it (FU-WEB-MONEY-OVERVIEW-RECS-CRASH). */}
       {forecast && (
         <SectionCard title="90-Day Cash Forecast" icon={TrendingUp} compact>
           <div className="p-4 space-y-3">
             <div className="flex items-center justify-between">
-              {forecast.dangerDate && (
+              {forecast.dangerDates[0] && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 font-medium">
-                  Danger: {new Date(forecast.dangerDate).toLocaleDateString()}
+                  Danger: {forecastDay(forecast.dangerDates[0].date)}
                 </span>
               )}
             </div>
             <div className="grid grid-cols-3 gap-3">
-              <div className="text-center">
-                <p className="text-lg font-semibold">{currency} {(forecast.expected ?? 0).toLocaleString()}</p>
-                <p className="text-[10px] text-muted-foreground">Expected</p>
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-semibold">{currency} {(forecast.conservative ?? 0).toLocaleString()}</p>
-                <p className="text-[10px] text-muted-foreground">Conservative</p>
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-semibold">{currency} {(forecast.optimistic ?? 0).toLocaleString()}</p>
-                <p className="text-[10px] text-muted-foreground">Optimistic</p>
-              </div>
+              {([
+                ["Expected", forecast.scenarios.expected],
+                ["Conservative", forecast.scenarios.conservative],
+                ["Optimistic", forecast.scenarios.optimistic],
+              ] as const).map(([label, series]) => {
+                const closing = closingCash(series);
+                return (
+                  <div key={label} className="text-center">
+                    <p className="text-lg font-semibold">{closing === null ? "—" : `${forecast.currency || currency} ${closing.toLocaleString()}`}</p>
+                    <p className="text-[10px] text-muted-foreground">{label}</p>
+                  </div>
+                );
+              })}
             </div>
-            {forecast.recommendations && forecast.recommendations.length > 0 && (
-              <div className="space-y-1">
+            {forecast.recommendations.length > 0 && (
+              <div className="space-y-2">
                 {forecast.recommendations.map((rec, i) => (
-                  <p key={i} className="text-xs text-muted-foreground flex items-start gap-1.5">
+                  <div key={`${rec.title}-${i}`} className="text-xs flex items-start gap-1.5">
                     <TrendingUp className="w-3 h-3 mt-0.5 shrink-0 text-primary" />
-                    {rec}
-                  </p>
+                    <div className="min-w-0">
+                      <p className="font-medium">
+                        {rec.title}
+                        {Number.isFinite(rec.impact) && rec.impact > 0 && (
+                          <span className="ml-1.5 text-muted-foreground font-normal">{forecast.currency || currency} {rec.impact.toLocaleString()}</span>
+                        )}
+                      </p>
+                      <p className="text-muted-foreground">{rec.description}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
             )}
