@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "fee929c61b728dcf38c2814a75326c13187f9410"
+  "v1_main_sha": "e0b2094fb75684ecd3289f8fd866da3a29d234d6"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "docs wave P40 first, then PR #476 again; record the next live run after it merges (G7, G9) and re-do the SALES-ORDERS-TAB check; then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict"
+     "next_action": "G7 awaits a passing live run on 004acce85 or later (run 47506069894); record it in the step census once H1 and F1 have a plan owner or a ruling on their rows (census rule 2), then re-do the SALES-ORDERS-TAB check; the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-CONTACT-EDIT-DOOR",
@@ -25,16 +25,40 @@
      "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND"
     },
     {
+     "id": "V1-CLAIM-LOOP-WEB",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "build on the branch against the CLAIM-LOOP server contract in the plan (tests first, two lens reviews); waves only after DECIMALS-SERVER merges: NEXT.md holds the CLAIM-LOOP web half NOT READY until then (JOURNEYS-GREEN)"
+    },
+    {
+     "id": "V1-FU-E2E-H1-F1-REGRESSION",
+     "priority": "P0",
+     "stage": "claimed",
+     "next_action": "root cause first (R&D in progress); a web-side fix here, tests first; if the cause is server-side, a follow-up to the server lane with the commit and file:line (#273)"
+    },
+    {
+     "id": "V1-QUICK-SALE-WEB",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); builds against the QUICK-SALE-SERVER contract in the plan and posts the exact server gap it finds on #273 (row V1-QUICK-SALE-SERVER); meets guard G-ALIAS-5 at its merge as SALES-ORDERS-TAB did (FU-G-ALIAS-5-JOURNEY-HELD)"
+    },
+    {
+     "id": "V1-SWP-STORE-FRAME-R2",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
+    },
+    {
+     "id": "V1-VAT-BASICS-WEB",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3: JOURNEYS-GREEN, V1-CLAIM-LOOP-WEB and V1-FU-E2E-H1-F1-REGRESSION hold them); builds against the VAT-BASICS server contract in the plan on its branch, and waves only after DECIMALS-SERVER merges: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)"
+    },
+    {
      "id": "CLAUDE-LANE-LOOP",
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
-    },
-    {
-     "id": "V1-SALES-ORDERS-TAB",
-     "priority": "P1",
-     "stage": "returned",
-     "next_action": "order: docs wave P40 merges first. Then merge main into wave/v1-sales-orders-tab, re-verify head, CI and scope, and queue PR #476 again; after its merge record a live run and re-do the check (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS"
     }
    ],
    "blocked": [
@@ -53,6 +77,18 @@
      "priority": "P0",
      "stage": "changes_requested",
      "next_action": "server lane R9 per the private brief IA-012-R9-PACKET-A-FIX-BRIEF.md (the owner relays it) and #273 7394957405 (R8 review) and 7397754106 (R9 work order); scope per D-401 and D-402; R9 adds the r0_register AMEND row citing D-402 (1) in the commit that amends TG-18c, and leaves that case's title and manifest string untouched (OQ-TG18C-TITLE-MANIFEST; stop if the proof needs either); then two reviews, and the proof run at the head in a session that passes ORCHESTRATOR-TAKEOVER.md section 0; OQ-TG18H-KEY-LEG is answered (D-404 (5): option (a) of the private brief), so R9 proceeds on it"
+    },
+    {
+     "id": "V1-DECIMALS-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Takes the next free server-lane slot after IA-012-A"
+    },
+    {
+     "id": "V1-QUICK-SALE-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. The Claude lane posts on #273 the exact server gap QUICK-SALE-WEB finds"
     },
     {
      "id": "P441",
@@ -292,7 +328,7 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 0,
   "antigravity": 5
  },
  "pull": {
@@ -1138,7 +1174,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 18,
+  "in_flight_open": 24,
   "follow_ups_todo": 216,
   "owner_open": 63
  }

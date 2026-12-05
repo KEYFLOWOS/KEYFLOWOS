@@ -34,7 +34,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: docs | 53 | 9 | 44 |
 | lane: gate | 69 | 5 | 64 |
 | lane: server | 198 | 37 | 161 |
-| lane: web | 134 | 18 | 116 |
+| lane: web | 135 | 18 | 117 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1470,6 +1470,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CONTACT-TIMELINE-CHANNELS | The contact Timeline gets a channel filter, where pasted WhatsApp messages land | M1 | done | C | - |
 | RR-SESSION-STORAGE-CENSUS | Census of every browser-readable place the web app stores a credential; a spec fails on a new one | M1 | done | - | - |
 | FU-CONTACT-EDIT-DOOR | Owner defect report (2026-12-04): a contact cannot be edited. The customer's page offers no Edit, a refused save is s... | M2 | in-progress | - | - |
+| FU-E2E-H1-F1-REGRESSION | Journey steps H1 and F1 regressed on main between 9f1b0189a (green, run 47375787172) and 4fb162609 (red, run 47450606... | M2 | in-progress | - | - |
 | FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a... | M2 | in-progress | - | - |
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
@@ -3361,7 +3362,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-281 of 315 packets left.
+282 of 316 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

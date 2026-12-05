@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
+ "main_sha": "e0b2094fb75684ecd3289f8fd866da3a29d234d6",
  "totals": {
-  "packets": 1177,
-  "left": 841,
+  "packets": 1178,
+  "left": 842,
   "ready": 208
  },
  "milestones": [
@@ -11,8 +11,8 @@
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
-    "earliest": "2026-12-09",
-    "latest": "2026-12-16"
+    "earliest": "2026-12-10",
+    "latest": "2026-12-17"
    },
    "packets": 342,
    "left": 60,
@@ -33,30 +33,30 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2026-12-22",
-    "latest": "2027-01-19"
+    "earliest": "2026-12-23",
+    "latest": "2027-01-20"
    },
-   "packets": 315,
-   "left": 281,
-   "points_left": 261.5,
+   "packets": 316,
+   "left": 282,
+   "points_left": 262.5,
    "readiness": {
     "done": 34,
-    "in flight": 21,
+    "in flight": 23,
     "waits on an owner answer": 3,
     "design or decision first (provisional)": 108,
-    "waits on earlier packets": 12,
+    "waits on earlier packets": 11,
     "ready to code": 137
    },
-   "left_without_deterministic_dod": 122,
-   "left_without_record": 133,
+   "left_without_deterministic_dod": 123,
+   "left_without_record": 134,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-04",
-    "latest": "2027-04-24"
+    "earliest": "2027-02-05",
+    "latest": "2027-04-25"
    },
    "packets": 186,
    "left": 177,
@@ -77,8 +77,8 @@
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
-    "earliest": "2027-03-22",
-    "latest": "2027-08-04"
+    "earliest": "2027-03-23",
+    "latest": "2027-08-05"
    },
    "packets": 192,
    "left": 186,
@@ -99,8 +99,8 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-03",
-    "latest": "2027-09-25"
+    "earliest": "2027-04-04",
+    "latest": "2027-09-26"
    },
    "packets": 142,
    "left": 137,
@@ -13690,6 +13690,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-E2E-H1-F1-REGRESSION",
+   "title": "Journey steps H1 and F1 regressed on main between 9f1b0189a (green, run 47375787172) and 4fb162609 (red, run 47450606132): H1 this month's profit reads 100 where the spec expects -400; F1 fails on desktop in the ai-disabled job",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-GENOME-EVOLUTION-SURFACES",
    "title": "Genome evolution, constitution, document-pack, gate-refusal and audit-decision surfaces projected by revenue scope (returned 2026-11-23 inside pkt/V1-FU-GENOME-SURFACES-REVENUE, never merged, never tracked)",
    "source": "WORK-LEDGER follow_ups",
@@ -21297,7 +21323,7 @@
    "priority": "P1",
    "kind": "new",
    "status": "todo",
-   "readiness": "waits on earlier packets",
+   "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
