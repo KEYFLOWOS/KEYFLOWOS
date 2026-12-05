@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "5f5fcaabb21d89bd8e1801981963569200abcc20",
+ "main_sha": "b560f9d14762e9292a982f0af25f385902ba3364",
  "totals": {
   "packets": 1211,
-  "left": 871,
+  "left": 872,
   "ready": 210
  },
  "milestones": [
@@ -37,11 +37,11 @@
     "latest": "2027-01-23"
    },
    "packets": 349,
-   "left": 310,
-   "points_left": 281.5,
+   "left": 311,
+   "points_left": 282,
    "readiness": {
-    "done": 39,
-    "in flight": 25,
+    "done": 38,
+    "in flight": 26,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 133,
     "waits on earlier packets": 11,
@@ -14192,6 +14192,34 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
+   "title": "Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order was covered by the checkout stepper div (\"Previous Step ... Payment\"); it passed on phone and in the key-disabled job, and at both widths in both jobs at run 47534053375 (main 48a8a84ce)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-E4-PRIVATE-FINDING-1",
    "title": "A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24)",
    "source": "WORK-LEDGER follow_ups",
@@ -22997,34 +23025,6 @@
    "owner_questions": [],
    "decisions": [],
    "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": null,
-   "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
-   "title": "Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order was covered by the checkout stepper div (\"Previous Step ... Payment\"); it passed on phone and in the key-disabled job, and at both widths in both jobs at run 47534053375 (main 48a8a84ce)",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "done",
-   "readiness": "done",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
-   ],
    "areas": [
     "lane: web"
    ],

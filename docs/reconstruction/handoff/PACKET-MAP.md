@@ -34,7 +34,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: docs | 55 | 10 | 45 |
 | lane: gate | 71 | 5 | 66 |
 | lane: server | 204 | 37 | 167 |
-| lane: web | 158 | 21 | 137 |
+| lane: web | 158 | 20 | 138 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1485,6 +1485,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
 | FU-E2E-F7B-DEPOSIT-PENDING | Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid d... | M2 | in-progress | - | - |
+| FU-E2E-F9-PLACE-ORDER-COVERED | Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order wa... | M2 | in-progress | - | - |
 | FU-L-013 | Stale spec paths after M189 moves; the two moved live specs not yet seen green | M2 | todo | - | - |
 | FU-L-030 | DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove... | M2 | todo | - | - |
 | FU-L-031 | CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase ... | M2 | todo | - | - |
@@ -1584,7 +1585,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-079 | Recurring invoices panel saves parseInt(quantity) \|\| 1 and uses float maths (recurring-panel.tsx:222, :380): same und... | M2 | done | - | - |
 | FU-E2E-B1-KEY-DISABLED-PHONE | Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product... | M2 | done | - | - |
 | FU-E2E-B6-ARCHIVE-RACE | Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same ra... | M2 | done | - | - |
-| FU-E2E-F9-PLACE-ORDER-COVERED | Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order wa... | M2 | done | - | - |
 | FU-L-011 | Default payment method can change when a slow gateway read arrives | M2 | done | - | - |
 | FU-L-026 | Journeys job intermittent tests (I3 Today, G5, H8, H9) | M2 | done | - | - |
 | FU-L-029 | Journey gaps P247, P278 | M2 | done | - | - |
@@ -3395,7 +3395,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-310 of 349 packets left.
+311 of 349 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
