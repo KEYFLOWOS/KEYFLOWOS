@@ -5740,12 +5740,12 @@
    "size": "XS",
    "priority": "P1",
    "source": "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session)",
-   "status": "done",
+   "status": "in-progress",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "B1's owner CATALOG-1 reads in progress (+journey-red) until a run shows B1 passing; the R&D record decides between a spec race (as F1) and a product defect. The product side of the race is FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+   "note": "B1's owner CATALOG-1 reads in progress (+journey-red) until a run shows B1 passing; the R&D record decides between a spec race (as F1) and a product defect. The product side of the race is FU-PRODUCT-FORM-LEAVE-WHILE-SAVING; done once an e2e-live run on main shows B1 green in both jobs (P43 security review MINOR)",
    "evidence": [
     "closed by V1-FU-E2E-B1-SAVE-RACE, merged in wave v1-fu-e2e-b1-save-race, PR #482, merge 9fedde29f (2026-12-05); diagnosis (a race in the spec, not a product defect) and the live RED and GREEN proof in RETURN #273 7437611401, not in an R&D record under docs/reconstruction/rnd/; a live run on main showing B1 green in both jobs is still owed (JOURNEYS-GREEN)"
    ]
@@ -5943,8 +5943,8 @@
     "cluster": null,
     "state": "not_needed"
    },
-   "note": "diagnosed with the B1 race and proven in its own packet (RETURN #273 7438213283); no R&D record of its own",
-   "status": "done",
+   "note": "diagnosed with the B1 race and proven in its own packet (RETURN #273 7438213283); no R&D record of its own; done once an e2e-live run on main shows B6 green in both jobs (P43 security review MINOR)",
+   "status": "in-progress",
    "evidence": [
     "closed by V1-FU-E2E-B6-ARCHIVE-RACE, merged in wave v1-fu-e2e-b6-archive-race, PR #485, merge 43e632440 (2026-12-05); a live run on main showing B6 green in both jobs is still owed (JOURNEYS-GREEN)"
    ]
