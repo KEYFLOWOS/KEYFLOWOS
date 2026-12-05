@@ -261,14 +261,37 @@ describe("CLAIM-LOOP: Money in lists the pending claims, each with Confirm and '
     expect(posts()).toEqual([`${CLAIMS_PATH}/cl_a/confirm`]);
     expect(api.apiPost.mock.calls[0][0]).toEqual({ path: `${CLAIMS_PATH}/cl_a/confirm`, body: {} });
     claims = claims.filter((c) => c.id !== "cl_a");
-    await act(async () => { answer({ data: { id: "pay_1", amount: 450, currency: "TTD", claimId: "cl_a", idempotentReplay: false }, error: null }); });
+    // The server's answer (confirmPaymentClaim -> recordPayment): the payment it recorded, which may differ from the
+    // listed claim (min(declared, remaining) at confirm time). The message names the server's figure, never the row's.
+    await act(async () => { answer({ data: { payment: { id: "pay_1", amount: 400, currency: "TTD" }, invoice: { id: "inv_cl_a", currency: "TTD" }, paidAmount: 400, remaining: 0, claimId: "cl_a", idempotentReplay: false }, error: null }); });
     await settle(10);
     expect(toasts.success).toHaveBeenCalledTimes(1);
-    expect(String(toasts.success.mock.calls[0][0])).toContain(formatCurrency(450, "TTD"));
+    expect(String(toasts.success.mock.calls[0][0])).toContain(formatCurrency(400, "TTD"));
+    expect(String(toasts.success.mock.calls[0][0])).not.toContain(formatCurrency(450, "TTD"));
     expect(claimsReads()).toBeGreaterThan(readsBefore);
     expect(client.fetchBusinessPayments.mock.calls.length).toBeGreaterThan(paymentReadsBefore);
     expect(document.querySelector("[data-claim-id='cl_a']")).toBeNull();
     expect(claimRow("cl_b")).toBeTruthy();
+  });
+
+  it("MI-08 RED-BEFORE: a confirm the server answers as a replay says the payment was already recorded", async () => {
+    postAnswer = async () => ({ data: { payment: { id: "pay_1", amount: 450, currency: "TTD" }, invoice: { id: "inv_cl_a", currency: "TTD" }, paidAmount: 450, remaining: 0, claimId: "cl_a", idempotentReplay: true }, error: null });
+    await openMoneyIn();
+    await act(async () => { fireEvent.click(within(claimRow("cl_a")).getByRole("button", { name: /^confirm/i })); });
+    await settle(10);
+    const said = [...toasts.success.mock.calls, ...toasts.info.mock.calls].map((c) => String(c[0])).join("\n");
+    expect(said).toMatch(/already recorded/i);
+    expect(said).toContain(formatCurrency(450, "TTD"));
+  });
+
+  it("MI-09 RED-BEFORE: a confirm that fails with no answer from the server says the result is unknown, not that nothing was recorded", async () => {
+    postAnswer = async () => ({ data: null, error: "Failed to fetch" });
+    await openMoneyIn();
+    await act(async () => { fireEvent.click(within(claimRow("cl_a")).getByRole("button", { name: /^confirm/i })); });
+    await settle(10);
+    const row = document.querySelector("[data-claim-id='cl_a']") as HTMLElement;
+    expect(row.textContent ?? "").toMatch(/could not tell whether/i);
+    expect(row.textContent ?? "").toMatch(/will not record it twice/i);
   });
 
   it("MI-03 RED-BEFORE: 'Not yet' posts the claim's dismiss once and nothing to confirm; the claim leaves the list", async () => {
