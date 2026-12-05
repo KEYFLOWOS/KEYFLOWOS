@@ -126,16 +126,41 @@ test.describe("the covered-button check itself", { tag: "@harness" }, () => {
     expect(found[0]).toContain('<div "Late bar"');
   });
 
-  // The stability wait itself (correctness NIT 1): after the instant scroll the button keeps moving for ~300 ms
-  // (a transform transition the scroll starts). The points are taken where it comes to rest.
-  const MOVES_ON_SCROLL = `<style>
-      .moving { transition: transform 300ms linear; }
-      .moved { transform: translateY(-160px); }
-    </style>
-    <script>
+  // The stability wait itself (correctness NIT 1): after the instant scroll the button keeps moving for 4 animation
+  // frames (40 px a frame, 160 px up in all), then rests. The points are taken where it comes to rest.
+  // FU-E2E-COVER-SPEC-MARGIN: the movement is driven frame by frame from the page's own requestAnimationFrame, not by
+  // a 300 ms CSS transform transition. A compositor transition's start stays pending until the compositor reports it,
+  // and under load (8+ workers on 4 CPUs) that took two frames or more: the box read the same on three frames before
+  // the button had moved, the helper's 150 ms window closed before the button's middle reached the bar (or caught it
+  // mid-way, at extra points), and the case read [] or six bar points. Stepping the box on each frame makes the
+  // button's movement a fixed number of frames, whatever the wall clock or the compositor does.
+  const MOVES_ON_SCROLL = `<script>
       const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Place Order");
-      button.classList.add("moving");
-      addEventListener("scroll", () => button.classList.add("moved"), { once: true });
+      addEventListener("scroll", () => {
+        let step = 0;
+        const move = () => {
+          step += 1;
+          button.style.transform = \`translateY(\${-40 * step}px)\`;
+          if (step < 4) requestAnimationFrame(move);
+        };
+        requestAnimationFrame(move);
+      }, { once: true });
+    </script>`;
+
+  // FU-E2E-COVER-SPEC-MARGIN (correctness NIT 1): the button the helper holds is removed, or hidden, on the fifth frame
+  // after the scroll, inside the sampling window. Its box is then all zeros; the helper used to hit-test (0, 0) and
+  // report "<html> at (0, 0)" as a cover. It must fail, saying why, and never read as not covered.
+  const LOSES_BUTTON_ON_FRAME_5 = (how: "remove" | "hide") => `<script>
+      const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Place Order");
+      addEventListener("scroll", () => {
+        let frames = 0;
+        const tick = () => {
+          frames += 1;
+          if (frames < 5) return requestAnimationFrame(tick);
+          ${how === "remove" ? "button.remove();" : "button.style.display = 'none';"}
+        };
+        requestAnimationFrame(tick);
+      }, { once: true });
     </script>`;
 
   // Security review round 2, M2: a late layout shift (a lazy image, a font swap, a banner above) that moves the button
@@ -170,5 +195,24 @@ test.describe("the covered-button check itself", { tag: "@harness" }, () => {
     const found = await findings(p);
     expect(found).toHaveLength(1);
     expect(found[0].match(/<div "Sticky checkout bar"/g)).toHaveLength(3);
+  });
+
+  for (const how of ["remove", "hide"] as const) {
+    test(`a button that is ${how === "remove" ? "removed" : "hidden"} while it is being checked fails clearly, not as covered at (0, 0) or as not covered`, async ({ page: p }) => {
+      await p.setContent(page(column(4_000) + LOSES_BUTTON_ON_FRAME_5(how)));
+      await expect(findings(p)).rejects.toThrow(/the button to check was detached or lost its box while it was being checked/);
+    });
+  }
+
+  // FU-E2E-COVER-SPEC-MARGIN (correctness NIT 2): the helper's waits are animation frames, so a page that stops painting
+  // after the up-front visibility check (it went hidden, or its frames are throttled) used to hold the call until the
+  // test's own timeout. Stood in for here by a requestAnimationFrame that, once the scroll has happened, never calls back.
+  test("a page that stops painting frames while the button is being checked fails clearly within the 2 s cap", async ({ page: p }) => {
+    await p.setContent(
+      page(column(4_000) + `<script>addEventListener("scroll", () => { window.requestAnimationFrame = () => 0; }, { once: true });</script>`),
+    );
+    const started = Date.now();
+    await expect(findings(p)).rejects.toThrow(/the page stopped painting frames while the button was being checked/);
+    expect(Date.now() - started).toBeLessThan(5_000);
   });
 });

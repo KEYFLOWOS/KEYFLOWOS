@@ -842,25 +842,51 @@ export async function keyUiFindings(page: Page): Promise<string[]> {
  * - The waits are animation frames bounded by performance.now(), not timers
  *   (journey-sleep-ratchet). A hidden page paints no frames, so it is refused
  *   up front rather than left to wait.
+ * - FU-E2E-COVER-SPEC-MARGIN: a page that stops painting part way (it went
+ *   hidden, its frames are throttled) fails with "stopped painting frames"
+ *   once no frame comes in 2 s (an AbortSignal watchdog that never delays a
+ *   result), not at the test's timeout. A button that is detached or loses
+ *   its box (display:none) during the check fails as such; its zero box used
+ *   to be hit-tested at (0, 0) and read as a cover. Neither can read as not
+ *   covered.
+ * - Known limit: a CSS transition the compositor runs can stay pending for two
+ *   frames or more under load, so a button about to move can look at rest
+ *   and be sampled mid-way: a cover it reaches only after the 150 ms window
+ *   can be missed (the spec's moving cases step the box per frame instead).
  */
 export async function coveringElement(target: Locator): Promise<string | null> {
   const result = await target.evaluate(async (el) => {
     if (document.visibilityState !== "visible") return { state: "hidden" as const };
+    const rendered = () => el.isConnected && el.getClientRects().length > 0;
+    if (!rendered()) return { state: "not rendered" as const };
     el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
-    const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+    // The next animation frame, or false if none comes within 2 s (the settle cap): a watchdog, never a sleep. It
+    // resolves only with the frame on the way to a result; the AbortSignal timer can only turn a stalled call into a
+    // clear failure (journey-sleep-ratchet forbids setTimeout sleeps).
+    const frame = () =>
+      new Promise<boolean>((resolve) => {
+        const watchdog = AbortSignal.timeout(2_000);
+        const stalled = () => resolve(false);
+        watchdog.addEventListener("abort", stalled, { once: true });
+        requestAnimationFrame(() => {
+          watchdog.removeEventListener("abort", stalled);
+          resolve(true);
+        });
+      });
     const same = (a: DOMRect, b: DOMRect) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 
     // The box at rest: equal on three consecutive frames, or whatever it is after 2 s.
     const settleBy = performance.now() + 2_000;
-    await frame();
+    if (!(await frame())) return { state: "stalled" as const };
+    if (!rendered()) return { state: "lost" as const };
     let box = el.getBoundingClientRect();
     for (let stillFrames = 0; stillFrames < 2 && performance.now() < settleBy; ) {
-      await frame();
+      if (!(await frame())) return { state: "stalled" as const };
+      if (!rendered()) return { state: "lost" as const };
       const next = el.getBoundingClientRect();
       stillFrames = same(box, next) ? stillFrames + 1 : 0;
       box = next;
     }
-    if (el.getClientRects().length === 0) return { state: "not rendered" as const };
 
     const pointsOf = (b: DOMRect) => [
       { x: b.x + b.width / 2, y: b.y + b.height / 2 },
@@ -886,15 +912,42 @@ export async function coveringElement(target: Locator): Promise<string | null> {
     sample();
     const watchUntil = performance.now() + 150;
     for (let samples = 1; samples < 4 || performance.now() < watchUntil; samples++) {
-      await frame();
+      if (!(await frame())) return { state: "stalled" as const };
+      // A button removed or hidden mid-window has a zero box, whose points would hit-test (0, 0).
+      if (!rendered()) return { state: "lost" as const };
       sample();
     }
     return { state: "measured" as const, covers: [...covers] };
   });
   expect(result.state, "the page to check is hidden (it paints no frames)").not.toBe("hidden");
+  expect(result.state, "the page stopped painting frames while the button was being checked (no frame in 2 s)").not.toBe("stalled");
+  expect(result.state, "the button to check was detached or lost its box while it was being checked").not.toBe("lost");
   expect(result.state, "the button to check has no box (not rendered)").toBe("measured");
   const covers = result.state === "measured" ? result.covers : [];
   return covers.length ? covers.join("; ") : null;
+}
+
+/**
+ * Waits until `sheet` has stopped moving: every finite animation on it and its descendants (a sheet's slide-in, a
+ * backdrop's fade) has finished. A press during an entrance can land on a control that then moves before the release,
+ * and the click goes to a common ancestor, so the control's onClick never runs while Playwright reports the click
+ * done (FU-E2E-G5-CART-QTY-PHONE). getAnimations() also lists an animation whose start is still pending, which
+ * Playwright's stability check (two equal frames) can pass at the from-keyframe. Infinite animations (spinners) are
+ * left out. Bounded: a sheet still moving after `timeout` fails here, naming the animations.
+ */
+export async function untilStill(sheet: Locator, what: string, timeout = 5_000): Promise<void> {
+  await expect
+    .poll(
+      () =>
+        sheet.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .filter((a) => a.playState !== "finished" && a.playState !== "idle" && a.effect?.getComputedTiming().endTime !== Infinity)
+            .map((a) => `${(a as CSSAnimation).animationName || a.id || "animation"} (${a.playState}${a.pending ? ", pending" : ""})`),
+        ),
+      { message: `${what}: its entrance animations finish`, timeout, intervals: [50, 100, 250] },
+    )
+    .toEqual([]);
 }
 
 /** Findings for each named primary button that something covers (empty when none is). */

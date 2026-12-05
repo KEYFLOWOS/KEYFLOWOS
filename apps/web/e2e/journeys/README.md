@@ -151,6 +151,9 @@ start signed in as the owner, and the watch would not see it.
 - `keyUiFindings(page)`, `coveredButtonFindings([...])`: what KEY UI renders,
   and what covers a primary button (elementFromPoint at its centre and 20% in
   from each side, scrolled as far into view as the page allows).
+- `untilStill(sheet, what, timeout?)`: waits, bounded (5 s by default), until
+  a sheet's finite animations, its own and its descendants', have finished, so
+  nothing in a sheet that slides in is pressed mid-slide (journey G's cart).
 
 ## Fixtures
 
