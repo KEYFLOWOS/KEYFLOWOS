@@ -189,6 +189,11 @@ desktop.
   early `if (…) return;` in `expectTodayLoaded`; the app's "Reading payment claims…" renamed in `payments/page.tsx`
   (a throwaway edit, reverted; no app change is committed). Round 3 changes no runtime wait except one added absence
   (below), so the stack was not rerun.
+- **Guard mutations (round 4).** Each of these, made alone, fails the guard (1 failed, 47 passed): the `await` dropped
+  from a wait in `expectTodayLoaded`; the `await` dropped from H3's, L5's, C6's alert and C6's header
+  `recorded-payment-row`/inline waits (four mutations, each alone); smoke's wait wrapped in an un-awaited
+  `test.step("wait", async () => { await expectTodayLoaded(page); })`; a `page && await expect(...)` short-circuit
+  in `expectTodayLoaded`. Round 4 changes only the guard, so the stack was not rerun.
 
 ## Options
 
@@ -247,17 +252,21 @@ follow-up for the Open rows.
 `apps/web/src/__tests__/journey-specs-settle-readiness.test.ts` (vitest, no Playwright runtime):
 
 - each readiness helper asserts with `expect(...)`, has no `.catch(`, no sleep, no `toPass`, no `expect.soft` and no
-  timeout override, and no `return`, `if (`, `try` or `catch` (an early return or a condition cannot skip a wait), so
-  a screen that never loads fails in it;
+  timeout override, no `return`, `if (`, `try` or `catch`, and no `&&`, `||` or ternary (an early return, a
+  condition or a short-circuit cannot skip a wait), and every `expect(` in it is awaited (an un-awaited assertion
+  floats, and the step's read then runs on whatever is drawn), so a screen that never loads fails in it;
 - each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
   (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
   banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
 - Today's queue-error absence stands before its Refresh wait;
 - each fixed step: between its last `settle(`/`goto(`/`reload(`/`openMoney(` (or the start of its helper) and the read
   stands its wait, and nothing in that stretch can swallow it: no `catch`, `try`, `toPass(` or `.then(` (`return` is
-  allowed: B4's `listings()` returns its counts) (comments stripped, so a wait named only in a comment does
-  not count); H10's four screens each have theirs; C6 its `role=alert` check; H3 and L5 their `recorded-payment-row`.
-
+  allowed: B4's `listings()` returns its counts), and no un-awaited wrapper around the wait (an un-awaited
+  `test.step(`, an async IIFE, a `void`ed call, `Promise.allSettled` or `race`) (comments stripped, so a wait named
+  only in a comment does not count); H10's four screens each have theirs; C6 its header, loading-line and
+  `role=alert` waits and H3 and L5 their `recorded-payment-row` wait, each pinned as `await expect(`. The step slices
+  are not held to "every expect awaited" (J9 and L5 make synchronous `expect.soft(text, …)` checks there) nor to a
+  short-circuit ban (G1 and smoke use one legitimately);
 - each marker the helpers wait on (and H3/L5's `recorded-payment-row`) is looked up in the app source that draws it:
   `command-center/today/today-blocks.tsx` (Needs you, "Loading…", `today-unavailable`), `command-center/page.tsx`
   (`command-queue-unavailable`, `data-key-read`), `components/command/command-queue-v2.tsx` (Refresh, disabled while
@@ -270,6 +279,23 @@ follow-up for the Open rows.
 
 RED on `cfe8e59af`: 29 of 48 cases fail; the 19 that pass are the `settle()` pin and the 18 app-marker lookups (the
 app is unchanged). GREEN on this branch: 48 of 48.
+
+Known limits of the guard. It is a source scan that catches the usual mistakes (a dropped wait, a `.catch`, a dropped
+`await`, an early return); it does not stop deliberate sabotage. Open, by design:
+
+- N3: it checks a helper's name, not where it comes from: a local no-op of the same name, an import from another
+  module, or a swallowing wrapper defined outside the slice passes. (Possible close: check each pinned spec imports
+  its helpers from `./journey-helpers` and does not declare them.)
+- N4: a navigation that is not a boundary (`goBack`, `goForward`, a link click after the wait) re-navigates without
+  restarting the slice.
+- N5: an inline wait inverted (`.not.toBeVisible()` on the recorded row) still matches its pin; one softened to
+  `expect.soft` still fails the test at its end, so it is not a false green.
+- N6: a module-level `expect.configure({ soft: true })` alias used inside a helper is not seen by the awaited-expect
+  check. (Possible close: ban `expect.configure` in `journey-helpers.ts`.)
+- N7: false reds. `code()` strips whole-line `//` and block comments only, so a trailing `// try …` comment, or the
+  words `try`, `catch` or `if (` inside a string in a slice or helper, fail the guard: loud, never hiding.
+- At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,
+  and G1's and smoke's short-circuits, are legitimate).
 
 ## Open
 
