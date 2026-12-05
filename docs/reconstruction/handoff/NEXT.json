@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "e0b2094fb75684ecd3289f8fd866da3a29d234d6"
+  "v1_main_sha": "3d1393c2a9fd4650c75028ca78e32b06a40ea78f"
  },
  "actions": {
   "claude": {
@@ -34,7 +34,7 @@
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "root cause first (R&D in progress); a web-side fix here, tests first; if the cause is server-side, a follow-up to the server lane with the commit and file:line (#273)"
+     "next_action": "two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)"
     },
     {
      "id": "V1-QUICK-SALE-WEB",
@@ -83,6 +83,12 @@
      "priority": "P0",
      "stage": "ready",
      "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Takes the next free server-lane slot after IA-012-A"
+    },
+    {
+     "id": "V1-FU-REPORTS-ZONED-RANGE-SERVER",
+     "priority": "P0",
+     "stage": "ready",
+     "next_action": "make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273"
     },
     {
      "id": "V1-QUICK-SALE-SERVER",
@@ -556,6 +562,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-G-ALIAS-5-JOURNEY-HELD",
     "priority": "P1",
     "state": "needed"
@@ -602,6 +613,11 @@
    },
    {
     "id": "FU-QES-ZERO-TOTAL-DOWNSTREAM",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-REPORTS-ASOF-ZONED",
     "priority": "P1",
     "state": "needed"
    },
@@ -1174,8 +1190,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 24,
-  "follow_ups_todo": 216,
+  "in_flight_open": 25,
+  "follow_ups_todo": 218,
   "owner_open": 63
  }
 }

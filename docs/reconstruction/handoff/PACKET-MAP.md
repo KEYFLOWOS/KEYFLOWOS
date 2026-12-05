@@ -33,7 +33,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 53 | 9 | 44 |
 | lane: gate | 69 | 5 | 64 |
-| lane: server | 198 | 37 | 161 |
+| lane: server | 201 | 37 | 164 |
 | lane: web | 135 | 18 | 117 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
@@ -1302,9 +1302,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-042 | SWP-CENSUS-MARKETPLACE: two procurement routes lack their module scope (private detail, D-24); refresh stale census r... | M2 | todo | - | - |
 | FU-L-068 | Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail,... | M2 | todo | - | - |
 | FU-L-069 | One commerce insights route needs revenue read (D-100; private detail, D-24) | M2 | todo | - | - |
+| FU-REPORTS-ZONED-RANGE-SERVER | The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live jo... | M2 | in-progress | - | - |
 | FU-AUDIT-DECISIONS-ADMIN-SCOPE | The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861... | M2 | todo | - | - |
 | FU-CED-CUSTOM-SERVER-MERGE | Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (ro... | M2 | todo | - | - |
 | FU-E4-PRIVATE-FINDING-1 | A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24) | M2 | todo | - | - |
+| FU-EXPENSE-DATE-UTC-MIDNIGHT | Expenses and bills stored at 00:00 UTC of their calendar day read as the previous day in any zoned read (expenses.ser... | M2 | todo | - | - |
 | FU-GENOME-CONCIERGE-PILLARS | A private finding from the V1-GENOME-SURFACES-REVENUE web build (detail with the owner, not on GitHub, D-24) | M2 | todo | - | - |
 | FU-GENOME-F1 | A private finding from the V1-GENOME-SURFACES-REVENUE web review (detail with the owner, not on GitHub, D-24) | M2 | todo | - | - |
 | FU-IA012-HUMAN-ROUTE-UNPINNED | The one human-called route of OQ-IA012-R8-SCOPE part 1 stays unpinned by D-402 (9)(i); check that a person, not KEY, ... | M2 | todo | - | - |
@@ -1328,6 +1330,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-094 | Autopilot rule toggle: the response returns blueprint sections a member without revenue read may not see (D-233), and... | M2 | todo | - | - |
 | FU-L-101 | KEY cortex chat builds its own tool menu (FLOW mirrors plus dotted organ tools) filtered by the unconditional v1 remo... | M2 | todo | - | - |
 | FU-L-102 | KEY action boundary has no reachable capability in v1 once KEY-TOOL-DOMAIN-HIDE hides its one adopted tool, and the R... | M2 | todo | - | - |
+| FU-REPORTS-ASOF-ZONED | A date-only asOf on the balance sheet and AR/AP aging is read as 00:00 UTC instead of the business-zone day (reports.... | M2 | todo | - | - |
 | GUARD-KEY-TOOL-SIGHT | Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet ... | M2 | in-progress | - | - |
 | FU-BOOKINGS-LIST-SCOPE | Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookin... | M2 | todo | - | - |
 | FU-CED-SERVER-CLEAR-INTERNAL-NOTE | The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an em... | M2 | todo | - | - |
@@ -1470,7 +1473,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CONTACT-TIMELINE-CHANNELS | The contact Timeline gets a channel filter, where pasted WhatsApp messages land | M1 | done | C | - |
 | RR-SESSION-STORAGE-CENSUS | Census of every browser-readable place the web app stores a credential; a spec fails on a new one | M1 | done | - | - |
 | FU-CONTACT-EDIT-DOOR | Owner defect report (2026-12-04): a contact cannot be edited. The customer's page offers no Edit, a refused save is s... | M2 | in-progress | - | - |
-| FU-E2E-H1-F1-REGRESSION | Journey steps H1 and F1 regressed on main between 9f1b0189a (green, run 47375787172) and 4fb162609 (red, run 47450606... | M2 | in-progress | - | - |
+| FU-E2E-H1-F1-REGRESSION | Journey steps H1 and F1 red at main 4fb162609 (run 47450606132) after passing at 9f1b0189a (run 47375787172): F1 desk... | M2 | in-progress | - | - |
 | FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a... | M2 | in-progress | - | - |
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
@@ -3362,7 +3365,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-282 of 316 packets left.
+285 of 319 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
