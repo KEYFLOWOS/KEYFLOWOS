@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "8d0c0a48078d6dda2fa6ca02e56e73e12b95e482",
+ "main_sha": "828fe7b68ed942a32f08dc34ffbc1ea8093f11f9",
  "totals": {
   "packets": 1207,
-  "left": 869,
+  "left": 871,
   "ready": 210
  },
  "milestones": [
@@ -37,18 +37,18 @@
     "latest": "2027-01-24"
    },
    "packets": 345,
-   "left": 308,
-   "points_left": 282,
+   "left": 310,
+   "points_left": 283,
    "readiness": {
-    "done": 37,
-    "in flight": 24,
+    "done": 35,
+    "in flight": 26,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 132,
     "waits on earlier packets": 11,
     "ready to code": 140
    },
-   "left_without_deterministic_dod": 147,
-   "left_without_record": 154,
+   "left_without_deterministic_dod": 149,
+   "left_without_record": 156,
    "max_depth": 8
   },
   {
@@ -14170,6 +14170,58 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+   "title": "Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product's row did not contain the expected text; it passed on desktop and in the ai-disabled job, and was green at run 47375787172",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-B6-ARCHIVE-RACE",
+   "title": "Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same race as B1",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-E4-PRIVATE-FINDING-1",
    "title": "A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24)",
    "source": "WORK-LEDGER follow_ups",
@@ -22919,58 +22971,6 @@
    "records": [],
    "areas": [
     "lane: docs"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": null,
-   "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
-   "title": "Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product's row did not contain the expected text; it passed on desktop and in the ai-disabled job, and was green at run 47375787172",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "done",
-   "readiness": "done",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": null,
-   "id": "FU-E2E-B6-ARCHIVE-RACE",
-   "title": "Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same race as B1",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "done",
-   "readiness": "done",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
