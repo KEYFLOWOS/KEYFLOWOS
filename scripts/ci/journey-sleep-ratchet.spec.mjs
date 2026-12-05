@@ -38,9 +38,19 @@
  *   5. No `viewport` in a journeys `test.use(...)`: the phone and desktop
  *      projects set the viewport, and a spec that loops over its own runs each
  *      case four times (FU-L-010).
+ *   6. (FU-E2E-RATCHET-ABORTSIGNAL) No other timer used as a sleep:
+ *      `AbortSignal.timeout(` (dot or bracket; `await new Promise((r) =>
+ *      AbortSignal.timeout(500).onabort = r)` sleeps), `setInterval(` bare or
+ *      on `globalThis`, `window` or `self`, and any `timers/promises` or
+ *      `node:timers/promises` module specifier (import, require or dynamic
+ *      import). One site is allowed: the line directly under a
+ *      `// journey-sleep-ratchet allow: coveringElement frame watchdog`
+ *      comment in journey-helpers.ts, which must allow exactly one timer
+ *      (coveringElement's 2 s watchdog, which never delays a result). The
+ *      marker exempts nothing in any other file.
  *
  * Known limits (code review covers them): a sleep reached through an alias
- * (`const nap = settle`, `const w = page.waitForTimeout`), a read assigned to
+ * (`const nap = settle`, `const w = page.waitForTimeout`, `const A = AbortSignal`), a read assigned to
  * a variable and asserted later, a regex literal with an unbalanced `(` or
  * `,` inside an expect's first argument (it can only widen the argument, so
  * it errs toward a finding).
@@ -66,10 +76,19 @@ export const SETTLE_CALLS_CEILING = 82;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
 export const WAIT_FOR_TIMEOUT_CEILING = 27;
 
+/** The marker comment that allows the one timer on the next line in journey-helpers.ts (coveringElement's watchdog). */
+export const ALLOW_MARKER = 'journey-sleep-ratchet allow: coveringElement frame watchdog';
+
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;
 const WAIT_RE = /(?:(?<![\w$])waitForTimeout|\[\s*(["'`])waitForTimeout\1\s*\])\s*\(/g;
 const BARE_TIMEOUT_RE = /(?<![\w$.])setTimeout\s*\(|(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setTimeout|\[\s*(["'`])setTimeout\1\s*\])\s*\(/g;
+const TIMER_SLEEP_RE = new RegExp([
+  /(?<![\w$])AbortSignal\s*(?:\.\s*timeout|\[\s*(["'`])timeout\1\s*\])\s*\(/.source,
+  /(?<![\w$.])setInterval\s*\(/.source,
+  /(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setInterval|\[\s*(["'`])setInterval\2\s*\])\s*\(/.source,
+  /(["'`])(?:node:)?timers\/promises\3/.source,
+].join('|'), 'g');
 const EXPECT_RE = /(?<![\w$.])expect(?:\s*\.\s*soft)?\s*\(/g;
 const TEST_USE_RE = /(?<![\w$.])test\s*\.\s*use\s*\(/g;
 
@@ -136,6 +155,9 @@ export function scan(files) {
     bareSetTimeout: [],
     unretriedReads: [],
     viewportUses: [],
+    timerSleeps: [],
+    allowMarkers: [],
+    allowedTimers: 0,
   };
   for (const { rel, src: raw } of files) {
     const src = stripComments(raw);
@@ -150,6 +172,19 @@ export function scan(files) {
       else out.waitForTimeoutCalls++;
     }
     for (const m of src.matchAll(BARE_TIMEOUT_RE)) out.bareSetTimeout.push(`${rel}:${lineOf(src, m.index)}`);
+
+    const rawLines = raw.split(/\r?\n/);
+    const isMarker = (l) => l !== undefined && l.trim() === `// ${ALLOW_MARKER}`;
+    if (rel === HELPERS) rawLines.forEach((l, i) => isMarker(l) && out.allowMarkers.push(`${rel}:${i + 1}`));
+    for (const m of src.matchAll(TIMER_SLEEP_RE)) {
+      const line = lineOf(src, m.index);
+      if (rel === HELPERS && isMarker(rawLines[line - 2])) {
+        out.allowedTimers++;
+        continue;
+      }
+      const kind = m[0].includes('AbortSignal') ? 'AbortSignal.timeout' : m[0].includes('setInterval') ? 'setInterval' : 'timers/promises';
+      out.timerSleeps.push(`${rel}:${line}: a timer sleep (${kind})`);
+    }
 
     for (const m of src.matchAll(EXPECT_RE)) {
       const first = argumentText(src, m.index + m[0].length);
@@ -183,6 +218,10 @@ export function problems(result, ceilings = { settle: SETTLE_CALLS_CEILING, wait
     else if (n < ceiling) out.push(`${what}: ${n}, below the ceiling ${ceiling}. Lower ${name} to ${n} (the ceiling only shrinks)`);
   }
   for (const at of result.bareSetTimeout) out.push(`${at}: a bare setTimeout sleep`);
+  for (const t of result.timerSleeps) out.push(t);
+  if (result.allowMarkers.length > 0 && (result.allowMarkers.length !== 1 || result.allowedTimers !== 1)) {
+    out.push(`${HELPERS}: "${ALLOW_MARKER}" (at ${result.allowMarkers.join(', ')}) allows exactly one timer site; found ${result.allowedTimers}`);
+  }
   for (const r of result.unretriedReads) out.push(`${r}`);
   for (const at of result.viewportUses) out.push(`${at}: test.use sets a viewport; the phone and desktop projects own it (FU-L-010)`);
   return out;
@@ -218,6 +257,7 @@ describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () 
     assert.ok(result.files >= 15, `expected at least 15 .ts files under ${JOURNEYS_DIR}, found ${result.files}`);
     assert.deepEqual(result.settleDefinitions, [`${HELPERS}:${result.settleDefinitions[0]?.split(':')[1]}`]);
     assert.equal(result.sleepsInSettle, 1, "settle's own waitForTimeout is found (and excluded)");
+    assert.equal(result.allowedTimers, 1, "coveringElement's AbortSignal.timeout watchdog is found (and allowed)");
     assert.ok(result.settleCalls > 0 && result.waitForTimeoutCalls > 0);
   });
 
@@ -287,6 +327,41 @@ describe('JOURNEY-SPEC-RACES: planted self-test (a copy of the real folder with 
     }
   });
 
+  it('FU-E2E-RATCHET-ABORTSIGNAL: an AbortSignal.timeout, setInterval or timers/promises sleep fails', () => {
+    for (const [line, kind] of [
+      ["await new Promise((r) => AbortSignal.timeout(500).addEventListener('abort', r));", 'AbortSignal.timeout'],
+      ['await new Promise((r) => { AbortSignal.timeout(500).onabort = r; });', 'AbortSignal.timeout'],
+      ['await new Promise((r) => globalThis.AbortSignal["timeout"](500).onabort = r);', 'AbortSignal.timeout'],
+      ['await new Promise((r) => { const t = setInterval(() => { clearInterval(t); r(); }, 500); });', 'setInterval'],
+      ['await new Promise((r) => window.setInterval(r, 500));', 'setInterval'],
+      ["import { setTimeout as nap } from 'node:timers/promises';", 'timers/promises'],
+      ['const { setTimeout: nap } = require("timers/promises");', 'timers/promises'],
+      ["await (await import('node:timers/promises')).setTimeout(500);", 'timers/promises'],
+    ]) {
+      const found = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), `${line}\n`));
+      assert.deepEqual(added(found), [`planted.spec.ts:1: a timer sleep (${kind})`], line);
+    }
+  });
+
+  it('FU-E2E-RATCHET-ABORTSIGNAL: the allow marker exempts only the coveringElement site in journey-helpers.ts', () => {
+    const marked = `// ${ALLOW_MARKER}\nawait new Promise((r) => AbortSignal.timeout(500).onabort = r);\n`;
+    // The same marker in any other file exempts nothing.
+    const elsewhere = plant((tmp) => fs.writeFileSync(path.join(tmp, 'planted.spec.ts'), marked));
+    assert.deepEqual(added(elsewhere), ['planted.spec.ts:2: a timer sleep (AbortSignal.timeout)']);
+    // A second marked site in journey-helpers.ts fails too: the allowance is one site.
+    const second = plant((tmp) => fs.appendFileSync(path.join(tmp, HELPERS), `\n${marked}`));
+    assert.ok(second.some((p) => p.startsWith(`${HELPERS}:`) && p.endsWith('allows exactly one timer site; found 2')), second.join('\n'));
+    // An unmarked timer in journey-helpers.ts fails.
+    const unmarked = plant((tmp) => fs.appendFileSync(path.join(tmp, HELPERS), '\nawait new Promise((r) => setInterval(r, 5));\n'));
+    assert.ok(unmarked.some((p) => p.startsWith(`${HELPERS}:`) && p.endsWith('a timer sleep (setInterval)')), unmarked.join('\n'));
+    // Removing the watchdog leaves a stale marker, which fails.
+    const stale = plant((tmp) => {
+      const p = path.join(tmp, HELPERS);
+      fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/AbortSignal\.timeout\(/, 'makeSignal('));
+    });
+    assert.ok(stale.some((p) => p.endsWith('allows exactly one timer site; found 0')), stale.join('\n'));
+  });
+
   it('a new read that does not retry fails, naming its file and line', () => {
     const found = plant((tmp) => {
       fs.mkdirSync(path.join(tmp, 'sub'), { recursive: true });
@@ -349,6 +424,41 @@ describe('JOURNEY-SPEC-RACES: the scanner against in-memory sources', () => {
       'mywindow.setTimeout(1);',
     ].join('\n')));
     assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3']);
+  });
+
+  it('FU-E2E-RATCHET-ABORTSIGNAL: flags AbortSignal.timeout, setInterval and timers/promises, not lookalikes', () => {
+    const r = scan(memory([
+      "await new Promise((r) => AbortSignal.timeout(500).addEventListener('abort', r));",
+      'await new Promise((r) => AbortSignal [ `timeout` ] (500).onabort = r);',
+      'await new Promise((r) => setInterval(r, 500));',
+      'await new Promise((r) => self.setInterval(r, 500));',
+      "import { setTimeout } from 'timers/promises';",
+      'AbortSignal.any([a, b]);',
+      'AbortSignal.abort();',
+      'MyAbortSignal.timeout(1);',
+      'clock.setInterval(1);',
+      'const s = "timers/promisesque";',
+      'test.setTimeout(60_000);',
+    ].join('\n')));
+    assert.deepEqual(r.timerSleeps, [
+      'x0.spec.ts:1: a timer sleep (AbortSignal.timeout)',
+      'x0.spec.ts:2: a timer sleep (AbortSignal.timeout)',
+      'x0.spec.ts:3: a timer sleep (setInterval)',
+      'x0.spec.ts:4: a timer sleep (setInterval)',
+      'x0.spec.ts:5: a timer sleep (timers/promises)',
+    ]);
+  });
+
+  it('FU-E2E-RATCHET-ABORTSIGNAL: the allow marker covers only the next line, only in journey-helpers.ts', () => {
+    const r = scan(memory(`// ${ALLOW_MARKER}\nconst w = AbortSignal.timeout(2_000);\n`));
+    assert.deepEqual(r.timerSleeps, ['x0.spec.ts:2: a timer sleep (AbortSignal.timeout)']);
+    const helper = (extra) => scan([{ rel: HELPERS, src: `${HELPER_SRC}\n${extra}` }]);
+    const ok = helper(`// ${ALLOW_MARKER}\nconst w = AbortSignal.timeout(2_000);\n`);
+    assert.deepEqual(ok.timerSleeps, []);
+    assert.equal(ok.allowedTimers, 1);
+    const gap = helper(`// ${ALLOW_MARKER}\n\nconst w = AbortSignal.timeout(2_000);\n`);
+    assert.deepEqual(gap.timerSleeps, [`${HELPERS}:7: a timer sleep (AbortSignal.timeout)`]);
+    assert.equal(gap.allowedTimers, 0);
   });
 
   it('counts waitForTimeout however it is called, but not a longer name', () => {

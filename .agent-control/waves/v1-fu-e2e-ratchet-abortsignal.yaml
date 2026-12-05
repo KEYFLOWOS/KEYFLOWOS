@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-ratchet-abortsignal"
+reviewed_head: "ca1ff85f36d846c75f30a166d9ddc2e35e31e7e9"
+control_room_issue: 273
+packets:
+  - "FU-E2E-RATCHET-ABORTSIGNAL"
+return_comments:
+  - 7444055164
+reviews:
+  - reviewer_id: "claude-ratchet-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ca1ff85f36d846c75f30a166d9ddc2e35e31e7e9"
+  - reviewer_id: "claude-ratchet-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ca1ff85f36d846c75f30a166d9ddc2e35e31e7e9"
