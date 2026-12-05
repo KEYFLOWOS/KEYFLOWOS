@@ -311,7 +311,9 @@ describe("MOUNT-QUOTES: Sales > Quotes mounts the quotes panel", () => {
     fireEvent.click(within(builder).getByText("Save builder"));
     await waitFor(() => expect(server.of((c) => c.method === "PATCH" && c.path === `/commerce/businesses/${BIZ}/quotes/q_draft`)).toHaveLength(1));
     const patch = server.of((c) => c.method === "PATCH")[0]!.body!;
-    expect(patch).toMatchObject({ contactId: "ct_v1mq", notes: "Deposit 40% to confirm", taxRate: 12.5, discountType: "PERCENT", discountValue: 10 });
+    expect(patch).toMatchObject({ notes: "Deposit 40% to confirm", taxRate: 12.5, discountType: "PERCENT", discountValue: 10 });
+    // FU-QUOTE-EDIT-SAVE (B2): the customer was not changed, so it is not sent (this pinned contactId: "ct_v1mq").
+    expect(patch).not.toHaveProperty("contactId");
     expect((patch.items as unknown[]).length).toBe(2);
     await waitFor(() => expect(holder.quotes[0]!.notes).toBe("Deposit 40% to confirm"));
     expect(screen.queryByTestId("quote-builder")).toBeNull();
