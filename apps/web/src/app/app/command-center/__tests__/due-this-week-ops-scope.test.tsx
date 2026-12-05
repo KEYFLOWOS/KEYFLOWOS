@@ -17,9 +17,10 @@
  * toaster are stubbed. Every read not under test answers 503.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, act } from "@testing-library/react";
 import { GenomeProvider } from "@/contexts/genome-context";
 import type { CommandItem, DueObligation } from "@/lib/api/command";
+import { selectBusiness } from "@/lib/workspace";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -106,9 +107,9 @@ function serve({ items, due }: { items: (path: string) => Answer; due: (path: st
   };
 }
 
-function obligation(id: string, title: string): DueObligation {
+function obligation(id: string, title: string, businessId: string = BIZ): DueObligation {
   const item: CommandItem = {
-    id, businessId: BIZ, sourceModule: "finance", sourceType: null, sourceId: null,
+    id, businessId, sourceModule: "finance", sourceType: null, sourceId: null,
     title, description: null, category: "MONEY", actionType: "REVIEW", status: "OPEN",
     priority: 50, urgency: 50, impactScore: 50, expectedValue: null, currency: null,
     riskTier: 1, requiresApproval: false, executableByKey: false, executionTool: null, executionPayload: null,
@@ -196,5 +197,77 @@ describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member'
     await screen.findByText(/^Could not load what is due/, {}, { timeout: 10_000 });
     expect(screen.getByText("Due this week")).toBeTruthy();
     expect(api.dueReads().length).toBeGreaterThan(0);
+  }, PAGE_CASE_MS);
+
+  it("[DTW-5] a switch from a business where the member reads operations (A) to one where they hold none (B): B's due read is never sent, no refusal, load error or loading state of the due panel ever shows while B's queue read is out, A's rows are gone, and switching back to A brings the block back", async () => {
+    const A = BIZ;
+    const B = "biz_fu_today_due_b";
+    const A_DUE = obligation("ci_fu_due_a", "File the quarterly return", A);
+    const sent: Sent[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const { pathname } = new URL(url, "http://localhost");
+      const method = (init?.method ?? "GET").toUpperCase();
+      sent.push({ method, path: pathname });
+      if (method === "GET" && pathname.endsWith(`/command/businesses/${A}/items`)) return jsonResponse(200, { items: [], total: 0 });
+      if (method === "GET" && pathname.endsWith(`/command/businesses/${A}/items/due`)) {
+        const answer = dueThisWeek([A_DUE]);
+        return jsonResponse(answer.status, answer.body);
+      }
+      if (method === "GET" && pathname.endsWith(`/command/businesses/${B}/items`)) {
+        // B's queue refusal is held, so the state between the switch and B's answer can be watched.
+        await new Promise((r) => setTimeout(r, 150));
+        const answer = forbidden(pathname, "none");
+        return jsonResponse(answer.status, answer.body);
+      }
+      if (method === "GET" && pathname.endsWith(`/command/businesses/${B}/items/due`)) {
+        const answer = forbidden(pathname, "none");
+        return jsonResponse(answer.status, answer.body);
+      }
+      return jsonResponse(unavailable.status, unavailable.body);
+    }));
+    const reads = (biz: string, route: "items" | "due") =>
+      sent.filter((r) => r.method === "GET" && r.path.endsWith(`/command/businesses/${biz}/items${route === "due" ? "/due" : ""}`));
+
+    await renderToday();
+    await screen.findByText(A_DUE.title, {}, { timeout: 10_000 });
+    expect(screen.getByText("Due this week")).toBeTruthy();
+
+    // Watch every change to the page from the switch until B's refusal has landed.
+    const FORBIDDEN_TEXT = /Insufficient permissions|Could not load what is due|Checking what is due/;
+    const seen: string[] = [];
+    const check = () => {
+      const text = document.body.textContent ?? "";
+      const hit = FORBIDDEN_TEXT.exec(text);
+      if (hit) seen.push(hit[0]);
+      if (text.includes(A_DUE.title)) seen.push(`A's row: ${A_DUE.title}`);
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    try {
+      act(() => { selectBusiness(B); });
+      check();
+      // The in-between window: B's queue read is out.
+      await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+      check();
+      expect(reads(B, "items").length).toBeGreaterThan(0);
+      // B's refusal lands, and anything it would start has time to go out and answer.
+      await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
+      await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+      check();
+    } finally {
+      observer.disconnect();
+    }
+    expect(reads(B, "due")).toHaveLength(0);
+    expect(seen).toEqual([]);
+    expect(screen.queryByText("Due this week")).toBeNull();
+
+    // Back to A: the block, and A's rows, return.
+    const aDueBefore = reads(A, "due").length;
+    act(() => { selectBusiness(A); });
+    await screen.findByText(A_DUE.title, {}, { timeout: 10_000 });
+    expect(screen.getByText("Due this week")).toBeTruthy();
+    expect(reads(A, "due").length).toBeGreaterThan(aDueBefore);
+    expect(reads(B, "due")).toHaveLength(0);
   }, PAGE_CASE_MS);
 });
