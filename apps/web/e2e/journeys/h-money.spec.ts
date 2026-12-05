@@ -21,7 +21,11 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  * Overview and Money in
  *   H1  Money > Overview shows cash, owed to you, you owe, this month's profit
  *       and safe-to-spend; each figure comes from the ledger and equals Reports
- *       (the balance sheet, the P&L) and the safe-to-spend read.
+ *       (the balance sheet, the P&L) and the safe-to-spend read. A date-only
+ *       report range is the business-zone days it names, as on the general
+ *       ledger: today's P&L holds the cash paid today (V1-FU-E2E-H1-F1-REGRESSION;
+ *       the P&L read `to=D` as 00:00 UTC, so H1 went red whenever the run
+ *       passed 00:00 UTC, 20:00 in Port of Spain).
  *   H2  The cash forecast on Money > Overview opens on the ledger's cash, the
  *       same cash the balance sheet holds ("each figure comes from the ledger";
  *       BUG-022: it opens on FinancialAccount.currentBalance, 0).
@@ -285,6 +289,13 @@ test.describe("journey H: know my money", () => {
     test.info().annotations.push({ type: "ledger", description: JSON.stringify(ledger) });
     // The seeds, as the books hold them: 500 in less 150 out; 1,000 invoiced less 500 paid; the 250 bill.
     expect({ cash: ledger.cash, owedToYou: ledger.owedToYou, youOwe: ledger.youOwe }, "the books hold the seeded month").toEqual({ cash: 350, owedToYou: 500, youOwe: 250 });
+    // A date-only range is the business's own days (the general ledger's rule, V1-66 BUG-029 and
+    // FU-LEDGER-ZONED-FROM): the 500 paid in cash a moment ago is in today's P&L. Reports read `to=<today>` as
+    // 00:00 UTC, the evening before in Port of Spain, so today's sale was missing from it at any hour, and from
+    // this month's P&L once the run passed 00:00 UTC (live run 47450606132: P&L -400, Overview 100).
+    const today = localDay(new Date());
+    const todays = await api<{ revenue: { total: number } }>(request, owner, "GET", `/businesses/${owner.businessId}/reports/pnl?from=${today}&to=${today}`);
+    expect.soft(Number(todays.revenue.total), `today's P&L (from=${today}&to=${today}) holds the 500 paid in cash today`).toBe(500);
 
     await openMoney(page, "Overview");
     // The figures load after the page: read once the cash figure is shown (or 15 s have passed).

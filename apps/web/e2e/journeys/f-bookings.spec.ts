@@ -295,18 +295,36 @@ test.describe("journey F: take bookings", () => {
       await page.goto("/app/store");
       await settle(page, 1_500);
       const share = page.getByRole("tab", { name: /^share/i }).or(page.getByRole("button", { name: /^share/i })).filter({ visible: true });
-      if (await share.count()) {
-        await share.first().click();
-        await settle(page, 1_000);
-      }
+      const storeLink = page.locator("main").first().getByText(/^store link$/i).filter({ visible: true });
       // What the page offers to share: its text, its links and the values of its fields (a link to copy).
-      const shared = await page.locator("main").first().evaluate((main) =>
-        [
-          (main as HTMLElement).innerText,
-          ...Array.from(main.querySelectorAll("a[href]")).map((a) => (a as HTMLAnchorElement).href),
-          ...Array.from(main.querySelectorAll("input, textarea")).map((i) => (i as HTMLInputElement).value),
-        ].join("\n"),
-      );
+      const readShared = () =>
+        page.locator("main").first().evaluate((main) =>
+          [
+            (main as HTMLElement).innerText,
+            ...Array.from(main.querySelectorAll("a[href]")).map((a) => (a as HTMLAnchorElement).href),
+            ...Array.from(main.querySelectorAll("input, textarea")).map((i) => (i as HTMLInputElement).value),
+          ].join("\n"),
+        );
+      // Read once the page has loaded what it shares, not once after a fixed sleep (JOURNEY-SPEC-RACES; live runs
+      // 47385630802, 47406274115, 47431018243 and 47450606132 read the desktop page before its business and store
+      // reads had come back, and the read found no link). Until the link shows, open the share menu when the page
+      // offers it (its button is disabled until there is a saved slug and the store is live). A page that never
+      // offers /book/<slug> still fails, after 20 s.
+      let shared = "";
+      const deadline = Date.now() + 20_000;
+      for (;;) {
+        if (!(await storeLink.count())) {
+          const offered = share.first();
+          if ((await share.count()) && (await offered.isEnabled().catch(() => false))) {
+            await offered.click().catch(() => {});
+            await storeLink.first().waitFor({ state: "visible", timeout: 2_000 }).catch(() => {});
+          }
+        }
+        shared = await readShared();
+        if (shared.includes(`/book/${b.slug}`) || Date.now() > deadline) break;
+        await page.waitForTimeout(500);
+      }
+      test.info().annotations.push({ type: "shared", description: shared.slice(0, 1500) });
       expect.soft(shared.includes(`/book/${b.slug}`), `Your page offers /book/${b.slug}`).toBe(true);
       expect.soft(shared.includes(`/book/${owner.businessId}`), "Your page offers /book/<business id>").toBe(false);
     });
