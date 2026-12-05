@@ -1501,7 +1501,8 @@
    "evidence": [
     "work order #273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408",
     "V1-VERIFICATION.json check DECIMALS-SERVER: PARTIAL at dd6fdb05a (2026-12-02); missing: PDF line quantities (pdf-builder.ts renders none); the Postgres run and a proof:release0 re-run not shown",
-    "branch pkt/V1-DECIMALS-SERVER on origin, tip 9aef41eaf (2026-12-05); V1-STATUS reads DECIMALS-SERVER in progress (prior-status-file+partial)"
+    "branch pkt/V1-DECIMALS-SERVER on origin, tip 9aef41eaf as read on 2026-12-05 (commit dated 2026-11-26); V1-STATUS reads DECIMALS-SERVER in progress (prior-status-file+partial)",
+    "priority: the plan holds this packet at P1; the ledger sets P0 as its work priority for the owner's push of 2026-12-05 to get the journeys green end to end (#273 7436053235, D-408). This is the ledger's order of work, not a plan change"
    ],
    "blocked_by": [],
    "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Takes the next free server-lane slot after IA-012-A",
@@ -1522,10 +1523,11 @@
    "head": null,
    "evidence": [
     "work order #273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408",
-    "branch pkt/V1-QUICK-SALE-SERVER on origin, tip 598440b64 (2026-11-25, P83 R1 hardening); V1-STATUS reads QUICK-SALE-SERVER done (code-commit-subject+verified, da3b6c0f); journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609)"
+    "branch pkt/V1-QUICK-SALE-SERVER on origin, tip 598440b64 (2026-11-25, P83 R1 hardening); V1-STATUS reads QUICK-SALE-SERVER done (code-commit-subject+verified, da3b6c0f); journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609)",
+    "priority: the plan holds this packet at P1; the ledger sets P0 as its work priority for the owner's push of 2026-12-05 to get the journeys green end to end (#273 7436053235, D-408). This is the ledger's order of work, not a plan change"
    ],
    "blocked_by": [],
-   "next_action": "establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. The Claude lane posts on #273 the exact server gap QUICK-SALE-WEB finds",
+   "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it",
    "since": "2026-12-05",
    "aliases": [
     "QUICK-SALE-SERVER"
@@ -1566,10 +1568,11 @@
    "evidence": [
     "#273 7436053235, ruling D-408",
     "e2e-live run 47450606132 at main 4fb162609 (jobs 145451093268 ai-disabled, 145451093649 key-disabled): H1 failed at both widths in both jobs; F1 failed on desktop in ai-disabled only; both green at run 47375787172 (main 9f1b0189a)",
-    "root cause #273 7436175930: H1 is the reports controller reading a date-only from/to as 00:00 UTC (server row V1-FU-REPORTS-ZONED-RANGE-SERVER); branch pkt/V1-FU-E2E-H1-F1-REGRESSION at c2ec4a983, web e2e only: F1 waits for the slug link; H1 adds a today-range P&L check"
+    "root cause #273 7436175930: H1 is the reports controller reading a date-only from/to as 00:00 UTC (server row V1-FU-REPORTS-ZONED-RANGE-SERVER); branch pkt/V1-FU-E2E-H1-F1-REGRESSION at c2ec4a983, web e2e only: F1 waits for the slug link; H1 adds a today-range P&L check",
+    "R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (cluster RND-REPORTS-ZONED-RANGE, docs wave P41)"
    ],
    "blocked_by": [],
-   "next_action": "two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)",
+   "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)",
    "since": "2026-12-05",
    "aliases": [
     "FU-E2E-H1-F1-REGRESSION"
@@ -1590,7 +1593,7 @@
     "V1-STATUS reads VAT-BASICS in progress (code-commit-one-side+partial, server-side evidence 8345e5d2, missing side: web); journey E4 red at e2e-live run 47450606132 (main 4fb162609)"
    ],
    "blocked_by": [],
-   "next_action": "starts next when a Claude-lane WIP slot frees (limit 3: JOURNEYS-GREEN, V1-CLAIM-LOOP-WEB and V1-FU-E2E-H1-F1-REGRESSION hold them); builds against the VAT-BASICS server contract in the plan on its branch, and waves only after DECIMALS-SERVER merges: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)",
+   "next_action": "starts next when a Claude-lane WIP slot frees (limit 3: JOURNEYS-GREEN, V1-CLAIM-LOOP-WEB and V1-FU-E2E-H1-F1-REGRESSION hold them); builds against the VAT-BASICS server contract in the plan on its branch, and waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: NEXT.md holds the VAT-BASICS web half NOT READY until then (JOURNEYS-GREEN)",
    "since": "2026-12-05",
    "aliases": [
     "VAT-BASICS"
@@ -1651,10 +1654,11 @@
    "evidence": [
     "work order #273 7436175930 (adds to the lane-split notice #273 7436053235), ruling D-408",
     "branch pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2: the RED integration test only (apps/server/test/reports-zoned-range.integration.test.ts, fixture prefix v66r_)",
-    "plan rule for a date-only range is the business-zone day (BUG-029, FU-LEDGER-ZONED-FROM); the general ledger already reads ranges with beginOfZonedDay/endOfZonedDay"
+    "plan rule for a date-only range is the business-zone day (BUG-029, FU-LEDGER-ZONED-FROM); the general ledger already reads ranges with beginOfZonedDay/endOfZonedDay",
+    "R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (cluster RND-REPORTS-ZONED-RANGE, docs wave P41)"
    ],
    "blocked_by": [],
-   "next_action": "make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273",
+   "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273",
    "since": "2026-12-05",
    "aliases": [
     "FU-REPORTS-ZONED-RANGE-SERVER"
@@ -5538,10 +5542,12 @@
    "source": "e2e-live run 47450606132 on main 4fb162609, recorded on #273 7436053235 (2026-12-05)",
    "status": "in-progress",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-REPORTS-ZONED-RANGE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
+    "recommendation": "FU-E2E-H1-F1-REGRESSION (web e2e, S): F1 waits for the slug link with its final assertions unchanged; H1 adds a today-range P&L check, red until FU-REPORTS-ZONED-RANGE-SERVER merges; guard: journey steps poll for async-rendered content (record section 6)"
    },
-   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930. Not in V1-PLAN-RECUT.json: H1 and F1 are launch steps with no plan owner, so the journey step census cannot record them red until the plan admits an owner or a ruling is cited on their rows (census rule 2)"
+   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. Not in V1-PLAN-RECUT.json: H1 and F1 are launch steps with no plan owner, so the journey step census cannot record them red until the plan admits an owner or a ruling is cited on their rows (census rule 2)"
   },
   {
    "id": "FU-REPORTS-ZONED-RANGE-SERVER",
@@ -5552,10 +5558,12 @@
    "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
    "status": "in-progress",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-REPORTS-ZONED-RANGE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
+    "recommendation": "FU-REPORTS-ZONED-RANGE-SERVER (server, S): a date-only from/to reads as the business-zone day through beginOfZonedDay/endOfZonedDay - 1 ms in reports.controller.ts; RED reports-zoned-range.integration.test.ts at 44e22b4d2; guard: the zone-boundary test and a proposed census of date-only parses (record section 6)"
    },
-   "note": "build row V1-FU-REPORTS-ZONED-RANGE-SERVER (in flight, server lane); RED test on pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2; root cause traced on #273 7436175930 (no R&D record file yet)"
+   "note": "build row V1-FU-REPORTS-ZONED-RANGE-SERVER (in flight, server lane); RED test on pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2; R&D record added in docs wave P41 and kept current on the packet branch"
   },
   {
    "id": "FU-REPORTS-ASOF-ZONED",
@@ -5566,9 +5574,10 @@
    "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
    "status": "todo",
    "rnd": {
-    "cluster": null,
+    "cluster": "RND-REPORTS-ZONED-RANGE",
     "state": "needed"
-   }
+   },
+   "note": "same class as FU-REPORTS-ZONED-RANGE-SERVER (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md section 6); its own fix still needs R&D"
   },
   {
    "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
@@ -5579,9 +5588,10 @@
    "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
    "status": "todo",
    "rnd": {
-    "cluster": null,
+    "cluster": "RND-REPORTS-ZONED-RANGE",
     "state": "needed"
-   }
+   },
+   "note": "same class as FU-REPORTS-ZONED-RANGE-SERVER (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md section 6); its own fix still needs R&D"
   }
  ],
  "owner_queue": [

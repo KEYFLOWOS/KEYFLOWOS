@@ -1,0 +1,118 @@
+# RND-REPORTS-ZONED-RANGE: report ranges read as UTC days (journey H1), and a one-read share link (journey F1)
+
+Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Cluster `RND-REPORTS-ZONED-RANGE`. Follow-ups:
+FU-REPORTS-ZONED-RANGE-SERVER and FU-E2E-H1-F1-REGRESSION (built), FU-REPORTS-ASOF-ZONED and FU-EXPENSE-DATE-UTC-MIDNIGHT
+(same class, R&D still needed for their own fixes). Read on 2026-12-05 against `origin/main` `004acce85`. **Traced, not
+run** in this record: the root cause and fix come from the Claude lane's investigation posted on #273 comment 7436175930,
+and the code lines below were read at `004acce85`. The live failures are e2e-live run 47450606132 at main `4fb162609`
+(jobs 145451093268 ai-disabled and 145451093649 key-disabled). Keep this record current on the packet branches
+(`pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER`, `pkt/V1-FU-E2E-H1-F1-REGRESSION`) as the packets change; each packet's review
+checks it.
+
+## 0. Summary
+
+- **H1 is not a regression.** Money > Overview's "this month's profit" is compared with the P&L report
+  (`h-money.spec.ts`, the "This month's profit, as the P&L" assertion). The reports controller reads a date-only
+  `from`/`to` as 00:00 UTC, so the two figures disagree whenever the run reaches H1 after 00:00 UTC while the
+  business's zone is still on the previous day. Run 47375787172 (green) reached H1 before that hour; run 47450606132
+  (red) after it.
+- **F1 is a test race.** The step reads the store's share link once, after a fixed settle, before the link has
+  rendered; on the desktop project of one job it read too early.
+- **Fix:** server, the reports controller reads a date-only range as the business-zone day (FU-REPORTS-ZONED-RANGE-SERVER,
+  server lane under D-408); web e2e, F1 waits for the slug link with its final assertions unchanged, and H1 adds a
+  today-range P&L check that stays red until the server fix merges (FU-E2E-H1-F1-REGRESSION, Claude lane).
+
+## 1. Evidence
+
+### 1.1 H1, the reports range
+
+- `apps/server/src/modules/reports/reports.controller.ts:18-26` `parseRange` does `new Date(start)` and `new Date(end)`.
+  A date-only ISO string (`2026-12-05`) is parsed as 00:00 UTC of that day (ECMAScript date-only form).
+- `pickRange` (`:33-34`) feeds it for every range report: the handlers at about lines 82 (pnl), 101 (cashflow), 137,
+  192 and 214 (tax summary, revenue by, expense by; #273 7436175930 lists these five).
+- Effect for a business in a negative-offset zone such as America/Port_of_Spain (UTC-4): `to=D` ends at the start of
+  day D in UTC, which is 20:00 on D-1 in the business's zone, so day D is dropped; `from=D` starts at 20:00 on D-1, so
+  the end of D-1 is taken in. Adjacent ranges overlap and the end day is lost.
+- The journey's ledger figure reads `/reports/pnl?from=<first of month>&to=<a local day>` (`h-money.spec.ts:194`);
+  per #273 7436175930 the two figures agree only while UTC and the business's zone are on the same calendar day (at
+  run 47450606132 the Overview showed 100 and the P&L read -400).
+
+### 1.2 F1, the share link
+
+- `apps/web/e2e/journeys/f-bookings.spec.ts` step "Your page shares /book/<slug>, never the business id": after
+  `page.goto("/app/store")` and `settle(page, 1_500)` the step reads the page once. In run 47450606132 it failed only
+  on the desktop project of the ai-disabled job ("Your page offers /book/<slug>": expected true, received false); the
+  phone project and the key-disabled job passed. A read before the link renders gives exactly that.
+
+## 2. Root cause, and the process that let it through
+
+- **H1.** The plan's rule for a date-only range is the business-zone day (BUG-029 in SWP-FIN-LEDGER;
+  FU-LEDGER-ZONED-FROM for the `from` side). The general ledger was brought in line with it
+  (`ledger-balance.service.ts:168` `beginOfZonedDay`, `:183` `endOfZonedDay`; `finance.controller.ts` about line 270).
+  The reports controller was never brought in line: no packet named it.
+- **Process.**
+  1. The journey passed only because runs reached H1 before 00:00 UTC, so a green H1 proved nothing about the zone
+     boundary.
+  2. No test runs the reports controller across a zone boundary (a clock past UTC midnight with the business still on
+     the previous day).
+  3. e2e-live is outside the CI verdict (JOURNEYS-RED-ROOT-CAUSE-2026-12-02; ledger row JOURNEYS-GREEN), so a red
+     live journey does not stop a merge.
+  4. F1: the step reads once after a fixed settle instead of waiting with an auto-retrying assertion; journey specs
+     were already corrected for this class elsewhere (JOURNEY-SPEC-RACES) but F1's share step was not.
+
+## 3. Prior art
+
+- **Inside the repo.** `beginOfZonedDay` and `endOfZonedDay` (`ledger-balance.service.ts`), already used by the general
+  ledger with a `lte` reader; the expenses service's calendar-date validation (`isValidCalendarYmd`,
+  `expenses.service.ts` about line 147) for refusing impossible days; JOURNEY-SPEC-RACES for polling in journey
+  specs (`expect.poll`, `waitFor`).
+- **Outside the repo.** A calendar date and an instant are different types (ISO 8601; RFC 3339 section 5.6; the
+  TC39 Temporal proposal's `PlainDate` versus `Instant`, https://tc39.es/proposal-temporal/docs/). A date-only
+  string parsed by `Date` is UTC midnight (MDN, `Date.parse`,
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse). Playwright's
+  web-first assertions retry until the condition holds instead of reading once
+  (https://playwright.dev/docs/test-assertions).
+
+## 4. Options
+
+1. **Convert in the controller (recommended).** In `parseRange`/`pickRange`, a date-only `from` becomes
+   `beginOfZonedDay(from, business tz)` and a date-only `to` becomes `endOfZonedDay(to, tz) - 1 ms` (the readers use
+   `lte`); timestamps keep their instant. Small, reuses the ledger's helpers, one file plus its test.
+2. **Convert in each report service.** Same result, five places to keep in step; rejected.
+3. **Leave the server and make the web send instants.** Every caller (web, KEY tools, exports) would have to know the
+   zone; rejected.
+
+For F1: wait for the slug link with an auto-retrying locator before the read, keeping the final assertions unchanged
+(no weakening), against the alternative of a longer fixed settle (still racy; rejected).
+
+## 5. Recommendation
+
+- **FU-REPORTS-ZONED-RANGE-SERVER** (server, S, P0 ledger priority; server lane under D-408). RED:
+  `apps/server/test/reports-zoned-range.integration.test.ts` (on `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER` at
+  `44e22b4d2`, fixture prefix `v66r_`): two zones, adjacent ranges summing to the whole, cash basis and cash flow,
+  `startDate`/`endDate`, the timestamp case, 400s, 9999-12-31 and tenancy. GREEN: option 1, plus a clamp at
+  9999-12-31, a 400 for a day not on the calendar, and CSV/PDF file names that use the requested days. Proof: the
+  integration test on Postgres and the whole server unit suite at the head; two lens reviews. Respects BUG-029 and
+  FU-LEDGER-ZONED-FROM; no schema change.
+- **FU-E2E-H1-F1-REGRESSION** (web e2e, S, P0). On `pkt/V1-FU-E2E-H1-F1-REGRESSION` at `c2ec4a983`: F1 waits for the
+  slug link before reading, final assertions unchanged; H1 adds a today-range P&L check that stays red until the
+  server fix merges. It waves after FU-REPORTS-ZONED-RANGE-SERVER.
+
+## 6. Guard
+
+- **Zone boundary test.** The range readers (pnl, cashflow, tax summary, revenue by, expense by) run in a test whose
+  clock is past 00:00 UTC while a negative-offset business zone is still on the previous day; the RED test above is
+  its first instance and stays in the suite.
+- **Date-only parse census.** A census of every place in `apps/server` that turns a date-only string into a `Date`
+  (`new Date(<date-only>)`, `Date.parse`), each either converted through the zoned helpers or listed with a reason.
+  The two follow-ups of this cluster are members of the class it would find: FU-REPORTS-ASOF-ZONED (a date-only
+  `asOf` on the balance sheet and AR/AP aging, `reports.controller.ts` about lines 110-170) and
+  FU-EXPENSE-DATE-UTC-MIDNIGHT (expenses and bills stored at 00:00 UTC of their calendar day read as the previous day
+  in a zoned read, `expenses.service.ts:150-155`). The census is not built by this cluster's two packets; it is
+  proposed here and needs its own row.
+- **Journey specs poll.** A journey step reads async-rendered content with an auto-retrying assertion or
+  `expect.poll`, never once after a fixed settle (the JOURNEY-SPEC-RACES rule, applied to F1).
+
+## 7. Owner question
+
+None. The plan already rules the date-only range (BUG-029); the lane split is D-408.

@@ -221,7 +221,7 @@ D-408 (owner, 2026-12-05, lane split by layer; #273 7436053235) is recorded in `
 ## 3. Work in flight (what git on main cannot show)
 
 Main is at `004acce85` (the merge of #476). The ledger holds every row; this table is the summary. Merged on
-2026-12-04 and dropped from this table (evidence in the ledger rows and the PRs): everything to V1-TEST-LOCK-PROBE-HELPER
+2026-12-04 and 2026-12-05 and dropped from this table (evidence in the ledger rows and the PRs): everything to V1-TEST-LOCK-PROBE-HELPER
 #472 (`08a9dfc23`), then docs wave P39 #474 (`c0a27f139`, reviewed head `524f17e1e`), V1-FU-G-ALIAS-5-PENDING-WAVE #475
 (`a912d30d2`, reviewed head `227a25c1f`, RETURN #273 7424184857), docs wave P40 #477 (`4fb162609`), SALES-ORDERS-TAB #476 (`004acce85`, 2026-12-05) and SWP-STORE-OPS-WEB #473 (`aeb66eb44`, reviewed head
 `83f6321b9`, RETURN #273 7422233926; on main it reads done from its commit subject, uncertain, with no recorded check).
@@ -240,7 +240,7 @@ Main is at `004acce85` (the merge of #476). The ledger holds every row; this tab
 | FU-CONTACT-EDIT-DOOR (Claude lane, web, P0; owner defect report) | `pkt/V1-FU-CONTACT-EDIT-DOOR` `b6cf48635` | review: built, both lane reviews accept, hardening round done, delta reviews in progress | read the delta reviews, RETURN, a wave |
 | FU-QUOTE-EDIT-SAVE (Claude lane, web and server, P0; owner defect report) | `pkt/V1-FU-QUOTE-EDIT-SAVE` `9cb2e7e02` | review: built, both lane reviews accept, hardening round done, delta reviews in progress | read the delta reviews, the server proof, RETURN, a wave |
 | V1-STATUS-RECORDED-DELIVERY part 2 (Claude lane, gate) | none | waits on OQ-ALIAS2-02 | build the delivered_by route once ruled |
-| Docs wave V1-DOCS-P41 (Claude lane, docs) | `docs/v1-docs-p41` | built: D-408, the ledger rows, this file, generated files; the census record of run 47450606132 is held on `docs/v1-docs-p41-census` (resume row 1) | two reviews, docs wave PR, merge under D-239 |
+| Docs wave V1-DOCS-P41 (Claude lane, docs) | `docs/v1-docs-p41` | repair round after the security review (REJECT at `eeafe4a22`, D-398): D-408, the ledger rows, the R&D record `docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md` (cluster RND-REPORTS-ZONED-RANGE: H1, F1 and two same-class follow-ups), this file, generated files; the census record of run 47450606132 is held on `docs/v1-docs-p41-census` (resume row 1) | delta reviews, docs wave PR, merge under D-239 |
 | FU-GENOME-EVOLUTION-SURFACES (server lane, P0) | none yet | follow-up, R&D done (RND-M 6.2) | the owner relays it to Antigravity; then two reviews |
 | Deploy by approval | on main | bootstrap not done | owner bootstrap through the PC session, first run watched |
 
