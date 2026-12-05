@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-05",
-  "v1_main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
+  "v1_main_sha": "eca9178b845f6defd431785ed5777ba07997572f",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1218,
+  "points_remaining": 1224,
   "points_done": 436.5,
-  "pct_done": 26.4
+  "pct_done": 26.3
  },
  "milestones": [
   {
@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 23,
+   "in_flight": 22,
    "uncertain_done": 10,
    "owner_questions_open": 48,
    "window": {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 284,
+   "packets_remaining": 290,
    "packets_done": 5,
-   "points_remaining": 262,
+   "points_remaining": 268,
    "points_remaining_range": [
-    262,
-    262
+    268,
+    268
    ],
    "points_done": 5,
-   "pct_done": 1.9,
+   "pct_done": 1.8,
    "build_weeks": [
-    2,
-    5.2
+    2.1,
+    5.3
    ],
    "beta_weeks": [
     0,
@@ -141,8 +141,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2026-12-24",
-    "latest": "2027-01-23"
+    "earliest": "2026-12-25",
+    "latest": "2027-01-24"
    }
   },
   {
@@ -292,7 +292,7 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-05",
+    "earliest": "2027-02-06",
     "latest": "2027-04-28"
    }
   },
@@ -528,8 +528,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-04-05",
-    "latest": "2027-09-29"
+    "earliest": "2027-04-06",
+    "latest": "2027-09-30"
    }
   }
  ],

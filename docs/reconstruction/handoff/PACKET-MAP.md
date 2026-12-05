@@ -32,9 +32,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 55 | 10 | 45 |
-| lane: gate | 70 | 5 | 65 |
-| lane: server | 202 | 37 | 165 |
-| lane: web | 149 | 18 | 131 |
+| lane: gate | 71 | 5 | 66 |
+| lane: server | 204 | 37 | 167 |
+| lane: web | 154 | 18 | 136 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1205,6 +1205,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-STATUS-CHECK-IN-CI | CI runs status.mjs --check on a full-history checkout (fetch-depth: 0), the second half of OQ-ALIAS-03 (D-404). statu... | M2 | in-progress | - | - |
 | FU-STATUS-SHALLOW-CLONE | On a shallow clone status.mjs silently reports 33 packets done instead of 282, and no CI job checks the committed sta... | M2 | in-progress | - | - |
 | FU-TIMELINE-CHECK-IN-CI | node scripts/agent-memory/master-timeline.mjs --check runs in no workflow and no spec, so MASTER-TIMELINE.json, MASTE... | M2 | todo | - | - |
+| FU-WIN-ORCHESTRATE-CLI-EXIT1 | Windows only: scripts/agent-control/tests/authority-effects.spec.mjs ("CLI end to end: --apply on an invalid checkpoi... | M2 | todo | - | - |
 | JOURNEY-H-BOOKS | Every Books page linked from the Money menu is driven by a journey step or hidden | M2 | todo | - | - |
 | STATUS-ID-ALIAS | status.mjs counts work merged under a ledger alias or inside an admitted wave merge, so plan ids built under another ... | M2 | in-progress | - | - |
 | CANON-TRUTH-LABEL-LINT | Canon and product status lines carry a truth label and a date, checked in CI | M2 | todo | - | - |
@@ -1305,6 +1306,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-042 | SWP-CENSUS-MARKETPLACE: two procurement routes lack their module scope (private detail, D-24); refresh stale census r... | M2 | todo | - | - |
 | FU-L-068 | Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail,... | M2 | todo | - | - |
 | FU-L-069 | One commerce insights route needs revenue read (D-100; private detail, D-24) | M2 | todo | - | - |
+| FU-QUICK-SALE-L3-LEDGER | Journey step L3 fails in the whole journey L run at web head 5b347eec3: the ledger revenue read through the order's i... | M2 | todo | - | - |
 | FU-REPORTS-ZONED-RANGE-SERVER | The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live jo... | M2 | in-progress | - | - |
 | FU-AUDIT-DECISIONS-ADMIN-SCOPE | The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861... | M2 | todo | - | - |
 | FU-CED-CUSTOM-SERVER-MERGE | Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (ro... | M2 | todo | - | - |
@@ -1337,6 +1339,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | GUARD-KEY-TOOL-SIGHT | Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet ... | M2 | in-progress | - | - |
 | FU-BOOKINGS-LIST-SCOPE | Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookin... | M2 | todo | - | - |
 | FU-CED-SERVER-CLEAR-INTERNAL-NOTE | The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an em... | M2 | todo | - | - |
+| FU-FLOW-ROUTER-PREFIX-ORDER | Flow router: resolveOwnerRoleHint (apps/server/src/modules/flow-signal/flow-router.service.ts:296) returns the first ... | M2 | todo | - | - |
 | FU-GUARD-CHAT-APPROVAL-HONESTY | KEY chat can reply "added to your approval queue" after the approval-item writer refused the invocation (formal-appro... | M2 | todo | - | - |
 | FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE | identity-boundary integration test, bare-flag logout marker case: waiting until writtenBy + 1 races the 1s margin of ... | M2 | todo | - | - |
 | FU-KEY-WS-TEXT-TYPE | The realtime KEY chat path refuses a non-text message explicitly at its entry (today it fails closed through an error... | M2 | todo | - | - |
@@ -1481,7 +1484,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a... | M2 | in-progress | - | - |
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
-| FU-E2E-B1-KEY-DISABLED-PHONE | Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product... | M2 | todo | - | - |
+| FU-E2E-B1-KEY-DISABLED-PHONE | Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product... | M2 | in-progress | - | - |
+| FU-E2E-B6-ARCHIVE-RACE | Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same ra... | M2 | in-progress | - | - |
 | FU-L-013 | Stale spec paths after M189 moves; the two moved live specs not yet seen green | M2 | todo | - | - |
 | FU-L-030 | DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove... | M2 | todo | - | - |
 | FU-L-031 | CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase ... | M2 | todo | - | - |
@@ -1499,8 +1503,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-090 | Approval detail page: cancelApprovalRequest calls a cancel path no server route serves, so cancelling always fails wh... | M2 | todo | - | - |
 | FU-L-091 | Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow ... | M2 | todo | - | - |
 | FU-L-093 | P378: high runtime dependency advisories on apps/web paths, held back from sweep wave S3 behind a CONTRADICTION; in n... | M2 | todo | - | - |
+| FU-PRODUCT-FORM-LEAVE-WHILE-SAVING | Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is los... | M2 | todo | - | - |
 | FU-QES-JOURNEY-D2-EXTENSION | Journey D2 does not cover the new edit door: add steps for edit from the detail, a quantity change, a 0.00 line, clea... | M2 | todo | - | - |
 | WEB-RUNTIME-ADVISORY-FLOORS | Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed ve... | M2 | in-progress | - | - |
+| FU-ATLAS-FINANCE-JOURNEY | No live journey step opens a /app/finance screen (reconciliation, journals, period close): journey H reads some finan... | M2 | todo | - | - |
+| FU-ATLAS-PRESET-SCOPES | Team invite presets are too narrow for their jobs: Front desk is bookings write and crm read only, Bookkeeper is reve... | M2 | todo | - | - |
 | FU-BPM-PAYLINK-HOSTS | The shared pay-link check pattern accepts a broad host part; tighten it or limit it to the app's own origins; public/... | M2 | todo | - | - |
 | FU-CAL-DRAWER-REFRESH | Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload | M2 | todo | - | - |
 | FU-CED-CREATE-WHATSAPP-AUTOFILL | The create door fills the WhatsApp number from the phone without saying so. The edit door now changes both when they ... | M2 | todo | - | - |
@@ -1531,6 +1538,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-QSW-RATE-STALE | Quick sale: the business tax rate is read once per mount, so a rate changed while the screen is open makes the total ... | M2 | todo | - | - |
 | FU-QSW-SWITCH-MIDSEND | Quick sale: a business switch while a sale is being sent remounts the form, so a sale the first business recorded sho... | M2 | todo | - | - |
 | FU-QSW-TAX-COMMENT | Quick sale: the page comment and the QSW-13 title say the business tax rate is withheld from a member without revenue... | M2 | todo | - | - |
+| FU-QUICK-SALE-REFUND | Money in offers no Refund for a quick sale's payment (by design in V1-FU-QUICK-SALE-MONEY-IN); a quick sale is refund... | M2 | todo | - | - |
 | FU-QUOTE-EDIT-DRAFTS-ONLY | Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit o... | M2 | todo | - | - |
 | FU-SOT-FAILED-READ-EMPTY-LIST | A failed orders read is shown as an empty list ("No orders found") on the store page and on Sales > Orders: show a fa... | M2 | todo | - | - |
 | FU-SOT-STALE-ROWS-ON-SWITCH | The store orders list keeps the previous business's rows after a business switch made in another browser tab, until t... | M2 | todo | - | - |
@@ -3383,7 +3391,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-302 of 337 packets left.
+310 of 345 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

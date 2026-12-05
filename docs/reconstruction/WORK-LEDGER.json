@@ -509,10 +509,11 @@
     "SALES-ORDERS-TAB merged (PR #476, merge 004acce85, 2026-12-05). Live run on main 4fb162609 (e2e-live run 47450606132, jobs 145451093268 ai-disabled and 145451093649 key-disabled), read from the list-reporter log lines (artifact download blocked in this session): red E4, F1 (desktop, ai-disabled job), G7, G9 (desktop, ai-disabled job), H1, H3, L1 to L7; H1 and F1 were green at 9f1b0189a (row V1-FU-E2E-H1-F1-REGRESSION; per #273 7436175930 H1 is a time-of-day failure of the reports range, not a regression, and F1 a test race). The census still holds run 47375787172: recording this run turns H1 and F1 red, and census rule 2 then fails because neither launch step has a plan owner (FU-E2E-H1-F1-REGRESSION)",
     "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER; server row V1-FU-REPORTS-ZONED-RANGE-SERVER (H1 root cause, #273 7436175930)",
     "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session): census 99 green, 24 tagged, 11 red (was 11). G7 green at both widths in both jobs (SALES-ORDERS-TAB). H1 and F1 passed on this run, so the census keeps them green and census rule 2 holds; H1 still fails for a run that reaches it after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4) (RND-REPORTS-ZONED-RANGE). B1 newly red, on phone in the key-disabled job only (the new product row did not show the expected text), so CATALOG-1 reads in progress (+journey-red); follow-up FU-E2E-B1-KEY-DISABLED-PHONE. Still red: E4 G9 (desktop, ai-disabled job) H3 L1 to L7. Run 47450606132 (main 4fb162609) was read, not recorded: the newer run supersedes it, and recording it alone failed census rule 2 for H1 and F1",
-    "docs wave P41 merged (PR #480, merge ced35490b, 2026-12-05): D-408 and D-409, the lane rows and the census at run 47506069894. Docs wave P42: SALES-ORDERS-TAB check re-done as VERIFIED (G7 green); QUICK-SALE-WEB PARTIAL check recorded before its merge; plan note releasing the DECIMALS-SERVER hold for the CLAIM-LOOP web half (H3). QUICK-SALE-WEB (7e0ee5473, RETURN 7436939591), CLAIM-LOOP-WEB (0bf75d2e4, RETURN 7436870344) and FU-E2E-H1-F1-REGRESSION (36d0c2723, RETURN 7436695126) reviewed by both lenses"
+    "docs wave P41 merged (PR #480, merge ced35490b, 2026-12-05): D-408 and D-409, the lane rows and the census at run 47506069894. Docs wave P42: SALES-ORDERS-TAB check re-done as VERIFIED (G7 green); QUICK-SALE-WEB PARTIAL check recorded before its merge; plan note releasing the DECIMALS-SERVER hold for the CLAIM-LOOP web half (H3). QUICK-SALE-WEB (7e0ee5473, RETURN 7436939591), CLAIM-LOOP-WEB (0bf75d2e4, RETURN 7436870344) and FU-E2E-H1-F1-REGRESSION (36d0c2723, RETURN 7436695126) reviewed by both lenses",
+    "docs wave P42 merged (PR #481, merge 96353aa6a, 2026-12-05). Merged on 2026-12-05: V1-FU-E2E-B1-SAVE-RACE (B1 spec race, PR #482, merge 9fedde29f), V1-QUICK-SALE-WEB (L web half, PR #483, merge 3681b57d7), V1-CLAIM-LOOP-WEB (H3 web half, PR #484, merge 5976d5ad0), V1-FU-E2E-B6-ARCHIVE-RACE (B6 spec race, PR #485, merge 43e632440); V1-FU-QUICK-SALE-MONEY-IN (L5) in wave PR #486. No e2e-live run on main is recorded since run 47506069894 (main 004acce85)"
    ],
    "blocked_by": [],
-   "next_action": "after docs wave P42 merges: wave QUICK-SALE-WEB (L1, L2, L4, L6, L7; L3 waits on V1-QUICK-SALE-SERVER, L5 on a Money in fix) and CLAIM-LOOP-WEB (H3); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); G9 (V1-SWP-STORE-FRAME-R2); record the next live run after each wave; then e2e-live joins the gating verdict",
+   "next_action": "record the next e2e-live run on main in the census: it must show B1 and B6 green in both jobs, and reads L and H3 after PRs #483 and #484; then re-do the QUICK-SALE-WEB check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD) and the CLAIM-LOOP check (FU-CLAIM-LOOP-CHECK-REDO); V1-FU-QUICK-SALE-MONEY-IN (L5, PR #486) merges; L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1531,10 +1532,11 @@
     "work order #273 7436053235 (lane split, owner direction of 2026-12-05), ruling D-408",
     "branch pkt/V1-QUICK-SALE-SERVER on origin, tip 598440b64 (2026-11-25, P83 R1 hardening); V1-STATUS reads QUICK-SALE-SERVER done (code-commit-subject+verified, da3b6c0f); journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609)",
     "priority: the plan holds this packet at P1; the ledger sets P0 as its work priority for the owner's push of 2026-12-05 to get the journeys green end to end (#273 7436053235, D-408). This is the ledger's order of work, not a plan change",
-    "#273 7436681134 (2026-12-05, from the QUICK-SALE-WEB build): journey step L3 reads order.invoiceId from the quick-sale answer, and the answer's order has no invoiceId (the invoice is top-level invoice.id), so the spec's ledger read misses the invoice and payment rows; the server gap for L3 is this row's"
+    "#273 7436681134 (2026-12-05, from the QUICK-SALE-WEB build): journey step L3 reads order.invoiceId from the quick-sale answer, and the answer's order has no invoiceId (the invoice is top-level invoice.id), so the spec's ledger read misses the invoice and payment rows; the server gap for L3 is this row's",
+    "whole journey L run on a local stack at web head 5b347eec3 (V1-FU-QUICK-SALE-MONEY-IN, RETURN #273 7439090078): L3 fails, because the ledger revenue read through the order's invoice finds 0 while the revenue is posted under the Payment; this is the known L3 invoiceId gap of this row (#273 7436681134), root cause not confirmed (FU-QUICK-SALE-L3-LEDGER)"
    ],
    "blocked_by": [],
-   "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it; include the L3 gap posted on #273 7436681134 (the quick-sale answer's order carries no invoiceId)",
+   "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it; include the L3 gap posted on #273 7436681134 (the quick-sale answer's order carries no invoiceId); and FU-QUICK-SALE-L3-LEDGER (L3 reads 0 revenue through the order's invoice)",
    "since": "2026-12-05",
    "aliases": [
     "QUICK-SALE-SERVER"
@@ -1546,7 +1548,7 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "returned",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-CLAIM-LOOP-WEB",
    "head": "0bf75d2e4",
@@ -1555,10 +1557,11 @@
     "V1-STATUS reads CLAIM-LOOP in progress (code-commit-one-side+partial, server-side evidence a3204575, missing side: web); journey H3 red at e2e-live run 47450606132 (main 4fb162609)",
     "branch pkt/V1-CLAIM-LOOP-WEB on origin: RED 0b863ddad, then 1c9db860c (2026-12-05)",
     "fix 293eaa6d7 (invoice number as text); review round 1 at 293eaa6d7: correctness REJECTED (the Confirm toast named the listed amount, not the recorded one, and the test answer was not server-shaped), security CONFIRMED; RED 401a6893d and fix 0bf75d2e4 (the toast names the payment the server recorded, a replay says already recorded, no answer says the result is unknown); round 2 at 0bf75d2e4 CONFIRMED by both lenses; RETURN #273 7436870344 (2026-12-05)",
-    "the correctness reviewer (both rounds) found, and the docs wave P42 security reviewer confirmed from the whole web diff, that the web half reads no line quantity (RETURN 7436870344 said both reviewers; corrected on #273) and does not depend on DECIMALS-SERVER: the plan edge serialises the server halves on commerce.service.ts and fixture-prefixes.json, neither in the web diff; plan note on CLAIM-LOOP (web_half_wave_note, V1-PLAN-RECUT.json) and BUILD-MAP-001.md section (g), docs wave P42, release the wave hold for this web half only"
+    "the correctness reviewer (both rounds) found, and the docs wave P42 security reviewer confirmed from the whole web diff, that the web half reads no line quantity (RETURN 7436870344 said both reviewers; corrected on #273) and does not depend on DECIMALS-SERVER: the plan edge serialises the server halves on commerce.service.ts and fixture-prefixes.json, neither in the web diff; plan note on CLAIM-LOOP (web_half_wave_note, V1-PLAN-RECUT.json) and BUILD-MAP-001.md section (g), docs wave P42, release the wave hold for this web half only",
+    "merged in wave v1-claim-loop-web, PR #484, merge 5976d5ad0 (2026-12-05T13:31Z); reviewed head 0bf75d2e4 (wave record .agent-control/waves/v1-claim-loop-web.yaml). The Windows proof suites job failed once on a test the PR does not touch and passed on one re-run (PR #484 comment 7438139410; FU-WIN-ORCHESTRATE-CLI-EXIT1)"
    ],
    "blocked_by": [],
-   "next_action": "wave after docs wave P42 merges (its plan note releases the DECIMALS-SERVER hold for this web half only): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main (H3). Follow-ups FU-CLW-*",
+   "next_action": "none: merged (PR #484). The CLAIM-LOOP check re-do is now owed (FU-CLAIM-LOOP-CHECK-REDO; it stays PARTIAL while DECIMALS-SERVER is open); the next live run on main records H3. Follow-ups FU-CLW-*",
    "since": "2026-12-05",
    "aliases": [
     "CLAIM-LOOP"
@@ -1617,7 +1620,7 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "returned",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-QUICK-SALE-WEB",
    "head": "7e0ee5473",
@@ -1626,10 +1629,11 @@
     "journey L (L1 to L7) red at e2e-live run 47450606132 (main 4fb162609); plan depends_on QUICK-SALE-SERVER, NAV-A1, SALES-ORDERS-TAB, WEDGE-HIDE-STORE",
     "plan dependency SALES-ORDERS-TAB merged in PR #476 (004acce85); V1-STATUS still reads it in progress until its G7 check is re-done (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD), so QUICK-SALE-WEB does not read ready in V1-STATUS yet",
     "branch pkt/V1-QUICK-SALE-WEB: RED 4e793082a, feat 078d7272b, lint 9fd96749b, route list 62322bd62; review round 1 at 62322bd62: correctness REJECTED (the total shown before the press left out the business default tax the server adds), security CONFIRMED; RED 0c29899ee and fix 7e0ee5473 (tax shown as the server records it, the form follows the selected business, a lost-write message, whole quantities, one currency; QSW-11 to QSW-17); round 2 at 7e0ee5473 CONFIRMED by both lenses; RETURN #273 7436939591 (2026-12-05)",
-    "journey L stays red after the merge: L3 needs server work (the quick-sale answer's order has no invoiceId; #273 7436681134, row V1-QUICK-SALE-SERVER) and L5 a web fix (Money in hides quick_sale_ payments, isManualPayment); V1-VERIFICATION.json carries a PARTIAL check recorded in docs wave P42 so guard G-ALIAS-5 passes at the wave merge (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD)"
+    "journey L stays red after the merge: L3 needs server work (the quick-sale answer's order has no invoiceId; #273 7436681134, row V1-QUICK-SALE-SERVER) and L5 a web fix (Money in hides quick_sale_ payments, isManualPayment); V1-VERIFICATION.json carries a PARTIAL check recorded in docs wave P42 so guard G-ALIAS-5 passes at the wave merge (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD)",
+    "merged in wave v1-quick-sale-web, PR #483, merge 3681b57d7 (2026-12-05T13:23Z); reviewed head 7e0ee5473 (wave record .agent-control/waves/v1-quick-sale-web.yaml). Journey L is not green yet: L5 comes with V1-FU-QUICK-SALE-MONEY-IN (wave PR #486) and L3 with V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); no live run on main is recorded since the merge"
    ],
    "blocked_by": [],
-   "next_action": "wave after docs wave P42 merges (its PARTIAL check lets guard G-ALIAS-5 pass at the merge): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main and re-do the check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-ups FU-QSW-*",
+   "next_action": "none: merged (PR #483). Record the next live run on main and re-do the check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD); L5 comes with V1-FU-QUICK-SALE-MONEY-IN, L3 with V1-QUICK-SALE-SERVER. Follow-ups FU-QSW-*",
    "since": "2026-12-05",
    "aliases": [
     "QUICK-SALE-WEB"
@@ -1679,6 +1683,64 @@
    "aliases": [
     "FU-REPORTS-ZONED-RANGE-SERVER"
    ]
+  },
+  {
+   "id": "V1-FU-E2E-B1-SAVE-RACE",
+   "title": "Journey step B1 waits for the product update, and for the archive, and asserts each succeeded before it reloads: a race in the spec, not a product defect (FU-E2E-B1-KEY-DISABLED-PHONE)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-E2E-B1-SAVE-RACE",
+   "head": "701f45b53",
+   "evidence": [
+    "B1 red on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85) and on desktop in the ai-disabled job at run 47437557563 (FU-E2E-B1-KEY-DISABLED-PHONE)",
+    "RETURN #273 7437611401 (2026-12-05): the edit step clicked Save and reloaded at once, so the reload could cancel the product update; one commit on main ced35490b, apps/web/e2e/journeys/b-catalog.spec.ts only, read-back assertions unchanged. Local live run, ai-disabled: the old spec with every product write held 3 s failed 2 of 2 (phone, desktop); the fixed spec passed 2 of 2 with the hold and 10 of 10 without it; the key-disabled variant was not run locally. Correctness and security CONFIRMED at 701f45b53",
+    "merged in wave v1-fu-e2e-b1-save-race, PR #482, merge 9fedde29f (2026-12-05T12:35Z); reviewed head 701f45b53 (wave record .agent-control/waves/v1-fu-e2e-b1-save-race.yaml). The Windows proof suites job failed once on a test the PR does not touch and passed on one re-run (PR #482 comment 7437709462; FU-WIN-ORCHESTRATE-CLI-EXIT1)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #482); the next e2e-live run on main must show B1 green in both jobs (JOURNEYS-GREEN). The product side is FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "V1-FU-E2E-B6-ARCHIVE-RACE",
+   "title": "Journey step B6 waits for the archive and asserts it succeeded before it opens New invoice: the same spec race as B1 (FU-E2E-B6-ARCHIVE-RACE)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-E2E-B6-ARCHIVE-RACE",
+   "head": "7276bee2d",
+   "evidence": [
+    "found by the V1-FU-E2E-B1-SAVE-RACE security review (RETURN #273 7437611401, follow-up FU-E2E-B6-ARCHIVE-RACE)",
+    "RETURN #273 7438213283 (2026-12-05): B6 confirmed an archive and opened New invoice at once, so the navigation could cancel the DELETE and the archived product was still offered; apps/web/e2e/journeys/b-catalog.spec.ts only, picker assertions unchanged. Local live run, ai-disabled, phone and desktop: the old spec with the DELETE held 3 s failed 2 of 2; the fixed spec passed 2 of 2 with the hold and 10 of 10 without it; the key-disabled variant was not run locally. Correctness and security CONFIRMED at 7276bee2d",
+    "merged in wave v1-fu-e2e-b6-archive-race, PR #485, merge 43e632440 (2026-12-05T13:43Z); reviewed head 7276bee2d (wave record .agent-control/waves/v1-fu-e2e-b6-archive-race.yaml)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #485); the next e2e-live run on main must show B6 green in both jobs (JOURNEYS-GREEN). The product side is FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "V1-FU-QUICK-SALE-MONEY-IN",
+   "title": "Money > Money in lists a quick sale's payment, with its order, reads Refunded when the order was refunded, and never offers Refund for it (journey step L5)",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "queued",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-QUICK-SALE-MONEY-IN",
+   "head": "5b347eec3",
+   "evidence": [
+    "journey step L5 red: a quick sale writes a SUCCESSFUL payment, but Money in listed only the rows the hand-recording door writes (isManualPayment), so the sale's payment showed nowhere (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD, docs wave P42)",
+    "branch pkt/V1-FU-QUICK-SALE-MONEY-IN on base 5976d5ad0: tests first (quick-sale-payment.test.ts and two cases in payments-manual-refund.test.tsx, red at the base), fix 112018249; review round 1: correctness REJECTED at 112018249 (a quick sale refunded through its order still read as received), security CONFIRMED; fix 5b347eec3; round 2 at 5b347eec3: correctness CONFIRMED (one optional note: a partly refunded quick sale shows no marker, as hand-recorded rows do today; FU-QUICK-SALE-REFUND), security CONFIRMED; 29/29 at head; RETURN #273 7439090078 (2026-12-05)",
+    "live proof on a local stack (private database, no providers): L5 failed 2 of 2 with the base page, passed 2 of 2 at head and 6 of 6 with --repeat-each=3, phone and desktop; in the whole journey L run at head L3 fails (FU-QUICK-SALE-L3-LEDGER, row V1-QUICK-SALE-SERVER)",
+    "wave PR #486 (wave/v1-fu-quick-sale-money-in, review record .agent-control/waves/v1-fu-quick-sale-money-in.yaml, reviewed head 5b347eec3, main merged in after it), auto-merge set and not merged as read on 2026-12-05"
+   ],
+   "blocked_by": [],
+   "next_action": "merge PR #486 under D-239 when CI is green at its head (auto-merge set); then the next live run on main records L5 and the QUICK-SALE-WEB check is re-done (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-up FU-QUICK-SALE-REFUND",
+   "since": "2026-12-05"
   }
  ],
  "follow_ups": [
@@ -5678,12 +5740,15 @@
    "size": "XS",
    "priority": "P1",
    "source": "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session)",
-   "status": "todo",
+   "status": "in-progress",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "B1's owner CATALOG-1 reads in progress (+journey-red) until a run shows B1 passing; the R&D record decides between a spec race (as F1) and a product defect"
+   "note": "B1's owner CATALOG-1 reads in progress (+journey-red) until a run shows B1 passing; the R&D record decides between a spec race (as F1) and a product defect. The product side of the race is FU-PRODUCT-FORM-LEAVE-WHILE-SAVING; done once an e2e-live run on main shows B1 green in both jobs (P43 security review MINOR)",
+   "evidence": [
+    "closed by V1-FU-E2E-B1-SAVE-RACE, merged in wave v1-fu-e2e-b1-save-race, PR #482, merge 9fedde29f (2026-12-05); diagnosis (a race in the spec, not a product defect) and the live RED and GREEN proof in RETURN #273 7437611401, not in an R&D record under docs/reconstruction/rnd/; a live run on main showing B1 green in both jobs is still owed (JOURNEYS-GREEN)"
+   ]
   },
   {
    "id": "FU-QUICK-SALE-WEB-JOURNEY-L-RECORD",
@@ -5697,7 +5762,10 @@
     "state": "not_needed"
    },
    "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD; the L5 Money in fix is web work and goes through R&D (D-398) before it is built",
-   "status": "todo"
+   "status": "todo",
+   "evidence": [
+    "QUICK-SALE-WEB merged: wave v1-quick-sale-web, PR #483, merge 3681b57d7 (2026-12-05); the L5 web fix is V1-FU-QUICK-SALE-MONEY-IN (wave PR #486); L3 stays with V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); no live run on main recorded yet"
+   ]
   },
   {
    "id": "FU-CLW-UNKNOWN-REREAD-PAYMENTS",
@@ -5859,6 +5927,124 @@
     "state": "not_needed"
    },
    "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+   "status": "todo",
+   "evidence": [
+    "the CLAIM-LOOP web half merged: wave v1-claim-loop-web, PR #484, merge 5976d5ad0 (2026-12-05); the re-check is now owed (docs wave P43 records the merge, not the check)"
+   ]
+  },
+  {
+   "id": "FU-E2E-B6-ARCHIVE-RACE",
+   "title": "Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same race as B1",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "V1-FU-E2E-B1-SAVE-RACE security review, RETURN #273 7437611401, 2026-12-05",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "diagnosed with the B1 race and proven in its own packet (RETURN #273 7438213283); no R&D record of its own; done once an e2e-live run on main shows B6 green in both jobs (P43 security review MINOR)",
+   "status": "in-progress",
+   "evidence": [
+    "closed by V1-FU-E2E-B6-ARCHIVE-RACE, merged in wave v1-fu-e2e-b6-archive-race, PR #485, merge 43e632440 (2026-12-05); a live run on main showing B6 green in both jobs is still owed (JOURNEYS-GREEN)"
+   ]
+  },
+  {
+   "id": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+   "title": "Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is lost with no message; the B1 and B6 races are this in the app, not only in the specs: hold the page while a product write is in flight (the existing useUnsavedChanges), or say the change was not saved",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "V1-FU-E2E-B1-SAVE-RACE and V1-FU-E2E-B6-ARCHIVE-RACE, RETURNs #273 7437611401 and 7438213283, 2026-12-05",
+   "note": "both packets changed the specs only; the live proofs held each product write 3 s and the old specs lost it 2 of 2",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-QUICK-SALE-REFUND",
+   "title": "Money in offers no Refund for a quick sale's payment (by design in V1-FU-QUICK-SALE-MONEY-IN); a quick sale is refunded through its order today, and a partly refunded quick sale shows no marker (also true of hand-recorded rows)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "V1-FU-QUICK-SALE-MONEY-IN, RETURN #273 7439090078 and correctness review round 2, 2026-12-05",
+   "note": "owner scope question: whether Money in should refund a quick sale, and show a partial-refund marker; until asked and answered nothing changes",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-QUICK-SALE-L3-LEDGER",
+   "title": "Journey step L3 fails in the whole journey L run at web head 5b347eec3: the ledger revenue read through the order's invoice is 0, while the revenue is posted under the Payment; root cause not confirmed",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "source": "V1-FU-QUICK-SALE-MONEY-IN live proof, RETURN #273 7439090078, 2026-12-05",
+   "note": "belongs to V1-QUICK-SALE-SERVER (server lane, Antigravity) with the known L3 invoiceId gap (#273 7436681134); the R&D record decides between the server answer and the spec's ledger read",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",
+   "title": "Windows only: scripts/agent-control/tests/authority-effects.spec.mjs (\"CLI end to end: --apply on an invalid checkpoint ...\") fails when its orchestrate.mjs subprocess exits 1 with empty stderr; seen on PRs #482 and #484, each passed on one re-run (PR comments 7437709462, 7438139410). First step: make the test print the subprocess stdout and the spawn error",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "Windows proof suites job on PRs #482 and #484, 2026-12-05",
+   "note": "passes on every Linux run; orchestrate.mjs has no exit-1 path of its own (PR #484 comment 7438139410)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-PRESET-SCOPES",
+   "title": "Team invite presets are too narrow for their jobs: Front desk is bookings write and crm read only, Bookkeeper is revenue read and expenses read only (apps/web/src/app/app/settings/team/page.tsx), so a bookkeeper cannot match, reconcile or post",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "Workforce Atlas source survey (owner request, D-410), Claude lane, 2026-12-05",
+   "note": "the presets come from D-296; widening them is an owner call against D-296, asked with the R&D record",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-FINANCE-JOURNEY",
+   "title": "No live journey step opens a /app/finance screen (reconciliation, journals, period close): journey H reads some finance APIs only, so the books have no live journey proof",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "Workforce Atlas source survey (owner request, D-410), Claude lane, 2026-12-05",
+   "note": "no row of JOURNEY-STEP-CENSUS.json names /app/finance",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-FLOW-ROUTER-PREFIX-ORDER",
+   "title": "Flow router: resolveOwnerRoleHint (apps/server/src/modules/flow-signal/flow-router.service.ts:296) returns the first ROLE_HINTS prefix that matches, and the broad prefixes come first (lead. line 28, contract. 32, project. 41, milestone. 43), so the lead.qualified (51), project.risk (62), milestone.due (63) and contract.review (76) routes are never reached",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "Workforce Atlas source survey (owner request, D-410), Claude lane, 2026-12-05",
+   "note": "fix: longest prefix first, or the specific rows before the broad ones, RED first with one case per unreachable route",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
    "status": "todo"
   }
  ],

@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
+ "main_sha": "eca9178b845f6defd431785ed5777ba07997572f",
  "totals": {
-  "packets": 1199,
-  "left": 863,
+  "packets": 1207,
+  "left": 871,
   "ready": 210
  },
  "milestones": [
@@ -33,29 +33,29 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2026-12-24",
-    "latest": "2027-01-23"
+    "earliest": "2026-12-25",
+    "latest": "2027-01-24"
    },
-   "packets": 337,
-   "left": 302,
-   "points_left": 276,
+   "packets": 345,
+   "left": 310,
+   "points_left": 283,
    "readiness": {
     "done": 35,
-    "in flight": 24,
+    "in flight": 26,
     "waits on an owner answer": 1,
-    "design or decision first (provisional)": 126,
+    "design or decision first (provisional)": 132,
     "waits on earlier packets": 11,
     "ready to code": 140
    },
-   "left_without_deterministic_dod": 141,
-   "left_without_record": 148,
+   "left_without_deterministic_dod": 149,
+   "left_without_record": 156,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-05",
+    "earliest": "2027-02-06",
     "latest": "2027-04-28"
    },
    "packets": 186,
@@ -99,8 +99,8 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-05",
-    "latest": "2027-09-29"
+    "earliest": "2027-04-06",
+    "latest": "2027-09-30"
    },
    "packets": 142,
    "left": 137,
@@ -13904,6 +13904,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-QUICK-SALE-L3-LEDGER",
+   "title": "Journey step L3 fails in the whole journey L run at web head 5b347eec3: the ledger revenue read through the order's invoice is 0, while the revenue is posted under the Payment; root cause not confirmed",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-QUOTE-EDIT-SAVE",
    "title": "Owner defect report (2026-12-04): a draft quote cannot be edited. The draft's detail offers no Edit, a refused save closes the editor and loses what was typed, a 0.00 line is dropped by any edit, and notes and the expiry date cannot be cleared",
    "source": "WORK-LEDGER follow_ups",
@@ -14151,9 +14177,35 @@
    "size": "XS",
    "priority": "P1",
    "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
+   "status": "in-progress",
+   "readiness": "in flight",
    "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-B6-ARCHIVE-RACE",
+   "title": "Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same race as B1",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -15538,6 +15590,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+   "title": "Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is lost with no message; the B1 and B6 races are this in the app, not only in the specs: hold the page while a product write is in flight (the existing useUnsavedChanges), or say the change was not saved",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
    "title": "The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper opens the header New menu, whose backdrop then covers the button. It fails intermittently under load on main too: wait for the panel button, then fall back",
    "source": "WORK-LEDGER follow_ups",
@@ -15918,6 +15996,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",
+   "title": "Windows only: scripts/agent-control/tests/authority-effects.spec.mjs (\"CLI end to end: --apply on an invalid checkpoint ...\") fails when its orchestrate.mjs subprocess exits 1 with empty stderr; seen on PRs #482 and #484, each passed on one re-run (PR comments 7437709462, 7438139410). First step: make the test print the subprocess stdout and the spawn error",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "GUARD-KEY-TOOL-SIGHT",
    "title": "Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet 3, rules K1 to K7), with K7 widened to nested plan-step writes and AiApprovalItem (FU-KTDH-NESTED-PLAN)",
    "source": "WORK-LEDGER follow_ups",
@@ -16119,6 +16223,58 @@
    "records": [],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-ATLAS-FINANCE-JOURNEY",
+   "title": "No live journey step opens a /app/finance screen (reconciliation, journals, period close): journey H reads some finance APIs only, so the books have no live journey proof",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-ATLAS-PRESET-SCOPES",
+   "title": "Team invite presets are too narrow for their jobs: Front desk is bookings write and crm read only, Bookkeeper is revenue read and expenses read only (apps/web/src/app/app/settings/team/page.tsx), so a bookkeeper cannot match, reconcile or post",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -16561,6 +16717,32 @@
    "records": [],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-FLOW-ROUTER-PREFIX-ORDER",
+   "title": "Flow router: resolveOwnerRoleHint (apps/server/src/modules/flow-signal/flow-router.service.ts:296) returns the first ROLE_HINTS prefix that matches, and the broad prefixes come first (lead. line 28, contract. 32, project. 41, milestone. 43), so the lead.qualified (51), project.risk (62), milestone.due (63) and contract.review (76) routes are never reached",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -17913,6 +18095,32 @@
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QUICK-SALE-REFUND",
+   "title": "Money in offers no Refund for a quick sale's payment (by design in V1-FU-QUICK-SALE-MONEY-IN); a quick sale is refunded through its order today, and a partly refunded quick sale shows no marker (also true of hand-recorded rows)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
    "priority": "P2",
    "kind": "follow-up",
    "status": "todo",
