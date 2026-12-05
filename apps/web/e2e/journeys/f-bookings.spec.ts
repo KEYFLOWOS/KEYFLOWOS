@@ -6,6 +6,7 @@ import {
   anonymousContext,
   coveredButtonFindings,
   settle,
+  untilStill,
   type Tenant,
 } from "./journey-helpers";
 import { offeredPaymentMethods } from "./journey-text";
@@ -224,6 +225,8 @@ async function toScheduleStep(page: Page, b: Bookable): Promise<void> {
   await page.getByRole("button", { name: /^add to cart$/i }).filter({ visible: true }).first().click();
   await closeItemDetail(page);
   await page.getByRole("button", { name: /open cart/i }).filter({ visible: true }).first().click();
+  // The cart slides in (cart-drawer.tsx slideUp 300 ms): nothing in it is pressed until it is still (FU-E2E-SWEEP-OPENCART-STILL).
+  await untilStill(page.getByRole("dialog", { name: /shopping cart/i }), "the cart");
   await page.getByRole("button", { name: /proceed to checkout/i }).filter({ visible: true }).first().click();
   await page.getByPlaceholder("John", { exact: true }).fill("Nadia");
   await page.getByPlaceholder("Doe", { exact: true }).fill(`Customer${stamp()}`);
@@ -532,7 +535,12 @@ test.describe("journey F: take bookings", () => {
     const booked = await depositBooking(request, owner, b, dayAhead(3), "10:00", "Dana");
 
     await test.step("Complete (a paid deposit has already confirmed the booking)", async () => {
-      expect((await bookingById(request, owner, booked.id))?.status, "a paid deposit confirms the booking").toBe("CONFIRMED");
+      // A paid deposit confirms the booking in a listener on invoice.paid that runs after the payment request has
+      // answered (CommerceService.recordPayment emits; FlowListener.handleInvoicePaid confirms), so one read right
+      // after the payment can come first. The same end state, awaited within a bound (FU-E2E-F7B-DEPOSIT-PENDING).
+      await expect
+        .poll(async () => (await bookingById(request, owner, booked.id))?.status, { message: "a paid deposit confirms the booking", timeout: 15_000 })
+        .toBe("CONFIRMED");
       await act(page, booked.customer, /^(complete|mark (as )?complete)/i);
     });
 
@@ -633,6 +641,8 @@ test.describe("journey F: take bookings", () => {
       await add.click();
       await closeItemDetail(customer);
       await customer.getByRole("button", { name: /open cart/i }).filter({ visible: true }).first().click();
+      // measure's still-box poll can pass while the slide's start is pending (FU-E2E-SWEEP-OPENCART-STILL).
+      await untilStill(customer.getByRole("dialog", { name: /shopping cart/i }), "the cart");
       const proceed = customer.getByRole("button", { name: /proceed to checkout/i }).filter({ visible: true }).first();
       await measure("Proceed to Checkout", proceed);
       await proceed.click();

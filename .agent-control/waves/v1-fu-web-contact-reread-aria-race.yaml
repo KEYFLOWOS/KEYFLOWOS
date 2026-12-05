@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-web-contact-reread-aria-race"
+reviewed_head: "8826adcef597a7ad2b6c16d54db57c0eb19406e3"
+control_room_issue: 273
+packets:
+  - "FU-WEB-CONTACT-REREAD-ARIA-RACE"
+return_comments:
+  - 7444005634
+reviews:
+  - reviewer_id: "claude-cr-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "8826adcef597a7ad2b6c16d54db57c0eb19406e3"
+  - reviewer_id: "claude-cr-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "8826adcef597a7ad2b6c16d54db57c0eb19406e3"

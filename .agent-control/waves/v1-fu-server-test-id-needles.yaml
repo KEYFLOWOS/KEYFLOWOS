@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-server-test-id-needles"
+reviewed_head: "7b6731085eb9e79b8fb8b8fe64762bab34936e1a"
+control_room_issue: 273
+packets:
+  - "FU-SERVER-TEST-ID-NEEDLES"
+return_comments:
+  - 7444450007
+reviews:
+  - reviewer_id: "claude-idn-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "7b6731085eb9e79b8fb8b8fe64762bab34936e1a"
+  - reviewer_id: "claude-idn-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "7b6731085eb9e79b8fb8b8fe64762bab34936e1a"
