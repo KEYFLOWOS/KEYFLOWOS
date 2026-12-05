@@ -6,6 +6,7 @@ import {
   anonymousContext,
   coveredButtonFindings,
   settle,
+  untilStill,
   type Tenant,
 } from "./journey-helpers";
 import { framingRefused, offeredPaymentMethods } from "./journey-text";
@@ -333,6 +334,8 @@ async function openCart(page: Page): Promise<Locator> {
     await door.click();
   }
   await expect(cart, "the cart opens").toBeVisible();
+  // The sheet slides in (cart-drawer.tsx slideUp 300 ms on a phone): nothing in it is pressed until it is still.
+  await untilStill(cart, "the cart");
   return cart;
 }
 

@@ -842,6 +842,29 @@ export async function coveringElement(target: Locator): Promise<string | null> {
   return covers.length ? covers.join("; ") : null;
 }
 
+/**
+ * Waits until `sheet` has stopped moving: every finite animation on it and its descendants (a sheet's slide-in, a
+ * backdrop's fade) has finished. A press during an entrance can land on a control that then moves before the release,
+ * and the click goes to a common ancestor, so the control's onClick never runs while Playwright reports the click
+ * done (FU-E2E-G5-CART-QTY-PHONE). getAnimations() also lists an animation whose start is still pending, which
+ * Playwright's stability check (two equal frames) can pass at the from-keyframe. Infinite animations (spinners) are
+ * left out. Bounded: a sheet still moving after `timeout` fails here, naming the animations.
+ */
+export async function untilStill(sheet: Locator, what: string, timeout = 5_000): Promise<void> {
+  await expect
+    .poll(
+      () =>
+        sheet.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .filter((a) => a.playState !== "finished" && a.playState !== "idle" && a.effect?.getComputedTiming().endTime !== Infinity)
+            .map((a) => `${(a as CSSAnimation).animationName || a.id || "animation"} (${a.playState}${a.pending ? ", pending" : ""})`),
+        ),
+      { message: `${what}: its entrance animations finish`, timeout, intervals: [50, 100, 250] },
+    )
+    .toEqual([]);
+}
+
 /** Findings for each named primary button that something covers (empty when none is). */
 export async function coveredButtonFindings(buttons: Array<{ what: string; locator: Locator }>): Promise<string[]> {
   const findings: string[] = [];
