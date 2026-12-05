@@ -193,6 +193,36 @@ describe('helper', () => {
 import './no-such-module.mjs';
 describe('never built', () => {});
 `,
+  'require-node-test.spec.mjs': `import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const { describe, it } = createRequire(import.meta.url)('node:test');
+describe('via createRequire', () => {
+  const text = fs.readFileSync(new URL('./data.txt', import.meta.url), 'utf8');
+  it('uses it', () => text);
+});
+`,
+  'builtin-node-test.spec.mjs': `const nt = process.getBuiltinModule('node:test');
+nt['desc' + 'ribe']('via getBuiltinModule', () => {
+  JSON.parse('{ not json');
+});
+`,
+  'exits-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+import fs from 'node:fs';
+describe('exits while built', () => {
+  process.exit(0);
+});
+describe('never built', () => {
+  fs.readFileSync(new URL('./data.txt', import.meta.url));
+  it('x', () => {});
+});
+`,
+  'exits-at-module-level.spec.mjs': `import { describe } from 'node:test';
+import fs from 'node:fs';
+if (fs) process.exit(0);
+describe('never built', () => {
+  fs.readFileSync(new URL('./data.txt', import.meta.url));
+});
+`,
 };
 
 describe('suite-build probe: fixtures', () => {
@@ -261,6 +291,39 @@ describe('suite-build probe: fixtures', () => {
     assert.match(problemsOf(r)[0], /did not complete/);
   });
 
+  it('FU-CI-SUITE-PROBE-HARDEN (LOW-2): the did-not-complete message shows the real error, not the Node.js banner', () => {
+    const [msg] = problemsOf(results['does-not-load.spec.mjs']);
+    assert.match(msg, /ERR_MODULE_NOT_FOUND/, msg);
+    assert.match(msg, /no-such-module\.mjs/, msg);
+    assert.doesNotMatch(msg, /Node\.js v\d/, msg);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R1): node:test loaded with createRequire is the probe shim, so its suites are probed', () => {
+    const r = results['require-node-test.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite, f.detail.split('(')[0]]), [['io', 'via createRequire', 'fs.readFileSync']]);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R2): node:test loaded with process.getBuiltinModule is the probe shim, so its suites are probed', () => {
+    const r = results['builtin-node-test.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite]), [['throw', 'via getBuiltinModule']]);
+  });
+
+  it('FU-CI-SUITE-PROBE-HARDEN (R5): process.exit while suites are built fails the probe, with a finding', () => {
+    for (const [name, suite] of [
+      ['exits-in-describe.spec.mjs', 'exits while built'],
+      ['exits-at-module-level.spec.mjs', '<module level>'],
+    ]) {
+      const r = results[name];
+      assert.notEqual(r.status, 0, `${name}: the probe exited 0`);
+      assert.deepEqual(r.findings.map((f) => [f.kind, f.suite, f.detail]), [['exit', suite, 'process.exit(0)']], name);
+      const found = problemsOf(r);
+      assert.equal(found.length, 1, found.join('\n'));
+      assert.match(found[0], /calls process\.exit\(0\)/, found[0]);
+    }
+  });
+
   it('the fix pattern fails the run: a throw in an it or a before hook exits node --test non-zero', () => {
     // (The hazard itself, a throw in a describe callback exiting 0, is Node's
     // behaviour on 22.23.4 and is not pinned here: if Node starts failing the
@@ -283,6 +346,14 @@ describe('suite-build probe: fixtures', () => {
 // The real specs
 
 describe('FU-CI-SPEC-SUITE-THROW-EXITS-0: no scripts spec does work or throws while its suites are built', () => {
+  it('FU-CI-SUITE-PROBE-HARDEN (R3): probes every tracked scripts spec, not only those whose text names describe or suite', () => {
+    const r = spawnSync('git', ['ls-files', '-z', '--', 'scripts/*.spec.mjs'], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const tracked = r.stdout.split('\0').filter(Boolean).sort();
+    assert.ok(tracked.some((f) => !/\b(?:describe|suite)\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))), 'some tracked spec names neither describe nor suite');
+    assert.deepEqual(suiteSpecs(), tracked);
+  });
+
   it('every tracked scripts spec with a describe or suite builds its suites without I/O or a throw', async () => {
     const files = suiteSpecs();
     assert.ok(files.length >= 20, `only ${files.length} specs found: the census is vacuous`);
