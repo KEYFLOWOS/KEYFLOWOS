@@ -38,9 +38,19 @@
  *   5. No `viewport` in a journeys `test.use(...)`: the phone and desktop
  *      projects set the viewport, and a spec that loops over its own runs each
  *      case four times (FU-L-010).
+ *   6. (FU-E2E-RATCHET-ABORTSIGNAL) No other timer used as a sleep:
+ *      `AbortSignal.timeout(` (dot or bracket; `await new Promise((r) =>
+ *      AbortSignal.timeout(500).onabort = r)` sleeps), `setInterval(` bare or
+ *      on `globalThis`, `window` or `self`, and any `timers/promises` or
+ *      `node:timers/promises` module specifier (import, require or dynamic
+ *      import). One site is allowed: the line directly under a
+ *      `// journey-sleep-ratchet allow: coveringElement frame watchdog`
+ *      comment in journey-helpers.ts, which must allow exactly one timer
+ *      (coveringElement's 2 s watchdog, which never delays a result). The
+ *      marker exempts nothing in any other file.
  *
  * Known limits (code review covers them): a sleep reached through an alias
- * (`const nap = settle`, `const w = page.waitForTimeout`), a read assigned to
+ * (`const nap = settle`, `const w = page.waitForTimeout`, `const A = AbortSignal`), a read assigned to
  * a variable and asserted later, a regex literal with an unbalanced `(` or
  * `,` inside an expect's first argument (it can only widen the argument, so
  * it errs toward a finding).
@@ -73,6 +83,12 @@ const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 const SETTLE_CALL_RE = /(?<![\w$.])settle\s*\(/g;
 const WAIT_RE = /(?:(?<![\w$])waitForTimeout|\[\s*(["'`])waitForTimeout\1\s*\])\s*\(/g;
 const BARE_TIMEOUT_RE = /(?<![\w$.])setTimeout\s*\(|(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setTimeout|\[\s*(["'`])setTimeout\1\s*\])\s*\(/g;
+const TIMER_SLEEP_RE = new RegExp([
+  /(?<![\w$])AbortSignal\s*(?:\.\s*timeout|\[\s*(["'`])timeout\1\s*\])\s*\(/.source,
+  /(?<![\w$.])setInterval\s*\(/.source,
+  /(?<![\w$.])(?:globalThis|window|self)\s*(?:\.\s*setInterval|\[\s*(["'`])setInterval\2\s*\])\s*\(/.source,
+  /(["'`])(?:node:)?timers\/promises\3/.source,
+].join('|'), 'g');
 const EXPECT_RE = /(?<![\w$.])expect(?:\s*\.\s*soft)?\s*\(/g;
 const TEST_USE_RE = /(?<![\w$.])test\s*\.\s*use\s*\(/g;
 
@@ -139,6 +155,9 @@ export function scan(files) {
     bareSetTimeout: [],
     unretriedReads: [],
     viewportUses: [],
+    timerSleeps: [],
+    allowMarkers: [],
+    allowedTimers: 0,
   };
   for (const { rel, src: raw } of files) {
     const src = stripComments(raw);
@@ -153,6 +172,19 @@ export function scan(files) {
       else out.waitForTimeoutCalls++;
     }
     for (const m of src.matchAll(BARE_TIMEOUT_RE)) out.bareSetTimeout.push(`${rel}:${lineOf(src, m.index)}`);
+
+    const rawLines = raw.split(/\r?\n/);
+    const isMarker = (l) => l !== undefined && l.trim() === `// ${ALLOW_MARKER}`;
+    if (rel === HELPERS) rawLines.forEach((l, i) => isMarker(l) && out.allowMarkers.push(`${rel}:${i + 1}`));
+    for (const m of src.matchAll(TIMER_SLEEP_RE)) {
+      const line = lineOf(src, m.index);
+      if (rel === HELPERS && isMarker(rawLines[line - 2])) {
+        out.allowedTimers++;
+        continue;
+      }
+      const kind = m[0].includes('AbortSignal') ? 'AbortSignal.timeout' : m[0].includes('setInterval') ? 'setInterval' : 'timers/promises';
+      out.timerSleeps.push(`${rel}:${line}: a timer sleep (${kind})`);
+    }
 
     for (const m of src.matchAll(EXPECT_RE)) {
       const first = argumentText(src, m.index + m[0].length);
@@ -186,6 +218,10 @@ export function problems(result, ceilings = { settle: SETTLE_CALLS_CEILING, wait
     else if (n < ceiling) out.push(`${what}: ${n}, below the ceiling ${ceiling}. Lower ${name} to ${n} (the ceiling only shrinks)`);
   }
   for (const at of result.bareSetTimeout) out.push(`${at}: a bare setTimeout sleep`);
+  for (const t of result.timerSleeps) out.push(t);
+  if (result.allowMarkers.length > 0 && (result.allowMarkers.length !== 1 || result.allowedTimers !== 1)) {
+    out.push(`${HELPERS}: "${ALLOW_MARKER}" (at ${result.allowMarkers.join(', ')}) allows exactly one timer site; found ${result.allowedTimers}`);
+  }
   for (const r of result.unretriedReads) out.push(`${r}`);
   for (const at of result.viewportUses) out.push(`${at}: test.use sets a viewport; the phone and desktop projects own it (FU-L-010)`);
   return out;
@@ -221,6 +257,7 @@ describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () 
     assert.ok(result.files >= 15, `expected at least 15 .ts files under ${JOURNEYS_DIR}, found ${result.files}`);
     assert.deepEqual(result.settleDefinitions, [`${HELPERS}:${result.settleDefinitions[0]?.split(':')[1]}`]);
     assert.equal(result.sleepsInSettle, 1, "settle's own waitForTimeout is found (and excluded)");
+    assert.equal(result.allowedTimers, 1, "coveringElement's AbortSignal.timeout watchdog is found (and allowed)");
     assert.ok(result.settleCalls > 0 && result.waitForTimeoutCalls > 0);
   });
 

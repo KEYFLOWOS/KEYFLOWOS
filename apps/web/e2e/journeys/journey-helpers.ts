@@ -865,6 +865,7 @@ export async function coveringElement(target: Locator): Promise<string | null> {
     // clear failure (journey-sleep-ratchet forbids setTimeout sleeps).
     const frame = () =>
       new Promise<boolean>((resolve) => {
+        // journey-sleep-ratchet allow: coveringElement frame watchdog
         const watchdog = AbortSignal.timeout(2_000);
         const stalled = () => resolve(false);
         watchdog.addEventListener("abort", stalled, { once: true });
