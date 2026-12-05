@@ -76,11 +76,41 @@ describe('withoutIds: a figure check that an id cannot fail', () => {
     expect(withoutIds({ ref: 'x7777abcdefghijklmnopqrst' })).toContain('7777');
   });
 
-  it('dropKeys drops only the named keys, at any depth; nothing else is dropped', () => {
-    const text = withoutIds({ durationMs: 7777, nested: { durationMs: 7777, kept: 4242 } }, { dropKeys: ['durationMs'] });
-    expect(text).not.toContain('7777');
-    expect(text).toContain('4242');
+  it('dropKeys drops the named keys at row level only (the value, or each element of a top-level array); a nested one is kept', () => {
+    expect(withoutIds({ durationMs: 7777, kept: 4242 }, { dropKeys: ['durationMs'] })).toBe('{"kept":4242}');
+    expect(withoutIds([{ durationMs: 7777 }, { durationMs: 7777, kept: 4242 }], { dropKeys: ['durationMs'] })).toBe('[{},{"kept":4242}]');
+    // Below the row, a key named durationMs is payload: a figure under it is still found.
+    expect(withoutIds({ nested: { durationMs: 7777 } }, { dropKeys: ['durationMs'] })).toContain('7777');
+    expect(withoutIds([{ outputSummary: { durationMs: 'invoice 7777' } }], { dropKeys: ['durationMs'] })).toContain('7777');
+    expect(withoutIds([[{ durationMs: 7777 }]], { dropKeys: ['durationMs'] })).toContain('7777');
+    // Exact name only.
+    expect(withoutIds({ DurationMs: 7777, durationMsTotal: 7777 }, { dropKeys: ['durationMs'] })).toBe('{"DurationMs":7777,"durationMsTotal":7777}');
     expect(withoutIds({ durationMs: 7777 })).toContain('7777');
+  });
+
+  it('id-shaped keys at one level stay distinct: a figure under the FIRST of several id keys is still found', () => {
+    const cuidA = 'cmibq0x3k0001abcdzq4lh2vd';
+    const cuidB = 'cmibq0x3k0002efghzq4lh2ve';
+    expect(withoutIds({ [cuidA]: { total: 7777 }, [cuidB]: { total: 1 } })).toContain('7777');
+    expect(withoutIds({ [cuidA]: { total: 1 }, [cuidB]: { total: 7777 } })).toContain('7777');
+    expect(withoutIds({ [cuidA]: 7777, [UUID_7777]: 1, [SHA256_7777]: 2 })).toContain('7777');
+    // Each masked key is distinct, in order, and no id survives.
+    const text = withoutIds({ [cuidA]: 1, [cuidB]: 2, [UUID_7777]: 3 });
+    expect(JSON.parse(text)).toEqual({ '<id#1>': 1, '<id#2>': 2, '<id#3>': 3 });
+  });
+
+  it('a hash is masked only as a 32-, 40- or 64-character hex run with an a-f letter; a figure glued to it, or a long digit run, stays', () => {
+    const md5 = 'd41d8cd98f00b204e9800998ecf8427e';
+    const sha1 = 'da39a3ee5e6b4b0d3255bfef95601890afd80709';
+    for (const hash of [md5, sha1, SHA256_7777]) expect(withoutIds({ hash }), hash).toBe('{"hash":"<id>"}');
+    expect(withoutIds({ v: `7777${SHA256_7777.slice(0, 60)}` })).toContain('7777');
+    expect(withoutIds({ v: `7777${md5}` })).toContain('7777');
+    expect(withoutIds({ v: `${md5}7777` })).toContain('7777');
+    expect(withoutIds({ v: `7777${SHA256_7777}` })).toContain('7777');
+    expect(withoutIds({ v: `${SHA256_7777.slice(0, 60)}7777x` })).toContain('7777');
+    expect(withoutIds({ v: '0000000000000000000000000007777' + '0' })).toContain('7777');
+    expect(withoutIds({ v: '7'.repeat(32) })).toContain('7777');
+    expect(withoutIds({ v: '7'.repeat(64) })).toContain('7777');
   });
 
   it('serializes as JSON does: Dates and Decimals by toJSON, undefined dropped, null and primitives kept', () => {
