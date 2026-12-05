@@ -813,18 +813,44 @@ export async function keyUiFindings(page: Page): Promise<string[]> {
  * page allows (centred when the page can scroll that far, so a button that is
  * covered only until the user scrolls is not counted). Each covering element
  * is described by tag, accessible label and its first classes, with the point.
+ *
+ * V1-FU-E2E-COVER-HELPER-SCROLL: scroll, measure and hit-test happen in one
+ * evaluate. The scroll is instant (the app's `html { scroll-behavior: smooth }`
+ * would otherwise animate it, and a box read mid-animation put the points
+ * below the button, on its own column: e2e-live run 47532744306, F9 desktop),
+ * and the points are taken once the button's box is the same on two animation
+ * frames in a row (at most 2 s), so a late layout shift is waited out too.
+ * What counts as covered is unchanged: the hit-test runs at the first still
+ * frame, so a cover is not given time to leave.
  */
 export async function coveringElement(target: Locator): Promise<string | null> {
-  await target.evaluate((el) => el.scrollIntoView({ block: "center", inline: "center" }));
-  await target.page().waitForTimeout(150);
-  const box = await target.boundingBox();
-  expect(box, "the button to check has no box (not rendered)").not.toBeNull();
-  const points = [
-    { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 },
-    { x: box!.x + box!.width * 0.2, y: box!.y + box!.height / 2 },
-    { x: box!.x + box!.width * 0.8, y: box!.y + box!.height / 2 },
-  ];
-  const covers = await target.evaluate((el, pts) => {
+  const result = await target.evaluate(async (el) => {
+    el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    const frame = () =>
+      new Promise<void>((resolve) => {
+        // A frame that does not come (a hidden page) still ends the wait.
+        const timer = setTimeout(resolve, 100);
+        requestAnimationFrame(() => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    const same = (a: DOMRect, b: DOMRect) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+    const deadline = performance.now() + 2_000;
+    let box = el.getBoundingClientRect();
+    for (;;) {
+      await frame();
+      const next = el.getBoundingClientRect();
+      const still = same(box, next);
+      box = next;
+      if (still || performance.now() > deadline) break;
+    }
+    if (el.getClientRects().length === 0) return { rendered: false as const };
+    const points = [
+      { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+      { x: box.x + box.width * 0.2, y: box.y + box.height / 2 },
+      { x: box.x + box.width * 0.8, y: box.y + box.height / 2 },
+    ];
     const describe = (node: Element | null): string => {
       if (!node) return "nothing (off screen)";
       const owner = node.closest("button, a, nav, [role], [aria-label]") ?? node;
@@ -832,13 +858,15 @@ export async function coveringElement(target: Locator): Promise<string | null> {
       const cls = (owner.getAttribute("class") ?? "").split(/\s+/).slice(0, 4).join(" ");
       return `<${owner.tagName.toLowerCase()}${label ? ` "${label}"` : ""}${cls ? ` class="${cls}"` : ""}>`;
     };
-    const out: string[] = [];
-    for (const p of pts) {
+    const covers: string[] = [];
+    for (const p of points) {
       const hit = document.elementFromPoint(p.x, p.y);
-      if (!hit || !(hit === el || el.contains(hit))) out.push(`${describe(hit)} at (${Math.round(p.x)}, ${Math.round(p.y)})`);
+      if (!hit || !(hit === el || el.contains(hit))) covers.push(`${describe(hit)} at (${Math.round(p.x)}, ${Math.round(p.y)})`);
     }
-    return out;
-  }, points);
+    return { rendered: true as const, covers };
+  });
+  expect(result.rendered, "the button to check has no box (not rendered)").toBe(true);
+  const covers = result.rendered ? result.covers : [];
   return covers.length ? covers.join("; ") : null;
 }
 
