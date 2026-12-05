@@ -794,21 +794,27 @@ test.describe("journey G: sell online", () => {
       await page.goto("/app/store");
       await settle(page, 1_000);
       const preview = page.locator(`iframe[src*="/book/${slug}"]`);
-      for (const tab of [/^share/i, /^launch/i, /^design/i, /preview/i]) {
-        if (await preview.count()) break;
-        const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
-        // FU-L-035: a closed drawer that stays mounted off-screen (the KF Store drawer, "Launch & First Revenue",
-        // components/keyflowos-store-drawer.tsx) also matches; it is visible to Playwright but cannot be clicked
-        // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be. It
-        // waits as long as a plain click's usual wait, so a passing overlay (a toast) does not skip the real door.
-        for (const candidate of await door.all()) {
-          if (!(await candidate.click({ trial: true, timeout: 10_000 }).then(() => true, () => false))) continue;
-          await candidate.click();
-          await settle(page, 1_000);
-          break;
+      // The doors are looked for again until the preview is there: "networkidle" can come before the page's own
+      // reads start, and while Your page loads it shows a skeleton with no tabs, so a single look found only the
+      // off-screen drawer below and then clicked Design once the page had loaded (G9 desktop, live run on main
+      // 4fb162609). The preview must still be reached through a door a person can click.
+      await expect(async () => {
+        for (const tab of [/^share/i, /^launch/i, /^design/i, /preview/i]) {
+          if (await preview.count()) break;
+          const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
+          // FU-L-035: a closed drawer that stays mounted off-screen (the KF Store drawer, "Launch & First Revenue",
+          // components/keyflowos-store-drawer.tsx) also matches; it is visible to Playwright but cannot be clicked
+          // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be. It
+          // waits as long as a plain click's usual wait, so a passing overlay (a toast) does not skip the real door.
+          for (const candidate of await door.all()) {
+            if (!(await candidate.click({ trial: true, timeout: 10_000 }).then(() => true, () => false))) continue;
+            await candidate.click();
+            await settle(page, 1_000);
+            break;
+          }
         }
-      }
-      await expect(preview.first(), `Your page has a preview of /book/${slug}`).toBeAttached();
+        await expect(preview.first(), `Your page has a preview of /book/${slug}`).toBeAttached({ timeout: 5_000 });
+      }).toPass({ timeout: 90_000 });
       await expect.soft(page.frameLocator(`iframe[src*="/book/${slug}"]`).first().getByText(product.name).first(), "the preview shows the store (BUG-056: blank, X-Frame-Options DENY)").toBeVisible({ timeout: 30_000 });
     });
 
