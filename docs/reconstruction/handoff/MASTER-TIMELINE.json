@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "39408374c55201434b493a165deb423b44abc570",
+ "main_sha": "8cdc327a7c7c7383827200330f9301960bd12a16",
  "totals": {
-  "packets": 1185,
-  "left": 849,
-  "ready": 209
+  "packets": 1186,
+  "left": 851,
+  "ready": 208
  },
  "milestones": [
   {
@@ -12,18 +12,18 @@
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
     "earliest": "2026-12-10",
-    "latest": "2026-12-17"
+    "latest": "2026-12-18"
    },
    "packets": 342,
-   "left": 60,
-   "points_left": 86,
+   "left": 61,
+   "points_left": 89,
    "readiness": {
-    "done": 282,
-    "in flight": 15,
+    "done": 281,
+    "in flight": 16,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
-    "waits on earlier packets": 21,
-    "ready to code": 23
+    "waits on earlier packets": 22,
+    "ready to code": 22
    },
    "left_without_deterministic_dod": 18,
    "left_without_record": 12,
@@ -34,21 +34,21 @@
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
     "earliest": "2026-12-24",
-    "latest": "2027-01-21"
+    "latest": "2027-01-22"
    },
-   "packets": 323,
-   "left": 289,
-   "points_left": 268.5,
+   "packets": 324,
+   "left": 290,
+   "points_left": 269,
    "readiness": {
     "done": 34,
     "in flight": 24,
     "waits on an owner answer": 1,
-    "design or decision first (provisional)": 115,
+    "design or decision first (provisional)": 116,
     "waits on earlier packets": 11,
     "ready to code": 138
    },
-   "left_without_deterministic_dod": 128,
-   "left_without_record": 137,
+   "left_without_deterministic_dod": 129,
+   "left_without_record": 138,
    "max_depth": 8
   },
   {
@@ -56,7 +56,7 @@
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
     "earliest": "2027-02-05",
-    "latest": "2027-04-25"
+    "latest": "2027-04-26"
    },
    "packets": 186,
    "left": 177,
@@ -100,7 +100,7 @@
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
     "earliest": "2027-04-05",
-    "latest": "2027-09-27"
+    "latest": "2027-09-28"
    },
    "packets": 142,
    "left": 137,
@@ -126,6 +126,58 @@
   "unplaced_phase": []
  },
  "packets": [
+  {
+   "milestone": "M1",
+   "wave": 0,
+   "id": "CATALOG-1",
+   "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "L",
+   "priority": "P0",
+   "kind": "consolidated",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-A3",
+    "W11-OWNER-HELPER-D11"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "hubs",
+    "storelisting"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: core",
+    "server: templates",
+    "web: /app/commerce",
+    "web: /app/settings",
+    "web: /app/store",
+    "web: /book",
+    "web: shared"
+   ],
+   "journeys": [
+    "B",
+    "G"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S4",
+    "SWP-STORE-FRAME",
+    "TOF-TIER-PRICING-WEB"
+   ],
+   "unlocks_all": 115
+  },
   {
    "milestone": "M1",
    "wave": 0,
@@ -1257,46 +1309,6 @@
   {
    "milestone": "M1",
    "wave": 0,
-   "id": "TOF-TIER-PRICING-WEB",
-   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "M",
-   "priority": "P2",
-   "kind": "kept",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "TOF-TIER-PRICING-ROUTES",
-    "CATALOG-1",
-    "MOUNT-QUOTES",
-    "KEY-PASTE-BOX"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "web: /app/commerce",
-    "web: /app/finance",
-    "web: shared"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S6"
-   ],
-   "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
    "id": "RR-INDEX-COVERAGE-REPORT",
    "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
    "source": "V1-PLAN-RECUT",
@@ -1746,6 +1758,48 @@
   {
    "milestone": "M1",
    "wave": 1,
+   "id": "TOF-TIER-PRICING-WEB",
+   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "kind": "kept",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "TOF-TIER-PRICING-ROUTES",
+    "CATALOG-1",
+    "MOUNT-QUOTES",
+    "KEY-PASTE-BOX"
+   ],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "web: /app/commerce",
+    "web: /app/finance",
+    "web: shared"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S6"
+   ],
+   "unlocks_all": 51
+  },
+  {
+   "milestone": "M1",
+   "wave": 1,
    "id": "RR-ARCH-SCAN-CI",
    "title": "CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an owner ruling)",
    "source": "V1-PLAN-RECUT",
@@ -2010,6 +2064,7 @@
     "SWEEP-RERUN-S3"
    ],
    "unmet_deps": [
+    "CATALOG-1",
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
@@ -2862,7 +2917,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -2902,59 +2957,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 154
-  },
-  {
-   "milestone": "M1",
-   "wave": null,
-   "id": "CATALOG-1",
-   "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "L",
-   "priority": "P0",
-   "kind": "consolidated",
-   "status": "done",
-   "readiness": "done",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-A3",
-    "W11-OWNER-HELPER-D11"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "hubs",
-    "storelisting"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: core",
-    "server: templates",
-    "web: /app/commerce",
-    "web: /app/settings",
-    "web: /app/store",
-    "web: /book",
-    "web: shared"
-   ],
-   "journeys": [
-    "B",
-    "G"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S4",
-    "SWP-STORE-FRAME",
-    "TOF-TIER-PRICING-WEB"
-   ],
-   "unlocks_all": 115
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -2989,7 +2992,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -3570,7 +3573,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 156
+   "unlocks_all": 157
   },
   {
    "milestone": "M1",
@@ -3619,7 +3622,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 156
+   "unlocks_all": 157
   },
   {
    "milestone": "M1",
@@ -4088,7 +4091,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -4255,7 +4258,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 190
+   "unlocks_all": 191
   },
   {
    "milestone": "M1",
@@ -4510,7 +4513,9 @@
     "SWP-SERVICE-DEPOSIT",
     "CATALOG-1"
    ],
-   "unmet_deps": [],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
    "owner_questions": [],
    "decisions": [
     "coawrite",
@@ -4823,7 +4828,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -4860,7 +4865,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -5435,7 +5440,8 @@
     "OWNER-ALERTS-SERVER"
    ],
    "unmet_deps": [
-    "VAT-BASICS"
+    "VAT-BASICS",
+    "CATALOG-1"
    ],
    "owner_questions": [],
    "decisions": [
@@ -7309,7 +7315,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -7568,10 +7574,11 @@
     "J"
    ],
    "unlocks_direct": [
+    "CATALOG-1",
     "SWEEP-RERUN-S4",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -8991,7 +8998,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 160
+   "unlocks_all": 161
   },
   {
    "milestone": "M1",
@@ -9917,7 +9924,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -12098,9 +12105,10 @@
     "J"
    ],
    "unlocks_direct": [
+    "CATALOG-1",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 159
+   "unlocks_all": 160
   },
   {
    "milestone": "M1",
@@ -13521,6 +13529,7 @@
     "QUICK-SALE-SERVER"
    ],
    "unmet_deps": [
+    "CATALOG-1",
     "CLAIM-LOOP",
     "VAT-BASICS"
    ],
@@ -14097,6 +14106,32 @@
    "records": [],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+   "title": "Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product's row did not contain the expected text; it passed on desktop and in the ai-disabled job, and was green at run 47375787172",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -16004,52 +16039,6 @@
    "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "SWP-STORE-FRAME",
-   "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P1",
-   "kind": "kept",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "CATALOG-1",
-    "NAV-A1",
-    "NAV-A3"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "framing"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-FILE-ROUTES.json",
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "G"
-   ],
-   "unlocks_direct": [
-    "KP2-PORTAL-EMBED-WEB",
-    "KP2-PORTAL-PAUSE-PREVIEW-WEB"
-   ],
-   "unlocks_all": 6
   },
   {
    "milestone": "M2",
@@ -21543,6 +21532,54 @@
    ],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 1,
+   "id": "SWP-STORE-FRAME",
+   "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "kept",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "CATALOG-1",
+    "NAV-A1",
+    "NAV-A3"
+   ],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "framing"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-FILE-ROUTES.json",
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "G"
+   ],
+   "unlocks_direct": [
+    "KP2-PORTAL-EMBED-WEB",
+    "KP2-PORTAL-PAUSE-PREVIEW-WEB"
+   ],
+   "unlocks_all": 6
   },
   {
    "milestone": "M2",

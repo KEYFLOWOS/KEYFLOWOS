@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "39408374c55201434b493a165deb423b44abc570"
+  "v1_main_sha": "8cdc327a7c7c7383827200330f9301960bd12a16"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "G7 awaits a passing live run on 004acce85 or later (run 47506069894); record it in the step census once H1 and F1 have a plan owner or a ruling on their rows (census rule 2), then re-do the SALES-ORDERS-TAB check; the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); then e2e-live joins the gating verdict"
+     "next_action": "re-do the SALES-ORDERS-TAB check now that G7 is green (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); record the next live run after each wave; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-CONTACT-EDIT-DOOR",
@@ -330,12 +330,6 @@
     "source": "v1"
    },
    {
-    "id": "TOF-TIER-PRICING-WEB",
-    "lane": "web",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
     "id": "S0-DEPENDABOT-FREEZE",
     "lane": "gate",
     "priority": "P2",
@@ -395,6 +389,13 @@
     "priority": "P0",
     "source": "follow-up",
     "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+   },
+   {
+    "id": "FU-L-013",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
    }
   ],
   "antigravity": [
@@ -533,6 +534,11 @@
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+    "priority": "P1",
+    "state": "needed"
    },
    {
     "id": "FU-E4-PRIVATE-FINDING-1",
@@ -1179,7 +1185,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 25,
-  "follow_ups_todo": 222,
+  "follow_ups_todo": 223,
   "owner_open": 47
  }
 }
