@@ -1,0 +1,16 @@
+wave_branch: "wave/f7-settle-harden"
+reviewed_head: "740788b612df6811984084d7e6391f769ca1f9f1"
+control_room_issue: 273
+packets:
+  - "FU-E2E-F7-SETTLE-HARDEN"
+return_comments:
+  - 7445976685
+reviews:
+  - reviewer_id: "claude-f7s-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "740788b612df6811984084d7e6391f769ca1f9f1"
+  - reviewer_id: "claude-f7s-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "740788b612df6811984084d7e6391f769ca1f9f1"
