@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "b128107161f406896ecd019ed4a2d82cba3a3885",
-  "main_commit_date": "2026-12-05T15:44:07Z",
+  "main_sha": "7408560148cd295377ecce307fb3ec29feb2f114",
+  "main_commit_date": "2026-12-05T15:45:58Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -156,8 +156,7 @@
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
-   "code-commit-subject+partial": 10,
-   "code-commit-subject+journey-red": 1,
+   "code-commit-subject+partial": 11,
    "code-commit-one-side+partial": 5,
    "no-evidence": 61,
    "compacted-tests-only": 2
@@ -3384,7 +3383,7 @@
    "lane": "web",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+journey-red",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
    "evidence": [
     "59525b07",
@@ -3392,9 +3391,6 @@
    ],
    "via": [
     "ledger:V1-BOOKING-CANCEL-TRUTH"
-   ],
-   "journey_red": [
-    "F7b"
    ],
    "depends_on": [
     "W11-WEB-INVENTORY-REFUSALS"
