@@ -138,6 +138,26 @@ test.describe("the covered-button check itself", { tag: "@harness" }, () => {
       addEventListener("scroll", () => button.classList.add("moved"), { once: true });
     </script>`;
 
+  // Security review round 2, M2: a late layout shift (a lazy image, a font swap, a banner above) that moves the button
+  // after its box has been still for a few frames, by less than half its height, under a fixed bar. The points are
+  // re-read from the box on every sample, so the bar over the button's new middle is reported.
+  test("a late layout shift that moves the button 15 px under a fixed bar 100 ms after the scroll is reported", async ({ page: p }) => {
+    await p.setContent(
+      page(`<div id="spacer" style="height:4000px"></div>
+        <button style="display:block;width:300px;height:40px;margin:0 auto">Place Order</button>
+        <div style="height:1200px"></div>
+        <div aria-label="Bar" style="position:fixed;left:0;right:0;top:300px;height:140px;z-index:50;background:#eee"></div>
+        <script>
+          addEventListener("scroll", () => setTimeout(() => {
+            document.getElementById("spacer").style.height = "3985px";
+          }, 100), { once: true });
+        </script>`),
+    );
+    const found = await findings(p);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain('<div "Bar"');
+  });
+
   test("a button that keeps moving after the scroll is measured where it comes to rest: not covered, nothing reported", async ({ page: p }) => {
     await p.setContent(page(column(4_000) + MOVES_ON_SCROLL));
     expect(await findings(p)).toEqual([]);

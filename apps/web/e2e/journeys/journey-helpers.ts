@@ -819,23 +819,26 @@ export async function keyUiFindings(page: Page): Promise<string[]> {
  * - The scroll is instant: the app's `html { scroll-behavior: smooth }` would
  *   otherwise animate it, and a box read mid-animation put the points below
  *   the button, on its own column (e2e-live run 47532744306, F9 desktop).
- * - The points are taken from the button's box once it is the same on three
- *   animation frames in a row (at most 2 s), so a button still moving after
- *   the scroll (a transition, a late layout shift) is measured where it rests.
- * - Then the same points are hit-tested on every frame for at least 150 ms
- *   (and at least 3 frames), and anything seen over any of them in any sample
- *   is reported. What changed from the old helper (a fixed 150 ms sleep, then
- *   one hit-test of a box read in another round trip): the box is now read in
- *   the same frame as the first sample and is still, and a cover is reported
- *   if it shows at any time in the 150 ms after the box is still, not only at
- *   the end of a 150 ms sleep. A cover that shows a moment after the scroll
+ * - Sampling starts once the button's box is the same on three animation
+ *   frames in a row (at most 2 s), so a button still moving after the scroll
+ *   (a transition) is first sampled where it rests.
+ * - Then, on every frame for at least 150 ms (and at least 3 frames), the
+ *   button's box is read again and its three points, as they are in that
+ *   frame, are hit-tested in the same frame; every cover seen in any sample is
+ *   reported (the union). What changed from the old helper (a fixed 150 ms
+ *   sleep, then one hit-test of a box read in another round trip): the box and
+ *   the hit-test are always from the same frame, and a cover is reported if it
+ *   shows at any sampled frame in the 150 ms after the box is still, not only
+ *   at the end of a 150 ms sleep. A cover that shows a moment after the scroll
  *   (a scroll listener, an IntersectionObserver, a timer, a slide-in) is
- *   caught; a cover that leaves within the window is still reported.
- * - If the box never comes to rest in 2 s, the points are taken from the box
- *   at that moment and sampled the same way, so a real cover is still
- *   reported. The movement itself is not reported: a button with a running
- *   transform animation (a pulse, a shimmer) never rests and would turn red
- *   with nothing over it.
+ *   caught; a late layout shift in the window (a lazy image, a font swap, a
+ *   banner above) is followed, so a cover over where the button moved to is
+ *   caught; a cover that leaves within the window is still reported. A cover
+ *   that shows and goes between two frames can be missed (as it could before).
+ * - If the box never comes to rest in 2 s, sampling runs the same way from
+ *   then, so a real cover is still reported. The movement itself is not
+ *   reported: a button with a running transform animation (a pulse, a
+ *   shimmer) never rests and would turn red with nothing over it.
  * - The waits are animation frames bounded by performance.now(), not timers
  *   (journey-sleep-ratchet). A hidden page paints no frames, so it is refused
  *   up front rather than left to wait.
@@ -859,10 +862,10 @@ export async function coveringElement(target: Locator): Promise<string | null> {
     }
     if (el.getClientRects().length === 0) return { state: "not rendered" as const };
 
-    const points = [
-      { x: box.x + box.width / 2, y: box.y + box.height / 2 },
-      { x: box.x + box.width * 0.2, y: box.y + box.height / 2 },
-      { x: box.x + box.width * 0.8, y: box.y + box.height / 2 },
+    const pointsOf = (b: DOMRect) => [
+      { x: b.x + b.width / 2, y: b.y + b.height / 2 },
+      { x: b.x + b.width * 0.2, y: b.y + b.height / 2 },
+      { x: b.x + b.width * 0.8, y: b.y + b.height / 2 },
     ];
     const describe = (node: Element | null): string => {
       if (!node) return "nothing (off screen)";
@@ -871,10 +874,11 @@ export async function coveringElement(target: Locator): Promise<string | null> {
       const cls = (owner.getAttribute("class") ?? "").split(/\s+/).slice(0, 4).join(" ");
       return `<${owner.tagName.toLowerCase()}${label ? ` "${label}"` : ""}${cls ? ` class="${cls}"` : ""}>`;
     };
-    // Every cover seen at any point in any sample, in the order first seen.
+    // Every cover seen at any point in any sample, in the order first seen. Each sample reads the box afresh, so its
+    // points are where the button is in that frame.
     const covers = new Set<string>();
     const sample = () => {
-      for (const p of points) {
+      for (const p of pointsOf(el.getBoundingClientRect())) {
         const hit = document.elementFromPoint(p.x, p.y);
         if (!hit || !(hit === el || el.contains(hit))) covers.add(`${describe(hit)} at (${Math.round(p.x)}, ${Math.round(p.y)})`);
       }
