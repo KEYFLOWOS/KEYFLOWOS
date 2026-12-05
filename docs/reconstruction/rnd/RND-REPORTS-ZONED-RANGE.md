@@ -14,8 +14,9 @@ checks it.
 - **H1 is not a regression.** Money > Overview's "this month's profit" is compared with the P&L report
   (`h-money.spec.ts`, the "This month's profit, as the P&L" assertion). The reports controller reads a date-only
   `from`/`to` as 00:00 UTC, so the two figures disagree whenever the run reaches H1 after 00:00 UTC while the
-  business's zone is still on the previous day. Run 47375787172 (green) reached H1 before that hour; run 47450606132
-  (red) after it, and run 47506069894 at main `004acce85` (green, started 09:47 UTC) before it again.
+  business's zone is still on the previous day (from 00:00 UTC until midnight in the business zone: up to 04:00 UTC
+  for UTC-4). In run 47375787172 H1 passed, outside that window; in run 47450606132 H1 failed, inside it; in run
+  47506069894 at main `004acce85` (started 09:47 UTC; the run failed on other steps) H1 passed again.
 - **F1 is a test race.** The step reads the store's share link once, after a fixed settle, before the link has
   rendered; on the desktop project of one job it read too early.
 - **Fix:** server, the reports controller reads a date-only range as the business-zone day (FU-REPORTS-ZONED-RANGE-SERVER,
@@ -33,7 +34,8 @@ checks it.
 - Effect for a business in a negative-offset zone such as America/Port_of_Spain (UTC-4): `to=D` ends at the start of
   day D in UTC, which is 20:00 on D-1 in the business's zone, so day D is dropped; `from=D` starts at 20:00 on D-1, so
   the end of D-1 is taken in. Adjacent ranges overlap and the end day is lost.
-- The journey's ledger figure reads `/reports/pnl?from=<first of month>&to=<a local day>` (`h-money.spec.ts:194`);
+- The journey's ledger figure reads `/reports/pnl?from=<first of month>&to=<tomorrow's local day>` (`h-money.spec.ts:194`,
+  `localDay(new Date(Date.now() + 86_400_000))`);
   per #273 7436175930 the two figures agree only while UTC and the business's zone are on the same calendar day (at
   run 47450606132 the Overview showed 100 and the P&L read -400).
 
@@ -51,8 +53,8 @@ checks it.
   (`ledger-balance.service.ts:168` `beginOfZonedDay`, `:183` `endOfZonedDay`; `finance.controller.ts` about line 270).
   The reports controller was never brought in line: no packet named it.
 - **Process.**
-  1. The journey passed only because runs reached H1 before 00:00 UTC, so a green H1 proved nothing about the zone
-     boundary.
+  1. The journey passed only because runs reached H1 outside the window from 00:00 UTC to midnight in the business
+     zone, so a green H1 proved nothing about the zone boundary.
   2. No test runs the reports controller across a zone boundary (a clock past UTC midnight with the business still on
      the previous day).
   3. e2e-live is outside the CI verdict (JOURNEYS-RED-ROOT-CAUSE-2026-12-02; ledger row JOURNEYS-GREEN), so a red

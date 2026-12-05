@@ -508,7 +508,7 @@
     "SWP-STORE-FRAME merged (PR #471, G9) and SWP-STORE-OPS-WEB merged (PR #473, merge aeb66eb44), 2026-12-04; SALES-ORDERS-TAB (G7) reviewed, in PR #476, removed from the merge queue at 23:01Z by guard G-ALIAS-5 (FU-G-ALIAS-5-JOURNEY-HELD) and waiting for docs wave P40; no live run recorded since main 9f1b0189a",
     "SALES-ORDERS-TAB merged (PR #476, merge 004acce85, 2026-12-05). Live run on main 4fb162609 (e2e-live run 47450606132, jobs 145451093268 ai-disabled and 145451093649 key-disabled), read from the list-reporter log lines (artifact download blocked in this session): red E4, F1 (desktop, ai-disabled job), G7, G9 (desktop, ai-disabled job), H1, H3, L1 to L7; H1 and F1 were green at 9f1b0189a (row V1-FU-E2E-H1-F1-REGRESSION; per #273 7436175930 H1 is a time-of-day failure of the reports range, not a regression, and F1 a test race). The census still holds run 47375787172: recording this run turns H1 and F1 red, and census rule 2 then fails because neither launch step has a plan owner (FU-E2E-H1-F1-REGRESSION)",
     "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER; server row V1-FU-REPORTS-ZONED-RANGE-SERVER (H1 root cause, #273 7436175930)",
-    "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session): census 99 green, 24 tagged, 11 red (was 11). G7 green at both widths in both jobs (SALES-ORDERS-TAB). H1 and F1 passed on this run, so the census keeps them green and census rule 2 holds; H1 still fails whenever a run reaches it after 00:00 UTC (RND-REPORTS-ZONED-RANGE). B1 newly red, on phone in the key-disabled job only (the new product row did not show the expected text), so CATALOG-1 reads in progress (+journey-red); follow-up FU-E2E-B1-KEY-DISABLED-PHONE. Still red: E4 G9 (desktop, ai-disabled job) H3 L1 to L7. Run 47450606132 (main 4fb162609) was read, not recorded: the newer run supersedes it, and recording it alone failed census rule 2 for H1 and F1"
+    "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session): census 99 green, 24 tagged, 11 red (was 11). G7 green at both widths in both jobs (SALES-ORDERS-TAB). H1 and F1 passed on this run, so the census keeps them green and census rule 2 holds; H1 still fails for a run that reaches it after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4) (RND-REPORTS-ZONED-RANGE). B1 newly red, on phone in the key-disabled job only (the new product row did not show the expected text), so CATALOG-1 reads in progress (+journey-red); follow-up FU-E2E-B1-KEY-DISABLED-PHONE. Still red: E4 G9 (desktop, ai-disabled job) H3 L1 to L7. Run 47450606132 (main 4fb162609) was read, not recorded: the newer run supersedes it, and recording it alone failed census rule 2 for H1 and F1"
    ],
    "blocked_by": [],
    "next_action": "re-do the SALES-ORDERS-TAB check now that G7 is green (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); record the next live run after each wave; then e2e-live joins the gating verdict",
@@ -1188,7 +1188,7 @@
     "merged in wave v1-test-lock-probe-helper, PR #472, merge 08a9dfc23 (2026-12-04); reviewed head 3896abc0a"
    ],
    "blocked_by": [],
-   "next_action": "none: merged (PR #472). Follow-ups FU-TLP-*; D11-S14 and D11-S15 wait on OQ-TLP-D11-BOUND; onboarding-manual-complete stays untouched until OQ-R0-RACE-BARRIER-MECHANICS",
+   "next_action": "none: merged (PR #472). Follow-ups FU-TLP-*; OQ-TLP-D11-BOUND (D11-S14 and D11-S15) and OQ-R0-RACE-BARRIER-MECHANICS (onboarding-manual-complete) are answered by D-409 (#273 7436361548): yes, mechanics only, titles and assertions unchanged, each change one r0_register AMEND row in the packet that makes it",
    "since": "2026-12-04",
    "aliases": [
     "TEST-LOCK-PROBE-HELPER",
@@ -1559,7 +1559,7 @@
   },
   {
    "id": "V1-FU-E2E-H1-F1-REGRESSION",
-   "title": "Journey steps H1 and F1 red at main 4fb162609 after passing at 9f1b0189a, web side: F1 desktop is a test race (one read before the store link renders), fixed in the spec without weakening it; H1 adds a today-range P&L check that stays red until V1-FU-REPORTS-ZONED-RANGE-SERVER merges (H1 is not a regression: it fails whenever the run reaches it after 00:00 UTC)",
+   "title": "Journey steps H1 and F1 red at main 4fb162609 after passing at 9f1b0189a, web side: F1 desktop is a test race (one read before the store link renders), fixed in the spec without weakening it; H1 adds a today-range P&L check that stays red until V1-FU-REPORTS-ZONED-RANGE-SERVER merges (H1 is not a regression: it fails for a run that reaches it after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4))",
    "lane": "web",
    "priority": "P0",
    "party": "claude",
@@ -3210,7 +3210,8 @@
    },
    "evidence": [
     "building in V1-TEST-LOCK-PROBE-HELPER (child session session_017o9EBhFNn6ceGWzsUcv8Mq, 2026-12-04)"
-   ]
+   ],
+   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row"
   },
   {
    "id": "FU-L-099",
@@ -3228,7 +3229,8 @@
    },
    "evidence": [
     "building in V1-TEST-LOCK-PROBE-HELPER (child session session_017o9EBhFNn6ceGWzsUcv8Mq, 2026-12-04)"
-   ]
+   ],
+   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row"
   },
   {
    "id": "FU-L-100",
@@ -3752,7 +3754,8 @@
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-O-CORTEX-AUDIT-ADMIN-SCOPE.md",
     "recommendation": "FU-AUDIT-DECISIONS-ADMIN-SCOPE (server, S, P1): the module scope guard with settings admin on the four audit routes, as the earlier fixes of the same class; built after FU-GENOME-EVOLUTION-SURFACES (same controller); the packet runs proof:release0 itself; does not start before OQ-AUDIT-ADMIN-R0-FIXTURE is ruled"
-   }
+   },
+   "note": "OQ-AUDIT-ADMIN-R0-FIXTURE answered by D-409 (#273 7436361548): yes to both, so the packet is no longer held by the question"
   },
   {
    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
@@ -4512,7 +4515,8 @@
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "note": "OQ-TLP-D11-BOUND answered by D-409 (#273 7436361548): yes, the D11-S14 and D11-S15 timeouts may be raised, mechanics only, one r0_register AMEND row"
   },
   {
    "id": "FU-TLP-CENSUS-NESTED-HOLDERS",
@@ -5539,7 +5543,7 @@
   },
   {
    "id": "FU-E2E-H1-F1-REGRESSION",
-   "title": "Journey steps H1 and F1 red at main 4fb162609 (run 47450606132) after passing at 9f1b0189a (run 47375787172): F1 desktop is a test race in the spec; H1 is the reports range read as UTC days (server, FU-REPORTS-ZONED-RANGE-SERVER), red whenever the run reaches it after 00:00 UTC",
+   "title": "Journey steps H1 and F1 red at main 4fb162609 (run 47450606132) after passing at 9f1b0189a (run 47375787172): F1 desktop is a test race in the spec; H1 is the reports range read as UTC days (server, FU-REPORTS-ZONED-RANGE-SERVER), red for a run that reaches it after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4)",
    "lane": "web",
    "size": "S",
    "priority": "P0",
@@ -5551,7 +5555,7 @@
     "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
     "recommendation": "FU-E2E-H1-F1-REGRESSION (web e2e, S): F1 waits for the slug link with its final assertions unchanged; H1 adds a today-range P&L check, red until FU-REPORTS-ZONED-RANGE-SERVER merges; guard: journey steps poll for async-rendered content (record section 6)"
    },
-   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. The census holds H1 and F1 green from run 47506069894 (they passed there); a run that reaches H1 after 00:00 UTC turns it red until FU-REPORTS-ZONED-RANGE-SERVER merges. H1 and F1 have no plan owner, so a red record of either fails census rule 2 until the plan admits an owner or a ruling is cited on their rows"
+   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. The census holds H1 and F1 green from run 47506069894 (they passed there); a run that reaches H1 after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4) turns it red until FU-REPORTS-ZONED-RANGE-SERVER merges. H1 and F1 have no plan owner, so a red record of either fails census rule 2 until the plan admits an owner or a ruling is cited on their rows"
   },
   {
    "id": "FU-REPORTS-ZONED-RANGE-SERVER",
@@ -6657,8 +6661,8 @@
    "default": "restrictive, holds now, so IA-012 A R9 is not blocked: title and manifest stay untouched; R9 stops and asks only if the proof needs either changed",
    "blocking": [],
    "source": "P28 security review",
-   "status": "answered",
-   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the amended case's title and its manifest string may change to match the amended assertion, as one r0_register AMEND row"
+   "status": "open",
+   "note": "not answered by D-409 (#273 7436361548, corrected on #273 7436578275): the owner's group answer covered Release 0 mechanics with titles and assertions unchanged; changing TG-18c's title and manifest string was not put to the owner and is still open for the owner. The restrictive default holds: title and manifest untouched"
   },
   {
    "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
@@ -6669,7 +6673,7 @@
    ],
    "source": "RND-O section 8",
    "status": "answered",
-   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes to both, as recommended: that one fixture line only, with an r0_register AMEND row, reviewed like code and proof:release0 run by the packet; and the new manifest"
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes to both, the recommendation shown to the owner: that one fixture line only, with an r0_register AMEND row, reviewed like code and proof:release0 run by the packet; and the new manifest, which adds proof and edits no existing evidence"
   },
   {
    "id": "OQ-RND-P-01",
@@ -7004,7 +7008,7 @@
    "default": "restrictive until ruled: the file stays untouched and wholly on both censuses' allow-lists. Recommended answer: yes",
    "blocking": [],
    "source": "RND-G pass 2 section P2.6 (docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md), 2026-12-04",
-   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: mechanics only (waiter found by lock mode, timeouts raised to the computed budget), titles, assertions and manifest unchanged, one r0_register AMEND row"
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes (the recommendation shown to the owner): mechanics only (waiter found by lock mode, timeouts raised to the computed budget), titles, assertions and manifest unchanged, one r0_register AMEND row"
   },
   {
    "status": "answered",
@@ -7013,7 +7017,7 @@
    "default": "no change until ruled. Recommended answer: yes",
    "blocking": [],
    "source": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE, 2026-12-04",
-   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the case waits until writtenBy + 2, one r0_register AMEND row"
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes (the recommendation shown to the owner): the case waits until writtenBy + 2, one r0_register AMEND row"
   },
   {
    "status": "answered",
@@ -7243,7 +7247,7 @@
    "default": "restrictive until ruled: the file stays untouched. Recommended answer: yes, ruled together with OQ-R0-RACE-BARRIER-MECHANICS",
    "blocking": [],
    "source": "V1-TEST-LOCK-PROBE-HELPER RETURN #273 7421419204",
-   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes: the two timeouts are raised, mechanics only, titles and assertions unchanged, one r0_register AMEND row"
+   "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes (the recommendation shown to the owner): the two timeouts are raised, mechanics only, titles and assertions unchanged, one r0_register AMEND row"
   },
   {
    "status": "answered",
