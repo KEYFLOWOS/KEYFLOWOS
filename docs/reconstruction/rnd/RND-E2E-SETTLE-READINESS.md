@@ -26,7 +26,8 @@ rejects the screen's own error state (see Recommendation). Two of the fixed fals
   permissions: operations requires read access (you have none)". With the wait (which rejects that error) I6 fails,
   as it should: I6 claims a staff member sees only tiles for their modules, and this tile is for a module the member
   has no access to. An app defect (Today draws Due this week without checking the member's operations scope,
-  `command-center/page.tsx:443-450`), outside a test-side packet: see Open.
+  `command-center/page.tsx:443-450`), outside a test-side packet, being fixed as FU-WEB-TODAY-DUE-PERMISSION. I6
+  stays red until that lands; nothing here is relaxed for it.
 
 ## Mechanism
 
@@ -182,6 +183,12 @@ desktop.
   "Reading payment claims…" wait dropped; L5's `recorded-payment-row` wait dropped. Earlier (round 2, before this
   record's update): `.catch` on a helper call, the store h1 replaced by `body` visible, Cash Balance replaced by
   `locator("*")`; each failed the guard.
+- **Guard mutations (round 3).** Each of these, made alone, fails the guard (1 failed, 47 passed): A8's wait wrapped
+  as `try { await expectTodayLoaded(page); } catch {}`; smoke's wait wrapped as
+  `expect(async () => { await expectTodayLoaded(page); }).toPass({ timeout: 1 }).then(() => {}, () => {})`; an
+  early `if (…) return;` in `expectTodayLoaded`; the app's "Reading payment claims…" renamed in `payments/page.tsx`
+  (a throwaway edit, reverted; no app change is committed). Round 3 changes no runtime wait except one added absence
+  (below), so the stack was not rerun.
 
 ## Options
 
@@ -214,8 +221,12 @@ Option A, test-side only, on `pkt/FU-E2E-SETTLE-READINESS`:
     with no loading line (`:821`, `:833`); a step that reads them waits for a `recorded-payment-row` (H3, L5).
   - `expectYourPageLoaded`: G9's doors (Share, Launch, Design, Preview) inside `main`.
   Each is a web-first `expect` with the configured timeout; none is caught.
-- Known limits: C6 counts a tab as loaded when its loading line is gone and `main` has no `role=alert`; a tab that
-  draws an error some other way would count as loaded. `expectMoneyInLoaded` counts an in-page read error as loaded:
+- `expectTodayLoaded` checks for `command-queue-unavailable` before the Refresh wait as well as after it: on a queue
+  error the app replaces Refresh with Retry, so the Refresh wait alone would fail without naming the cause.
+- Known limits: C6 counts a tab as loaded when its loading line is gone and `main` has no `role=alert`. Only the
+  contact header (`contact-unavailable`) and the timeline draw a `role=alert` on a failed read; the other contact tabs
+  swallow a failed read silently (an empty tab), which C6 then reads as loaded. That is an app gap, follow-up
+  FU-WEB-CONTACT-TAB-SILENT-ERRORS; until it lands C6's absences on those tabs can still pass on a failed read. `expectMoneyInLoaded` counts an in-page read error as loaded:
   a failed activity read is a toast and an empty list (`payments/page.tsx:172-177`), and a failed claims or recorded
   read draws "… could not be read" in place of its list (`:721`, `:819`), none of which the helper rejects. The
   steps that use it read presences (H3's payments, L5's 22.00), and H3 and L5 wait for a `recorded-payment-row`, so
@@ -236,15 +247,29 @@ follow-up for the Open rows.
 `apps/web/src/__tests__/journey-specs-settle-readiness.test.ts` (vitest, no Playwright runtime):
 
 - each readiness helper asserts with `expect(...)`, has no `.catch(`, no sleep, no `toPass`, no `expect.soft` and no
-  timeout override, so a screen that never loads fails in it;
+  timeout override, and no `return`, `if (`, `try` or `catch` (an early return or a condition cannot skip a wait), so
+  a screen that never loads fails in it;
 - each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
   (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
   banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
+- Today's queue-error absence stands before its Refresh wait;
 - each fixed step: between its last `settle(`/`goto(`/`reload(`/`openMoney(` (or the start of its helper) and the read
-  stands its wait, and no `.catch(` at all in that stretch (comments stripped, so a wait named only in a comment does
+  stands its wait, and nothing in that stretch can swallow it: no `catch`, `try`, `toPass(` or `.then(` (`return` is
+  allowed: B4's `listings()` returns its counts) (comments stripped, so a wait named only in a comment does
   not count); H10's four screens each have theirs; C6 its `role=alert` check; H3 and L5 their `recorded-payment-row`.
 
-RED on `cfe8e59af`: 29 of 30 cases fail (the 30th pins `settle()` unchanged). GREEN on this branch: 30 of 30.
+- each marker the helpers wait on (and H3/L5's `recorded-payment-row`) is looked up in the app source that draws it:
+  `command-center/today/today-blocks.tsx` (Needs you, "Loading…", `today-unavailable`), `command-center/page.tsx`
+  (`command-queue-unavailable`, `data-key-read`), `components/command/command-queue-v2.tsx` (Refresh, disabled while
+  loading), `command-center/components/due-obligations-panel.tsx` ("Checking what is due…", "Could not load what is
+  due"), `book/[slug]/error.tsx` and `book/[slug]/page.tsx` (the three error h1s), `financial-flow/page.tsx` (Cash
+  Balance, "Some data failed to load:"), `payments/page.tsx` (Recent activity, both loading lines,
+  `recorded-payment-row`). Only the marker strings are pinned, so an app rename that would leave an absence check
+  vacuous fails the guard, while the app fixes in flight (FU-WEB-MONEY-OVERVIEW-RECS-CRASH,
+  FU-WEB-TODAY-DUE-PERMISSION) keep them.
+
+RED on `cfe8e59af`: 29 of 48 cases fail; the 19 that pass are the `settle()` pin and the 18 app-marker lookups (the
+app is unchanged). GREEN on this branch: 48 of 48.
 
 ## Open
 
@@ -257,7 +282,8 @@ RED on `cfe8e59af`: 29 of 30 cases fail (the 30th pins `settle()` unchanged). GR
   React children), being fixed as FU-WEB-MONEY-OVERVIEW-RECS-CRASH. Until it lands, H10 is red for a real reason.
 - I6 now fails on a staff member's Today: Due this week is drawn for a member without operations access and shows its
   permission error. An app follow-up (draw Due this week only for a member who can read operations, or show nothing
-  rather than the error). Until it lands, I6 is red for a real reason.
+  rather than the error), FU-WEB-TODAY-DUE-PERMISSION. Until it lands, I6 is red for a real reason; do not relax it.
+- C6 on the contact tabs other than the header and timeline: FU-WEB-CONTACT-TAB-SILENT-ERRORS (see Known limits).
 - L3 (ledger revenue 0 after a quick sale) fails at the merge base too on a local stack; not a settle-class read,
   not investigated here.
 - J9's wait names the member's email, which the step then also checks softly: if My account does not show it, the
