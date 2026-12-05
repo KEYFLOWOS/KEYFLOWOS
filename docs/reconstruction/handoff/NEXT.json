@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "eca9178b845f6defd431785ed5777ba07997572f"
+  "v1_main_sha": "b128107161f406896ecd019ed4a2d82cba3a3885"
  },
  "actions": {
   "claude": {
@@ -10,19 +10,13 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "record the next e2e-live run on main in the census: it must show B1 and B6 green in both jobs, and reads L and H3 after PRs #483 and #484; then re-do the QUICK-SALE-WEB check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD) and the CLAIM-LOOP check (FU-CLAIM-LOOP-CHECK-REDO); V1-FU-QUICK-SALE-MONEY-IN (L5, PR #486) merges; L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); then e2e-live joins the gating verdict"
+     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); R&D for F9 (FU-E2E-F9-PLACE-ORDER-COVERED, in progress), F7b (FU-E2E-F7B-DEPOSIT-PENDING) and G5 (FU-E2E-G5-CART-QTY-PHONE); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
      "priority": "P0",
      "stage": "returned",
      "next_action": "waits: waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then); keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave)"
-    },
-    {
-     "id": "V1-FU-QUICK-SALE-MONEY-IN",
-     "priority": "P0",
-     "stage": "queued",
-     "next_action": "merge PR #486 under D-239 when CI is green at its head (auto-merge set); then the next live run on main records L5 and the QUICK-SALE-WEB check is re-done (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-up FU-QUICK-SALE-REFUND"
     },
     {
      "id": "V1-SWP-STORE-FRAME-R2",
@@ -41,6 +35,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    },
+    {
+     "id": "V1-FU-GENOME-TS-FIGURES",
+     "priority": "P1",
+     "stage": "queued",
+     "next_action": "merge PR #488 under D-239 when CI is green at its head"
     }
    ],
    "blocked": [
@@ -313,6 +313,12 @@
     "source": "v1"
    },
    {
+    "id": "TOF-TIER-PRICING-WEB",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
     "id": "S0-DEPENDABOT-FREEZE",
     "lane": "gate",
     "priority": "P2",
@@ -352,12 +358,6 @@
     "id": "FU-NMS-SERVER-METADATA",
     "lane": "gate",
     "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "W11-WEB-ACTION-DETAIL-WRAP",
-    "lane": "web",
-    "priority": "P3",
     "source": "v1"
    },
    {
@@ -527,6 +527,16 @@
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-E2E-F7B-DEPOSIT-PENDING",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
+    "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
+    "priority": "P1",
+    "state": "in-progress"
    },
    {
     "id": "FU-E4-PRIVATE-FINDING-1",
@@ -710,6 +720,11 @@
    },
    {
     "id": "FU-CONTACT-BIRTHDAY-FIELD",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-E2E-G5-CART-QTY-PHONE",
     "priority": "P2",
     "state": "needed"
    },
@@ -1258,7 +1273,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 22,
-  "follow_ups_todo": 241,
+  "follow_ups_todo": 244,
   "owner_open": 48
  }
 }
