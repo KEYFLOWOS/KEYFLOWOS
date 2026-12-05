@@ -1,6 +1,6 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "3d1393c2a9fd4650c75028ca78e32b06a40ea78f",
+ "main_sha": "019ee37e2de0082359a7d931764cbc0014f16614",
  "totals": {
   "packets": 1181,
   "left": 845,
@@ -47,8 +47,8 @@
     "waits on earlier packets": 11,
     "ready to code": 137
    },
-   "left_without_deterministic_dod": 126,
-   "left_without_record": 137,
+   "left_without_deterministic_dod": 124,
+   "left_without_record": 133,
    "max_depth": 8
   },
   {
@@ -8624,7 +8624,8 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json"
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
    ],
    "areas": [
     "server: core",
@@ -10202,7 +10203,8 @@
     "D-13"
    ],
    "records": [
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md"
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
    ],
    "areas": [
     "server: finance",
@@ -13700,12 +13702,14 @@
    "status": "in-progress",
    "readiness": "in flight",
    "confidence": "firm",
-   "deterministic_dod": false,
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -13925,12 +13929,14 @@
    "status": "in-progress",
    "readiness": "in flight",
    "confidence": "firm",
-   "deterministic_dod": false,
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: server"
    ],
@@ -14142,7 +14148,9 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: server"
    ],
@@ -15562,7 +15570,9 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: server"
    ],
