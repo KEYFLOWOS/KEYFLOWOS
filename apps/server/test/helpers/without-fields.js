@@ -12,6 +12,7 @@
  * @returns {string}
  */
 export function withoutFields(value, fields) {
-  void fields;
-  return JSON.stringify(value);
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return JSON.stringify(value);
+  const drop = new Set(fields);
+  return JSON.stringify(Object.fromEntries(Object.entries(value).filter(([key]) => !drop.has(key))));
 }
