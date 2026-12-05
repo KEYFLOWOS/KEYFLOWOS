@@ -806,7 +806,7 @@ function RecordedPayments({
   return (
     <section aria-labelledby="recorded-payments-heading" className="space-y-3">
       <div>
-        <h2 id="recorded-payments-heading" className="text-sm font-semibold text-gray-900">Payments recorded by hand</h2>
+        <h2 id="recorded-payments-heading" className="text-sm font-semibold text-gray-900">Payments recorded by hand and quick sales</h2>
         <p className="text-xs text-gray-500">Cash, bank transfer and other payments recorded on an invoice or taken in a quick sale. A refund here is recorded in KeyFlow: you give the money back.</p>
       </div>
       {refundError && (
@@ -816,15 +816,17 @@ function RecordedPayments({
         </div>
       )}
       {readError ? (
-        <p className="text-sm text-gray-600">Payments recorded by hand could not be read: {readError}</p>
+        <p className="text-sm text-gray-600">Payments recorded by hand and quick sales could not be read: {readError}</p>
       ) : manual.length === 0 ? (
-        <p className="text-sm text-gray-500">No payments recorded by hand yet.</p>
+        <p className="text-sm text-gray-500">No payments recorded by hand or quick sales yet.</p>
       ) : (
         <ul className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white">
           {manual.map((p) => {
-            const quickSale = isManualPayment(p) ? null : quickSaleOrderNumber(p);
+            // A row is listed as one or the other (the two reference shapes never overlap); a quick sale refunded
+            // through its order (markPaymentRefunded) has a linked refund row, so it reads Refunded as well.
+            const quickSale = quickSaleOrderNumber(p);
             const rows = payments.filter((row) => row.invoiceId === p.invoiceId);
-            const refunded = !quickSale && manualRefundableAmount(p, rows, Infinity) <= 0;
+            const refunded = manualRefundableAmount(p, rows, Infinity) <= 0;
             const contact = p.invoice?.contact;
             const customer = contact ? `${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim() || contact.email || null : null;
             return (
@@ -837,9 +839,9 @@ function RecordedPayments({
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  {quickSale ? null : refunded ? (
+                  {refunded ? (
                     <span className="text-xs font-medium text-gray-500">Refunded</span>
-                  ) : canRefund ? (
+                  ) : canRefund && !quickSale ? (
                     <button
                       onClick={() => onRefund(p)}
                       disabled={refunding}

@@ -211,6 +211,28 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     expect(document.querySelector("[data-payment-id='pay_forged']"), "a gateway row with a quick-sale reference is not listed").toBeNull();
   });
 
+  it("V1-FU-QUICK-SALE-MONEY-IN round 1 (correctness MAJOR, RED at 112018249): a quick sale refunded through its order reads Refunded, names its customer, and still offers no refund", async () => {
+    const order = "QS-MIAB3K9Z-B2C3D4";
+    const quick = bp("pay_quick_r", "inv_qsr", 40, {
+      provider: "cash",
+      method: "cash",
+      providerPaymentId: `quick_sale_${order}_abcdef0123456789abcdef01`,
+    });
+    quick.invoice = { ...quick.invoice!, invoiceNumber: `INV-${order}`, status: "REFUNDED", total: 40 };
+    // StoreOrderService.refundOrder -> refundCheckoutPayments -> markPaymentRefunded: the original stays SUCCESSFUL and a
+    // negative REFUNDED row names it by reference.
+    const back = bp("pay_quick_r_refund", "inv_qsr", -40, { provider: "cash", method: "cash", status: "REFUNDED", providerPaymentId: `manual_refund_pay_quick_r_${hex32("qr").slice(0, 16)}`, reference: quick.providerPaymentId });
+    back.invoice = quick.invoice;
+    await mount([quick, back]);
+
+    expect(within(row("pay_quick_r")).getByText(/^refunded$/i)).toBeInTheDocument();
+    expect(refundButton("pay_quick_r")).toBeNull();
+    expect(row("pay_quick_r").textContent).toContain("Rena Ali");
+    expect(row("pay_quick_r").textContent).toContain(`Quick sale ${order}`);
+    expect(document.querySelector("[data-payment-id='pay_quick_r_refund']"), "a refund row is not a payment").toBeNull();
+    expect(screen.getByRole("heading", { name: /quick sales/i })).toBeInTheDocument();
+  });
+
   it("RED-BEFORE: Refund reads the invoice's payments and asks first, naming the whole payment; Cancel sends nothing", async () => {
     await mount([CASH]);
 
