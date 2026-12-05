@@ -532,7 +532,12 @@ test.describe("journey F: take bookings", () => {
     const booked = await depositBooking(request, owner, b, dayAhead(3), "10:00", "Dana");
 
     await test.step("Complete (a paid deposit has already confirmed the booking)", async () => {
-      expect((await bookingById(request, owner, booked.id))?.status, "a paid deposit confirms the booking").toBe("CONFIRMED");
+      // A paid deposit confirms the booking in a listener on invoice.paid that runs after the payment request has
+      // answered (CommerceService.recordPayment emits; FlowListener.handleInvoicePaid confirms), so one read right
+      // after the payment can come first. The same end state, awaited within a bound (FU-E2E-F7B-DEPOSIT-PENDING).
+      await expect
+        .poll(async () => (await bookingById(request, owner, booked.id))?.status, { message: "a paid deposit confirms the booking", timeout: 15_000 })
+        .toBe("CONFIRMED");
       await act(page, booked.customer, /^(complete|mark (as )?complete)/i);
     });
 
