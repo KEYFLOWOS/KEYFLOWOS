@@ -171,14 +171,15 @@ describe("Store orders: money withheld below revenue read (FU-STORE-ORDERS-MONEY
     apiGet.mockResolvedValue(page([fullOrder(1)]));
     render(<OrdersPanel />);
 
+    // SWP-STORE-OPS-WEB (BUG-105): amounts print in the order's currency through @/lib/currency formatCurrency.
     await screen.findByText("ORD-SOMW-1");
-    expect(screen.getByText("$240.00")).toBeTruthy();
+    expect(screen.getByText("TTD 240.00")).toBeTruthy();
 
     fireEvent.click(screen.getByText("ORD-SOMW-1"));
     await screen.findByText("Order ORD-SOMW-1");
-    expect(screen.getByText("$150.00")).toBeTruthy();
-    expect(screen.getByText("$50.00")).toBeTruthy();
-    expect(screen.getAllByText("$240.00").length).toBe(2);
+    expect(screen.getByText("TTD 150.00")).toBeTruthy();
+    expect(screen.getByText("TTD 50.00")).toBeTruthy();
+    expect(screen.getAllByText("TTD 240.00").length).toBe(2);
     expect(screen.getByText(/^Payment:/)).toBeTruthy();
     expect(screen.queryByText(WITHHELD)).toBeNull();
   });

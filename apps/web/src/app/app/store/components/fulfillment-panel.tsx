@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { apiPost, apiGet } from "@/lib/api";
 import { OFFLINE_CHECKOUT_METHODS } from "@keyflow/shared";
+import { formatCurrency } from "@/lib/currency";
 
 export type OrderItem = {
   id: string;
@@ -188,6 +189,29 @@ export function FulfillmentPanel({
 
   return (
     <div className="space-y-4">
+      {/*
+        SWP-STORE-OPS-WEB (BUG-104): the card says which order it is. The total prints only when the order carries its
+        money, in the order's currency (BUG-105). The caller must pass an order from a money-scoped read
+        (FU-STORE-ORDERS-MONEY-SCOPE): operations-mode.tsx reads GET /site/businesses/:b/orders.
+      */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-bold truncate" style={{ color: "hsl(var(--kf-foreground))" }}>
+            {order.orderNumber}
+          </p>
+          {order.customerName && (
+            <p className="text-xs truncate" style={{ color: "hsl(var(--kf-muted-foreground))" }}>
+              {order.customerName}
+            </p>
+          )}
+        </div>
+        {typeof order.total === "number" && Number.isFinite(order.total) && (
+          <p className="text-sm font-bold flex-shrink-0" style={{ color: "hsl(var(--kf-foreground))" }}>
+            {formatCurrency(order.total, order.currency)}
+          </p>
+        )}
+      </div>
+
       <div
         className="rounded-xl p-4"
         style={{ background: "hsl(var(--kf-muted) / 0.1)", border: "1px solid hsl(var(--kf-border))" }}

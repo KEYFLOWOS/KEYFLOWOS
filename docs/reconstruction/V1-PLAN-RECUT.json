@@ -2740,7 +2740,8 @@
    "priority": "P1",
    "depends_on": [
     "MOUNT-QUOTES",
-    "SWP-STORE-OPS-WEB"
+    "SWP-STORE-OPS-WEB",
+    "WEDGE-HIDE-STORE"
    ],
    "files": [
     "apps/web/src/app/app/commerce/page.tsx",
@@ -2748,10 +2749,11 @@
    ],
    "decisions": [
     "hubs",
-    "quicksale"
+    "quicksale",
+    "store-gate"
    ],
    "scope": "Journeys G ('the order shows in Sales > Orders') and L ('the sale appears in Sales > Orders') and module_map's Sales hub need an Orders tab; no packet built it. Mount the existing store orders panel (store/components/orders-panel.tsx, after SWP-STORE-OPS-WEB fixes its number, customer and currency) as the 'Orders' tab of /app/commerce, shown when useBusinessSettings().sells is products or both, listing number, customer, items and total in the business currency with fulfilment status; quick sales (source QUICK_SALE) appear in the same list. Read-only reuse of the orders read the store already makes; no server change.",
-   "definition_of_done": "RED: sales-orders-tab test finds no Orders tab on /app/commerce for a products business. GREEN: the tab lists a seeded store order with number, customer, items and total in TTD; a services-only business has no Orders tab; journey G 'order shows in Sales > Orders' green at both widths.",
+   "definition_of_done": "RED: sales-orders-tab test finds no Orders tab on /app/commerce for a products business. GREEN: the tab lists a seeded store order with number, customer, items and total in TTD; a services-only business has no Orders tab; journey G 'order shows in Sales > Orders' green at both widths. Store gate (D-263, D-300; depends on WEDGE-HIDE-STORE): the entry is offered only to a business whose legacy answer names `store` (apps/web/src/lib/api/legacy-modules.ts), and fails closed while that answer is unknown or its read failed. RED: a business whose legacy answer does not name `store` is offered the entry. GREEN: it is not offered (no menu or tab entry, no shortcut, no deep link, no read behind it), and a business whose legacy answer names `store` is.",
    "journeys": [
     "G",
     "L"
@@ -2760,7 +2762,8 @@
    "r0_impact": "KEEP: release0-live.spec.ts does not visit /app/commerce tabs; nothing it pins changes.",
    "track": "follow-on",
    "track_reason": "store or quick-sale feature; hidden for new businesses at launch (WEDGE-HIDE-STORE)",
-   "track_ruling": "D-263"
+   "track_ruling": "D-263",
+   "plan_text_corrected": "2026-12-04 (docs wave P40): D-300 made this packet depend on WEDGE-HIDE-STORE and show its entry only behind the store gate, and said the plan takes the edge \"in the next docs packet\"; the edge was never added, so the bundle did not show the gate and a lane review had to find it (SALES-ORDERS-TAB RETURN #273 7424868990). Added: depends_on WEDGE-HIDE-STORE, decision `store-gate`, and the store-gate sentence of the definition of done."
   },
   {
    "id": "SWP-INV-MONEY-TOTALS",
@@ -4757,7 +4760,8 @@
    "depends_on": [
     "QUICK-SALE-SERVER",
     "NAV-A1",
-    "SALES-ORDERS-TAB"
+    "SALES-ORDERS-TAB",
+    "WEDGE-HIDE-STORE"
    ],
    "files": [
     "apps/web/src/app/app/commerce/quick-sale/page.tsx",
@@ -4765,10 +4769,11 @@
     "apps/web/src/components/layout/new-entity-menu.tsx"
    ],
    "decisions": [
-    "quicksale"
+    "quicksale",
+    "store-gate"
    ],
    "scope": "One phone-first screen; one confirm completes the sale; the receipt link opens a QR (existing qrcode dependency) and a WhatsApp share (WA-HELPER). The sale shows in Sales > Orders and Money > Money in. The Orders tab itself is SALES-ORDERS-TAB.",
-   "definition_of_done": "RED: quick-sale test cannot find the New menu entry. GREEN: unit test; journey L spec green at 375px and 1440px under KEY_DISABLED.",
+   "definition_of_done": "RED: quick-sale test cannot find the New menu entry. GREEN: unit test; journey L spec green at 375px and 1440px under KEY_DISABLED. Store gate (D-263, D-300; depends on WEDGE-HIDE-STORE): the entry is offered only to a business whose legacy answer names `store` (apps/web/src/lib/api/legacy-modules.ts), and fails closed while that answer is unknown or its read failed. RED: a business whose legacy answer does not name `store` is offered the entry. GREEN: it is not offered (no menu or tab entry, no shortcut, no deep link, no read behind it), and a business whose legacy answer names `store` is.",
    "journeys": [
     "L"
    ],
@@ -4776,7 +4781,8 @@
    "r0_impact": "none: touches no required Release 0 case or closedBy evidence",
    "track": "follow-on",
    "track_reason": "store or quick-sale feature; hidden for new businesses at launch (WEDGE-HIDE-STORE)",
-   "track_ruling": "D-263"
+   "track_ruling": "D-263",
+   "plan_text_corrected": "2026-12-04 (docs wave P40): D-300 made this packet depend on WEDGE-HIDE-STORE and show its entry only behind the store gate, and said the plan takes the edge \"in the next docs packet\"; the edge was never added, so the bundle did not show the gate and a lane review had to find it (SALES-ORDERS-TAB RETURN #273 7424868990). Added: depends_on WEDGE-HIDE-STORE, decision `store-gate`, and the store-gate sentence of the definition of done."
   },
   {
    "id": "PLAN-TABLE",
