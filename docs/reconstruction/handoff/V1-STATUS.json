@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "263cb2116630cfe3d770478616f5e3b3639a692d",
-  "main_commit_date": "2026-12-05T10:38:04Z",
+  "main_sha": "1596bf5df29c37e78515bcdfa36aa06b7185e978",
+  "main_commit_date": "2026-12-05T11:30:44Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -61,14 +61,14 @@
     "pct_by_points": 74.3
    },
    "in-progress": {
-    "packets": 18,
-    "points": 29,
-    "pct_by_points": 5.1
+    "packets": 19,
+    "points": 31,
+    "pct_by_points": 5.4
    },
    "todo": {
-    "packets": 92,
-    "points": 117.5,
-    "pct_by_points": 20.6
+    "packets": 91,
+    "points": 115.5,
+    "pct_by_points": 20.2
    }
   },
   "by_step": {
@@ -110,8 +110,8 @@
    },
    "6": {
     "done": 29,
-    "in-progress": 5,
-    "todo": 6,
+    "in-progress": 6,
+    "todo": 5,
     "total": 40
    },
    "7": {
@@ -142,21 +142,22 @@
    },
    "follow-on": {
     "done": 5,
-    "in-progress": 2,
-    "todo": 47,
+    "in-progress": 3,
+    "todo": 46,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 50,
+   "prior-status-file": 49,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-subject": 10,
    "code-commit-one-side+verified+journey-red": 1,
    "code-commit-subject+not_found": 1,
-   "code-commit-subject+partial": 9,
-   "prior-status-file+partial": 1,
+   "code-commit-subject+verified+journey-red": 1,
+   "prior-status-file+partial": 2,
+   "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
    "no-evidence": 61,
    "compacted-tests-only": 2
@@ -2638,7 +2639,7 @@
    "lane": "web",
    "track": "follow-on",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "derived_from": "code-commit-subject+verified+journey-red",
    "uncertain": false,
    "evidence": [
     "e4a170ec",
@@ -2647,6 +2648,9 @@
    ],
    "via": [
     "wave:v1-sales-orders-tab"
+   ],
+   "journey_red": [
+    "L5"
    ],
    "depends_on": [
     "MOUNT-QUOTES",
@@ -3789,8 +3793,8 @@
    "size": "M",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "prior-status-file+partial",
    "uncertain": false,
    "evidence": [],
    "depends_on": [

@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-05",
-  "v1_main_sha": "263cb2116630cfe3d770478616f5e3b3639a692d",
+  "v1_main_sha": "1596bf5df29c37e78515bcdfa36aa06b7185e978",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1211,
+  "points_remaining": 1217.5,
   "points_done": 436.5,
-  "pct_done": 26.5
+  "pct_done": 26.4
  },
  "milestones": [
   {
@@ -63,7 +63,7 @@
     "Rows found falsely green are reopened and fixed (FALSE-GREEN-AUDIT-2026-11-28)",
     "Production runs main, deployed by owner approval on GitHub"
    ],
-   "in_flight": 25,
+   "in_flight": 23,
    "uncertain_done": 10,
    "owner_questions_open": 48,
    "window": {
@@ -118,18 +118,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 272,
+   "packets_remaining": 283,
    "packets_done": 5,
-   "points_remaining": 255,
+   "points_remaining": 261.5,
    "points_remaining_range": [
-    255,
-    255
+    261.5,
+    261.5
    ],
    "points_done": 5,
    "pct_done": 1.9,
    "build_weeks": [
     2,
-    5
+    5.2
    ],
    "beta_weeks": [
     0,
@@ -142,7 +142,7 @@
    ],
    "window": {
     "earliest": "2026-12-24",
-    "latest": "2027-01-22"
+    "latest": "2027-01-23"
    }
   },
   {
@@ -293,7 +293,7 @@
    ],
    "window": {
     "earliest": "2027-02-05",
-    "latest": "2027-04-26"
+    "latest": "2027-04-28"
    }
   },
   {
@@ -416,7 +416,7 @@
    ],
    "window": {
     "earliest": "2027-03-24",
-    "latest": "2027-08-06"
+    "latest": "2027-08-08"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-05",
-    "latest": "2027-09-28"
+    "latest": "2027-09-29"
    }
   }
  ],
