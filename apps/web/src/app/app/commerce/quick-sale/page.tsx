@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { Banknote, Landmark, Loader2, Minus, Plus, QrCode, ShoppingBag } from "lucide-react";
@@ -109,20 +109,31 @@ function QuickSaleForm() {
   const keyRef = useRef<string>(newKey());
   const inFlight = useRef(false);
 
-  const load = useCallback(async () => {
-    if (!businessId) return;
-    setLoadError(null);
-    const res = await fetchAllProducts(businessId);
-    if (res.error || !res.data) {
-      setLoadError("We couldn't load your items.");
-      return;
-    }
-    setProducts(res.data.filter((p) => p.isActive !== false && SOLD_AT_COUNTER.has(String(p.category ?? "").toUpperCase())));
-  }, [businessId]);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let live = true;
+    fetchAllProducts(businessId)
+      .then((res) => {
+        if (!live) return;
+        if (res.error || !res.data) {
+          setLoadError("We couldn't load your items.");
+          return;
+        }
+        setLoadError(null);
+        setProducts(res.data.filter((p) => p.isActive !== false && SOLD_AT_COUNTER.has(String(p.category ?? "").toUpperCase())));
+      })
+      .catch(() => live && setLoadError("We couldn't load your items."));
+    return () => {
+      live = false;
+    };
+  }, [businessId, attempt]);
+
+  const retryLoad = () => {
+    setLoadError(null);
+    setAttempt((n) => n + 1);
+  };
 
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -212,7 +223,7 @@ function QuickSaleForm() {
         {loadError ? (
           <p role="alert" className="mt-3 text-sm text-red-500">
             {loadError}{" "}
-            <button type="button" onClick={() => void load()} className="underline">
+            <button type="button" onClick={retryLoad} className="underline">
               Retry
             </button>
           </p>

@@ -60,7 +60,7 @@ vi.mock("qrcode", () => ({
 vi.mock("@/components/contacts/contact-select", () => ({
   ContactSelect: ({ value, onChange, placeholder }: { value: string; onChange: (id: string, c?: unknown) => void; placeholder?: string }) => (
     <div>
-      <input role="combobox" aria-label="Customer" placeholder={placeholder} value={value} readOnly />
+      <input role="combobox" aria-controls="customer-options" aria-expanded={false} aria-label="Customer" placeholder={placeholder} value={value} readOnly />
       <button type="button" onClick={() => onChange("contact_ravi", { id: "contact_ravi", firstName: "Ravi", lastName: "Walkin" })}>
         pick Ravi
       </button>
