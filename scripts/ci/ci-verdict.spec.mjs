@@ -29,7 +29,7 @@
 // branch protection (owner question), other workflows (a `needs:` cannot
 // cross workflows), any gating job's steps, the WAVE-RUNBOOK wording.
 
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -603,7 +603,12 @@ const FIXTURE_GATING = ['lint-and-typecheck', 'lint', 'build', 'test'];
 // The repository
 
 describe('ci-verdict: one CI verdict job is red when any gating job failed, was skipped or was cancelled', () => {
-  const source = fs.readFileSync(path.join(ROOT, WORKFLOW), 'utf8');
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let source;
+  before(() => {
+    source = fs.readFileSync(path.join(ROOT, WORKFLOW), 'utf8');
+  });
 
   it('ci-cd.yml has every job this spec expects to judge, read line by line', () => {
     const blocks = jobBlocks(source);

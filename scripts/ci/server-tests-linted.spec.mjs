@@ -24,7 +24,7 @@
 //   5. Negative controls on `parseWorkflowMaxWarnings(source, 'server', 'lint:tests')`
 //      ensure `lint` and `lint:tests` never collide and comments/echo/duplicates fail.
 
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,7 +57,12 @@ function evalVerdictModule(expr) {
 }
 
 describe('P290a-2 (FG-SERVER-TESTS-UNTYPED): server test ESLint gate in CI', () => {
-  const workflowSrc = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let workflowSrc;
+  before(() => {
+    workflowSrc = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  });
 
   it('P290a2-1: apps/server/eslint.test.config.mjs exists and lints tests without ignoring spec/test patterns', () => {
     assert.equal(

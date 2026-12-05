@@ -1149,10 +1149,13 @@ describe('V1-39 negative controls: review mutations are rejected', () => {
   // The pin job's checkout (its first step), at whatever major tag it is on. The
   // look-behind holds the match to that job, so the anchor can never land on
   // another job's checkout; the pin job is the first job, so mutate() edits it.
-  const CHECKOUT = spelled(
-    workflow('ci-cd.yml'),
-    new RegExp(`(?<=^${JOB_HEAD.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}    steps:\\n)      - name: Checkout\\n        uses: actions/checkout@v\\d+\\n`, 'm'),
-  );
+  // Read in the tests that use it, not while the suite is built: under Node 22
+  // a throw in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  const checkout = () =>
+    spelled(
+      workflow('ci-cd.yml'),
+      new RegExp(`(?<=^${JOB_HEAD.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}    steps:\\n)      - name: Checkout\\n        uses: actions/checkout@v\\d+\\n`, 'm'),
+    );
 
   // SEC-V139-2: each leaves the step text unchanged and makes it pass without checking.
   const runnerMutations = {
@@ -1172,18 +1175,20 @@ describe('V1-39 negative controls: review mutations are rejected', () => {
       PIN_STEP,
       `      - name: Prepare\n        run: echo "NODE_TEST_CONTEXT=child" >> "$GITHUB_ENV"\n\n${PIN_STEP}`,
     ],
-    'checkout of another ref': [CHECKOUT, `${CHECKOUT}        with:\n          ref: main\n`],
+    'checkout of another ref': () => [checkout(), `${checkout()}        with:\n          ref: main\n`],
     'workflow env NODE_TEST_CONTEXT=child (M8)': ["env:\n  NODE_VERSION:", "env:\n  NODE_TEST_CONTEXT: child\n  NODE_VERSION:"],
     'workflow env NODE_OPTIONS skip pattern': ["env:\n  NODE_VERSION:", "env:\n  NODE_OPTIONS: --test-skip-pattern=.*\n  NODE_VERSION:"],
     'workflow defaults (M10)': ['\njobs:\n', '\ndefaults:\n  run:\n    shell: bash -c "exit 0" {0}\n\njobs:\n'],
   };
-  for (const [name, [from, to]] of Object.entries(runnerMutations)) {
+  for (const [name, pair] of Object.entries(runnerMutations)) {
     it(`runtime-pin step: rejects ${name}`, () => {
+      const [from, to] = typeof pair === 'function' ? pair() : pair;
       assert.notDeepEqual(runnerStepProblems(mutate(workflow('ci-cd.yml'), from, to)), []);
     });
   }
   it('runtime-pin step: rejects the step moved before Setup Node', () => {
     const source = mutate(workflow('ci-cd.yml'), `${PIN_STEP}\n`, '');
+    const CHECKOUT = checkout();
     const moved = mutate(source, CHECKOUT, `${CHECKOUT}\n${PIN_STEP}\n`);
     assert.notDeepEqual(runnerStepProblems(moved), []);
   });

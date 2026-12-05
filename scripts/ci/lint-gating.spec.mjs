@@ -15,7 +15,7 @@
 //   4. Running the real `ci-verdict` script fails (exit 1) when `lint` is
 //      `failure`, `skipped`, or `cancelled`.
 
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +44,12 @@ function evalVerdictModule(expr) {
 }
 
 describe('P295 (FG-LINT-NOT-GATING): lint job is gating inside ci-verdict', () => {
-  const source = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let source;
+  before(() => {
+    source = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  });
 
   it('P295-1: NON_GATING does not exempt lint (no non-gating jobs remain)', () => {
     const nonGatingKeys = evalVerdictModule('(m) => Object.keys(m.NON_GATING)');

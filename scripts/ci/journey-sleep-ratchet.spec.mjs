@@ -289,13 +289,31 @@ const HELPER_SRC = [
   '  await page.waitForTimeout(ms);',
   '}',
 ].join('\n');
+/**
+ * Memoised on first call, which is inside an `it`: the journeys are read by the
+ * tests that use them, never in a `describe` callback. Under Node 22 a throw
+ * there (a moved or missing journeys folder) reports `# fail 0` and exits 0,
+ * so the gate passed when it could not read its input
+ * (FU-CI-SPEC-SUITE-THROW-EXITS-0). A throw is not cached: each test fails.
+ */
+const lazy = (fn) => {
+  let done = false;
+  let value;
+  return () => {
+    if (!done) {
+      value = fn();
+      done = true;
+    }
+    return value;
+  };
+};
 const memory = (...specs) => [{ rel: HELPERS, src: HELPER_SRC }, ...specs.map((src, i) => ({ rel: `x${i}.spec.ts`, src }))];
 
 describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () => {
-  const files = readJourneys();
-  const result = scan(files);
+  const real = lazy(() => scan(readJourneys()));
 
   it('reads the real journeys folder (not vacuous)', () => {
+    const result = real();
     assert.ok(result.files >= 15, `expected at least 15 .ts files under ${JOURNEYS_DIR}, found ${result.files}`);
     assert.deepEqual(result.settleDefinitions, [`${HELPERS}:${result.settleDefinitions[0]?.split(':')[1]}`]);
     assert.equal(result.sleepsInSettle, 1, "settle's own waitForTimeout is found (and excluded)");
@@ -304,7 +322,7 @@ describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () 
   });
 
   it('holds every rule', () => {
-    const found = problems(result);
+    const found = problems(real());
     assert.deepEqual(found, [], `\n${found.join('\n')}\n`);
   });
 
@@ -342,8 +360,8 @@ describe('JOURNEY-SPEC-RACES: planted self-test (a copy of the real folder with 
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   };
-  const base = problems(scan(readJourneys()));
-  const added = (found) => found.filter((p) => !base.includes(p));
+  const base = lazy(() => problems(scan(readJourneys())));
+  const added = (found) => found.filter((p) => !base().includes(p));
 
   it('a new settle( call fails', () => {
     const found = plant((tmp) => fs.appendFileSync(path.join(tmp, 'planted.spec.ts'), 'export async function f(page) { await settle(page, 500); }\n'));

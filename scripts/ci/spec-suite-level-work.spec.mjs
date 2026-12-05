@@ -1,0 +1,295 @@
+/**
+ * No work at suite level in the scripts' node:test specs
+ * (FU-CI-SPEC-SUITE-THROW-EXITS-0; security review of FU-E2E-RATCHET-BYPASSES,
+ * finding 1).
+ *
+ * The hazard: under Node 22.23.4 (CI's NODE_VERSION), a throw out of a
+ * `describe` callback prints `not ok` for the suite, but `node --test`
+ * reports `# fail 0` and exits 0. scripts/ci/journey-sleep-ratchet.spec.mjs
+ * read the journeys folder in its `describe` callbacks, so renaming the folder
+ * made the ratchet exit 0: a broken gate passed. The same throw in an `it` or
+ * a `before` hook exits 1 (checked below against fixtures).
+ *
+ * What it holds: every tracked scripts/**\/*.spec.mjs that names `describe`
+ * or `suite` is loaded under scripts/ci/suite-build-probe/register.mjs, which
+ * builds every suite and runs no test or hook. While a suite callback runs,
+ * the probe records any throw out of it and every node:fs or
+ * node:child_process call it makes (directly or through a helper). Each such
+ * finding fails, naming the suite and the spec line. Read inputs inside the
+ * `it` that asserts on them (or a shared lazy loader called from each `it`),
+ * or in a `before` hook; build only constant test tables at suite level.
+ *
+ * Why a run-time probe and not a source scan: CI runs this before
+ * `pnpm install`, so there is no JS parser to hand, and a probe follows calls
+ * into helpers (`workflow()`, `readJourneys()`, `trackedScriptSpecs()`) that a
+ * scan of the suite body would have to resolve. Its limit: it sees the calls
+ * the suite makes in this tree. A suite-level call that needs no I/O and
+ * throws only on some input is not seen; none exists today (the specs'
+ * suite-level code is constant tables and helper closures).
+ *
+ * Module-level work is not in scope: a throw while the module loads fails the
+ * file (`node --test` exits 1), which the fixtures below also check.
+ */
+import { before, describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const PROBE = path.join(ROOT, 'scripts', 'ci', 'suite-build-probe', 'register.mjs');
+const REPORT_MARK = 'SUITE_BUILD_PROBE_REPORT ';
+const SUITE_WORD = /\b(?:describe|suite)\b/;
+const TIMEOUT_MS = 120_000;
+const CONCURRENCY = Math.max(2, Math.min(8, os.availableParallelism?.() ?? 4));
+
+function childEnv() {
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  delete env.NODE_OPTIONS;
+  return env;
+}
+
+/** Tracked scripts/**\/*.spec.mjs that name describe or suite, repo-relative with forward slashes. */
+export function suiteSpecs() {
+  const r = spawnSync('git', ['ls-files', '-z', '--', 'scripts/*.spec.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`git ls-files failed: ${r.stderr || r.error}`);
+  return r.stdout
+    .split('\0')
+    .filter(Boolean)
+    .filter((rel) => SUITE_WORD.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')))
+    .sort();
+}
+
+/** Load one spec under the probe. Resolves { file, status, findings (null if no report), stderr }. */
+export function probeSpec(file, cwd = ROOT) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [`--import=${PROBE}`, file], { cwd, env: childEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    const timer = setTimeout(() => child.kill('SIGKILL'), TIMEOUT_MS);
+    child.stdout.on('data', (d) => (stdout += d));
+    child.stderr.on('data', (d) => (stderr += d));
+    child.on('close', (status, signal) => {
+      clearTimeout(timer);
+      const line = stdout.split('\n').reverse().find((l) => l.startsWith(REPORT_MARK));
+      let findings = null;
+      if (line) {
+        try {
+          findings = JSON.parse(line.slice(REPORT_MARK.length));
+        } catch {
+          findings = null;
+        }
+      }
+      resolve({ file, status: signal ? signal : status, findings, stderr });
+    });
+  });
+}
+
+/**
+ * One message per problem: the probe did not report (fails closed), a suite
+ * threw while it was built, or a suite did I/O while it was built (one message
+ * per suite, naming its first call and the count).
+ */
+export function problemsOf({ file, status, findings, stderr }) {
+  if (status !== 0 || !Array.isArray(findings)) {
+    return [`${file}: the suite-build probe did not complete (exit ${status}); stderr: ${stderr.trim().split('\n').slice(-3).join(' | ')}`];
+  }
+  const out = [];
+  const io = new Map();
+  for (const f of findings) {
+    if (f.kind === 'throw') {
+      out.push(`${file}: suite "${f.suite}" throws while it is built (${f.detail}) at ${f.at}; node --test would report fail 0 and exit 0`);
+    } else if (io.has(f.suite)) {
+      io.get(f.suite).count += 1;
+    } else {
+      io.set(f.suite, { first: f, count: 1 });
+    }
+  }
+  for (const [suite, { first, count }] of io) {
+    out.push(
+      `${file}: suite "${suite}" makes ${count} file-system or process call(s) while it is built, first ${first.detail} at ${first.at}; ` +
+        'move the work into the it (or a before hook) so a failure fails the run',
+    );
+  }
+  return out;
+}
+
+async function probeAll(files, cwd = ROOT) {
+  const results = new Array(files.length);
+  let next = 0;
+  async function worker() {
+    while (next < files.length) {
+      const i = next++;
+      results[i] = await probeSpec(files[i], cwd);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker));
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// The probe against fixtures
+
+const FIXTURES = {
+  'reads-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+import fs from 'node:fs';
+describe('reads at suite level', () => {
+  const text = fs.readFileSync(new URL('./data.txt', import.meta.url), 'utf8');
+  it('uses it', () => { if (!text) throw new Error('empty'); });
+});
+`,
+  'throws-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+describe('throws at suite level', () => {
+  const rows = JSON.parse('{ not json');
+  it('uses it', () => rows);
+});
+`,
+  'reads-in-it.spec.mjs': `import { before, describe, it } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const TABLE = [['a', 1], ['b', 2]];
+describe('reads in tests and hooks only', () => {
+  let text;
+  const load = () => readFileSync(new URL('./data.txt', import.meta.url), 'utf8');
+  before(() => { text = load(); });
+  for (const [name, n] of TABLE) it(name, () => { if (load().length < n) throw new Error('short'); });
+  it('runs git', () => execFileSync('git', ['--version']));
+});
+`,
+  'async-describe.spec.mjs': `import { describe, it } from 'node:test';
+import { readFile } from 'node:fs/promises';
+describe('async suite', async () => {
+  await null;
+  const text = await readFile(new URL('./data.txt', import.meta.url), 'utf8');
+  it('uses it', () => text);
+});
+describe('async suite that rejects', async () => {
+  await null;
+  throw new Error('late');
+});
+`,
+  'nested-and-default.spec.mjs': `import test from 'node:test';
+import { describe as group } from 'node:test';
+import { execFileSync } from 'node:child_process';
+group('outer', () => {
+  test.it('fine', () => {});
+  test.describe.skip('inner', () => {
+    execFileSync('git', ['--version']);
+  });
+});
+`,
+  'helper-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+import fs from 'node:fs';
+const listing = (dir) => fs.readdirSync(dir);
+describe('helper', () => {
+  const files = listing(new URL('./missing-folder', import.meta.url));
+  it('has files', () => files);
+});
+`,
+  'does-not-load.spec.mjs': `import { describe } from 'node:test';
+import './no-such-module.mjs';
+describe('never built', () => {});
+`,
+};
+
+describe('suite-build probe: fixtures', () => {
+  let dir;
+  const results = {};
+  before(async () => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'suite-build-probe-'));
+    fs.writeFileSync(path.join(dir, 'data.txt'), 'abc\n');
+    for (const [name, src] of Object.entries(FIXTURES)) fs.writeFileSync(path.join(dir, name), src);
+    const names = Object.keys(FIXTURES);
+    const list = await probeAll(names, dir);
+    names.forEach((n, i) => (results[n] = list[i]));
+  });
+
+  it('flags a read in a describe callback, naming the suite and the spec line', () => {
+    const r = results['reads-in-describe.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.findings.length, 1, JSON.stringify(r.findings));
+    assert.equal(r.findings[0].kind, 'io');
+    assert.equal(r.findings[0].suite, 'reads at suite level');
+    assert.match(r.findings[0].detail, /^fs\.readFileSync\(/);
+    assert.match(r.findings[0].at, /^reads-in-describe\.spec\.mjs:4 </);
+    assert.equal(problemsOf(r).length, 1);
+  });
+
+  it('flags a throw out of a describe callback that does no I/O', () => {
+    const r = results['throws-in-describe.spec.mjs'];
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite]), [['throw', 'throws at suite level']]);
+    assert.match(r.findings[0].detail, /^SyntaxError: /);
+    assert.match(problemsOf(r)[0], /exit 0/);
+  });
+
+  it('does not flag reads and commands in it bodies and before hooks, or a constant table', () => {
+    const r = results['reads-in-it.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(r.findings, []);
+    assert.deepEqual(problemsOf(r), []);
+  });
+
+  it('follows an async describe callback past an await, and records its rejection', () => {
+    const r = results['async-describe.spec.mjs'];
+    assert.deepEqual(
+      r.findings.map((f) => [f.kind, f.suite, f.detail.split('(')[0]]),
+      [
+        ['io', 'async suite', 'fs.promises.readFile'],
+        ['throw', 'async suite that rejects', 'Error: late'],
+      ],
+    );
+  });
+
+  it('sees nested, skipped, aliased and default-export (test.describe) suites', () => {
+    const r = results['nested-and-default.spec.mjs'];
+    assert.deepEqual(r.findings.map((f) => [f.kind, f.suite, f.detail]), [['io', 'outer > inner', 'child_process.execFileSync("git")']]);
+  });
+
+  it('follows a helper the suite calls, and reports both the throw and the read', () => {
+    const r = results['helper-in-describe.spec.mjs'];
+    assert.deepEqual(r.findings.map((f) => f.kind), ['io', 'throw']);
+    assert.match(r.findings[0].at, /^helper-in-describe\.spec\.mjs:3 <- helper-in-describe\.spec\.mjs:5 </);
+    assert.match(r.findings[1].detail, /ENOENT/);
+  });
+
+  it('fails closed when a spec cannot be loaded', () => {
+    const r = results['does-not-load.spec.mjs'];
+    assert.notEqual(r.status, 0);
+    assert.match(problemsOf(r)[0], /did not complete/);
+  });
+
+  it('the fix pattern fails the run: a throw in an it or a before hook exits node --test non-zero', () => {
+    // (The hazard itself, a throw in a describe callback exiting 0, is Node's
+    // behaviour on 22.23.4 and is not pinned here: if Node starts failing the
+    // run, this gate stays correct.)
+    for (const [name, body] of [
+      ['in-it', "it('reads', () => { fs.readFileSync(new URL('./missing.txt', import.meta.url)); });"],
+      ['in-before', "before(() => { fs.readFileSync(new URL('./missing.txt', import.meta.url)); }); it('uses it', () => {});"],
+    ]) {
+      const file = path.join(dir, `fix-${name}.spec.mjs`);
+      fs.writeFileSync(file, `import { before, describe, it } from 'node:test';\nimport fs from 'node:fs';\ndescribe('s', () => {\n  ${body}\n});\n`);
+      const r = spawnSync(process.execPath, ['--test', file], { cwd: dir, env: childEnv(), encoding: 'utf8' });
+      assert.notEqual(r.status, 0, `${name}: node --test exited 0\n${r.stdout}`);
+    }
+  });
+
+  it('cleans up', () => fs.rmSync(dir, { recursive: true, force: true }));
+});
+
+// ---------------------------------------------------------------------------
+// The real specs
+
+describe('FU-CI-SPEC-SUITE-THROW-EXITS-0: no scripts spec does work or throws while its suites are built', () => {
+  it('every tracked scripts spec with a describe or suite builds its suites without I/O or a throw', async () => {
+    const files = suiteSpecs();
+    assert.ok(files.length >= 20, `only ${files.length} specs found: the census is vacuous`);
+    for (const must of ['scripts/ci/journey-sleep-ratchet.spec.mjs', 'scripts/ci/spec-suite-level-work.spec.mjs']) {
+      assert.ok(files.includes(must), `${must} is not probed`);
+    }
+    const problems = (await probeAll(files)).flatMap(problemsOf);
+    assert.equal(problems.length, 0, `${problems.length} suite(s) do work while they are built:\n${problems.join('\n')}`);
+  });
+});

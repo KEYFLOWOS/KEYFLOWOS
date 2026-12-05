@@ -34,7 +34,7 @@
 //      no `if:`, no `|| true`/`; true`/`echo`/comment masking).
 //   6. Negative controls prove mutated configs, scripts, and workflows fail.
 
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -236,7 +236,12 @@ export function validateWorkflowTypecheckTests(workflowSrc) {
 }
 
 describe('P290b-4c (FG-SERVER-TESTS-UNTYPED): server test TypeScript gate in CI', () => {
-  const workflowSrc = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let workflowSrc;
+  before(() => {
+    workflowSrc = fs.readFileSync(WORKFLOW_PATH, 'utf8');
+  });
 
   it('P290b4c-1: apps/server/tsconfig.test.json exists and type-checks all src/** and test/** without weakening strictness', () => {
     assert.equal(
