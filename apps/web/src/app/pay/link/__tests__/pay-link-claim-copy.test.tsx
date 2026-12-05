@@ -240,7 +240,8 @@ describe("CLAIM-LOOP: Money in lists the pending claims, each with Confirm and '
     expect(within(a).getByRole("button", { name: /^not yet$/i })).toBeTruthy();
     const b = claimRow("cl_b");
     expect(b.textContent).toContain(formatCurrency(120, "TTD"));
-    expect(b.textContent).toMatch(/\bcash\b/i);
+    // (textContent joins the amount and the method with no space between them: read the method on its own words)
+    expect(b.textContent).toMatch(/cash, not yet confirmed/i);
     // The words journey H3 reads (h-money.spec.ts): a claim word within 120 characters of its amount.
     const text = (section.textContent ?? "").replace(/\s+/g, " ");
     expect(text).toMatch(/(pending|claim|waiting|to confirm)[^]{0,120}450\.00/i);
