@@ -1,4 +1,4 @@
-import { test, expect, API_URL, RUN, anonymousContext, settle, type Tenant } from "./journey-helpers";
+import { test, expect, API_URL, RUN, anonymousContext, settle, untilStill, type Tenant } from "./journey-helpers";
 import { offeredPaymentMethods } from "./journey-text";
 import type { APIRequestContext, Locator, Page } from "@playwright/test";
 
@@ -75,6 +75,9 @@ async function openCart(page: Page): Promise<Locator> {
     await door.click();
   }
   await expect(cart, "the cart opens").toBeVisible();
+  // The sheet slides in (cart-drawer.tsx slideUp 300 ms on a phone): nothing in it is pressed until it is still
+  // (FU-E2E-SWEEP-OPENCART-STILL, as journey G's openCart).
+  await untilStill(cart, "the cart");
   return cart;
 }
 
