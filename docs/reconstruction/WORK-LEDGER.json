@@ -1454,17 +1454,18 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-CONTACT-EDIT-DOOR",
-   "head": "b6cf48635",
+   "head": "e37687b6f",
    "evidence": [
     "owner defect report, 2026-12-04; investigation on the full local stack at phone and desktop widths; R&D record docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md on the packet branch (not on main yet)",
     "branch pushed, head 4f9155f4d: three RED commits first (d5edf74f1, 4652e69f9, 861dfa955), then the fixes; web only, no server file changed; lane reviews ACCEPT both lenses at 4f9155f4d with non-blocking findings (follow-ups FU-CED-*)",
-    "hardening round done on the non-blocking findings, RED first, head b6cf48635 (main merged in): the WhatsApp number follows the phone when they were the same, custom entries keep their types and the server's entries are kept and not offered, the reason for a refused edit is shown in the form, an untouched stored email is not checked, the page and panel around the re-read, unit tests for the board's refused moves and the phone-width fix; delta reviews in progress"
+    "hardening round done on the non-blocking findings, RED first, head b6cf48635 (main merged in): the WhatsApp number follows the phone when they were the same, custom entries keep their types and the server's entries are kept and not offered, the reason for a refused edit is shown in the form, an untouched stored email is not checked, the page and panel around the re-read, unit tests for the board's refused moves and the phone-width fix; delta reviews in progress",
+    "round 3 at e37687b6f CONFIRMED by both lenses (non-blocking notes: FU-CED-LINK-SCHEME, FU-CED-LATE-CLOSE-TEST; the server custom merge stays FU-CED-CUSTOM-SERVER-MERGE); RETURN #273 7436409864; merged in wave v1-fu-contact-edit-door, PR #479, merge 1e20f1207 (2026-12-05)"
    ],
    "blocked_by": [],
-   "next_action": "delta reviews of both lenses at b6cf48635, RETURN on #273, then a wave PR. Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD",
+   "next_action": "none: merged (PR #479). Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD answered by D-409 (FU-CONTACT-BIRTHDAY-FIELD)",
    "since": "2026-12-04",
    "aliases": [
     "FU-CONTACT-EDIT-DOOR"
@@ -1476,17 +1477,18 @@
    "lane": "both",
    "priority": "P0",
    "party": "claude",
-   "stage": "review",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-QUOTE-EDIT-SAVE",
-   "head": "9cb2e7e02",
+   "head": "7399d44f7",
    "evidence": [
     "owner defect report, 2026-12-04; investigation on the full local stack at phone and desktop widths (16 scenarios); R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md on the packet branch (not on main yet)",
     "branch pushed, head 3db246abe: RED b8e42f6fb (server) and e98dcfe0f (web), then the fixes; one narrow server change, no schema change; lane reviews ACCEPT both lenses at 3db246abe with non-blocking findings (follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND)",
-    "hardening round done on the non-blocking findings, RED first (c4590610c), head 9cb2e7e02 (main merged in): one save at a time, a held item shown by name, a refusal said once in the sheet, a refused retry does not add a catalog item twice, plain words for an unreachable server, and a server test for the whole-unit rule on a held item (01e5c9aec); delta reviews in progress"
+    "hardening round done on the non-blocking findings, RED first (c4590610c), head 9cb2e7e02 (main merged in): one save at a time, a held item shown by name, a refusal said once in the sheet, a refused retry does not add a catalog item twice, plain words for an unreachable server, and a server test for the whole-unit rule on a held item (01e5c9aec); delta reviews in progress",
+    "reviewed head 7399d44f7, correctness and security CONFIRMED; RETURN #273 7427518669; merged in wave v1-fu-quote-edit-save, PR #478, merge 42786019d (2026-12-05)"
    ],
    "blocked_by": [],
-   "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND",
+   "next_action": "none: merged (PR #478). Follow-ups FU-QES-*; owner questions answered by D-409 (FU-QUOTE-EDIT-DRAFTS-ONLY, FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER)",
    "since": "2026-12-04",
    "aliases": [
     "FU-QUOTE-EDIT-SAVE"
