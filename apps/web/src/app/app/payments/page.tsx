@@ -27,6 +27,7 @@ import {
   type PaymentsLink,
 } from "@/lib/client";
 import { isManualPayment, manualRefundableAmount, manualRefundQuestion, moneyOf, MANUAL_REFUND_CHECKING } from "@/lib/manual-refund";
+import { quickSaleOrderNumber } from "@/lib/quick-sale-payment";
 import { getStoredBusinessId } from "@/lib/workspace";
 
 type TabKey = "transactions" | "links" | "refunds";
@@ -799,12 +800,14 @@ function RecordedPayments({
   refunding: boolean;
   onRefund: (p: BusinessPayment) => void;
 }) {
-  const manual = payments.filter(isManualPayment);
+  // V1-FU-QUICK-SALE-MONEY-IN (journey L5): a quick sale's payment (cash or bank transfer taken at the counter) is
+  // listed too, with its order, and is offered no refund here (lib/quick-sale-payment.ts; FU-QUICK-SALE-REFUND).
+  const manual = payments.filter((p) => isManualPayment(p) || quickSaleOrderNumber(p) !== null);
   return (
     <section aria-labelledby="recorded-payments-heading" className="space-y-3">
       <div>
         <h2 id="recorded-payments-heading" className="text-sm font-semibold text-gray-900">Payments recorded by hand</h2>
-        <p className="text-xs text-gray-500">Cash, bank transfer and other payments recorded on an invoice. A refund here is recorded in KeyFlow: you give the money back.</p>
+        <p className="text-xs text-gray-500">Cash, bank transfer and other payments recorded on an invoice or taken in a quick sale. A refund here is recorded in KeyFlow: you give the money back.</p>
       </div>
       {refundError && (
         <div role="alert" className="flex items-start justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
@@ -819,8 +822,9 @@ function RecordedPayments({
       ) : (
         <ul className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white">
           {manual.map((p) => {
+            const quickSale = isManualPayment(p) ? null : quickSaleOrderNumber(p);
             const rows = payments.filter((row) => row.invoiceId === p.invoiceId);
-            const refunded = manualRefundableAmount(p, rows, Infinity) <= 0;
+            const refunded = !quickSale && manualRefundableAmount(p, rows, Infinity) <= 0;
             const contact = p.invoice?.contact;
             const customer = contact ? `${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim() || contact.email || null : null;
             return (
@@ -829,11 +833,11 @@ function RecordedPayments({
                   <div className="font-medium text-gray-900">{formatCurrency(Number(p.amount), p.currency)}</div>
                   <div className="text-xs text-gray-500">
                     {[p.method || p.provider, new Date(p.createdAt).toLocaleDateString(), customer].filter(Boolean).join(" · ")}
-                    {p.invoice?.invoiceNumber ? ` · Invoice ${p.invoice.invoiceNumber}` : ""}
+                    {quickSale ? ` · Quick sale ${quickSale}` : p.invoice?.invoiceNumber ? ` · Invoice ${p.invoice.invoiceNumber}` : ""}
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  {refunded ? (
+                  {quickSale ? null : refunded ? (
                     <span className="text-xs font-medium text-gray-500">Refunded</span>
                   ) : canRefund ? (
                     <button

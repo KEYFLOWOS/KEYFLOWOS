@@ -191,6 +191,26 @@ describe("SWP-INV-REFUND-UI: refund a manual payment from Money > Money in (BUG-
     }
   });
 
+  it("V1-FU-QUICK-SALE-MONEY-IN (journey L5, RED at 5976d5ad): a quick sale's payment is listed in Money in with its amount and order, and offers no refund", async () => {
+    const order = "QS-MIAB3K9Z-A1B2C3";
+    const quick = bp("pay_quick", "inv_qs", 22, {
+      provider: "cash",
+      method: "cash",
+      providerPaymentId: `quick_sale_${order}_0123456789abcdef01234567`,
+      createdAt: "2026-11-21T10:00:00.000Z",
+    });
+    quick.invoice = { ...quick.invoice!, invoiceNumber: `INV-${order}`, status: "PAID", total: 22, contactId: null, contact: null };
+    const forged = bp("pay_forged", "inv_f", 9, { provider: "stripe", method: "card", providerPaymentId: `quick_sale_${order}_0123456789abcdef01234567` });
+    await mount([quick, CASH, forged]);
+
+    expect(row("pay_quick").textContent).toContain(USD(22));
+    expect(row("pay_quick").textContent).toContain(`Quick sale ${order}`);
+    expect(refundButton("pay_quick"), "a quick sale is not refunded here (FU-QUICK-SALE-REFUND)").toBeNull();
+    expect(within(row("pay_quick")).queryByText(/^refunded$/i), "a quick sale is not said to be refunded").toBeNull();
+    expect(refundButton("pay_cash"), "a hand-recorded payment still offers Refund").not.toBeNull();
+    expect(document.querySelector("[data-payment-id='pay_forged']"), "a gateway row with a quick-sale reference is not listed").toBeNull();
+  });
+
   it("RED-BEFORE: Refund reads the invoice's payments and asks first, naming the whole payment; Cancel sends nothing", async () => {
     await mount([CASH]);
 
