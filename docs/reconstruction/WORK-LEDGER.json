@@ -506,8 +506,8 @@
     "K2 rail merged in wave v1-journeys-k2-rail (PR #461, merge 4209ec285) and the B1 spec in wave v1-journeys-b1-spec (PR #460, merge e23ece189), 2026-12-04",
     "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7",
     "SWP-STORE-FRAME merged (PR #471, G9) and SWP-STORE-OPS-WEB merged (PR #473, merge aeb66eb44), 2026-12-04; SALES-ORDERS-TAB (G7) reviewed, in PR #476, removed from the merge queue at 23:01Z by guard G-ALIAS-5 (FU-G-ALIAS-5-JOURNEY-HELD) and waiting for docs wave P40; no live run recorded since main 9f1b0189a",
-    "SALES-ORDERS-TAB merged (PR #476, merge 004acce85, 2026-12-05). Live run on main 4fb162609 (e2e-live run 47450606132, jobs 145451093268 ai-disabled and 145451093649 key-disabled), read from the list-reporter log lines (artifact download blocked in this session): red E4, F1 (desktop, ai-disabled job), G7, G9 (desktop, ai-disabled job), H1, H3, L1 to L7; H1 and F1 were green at 9f1b0189a (regression, row V1-FU-E2E-H1-F1-REGRESSION). The census still holds run 47375787172: recording this run turns H1 and F1 red, and census rule 2 then fails because neither launch step has a plan owner (FU-E2E-H1-F1-REGRESSION)",
-    "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER"
+    "SALES-ORDERS-TAB merged (PR #476, merge 004acce85, 2026-12-05). Live run on main 4fb162609 (e2e-live run 47450606132, jobs 145451093268 ai-disabled and 145451093649 key-disabled), read from the list-reporter log lines (artifact download blocked in this session): red E4, F1 (desktop, ai-disabled job), G7, G9 (desktop, ai-disabled job), H1, H3, L1 to L7; H1 and F1 were green at 9f1b0189a (row V1-FU-E2E-H1-F1-REGRESSION; per #273 7436175930 H1 is a time-of-day failure of the reports range, not a regression, and F1 a test race). The census still holds run 47375787172: recording this run turns H1 and F1 red, and census rule 2 then fails because neither launch step has a plan owner (FU-E2E-H1-F1-REGRESSION)",
+    "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER; server row V1-FU-REPORTS-ZONED-RANGE-SERVER (H1 root cause, #273 7436175930)"
    ],
    "blocked_by": [],
    "next_action": "G7 awaits a passing live run on 004acce85 or later (run 47506069894); record it in the step census once H1 and F1 have a plan owner or a ruling on their rows (census rule 2), then re-do the SALES-ORDERS-TAB check; the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); then e2e-live joins the gating verdict",
@@ -1555,20 +1555,21 @@
   },
   {
    "id": "V1-FU-E2E-H1-F1-REGRESSION",
-   "title": "Journey steps H1 and F1 passed at main 9f1b0189a and fail at main 4fb162609: H1 (Money > Overview \"this month's profit\") reads 100 where h-money.spec.ts expects -400; F1 (the business's page link is /book/<slug>) fails on desktop in the ai-disabled job only. Root cause and fix, web side",
+   "title": "Journey steps H1 and F1 red at main 4fb162609 after passing at 9f1b0189a, web side: F1 desktop is a test race (one read before the store link renders), fixed in the spec without weakening it; H1 adds a today-range P&L check that stays red until V1-FU-REPORTS-ZONED-RANGE-SERVER merges (H1 is not a regression: it fails whenever the run reaches it after 00:00 UTC)",
    "lane": "web",
    "priority": "P0",
    "party": "claude",
    "stage": "claimed",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-E2E-H1-F1-REGRESSION",
-   "head": null,
+   "head": "c2ec4a983",
    "evidence": [
     "#273 7436053235, ruling D-408",
-    "e2e-live run 47450606132 at main 4fb162609 (jobs 145451093268 ai-disabled, 145451093649 key-disabled): H1 failed at both widths in both jobs; F1 failed on desktop in ai-disabled only; both green at run 47375787172 (main 9f1b0189a)"
+    "e2e-live run 47450606132 at main 4fb162609 (jobs 145451093268 ai-disabled, 145451093649 key-disabled): H1 failed at both widths in both jobs; F1 failed on desktop in ai-disabled only; both green at run 47375787172 (main 9f1b0189a)",
+    "root cause #273 7436175930: H1 is the reports controller reading a date-only from/to as 00:00 UTC (server row V1-FU-REPORTS-ZONED-RANGE-SERVER); branch pkt/V1-FU-E2E-H1-F1-REGRESSION at c2ec4a983, web e2e only: F1 waits for the slug link; H1 adds a today-range P&L check"
    ],
    "blocked_by": [],
-   "next_action": "root cause first (R&D in progress); a web-side fix here, tests first; if the cause is server-side, a follow-up to the server lane with the commit and file:line (#273)",
+   "next_action": "two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)",
    "since": "2026-12-05",
    "aliases": [
     "FU-E2E-H1-F1-REGRESSION"
@@ -1635,6 +1636,28 @@
    "since": "2026-12-05",
    "aliases": [
     "SWP-STORE-FRAME"
+   ]
+  },
+  {
+   "id": "V1-FU-REPORTS-ZONED-RANGE-SERVER",
+   "title": "Reports read a date-only from/to as the business-zone day (root cause of live journey H1): parseRange/pickRange in reports.controller.ts read it as 00:00 UTC, so to=D drops day D in the business's zone and from=D takes in the end of D-1 (pnl, cashflow, tax-summary, revenue-by, expense-by)",
+   "lane": "server",
+   "priority": "P0",
+   "party": "antigravity",
+   "stage": "ready",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER",
+   "head": "44e22b4d2",
+   "evidence": [
+    "work order #273 7436175930 (adds to the lane-split notice #273 7436053235), ruling D-408",
+    "branch pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2: the RED integration test only (apps/server/test/reports-zoned-range.integration.test.ts, fixture prefix v66r_)",
+    "plan rule for a date-only range is the business-zone day (BUG-029, FU-LEDGER-ZONED-FROM); the general ledger already reads ranges with beginOfZonedDay/endOfZonedDay"
+   ],
+   "blocked_by": [],
+   "next_action": "make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273",
+   "since": "2026-12-05",
+   "aliases": [
+    "FU-REPORTS-ZONED-RANGE-SERVER"
    ]
   }
  ],
@@ -5508,7 +5531,7 @@
   },
   {
    "id": "FU-E2E-H1-F1-REGRESSION",
-   "title": "Journey steps H1 and F1 regressed on main between 9f1b0189a (green, run 47375787172) and 4fb162609 (red, run 47450606132): H1 this month's profit reads 100 where the spec expects -400; F1 fails on desktop in the ai-disabled job",
+   "title": "Journey steps H1 and F1 red at main 4fb162609 (run 47450606132) after passing at 9f1b0189a (run 47375787172): F1 desktop is a test race in the spec; H1 is the reports range read as UTC days (server, FU-REPORTS-ZONED-RANGE-SERVER), red whenever the run reaches it after 00:00 UTC",
    "lane": "web",
    "size": "S",
    "priority": "P0",
@@ -5518,7 +5541,47 @@
     "cluster": null,
     "state": "in-progress"
    },
-   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight); a server-side cause goes to the server lane as its own follow-up under D-408. Not in V1-PLAN-RECUT.json: H1 and F1 are launch steps with no plan owner, so the journey step census cannot record them red until the plan admits an owner or a ruling is cited on their rows (census rule 2)"
+   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930. Not in V1-PLAN-RECUT.json: H1 and F1 are launch steps with no plan owner, so the journey step census cannot record them red until the plan admits an owner or a ruling is cited on their rows (census rule 2)"
+  },
+  {
+   "id": "FU-REPORTS-ZONED-RANGE-SERVER",
+   "title": "The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live journey H1)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
+   "status": "in-progress",
+   "rnd": {
+    "cluster": null,
+    "state": "in-progress"
+   },
+   "note": "build row V1-FU-REPORTS-ZONED-RANGE-SERVER (in flight, server lane); RED test on pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2; root cause traced on #273 7436175930 (no R&D record file yet)"
+  },
+  {
+   "id": "FU-REPORTS-ASOF-ZONED",
+   "title": "A date-only asOf on the balance sheet and AR/AP aging is read as 00:00 UTC instead of the business-zone day (reports.controller.ts, about lines 110 to 170)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
+   "title": "Expenses and bills stored at 00:00 UTC of their calendar day read as the previous day in any zoned read (expenses.service.ts:150-155)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
   }
  ],
  "owner_queue": [
