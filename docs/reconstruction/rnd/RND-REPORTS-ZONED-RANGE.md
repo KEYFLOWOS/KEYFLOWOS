@@ -15,7 +15,7 @@ checks it.
   (`h-money.spec.ts`, the "This month's profit, as the P&L" assertion). The reports controller reads a date-only
   `from`/`to` as 00:00 UTC, so the two figures disagree whenever the run reaches H1 after 00:00 UTC while the
   business's zone is still on the previous day. Run 47375787172 (green) reached H1 before that hour; run 47450606132
-  (red) after it.
+  (red) after it, and run 47506069894 at main `004acce85` (green, started 09:47 UTC) before it again.
 - **F1 is a test race.** The step reads the store's share link once, after a fixed settle, before the link has
   rendered; on the desktop project of one job it read too early.
 - **Fix:** server, the reports controller reads a date-only range as the business-zone day (FU-REPORTS-ZONED-RANGE-SERVER,

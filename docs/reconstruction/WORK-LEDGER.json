@@ -507,10 +507,11 @@
     "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7",
     "SWP-STORE-FRAME merged (PR #471, G9) and SWP-STORE-OPS-WEB merged (PR #473, merge aeb66eb44), 2026-12-04; SALES-ORDERS-TAB (G7) reviewed, in PR #476, removed from the merge queue at 23:01Z by guard G-ALIAS-5 (FU-G-ALIAS-5-JOURNEY-HELD) and waiting for docs wave P40; no live run recorded since main 9f1b0189a",
     "SALES-ORDERS-TAB merged (PR #476, merge 004acce85, 2026-12-05). Live run on main 4fb162609 (e2e-live run 47450606132, jobs 145451093268 ai-disabled and 145451093649 key-disabled), read from the list-reporter log lines (artifact download blocked in this session): red E4, F1 (desktop, ai-disabled job), G7, G9 (desktop, ai-disabled job), H1, H3, L1 to L7; H1 and F1 were green at 9f1b0189a (row V1-FU-E2E-H1-F1-REGRESSION; per #273 7436175930 H1 is a time-of-day failure of the reports range, not a regression, and F1 a test race). The census still holds run 47375787172: recording this run turns H1 and F1 red, and census rule 2 then fails because neither launch step has a plan owner (FU-E2E-H1-F1-REGRESSION)",
-    "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER; server row V1-FU-REPORTS-ZONED-RANGE-SERVER (H1 root cause, #273 7436175930)"
+    "lane split by layer, #273 7436053235, ruling D-408: web slices are rows V1-CLAIM-LOOP-WEB (H3), V1-VAT-BASICS-WEB (E4), V1-QUICK-SALE-WEB (L1 to L7), V1-SWP-STORE-FRAME-R2 (G9) and V1-FU-E2E-H1-F1-REGRESSION (H1, F1); server rows V1-DECIMALS-SERVER and V1-QUICK-SALE-SERVER; server row V1-FU-REPORTS-ZONED-RANGE-SERVER (H1 root cause, #273 7436175930)",
+    "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session): census 99 green, 24 tagged, 11 red (was 11). G7 green at both widths in both jobs (SALES-ORDERS-TAB). H1 and F1 passed on this run, so the census keeps them green and census rule 2 holds; H1 still fails whenever a run reaches it after 00:00 UTC (RND-REPORTS-ZONED-RANGE). B1 newly red, on phone in the key-disabled job only (the new product row did not show the expected text), so CATALOG-1 reads in progress (+journey-red); follow-up FU-E2E-B1-KEY-DISABLED-PHONE. Still red: E4 G9 (desktop, ai-disabled job) H3 L1 to L7. Run 47450606132 (main 4fb162609) was read, not recorded: the newer run supersedes it, and recording it alone failed census rule 2 for H1 and F1"
    ],
    "blocked_by": [],
-   "next_action": "G7 awaits a passing live run on 004acce85 or later (run 47506069894); record it in the step census once H1 and F1 have a plan owner or a ruling on their rows (census rule 2), then re-do the SALES-ORDERS-TAB check; the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); then e2e-live joins the gating verdict",
+   "next_action": "re-do the SALES-ORDERS-TAB check now that G7 is green (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); the web slices proceed as their rows say; CLAIM-LOOP web (H3) and VAT-BASICS web (E4) are built on their branches now and stay NOT READY to wave until DECIMALS-SERVER closes (D-408); record the next live run after each wave; then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1382,10 +1383,11 @@
     "lane reviews: round 1 at 5b3fb42e5, correctness ACCEPT, security REJECT (the store gate of D-263 and D-300 was missing: the plan file lacked the dependency edge, so the bundle did not show it); round 2 at e4a170ece, ACCEPT both lenses; RETURN #273 7424868990",
     "wave PR #476 opened 2026-12-04 (wave v1-sales-orders-tab, PR head 4308665f1); CI complete at the PR head with no failed check; added to the merge queue 22:44Z",
     "removed from the merge queue 2026-12-04T23:01Z: on the queue commit (run 47440881634, job Gate ledgers) guard G-ALIAS-5 counted the packet as named but not done, because its journey G step is recorded red at a run older than the delivery (FU-G-ALIAS-5-JOURNEY-HELD). No fault was found in the packet. Docs wave P40 carries a PARTIAL check for it in V1-VERIFICATION.json",
-    "docs wave P40 merged (PR #477, merge 4fb162609); main merged into the wave branch (5c2c01320) and PR #476 queued again; merged in wave v1-sales-orders-tab, PR #476, merge 004acce85 (2026-12-05T09:47Z)"
+    "docs wave P40 merged (PR #477, merge 4fb162609); main merged into the wave branch (5c2c01320) and PR #476 queued again; merged in wave v1-sales-orders-tab, PR #476, merge 004acce85 (2026-12-05T09:47Z)",
+    "journey step G7 green at both widths in both jobs at e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session)"
    ],
    "blocked_by": [],
-   "next_action": "none: merged (PR #476). Journey step G7 awaits a passing live run on 004acce85 or later (e2e-live run 47506069894 on 004acce85 was in progress at this commit); then FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD. Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS",
+   "next_action": "none: merged (PR #476). G7 is green at run 47506069894: re-do the check in V1-VERIFICATION.json (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS answered by D-409 (keep)",
    "since": "2026-12-04",
    "aliases": [
     "SALES-ORDERS-TAB"
@@ -1569,7 +1571,8 @@
     "#273 7436053235, ruling D-408",
     "e2e-live run 47450606132 at main 4fb162609 (jobs 145451093268 ai-disabled, 145451093649 key-disabled): H1 failed at both widths in both jobs; F1 failed on desktop in ai-disabled only; both green at run 47375787172 (main 9f1b0189a)",
     "root cause #273 7436175930: H1 is the reports controller reading a date-only from/to as 00:00 UTC (server row V1-FU-REPORTS-ZONED-RANGE-SERVER); branch pkt/V1-FU-E2E-H1-F1-REGRESSION at c2ec4a983, web e2e only: F1 waits for the slug link; H1 adds a today-range P&L check",
-    "R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (cluster RND-REPORTS-ZONED-RANGE, docs wave P41)"
+    "R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (cluster RND-REPORTS-ZONED-RANGE, docs wave P41)",
+    "H1 and F1 passed at e2e-live run 47506069894 (main 004acce85, started 09:47 UTC, before the zone boundary bites), recorded in the census in docs wave P41; the H1 fault stands until the server fix merges"
    ],
    "blocked_by": [],
    "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); two lens reviews at c2ec4a983; waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then)",
@@ -5548,7 +5551,7 @@
     "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
     "recommendation": "FU-E2E-H1-F1-REGRESSION (web e2e, S): F1 waits for the slug link with its final assertions unchanged; H1 adds a today-range P&L check, red until FU-REPORTS-ZONED-RANGE-SERVER merges; guard: journey steps poll for async-rendered content (record section 6)"
    },
-   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. Not in V1-PLAN-RECUT.json: H1 and F1 are launch steps with no plan owner, so the journey step census cannot record them red until the plan admits an owner or a ruling is cited on their rows (census rule 2)"
+   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. The census holds H1 and F1 green from run 47506069894 (they passed there); a run that reaches H1 after 00:00 UTC turns it red until FU-REPORTS-ZONED-RANGE-SERVER merges. H1 and F1 have no plan owner, so a red record of either fails census rule 2 until the plan admits an owner or a ruling is cited on their rows"
   },
   {
    "id": "FU-REPORTS-ZONED-RANGE-SERVER",
@@ -5648,6 +5651,20 @@
     "state": "needed"
    },
    "note": "server lane under D-408; the web shows the server's reason (FU-QUOTE-EDIT-SAVE shows a refusal's reason), so a web half is needed only if the R&D record finds one"
+  },
+  {
+   "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+   "title": "Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product's row did not contain the expected text; it passed on desktop and in the ai-disabled job, and was green at run 47375787172",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "source": "e2e-live run 47506069894 at main 004acce85 (jobs 145630515430 ai-disabled and 145630515631 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P41 (artifact download blocked in this session)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "B1's owner CATALOG-1 reads in progress (+journey-red) until a run shows B1 passing; the R&D record decides between a spec race (as F1) and a product defect"
   }
  ],
  "owner_queue": [
