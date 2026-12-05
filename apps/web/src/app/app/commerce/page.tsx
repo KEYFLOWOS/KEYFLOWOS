@@ -18,6 +18,7 @@ import {
   CreditCard,
   Inbox,
   Package,
+  ShoppingBag,
 } from "lucide-react";
 
 import { useNavigationContext } from "@/lib/navigation-context";
@@ -37,6 +38,8 @@ import { useKeyboardShortcuts, type ShortcutGroup } from "@/hooks/use-keyboard-s
 import { useModuleEvent } from "@/hooks/use-module-events";
 /* AI centralized in Cockpit */
 import { usePlan } from "@/hooks/use-plan";
+import { useBusinessSettings } from "@/lib/business-settings";
+import { useLegacyModule } from "@/lib/api/legacy-modules";
 
 import { useCommerceShell, type UseCommerceShellReturn } from "./hooks/use-commerce-shell";
 import { useBillingWorkspace } from "./hooks/use-billing-workspace";
@@ -46,6 +49,7 @@ import { RevenueComposer } from "../finance/components/revenue-composer";
 import RecurringPanel from "./recurring/recurring-panel";
 import QuotesPanel from "./quotes/quotes-panel";
 import PaymentsTab from "./payments/payments-tab";
+import { OrdersPanel } from "../store/components/orders-panel";
 import { CommerceOverviewTab } from "./components/commerce-overview-tab";
 import { CommerceKpiStrip } from "./components/commerce-kpi-strip";
 import { TabFrame } from "./components/tab-frame";
@@ -58,11 +62,16 @@ import { StandalonePaymentRecorder } from "./components/standalone-payment-recor
 // MOUNT-QUOTES (D-150 hubs): the pipeline left Sales. Quotes is quotes-panel.tsx
 // and Collections is the pipeline's collections view on its own tab; the
 // invoices live at /app/commerce/invoices.
-type RevenueTabKey = "snapshot" | "quotes" | "collections" | "recurring";
+//
+// SALES-ORDERS-TAB (journeys G7 and L5; D-150 hubs, D-155 quicksale): Orders is
+// the store's orders panel, shown only to a business that sells products and
+// is on the store's legacy list (see hasOrdersTab in CommercePage).
+type RevenueTabKey = "snapshot" | "quotes" | "orders" | "collections" | "recurring";
 
 const REVENUE_TABS: { key: RevenueTabKey; label: string; icon: React.ElementType; tooltip?: string }[] = [
   { key: "snapshot", label: "Snapshot", icon: LayoutDashboard, tooltip: "Cashflow snapshot and key metrics" },
   { key: "quotes", label: "Quotes", icon: FileText, tooltip: "Draft, send, accept and convert quotes" },
+  { key: "orders", label: "Orders", icon: ShoppingBag, tooltip: "Store orders and quick sales" },
   { key: "collections", label: "Collections", icon: DollarSign, tooltip: "Payments received, pending and overdue" },
   { key: "recurring", label: "Recurring", icon: Repeat, tooltip: "Subscriptions and scheduled invoices" },
 ];
@@ -137,6 +146,30 @@ export default function CommercePage() {
   const overview = useCommerceOverview(shell.invoices, shell.businessCurrency);
   const { checkLimit } = usePlan();
 
+  // SALES-ORDERS-TAB: Sales > Orders is for a business that sells products, or
+  // both, and that is on the store's legacy list. Two answers decide it, and
+  // the tab is never shown on a guess:
+  //  - what the business sells. Until the business settings are read it is
+  //    not known (the hook then holds its default, "both"): the nav's rule
+  //    (FU-NAV-A1-CODEX-224).
+  //  - the store gate (D-263 'wedge', D-300 'store-gate'): selling online is
+  //    not offered to a new business at launch; a business already selling
+  //    keeps it. That is the `store` key of the legacy answer, read as
+  //    WEDGE-HIDE-STORE reads it (useLegacyModule fails closed: not known,
+  //    refused or failed is not legacy).
+  // Both choose what is shown and grant nothing; the server guards the orders
+  // read, and withholds each order's money from a member without revenue read
+  // (D-100, D-234).
+  const businessSettings = useBusinessSettings();
+  const storeLegacy = useLegacyModule("store");
+  const sellsProducts =
+    businessSettings.status === "ready" && (businessSettings.sells === "products" || businessSettings.sells === "both");
+  const hasOrdersTab = sellsProducts && storeLegacy.known && storeLegacy.has;
+  // Still to be answered: neither answer has said no yet, and one is not in.
+  const settingsSayNo = businessSettings.status !== "loading" && !sellsProducts;
+  const legacySaysNo = storeLegacy.known && !storeLegacy.has;
+  const ordersTabPending = !hasOrdersTab && !settingsSayNo && !legacySaysNo;
+
   const { businessId, businessCurrency, invoices, quotes } = shell;
 
   const paramTab = searchParams.get("tab");
@@ -165,6 +198,21 @@ export default function CommercePage() {
       setActiveTab("quotes");
     }
   }
+
+  // Orders asked for (?tab=orders, a stored link), or open, when the business
+  // has no Orders tab:
+  //  - while an answer is still being read, the door waits: the tab's frame
+  //    shows as loading, and the shell's selected tab is the Snapshot, a tab
+  //    the list has, so the tablist stays reachable by keyboard;
+  //  - once both answers are in and one says no, the page settles on the
+  //    Snapshot, in its state and (an effect further down) in the URL, so an answer
+  //    that changes later (a settings retry, the business joining the list)
+  //    does not move the screen to Orders by itself.
+  const ordersRefused = !hasOrdersTab && !ordersTabPending;
+  if (activeTab === "orders" && ordersRefused) setActiveTab("snapshot");
+  const awaitingOrdersTab = activeTab === "orders" && ordersTabPending;
+  const shownTab: RevenueTabKey = activeTab === "orders" && ordersRefused ? "snapshot" : activeTab;
+  const shellTab: RevenueTabKey = awaitingOrdersTab ? "snapshot" : shownTab;
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
@@ -249,6 +297,18 @@ export default function CommercePage() {
       window.history.replaceState({}, "", url.toString());
     }
   }, [paramTab, paramView, router]);
+
+  // SALES-ORDERS-TAB: a refused Orders door leaves the URL (see ordersRefused
+  // above). Declared after the effect above on purpose: effects run in order,
+  // and that one rewrites a door to the tab it landed on (?tab=orders&view=x
+  // to ?tab=orders); this one then takes the refused tab out.
+  useEffect(() => {
+    if (!ordersRefused || paramTab !== "orders") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    url.searchParams.delete("view");
+    window.history.replaceState({}, "", url.toString());
+  }, [ordersRefused, paramTab]);
 
   // WEDGE-WA-INBOUND-CAPTURE (D-263): New quote for a customer from another screen ("+ New > From WhatsApp") is the
   // Quotes door with ?contactId=<id>: the Quotes tab opens the New quote form with that customer chosen. It follows
@@ -400,10 +460,11 @@ export default function CommercePage() {
           { key: "2", description: "Quotes", action: () => handleTabChange("quotes") },
           { key: "3", description: "Collections", action: () => handleTabChange("collections") },
           { key: "4", description: "Recurring", action: () => handleTabChange("recurring") },
+          ...(hasOrdersTab ? [{ key: "5", description: "Orders", action: () => handleTabChange("orders") }] : []),
         ],
       },
     ],
-    [handleTabChange],
+    [handleTabChange, hasOrdersTab],
   );
 
   useKeyboardShortcuts(commerceShortcuts, !shell.workspaceLoading);
@@ -418,7 +479,7 @@ export default function CommercePage() {
     originContext && originContext.workspace && originContext.workspace !== "Revenue" && billing.pendingPrefill?.contactId;
   const limitCheck = checkLimit("invoices");
 
-  const tabsForShell = REVENUE_TABS.map((t) => ({
+  const tabsForShell = REVENUE_TABS.filter((t) => t.key !== "orders" || hasOrdersTab).map((t) => ({
     key: t.key,
     label: t.label,
     icon: t.icon,
@@ -439,7 +500,7 @@ export default function CommercePage() {
       title={NAV_ROUTE_LABELS["/app/commerce"]}
       subtitle="Quotes, invoices, collections, and cashflow actions."
       tabs={tabsForShell}
-      activeTab={activeTab}
+      activeTab={shellTab}
       onTabChange={(k) => handleTabChange(k)}
       tabLayoutId="revenue-tabs"
       tabVariant="pill"
@@ -487,7 +548,7 @@ export default function CommercePage() {
     >
       {/* AI insights centralized in Cockpit */}
 
-      {activeTab === "snapshot" && (
+      {shownTab === "snapshot" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <div className="space-y-4">
             <CommerceOverviewTab
@@ -504,7 +565,7 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "quotes" && (
+      {shownTab === "quotes" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <QuotesPanel
             quotes={quotes}
@@ -527,7 +588,18 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "collections" && (
+      {/* SALES-ORDERS-TAB: the store's orders panel, as Your page mounts it. It
+          reads the money-scoped order list (fetchStoreOrders, GET
+          /site/businesses/:b/orders) and prints each total in the order's own
+          currency; quick sales are rows of the same list. */}
+      {shownTab === "orders" && (
+        <TabFrame loading={!hasOrdersTab} error={null}>
+          {/* The panel is mounted, and reads, only with the tab: not left to the frame dropping its children. */}
+          {hasOrdersTab && <OrdersPanel />}
+        </TabFrame>
+      )}
+
+      {shownTab === "collections" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <PaymentsTab
             invoices={invoices}
@@ -538,7 +610,7 @@ export default function CommercePage() {
         </TabFrame>
       )}
 
-      {activeTab === "recurring" && (
+      {shownTab === "recurring" && (
         <TabFrame loading={shell.loading} error={shell.error}>
           <RecurringPanel
             businessId={businessId}

@@ -103,6 +103,17 @@ export function useLineItemHandlers(
         return;
       }
 
+      // FU-QUOTE-EDIT-SAVE: "Select product..." takes the line's item away and keeps what the line says and costs.
+      // It was ignored, so a line could not be unlinked from an item the server refuses.
+      if (productId === "") {
+        updateItems((prev) =>
+          prev.map((item) =>
+            item.id === itemId ? { ...item, productId: "", serviceId: undefined, isNewItem: false } : item,
+          ),
+        );
+        return;
+      }
+
       const product = products.find((p) => p.id === productId);
       if (!product) return;
 

@@ -12,7 +12,7 @@ import {
   Heart,
 } from "lucide-react";
 import type { Contact } from "@/lib/client";
-import { updateContact } from "@/lib/client";
+import { saveContactStatus } from "@/components/contacts/contact-edit";
 import { toast } from "sonner";
 import { PipelineDetailPanel } from "./pipeline-detail-panel";
 import type { PipelineState } from "./use-contacts-pipeline";
@@ -289,6 +289,11 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
     }
   }, []);
 
+  /** Show a card under `status` again: a move the server refused, or one that failed, is taken back. */
+  const putBack = useCallback((contactId: string, status: Contact["status"]) => {
+    state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status } : c));
+  }, [state]);
+
   const handleDrop = useCallback(
     async (e: React.DragEvent, newStatus: string) => {
       e.preventDefault();
@@ -307,17 +312,22 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
       state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status: newStatus } : c));
 
       try {
-        await updateContact({ businessId, contactId, status: newStatus });
+        // FU-CONTACT-EDIT-DOOR: a refused move is said (saveContactStatus) and the card goes back.
+        if (!(await saveContactStatus({ businessId, contactId, status: newStatus }))) {
+          putBack(contactId, previousStatus);
+          setDraggedContactId(null);
+          return;
+        }
         void state.loadFlowData();
         toast(`${contactName} moved to ${newLabel}`, {
           action: {
             label: "Undo",
             onClick: async () => {
               try {
-                await updateContact({ businessId, contactId, status: previousStatus });
+                const undone = await saveContactStatus({ businessId, contactId, status: previousStatus ?? "LEAD" });
                 void state.loadContacts();
                 void state.loadFlowData();
-                toast.success("Status change undone");
+                if (undone) toast.success("Status change undone");
               } catch {
                 toast.error("Failed to undo status change");
               }
@@ -330,7 +340,7 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
       }
       setDraggedContactId(null);
     },
-    [draggedContactId, businessId, contacts, state]
+    [draggedContactId, businessId, contacts, state, putBack]
   );
 
   const handleKeyboardMove = useCallback(
@@ -352,7 +362,10 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
       state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status: newStatus } : c));
 
       try {
-        await updateContact({ businessId, contactId, status: newStatus });
+        if (!(await saveContactStatus({ businessId, contactId, status: newStatus }))) {
+          putBack(contactId, previousStatus);
+          return;
+        }
         void state.loadFlowData();
         toast.success(`Contact moved to ${newLabel}`, {
           action: {
@@ -360,7 +373,8 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
             onClick: async () => {
               try {
                 state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status: previousStatus } : c));
-                await updateContact({ businessId, contactId, status: previousStatus });
+                // A refused undo: the card goes back to where the server still holds it.
+                if (!(await saveContactStatus({ businessId, contactId, status: previousStatus }))) putBack(contactId, newStatus);
                 void state.loadFlowData();
               } catch {
                 toast.error("Failed to undo status change");
@@ -373,7 +387,7 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
         toast.error("Failed to update contact status");
       }
     },
-    [businessId, contacts, state]
+    [businessId, contacts, state, putBack]
   );
 
   const handleCardClick = useCallback(

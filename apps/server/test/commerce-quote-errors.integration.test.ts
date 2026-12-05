@@ -31,6 +31,12 @@
  *              404 'Quote not found'; a malformed line -> 400 with the quote and
  *              its lines unchanged; a foreign contact or product -> 404, row
  *              unchanged; a converted quote -> 409 quote_converted
+ *   QE-HELD-*  (FU-QUOTE-EDIT-SAVE) a replacement line that keeps a product the
+ *              quote already holds is accepted when that product was archived
+ *              since (200, the line keeps it); a different archived product, a
+ *              product of another tenant (new, or held by a legacy quote) -> 404;
+ *              an accepted quote -> 409. QE-CLEAR pins a 0.00 line, notes '' and
+ *              expiryDate null on an edit that names no contact
  *   QD-*       DELETE .../quotes/:id: unknown/foreign/deleted -> 404; a converted
  *              quote -> 409 quote_converted (message kept), the row stays
  *   QV-*       POST .../quotes/:id/convert: unknown/foreign/deleted -> 404; a
@@ -644,6 +650,138 @@ describe('PATCH /commerce/businesses/:businessId/quotes/:quoteId (edit errors)',
     expect(res.body).toMatchObject({ id: quoteId, subtotal: 30, taxAmount: 3, total: 33 });
     const items: Array<{ total: number }> = await db.$queryRawUnsafe(`SELECT total FROM quote_items WHERE quote_id = $1`, quoteId);
     expect(items.map((i) => i.total)).toEqual([30]);
+  });
+
+  // FU-QUOTE-EDIT-SAVE (B1) ---------------------------------------------------
+  // The web's editor sends every line back, and an edit replaces the lines, so a
+  // draft whose catalog item was archived after it was quoted answered 404 on
+  // every edit, for ever. A replacement line that keeps a product the quote
+  // already holds is not re-judged for being archived; any other id is.
+  describe('FU-QUOTE-EDIT-SAVE: a product the quote already holds', () => {
+    const HELD = { goneB: `${P}heldGoneB`, otherGoneB: `${P}otherGoneB` };
+
+    beforeAll(async () => {
+      await db.product.create({ data: { id: HELD.goneB, businessId: ID.bizB, name: 'V53A Held Product', price: 45 } });
+      await db.product.create({ data: { id: HELD.otherGoneB, businessId: ID.bizB, name: 'V53A Other Archived Product', price: 9 } });
+      await db.$executeRawUnsafe(`UPDATE products SET deleted_at = now() WHERE id = $1`, HELD.otherGoneB);
+    });
+
+    /** A quote of B whose one line names `productId`, which is archived afterwards when it is B's held product. */
+    async function seedHolding(status: string, productId: string): Promise<string> {
+      const quoteId = await seedQuote(ID.bizB, ID.contactB, status);
+      await db.$executeRawUnsafe(`UPDATE quote_items SET product_id = $1 WHERE quote_id = $2`, productId, quoteId);
+      if (productId === HELD.goneB) await db.$executeRawUnsafe(`UPDATE products SET deleted_at = now() WHERE id = $1`, HELD.goneB);
+      return quoteId;
+    }
+
+    it("QE-HELD-ARCHIVED RED-BEFORE: a DRAFT whose line names B's own product, archived since, is edited with that line sent back -> 200; the new quantity, notes and total are stored and the line keeps its product", async () => {
+      const quoteId = await seedHolding('DRAFT', HELD.goneB);
+      const res = await patchOnB(quoteId, {
+        items: [line({ description: 'V53A held line', quantity: 3, unitPrice: 45, productId: HELD.goneB })],
+        notes: `${P}edited`,
+      });
+      expect(res.status, JSON.stringify(res.body)).toBe(200);
+      expect(res.body).toMatchObject({ id: quoteId, subtotal: 135, total: 135, notes: `${P}edited` });
+      const items: Array<{ product_id: string; quantity: number; total: number }> = await db.$queryRawUnsafe(
+        `SELECT product_id, quantity, total FROM quote_items WHERE quote_id = $1`,
+        quoteId,
+      );
+      expect(items).toEqual([{ product_id: HELD.goneB, quantity: 3, total: 135 }]);
+    });
+
+    it("QE-HELD-ADDED RED-BEFORE: the same draft keeps its archived line and gains a line of B's live product -> 200, both products stored", async () => {
+      const quoteId = await seedHolding('DRAFT', HELD.goneB);
+      const res = await patchOnB(quoteId, {
+        items: [line({ productId: HELD.goneB }), line({ description: 'V53A added line', productId: ID.productB })],
+      });
+      expect(res.status, JSON.stringify(res.body)).toBe(200);
+      const items: Array<{ product_id: string }> = await db.$queryRawUnsafe(`SELECT product_id FROM quote_items WHERE quote_id = $1`, quoteId);
+      expect(items.map((i) => i.product_id).sort()).toEqual([HELD.goneB, ID.productB].sort());
+    });
+
+    it("QE-HELD-OTHER (negative control): a line naming a DIFFERENT archived product of B, one the quote does not hold -> 404 'Product not found', alone or beside the held line; the quote and its lines are byte-identical", async () => {
+      const quoteId = await seedHolding('DRAFT', HELD.goneB);
+      const before = await quoteState(quoteId);
+      for (const items of [[line({ productId: HELD.otherGoneB })], [line({ productId: HELD.goneB }), line({ productId: HELD.otherGoneB })]]) {
+        const res = await patchOnB(quoteId, { items });
+        expect(res.status, JSON.stringify(res.body)).toBe(404);
+        expect(res.body.message).toBe('Product not found');
+      }
+      expect(await quoteState(quoteId)).toBe(before);
+      expect(recordedEvents.filter((e) => e.name.startsWith('quote.'))).toEqual([]);
+    });
+
+    it("QE-HELD-FOREIGN (negative control): a line naming tenant A's product beside the held line -> 404; a legacy draft that already HOLDS tenant A's product and sends it back -> the same 404; nothing written, nothing of A in the body", async () => {
+      const quoteId = await seedHolding('DRAFT', HELD.goneB);
+      const before = await quoteState(quoteId);
+      const added = await patchOnB(quoteId, { items: [line({ productId: HELD.goneB }), line({ productId: ID.productA })] });
+      expect(added.status, JSON.stringify(added.body)).toBe(404);
+      expect(added.body.message).toBe('Product not found');
+      expect(await quoteState(quoteId)).toBe(before);
+
+      const legacyId = await seedHolding('DRAFT', ID.productA);
+      const legacyBefore = await quoteState(legacyId);
+      const beforeA = await tenantState(ID.bizA);
+      const held = await patchOnB(legacyId, { items: [line({ productId: ID.productA })] });
+      expect(held.status, JSON.stringify(held.body)).toBe(404);
+      expect(stripVolatile(held.body)).toEqual(stripVolatile(added.body));
+      expectNothingOfTenantA(held.body);
+      expect(await quoteState(legacyId)).toBe(legacyBefore);
+      expect(await tenantState(ID.bizA)).toBe(beforeA);
+    });
+
+    it('QE-HELD-409 (negative control): an ACCEPTED quote holding the archived product, its line sent back -> 409 quote_accepted; nothing written', async () => {
+      const quoteId = await seedHolding('ACCEPTED', HELD.goneB);
+      const before = await quoteState(quoteId);
+      const res = await patchOnB(quoteId, { items: [line({ productId: HELD.goneB })], notes: `${P}too late` });
+      expect(res.status, JSON.stringify(res.body)).toBe(409);
+      expect(res.body.code).toBe('quote_accepted');
+      expect(await quoteState(quoteId)).toBe(before);
+    });
+
+    it("QE-HELD-WHOLE-UNITS (review NB-3): a held product that is stock-tracked and archived since keeps the whole-unit rule on an edit: 1.5 of it -> 400 'Stock-tracked products must be billed in whole units', nothing written; 4 of it -> 200", async () => {
+      const tracked = `${P}heldTrackedB`;
+      await db.product.create({ data: { id: tracked, businessId: ID.bizB, name: 'V53A Held Tracked Product', price: 40, inventoryMode: 'tracked' } });
+      const quoteId = await seedQuote(ID.bizB, ID.contactB, 'DRAFT');
+      await db.$executeRawUnsafe(`UPDATE quote_items SET product_id = $1 WHERE quote_id = $2`, tracked, quoteId);
+      await db.$executeRawUnsafe(`UPDATE products SET deleted_at = now() WHERE id = $1`, tracked);
+      const before = await quoteState(quoteId);
+
+      const part = await patchOnB(quoteId, { items: [line({ quantity: 1.5, unitPrice: 40, productId: tracked })] });
+      expect(part.status, JSON.stringify(part.body)).toBe(400);
+      expect(messages(part.body)).toContain('Stock-tracked products must be billed in whole units');
+      expect(await quoteState(quoteId)).toBe(before);
+      expect(recordedEvents.filter((e) => e.name.startsWith('quote.'))).toEqual([]);
+
+      const whole = await patchOnB(quoteId, { items: [line({ quantity: 4, unitPrice: 40, productId: tracked })] });
+      expect(whole.status, JSON.stringify(whole.body)).toBe(200);
+      expect(whole.body).toMatchObject({ subtotal: 160, total: 160 });
+      const items: Array<{ product_id: string; quantity: number }> = await db.$queryRawUnsafe(`SELECT product_id, quantity FROM quote_items WHERE quote_id = $1`, quoteId);
+      expect(items).toEqual([{ product_id: tracked, quantity: 4 }]);
+    });
+
+    it("QE-CLEAR (pin, what the web's editor now sends): a 0.00 line is stored beside a priced one, notes '' clears the notes and expiryDate null clears the expiry, with no contactId in the body -> 200; the contact is unchanged", async () => {
+      const quoteId = await seedQuote(ID.bizB, ID.contactB, 'DRAFT', { notes: `${P}old notes`, expiryDate: new Date('2026-12-31T00:00:00.000Z') });
+      const res = await patchOnB(quoteId, {
+        items: [line({ description: 'V53A cake', quantity: 1, unitPrice: 500 }), line({ description: 'V53A free delivery', quantity: 1, unitPrice: 0 })],
+        notes: '',
+        expiryDate: null,
+      });
+      expect(res.status, JSON.stringify(res.body)).toBe(200);
+      expect(res.body).toMatchObject({ subtotal: 500, total: 500, notes: '', expiryDate: null, contactId: ID.contactB });
+      const items: Array<{ description: string; total: number }> = await db.$queryRawUnsafe(
+        `SELECT description, total FROM quote_items WHERE quote_id = $1 ORDER BY total DESC`,
+        quoteId,
+      );
+      expect(items).toEqual([{ description: 'V53A cake', total: 500 }, { description: 'V53A free delivery', total: 0 }]);
+      const row = await quoteRow(quoteId);
+      expect(row.notes).toBe('');
+      expect(row.expiry_date).toBeNull();
+
+      const onlyFree = await patchOnB(quoteId, { items: [line({ description: 'V53A free delivery', quantity: 1, unitPrice: 0 })] });
+      expect(onlyFree.status, JSON.stringify(onlyFree.body)).toBe(200);
+      expect(onlyFree.body).toMatchObject({ subtotal: 0, total: 0 });
+    });
   });
 });
 
