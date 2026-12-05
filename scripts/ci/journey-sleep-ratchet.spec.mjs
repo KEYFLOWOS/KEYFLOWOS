@@ -62,7 +62,7 @@ export const JOURNEYS_DIR = 'apps/web/e2e/journeys';
 const HELPERS = 'journey-helpers.ts';
 
 /** `settle(` call sites in the journeys; shrink-only. */
-export const SETTLE_CALLS_CEILING = 82;
+export const SETTLE_CALLS_CEILING = 81;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
 export const WAIT_FOR_TIMEOUT_CEILING = 28;
 

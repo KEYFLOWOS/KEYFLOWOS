@@ -322,7 +322,8 @@ test.describe("journey F: take bookings", () => {
         }
         shared = await readShared();
         if (shared.includes(`/book/${b.slug}`) || Date.now() > deadline) break;
-        await page.waitForTimeout(500);
+        // No fixed sleep (journey-sleep-ratchet): wait up to a second for the link itself, then look again.
+        await page.locator("main").first().getByText(`/book/${b.slug}`).first().waitFor({ state: "attached", timeout: 1_000 }).catch(() => {});
       }
       test.info().annotations.push({ type: "shared", description: shared.slice(0, 1500) });
       expect.soft(shared.includes(`/book/${b.slug}`), `Your page offers /book/${b.slug}`).toBe(true);

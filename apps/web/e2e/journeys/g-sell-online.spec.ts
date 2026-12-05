@@ -798,7 +798,7 @@ test.describe("journey G: sell online", () => {
       // reads start, and while Your page loads it shows a skeleton with no tabs, so a single look found only the
       // off-screen drawer below and then clicked Design once the page had loaded (G9 desktop, live run on main
       // 4fb162609). The preview must still be reached through a door a person can click.
-      await expect(async () => {
+      const throughADoorToThePreview = async () => {
         for (const tab of [/^share/i, /^launch/i, /^design/i, /preview/i]) {
           if (await preview.count()) break;
           const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
@@ -814,7 +814,8 @@ test.describe("journey G: sell online", () => {
           }
         }
         await expect(preview.first(), `Your page has a preview of /book/${slug}`).toBeAttached({ timeout: 5_000 });
-      }).toPass({ timeout: 90_000 });
+      };
+      await expect(throughADoorToThePreview).toPass({ timeout: 90_000 });
       await expect.soft(page.frameLocator(`iframe[src*="/book/${slug}"]`).first().getByText(product.name).first(), "the preview shows the store (BUG-056: blank, X-Frame-Options DENY)").toBeVisible({ timeout: 30_000 });
     });
 
