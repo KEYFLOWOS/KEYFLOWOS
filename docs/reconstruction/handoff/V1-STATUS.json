@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
-  "main_commit_date": "2026-12-05T11:40:34Z",
+  "main_sha": "8d0c0a48078d6dda2fa6ca02e56e73e12b95e482",
+  "main_commit_date": "2026-12-05T13:57:49Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -156,9 +156,9 @@
    "code-commit-one-side+verified+journey-red": 1,
    "code-commit-subject+not_found": 1,
    "code-commit-subject+verified+journey-red": 1,
-   "prior-status-file+partial": 2,
-   "code-commit-subject+partial": 8,
-   "code-commit-one-side+partial": 6,
+   "prior-status-file+partial": 1,
+   "code-commit-subject+partial": 10,
+   "code-commit-one-side+partial": 5,
    "no-evidence": 61,
    "compacted-tests-only": 2
   },
@@ -3140,13 +3140,13 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
    "evidence": [
+    "0bf75d2e",
+    "293eaa6d",
+    "1c9db860",
     "a3204575"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
@@ -3794,9 +3794,13 @@
    "lane": "web",
    "track": "follow-on",
    "status": "in-progress",
-   "derived_from": "prior-status-file+partial",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "7e0ee547",
+    "9fd96749",
+    "078d7272"
+   ],
    "depends_on": [
     "QUICK-SALE-SERVER",
     "NAV-A1",

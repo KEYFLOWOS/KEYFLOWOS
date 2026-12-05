@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8"
+  "v1_main_sha": "8d0c0a48078d6dda2fa6ca02e56e73e12b95e482"
  },
  "actions": {
   "claude": {
@@ -10,13 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "after docs wave P42 merges: wave QUICK-SALE-WEB (L1, L2, L4, L6, L7; L3 waits on V1-QUICK-SALE-SERVER, L5 on a Money in fix) and CLAIM-LOOP-WEB (H3); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); B1 (FU-E2E-B1-KEY-DISABLED-PHONE); G9 (V1-SWP-STORE-FRAME-R2); record the next live run after each wave; then e2e-live joins the gating verdict"
-    },
-    {
-     "id": "V1-CLAIM-LOOP-WEB",
-     "priority": "P0",
-     "stage": "returned",
-     "next_action": "wave after docs wave P42 merges (its plan note releases the DECIMALS-SERVER hold for this web half only): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main (H3). Follow-ups FU-CLW-*"
+     "next_action": "record the next e2e-live run on main in the census: it must show B1 and B6 green in both jobs, and reads L and H3 after PRs #483 and #484; then re-do the QUICK-SALE-WEB check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD) and the CLAIM-LOOP check (FU-CLAIM-LOOP-CHECK-REDO); V1-FU-QUICK-SALE-MONEY-IN (L5, PR #486) merges; L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; VAT-BASICS web (E4) keeps its hold (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
@@ -25,10 +19,10 @@
      "next_action": "waits: waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then); keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave)"
     },
     {
-     "id": "V1-QUICK-SALE-WEB",
+     "id": "V1-FU-QUICK-SALE-MONEY-IN",
      "priority": "P0",
-     "stage": "returned",
-     "next_action": "wave after docs wave P42 merges (its PARTIAL check lets guard G-ALIAS-5 pass at the merge): merge main into the wave branch, re-verify head, CI and scope, two reviews of the wave, merge under D-239; then record a live run on main and re-do the check (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-ups FU-QSW-*"
+     "stage": "queued",
+     "next_action": "merge PR #486 under D-239 when CI is green at its head (auto-merge set); then the next live run on main records L5 and the QUICK-SALE-WEB check is re-done (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD). Follow-up FU-QUICK-SALE-REFUND"
     },
     {
      "id": "V1-SWP-STORE-FRAME-R2",
@@ -82,7 +76,7 @@
      "id": "V1-QUICK-SALE-SERVER",
      "priority": "P0",
      "stage": "ready",
-     "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it; include the L3 gap posted on #273 7436681134 (the quick-sale answer's order carries no invoiceId)"
+     "next_action": "within the QUICK-SALE-SERVER plan scope and write set only: establish what of pkt/V1-QUICK-SALE-SERVER (598440b64) is on main; deliver what journey L still lacks of that scope: the quick-sale endpoint (stock and COGS through the existing ledger and inventory services) and the receipt link. A server gap the Claude lane posts on #273 later becomes work only once this row cites it; include the L3 gap posted on #273 7436681134 (the quick-sale answer's order carries no invoiceId); and FU-QUICK-SALE-L3-LEDGER (L3 reads 0 revenue through the order's invoice)"
     },
     {
      "id": "P441",
@@ -500,6 +494,11 @@
   ],
   "unclustered": [
    {
+    "id": "FU-QUICK-SALE-L3-LEDGER",
+    "priority": "P0",
+    "state": "needed"
+   },
+   {
     "id": "AUTH-RESET-JOURNEY",
     "priority": "P1",
     "state": "needed"
@@ -528,11 +527,6 @@
     "id": "FU-DOCS-P29-ORPHAN-COMMITS",
     "priority": "P1",
     "state": "not_needed"
-   },
-   {
-    "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
-    "priority": "P1",
-    "state": "needed"
    },
    {
     "id": "FU-E4-PRIVATE-FINDING-1",
@@ -575,6 +569,11 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
     "priority": "P1",
     "state": "needed"
@@ -605,6 +604,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "JOURNEY-H-BOOKS",
     "priority": "P1",
     "state": "needed"
@@ -621,6 +625,16 @@
    },
    {
     "id": "CANON-TRUTH-LABEL-LINT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-ATLAS-FINANCE-JOURNEY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-ATLAS-PRESET-SCOPES",
     "priority": "P2",
     "state": "needed"
    },
@@ -706,6 +720,11 @@
    },
    {
     "id": "FU-EBUSY-WORKER-LOCK-HANG",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-FLOW-ROUTER-PREFIX-ORDER",
     "priority": "P2",
     "state": "needed"
    },
@@ -801,6 +820,11 @@
    },
    {
     "id": "FU-QSW-TAX-COMMENT",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QUICK-SALE-REFUND",
     "priority": "P2",
     "state": "needed"
    },
@@ -1233,8 +1257,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 23,
-  "follow_ups_todo": 235,
+  "in_flight_open": 22,
+  "follow_ups_todo": 241,
   "owner_open": 48
  }
 }
