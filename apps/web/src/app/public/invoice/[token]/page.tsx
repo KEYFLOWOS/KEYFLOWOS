@@ -24,7 +24,12 @@ interface PublicReceipt {
   amountDue: number;
   paidAt: string | null;
   issuedAt?: string | null;
+  /** VAT-BASICS (D-165): the business's VAT registration number; the server sends it only when tax was charged. */
+  business?: { name?: string | null; vatNumber?: string | null } | null;
 }
+
+/** The token view's business block, with VAT-BASICS's vatNumber (D-165; present only when tax was charged). */
+type PublicInvoiceBusiness = NonNullable<NonNullable<PublicInvoicePayload["invoice"]>["business"]> & { vatNumber?: string | null };
 
 type ReceiptState = { loading: boolean; data: PublicReceipt | null; error: string | null } | null;
 
@@ -175,7 +180,10 @@ export default function PublicInvoicePage() {
   const servedTotals = (state.payload as typeof state.payload & { totals?: PublicInvoiceTotals | null }).totals ?? null;
   const totals = servedTotals && breakdownAddsUp(servedTotals, Number(invoice.total)) ? servedTotals : null;
   const amountDue = balance ? Number(balance.amountDue) : Number(invoice.total);
-  const business = invoice.business;
+  // VAT-BASICS (D-165): the server adds vatNumber to the business block only when this invoice charges tax
+  // (visibleVatNumber), so the page shows it whenever it is there and never decides on its own.
+  const business = invoice.business as PublicInvoiceBusiness | null | undefined;
+  const vatNumber = business?.vatNumber?.trim() || null;
   const accent = business?.primaryColor || "#F97316";
   const isPaid = invoice.status === "PAID";
   const isVoid = invoice.status === "VOID";
@@ -221,6 +229,11 @@ export default function PublicInvoicePage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-wider text-slate-400">Invoice from</p>
               <p className="text-sm font-semibold truncate">{business?.name ?? "Business"}</p>
+              {vatNumber && (
+                <p className="text-xs text-slate-400" data-testid="public-invoice-vat-number">
+                  VAT registration number: <span className="text-slate-200">{vatNumber}</span>
+                </p>
+              )}
             </div>
           </div>
           <Badge tone={isPaid || isSettledCredit ? "success" : isVoid ? "danger" : "info"}>{statusLabel(invoice.status)}</Badge>
@@ -431,6 +444,14 @@ export default function PublicInvoicePage() {
                       <div className="flex items-center justify-between py-1.5">
                         <dt className="text-slate-400">Paid on</dt>
                         <dd className="font-medium">{formatDate(receipt.data.paidAt)}</dd>
+                      </div>
+                    )}
+                    {receipt.data.business?.vatNumber?.trim() && (
+                      <div className="flex items-center justify-between py-1.5">
+                        <dt className="text-slate-400">VAT registration number</dt>
+                        <dd className="font-medium" data-testid="public-receipt-vat-number">
+                          {receipt.data.business.vatNumber.trim()}
+                        </dd>
                       </div>
                     )}
                   </dl>

@@ -844,6 +844,7 @@ export default function InvoiceDetailPage() {
             <div className="border-t border-border px-5 py-4 space-y-2 bg-muted/20">
               <div className="flex justify-between text-sm text-muted-foreground"><span>Subtotal</span><span>{formatAmount(Number(invoice.subtotal ?? invoice.items?.reduce((s, i) => s + (i.total || i.quantity * i.unitPrice), 0) ?? 0), invoice.currency)}</span></div>
               {(invoice.taxRate || 0) > 0 && <div className="flex justify-between text-sm text-muted-foreground"><span>Tax ({invoice.taxRate}%)</span><span>{formatAmount(invoice.taxAmount ?? 0, invoice.currency)}</span></div>}
+              {invoiceVatNumber(invoice) && <div className="flex justify-between gap-3 text-sm text-muted-foreground"><span>VAT registration number</span><span className="font-medium text-foreground" data-testid="invoice-vat-number">{invoiceVatNumber(invoice)}</span></div>}
               {(invoice.discountAmount || 0) > 0 && <div className="flex justify-between text-sm text-emerald-600"><span>Discount</span><span>-{formatAmount(invoice.discountAmount ?? 0, invoice.currency)}</span></div>}
               <div className="flex justify-between items-center pt-2 border-t border-border">
                 <span className="text-sm font-bold">Total</span>
@@ -1014,7 +1015,7 @@ function DropdownItem({ icon: Icon, label, onClick, show, loading, destructive }
 /**
  * SWP-INV-DETAIL (BUG-051): the invoice as this page shows it (its number, status, dates, customer, lines, totals,
  * what was paid and what is still due: the server's figures), one projection for the print sheet and the PDF.
- * VAT-BASICS adds the business's VAT number to it.
+ * VAT-BASICS adds the business's VAT number to it (invoiceVatNumber).
  */
 interface InvoiceDocument {
   number: string;
@@ -1032,6 +1033,21 @@ interface InvoiceDocument {
   balanceDue: number;
   currency: string;
   notes: string | null;
+  /** VAT-BASICS (D-165): the business's VAT registration number when this invoice charges tax, else null. */
+  vatNumber: string | null;
+}
+
+/**
+ * VAT-BASICS (D-165): the business's VAT registration number as this invoice prints it: only when the invoice charges
+ * tax (taxAmount above 0) and the business has a number, the rule the server's customer projections follow
+ * (visibleVatNumber in apps/server commerce/invoice-email.types.ts). The operator read serves the stored number
+ * whatever the invoice charges, so the page applies the rule itself.
+ */
+function invoiceVatNumber(invoice: Invoice): string | null {
+  const stored = (invoice as Invoice & { business?: { vatNumber?: string | null } | null }).business?.vatNumber;
+  const vatNumber = typeof stored === "string" ? stored.trim() : "";
+  const tax = Number(invoice.taxAmount ?? 0);
+  return vatNumber && Number.isFinite(tax) && tax > 0 ? vatNumber : null;
 }
 
 function invoiceDocumentOf(invoice: Invoice, paidAmount: number, remaining: number): InvoiceDocument {
@@ -1058,6 +1074,7 @@ function invoiceDocumentOf(invoice: Invoice, paidAmount: number, remaining: numb
     balanceDue: remaining,
     currency: invoice.currency,
     notes: invoice.notes ?? null,
+    vatNumber: invoiceVatNumber(invoice),
   };
 }
 
@@ -1080,6 +1097,7 @@ function InvoicePrintSheet({ doc }: { doc: InvoiceDocument }) {
         <div>
           <p className="kf-invoice-print__title">Invoice</p>
           <p className="kf-invoice-print__number">{doc.number}</p>
+          {doc.vatNumber && <p>VAT registration number: {doc.vatNumber}</p>}
         </div>
         <dl className="kf-invoice-print__meta">
           <div><dt>Status</dt><dd>{doc.status}</dd></div>
@@ -1163,6 +1181,11 @@ async function invoicePdfBlob(doc: InvoiceDocument): Promise<Blob> {
   pdf.text(text("Invoice"), margin, 26);
   pdf.setFontSize(12);
   pdf.text(text(doc.number), margin, 33);
+  if (doc.vatNumber) {
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(9);
+    pdf.text(text(`VAT registration number: ${doc.vatNumber}`), margin, 39);
+  }
 
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(10);

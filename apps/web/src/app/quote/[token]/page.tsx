@@ -65,8 +65,11 @@ function breakdownOf(quote: Quote): QuoteTotals | null {
   return addsUp && figures.subtotal > 0 ? figures : null;
 }
 
-/** The public payload's business block (CommerceService.getQuoteByToken). */
-type QuoteBusiness = { name?: string | null; logoUrl?: string | null; primaryColor?: string | null };
+/**
+ * The public payload's business block (CommerceService.getQuoteByToken). VAT-BASICS (D-165): vatNumber is there only
+ * when the quote charges tax (visibleVatNumber), so the page shows it whenever it is there.
+ */
+type QuoteBusiness = { name?: string | null; logoUrl?: string | null; primaryColor?: string | null; vatNumber?: string | null };
 
 function formatDate(iso: string | null | undefined) {
   if (!iso) return "—";
@@ -256,6 +259,11 @@ export default function PublicQuotePage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-wider text-slate-400">Quote from</p>
               <p className="text-sm font-semibold truncate">{business.name}</p>
+              {business.vatNumber?.trim() && (
+                <p className="text-xs text-slate-400" data-testid="public-quote-vat-number">
+                  VAT registration number: <span className="text-slate-200">{business.vatNumber.trim()}</span>
+                </p>
+              )}
             </div>
           </div>
         )}

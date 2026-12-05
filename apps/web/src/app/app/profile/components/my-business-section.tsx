@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useMemo, useState } from "react";
 import {
   Building2,
   Clock,
+  Receipt,
   Users,
   FileText,
   AlertCircle,
@@ -98,6 +99,8 @@ interface BizInfo {
   description: string;
   teamSize: string;
   businessHours: BusinessHours;
+  /** VAT-BASICS (D-165): the VAT registration number, as typed; "" is none. */
+  vatNumber: string;
 }
 
 
@@ -107,6 +110,7 @@ const EMPTY_BIZ_INFO: BizInfo = {
   description: "",
   teamSize: "",
   businessHours: DEFAULT_HOURS,
+  vatNumber: "",
 };
 
 /**
@@ -119,19 +123,33 @@ const EMPTY_BIZ_INFO: BizInfo = {
 const CLEARED_TEAM_SIZE = null;
 
 /**
+ * VAT-BASICS (D-165): what Save sends as vatNumber, or undefined to leave it out. It goes only when the owner changed
+ * it from what the form loaded or last saved (`stored`): trimmed, and a cleared field as null, which the owner-only
+ * PATCH clears it with. Left out, the stored number stays as it is.
+ */
+function vatNumberChange(form: BizInfo, stored: BizInfo): string | null | undefined {
+  const typed = form.vatNumber.trim();
+  if (typed === stored.vatNumber.trim()) return undefined;
+  return typed || null;
+}
+
+/**
  * What Save sends. teamSize goes when one of the options is chosen; when the owner cleared the size the form loaded
  * or last saved (`stored`), it goes as CLEARED_TEAM_SIZE; otherwise it is left out: "" is not a team size (the PATCH
  * refuses it), and leaving it out keeps whatever the business has stored (none, or a value the form cannot name).
+ * vatNumber goes only when it changed (vatNumberChange).
  */
 function businessInfoBody(form: BizInfo, stored: BizInfo): Record<string, unknown> {
   const teamSize = teamSizeOption(form.teamSize);
   const cleared = !teamSize && teamSizeOption(stored.teamSize) !== "";
+  const vatNumber = vatNumberChange(form, stored);
   return {
     name: form.name,
     tagline: form.tagline,
     description: form.description,
     ...(teamSize ? { teamSize } : cleared ? { teamSize: CLEARED_TEAM_SIZE } : {}),
     businessHours: form.businessHours,
+    ...(vatNumber !== undefined ? { vatNumber } : {}),
   };
 }
 
@@ -140,8 +158,12 @@ function businessInfoBody(form: BizInfo, stored: BizInfo): Record<string, unknow
  * stored team size as it was, so none is reported; a clear is reported as "" (no team size).
  */
 function savedFields(form: BizInfo, body: Record<string, unknown>): Partial<BizInfo> {
-  const { teamSize, ...rest } = form;
-  return "teamSize" in body ? { ...rest, teamSize } : rest;
+  const { teamSize, vatNumber, ...rest } = form;
+  return {
+    ...rest,
+    ...("teamSize" in body ? { teamSize } : {}),
+    ...("vatNumber" in body ? { vatNumber: vatNumber.trim() } : {}),
+  };
 }
 
 /** What Save does, in the words a refusal is said with. */
@@ -153,6 +175,7 @@ function isBizInfoDirty(current: BizInfo, initial: BizInfo): boolean {
     current.tagline !== initial.tagline ||
     current.description !== initial.description ||
     current.teamSize !== initial.teamSize ||
+    current.vatNumber.trim() !== initial.vatNumber.trim() ||
     JSON.stringify(current.businessHours) !== JSON.stringify(initial.businessHours)
   );
 }
@@ -428,6 +451,7 @@ interface MyBusinessSectionProps {
     description?: string | null;
     teamSize?: string | null;
     businessHours?: BusinessHours | null;
+    vatNumber?: string | null;
   } | null;
   businessLoading?: boolean;
   onDirtyChange?: (dirty: boolean) => void;
@@ -452,6 +476,7 @@ export default function MyBusinessSection({
   const [generatingTagline, setGeneratingTagline] = useState(false);
   const [generatingDesc, setGeneratingDesc] = useState(false);
   const initializedRef = useRef(false);
+  const vatFieldId = `${useId()}-vat-number`;
   // A refused save is said in one toast and beside the Save button, scrolled into view (the page's banner sits far
   // above this form, out of sight); the form keeps every edit (FAILURE-KIT).
   const { refused, message: refusal, clear: clearRefusal } = useRefusal();
@@ -490,6 +515,7 @@ export default function MyBusinessSection({
       // A size the old form stored (SMALL_TEAM, ...) is shown, and saved, as the option it means.
       teamSize: teamSizeOption(businessData.teamSize),
       businessHours: businessData.businessHours || DEFAULT_HOURS,
+      vatNumber: businessData.vatNumber ?? "",
     };
     setForm(f);
     setInitialForm(f);
@@ -497,7 +523,7 @@ export default function MyBusinessSection({
 
   const handleSave = async () => {
     if (!businessId) return;
-    const saved = { ...form };
+    const saved = { ...form, vatNumber: form.vatNumber.trim() };
     // Against what the form loaded or last saved, so that clearing a stored team size is sent as a clear.
     const body = businessInfoBody(saved, initialForm);
     setSaving(true);
@@ -691,6 +717,23 @@ export default function MyBusinessSection({
                 <FieldImpact text="Improves AI documents, storefront copy, and intelligence package quality" />
                 <p className="text-[10px] flex-shrink-0 ml-2" aria-label={`${form.description.length} of 500 characters`}>{form.description.length}/500</p>
               </div>
+            </div>
+
+            {/* VAT-BASICS (D-165): saved through the owner-only profile PATCH with the rest of this form. */}
+            <div className="block text-xs text-muted-foreground">
+              <label htmlFor={vatFieldId} className="flex items-center gap-1.5 mb-1.5 font-medium">
+                <Receipt className="h-3 w-3" aria-hidden="true" />
+                VAT registration number
+              </label>
+              <Input
+                id={vatFieldId}
+                value={form.vatNumber}
+                onChange={(e) => setForm((f) => ({ ...f, vatNumber: e.target.value }))}
+                placeholder="Leave empty if you are not VAT registered"
+                maxLength={64}
+                autoComplete="off"
+              />
+              <FieldImpact text="Printed on invoices, receipts, quotes and PDFs that charge tax. Only the business owner can change it." />
             </div>
           </div>
         </AccordionSection>
