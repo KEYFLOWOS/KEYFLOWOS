@@ -3638,7 +3638,8 @@
    "r0_impact": "KEEP: public-payment-intent.json PI-01..PI-22 (PI-04/05/07 one PENDING row per invoice and method; PI-22 a repeat keeps one row; an intent never changes the invoice status) and commerce-payment-integrity.json PM-07..PM-10 hold: the claim is an invoice-level view over those rows plus one event, with no ledger write.",
    "track": "launch",
    "track_reason": "serves journey E, H, I",
-   "track_ruling": "D-263"
+   "track_ruling": "D-263",
+   "web_half_wave_note": "2026-12-05 (docs wave P42; a Claude-lane plan note, not an owner ruling, so it carries no D-number): the web half (ledger row V1-CLAIM-LOOP-WEB, branch pkt/V1-CLAIM-LOOP-WEB, reviewed head 0bf75d2e47b717a7409f760f977530e39ccb73eb, two reviews CONFIRMED, RETURN #273 7436870344) may wave before DECIMALS-SERVER merges. Both reviewers found that the web half reads no line quantity: it shows money amounts the server sends and posts an empty confirm, and the claim amount comes from the invoice balance. The depends_on edge to DECIMALS-SERVER stays: it serialises the server halves, which share apps/server/src/modules/commerce/commerce.service.ts and apps/server/test/helpers/fixture-prefixes.json, and neither file is in the web diff. This is the plan note RND-N-JOURNEYS-RED-18 section 6 asks for. VAT-BASICS keeps its hold."
   },
   {
    "id": "READY-TO-SEND",
