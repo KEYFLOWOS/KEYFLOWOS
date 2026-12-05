@@ -512,10 +512,11 @@
     "docs wave P41 merged (PR #480, merge ced35490b, 2026-12-05): D-408 and D-409, the lane rows and the census at run 47506069894. Docs wave P42: SALES-ORDERS-TAB check re-done as VERIFIED (G7 green); QUICK-SALE-WEB PARTIAL check recorded before its merge; plan note releasing the DECIMALS-SERVER hold for the CLAIM-LOOP web half (H3). QUICK-SALE-WEB (7e0ee5473, RETURN 7436939591), CLAIM-LOOP-WEB (0bf75d2e4, RETURN 7436870344) and FU-E2E-H1-F1-REGRESSION (36d0c2723, RETURN 7436695126) reviewed by both lenses",
     "docs wave P42 merged (PR #481, merge 96353aa6a, 2026-12-05). Merged on 2026-12-05: V1-FU-E2E-B1-SAVE-RACE (B1 spec race, PR #482, merge 9fedde29f), V1-QUICK-SALE-WEB (L web half, PR #483, merge 3681b57d7), V1-CLAIM-LOOP-WEB (H3 web half, PR #484, merge 5976d5ad0), V1-FU-E2E-B6-ARCHIVE-RACE (B6 spec race, PR #485, merge 43e632440); V1-FU-QUICK-SALE-MONEY-IN (L5) in wave PR #486. No e2e-live run on main is recorded since run 47506069894 (main 004acce85)",
     "merged on 2026-12-05: V1-FU-QUICK-SALE-MONEY-IN (L5, PR #486, merge 8add0b8b5) and docs wave P43 (PR #487, merge 48a8a84ce). e2e-live run 47532744306 (scheduled, main 8add0b8b5, 2026-12-05 14:50Z; jobs 145713347534 ai-disabled and 145713347417 key-disabled; ai-on skipped), the first run since #482 to #486 merged: ai-disabled 212 passed, 5 failed, 3 skipped; key-disabled 209 passed, 4 failed, 7 skipped; red E4 and L3 (phone and desktop, both jobs) and F9 (desktop, ai-disabled job only: Place Order covered by the checkout stepper div; F9 passed on phone and in the key-disabled job). B1, B6, G9, H3, L1, L2 and L4 to L7 passed in both jobs (L7 runs on phone only by design). Read from the list-reporter log lines (artifact download blocked in this session); the census records the newer push run below, the newest completed run on main (as P41 did); F9 is red only in this scheduled run and is recorded in FU-E2E-F9-PLACE-ORDER-COVERED",
-    "e2e-live run 47534053375 (push, main 48a8a84ce; jobs 145717903244 ai-disabled and 145717903360 key-disabled; ai-on skipped), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P44 (artifact download blocked in this session): ai-disabled 212 passed, 5 failed, 3 skipped; key-disabled 206 passed, 7 failed, 7 skipped. Census 105 green, 24 tagged, 5 red (was 11 at run 47506069894). Green now: B1, H3, L1, L2, L4 to L7 (B6 and F9 passed in both jobs). Red: E4 and L3 (both widths, both jobs), F7b (both widths, key-disabled job: the paid deposit left the booking PENDING, expected CONFIRMED; FU-E2E-F7B-DEPOSIT-PENDING), G5 (phone, key-disabled job: 1 in the cart, expected 2; FU-E2E-G5-CART-QTY-PHONE) and G9 (desktop, ai-disabled job; red at 47506069894, green at 47532744306, red again here; V1-SWP-STORE-FRAME-R2)"
+    "e2e-live run 47534053375 (push, main 48a8a84ce; jobs 145717903244 ai-disabled and 145717903360 key-disabled; ai-on skipped), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P44 (artifact download blocked in this session): ai-disabled 212 passed, 5 failed, 3 skipped; key-disabled 206 passed, 7 failed, 7 skipped. Census 105 green, 24 tagged, 5 red (was 11 at run 47506069894). Green now: B1, H3, L1, L2, L4 to L7 (B6 and F9 passed in both jobs). Red: E4 and L3 (both widths, both jobs), F7b (both widths, key-disabled job: the paid deposit left the booking PENDING, expected CONFIRMED; FU-E2E-F7B-DEPOSIT-PENDING), G5 (phone, key-disabled job: 1 in the cart, expected 2; FU-E2E-G5-CART-QTY-PHONE) and G9 (desktop, ai-disabled job; red at 47506069894, green at 47532744306, red again here; V1-SWP-STORE-FRAME-R2)",
+    "merged on 2026-12-05: V1-FU-GENOME-TS-FIGURES (PR #488, merge f21203745), docs wave P44 (PR #489, merge 7cc678950) and V1-FU-E2E-COVER-HELPER-SCROLL (PR #490, merge 84f235af2), which fixes the intermittent F9 red (the covering-element check raced the smooth scroll; R&D record RND-E2E-F9-PLACE-ORDER-COVERED). R&D done for F7b and G5 (record RND-E2E-F7B-G5): both are test races, not product defects; their spec fixes are in build (FU-E2E-F7B-DEPOSIT-PENDING, FU-E2E-G5-CART-QTY-PHONE). No e2e-live run on main is recorded since run 47534053375 (main 48a8a84ce)"
    ],
    "blocked_by": [],
-   "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); R&D for F9 (FU-E2E-F9-PLACE-ORDER-COVERED, in progress), F7b (FU-E2E-F7B-DEPOSIT-PENDING) and G5 (FU-E2E-G5-CART-QTY-PHONE); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict",
+   "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); the F7b and G5 spec fixes in build (FU-E2E-F7B-DEPOSIT-PENDING, FU-E2E-G5-CART-QTY-PHONE); record the next e2e-live run on main (F9 after #490); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1774,17 +1775,54 @@
    "lane": "server",
    "priority": "P1",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-FU-GENOME-TS-FIGURES",
    "head": "c4569bc4b",
    "evidence": [
     "found on PR #487, server shard 2/4: SR-01 matched a figure inside a response timestamp",
     "branch pkt/V1-FU-GENOME-TS-FIGURES on base 43e632440: b0c892e8f (tests first), c4569bc4b (review round 1); test files only; correctness and security CONFIRMED at c4569bc4b after one repair round; RETURN #273 7439592047 (2026-12-05)",
-    "wave PR #488 (wave/v1-fu-genome-ts-figures, reviewed head c4569bc4b; wave head 3490ba1ea records the reviews and RETURN), open and not merged as read on 2026-12-05"
+    "wave PR #488 (wave/v1-fu-genome-ts-figures, reviewed head c4569bc4b; wave head 3490ba1ea records the reviews and RETURN), open and not merged as read on 2026-12-05",
+    "merged in wave v1-fu-genome-ts-figures, PR #488, merge f21203745 (2026-12-05T16:20Z); reviewed head c4569bc4b (wave record .agent-control/waves/v1-fu-genome-ts-figures.yaml). The genome leak-figure regexes no longer match ISO timestamps (the false red on PR #487 server shard 2), pinned by apps/server/test/genome-leak-figures.test.ts"
    ],
    "blocked_by": [],
-   "next_action": "merge PR #488 under D-239 when CI is green at its head",
+   "next_action": "none: merged (PR #488)",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "V1-DOCS-P44",
+   "title": "Docs wave P44: live journeys after #482 to #486 (census at run 47534053375, 5 red, was 11), QUICK-SALE-WEB and CLAIM-LOOP checks re-done, PARTIAL SWP-CALENDAR-TRUTH check, follow-ups for F9, F7b and G5",
+   "lane": "docs",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p44",
+   "head": "0498dc3d1",
+   "evidence": [
+    "reviews CONFIRMED by both lenses at 0498dc3d1 after one repair round; RETURN #273 7440841552 (wave record .agent-control/waves/v1-docs-p44.yaml); PR #489, merge 7cc678950 (2026-12-05T16:28Z)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "V1-FU-E2E-COVER-HELPER-SCROLL",
+   "title": "The journey covered-button check (coveringElement in apps/web/e2e/journeys/journey-helpers.ts) no longer races the smooth scroll: it scrolls instantly, waits for a still box and hit-tests the current points on every sample (journey step F9 intermittent; FU-E2E-F9-PLACE-ORDER-COVERED)",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-E2E-COVER-HELPER-SCROLL",
+   "head": "31fed3c95",
+   "evidence": [
+    "R&D record docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md (2026-12-05, high confidence): a spec race, not a product defect; F9 red on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5)",
+    "branch pkt/V1-FU-E2E-COVER-HELPER-SCROLL on base 48a8a84ce: c2654b53a (fix), ac2976535 (review round 1), 31fed3c95 (review round 2); test harness, its spec (apps/web/e2e/journey-helpers-covering.spec.ts, @harness), the sleep ratchet ceiling (28 to 27) and one CI line only. Each repair case red first against the previous helper; green at head 539/540 (one timing-margin miss under 8 workers on 4 CPUs, not recurring in 510 more); F9 and F6 12/12 on a local stack. Round 1 both lenses REJECTED, round 2 security REJECTED, round 3 both lenses CONFIRMED at 31fed3c95; RETURN #273 7441251599 (2026-12-05)",
+    "merged in wave v1-fu-e2e-cover-helper-scroll, PR #490, merge 84f235af2 (2026-12-05T17:02Z); reviewed head 31fed3c95 (wave record .agent-control/waves/v1-fu-e2e-cover-helper-scroll.yaml). No e2e-live run on main recorded since the merge"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #490); FU-E2E-F9-PLACE-ORDER-COVERED is done once a recorded e2e-live run on main shows F9 green in both jobs. Open review notes: FU-E2E-COVER-SPEC-MARGIN",
    "since": "2026-12-05"
   }
  ],
@@ -6051,11 +6089,16 @@
    "priority": "P1",
    "source": "e2e-live run 47532744306 at main 8add0b8b5 (job 145713347534, ai-disabled), read from the list-reporter log lines in docs wave P44",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-E2E-F9-PLACE-ORDER-COVERED",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md",
+    "recommendation": "V1-FU-E2E-COVER-HELPER-SCROLL (web e2e, XS): coveringElement scrolls instantly, waits for a still box and hit-tests in the same evaluate, for every caller; RED a setContent helper spec with a slowed smooth scroll; guard: the helper spec in CI and the journey sleep ratchet"
    },
-   "status": "todo",
-   "note": "The census holds run 47534053375 (the newest completed run on main), where F9 passed; F9 is red only in the scheduled run, recorded here. Claude-lane R&D diagnosis (2026-12-05, high confidence; the record goes into docs/reconstruction/rnd/ with its second reader): a spec race, not a product defect. The journey helper coveringElement (apps/web/e2e/journeys/journey-helpers.ts) scrolls the button into view, waits a fixed 150 ms, reads its box and then samples the points in a separate call; the app scrolls smoothly (html scroll-behavior smooth in globals.css), so on a slow runner the box is read mid-scroll and the points land below the button, reporting its own parent column as the cover. Reproduced locally with a shorter wait (same element, same x points); F9 passed 5/5 on desktop at main locally and failed 1 of the last 10 desktop CI runs. Fix in build: V1-FU-E2E-COVER-HELPER-SCROLL (scroll instantly, wait for a stable box, sample in the same evaluate, for every caller of the helper)"
+   "status": "in-progress",
+   "note": "The census holds run 47534053375 (the newest completed run on main), where F9 passed; F9 is red only in the scheduled run, recorded here. Claude-lane R&D diagnosis (2026-12-05, high confidence; the record goes into docs/reconstruction/rnd/ with its second reader): a spec race, not a product defect. The journey helper coveringElement (apps/web/e2e/journeys/journey-helpers.ts) scrolls the button into view, waits a fixed 150 ms, reads its box and then samples the points in a separate call; the app scrolls smoothly (html scroll-behavior smooth in globals.css), so on a slow runner the box is read mid-scroll and the points land below the button, reporting its own parent column as the cover. Reproduced locally with a shorter wait (same element, same x points); F9 passed 5/5 on desktop at main locally and failed 1 of the last 10 desktop CI runs. Fixed by V1-FU-E2E-COVER-HELPER-SCROLL, merged in #490 (84f235af2): the helper scrolls instantly, waits for a still box and hit-tests the current points on every sample, for every caller of the helper. Done once an e2e-live run on main shows F9 green in both jobs (run 47545438292 at 84f235af2 was still in progress when docs wave P45 was written)",
+   "evidence": [
+    "R&D record added in docs wave P45; fixed by V1-FU-E2E-COVER-HELPER-SCROLL, merged in wave v1-fu-e2e-cover-helper-scroll, PR #490, merge 84f235af2 (2026-12-05; reviewed head 31fed3c95, both lenses CONFIRMED, RETURN #273 7441251599); a recorded e2e-live run on main showing F9 green in both jobs after the merge is still owed"
+   ]
   },
   {
    "id": "FU-E2E-F7B-DEPOSIT-PENDING",
@@ -6065,11 +6108,16 @@
    "priority": "P1",
    "source": "e2e-live run 47534053375 at main 48a8a84ce (job 145717903360, key-disabled), recorded in JOURNEY-STEP-CENSUS.json in docs wave P44",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-E2E-F7B-G5",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E2E-F7B-G5.md",
+    "recommendation": "spec only (web e2e, XS): F7b polls the same booking read until CONFIRMED (expect.poll, 15 s) instead of reading once before the post-commit invoice.paid listener confirms it; RED: hold the booking row around the payment POST and the single read sees PENDING (3/3 locally); GREEN with the poll"
    },
-   "status": "todo",
-   "note": "the census owner of F7b is SWP-CALENDAR-TRUTH (launch); the R&D record decides between a spec race (the deposit confirmation read before it lands) and a product defect. The SWP-CALENDAR-TRUTH check is PARTIAL on F7b (docs wave P44, V1-VERIFICATION.json) and is re-done once a recorded run shows journey F green in both jobs"
+   "status": "in-progress",
+   "note": "the census owner of F7b is SWP-CALENDAR-TRUTH (launch); the R&D record decides between a spec race (the deposit confirmation read before it lands) and a product defect. The SWP-CALENDAR-TRUTH check is PARTIAL on F7b (docs wave P44, V1-VERIFICATION.json) and is re-done once a recorded run shows journey F green in both jobs",
+   "evidence": [
+    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. The booking status is read once right after the payment POST answers, before the post-commit invoice.paid listener confirms the booking; six intermittent failures on main 2026-12-03 to 2026-12-05, all in the key-disabled job; reproduced on demand by holding the booking row. Fix in build in the Claude lane: poll the same read until CONFIRMED (assertion unchanged); branch pkt/FU-E2E-F7B-DEPOSIT-PENDING pushed at e1cfd3194, no RETURN or review yet"
+   ]
   },
   {
    "id": "FU-E2E-G5-CART-QTY-PHONE",
@@ -6079,11 +6127,30 @@
    "priority": "P2",
    "source": "e2e-live run 47534053375 at main 48a8a84ce (job 145717903360, key-disabled), recorded in JOURNEY-STEP-CENSUS.json in docs wave P44",
    "rnd": {
+    "cluster": "RND-E2E-F7B-G5",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-E2E-F7B-G5.md",
+    "recommendation": "spec only (web e2e, XS): openCart waits for the cart sheet's finite animations (getAnimations, finished with the AbortError caught) before any press; RED: hold the slide mid-flight and finish it on the first pointerdown, the + press is lost (2/2 locally); GREEN with the wait (4/4)"
+   },
+   "status": "in-progress",
+   "note": "G5 is a follow-on step with no census owner; the R&D record decides between a spec race (the increase clicked before the cart is ready) and a product defect",
+   "evidence": [
+    "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. + is pressed while the cart sheet is still animating in (slideUp 300 ms), so the release lands elsewhere and the click never reaches +; one occurrence in 84 job logs; the CI signature reproduced with a harness. Fix in build in the Claude lane: openCart waits for the sheet's finite animations (assertion unchanged); no branch on origin yet"
+   ]
+  },
+  {
+   "id": "FU-E2E-COVER-SPEC-MARGIN",
+   "title": "Open review notes of V1-FU-E2E-COVER-HELPER-SCROLL (PR #490): the helper spec apps/web/e2e/journey-helpers-covering.spec.ts has a timing margin that missed 1 in 540 under 8 workers on 4 CPUs; a button removed mid-window reads as covered at (0,0); the waits need painted frames",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "V1-FU-E2E-COVER-HELPER-SCROLL round 3 reviews (MINOR spec timing margin; two NITs), RETURN #273 7441251599, 2026-12-05",
+   "rnd": {
     "cluster": null,
     "state": "needed"
    },
    "status": "todo",
-   "note": "G5 is a follow-on step with no census owner; the R&D record decides between a spec race (the increase clicked before the cart is ready) and a product defect"
+   "note": "both lenses CONFIRMED the merged head 31fed3c95 with these open; none blocks the journeys"
   },
   {
    "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",

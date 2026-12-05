@@ -34,7 +34,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: docs | 55 | 10 | 45 |
 | lane: gate | 71 | 5 | 66 |
 | lane: server | 204 | 37 | 167 |
-| lane: web | 157 | 20 | 137 |
+| lane: web | 158 | 20 | 138 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1484,8 +1484,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a... | M2 | in-progress | - | - |
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
-| FU-E2E-F7B-DEPOSIT-PENDING | Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid d... | M2 | todo | - | - |
-| FU-E2E-F9-PLACE-ORDER-COVERED | Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order wa... | M2 | todo | - | - |
+| FU-E2E-F7B-DEPOSIT-PENDING | Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid d... | M2 | in-progress | - | - |
+| FU-E2E-F9-PLACE-ORDER-COVERED | Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order wa... | M2 | in-progress | - | - |
 | FU-L-013 | Stale spec paths after M189 moves; the two moved live specs not yet seen green | M2 | todo | - | - |
 | FU-L-030 | DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove... | M2 | todo | - | - |
 | FU-L-031 | CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase ... | M2 | todo | - | - |
@@ -1518,7 +1518,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CLW-GATEWAY-5XX-UNKNOWN | Money in: a claim's Confirm answered by a gateway error (502, 503, 504) says "Not done" although the payment may have... | M2 | todo | - | - |
 | FU-CLW-UNKNOWN-REREAD-PAYMENTS | Money in: when a claim's Confirm gets no answer, only the claims are read again, so a payment that did land is missin... | M2 | todo | - | - |
 | FU-CONTACT-BIRTHDAY-FIELD | A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already us... | M2 | todo | - | - |
-| FU-E2E-G5-CART-QTY-PHONE | Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed... | M2 | todo | - | - |
+| FU-E2E-COVER-SPEC-MARGIN | Open review notes of V1-FU-E2E-COVER-HELPER-SCROLL (PR #490): the helper spec apps/web/e2e/journey-helpers-covering.s... | M2 | todo | - | - |
+| FU-E2E-G5-CART-QTY-PHONE | Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed... | M2 | in-progress | - | - |
 | FU-GUARD-BRIEFING-BOOKINGS-CARD | The morning briefing bookings scan has no card that can show in v1 after K7, so a quiet business can get an empty bri... | M2 | todo | - | - |
 | FU-L-012 | Accountant box: focus after refused send, unclosable while sending, 503 wording | M2 | todo | - | - |
 | FU-L-024 | Service-worker cache names bumped by hand (sw.js hardening) | M2 | todo | - | - |
@@ -3394,7 +3395,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-310 of 348 packets left.
+311 of 349 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
