@@ -56,7 +56,7 @@ export function DueObligationsPanel({ businessId, onDischarge, dischargeDisabled
    * The business on screen now (repair round 4): a re-read started for another business (a Done that ended after
    * a switch) does nothing, so it never drops this business's read or leaves the panel loading.
    */
-  const currentBusiness = useRef(businessId);
+  const currentBusiness = useRef<string | null>(businessId);
   const current = loaded && loaded.businessId === businessId ? loaded : null;
   const loading = current === null;
   const items = current?.items ?? [];
@@ -66,6 +66,17 @@ export function DueObligationsPanel({ businessId, onDischarge, dischargeDisabled
   useEffect(() => {
     currentBusiness.current = businessId;
   }, [businessId]);
+
+  /**
+   * FU-WEB-TODAY-DUE-PERMISSION: Today unmounts the panel when the business changes until the new business's
+   * operations level is known. A Done still in flight in the unmounted panel then re-reads for no business.
+   */
+  useEffect(
+    () => () => {
+      currentBusiness.current = null;
+    },
+    [],
+  );
 
   const load = useCallback(async () => {
     if (!businessId || currentBusiness.current !== businessId) return;

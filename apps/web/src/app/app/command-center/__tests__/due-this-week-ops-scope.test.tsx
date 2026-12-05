@@ -17,7 +17,7 @@
  * toaster are stubbed. Every read not under test answers 503.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import { GenomeProvider } from "@/contexts/genome-context";
 import type { CommandItem, DueObligation } from "@/lib/api/command";
 
