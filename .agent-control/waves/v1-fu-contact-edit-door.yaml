@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-contact-edit-door"
+reviewed_head: "e37687b6f4419091316efcbc1105124f223d0c0d"
+control_room_issue: 273
+packets:
+  - "V1-FU-CONTACT-EDIT-DOOR"
+return_comments:
+  - 7436409864
+reviews:
+  - reviewer_id: "claude-ced-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e37687b6f4419091316efcbc1105124f223d0c0d"
+  - reviewer_id: "claude-ced-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e37687b6f4419091316efcbc1105124f223d0c0d"

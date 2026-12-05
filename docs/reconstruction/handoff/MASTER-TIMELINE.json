@@ -1,29 +1,29 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
+ "main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
  "totals": {
-  "packets": 1177,
-  "left": 841,
-  "ready": 208
+  "packets": 1199,
+  "left": 863,
+  "ready": 210
  },
  "milestones": [
   {
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
-    "earliest": "2026-12-09",
-    "latest": "2026-12-16"
+    "earliest": "2026-12-10",
+    "latest": "2026-12-18"
    },
    "packets": 342,
-   "left": 60,
-   "points_left": 86,
+   "left": 61,
+   "points_left": 89,
    "readiness": {
-    "done": 282,
-    "in flight": 15,
+    "done": 281,
+    "in flight": 16,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
-    "waits on earlier packets": 21,
-    "ready to code": 23
+    "waits on earlier packets": 22,
+    "ready to code": 22
    },
    "left_without_deterministic_dod": 18,
    "left_without_record": 12,
@@ -33,30 +33,30 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2026-12-22",
-    "latest": "2027-01-19"
+    "earliest": "2026-12-24",
+    "latest": "2027-01-23"
    },
-   "packets": 315,
-   "left": 281,
-   "points_left": 261.5,
+   "packets": 337,
+   "left": 302,
+   "points_left": 276,
    "readiness": {
-    "done": 34,
-    "in flight": 21,
-    "waits on an owner answer": 3,
-    "design or decision first (provisional)": 108,
-    "waits on earlier packets": 12,
-    "ready to code": 137
+    "done": 35,
+    "in flight": 24,
+    "waits on an owner answer": 1,
+    "design or decision first (provisional)": 126,
+    "waits on earlier packets": 11,
+    "ready to code": 140
    },
-   "left_without_deterministic_dod": 122,
-   "left_without_record": 133,
+   "left_without_deterministic_dod": 141,
+   "left_without_record": 148,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-04",
-    "latest": "2027-04-24"
+    "earliest": "2027-02-05",
+    "latest": "2027-04-28"
    },
    "packets": 186,
    "left": 177,
@@ -77,8 +77,8 @@
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
-    "earliest": "2027-03-22",
-    "latest": "2027-08-04"
+    "earliest": "2027-03-24",
+    "latest": "2027-08-08"
    },
    "packets": 192,
    "left": 186,
@@ -99,8 +99,8 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-03",
-    "latest": "2027-09-25"
+    "earliest": "2027-04-05",
+    "latest": "2027-09-29"
    },
    "packets": 142,
    "left": 137,
@@ -126,6 +126,58 @@
   "unplaced_phase": []
  },
  "packets": [
+  {
+   "milestone": "M1",
+   "wave": 0,
+   "id": "CATALOG-1",
+   "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "L",
+   "priority": "P0",
+   "kind": "consolidated",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-A3",
+    "W11-OWNER-HELPER-D11"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "hubs",
+    "storelisting"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: core",
+    "server: templates",
+    "web: /app/commerce",
+    "web: /app/settings",
+    "web: /app/store",
+    "web: /book",
+    "web: shared"
+   ],
+   "journeys": [
+    "B",
+    "G"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S4",
+    "SWP-STORE-FRAME",
+    "TOF-TIER-PRICING-WEB"
+   ],
+   "unlocks_all": 115
+  },
   {
    "milestone": "M1",
    "wave": 0,
@@ -1257,46 +1309,6 @@
   {
    "milestone": "M1",
    "wave": 0,
-   "id": "TOF-TIER-PRICING-WEB",
-   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "M",
-   "priority": "P2",
-   "kind": "kept",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "TOF-TIER-PRICING-ROUTES",
-    "CATALOG-1",
-    "MOUNT-QUOTES",
-    "KEY-PASTE-BOX"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "web: /app/commerce",
-    "web: /app/finance",
-    "web: shared"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S6"
-   ],
-   "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
    "id": "RR-INDEX-COVERAGE-REPORT",
    "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
    "source": "V1-PLAN-RECUT",
@@ -1746,6 +1758,48 @@
   {
    "milestone": "M1",
    "wave": 1,
+   "id": "TOF-TIER-PRICING-WEB",
+   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "kind": "kept",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "TOF-TIER-PRICING-ROUTES",
+    "CATALOG-1",
+    "MOUNT-QUOTES",
+    "KEY-PASTE-BOX"
+   ],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "web: /app/commerce",
+    "web: /app/finance",
+    "web: shared"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S6"
+   ],
+   "unlocks_all": 51
+  },
+  {
+   "milestone": "M1",
+   "wave": 1,
    "id": "RR-ARCH-SCAN-CI",
    "title": "CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an owner ruling)",
    "source": "V1-PLAN-RECUT",
@@ -2010,6 +2064,7 @@
     "SWEEP-RERUN-S3"
    ],
    "unmet_deps": [
+    "CATALOG-1",
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
@@ -2862,7 +2917,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -2902,59 +2957,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 154
-  },
-  {
-   "milestone": "M1",
-   "wave": null,
-   "id": "CATALOG-1",
-   "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "L",
-   "priority": "P0",
-   "kind": "consolidated",
-   "status": "done",
-   "readiness": "done",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-A3",
-    "W11-OWNER-HELPER-D11"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "hubs",
-    "storelisting"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: core",
-    "server: templates",
-    "web: /app/commerce",
-    "web: /app/settings",
-    "web: /app/store",
-    "web: /book",
-    "web: shared"
-   ],
-   "journeys": [
-    "B",
-    "G"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S4",
-    "SWP-STORE-FRAME",
-    "TOF-TIER-PRICING-WEB"
-   ],
-   "unlocks_all": 115
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -2989,7 +2992,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -3570,7 +3573,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 156
+   "unlocks_all": 157
   },
   {
    "milestone": "M1",
@@ -3619,7 +3622,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 156
+   "unlocks_all": 157
   },
   {
    "milestone": "M1",
@@ -4088,7 +4091,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -4255,7 +4258,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 190
+   "unlocks_all": 191
   },
   {
    "milestone": "M1",
@@ -4510,7 +4513,9 @@
     "SWP-SERVICE-DEPOSIT",
     "CATALOG-1"
    ],
-   "unmet_deps": [],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
    "owner_questions": [],
    "decisions": [
     "coawrite",
@@ -4823,7 +4828,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 155
+   "unlocks_all": 156
   },
   {
    "milestone": "M1",
@@ -4860,7 +4865,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -5435,7 +5440,8 @@
     "OWNER-ALERTS-SERVER"
    ],
    "unmet_deps": [
-    "VAT-BASICS"
+    "VAT-BASICS",
+    "CATALOG-1"
    ],
    "owner_questions": [],
    "decisions": [
@@ -7309,7 +7315,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -7568,10 +7574,11 @@
     "J"
    ],
    "unlocks_direct": [
+    "CATALOG-1",
     "SWEEP-RERUN-S4",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -8624,7 +8631,8 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json"
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
    ],
    "areas": [
     "server: core",
@@ -8990,7 +8998,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 160
+   "unlocks_all": 161
   },
   {
    "milestone": "M1",
@@ -9916,7 +9924,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 155
   },
   {
    "milestone": "M1",
@@ -10202,7 +10210,8 @@
     "D-13"
    ],
    "records": [
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md"
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
    ],
    "areas": [
     "server: finance",
@@ -12096,9 +12105,10 @@
     "J"
    ],
    "unlocks_direct": [
+    "CATALOG-1",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 159
+   "unlocks_all": 160
   },
   {
    "milestone": "M1",
@@ -13519,6 +13529,7 @@
     "QUICK-SALE-SERVER"
    ],
    "unmet_deps": [
+    "CATALOG-1",
     "CLAIM-LOOP",
     "VAT-BASICS"
    ],
@@ -13679,7 +13690,37 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-H1-F1-REGRESSION",
+   "title": "Journey steps H1 and F1 red at main 4fb162609 (run 47450606132) after passing at 9f1b0189a (run 47375787172): F1 desktop is a test race in the spec; H1 is the reports range read as UTC days (server, FU-REPORTS-ZONED-RANGE-SERVER), red for a run that reaches it after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -13878,9 +13919,39 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md"
+   ],
    "areas": [
     "lane: both"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-REPORTS-ZONED-RANGE-SERVER",
+   "title": "The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live journey H1)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -13949,14 +14020,12 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "ready to code",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-AUDIT-ADMIN-R0-FIXTURE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-O-CORTEX-AUDIT-ADMIN-SCOPE.md"
@@ -14023,6 +14092,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-CLAIM-LOOP-CHECK-REDO",
+   "title": "After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names the web half as missing); keep it PARTIAL while DECIMALS-SERVER, which CLAIM-LOOP depends on, is open, so CLAIM-LOOP cannot read done ahead of it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-DOCS-P29-ORPHAN-COMMITS",
    "title": "Earlier commits of the docs branches for waves P29 and P30 and of the phase-6 designs branch to be purged from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one), or accept",
    "source": "WORK-LEDGER follow_ups",
@@ -14049,6 +14144,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-E2E-B1-KEY-DISABLED-PHONE",
+   "title": "Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product's row did not contain the expected text; it passed on desktop and in the ai-disabled job, and was green at run 47375787172",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-E4-PRIVATE-FINDING-1",
    "title": "A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24)",
    "source": "WORK-LEDGER follow_ups",
@@ -14065,6 +14186,34 @@
    "owner_questions": [],
    "decisions": [],
    "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
+   "title": "Expenses and bills stored at 00:00 UTC of their calendar day read as the previous day in any zoned read (expenses.service.ts:150-155)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
    "areas": [
     "lane: server"
    ],
@@ -14161,14 +14310,12 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-IA012-HUMAN-ROUTE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -15469,8 +15616,8 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
-   "title": "SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main in the step census and re-do the check (VERIFIED if journey step G7 is green at both widths, else PARTIAL naming what is red)",
+   "id": "FU-QUICK-SALE-WEB-JOURNEY-L-RECORD",
+   "title": "QUICK-SALE-WEB carries a PARTIAL check recorded before its merge: after its wave merges, record a live run on main in the step census and re-do the check (VERIFIED if journey L, L1 to L7, is green at both widths, else PARTIAL naming what is red). L3 needs V1-QUICK-SALE-SERVER (#273 7436681134); L5 needs a web fix: Money in lists only hand-recorded payments (isManualPayment), so a quick sale's payment is not shown",
    "source": "WORK-LEDGER follow_ups",
    "lane": "docs",
    "size": "XS",
@@ -15487,6 +15634,34 @@
    "records": [],
    "areas": [
     "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-REPORTS-ASOF-ZONED",
+   "title": "A date-only asOf on the balance sheet and AR/AP aging is read as 00:00 UTC instead of the business-zone day (reports.controller.ts, about lines 110 to 170)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
+   ],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -15898,52 +16073,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "SWP-STORE-FRAME",
-   "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P1",
-   "kind": "kept",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "CATALOG-1",
-    "NAV-A1",
-    "NAV-A3"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "framing"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-FILE-ROUTES.json",
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "G"
-   ],
-   "unlocks_direct": [
-    "KP2-PORTAL-EMBED-WEB",
-    "KP2-PORTAL-PAUSE-PREVIEW-WEB"
-   ],
-   "unlocks_all": 6
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "WEB-RUNTIME-ADVISORY-FLOORS",
    "title": "Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed versions; raise them and pin the floors with a deterministic spec (re-cut of P378a)",
    "source": "WORK-LEDGER follow_ups",
@@ -16076,6 +16205,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-BRANCH-P41-CENSUS-DELETE",
+   "title": "The superseded branch docs/v1-docs-p41-census (2d287cb26) is still on the remote: the cloud session could not delete it (its proxy refuses ref deletion); the owner or a local session deletes it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-CAL-DRAWER-REFRESH",
    "title": "Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload",
    "source": "WORK-LEDGER follow_ups",
@@ -16154,6 +16309,58 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-CED-LATE-CLOSE-TEST",
+   "title": "Contact edit: the guards that let each door close only its own edit (the panel door and the page header door) have no test; a test per door holds that a form opened after Cancel is not closed by the earlier edit's late re-read",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CED-LINK-SCHEME",
+   "title": "Contact links: when a link is changed, accept only web addresses (http and https), as the refusal message already says; and check the scheme where a stored link is shown, since stored rows can come from imports or the API",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-CED-SERVER-CLEAR-INTERNAL-NOTE",
    "title": "The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an empty value for it, as for the other optional fields",
    "source": "WORK-LEDGER follow_ups",
@@ -16198,6 +16405,110 @@
    "records": [],
    "areas": [
     "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CLW-DISMISS-NETWORK-COPY",
+   "title": "Money in: a claim's Not yet with no answer shows the transport's raw message: say plainly that the result is unknown and the list was read again",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CLW-GATEWAY-5XX-UNKNOWN",
+   "title": "Money in: a claim's Confirm answered by a gateway error (502, 503, 504) says \"Not done\" although the payment may have been recorded: use the \"could not tell\" wording for those as for no answer (a retry replays and records nothing twice)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CLW-UNKNOWN-REREAD-PAYMENTS",
+   "title": "Money in: when a claim's Confirm gets no answer, only the claims are read again, so a payment that did land is missing from the hand-recorded list until the next load: read both again, as the success path does",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CONTACT-BIRTHDAY-FIELD",
+   "title": "A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already use a stored birthday",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -17493,6 +17804,188 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-QSW-11B-COMMENT",
+   "title": "Quick sale test QSW-11b: its comment names the wrong figures and its prices do not round, so the rounding control does not test rounding half away from zero: correct the comment and use a case that rounds (for example 15% on 4.10)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QSW-HIDDEN-QTY-REASON",
+   "title": "Quick sale: a refused quantity in a row the search has filtered out of view leaves Complete sale disabled with no visible reason: show a summary line, or check only the shown and picked rows",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QSW-RATE-STALE",
+   "title": "Quick sale: the business tax rate is read once per mount, so a rate changed while the screen is open makes the total shown differ from the one recorded (the receipt shows the server's): re-read the rate before the press, or say on the receipt that the total changed",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QSW-SWITCH-MIDSEND",
+   "title": "Quick sale: a business switch while a sale is being sent remounts the form, so a sale the first business recorded shows no receipt or message and could be rung up again: keep the form, or show a notice, until the answer arrives",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QSW-TAX-COMMENT",
+   "title": "Quick sale: the page comment and the QSW-13 title say the business tax rate is withheld from a member without revenue read; it is not (every member reads it): say \"absent or unreadable\"",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QUOTE-EDIT-DRAFTS-ONLY",
+   "title": "Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit on sent and rejected quotes",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER",
+   "title": "A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure requested) is refused with a plain reason; the draft stays editable",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-REVIEW-REQUEST-CONSENT",
    "title": "Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review request needs consent",
    "source": "WORK-LEDGER follow_ups",
@@ -17732,6 +18225,32 @@
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-STORE-STOCK-COUNT-LOW-ONLY",
+   "title": "The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line at the cap says \"No more in stock\"",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
    "priority": "P2",
    "kind": "follow-up",
    "status": "todo",
@@ -21296,8 +21815,8 @@
    "size": "M",
    "priority": "P1",
    "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
+   "status": "in-progress",
+   "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
@@ -21329,6 +21848,54 @@
    ],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 1,
+   "id": "SWP-STORE-FRAME",
+   "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "kept",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "CATALOG-1",
+    "NAV-A1",
+    "NAV-A3"
+   ],
+   "unmet_deps": [
+    "CATALOG-1"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "framing"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-FILE-ROUTES.json",
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "G"
+   ],
+   "unlocks_direct": [
+    "KP2-PORTAL-EMBED-WEB",
+    "KP2-PORTAL-PAUSE-PREVIEW-WEB"
+   ],
+   "unlocks_all": 6
   },
   {
    "milestone": "M2",
@@ -22462,6 +23029,32 @@
    ],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+   "title": "SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main in the step census and re-do the check (VERIFIED if journey step G7 is green at both widths, else PARTIAL naming what is red)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
    ],
    "journeys": [],
    "unlocks_direct": [],

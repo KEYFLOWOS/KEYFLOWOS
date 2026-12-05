@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "fee929c61b728dcf38c2814a75326c13187f9410",
-  "main_commit_date": "2026-12-04T23:03:59Z",
+  "main_sha": "a1a98ec088e0de815a00f2882ed0260c54b39dd8",
+  "main_commit_date": "2026-12-05T11:40:34Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -56,19 +56,19 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 287,
-    "points": 427,
-    "pct_by_points": 74.8
+    "packets": 286,
+    "points": 424,
+    "pct_by_points": 74.3
    },
    "in-progress": {
-    "packets": 17,
-    "points": 26,
-    "pct_by_points": 4.6
+    "packets": 19,
+    "points": 31,
+    "pct_by_points": 5.4
    },
    "todo": {
-    "packets": 92,
-    "points": 117.5,
-    "pct_by_points": 20.6
+    "packets": 91,
+    "points": 115.5,
+    "pct_by_points": 20.2
    }
   },
   "by_step": {
@@ -97,8 +97,8 @@
     "total": 149
    },
    "4": {
-    "done": 44,
-    "in-progress": 3,
+    "done": 43,
+    "in-progress": 4,
     "todo": 6,
     "total": 53
    },
@@ -110,8 +110,8 @@
    },
    "6": {
     "done": 29,
-    "in-progress": 5,
-    "todo": 6,
+    "in-progress": 6,
+    "todo": 5,
     "total": 40
    },
    "7": {
@@ -135,26 +135,27 @@
     "total": 87
    },
    "launch": {
-    "done": 195,
-    "in-progress": 15,
+    "done": 194,
+    "in-progress": 16,
     "todo": 45,
     "total": 255
    },
    "follow-on": {
     "done": 5,
-    "in-progress": 2,
-    "todo": 47,
+    "in-progress": 3,
+    "todo": 46,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 50,
+   "prior-status-file": 49,
    "code-commit-subject+verified": 124,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-subject": 10,
-   "code-commit-one-side+verified": 1,
+   "code-commit-one-side+verified+journey-red": 1,
    "code-commit-subject+not_found": 1,
+   "code-commit-subject+verified+journey-red": 1,
    "prior-status-file+partial": 2,
    "code-commit-subject+partial": 8,
    "code-commit-one-side+partial": 6,
@@ -173,8 +174,8 @@
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
    "RR-KEY-SAFETY-POLICY"
   ],
-  "todo_with_dependencies_met": 59,
-  "todo_with_dependencies_met_launch": 24,
+  "todo_with_dependencies_met": 58,
+  "todo_with_dependencies_met_launch": 23,
   "stalled_ready": 22,
   "stalled_ready_launch": 10
  },
@@ -255,18 +256,6 @@
    "on_critical_path": false,
    "unblocks": 7,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
    "stalled": false
   },
   {
@@ -965,18 +954,6 @@
    "on_critical_path": false,
    "unblocks": 7,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
    "stalled": false
   },
   {
@@ -2595,18 +2572,21 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "done",
-   "derived_from": "code-commit-one-side+verified",
+   "status": "in-progress",
+   "derived_from": "code-commit-one-side+verified+journey-red",
    "uncertain": false,
    "evidence": [
     "c184f0cc"
+   ],
+   "journey_red": [
+    "B1"
    ],
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
    ],
    "title": "Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launch counts once; a template applies once",
-   "deps_met": null
+   "deps_met": true
   },
   {
    "id": "SWP-STORE-FRAME",
@@ -2627,7 +2607,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -2659,9 +2639,19 @@
    "lane": "web",
    "track": "follow-on",
    "status": "in-progress",
-   "derived_from": "prior-status-file+partial",
+   "derived_from": "code-commit-subject+verified+journey-red",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e4a170ec",
+    "c03feb45",
+    "5ec88977"
+   ],
+   "via": [
+    "wave:v1-sales-orders-tab"
+   ],
+   "journey_red": [
+    "L5"
+   ],
    "depends_on": [
     "MOUNT-QUOTES",
     "SWP-STORE-OPS-WEB",
@@ -3803,8 +3793,8 @@
    "size": "M",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "in-progress",
+   "derived_from": "prior-status-file+partial",
    "uncertain": false,
    "evidence": [],
    "depends_on": [
@@ -4094,7 +4084,7 @@
     "KEY-PASTE-BOX"
    ],
    "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "deps_met": true
+   "deps_met": false
   },
   {
    "id": "SWEEP-RERUN-S6",
