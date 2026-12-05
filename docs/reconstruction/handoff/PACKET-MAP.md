@@ -33,8 +33,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 53 | 9 | 44 |
 | lane: gate | 69 | 5 | 64 |
-| lane: server | 201 | 37 | 164 |
-| lane: web | 135 | 18 | 117 |
+| lane: server | 202 | 37 | 165 |
+| lane: web | 138 | 18 | 120 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1350,6 +1350,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-097 | The onboarding completion path catches a blueprint error inside its own transaction (M193 follow-up 5) | M2 | todo | - | - |
 | FU-L-100 | Side effects of a write made inside a caller's transaction fire before that transaction commits (M193 follow-up) | M2 | todo | - | - |
 | FU-PIPELINE-STEP-LOG-PERSIST | The KEY query pipeline step logs (STEP_*) carry no businessId, so the event service refuses them and they are never s... | M2 | todo | - | - |
+| FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER | A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure req... | M2 | todo | - | - |
 | FU-REVIEW-REQUEST-CONSENT | Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review re... | M2 | todo | - | - |
 | FU-SLOT-LOCK-WAIT-TIMEOUT | booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A se... | M2 | todo | - | - |
 | FU-SOCIAL-PUBLISHED-ON-ALL-FAILED | The post.published event fires when every channel of a social post failed, so listeners treat a failed post as published | M2 | todo | - | - |
@@ -1500,6 +1501,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CAL-DRAWER-REFRESH | Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload | M2 | todo | - | - |
 | FU-CED-CREATE-WHATSAPP-AUTOFILL | The create door fills the WhatsApp number from the phone without saying so. The edit door now changes both when they ... | M2 | todo | - | - |
 | FU-CED-DRAWER-ANIMATION-PHONE | The record detail drawer chooses its opening animation the way the contact form did before its phone-width fix (the f... | M2 | todo | - | - |
+| FU-CONTACT-BIRTHDAY-FIELD | A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already us... | M2 | todo | - | - |
 | FU-GUARD-BRIEFING-BOOKINGS-CARD | The morning briefing bookings scan has no card that can show in v1 after K7, so a quiet business can get an empty bri... | M2 | todo | - | - |
 | FU-L-012 | Accountant box: focus after refused send, unclosable while sending, 503 wording | M2 | todo | - | - |
 | FU-L-024 | Service-worker cache names bumped by hand (sw.js hardening) | M2 | todo | - | - |
@@ -1515,11 +1517,13 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-103 | Web error reporting re-cut (sweep S3, old P323): the web Sentry setup never runs; re-cut from main with replay off an... | M2 | todo | - | - |
 | FU-MONEY-TILES-REFUSED-ZERO | Money > Overview: Cash Balance, Overdue and Net Profit still show "TTD 0" on a refused or failed read (older than M22... | M2 | todo | - | - |
 | FU-QES-TODAY-DRAWER-OPEN-QUOTE | The Today record drawer's "Open in Quotes" switches to the Quotes tab and does not open the quote: open the quote it ... | M2 | todo | - | - |
+| FU-QUOTE-EDIT-DRAFTS-ONLY | Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit o... | M2 | todo | - | - |
 | FU-SOT-FAILED-READ-EMPTY-LIST | A failed orders read is shown as an empty list ("No orders found") on the store page and on Sales > Orders: show a fa... | M2 | todo | - | - |
 | FU-SOT-STALE-ROWS-ON-SWITCH | The store orders list keeps the previous business's rows after a business switch made in another browser tab, until t... | M2 | todo | - | - |
 | FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE | The store orders list offers its write actions (status change, cancel, refund) to a member without the scope for them... | M2 | todo | - | - |
 | FU-SOW-FULFILMENT-STATUS-SET | The client fulfilment view keeps every timeline entry: align it with the server's fulfilment status set and pin it wi... | M2 | todo | - | - |
 | FU-STORE-DETAIL-STEPPER-CAP | Public store product detail page: stepper and add are not capped at stock (the cart and card are) | M2 | todo | - | - |
+| FU-STORE-STOCK-COUNT-LOW-ONLY | The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line a... | M2 | todo | - | - |
 | FU-BPM-ORDER-DETAILS-NOOPENER | The booking confirmation order-details button opens a new tab without noopener; the "business will send you an invoic... | M2 | todo | - | - |
 | FU-CAL-CANCEL-QUESTION | Calendar drawer: the cancel question keeps its earlier choice across close and reopen of the same booking, and render... | M2 | todo | - | - |
 | FU-CATALOG-GAPS-MINORS | Catalog-gaps minors: Edit on store-listing services; the store-listing create path and staffIds; the staff-link updat... | M2 | todo | - | - |
@@ -3365,7 +3369,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-285 of 319 packets left.
+289 of 323 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

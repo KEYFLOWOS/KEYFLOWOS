@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "019ee37e2de0082359a7d931764cbc0014f16614",
+ "main_sha": "39408374c55201434b493a165deb423b44abc570",
  "totals": {
-  "packets": 1181,
-  "left": 845,
-  "ready": 208
+  "packets": 1185,
+  "left": 849,
+  "ready": 209
  },
  "milestones": [
   {
@@ -36,19 +36,19 @@
     "earliest": "2026-12-24",
     "latest": "2027-01-21"
    },
-   "packets": 319,
-   "left": 285,
-   "points_left": 265.5,
+   "packets": 323,
+   "left": 289,
+   "points_left": 268.5,
    "readiness": {
     "done": 34,
     "in flight": 24,
-    "waits on an owner answer": 3,
-    "design or decision first (provisional)": 110,
+    "waits on an owner answer": 1,
+    "design or decision first (provisional)": 115,
     "waits on earlier packets": 11,
-    "ready to code": 137
+    "ready to code": 138
    },
-   "left_without_deterministic_dod": 124,
-   "left_without_record": 133,
+   "left_without_deterministic_dod": 128,
+   "left_without_record": 137,
    "max_depth": 8
   },
   {
@@ -14007,14 +14007,12 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "ready to code",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-AUDIT-ADMIN-R0-FIXTURE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-O-CORTEX-AUDIT-ADMIN-SCOPE.md"
@@ -14247,14 +14245,12 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-IA012-HUMAN-ROUTE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -16320,6 +16316,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-CONTACT-BIRTHDAY-FIELD",
+   "title": "A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already use a stored birthday",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-EBUSY-SUPERVISOR-HARNESS",
    "title": "A proof supervisor failure (exit 2, or spawn E2BIG) is labelled VACUOUS when it should be HARNESS",
    "source": "WORK-LEDGER follow_ups",
@@ -17607,6 +17629,58 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-QUOTE-EDIT-DRAFTS-ONLY",
+   "title": "Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit on sent and rejected quotes",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER",
+   "title": "A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure requested) is refused with a plain reason; the draft stays editable",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-REVIEW-REQUEST-CONSENT",
    "title": "Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review request needs consent",
    "source": "WORK-LEDGER follow_ups",
@@ -17846,6 +17920,32 @@
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-STORE-STOCK-COUNT-LOW-ONLY",
+   "title": "The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line at the cap says \"No more in stock\"",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
    "priority": "P2",
    "kind": "follow-up",
    "status": "todo",

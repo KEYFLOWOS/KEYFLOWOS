@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "019ee37e2de0082359a7d931764cbc0014f16614"
+  "v1_main_sha": "39408374c55201434b493a165deb423b44abc570"
  },
  "actions": {
   "claude": {
@@ -187,13 +187,6 @@
     "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo"
    },
    {
-    "id": "OQ-AUDIT-ADMIN-R0-FIXTURE",
-    "blocks": [
-     "FU-AUDIT-DECISIONS-ADMIN-SCOPE"
-    ],
-    "default": "restrictive until ruled: the packet does not start and the four census rows stay open. Recommended answer: yes to both: that one fixture line only, with an r0_register AMEND row citing the ruling, reviewed like code, and proof:release0 run by the packet; and yes to the new manifest, which adds proof and edits no existing evidence"
-   },
-   {
     "id": "OQ-E3-01",
     "blocks": [
      "H1-E3-DISPATCH-SCHEMA",
@@ -244,20 +237,6 @@
     "default": "Only when configured; listed in both starter tables."
    },
    {
-    "id": "OQ-IA012-HUMAN-ROUTE",
-    "blocks": [
-     "FU-IA012-HUMAN-ROUTE-UNPINNED"
-    ],
-    "default": "phone-voice outbound is the human-called route"
-   },
-   {
-    "id": "OQ-IA012-LOOP-SENDS",
-    "blocks": [
-     "IA-012-B"
-    ],
-    "default": "pin in Packet B"
-   },
-   {
     "id": "OQ-RND-P-01",
     "blocks": [
      "FU-KEY-DIRECT-GATEWAY-METERING"
@@ -302,27 +281,14 @@
    "OQ-ALB-02",
    "OQ-ALB-03",
    "OQ-ALIAS2-02",
-   "OQ-BPM-PAYLINK-HOSTS",
-   "OQ-CONTACT-BIRTHDAY-FIELD",
    "OQ-E3-04",
    "OQ-E3-05",
    "OQ-GENOME-F7",
-   "OQ-GUARD-BRIEFING-CARD",
-   "OQ-IDENTITY-RACE-WAIT",
    "OQ-KMA-01",
    "OQ-KMA-02",
    "OQ-KMA-03",
    "OQ-KMA-04",
-   "OQ-KPB-NEXT-DAY",
    "OQ-PROOF-MUTATED-TIMEOUT",
-   "OQ-QUOTE-EDIT-AFTER-SEND",
-   "OQ-QUOTE-SEND-REMOVED-CUSTOMER",
-   "OQ-R0-RACE-BARRIER-MECHANICS",
-   "OQ-SALES-ORDERS-WRITE-ACTIONS",
-   "OQ-SOW-ORDER-CURRENCY",
-   "OQ-STORE-STOCK-COUNT",
-   "OQ-TG18C-TITLE-MANIFEST",
-   "OQ-TLP-D11-BOUND",
    "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
   "no_default": [
@@ -699,6 +665,11 @@
     "state": "not_needed"
    },
    {
+    "id": "FU-CONTACT-BIRTHDAY-FIELD",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-EBUSY-SUPERVISOR-HARNESS",
     "priority": "P2",
     "state": "needed"
@@ -779,6 +750,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-QUOTE-EDIT-DRAFTS-ONLY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-REVIEW-REQUEST-CONSENT",
     "priority": "P2",
     "state": "needed"
@@ -825,6 +806,11 @@
    },
    {
     "id": "FU-STORE-DETAIL-STEPPER-CAP",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-STORE-STOCK-COUNT-LOW-ONLY",
     "priority": "P2",
     "state": "needed"
    },
@@ -1193,7 +1179,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 25,
-  "follow_ups_todo": 218,
-  "owner_open": 63
+  "follow_ups_todo": 222,
+  "owner_open": 47
  }
 }
