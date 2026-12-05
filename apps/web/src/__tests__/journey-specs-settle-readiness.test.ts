@@ -38,6 +38,18 @@ const SWALLOW = /\bcatch\b|\btry\b|toPass\(|\.then\(/;
 /** In a readiness helper: anything that could skip a wait (an early return, a condition) or swallow its failure. */
 const SKIP_OR_SWALLOW = /\breturn\b|\bif\s*\(|\btry\b|\bcatch\b/;
 
+/** In a readiness helper: a short-circuit or a ternary, which can skip a wait as an `if (` would. */
+const SHORT_CIRCUIT = /&&|\|\||\?\s*[^.\s]/;
+
+/** An expect that is not awaited: it floats, and the read after it runs on whatever is drawn. */
+const UNAWAITED_EXPECT = /(?<!await )\bexpect\(/;
+
+/**
+ * In a step's slice: a wrapper that runs an awaited wait without being awaited itself (an un-awaited test.step, an
+ * async IIFE, a `void`ed call, Promise.allSettled or race). A bare `void` is not matched: pickItem's `Promise<void>`.
+ */
+const FLOATING_WRAPPER = /(?<!await )test\.step\(|\bvoid\s+[\w(]|(?<!await )\(async\b|allSettled|\brace\(/;
+
 /** A journeys source with its comments removed (a wait named only in a comment does not count). */
 function code(file: string): string {
   return fs
@@ -87,6 +99,8 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
       expect(body).toMatch(/await expect\(/);
       expect(body, `${name} must fail, not pass, when the screen never loads`).not.toMatch(/\.catch\(/);
       expect(body, `${name}: no early return, condition, try or catch can skip or swallow a wait`).not.toMatch(SKIP_OR_SWALLOW);
+      expect(body, `${name}: no short-circuit or ternary can skip a wait`).not.toMatch(SHORT_CIRCUIT);
+      expect(body, `${name}: every expect is awaited`).not.toMatch(UNAWAITED_EXPECT);
       expect(body).not.toMatch(/waitForTimeout|setTimeout|toPass\(|expect\.soft/);
       expect(body, `${name} keeps the configured expect timeout`).not.toMatch(/timeout\s*:/);
     });
@@ -158,14 +172,14 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp }> = [
     id: "C6 raw labels on each customer tab (absences)",
     file: "c-customer.spec.ts",
     read: "const text = await page.locator(\"body\").innerText();\n      for (const m of text.match(/\\b[A-Z][a-z]+\\.[A-Z][a-z]+\\b/g)",
-    wait: /getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[\s\S]*?toBeVisible\(\)[\s\S]*?getByText\(\/\^Loading\\b[\s\S]*?toHaveCount\(0\)[\s\S]*?getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
+    wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\([^;]*getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\([^;]*getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
   },
   { id: "C7 trash's Contacts filter (branch)", file: "c-customer.spec.ts", read: "if (await contacts.count()) await contacts.first().click();", wait: /await expect\(contacts\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
   { id: "D rowOf (branch on a structural row)", file: "d-quote-deposit.spec.ts", read: "if (await structural.count()) return structural.last();", wait: /await expect\(page\.getByText\(text\)[\s\S]*?\.toBeVisible\(\)/ },
   { id: "F1 Your page shares /book/<slug> (branch, and an absence)", file: "f-bookings.spec.ts", read: "if (await share.count()) {", wait: /await expectYourPageLoaded\(page\)/ },
   { id: "G1 the store's cards (counted)", file: "g-sell-online.spec.ts", read: "const cards = await cardTexts(shop, product.name);", wait: /await expectStorePageLoaded\(shop\)/ },
   { id: "G10 no unearned badge (absence)", file: "g-sell-online.spec.ts", read: 'const unearned = ["Verified Business"', wait: /await expectStorePageLoaded\(shop\)/ },
-  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
+  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
   { id: "I openToday (I1 count, I5 and I6 absences)", file: "i-today.spec.ts", read: "const blockHeading = main.getByRole(\"heading\")", wait: /await expectTodayLoaded\(page\)/ },
   { id: "I4 Money > Overview's figures", file: "i-today.spec.ts", read: "const overviewText =", wait: /await expectMoneyOverviewLoaded\(page\)/ },
   { id: "J4 the Team screen's Members tab (branch)", file: "j-team.spec.ts", read: "if (await membersTab.count()) await membersTab.first().click();", wait: /await expect\(membersTab\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
@@ -173,7 +187,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp }> = [
   { id: "K openToday (doors counted, absences)", file: "k-key.spec.ts", read: "async function todayDrawerClosed", wait: /await expectTodayLoaded\(page\)/ },
   { id: "K1 Today under KEY_DISABLED (absence)", file: "k-key.spec.ts", read: "const findings = await keyUiFindings(page);\n        const paste", wait: /if \(path === "\/app\/command-center"\) await expectTodayLoaded\(page\)/ },
   { id: "smoke: no KEY UI on Today (absence)", file: "smoke.spec.ts", read: "const findings = await keyUiFindings(page);", wait: /await expectTodayLoaded\(page\)/ },
-  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
+  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/ },
   { id: "L pickItem's search box (branch)", file: "l-quick-sale.spec.ts", read: "if (await search.count()) await search.first().fill(item.name);", wait: /await expect\(search\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/ },
 ];
 
@@ -183,6 +197,7 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
       const between = beforeRead(file, read);
       expect(between, `${file}: ${id} waits for its screen before it reads`).toMatch(wait);
       expect(between, `${file}: ${id}: nothing between the navigation and the read is caught`).not.toMatch(SWALLOW);
+      expect(between, `${file}: ${id}: no un-awaited wrapper (test.step, async IIFE, void) around the wait`).not.toMatch(FLOATING_WRAPPER);
     });
   }
 
@@ -200,6 +215,8 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
     expect(body).toMatch(/getByRole\("tab"\)[\s\S]*?toBeVisible\(\)[\s\S]*?Generating your[\s\S]*?toHaveCount\(0\)/);
     expect(body).not.toMatch(/\.catch\(|waitForTimeout/);
     expect(body).not.toMatch(SKIP_OR_SWALLOW);
+    expect(body).not.toMatch(SHORT_CIRCUIT);
+    expect(body).not.toMatch(UNAWAITED_EXPECT);
   });
 });
 
