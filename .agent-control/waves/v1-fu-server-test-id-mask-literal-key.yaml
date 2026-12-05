@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-server-test-id-mask-literal-key"
+reviewed_head: "c9010cb9ac089272be5c3ac7692cb3eca40bf0ca"
+control_room_issue: 273
+packets:
+  - "FU-SERVER-TEST-ID-MASK-LITERAL-KEY"
+return_comments:
+  - 7444887865
+reviews:
+  - reviewer_id: "claude-idm-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c9010cb9ac089272be5c3ac7692cb3eca40bf0ca"
+  - reviewer_id: "claude-idm-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c9010cb9ac089272be5c3ac7692cb3eca40bf0ca"
