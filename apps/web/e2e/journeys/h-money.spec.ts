@@ -5,6 +5,8 @@ import {
   anonymousContext,
   controlledClock,
   coveredButtonFindings,
+  expectMoneyInLoaded,
+  expectMoneyOverviewLoaded,
   settle,
   signedInContext,
   type Tenant,
@@ -245,6 +247,16 @@ async function openMoney(page: Page, entry: keyof typeof MONEY_ENTRIES): Promise
   test.info().annotations.push({ type: "money-door", description: `${entry}: ${how}, read at ${new URL(page.url()).pathname}` });
 }
 
+/**
+ * Reports has loaded: its report tabs are drawn and the open report is no longer being generated ("Generating your
+ * ... report...", shown while the report's read is out) (FU-E2E-SETTLE-READINESS).
+ */
+async function expectReportsLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  await expect(main.getByRole("tab").filter({ visible: true }).first(), "Reports has loaded (its report tabs)").toBeVisible();
+  await expect(main.getByText(/^Generating your .* report\.\.\.$/), "Reports has loaded (its report has answered)").toHaveCount(0);
+}
+
 /** The main region's text, whitespace folded. */
 async function mainText(page: Page): Promise<string> {
   return (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
@@ -349,6 +361,8 @@ test.describe("journey H: know my money", () => {
     });
 
     await openMoney(page, "Money in");
+    // Read (and its tabs counted) once Money in has loaded, not on its "Loading payments…" (FU-E2E-SETTLE-READINESS).
+    await expectMoneyInLoaded(page);
     // Money in may split its list over tabs: read every tab it offers.
     let text = await mainText(page);
     const tabs = page.locator("main").first().getByRole("tab").filter({ visible: true });
@@ -680,7 +694,8 @@ test.describe("journey H: know my money", () => {
 
   test("H10 no invented figures on the Money screens", async ({ page, request, owner }) => {
     test.setTimeout(5 * 60_000);
-    const expense = await seedExpense(request, owner, 75, `Stationery ${stamp()}`);
+    const description = `Stationery ${stamp()}`;
+    const expense = await seedExpense(request, owner, 75, description);
     const month = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, month: "long", year: "numeric" }).format(new Date());
     // Placeholders the sweep found shown as data (BUG-072, BUG-073), and a month that is not this one.
     const invented = [
@@ -691,14 +706,26 @@ test.describe("journey H: know my money", () => {
       /categoryies/i,
     ];
     const seen: string[] = [];
+    // Each screen is read once it has loaded (its own loaded state, waited for web-first): every check here is an
+    // absence, so a screen read while still loading would pass them all (FU-E2E-SETTLE-READINESS).
     for (const [where, open] of [
-      ["Overview", () => openMoney(page, "Overview")],
-      ["Expenses & bills", () => openMoney(page, "Expenses & bills")],
+      ["Overview", async () => {
+        await openMoney(page, "Overview");
+        await expectMoneyOverviewLoaded(page);
+      }],
+      ["Expenses & bills", async () => {
+        await openMoney(page, "Expenses & bills");
+        await expect(page.locator("main").first().getByText(description).filter({ visible: true }).first(), "Expenses & bills has loaded (it lists the seeded expense)").toBeVisible();
+      }],
       ["the expense's page", async () => {
         await page.goto(`/app/expenses/${expense.id}`);
         await settle(page, 1_500);
+        await expect(page.locator("main").first().getByRole("heading", { level: 1, name: "Massy Stores" }), "the expense's page has loaded (its heading)").toBeVisible();
       }],
-      ["Reports", () => openMoney(page, "Reports")],
+      ["Reports", async () => {
+        await openMoney(page, "Reports");
+        await expectReportsLoaded(page);
+      }],
     ] as const) {
       await open();
       const text = await mainText(page);

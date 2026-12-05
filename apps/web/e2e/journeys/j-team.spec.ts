@@ -322,9 +322,12 @@ test.describe("journey J: work with my team safely", () => {
     await page.goto("/app/settings/team");
     await settle(page, 1_000);
     const membersTab = page.getByRole("tab", { name: /^members/i }).or(page.getByRole("button", { name: /^members/i })).filter({ visible: true });
-    if (await membersTab.count()) await membersTab.first().click();
     // The invite's own row: the innermost block that holds the address and a control (its role, Remove, Resend, ...).
     const row = page.locator("tr, li, [role=row], [role=listitem], article, div").filter({ hasText: address }).filter({ has: page.locator("button, select") }).last();
+    // The Members tab is counted once the screen has loaded (its tab, or the invite's row), not on its loading state,
+    // where a count of 0 skips the tab (FU-E2E-SETTLE-READINESS).
+    await expect(membersTab.or(row).first(), "the Team screen has loaded (its Members tab or the invite's row)").toBeVisible();
+    if (await membersTab.count()) await membersTab.first().click();
     await expect(row, `the invite for ${address} is listed`).toBeVisible();
     await expect.soft(row.getByText(/invited|pending|invite sent/i).first(), "the row says it is pending (BUG-116: shown as a full member)").toBeVisible();
     const text = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
@@ -479,6 +482,9 @@ test.describe("journey J: work with my team safely", () => {
       await mine().first().click();
       await settle(page, 1_500);
       await expect.soft(page, "My account is not the business profile (BUG-118: /app/profile)").not.toHaveURL((u) => u.pathname === "/app/profile");
+      // Read once the page has loaded the account it shows ("Signed in as <email>"), so the check that it is not the
+      // business's profile is not read off a page still loading (FU-E2E-SETTLE-READINESS).
+      await expect(page.locator("main").first().getByText(staff.email).filter({ visible: true }).first(), "My account has loaded (it names the member's own email)").toBeVisible();
       const text = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
       expect.soft(text, "it shows the member's own email").toContain(staff.email);
       expect.soft(text, "it is not the business's profile").not.toMatch(/business (profile|intelligence)|genome/i);

@@ -4,6 +4,7 @@ import {
   API_URL,
   VARIANT,
   anonymousContext,
+  expectTodayLoaded,
   settle,
   signedInContext,
   type Tenant,
@@ -475,6 +476,8 @@ test.describe("journey A: start the business", () => {
     await page.keyboard.press("Escape");
     const main = page.locator("main").first();
     await expect(main).toBeVisible();
+    // Read once Today has loaded, not its loading state: every check below is an absence (FU-E2E-SETTLE-READINESS).
+    await expectTodayLoaded(page);
     const text = (await main.innerText()).replace(/\s+/g, " ");
 
     await test.step("no percentage", async () => {

@@ -5,6 +5,7 @@ import {
   RUN,
   anonymousContext,
   coveredButtonFindings,
+  expectYourPageLoaded,
   settle,
   untilStill,
   type Tenant,
@@ -297,6 +298,8 @@ test.describe("journey F: take bookings", () => {
     await test.step("Your page shares /book/<slug>, never the business id", async () => {
       await page.goto("/app/store");
       await settle(page, 1_500);
+      // Your page's skeleton has no Share door and no link: wait for the page itself (RND-E2E-G9-DESKTOP, FU-E2E-SETTLE-READINESS).
+      await expectYourPageLoaded(page);
       const share = page.getByRole("tab", { name: /^share/i }).or(page.getByRole("button", { name: /^share/i })).filter({ visible: true });
       if (await share.count()) {
         await share.first().click();

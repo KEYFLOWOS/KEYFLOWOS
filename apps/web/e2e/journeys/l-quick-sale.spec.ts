@@ -4,6 +4,7 @@ import {
   API_URL,
   anonymousContext,
   coveredButtonFindings,
+  expectMoneyInLoaded,
   settle,
   type Tenant,
 } from "./journey-helpers";
@@ -360,6 +361,8 @@ test.describe("journey L: quick counter sale", () => {
     await test.step("Money > Money in lists its payment", async () => {
       await page.goto("/app/payments");
       await settle(page, 1_500);
+      // Read once Money in has loaded, not on its "Loading payments…" (FU-E2E-SETTLE-READINESS).
+      await expectMoneyInLoaded(page);
       const text = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
       expect.soft(text, "the 22.00 cash payment in Money in").toMatch(/22\.00/);
     });
