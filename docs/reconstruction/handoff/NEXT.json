@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "b560f9d14762e9292a982f0af25f385902ba3364"
+  "v1_main_sha": "e0e97d0a622e0e1eb9e10f92dfc0b4fdfa99b4b0"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); the F7b and G5 spec fixes in build (FU-E2E-F7B-DEPOSIT-PENDING, FU-E2E-G5-CART-QTY-PHONE); record the next e2e-live run on main (F9 after #490); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
+     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER; the server lane started under D-411, work order #273 7444225908); E4 on VAT-BASICS web (two lens reviews in progress after the owner OK of the E4 spec change, D-411; waves only after DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2; green at run 47545438292, intermittent); merge the F7b spec fix (#492, after #496); record the next e2e-live run on main (G5 after #493); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
@@ -27,8 +27,8 @@
     {
      "id": "V1-VAT-BASICS-WEB",
      "priority": "P0",
-     "stage": "claimed",
-     "next_action": "keeps its hold (docs wave P42 releases the DECIMALS-SERVER hold for the CLAIM-LOOP web half only): two lens reviews at the branch head, and the owner's OK of the journey E4 spec change; waves only after DECIMALS-SERVER and the CLAIM-LOOP web half (V1-CLAIM-LOOP-WEB; the plan has VAT-BASICS depend on CLAIM-LOOP) have merged: the plan's dependency edges keep the VAT-BASICS web half from waving until then (JOURNEYS-GREEN)"
+     "stage": "review",
+     "next_action": "two lens reviews at the branch head (in progress; the owner OK of the journey E4 spec change is given, D-411); waves only after DECIMALS-SERVER merges: the plan has VAT-BASICS depend on CLAIM-LOOP (V1-CLAIM-LOOP-WEB merged in #484), which depends on DECIMALS-SERVER, so the VAT-BASICS web half does not wave until DECIMALS-SERVER merges (JOURNEYS-GREEN)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -58,7 +58,7 @@
      "id": "V1-DECIMALS-SERVER",
      "priority": "P0",
      "stage": "ready",
-     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Takes the next free server-lane slot after IA-012-A"
+     "next_action": "finish per the V1-VERIFICATION missing items: line quantities in the PDF (pdf-builder.ts), then the Postgres run and a proof:release0 re-run shown at the head; ACK on #273 when started, RETURN with branch, head, proofs and both review verdicts. Third of the three server rows in the order of work order #273 7444225908 (the ledger's order of work under D-411 and D-408), after V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER; IA-012-A R9 is taken when a server-lane slot is free"
     },
     {
      "id": "V1-FU-REPORTS-ZONED-RANGE-SERVER",
@@ -277,7 +277,7 @@
   ]
  },
  "capacity": {
-  "claude": 0,
+  "claude": 1,
   "antigravity": 5
  },
  "pull": {
@@ -708,7 +708,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-E2E-COVER-SPEC-MARGIN",
+    "id": "FU-E2E-F7-SETTLE-HARDEN",
     "priority": "P2",
     "state": "needed"
    },
@@ -1018,6 +1018,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-E2E-RATCHET-BYPASSES-2",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-E2E-UNTILSTILL-INFINITE-ANIMATION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-EBUSY-EXIT1-MARKER-TEST",
     "priority": "P3",
     "state": "needed"
@@ -1138,9 +1148,19 @@
     "state": "needed"
    },
    {
+    "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-SERVER-TEST-LINT-HEADROOM",
     "priority": "P3",
     "state": "not_needed"
+   },
+   {
+    "id": "FU-SERVER-VAT-NUMBER-FORMAT",
+    "priority": "P3",
+    "state": "needed"
    },
    {
     "id": "FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY",
@@ -1257,7 +1277,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 21,
-  "follow_ups_todo": 242,
+  "follow_ups_todo": 246,
   "owner_open": 48
  }
 }
