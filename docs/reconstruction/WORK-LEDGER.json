@@ -504,10 +504,11 @@
     "D-404 (#273 7410377580), 2026-12-04: OQ-B1-TAX-STOCK and OQ-KJK-K2-RAIL-LINK answered with option (a); B1 and K2 are no longer blocked by the owner",
     "slices B1 (spec, wave v1-journeys-b1-spec, PR #460) and K2 (desktop rail KEY link removed, D-404 (1), wave v1-journeys-k2-rail, PR #461) reviewed and in the merge queue on 2026-12-04 (K3 and K4 landed in PR #452); the other red steps of RND-N-JOURNEYS-RED-18 stay open",
     "K2 rail merged in wave v1-journeys-k2-rail (PR #461, merge 4209ec285) and the B1 spec in wave v1-journeys-b1-spec (PR #460, merge e23ece189), 2026-12-04",
-    "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7"
+    "live run on main 9f1b0189a (e2e-live run 47375787172, jobs 145190641645 ai-disabled and 145190641061 key-disabled), recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines (artifact download blocked in this session): 21 failed tests per variant; census 99 green, 24 tagged, 11 red (was 18); B1, B2, B3, F4, K2, K3, K4 green; still red: E4 G7 G9 H3 L1 to L7",
+    "SWP-STORE-FRAME merged (PR #471, G9) and SWP-STORE-OPS-WEB merged (PR #473, merge aeb66eb44), 2026-12-04; SALES-ORDERS-TAB (G7) reviewed, in PR #476, removed from the merge queue at 23:01Z by guard G-ALIAS-5 (FU-G-ALIAS-5-JOURNEY-HELD) and waiting for docs wave P40; no live run recorded since main 9f1b0189a"
    ],
    "blocked_by": [],
-   "next_action": "build in the order of RND-N section 6: SWP-STORE-FRAME (G9, child session building), then SWP-STORE-OPS-WEB, SALES-ORDERS-TAB (G7), QUICK-SALE-WEB (L1 to L7); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict",
+   "next_action": "docs wave P40 first, then PR #476 again; record the next live run after it merges (G7, G9) and re-do the SALES-ORDERS-TAB check; then QUICK-SALE-WEB (L1 to L7), whose bundle now shows the store gate (WEDGE-HIDE-STORE, D-300); CLAIM-LOOP web (H3) and VAT-BASICS web (E4) stay NOT READY until DECIMALS-SERVER closes or a plan note says why the web halves do not need it; then e2e-live joins the gating verdict",
    "since": "2026-12-02",
    "aliases": [
     "BOOKING-DEPOSIT-ISSUED",
@@ -1346,19 +1347,18 @@
    "lane": "web",
    "priority": "P3",
    "party": "claude",
-   "stage": "queued",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-SWP-STORE-OPS-WEB",
    "head": "83f6321b9",
    "evidence": [
     "child session under D-241, 2026-12-04: RED d5e47919 and 395e8bce (SOW-01 to 06), GREEN 3165f69b; RED bd07f740 (SOW-07, 08), GREEN 83f6321b; web unit 6517/6517; web only, no bound file touched",
     "RETURN #273 7422233926; reviews ACCEPT both lenses at 83f6321b9; wave PR #473 open on 2026-12-04, auto-merge on",
-    "PR #473 is red in the gate-ledgers job on guard G-ALIAS-5, which fires for a packet whose wave is not merged yet (FU-G-ALIAS-5-PENDING-WAVE, fix in flight)"
+    "PR #473 is red in the gate-ledgers job on guard G-ALIAS-5, which fires for a packet whose wave is not merged yet (FU-G-ALIAS-5-PENDING-WAVE, fix in flight)",
+    "merged in wave v1-swp-store-ops-web, PR #473, merge aeb66eb44 (2026-12-04); reviewed head 83f6321b9; RETURN #273 7422233926; the guard fix it waited on landed first (PR #475)"
    ],
-   "blocked_by": [
-    "FU-G-ALIAS-5-PENDING-WAVE"
-   ],
-   "next_action": "PR #473 merges on green CI at its head once FU-G-ALIAS-5-PENDING-WAVE lands; then record merged. Follow-ups FU-SOW-*; owner question OQ-SOW-ORDER-CURRENCY",
+   "blocked_by": [],
+   "next_action": "none: merged (PR #473). Follow-ups FU-SOW-*; owner question OQ-SOW-ORDER-CURRENCY. On main the packet reads done from its commit subject (uncertain, no recorded check)",
    "since": "2026-12-04",
    "aliases": [
     "SWP-STORE-OPS-WEB"
@@ -1366,19 +1366,23 @@
   },
   {
    "id": "V1-SALES-ORDERS-TAB",
-   "title": "Sales > Orders: store orders in the Sales area (SALES-ORDERS-TAB)",
+   "title": "Sales > Orders: store orders in the Sales area, offered only behind the store gate of D-263 and D-300 (SALES-ORDERS-TAB, journey step G7)",
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "returned",
    "waiting_on": "claude",
    "branch": "pkt/V1-SALES-ORDERS-TAB",
-   "head": null,
+   "head": "e4a170ece",
    "evidence": [
-    "child session session_017o9EBduDkAHB7wsXCXiYji (D-241), started 2026-12-04; builds on SWP-STORE-OPS-WEB (PR #473); the branch is not pushed yet"
+    "child session session_017o9EBduDkAHB7wsXCXiYji (D-241), started 2026-12-04; builds on SWP-STORE-OPS-WEB (PR #473); the branch is not pushed yet",
+    "child RETURN 2026-12-04: head e4a170ece; RED first twice (2915c64ff; then d8dbc5fbb and fd8aaded7 for the review findings); sales-orders-tab.test.tsx 19 of 19; web unit 601 files, 6551 tests; two files outside the write set, declared (the store orders panel row, one test stub); live journeys G7 and L5 not run",
+    "lane reviews: round 1 at 5b3fb42e5, correctness ACCEPT, security REJECT (the store gate of D-263 and D-300 was missing: the plan file lacked the dependency edge, so the bundle did not show it); round 2 at e4a170ece, ACCEPT both lenses; RETURN #273 7424868990",
+    "wave PR #476 opened 2026-12-04 (wave v1-sales-orders-tab, PR head 4308665f1); CI complete at the PR head with no failed check; added to the merge queue 22:44Z",
+    "removed from the merge queue 2026-12-04T23:01Z: on the queue commit (run 47440881634, job Gate ledgers) guard G-ALIAS-5 counted the packet as named but not done, because its journey G step is recorded red at a run older than the delivery (FU-G-ALIAS-5-JOURNEY-HELD). No fault was found in the packet. Docs wave P40 carries a PARTIAL check for it in V1-VERIFICATION.json"
    ],
    "blocked_by": [],
-   "next_action": "child session builds it (RED first, two reviews, RETURN); then two acceptance reviews and a wave PR after #473 merges",
+   "next_action": "order: docs wave P40 merges first. Then merge main into wave/v1-sales-orders-tab, re-verify head, CI and scope, and queue PR #476 again; after its merge record a live run and re-do the check (FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD). Follow-ups FU-SOT-*; owner question OQ-SALES-ORDERS-WRITE-ACTIONS",
    "since": "2026-12-04",
    "aliases": [
     "SALES-ORDERS-TAB"
@@ -1401,6 +1405,85 @@
    "blocked_by": [],
    "next_action": "none: merged",
    "since": "2026-12-04"
+  },
+  {
+   "id": "DOCS-P39",
+   "title": "Docs wave P39: rulings D-405 to D-407, the master timeline generator, the research index of 2026-12-04, 26 follow-ups and 23 owner questions",
+   "lane": "docs",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p39",
+   "head": "524f17e1e",
+   "evidence": [
+    "reviews ACCEPT both lenses at 524f17e1e; RETURN #273 7423327176; PR #474, merge c0a27f139 (2026-12-04); PROGRESS #273 7424116582"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-G-ALIAS-5-PENDING-WAVE",
+   "title": "Guard G-ALIAS-5 does not fire on an unmerged wave's own reviewed commits (FU-G-ALIAS-5-PENDING-WAVE, RND-G-ALIAS-5-PENDING-WAVE)",
+   "lane": "gate",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-G-ALIAS-5-PENDING-WAVE",
+   "head": "227a25c1f",
+   "evidence": [
+    "R&D record docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md (option D, as built); RED 803b7f814 (GA5-19 to GA5-23), fix fee29fd07; guard spec 32 of 32; reviews ACCEPT both lenses in round 2 at 227a25c1f, non-blocking findings recorded as FU-G-ALIAS-5-TEST-PINS; RETURN #273 7424184857",
+    "merged in wave v1-fu-g-alias-5-pending-wave, PR #475, merge a912d30d2 (2026-12-04); reviewed head 227a25c1f; PR #473 went green and merged after it"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #475). Follow-up FU-G-ALIAS-5-TEST-PINS",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "V1-FU-CONTACT-EDIT-DOOR",
+   "title": "A customer can be edited from the customer's page, a refused save says why and keeps the form, and an edit sends only what changed (FU-CONTACT-EDIT-DOOR; owner defect report of 2026-12-04, \"cannot edit a contact\")",
+   "lane": "web",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "review",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-CONTACT-EDIT-DOOR",
+   "head": "b6cf48635",
+   "evidence": [
+    "owner defect report, 2026-12-04; investigation on the full local stack at phone and desktop widths; R&D record docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md on the packet branch (not on main yet)",
+    "branch pushed, head 4f9155f4d: three RED commits first (d5edf74f1, 4652e69f9, 861dfa955), then the fixes; web only, no server file changed; lane reviews ACCEPT both lenses at 4f9155f4d with non-blocking findings (follow-ups FU-CED-*)",
+    "hardening round done on the non-blocking findings, RED first, head b6cf48635 (main merged in): the WhatsApp number follows the phone when they were the same, custom entries keep their types and the server's entries are kept and not offered, the reason for a refused edit is shown in the form, an untouched stored email is not checked, the page and panel around the re-read, unit tests for the board's refused moves and the phone-width fix; delta reviews in progress"
+   ],
+   "blocked_by": [],
+   "next_action": "delta reviews of both lenses at b6cf48635, RETURN on #273, then a wave PR. Follow-ups FU-CED-*; owner question OQ-CONTACT-BIRTHDAY-FIELD",
+   "since": "2026-12-04",
+   "aliases": [
+    "FU-CONTACT-EDIT-DOOR"
+   ]
+  },
+  {
+   "id": "V1-FU-QUOTE-EDIT-SAVE",
+   "title": "A draft quote is edited from its detail, a refused save is kept and explained, 0.00 lines and cleared fields are saved, and an edit accepts a product the quote already holds (FU-QUOTE-EDIT-SAVE; owner defect report of 2026-12-04, \"cannot edit a draft quote\")",
+   "lane": "both",
+   "priority": "P0",
+   "party": "claude",
+   "stage": "review",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-QUOTE-EDIT-SAVE",
+   "head": "9cb2e7e02",
+   "evidence": [
+    "owner defect report, 2026-12-04; investigation on the full local stack at phone and desktop widths (16 scenarios); R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md on the packet branch (not on main yet)",
+    "branch pushed, head 3db246abe: RED b8e42f6fb (server) and e98dcfe0f (web), then the fixes; one narrow server change, no schema change; lane reviews ACCEPT both lenses at 3db246abe with non-blocking findings (follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND)",
+    "hardening round done on the non-blocking findings, RED first (c4590610c), head 9cb2e7e02 (main merged in): one save at a time, a held item shown by name, a refusal said once in the sheet, a refused retry does not add a catalog item twice, plain words for an unreachable server, and a server test for the whole-unit rule on a held item (01e5c9aec); delta reviews in progress"
+   ],
+   "blocked_by": [],
+   "next_action": "delta reviews of both lenses at 9cb2e7e02, the server proof for the commerce change, RETURN on #273, then a wave PR. Follow-ups FU-QES-*; owner questions OQ-QUOTE-SEND-REMOVED-CUSTOMER and OQ-QUOTE-EDIT-AFTER-SEND",
+   "since": "2026-12-04",
+   "aliases": [
+    "FU-QUOTE-EDIT-SAVE"
+   ]
   }
  ],
  "follow_ups": [
@@ -4519,12 +4602,14 @@
    "size": "S",
    "priority": "P0",
    "source": "PR #473 CI (gate-ledgers job), 2026-12-04",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-G-ALIAS-5-PENDING-WAVE",
-    "state": "in-progress"
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
+    "recommendation": "V1-FU-G-ALIAS-5-PENDING-WAVE (gate, S, P0), option D as built: a wave record that the change itself brings leaves out that wave's own packets on its own reviewed commits only, never anything reachable from the base; RED first in the guard spec (GA5-14 to GA5-23)"
    },
-   "note": "branch pkt/V1-FU-G-ALIAS-5-PENDING-WAVE; the R&D record docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md is being written on that branch"
+   "note": "delivered by V1-FU-G-ALIAS-5-PENDING-WAVE, PR #475, merge a912d30d2 (2026-12-04); reviewed head 227a25c1f; RETURN #273 7424184857. The review leftovers are FU-G-ALIAS-5-TEST-PINS"
   },
   {
    "id": "FU-STATUS-STORE-FRAME-RECHECK",
@@ -4574,11 +4659,700 @@
    "size": "S",
    "priority": "P1",
    "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405, #273 7420565355); docs wave P39 correctness review",
+   "status": "done",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "done in docs wave P40: the 12 coverage packets and the 5 uncovered-principle packets are follow-up rows with R&D needed, each with its dependencies and a definition of done, stated as RED and GREEN for 14 of them; for JOURNEY-SETTINGS-CRM-HYGIENE, AUTH-RESET-JOURNEY and HIDDEN-MODULE-FATE the R&D record must name the failing check first (NAV-B-HIDE-ALIASES, JOURNEY-H-BOOKS, JOURNEY-SETTINGS-CRM-HYGIENE, AUTH-RESET-JOURNEY, SCHEMA-DEAD-MODELS-CENSUS, DEAD-PROVIDER-MODULES, RR-CASH-TARGET-WEB, VOICE-AGENT-BOUNDARY, WEB-HALVES-PAIRING, PLAN-STATUS-RECONCILE, DOD-DETERMINISM-PASS, HIDDEN-MODULE-FATE; GAMIFY-EVIDENCE-ONLY, NETWORK-RANKING-INVARIANTS, CANON-TRUTH-LABEL-LINT, RND-SOURCE-FRESHNESS, RR-PROPERTY-TESTS-MONEY). None is released: D-398 and D-403 hold"
+  },
+  {
+   "id": "FU-CONTACT-EDIT-DOOR",
+   "title": "Owner defect report (2026-12-04): a contact cannot be edited. The customer's page offers no Edit, a refused save is shown as a success, and the page header keeps the old status after a change",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "source": "owner defect report, 2026-12-04; investigation on the local stack",
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-CONTACT-EDIT-DOOR",
+    "state": "in-progress"
+   },
+   "note": "branch pkt/V1-FU-CONTACT-EDIT-DOOR; the R&D record docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md is on that branch and reaches main with the packet's wave; build row V1-FU-CONTACT-EDIT-DOOR (in flight)"
+  },
+  {
+   "id": "FU-QUOTE-EDIT-SAVE",
+   "title": "Owner defect report (2026-12-04): a draft quote cannot be edited. The draft's detail offers no Edit, a refused save closes the editor and loses what was typed, a 0.00 line is dropped by any edit, and notes and the expiry date cannot be cleared",
+   "lane": "both",
+   "size": "S",
+   "priority": "P0",
+   "source": "owner defect report, 2026-12-04; investigation on the local stack",
+   "status": "in-progress",
+   "rnd": {
+    "cluster": "RND-QUOTE-EDIT-SAVE",
+    "state": "in-progress"
+   },
+   "note": "branch pkt/V1-FU-QUOTE-EDIT-SAVE; the R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md is on that branch and reaches main with the packet's wave; build row V1-FU-QUOTE-EDIT-SAVE (in flight)"
+  },
+  {
+   "id": "FU-G-ALIAS-5-TEST-PINS",
+   "title": "The pending-wave rule of guard G-ALIAS-5 has four lines that no test pins (removing any one fails no test) and two sentences in its R&D record that say more than the code does: add the tests RED first and narrow the sentences",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "FU-G-ALIAS-5-PENDING-WAVE round 2 reviews at 227a25c1f (RETURN #273 7424184857)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "which lines and which sentences: detail held privately with the reviews. Two recorded ideas ride with it and are decided in the R&D record: leave a commit out only when the packet would read done after the merge (so the pull request verdict and the merged verdict agree); and the branch-head run that fires for another wave's packet, which happens in local runs only and not in CI"
+  },
+  {
+   "id": "FU-G-ALIAS-5-JOURNEY-HELD",
+   "title": "Guard G-ALIAS-5 and the journey step census disagree about a packet that derives done and is held in progress only by a journey step: the guard counts it as named but not done. Decide the rule for both cases, a step last recorded red before the delivery (stale run) and a step recorded red after it",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "merge queue run 47440881634 for PR #476 (job Gate ledgers), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "seen on the queue commit of PR #476: the pull request run passed, because there the wave is still pending and left out, and the queue commit failed. No journey run on main can exist before a merge, so every packet that owns a red journey step meets this at its merge; recording a red census on main would do the same to main for a delivered packet. QUICK-SALE-WEB (journey L) is next. Until the rule is decided each such packet carries a recorded check, as SALES-ORDERS-TAB does since docs wave P40. The R&D record decides the rule; no weakening of the guard or the census is decided here"
+  },
+  {
+   "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
+   "title": "SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main in the step census and re-do the check (VERIFIED if journey step G7 is green at both widths, else PARTIAL naming what is red)",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "docs wave P40, V1-VERIFICATION.json check SALES-ORDERS-TAB, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "same class as FU-STATUS-PARTIAL-RECHECK and FU-STATUS-STORE-FRAME-RECHECK"
+  },
+  {
+   "id": "FU-SOT-STALE-ROWS-ON-SWITCH",
+   "title": "The store orders list keeps the previous business's rows after a business switch made in another browser tab, until the new read lands: reset the list on a business change and drop a late answer. Display only; every action is refused by the server for a row of another business",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
    "status": "todo",
    "rnd": {
     "cluster": null,
     "state": "needed"
    }
+  },
+  {
+   "id": "FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE",
+   "title": "The store orders list offers its write actions (status change, cancel, refund) to a member without the scope for them; the server refuses each. Offer an action only to a member who may take it, and none that needs money on a row served without money",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "what Sales > Orders should offer at all is OQ-SALES-ORDERS-WRITE-ACTIONS"
+  },
+  {
+   "id": "FU-SOT-SHORTCUT-NUMBER",
+   "title": "On the Sales page the keyboard shortcut number of the Orders tab does not match its position in the tab list; align them and pin it with a test that does not mock the shortcut hook",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOT-ROW-MARKUP-NESTING",
+   "title": "The store order row nests block elements inside an inline element inside a button: make the markup valid (no visible change)",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOT-FAILED-READ-EMPTY-LIST",
+   "title": "A failed orders read is shown as an empty list (\"No orders found\") on the store page and on Sales > Orders: show a failed state with a retry instead",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOT-MOCKED-E2E-LEGACY-FIXTURE",
+   "title": "The mocked browser specs answer the legacy-module read with an empty list, so none of them can open Sales > Orders: add a fixture for a business whose legacy answer names the store, and one spec that opens the tab",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY",
+   "title": "The Sales page reads a settings state of \"idle\" as a final no for the Orders tab. That is correct only while the page is rendered on the client after the session check: make the settings reader tell \"not hydrated yet\" from \"no business\", as the legacy-module reader does, and pin it",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "also from the security review: the line that returns a refused Orders door to the Snapshot has no test of its own (another path gives the same result in the tests)"
+  },
+  {
+   "id": "FU-SOT-ORDERS-DOOR-SCOPE",
+   "title": "Sales > Orders is offered with the Sales area, and the store's own orders page with the storefront area: decide which member scope the Orders tab should follow, and make the tab and the orders read agree with it",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "recorded by the security review so the owner knows; ruled together with OQ-SALES-ORDERS-WRITE-ACTIONS"
+  },
+  {
+   "id": "FU-SOT-LEGACY-READ-RETRY",
+   "title": "The legacy-module reader does not read again after a failed read until the page is mounted again, so a business that sells online can be without its Orders tab until it leaves the page and returns: retry the read, still failing closed while the answer is unknown",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-CED-SERVER-CLEAR-INTERNAL-NOTE",
+   "title": "The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an empty value for it, as for the other optional fields",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-CED-CUSTOM-SERVER-MERGE",
+   "title": "Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (root fix for FU-CONTACT-EDIT-DOOR; detail in RND-CONTACT-EDIT-DOOR)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the web half of FU-CONTACT-EDIT-DOOR keeps a hand-read list of the server's entries and sends them back untouched (hardening round, RND-CONTACT-EDIT-DOOR section 11); a per-key merge on the server removes the need for that list"
+  },
+  {
+   "id": "FU-CED-CREATE-WHATSAPP-AUTOFILL",
+   "title": "The create door fills the WhatsApp number from the phone without saying so. The edit door now changes both when they were the same number and says so (hardening round of FU-CONTACT-EDIT-DOOR): give the create door the same rule and the same words",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-CED-DRAWER-ANIMATION-PHONE",
+   "title": "The record detail drawer chooses its opening animation the way the contact form did before its phone-width fix (the form was open but invisible under 640px): check the drawer at phone width and give both one shape",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-CED-EMAIL-CHECK-FULL-WIDTH",
+   "title": "The web's email check admits full-width characters and an over-long name that the server refuses (the refusal is shown in plain words): align the check with the server",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-CED-JOURNEY-C-EDIT-STEPS",
+   "title": "Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width assertion that the form is visible: add the three steps to the journey spec and the step census",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "journey C is another packet's file, so FU-CONTACT-EDIT-DOOR proposes the steps in its R&D record and does not add them. The hardening round (head b6cf48635) added unit tests for the board's refused moves and the phone-width fix and shows the reason for a refused edit inside the form; the browser steps are still owed"
+  },
+  {
+   "id": "FU-CED-LINK-BOX-URL-CHECK",
+   "title": "On a customer edit the three link boxes still use the browser's own URL check, so a stored link the browser does not take as a URL holds back the whole save, as a stored email did before the hardening round: check a link only when the member changed it",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-CONTACT-EDIT-DOOR hardening round at b6cf48635 (RND-CONTACT-EDIT-DOOR section 12, item 5), 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QES-ZERO-TOTAL-DOWNSTREAM",
+   "title": "The web now saves quotes with 0.00 lines, so a zero-total quote and the invoice it converts to are reachable from the screen: verify the payment link, the public pay page and the public quote page for a zero-total document, and fix what they show",
+   "lane": "both",
+   "size": "S",
+   "priority": "P1",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the server always accepted a 0.00 line. In the security review only the edit and the convert of a zero-total quote were run; mark paid and a zero payment were read from the code, not run; the three public surfaces were neither run nor read"
+  },
+  {
+   "id": "FU-QES-JOURNEY-D2-EXTENSION",
+   "title": "Journey D2 does not cover the new edit door: add steps for edit from the detail, a quantity change, a 0.00 line, clearing notes and expiry, a draft holding an archived item, a trashed customer, and a read-only member (RND-QUOTE-EDIT-SAVE section 7)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the hardening round (head 9cb2e7e02) closed the double press on Update, names the refused line and added two proposed steps (RND-QUOTE-EDIT-SAVE section 7, steps 8 and 9); the journey spec itself is still untouched"
+  },
+  {
+   "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
+   "title": "The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper opens the header New menu, whose backdrop then covers the button. It fails intermittently under load on main too: wait for the panel button, then fall back",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QES-QUOTES-TAB-CRM-SCOPE",
+   "title": "A member with revenue write and no customer scope cannot load the Quotes tab at all (the tab says the customer area needs read access): decide what the tab shows such a member and make the read fit",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QES-CUSTOMER-PAGE-QUOTE-CARDS",
+   "title": "The quote cards on a customer's page are read-only and do not link to the quote: link each card to its quote in Sales",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QES-TODAY-DRAWER-OPEN-QUOTE",
+   "title": "The Today record drawer's \"Open in Quotes\" switches to the Quotes tab and does not open the quote: open the quote it names",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-QES-COMPOSER-EDIT-MODE-UNREACHABLE",
+   "title": "The revenue composer has an edit branch for a quote that nothing can reach: remove it or wire it to the one draft editor",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   }
+  },
+  {
+   "id": "FU-P39-ORPHAN-COMMITS",
+   "title": "Two replaced commits of the docs wave P39 packet branch are no longer on any branch and may still be served by id from the public remote; detail and ids with the owner. Owner call: ask GitHub to purge them (with the P161 one and the P29 set), or accept",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "docs wave P39 security review, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "note": "same class as FU-P161-ORPHAN-COMMIT and FU-DOCS-P29-ORPHAN-COMMITS"
+  },
+  {
+   "id": "FU-TURBO-DB-GENERATE-CACHE",
+   "title": "In a fresh worktree `pnpm db:generate` can replay a turbo cache hit recorded in another worktree and generate nothing, so the server build and nearly every test file then fail to load. Make the task uncached, or make its cache key and outputs cover the generated client",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "Claude lane, two investigations in fresh worktrees, 2026-12-04",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "note": "the workaround is in WAVE-RUNBOOK.md section 2 and, since docs wave P40, LIVE-PROOF-RUNBOOK.md section 0"
+  },
+  {
+   "id": "NAV-B-HIDE-ALIASES",
+   "title": "Hidden modules stay hidden at their alias addresses too",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [
+    "NAV-B-HIDE",
+    "NAV-B-HIDE-2"
+   ],
+   "definition_of_done": "RED: a census spec lists alias pages whose source is hidden and that carry no gate, and a production-build crawl as a business without the legacy answer reaches them. GREEN: the census passes, the crawl reaches none of them, and a business with the legacy answer still sees them read-only.",
+   "note": "What it is: A web packet that extends the two hide packets. What it does: Gates the alias pages and redirect targets of hidden modules the same way as their source pages, and adds a census: every re-exported page and every redirect target inherits the gate of its source. Why it matters: The menu links to the new addresses of three hidden areas, which the hide packets as written would leave visible to a business that should not see them. Relates to: NAV-B-HIDE, NAV-B-HIDE-2 (both todo; it depends on both, because its census cannot pass before their gates exist; it lands before the launch gate run). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "JOURNEY-H-BOOKS",
+   "title": "Every Books page linked from the Money menu is driven by a journey step or hidden",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: the step census has no row for a Books route the navigation links. GREEN: every linked Books route has a census row green in both profiles or is on a hide list, and the census asserts one or the other.",
+   "note": "What it is: A journey packet for the Books pages (finance settings, reconciliation, tax, ledger, journal, trial balance, bank rules, credit notes). What it does: After an owner choice per page (v1 or hidden), adds a journey H step for each kept page to the step census on the launch track and puts the others on a hide list. Why it matters: Eight pages are linked from the v1 menu with no packet and no journey test, so nothing proves they work or says they are out of v1. Relates to: GATE-JOURNEY-RUN, NAV-B-HIDE; the owner choice per page is asked through the R&D record. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "JOURNEY-SETTINGS-CRM-HYGIENE",
+   "title": "Settings and customer-hygiene pages linked from the menu are driven by a journey step or hidden",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "Not test-first yet: the R&D record must name the failing check before this row counts as test-first. A census spec over the routes the navigation links would serve: it fails today because these routes have neither a step-census row nor a hide-list entry. Done when each route has a passing row or is hidden, and the census enforces \"every route the navigation links is driven or hidden\".",
+   "note": "What it is: A journey packet for the data quality, duplicates, payment gateway, custom fields, output templates, AI control and autonomy pages. What it does: After an owner choice per page, adds one mocked browser step for each kept page (for autonomy: an owner change persists and a member without settings write is refused) and hides the others. Why it matters: These pages are reachable in v1 with no packet and no journey test. Bound: the autonomy page is kept only within D-387 (confirm-only, no unattended action), and the AI-control page only within D-384 and D-389; otherwise each is hidden, and the R&D record may not offer a kept setting that enables unattended action. Relates to: JOURNEY-H-BOOKS (same census rule), NAV-B-HIDE. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "AUTH-RESET-JOURNEY",
+   "title": "Password reset is proven end to end by a journey step",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "Not test-first yet: the R&D record must name the failing check before this row counts as test-first. The same census over linked routes would serve, with the reset page among them: it fails today because no journey step drives that page. Done when the mocked step passes at 375px and desktop width, an expired link and a reused link are refused in it, and the staging run keeps its real-provider check.",
+   "note": "What it is: A journey A step for the password reset page. What it does: Drives request reset, open the recovery link (mocked identity provider), set a new password and sign in; an expired link and a reused link are refused. Why it matters: A member who cannot reset a password is locked out, and today only one parsing helper of that path is tested. Relates to: GATE-STAGING-RUN (keeps the real-provider leg). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "SCHEMA-DEAD-MODELS-CENSUS",
+   "title": "Database tables that nothing uses are counted, ruled and either kept with a reason or dropped",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: the census finds models with no reference and no ruling. GREEN: each is referenced, ruled keep with a reason, or dropped by a reviewed migration, and the census fails on a new unreferenced model.",
+   "note": "What it is: A census spec over the database models, then a reviewed migration. What it does: Lists every model no server, package or web code refers to, with an allow-list that can only shrink; each family gets an owner ruling (keep or drop); drops go into a migration under the D-167 rules after an owner-run, read-only row count. Why it matters: The check of the plan against the code found 33 unused tables with no decision; dead tables hide real ownership and cost every migration. Relates to: D-167 (migration rules); DEAD-PROVIDER-MODULES (same class). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "DEAD-PROVIDER-MODULES",
+   "title": "Server modules that nothing calls are removed or given a consumer and an owner",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [
+    "RR-DIRECT-PROVIDER-CENSUS"
+   ],
+   "definition_of_done": "RED: a spec asserts every module the application imports has a non-test consumer or is listed, and two modules fail it. GREEN: both are removed or listed with a packet, and the suites are green.",
+   "note": "What it is: A small server packet over the application module list. What it does: Removes two provider modules nothing calls (or names their consumer), and extends the direct-provider census to fail on a provider module with no consumer. Why it matters: An unused provider module is surface that is loaded, configured and never exercised. Relates to: RR-DIRECT-PROVIDER-CENSUS (done; this extends it). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "RR-CASH-TARGET-WEB",
+   "title": "The cash runway target can be set from the finance settings screen",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [
+    "RR-CASH-TARGET"
+   ],
+   "definition_of_done": "RED: a component test finds no target field and no save request. GREEN: the field saves in one request, a server refusal is shown in the field, the field is hidden without revenue read and read-only without revenue write.",
+   "note": "What it is: The web half of RR-CASH-TARGET. What it does: Adds a runway target field (0.5 to 24 months) to finance settings, shown only with revenue read and editable only with revenue write, saved in one request, with the server's refusal shown in the field. Why it matters: The server packet alone would leave a target nobody can set. Relates to: RR-CASH-TARGET (todo, the server half). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "VOICE-AGENT-BOUNDARY",
+   "title": "The separate voice worker hands a caller to a person through KEY's action boundary",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a static census of the voice worker fails (detail held privately). GREEN: the worker calls the server, the record carries a boundary receipt, and the census is green.",
+   "note": "What it is: A server packet, with a change in the voice worker (detail held privately). What it does: Routes the worker's hand-off to a person through the server's action boundary, so the record it creates carries an actor, outcome evidence and the KEY switch; or names the path explicitly in the IA-012 scope. Why it matters: Every write made on KEY's behalf should carry the boundary's actor and evidence. The finding is marked plausible, not confirmed, so the R&D record confirms it first. Relates to: IA-012 (the action boundary, in flight on the server lane). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none): P2 until the R&D record confirms the finding, which may raise it."
+  },
+  {
+   "id": "WEB-HALVES-PAIRING",
+   "title": "Four server packets get their missing web halves",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [
+    "FU-PRESENCE-REVENUE-SCOPE",
+    "KP2-PAYMENT-STATUS-VOCAB",
+    "R23-STOREFRONT-INTELLIGENCE-TRUTH",
+    "RR-CONNECTOR-CONFORMANCE"
+   ],
+   "definition_of_done": "RED: component tests fed the new server answers fail (a field missing, a raw value shown, advice with no source shown). GREEN: they pass, and each web packet depends on its server packet in the plan.",
+   "note": "What it is: Web follow-ons for four server packets whose answers the screens do not show yet. What it does: Renders withheld presence fields, puts payment-status words in one mapping module for customer pages, removes storefront advice cards with no source, and shows a connector as \"platform key, not connected\"; each web packet depends on its server packet. Why it matters: A server packet without its screen half leaves a raw value, a missing field or an unsupported claim in front of the user. Marked plausible in the pack, so the R&D record confirms each of the four. Relates to: the four server packets it depends on; S3-E9-EPISTEMIC-WEB should depend on S3-E7-GROUNDED-ANSWERS (a plan edit the R&D record decides). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The R&D record may split it into four packets."
+  },
+  {
+   "id": "PLAN-STATUS-RECONCILE",
+   "title": "The plans agree with main: no done packet depends on an open one, and no premise is stale",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a plan check in scripts/agent-memory reports done packets with open dependencies and the contradicted premises. GREEN: it reports none, and each premise matches main at a named head.",
+   "note": "What it is: A docs packet over the plan files with a plan check. What it does: Resolves the 21 packets marked done that depend on packets not done, refreshes drifted line citations, and finishes the stale premises (two were corrected in docs wave P39; the other two are FU-PLAN-STALE-PREMISES). Why it matters: A worker who trusts a stale premise builds the wrong thing; a done packet on an open dependency hides unfinished work. Relates to: FU-PLAN-STALE-PREMISES, W11-RELEASE0-INDEX-STALE, RR-INTENT-PARSER-ONE-TOOL-LIST. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "DOD-DETERMINISM-PASS",
+   "title": "Every open packet has a definition of done a machine can run",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: the plan lint finds open packets without a deterministic RED and GREEN. GREEN: the lint is green, and each manual-only gate states its evidence artifact and who signs it.",
+   "note": "What it is: A rewrite of the open definitions of done, with a plan lint. What it does: Rewrites the 89 open definitions of done that are prose, sign-off or boilerplate into a RED (a failing check named by file or command) and a GREEN (the same check passing); adds a lint that fails a new open packet without both; gives follow-up rows a definition-of-done field; manual-only gates state their evidence and who signs it. Why it matters: A packet whose done-check cannot be run cannot be reviewed or counted honestly; the launch gate runs are among them. Relates to: SWEEP-RERUN-S2 to S7, GATE-SCHEDULER-RUN, GATE-STAGING-RUN, GATE-PILOT-10 (their definitions of done are in the 89). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "HIDDEN-MODULE-FATE",
+   "title": "Four server modules with routes and no screen get a recorded fate",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "Not test-first yet: the R&D record must name the failing check before this row counts as test-first. This is a rulings packet, so the check is a census of server modules that have routes and no web consumer against the recorded rulings: it fails today for four modules. Done when a ruling is recorded for each and every route ruled dead is in the write set of R23-DEAD-SURFACES-REMOVAL.",
+   "note": "What it is: A rulings packet: one owner ruling per module. What it does: Records, for each of four modules that have routes and no web consumer, whether it stays hidden behind the module scope guard, is removed, or gets a planned screen; dead routes join the dead-surfaces removal packet. Why it matters: A module with no decision is neither maintained nor removed. Marked plausible in the pack. Relates to: R23-DEAD-SURFACES-REMOVAL. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+  },
+  {
+   "id": "GAMIFY-EVIDENCE-ONLY",
+   "title": "Progress awards come only from audited events, never from a self-reported count",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a spec shows an award that does not derive from an audited event. GREEN: awards derive only from audited state, and the census lists every award writer.",
+   "note": "What it is: A server packet over the progress and milestone awards, to land before gamification is unhidden. What it does: Makes every award read from a source-of-truth event (a paid invoice, a completed booking) and adds a census of the award writers. Why it matters: Principle: gamification celebrates only real progress and never distorts financial or operational truth. No packet, gate or test enforces it today. Relates to: the hidden gamification module (HIDDEN-MODULE-FATE). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate."
+  },
+  {
+   "id": "NETWORK-RANKING-INVARIANTS",
+   "title": "Business-network ranking is explainable and fair, and promotion cannot buy trust",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P3",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a fixture where a promoted listing outranks a verified one on trust. GREEN: the ranking explanation names its inputs, promotion is labelled and separate from trust, and a sourcing action above the spend tier is refused.",
+   "note": "What it is: A design and test list first, then a server packet, for when the business network leaves deferral. What it does: Turns the network journey's invariants into a design and a test list: the ranking explanation names its inputs, promotion is labelled and kept apart from trust, and a KEY sourcing action above the spend tier is refused. Why it matters: Principle: ranking is explainable and fair, and paid promotion cannot buy trust. Nothing enforces it today; the network is deferred, so this is design work only. Relates to: the deferred business network (V1-MODULE-SCOPE.md). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate for the design half."
+  },
+  {
+   "id": "CANON-TRUTH-LABEL-LINT",
+   "title": "Canon and product status lines carry a truth label and a date, checked in CI",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a spec with a fixture document that has no label is not flagged, because no linter exists. GREEN: the lint runs in ci-cd and the existing documents pass or are labelled.",
+   "note": "What it is: A lint script over the canon documents and the product status documents. What it does: Checks that every status line carries a recognised truth label and a date, runs in CI, and labels or passes the existing documents. Why it matters: Principle: canon claims carry truth labels, and conflicts are recorded, not silently reconciled. No linter exists. Relates to: docs/canon/00-CANON-GOVERNANCE.md. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate."
+  },
+  {
+   "id": "RND-SOURCE-FRESHNESS",
+   "title": "R&D notes and bundles record when each outside source was checked, and warn when it is old",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: a bundle spec with a stale source date produces no warning. GREEN: the warning appears and is listed in the bundle.",
+   "note": "What it is: A change to the R&D record format and to the bundle and next-action scripts. What it does: Records a \"checked on\" date for each external source, and makes the bundle and the next-action list warn when a source is older than a set number of days. Why it matters: Principle: primary sources are re-checked when a decision depends on current software or standards. Nothing checks it today. Relates to: docs/reconstruction/rnd/README.md (the record format). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate."
+  },
+  {
+   "id": "RR-PROPERTY-TESTS-MONEY",
+   "title": "Generative tests cover money arithmetic, the invoice balance and paged order",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
+   "status": "todo",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "depends_on": [],
+   "definition_of_done": "RED: the property suite does not exist, or a property finds a counter-example. GREEN: the properties run in CI with a fixed seed and the negative control is caught.",
+   "note": "What it is: A server test packet that adds property tests. What it does: Adds properties for integer-cents money, the invoice remaining balance and the total order of paged lists, run in CI with a fixed seed, with a negative control (a float rounding regression) that is caught. Why it matters: Principle: generative tests (property, fuzz, concurrency) cover money, dates, paging, idempotency, state machines and authorization. No such suite exists. Relates to: the research recommendations index (no packet carried this recommendation). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; M is an estimate. It proposes a property-testing dev dependency: under D-403 a new third-party dependency must be unavoidable and justified, so the R&D record decides between a library and a small in-repo generator. No library is added unless the accepted R&D record shows it is unavoidable (D-403)."
   }
  ],
  "owner_queue": [
@@ -6154,6 +6928,38 @@
    "default": "restrictive until ruled: no change, the screens keep printing the currency stored on the order. Recommended answer: keep it (D-13: one currency per business, so the two agree)",
    "blocking": [],
    "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926"
+  },
+  {
+   "status": "open",
+   "id": "OQ-QUOTE-SEND-REMOVED-CUSTOMER",
+   "question": "What should a manual send or a mark-as-sent do when the quote's customer can no longer be contacted (removed, opted out, or erasure requested)?",
+   "default": "restrictive until ruled: no change; nothing is admitted or released until the owner rules. Recommended answer: refuse with a plain reason; the draft stays editable",
+   "blocking": [],
+   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-QUOTE-EDIT-AFTER-SEND",
+   "question": "Which quote states should accept edits: drafts only (extending the expiry excepted), or more? Today the quote list's row menu offers Edit on quotes that are not accepted and not invoiced; the new detail button offers it on drafts only. A yes to drafts-only also removes Edit from the row menu for sent and rejected quotes. Detail in RND-QUOTE-EDIT-SAVE.",
+   "default": "restrictive until ruled: no change; nothing is admitted or released until the owner rules. Recommended answer: drafts only, extending the expiry excepted",
+   "blocking": [],
+   "source": "FU-QUOTE-EDIT-SAVE security review at 3db246abe, 2026-12-04"
+  },
+  {
+   "status": "open",
+   "id": "OQ-SALES-ORDERS-WRITE-ACTIONS",
+   "question": "Sales > Orders carries the store list's write actions (status, cancel, refund, complete offline), each guarded by the server. Keep them, or make the Sales view read-only?",
+   "default": "in force until ruled: the tab stays as built in PR #476, so the write actions are offered and the server refuses each one without the scope; nothing further is admitted or released until the owner rules. The restrictive option is a read-only Sales view. Recommended answer: keep them",
+   "blocking": [],
+   "source": "SALES-ORDERS-TAB RETURN #273 7424868990"
+  },
+  {
+   "status": "open",
+   "id": "OQ-CONTACT-BIRTHDAY-FIELD",
+   "question": "Should a customer's birthday be a proper field of the customer form? The reminders read a stored birthday, and since the contact hardening round the form no longer offers it as a free custom field.",
+   "default": "restrictive until ruled: stored birthdays are kept and the form does not set one; nothing is admitted or released until the owner rules. Recommended answer: yes, as its own small packet",
+   "blocking": [],
+   "source": "FU-CONTACT-EDIT-DOOR hardening round at b6cf48635 (RND-CONTACT-EDIT-DOOR section 13), 2026-12-04"
   }
  ]
 }
