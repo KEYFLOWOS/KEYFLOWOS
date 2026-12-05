@@ -440,12 +440,18 @@ test.describe("journey E: invoice and get paid", () => {
   test("E4 the VAT number prints on the invoice, the receipt and the PDF whenever tax is charged", async ({ page, request, owner, browser }) => {
     test.setTimeout(5 * 60_000);
     const vat = ["VAT", stamp().toUpperCase()].join("-");
-    await test.step("the owner saves the VAT registration number in Settings > Business profile", async () => {
-      await page.goto("/app/settings/business");
+    await test.step("the owner saves the VAT registration number in Settings > Business profile (Identity > Business Profile)", async () => {
+      // Business profile is /app/profile (nav-config "Business profile"); /app/settings/business is "Getting paid" and
+      // has no VAT field. The field sits on the Identity tab, under its "Business Profile" mode (the tab opens on
+      // "Personal & Professional"). Spec correction RND-N-JOURNEYS-RED-18 s6 item 4, owner-approved (D-411).
+      await page.goto("/app/profile?tab=identity");
+      await page.getByRole("button", { name: /^business( profile)?$/i }).filter({ visible: true }).first().click();
       const field = page.getByLabel(/vat (registration )?number/i);
       await expect(field, "Business profile has a VAT number field").toBeVisible();
       await field.fill(vat);
+      const saved = page.waitForResponse((r) => r.request().method() === "PATCH" && new URL(r.url()).pathname.endsWith(`/identity/businesses/${owner.businessId}`));
       await page.getByRole("button", { name: /^save/i }).filter({ visible: true }).first().click();
+      await saved;
       const business = await api<{ vatNumber?: string | null }>(request, owner, "GET", `/identity/businesses/${owner.businessId}`);
       expect(business.vatNumber).toBe(vat);
     });
