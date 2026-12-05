@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
+import { untilStill } from "./journeys/journey-helpers";
 
 /**
  * FU-BOOKING-PAGE-PAYMENT-METHOD, the browser half (owner rulings D-244, D-245; carries SWP-BOOKING-PAYMENT-GATE's
@@ -118,6 +119,8 @@ async function toPaymentStep(page: Page): Promise<void> {
   else await page.mouse.click(5, 5);
   await expect(inCart).toHaveCount(0);
   await page.getByRole("button", { name: /open cart/i }).filter({ visible: true }).first().click();
+  // The cart slides in (cart-drawer.tsx slideUp 300 ms): nothing in it is pressed until it is still (FU-E2E-SWEEP-OPENCART-STILL).
+  await untilStill(page.getByRole("dialog", { name: /shopping cart/i }), "the cart");
   await page.getByRole("button", { name: /proceed to checkout/i }).filter({ visible: true }).first().click();
   await page.getByPlaceholder("John", { exact: true }).fill("Nadia");
   await page.getByPlaceholder("Doe", { exact: true }).fill("Customer");

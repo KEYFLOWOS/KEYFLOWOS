@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-e2e-f7b-deposit-pending"
+reviewed_head: "e1cfd3194b71b5b6afea2bdf643b0c48fe89be21"
+control_room_issue: 273
+packets:
+  - "FU-E2E-F7B-DEPOSIT-PENDING"
+return_comments:
+  - 7442045671
+reviews:
+  - reviewer_id: "claude-f7b-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e1cfd3194b71b5b6afea2bdf643b0c48fe89be21"
+  - reviewer_id: "claude-f7b-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e1cfd3194b71b5b6afea2bdf643b0c48fe89be21"
