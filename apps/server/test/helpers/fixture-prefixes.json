@@ -1842,6 +1842,11 @@
       "packet": "V1-28 (BOOKING-DEPOSIT-ISSUED, JOURNEYS-GREEN F4, D-402 (5))"
     },
     {
+      "prefix": "v66r_",
+      "owner": "apps/server/test/reports-zoned-range.integration.test.ts",
+      "packet": "V1-66 (V1-FU-E2E-H1-F1-REGRESSION, journey H1: a date-only report range is the business-zone days, the BUG-029 rule)"
+    },
+    {
       "prefix": "v67g_",
       "owner": "apps/server/test/key-tool-sight-writers.integration.test.ts",
       "packet": "V1-67 (GUARD-KEY-TOOL-SIGHT, FU-KTDH-NESTED-PLAN; follow-up of KEY-TOOL-DOMAIN-HIDE)"
