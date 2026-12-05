@@ -41,6 +41,7 @@ import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 import { trackAsyncWrites } from './helpers/async-writes.js';
+import { FIGURES } from './helpers/key-action-genome-figures.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -80,8 +81,6 @@ const ID = {
   evoOther: `${P}evo_other`,
 };
 
-/** Figures only the financial rows of this fixture carry (D-233: withheld from a reader without revenue read). */
-const FIGURES = /8,?765\.43|31\.7%|4,?500\.25|TTD 912/;
 const READ_DENIED = 'Insufficient permissions: revenue requires read access (you have none)';
 const WRITE_DENIED = (has: 'none' | 'read') => `Insufficient permissions: revenue requires write access (you have ${has})`;
 

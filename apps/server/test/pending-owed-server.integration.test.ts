@@ -22,6 +22,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { Test } from '@nestjs/testing';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { withoutFields } from './helpers/without-fields.js';
 
 // Load repo-root .env BEFORE importing anything that touches @keyflow/db / DATABASE_URL.
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -499,8 +500,10 @@ describe('V1-86 (FU-PENDING-OWED-SERVER; D-256): every server owed figure counts
     it('PO-04: RevenueForecastService.compute & SlowPayerDetector.detect count PENDING (750) and exclude DRAFT', async () => {
       const forecastSvc = new mods.RevenueForecastService(prisma);
       const fc = await forecastSvc.compute(ID.biz);
-      const json = JSON.stringify(fc);
-      expect(json).not.toContain('999');
+      // The DRAFT invoice's 999 is in no field. generatedAt is the clock, not a figure: its milliseconds can read
+      // 999 (….999Z), so it is checked on its own and left out of the figure check.
+      expect(new Date(fc.generatedAt).toISOString()).toBe(fc.generatedAt);
+      expect(withoutFields(fc, ['generatedAt'])).not.toContain('999');
       const fromInvoices = (fc.buckets ?? []).reduce((s: number, b: any) => s + Number(b.fromInvoices ?? 0), 0);
       expect(fromInvoices).toBeGreaterThan(0);
 
