@@ -7,8 +7,9 @@
  *     (a false red, about one run in a few hundred, by the wall clock);
  *   - the `31.7` patterns (c51321b6a) refuse any match after `:`, so they let a real leak such as
  *     `"runwayMonths":31.7` pass (a false green).
- * Now a figure is matched only where it is not part of a longer number: the seconds of an ISO time are always
- * followed by milliseconds, and a figure in JSON is followed by `,`, `}` or `]`.
+ * Now a figure, with any trailing zeros (`42.50`, `33.30%`), is matched only where it is not part of a longer number
+ * and does not stand right after a clock's `HH:MM:` (an ISO time with any milliseconds, or Postgres text such as
+ * `14:15:33.3+00`); a figure in JSON stands after `":` and before `,`, `}` or `]`.
  */
 import { describe, it, expect } from 'vitest';
 import { FIGURES, BLUEPRINT_FIGURES, RISK_ROW_TEXT, STAFF_TEXT } from './helpers/genome-leak-figures.js';
@@ -37,6 +38,17 @@ describe('genome leak figures: match a figure, never a clock', () => {
     expect(JSON.stringify({ content: 'runway 31.7 months' })).toMatch(STAFF_TEXT);
     expect('Runway').toMatch(RISK_ROW_TEXT);
     expect('$72,000').toMatch(STAFF_TEXT);
+  });
+
+  it('round 1 (both reviews MINOR, RED at b0c892e8f): a figure written with trailing zeros is caught; no clock time matches, ISO with any millis or Postgres text', () => {
+    expect(JSON.stringify({ expenseRatio: '42.50' })).toMatch(BLUEPRINT_FIGURES);
+    expect('quote conversion 33.30%').toMatch(BLUEPRINT_FIGURES);
+    expect('runway 31.70 months').toMatch(FIGURES);
+    expect('runway 31.70 months').toMatch(RISK_ROW_TEXT);
+    expect('runway 31.70 months').toMatch(STAFF_TEXT);
+    for (const t of ['2026-12-05T14:15:42.500Z', '2026-12-05T14:15:33.300Z', '2026-12-05T14:15:31.700Z', '2026-12-05 14:15:33.3+00', '2026-12-05 14:15:42.5+00', '14:15:31.7']) {
+      for (const re of [BLUEPRINT_FIGURES, FIGURES, RISK_ROW_TEXT, STAFF_TEXT]) expect(JSON.stringify({ at: t }), `${t} ${re}`).not.toMatch(re);
+    }
   });
 
   it('a longer number that only contains a figure is not that figure', () => {
