@@ -54,7 +54,7 @@ accepted or a read-only review is posted.
 
 **Start here (D-391; the loop is bound to one session and must be recreated by whoever holds the Claude lane: ledger
 row `CLAUDE-LANE-LOOP`. It is a chain of one-shot tasks named `KEYFLOWOS autonomous loop (D-391)` in
-`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover); the next tick is pending for 2026-12-05T11:31Z (checked with list_triggers on 2026-12-05) and re-arms every 120 minutes (each tick is a new task id; find the pending one by name): each tick first schedules
+`session_017o9EBgNyts2ZrVypgsj2uz`, every two hours since 2026-12-04T03:20Z (the old session's chain was disabled at the takeover); the next tick is pending for 2026-12-05T13:32Z (checked with list_triggers on 2026-12-05 at the 11:31Z tick) and re-arms every 120 minutes (each tick is a new task id; find the pending one by name): each tick first schedules
 the next, unless one is already pending, so a tick that never runs ends the chain silently. Check on every tick, and whenever the owner
 writes, that exactly one is pending. The old hourly task, `trig_01PhJSJn65YApLpraZieHNih`, failed with access denied on 2026-12-03 and
 belongs to the stopped session): `node scripts/agent-memory/status.mjs && node scripts/agent-memory/next.mjs && node
