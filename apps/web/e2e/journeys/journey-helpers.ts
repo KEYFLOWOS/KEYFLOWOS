@@ -815,37 +815,50 @@ export async function keyUiFindings(page: Page): Promise<string[]> {
  * is described by tag, accessible label and its first classes, with the point.
  *
  * V1-FU-E2E-COVER-HELPER-SCROLL: scroll, measure and hit-test happen in one
- * evaluate. The scroll is instant (the app's `html { scroll-behavior: smooth }`
- * would otherwise animate it, and a box read mid-animation put the points
- * below the button, on its own column: e2e-live run 47532744306, F9 desktop),
- * and the points are taken once the button's box is the same on two animation
- * frames in a row (at most 2 s), so a late layout shift is waited out too.
- * What counts as covered is unchanged: the hit-test runs at the first still
- * frame, so a cover is not given time to leave.
+ * evaluate, in the page's own animation frames.
+ * - The scroll is instant: the app's `html { scroll-behavior: smooth }` would
+ *   otherwise animate it, and a box read mid-animation put the points below
+ *   the button, on its own column (e2e-live run 47532744306, F9 desktop).
+ * - The points are taken from the button's box once it is the same on three
+ *   animation frames in a row (at most 2 s), so a button still moving after
+ *   the scroll (a transition, a late layout shift) is measured where it rests.
+ * - Then the same points are hit-tested on every frame for at least 150 ms
+ *   (and at least 3 frames), and anything seen over any of them in any sample
+ *   is reported. What changed from the old helper (a fixed 150 ms sleep, then
+ *   one hit-test of a box read in another round trip): the box is now read in
+ *   the same frame as the first sample and is still, and a cover is reported
+ *   if it shows at any time in the 150 ms after the box is still, not only at
+ *   the end of a 150 ms sleep. A cover that shows a moment after the scroll
+ *   (a scroll listener, an IntersectionObserver, a timer, a slide-in) is
+ *   caught; a cover that leaves within the window is still reported.
+ * - If the box never comes to rest in 2 s, the points are taken from the box
+ *   at that moment and sampled the same way, so a real cover is still
+ *   reported. The movement itself is not reported: a button with a running
+ *   transform animation (a pulse, a shimmer) never rests and would turn red
+ *   with nothing over it.
+ * - The waits are animation frames bounded by performance.now(), not timers
+ *   (journey-sleep-ratchet). A hidden page paints no frames, so it is refused
+ *   up front rather than left to wait.
  */
 export async function coveringElement(target: Locator): Promise<string | null> {
   const result = await target.evaluate(async (el) => {
+    if (document.visibilityState !== "visible") return { state: "hidden" as const };
     el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
-    const frame = () =>
-      new Promise<void>((resolve) => {
-        // A frame that does not come (a hidden page) still ends the wait.
-        const timer = setTimeout(resolve, 100);
-        requestAnimationFrame(() => {
-          clearTimeout(timer);
-          resolve();
-        });
-      });
+    const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
     const same = (a: DOMRect, b: DOMRect) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
-    const deadline = performance.now() + 2_000;
+
+    // The box at rest: equal on three consecutive frames, or whatever it is after 2 s.
+    const settleBy = performance.now() + 2_000;
+    await frame();
     let box = el.getBoundingClientRect();
-    for (;;) {
+    for (let stillFrames = 0; stillFrames < 2 && performance.now() < settleBy; ) {
       await frame();
       const next = el.getBoundingClientRect();
-      const still = same(box, next);
+      stillFrames = same(box, next) ? stillFrames + 1 : 0;
       box = next;
-      if (still || performance.now() > deadline) break;
     }
-    if (el.getClientRects().length === 0) return { rendered: false as const };
+    if (el.getClientRects().length === 0) return { state: "not rendered" as const };
+
     const points = [
       { x: box.x + box.width / 2, y: box.y + box.height / 2 },
       { x: box.x + box.width * 0.2, y: box.y + box.height / 2 },
@@ -858,15 +871,25 @@ export async function coveringElement(target: Locator): Promise<string | null> {
       const cls = (owner.getAttribute("class") ?? "").split(/\s+/).slice(0, 4).join(" ");
       return `<${owner.tagName.toLowerCase()}${label ? ` "${label}"` : ""}${cls ? ` class="${cls}"` : ""}>`;
     };
-    const covers: string[] = [];
-    for (const p of points) {
-      const hit = document.elementFromPoint(p.x, p.y);
-      if (!hit || !(hit === el || el.contains(hit))) covers.push(`${describe(hit)} at (${Math.round(p.x)}, ${Math.round(p.y)})`);
+    // Every cover seen at any point in any sample, in the order first seen.
+    const covers = new Set<string>();
+    const sample = () => {
+      for (const p of points) {
+        const hit = document.elementFromPoint(p.x, p.y);
+        if (!hit || !(hit === el || el.contains(hit))) covers.add(`${describe(hit)} at (${Math.round(p.x)}, ${Math.round(p.y)})`);
+      }
+    };
+    sample();
+    const watchUntil = performance.now() + 150;
+    for (let samples = 1; samples < 4 || performance.now() < watchUntil; samples++) {
+      await frame();
+      sample();
     }
-    return { rendered: true as const, covers };
+    return { state: "measured" as const, covers: [...covers] };
   });
-  expect(result.rendered, "the button to check has no box (not rendered)").toBe(true);
-  const covers = result.rendered ? result.covers : [];
+  expect(result.state, "the page to check is hidden (it paints no frames)").not.toBe("hidden");
+  expect(result.state, "the button to check has no box (not rendered)").toBe("measured");
+  const covers = result.state === "measured" ? result.covers : [];
   return covers.length ? covers.join("; ") : null;
 }
 

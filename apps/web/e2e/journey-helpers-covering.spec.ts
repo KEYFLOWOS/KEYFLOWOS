@@ -86,4 +86,69 @@ test.describe("the covered-button check itself", { tag: "@harness" }, () => {
     await p.setContent(page(column(200)));
     expect(await findings(p)).toEqual([]);
   });
+
+  // Review repair 1 (security M1 / correctness MINOR 1): a cover that shows a moment after the scroll is still a cover.
+  // The old helper slept 150 ms before it hit-tested; these hold the helper to sampling for at least that long.
+  const LATE_BAR = `<div aria-label="Late bar" style="position:fixed;left:0;right:0;top:350px;height:200px;z-index:50;background:#eee"></div>`;
+
+  test("a fixed bar a scroll listener shows 100 ms after the scroll is reported", async ({ page: p }) => {
+    await p.setContent(
+      page(
+        column(4_000) +
+          `<script>
+            addEventListener("scroll", () => setTimeout(() => {
+              if (!document.querySelector('[aria-label="Late bar"]')) document.body.insertAdjacentHTML("beforeend", ${JSON.stringify(LATE_BAR)});
+            }, 100), { once: true });
+          </script>`,
+      ),
+    );
+    const found = await findings(p);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain('<div "Late bar"');
+  });
+
+  test("a fixed bar an IntersectionObserver on the button shows is reported", async ({ page: p }) => {
+    await p.setContent(
+      page(
+        column(4_000) +
+          `<script>
+            const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Place Order");
+            new IntersectionObserver((entries, io) => {
+              if (!entries.some((e) => e.isIntersecting)) return;
+              io.disconnect();
+              document.body.insertAdjacentHTML("beforeend", ${JSON.stringify(LATE_BAR)});
+            }).observe(button);
+          </script>`,
+      ),
+    );
+    const found = await findings(p);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain('<div "Late bar"');
+  });
+
+  // The stability wait itself (correctness NIT 1): after the instant scroll the button keeps moving for ~300 ms
+  // (a transform transition the scroll starts). The points are taken where it comes to rest.
+  const MOVES_ON_SCROLL = `<style>
+      .moving { transition: transform 300ms linear; }
+      .moved { transform: translateY(-160px); }
+    </style>
+    <script>
+      const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Place Order");
+      button.classList.add("moving");
+      addEventListener("scroll", () => button.classList.add("moved"), { once: true });
+    </script>`;
+
+  test("a button that keeps moving after the scroll is measured where it comes to rest: not covered, nothing reported", async ({ page: p }) => {
+    await p.setContent(page(column(4_000) + MOVES_ON_SCROLL));
+    expect(await findings(p)).toEqual([]);
+  });
+
+  test("a button that keeps moving after the scroll and comes to rest under a fixed bar is reported", async ({ page: p }) => {
+    // Centred, the button rests at y ~450; after the transition its middle is at ~290, inside this bar (220..360).
+    const bar = `<div aria-label="Sticky checkout bar" style="position:fixed;left:0;right:0;top:220px;height:140px;z-index:50;background:#eee"></div>`;
+    await p.setContent(page(column(4_000, bar) + MOVES_ON_SCROLL));
+    const found = await findings(p);
+    expect(found).toHaveLength(1);
+    expect(found[0].match(/<div "Sticky checkout bar"/g)).toHaveLength(3);
+  });
 });
