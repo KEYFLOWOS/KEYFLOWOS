@@ -14,7 +14,7 @@
  *
  * Run: node --test scripts/ci/verify-vitest-shards.spec.mjs
  */
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -341,8 +341,14 @@ describe('FU-CI-SHARD-PARALLEL (P24): verify-vitest-shards.mjs contract & negati
 });
 
 describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5)', () => {
-  const source = fs.readFileSync(WORKFLOW, 'utf8');
-  const blocks = parseWorkflowJobs(source);
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let source;
+  let blocks;
+  before(() => {
+    source = fs.readFileSync(WORKFLOW, 'utf8');
+    blocks = parseWorkflowJobs(source);
+  });
 
   it('RED-BEFORE (C3): test-server runs 4 vitest shards and test (Run Tests) aggregates them with verify-vitest-shards.mjs', () => {
     assert.ok(blocks.has('test-server'), 'ci-cd.yml must define test-server shard job');

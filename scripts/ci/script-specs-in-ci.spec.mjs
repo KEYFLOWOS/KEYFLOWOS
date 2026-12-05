@@ -53,7 +53,7 @@
  * is also checked against fixtures below (negative controls), so the census
  * cannot pass vacuously.
  */
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -706,8 +706,14 @@ export function jobLines(source, jobId) {
 // The repository
 
 describe('script-specs-in-ci: every scripts/** node:test spec runs in a workflow or is exempt with a reason', () => {
-  const specs = trackedScriptSpecs();
-  const sources = workflowSources();
+  // Read in a before hook, not while the suite is built: under Node 22 a throw
+  // in a describe callback exits node --test 0 (FU-CI-SPEC-SUITE-THROW-EXITS-0).
+  let specs;
+  let sources;
+  before(() => {
+    specs = trackedScriptSpecs();
+    sources = workflowSources();
+  });
 
   it('finds the specs and the workflows it is about to judge', () => {
     assert.ok(specs.includes(SELF), `this census is tracked (${SELF})`);
@@ -743,7 +749,10 @@ describe('script-specs-in-ci: every scripts/** node:test spec runs in a workflow
 // Negative controls: each rule shown to bite on a fixture
 
 describe('script-specs-in-ci: negative controls', () => {
-  const sources = workflowSources();
+  let sources;
+  before(() => {
+    sources = workflowSources();
+  });
   const gatingWf = (stepsBlock) => ({
     'ci-cd.yml': [
       'on: [pull_request, merge_group]',
