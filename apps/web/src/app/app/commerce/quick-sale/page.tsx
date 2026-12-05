@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { Banknote, Landmark, Loader2, Minus, Plus, QrCode, ShoppingBag } from "lucide-react";
-import { apiPost } from "@/lib/api";
+import { apiGet, apiPost } from "@/lib/api";
 import { useLegacyModule } from "@/lib/api/legacy-modules";
 import { fetchAllProducts, type Product } from "@/lib/client";
 import { formatCurrency } from "@/lib/currency";
+import { computeDocumentAmounts, lineAmount } from "@/lib/finance/document-amounts";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
-import { getCachedBusiness, getStoredBusinessId } from "@/lib/workspace";
+import { BUSINESS_CHANGED_EVENT, getCachedBusiness, getStoredBusinessId } from "@/lib/workspace";
 import { ContactSelect } from "@/components/contacts/contact-select";
 
 /**
@@ -35,6 +36,21 @@ import { ContactSelect } from "@/components/contacts/contact-select";
  * The store gate (D-263 'wedge', D-300 'store-gate'; WEDGE-HIDE-STORE): only a business whose legacy answer names
  * `store` is offered a quick sale. Fail closed: until that answer is in, and when it does not name the store (or its
  * read failed), this screen shows no form and reads nothing (no products, no customers).
+ *
+ * Correctness review round 1 (B1, N1 to N4):
+ *  - The figures before the press are the sale's (B1). The server charges the business's default tax rate
+ *    (QuickSaleService: computeDocumentAmounts over Business.defaultTaxRate, none read as 0). The screen reads that
+ *    rate where the recurring schedules read it (GET /identity/businesses/:b, which gives the finance columns to a
+ *    member with revenue read; recording a sale takes revenue write) and computes subtotal, tax and total with the web
+ *    mirror of the server's maths (lib/finance/document-amounts.ts, pinned to money.ts). When the rate cannot be read
+ *    (withheld, or the read failed) the figure is named "Subtotal before tax" and the screen says the business's tax is
+ *    added when the sale is recorded. The receipt shows the server's subtotal, tax and total.
+ *  - The form belongs to the business selected now (N1): it is keyed by it, so a switch (this tab or another) starts a
+ *    new form for the new business and nothing is listed or sent for the one the screen opened with.
+ *  - A write lost in transit says to check the connection (N3).
+ *  - Quantities are whole units (N4; CreateQuickSaleDto takes integers): anything else stays in its field, is named as
+ *    the problem, and blocks the sale; nothing is rounded or cut.
+ *  - One currency per sale (N2; the server refuses a mixed basket): the screen says so before any write.
  */
 
 type Method = "cash" | "bank_transfer";
@@ -47,9 +63,11 @@ const METHODS: Array<{ key: Method; label: string; icon: typeof Banknote }> = [
 /** A counter sale is of goods: products and packages, not services or deposits. */
 const SOLD_AT_COUNTER = new Set(["PRODUCT", "PACKAGE"]);
 
+type Figure = number | string | null;
+
 interface QuickSaleAnswer {
-  order: { id: string; orderNumber: string; total?: number | string | null; currency?: string | null };
-  invoice?: { total?: number | string | null; currency?: string | null } | null;
+  order: { id: string; orderNumber: string; subtotal?: Figure; taxAmount?: Figure; total?: Figure; currency?: string | null };
+  invoice?: { subtotal?: Figure; taxAmount?: Figure; total?: Figure; currency?: string | null } | null;
   payment?: { amount?: number | string | null; method?: string | null } | null;
   receiptToken: string;
 }
@@ -59,17 +77,41 @@ function newKey(): string {
   return `qs-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
-/** A whole quantity from what was typed: empty (or 0, or not a number) drops the item. */
-function quantityOf(raw: string): number {
-  const n = Math.floor(Number(raw));
-  return Number.isFinite(n) && n > 0 ? Math.min(n, 1_000_000) : 0;
+const MAX_QUANTITY = 1_000_000; // CreateQuickSaleDto @Max
+const WHOLE_UNITS_MESSAGE = "Whole units only, like 1 or 2.";
+const TOO_MANY_MESSAGE = "That quantity is too large.";
+
+/** What was typed in a quantity field: blank or 0 is not picked; a whole number is that many; anything else is refused. */
+function readQuantity(raw: string): { quantity: number; error: string | null } {
+  const text = raw.trim();
+  if (text === "") return { quantity: 0, error: null };
+  if (!/^\d+$/.test(text)) return { quantity: 0, error: WHOLE_UNITS_MESSAGE };
+  const n = Number(text);
+  if (n > MAX_QUANTITY) return { quantity: 0, error: TOO_MANY_MESSAGE };
+  return { quantity: n, error: null };
 }
+
+/** The business's default tax rate as the server will apply it: known (none set is 0), or not readable here. */
+type TaxRate = { known: true; rate: number } | { known: false };
+
+function subscribeToSelection(onChange: () => void): () => void {
+  window.addEventListener(BUSINESS_CHANGED_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(BUSINESS_CHANGED_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+const LOST_MESSAGE = "The sale was not confirmed. Check your connection and try again: it will not be recorded twice.";
 
 const target = "min-h-11 min-w-11"; // 44px targets (the repo's standard; WCAG 2.5.8 asks 24px)
 
 export default function QuickSalePage() {
   const store = useLegacyModule("store");
   const allowed = store.known && store.has;
+  // The business selected now, followed across a switch (N1): the form is keyed by it.
+  const businessId = useSyncExternalStore(subscribeToSelection, getStoredBusinessId, () => null);
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 sm:pt-6">
@@ -88,15 +130,15 @@ export default function QuickSalePage() {
             Back to Sales
           </Link>
         </div>
-      ) : (
-        <QuickSaleForm />
-      )}
+      ) : businessId ? (
+        <QuickSaleForm key={businessId} businessId={businessId} />
+      ) : null}
     </div>
   );
 }
 
-function QuickSaleForm() {
-  const [businessId] = useState(() => getStoredBusinessId());
+function QuickSaleForm({ businessId }: { businessId: string }) {
+  const [taxRate, setTaxRate] = useState<TaxRate>({ known: false });
   const [products, setProducts] = useState<Product[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -130,6 +172,23 @@ function QuickSaleForm() {
     };
   }, [businessId, attempt]);
 
+  // The business's default tax rate (B1): the field is withheld from a member without revenue read, and then the
+  // rate is not known here (not 0).
+  useEffect(() => {
+    let live = true;
+    apiGet<Record<string, unknown>>(`/identity/businesses/${encodeURIComponent(businessId)}`)
+      .then((res) => {
+        if (!live || res.error || !res.data || !Object.prototype.hasOwnProperty.call(res.data, "defaultTaxRate")) return;
+        const raw = res.data.defaultTaxRate;
+        if (raw === null) setTaxRate({ known: true, rate: 0 });
+        else if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) setTaxRate({ known: true, rate: raw });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [businessId]);
+
   const retryLoad = () => {
     setLoadError(null);
     setAttempt((n) => n + 1);
@@ -144,12 +203,20 @@ function QuickSaleForm() {
   const picked = useMemo(
     () =>
       (products ?? [])
-        .map((p) => ({ product: p, quantity: quantityOf(quantities[p.id] ?? "") }))
+        .map((p) => ({ product: p, quantity: readQuantity(quantities[p.id] ?? "").quantity }))
         .filter((line) => line.quantity > 0),
     [products, quantities],
   );
+  const quantityRefused = Object.values(quantities).some((raw) => readQuantity(raw).error !== null);
+  const currencies = new Set(picked.map((line) => line.product.currency));
+  const mixedCurrencies = currencies.size > 1;
   const currency = picked[0]?.product.currency ?? products?.[0]?.currency ?? getCachedBusiness()?.currency ?? "TTD";
-  const listTotal = picked.reduce((sum, line) => sum + Math.round(Number(line.product.price) * 100) * line.quantity, 0) / 100;
+  // The server's maths over the lines (D-13 cents; tax on the subtotal, no discount on a quick sale, D-164).
+  const amounts = computeDocumentAmounts({
+    lines: picked.map((line) => lineAmount(line.quantity, Number(line.product.price))),
+    taxRate: taxRate.known ? taxRate.rate : 0,
+  });
+  const canComplete = picked.length > 0 && !quantityRefused && !mixedCurrencies && !submitting;
 
   /** Any change to the sale is another sale: it gets its own key. */
   const changed = () => {
@@ -162,12 +229,12 @@ function QuickSaleForm() {
     setQuantities((prev) => ({ ...prev, [productId]: value }));
   };
   const step = (productId: string, by: number) => {
-    const next = quantityOf(quantities[productId] ?? "") + by;
+    const next = readQuantity(quantities[productId] ?? "").quantity + by;
     setQuantity(productId, next > 0 ? String(next) : "");
   };
 
   const complete = async () => {
-    if (!businessId || inFlight.current || picked.length === 0) return;
+    if (inFlight.current || !canComplete) return;
     inFlight.current = true;
     setSubmitting(true);
     setError(null);
@@ -181,13 +248,19 @@ function QuickSaleForm() {
           idempotencyKey: keyRef.current,
         },
       });
+      if (res.error && res.status === undefined) {
+        // Nothing came back (the request did not reach the server, or its answer was lost): the retry carries the
+        // same key, so it can only record this sale once.
+        setError(LOST_MESSAGE);
+        return;
+      }
       if (res.error || !res.data?.order || !res.data.receiptToken) {
         setError(res.error || "The sale was not recorded. Try again.");
         return;
       }
       setSale(res.data);
     } catch {
-      setError("The sale was not recorded. Check your connection and try again.");
+      setError(LOST_MESSAGE);
     } finally {
       inFlight.current = false;
       setSubmitting(false);
@@ -239,8 +312,9 @@ function QuickSaleForm() {
           <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
             {shown.map((p) => {
               const value = quantities[p.id] ?? "";
+              const refusal = readQuantity(value).error;
               return (
-                <li key={p.id} className="flex items-center gap-2 px-3 py-2">
+                <li key={p.id} className="flex flex-wrap items-center gap-2 px-3 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{p.name}</p>
                     <p className="text-xs text-muted-foreground">{formatCurrency(Number(p.price), p.currency)}</p>
@@ -260,6 +334,8 @@ function QuickSaleForm() {
                     min={0}
                     step={1}
                     aria-label={`Quantity of ${p.name}`}
+                    aria-invalid={refusal ? true : undefined}
+                    aria-describedby={refusal ? `qs-qty-error-${p.id}` : undefined}
                     placeholder="0"
                     value={value}
                     onChange={(e) => setQuantity(p.id, e.target.value)}
@@ -273,6 +349,11 @@ function QuickSaleForm() {
                   >
                     <Plus className="h-4 w-4" aria-hidden />
                   </button>
+                  {refusal && (
+                    <p id={`qs-qty-error-${p.id}`} className="w-full text-xs text-red-500">
+                      {refusal}
+                    </p>
+                  )}
                 </li>
               );
             })}
@@ -321,12 +402,43 @@ function QuickSaleForm() {
       </section>
 
       <div className="space-y-2 border-t border-border pt-4">
-        <div className="flex items-baseline justify-between text-sm">
-          <span className="text-muted-foreground">
-            {picked.length === 0 ? "Nothing picked yet" : `${picked.reduce((n, l) => n + l.quantity, 0)} item(s)`}
-          </span>
-          <span className="text-base font-semibold">{formatCurrency(listTotal, currency)}</span>
-        </div>
+        <p className="text-sm text-muted-foreground">
+          {picked.length === 0 ? "Nothing picked yet" : `${picked.reduce((n, l) => n + l.quantity, 0)} item(s)`}
+        </p>
+        {mixedCurrencies ? (
+          <p role="alert" className="text-sm text-red-500">
+            These items are priced in different currencies ({[...currencies].join(", ")}). Sell one currency per sale.
+          </p>
+        ) : (
+          <dl data-testid="quick-sale-summary" className="space-y-1 text-sm">
+            {taxRate.known ? (
+              <>
+                <div className="flex items-baseline justify-between">
+                  <dt className="text-muted-foreground">Subtotal</dt>
+                  <dd>{formatCurrency(amounts.subtotal, currency)}</dd>
+                </div>
+                {taxRate.rate > 0 && (
+                  <div className="flex items-baseline justify-between">
+                    <dt className="text-muted-foreground">Tax ({taxRate.rate}%)</dt>
+                    <dd>{formatCurrency(amounts.taxAmount, currency)}</dd>
+                  </div>
+                )}
+                <div className="flex items-baseline justify-between text-base font-semibold">
+                  <dt>Total</dt>
+                  <dd>{formatCurrency(amounts.total, currency)}</dd>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-baseline justify-between text-base font-semibold">
+                  <dt>Subtotal before tax</dt>
+                  <dd>{formatCurrency(amounts.subtotal, currency)}</dd>
+                </div>
+                <p className="text-xs text-muted-foreground">Tax at your business rate is added when the sale is recorded.</p>
+              </>
+            )}
+          </dl>
+        )}
         {error && (
           <p role="alert" className="text-sm text-red-500">
             {error}
@@ -335,7 +447,7 @@ function QuickSaleForm() {
         <button
           type="button"
           onClick={() => void complete()}
-          disabled={picked.length === 0 || submitting}
+          disabled={!canComplete}
           className={`flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50 ${target}`}
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
@@ -353,6 +465,9 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
   const link = `${window.location.origin}/pay/link/${encodeURIComponent(sale.receiptToken)}`;
   const currency = sale.invoice?.currency ?? sale.order.currency ?? fallbackCurrency;
   const total = Number(sale.invoice?.total ?? sale.order.total ?? sale.payment?.amount ?? 0);
+  // The server's own figures (what the sale recorded), never the screen's estimate.
+  const subtotal = Number(sale.invoice?.subtotal ?? sale.order.subtotal ?? total);
+  const tax = Number(sale.invoice?.taxAmount ?? sale.order.taxAmount ?? 0);
   const businessName = getCachedBusiness()?.name;
   const whatsApp = buildWhatsAppLink({
     text: `Your receipt${businessName ? ` from ${businessName}` : ""}, ${formatCurrency(total, currency)}:`,
@@ -388,6 +503,22 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
           Order {sale.order.orderNumber} · {formatCurrency(total, currency)} paid by{" "}
           {sale.payment?.method === "bank_transfer" ? "bank transfer" : "cash"}
         </p>
+        <dl className="mt-3 space-y-1 text-sm">
+          <div className="flex items-baseline justify-between">
+            <dt className="text-muted-foreground">Subtotal</dt>
+            <dd>{formatCurrency(subtotal, currency)}</dd>
+          </div>
+          {tax > 0 && (
+            <div className="flex items-baseline justify-between">
+              <dt className="text-muted-foreground">Tax</dt>
+              <dd>{formatCurrency(tax, currency)}</dd>
+            </div>
+          )}
+          <div className="flex items-baseline justify-between font-semibold">
+            <dt>Total</dt>
+            <dd>{formatCurrency(total, currency)}</dd>
+          </div>
+        </dl>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <a
