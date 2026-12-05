@@ -230,11 +230,11 @@
   {
    "id": "CLAIM-LOOP",
    "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 1,
-   "missing": "Web half not on main: no web code calls GET/POST .../claims (Money > Money in, apps/web/src/app/app/payments/page.tsx, has no claim list or Confirm/'Not yet'); apps/web/src/app/pay/link/__tests__/pay-link-claim-copy.test.tsx (write set, new) does not exist. Every main commit naming the packet is the server half ('CLAIM-LOOP server endpoints', 'CLAIM-LOOP server half'). Journey E claim steps therefore cannot pass on the web.",
-   "note": "Pay page already says the business 'has been notified' (pay/link/[token]/page.tsx:808), now true server-side; no claim-specific copy test. Server integration suite not run here."
+   "checked_at_main": "48a8a84ce",
+   "checked_on": "2026-12-05",
+   "batch": "docs wave P44 (FU-CLAIM-LOOP-CHECK-REDO)",
+   "missing": "DECIMALS-SERVER, a plan dependency of this packet, is not done on main (V1-STATUS in progress; row V1-DECIMALS-SERVER); the check stays PARTIAL until it merges so CLAIM-LOOP cannot read done ahead of it. Follow-up: FU-CLAIM-LOOP-CHECK-REDO",
+   "note": "Re-done after the web half merged; replaces the PARTIAL of 2026-12-02 (checked at dd6fdb05a, kept in git history), which named the web half as missing. The web half is on main by wave v1-claim-loop-web, PR #484, merge 5976d5ad0 (reviewed head 0bf75d2e4, two reviews CONFIRMED, RETURN #273 7436870344): Money > Money in lists pending claims with Confirm and Not yet, and apps/web/src/app/pay/link/__tests__/pay-link-claim-copy.test.tsx exists; the server half and apps/server/test/payment-claim-loop.integration.test.ts are on main. Read on main, tests not executed by this check. Journey step H3 is green at both widths in both jobs at e2e-live runs 47532744306 (main 8add0b8b5) and 47534053375 (main 48a8a84ce), the newer recorded in JOURNEY-STEP-CENSUS.json in docs wave P44."
   },
   {
    "id": "READY-TO-SEND",
@@ -1393,11 +1393,20 @@
   {
    "id": "QUICK-SALE-WEB",
    "verdict": "PARTIAL",
-   "checked_at_main": "ced35490b",
+   "checked_at_main": "48a8a84ce",
    "checked_on": "2026-12-05",
-   "batch": "docs wave P42 (G-ALIAS-5 at the merge of the QUICK-SALE-WEB wave)",
-   "missing": "the merge itself (nothing of the packet is on main at ced35490b), and the definition of done's journey L spec green at 375px and 1440px under KEY_DISABLED in a recorded e2e-live run on main after the merge (steps L1 to L7). Two steps need work outside this packet's write set: L3 needs server work (the quick-sale answer's order carries no invoiceId; #273 7436681134, row V1-QUICK-SALE-SERVER), and L5 needs a web fix (Money in lists only hand-recorded payments through isManualPayment, which hides a quick_sale_ payment). Follow-up: FU-QUICK-SALE-WEB-JOURNEY-L-RECORD",
-   "note": "Recorded before the code is on main, as for SALES-ORDERS-TAB in docs wave P40. The + New > Quick sale entry behind the store gate (D-263, D-300), the one-confirm sale showing the business tax as the server records it, the WhatsApp and QR receipt and the unit tests QSW-01 to QSW-17 are delivered by branch pkt/V1-QUICK-SALE-WEB (reviewed head 7e0ee5473f26297bfeb6a3c01f79d7d4becbab03, two reviews CONFIRMED, RETURN #273 7436939591) and are not on main at checked_at_main. Why now: at the merge of its wave the packet derives done from its commit subjects and is held in progress by journey L, which the census records red at a run older than the delivery, so guard G-ALIAS-5 fires (FU-G-ALIAS-5-JOURNEY-HELD); no journey run on main can exist before the merge. Re-do this check as VERIFIED, or keep it PARTIAL naming what is red, once a live run on main after the merge is recorded in the step census."
+   "batch": "docs wave P44 (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD)",
+   "missing": "journey step L3 green at 375px and 1440px under KEY_DISABLED: it failed at both widths in both jobs at e2e-live runs 47532744306 (main 8add0b8b5) and 47534053375 (main 48a8a84ce), the ledger revenue read 0, expected 45. The fix is server work outside this packet's write set (row V1-QUICK-SALE-SERVER, #273 7436681134). Follow-up: FU-QUICK-SALE-L3-LEDGER",
+   "note": "Re-done after the merge; replaces the PARTIAL recorded before the merge in docs wave P42 (checked at ced35490b, kept in git history). The + New > Quick sale entry behind the store gate (D-263, D-300), the one-confirm sale with the business tax as the server records it, the WhatsApp and QR receipt and the unit tests QSW-01 to QSW-17 (apps/web/src/app/app/commerce/quick-sale/__tests__/quick-sale.test.tsx) are on main by wave v1-quick-sale-web, PR #483, merge 3681b57d7 (reviewed head 7e0ee5473, two reviews CONFIRMED, RETURN #273 7436939591), and the Money in fix for L5 by PR #486, merge 8add0b8b5; read on main, tests not executed by this check. Journey L at e2e-live runs 47532744306 (jobs 145713347534 ai-disabled and 145713347417 key-disabled) and 47534053375 (jobs 145717903244 and 145717903360), the newer recorded in JOURNEY-STEP-CENSUS.json in docs wave P44: L1, L2, L4, L5 and L6 green at both widths in both jobs, L7 green on phone (it runs on the phone project only; desktop skipped by design), L3 red. Re-do as VERIFIED once a recorded run on main shows L3 green."
+  },
+  {
+   "id": "SWP-CALENDAR-TRUTH",
+   "verdict": "PARTIAL",
+   "checked_at_main": "48a8a84ce",
+   "checked_on": "2026-12-05",
+   "batch": "docs wave P44 (G-ALIAS-5 after the live run at 48a8a84ce)",
+   "missing": "the definition of done's 'journey F steps green': step F7b (completing a booking whose deposit was paid bills the price less the deposit) failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the paid deposit left the booking PENDING, expected CONFIRMED. It passed in the ai-disabled job of that run and in both jobs of run 47532744306 (main 8add0b8b5). Follow-up: FU-E2E-F7B-DEPOSIT-PENDING",
+   "note": "Recorded because the census records F7b red at run 47534053375 (docs wave P44), so the packet, counted done from its commit subjects, reads in progress (+journey-red) and guard G-ALIAS-5 fires on it. The scope is on main by wave M218, PR #427, merge d1ba13137 (reviewed head fe6397227; commits 35ff3207a RED, 59525b079, fe6397227): every file of the write set exists on main, including apps/web/src/app/app/calendar/__tests__/calendar-truth.test.tsx and apps/web/src/app/app/bookings/__tests__/bookings-waitlist-hidden.test.tsx; read on main, tests not executed by this check. Whether F7b is a spec race or a product defect is not known yet (R&D needed). Re-do as VERIFIED once a recorded run on main shows journey F green in both jobs."
   }
  ],
  "g_alias_5_acknowledged": [

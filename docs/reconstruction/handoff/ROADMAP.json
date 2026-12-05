@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-05",
-  "v1_main_sha": "eca9178b845f6defd431785ed5777ba07997572f",
+  "v1_main_sha": "d0c461601ca8eddc094d7ca643687e4c4cbbf9c8",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -26,9 +26,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1224,
-  "points_done": 436.5,
-  "pct_done": 26.3
+  "points_remaining": 1222.5,
+  "points_done": 439.5,
+  "pct_done": 26.4
  },
  "milestones": [
   {
@@ -64,7 +64,7 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 22,
-   "uncertain_done": 10,
+   "uncertain_done": 9,
    "owner_questions_open": 48,
    "window": {
     "earliest": "2026-12-05",
@@ -81,16 +81,16 @@
    "key_stage": 1,
    "packets_remaining": 61,
    "packets_done": 281,
-   "points_remaining": 89,
+   "points_remaining": 88,
    "points_remaining_range": [
-    89,
-    89
+    88,
+    88
    ],
-   "points_done": 419,
-   "pct_done": 82.5,
+   "points_done": 420,
+   "pct_done": 82.7,
    "build_weeks": [
     0.7,
-    1.8
+    1.7
    ],
    "beta_weeks": [
     0,
@@ -108,7 +108,7 @@
    ],
    "window": {
     "earliest": "2026-12-10",
-    "latest": "2026-12-18"
+    "latest": "2026-12-17"
    }
   },
   {
@@ -118,15 +118,15 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 290,
-   "packets_done": 5,
-   "points_remaining": 268,
+   "packets_remaining": 292,
+   "packets_done": 6,
+   "points_remaining": 267.5,
    "points_remaining_range": [
-    268,
-    268
+    267.5,
+    267.5
    ],
-   "points_done": 5,
-   "pct_done": 1.8,
+   "points_done": 7,
+   "pct_done": 2.6,
    "build_weeks": [
     2.1,
     5.3
@@ -142,7 +142,7 @@
    ],
    "window": {
     "earliest": "2026-12-25",
-    "latest": "2027-01-24"
+    "latest": "2027-01-23"
    }
   },
   {
@@ -529,7 +529,7 @@
    ],
    "window": {
     "earliest": "2027-04-06",
-    "latest": "2027-09-30"
+    "latest": "2027-09-29"
    }
   }
  ],
@@ -568,7 +568,7 @@
    ],
    "window": {
     "earliest": "2026-12-30",
-    "latest": "2027-01-31"
+    "latest": "2027-01-30"
    }
   },
   {
@@ -606,7 +606,7 @@
    ],
    "window": {
     "earliest": "2026-12-31",
-    "latest": "2027-02-02"
+    "latest": "2027-02-01"
    }
   }
  ],
