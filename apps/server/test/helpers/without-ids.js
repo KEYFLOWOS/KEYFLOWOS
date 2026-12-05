@@ -11,6 +11,8 @@
  * What it never hides (round 2, idn-security.md):
  *   - Keys: id-shaped keys at one level mask to distinct `<id#1>`, `<id#2>`, … in order, so a map keyed by id keeps
  *     every entry (one shared `<id>` merged them and kept only the last value).
+ *     A masked key that equals another key of the same object (a payload key that is literally `<id#1>`, or
+ *     `total_<id#1>` beside `'total_' + cuid`) throws instead of overwriting (FU-SERVER-TEST-ID-MASK-LITERAL-KEY).
  *   - Glued figures: each shape stands alone (no letter or digit on either side). A hash is exactly 32, 40 or 64 hex
  *     characters with at least one a-f letter, so a figure glued to a hash (`'7777' + sha`) and an all-digit run
  *     are kept. A cuid is `c` + 24 lowercase base36; a uuid is hex 8-4-4-4-12.
@@ -53,11 +55,19 @@ function masked(value, drop) {
   if (Array.isArray(value)) return value.map((item) => masked(item, none));
   if (value && typeof value === 'object') {
     const seen = { n: 0 };
-    return Object.fromEntries(
-      Object.entries(value)
-        .filter(([key]) => !drop.has(key))
-        .map(([key, item]) => [maskKey(key, seen), masked(item, none)]),
-    );
+    /** @type {Map<string, unknown>} */
+    const out = new Map();
+    for (const [key, item] of Object.entries(value)) {
+      if (drop.has(key)) continue;
+      const outKey = maskKey(key, seen);
+      // Fail closed: a payload key that already reads `<id#n>` would otherwise overwrite (or be overwritten by) a
+      // masked id key, and the figure under one of them would be lost.
+      if (out.has(outKey)) {
+        throw new Error(`withoutIds: masked key ${JSON.stringify(outKey)} (from ${JSON.stringify(key)}) collides with another key in the same object; a value would be lost`);
+      }
+      out.set(outKey, masked(item, none));
+    }
+    return Object.fromEntries(out);
   }
   return value;
 }
