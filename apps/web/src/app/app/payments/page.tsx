@@ -4,11 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { CreditCard, Plus, RefreshCcw, ExternalLink, Trash2, AlertCircle, Search, Receipt, Copy, Plug, RotateCcw } from "lucide-react";
+import { CreditCard, Plus, RefreshCcw, ExternalLink, Trash2, AlertCircle, Search, Receipt, Copy, Plug, RotateCcw, HandCoins } from "lucide-react";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { formatCurrency } from "@/lib/currency";
+import { apiGet, apiPost } from "@/lib/api";
 import {
   fetchPaymentsGateways,
   fetchPaymentsTransactions,
@@ -35,6 +36,32 @@ const TABS: { key: TabKey; label: string; icon: React.ElementType }[] = [
   { key: "links", label: "Payment links", icon: ExternalLink },
   { key: "refunds", label: "Refunds", icon: RefreshCcw },
 ];
+
+/**
+ * CLAIM-LOOP (V1-65, P76): one pending claim, as GET /commerce/businesses/:id/claims answers it
+ * (CommerceService.listPaymentClaims): a customer said on the pay link that they paid by bank transfer (or cash), and
+ * nothing is recorded until the owner confirms. `amount` is what Confirm records (the declared amount capped at what
+ * is owed, else what is owed).
+ */
+interface PaymentClaim {
+  id: string;
+  invoiceId: string;
+  invoiceNumber: string;
+  method: string;
+  amount: number;
+  remaining: number;
+  currency: string;
+  customerName: string | null;
+  createdAt: string;
+}
+
+const claimsPath = (businessId: string) => `/commerce/businesses/${encodeURIComponent(businessId)}/claims`;
+
+/** "bank_transfer" -> "Bank transfer". */
+function claimMethodLabel(method: string): string {
+  const words = (method || "").replace(/[_-]+/g, " ").trim().toLowerCase();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Payment";
+}
 
 function formatMoney(amount: number, currency: string) {
   try {
@@ -92,6 +119,16 @@ export default function PaymentsPage() {
   const refundingRef = useRef(false);
   const [refundError, setRefundError] = useState<string | null>(null);
   const [refundForbidden, setRefundForbidden] = useState(false);
+  // CLAIM-LOOP (V1-65, P76): the pending bank-transfer (or cash) claims (GET .../claims, revenue write). null until
+  // read; hidden when the server refuses this member the claims (403: they are for revenue writers only); why they
+  // could not be read otherwise (no amount is shown then, D-100); the claim being confirmed or dismissed (one at a
+  // time, a second press sends nothing); and a refusal on a claim, in the server's words.
+  const [claims, setClaims] = useState<PaymentClaim[] | null>(null);
+  const [claimsError, setClaimsError] = useState<string | null>(null);
+  const [claimsForbidden, setClaimsForbidden] = useState(false);
+  const [claimBusy, setClaimBusy] = useState<string | null>(null);
+  const claimBusyRef = useRef<string | null>(null);
+  const [claimErrors, setClaimErrors] = useState<Record<string, string>>({});
 
   const setActiveTab = useCallback(
     (k: string) => router.replace(`/app/payments?tab=${k}`, { scroll: false }),
@@ -172,10 +209,109 @@ export default function PaymentsPage() {
     };
   }, [businessId]);
 
+  const applyClaims = useCallback((r: { data: PaymentClaim[] | null; error: string | null; status?: number }) => {
+    if (r.status === 403) {
+      setClaimsForbidden(true);
+      setClaims(null);
+      setClaimsError(null);
+      return;
+    }
+    setClaimsForbidden(false);
+    if (Array.isArray(r.data)) {
+      setClaims(r.data);
+      setClaimsError(null);
+    } else {
+      setClaims(null);
+      setClaimsError(r.error ?? "The claims could not be read");
+    }
+  }, []);
+
+  const loadClaims = useCallback(async () => {
+    if (!businessId) return;
+    applyClaims(await apiGet<PaymentClaim[]>(claimsPath(businessId)));
+  }, [businessId, applyClaims]);
+
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    void (async () => {
+      const r = await apiGet<PaymentClaim[]>(claimsPath(businessId));
+      if (!cancelled) applyClaims(r);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, applyClaims]);
+
   const refreshAll = useCallback(() => {
     void loadAll();
     void loadRecorded();
-  }, [loadAll, loadRecorded]);
+    void loadClaims();
+  }, [loadAll, loadRecorded, loadClaims]);
+
+  // CLAIM-LOOP: Confirm records the payment through the server's manual-payment door (POST .../claims/:id/confirm,
+  // the claim id its idempotency key); 'Not yet' (POST .../claims/:id/dismiss) leaves the invoice open. Only the
+  // server's answer is reported: a recorded payment names its amount and the claims and payments are read again; a
+  // refusal stays on its claim in the server's words and the claims are read again.
+  const answerClaim = async (c: PaymentClaim, action: "confirm" | "dismiss") => {
+    if (!businessId || claimBusyRef.current) return;
+    claimBusyRef.current = c.id;
+    setClaimBusy(c.id);
+    setClaimErrors((prev) => {
+      const next = { ...prev };
+      delete next[c.id];
+      return next;
+    });
+    try {
+      // The server's confirm answer (confirmPaymentClaim -> recordPayment / replayRecordedPayment): the payment it
+      // recorded, which may differ from the listed claim (min(declared, remaining) at confirm time). Name that figure,
+      // never the row's (D-100).
+      const { data, error, status } = await apiPost<{
+        payment?: { amount?: unknown; currency?: string | null } | null;
+        invoice?: { currency?: string | null } | null;
+        idempotentReplay?: boolean;
+      }>({
+        path: `${claimsPath(businessId)}/${encodeURIComponent(c.id)}/${action}`,
+        body: {},
+      });
+      if (error || !data) {
+        // No HTTP answer at all (a network failure): the server may have recorded it. Say so, never "not done".
+        const unknown = action === "confirm" && status === undefined;
+        const message = unknown
+          ? "We could not tell whether the payment was recorded. Refresh to check; confirming again will not record it twice."
+          : error ?? (action === "confirm" ? "The payment was not recorded." : "The claim was not updated.");
+        setClaimErrors((prev) => ({ ...prev, [c.id]: message }));
+        await loadClaims();
+        return;
+      }
+      if (action === "confirm") {
+        const amount = Number(data.payment?.amount);
+        const currency = data.payment?.currency || data.invoice?.currency || c.currency;
+        if (Number.isFinite(amount)) {
+          const recorded = formatCurrency(Math.abs(amount), currency);
+          toast.success(
+            data.idempotentReplay
+              ? `Already recorded: ${recorded} for invoice ${c.invoiceNumber}`
+              : `Recorded ${recorded} for invoice ${c.invoiceNumber}`,
+            { description: `${claimMethodLabel(c.method)} confirmed. The payment is on the invoice.` },
+          );
+        } else {
+          toast.success(`Payment recorded for invoice ${c.invoiceNumber}`, {
+            description: `${claimMethodLabel(c.method)} confirmed. The payment is on the invoice.`,
+          });
+        }
+        await Promise.all([loadClaims(), loadRecorded()]);
+      } else {
+        toast.info(`Not yet: invoice ${c.invoiceNumber} stays open`, {
+          description: "Nothing was recorded. If the customer says they paid again, it shows here again.",
+        });
+        await loadClaims();
+      }
+    } finally {
+      claimBusyRef.current = null;
+      setClaimBusy(null);
+    }
+  };
 
   const [prevTxSyncKey, setPrevTxSyncKey] = useState<string | null>(null);
   const matchedTxFromParam = txParam ? transactions.find((t) => t.id === txParam) ?? null : null;
@@ -308,6 +444,16 @@ export default function PaymentsPage() {
         <div className="flex items-center justify-center py-20 text-sm text-gray-500">Loading payments…</div>
       ) : activeTab === "transactions" ? (
         <div className="space-y-6">
+          {!claimsForbidden && (
+            <PendingClaims
+              claims={claims}
+              readError={claimsError}
+              errors={claimErrors}
+              busy={claimBusy}
+              onConfirm={(c) => void answerClaim(c, "confirm")}
+              onDismiss={(c) => void answerClaim(c, "dismiss")}
+            />
+          )}
           <TransactionsTab
             transactions={transactions}
             totalTtd={totalTtd}
@@ -534,6 +680,99 @@ function TransactionsTab({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * CLAIM-LOOP (V1-65, P76; journey H3): the payments customers say they made on the pay link (bank transfer or cash)
+ * that wait for the owner, newest first, each with what Confirm records, the method, when, the customer and the
+ * invoice, and Confirm and 'Not yet'. Nothing here is a payment until it is confirmed. When the claims cannot be read
+ * it says so and shows no amount (D-100); a member without revenue write never sees this section (the page leaves it
+ * out on the server's 403).
+ */
+function PendingClaims({
+  claims,
+  readError,
+  errors,
+  busy,
+  onConfirm,
+  onDismiss,
+}: {
+  claims: PaymentClaim[] | null;
+  readError: string | null;
+  errors: Record<string, string>;
+  busy: string | null;
+  onConfirm: (c: PaymentClaim) => void;
+  onDismiss: (c: PaymentClaim) => void;
+}) {
+  return (
+    <section aria-labelledby="payment-claims-heading" className="space-y-3">
+      <div>
+        <h2 id="payment-claims-heading" className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+          <HandCoins className="h-4 w-4 text-amber-600" /> Payments waiting for you to confirm
+        </h2>
+        <p className="text-xs text-gray-500">
+          Customers who said on their payment link that they paid. Confirm once the money has arrived: it is recorded on
+          the invoice. &apos;Not yet&apos; leaves the invoice open.
+        </p>
+      </div>
+      {readError ? (
+        <p className="text-sm text-gray-600">Payment claims could not be read: {readError}</p>
+      ) : claims === null ? (
+        <p className="text-sm text-gray-500">Reading payment claims…</p>
+      ) : claims.length === 0 ? (
+        <p className="text-sm text-gray-500">Nothing waiting for you to confirm.</p>
+      ) : (
+        <ul className="divide-y divide-amber-100 overflow-hidden rounded-xl border border-amber-200 bg-amber-50/40">
+          {claims.map((c) => {
+            const inFlight = busy === c.id;
+            return (
+              <li key={c.id} data-testid="payment-claim-row" data-claim-id={c.id} className="space-y-2 px-4 py-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-gray-900">
+                      <span className="mr-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">
+                        Pending claim
+                      </span>
+                      <span>{formatCurrency(Number(c.amount), c.currency)}</span>
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {[`${claimMethodLabel(c.method)}, not yet confirmed`, `said ${new Date(c.createdAt).toLocaleDateString()}`, c.customerName]
+                        .filter(Boolean)
+                        .join(" · ")}
+                      {` · Invoice ${c.invoiceNumber}`}
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onConfirm(c)}
+                      disabled={busy !== null}
+                      className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                    >
+                      {inFlight ? "Confirming…" : "Confirm"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onDismiss(c)}
+                      disabled={busy !== null}
+                      className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                    >
+                      Not yet
+                    </button>
+                  </div>
+                </div>
+                {errors[c.id] && (
+                  <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                    Not done: {errors[c.id]}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 
