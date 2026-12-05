@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "d0c461601ca8eddc094d7ca643687e4c4cbbf9c8",
+ "main_sha": "5f5fcaabb21d89bd8e1801981963569200abcc20",
  "totals": {
-  "packets": 1210,
+  "packets": 1211,
   "left": 871,
-  "ready": 211
+  "ready": 210
  },
  "milestones": [
   {
@@ -36,19 +36,19 @@
     "earliest": "2026-12-25",
     "latest": "2027-01-23"
    },
-   "packets": 348,
+   "packets": 349,
    "left": 310,
    "points_left": 281.5,
    "readiness": {
-    "done": 38,
-    "in flight": 23,
+    "done": 39,
+    "in flight": 25,
     "waits on an owner answer": 1,
-    "design or decision first (provisional)": 134,
+    "design or decision first (provisional)": 133,
     "waits on earlier packets": 11,
-    "ready to code": 141
+    "ready to code": 140
    },
-   "left_without_deterministic_dod": 150,
-   "left_without_record": 157,
+   "left_without_deterministic_dod": 148,
+   "left_without_record": 154,
    "max_depth": 8
   },
   {
@@ -14171,41 +14171,17 @@
    "size": "XS",
    "priority": "P1",
    "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
-   "title": "Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order was covered by the checkout stepper div (\"Previous Step ... Payment\"); it passed on phone and in the key-disabled job, and at both widths in both jobs at run 47534053375 (main 48a8a84ce)",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "ready to code",
+   "status": "in-progress",
+   "readiness": "in flight",
    "confidence": "firm",
-   "deterministic_dod": false,
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -16709,8 +16685,8 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-E2E-G5-CART-QTY-PHONE",
-   "title": "Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed 1, expected 2 after the increase; it passed everywhere else and at run 47532744306",
+   "id": "FU-E2E-COVER-SPEC-MARGIN",
+   "title": "Open review notes of V1-FU-E2E-COVER-HELPER-SCROLL (PR #490): the helper spec apps/web/e2e/journey-helpers-covering.spec.ts has a timing margin that missed 1 in 540 under 8 workers on 4 CPUs; a button removed mid-window reads as covered at (0,0); the waits need painted frames",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -16724,7 +16700,37 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-G5-CART-QTY-PHONE",
+   "title": "Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed 1, expected 2 after the increase; it passed everywhere else and at run 47532744306",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -22991,6 +22997,34 @@
    "owner_questions": [],
    "decisions": [],
    "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
+   "title": "Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order was covered by the checkout stepper div (\"Previous Step ... Payment\"); it passed on phone and in the key-disabled job, and at both widths in both jobs at run 47534053375 (main 48a8a84ce)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+   ],
    "areas": [
     "lane: web"
    ],

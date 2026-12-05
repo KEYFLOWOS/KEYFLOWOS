@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "d0c461601ca8eddc094d7ca643687e4c4cbbf9c8"
+  "v1_main_sha": "5f5fcaabb21d89bd8e1801981963569200abcc20"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); R&D for F9 (FU-E2E-F9-PLACE-ORDER-COVERED, in progress), F7b (FU-E2E-F7B-DEPOSIT-PENDING) and G5 (FU-E2E-G5-CART-QTY-PHONE); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
+     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); E4 on VAT-BASICS web (reviews, the owner's E4 spec OK, DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2); the F7b and G5 spec fixes in build (FU-E2E-F7B-DEPOSIT-PENDING, FU-E2E-G5-CART-QTY-PHONE); record the next e2e-live run on main (F9 after #490); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
@@ -35,12 +35,6 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
-    },
-    {
-     "id": "V1-FU-GENOME-TS-FIGURES",
-     "priority": "P1",
-     "stage": "queued",
-     "next_action": "merge PR #488 under D-239 when CI is green at its head"
     }
    ],
    "blocked": [
@@ -529,16 +523,6 @@
     "state": "not_needed"
    },
    {
-    "id": "FU-E2E-F7B-DEPOSIT-PENDING",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
-    "priority": "P1",
-    "state": "in-progress"
-   },
-   {
     "id": "FU-E4-PRIVATE-FINDING-1",
     "priority": "P1",
     "state": "needed"
@@ -724,7 +708,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-E2E-G5-CART-QTY-PHONE",
+    "id": "FU-E2E-COVER-SPEC-MARGIN",
     "priority": "P2",
     "state": "needed"
    },
@@ -1272,8 +1256,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 22,
-  "follow_ups_todo": 244,
+  "in_flight_open": 21,
+  "follow_ups_todo": 242,
   "owner_open": 48
  }
 }
