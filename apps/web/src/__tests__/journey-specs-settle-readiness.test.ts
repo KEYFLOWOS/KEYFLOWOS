@@ -26,6 +26,17 @@ import { describe, expect, it } from "vitest";
 
 const WEB = path.resolve(__dirname, "../..");
 const JOURNEYS = path.join(WEB, "e2e/journeys");
+const APP = path.join(WEB, "src");
+
+/**
+ * What would swallow a wait's failure between a step's navigation and its read: a `try`/`catch`, a rejection handler
+ * (`.catch(`, `.then(`), or a `toPass` (which retries, and is itself then caught). `return` is not banned: B4's
+ * `listings()` returns its counts.
+ */
+const SWALLOW = /\bcatch\b|\btry\b|toPass\(|\.then\(/;
+
+/** In a readiness helper: anything that could skip a wait (an early return, a condition) or swallow its failure. */
+const SKIP_OR_SWALLOW = /\breturn\b|\bif\s*\(|\btry\b|\bcatch\b/;
 
 /** A journeys source with its comments removed (a wait named only in a comment does not count). */
 function code(file: string): string {
@@ -75,6 +86,7 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
       const body = helper(name);
       expect(body).toMatch(/await expect\(/);
       expect(body, `${name} must fail, not pass, when the screen never loads`).not.toMatch(/\.catch\(/);
+      expect(body, `${name}: no early return, condition, try or catch can skip or swallow a wait`).not.toMatch(SKIP_OR_SWALLOW);
       expect(body).not.toMatch(/waitForTimeout|setTimeout|toPass\(|expect\.soft/);
       expect(body, `${name} keeps the configured expect timeout`).not.toMatch(/timeout\s*:/);
     });
@@ -86,7 +98,10 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     expect(body).toMatch(/getByText\("Loading…",\s*\{\s*exact:\s*true\s*\}\)[\s\S]*?toHaveCount\(0\)/);
     expect(body, "a failed GET .../today is not loaded").toMatch(/getByTestId\("today-unavailable"\)[\s\S]*?toHaveCount\(0\)/);
     expect(body, "the queue's Refresh is disabled while its read is out").toMatch(/getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)[\s\S]*?toBeVisible\(\)/);
-    expect(body).toMatch(/getByTestId\("command-queue-unavailable"\)[\s\S]*?toHaveCount\(0\)/);
+    const queueError = body.search(/getByTestId\("command-queue-unavailable"\)[\s\S]*?toHaveCount\(0\)/);
+    const refresh = body.search(/getByRole\("button",\s*\{\s*name:\s*"Refresh"/);
+    expect(queueError, "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeGreaterThanOrEqual(0);
+    expect(queueError).toBeLessThan(refresh);
     expect(body).toMatch(/getByText\("Checking what is due…"[\s\S]*?toHaveCount\(0\)/);
     expect(body).toMatch(/getByText\(\/\^Could not load what is due\/\)[\s\S]*?toHaveCount\(0\)/);
     expect(body).toMatch(/\[data-key-read="settled"\][\s\S]*?toBeAttached\(\)/);
@@ -167,7 +182,7 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
     it(id, () => {
       const between = beforeRead(file, read);
       expect(between, `${file}: ${id} waits for its screen before it reads`).toMatch(wait);
-      expect(between, `${file}: ${id}: nothing between the navigation and the read is caught`).not.toMatch(/\.catch\(/);
+      expect(between, `${file}: ${id}: nothing between the navigation and the read is caught`).not.toMatch(SWALLOW);
     });
   }
 
@@ -184,5 +199,43 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
     const body = reports.slice(0, reports.indexOf("\n}\n"));
     expect(body).toMatch(/getByRole\("tab"\)[\s\S]*?toBeVisible\(\)[\s\S]*?Generating your[\s\S]*?toHaveCount\(0\)/);
     expect(body).not.toMatch(/\.catch\(|waitForTimeout/);
+    expect(body).not.toMatch(SKIP_OR_SWALLOW);
   });
+});
+
+// ── the markers the helpers wait on still exist in the app ──
+
+/**
+ * The guard above compares each helper's markers with its own copies. An app rename would make an absence check
+ * (`toHaveCount(0)` on a text the app no longer draws) pass vacuously and a presence check fail, so each marker is
+ * also looked up in the app source that draws it. Only the marker strings are pinned, not the code around them.
+ */
+const APP_MARKERS: Array<{ helper: string; file: string; marker: string }> = [
+  { helper: "expectTodayLoaded", file: "app/app/command-center/today/today-blocks.tsx", marker: '<Block title="Needs you"' },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/today/today-blocks.tsx", marker: "Loading…" },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/today/today-blocks.tsx", marker: 'data-testid="today-unavailable"' },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/page.tsx", marker: 'data-testid="command-queue-unavailable"' },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/page.tsx", marker: "data-key-read={keyReadSettled ? \"settled\"" },
+  { helper: "expectTodayLoaded", file: "components/command/command-queue-v2.tsx", marker: "Refresh" },
+  { helper: "expectTodayLoaded", file: "components/command/command-queue-v2.tsx", marker: "disabled={loading}" },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/components/due-obligations-panel.tsx", marker: "Checking what is due…" },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/components/due-obligations-panel.tsx", marker: "Could not load what is due" },
+  { helper: "expectStorePageLoaded", file: "app/book/[slug]/error.tsx", marker: "Something went wrong" },
+  { helper: "expectStorePageLoaded", file: "app/book/[slug]/page.tsx", marker: "This store is temporarily unavailable</h1>" },
+  { helper: "expectStorePageLoaded", file: "app/book/[slug]/page.tsx", marker: "Page Not Found</h1>" },
+  { helper: "expectMoneyOverviewLoaded", file: "app/app/financial-flow/page.tsx", marker: 'label="Cash Balance"' },
+  { helper: "expectMoneyOverviewLoaded", file: "app/app/financial-flow/page.tsx", marker: "Some data failed to load:" },
+  { helper: "expectMoneyInLoaded", file: "app/app/payments/page.tsx", marker: 'label: "Recent activity"' },
+  { helper: "expectMoneyInLoaded", file: "app/app/payments/page.tsx", marker: "Loading payments…" },
+  { helper: "expectMoneyInLoaded", file: "app/app/payments/page.tsx", marker: "Reading payment claims…" },
+  { helper: "H3 and L5", file: "app/app/payments/page.tsx", marker: 'data-testid="recorded-payment-row"' },
+];
+
+describe("each readiness marker is still drawn by the app (an app rename cannot make a check vacuous)", () => {
+  for (const { helper: name, file, marker } of APP_MARKERS) {
+    it(`${name}: ${file} draws ${JSON.stringify(marker)}`, () => {
+      const src = fs.readFileSync(path.join(APP, file), "utf8");
+      expect(src.includes(marker), `${file} no longer has ${JSON.stringify(marker)}: update ${name} and this list together`).toBe(true);
+    });
+  }
 });

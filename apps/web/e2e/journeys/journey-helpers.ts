@@ -993,11 +993,14 @@ export async function expectTodayLoaded(page: Page): Promise<void> {
   await expect(needsYou, "Today has loaded: its Needs you block").toBeVisible();
   await expect(needsYou.getByText("Loading…", { exact: true }), "Today has loaded: its read has answered").toHaveCount(0);
   await expect(main.getByTestId("today-unavailable"), "Today has loaded: no 'could not be loaded' notice").toHaveCount(0);
+  // Checked before the Refresh wait too, so a queue error already shown is named as such (on an error the queue's
+  // Refresh is replaced by Retry, and the Refresh wait alone would only say it never appeared).
+  await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error").toHaveCount(0);
   await expect(
     needsYou.getByRole("button", { name: "Refresh", exact: true, disabled: false }),
     "Today has loaded: the command queue's read has answered (its Refresh is enabled)",
   ).toBeVisible();
-  await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error").toHaveCount(0);
+  await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error after it answered").toHaveCount(0);
   await expect(main.getByText("Checking what is due…", { exact: true }), "Today has loaded: Due this week has answered").toHaveCount(0);
   await expect(main.getByText(/^Could not load what is due/), "Today has loaded: no Due this week error").toHaveCount(0);
   await expect(main.locator('[data-key-read="settled"]'), "Today has loaded: the KEY switch read has settled").toBeAttached();
