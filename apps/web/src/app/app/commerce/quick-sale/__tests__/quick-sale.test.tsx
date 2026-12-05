@@ -29,9 +29,24 @@
  *   QSW-09  RED-BEFORE  form checks (RND-D 3.7): each quantity field is labelled with its item, the confirm is disabled
  *                       with nothing picked, and the result is announced (role=status)
  *   QSW-10  control     + / - pick and drop an item; a service is not listed (a counter sale is of goods)
+ *
+ * Correctness review round 1 (REJECTED at 62322bd62, B1 and N1 to N4):
+ *
+ *   QSW-11  RED-BEFORE  B1: a business with a default tax rate (12.5%) is shown the subtotal, the tax and the total the
+ *                       server will record (QuickSaleService: computeDocumentAmounts over the business's
+ *                       defaultTaxRate, D-13 cents), before the press; the receipt shows the server's three figures
+ *   QSW-12  RED-BEFORE  B1: a rate of none is no tax (the server reads it as 0): the total is the subtotal
+ *   QSW-13  RED-BEFORE  B1: a rate the member cannot read (the field withheld, or the read failed): the figure is
+ *                       "Subtotal before tax", with a line saying the business's tax is added when the sale is recorded
+ *   QSW-14  RED-BEFORE  N1: a business switch while the screen is open: the items and the write follow the business
+ *                       selected now, never the one the screen opened with
+ *   QSW-15  RED-BEFORE  N3: a write lost in transit says to check the connection (not the transport's own words)
+ *   QSW-16  RED-BEFORE  N4: a fractional quantity is not truncated: the field keeps it, says whole units only, and the
+ *                       sale cannot be completed (the server takes whole quantities, CreateQuickSaleDto @IsInt)
+ *   QSW-17  RED-BEFORE  N2: items in two currencies cannot be sold together: the screen says so before any write
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, within, act } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { settle } from "@/test/settle";
 
@@ -85,22 +100,41 @@ const PRODUCTS = [
   { id: "p_doubles", name: "Doubles", price: 6, currency: "TTD", category: "PRODUCT", isActive: true },
   { id: "p_juice", name: "Sorrel juice", price: 12, currency: "TTD", category: "PRODUCT", isActive: true },
   { id: "p_haircut", name: "Haircut", price: 80, currency: "TTD", category: "SERVICE", isActive: true },
+  { id: "p_soda", name: "Imported soda", price: 3, currency: "USD", category: "PRODUCT", isActive: true },
 ];
+const BIZ_Y = "biz_qsw_y";
+const PRODUCTS_Y = [{ id: "p_chow", name: "Mango chow", price: 15, currency: "TTD", category: "PRODUCT", isActive: true }];
 
 const SALE = {
-  order: { id: "ord_1", orderNumber: "QS-ABC-123", total: 42, currency: "TTD", paymentStatus: "PAID" },
-  invoice: { id: "inv_1", invoiceNumber: "INV-1", status: "PAID", total: 42, currency: "TTD", contactId: "c_walkin" },
+  order: { id: "ord_1", orderNumber: "QS-ABC-123", subtotal: 42, taxAmount: 0, total: 42, currency: "TTD", paymentStatus: "PAID" },
+  invoice: { id: "inv_1", invoiceNumber: "INV-1", status: "PAID", subtotal: 42, taxAmount: 0, total: 42, currency: "TTD", contactId: "c_walkin" },
   payment: { id: "pay_1", amount: 42, currency: "TTD", method: "cash", status: "SUCCESSFUL", providerPaymentId: null },
   receiptToken: "tok_receipt_abcdefghijklmnop",
   receiptPath: "/commerce/public/invoice-link/tok_receipt_abcdefghijklmnop/receipt",
   replayed: false,
 };
+/** The same sale for a business whose default tax rate is 12.5%: the server's subtotal, tax and total. */
+const SALE_TAXED = {
+  ...SALE,
+  order: { ...SALE.order, subtotal: 42, taxAmount: 5.25, total: 47.25 },
+  invoice: { ...SALE.invoice, subtotal: 42, taxAmount: 5.25, total: 47.25 },
+  payment: { ...SALE.payment, amount: 47.25 },
+};
 
 type Legacy = { status: number; body: unknown } | "hold";
 interface Call { method: string; path: string; body: unknown }
+interface ServeOptions {
+  /** GET /identity/businesses/:b (the business read): its answer; none answers 404. */
+  business?: { status: number; body: unknown };
+  /** The quick-sale POST fails in transit (fetch rejects). */
+  postFails?: boolean;
+}
 
-/** Stubs fetch: the legacy answer, the products list and the quick-sale write (answers in order, last repeats). */
-function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknown }> = [{ status: 201, body: SALE }]) {
+/**
+ * Stubs fetch for BIZ and BIZ_Y alike: the legacy answer, the business read, the products list and the quick-sale
+ * write (answers in order, last repeats).
+ */
+function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknown }> = [{ status: 201, body: SALE }], options: ServeOptions = {}) {
   const calls: Call[] = [];
   let release: () => void = () => {};
   let sales = 0;
@@ -109,17 +143,24 @@ function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknow
     const { pathname } = new URL(url, "http://localhost");
     const method = (init?.method ?? "GET").toUpperCase();
     calls.push({ method, path: pathname, body: init?.body ? JSON.parse(String(init.body)) : undefined });
-    if (pathname.endsWith(`/identity/businesses/${BIZ}/legacy-modules`)) {
+    if (/\/identity\/businesses\/[^/]+\/legacy-modules$/.test(pathname)) {
       if (legacy === "hold") {
         await new Promise<void>((resolve) => { release = resolve; });
         return jsonResponse(200, ["store"]);
       }
       return jsonResponse(legacy.status, legacy.body);
     }
-    if (pathname.endsWith(`/commerce/businesses/${BIZ}/products`)) {
-      return jsonResponse(200, { data: PRODUCTS, total: PRODUCTS.length, page: 1, pageSize: 100, totalPages: 1 });
+    if (/\/identity\/businesses\/[^/]+$/.test(pathname)) {
+      const answer = options.business ?? { status: 404, body: { message: "not in this test" } };
+      return jsonResponse(answer.status, answer.body);
     }
-    if (method === "POST" && pathname.endsWith(`/marketplace/businesses/${BIZ}/quick-sales`)) {
+    const products = pathname.match(/\/commerce\/businesses\/([^/]+)\/products$/);
+    if (products) {
+      const list = products[1] === BIZ_Y ? PRODUCTS_Y : PRODUCTS;
+      return jsonResponse(200, { data: list, total: list.length, page: 1, pageSize: 100, totalPages: 1 });
+    }
+    if (method === "POST" && /\/marketplace\/businesses\/[^/]+\/quick-sales$/.test(pathname)) {
+      if (options.postFails) throw new TypeError("Failed to fetch");
       const answer = saleAnswers[Math.min(sales, saleAnswers.length - 1)];
       sales += 1;
       return jsonResponse(answer.status, answer.body);
@@ -134,6 +175,7 @@ const NOT_STORE = { status: 200, body: ["payroll"] };
 
 const saleWrites = (calls: Call[]) => calls.filter((c) => c.method === "POST" && c.path.endsWith("/quick-sales"));
 const readsBehind = (calls: Call[]) => calls.filter((c) => !c.path.endsWith("/legacy-modules"));
+const taxed = (rate: number | null) => ({ status: 200, body: { id: BIZ, name: "Counter Co", defaultTaxRate: rate } });
 
 async function mountMenu() {
   const { NewEntityMenu } = await import("@/components/layout/new-entity-menu");
@@ -338,5 +380,132 @@ describe("QUICK-SALE-WEB: the quick-sale screen", () => {
     fireEvent.click(within(row).getByRole("button", { name: /remove one/i }));
     expect(qty("Doubles").value).toBe("");
     expect(confirm().disabled).toBe(true);
+  });
+});
+
+describe("QUICK-SALE-WEB review round 1: the figures shown are the sale's", () => {
+  const pick = () => {
+    fireEvent.change(qty("Doubles"), { target: { value: "3" } });
+    fireEvent.change(qty("Sorrel juice"), { target: { value: "2" } });
+  };
+  const summary = () => screen.getByTestId("quick-sale-summary").textContent ?? "";
+
+  it("QSW-11 RED-BEFORE: a 12.5% business is shown subtotal, tax and total as the server records them; the receipt shows the server's", async () => {
+    serve(STORE, [{ status: 201, body: SALE_TAXED }], { business: taxed(12.5) });
+    await mountPage();
+    await settle(30);
+    pick();
+    expect(summary()).toMatch(/subtotal\s*TTD 42\.00/i);
+    expect(summary()).toMatch(/tax \(12\.5%\)\s*TTD 5\.25/i);
+    expect(summary()).toMatch(/total\s*TTD 47\.25/i);
+    fireEvent.click(confirm());
+    await settle(30);
+    const receipt = screen.getByRole("status").textContent ?? "";
+    expect(receipt).toMatch(/subtotal\s*TTD 42\.00/i);
+    expect(receipt).toMatch(/tax\s*TTD 5\.25/i);
+    expect(receipt).toMatch(/total\s*TTD 47\.25/i);
+  });
+
+  it("QSW-11b control: tax is rounded to cents as the server rounds it (half away from zero)", async () => {
+    serve(STORE, [{ status: 201, body: SALE }], { business: taxed(12.5) });
+    await mountPage();
+    await settle(30);
+    fireEvent.change(qty("Doubles"), { target: { value: "1" } }); // 6.00 x 12.5% = 0.75
+    fireEvent.change(qty("Sorrel juice"), { target: { value: "1" } }); // 18.00 x 12.5% = 2.25
+    expect(summary()).toMatch(/total\s*TTD 20\.25/i);
+  });
+
+  it("QSW-12 RED-BEFORE: a business with no rate (none set) pays no tax: the total is the subtotal", async () => {
+    serve(STORE, [{ status: 201, body: SALE }], { business: taxed(null) });
+    await mountPage();
+    await settle(30);
+    pick();
+    expect(summary()).toMatch(/total\s*TTD 42\.00/i);
+    expect(summary()).not.toMatch(/before tax/i);
+  });
+
+  for (const [what, business] of [
+    ["the rate withheld (a member without revenue read)", { status: 200, body: { id: BIZ, name: "Counter Co" } }],
+    ["the business read failed", { status: 403, body: { message: "Forbidden" } }],
+  ] as const) {
+    it(`QSW-13 RED-BEFORE: ${what}: the figure is the subtotal before tax, and the tax is said to be added`, async () => {
+      serve(STORE, [{ status: 201, body: SALE }], { business });
+      await mountPage();
+      await settle(30);
+      pick();
+      expect(summary()).toMatch(/subtotal before tax\s*TTD 42\.00/i);
+      expect(summary()).toMatch(/tax at your business rate is added when the sale is recorded/i);
+      expect(summary()).not.toMatch(/^total/im);
+    });
+  }
+
+  it("QSW-14 RED-BEFORE: after a business switch the screen lists and sells for the business selected now", async () => {
+    // Both businesses' store answers are already in this tab (the case the gate alone does not cover): the screen
+    // opens on BIZ_Y, switches to BIZ (its answer is read), then back to BIZ_Y, whose answer is kept.
+    const api = serve(STORE, [{ status: 201, body: SALE }], { business: taxed(null) });
+    window.localStorage.setItem("kf_business_id", BIZ_Y);
+    const { selectBusiness } = await import("@/lib/workspace");
+    await mountPage();
+    await settle(30);
+    expect(qty("Mango chow")).toBeInTheDocument();
+    await act(async () => {
+      selectBusiness(BIZ);
+    });
+    await settle(50);
+    expect(qty("Doubles")).toBeInTheDocument();
+    await act(async () => {
+      selectBusiness(BIZ_Y);
+    });
+    await settle(50);
+    expect(screen.queryByRole("spinbutton", { name: /quantity of doubles/i })).toBeNull();
+    fireEvent.change(qty("Mango chow"), { target: { value: "1" } });
+    fireEvent.click(confirm());
+    await settle(30);
+    const writes = saleWrites(api.calls);
+    expect(writes).toHaveLength(1);
+    expect(writes[0].path).toBe(`/marketplace/businesses/${BIZ_Y}/quick-sales`);
+    expect(writes[0].body).toMatchObject({ items: [{ productId: "p_chow", quantity: 1 }] });
+  });
+
+  it("QSW-15 RED-BEFORE: a write lost in transit says to check the connection", async () => {
+    serve(STORE, [{ status: 201, body: SALE }], { postFails: true });
+    await mountPage();
+    await settle(30);
+    fireEvent.change(qty("Doubles"), { target: { value: "1" } });
+    fireEvent.click(confirm());
+    await settle(30);
+    const alert = screen.getByRole("alert").textContent ?? "";
+    expect(alert).toMatch(/check your connection/i);
+    expect(alert).not.toMatch(/failed to fetch/i);
+  });
+
+  it("QSW-16 RED-BEFORE: a fractional quantity is kept, refused with a reason, and blocks the sale", async () => {
+    const api = serve(STORE);
+    await mountPage();
+    await settle(30);
+    fireEvent.change(qty("Doubles"), { target: { value: "2.7" } });
+    expect(qty("Doubles").value).toBe("2.7");
+    expect(screen.getByText(/whole units only/i)).toBeInTheDocument();
+    expect(qty("Doubles").getAttribute("aria-invalid")).toBe("true");
+    expect(confirm().disabled).toBe(true);
+    fireEvent.click(confirm());
+    await settle(30);
+    expect(saleWrites(api.calls)).toHaveLength(0);
+    fireEvent.change(qty("Doubles"), { target: { value: "3" } });
+    expect(screen.queryByText(/whole units only/i)).toBeNull();
+    expect(confirm().disabled).toBe(false);
+  });
+
+  it("QSW-17 RED-BEFORE: items in two currencies cannot be sold together, and nothing is sent", async () => {
+    const api = serve(STORE);
+    await mountPage();
+    await settle(30);
+    fireEvent.change(qty("Doubles"), { target: { value: "1" } });
+    fireEvent.change(qty("Imported soda"), { target: { value: "1" } });
+    expect(screen.getByText(/one currency per sale/i)).toBeInTheDocument();
+    expect(confirm().disabled).toBe(true);
+    fireEvent.click(confirm());
+    await settle(30);
+    expect(saleWrites(api.calls)).toHaveLength(0);
   });
 });
