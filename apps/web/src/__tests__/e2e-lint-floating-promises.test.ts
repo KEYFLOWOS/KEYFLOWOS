@@ -21,6 +21,10 @@ import { describe, expect, it } from "vitest";
 const WEB = path.resolve(__dirname, "..", "..");
 const FIXTURES = path.join(__dirname, "fixtures", "e2e-lint");
 const NAMES = ["floating.fixture.ts", "restricted.fixture.ts"];
+// Line-scoped exceptions to these rules under e2e/: five at this packet, all bounded waits (an expect given up to
+// N seconds, then the checks after it judge the screen). Shrink-only, measured by scripts/os/ledger-sizes.mjs
+// (lint.e2e_rule_exceptions): a new one needs this ceiling raised in review.
+const E2E_LINT_EXCEPTIONS_CEILING = 5;
 
 function marked(file: string): string[] {
   return readFileSync(file, "utf8")
@@ -61,9 +65,6 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
   });
 
   it("keeps the e2e exceptions to these rules few, line-scoped and explained", () => {
-    // Five at this packet, all bounded waits (an expect given up to N seconds, then the checks after it judge the
-    // screen). Shrink-only: a new one needs this ceiling raised in review.
-    const CEILING = 5;
     const rules = /@typescript-eslint\/no-floating-promises|no-restricted-syntax/;
     // Any ESLint directive at all: a disable or enable in any form, or an inline config comment (`/* eslint … */`).
     const directive = /eslint-(?:disable|enable)|\/\*\s*eslint\s/;
@@ -98,7 +99,7 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
       expect(hit.replace(/^[^:]+:\d+: /, ""), `${hit}: only a named, explained eslint-disable-next-line`).toMatch(allowed);
     }
     const exceptions = directives.filter((hit) => rules.test(hit));
-    expect(exceptions.length, exceptions.join("\n")).toBeLessThanOrEqual(CEILING);
+    expect(exceptions.length, exceptions.join("\n")).toBeLessThanOrEqual(E2E_LINT_EXCEPTIONS_CEILING);
   });
 
   it("applies the rules to journey specs and helpers", { timeout: 120_000 }, async () => {
