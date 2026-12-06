@@ -5,6 +5,7 @@ import {
   coveredButtonFindings,
   keyUiFindings,
   recordLoadTiming,
+  expectTodayLoaded,
   settle,
 } from "./journey-helpers";
 
@@ -39,6 +40,8 @@ test.describe("journey harness smoke", () => {
       await page.waitForURL(/\/app\/command-center/);
       expect(await page.evaluate(() => window.localStorage.getItem("kf_business_id"))).toBe(owner.businessId);
       await settle(page);
+      // The KEY check below is an absence: read it once Today and its KEY switch read have settled (FU-E2E-SETTLE-READINESS).
+      await expectTodayLoaded(page);
     });
 
     await test.step(`no KEY UI renders (${VARIANT === "key-disabled" ? "KEY_DISABLED: required" : `${VARIANT}: recorded only`})`, async () => {
