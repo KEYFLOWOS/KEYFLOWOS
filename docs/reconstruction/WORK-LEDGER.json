@@ -6563,10 +6563,11 @@
     "state": "needed"
    },
    "status": "in-progress",
-   "note": "diagnosed in its packet, no R&D record of its own; done when wave PR #510 merges",
+   "note": "diagnosed in its packet, no R&D record of its own; done when wave PR #511 merges",
    "evidence": [
     "branch pkt/FU-E2E-LINT-FLOATING-PROMISES on base 17dd2db2e: RED 341ae5758, fix 85722694b, review fixes 2799d1713 and 84c3ca1b7. Real fix: business-genesis-legal.spec.ts awaits its six route stubs. Five bounded waits carry a line-scoped, explained disable, held at a shrink-only ceiling of 5; any other ESLint directive under e2e/ fails the test. Three review rounds; both lenses CONFIRMED at 84c3ca1b7; RETURN #273 7449006274",
-    "wave PR #510 (wave/fu-e2e-lint-floating-promises, merged with main 34e3ddd4e) open on auto-merge as read for docs wave P47. Review notes: FU-E2E-LINT-GAPS"
+    "wave PR #510 (wave/fu-e2e-lint-floating-promises, merged with main 34e3ddd4e) closed unmerged (comment 7449342898): CI's gate-ledger census failed, and the wave branch could not take the new head without a history rewrite; superseded by #511. Review notes: FU-E2E-LINT-GAPS",
+    "round 4: fix 4fe59ebca registers the e2e lint exceptions ceiling (E2E_LINT_EXCEPTIONS_CEILING, still 5) in scripts/os/ledger-sizes.mjs as lint.e2e_rule_exceptions (shrink), so gate-ledger-monotonic rejects any raise; correctness and security CONFIRMED at 4fe59ebca. Wave PR #511 (wave/fu-e2e-lint-floating-promises-r5, built from 4fe59ebca) open on auto-merge as read for docs wave P47; it merges via #511"
    ]
   },
   {
