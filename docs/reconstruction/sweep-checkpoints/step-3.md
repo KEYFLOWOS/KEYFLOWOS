@@ -9,8 +9,8 @@ that need work are listed under "Follow-ups proposed". The method is the one SWE
 The bundle (`node scripts/agent-memory/bundle.mjs SWEEP-RERUN-S3`, at `36dc23cf7`) says NOT READY because one dependency,
 SWEEP-RERUN-S2, reads todo. That reading is a counting gap, not a missing delivery: S2's checkpoint is on main (wave
 v1-sweep-rerun-s2, PR #516, merge `36dc23cf7`), but `status.mjs` does not count docs-only commits, which is the open
-owner question OQ-ALIAS2-02 (ORCHESTRATOR-STATE section 3, "Done on main but not countable yet"). Every other dependency
-reads done. This checkpoint therefore treats S2 as delivered and the packet as ready; nothing here depends on S2 beyond
+owner question OQ-ALIAS2-02. At `36dc23cf7` ORCHESTRATOR-STATE still lists S2 as in progress; docs wave P49 (PR #517,
+after the head swept) adds it to section 3's "Done on main but not countable yet". Every other dependency reads done. This checkpoint therefore treats S2 as delivered and the packet as ready; nothing here depends on S2 beyond
 its method and its follow-up ids FU-S2-01 to FU-S2-05.
 
 ## 1. What was swept
@@ -31,17 +31,18 @@ its method and its follow-up ids FU-S2-01 to FU-S2-05.
   - FU-S2-05's two caveats were applied: `E2E_DATABASE_URL` pointed at the run's own database for every live run (both
     expense sweeps were green first time), and the standalone server (it shows as `next-server`) was stopped by its own
     process, checked by its working directory, before the mocked build was served on the same port.
-- **Machine load:** other jobs ran on the same four-core machine during the runs (load average up to about 25). One of
-  them flushed the Redis database index this run used, at about 06:20 to 06:28 UTC, during the ai-disabled sweep run
-  (06:13 to 06:35). Section 4.8 shows that no result below depends on it.
+- **Machine load:** other jobs ran on the same four-core machine during the runs (load average up to about 25). Redis
+  was disturbed during the ai-disabled sweep run (06:13 to 06:35): the API log shows its queue connection dropping at
+  06:21, and the shared Redis server's command statistics record two FLUSHDB calls since it started (about 05:33).
+  Section 4.8 shows that no result below depends on it.
 - **Not run:** see section 6.
 
 ## 2. Step-3 packets and what they name
 
 The bundle lists 35 step-3 dependencies (plus SWEEP-RERUN-S2); all are done on main. The plan's other step-3 packets
-(W1F-MEMORY-COPIES, W1F-PERCEPTION-MODULE-SCOPE, W1F-KEY-EVIDENCE-WRITE, BIZ-SETTINGS-ADMIN-DOOR,
-FU-DELIVERY-TOKEN-DECRYPT, FU-SEED-SUPERADMIN-PLACEHOLDER, FU-UNIT-MOCK-ISOLATION, FU-FINANCE-SETTINGS-SCOPE) are not
-dependencies of this packet and are not claimed here.
+(well over a hundred more counting the FU-, MEM- and RR- rows; for example W1F-MEMORY-COPIES, W1F-PERCEPTION-MODULE-SCOPE,
+BIZ-SETTINGS-ADMIN-DOOR, FU-FINANCE-SETTINGS-SCOPE) are not dependencies of this packet and are not claimed here; none
+of them names a bug, so the bug coverage below is complete for step 3.
 
 Web shell and web packets:
 
@@ -63,7 +64,7 @@ Server packets (their browser reach):
 
 | Packet | Bugs it names | How this sweep covers it |
 |---|---|---|
-| SWP-TEAM-INVITE-SERVER | BUG-016 | journey J1, J4; `sweep-team` 2/2 |
+| SWP-TEAM-INVITE-SERVER | BUG-016 | journey J1 (the bug), J4 (pending invites marked); `sweep-team` 2/2 covers the same Team screen for other bugs (063, 115, 116, 135) |
 | SWP-ORDERBY-SINGLE-KEY | BUG-012, BUG-036 | journey C5 (Tasks tab); probe: Settings > KEY loads, its skills read answers 200; the contact tasks read answers 200 |
 | SWP-SEC-AUDIT-TRUTH (both) | BUG-065 | probe: Settings > Security (owner and a member without settings access) |
 | SWP-COA-UNIQUE-CODE | BUG-111 | probe: Finance settings > Chart of Accounts, the same code twice |
@@ -88,7 +89,7 @@ Live, ai-disabled variant:
 | probe (throwaway, not committed): step-3 bugs no committed spec names, 375 and 1440 | chromium | 10 | 0 | 0 | 4.1; 8 passed in the first run; the 2 tag and phone cases failed there on a probe error (they read the wrong response key and had no control contact) and passed when re-run with both fixed |
 | probe (throwaway): fixed-by-removal surfaces, phone and desktop | chromium | 2 | 0 | 0 | 4.2 |
 
-A first ai-disabled sweep run was cut off by a tool time limit after 130 of 250 tests; it is not counted. Its
+A first ai-disabled sweep run (06:02 to about 06:12) was cut off by a tool time limit after 130 of 250 tests; it is not counted. Its
 failures (the 8 FU-S2-01 cases and the deposit-totals desktop case) all recur in the counted run.
 
 Live, key-disabled variant:
@@ -122,7 +123,7 @@ says nothing about that defect.
 
 | Bug | Owner packet | Journey step(s) (ai-disabled; key-disabled) | Sweep spec or probe | Result |
 |---|---|---|---|---|
-| BUG-016 invite email case | SWP-TEAM-INVITE-SERVER | J1: pass; pass | `sweep-team` 2/2 | **closed** |
+| BUG-016 invite email case | SWP-TEAM-INVITE-SERVER | J1: pass; pass | n/a (`sweep-team` tests other bugs) | **closed** |
 | BUG-012 AI skills read | SWP-ORDERBY-SINGLE-KEY | n/a | probe: Settings > KEY loads at 375 and 1440, its skills read answers 200 (ai-disabled; the page is not offered under key-disabled, K1) | **closed** |
 | BUG-036 contact tasks read | SWP-ORDERBY-SINGLE-KEY | C5: pass; pass | probe: the contact tasks read answers 200 | **closed** |
 | BUG-065 security audit claims MFA | SWP-SEC-AUDIT-TRUTH | n/a | probe: the MFA check is "not tracked" and outside the score; the page says "not tracked" and claims no MFA percentage; a member without settings access is refused (403) and told "No access, ask the owner", at both widths | **closed** |
@@ -170,16 +171,20 @@ a fresh owner at 375x812 and 1440x900 in both variants, plus the sweep specs tha
 
 ### 4.3 New blockers or majors on a step-3 surface
 
-**None.** Every step-3 bug is closed in the browser (4.1), and every failure in sections 3 and 4 is either known and
-owned, a test-harness issue, or a load flake. The one product-side finding (FU-S3-02) sits on the Sales KPI strip, a
-step-4 surface (SWP-INV-MONEY-TOTALS), and is minor.
+**None on the step-3 surfaces this sweep reached** (section 6 lists what it did not reach: the eleven KEY server chains,
+the two provider-outage packets and website enrichment). Every step-3 bug is closed in the browser (4.1), and every
+other failure in sections 3 and 4 is known and owned, a test-harness issue, or a load flake.
+
+**One new major outside step 3:** FU-S3-02, a money-truthfulness defect in the Sales KPI strip (4.5), a surface of
+SWP-INV-MONEY-TOTALS (step 4). FAILURE-KIT (step 3) shipped the kit only and left per-screen adoption to later
+packets, so this is not a step-3 regression. Its test half (FU-S3-03) is minor.
 
 ### 4.4 Findings that repeat S2 (already proposed there)
 
 - `sweep-contact-send-quote`: the 8 next-action cases fail exactly as in S2 4.6 (waiting for "Follow Up — <name>"
   on /app/crm/contacts, where the Action Center now sits in the collapsible "Insights and filters" panel). FU-S2-01.
 - `sweep-invoices-list` at 375 and 1440: the strict-mode violation of S2 4.7 ("Remind" and "Send reminder" both
-  match). Red in the counted run and in a re-run after the Redis flush (4/4 red). FU-S2-02.
+  match). Red in the counted run and in the re-run at 06:35 (4/4 red). FU-S2-02.
 - `sweep-profile-save` desktop: green 4/4 here; FU-S2-03's symptom (the app shell's root scrolls on a programmatic
   scroll) did not reproduce in this run. FU-S2-03 is not withdrawn: S2 diagnosed it in a probe, and this run did not
   re-probe it.
@@ -196,12 +201,32 @@ Two reads of the Sales page failed only under load, and both pass when re-run:
   Sales"); the spec reads it after a fixed `settle(page, 2_000)`. Alone it is green 4/4 (two repeats, both widths).
 
 Cause on the page, by reading the code at the head: `commerce-kpi-strip.tsx` shows figures computed in the browser from
-the invoices and quotes it has been given (empty while they load, and counting only PAID invoices as revenue) until its
-own server read answers, and keeps those figures if that read fails. So for a moment, or on a failed read, Sales shows
-Revenue TTD 0 and Owed TTD 0 for a business that has money owed and received. That is a loading state drawn as zeros,
-the shape FAILURE-KIT closed for refusals. The two specs then accept the placeholder: D7's wait is met by a zero, and the
-sweep reads after a fixed delay. No owned row covers either half (the settle-readiness work, FU-E2E-SETTLE-READINESS,
-covered the journey steps it listed and not D7's Sales read or the sweep specs). FU-S3-02.
+the invoices and quotes it has been given until its own server read answers, and keeps those figures for good if that
+read fails (it stores the server's figures only when the answer carries data). The browser figures are empty while the
+lists load, and even once loaded they follow a different rule from the server's: they count only PAID invoices as
+revenue, where the server counts deposits and part payments (SWP-INV-MONEY-TOTALS, D-249 to D-252). So while loading,
+and permanently after a failed read, Sales can show Revenue TTD 0 and Owed TTD 0, or another wrong figure, for a business
+that has money owed and received, with nothing saying the figures are not the server's. A false Owed 0 is a silent
+all-clear on receivables. That is a truthfulness defect on money: the plan treats truthfulness as a blocking class
+(D-339), money signals are never silent (D-107, D-135), and FAILURE-KIT's rule is a stated state "instead of zeros".
+FU-S3-02 (web, major).
+
+Every commerce stats read in both API logs answered 200, so what this run observed is the loading half; the failed-read
+half is a code reading. No other tenant's data is shown in either half: the strip draws zeros or this business's own
+browser-side figures.
+
+Hypothesis for the owning packet to check (not a finding; not run here): `/app/commerce` mounts the strip with no scope
+check, and the stats read needs revenue read. A member without revenue read who reaches the page by its address would
+then see TTD 0, TTD 0 and 0% instead of the no-access state.
+
+The two specs then accept the placeholder: D7's wait is met by a zero, and the sweep reads after a fixed delay.
+RND-E2E-SETTLE-READINESS did list D7's Sales read (`d-quote-deposit.spec.ts:551`) and classed it safe ("Retried", the
+read is inside `expect.poll`); that class was wrong here, because the poll's predicate accepts the placeholder zero. The
+sweep specs were outside that record. FU-S3-03 (test, minor).
+
+Related rows, none a duplicate: FU-MONEY-TILES-REFUSED-ZERO (todo; the same zero on a refused or failed read, on Money >
+Overview; the two could be built together), and the FU-PENDING-OWED-WEB commits (`0a595a174`, `357c4f8b2`), which last
+changed the strip's browser-side computation (PENDING in owed) and did not touch its loading or failed state.
 
 ### 4.6 `release0-live.spec.ts` desktop (ai-disabled, once): a fixture-id collision
 
@@ -219,13 +244,14 @@ green on re-run on both projects. This is the race FU-QES-JOURNEY-D1-PHONE-RACE 
 once on a page still loading and takes a fallback that cannot succeed on the phone). Its fix landed on main after the
 head swept (PR #519). Not a new finding.
 
-### 4.8 The Redis flush
+### 4.8 The Redis disturbance
 
-Another job flushed this run's Redis database index at about 06:20 to 06:28 UTC, during the ai-disabled sweep run.
-The journeys (finished 06:02) and the key-disabled runs (from 06:39) were outside it. Within the sweep run, every
-failure is independent of it: the 8 FU-S2-01 cases and the deposit-totals desktop case also failed in the cut-off run
-before the flush (06:02 to 06:12); the FU-S2-02 cases failed again in a re-run after it; and deposit-totals is green
-alone after it. The API runs with a rate limit far above any spec's use, so a reset counter cannot have turned a
+What the artefacts show: the API log has the queue worker's Redis connection failing at 06:21, during the ai-disabled
+sweep run (06:13 to 06:35), and the shared Redis server's command statistics record two FLUSHDB calls since it started
+(about 05:33). They do not show which index was flushed or exactly when. The journeys (finished 06:02) and the
+key-disabled runs (from 06:39) were outside the sweep run. Within it, every failure is independent of the disturbance:
+the 8 FU-S2-01 cases and the deposit-totals desktop case also failed in the cut-off run (06:02 to about 06:12); the
+FU-S2-02 cases failed again in the re-run at 06:35; and deposit-totals is green alone at 06:35. The API runs with a rate limit far above any spec's use, so a reset counter cannot have turned a
 refusal into a pass.
 
 ## 5. Follow-ups proposed
@@ -233,12 +259,32 @@ refusal into a pass.
 | Id | Surface | Severity | Evidence |
 |---|---|---|---|
 | FU-S3-01 | `apps/web/e2e/release0-live.spec.ts` run id (prefix plus `Date.now()` at module load) | minor (test) | 4.6: phone and desktop minted the same tenant ids in one run at `36dc23cf7`; the desktop case read `isNewBusiness: false`. Add the worker index (as journey-helpers does) or another per-project part |
-| FU-S3-02 | Sales KPI strip (`apps/web/src/app/app/commerce/components/commerce-kpi-strip.tsx`, /app/commerce); journey D7's Sales read; `apps/web/e2e/sweep-deposit-totals.spec.ts` | minor (web, plus test) | 4.5: under load Sales showed Revenue TTD 0 and Owed TTD 0 for a business owed 600 with 400 received (D7 phone, key-disabled), and the deposit-totals sweep read `main` before the page drew (desktop, both full runs); both green on re-run. Show a loading state, and a failure state on a failed read, instead of browser-computed zeros; make D7's wait and the sweep read wait for the strip's loaded figures |
+| FU-S3-02 | Sales KPI strip (`apps/web/src/app/app/commerce/components/commerce-kpi-strip.tsx`, /app/commerce) | major (web; truthfulness on money: D-339, D-107, D-135, D-249 to D-252) | 4.5: under load Sales showed Revenue TTD 0 and Owed TTD 0 for a business owed 600 with 400 received (D7 phone, key-disabled); by the code, a failed stats read keeps browser-computed PAID-only figures for good. Show a loading state while the read is pending, a failure state on a failed read and the no-access state on a scope refusal, never browser-computed figures in place of the server's. Check the hypothesis in 4.5 (a member without revenue read). The fix should unit-test the loading, failed-read and refused states, with no zero figure in any. Related: FU-MONEY-TILES-REFUSED-ZERO |
+| FU-S3-03 | Journey D7's Sales read (`apps/web/e2e/journeys/d-quote-deposit.spec.ts`, the `expect.poll` near line 551); `apps/web/e2e/sweep-deposit-totals.spec.ts` | minor (test) | 4.5: D7's wait is met by the placeholder "TTD 0"; the deposit-totals sweep reads `main` after a fixed delay and read only the header on desktop in both full runs (green alone 4/4). Wait for the strip's loaded figures (a loaded marker once FU-S3-02 adds one); correct RND-E2E-SETTLE-READINESS's "Retried" class for this read |
 
 Not proposed (already owned or already proposed): E4 (VAT-BASICS web half), L3 (QUICK-SALE-WEB), H1 (not exercised;
 V1-FU-REPORTS-ZONED-RANGE-SERVER and V1-FU-E2E-H1-F1-REGRESSION, RND-REPORTS-ZONED-RANGE.md, BUG-029), FU-S2-01,
 FU-S2-02, FU-S2-03, FU-S2-05 (step-2.md), the D1 phone race (FU-QES-JOURNEY-D1-PHONE-RACE, fixed by PR #519 after this head), BUG-119 (HARNESS-REMOVAL), BUG-094 FREE-count half (DEMO-PREVIEW), UTB-01 toast
 overlap (ledgered P287 follow-up), the NAV-A1 h1 (ruled by D-394).
+
+## 7. Round 2 (review of `909b7ff71`)
+
+Security CHANGES_REQUESTED (one blocker, wording), correctness CONFIRMED (seven non-blocking). Fixed here; no run, result
+or count changed:
+
+- B-1 (security): FU-S3-02 split. The web half is now major (truthfulness on money; D-339, D-107, D-135, D-249 to D-252,
+  FAILURE-KIT's "instead of zeros"); the test half is FU-S3-03, minor. 4.5 adds the failed-read consequence, the
+  no-other-tenant statement and the unverified refusal hypothesis; 4.3 names the new major outside step 3.
+- NB-1 (security): FU-S3-02 asks for unit tests of the loading, failed-read and refused states with no zeros.
+- N1: BUG-016's evidence is journey J1; `sweep-team` is cited only as the same screen's other bugs.
+- N2: section 0 says ORCHESTRATOR-STATE lists S2 as uncounted only from docs wave P49 (#517), after the head.
+- N3: section 2 says the other step-3 packets are many more than the examples, and none names a bug.
+- N4: 4.5 records that RND-E2E-SETTLE-READINESS classed D7's read "Retried" and was wrong, and names
+  FU-MONEY-TILES-REFUSED-ZERO and the FU-PENDING-OWED-WEB commits as related.
+- N5: the Redis disturbance is stated as the artefacts show it (queue connection dropped at 06:21; two FLUSHDB calls
+  recorded since about 05:33), without a window or an author; the reasons no result depends on it are kept.
+- N6: 4.3's "None" is limited to the surfaces this sweep reached.
+- N7: the cut-off run ended at about 06:12.
 
 ## 6. What did not run, and why
 
