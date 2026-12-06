@@ -39,6 +39,7 @@ import { PRODUCT_CATEGORY_CONFIG, type ProductForm } from "../components/commerc
 import Image from "next/image";
 import { toast } from "sonner";
 import { isTopmostLayer, useOverlayLayer } from "@/components/ui/overlay-stack";
+import { ProductWholesalePrice } from "./product-wholesale-price";
 
 const CATEGORY_ICONS = { SERVICE: Zap, PRODUCT: Package, PACKAGE: Layers } as const;
 
@@ -467,6 +468,9 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                       <p className="text-[10px] text-muted-foreground/50">{form.isActive ? "Visible in store" : "Hidden"}</p>
                     </div>
                   </div>
+
+                  {/* TOF-TIER-PRICING-WEB: the wholesale price, an advanced field saved on its own route. */}
+                  <ProductWholesalePrice key={product.id} productId={product.id} currency={currency} inputClass={inputClass} />
                 </div>
               </div>
             ) : (

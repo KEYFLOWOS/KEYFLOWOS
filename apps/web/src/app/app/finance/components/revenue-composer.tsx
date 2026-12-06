@@ -20,6 +20,7 @@ import {
   type Invoice,
 } from "@/lib/client";
 import { firstQuantityError } from "@/lib/finance/document-amounts";
+import { useTierPricePrefill } from "@/lib/api/pricing";
 import type { InvoiceLineItem } from "../../commerce/components/commerce-types";
 
 /** A line the composer sends: it has a description and a price above 0 (other lines are left out of the save). */
@@ -105,6 +106,54 @@ export function RevenueComposer({
     updateItem: updateInvoiceItem,
     selectProduct: selectProductForInvoiceItem,
   } = useLineItemHandlers(setInvoiceItems, products, lineServices);
+
+  /* ─── Tier price prefill (TOF-TIER-PRICING-WEB) ─── */
+  // A catalog line takes the price the server resolves for the chosen client (a WHOLESALE client's line its product's
+  // wholesale price); a typed price is kept. A document being edited keeps the prices it was saved with.
+  const { priceTyped: quotePriceTyped, productPicked: quoteProductPicked } = useTierPricePrefill({
+    businessId,
+    contactId: quoteForm.contactId,
+    items: quoteForm.items,
+    updateItems: setQuoteItems,
+    products,
+    enabled: !editingQuoteId,
+  });
+  const { priceTyped: invoicePriceTyped, productPicked: invoiceProductPicked } = useTierPricePrefill({
+    businessId,
+    contactId: invoiceForm.contactId,
+    items: invoiceForm.items,
+    updateItems: setInvoiceItems,
+    products,
+    enabled: !editingInvoiceId,
+  });
+  const updateQuoteLine = useCallback(
+    (itemId: string, field: keyof InvoiceLineItem, value: string | boolean) => {
+      if (field === "unitPrice") quotePriceTyped(itemId);
+      updateQuoteItem(itemId, field, value);
+    },
+    [quotePriceTyped, updateQuoteItem],
+  );
+  const selectQuoteLineProduct = useCallback(
+    (itemId: string, productId: string) => {
+      quoteProductPicked(itemId);
+      selectProductForQuoteItem(itemId, productId);
+    },
+    [quoteProductPicked, selectProductForQuoteItem],
+  );
+  const updateInvoiceLine = useCallback(
+    (itemId: string, field: keyof InvoiceLineItem, value: string | boolean) => {
+      if (field === "unitPrice") invoicePriceTyped(itemId);
+      updateInvoiceItem(itemId, field, value);
+    },
+    [invoicePriceTyped, updateInvoiceItem],
+  );
+  const selectInvoiceLineProduct = useCallback(
+    (itemId: string, productId: string) => {
+      invoiceProductPicked(itemId);
+      selectProductForInvoiceItem(itemId, productId);
+    },
+    [invoiceProductPicked, selectProductForInvoiceItem],
+  );
 
   /* ─── Trigger new from props ─── */
   const quoteTriggerRef = useRef(triggerNewQuote);
@@ -334,8 +383,8 @@ export function RevenueComposer({
         items={quoteForm.items}
         onAddItem={addQuoteItem}
         onRemoveItem={removeQuoteItem}
-        onUpdateItem={updateQuoteItem}
-        onSelectProduct={selectProductForQuoteItem}
+        onUpdateItem={updateQuoteLine}
+        onSelectProduct={selectQuoteLineProduct}
         taxRate={quoteForm.taxRate}
         onTaxRateChange={(v) => setQuoteForm((f) => ({ ...f, taxRate: v }))}
         discountType={quoteForm.discountType}
@@ -366,8 +415,8 @@ export function RevenueComposer({
         items={invoiceForm.items}
         onAddItem={addInvoiceItem}
         onRemoveItem={removeInvoiceItem}
-        onUpdateItem={updateInvoiceItem}
-        onSelectProduct={selectProductForInvoiceItem}
+        onUpdateItem={updateInvoiceLine}
+        onSelectProduct={selectInvoiceLineProduct}
         taxRate={invoiceForm.taxRate}
         onTaxRateChange={(v) => setInvoiceForm((f) => ({ ...f, taxRate: v }))}
         discountType={invoiceForm.discountType}
