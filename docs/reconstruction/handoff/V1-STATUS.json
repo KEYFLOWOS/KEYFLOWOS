@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "0bb4623d80c8e63967357f2d60000c554e81436f",
-  "main_commit_date": "2026-12-06T01:39:46Z",
+  "main_sha": "91bc9cb7a670a9a9048f52b6f9e3fd8e37708951",
+  "main_commit_date": "2026-12-06T03:49:50Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -56,26 +56,26 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 287,
-    "points": 427,
-    "pct_by_points": 74.8
+    "packets": 302,
+    "points": 450,
+    "pct_by_points": 78.9
    },
    "in-progress": {
-    "packets": 18,
-    "points": 28,
-    "pct_by_points": 4.9
+    "packets": 16,
+    "points": 23,
+    "pct_by_points": 4
    },
    "todo": {
-    "packets": 91,
-    "points": 115.5,
-    "pct_by_points": 20.2
+    "packets": 78,
+    "points": 97.5,
+    "pct_by_points": 17.1
    }
   },
   "by_step": {
    "0": {
-    "done": 1,
+    "done": 2,
     "in-progress": 0,
-    "todo": 2,
+    "todo": 1,
     "total": 3
    },
    "1": {
@@ -91,27 +91,27 @@
     "total": 7
    },
    "3": {
-    "done": 114,
+    "done": 116,
     "in-progress": 1,
-    "todo": 34,
+    "todo": 32,
     "total": 149
    },
    "4": {
-    "done": 45,
+    "done": 46,
     "in-progress": 2,
-    "todo": 6,
+    "todo": 5,
     "total": 53
    },
    "5": {
-    "done": 64,
-    "in-progress": 8,
-    "todo": 20,
+    "done": 72,
+    "in-progress": 7,
+    "todo": 13,
     "total": 92
    },
    "6": {
-    "done": 29,
-    "in-progress": 6,
-    "todo": 5,
+    "done": 32,
+    "in-progress": 5,
+    "todo": 3,
     "total": 40
    },
    "7": {
@@ -135,9 +135,9 @@
     "total": 87
    },
    "launch": {
-    "done": 194,
-    "in-progress": 16,
-    "todo": 45,
+    "done": 209,
+    "in-progress": 14,
+    "todo": 32,
     "total": 255
    },
    "follow-on": {
@@ -148,34 +148,44 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 49,
-   "code-commit-subject+verified": 125,
+   "prior-status-file": 45,
+   "prior-status-file+moot": 1,
+   "code-commit-subject+verified": 130,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
-   "code-commit-subject": 9,
+   "code-commit-subject": 18,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
-   "code-commit-subject+partial": 11,
+   "code-commit-subject+partial": 9,
    "code-commit-one-side+partial": 5,
-   "no-evidence": 61,
+   "no-evidence": 52,
    "compacted-tests-only": 2
   },
   "uncertain": [
+   "TOF-KNOWLEDGE-UPLOAD",
    "DECIMALS-WEB",
    "SWP-STORE-OPS-WEB",
    "KEY-PASTE-BOX",
    "W11-WEB-INVENTORY-REFUSALS",
    "SWP-STORE-PUBLIC-POLISH",
+   "SWP-PUBLIC-SITE-MINOR",
+   "TOF-TIER-PRICING-WEB",
    "KEY-TOOL-DOMAIN-HIDE",
    "FU-GENOME-SURFACES-REVENUE",
+   "FU-CORTEX-INSIGHT-CASH-TRUTH",
    "FU-BOOKING-PAGE-PAYMENT-METHOD",
-   "RR-KEY-SAFETY-POLICY"
+   "FU-HEALTH-MONEY-SCOPE",
+   "FU-COA-SEEDER-AND-INPUT",
+   "RR-KEY-SAFETY-POLICY",
+   "RR-JOB-TENANT-CONTEXT",
+   "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+   "FU-CONTACTS-OPEN-DOORS"
   ],
-  "todo_with_dependencies_met": 58,
-  "todo_with_dependencies_met_launch": 23,
-  "stalled_ready": 22,
-  "stalled_ready_launch": 10
+  "todo_with_dependencies_met": 47,
+  "todo_with_dependencies_met_launch": 12,
+  "stalled_ready": 17,
+  "stalled_ready_launch": 5
  },
  "critical_path": {
   "plan_recorded_remaining": [
@@ -195,7 +205,7 @@
   "longest_remaining_depends_on_chain": {
    "weight": 20,
    "chain": [
-    "SWP-CALENDAR-TRUTH",
+    "HARNESS-REMOVAL",
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
     "NAV-B-LINKS",
@@ -209,18 +219,6 @@
  },
  "ready": [
   {
-   "id": "TOF-KNOWLEDGE-UPLOAD",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 28,
-   "ready_since": "2026-11-26T04:11:16Z",
-   "stalled": false
-  },
-  {
    "id": "SWEEP-RERUN-S2",
    "step": 2,
    "priority": "P1",
@@ -230,6 +228,18 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "step": 5,
+   "priority": "P3",
+   "size": "S",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 10,
+   "ready_since": "2026-12-03T09:10:37Z",
    "stalled": false
   },
   {
@@ -243,30 +253,6 @@
    "unblocks": 7,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
-   "stalled": false
-  },
-  {
-   "id": "S0-SEC-LANE-DEPLOY",
-   "step": 0,
-   "priority": "P0",
-   "size": "M",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "S0-DEPENDABOT-FREEZE",
@@ -329,30 +315,6 @@
    "stalled": true
   },
   {
-   "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
-   "step": 3,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-HEALTH-MONEY-SCOPE",
-   "step": 5,
-   "priority": "P1",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-22T21:12:53Z",
-   "stalled": false
-  },
-  {
    "id": "FU-PRESENCE-REVENUE-SCOPE",
    "step": 5,
    "priority": "P1",
@@ -363,78 +325,6 @@
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
-  },
-  {
-   "id": "FU-CI-MERGE-QUEUE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-COA-SEEDER-AND-INPUT",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-22T22:42:48Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-CONTACT-PANEL-PRUNE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T17:16:58Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-CONTACTS-AUDIT-FLAKE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-CONTACTS-OPEN-DOORS",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": false
   },
   {
    "id": "FU-NMS-SERVER-METADATA",
@@ -555,18 +445,6 @@
    "unblocks": 0,
    "ready_since": "2026-12-02T23:06:49Z",
    "stalled": false
-  },
-  {
-   "id": "RR-JOB-TENANT-CONTEXT",
-   "step": 4,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
@@ -907,18 +785,6 @@
  ],
  "ready_launch": [
   {
-   "id": "TOF-KNOWLEDGE-UPLOAD",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 28,
-   "ready_since": "2026-11-26T04:11:16Z",
-   "stalled": false
-  },
-  {
    "id": "SWEEP-RERUN-S2",
    "step": 2,
    "priority": "P1",
@@ -928,6 +794,18 @@
    "on_critical_path": false,
    "unblocks": 10,
    "ready_since": null,
+   "stalled": false
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "step": 5,
+   "priority": "P3",
+   "size": "S",
+   "lane": "web",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 10,
+   "ready_since": "2026-12-03T09:10:37Z",
    "stalled": false
   },
   {
@@ -941,30 +819,6 @@
    "unblocks": 7,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
-   "stalled": false
-  },
-  {
-   "id": "S0-SEC-LANE-DEPLOY",
-   "step": 0,
-   "priority": "P0",
-   "size": "M",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "S0-DEPENDABOT-FREEZE",
@@ -1015,30 +869,6 @@
    "stalled": true
   },
   {
-   "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
-   "step": 3,
-   "priority": "P1",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-HEALTH-MONEY-SCOPE",
-   "step": 5,
-   "priority": "P1",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-22T21:12:53Z",
-   "stalled": false
-  },
-  {
    "id": "FU-PRESENCE-REVENUE-SCOPE",
    "step": 5,
    "priority": "P1",
@@ -1049,78 +879,6 @@
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
-  },
-  {
-   "id": "FU-CI-MERGE-QUEUE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-COA-SEEDER-AND-INPUT",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-22T22:42:48Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-CONTACT-PANEL-PRUNE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T17:16:58Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-CONTACTS-AUDIT-FLAKE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-CONTACTS-OPEN-DOORS",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": false
   },
   {
    "id": "FU-NMS-SERVER-METADATA",
@@ -1159,18 +917,6 @@
    "stalled": false
   },
   {
-   "id": "RR-JOB-TENANT-CONTEXT",
-   "step": 4,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
    "id": "RR-INDEX-COVERAGE-REPORT",
    "step": 3,
    "priority": "P3",
@@ -1206,13 +952,14 @@
    "size": "M",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "prior-status-file+moot",
    "uncertain": false,
    "evidence": [],
+   "ruling": "D-394",
    "depends_on": [],
    "title": "Security-only deploy lane: sec/v1-hold-1 = production's deployed ref plus SWEEP-P0's fix commits, proven on that ref and deployed through deploy.sh, exempt from the product hold",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "S0-DEPENDABOT-FREEZE",
@@ -1707,15 +1454,21 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "5d155a0c",
+    "3da1f88f"
+   ],
+   "via": [
+    "ledger:P110"
+   ],
    "depends_on": [
     "TOF-KEY-SELF-MODEL"
    ],
    "title": "Business knowledge upload (#134): module-scoped routes and only approved documents reach cortex.search_knowledge",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "KEY-TOOL-ALLOWLIST",
@@ -3382,8 +3135,8 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "59525b07",
@@ -3396,7 +3149,7 @@
     "W11-WEB-INVENTORY-REFUSALS"
    ],
    "title": "Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-WEB-ACTION-DETAIL-WRAP",
@@ -3413,7 +3166,7 @@
     "SWP-CALENDAR-TRUTH"
    ],
    "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWP-SHELL-MINOR",
@@ -3809,8 +3562,8 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "f899b6a3",
@@ -3826,7 +3579,7 @@
     "DEMO-PREVIEW"
    ],
    "title": "One plan and feature table: every advertised limit is enforced or removed; FREE lets a habit form; plan copy without autopilot, unlimited AI or dormant features",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWP-PUBLIC-SITE-MINOR",
@@ -3835,15 +3588,20 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "14ee34ec"
+   ],
+   "via": [
+    "ledger:P371"
+   ],
    "depends_on": [
     "PLAN-TABLE"
    ],
    "title": "Public site: the Pricing choice carries into sign-up; 'View demo' goes to the pricing page",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWP-FIN-LEDGER",
@@ -4069,10 +3827,12 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "c8f4ecca"
+   ],
    "depends_on": [
     "TOF-TIER-PRICING-ROUTES",
     "CATALOG-1",
@@ -4080,7 +3840,7 @@
     "KEY-PASTE-BOX"
    ],
    "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWEEP-RERUN-S6",
@@ -5191,13 +4951,18 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "07c5b979"
+   ],
+   "via": [
+    "ledger:P119"
+   ],
    "depends_on": [],
    "title": "The KEY insight report reads cash in from payment rows by date and outstanding from the balance",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-ARCH-MAP-REFRESH",
@@ -5437,10 +5202,16 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "2fc46d57",
+    "42cdc01c"
+   ],
+   "via": [
+    "ledger:P142"
+   ],
    "depends_on": [],
    "title": "contacts-audit-actor ST-R3/CR-1 waits for every async team-activity write before counting",
    "deps_met": true
@@ -5710,15 +5481,20 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "54f77b5d"
+   ],
+   "via": [
+    "ledger:P101"
+   ],
    "depends_on": [
     "W11-CASH-READERS-LEDGER"
    ],
    "title": "Health withholds money figures from readers without revenue read (D-259)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-KEY-OVERDUE-SENT-ONLY",
@@ -5885,8 +5661,8 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "a383224d",
@@ -5900,7 +5676,7 @@
     "FU-SEND-REMINDER-SERVER-GATE"
    ],
    "title": "Reminders record the real recipient, re-check status at send, and the web never claims a send that failed",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-LEDGER-ZONED-FROM",
@@ -5928,15 +5704,21 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "48c95b03",
+    "72cb6d15"
+   ],
+   "via": [
+    "ledger:P146"
+   ],
    "depends_on": [
     "SWP-COA-UNIQUE-CODE"
    ],
    "title": "Chart-of-accounts seeder respects the code rule and update input is validated",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-OWNER-RULINGS-RECORD",
@@ -7033,13 +6815,18 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "4ca81517"
+   ],
+   "via": [
+    "ledger:P148"
+   ],
    "depends_on": [],
    "title": "Per-business background work runs inside a tenant context so the Prisma tenant extension scopes it; a census lists every background entry point's tenancy mode",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-STATUS-PATCH-CENSUS",
@@ -7697,8 +7484,8 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "122ec559",
@@ -7711,7 +7498,7 @@
     "FU-SITE-ANALYTICS-REVENUE-SCOPE"
    ],
    "title": "Store order lists and order detail withhold money fields from readers without revenue read",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-ATTACHMENT-PERSIST-SEPARATE",
@@ -8007,15 +7794,20 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "f50467b3"
+   ],
+   "via": [
+    "ledger:P153"
+   ],
    "depends_on": [
     "FU-PAY-LINK-STATUS-GATE"
    ],
    "title": "KEY's send-invoice refuses a PAID or deleted invoice before emailing",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "WEDGE-WA-INBOUND-CAPTURE",
@@ -8178,10 +7970,15 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "in-progress",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "d00ddb63"
+   ],
+   "via": [
+    "ledger:P31"
+   ],
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -8269,15 +8066,20 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "3b8dcd00"
+   ],
+   "via": [
+    "ledger:P347"
+   ],
    "depends_on": [
     "FU-C4-FOCUS-OPEN"
    ],
    "title": "Every remaining door to a customer opens their page",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-SEARCH-MONEY-SCOPE",
@@ -8337,13 +8139,18 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b7a2ba8e"
+   ],
+   "via": [
+    "ledger:P38"
+   ],
    "depends_on": [],
    "title": "The required workflows run on merge_group, for GitHub's merge queue",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-CI-WINDOWS-INPUT-GATE",

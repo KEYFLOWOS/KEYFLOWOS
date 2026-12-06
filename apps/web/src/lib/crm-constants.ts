@@ -26,3 +26,17 @@ export {
   getContactNextActionTypeLabel,
   type ContactNextActionType,
 } from '@keyflow/shared';
+
+/**
+ * TOF-TIER-PRICING-WEB: the pricing tiers a contact can be priced at and a product can carry a price for, as the
+ * server names them (apps/server/src/modules/commerce/pricing.service.ts PRICING_TIERS). A contact with no tier is
+ * priced at the catalog (retail) price.
+ */
+export const PRICING_TIERS = ['RETAIL', 'WHOLESALE', 'VIP', 'DISTRIBUTOR'] as const;
+export type PricingTier = typeof PRICING_TIERS[number];
+export const PRICING_TIER_LABELS: Record<PricingTier, string> = {
+  RETAIL: 'Retail',
+  WHOLESALE: 'Wholesale',
+  VIP: 'VIP',
+  DISTRIBUTOR: 'Distributor',
+};
