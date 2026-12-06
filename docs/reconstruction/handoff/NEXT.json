@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "8343b55ea200e59d45ce3834a602b2981c539b68"
+  "v1_main_sha": "500f9b6ceb12b0e171589f825b8db6faaef1260b"
  },
  "actions": {
   "claude": {
@@ -17,12 +17,6 @@
      "priority": "P0",
      "stage": "returned",
      "next_action": "waits: waves after V1-FU-REPORTS-ZONED-RANGE-SERVER merges (its H1 check stays red until then); keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave)"
-    },
-    {
-     "id": "V1-SWP-STORE-FRAME-R2",
-     "priority": "P0",
-     "stage": "claimed",
-     "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -284,7 +278,7 @@
   ]
  },
  "capacity": {
-  "claude": 1,
+  "claude": 2,
   "antigravity": 5
  },
  "pull": {
@@ -1333,7 +1327,7 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 21,
+  "in_flight_open": 20,
   "follow_ups_todo": 256,
   "owner_open": 49
  }
