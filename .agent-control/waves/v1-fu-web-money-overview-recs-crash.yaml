@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-web-money-overview-recs-crash"
+reviewed_head: "035d468a8cb668782ef81002a80dc13c2463a92a"
+control_room_issue: 273
+packets:
+  - "FU-WEB-MONEY-OVERVIEW-RECS-CRASH"
+return_comments:
+  - 7447681807
+reviews:
+  - reviewer_id: "claude-recs-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "035d468a8cb668782ef81002a80dc13c2463a92a"
+  - reviewer_id: "claude-recs-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "035d468a8cb668782ef81002a80dc13c2463a92a"

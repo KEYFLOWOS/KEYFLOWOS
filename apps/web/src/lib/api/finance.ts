@@ -29,6 +29,58 @@ export async function deleteReserveBucket(businessId: string, id: string) {
   return apiDelete<void>(`/finance/businesses/${businessId}/reserves/${id}`);
 }
 
+// ---------- Cashflow Forecast ----------
+
+/** One day of a forecast scenario (server CashflowSeriesPoint). */
+export interface CashflowSeriesPoint {
+  date: string;
+  cash: number;
+  inflow: number;
+  outflow: number;
+}
+
+/** A projected inflow or outflow (server ForecastEvent). */
+export interface CashflowForecastEvent {
+  date: string;
+  type: "INFLOW" | "OUTFLOW";
+  source: string;
+  amount: number;
+  probability: number;
+  description: string;
+}
+
+/** What the forecast suggests; impact is an amount in the forecast's currency (the server rounds it, never negative). */
+export interface CashflowRecommendation {
+  title: string;
+  description: string;
+  impact: number;
+}
+
+/**
+ * GET finance/businesses/:b/cashflow-forecast?days=N, as CashflowForecastService.forecast answers it
+ * (CashflowForecastDto, apps/server/src/modules/finance/cashflow-forecast.service.ts). FU-WEB-MONEY-OVERVIEW-RECS-CRASH:
+ * Money > Overview once typed this answer with top-level expected/conservative/optimistic figures and string
+ * recommendations, neither of which the server sends.
+ */
+export interface CashflowForecast {
+  generatedAt: string;
+  currency: string;
+  horizonDays: number;
+  openingCash: number;
+  otherCurrencyCash: Array<{ currency: string; amount: number; count?: number }>;
+  projectedClosingCash: number;
+  lowestProjectedCash: number;
+  dangerDates: Array<{ date: string; projectedCash: number; reason: string }>;
+  scenarios: {
+    expected: CashflowSeriesPoint[];
+    conservative: CashflowSeriesPoint[];
+    optimistic: CashflowSeriesPoint[];
+  };
+  inflows: CashflowForecastEvent[];
+  outflows: CashflowForecastEvent[];
+  recommendations: CashflowRecommendation[];
+}
+
 // ---------- Chart of Accounts ----------
 export interface ChartOfAccount {
   id: string;
