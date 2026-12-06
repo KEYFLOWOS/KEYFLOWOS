@@ -395,6 +395,7 @@ export function watch(context: BrowserContext): Watch {
       else w.serverErrors.push(line);
     })();
     pending.add(recorded);
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises -- tracked in `pending`; settled() awaits every entry with Promise.allSettled, and `recorded` cannot reject (its body catches)
     void recorded.finally(() => pending.delete(recorded));
   });
   return w;

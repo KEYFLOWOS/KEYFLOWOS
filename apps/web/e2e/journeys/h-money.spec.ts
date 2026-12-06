@@ -288,6 +288,7 @@ test.describe("journey H: know my money", () => {
 
     await openMoney(page, "Overview");
     // The figures load after the page: read once the cash figure is shown (or 15 s have passed).
+    // eslint-disable-next-line no-restricted-syntax -- bounded wait: read once the cash figure is shown or 15 s have passed; the checks that follow fail on a wrong figure
     await expect
       .poll(async () => amountAfter(await mainText(page), /\bcash(?: balance| on hand)?\b/i), { timeout: 15_000 })
       .not.toBeNull()

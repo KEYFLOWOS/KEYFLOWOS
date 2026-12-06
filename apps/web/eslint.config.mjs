@@ -67,6 +67,44 @@ const eslintConfig = defineConfig([
       "@next/next/no-html-link-for-pages": "off",
     },
   },
+  // FU-E2E-LINT-FLOATING-PROMISES: a web-first wait that is not awaited, or
+  // an expect that asserts nothing, lets a step read a screen before it has
+  // loaded and still pass. Typed `no-floating-promises` catches every
+  // un-awaited promise, including one reached through an alias of `expect` or
+  // a named async arrow, and `void` is not accepted as a discard. The
+  // selectors catch an expect with no matcher, a matcher named but not called,
+  // and an expect whose failure `.catch` or `.then` swallows.
+  // src/__tests__/e2e-lint-floating-promises.test.ts and its fixtures in
+  // src/__tests__/fixtures/e2e-lint pin both.
+  {
+    files: ["e2e/**/*.ts"],
+    languageOptions: {
+      parserOptions: {
+        project: "./e2e/tsconfig.json",
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-floating-promises": ["error", { ignoreVoid: false }],
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          "ExpressionStatement > CallExpression[callee.name='expect']",
+          "AwaitExpression > CallExpression[callee.name='expect']",
+          "ExpressionStatement > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
+          "AwaitExpression > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
+        ].map((selector) => ({ selector, message: "This expect has no matcher, so it asserts nothing." })),
+        ...["ExpressionStatement > MemberExpression", "AwaitExpression > MemberExpression"].map((selector) => ({
+          selector,
+          message: "This reads a property without calling it: a matcher that is not called asserts nothing.",
+        })),
+        ...[
+          "CallExpression[callee.property.name=/^(catch|then)$/] > MemberExpression.callee CallExpression[callee.name='expect']",
+          "CallExpression[callee.property.name=/^(catch|then)$/] > MemberExpression.callee CallExpression[callee.object.name='expect']",
+        ].map((selector) => ({ selector, message: "This swallows the expect's failure, so it asserts nothing." })),
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

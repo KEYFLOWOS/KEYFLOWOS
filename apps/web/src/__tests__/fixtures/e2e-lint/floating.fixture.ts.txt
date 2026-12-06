@@ -1,5 +1,5 @@
 // Lint fixture for the e2e floating-promise rules (FU-E2E-LINT-FLOATING-PROMISES).
-// Not a test: Playwright runs only *.spec.ts, and the normal lint run ignores this folder.
+// Not a test and not compiled: the .txt keeps it out of lint and tsc. The test copies it under e2e/ to lint it.
 // Each line that must be reported ends with `// lint: <rule>`; every other line must be clean.
 // apps/web/src/__tests__/e2e-lint-floating-promises.test.ts holds the two sets equal.
 import { expect, type BrowserContext, type Page } from "@playwright/test";
@@ -39,7 +39,7 @@ export async function floating(page: Page, context: BrowserContext): Promise<voi
   wait(); // lint: @typescript-eslint/no-floating-promises
 
   // An alias of expect, un-awaited (the regex guard's M12 and N6).
-  (0, expect)(loc).toBeVisible(); // lint: @typescript-eslint/no-floating-promises
+  [expect][0](loc).toBeVisible(); // lint: @typescript-eslint/no-floating-promises
   const check = expect;
   check(loc).toHaveCount(0); // lint: @typescript-eslint/no-floating-promises
 }

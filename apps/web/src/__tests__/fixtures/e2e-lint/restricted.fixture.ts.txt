@@ -1,5 +1,5 @@
 // Lint fixture for the e2e restricted-syntax rules (FU-E2E-LINT-FLOATING-PROMISES).
-// Not a test: Playwright runs only *.spec.ts, and the normal lint run ignores this folder.
+// Not a test and not compiled: the .txt keeps it out of lint and tsc. The test copies it under e2e/ to lint it.
 // Each line that must be reported ends with `// lint: <rule>`; every other line must be clean.
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import { expect, type Page } from "@playwright/test";
