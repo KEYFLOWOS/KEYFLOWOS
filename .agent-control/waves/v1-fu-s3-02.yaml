@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-fu-s3-02"
+reviewed_head: "ff9faa95271b8db41d19517a18c94203d8f4ad00"
+control_room_issue: 273
+packets:
+  - "FU-S3-02"
+return_comments:
+  - 7455511781
+reviews:
+  - reviewer_id: "claude-s302-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ff9faa95271b8db41d19517a18c94203d8f4ad00"
+  - reviewer_id: "claude-s302-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "ff9faa95271b8db41d19517a18c94203d8f4ad00"
