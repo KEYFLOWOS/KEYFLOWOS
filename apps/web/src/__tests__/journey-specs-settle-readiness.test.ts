@@ -42,10 +42,22 @@ const SKIP_OR_SWALLOW = /\breturn\b|\bif\s*\(|\btry\b|\bcatch\b|\.then\(/;
 const SHORT_CIRCUIT = /&&|\|\||\?\s*[^.\s]/;
 
 /** An expect (or expect.poll) that is not awaited: it floats, and the read after it runs on whatever is drawn. */
-const UNAWAITED_EXPECT = /(?<!await )\bexpect(\.poll)?\(/;
+const UNAWAITED_EXPECT = /(?<!await )\bexpect(\.poll)?(\?\.)?\(/;
 
-/** In a helper's body (after its signature): a nested function, which could hold awaited waits and be fired un-awaited. */
-const NESTED_FUNCTION = /=>|\bfunction\b/;
+/**
+ * In a helper's body (after its signature): a nested function (an arrow, `function`, an async method shorthand, a
+ * class), which could hold awaited waits and be fired un-awaited.
+ */
+const NESTED_FUNCTION = /=>|\bfunction\b|\basync\b|\bclass\b/;
+
+/**
+ * Statements holding an expect with no matcher called on it: `await expect(x, "msg");` (its matcher deleted) or
+ * `await expect(x).toBeVisible;` (its matcher not called) asserts nothing, and a lazy pin would match the next line's
+ * matcher instead.
+ */
+function danglingExpects(src: string): string[] {
+  return src.split(";").filter((st) => /\bexpect(\.\w+)?\(/.test(st) && !/\)\s*(?:\.not)?\.to[A-Z]\w*\(/.test(st));
+}
 
 /**
  * In a step's slice: a wrapper that runs an awaited wait without being awaited itself (an un-awaited test.step, an
@@ -105,6 +117,7 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
       expect(body, `${name}: no short-circuit or ternary can skip a wait`).not.toMatch(SHORT_CIRCUIT);
       expect(body, `${name}: every expect is awaited`).not.toMatch(UNAWAITED_EXPECT);
       expect(body.slice(body.indexOf("{")), `${name}: no nested function (fired un-awaited, its waits would float)`).not.toMatch(NESTED_FUNCTION);
+      expect(danglingExpects(body), `${name}: every expect calls a matcher`).toEqual([]);
       expect(body).not.toMatch(/waitForTimeout|setTimeout|toPass\(|expect\.soft/);
       expect(body, `${name} keeps the configured expect timeout`).not.toMatch(/timeout\s*:/);
     });
@@ -203,6 +216,8 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
       expect(between, `${file}: ${id}: nothing between the navigation and the read is caught`).not.toMatch(SWALLOW);
       expect(between, `${file}: ${id}: no un-awaited wrapper (test.step, async IIFE, void) around the wait`).not.toMatch(FLOATING_WRAPPER);
       expect(between, `${file}: ${id}: every expect between the navigation and the read is awaited`).not.toMatch(UNAWAITED_EXPECT);
+      // Cut at the last ";": the slice ends mid-statement at the read (J9's and L5's `expect.soft(text, `).
+      expect(danglingExpects(between.slice(0, between.lastIndexOf(";") + 1)), `${file}: ${id}: every expect calls a matcher`).toEqual([]);
     });
   }
 
@@ -223,6 +238,7 @@ describe("each AT-RISK step waits, web-first, for its screen between its navigat
     expect(body).not.toMatch(SHORT_CIRCUIT);
     expect(body).not.toMatch(UNAWAITED_EXPECT);
     expect(body.slice(body.indexOf("{"))).not.toMatch(NESTED_FUNCTION);
+    expect(danglingExpects(body), "expectReportsLoaded: every expect calls a matcher").toEqual([]);
   });
 });
 
