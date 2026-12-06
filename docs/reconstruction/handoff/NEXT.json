@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "0bb4623d80c8e63967357f2d60000c554e81436f"
+  "v1_main_sha": "9a3ffd0d27096c409b6261caaf449b2e5e88a11b"
  },
  "actions": {
   "claude": {
@@ -284,12 +284,6 @@
  "pull": {
   "claude": [
    {
-    "id": "S0-SEC-LANE-DEPLOY",
-    "lane": "gate",
-    "priority": "P0",
-    "source": "v1"
-   },
-   {
     "id": "SWEEP-RERUN-S2",
     "lane": "gate",
     "priority": "P1",
@@ -332,27 +326,15 @@
     "source": "v1"
    },
    {
-    "id": "FU-CI-MERGE-QUEUE",
-    "lane": "gate",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-CONTACT-PANEL-PRUNE",
-    "lane": "web",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-CONTACTS-OPEN-DOORS",
-    "lane": "web",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
     "id": "FU-NMS-SERVER-METADATA",
     "lane": "gate",
     "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "W11-WEB-ACTION-DETAIL-WRAP",
+    "lane": "web",
+    "priority": "P3",
     "source": "v1"
    },
    {
@@ -374,55 +356,34 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
+   },
+   {
+    "id": "FU-L-030",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove the door (phase 1 batch 1)"
+   },
+   {
+    "id": "FU-L-031",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase 1 batch 1)"
+   },
+   {
+    "id": "FU-L-032",
+    "lane": "both",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "VAT-BASICS remainder: owner VAT number field and display on public invoice/quote/detail, PDF prints it, 12.5% preset, settings fall back to tax off (phase 1 batch 1)"
    }
   ],
   "antigravity": [
    {
-    "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
-    "lane": "server",
-    "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "FU-HEALTH-MONEY-SCOPE",
-    "lane": "server",
-    "priority": "P1",
-    "source": "v1"
-   },
-   {
     "id": "FU-PRESENCE-REVENUE-SCOPE",
     "lane": "server",
     "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "TOF-KNOWLEDGE-UPLOAD",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "RR-JOB-TENANT-CONTEXT",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-COA-SEEDER-AND-INPUT",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-CONTACTS-AUDIT-FLAKE",
-    "lane": "server",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
-    "lane": "server",
-    "priority": "P2",
     "source": "v1"
    },
    {
@@ -471,6 +432,55 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open"
+   },
+   {
+    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Meter the services that still call the model gateway outside the usage service (RND-P packets B and C; packet A, the census, is FU-KEY-DIRECT-GATEWAY-METERING-A): 30 call sites in 17 files (16 live); the spend caps on main do not cover them (the P443 RETURN #273 7387561718 said otherwise); see RND-P"
+   },
+   {
+    "id": "FU-KEY-DIRECT-GATEWAY-METERING-A",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "RND-P packet A: shrink-only census of direct model-gateway callers (the guard first; no behaviour change; the matcher unwraps receiver casts, including to any). Starts once P443 R3 is merged; needs no owner answer"
+   },
+   {
+    "id": "FU-KTDH-NESTED-PLAN",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "GUARD-KEY-TOOL-SIGHT K7 must also cover nested aiPlan.create({ steps: { create } }) writers (morning briefing, workflow templates) (KTDH Part A F4)"
+   },
+   {
+    "id": "FU-L-014",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Other public routes distinguish an existing invoice id from an unknown one (private detail, D-24)"
+   },
+   {
+    "id": "FU-L-017",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "FU-CHECKOUT-BY-ID-WRITE: starting a checkout by id needs revenue write (D-382)"
+   },
+   {
+    "id": "FU-L-020",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Operator id read does not filter soft-deleted invoices"
+   },
+   {
+    "id": "FU-L-022",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Disclaimer field server-owned; blueprint unlocked-section writers; business-meta writers snapshot read"
    }
   ]
  },
@@ -1029,6 +1039,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-CONTACT-PANEL-PRUNE-DELETE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-D256-CITATION",
     "priority": "P3",
     "state": "needed"
@@ -1328,7 +1348,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 20,
-  "follow_ups_todo": 256,
+  "follow_ups_todo": 258,
   "owner_open": 49
  }
 }
