@@ -372,6 +372,7 @@ test.describe("journey J: work with my team safely", () => {
         // fixed 2 s came before the refusal under load). Network quiet matters to the checks below: a screen that shows
         // the refusal and then fills in the owner's figures once its fetch lands must fail them. A screen that never
         // says so is read after the waits, and the checks below fail on it.
+        // eslint-disable-next-line no-restricted-syntax -- bounded wait: give the refusal up to 15 s to show; the checks below fail on a screen that never says so
         await expect(page.locator("main").first()).toContainText(/no access|ask (the|your) owner/i, { timeout: 15_000 }).catch(() => {});
         await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
         const text = (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ");

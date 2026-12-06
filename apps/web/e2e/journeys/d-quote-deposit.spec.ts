@@ -551,6 +551,7 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
         const main = page.locator("main").first();
         const scope = region ? main.getByRole("region", { name: region }).first() : main;
         // The figures load after the page: read once the owed figure is shown (or 15 s have passed).
+        // eslint-disable-next-line no-restricted-syntax -- bounded wait: read once the owed figure is shown or 15 s have passed; the checks that follow fail on a wrong figure
         await expect
           .poll(async () => amountAfter(fold(await scope.innerText()), OWED), { timeout: 15_000 })
           .not.toBeNull()

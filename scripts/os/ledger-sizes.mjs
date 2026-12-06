@@ -118,6 +118,8 @@ export const LEDGERS = [
   // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
   { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
+  // FU-E2E-LINT-FLOATING-PROMISES: line-scoped disables of the e2e floating-promise and empty-expect rules.
+  { name: 'lint.e2e_rule_exceptions', file: 'apps/web/src/__tests__/e2e-lint-floating-promises.test.ts', constant: 'E2E_LINT_EXCEPTIONS_CEILING', kind: 'number', direction: 'shrink' },
   // V1-FU-CI-WINDOWS-PROOF-HANG (RND-CI-WINDOWS-HANG): spawnSync/execSync/execFileSync calls without a timeout in
   // scripts/agent-control/tests outside the Windows proofs, their helpers and the stop path (those must all pass one).
   { name: 'agent_control.unbounded_child_calls', file: 'scripts/agent-control/tests/child-bounds.spec.mjs', constant: 'UNBOUNDED_CHILD_CALLS_CEILING', kind: 'number', direction: 'shrink' },
