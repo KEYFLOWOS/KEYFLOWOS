@@ -212,6 +212,13 @@ desktop.
   matcher check and its marker pin); the same deletion on the step waits of H3, L5, C6's alert and pickItem (1 failed,
   47 passed each); a matcher swapped for `.toBeTruthy()` on Today's "Loading…" and on H3's row, and for
   `.toBeDefined()` on Money in's "Loading payments…" (1 failed, 47 passed each). Guard only; no stack run.
+- **Guard mutations (round 8).** Each, made alone, fails the guard (1 failed, 47 passed): in `expectTodayLoaded`,
+  two adjacent waits swapped, Needs you with "Loading…" (R1), "Loading…" with `today-unavailable` (R2), and
+  "Checking what is due…" with "Could not load what is due" (R3), each of which would let the helper read before
+  Today, or Due this week, had answered; and C6's loading regex narrowed in the spec alone from
+  `/^Loading\b.*(\.\.\.|…)$/` to `/^Loading\b.*…$/` (T11), which would pass at once on the contact tabs that draw
+  "Loading notes..." with three dots. The guard now orders those three pairs and pins C6's whole regex literal.
+  Guard only; no stack run.
 
 ## Options
 
@@ -341,6 +348,11 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   before it.
 - N17: matcher text planted inside a template literal (or other string) right after an `expect(…)`'s closing
   parenthesis is not told apart from a real matcher call: deliberate sabotage.
+- N19: a wait whose subject appears twice in a helper is pinned by its first call only. The second
+  `command-queue-unavailable` wait in `expectTodayLoaded` (after the Refresh wait) is therefore unpinned: swapping its
+  matcher passes the guard. It is redundant at runtime, because a queue error replaces the component that owns the
+  enabled Refresh button, so the Refresh wait before it already fails.
+- N20: a `;` inside C6's wait message makes the guard fail although nothing is wrong (loud, not silent).
 - N18: `const e = expect(x); await e.toBeVisible();` is a false red (the `expect(…)` has no matcher right after it).
   The specs do not use this form, and in helpers the awaited-expect check bans it anyway.
 - At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,

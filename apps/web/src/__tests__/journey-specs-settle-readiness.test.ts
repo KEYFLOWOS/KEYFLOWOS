@@ -169,9 +169,14 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
   it("expectTodayLoaded waits for the Needs you block, Today's read, the command queue, Due this week and the KEY switch read, and rejects their error notices", () => {
     const body = helper("expectTodayLoaded");
     expect(body).toMatch(/const needsYou = main\.getByRole\("region",\s*\{\s*name:\s*\/\^needs you\$\/i\s*\}\);/);
-    expect(waitAt(body, /^needsYou\s*,/, ".toBeVisible()"), "the Needs you block is drawn").toBeGreaterThanOrEqual(0);
-    expect(waitAt(body, /^needsYou\.getByText\("Loading…",\s*\{\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)"), "Today's read has answered").toBeGreaterThanOrEqual(0);
-    expect(waitAt(body, /getByTestId\("today-unavailable"\)/, ".toHaveCount(0)"), "a failed GET .../today is not loaded").toBeGreaterThanOrEqual(0);
+    const drawn = waitAt(body, /^needsYou\s*,/, ".toBeVisible()");
+    const answered = waitAt(body, /^needsYou\.getByText\("Loading…",\s*\{\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)");
+    const unavailable = waitAt(body, /getByTestId\("today-unavailable"\)/, ".toHaveCount(0)");
+    expect(drawn, "the Needs you block is drawn").toBeGreaterThanOrEqual(0);
+    expect(answered, "Today's read has answered, once Needs you is drawn").toBeGreaterThan(drawn);
+    expect(unavailable, "a failed GET .../today is rejected once the read has answered").toBeGreaterThan(answered);
+    const checking = waitAt(body, /getByText\("Checking what is due…"/, ".toHaveCount(0)");
+    expect(waitAt(body, /getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
     const refresh = waitAt(body, /^needsYou\.getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)/, ".toBeVisible()");
     expect(refresh, "the queue's Refresh is disabled while its read is out").toBeGreaterThanOrEqual(0);
     const queueError = waitAt(body, /getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
@@ -241,7 +246,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
     wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\([^;,]*getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\([^;,]*getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
     waits: [
       [/^page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\),/, ".toBeVisible()"],
-      [/getByText\(\/\^Loading\\b/, ".toHaveCount(0)"],
+      [/getByText\(\/\^Loading\\b\.\*\(\\\.\\\.\\\.\|…\)\$\/\)/, ".toHaveCount(0)"],
       [/getByRole\("alert"\)/, ".toHaveCount(0)"],
     ],
   },
