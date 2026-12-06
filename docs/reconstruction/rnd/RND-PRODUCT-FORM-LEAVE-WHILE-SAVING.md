@@ -256,12 +256,20 @@ stays red.
    that rejects (network error) and one that passes the 30 s attempt timeout (fake timers, with the signal-aware held
    stub above; a stub that ignores `init.signal` never settles and would leave the test red for the wrong reason).
 6. **D (RED on main):** with the write held, end the first document and start a second one, then assert the notice.
+   **Do not release** the old copy's held write, ever: its `fetch` stays pending for the rest of the test, and the
+   fake-timer advance stays **under the 30 s write timeout**, or a correct D would see the write settle (answer or
+   timeout) and remove the entry, and the test would be red for the wrong reason.
    Because both "documents" share one JS realm, and Node 22's global `BroadcastChannel` delivers between instances
    in the same thread, the old module copy would otherwise stay alive and answer the new document's ping. So the test
-   ends the old document explicitly: it calls the D module's exported test-only teardown (e.g. `__endDocumentForTests()`,
-   which closes that instance's channel and clears its in-memory tab id and held entries), or equivalently gives each
-   document its own stubbed `BroadcastChannel` pair and closes the first. Then `vi.resetModules()`, re-import, mount
-   the notice host, and advance fake timers past the liveness wait. Expected: the "may not have been saved" notice
+   ends the old document explicitly. **Preferred:** the in-memory channel pair of test 7b (a test double of
+   `BroadcastChannel` installed with `vi.stubGlobal`, one registry per test, delivering at once), on which the first
+   document's endpoint is closed. **Alternative:** a test-only teardown exported by the D module (e.g.
+   `__endDocumentForTests()`), which closes that instance's channel and clears its in-memory tab id only. Either way
+   the teardown clears in-memory state only: it **never touches `localStorage` or `sessionStorage` and never calls the
+   report path**. If the export is used, it is a module export only, never attached to `window` or any other global,
+   never called from app code (a census or lint check in the packet), and gated to the test environment (or
+   tree-shaken from the production bundle). Then `vi.resetModules()`, re-import, mount the notice host, and advance
+   fake timers past the liveness wait (and still under 30 s). Expected: the "may not have been saved" notice
    shows once, as text, naming the product only if the current list holds it, and is cleared once dismissed; a write
    that was answered leaves nothing behind. **The test must not delete or stub away `BroadcastChannel` to reach green**:
    that would exercise only the absent-channel fallback (covered on its own in test 7b).
@@ -276,13 +284,28 @@ stays red.
    value of `localStorage` and `sessionStorage` with `Storage.length` and `key(i)` (not only the `kf_pending_write:`
    prefix) and asserts the fixture string is in none. An id that is not a UUID is never captured. Nothing is recorded when no
    member id can be read from the access token, or when an admin token is in use.
-7b. **D liveness (RED on main), same file, two D module instances or two `BroadcastChannel` endpoints per case, fake
-   timers past the wait:** (i) another live tab holds the entry's `tab` and answers: the entry is **not** reported;
-   (ii) nobody answers within the wait: it **is** reported; (iii) a duplicated tab (a second instance started while
-   the first is alive, so a new tab id and the first's entry in storage): the duplicate does **not** report the
-   first's live write; (iv) `BroadcastChannel` absent (`vi.stubGlobal("BroadcastChannel", undefined)` in this case
-   only): the entry **is** reported; (v) a malformed answer, an answer for another tab id, or an answer of the wrong
-   shape is ignored and the entry **is** reported; (vi) an answer never deletes or changes an entry.
+7b. **D liveness (RED on main), same file, two D module instances per case, fake timers past the wait.**
+   *Delivery rule:* answers must arrive **before** the wait expires. Node's `BroadcastChannel` delivery is not driven
+   by fake timers: on Node 22 a ping and its answer take two real event-loop turns, while
+   `vi.advanceTimersByTimeAsync` yields to the real loop only once before firing the 500 ms wait, so with real channels
+   a correct fix leaves (i) and (iii) red and lets (v) and (vi) pass vacuously (answers land after the decision). So
+   7b uses an **in-memory channel pair**: a test double of `BroadcastChannel` installed with `vi.stubGlobal`, one
+   registry per test, that delivers each message to every other open endpoint of the same name synchronously (or in a
+   microtask) and honours `close()`. (Alternative: keep real channels and await real delivery, e.g. a `setImmediate`
+   loop until the answer is observed, before advancing timers.) This is not "stubbing away" the channel: the ping and
+   answer logic runs in full. Each case mints a **fresh tab id** (a fresh module instance per document), and
+   `afterEach` closes **every** channel endpoint opened in the case and restores the global.
+   Cases: (i) another live tab holds the entry's `tab` and answers: the entry is **not** reported; (ii) nobody answers
+   within the wait: it **is** reported; (iii) a duplicated tab (a second instance started while the first is alive, so
+   a new tab id and the first's entry in storage): the duplicate does **not** report the first's live write;
+   (iv) `BroadcastChannel` absent (`vi.stubGlobal("BroadcastChannel", undefined)` in this case only): the entry **is**
+   reported; (v) on the same setup as (i): a malformed answer, an answer for another tab id, or an answer of the wrong
+   shape is ignored and the entry **is** reported, with a **control** inside the case (a valid answer for the right tab
+   on the same setup suppresses the notice), so (v) cannot pass because answers arrive late; (vi) on the same setup as
+   (i): after a valid answer the entry is unchanged in storage (an answer never deletes or changes an entry);
+   (vii) a document does **not** answer a ping for another tab id (the pinged-side check: send a ping carrying a tab
+   id that is not the live document's own, observe no `alive` message on the channel). Because (v) and (vi) share
+   (i)'s setup, (i) passing proves answers arrive in time.
 8. **Transport unit, `lib/__tests__/api-writes-in-flight.test.ts`:** for each counted transport, the count is 1 while
    the stubbed `fetch` is pending (including across the 401 refresh re-send) and 0 after it settles,
    rejects, throws or times out; a request refused by `unsendableRequest` never counts; `apiGet` never counts; an
@@ -478,3 +501,18 @@ member who chooses Leave gets the D notice on the next load.
   key and value of both storages.
 - Correctness MINOR-1: the page test's stored token is a JWT with a `sub` and no admin token is present (5.1).
 - Correctness MINOR-2: a `product.bulk` entry stores only the business id and shows the generic notice (5.2 D item 1).
+
+### Round 5 (2026-12-06, reviews of `541aeefb4`: correctness CHANGES_REQUESTED, security CONFIRMED with minors)
+
+- Correctness BLOCKING-1: test 7b now requires answers to arrive before the wait expires: an in-memory channel pair
+  that delivers at once (or awaiting real delivery before advancing timers). It notes that Node `BroadcastChannel`
+  delivery is not driven by fake timers. Cases (v) and (vi) are built on (i)'s setup, and (v) has a valid-answer
+  control.
+- Security MINOR-2: new case 7b (vii): a document does not answer a ping for another tab id.
+- Correctness MINOR-1: test 6 restores "do not release": the old held write is never released and the timer advance
+  stays under the 30 s write timeout. The teardown clears in-memory state only, never touches either storage, and
+  never calls the report path.
+- Correctness MINOR-2: `afterEach` closes every channel endpoint, and each case mints a fresh tab id.
+- Security MINOR-1: the in-memory channel pair is preferred for test 6. A teardown export, if used, is a module export
+  only, never on `window` or any global, never called from app code, gated to the test environment, and does not
+  touch storage.
