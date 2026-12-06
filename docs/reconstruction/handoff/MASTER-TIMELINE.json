@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "91bc9cb7a670a9a9048f52b6f9e3fd8e37708951",
+ "main_sha": "dab4a9faaeaa8618e6911d3331d4d76c0b93fce9",
  "totals": {
-  "packets": 1252,
-  "left": 879,
+  "packets": 1260,
+  "left": 887,
   "ready": 200
  },
  "milestones": [
@@ -19,11 +19,11 @@
    "points_left": 65,
    "readiness": {
     "done": 296,
-    "in flight": 16,
+    "in flight": 15,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
     "waits on earlier packets": 20,
-    "ready to code": 9
+    "ready to code": 10
    },
    "left_without_deterministic_dod": 16,
    "left_without_record": 11,
@@ -33,30 +33,30 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2026-12-25",
-    "latest": "2027-01-23"
+    "earliest": "2026-12-26",
+    "latest": "2027-01-24"
    },
-   "packets": 390,
-   "left": 333,
-   "points_left": 298,
+   "packets": 398,
+   "left": 341,
+   "points_left": 303,
    "readiness": {
     "done": 57,
     "in flight": 23,
-    "waits on an owner answer": 3,
-    "design or decision first (provisional)": 153,
+    "waits on an owner answer": 5,
+    "design or decision first (provisional)": 160,
     "waits on earlier packets": 11,
-    "ready to code": 143
+    "ready to code": 142
    },
-   "left_without_deterministic_dod": 173,
-   "left_without_record": 179,
+   "left_without_deterministic_dod": 179,
+   "left_without_record": 185,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-06",
-    "latest": "2027-04-28"
+    "earliest": "2027-02-07",
+    "latest": "2027-04-29"
    },
    "packets": 186,
    "left": 177,
@@ -78,7 +78,7 @@
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
     "earliest": "2027-03-25",
-    "latest": "2027-08-08"
+    "latest": "2027-08-09"
    },
    "packets": 192,
    "left": 186,
@@ -99,7 +99,7 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-06",
+    "earliest": "2027-04-07",
     "latest": "2027-09-30"
    },
    "packets": 142,
@@ -354,7 +354,7 @@
    "priority": "P1",
    "kind": "new",
    "status": "todo",
-   "readiness": "in flight",
+   "readiness": "ready to code",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [
@@ -645,6 +645,7 @@
     "D-221"
    ],
    "records": [
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
    "areas": [
@@ -13910,6 +13911,7 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
     "docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md"
    ],
    "areas": [
@@ -14010,12 +14012,14 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "ready to code",
+   "readiness": "waits on an owner answer",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [],
+   "owner_questions": [
+    "OQ-ATTACHED-ASSETS-DRIVE"
+   ],
    "decisions": [],
    "records": [],
    "areas": [
@@ -15533,18 +15537,20 @@
    "title": "Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is lost with no message; the B1 and B6 races are this in the app, not only in the specs: hold the page while a product write is in flight (the existing useUnsavedChanges), or say the change was not saved",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
-   "size": "S",
+   "size": "M",
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
    "readiness": "ready to code",
    "confidence": "firm",
-   "deterministic_dod": false,
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -15565,12 +15571,14 @@
    "status": "todo",
    "readiness": "ready to code",
    "confidence": "firm",
-   "deterministic_dod": false,
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
+   ],
    "areas": [
     "lane: gate"
    ],
@@ -18228,6 +18236,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-S2-03",
+   "title": "Settings > Business profile at 1440x900: the app shell root (overflow hidden) is taller than the viewport, so a programmatic scroll (keyboard focus, find in page) scrolls it and Save Business Info is reported covered; find what overflows the root and keep the root unscrollable",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
    "title": "The cash forecast sums amounts across currencies and counts only invoices due from today as overdue",
    "source": "WORK-LEDGER follow_ups",
@@ -18504,6 +18538,32 @@
    "owner_questions": [
     "OQ-TIER-LOOKUP-FAIL-FALLBACK"
    ],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-SELECT-READ-FAIL-SILENT",
+   "title": "Contacts: when the pricing tier read fails, the tier select stays disabled and shows \"Catalog price\" with no message and no retry, so the owner cannot tell \"no tier\" from \"could not read\"",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -21000,6 +21060,86 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-S2-01",
+   "title": "Sweep spec sweep-contact-send-quote.spec.ts: its next-action cases (/app/crm/contacts) fail 8 of 8 as written because the Action Center moved into the collapsible \"Insights and filters\" panel (D-289); open the panel first",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-S2-02",
+   "title": "Invoices list: a part-paid invoice's row menu offers both \"Remind\" (WhatsApp with the balance) and \"Send reminder\" (email composer), so the BUG-047 step of sweep-invoices-list.spec.ts hits a strict-mode violation; decide whether a part-paid row offers both, then make the selector exact",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "waits on an owner answer",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [
+    "OQ-S2-PART-PAID-REMINDERS"
+   ],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-S2-05",
+   "title": "LIVE-PROOF-RUNBOOK.md section 3: the expense sweeps need E2E_DATABASE_URL when the run's database is not keyflowos_e2e, and the standalone web server runs as next-server, so stopping it by the wrapper's PID can leave an older build serving the port",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-SERVER-TEST-LINT-HEADROOM",
    "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
    "source": "WORK-LEDGER follow_ups",
@@ -21444,6 +21584,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-TIER-CATALOG-PRICE-STALE-PRODUCTS",
+   "title": "Invoices and composer: with no client chosen, the catalog price is read from the products list as captured when the lines last changed, so a products change alone (the composer's create) is not reapplied until a line changes",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-TIER-PREFILL-TESTS",
    "title": "Tier price prefill: tests that pin the stale-answer race, the copied-line protection and the edit guard (each survives as a mutant today)",
    "source": "WORK-LEDGER follow_ups",
@@ -21496,8 +21662,60 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-TIER-PRICING-TIERS-IN-STEP",
+   "title": "Keep the web and server PRICING_TIERS lists in step (a test that pins them equal): the wholesale save replaces the whole tier set and keeps only tiers the web knows, so a server tier the web lacks would be dropped",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-TIER-SELECT-WRITE-PERMISSION",
    "title": "Contacts: disable the pricing tier select for a member without revenue write, instead of an optimistic change that the server refuses and the screen reverts",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-WHOLESALE-CLIENT-CHECKS",
+   "title": "Products: the wholesale price field does not check at most 2 decimals or the maximum document amount before saving; the server enforces both and the screen shows its refusal as a toast",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -23757,7 +23975,8 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md",
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
    ],
    "areas": [
     "lane: web"
@@ -23785,7 +24004,8 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md",
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
    ],
    "areas": [
     "lane: web"
