@@ -32,9 +32,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 55 | 10 | 45 |
-| lane: gate | 75 | 5 | 70 |
-| lane: server | 208 | 38 | 170 |
-| lane: web | 162 | 22 | 140 |
+| lane: gate | 78 | 10 | 68 |
+| lane: server | 209 | 40 | 169 |
+| lane: web | 176 | 30 | 146 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1196,7 +1196,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | MEM-EVAL-SUITE | The memory leak suite and the KEY memory task suite, with recorded baselines | M1 | done | K | 2 (next: H2-CONVERGENCE-ISOLATION-GATE, RW-R7-HIGHER-ORDER-BENCHMARK) |
 | FU-L-067 | Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth) | M2 | todo | - | - |
 | DOD-DETERMINISM-PASS | Every open packet has a definition of done a machine can run | M2 | todo | - | - |
-| FU-CI-SPEC-SUITE-THROW-EXITS-0 | scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at s... | M2 | in-progress | - | - |
 | FU-DOCS-P29-ORPHAN-COMMITS | Earlier commits of the docs branches for waves P29 and P30 and of the phase-6 designs branch to be purged from the pu... | M2 | todo | - | - |
 | FU-G-ALIAS-5-JOURNEY-HELD | Guard G-ALIAS-5 and the journey step census disagree about a packet that derives done and is held in progress only by... | M2 | todo | - | - |
 | FU-L-089 | PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked ... | M2 | todo | - | - |
@@ -1211,8 +1210,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | STATUS-ID-ALIAS | status.mjs counts work merged under a ledger alias or inside an admitted wave merge, so plan ids built under another ... | M2 | in-progress | - | - |
 | CANON-TRUTH-LABEL-LINT | Canon and product status lines carry a truth label and a date, checked in CI | M2 | todo | - | - |
 | FU-BRANCH-P41-CENSUS-DELETE | The superseded branch docs/v1-docs-p41-census (2d287cb26) is still on the remote: the cloud session could not delete ... | M2 | todo | - | - |
-| FU-E2E-RATCHET-ABORTSIGNAL | The journey sleep ratchet (scripts/ci/journey-sleep-ratchet.spec.mjs) did not flag AbortSignal.timeout, setInterval o... | M2 | in-progress | - | - |
-| FU-E2E-RATCHET-BYPASSES | Sleep-ratchet bypasses that already existed (node:timers, optional chaining, renamed, dynamic or bind/call access, qu... | M2 | in-progress | - | - |
 | FU-EBUSY-SUPERVISOR-HARNESS | A proof supervisor failure (exit 2, or spawn E2BIG) is labelled VACUOUS when it should be HARNESS | M2 | todo | - | - |
 | FU-EBUSY-WORKER-LOCK-HANG | The worker-lock proof that hung for its 300 s timeout (the cause of the Windows EBUSY) | M2 | todo | - | - |
 | FU-G-ALIAS-5-TEST-PINS | The pending-wave rule of guard G-ALIAS-5 has four lines that no test pins (removing any one fails no test) and two se... | M2 | todo | - | - |
@@ -1232,8 +1229,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | JOURNEY-SETTINGS-CRM-HYGIENE | Settings and customer-hygiene pages linked from the menu are driven by a journey step or hidden | M2 | todo | - | - |
 | V1-FU-K12-P41-CLONE | K12-P41 writes its probe into a temporary shared clone of HEAD instead of apps/server/test (Release 0 edit approved b... | M2 | todo | - | - |
 | FU-APCR-PWSH-DETECT | CI pwsh detection is text-based and would miss indirect runners such as npm test or a bare node --test; no workflow u... | M2 | todo | - | - |
+| FU-CI-GATE-HARDEN-3 | Gate hardening, third pass: a spec that prints its own report line can still fool the suite-build probe (a per-run no... | M2 | todo | - | - |
 | FU-CI-MERGE-QUEUE-STATUS | FU-CI-MERGE-QUEUE is offered as new work although the required workflows already run on merge_group and the merge que... | M2 | in-progress | - | - |
-| FU-E2E-RATCHET-BYPASSES-2 | More sleep-ratchet forms not flagged: TypeScript non-null (!) call forms, global.setTimeout and global.setInterval, p... | M2 | todo | - | - |
+| FU-CI-WIN-HOURLY-SILENT-EXIT | The Windows proof suites job exited with status 1 and no failure message in the autopilot-workflow hourly test ('cand... | M2 | todo | - | - |
 | FU-EBUSY-EXIT1-MARKER-TEST | Give the proof supervisor exit-1 marker check its own test | M2 | todo | - | - |
 | FU-EBUSY-TASKKILL-FALLBACK-TEST | Add a test for the Windows taskkill fallback in the proof supervisor | M2 | todo | - | - |
 | FU-EBUSY-TIMEOUT-BOUND | Add an upper bound on a proof manifest timeout_ms | M2 | todo | - | - |
@@ -1252,9 +1250,14 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-TLP-REVIEW-PRIVATE-DB | Reviewer environment: integration suites with fixed fixture ids need a private database per runner, or two reviewers ... | M2 | todo | - | - |
 | RND-SOURCE-FRESHNESS | R&D notes and bundles record when each outside source was checked, and warn when it is old | M2 | todo | - | - |
 | FU-G-ALIAS-5-PENDING-WAVE | Guard G-ALIAS-5 fires at a PR head for any v1 plan packet whose wave is not merged yet, because a wave record counts ... | M2 | done | - | - |
+| FU-CI-SPEC-SUITE-THROW-EXITS-0 | scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at s... | M2 | done | - | - |
+| FU-CI-SUITE-PROBE-HARDEN | The suite-build probe of FU-CI-SPEC-SUITE-THROW-EXITS-0 had listed gaps: closes them so a spec cannot pass CI while i... | M2 | done | - | - |
 | FU-CI-WINDOWS-PROOF-HANG | A Windows proof suites job (merge-group run for PR #460, job 145085062220) hung in its proof step for over 85 minutes... | M2 | done | - | - |
 | FU-L-078 | Phase 1 batch 4: check the 8 packets counted done from compacted commits whose write set names web and server but one... | M2 | done | - | - |
 | V1-FU-LEDGER-273 | Move the ledger fold and the exact-head merge-grant readers from #80 to #273 (HOLD, RESUME and grants posted on #273 ... | M2 | done | - | - |
+| FU-E2E-RATCHET-ABORTSIGNAL | The journey sleep ratchet (scripts/ci/journey-sleep-ratchet.spec.mjs) did not flag AbortSignal.timeout, setInterval o... | M2 | done | - | - |
+| FU-E2E-RATCHET-BYPASSES | Sleep-ratchet bypasses that already existed (node:timers, optional chaining, renamed, dynamic or bind/call access, qu... | M2 | done | - | - |
+| FU-E2E-RATCHET-BYPASSES-2 | More sleep-ratchet forms not flagged: TypeScript non-null (!) call forms, global.setTimeout and global.setInterval, p... | M2 | done | - | - |
 | MD-OPS-INCIDENT-DRILL | Incident response for the business and the platform: runbook, roles (safety officer, founders, operator), breach noti... | M3 | todo | - | - |
 | H1-BETA-ROLLBACK-RUNBOOK | Rollback plan per business and for the platform, rehearsed | M3 | todo | - | 7 (next: H1-BETA-ACCEPT-CHS, H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN) |
 | MD-OPS-BACKUP-RESTORE-DRILL | Restore drill: restore the production backup into an isolated environment, check row counts and checksums per busines... | M3 | todo | - | - |
@@ -1362,7 +1365,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-PIPELINE-STEP-LOG-PERSIST | The KEY query pipeline step logs (STEP_*) carry no businessId, so the event service refuses them and they are never s... | M2 | todo | - | - |
 | FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER | A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure req... | M2 | todo | - | - |
 | FU-REVIEW-REQUEST-CONSENT | Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review re... | M2 | todo | - | - |
-| FU-SERVER-TEST-ID-NEEDLES | Server leak-figure checks against rows with generated ids (key-crm-visibility checks for 7777, about 1 run in 10^5) a... | M2 | in-progress | - | - |
+| FU-SERVER-CASHFLOW-FORECAST-CURRENCY | The cash forecast sums amounts across currencies and counts only invoices due from today as overdue | M2 | todo | - | - |
 | FU-SLOT-LOCK-WAIT-TIMEOUT | booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A se... | M2 | todo | - | - |
 | FU-SOCIAL-PUBLISHED-ON-ALL-FAILED | The post.published event fires when every channel of a social post failed, so listeners treat a failed post as published | M2 | todo | - | - |
 | FU-UNIT-GUARD-CI | CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed | M2 | todo | - | - |
@@ -1389,7 +1392,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-MKT-BRIEF-NOT-STORED | The marketing brief is emailed and never stored, so nothing can read it back later | M2 | todo | - | - |
 | FU-PAYLINK-TOKEN-HASH | Pay-link and receipt-link tokens are stored in plain text; consider storing a hash (owner call) | M2 | todo | - | - |
 | FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT | Every plan declares socialPosts: 0 and nothing reads the limit (D-160: an advertised limit is enforced or removed) | M2 | todo | - | - |
-| FU-SERVER-TEST-ID-MASK-LITERAL-KEY | The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as "<id#1>" can s... | M2 | todo | - | - |
 | FU-SERVER-VAT-NUMBER-FORMAT | The business VAT number is accepted as any string of up to 64 characters, with no format check | M2 | todo | - | - |
 | GAMIFY-EVIDENCE-ONLY | Progress awards come only from audited events, never from a self-reported count | M2 | todo | - | - |
 | RR-FORWARDREF-RATCHET | forwardRef ratchet: the count of forwardRef module/provider cycles in server source may fall, never rise, and no new ... | M2 | todo | - | - |
@@ -1403,6 +1405,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | MEM-CLASS-BACKFILL | Classify legacy memory rows: dry-run report by default, apply on owner authority | M2 | done | K | - |
 | RR-MODEL-LIFECYCLE-GUARD | A model lifecycle catalog the owner maintains: every routed model id must be in it, and a model marked retired is nev... | M2 | done | K | 16 (next: RR-MODEL-SELECTION-ONE-SEAM) |
 | FU-INVOICE-REMAINING-CREDITS | The operator invoice detail's remaining balance nets applied credit notes and is 0 on VOID | M2 | done | E | - |
+| FU-SERVER-TEST-ID-NEEDLES | Server leak-figure checks against rows with generated ids (key-crm-visibility checks for 7777, about 1 run in 10^5) a... | M2 | done | - | - |
+| FU-SERVER-TEST-ID-MASK-LITERAL-KEY | The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as "<id#1>" can s... | M2 | done | - | - |
 | MD-PAY-METHOD-REGISTRY-SERVER | Per-business payment-method registry: cash, card, bank transfer, mobile wallet (for example WAM) and gateways, each w... | M3 | todo | - | 4 (next: MD-PAY-METHOD-REGISTRY-WEB, MD-PAY-WALLET-GATEWAY-DECISION) |
 | R23-DELETED-STOREFRONT-PUBLIC | Every public read of a deleted business answers the common not-found | M3 | todo | - | - |
 | R23-MIGRATION-DRIFT-GATE | CI fails when the database schema and its migrations disagree | M3 | todo | - | - |
@@ -1492,7 +1496,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-049 | FU-STORE-ORDERS-MONEY-SCOPE web half: store screens crash for a member without revenue read (order.total.toFixed on a... | M2 | in-progress | - | - |
 | AUTH-RESET-JOURNEY | Password reset is proven end to end by a journey step | M2 | todo | - | - |
 | FU-CED-JOURNEY-C-EDIT-STEPS | Journey C has no step that edits a customer from the customer's page, none for a refused edit, and no phone-width ass... | M2 | todo | - | - |
-| FU-E2E-F7B-DEPOSIT-PENDING | Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid d... | M2 | in-progress | - | - |
+| FU-E2E-LINT-FLOATING-PROMISES | e2e lint: typed no-floating-promises and selectors for an expect with no matcher, an uncalled matcher and a swallowed... | M2 | in-progress | - | - |
 | FU-L-013 | Stale spec paths after M189 moves; the two moved live specs not yet seen green | M2 | todo | - | - |
 | FU-L-030 | DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove... | M2 | todo | - | - |
 | FU-L-031 | CLAIM-LOOP web half: pending-claims list with Confirm / Not yet on Money in, and the pay-link claim copy test (phase ... | M2 | todo | - | - |
@@ -1512,7 +1516,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-093 | P378: high runtime dependency advisories on apps/web paths, held back from sweep wave S3 behind a CONTRADICTION; in n... | M2 | todo | - | - |
 | FU-PRODUCT-FORM-LEAVE-WHILE-SAVING | Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is los... | M2 | todo | - | - |
 | FU-QES-JOURNEY-D2-EXTENSION | Journey D2 does not cover the new edit door: add steps for edit from the detail, a quantity change, a 0.00 line, clea... | M2 | todo | - | - |
-| FU-WEB-CONTACT-REREAD-ARIA-RACE | Web unit test contact-reread case 7 queried the header while the page root was still aria-hidden (the edit form clear... | M2 | in-progress | - | - |
 | WEB-RUNTIME-ADVISORY-FLOORS | Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed ve... | M2 | in-progress | - | - |
 | FU-ATLAS-FINANCE-JOURNEY | No live journey step opens a /app/finance screen (reconciliation, journals, period close): journey H reads some finan... | M2 | todo | - | - |
 | FU-ATLAS-PRESET-SCOPES | Team invite presets are too narrow for their jobs: Front desk is bookings write and crm read only, Bookkeeper is reve... | M2 | todo | - | - |
@@ -1526,9 +1529,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CLW-GATEWAY-5XX-UNKNOWN | Money in: a claim's Confirm answered by a gateway error (502, 503, 504) says "Not done" although the payment may have... | M2 | todo | - | - |
 | FU-CLW-UNKNOWN-REREAD-PAYMENTS | Money in: when a claim's Confirm gets no answer, only the claims are read again, so a payment that did land is missin... | M2 | todo | - | - |
 | FU-CONTACT-BIRTHDAY-FIELD | A customer's birthday is a proper field of the customer form (create and edit), read by the reminders that already us... | M2 | todo | - | - |
-| FU-E2E-F7-SETTLE-HARDEN | Journey F7: assert the booking is PENDING before the deposit payment and DEPOSIT_PAID after it; F7c and F7e also star... | M2 | todo | - | - |
-| FU-E2E-G5-CART-QTY-PHONE | Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed... | M2 | in-progress | - | - |
-| FU-E2E-SWEEP-OPENCART-STILL | Three more specs press into the still-sliding cart sheet on phone (the G5 exposure): sweep-public-booking-methods, f-... | M2 | in-progress | - | - |
 | FU-GUARD-BRIEFING-BOOKINGS-CARD | The morning briefing bookings scan has no card that can show in v1 after K7, so a quiet business can get an empty bri... | M2 | todo | - | - |
 | FU-L-012 | Accountant box: focus after refused send, unclosable while sending, 503 wording | M2 | todo | - | - |
 | FU-L-024 | Service-worker cache names bumped by hand (sw.js hardening) | M2 | todo | - | - |
@@ -1557,12 +1557,17 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-SOW-FULFILMENT-STATUS-SET | The client fulfilment view keeps every timeline entry: align it with the server's fulfilment status set and pin it wi... | M2 | todo | - | - |
 | FU-STORE-DETAIL-STEPPER-CAP | Public store product detail page: stepper and add are not capped at stock (the cart and card are) | M2 | todo | - | - |
 | FU-STORE-STOCK-COUNT-LOW-ONLY | The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line a... | M2 | todo | - | - |
+| FU-WEB-CONTACT-TAB-SILENT-ERRORS | The contact tabs other than the header and the timeline swallow a failed read and draw an empty tab, so journey C6 re... | M2 | todo | - | - |
+| FU-WEB-TODAY-QUEUE-SECTION-SCOPE | Today still shows the Command Queue section's 'No operations access' note to a member without operations read (as rul... | M2 | todo | - | - |
 | FU-BPM-ORDER-DETAILS-NOOPENER | The booking confirmation order-details button opens a new tab without noopener; the "business will send you an invoic... | M2 | todo | - | - |
 | FU-CAL-CANCEL-QUESTION | Calendar drawer: the cancel question keeps its earlier choice across close and reopen of the same booking, and render... | M2 | todo | - | - |
 | FU-CATALOG-GAPS-MINORS | Catalog-gaps minors: Edit on store-listing services; the store-listing create path and staffIds; the staff-link updat... | M2 | todo | - | - |
 | FU-CED-EMAIL-CHECK-FULL-WIDTH | The web's email check admits full-width characters and an over-long name that the server refuses (the refusal is show... | M2 | todo | - | - |
 | FU-CED-LINK-BOX-URL-CHECK | On a customer edit the three link boxes still use the browser's own URL check, so a stored link the browser does not ... | M2 | todo | - | - |
 | FU-D7-CENSUS-AND-PROFIT-LABEL | D7 census row still lists /app/money and line 513 (refreshed on the next census record); PROFIT label regex should ac... | M2 | todo | - | - |
+| FU-E2E-G9-GUARD-NAMES | The G9 guard does not pin the door names its wait looks for on Your page | M2 | todo | - | - |
+| FU-E2E-LINT-GAPS | Open non-blocking notes of the e2e lint (FU-E2E-LINT-FLOATING-PROMISES): `return expect(x).m` (an uncalled matcher re... | M2 | todo | - | - |
+| FU-E2E-SETTLE-STEP-RESCOPE | Open notes of the settle-readiness guard: a step-level wait re-scoped to another landmark is not caught (N21), and a ... | M2 | todo | - | - |
 | FU-E2E-UNTILSTILL-INFINITE-ANIMATION | The e2e untilStill wait (FU-E2E-G5-CART-QTY-PHONE, #493) ignores infinite animations (apps/web/e2e/journeys/journey-h... | M2 | todo | - | - |
 | FU-GENOME-WEB-MINORS | Genome web minors: the constitution version history shows Withheld for a withheld version; the profile badge keeps nu... | M2 | todo | - | - |
 | FU-KJK-MORE-PANEL-LOCATOR | The test helper desktopMorePanel() finds the desktop More panel through a layout CSS class (it fails loudly if the la... | M2 | todo | - | - |
@@ -1585,6 +1590,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-SSF-WIDGET-MESSAGE-TARGET | Embedded widgets: tighten cross-frame messaging now that framing is allowed (detail held privately) | M2 | todo | - | - |
 | FU-SSF-WIDGET-REDIRECT-HTTPS | Cart widget: restrict the payment redirect to secure addresses | M2 | todo | - | - |
 | FU-SSF-WIDGET-RETURN-URL | After paying from an embedded widget the customer returns to the bare widget page, not to the page that embedded it | M2 | todo | - | - |
+| FU-WEB-FORECAST-IMPACT-LABEL | Money > Overview shows a forecast recommendation's impact as a bare amount: label it | M2 | todo | - | - |
+| FU-WEB-FORECAST-TEST-TZ | The forecast test MOF-02 depends on the runner's time zone: use a literal date or a fixed non-UTC zone | M2 | todo | - | - |
+| FU-WEB-INTEL-PANEL-DAY-SHIFT | The intelligence panel's month grouping shifts the 1st of a month into the previous month in time zones behind UTC | M2 | todo | - | - |
+| FU-WEB-STORE-DRAWER-INERT | The closed KF Store drawer stays in the accessibility tree | M2 | todo | - | - |
+| FU-WEB-WOS-C05-LOAD | Web test WOS-C05 failed once under four parallel runs of its directory and passes serially | M2 | todo | - | - |
 | RR-WEB-CLIENT-RATCHET | lib/client.ts ratchet: no new web file may import the monolithic client; the importer list may only shrink | M2 | todo | - | - |
 | NAV-B-HIDE-ALIASES | Hidden modules stay hidden at their alias addresses too | M2 | todo | - | - |
 | RR-CASH-TARGET-WEB | The cash runway target can be set from the finance settings screen | M2 | todo | - | - |
@@ -1593,16 +1603,24 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-063 | PUBLIC-BOOKING-SERVICE-INFO: public booking page shows the staff member and the deposit due (journeys F1, F4) | M2 | done | - | - |
 | FU-L-065 | JOURNEY-SPEC-RACES: I3 and H9 wait on a condition, not a fixed time; Release 0 live prefix includes the worker index ... | M2 | done | - | - |
 | FU-L-079 | Recurring invoices panel saves parseInt(quantity) \|\| 1 and uses float maths (recurring-panel.tsx:222, :380): same und... | M2 | done | - | - |
+| FU-WEB-MONEY-OVERVIEW-RECS-CRASH | Money > Overview crashed (React error #31) when the cash forecast had recommendations: the page rendered the server's... | M2 | done | - | - |
+| FU-WEB-TODAY-DUE-PERMISSION | Today showed the Due this week block, with its 'Insufficient permissions' error, to a staff member without operations... | M2 | done | - | - |
 | FU-E2E-B1-KEY-DISABLED-PHONE | Journey step B1 failed on phone in the key-disabled job at e2e-live run 47506069894 (main 004acce85): the new product... | M2 | done | - | - |
 | FU-E2E-B6-ARCHIVE-RACE | Journey step B6 confirms an archive and calls page.goto at once, so the navigation can cancel the DELETE: the same ra... | M2 | done | - | - |
+| FU-E2E-F7B-DEPOSIT-PENDING | Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid d... | M2 | done | - | - |
 | FU-E2E-F9-PLACE-ORDER-COVERED | Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order wa... | M2 | done | - | - |
+| FU-E2E-SETTLE-READINESS | Journey steps read screens right after settle(), whose networkidle does not mean the page has loaded: give each such ... | M2 | done | - | - |
 | FU-L-011 | Default payment method can change when a slow gateway read arrives | M2 | done | - | - |
 | FU-L-026 | Journeys job intermittent tests (I3 Today, G5, H8, H9) | M2 | done | - | - |
 | FU-L-029 | Journey gaps P247, P278 | M2 | done | - | - |
 | FU-L-060 | MONEY-OVERVIEW-OWED: Money > Overview shows Owed to you and You owe (journeys H1, I4; no packet owned it) | M2 | done | - | - |
 | FU-L-062 | INVOICE-SHARE-DOORS: WhatsApp share on the invoice page and a receipt link on a paid invoice (journeys) | M2 | done | - | - |
 | FU-L-073 | Upgrade modal and prompt (Automations page) promise priority support, custom branding, white-label, API access, advan... | M2 | done | - | - |
+| FU-WEB-CONTACT-REREAD-ARIA-RACE | Web unit test contact-reread case 7 queried the header while the page root was still aria-hidden (the edit form clear... | M2 | done | - | - |
 | FU-E2E-COVER-SPEC-MARGIN | Open review notes of V1-FU-E2E-COVER-HELPER-SCROLL (PR #490): the helper spec apps/web/e2e/journey-helpers-covering.s... | M2 | done | - | - |
+| FU-E2E-F7-SETTLE-HARDEN | Journey F7: assert the booking is PENDING before the deposit payment and DEPOSIT_PAID after it; F7c and F7e also star... | M2 | done | - | - |
+| FU-E2E-G5-CART-QTY-PHONE | Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed... | M2 | done | - | - |
+| FU-E2E-SWEEP-OPENCART-STILL | Three more specs press into the still-sliding cart sheet on phone (the G5 exposure): sweep-public-booking-methods, f-... | M2 | done | - | - |
 | FU-L-010 | Moved booking live spec runs four times (drop its viewport loop) | M2 | done | - | - |
 | FU-L-066 | D7 journey retarget to the post-NAV-A2 Money figures and the Pulse ruling (after MONEY-OVERVIEW-OWED) | M2 | done | - | - |
 | FU-L-077 | AR queue skips reading items recorded as PAID, but a refund can make PAID remindable again: skip only VOID and fix th... | M2 | done | - | - |
@@ -3407,7 +3425,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-320 of 361 packets left.
+323 of 379 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

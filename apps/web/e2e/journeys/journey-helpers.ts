@@ -395,7 +395,8 @@ export function watch(context: BrowserContext): Watch {
       else w.serverErrors.push(line);
     })();
     pending.add(recorded);
-    void recorded.finally(() => pending.delete(recorded));
+    // `recorded` cannot reject (its body catches); settled() awaits it through `pending`.
+    recorded.finally(() => pending.delete(recorded)).catch(() => {});
   });
   return w;
 }

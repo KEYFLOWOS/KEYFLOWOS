@@ -1,0 +1,17 @@
+wave_branch: "wave/v1-docs-p47"
+kind: "docs"
+reviewed_head: "8bd3abf1f9e10515b420a9a1e2deb688f248438e"
+control_room_issue: 273
+packets:
+  - "V1-DOCS-P47"
+return_comments:
+  - 7449423697
+reviews:
+  - reviewer_id: "claude-p47-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "8bd3abf1f9e10515b420a9a1e2deb688f248438e"
+  - reviewer_id: "claude-p47-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "8bd3abf1f9e10515b420a9a1e2deb688f248438e"
