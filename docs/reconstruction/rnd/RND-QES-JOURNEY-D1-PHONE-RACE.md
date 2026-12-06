@@ -7,9 +7,11 @@ from code, plus a stand-in browser probe on a page made locally (section 1.5); n
 system was touched, no provider traffic was sent. `journey-helpers.ts` below is
 `apps/web/e2e/journeys/journey-helpers.ts`. Round 2 (2026-12-06) folds in the two lane reviews of `ebc069000`
 (correctness CHANGES_REQUESTED, security CONFIRMED); main has since moved to `ce900d639` (PRs #511 to #515), which adds
-the e2e lint rules of section 3.1. It leaves the cited helper lines of `d-quote-deposit.spec.ts` (159-183) and
-`journey-helpers.ts` (`settle`, the readiness block) where they were; `revenue-composer.tsx` gained a tier-price block,
-so its trigger effect cited below (`:110-116` at `34e3ddd4e`) sits lower at `ce900d639`. Line numbers stay on `34e3ddd4e`.
+the e2e lint rules of section 3.1. It leaves the cited helper lines of `d-quote-deposit.spec.ts` (159-183) where they
+were. In `journey-helpers.ts`, PR #511 added one line near 398, so at `ce900d639` `settle` is at 966-969 and the
+readiness block starts at 971 (965-968 and 970 at `34e3ddd4e`). `revenue-composer.tsx` gained a tier-price block, so
+its trigger effect cited below (`:110-116` at `34e3ddd4e`) sits lower at `ce900d639`. Line numbers stay on `34e3ddd4e`.
+Round 3 folds in the minors of the round 2 reviews of `65c0345dc` (both CONFIRMED).
 
 ## 0. Verdict
 
@@ -19,7 +21,7 @@ with `count()` right after `settle(page, 1_000)`. On a page still loading, that 
 fallback. On the phone the fallback's first visible button named exactly "New" is the app shell's bottom-bar New, which
 opens the app-wide New menu: that menu has a full-screen click-catcher and **no "New quote" item at all** (its item is
 "Quote", a link). The fallback's `.or()` then resolves to the panel's own New Quote button as soon as it renders, and
-the click retries against the catcher until the action timeout. The fallback cannot succeed on the phone once taken.
+the click retries against the catcher until the action timeout. Once taken in P1 (section 1.2), the fallback cannot succeed on the phone.
 
 ## 1. Evidence
 
@@ -114,7 +116,7 @@ scratch script outside the repository; it models the app, it is not the app (**t
 
 A one-shot `count()` after a fixed wait decides between two doors, and the fallback door was never checked against the
 app: on the phone it opens a menu whose catcher covers everything and which has no "New quote" item, so the fallback is
-only taken when the page is still loading and then cannot succeed. Process: the spec was written RED-first before the
+only taken when the page is still loading and, when taken in P1, then cannot succeed. Process: the spec was written RED-first before the
 screens settled, the settle-readiness census accepted "either branch" without reading the menu's items, and nothing
 pins what a fallback door must be.
 
@@ -130,7 +132,8 @@ pins what a fallback door must be.
 - **Opening the app New menu correctly**: C1 and CD-WA1 open it from Today, check the New button and the item are not
   covered (`coveredButtonFindings`), wait for the named item, then press (`c-customer.spec.ts:195-206`,
   `cd-whatsapp-capture.spec.ts:71-75`). `press()` in `d-quote-deposit.spec.ts:165-169` does the same for any button (file-local there and in four other
-  specs; `journey-helpers.ts` exports only `coveredButtonFindings`).
+  journey specs, `b-catalog`, `cd-whatsapp-capture`, `h-money`, `l-quick-sale`, and in some sweep specs outside
+  `e2e/journeys/`; `journey-helpers.ts` exports only `coveredButtonFindings`).
 - **Checks of a check** on pages made in the test: `apps/web/e2e/journey-helpers-covering.spec.ts` (`@harness`, the
   mocked `chromium` project) proved RND-E2E-F9-PLACE-ORDER-COVERED's helper race with a deterministic stand-in.
 - Lint: at `34e3ddd4e`, `apps/web/eslint.config.mjs:57-68` held no e2e-specific rules. Merged PR #511
@@ -175,18 +178,29 @@ Packet **FU-QES-JOURNEY-D1-PHONE-RACE**, lane gate, XS. No app file changes.
    `main.getByRole("status", { name: "Loading", exact: true })` count 0 (`tab-frame.tsx:31`). `exact: true` because the
    default substring match would also catch "Loading overview", "Loading products" and other statuses.
 2. Move `press()` from the specs into `journey-helpers.ts` and export it (it is file-local today in
-   `d-quote-deposit.spec.ts:165-169` and four other specs; those may keep or drop their copies, not decided here).
-3. `journey-helpers.ts`: one exported `openNewQuoteSheet(page): Promise<Locator>` used by D (`:172`) and B (`:211`):
+   `d-quote-deposit.spec.ts:165-169` and four other journey specs, plus some sweep specs outside `e2e/journeys/`; those may keep or drop their copies, not decided here).
+3. `journey-helpers.ts`: one exported
+   `openNewQuoteSheet(page): Promise<{ sheet: Locator; door: "panel" | "sales-menu" }>` used by D (`:172`) and B (`:211`):
    `goto` Quotes, `settle`, `expectQuotesTabLoaded`, then read once: the panel's New Quote
-   (`getByRole("button", { name: /^new quote$/i })`, visible) if present; else the Sales page's own New (exact name
-   "New", scoped to the page header region rather than only `main`, section 1.3) and then its
+   (`getByRole("button", { name: /^new quote$/i })`, visible) if present; else the Sales page's own New,
+   `main.getByRole("button", { name: "New", exact: true })`, asserted `toHaveCount(1)` before it is pressed, and then its
    `getByRole("button", { name: /^new quote\b/i })` item; both through `press()` (a cover is named, not retried into a
    timeout); then the web-first wait for `dialog` "New quote". Never the app shell's New (header or bottom bar): it is
    not a door to the sheet.
+   - **Locator choice for the Sales New:** a role query in `main`, not a `data-walkthrough="commerce-new"` anchor
+     (`revenue-action-menu.tsx:73`). Inside `main` the only button named exactly "New" is the Sales one: the header New
+     is never named exactly "New" (section 1.3) and the bottom bar is outside `main`. The role query keeps the
+     accessible-name check a member relies on, satisfies the container rule of section 6, and the `toHaveCount(1)`
+     makes the uniqueness assumption fail loudly if the header's name ever becomes exactly "New". A walkthrough
+     attribute is tour plumbing, not a contract.
    - **Fallback tolerance, stated:** D1 and B3 accept either door, as at main; both open a sheet titled "New Quote"
      (the panel's builder, or `RevenueComposer`'s `BillingFormModal`, section 1.3). The fallback is unreachable in
      today's app (section 4, B). To make a silent switch visible, the opener records the door it took with
      `test.info().annotations.push({ type: "new-quote-door", description: "panel" | "sales-menu" })`.
+   - **D1 asserts the panel door** (security round 2, M2, accepted): D1 (KEY off and KEY on) expects
+     `door === "panel"` on both projects, because the panel button is the door a member uses and the fallback is
+     unreachable today. B3 keeps accepting either door (its bullet is about the line picker, not the door). If the
+     toolbar ever loses its button, D1 fails naming the door while B3 still reads its picker.
 4. K1's opener (`k-key.spec.ts:219-225`) may take the same helper; whether it should fail when the door is missing is
    O2's open decision in RND-E2E-SETTLE-READINESS and is not decided here.
 5. **CI:** add `e2e/journey-helpers-new-quote.spec.ts` to the explicit file list of the `e2e-mocked` job's "Run
@@ -215,12 +229,17 @@ catcher and a `role="menu"` whose only item is a `menuitem` link "Quote". Per ca
    1.5). GREEN with steps 1 to 3: the opener waits for the toolbar and presses the panel button; the annotation says
    "panel".
 2. **Toolbar loads without its New Quote (the fallback).** Same page, but at 3 s the toolbar renders "Search quotes"
-   and no New Quote button; the page header's Sales New is there. The opener passes `expectQuotesTabLoaded`, counts 0,
-   and opens the sheet through the Sales menu; the annotation says "sales-menu". (Main's logic would also reach this
-   door here, through the page-wide "New" picking the Sales New first in DOM order; this case is the fallback's proof,
-   not a RED.)
-3. **Negative control.** The skeleton never goes away and only the app shell's New exists: the opener fails with the
-   `expectQuotesTabLoaded` message within the expect timeout, not a click timeout, and never presses the shell's New.
+   and no New Quote button; the page header's Sales New is drawn at 3 s with it (the same timing as case 1). The
+   opener passes `expectQuotesTabLoaded`, counts 0, and opens the sheet through the Sales menu; the returned `door`
+   and the annotation are "sales-menu". This case proves the new fallback; it is not a RED (main's logic would take
+   the bottom bar's New before 3 s, whose menu has no "New quote", and its `.or()` click would then time out: no panel
+   button ever renders, and the Sales menu is never opened).
+3. **Negative control, a passing test.** The skeleton never goes away and only the app shell's New exists. The case
+   asserts the rejection: `await expect(openNewQuoteSheet(page)).rejects.toThrow(/Search quotes/)` (the readiness
+   message, within the expect timeout, not a click timeout), then asserts the shell's New was never pressed: the
+   stand-in's bottom-bar button counts its clicks in `window.__shellNewClicks`, and
+   `expect(await page.evaluate(() => window.__shellNewClicks)).toBe(0)`, with no catcher in the DOM
+   (`toHaveCount(0)`). No `test.fail`, no `try`/`catch`.
 
 How the RED is shown: the first commit of the packet carries the spec with case 1 against main's opener logic (copied
 into the spec for that commit only, since it is file-local in two specs today) and records the RED run in the
