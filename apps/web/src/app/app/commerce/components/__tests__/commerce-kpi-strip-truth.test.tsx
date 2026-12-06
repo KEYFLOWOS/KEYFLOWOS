@@ -26,6 +26,7 @@
  *   KST-15  an OVERDUE count with overdueAmount 0: "None"
  *   KST-16  figures in the answer's currency, not the page's
  *   KST-17  a change of business: the other business's figures are never shown, its late answer is dropped
+ *   KST-19  a return to a business while its new read is out says refreshing (its last answer), never loaded
  *   KST-18  the Snapshot hero carries data-testid="sales-revenue-hero" (for FU-S3-03's reads)
  *
  * KST-12 (the page, refused) is ../../__tests__/commerce-kpi-strip-refused-page.test.tsx.
@@ -115,8 +116,6 @@ function deferred() {
 interface HarnessProps {
   businessId: string | null;
   invoices?: Invoice[];
-  /** The page's currency (the shell's default until the business is read). The strip does not take it (KST-16). */
-  currency?: string;
 }
 /** The strip and the chip, wired as commerce/page.tsx wires them. */
 function SalesFigures({ businessId, invoices = [] }: HarnessProps) {
@@ -373,7 +372,9 @@ describe("FU-S3-02: the Sales KPI strip shows the server's figures or says why n
 
   it("KST-16 RED-BEFORE: figures are in the answer's currency, not the page's default", async () => {
     stub.fetchCommerceStats.mockImplementation(answering({ data: statsOf({ currency: "USD" }), error: null }, 200));
-    const v = renderFigures({ businessId: BIZ, currency: "TTD" });
+    // The page's businessCurrency is a default ("TTD") until the business is read; the strip takes no currency at
+    // all now, so only the answer's can label the figures.
+    const v = renderFigures({ businessId: BIZ });
     await settle();
     expect(v.text()).not.toContain("TTD 400");
     expect(tileValues().slice(0, 2)).toEqual(["USD 400", "USD 600"]);
@@ -410,6 +411,37 @@ describe("FU-S3-02: the Sales KPI strip shows the server's figures or says why n
     await settle();
     expect(strip().getAttribute("data-state")).toBe("loaded");
     expect(tileValues()[0]).toBe("TTD 900");
+  });
+
+  it("KST-19 (build review N1): back to business A while A's new read is out is refreshing, not loaded", async () => {
+    const b = deferred();
+    const againA = deferred();
+    stub.fetchCommerceStats.mockImplementationOnce(answering({ data: statsOf({ totalRevenue: 400 }), error: null }, 200));
+    stub.fetchCommerceStats.mockImplementationOnce(() => b.promise);
+    stub.fetchCommerceStats.mockImplementationOnce(() => againA.promise);
+    const v = renderFigures({ businessId: "biz_kst_a" });
+    await settle();
+    expect(strip().getAttribute("data-state")).toBe("loaded");
+    // A -> B -> A with the same lists, before B answers: a third request (for A) is out.
+    v.rerenderWith({ businessId: "biz_kst_b" });
+    await settle();
+    v.rerenderWith({ businessId: "biz_kst_a" });
+    await settle();
+    expect(stub.fetchCommerceStats).toHaveBeenCalledTimes(3);
+    expect(stub.fetchCommerceStats.mock.calls[2]?.[0]).toBe("biz_kst_a");
+    expect(strip().getAttribute("data-state"), "a wait on loaded must not pass while A's read is out").toBe("refreshing");
+    expect(strip().getAttribute("aria-busy")).toBe("true");
+    expect(tileValues()[0]).toBe("TTD 400");
+
+    b.resolve({ data: statsOf({ totalRevenue: 900 }), error: null });
+    await settle();
+    expect(v.text(), "B's late answer under A").not.toContain("TTD 900");
+    expect(strip().getAttribute("data-state")).toBe("refreshing");
+
+    againA.resolve({ data: statsOf({ totalRevenue: 500 }), error: null });
+    await settle();
+    expect(strip().getAttribute("data-state")).toBe("loaded");
+    expect(tileValues()[0]).toBe("TTD 500");
   });
 
   it("KST-18 RED-BEFORE: the Snapshot hero can be read on its own (data-testid sales-revenue-hero)", () => {

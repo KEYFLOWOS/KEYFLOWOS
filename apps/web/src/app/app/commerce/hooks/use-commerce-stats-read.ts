@@ -15,7 +15,8 @@ import { readState, type ReadState } from "@/lib/failure-kit";
  *   if it fails or is refused, the figures are dropped and the state is said (nothing of an earlier read stays on
  *   screen behind a failure or a refusal).
  * - A change of business is `loading` with no figures at once, in the same render; an answer for an older read or for
- *   another business is dropped (a generation counter).
+ *   another business is dropped (a generation counter). A return to a business whose read is out again shows its last
+ *   answer as `refreshing`, never `loaded`.
  * - No business id is `loading` and sends no request (`fetchCommerceStats` would otherwise fall back to the stored
  *   business, which the page did not name).
  *
@@ -25,7 +26,7 @@ import { readState, type ReadState } from "@/lib/failure-kit";
 export type CommerceStatsRead = { kind: "loading" } | ReadState;
 
 interface Held {
-  /** The read this answer is for: business, refresh key and retry count. */
+  /** The read this answer is for: business, visit, refresh key and retry count. */
   key: string | null;
   businessId: string | null;
   read: CommerceStatsRead;
@@ -39,8 +40,13 @@ export function useCommerceStatsRead(businessId: string | null | undefined, refr
   const bid = businessId || null;
   const [held, setHeld] = useState<Held>({ key: null, businessId: null, read: LOADING, stats: null });
   const [retryCount, setRetryCount] = useState(0);
+  // Each arrival at a business is a new visit (build review N1): A -> B -> A sends a new read for A, and its key must
+  // differ from A's earlier answer's, or that answer would read as this read's ("loaded" while the read is out).
+  // Adjusted during render, React's pattern for state that follows a prop, so no render shows the old visit.
+  const [visit, setVisit] = useState({ businessId: bid, n: 0 });
+  if (visit.businessId !== bid) setVisit({ businessId: bid, n: visit.n + 1 });
   const generation = useRef(0);
-  const key = bid ? `${bid}|${refreshKey}|${retryCount}` : null;
+  const key = bid ? `${bid}|${visit.n}|${refreshKey}|${retryCount}` : null;
 
   useEffect(() => {
     const mine = ++generation.current;
