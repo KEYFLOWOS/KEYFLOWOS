@@ -206,6 +206,12 @@ desktop.
   payments…" `toHaveCount(0)`; an uncalled matcher (`….toBeVisible;`, correctness round 5's N13); an un-awaited
   `expect?.(…)` in `expectTodayLoaded` (N12); an object method shorthand (`{ async run() { await expect(…) } }`) fired
   un-awaited in `expectMoneyOverviewLoaded` (security round 5's N13). Guard only; no stack run.
+- **Guard mutations (round 7).** Each, made alone, fails the guard: a matcher deleted together with its `;` (ASI) on
+  each of seven helper waits, Today's Needs you, "Loading…", `today-unavailable`, first `command-queue-unavailable`,
+  Refresh and "Checking what is due…", and Money in's "Loading payments…" (2 failed, 46 passed: the helper's
+  matcher check and its marker pin); the same deletion on the step waits of H3, L5, C6's alert and pickItem (1 failed,
+  47 passed each); a matcher swapped for `.toBeTruthy()` on Today's "Loading…" and on H3's row, and for
+  `.toBeDefined()` on Money in's "Loading payments…" (1 failed, 47 passed each). Guard only; no stack run.
 
 ## Options
 
@@ -268,10 +274,15 @@ follow-up for the Open rows.
   condition, a short-circuit or a rejection handler cannot skip or swallow a wait), no nested function (`=>`,
   `function`, `async` or `class` after its signature: a closure or method fired un-awaited would float its waits),
   every `expect(`, `expect.poll(` and `expect?.(` in it is awaited (an un-awaited assertion floats, and the step's
-  read then runs on whatever is drawn), and every statement holding an `expect` calls a matcher on it (`await
-  expect(x, "msg");` with its matcher deleted, or `….toBeVisible;` uncalled, asserts nothing, and a lazy marker pin
-  would otherwise match the next line's matcher), so a screen that never loads fails in it;
-- each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
+  read then runs on whatever is drawn), and every `expect(…)` call in it, matched to its closing parenthesis
+  (parentheses counted, not statements split), has a matcher called immediately after that parenthesis (`.to…(` or
+  `.not.to…(`). So `await expect(x, "msg");` with its matcher deleted, `….toBeVisible;` uncalled, or a matcher
+  deleted together with its `;` (ASI then joins the line to the next wait, which a `;` split read as one statement
+  holding the next wait's matcher) asserts nothing and fails the guard; so a screen that never loads fails in it;
+- each helper's markers and error exclusions are pinned, each to its own awaited `expect` call and its exact matcher
+  (`waitAt`: the call whose arguments name the marker, awaited, with `.toHaveCount(0)` / `.toBeVisible()` /
+  `.toBeAttached()` right after its closing parenthesis; a matcher swapped for `.toBeTruthy()` or `.toBeDefined()`,
+  which passes at once, fails the pin): Today's eight, the store's h1 then its error-h1 exclusion
   (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
   banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
 - Today's queue-error absence stands before its Refresh wait;
@@ -280,11 +291,13 @@ follow-up for the Open rows.
   allowed: B4's `listings()` returns its counts), and no un-awaited wrapper around the wait (an un-awaited
   `test.step(`, an async IIFE, a `void`ed call, `Promise.allSettled` or `race`), and every `expect(` and
   `expect.poll(` in it is awaited (`expect.soft(` is not matched, so L5's synchronous `expect.soft(text, …)` read is
-  untouched), and every statement holding an `expect` calls a matcher (the slice is cut at its last `;` for this,
-  since it ends mid-statement at J9's and L5's `expect.soft(text, ` read) (comments stripped, so a wait named only in
+  untouched), and every `expect(…)` call in it has a matcher called right after its closing parenthesis (the slice
+  is cut at its last `;` for this, since it ends mid-statement at J9's and L5's `expect.soft(text, ` read; H10's
+  slice is checked the same way) (comments stripped, so a wait named only in
   a comment does not count); H10's four screens each have theirs; C6 its header, loading-line and
   `role=alert` waits and H3 and L5 their `recorded-payment-row` wait, each pinned as `await expect(` with no `;` or
-  `,` before the pinned locator (a comma or `||` cannot hide an un-awaited pinned wait). The step slices are not held
+  `,` before the pinned locator (a comma or `||` cannot hide an un-awaited pinned wait), and these and the other
+  inline waits (C7, D, J4, J9, pickItem) also anchored to their own awaited call and exact matcher (`waitAt`). The step slices are not held
   to a short-circuit ban (G1 and smoke use one legitimately);
 - each marker the helpers wait on (and H3/L5's `recorded-payment-row`) is looked up in the app source that draws it:
   `command-center/today/today-blocks.tsx` (Needs you, "Loading…", `today-unavailable`), `command-center/page.tsx`
@@ -323,9 +336,13 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   `*/`. G9's test title (`… /widgets/* …`) already makes it skip about 50 lines of `g-sell-online.spec.ts`,
   harmlessly (G1 and G10 lie outside that stretch). Hiding a floating wait this way also needs the pinned text planted
   in a string: deliberate.
-- N15: `helper()` ends a helper at the next column-0 `const`, `function` or `async function`, so code past that point
-  is not scanned. Loud in every case tried (later pins go missing), and code after the cut cannot un-await the waits
+- N15: `helper()` ends a helper at the next column-0 `export `, `const `, `function `, `async function ` or `// ──`
+  line, so code past that point is not scanned. Loud in every case tried (later pins go missing), and code after the cut cannot un-await the waits
   before it.
+- N17: matcher text planted inside a template literal (or other string) right after an `expect(…)`'s closing
+  parenthesis is not told apart from a real matcher call: deliberate sabotage.
+- N18: `const e = expect(x); await e.toBeVisible();` is a false red (the `expect(…)` has no matcher right after it).
+  The specs do not use this form, and in helpers the awaited-expect check bans it anyway.
 - At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,
   and G1's and smoke's short-circuits, are legitimate).
 - R3: a named async arrow defined in a step and called without `await` (`const w = async () => { await
@@ -336,9 +353,19 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   awaited).
 
 The guard approximates with regexes what lint rules check exactly. Follow-up **FU-E2E-LINT-FLOATING-PROMISES**, the
-real long-term close for this class: enable on `apps/web/e2e` the type-aware `@typescript-eslint/no-floating-promises`
-and `eslint-plugin-playwright`'s `missing-playwright-await` and `valid-expect` (a matcher-less or uncalled `expect`).
-It would close R3, M12, N10 and X8, the matcher-less class at lint level, and the floating-await class as a whole.
+real long-term close for this class. It works on the syntax tree, not on text:
+
+- `@typescript-eslint/no-floating-promises` with type information on `apps/web/e2e` (an un-awaited wait, a closure or
+  helper fired without `await`: R3, M12, N10, X8);
+- `no-restricted-syntax` selectors for a bare `expect(...)` expression statement (no matcher) and for an uncalled
+  matcher member (`expect(x).toBeVisible;`), which need no new dependency;
+- if `eslint-plugin-playwright` is adopted: `missing-playwright-await`, `valid-expect` and
+  `prefer-web-first-assertions` (a one-shot read where a retrying assertion belongs, and a non-web-first matcher such
+  as `.toBeTruthy()` on a locator's state).
+
+This round (7) is the last regex round. Further guard-evasion classes (the deliberate-sabotage forms above and any
+new spelling of them) are out of scope for this packet; they are closed by FU-E2E-LINT-FLOATING-PROMISES, not by more
+regexes in the guard.
 
 ## Open
 
@@ -353,8 +380,10 @@ It would close R3, M12, N10 and X8, the matcher-less class at lint level, and th
   permission error. An app follow-up (draw Due this week only for a member who can read operations, or show nothing
   rather than the error), FU-WEB-TODAY-DUE-PERMISSION. Until it lands, I6 is red for a real reason; do not relax it.
 - C6 on the contact tabs other than the header and timeline: FU-WEB-CONTACT-TAB-SILENT-ERRORS (see Known limits).
-- FU-E2E-LINT-FLOATING-PROMISES: `@typescript-eslint/no-floating-promises` and `eslint-plugin-playwright`'s
-  `missing-playwright-await` and `valid-expect` on `apps/web/e2e` (see the guard's known limits).
+- FU-E2E-LINT-FLOATING-PROMISES: on `apps/web/e2e`, `@typescript-eslint/no-floating-promises` with type information,
+  `no-restricted-syntax` selectors for a bare `expect(...)` statement and an uncalled matcher member, and, if
+  `eslint-plugin-playwright` is adopted, `missing-playwright-await`, `valid-expect` and
+  `prefer-web-first-assertions` (see the guard's known limits). Further guard-evasion classes are closed there.
 - L3 (ledger revenue 0 after a quick sale) fails at the merge base too on a local stack; not a settle-class read,
   not investigated here.
 - J9's wait names the member's email, which the step then also checks softly: if My account does not show it, the
