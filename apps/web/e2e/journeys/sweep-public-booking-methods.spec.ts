@@ -97,6 +97,7 @@ async function putInCart(page: Page, name: string): Promise<void> {
     const close = detail.first().getByRole("button", { name: /^close$/i }).filter({ visible: true });
     if (await close.count()) await close.first().click().catch(() => {});
     else await page.keyboard.press("Escape");
+    // eslint-disable-next-line no-restricted-syntax -- bounded wait: give the detail up to 5 s to close before the sweep moves on to the next item
     await expect(detail, "the item's detail closes").toHaveCount(0, { timeout: 5_000 }).catch(() => {});
   }
 }

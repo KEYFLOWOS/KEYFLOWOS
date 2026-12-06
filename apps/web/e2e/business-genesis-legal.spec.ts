@@ -43,8 +43,8 @@ async function seedAuth(page: Page, context: BrowserContext) {
   ]);
 }
 
-function stubLegalHubApi(context: BrowserContext) {
-  context.route(
+async function stubLegalHubApi(context: BrowserContext): Promise<void> {
+  await context.route(
     new RegExp(`/business-genesis/businesses/${BUSINESS_ID}/readiness`),
     (route: Route) =>
       route.fulfill({
@@ -62,7 +62,7 @@ function stubLegalHubApi(context: BrowserContext) {
       }),
   );
 
-  context.route(
+  await context.route(
     new RegExp(`/blueprint/businesses/${BUSINESS_ID}`),
     (route: Route) =>
       route.fulfill({
@@ -100,7 +100,7 @@ function stubLegalHubApi(context: BrowserContext) {
       }),
   );
 
-  context.route(
+  await context.route(
     new RegExp(`/business-genesis/businesses/${BUSINESS_ID}/document-pack`),
     (route: Route) =>
       route.fulfill({
@@ -110,7 +110,7 @@ function stubLegalHubApi(context: BrowserContext) {
       }),
   );
 
-  context.route(
+  await context.route(
     new RegExp(`/business-genesis/businesses/${BUSINESS_ID}/generate-document-pack`),
     (route: Route) =>
       route.fulfill({
@@ -131,7 +131,7 @@ function stubLegalHubApi(context: BrowserContext) {
       }),
   );
 
-  context.route(
+  await context.route(
     new RegExp(`/business-genesis/businesses/${BUSINESS_ID}/generate-risk-register`),
     (route: Route) =>
       route.fulfill({
@@ -145,7 +145,7 @@ function stubLegalHubApi(context: BrowserContext) {
   );
 
   // Identity/bootstrap calls used by the app shell.
-  context.route(/\/(identity|connect|crm|commerce|ai|onboarding-concierge|command)\//, (route: Route) =>
+  await context.route(/\/(identity|connect|crm|commerce|ai|onboarding-concierge|command)\//, (route: Route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
   );
 }

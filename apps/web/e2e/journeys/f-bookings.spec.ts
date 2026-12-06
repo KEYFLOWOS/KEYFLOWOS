@@ -665,6 +665,7 @@ test.describe("journey F: take bookings", () => {
         last = now;
         return same;
       };
+      // eslint-disable-next-line no-restricted-syntax -- bounded wait: let the element settle for up to 10 s; coveredButtonFindings below judges what it then sees
       await expect.poll(still, { message: `${what} stops moving`, intervals: [100, 100, 250], timeout: 10_000 }).toBe(true).catch(() => {});
       findings.push(...(await coveredButtonFindings([{ what, locator }])));
     };
