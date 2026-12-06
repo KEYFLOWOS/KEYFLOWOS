@@ -490,7 +490,7 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
     expect(step).toMatch(/await page\.goto\("\/app\/commerce"\);\s*await expectSalesFiguresLoaded\(page\);/);
     expect(step, "no fixed delay in the Sales step").not.toMatch(/settle\(|waitForTimeout/);
     expect(step, "nothing caught").not.toMatch(SWALLOW);
-    expect(step, "no branch can skip the hero's checks (a Snapshot still loading skipped them)").not.toMatch(/\bif\s*\(|\?\s*[^.\s]|&&|\|\|/);
+    expect(step, "no branch can skip the hero's checks (a Snapshot still loading skipped them)").not.toMatch(/\bif\s*\(|\s\?\s|&&|\|\|/);
     expect(step, "never all of main: the chip's figure could satisfy the hero's checks (round 2, B3)").not.toMatch(/locator\("main"\)(\.first\(\))?\.innerText\(\)|mainText\(/);
     expect(step).toMatch(/getByTestId\("commerce-kpi-strip"\)\.innerText\(\)/);
     const hero = waitAt(step, /^hero\s*,/, ".toBeVisible()");
@@ -506,7 +506,7 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
   it("J6 first asserts through the API that its member's revenue level is none, then opens Sales too, waits for the strip's no-access state and rejects compact zeros and 0%", () => {
     const j6 = testSource("j-team.spec.ts", "J6 ");
     const access = j6.search(/api<\{ modules: Record<string, string> \}>\(request, staff, "GET", `\/identity\/businesses\/\$\{owner\.businessId\}\/my-access`\)/);
-    const none = j6.search(/expect\(access\.modules\.revenue, [^)]*\)\.toBe\("none"\)/);
+    const none = j6.search(/expect\(access\.modules\.revenue, "[^"]*"\)\.toBe\("none"\);/);
     expect(access, "J6 reads its member's my-access").toBeGreaterThanOrEqual(0);
     expect(none, "and asserts revenue none").toBeGreaterThan(access);
     expect(none, "before any screen is opened").toBeLessThan(j6.indexOf("page.goto("));

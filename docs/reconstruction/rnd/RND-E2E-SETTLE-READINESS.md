@@ -87,7 +87,10 @@ exist in all; most follow a web-first wait or an action and are out of scope (se
 | 18 | L5 Money in, `l-quick-sale.spec.ts:363-364` | `main.innerText()`; the 22.00 cash payment is a presence | spurious fail | `expectMoneyInLoaded`, then a `recorded-payment-row` visible (a quick sale's payment is listed among the recorded payments, `payments/page.tsx:833`) |
 | 19 | L `pickItem`, `l-quick-sale.spec.ts:165` (L1, L2, L3, L4, L5, L7) | `if (await search.count())` on the quick-sale form while it says "Loading…" (`commerce/quick-sale/page.tsx:122`) | branch: the search is not filled, the item's row may then not be listed (spurious) | the search box or the item's row visible |
 
-(Rows 10, 11 and 15 each cover several reads: H10 four screens, every I test and every K leg that opens Today.)
+| 20 | D7 Sales, `d-quote-deposit.spec.ts:537-540` (on `16d4a9927`; classed "Retried" here at `:551` until FU-S3-03) | `main.innerText()` after an `expect.poll` for "a figure after Owed", its timeout swallowed by `.catch(() => {})` | spurious fail (revenue `TTD 0` against 400), and the owed check could pass off the browser's figure | the poll's predicate accepted the placeholder `TTD 0` and its timeout was swallowed, so it was never a wait for the loaded state (RND-SALES-KPI-STRIP-TRUTH 1.5). Fixed by FU-S3-03, not by this packet: `expectSalesFiguresLoaded` (the KPI strip's `data-state="loaded"`, the marker FU-S3-02 added, no tab skeleton left) and the strip read alone; D7's Today and Money > Overview reads wait with `expectTodayLoaded` and `expectMoneyOverviewLoaded` in place of the same poll |
+
+(Rows 10, 11 and 15 each cover several reads: H10 four screens, every I test and every K leg that opens Today. Row 20
+was added by FU-S3-03 after this census: the census had classed it "Retried".)
 
 ### AT-RISK, left open
 
@@ -120,8 +123,16 @@ G9 (`g-sell-online.spec.ts:807`, `door.all()` after `settle`) is the same class 
   presence before the absence); `h-money.spec.ts` 446-448, 477-479, 501-504, 568-575 (tabs visible before
   `allInnerTexts`); `j-team.spec.ts` 367-372 (the refusal waited for), 498-503; `k-key.spec.ts` 318-320, 339-342,
   352-356, 534-538; `l-quick-sale.spec.ts` 351-354; `accountant-box-keys.spec.ts` 17-20.
-- **Retried:** every read inside `expect.poll` or `expect(...).toPass` (`a-start-business.spec.ts:316`,
-  `b-catalog.spec.ts:430`, `d-quote-deposit.spec.ts:551`, `h-money.spec.ts:292`, `i-today.spec.ts:310`, `:373`);
+- **Retried:** a read inside `expect.poll` or `expect(...).toPass` whose predicate rejects the loading and failed
+  states (`a-start-business.spec.ts:316`, `i-today.spec.ts:310`, `:373`, and b-catalog's polls, at 169, 408, 419 and
+  498 on `16d4a9927`: the `b-catalog.spec.ts:430` cited here before is not a poll; each polls for counts or rows that
+  the loading state does not draw). **Rule (FU-S3-03): a poll counts as Retried only when its predicate rejects the
+  loading and failed states.** A poll whose predicate a placeholder satisfies returns on the placeholder, and a poll
+  whose timeout is caught is not a failing wait: neither is a wait for the loaded state. `d-quote-deposit.spec.ts:551`
+  was listed here and was neither (row 20). H1 (`h-money.spec.ts:304-307`, cited here before at 292) has the same
+  shape: it polls for a cash figure with `.catch(() => {})`. Money > Overview draws no tile while loading
+  (`financial-flow/page.tsx:659`), so its loading half is safe, but on a failed read the Cash Balance tile draws `0`
+  and the poll accepts it: a spurious failure only (the books hold 350), owned by FU-MONEY-TILES-REFUSED-ZERO.
   Money's door (`h-money.spec.ts:225` waits for the door before it counts it, JOURNEY-SPEC-RACES); J1's invite form
   (`j-team.spec.ts:128-140`, pressed until the field shows).
 - **Either branch is accepted:** B and D `openNewQuote` (`b-catalog.spec.ts:214`, `d-quote-deposit.spec.ts:175`):

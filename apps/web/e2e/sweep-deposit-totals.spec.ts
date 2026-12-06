@@ -1,5 +1,5 @@
-import type { APIRequestContext, Page } from "@playwright/test";
-import { test, expect, API_URL, settle, type Tenant } from "./journeys/journey-helpers";
+import type { APIRequestContext } from "@playwright/test";
+import { test, expect, API_URL, expectSalesFiguresLoaded, settle, type Tenant } from "./journeys/journey-helpers";
 import { JOURNEY_VIEWPORTS } from "./journeys/harness-settings";
 
 /**
@@ -22,7 +22,10 @@ import { JOURNEY_VIEWPORTS } from "./journeys/harness-settings";
  *      totalRevenue 400 and outstandingAmount 13,323; the Executive Summary's
  *      outstanding and the A/R aging's total are the same 13,323 (the draft is
  *      in neither);
- *   2. Sales shows Revenue TTD 400 and Owed TTD 13.3k;
+ *   2. Sales, once its KPI strip says loaded, shows Revenue TTD 400 and Owed
+ *      TTD 13.3k on the strip, the Snapshot's hero 13,323.00 outstanding and
+ *      TTD 400 collected, and the header chip TTD 400 received this month
+ *      (each read off its own element, FU-S3-03);
  *   3. Sales > Collections shows TTD 400 received and TTD 13.3k pending, the
  *      Collections Health card states TTD 13.3k to collect, and no figure on
  *      it is negative.
@@ -81,13 +84,8 @@ async function seedDepositBook(request: APIRequestContext, owner: Tenant): Promi
   });
 }
 
-/** The visible text of the page's main region, on one line. */
-async function mainText(page: Page, path: string): Promise<string> {
-  await page.goto(path);
-  await settle(page, 2_000);
-  await page.keyboard.press("Escape");
-  return (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
-}
+/** An element's visible text, on one line. */
+const fold = (text: string) => text.replace(/\s+/g, " ");
 
 /** A figure below zero, however the minus is written ("TTD -13723", "-TTD 12.9k"). */
 const NEGATIVE_FIGURE = /[-−–]\s*(?:[A-Z]{3}\s*)?[0-9]|[A-Z]{3}\s*[-−–]\s*[0-9]/;
@@ -120,16 +118,28 @@ for (const [project, viewport] of Object.entries(JOURNEY_VIEWPORTS)) {
           .toMatchObject({ outstanding: aging.totalOutstanding, outstandingCount: 1 });
       });
 
-      await test.step("Sales: Revenue TTD 400, Owed TTD 13.3k", async () => {
-        const text = await mainText(page, "/app/commerce");
+      await test.step("Sales: Revenue TTD 400, Owed TTD 13.3k on the strip; the hero states 13,323.00 and TTD 400 collected", async () => {
+        // FU-S3-03 (RND-SALES-KPI-STRIP-TRUTH 1.5): read once the strip says its figures have loaded, not after a fixed
+        // delay (which read the header alone on desktop), and read each figure off its own element, never all of main.
+        await page.goto("/app/commerce");
+        await expectSalesFiguresLoaded(page);
+        const main = page.locator("main").first();
         // The KPI strip draws each label and then its figure; an invoice row's "TTD 400.00" is not the Revenue figure.
-        expect.soft(text, "Sales shows the deposit as revenue").toMatch(/revenue\s*TTD 400(?![.,\d])/i);
-        expect.soft(text, "Sales shows what is left as owed").toMatch(/owed\s*TTD 13\.3k/i);
-        // The overview's hero, where the screen draws it (found red on a desktop by journey D7: 0.00 and TTD 0 collected).
-        if (/outstanding revenue/i.test(text)) {
-          expect.soft(text, "the hero states what is left").toMatch(/outstanding revenue\D*13,323\.00/i);
-          expect.soft(text, "the hero states the deposit as collected").toMatch(/TTD 400 collected/);
-        }
+        const strip = fold(await main.getByTestId("commerce-kpi-strip").innerText());
+        expect.soft(strip, "Sales shows the deposit as revenue").toMatch(/revenue\s*TTD 400(?![.,\d])/i);
+        expect.soft(strip, "Sales shows what is left as owed").toMatch(/owed\s*TTD 13\.3k/i);
+        // The Snapshot's hero, always drawn once Sales has loaded (found red on a desktop by journey D7: 0.00 and TTD 0
+        // collected), read alone: the chip's figure cannot satisfy its checks (round 2, B3).
+        const hero = main.getByTestId("sales-revenue-hero");
+        await expect(hero, "the Snapshot draws its hero").toBeVisible();
+        const heroText = fold(await hero.innerText());
+        expect.soft(heroText, "the hero states what is left").toMatch(/outstanding revenue\D*13,323\.00/i);
+        expect.soft(heroText, "the hero states the deposit as collected").toMatch(/TTD 400 collected/);
+        // The header chip (drawn from sm widths up; its text is there at both) is this month's received cash, the
+        // server's monthlyPaid: "received this month", never the hero's "collected".
+        const chip = page.getByTestId("commerce-revenue-pulse");
+        await expect.soft(chip, "the chip states this month's deposit as received").toHaveText(/^TTD 400 received this month$/);
+        await expect.soft(chip, "the chip never says collected").not.toContainText("collected");
       });
 
       await test.step("Sales > Collections: 400 received, 13.3k pending, no negative Collections Health", async () => {
