@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "e0e97d0a622e0e1eb9e10f92dfc0b4fdfa99b4b0",
+ "main_sha": "8343b55ea200e59d45ce3834a602b2981c539b68",
  "totals": {
-  "packets": 1223,
-  "left": 881,
+  "packets": 1241,
+  "left": 884,
   "ready": 210
  },
  "milestones": [
@@ -11,8 +11,8 @@
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
-    "earliest": "2026-12-10",
-    "latest": "2026-12-17"
+    "earliest": "2026-12-11",
+    "latest": "2026-12-18"
    },
    "packets": 342,
    "left": 61,
@@ -33,30 +33,30 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2026-12-25",
-    "latest": "2027-01-23"
+    "earliest": "2026-12-26",
+    "latest": "2027-01-25"
    },
-   "packets": 361,
-   "left": 320,
-   "points_left": 288,
+   "packets": 379,
+   "left": 323,
+   "points_left": 291,
    "readiness": {
-    "done": 41,
-    "in flight": 31,
-    "waits on an owner answer": 1,
-    "design or decision first (provisional)": 137,
+    "done": 56,
+    "in flight": 24,
+    "waits on an owner answer": 2,
+    "design or decision first (provisional)": 146,
     "waits on earlier packets": 11,
     "ready to code": 140
    },
-   "left_without_deterministic_dod": 158,
-   "left_without_record": 165,
+   "left_without_deterministic_dod": 163,
+   "left_without_record": 168,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-06",
-    "latest": "2027-04-28"
+    "earliest": "2027-02-08",
+    "latest": "2027-04-29"
    },
    "packets": 186,
    "left": 177,
@@ -77,8 +77,8 @@
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
-    "earliest": "2027-03-24",
-    "latest": "2027-08-08"
+    "earliest": "2027-03-26",
+    "latest": "2027-08-09"
    },
    "packets": 192,
    "left": 186,
@@ -99,8 +99,8 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-06",
-    "latest": "2027-09-29"
+    "earliest": "2027-04-08",
+    "latest": "2027-10-01"
    },
    "packets": 142,
    "left": 137,
@@ -13713,6 +13713,7 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
+    "docs/reconstruction/rnd/RND-E2E-G9-DESKTOP.md",
     "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md"
    ],
    "areas": [
@@ -14112,32 +14113,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-CI-SPEC-SUITE-THROW-EXITS-0",
-   "title": "scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at suite level prints \"not ok\" but reports fail 0 and exits 0, so the gate can pass while broken",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "FU-CLAIM-LOOP-CHECK-REDO",
    "title": "After the CLAIM-LOOP web half merges, re-do the CLAIM-LOOP check in V1-VERIFICATION.json (PARTIAL of 2026-12-02 names the web half as missing); keep it PARTIAL while DECIMALS-SERVER, which CLAIM-LOOP depends on, is open, so CLAIM-LOOP cannot read done ahead of it",
    "source": "WORK-LEDGER follow_ups",
@@ -14190,23 +14165,23 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-E2E-F7B-DEPOSIT-PENDING",
-   "title": "Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid deposit left the booking PENDING, expected CONFIRMED; it passed in the ai-disabled job and at run 47532744306",
+   "id": "FU-E2E-LINT-FLOATING-PROMISES",
+   "title": "e2e lint: typed no-floating-promises and selectors for an expect with no matcher, an uncalled matcher and a swallowed expect, so a wait that asserts nothing fails lint",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
-   "size": "XS",
+   "size": "S",
    "priority": "P1",
    "kind": "follow-up",
    "status": "in-progress",
    "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
+   "confidence": "provisional",
+   "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
    ],
    "areas": [
     "lane: web"
@@ -14813,6 +14788,7 @@
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-E2E-G9-DESKTOP.md",
     "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md"
    ],
    "areas": [
@@ -15992,32 +15968,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-WEB-CONTACT-REREAD-ARIA-RACE",
-   "title": "Web unit test contact-reread case 7 queried the header while the page root was still aria-hidden (the edit form clears aria-hidden in an effect cleanup one scheduler task after the exit removes the DOM): a test race that took #493 and #492 out of the merge queue",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",
    "title": "Windows only: scripts/agent-control/tests/authority-effects.spec.mjs (\"CLI end to end: --apply on an invalid checkpoint ...\") fails when its orchestrate.mjs subprocess exits 1 with empty stderr; seen on PRs #482 and #484, each passed on one re-run (PR comments 7437709462, 7438139410). First step: make the test print the subprocess stdout and the spawn error",
    "source": "WORK-LEDGER follow_ups",
@@ -16222,6 +16172,7 @@
     "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
     "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
     "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-E2E-G9-DESKTOP.md",
     "docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md",
     "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
@@ -16721,138 +16672,6 @@
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-F7-SETTLE-HARDEN",
-   "title": "Journey F7: assert the booking is PENDING before the deposit payment and DEPOSIT_PAID after it; F7c and F7e also start before the booking has settled",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P2",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-G5-CART-QTY-PHONE",
-   "title": "Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed 1, expected 2 after the increase; it passed everywhere else and at run 47532744306",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P2",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
-   ],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-RATCHET-ABORTSIGNAL",
-   "title": "The journey sleep ratchet (scripts/ci/journey-sleep-ratchet.spec.mjs) did not flag AbortSignal.timeout, setInterval or timers/promises: rule 6 flags them, with exactly one allowlisted watchdog in coveringElement",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "gate",
-   "size": "XS",
-   "priority": "P2",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-RATCHET-BYPASSES",
-   "title": "Sleep-ratchet bypasses that already existed (node:timers, optional chaining, renamed, dynamic or bind/call access, queueMicrotask, Atomics.wait, rAF counting; the marker allowed a line by position)",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P2",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-SWEEP-OPENCART-STILL",
-   "title": "Three more specs press into the still-sliding cart sheet on phone (the G5 exposure): sweep-public-booking-methods, f-bookings (toScheduleStep and F9) and the mocked sweep-public-booking call the bounded untilStill wait after the cart opens",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "XS",
-   "priority": "P2",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -18442,16 +18261,16 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-SERVER-TEST-ID-NEEDLES",
-   "title": "Server leak-figure checks against rows with generated ids (key-crm-visibility checks for 7777, about 1 run in 10^5) and the float-noise advisory (54.330000000000005)",
+   "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
+   "title": "The cash forecast sums amounts across currencies and counts only invoices due from today as overdue",
    "source": "WORK-LEDGER follow_ups",
    "lane": "server",
-   "size": "XS",
+   "size": "S",
    "priority": "P2",
    "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -18815,6 +18634,62 @@
    "journeys": [
     "K"
    ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-CONTACT-TAB-SILENT-ERRORS",
+   "title": "The contact tabs other than the header and the timeline swallow a failed read and draw an empty tab, so journey C6 reads a failed tab as loaded",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-TODAY-QUEUE-SECTION-SCOPE",
+   "title": "Today still shows the Command Queue section's 'No operations access' note to a member without operations read (as ruled in D-40 and D-96): should journey I6 want it hidden too?",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "waits on an owner answer",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [
+    "OQ-TODAY-QUEUE-SECTION-SCOPE"
+   ],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
   },
@@ -19794,6 +19669,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-CI-GATE-HARDEN-3",
+   "title": "Gate hardening, third pass: a spec that prints its own report line can still fool the suite-build probe (a per-run nonce would close it); the sleep ratchet misses !! owners, explicit type arguments and cast callees; process.exitCode gives a less useful message",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-CI-MERGE-QUEUE-STATUS",
    "title": "FU-CI-MERGE-QUEUE is offered as new work although the required workflows already run on merge_group and the merge queue merges waves (PRs #456 to #459, 2026-12-04)",
    "source": "WORK-LEDGER follow_ups",
@@ -19812,6 +19713,32 @@
    "records": [
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-CI-WIN-HOURLY-SILENT-EXIT",
+   "title": "The Windows proof suites job exited with status 1 and no failure message in the autopilot-workflow hourly test ('candidates from the paged lister') on #503; green on its one re-run and in the 40 runs before",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
    "areas": [
     "lane: gate"
    ],
@@ -19904,10 +19831,36 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-E2E-RATCHET-BYPASSES-2",
-   "title": "More sleep-ratchet forms not flagged: TypeScript non-null (!) call forms, global.setTimeout and global.setInterval, parenthesised and comma callee forms, process.nextTick, and comment-stripping edge cases (U+2028, U+2029, a lone CR, regex literals containing /*)",
+   "id": "FU-E2E-G9-GUARD-NAMES",
+   "title": "The G9 guard does not pin the door names its wait looks for on Your page",
    "source": "WORK-LEDGER follow_ups",
-   "lane": "gate",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-LINT-GAPS",
+   "title": "Open non-blocking notes of the e2e lint (FU-E2E-LINT-FLOATING-PROMISES): `return expect(x).m` (an uncalled matcher returned), an expect wrapped in try/catch, an alias of expect used with an uncalled matcher, a spread or computed catch, and playwright.config.ts outside the exceptions ratchet's scan",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
    "size": "S",
    "priority": "P3",
    "kind": "follow-up",
@@ -19921,7 +19874,33 @@
    "decisions": [],
    "records": [],
    "areas": [
-    "lane: gate"
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-E2E-SETTLE-STEP-RESCOPE",
+   "title": "Open notes of the settle-readiness guard: a step-level wait re-scoped to another landmark is not caught (N21), and a wait whose subject appears twice in a helper is pinned by its first call only (N19)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -20922,32 +20901,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
-   "title": "The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as \"<id#1>\" can still collide with a masked key; the helper should throw on a collision",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "server",
-   "size": "XS",
-   "priority": "P3",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "FU-SERVER-TEST-LINT-HEADROOM",
    "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
    "source": "WORK-LEDGER follow_ups",
@@ -21462,6 +21415,136 @@
    "records": [],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-FORECAST-IMPACT-LABEL",
+   "title": "Money > Overview shows a forecast recommendation's impact as a bare amount: label it",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-FORECAST-TEST-TZ",
+   "title": "The forecast test MOF-02 depends on the runner's time zone: use a literal date or a fixed non-UTC zone",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-INTEL-PANEL-DAY-SHIFT",
+   "title": "The intelligence panel's month grouping shifts the 1st of a month into the previous month in time zones behind UTC",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-STORE-DRAWER-INERT",
+   "title": "The closed KF Store drawer stays in the accessibility tree",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-WOS-C05-LOAD",
+   "title": "Web test WOS-C05 failed once under four parallel runs of its directory and passes serially",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -23133,6 +23216,62 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-WEB-MONEY-OVERVIEW-RECS-CRASH",
+   "title": "Money > Overview crashed (React error #31) when the cash forecast had recommendations: the page rendered the server's recommendation objects as React children and showed invented 0 figures for the scenarios",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-WEB-TODAY-DUE-PERMISSION",
+   "title": "Today showed the Due this week block, with its 'Insufficient permissions' error, to a staff member without operations read; journey I6 passed on main only because it read Today before that block answered",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P0",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-AGENTS-SERVER-LANE-START",
    "title": "The server lane takes its work order from #273 and NEXT.md at session start instead of an owner relay",
    "source": "WORK-LEDGER follow_ups",
@@ -23151,6 +23290,58 @@
    "records": [],
    "areas": [
     "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-CI-SPEC-SUITE-THROW-EXITS-0",
+   "title": "scripts/ci/journey-sleep-ratchet.spec.mjs runs readJourneys()/scan() inside describe; under Node 22.23.4 a throw at suite level prints \"not ok\" but reports fail 0 and exits 0, so the gate can pass while broken",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-CI-SUITE-PROBE-HARDEN",
+   "title": "The suite-build probe of FU-CI-SPEC-SUITE-THROW-EXITS-0 had listed gaps: closes them so a spec cannot pass CI while its suites fail to build",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -23265,6 +23456,34 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-E2E-F7B-DEPOSIT-PENDING",
+   "title": "Journey step F7b failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): a paid deposit left the booking PENDING, expected CONFIRMED; it passed in the ai-disabled job and at run 47532744306",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-E2E-F9-PLACE-ORDER-COVERED",
    "title": "Journey step F9 failed on desktop in the ai-disabled job at e2e-live run 47532744306 (main 8add0b8b5): Place Order was covered by the checkout stepper div (\"Previous Step ... Payment\"); it passed on phone and in the key-disabled job, and at both widths in both jobs at run 47534053375 (main 48a8a84ce)",
    "source": "WORK-LEDGER follow_ups",
@@ -23282,6 +23501,34 @@
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-SETTLE-READINESS",
+   "title": "Journey steps read screens right after settle(), whose networkidle does not mean the page has loaded: give each such read a web-first wait for the screen's own loaded state",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "M",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
    ],
    "areas": [
     "lane: web"
@@ -23611,6 +23858,32 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-WEB-CONTACT-REREAD-ARIA-RACE",
+   "title": "Web unit test contact-reread case 7 queried the header while the page root was still aria-hidden (the edit form clears aria-hidden in an effect cleanup one scheduler task after the exit removes the DOM): a test race that took #493 and #492 out of the merge queue",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "MEM-CLASS-BACKFILL",
    "title": "Classify legacy memory rows: dry-run report by default, apply on owner authority",
    "source": "V1-PLAN-RECUT",
@@ -23787,6 +24060,138 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-E2E-F7-SETTLE-HARDEN",
+   "title": "Journey F7: assert the booking is PENDING before the deposit payment and DEPOSIT_PAID after it; F7c and F7e also start before the booking has settled",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-G5-CART-QTY-PHONE",
+   "title": "Journey step G5 failed on phone in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the cart showed 1, expected 2 after the increase; it passed everywhere else and at run 47532744306",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-F7B-G5.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-RATCHET-ABORTSIGNAL",
+   "title": "The journey sleep ratchet (scripts/ci/journey-sleep-ratchet.spec.mjs) did not flag AbortSignal.timeout, setInterval or timers/promises: rule 6 flags them, with exactly one allowlisted watchdog in coveringElement",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-RATCHET-BYPASSES",
+   "title": "Sleep-ratchet bypasses that already existed (node:timers, optional chaining, renamed, dynamic or bind/call access, queueMicrotask, Atomics.wait, rAF counting; the marker allowed a line by position)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-SWEEP-OPENCART-STILL",
+   "title": "Three more specs press into the still-sliding cart sheet on phone (the G5 exposure): sweep-public-booking-methods, f-bookings (toScheduleStep and F9) and the mocked sweep-public-booking call the bounded untilStill wait after the cart opens",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-INVOICE-REMAINING-CREDITS",
    "title": "The operator invoice detail's remaining balance nets applied credit notes and is 0 on VOID",
    "source": "V1-PLAN-RECUT",
@@ -23930,6 +24335,32 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-SERVER-TEST-ID-NEEDLES",
+   "title": "Server leak-figure checks against rows with generated ids (key-crm-visibility checks for 7777, about 1 run in 10^5) and the float-noise advisory (54.330000000000005)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-BOOKING-PAY-METHOD-MINORS",
    "title": "Booking page payment method minors: custom refusal text only when a method was chosen; tests that pin the pay-link check (off-site and malformed links not followed) and the more-than-one-link case; a PayPal mixed-cart test; share the pay-link check with OrderConfirmation; scope the e2e text check",
    "source": "WORK-LEDGER follow_ups",
@@ -23948,6 +24379,32 @@
    "records": [],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-RATCHET-BYPASSES-2",
+   "title": "More sleep-ratchet forms not flagged: TypeScript non-null (!) call forms, global.setTimeout and global.setInterval, parenthesised and comma callee forms, process.nextTick, and comment-stripping edge cases (U+2028, U+2029, a lone CR, regex literals containing /*)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -24055,6 +24512,32 @@
    "records": [],
    "areas": [
     "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
+   "title": "The server test masking helper (without-ids.js): a payload key that is literally a placeholder such as \"<id#1>\" can still collide with a masked key; the helper should throw on a collision",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],

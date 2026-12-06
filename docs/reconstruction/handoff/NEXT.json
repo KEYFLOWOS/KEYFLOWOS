@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "e0e97d0a622e0e1eb9e10f92dfc0b4fdfa99b4b0"
+  "v1_main_sha": "8343b55ea200e59d45ce3834a602b2981c539b68"
  },
  "actions": {
   "claude": {
@@ -10,7 +10,7 @@
      "id": "JOURNEYS-GREEN",
      "priority": "P0",
      "stage": "claimed",
-     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER; the server lane started under D-411, work order #273 7444225908); E4 on VAT-BASICS web (two lens reviews in progress after the owner OK of the E4 spec change, D-411; waves only after DECIMALS-SERVER); G9 (V1-SWP-STORE-FRAME-R2; green at run 47545438292, intermittent); merge the F7b spec fix (#492, after #496); record the next e2e-live run on main (G5 after #493); FU-E2E-H1-F1-REGRESSION waves after V1-FU-REPORTS-ZONED-RANGE-SERVER; then e2e-live joins the gating verdict"
+     "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER) and E4 on the VAT-BASICS web half (reviewed, held for V1-DECIMALS-SERVER under D-411): both on the server lane, which has not ACKed on #273 (owner: paste the server-lane start block). Then a live run on main with both green, and make the journeys gate CI"
     },
     {
      "id": "V1-FU-E2E-H1-F1-REGRESSION",
@@ -23,12 +23,6 @@
      "priority": "P0",
      "stage": "claimed",
      "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK"
-    },
-    {
-     "id": "V1-VAT-BASICS-WEB",
-     "priority": "P0",
-     "stage": "review",
-     "next_action": "two lens reviews at the branch head (in progress; the owner OK of the journey E4 spec change is given, D-411); waves only after DECIMALS-SERVER merges: the plan has VAT-BASICS depend on CLAIM-LOOP (V1-CLAIM-LOOP-WEB merged in #484), which depends on DECIMALS-SERVER, so the VAT-BASICS web half does not wave until DECIMALS-SERVER merges (JOURNEYS-GREEN)"
     },
     {
      "id": "CLAUDE-LANE-LOOP",
@@ -98,6 +92,12 @@
     }
    ],
    "blocked": [
+    {
+     "id": "V1-VAT-BASICS-WEB",
+     "blocked_by": [
+      "V1-DECIMALS-SERVER"
+     ]
+    },
     {
      "id": "V1-E4-POLICY-STATES",
      "blocked_by": [
@@ -232,6 +232,13 @@
      "V1-E4-POLICY-STATES"
     ],
     "default": null
+   },
+   {
+    "id": "OQ-TODAY-QUEUE-SECTION-SCOPE",
+    "blocks": [
+     "FU-WEB-TODAY-QUEUE-SECTION-SCOPE"
+    ],
+    "default": "unchanged until ruled: the note stays as D-40 and D-96 rule; recommended answer: hide the section for a member without operations read, as Due this week now is (FU-WEB-TODAY-DUE-PERMISSION)"
    }
   ],
   "on_default": [
@@ -708,11 +715,6 @@
     "state": "needed"
    },
    {
-    "id": "FU-E2E-F7-SETTLE-HARDEN",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-EBUSY-SUPERVISOR-HARNESS",
     "priority": "P2",
     "state": "needed"
@@ -848,6 +850,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
     "priority": "P2",
     "state": "needed"
@@ -899,6 +906,16 @@
    },
    {
     "id": "FU-TURBO-DB-GENERATE-CACHE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-CONTACT-TAB-SILENT-ERRORS",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-TODAY-QUEUE-SECTION-SCOPE",
     "priority": "P2",
     "state": "needed"
    },
@@ -1008,6 +1025,16 @@
     "state": "needed"
    },
    {
+    "id": "FU-CI-GATE-HARDEN-3",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CI-WIN-HOURLY-SILENT-EXIT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-D256-CITATION",
     "priority": "P3",
     "state": "needed"
@@ -1018,7 +1045,17 @@
     "state": "needed"
    },
    {
-    "id": "FU-E2E-RATCHET-BYPASSES-2",
+    "id": "FU-E2E-G9-GUARD-NAMES",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-E2E-LINT-GAPS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-E2E-SETTLE-STEP-RESCOPE",
     "priority": "P3",
     "state": "needed"
    },
@@ -1148,11 +1185,6 @@
     "state": "needed"
    },
    {
-    "id": "FU-SERVER-TEST-ID-MASK-LITERAL-KEY",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-SERVER-TEST-LINT-HEADROOM",
     "priority": "P3",
     "state": "not_needed"
@@ -1253,6 +1285,31 @@
     "state": "needed"
    },
    {
+    "id": "FU-WEB-FORECAST-IMPACT-LABEL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-FORECAST-TEST-TZ",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-INTEL-PANEL-DAY-SHIFT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-STORE-DRAWER-INERT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-WOS-C05-LOAD",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "GAMIFY-EVIDENCE-ONLY",
     "priority": "P3",
     "state": "needed"
@@ -1277,7 +1334,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 21,
-  "follow_ups_todo": 246,
-  "owner_open": 48
+  "follow_ups_todo": 256,
+  "owner_open": 49
  }
 }
