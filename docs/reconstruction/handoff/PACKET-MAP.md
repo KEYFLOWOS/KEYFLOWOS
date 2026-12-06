@@ -31,10 +31,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K6 | 39 | 2 | 37 |
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
-| lane: docs | 56 | 10 | 46 |
-| lane: gate | 80 | 11 | 69 |
-| lane: server | 210 | 41 | 169 |
-| lane: web | 191 | 31 | 160 |
+| lane: docs | 58 | 10 | 48 |
+| lane: gate | 82 | 12 | 70 |
+| lane: server | 213 | 41 | 172 |
+| lane: web | 199 | 31 | 168 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -153,7 +153,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | web: /app/events | 1 | 0 | 1 |
 | web: /app/evidence | 1 | 0 | 1 |
 | web: /app/expenses | 3 | 3 | 0 |
-| web: /app/finance | 10 | 8 | 2 |
+| web: /app/finance | 10 | 9 | 1 |
 | web: /app/financial-flow | 2 | 2 | 0 |
 | web: /app/flows | 1 | 0 | 1 |
 | web: /app/genome | 2 | 1 | 1 |
@@ -231,15 +231,15 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | TOF-CI-PYTHON-HARVESTER | CI runs the scripts/intelligence harvester tests with Python (PRS-M54) | M1 | todo | - | 49 (next: GATE-JOURNEY-RUN) |
 | RR-ARCH-SCAN-CI | CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an o... | M1 | todo | - | - |
 | FU-FINANCE-SETTINGS-PATCH | Finance settings PATCH applies the D-205 rule; the accountant box learns in advance whether 'Remember' will be allowed | M1 | done | H, J | - |
-| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 151 (next: SWEEP-RERUN-S2) |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 182 (next: ) |
+| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 150 (next: SWEEP-RERUN-S2) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 181 (next: ) |
 | FU-CI-PG-NO-PASSWORD | CI's throwaway Postgres containers run password-less | M1 | done | - | - |
 | TOF-CONTACT-AUDIT-CREATE | A contact create writes its audit row in its own transaction (D-25), with the CP-FH-01 amendment ruled in D-204 | M1 | done | C | - |
 | FU-CI-WINDOWS-INPUT-GATE | The Windows worker proof always reports, runs in full only when its inputs changed, and is sharded (C2) | M1 | done | - | - |
 | RR-CI-REQUIRED-JOBS-AGGREGATE | One 'CI verdict' job that is red when any gating CI job failed, was skipped or was cancelled | M1 | done | - | - |
 | RR-GATE-LEDGER-MONOTONIC | CI compares every registered shrink-only ledger and floor ratchet between base and head and goes red when one moves t... | M1 | done | - | - |
 | RR-SCRIPT-SPECS-IN-CI | Every scripts/** node:test spec runs in a workflow, or is exempt with a reason (the agent-memory tests run nowhere to... | M1 | done | - | 4 (next: RR-BUNDLE-PROOF-PROFILE, RR-BUNDLE-RULING-CONFLICTS, RR-HOTSPOT-SCANNER, RR-STATUS-REVIEW-CYCLES) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | RR-GATE-LEDGER-CENSUS | Every file that declares a shrink-only ledger or ratchet is registered in ledger-sizes.mjs, or exempt with a reason | M1 | done | - | - |
 | RR-HOOK-PACKET-SCOPE | Edits outside a packet's write set are flagged at edit time on pkt/V1-* branches, and a scope report lists them for t... | M1 | done | - | - |
 | RR-SLO-AVAILABILITY-LEDGER | Written availability objectives for the two probed endpoints, and the uptime monitor reports 30-day availability and ... | M1 | done | - | - |
@@ -275,7 +275,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | GATE-PILOT-10 | Ten real Trinidad and Tobago businesses run on the launch build for two weeks; the owner decides go or no-go on what ... | M1 | todo | A, B, C, D, E, F, H, I, J | 1 (next: GATE-OWNER-TEST) |
 | GATE-STAGING-RUN | Gate part 3: staging provider run checklist and execution (sandbox Supabase, WiPay, Gmail, push; capped AI-on smoke) | M1 | todo | A, E, F, K | 36 (next: GATE-OWNER-TEST, H1-E10-SANDBOX-PROOF, H1-S1-ROTATION-REHEARSAL, H2-L6-EVIDENCE-HARNESS, HB-GATE-CHS-DAY1, +9) |
 | GATE-OWNER-TEST | Gate part 4: owner-test protocol with five Trinidad and Tobago owners on their own phones, unassisted | M1 | todo | A, D, F | - |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 182 (next: ) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 181 (next: ) |
 | S0-SEC-LANE-DEPLOY | Security-only deploy lane: sec/v1-hold-1 = production's deployed ref plus SWEEP-P0's fix commits, proven on that ref ... | M1 | done | J | 49 (next: GATE-JOURNEY-RUN, GATE-PILOT-10) |
 | S1-RULINGS-RECORD | Record the 37 owner rulings (D-150 onward) and the authorities the plan needs | M1 | done | - | 150 (next: RR-OWNER-RULINGS-RECORD) |
 | SWEEP-P0-FOLLOWUP | Close the last credential-binding and export-receiver holes the SWEEP-P0 round-3 rechecks found, and the census owner... | M1 | done | J | - |
@@ -1145,9 +1145,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CHILD-BRIEF-AGENT-CONTROL | Child build sessions must not write .agent-control/active-packet.yaml or claude-return.yaml on pkt/* branches (the ag... | M2 | todo | - | - |
 | FU-KMA-MT07-PART-A-MANIFEST | Align the MT-07 record in docs/key/mission-acceptance-criteria.json and MISSION-ACCEPTANCE-CRITERIA.md section 4 with... | M2 | todo | - | - |
 | FU-PLAN-STALE-PREMISES | Two v1 packets carry premises main no longer matches: W11-RELEASE0-INDEX-STALE (commit ee5eceecf of P293 already drop... | M2 | todo | - | - |
+| FU-DOCS-P49-REVIEW-NOTES | Docs wave P49 review notes: a correction to ledger evidence is made by appending an entry that says what it corrects,... | M2 | todo | - | - |
 | FU-L-018 | Two web comments and three prose line citations stale | M2 | todo | - | - |
 | FU-L-025 | Retire sweep S3 in writing | M2 | todo | - | - |
 | FU-S2-05 | LIVE-PROOF-RUNBOOK.md section 3: the expense sweeps need E2E_DATABASE_URL when the run's database is not keyflowos_e2... | M2 | todo | - | - |
+| FU-S3-CHECKPOINT-NOTES | Step-3 sweep checkpoint (step-3.md) round-2 notes: the D-107 and D-135 citations are wider than the finding needs (ci... | M2 | todo | - | - |
 | FU-SOW-DOD-TAB-DEEPLINKS | Plan text: the definition of done of SWP-STORE-OPS-WEB still names the ?tab= deep links that its own scope note moved... | M2 | todo | - | - |
 | HIDDEN-MODULE-FATE | Four server modules with routes and no screen get a recorded fate | M2 | todo | - | - |
 | NETWORK-RANKING-INVARIANTS | Business-network ranking is explainable and fair, and promotion cannot buy trust | M2 | todo | - | - |
@@ -1202,7 +1204,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-G-ALIAS-5-JOURNEY-HELD | Guard G-ALIAS-5 and the journey step census disagree about a packet that derives done and is held in progress only by... | M2 | todo | - | - |
 | FU-L-089 | PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked ... | M2 | todo | - | - |
 | FU-P39-ORPHAN-COMMITS | Two replaced commits of the docs wave P39 packet branch are no longer on any branch and may still be served by id fro... | M2 | todo | - | - |
-| FU-QES-JOURNEY-D1-PHONE-RACE | The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper o... | M2 | todo | - | - |
 | FU-STATUS-ALIAS-GUARDS | Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read d... | M2 | todo | - | - |
 | FU-STATUS-CHECK-IN-CI | CI runs status.mjs --check on a full-history checkout (fetch-depth: 0), the second half of OQ-ALIAS-03 (D-404). statu... | M2 | in-progress | - | - |
 | FU-STATUS-SHALLOW-CLONE | On a shallow clone status.mjs silently reports 33 packets done instead of 282, and no CI job checks the committed sta... | M2 | in-progress | - | - |
@@ -1222,6 +1223,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-021 | socket.io-adapter 2.5.9 advisory follow-up | M2 | todo | - | - |
 | FU-L-052 | RR-EVAL-HARNESS-NO-VACUOUS: add the two negative-control entries to negative-controls.yaml so proof-mutation reports ... | M2 | todo | - | - |
 | FU-L-092 | Dependabot alerts are on but read by nobody: 77 open (5 high), 4 of the highs in the sandbox lockfile that pnpm audit... | M2 | todo | - | - |
+| FU-NEXT-MERGED-UNCOUNTED-READY | NEXT.md offers packets that are merged but not yet counted as ready to code (SWEEP-RERUN-S2 today, and SWEEP-RERUN-S3... | M2 | todo | - | - |
 | FU-P161-ORPHAN-COMMIT | An amended-away commit of the P161 branch (named in #273 7386185033) is still fetchable from the public remote and ho... | M2 | todo | - | - |
 | FU-ROADMAP-PROGRAMME-STATUS-CHECK | roadmap.mjs and programme-status.mjs have no --check mode: passing --check rewrites the files. Give both a --check th... | M2 | todo | - | - |
 | FU-TLP-CENSUS-WAIT-EVENT-PROBES | Extend the race census C08 to suites that find the waiter through wait_event_type or pg_locks. Three cases there are ... | M2 | todo | - | - |
@@ -1243,6 +1245,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-081 | Tenant census: a name joined by a doubled backslash ('med\\\\domain') is missed since the escape-undo step; union the r... | M2 | todo | - | - |
 | FU-L273-NITS | After LEDGER-273: warn when -IssueNumber narrows a multi-issue ledger; AGENT_AUTOPILOT_OPERATIONS.md hold instruction... | M2 | todo | - | - |
 | FU-PLAN-EXTERNAL-ID-EVIDENCE | external_ids entries marked done in PROGRAMME-PLAN-001.json cite evidence that nothing checks is on main; a wrong sha... | M2 | todo | - | - |
+| FU-QES-D1-GUARD-NAME-BLIND-SPOTS | The guard that keeps journey specs off a page-wide button named exactly New recognises a page-wide receiver by its na... | M2 | todo | - | - |
 | FU-REPO-UNTRACK-BUILD-JUNK | Untrack build and runtime files committed on main (.superpowers/**/.server.pid, __pycache__/*.pyc under .agents/skill... | M2 | todo | - | - |
 | FU-SERVER-TEST-LINT-HEADROOM | Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new ... | M2 | todo | - | - |
 | FU-SRD-MOOT-ROUTE-PARSER | The MOOT ruling route of status.mjs reads section (g) more loosely than its README claims (cases in the acceptance re... | M2 | todo | - | - |
@@ -1257,6 +1260,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CI-SUITE-PROBE-HARDEN | The suite-build probe of FU-CI-SPEC-SUITE-THROW-EXITS-0 had listed gaps: closes them so a spec cannot pass CI while i... | M2 | done | - | - |
 | FU-CI-WINDOWS-PROOF-HANG | A Windows proof suites job (merge-group run for PR #460, job 145085062220) hung in its proof step for over 85 minutes... | M2 | done | - | - |
 | FU-L-078 | Phase 1 batch 4: check the 8 packets counted done from compacted commits whose write set names web and server but one... | M2 | done | - | - |
+| FU-QES-JOURNEY-D1-PHONE-RACE | The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper o... | M2 | done | - | - |
 | V1-FU-LEDGER-273 | Move the ledger fold and the exact-head merge-grant readers from #80 to #273 (HOLD, RESUME and grants posted on #273 ... | M2 | done | - | - |
 | FU-E2E-RATCHET-ABORTSIGNAL | The journey sleep ratchet (scripts/ci/journey-sleep-ratchet.spec.mjs) did not flag AbortSignal.timeout, setInterval o... | M2 | done | - | - |
 | FU-E2E-RATCHET-BYPASSES | Sleep-ratchet bypasses that already existed (node:timers, optional chaining, renamed, dynamic or bind/call access, qu... | M2 | done | - | - |
@@ -1349,6 +1353,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | GUARD-KEY-TOOL-SIGHT | Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet ... | M2 | in-progress | - | - |
 | FU-BOOKINGS-LIST-SCOPE | Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookin... | M2 | todo | - | - |
 | FU-CED-SERVER-CLEAR-INTERNAL-NOTE | The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an em... | M2 | todo | - | - |
+| FU-COMMERCE-STATS-CACHE-WRITERS | Commerce stats cache: eight services outside the commerce service write invoice or payment rows without clearing the ... | M2 | todo | - | - |
 | FU-FLOW-ROUTER-PREFIX-ORDER | Flow router: resolveOwnerRoleHint (apps/server/src/modules/flow-signal/flow-router.service.ts:296) returns the first ... | M2 | todo | - | - |
 | FU-GUARD-CHAT-APPROVAL-HONESTY | KEY chat can reply "added to your approval queue" after the approval-item writer refused the invocation (formal-appro... | M2 | todo | - | - |
 | FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE | identity-boundary integration test, bare-flag logout marker case: waiting until writtenBy + 1 races the 1s margin of ... | M2 | todo | - | - |
@@ -1369,6 +1374,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-QUOTE-SEND-REMOVED-CUSTOMER-SERVER | A manual send or a mark-as-sent of a quote whose customer can no longer be contacted (removed, opted out, erasure req... | M2 | todo | - | - |
 | FU-REVIEW-REQUEST-CONSENT | Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review re... | M2 | todo | - | - |
 | FU-SERVER-CASHFLOW-FORECAST-CURRENCY | The cash forecast sums amounts across currencies and counts only invoices due from today as overdue | M2 | todo | - | - |
+| FU-SERVER-TEST-AWARENESS-DATE-TIE | Server test genome-reads-residual.spec.ts (key-cortex, about lines 199 to 209) builds two rows with separate new Date... | M2 | todo | - | - |
 | FU-SLOT-LOCK-WAIT-TIMEOUT | booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A se... | M2 | todo | - | - |
 | FU-SOCIAL-PUBLISHED-ON-ALL-FAILED | The post.published event fires when every channel of a social post failed, so listeners treat a failed post as published | M2 | todo | - | - |
 | FU-UNIT-GUARD-CI | CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed | M2 | todo | - | - |
@@ -1382,6 +1388,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-BDI-BOOKING-TIMING-LINK | For a BOOKING-timing full invoice, the public booking response's invoice link points at a DRAFT invoice | M2 | todo | - | - |
 | FU-BDI-ISSUED-LIFECYCLE-SUITE | No suite completes or cancels a booking whose deposit the public booking path issued (SENT) | M2 | todo | - | - |
 | FU-BDI-WEBHOOK-NOTE | The business's outbound invoice.sent webhook does not fire for deposits the public booking path issues (documented in... | M2 | todo | - | - |
+| FU-COMMERCE-HEALTH-ROUTE-AUTH | Triage: a commerce health route answers without sign-in, returning aggregate process-wide cache counters only (no bus... | M2 | todo | - | - |
 | FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN | FU-CONTACTS-AUDIT-FLAKE's open proof item: record apps/server/test/contacts-audit-actor.integration.test.ts passing 1... | M2 | todo | - | - |
 | FU-GUARD-DELEGATION-RETRY | The KEY delegation loop would retry every 5 minutes on a refusal if a delegation tool's tier were raised (unreachable... | M2 | todo | - | - |
 | FU-GUARD-ENQUEUE-PLAN-BUSINESS | enqueuePlanSteps takes the businessId from its caller rather than plan.businessId | M2 | todo | - | - |
@@ -1517,8 +1524,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-090 | Approval detail page: cancelApprovalRequest calls a cancel path no server route serves, so cancelling always fails wh... | M2 | todo | - | - |
 | FU-L-091 | Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow ... | M2 | todo | - | - |
 | FU-L-093 | P378: high runtime dependency advisories on apps/web paths, held back from sweep wave S3 behind a CONTRADICTION; in n... | M2 | todo | - | - |
-| FU-PRODUCT-FORM-LEAVE-WHILE-SAVING | Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is los... | M2 | todo | - | - |
+| FU-PRODUCT-FORM-LEAVE-WHILE-SAVING | Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is los... | M2 | in-progress | - | 1 (next: FU-PRODUCT-FORM-LEAVE-NOTES) |
 | FU-QES-JOURNEY-D2-EXTENSION | Journey D2 does not cover the new edit door: add steps for edit from the detail, a quantity change, a 0.00 line, clea... | M2 | todo | - | - |
+| FU-S3-02 | Sales KPI strip (/app/commerce): it draws browser-computed figures (PAID totals only) until its server read answers a... | M2 | in-progress | - | 1 (next: FU-S3-03) |
 | WEB-RUNTIME-ADVISORY-FLOORS | Two root override floors (tmp, undici 7) sit inside live high advisory ranges although the lockfile resolves fixed ve... | M2 | in-progress | - | - |
 | FU-ATLAS-FINANCE-JOURNEY | No live journey step opens a /app/finance screen (reconciliation, journals, period close): journey H reads some finan... | M2 | todo | - | - |
 | FU-ATLAS-PRESET-SCOPES | Team invite presets are too narrow for their jobs: Front desk is bookings write and crm read only, Bookkeeper is reve... | M2 | todo | - | - |
@@ -1554,7 +1562,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-QSW-TAX-COMMENT | Quick sale: the page comment and the QSW-13 title say the business tax rate is withheld from a member without revenue... | M2 | todo | - | - |
 | FU-QUICK-SALE-REFUND | Money in offers no Refund for a quick sale's payment (by design in V1-FU-QUICK-SALE-MONEY-IN); a quick sale is refund... | M2 | todo | - | - |
 | FU-QUOTE-EDIT-DRAFTS-ONLY | Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit o... | M2 | todo | - | - |
-| FU-S2-03 | Settings > Business profile at 1440x900: the app shell root (overflow hidden) is taller than the viewport, so a progr... | M2 | todo | - | - |
+| FU-S2-03 | Settings > Business profile at 1440x900: the app shell root (overflow hidden) is taller than the viewport, so a progr... | M2 | in-progress | - | - |
 | FU-SOT-FAILED-READ-EMPTY-LIST | A failed orders read is shown as an empty list ("No orders found") on the store page and on Sales > Orders: show a fa... | M2 | todo | - | - |
 | FU-SOT-STALE-ROWS-ON-SWITCH | The store orders list keeps the previous business's rows after a business switch made in another browser tab, until t... | M2 | todo | - | - |
 | FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE | The store orders list offers its write actions (status change, cancel, refund) to a member without the scope for them... | M2 | todo | - | - |
@@ -1589,6 +1597,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-QES-CUSTOMER-PAGE-QUOTE-CARDS | The quote cards on a customer's page are read-only and do not link to the quote: link each card to its quote in Sales | M2 | todo | - | - |
 | FU-S2-01 | Sweep spec sweep-contact-send-quote.spec.ts: its next-action cases (/app/crm/contacts) fail 8 of 8 as written because... | M2 | todo | - | - |
 | FU-S2-02 | Invoices list: a part-paid invoice's row menu offers both "Remind" (WhatsApp with the balance) and "Send reminder" (e... | M2 | todo | - | - |
+| FU-S3-01 | release0-live.spec.ts builds its run id from a prefix plus Date.now() at module load, so the phone and desktop projec... | M2 | todo | - | - |
+| FU-SALES-REFUSED-PAGE | Sales page refused state: a member without revenue read who opens /app/commerce by its address sees the raw refusal s... | M2 | todo | - | - |
+| FU-SHELL-ROOT-SCROLL-HARNESS-CLIP | Shell root scroll: the @harness behaviour case could also assert the shell root's computed overflow-y is clip where t... | M2 | todo | - | - |
 | FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY | The Sales page reads a settings state of "idle" as a final no for the Orders tab. That is correct only while the page... | M2 | todo | - | - |
 | FU-SOT-LEGACY-READ-RETRY | The legacy-module reader does not read again after a failed read until the page is mounted again, so a business that ... | M2 | todo | - | - |
 | FU-SOT-MOCKED-E2E-LEGACY-FIXTURE | The mocked browser specs answer the legacy-module read with an empty list, so none of them can open Sales > Orders: a... | M2 | todo | - | - |
@@ -1608,12 +1619,16 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-TIER-WHOLESALE-CLIENT-CHECKS | Products: the wholesale price field does not check at most 2 decimals or the maximum document amount before saving; t... | M2 | todo | - | - |
 | FU-TIER-WHOLESALE-EXPLICIT-BUSINESS | Products: pass the business explicitly to the wholesale price field (and key it by business), as the contact tier alr... | M2 | todo | - | - |
 | FU-TIER-WHOLESALE-SEPARATE-SAVE | Products: the wholesale price field has its own Save, separate from the product editor's Save, so a wholesale price t... | M2 | todo | - | - |
+| FU-W11-ACTION-TITLE-TRUNCATE-TEST | Finance overview ActionList: no test pins that the action title keeps truncate while the detail wraps; add the case t... | M2 | todo | - | - |
 | FU-WEB-FORECAST-IMPACT-LABEL | Money > Overview shows a forecast recommendation's impact as a bare amount: label it | M2 | todo | - | - |
 | FU-WEB-FORECAST-TEST-TZ | The forecast test MOF-02 depends on the runner's time zone: use a literal date or a fixed non-UTC zone | M2 | todo | - | - |
 | FU-WEB-INTEL-PANEL-DAY-SHIFT | The intelligence panel's month grouping shifts the 1st of a month into the previous month in time zones behind UTC | M2 | todo | - | - |
 | FU-WEB-STORE-DRAWER-INERT | The closed KF Store drawer stays in the accessibility tree | M2 | todo | - | - |
+| FU-WEB-VITEST-LOAD-TIMEOUTS | Web unit test NMS-18 in nav-member-scope.spec.ts times out under heavy load in full web vitest runs (seen in three in... | M2 | todo | - | - |
 | FU-WEB-WOS-C05-LOAD | Web test WOS-C05 failed once under four parallel runs of its directory and passes serially | M2 | todo | - | - |
 | RR-WEB-CLIENT-RATCHET | lib/client.ts ratchet: no new web file may import the monolithic client; the importer list may only shrink | M2 | todo | - | - |
+| FU-PRODUCT-FORM-LEAVE-NOTES | Leave-while-saving review notes: audit every write that opts out of the in-flight count; the census of opt-outs match... | M2 | todo | - | - |
+| FU-S3-03 | Journey D7's Sales read and sweep-deposit-totals.spec.ts accept the strip's placeholder (D7 waits for any figure afte... | M2 | todo | - | - |
 | NAV-B-HIDE-ALIASES | Hidden modules stay hidden at their alias addresses too | M2 | todo | - | - |
 | RR-CASH-TARGET-WEB | The cash runway target can be set from the finance settings screen | M2 | todo | - | - |
 | WEB-HALVES-PAIRING | Four server packets get their missing web halves | M2 | todo | - | - |
@@ -1876,7 +1891,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 53 (next: SWEEP-RERUN-S4) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: business-genome
@@ -2030,7 +2045,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | todo | I, K | 51 (next: NAV-B-LINKS-KEY, SWEEP-RERUN-S7) |
 | NAV-B-LINKS-KEY | Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services) | M1 | todo | K | 50 (next: SWEEP-RERUN-S7) |
 | GATE-SCHEDULER-RUN | Gate part 2: a scheduler-enabled run with a controlled clock (overdue, booking reminders, recurring invoice, recurrin... | M1 | todo | E, F, H, I | 2 (next: MD-AUTO-DETERMINISTIC-PROOF, MD-AUTO-ESCALATION-SERVER) |
-| BIZ-SETTINGS-SERVER | Per-business settings on the server: what you sell (services/products/both), Advanced CRM switch and hub depth, owner... | M1 | done | A, J | 149 (next: SWEEP-RERUN-S3) |
+| BIZ-SETTINGS-SERVER | Per-business settings on the server: what you sell (services/products/both), Advanced CRM switch and hub depth, owner... | M1 | done | A, J | 148 (next: SWEEP-RERUN-S3) |
 | CATALOG-1 | Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launc... | M1 | done | B, G | 113 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
 | FU-CONTRACT-FETCH-OUTBOUND-GUARD | Contract document fetches pass the outbound-address guard (no SSRF through contract_extract_clauses) | M1 | done | K | 49 (next: ) |
 | FU-KEY-CHAT-GENOME-MONEY-SIGHT | A KEY chat turn hands finance genome rows and opportunity values only to revenue readers | M1 | done | K | 12 (next: ) |
@@ -2044,7 +2059,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 78 (next: SWEEP-RERUN-S6) |
 | SWP-INV-MONEY-TOTALS | Money totals count deposits and part payments: commerce stats, Executive Summary outstanding, Collections health | M1 | done | D, H, I | 139 (next: FU-LIST-CREDIT-AWARE-REMAINING, SWEEP-RERUN-S4) |
 | SWP-INV-PUBLIC-LINK | Invoice links: no customer link for a draft; a voided link says voided; the customer page shows tax, discount and the... | M1 | done | E | 138 (next: CLAIM-LOOP, DECIMALS-SERVER, SWEEP-RERUN-S4) |
-| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 149 (next: SWEEP-RERUN-S3) |
+| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 148 (next: SWEEP-RERUN-S3) |
 | SWP-SERVICE-DEPOSIT | Services can require a deposit (fields persisted and edited); the deposit tip links to the editor | M1 | done | B, F | 56 (next: NAV-B-LINKS, SWEEP-RERUN-S4) |
 | TODAY-AGGREGATE | One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated... | M1 | done | A, I | 114 (next: DEMO-PREVIEW, NAV-B-LINKS, SWEEP-RERUN-S5) |
 | W11-CHECKOUT-PAIR-SCOPE | The paid door's stock decrement reads only the business's own stock row (W11SEAM-SM-CR-1) | M1 | done | G | 139 (next: ) |
@@ -2083,12 +2098,12 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-FIN-LEDGER | General Ledger: the end date is inclusive; the page sends pageSize, formats dates and money, picks accounts by name; ... | M1 | done | H | 54 (next: SWEEP-RERUN-S6) |
 | SWP-FIN-OVERVIEW-TRUTH | Financial Flow: Net Profit (MTD) ignores voided bills; paid recurring expenses are not 'bills due'; Safe to Spend ref... | M1 | done | H, I | 114 (next: SWEEP-RERUN-S5) |
 | SWP-INV-DETAIL | Invoice detail: payments list refreshes, Amount due is the remaining balance, no Mark paid on drafts, sent is recorde... | M1 | done | E | 137 (next: SWEEP-RERUN-S4, VAT-BASICS) |
-| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 122 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
+| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 121 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
 | SWP-ORDERBY-SINGLE-KEY | Prisma orderBy objects with two keys: AI Skills and contact Tasks load; a census refuses the shape | M1 | done | C, K | 54 (next: SWEEP-RERUN-S3) |
 | SWP-SEC-AUDIT-TRUTH | Security audit stops claiming MFA it does not track; only settings readers run it | M1 | done | J | 54 (next: SWEEP-RERUN-S3) |
 | SWP-STORE-LISTING-SERVER | Public store lists only products added to the store; checkout refuses a product not on it | M1 | done | B, G | 139 (next: CLAIM-LOOP, DECIMALS-SERVER, SWEEP-RERUN-S4) |
 | SWP-STORE-OVERSELL | Storefront refuses an order for more stock than the business holds; the refusal names the product, not its id | M1 | done | G | 57 (next: SWEEP-RERUN-S4) |
-| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | TOF-CONTACT-AUDIT-CREATE | A contact create writes its audit row in its own transaction (D-25), with the CP-FH-01 amendment ruled in D-204 | M1 | done | C | - |
 | TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 152 (next: SWEEP-RERUN-S3) |
 | USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 148 (next: NAV-B-HIDE) |
@@ -2127,7 +2142,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | W11-CORTEX-INSIGHT-QUERIES | KEY cortex insight queries select real Contact fields, so revenue analysis and profit opportunities work on real data... | M1 | done | K | 152 (next: SWEEP-RERUN-S3) |
 | W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 145 (next: SWEEP-RERUN-S3) |
 | W11-LOAD-SENSITIVE-TESTS | Three suites that fail only under machine load get deterministic budgets (MW-06 pool, ST-2 5s, EE-08/MR-02 waits) | M1 | done | - | 51 (next: ) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 145 (next: DEMO-PREVIEW, SWEEP-RERUN-S3) |
 | W11-PLANTED-STOCK-CENSUS | Operator census and owner-approved cleanup of inventory_stocks rows whose business is not their product's or warehous... | M1 | done | G | 53 (next: SWEEP-RERUN-S6) |
 | W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 146 (next: SWEEP-RERUN-S3) |
@@ -2266,7 +2281,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-COA-SEEDER-AND-INPUT | Chart-of-accounts seeder respects the code rule and update input is validated | M1 | done | H | - |
 | FU-LEDGER-ZONED-FROM | General ledger date-only `from` starts at the business-zone day and dates show in the business zone | M1 | done | H | - |
 | SWP-COA-UNIQUE-CODE | Chart of Accounts refuses a duplicate account code | M1 | done | H | 54 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 145 (next: DEMO-PREVIEW, SWEEP-RERUN-S3) |
 | W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 146 (next: SWEEP-RERUN-S3) |
 | W11-RUNWAY-BURN-CURRENCY | Runway burn counts business-currency expenses; money-moves burn window stops at now | M1 | done | H | 114 (next: NAV-B-LINKS, SWEEP-RERUN-S5) |
@@ -2337,12 +2352,12 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | VAT-BASICS | VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages wheneve... | M1 | in-progress | A, E | 112 (next: MIGRATION-SET-B, SWEEP-RERUN-S6) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | todo | I, K | 51 (next: NAV-B-LINKS-KEY, SWEEP-RERUN-S7) |
-| BIZ-SETTINGS-SERVER | Per-business settings on the server: what you sell (services/products/both), Advanced CRM switch and hub depth, owner... | M1 | done | A, J | 149 (next: SWEEP-RERUN-S3) |
+| BIZ-SETTINGS-SERVER | Per-business settings on the server: what you sell (services/products/both), Advanced CRM switch and hub depth, owner... | M1 | done | A, J | 148 (next: SWEEP-RERUN-S3) |
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 78 (next: SWEEP-RERUN-S6) |
 | NAV-B-LEGACY-SERVER | Per-business legacy modules: a server read of which hidden modules this business already has data in | M1 | done | A, J | 77 (next: NAV-B-HIDE, SWEEP-RERUN-S7) |
-| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 122 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
-| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 121 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
+| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-TRANSIENT-CONFLICT | Share isLostTransactionConflict with identity bootstrap, PayPal capture recording and the KEY action boundary (F-37) | M1 | done | - | 51 (next: ) |
 | W11-PAGING-TOTAL-ORDER-C | Paged lists get a total order (admin, analytics, device, identity, signals lists); census allow-list emptied | M1 | done | - | 51 (next: SWEEP-RERUN-S7, W11-RELEASE0-INDEX-STALE) |
 
@@ -2514,7 +2529,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | todo | I, K | 51 (next: NAV-B-LINKS-KEY, SWEEP-RERUN-S7) |
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 78 (next: SWEEP-RERUN-S6) |
 | TODAY-AGGREGATE | One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated... | M1 | done | A, I | 114 (next: DEMO-PREVIEW, NAV-B-LINKS, SWEEP-RERUN-S5) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 145 (next: DEMO-PREVIEW, SWEEP-RERUN-S3) |
 
 ## server: os
@@ -2625,7 +2640,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-STORE-LISTING-SERVER | Public store lists only products added to the store; checkout refuses a product not on it | M1 | done | B, G | 139 (next: CLAIM-LOOP, DECIMALS-SERVER, SWEEP-RERUN-S4) |
 | SWP-STORE-OVERSELL | Storefront refuses an order for more stock than the business holds; the refusal names the product, not its id | M1 | done | G | 57 (next: SWEEP-RERUN-S4) |
 | W11-ORDER-CANCEL-RELEASE | PATCH cancel (marketplace and storefront) takes the routing claim and releases reservations (F-35) | M1 | done | G | 139 (next: ) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: social
@@ -2682,7 +2697,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | CATALOG-1 | Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launc... | M1 | done | B, G | 113 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 
 ## server: temporal-flow
 
@@ -2715,7 +2730,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 153 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 152 (next: SWEEP-RERUN-S3) |
 
 ## web: /admin
 
@@ -2747,9 +2762,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | SWP-SERVICE-DEPOSIT | Services can require a deposit (fields persisted and edited); the deposit tip links to the editor | M1 | done | B, F | 56 (next: NAV-B-LINKS, SWEEP-RERUN-S4) |
 | KEY-PASTE-BOX | KEY where the work is: 'Paste the customer's message' on New quote, New invoice and New booking; 'Draft reminder' on ... | M1 | done | D, E, F, K | 52 (next: SWEEP-RERUN-S5) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
-| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 77 (next: NAV-B-HIDE, SWEEP-RERUN-S5, W11-WEB-ACTION-DETAIL-WRAP) |
-| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 77 (next: SWEEP-RERUN-S5) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
+| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 76 (next: NAV-B-HIDE, SWEEP-RERUN-S5) |
+| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 76 (next: SWEEP-RERUN-S5) |
 
 ## web: /app/budgeting
 
@@ -2761,8 +2776,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 77 (next: NAV-B-HIDE, SWEEP-RERUN-S5, W11-WEB-ACTION-DETAIL-WRAP) |
-| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 77 (next: SWEEP-RERUN-S5) |
+| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 76 (next: NAV-B-HIDE, SWEEP-RERUN-S5) |
+| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 76 (next: SWEEP-RERUN-S5) |
 
 ## web: /app/call-tasks
 
@@ -2803,11 +2818,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-INV-LIST | Invoices list: business currency, complete Duplicate and search, readable cards, honest Unpaid filter, and Record bal... | M1 | done | D, E | 138 (next: SWEEP-RERUN-S4) |
 | SWP-INV-MATH | Invoice and quote forms: the preview equals the saved total under the server's tax order; clearing the tax rate remov... | M1 | done | E | 138 (next: SWEEP-RERUN-S4) |
 | SWP-INV-MONEY-TOTALS | Money totals count deposits and part payments: commerce stats, Executive Summary outstanding, Collections health | M1 | done | D, H, I | 139 (next: FU-LIST-CREDIT-AWARE-REMAINING, SWEEP-RERUN-S4) |
-| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 150 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
+| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 149 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
 | DECIMALS-WEB | Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take ... | M1 | done | D, E | 53 (next: SWEEP-RERUN-S4) |
 | KEY-PASTE-BOX | KEY where the work is: 'Paste the customer's message' on New quote, New invoice and New booking; 'Draft reminder' on ... | M1 | done | D, E, F, K | 52 (next: SWEEP-RERUN-S5) |
 | SWP-INV-DETAIL | Invoice detail: payments list refreshes, Amount due is the remaining balance, no Mark paid on drafts, sent is recorde... | M1 | done | E | 137 (next: SWEEP-RERUN-S4, VAT-BASICS) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 | WEDGE-HIDE-STORE | Store checkout, Sales > Orders and Quick sale are offered at launch only to a business that already sells online; eve... | M1 | done | - | 51 (next: GATE-JOURNEY-RUN, QUICK-SALE-WEB) |
 | SWP-INV-FORM-UX | Invoice forms: line totals visible, client required with a plain message, not-found edit page, no dead template picker | M1 | done | E | 138 (next: SWEEP-RERUN-S4) |
 | SWP-INV-REFUND-UI | Refund a manual payment from the invoice and the Payments hub | M1 | done | E | 137 (next: CLAIM-LOOP, SWEEP-RERUN-S4) |
@@ -2820,7 +2835,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | NAV-B-HIDE-2 | Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 54 (next: HIDE-DEV-WEBHOOKS, NAV-B-HIDE-ALIASES, NAV-B-LINKS, SWEEP-RERUN-S7) |
-| MARKETING-REDIRECT-GATE | The /app/marketing redirect no longer bypasses the dormant-feature gate | M1 | done | - | 149 (next: SWEEP-RERUN-S3) |
+| MARKETING-REDIRECT-GATE | The /app/marketing redirect no longer bypasses the dormant-feature gate | M1 | done | - | 148 (next: SWEEP-RERUN-S3) |
 
 ## web: /app/content-ops
 
@@ -2847,18 +2862,18 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-CONTACT-PANEL-PRUNE | The list side panel stops loading what it no longer shows | M1 | in-progress | C | - |
 | FU-OVERLAY-LAYER-TABLE | Page-level overlays join the shell's layer table | M1 | todo | A, F | - |
 | NAV-B-HIDE | Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Mo... | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 71 (next: HIDE-DEV-WEBHOOKS, KP2-EVENTS-OWNER-WEB, MD-PROFILE-HEALTH-ENTERPRISE-SERVER, NAV-B-HIDE-2, NAV-B-HIDE-ALIASES, +1) |
-| FIX-CONTACT-PARAMS | Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of... | M1 | done | C | 149 (next: SWEEP-RERUN-S3) |
-| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 149 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
+| FIX-CONTACT-PARAMS | Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of... | M1 | done | C | 148 (next: SWEEP-RERUN-S3) |
+| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 148 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
 | CONTACTS-LIST-FIRST | The contacts list comes first on phones; the cards above it move below or collapse | M1 | done | C | - |
 | FU-C4-FOCUS-OPEN | A customer clicked on the Customers page opens their page (focus view) | M1 | done | C | 1 (next: FU-FOCUS-QUEUE-PENDING-DELETE) |
 | FU-CONTACT-DELETE-LEAVE | A contact delete is not lost when the owner leaves during its Undo window | M1 | done | C | 1 (next: FU-FOCUS-QUEUE-PENDING-DELETE) |
 | FU-CONTACT-PAGES-RAW-STATUS | The contact route's pages show statuses in plain words | M1 | done | C | - |
 | FU-TIMELINE-LOAD-OLDER | The contact Timeline loads older events | M1 | done | C | - |
-| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 79 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
+| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 78 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
 | SWP-CONTACT-QUICKADD | Contacts quick add: refusals are shown and the form is kept; Company is sent; no invented 'User' last name | M1 | done | C | 138 (next: SWEEP-RERUN-S4) |
 | FU-CONTACT-SEND-QUOTE-DOOR | The contact's Send quote opens New quote for that customer | M1 | done | C, D | - |
 | FU-CONTACTS-OPEN-DOORS | Every remaining door to a customer opens their page | M1 | done | C | - |
-| SWP-CRM-WEB-POLISH | Contacts web: Table view honours the main search; CRM dashboard readable in dark mode with the right group label | M1 | done | C | 77 (next: SWEEP-RERUN-S5) |
+| SWP-CRM-WEB-POLISH | Contacts web: Table view honours the main search; CRM dashboard readable in dark mode with the right group label | M1 | done | C | 76 (next: SWEEP-RERUN-S5) |
 | FU-FOCUS-QUEUE-PENDING-DELETE | The focus queue does not offer a customer whose delete is pending | M2 | todo | C | - |
 
 ## web: /app/data-inbox
@@ -2891,16 +2906,16 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-WEB-ACTION-DETAIL-WRAP | Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList | M1 | todo | - | 54 (next: SWP-SHELL-MINOR) |
 | NAV-B-HIDE | Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Mo... | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 71 (next: HIDE-DEV-WEBHOOKS, KP2-EVENTS-OWNER-WEB, MD-PROFILE-HEALTH-ENTERPRISE-SERVER, NAV-B-HIDE-2, NAV-B-HIDE-ALIASES, +1) |
 | MOUNT-QUOTES | Sales > Quotes mounts quotes-panel.tsx: edit a draft, WhatsApp and Copy link, Send carries the link, Convert on accep... | M1 | done | D | 139 (next: SWEEP-RERUN-S4) |
 | SWP-INV-MATH | Invoice and quote forms: the preview equals the saved total under the server's tax order; clearing the tax rate remov... | M1 | done | E | 138 (next: SWEEP-RERUN-S4) |
 | DECIMALS-WEB | Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take ... | M1 | done | D, E | 53 (next: SWEEP-RERUN-S4) |
 | SWP-FIN-LEDGER | General Ledger: the end date is inclusive; the page sends pageSize, formats dates and money, picks accounts by name; ... | M1 | done | H | 54 (next: SWEEP-RERUN-S6) |
-| SWP-FIN-WEB-CRASHES | Reports: switching Books tabs never crashes | M1 | done | H | 77 (next: SWEEP-RERUN-S5) |
+| SWP-FIN-WEB-CRASHES | Reports: switching Books tabs never crashes | M1 | done | H | 76 (next: SWEEP-RERUN-S5) |
 | FU-LEDGER-ZONED-FROM | General ledger date-only `from` starts at the business-zone day and dates show in the business zone | M1 | done | H | - |
 | SWP-QUOTE-COMPOSER-CONTACT | Quote composer: missing client is said; a quick-added contact shows as chosen; a duplicate phone is explained | M1 | done | D | 138 (next: SWEEP-RERUN-S4) |
 | TOF-TIER-PRICING-WEB | Tiered pricing in the web: product wholesale price, contact tier, composer prefill | M1 | done | - | 51 (next: SWEEP-RERUN-S6) |
+| W11-WEB-ACTION-DETAIL-WRAP | Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList | M1 | done | - | 54 (next: SWP-SHELL-MINOR) |
 
 ## web: /app/financial-flow
 
@@ -2957,7 +2972,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 77 (next: NAV-B-HIDE) |
+| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 76 (next: NAV-B-HIDE) |
 
 ## web: /app/invoices
 
@@ -3013,8 +3028,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | HARNESS-REMOVAL | Remove the developer harness and fake-data pages customers and crawlers can reach, and the KF Store drawer | M1 | in-progress | A, G | 110 (next: KP2-LINK-COMPAT-PINS, NAV-B-HIDE, SWEEP-RERUN-S6) |
-| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 149 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
-| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 150 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
+| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 148 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
+| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 149 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
 | SWP-REMOVED-MEMBER-NOTICE | A removed member is told they were removed instead of landing silently in an empty workspace | M1 | done | J | 138 (next: BIZ-SWITCHER, SWEEP-RERUN-S4) |
 
 ## web: /app/legal
@@ -3045,7 +3060,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 77 (next: NAV-B-HIDE) |
+| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 76 (next: NAV-B-HIDE) |
 
 ## web: /app/money
 
@@ -3057,7 +3072,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 149 (next: SWEEP-RERUN-S3, VAT-BASICS) |
+| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 148 (next: SWEEP-RERUN-S3, VAT-BASICS) |
 | FU-GENOME-SURFACES-REVENUE | The genome's other surfaces show finance and sales scores and rows only to revenue readers | M1 | done | K | - |
 | TODAY-4BLOCK | Today in four blocks (Needs you, Today, Pulse, Get set up) on the one server read; the metaphor hero, genome readines... | M1 | done | A, I | 113 (next: HARNESS-REMOVAL, RR-ACTION-UNDERSTANDING-WEB, SWEEP-RERUN-S5) |
 | FU-SETTINGS-MANUAL-STEP-FENCE | The manual setup step's settings PATCH goes through the write sequence | M1 | done | A | - |
@@ -3128,9 +3143,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | VAT-BASICS | VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages wheneve... | M1 | in-progress | A, E | 112 (next: MIGRATION-SET-B, SWEEP-RERUN-S6) |
-| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 149 (next: SWEEP-RERUN-S3, VAT-BASICS) |
+| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 148 (next: SWEEP-RERUN-S3, VAT-BASICS) |
 | FU-GENOME-SURFACES-REVENUE | The genome's other surfaces show finance and sales scores and rows only to revenue readers | M1 | done | K | - |
-| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 149 (next: SWEEP-RERUN-S3) |
+| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 148 (next: SWEEP-RERUN-S3) |
 
 ## web: /app/projects
 
@@ -3143,7 +3158,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | SWP-FIN-CASH-SOURCES | Cash readers: the Reports cash-flow forecast reads ledger cash; cash position excludes future-dated entries; Run now ... | M1 | done | H | 114 (next: SWEEP-RERUN-S5) |
-| SWP-FIN-WEB-CRASHES | Reports: switching Books tabs never crashes | M1 | done | H | 77 (next: SWEEP-RERUN-S5) |
+| SWP-FIN-WEB-CRASHES | Reports: switching Books tabs never crashes | M1 | done | H | 76 (next: SWEEP-RERUN-S5) |
 | SEND-TO-ACCOUNTANT | Money > Reports: one 'Send to my accountant' button on the existing export ZIP and email | M1 | done | H | 53 (next: SWEEP-RERUN-S4) |
 
 ## web: /app/retainers
@@ -3177,13 +3192,13 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | NAV-A3 | Breadcrumbs from the route registry, My account, store tab deep links and the Launch Pad storefront tile | M1 | done | C, G, J | 133 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
 | OWNER-ALERTS-WEB | Push setup reaches the API, an 'install on your phone' step, and alert settings | M1 | done | E, F | 113 (next: SWEEP-RERUN-S5) |
 | PLAN-TABLE | One plan and feature table: every advertised limit is enforced or removed; FREE lets a habit form; plan copy without ... | M1 | done | A, L | 51 (next: SWEEP-RERUN-S6) |
-| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 122 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
+| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 121 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
 | SWP-SEC-AUDIT-TRUTH | Security audit stops claiming MFA it does not track; only settings readers run it | M1 | done | J | 54 (next: SWEEP-RERUN-S3) |
-| SWP-TEAM-WEB | Team page: no-access state for refused members, the role resets after an invite, pending invites look pending, emails... | M1 | done | J | 77 (next: SWEEP-RERUN-S5) |
+| SWP-TEAM-WEB | Team page: no-access state for refused members, the role resets after an invite, pending invites look pending, emails... | M1 | done | J | 76 (next: SWEEP-RERUN-S5) |
 | W1F-STORE-PAYPAL | Store PayPal is offered only when it can settle (webhook id in the store's PayPal set and on Settings > Payments) | M1 | done | - | - |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 | FU-NOTIFICATIONS-PAGE-REFUSED | The customer notifications page says 'no access' on a refused read, not 'nothing sent' | M1 | done | - | - |
-| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 77 (next: SWEEP-RERUN-S5) |
+| SWP-UI-COPY | Plain words instead of developer text in Calendar, Events and Settings | M1 | done | F | 76 (next: SWEEP-RERUN-S5) |
 
 ## web: /app/social
 
@@ -3198,7 +3213,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | CATALOG-1 | Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launc... | M1 | done | B, G | 113 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
 | CUSTOMER-PAGE-HONESTY | Honest customer pages: no unearned badges or 'Open Now', slug URLs, product page from the storefront payload, /site/<... | M1 | done | F, G | 108 (next: KP2-IA-DESIGN, SWEEP-RERUN-S6) |
 | NAV-A3 | Breadcrumbs from the route registry, My account, store tab deep links and the Launch Pad storefront tile | M1 | done | C, G, J | 133 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 | SWP-STORE-OPS-WEB | Store operations: order cards say which order; amounts in the business currency | M2 | done | G | 3 (next: ) |
 
 ## web: /app/structure
@@ -3223,7 +3238,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 79 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
+| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 78 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
 
 ## web: /app/whatsapp
 
@@ -3255,7 +3270,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-BOOKING-PAGE-PAYMENT-METHOD | The booking page sends the chosen payment method and its own slug, and never confirms a payment that has not happened | M1 | done | F | 47 (next: KP2-LINK-COMPAT-PINS, KP2-PORTAL-HOME-WEB, MD-PAY-METHOD-REGISTRY-SERVER) |
 | SWP-BOOKING-SLOTS | Public booking offers only free slots that end before closing | M1 | done | F | 54 (next: SWEEP-RERUN-S3) |
 | W11-STOREFRONT-PAYPAL-LIST | Storefront checkout offers PayPal only once the server's gateway list carries it | M1 | done | F, G | 94 (next: KP2-PORTAL-HOME-WEB, SWEEP-RERUN-S6) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 | SWP-STORE-PUBLIC-POLISH | Public store: readable cart, quantity capped at stock, offline store says temporarily unavailable | M2 | done | G | 22 (next: KP2-PORTAL-HOME-WEB, KP2-PORTAL-PAUSE-PREVIEW-WEB) |
 
 ## web: /directory
@@ -3275,7 +3290,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | FU-OVERLAY-LAYER-TABLE | Page-level overlays join the shell's layer table | M1 | todo | A, F | - |
-| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 150 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
+| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 149 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
 
 ## web: /manifest.ts
 
@@ -3306,7 +3321,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | CLAIM-LOOP | Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one t... | M1 | in-progress | E, H, I | 135 (next: SWEEP-RERUN-S5, VAT-BASICS) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 
 ## web: /pricing
 
@@ -3353,37 +3368,37 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-LIST-CREDIT-AWARE-REMAINING | Invoice list rows serve a credit-aware remaining amount, so web owed figures can count PARTIALLY_CREDITED | M1 | in-progress | H | - |
 | FU-NMS-SERVER-METADATA | A server spec reads the compiled controllers' module scopes for every NAV-A1 cited route | M1 | todo | A, J | - |
 | FU-OVERLAY-LAYER-TABLE | Page-level overlays join the shell's layer table | M1 | todo | A, F | - |
-| NAV-B-HIDE | Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Mo... | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 71 (next: HIDE-DEV-WEBHOOKS, KP2-EVENTS-OWNER-WEB, MD-PROFILE-HEALTH-ENTERPRISE-SERVER, NAV-B-HIDE-2, NAV-B-HIDE-ALIASES, +1) |
 | SWP-SHELL-MINOR | The offline banner is silent while online | M1 | todo | A, B, C, D, E, F, G, H, I, J, K | 53 (next: BIZ-SWITCHER, SWEEP-RERUN-S5) |
-| NAV-B-HIDE-2 | Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 54 (next: HIDE-DEV-WEBHOOKS, NAV-B-HIDE-ALIASES, NAV-B-LINKS, SWEEP-RERUN-S7) |
+| NAV-B-HIDE | Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Mo... | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 71 (next: HIDE-DEV-WEBHOOKS, KP2-EVENTS-OWNER-WEB, MD-PROFILE-HEALTH-ENTERPRISE-SERVER, NAV-B-HIDE-2, NAV-B-HIDE-ALIASES, +1) |
 | BIZ-SWITCHER | A small business switcher in the account menu for owners and accountants with more than one business (D-10) | M1 | todo | J | 52 (next: H1-S1-GATE, SWEEP-RERUN-S5) |
+| NAV-B-HIDE-2 | Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families | M1 | todo | A, B, C, D, E, F, G, H, I, J, K, L | 54 (next: HIDE-DEV-WEBHOOKS, NAV-B-HIDE-ALIASES, NAV-B-LINKS, SWEEP-RERUN-S7) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | todo | I, K | 51 (next: NAV-B-LINKS-KEY, SWEEP-RERUN-S7) |
 | HIDE-DEV-WEBHOOKS | Hide Settings > Developers (API keys) and Settings > Webhooks until V1.5; the scope fixes stay | M1 | todo | J | 50 (next: SWEEP-RERUN-S7) |
 | GATE-JOURNEY-RUN | Gate part 1: the launch journeys (A-F, H-J; D-263) green at 375x812 and 1440x900 under AI_DISABLED and KEY_DISABLED a... | M1 | todo | A, B, C, D, E, F, H, I, J | 48 (next: GATE-PILOT-10, GATE-SCHEDULER-RUN, GATE-STAGING-RUN, H1-S2-JOURNEY-CHS, H1-S2-JOURNEY-CONTINENTAL, +5) |
 | GATE-SCHEDULER-RUN | Gate part 2: a scheduler-enabled run with a controlled clock (overdue, booking reminders, recurring invoice, recurrin... | M1 | todo | E, F, H, I | 2 (next: MD-AUTO-DETERMINISTIC-PROOF, MD-AUTO-ESCALATION-SERVER) |
-| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 149 (next: SWEEP-RERUN-S3, VAT-BASICS) |
+| BIZ-SETTINGS-WEB | Onboarding asks 'services, products or both' and takes only TTD or USD; Settings > Business profile shows what you se... | M1 | done | A | 148 (next: SWEEP-RERUN-S3, VAT-BASICS) |
 | CATALOG-1 | Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launc... | M1 | done | B, G | 113 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
-| FIX-CONTACT-PARAMS | Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of... | M1 | done | C | 149 (next: SWEEP-RERUN-S3) |
+| FIX-CONTACT-PARAMS | Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of... | M1 | done | C | 148 (next: SWEEP-RERUN-S3) |
 | FU-GENOME-SURFACES-REVENUE | The genome's other surfaces show finance and sales scores and rows only to revenue readers | M1 | done | K | - |
 | FU-PENDING-OWED-WEB | Every web owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
-| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 151 (next: SWEEP-RERUN-S2) |
-| GATE-JOURNEYS-A-F | Journeys A-F as failing Playwright specs (start, catalog, customer, quote-to-deposit, invoice and get paid, bookings) | M1 | done | A, B, C, D, E, F | 151 (next: SWEEP-RERUN-S2) |
+| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 150 (next: SWEEP-RERUN-S2) |
+| GATE-JOURNEYS-A-F | Journeys A-F as failing Playwright specs (start, catalog, customer, quote-to-deposit, invoice and get paid, bookings) | M1 | done | A, B, C, D, E, F | 150 (next: SWEEP-RERUN-S2) |
 | GATE-JOURNEYS-G-L | Journeys G-L as failing Playwright specs (sell online, money, Today, team, KEY, quick sale) | M1 | done | G, H, I, J, K, L | 55 (next: SWEEP-RERUN-S2) |
 | MOUNT-QUOTES | Sales > Quotes mounts quotes-panel.tsx: edit a draft, WhatsApp and Copy link, Send carries the link, Convert on accep... | M1 | done | D | 139 (next: SWEEP-RERUN-S4) |
-| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 149 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
+| NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 148 (next: BIZ-SWITCHER, FU-NMS-SERVER-METADATA, NAV-B-HIDE, QUICK-SALE-WEB, SWEEP-RERUN-S3, +1) |
 | SWP-INV-LIST | Invoices list: business currency, complete Duplicate and search, readable cards, honest Unpaid filter, and Record bal... | M1 | done | D, E | 138 (next: SWEEP-RERUN-S4) |
 | SWP-INV-MATH | Invoice and quote forms: the preview equals the saved total under the server's tax order; clearing the tax rate remov... | M1 | done | E | 138 (next: SWEEP-RERUN-S4) |
 | SWP-INV-MONEY-TOTALS | Money totals count deposits and part payments: commerce stats, Executive Summary outstanding, Collections health | M1 | done | D, H, I | 139 (next: FU-LIST-CREDIT-AWARE-REMAINING, SWEEP-RERUN-S4) |
-| SWP-KEY-CHAT-WEB | KEY chat: Send and Deep think send; the drawer loads its session list once; onboarding opens at the manual form | M1 | done | A, K | 122 (next: SWEEP-RERUN-S3) |
-| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 150 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
-| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 149 (next: SWEEP-RERUN-S3) |
+| SWP-KEY-CHAT-WEB | KEY chat: Send and Deep think send; the drawer loads its session list once; onboarding opens at the manual form | M1 | done | A, K | 121 (next: SWEEP-RERUN-S3) |
+| SWP-LAYERS | Overlays: remove KeyChatBubbleV2 and GenomeIntegrityBanner from app/layout.tsx; one z-index layer contract; header 'A... | M1 | done | A, F, I, K | 149 (next: FU-OVERLAY-LAYER-TABLE, SWEEP-RERUN-S3) |
+| SWP-PROFILE-TEAMSIZE | Business Profile saves: team size options match the server enum; the error is visible | M1 | done | A | 148 (next: SWEEP-RERUN-S3) |
 | SWP-QUOTE-PUBLIC-PAGE | Public quote page shows the business, subtotal, tax and discount | M1 | done | D | 113 (next: SWEEP-RERUN-S6, VAT-BASICS) |
 | TODAY-4BLOCK | Today in four blocks (Needs you, Today, Pulse, Get set up) on the one server read; the metaphor hero, genome readines... | M1 | done | A, I | 113 (next: HARNESS-REMOVAL, RR-ACTION-UNDERSTANDING-WEB, SWEEP-RERUN-S5) |
 | WEDGE-WA-INBOUND-CAPTURE | New from WhatsApp: paste a customer's WhatsApp message and number; KEYFLOWOS finds or creates the customer by E.164, ... | M1 | done | C, D, F | 49 (next: GATE-JOURNEY-RUN) |
 | DECIMALS-WEB | Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take ... | M1 | done | D, E | 53 (next: SWEEP-RERUN-S4) |
 | EXPENSES-HUB-1 | Expense detail and bills: Delete tells the truth, Void a posted expense with a confirm step, and Approve asks which a... | M1 | done | H | 53 (next: SWEEP-RERUN-S4) |
 | EXPENSES-HUB-2 | Expense form: business currency, today's Trinidad date, 'bill to pay later', and 'Recurring' creates a real schedule | M1 | done | H | 53 (next: SWEEP-RERUN-S4) |
-| FAILURE-KIT | Shared failure kit: refusal helper on PR195's moduleReadRefusal/moduleWriteRefusal, one refusal toast, one no-access ... | M1 | done | C, H, J | 144 (next: SWEEP-RERUN-S3) |
+| FAILURE-KIT | Shared failure kit: refusal helper on PR195's moduleReadRefusal/moduleWriteRefusal, one refusal toast, one no-access ... | M1 | done | C, H, J | 143 (next: SWEEP-RERUN-S3) |
 | FU-BOOKING-PAGE-PAYMENT-METHOD | The booking page sends the chosen payment method and its own slug, and never confirms a payment that has not happened | M1 | done | F | 47 (next: KP2-LINK-COMPAT-PINS, KP2-PORTAL-HOME-WEB, MD-PAY-METHOD-REGISTRY-SERVER) |
 | FU-C4-CMDK-SEARCH | Cmd/Ctrl+K finds a customer and opens their page (journey C4) | M1 | done | C | - |
 | FU-NAV-A1-CODEX-224 | Nav treats unknown sells as unknown; an uncertain settings write fences older answers | M1 | done | A | - |
@@ -3393,25 +3408,25 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-TIMELINE-LOAD-OLDER | The contact Timeline loads older events | M1 | done | C | - |
 | FU-WA-ESCAPE-RACE | The WhatsApp confirm step takes Escape from the moment it is on screen | M1 | done | C | - |
 | KEY-PASTE-BOX | KEY where the work is: 'Paste the customer's message' on New quote, New invoice and New booking; 'Draft reminder' on ... | M1 | done | D, E, F, K | 52 (next: SWEEP-RERUN-S5) |
-| MARKETING-REDIRECT-GATE | The /app/marketing redirect no longer bypasses the dormant-feature gate | M1 | done | - | 149 (next: SWEEP-RERUN-S3) |
+| MARKETING-REDIRECT-GATE | The /app/marketing redirect no longer bypasses the dormant-feature gate | M1 | done | - | 148 (next: SWEEP-RERUN-S3) |
 | NAV-A3 | Breadcrumbs from the route registry, My account, store tab deep links and the Launch Pad storefront tile | M1 | done | C, G, J | 133 (next: SWEEP-RERUN-S4, SWP-STORE-FRAME) |
 | OWNER-ALERTS-WEB | Push setup reaches the API, an 'install on your phone' step, and alert settings | M1 | done | E, F | 113 (next: SWEEP-RERUN-S5) |
 | RR-ADMIN-LOGOUT | Platform admin sign-out exists, and no sign-out leaves the admin bearer behind (it outranks every user token) | M1 | done | - | - |
-| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 79 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
+| SWP-CONTACT-DETAIL | Contact pages: labels instead of codes, an honest delete dialog, plain timeline events; side-panel tabs retired | M1 | done | C | 78 (next: FU-CONTACT-PANEL-PRUNE, SWEEP-RERUN-S5) |
 | SWP-CONTACT-QUICKADD | Contacts quick add: refusals are shown and the form is kept; Company is sent; no invented 'User' last name | M1 | done | C | 138 (next: SWEEP-RERUN-S4) |
 | SWP-FIN-OVERVIEW-TRUTH | Financial Flow: Net Profit (MTD) ignores voided bills; paid recurring expenses are not 'bills due'; Safe to Spend ref... | M1 | done | H, I | 114 (next: SWEEP-RERUN-S5) |
 | SWP-INV-DETAIL | Invoice detail: payments list refreshes, Amount due is the remaining balance, no Mark paid on drafts, sent is recorde... | M1 | done | E | 137 (next: SWEEP-RERUN-S4, VAT-BASICS) |
-| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 122 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
-| SWP-TEAM-WEB | Team page: no-access state for refused members, the role resets after an invite, pending invites look pending, emails... | M1 | done | J | 77 (next: SWEEP-RERUN-S5) |
-| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 77 (next: NAV-B-HIDE) |
-| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 149 (next: SWEEP-RERUN-S3) |
+| SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 121 (next: BIZ-SWITCHER, SWEEP-RERUN-S3) |
+| SWP-TEAM-WEB | Team page: no-access state for refused members, the role resets after an invite, pending invites look pending, emails... | M1 | done | J | 76 (next: SWEEP-RERUN-S5) |
+| W11-WEB-INVENTORY-REFUSALS | Inventory command center: transfer refusals pinned; the Manual adjustment note is required and said so | M1 | done | G | 76 (next: NAV-B-HIDE) |
+| WA-HELPER | One WhatsApp helper: wa.me links to the customer's E.164 number with prefilled text and the tokenized link, used by a... | M1 | done | D, E, F, G | 148 (next: SWEEP-RERUN-S3) |
 | WEDGE-HIDE-STORE | Store checkout, Sales > Orders and Quick sale are offered at launch only to a business that already sells online; eve... | M1 | done | - | 51 (next: GATE-JOURNEY-RUN, QUICK-SALE-WEB) |
 | FU-CONTACTS-OPEN-DOORS | Every remaining door to a customer opens their page | M1 | done | C | - |
 | FU-KEY-CTRLJ-OWNERS | Cmd/Ctrl+J, KEY's drawer, has one owner | M1 | done | K | - |
 | FU-ME-NOTIFICATIONS-SCOPE | The Me menu offers Notifications only to settings readers | M1 | done | J5 | - |
 | FU-SETTINGS-MANUAL-STEP-FENCE | The manual setup step's settings PATCH goes through the write sequence | M1 | done | A | - |
 | FU-SIDESHEET-MOBILE-OFFSET | The shared SideSheet opens in place on phones | M1 | done | C | - |
-| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 77 (next: NAV-B-HIDE, SWEEP-RERUN-S5, W11-WEB-ACTION-DETAIL-WRAP) |
+| SWP-CALENDAR-TRUTH | Calendar: bookings show client and staff names and can be confirmed; the fake AI panel is unmounted | M1 | done | F | 76 (next: NAV-B-HIDE, SWEEP-RERUN-S5) |
 | SWP-INV-REFUND-UI | Refund a manual payment from the invoice and the Payments hub | M1 | done | E | 137 (next: CLAIM-LOOP, SWEEP-RERUN-S4) |
 | SWP-QUOTE-COMPOSER-CONTACT | Quote composer: missing client is said; a quick-added contact shows as chosen; a duplicate phone is explained | M1 | done | D | 138 (next: SWEEP-RERUN-S4) |
 | SWP-REMOVED-MEMBER-NOTICE | A removed member is told they were removed instead of landing silently in an empty workspace | M1 | done | J | 138 (next: BIZ-SWITCHER, SWEEP-RERUN-S4) |
@@ -3420,7 +3435,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-E2E-MOCKED-SESSION-TOKEN | The mocked e2e helpers store a session the edge middleware accepts | M1 | done | - | - |
 | FU-UNDO-TOAST-SIGNOUT | Undo toasts are dismissed when the session ends | M1 | done | C | - |
 | RR-ADMIN-SHELL-SERVER-GATE | /admin pages are refused at the edge without an unexpired admin session cookie (the API stays the authority) | M1 | done | - | - |
-| SWP-CRM-WEB-POLISH | Contacts web: Table view honours the main search; CRM dashboard readable in dark mode with the right group label | M1 | done | C | 77 (next: SWEEP-RERUN-S5) |
+| SWP-CRM-WEB-POLISH | Contacts web: Table view honours the main search; CRM dashboard readable in dark mode with the right group label | M1 | done | C | 76 (next: SWEEP-RERUN-S5) |
 | SWP-PUBLIC-SITE-MINOR | Public site: the Pricing choice carries into sign-up; 'View demo' goes to the pricing page | M1 | done | A | 51 (next: SWEEP-RERUN-S6) |
 | QUICK-SALE-WEB | + New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR | M2 | in-progress | L | - |
 | SWP-STORE-FRAME | Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route) | M2 | in-progress | G | 5 (next: KP2-PORTAL-EMBED-WEB, KP2-PORTAL-PAUSE-PREVIEW-WEB) |
@@ -3431,7 +3446,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M1 v1 launch: a business runs its day on KEYFLOWOS by hand
 
-46 of 342 packets left.
+45 of 342 packets left.
 
 - Contacts and customers, with a module list that hides what a business does not use (v1 steps 1, 7)
 - Quotes to invoices to payments: pay links, Stripe and PayPal, receipts, credits; Money overview and Getting paid (steps 4 to 6)
@@ -3444,7 +3459,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-341 of 398 packets left.
+355 of 413 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

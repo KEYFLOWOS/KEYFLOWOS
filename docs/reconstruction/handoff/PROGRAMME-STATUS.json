@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "dab4a9faaeaa8618e6911d3331d4d76c0b93fce9",
+  "v1_main_sha": "f5320257157dc7938f15d4efa9a30f3e5fe60ea5",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released.",
   "board_included": true
  },
@@ -11,11 +11,11 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 302,
-   "done_points": 450,
+   "done": 303,
+   "done_points": 451,
    "in_progress": 16,
-   "todo": 78,
-   "pct_done_by_points": 78.9
+   "todo": 77,
+   "pct_done_by_points": 79.1
   },
   {
    "key": "board",
@@ -66,10 +66,10 @@
  "total": {
   "packets": 1170,
   "points": 1683.5,
-  "done": 441,
-  "done_points": 575,
+  "done": 442,
+  "done_points": 576,
   "in_progress": 34,
-  "todo": 695,
+  "todo": 694,
   "pct_done_by_points": 34.2
  },
  "proven": {

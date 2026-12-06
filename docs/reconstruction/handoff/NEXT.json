@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "dab4a9faaeaa8618e6911d3331d4d76c0b93fce9"
+  "v1_main_sha": "f5320257157dc7938f15d4efa9a30f3e5fe60ea5"
  },
  "actions": {
   "claude": {
@@ -23,6 +23,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    },
+    {
+     "id": "V1-FU-WEB-SHELL-ROOT-SCROLL",
+     "priority": "P2",
+     "stage": "queued",
+     "next_action": "wave PR #522: CI green at the exact head, then merge under D-239; record the merge; review note FU-SHELL-ROOT-SCROLL-HARNESS-CLIP"
     }
    ],
    "blocked": [
@@ -354,7 +360,7 @@
     "source": "v1"
    },
    {
-    "id": "W11-WEB-ACTION-DETAIL-WRAP",
+    "id": "SWP-SHELL-MINOR",
     "lane": "web",
     "priority": "P3",
     "source": "v1"
@@ -810,6 +816,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-NEXT-MERGED-UNCOUNTED-READY",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-P161-ORPHAN-COMMIT",
     "priority": "P2",
     "state": "not_needed"
@@ -885,14 +896,14 @@
     "state": "needed"
    },
    {
-    "id": "FU-S2-03",
+    "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
     "priority": "P2",
     "state": "needed"
    },
    {
-    "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
+    "id": "FU-SERVER-TEST-AWARENESS-DATE-TIE",
     "priority": "P2",
-    "state": "needed"
+    "state": "not_needed"
    },
    {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
@@ -1085,6 +1096,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-CONTACT-PANEL-PRUNE-DELETE",
     "priority": "P3",
     "state": "needed"
@@ -1106,6 +1122,11 @@
    },
    {
     "id": "FU-D7-CENSUS-AND-PROFIT-LABEL",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-DOCS-P49-REVIEW-NOTES",
     "priority": "P3",
     "state": "needed"
    },
@@ -1235,12 +1256,22 @@
     "state": "needed"
    },
    {
+    "id": "FU-PRODUCT-FORM-LEAVE-NOTES",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-QES-COMPOSER-EDIT-MODE-UNREACHABLE",
     "priority": "P3",
     "state": "needed"
    },
    {
     "id": "FU-QES-CUSTOMER-PAGE-QUOTE-CARDS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-QES-D1-GUARD-NAME-BLIND-SPOTS",
     "priority": "P3",
     "state": "needed"
    },
@@ -1270,12 +1301,27 @@
     "state": "needed"
    },
    {
+    "id": "FU-S3-01",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-S3-CHECKPOINT-NOTES",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-SERVER-TEST-LINT-HEADROOM",
     "priority": "P3",
     "state": "not_needed"
    },
    {
     "id": "FU-SERVER-VAT-NUMBER-FORMAT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
     "priority": "P3",
     "state": "needed"
    },
@@ -1410,6 +1456,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-W11-ACTION-TITLE-TRUNCATE-TEST",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-WEB-FORECAST-IMPACT-LABEL",
     "priority": "P3",
     "state": "needed"
@@ -1426,6 +1477,11 @@
    },
    {
     "id": "FU-WEB-STORE-DRAWER-INERT",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-WEB-VITEST-LOAD-TIMEOUTS",
     "priority": "P3",
     "state": "needed"
    },
@@ -1458,8 +1514,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 21,
-  "follow_ups_todo": 275,
+  "in_flight_open": 22,
+  "follow_ups_todo": 286,
   "owner_open": 53
  }
 }

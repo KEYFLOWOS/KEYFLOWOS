@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "dab4a9faaeaa8618e6911d3331d4d76c0b93fce9",
-  "main_commit_date": "2026-12-06T05:23:38Z",
+  "main_sha": "f5320257157dc7938f15d4efa9a30f3e5fe60ea5",
+  "main_commit_date": "2026-12-06T10:05:36Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -56,9 +56,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 302,
-    "points": 450,
-    "pct_by_points": 78.9
+    "packets": 303,
+    "points": 451,
+    "pct_by_points": 79.1
    },
    "in-progress": {
     "packets": 16,
@@ -66,9 +66,9 @@
     "pct_by_points": 4
    },
    "todo": {
-    "packets": 78,
-    "points": 97.5,
-    "pct_by_points": 17.1
+    "packets": 77,
+    "points": 96.5,
+    "pct_by_points": 16.9
    }
   },
   "by_step": {
@@ -103,9 +103,9 @@
     "total": 53
    },
    "5": {
-    "done": 72,
+    "done": 73,
     "in-progress": 7,
-    "todo": 13,
+    "todo": 12,
     "total": 92
    },
    "6": {
@@ -135,9 +135,9 @@
     "total": 87
    },
    "launch": {
-    "done": 209,
+    "done": 210,
     "in-progress": 14,
-    "todo": 32,
+    "todo": 31,
     "total": 255
    },
    "follow-on": {
@@ -148,12 +148,12 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 45,
+   "prior-status-file": 44,
    "prior-status-file+moot": 1,
    "code-commit-subject+verified": 130,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
-   "code-commit-subject": 18,
+   "code-commit-subject": 19,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
@@ -168,6 +168,7 @@
    "SWP-STORE-OPS-WEB",
    "KEY-PASTE-BOX",
    "W11-WEB-INVENTORY-REFUSALS",
+   "W11-WEB-ACTION-DETAIL-WRAP",
    "SWP-STORE-PUBLIC-POLISH",
    "SWP-PUBLIC-SITE-MINOR",
    "TOF-TIER-PRICING-WEB",
@@ -231,15 +232,15 @@
    "stalled": false
   },
   {
-   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "id": "SWP-SHELL-MINOR",
    "step": 5,
    "priority": "P3",
    "size": "S",
    "lane": "web",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
-   "ready_since": "2026-12-03T09:10:37Z",
+   "unblocks": 9,
+   "ready_since": "2026-12-06T05:35:04Z",
    "stalled": false
   },
   {
@@ -797,15 +798,15 @@
    "stalled": false
   },
   {
-   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "id": "SWP-SHELL-MINOR",
    "step": 5,
    "priority": "P3",
    "size": "S",
    "lane": "web",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
-   "ready_since": "2026-12-03T09:10:37Z",
+   "unblocks": 9,
+   "ready_since": "2026-12-06T05:35:04Z",
    "stalled": false
   },
   {
@@ -3158,15 +3159,17 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "92653317"
+   ],
    "depends_on": [
     "SWP-CALENDAR-TRUTH"
    ],
    "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-SHELL-MINOR",
@@ -3183,7 +3186,7 @@
     "W11-WEB-ACTION-DETAIL-WRAP"
    ],
    "title": "The offline banner is silent while online",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "BIZ-SWITCHER",
