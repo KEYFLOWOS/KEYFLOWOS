@@ -140,9 +140,10 @@ export function ActionList({ items, currency }: { items: FinanceOverviewActionIt
     <ul className="space-y-2">
       {items.map((a) => (
         <li key={a.id} className="flex items-start justify-between gap-3 rounded-lg border border-border/30 bg-background/40 p-2.5">
-          <div className="min-w-0">
+          <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">{a.title}</p>
-            {a.detail && <p className="text-xs text-muted-foreground truncate">{a.detail}</p>}
+            {/* The detail wraps: LOW_RUNWAY puts the other-currency figures last, and one truncated line hid them at phone width. */}
+            {a.detail && <p className="text-xs text-muted-foreground break-words whitespace-normal">{a.detail}</p>}
           </div>
           {a.amountAtRisk != null && (
             <span className="text-xs font-semibold whitespace-nowrap">{formatCurrency(a.amountAtRisk, currency)}</span>
