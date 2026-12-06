@@ -6,7 +6,10 @@
 // grep-count over that text is exactly the measurement bug VERIFIED_STATE
 // rule 1 warns about. Known limit: template literals containing nested
 // backticks inside ${} interpolation are not handled; none of the scanned
-// files use them.
+// files use them. Regex literals are told from division by the preceding
+// character or keyword only, so a regex literal after `)` (`if (x) /\/*/`)
+// is read as division and a `/*` inside it opens a comment; a full JS parse is
+// out of scope for these node:-only scripts.
 
 const REGEX_PRECEDING_CHARS = new Set([
   '', '(', '[', '{', ',', ';', ':', '=', '!', '?', '&', '|', '^', '~', '+', '-', '*', '%', '<', '>', '\n',
@@ -66,7 +69,9 @@ export function stripComments(src) {
       continue;
     }
     if (state === 'line') {
-      if (c === '\n') state = 'code';
+      // A line comment ends at any JS line terminator: LF, CR (also a lone CR), U+2028 or U+2029
+      // (FU-E2E-RATCHET-BYPASSES-2). The terminator is kept; the comment text is blanked.
+      if (c === '\n' || c === '\r' || c === '\u2028' || c === '\u2029') state = 'code';
       else out[i] = ' ';
       i++;
       continue;

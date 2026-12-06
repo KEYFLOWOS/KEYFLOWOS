@@ -9,6 +9,15 @@
  * and on exit prints one line: SUITE_BUILD_PROBE_REPORT followed by the JSON
  * list of findings. scripts/ci/spec-suite-level-work.spec.mjs reads it.
  *
+ * FU-CI-SUITE-PROBE-HARDEN: `node:test` reached without an ESM import
+ * (`createRequire(...)('node:test')`, `require('node:test')`,
+ * `process.getBuiltinModule('node:test')`) is the shim too, so those suites
+ * are built under the probe as well (the ESM resolve hook alone does not see a
+ * CJS require or getBuiltinModule). A `process.exit` call while the spec loads
+ * or its suites are built is a finding and the probe exits 1: under
+ * `node --test` it would stop the file there, and the suites not yet built
+ * would vanish from the count with the run passing.
+ *
  * Why: under Node 22 (CI's NODE_VERSION), a throw in a `describe` callback
  * prints `not ok` for the suite but `node --test` reports `# fail 0` and
  * exits 0, so a gate whose inputs are read at suite level passes when it
@@ -17,7 +26,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import childProcess from 'node:child_process';
 import fs from 'node:fs';
-import { register, syncBuiltinESMExports } from 'node:module';
+import Module, { register, syncBuiltinESMExports } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,7 +51,8 @@ function callerFrames(stack) {
 }
 
 function record(kind, detail, stack) {
-  findings.push({ suite: scope.getStore().join(' > '), kind, detail, at: callerFrames(stack) });
+  const chain = scope.getStore();
+  findings.push({ suite: chain ? chain.join(' > ') : '<module level>', kind, detail, at: callerFrames(stack) });
 }
 
 function thrown(e) {
@@ -92,6 +102,30 @@ wrap(childProcess, 'child_process', ['exec', 'execFile', 'execFileSync', 'execSy
 syncBuiltinESMExports();
 
 register('./hooks.mjs', import.meta.url);
+
+// node:test by require or getBuiltinModule is the shim (R1, R2). The shim is
+// imported by path, so the resolve hook hands it the real module.
+const NODE_TEST = new Set(['node:test', 'test']);
+const { default: shimTest } = await import('./node-test-shim.mjs');
+const load = Module._load;
+Module._load = function probedLoad(request, ...rest) {
+  if (NODE_TEST.has(request)) return shimTest;
+  return load.call(this, request, ...rest);
+};
+if (typeof process.getBuiltinModule === 'function') {
+  const getBuiltin = process.getBuiltinModule;
+  process.getBuiltinModule = function probedGetBuiltinModule(id) {
+    if (NODE_TEST.has(id)) return shimTest;
+    return getBuiltin.call(process, id);
+  };
+}
+
+// process.exit while the spec loads or its suites are built is a finding, and fails the probe (R5).
+const exit = process.exit;
+process.exit = function probedExit(code) {
+  record('exit', `process.exit(${code === undefined ? '' : String(code)})`, new Error().stack);
+  return exit.call(process, 1);
+};
 
 process.on('exit', () => {
   process.stdout.write(`\n${REPORT_MARK}${JSON.stringify(findings)}\n`);

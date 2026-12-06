@@ -800,13 +800,21 @@ test.describe("journey G: sell online", () => {
       await page.goto("/app/store");
       await settle(page, 1_000);
       const preview = page.locator(`iframe[src*="/book/${slug}"]`);
+      // The doors are Your page's own, so they are looked for in the page's main region: the KF Store drawer
+      // (components/keyflowos-store-drawer.tsx, "Launch & First Revenue"), mounted off-screen by app/app/layout.tsx
+      // outside <main>, is not one of them (FU-L-035).
+      const doors = (name: RegExp) => page.getByRole("main").getByRole("tab", { name }).or(page.getByRole("main").getByRole("button", { name })).filter({ visible: true });
+      // RND-E2E-G9-DESKTOP: settle()'s "networkidle" can come before Your page starts its own reads (a slow runner
+      // hydrates the page more than 500 ms after its load event), and until those reads answer the page is its
+      // skeleton (store/page.tsx: StoreSkeleton while loading), with no doors. Listing the doors then found none of
+      // them, and a later pass clicked Design once the page had loaded. Wait, web-first, until the page has drawn
+      // its doors before choosing one.
+      await expect(doors(/^(share|launch|design)|preview/i).first(), "Your page has loaded (its Share, Launch, Design or Preview door)").toBeVisible();
       for (const tab of [/^share/i, /^launch/i, /^design/i, /preview/i]) {
         if (await preview.count()) break;
-        const door = page.getByRole("tab", { name: tab }).or(page.getByRole("button", { name: tab })).filter({ visible: true });
-        // FU-L-035: a closed drawer that stays mounted off-screen (the KF Store drawer, "Launch & First Revenue",
-        // components/keyflowos-store-drawer.tsx) also matches; it is visible to Playwright but cannot be clicked
-        // ("outside of the viewport"). Take the first door a person could click: a trial click proves it can be. It
-        // waits as long as a plain click's usual wait, so a passing overlay (a toast) does not skip the real door.
+        const door = doors(tab);
+        // Take the first door a person could click: a trial click proves it can be. It waits as long as a plain
+        // click's usual wait, so a passing overlay (a toast) does not skip the real door.
         for (const candidate of await door.all()) {
           if (!(await candidate.click({ trial: true, timeout: 10_000 }).then(() => true, () => false))) continue;
           await candidate.click();

@@ -374,6 +374,24 @@ describe("framingRefused: whether a page's answer forbids another site to frame 
     expect(g9).toMatch(/ERR_BLOCKED_BY_RESPONSE/);
     expect(g9, "the server is closed whatever the outcome").toMatch(/finally \{\s*server\.close\(\);/);
   });
+
+  it("G9 waits until Your page has drawn its doors before choosing one, and looks for them in the page's main region (RND-E2E-G9-DESKTOP)", () => {
+    // Found on e2e-live (desktop, ai-disabled): settle()'s "networkidle" came before Your page started its own reads,
+    // so the doors were listed while the page was its skeleton; only the off-screen KF Store drawer's "Launch & First
+    // Revenue" matched, and a later pass clicked Design once the page had loaded. The preview was never opened.
+    const g9 = testBlock("g-sell-online.spec.ts", "G9");
+    const from = g9.indexOf(`test.step("Your page's preview shows the store"`);
+    expect(from).toBeGreaterThan(-1);
+    const step = g9.slice(from, g9.indexOf("\n    });", from));
+    const wait = step.search(/await expect\(doors\([^\n]*\.first\(\), "[^"]*"\)\.toBeVisible\(\);/);
+    const loop = step.search(/for \(const tab of \[/);
+    expect(wait, "a web-first wait for Your page's doors").toBeGreaterThan(-1);
+    expect(loop).toBeGreaterThan(-1);
+    expect(wait, "the wait comes before the doors are listed").toBeLessThan(loop);
+    expect(step, "the doors are Your page's: looked for inside <main>, where the KF Store drawer is not").toMatch(/const doors = \(name: RegExp\) => page\.getByRole\("main"\)\.getByRole\("tab", \{ name \}\)\.or\(page\.getByRole\("main"\)\.getByRole\("button", \{ name \}\)\)/);
+    expect(step, "each pass uses the scoped doors").toMatch(/const door = doors\(tab\);/);
+    expect(step, "no fixed wait stands in for the page's load").not.toMatch(/waitForTimeout\(/);
+  });
 });
 
 // ── J1, G3: the refusal on the screen the person sees (COR-GL-7) ────────

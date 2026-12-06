@@ -91,7 +91,7 @@ function answer(path: string, overview: { data: unknown; error: string | null; s
   if (path.endsWith("/overview")) return overview;
   if (path.endsWith("/safe-to-spend")) return { data: SAFE, error: null };
   if (path.includes("/cashflow-forecast")) {
-    return { data: { days: 90, expected: 1, conservative: 1, optimistic: 1, dangerDate: null, recommendations: [] }, error: null };
+    return { data: { generatedAt: "2026-12-05T00:00:00.000Z", currency: "TTD", horizonDays: 90, openingCash: 1, otherCurrencyCash: [], projectedClosingCash: 1, lowestProjectedCash: 1, dangerDates: [], scenarios: { expected: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }], conservative: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }], optimistic: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }] }, inflows: [], outflows: [], recommendations: [] }, error: null };
   }
   return { data: null, error: null };
 }

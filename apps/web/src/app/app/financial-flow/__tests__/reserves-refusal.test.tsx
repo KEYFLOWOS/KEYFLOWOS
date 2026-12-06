@@ -48,7 +48,7 @@ function jsonResponse(status: number, body: unknown, statusText = "OK"): Respons
 
 const OVERVIEW = { cashBalance: 100, outstandingInvoices: 0, overdueInvoices: 0, billsDue: 0, taxReserved: 0, netProfitThisMonth: 0, currency: "TTD" };
 const SAFE = { safeToSpend: 50, cashBalance: 100, taxReserved: 0, billsDueNext30Days: 0, operatingBuffer: 50, currency: "TTD" };
-const FORECAST = { days: 90, expected: 100, conservative: 90, optimistic: 110, dangerDate: null, recommendations: [] };
+const FORECAST = { generatedAt: "2026-12-05T00:00:00.000Z", currency: "TTD", horizonDays: 90, openingCash: 100, otherCurrencyCash: [], projectedClosingCash: 100, lowestProjectedCash: 90, dangerDates: [], scenarios: { expected: [{ date: "2026-12-05", cash: 100, inflow: 0, outflow: 0 }], conservative: [{ date: "2026-12-05", cash: 90, inflow: 0, outflow: 0 }], optimistic: [{ date: "2026-12-05", cash: 110, inflow: 0, outflow: 0 }] }, inflows: [], outflows: [], recommendations: [] };
 
 function stubServer(reserves: () => Response) {
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {

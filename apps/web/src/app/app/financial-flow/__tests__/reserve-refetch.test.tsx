@@ -63,7 +63,7 @@ function jsonResponse(status: number, body: unknown, statusText = "OK"): Respons
 }
 
 const OVERVIEW = { cashBalance: 1_000, outstandingInvoices: 0, overdueInvoices: 0, billsDue: 0, taxReserved: 0, netProfitThisMonth: 0, currency: "TTD" };
-const FORECAST = { days: 90, expected: 1_000, conservative: 900, optimistic: 1_100, dangerDate: null, recommendations: [] };
+const FORECAST = { generatedAt: "2026-12-05T00:00:00.000Z", currency: "TTD", horizonDays: 90, openingCash: 1_000, otherCurrencyCash: [], projectedClosingCash: 1_000, lowestProjectedCash: 900, dangerDates: [], scenarios: { expected: [{ date: "2026-12-05", cash: 1_000, inflow: 0, outflow: 0 }], conservative: [{ date: "2026-12-05", cash: 900, inflow: 0, outflow: 0 }], optimistic: [{ date: "2026-12-05", cash: 1_100, inflow: 0, outflow: 0 }] }, inflows: [], outflows: [], recommendations: [] };
 
 interface Bucket { id: string; name: string; purpose: string; targetAmount: number | null; currentAmount: number; currency: string; status: string; createdAt: string }
 

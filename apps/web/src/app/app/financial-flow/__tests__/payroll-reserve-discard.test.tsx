@@ -96,7 +96,7 @@ const PAID = run("run_paid", "PAID", 900, "TTD", "2026-10-01", "2026-10-15");
 const APPROVED_TTD = run("run_appr", "APPROVED", 2_000, "TTD", "2026-10-16", "2026-10-31");
 const APPROVED_USD = run("run_usd", "APPROVED", 300, "USD", "2026-09-01", "2026-09-15");
 
-const FORECAST = { days: 90, expected: 1, conservative: 1, optimistic: 1, dangerDate: null, recommendations: [] };
+const FORECAST = { generatedAt: "2026-12-05T00:00:00.000Z", currency: "TTD", horizonDays: 90, openingCash: 1, otherCurrencyCash: [], projectedClosingCash: 1, lowestProjectedCash: 1, dangerDates: [], scenarios: { expected: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }], conservative: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }], optimistic: [{ date: "2026-12-05", cash: 1, inflow: 0, outflow: 0 }] }, inflows: [], outflows: [], recommendations: [] };
 const OVERVIEW = { cashBalance: 10_000, outstandingInvoices: 0, overdueInvoices: 0, billsDue: 0, taxReserved: 0, netProfitThisMonth: 0, currency: "TTD" };
 const REVENUE_REFUSAL = "Insufficient permissions: revenue requires read access (you have none)";
 
