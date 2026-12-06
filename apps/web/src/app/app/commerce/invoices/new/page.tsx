@@ -33,6 +33,7 @@ import { useLineItemHandlers, linePickerValue, SERVICE_OPTION_PREFIX } from "../
 import { useLineServices } from "../../hooks/use-line-services";
 import { newPaymentAttemptKey } from "../../../finance/components/payment-record-modal";
 import { PasteMessageBox, discountThatFits, draftedLinesSentence, subtotalWithDraft, type QuoteDraft } from "@/components/key/paste-message-box";
+import { useTierPricePrefill } from "@/lib/api/pricing";
 
 interface DuplicateInvoiceDraft {
   contactId?: string;
@@ -122,7 +123,20 @@ export default function NewInvoicePage() {
 
   // CATALOG-GAPS (journey B3): the business's bookable services are offered beside its products.
   const services = useLineServices(businessId);
-  const { addItem, removeItem, updateItem, selectProduct } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products, services);
+  const { addItem, removeItem, updateItem: updateLine, selectProduct: pickLine } = useLineItemHandlers((updater) => setItems(prev => updater(prev)), products, services);
+
+  // TOF-TIER-PRICING-WEB: a catalog line takes the price the server resolves for the chosen client (a WHOLESALE
+  // client's line its product's wholesale price). A price typed here is kept, and so are a copied invoice's prices.
+  const [copiedLineIds] = useState<string[]>(() => (dupDraft?.items ? items.map((i) => i.id) : []));
+  const { priceTyped, productPicked } = useTierPricePrefill({ businessId, contactId, items, updateItems: setItems, products, keep: copiedLineIds });
+  const updateItem = (itemId: string, field: keyof InvoiceLineItem, value: string | boolean) => {
+    if (field === "unitPrice") priceTyped(itemId);
+    updateLine(itemId, field, value);
+  };
+  const selectProduct = (itemId: string, productId: string) => {
+    productPicked(itemId);
+    pickLine(itemId, productId);
+  };
 
   const computed = useMemo(() => {
     // SWP-INV-MATH: the server's amounts, in cents, tax on the subtotal before the discount (D-164).

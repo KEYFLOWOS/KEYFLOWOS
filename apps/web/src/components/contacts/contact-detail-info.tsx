@@ -33,6 +33,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { ContactDetailData } from "./contact-detail";
 import { getContactAgeGroupLabel } from "@/lib/crm-constants";
 import { ContactCustomFields } from "./contact-custom-fields";
+import { ContactPricingTier } from "./contact-pricing-tier";
 
 function buildMapsUrl(parts: Array<string | null | undefined>): string {
   const query = parts.filter(Boolean).join(", ");
@@ -480,6 +481,9 @@ export function ContactDetailInfo({
           )}
         </div>
       )}
+
+      {/* TOF-TIER-PRICING-WEB: the tier this contact is priced at on new quotes and invoices. */}
+      <ContactPricingTier key={`${businessId ?? ""}:${contact.id}`} contactId={contact.id} businessId={businessId || null} />
 
       {hasAddress && (
         <a
