@@ -6,6 +6,7 @@ import {
   anonymousContext,
   coveredButtonFindings,
   signedInContext,
+  expectStorePageLoaded,
   settle,
   type Tenant,
 } from "./journey-helpers";
@@ -456,6 +457,8 @@ test.describe("journey B: set up what I sell", () => {
     const listings = async () => {
       await shop.goto(`/book/${slug}`);
       await settle(shop, 1_500);
+      // Counted once the page has loaded its catalog, not on its loading screen, where every count is 0 (FU-E2E-SETTLE-READINESS).
+      await expectStorePageLoaded(shop);
       return {
         product: await shop.getByText(product.name, { exact: true }).count(),
         other: await shop.getByText(other.name, { exact: true }).count(),

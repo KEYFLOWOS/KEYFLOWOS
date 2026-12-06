@@ -1,0 +1,16 @@
+wave_branch: "wave/fu-e2e-settle-readiness"
+reviewed_head: "15dc050fcd07f400daa3e2b1431f7d8ad148fa46"
+control_room_issue: 273
+packets:
+  - "FU-E2E-SETTLE-READINESS"
+return_comments:
+  - 7448560894
+reviews:
+  - reviewer_id: "claude-settle-r9-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "15dc050fcd07f400daa3e2b1431f7d8ad148fa46"
+  - reviewer_id: "claude-settle-r9-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "15dc050fcd07f400daa3e2b1431f7d8ad148fa46"

@@ -5,6 +5,7 @@ import {
   RUN,
   anonymousContext,
   coveredButtonFindings,
+  expectStorePageLoaded,
   settle,
   untilStill,
   type Tenant,
@@ -456,6 +457,8 @@ test.describe("journey G: sell online", () => {
     const shop = await visitor.newPage();
     await shop.goto(`/book/${slug}`);
     await settle(shop, 1_500);
+    // The cards are read once the page has loaded its catalog (FU-E2E-SETTLE-READINESS).
+    await expectStorePageLoaded(shop);
 
     for (const [product, state, label] of [
       [inStock, /in stock|\bavailable\b|\b\d+\s+(?:left|in stock)\b/i, "in stock"],
@@ -912,6 +915,8 @@ test.describe("journey G: sell online", () => {
     const shop = await visitor.newPage();
     await shop.goto(`/book/${slug}`);
     await settle(shop, 1_500);
+    // Read once the page has loaded: its loading screen shows no badge at all (FU-E2E-SETTLE-READINESS).
+    await expectStorePageLoaded(shop);
     const text = (await shop.locator("body").innerText()).replace(/\s+/g, " ");
     const unearned = ["Verified Business", "Instant Booking", "Guaranteed by KeyFlowOS", "Open Now"].filter((badge) => new RegExp(escapeRe(badge), "i").test(text));
     expect(unearned, "badges the business has not earned (no verification, no guarantee, no hours set)").toEqual([]);

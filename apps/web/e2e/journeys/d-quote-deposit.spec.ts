@@ -184,6 +184,9 @@ async function openNewQuote(page: Page): Promise<Locator> {
 
 /** The row of a list that shows `text`: a table row, list item or option around it, else the card around it. */
 async function rowOf(page: Page, text: string): Promise<Locator> {
+  // The list is read once it shows the row's text, so the count below does not see the list still loading and take the
+  // fallback for a row that is about to render (FU-E2E-SETTLE-READINESS).
+  await expect(page.getByText(text).filter({ visible: true }).first(), `the list shows ${text}`).toBeVisible();
   const structural = page.locator("tr, li, [role=row], [role=listitem], [role=option], article").filter({ hasText: text });
   if (await structural.count()) return structural.last();
   const label = page.getByText(text, { exact: true }).first();

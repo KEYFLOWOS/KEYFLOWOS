@@ -967,3 +967,93 @@ export async function settle(page: Page, ms = 3_000): Promise<void> {
   await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
   await page.waitForTimeout(ms);
 }
+
+// ── readiness: the page has loaded what a step reads (FU-E2E-SETTLE-READINESS) ──
+//
+// settle() is not a page-loaded signal: `networkidle` can resolve before a client page sends its first API read, so a
+// step that reads once after it (a count, a text, a branch) can read the loading state (RND-E2E-G9-DESKTOP,
+// RND-E2E-SETTLE-READINESS). These are web-first waits for a screen's own loaded state: drawn, its reads answered, and
+// none of its error states shown (a step that reads an absence must not read it off an error screen either). Each
+// fails, with its message, when the screen never loads or loads its error: none is caught, and none passes on the
+// loading state.
+
+/**
+ * Today (/app/command-center) has loaded, every read it draws:
+ *   - its Needs you block is drawn, and GET .../today has answered with data: the block's "Loading…" is gone and the
+ *     "Today could not be loaded" / "No business selected" notice (data-testid today-unavailable) is not shown;
+ *   - the command queue (inside Needs you) has answered: its own Refresh is enabled (it is disabled while the queue's
+ *     read is out, while the queue already says "Your queue is clear"), and its "could not be loaded" notice
+ *     (command-queue-unavailable) is not shown;
+ *   - "Due this week" has answered: no "Checking what is due…", no "Could not load what is due";
+ *   - the KEY switch read has settled (data-key-read, which the page sets for exactly this: KEY UI is fail-closed while
+ *     it is pending, so a check that nothing KEY shows means nothing before it).
+ */
+export async function expectTodayLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  const needsYou = main.getByRole("region", { name: /^needs you$/i });
+  await expect(needsYou, "Today has loaded: its Needs you block").toBeVisible();
+  await expect(needsYou.getByText("Loading…", { exact: true }), "Today has loaded: its read has answered").toHaveCount(0);
+  await expect(main.getByTestId("today-unavailable"), "Today has loaded: no 'could not be loaded' notice").toHaveCount(0);
+  // Checked before the Refresh wait too, so a queue error already shown is named as such (on an error the queue's
+  // Refresh is replaced by Retry, and the Refresh wait alone would only say it never appeared).
+  await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error").toHaveCount(0);
+  await expect(
+    needsYou.getByRole("button", { name: "Refresh", exact: true, disabled: false }),
+    "Today has loaded: the command queue's read has answered (its Refresh is enabled)",
+  ).toBeVisible();
+  await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error after it answered").toHaveCount(0);
+  await expect(main.getByText("Checking what is due…", { exact: true }), "Today has loaded: Due this week has answered").toHaveCount(0);
+  await expect(main.getByText(/^Could not load what is due/), "Today has loaded: no Due this week error").toHaveCount(0);
+  await expect(main.locator('[data-key-read="settled"]'), "Today has loaded: the KEY switch read has settled").toBeAttached();
+}
+
+/** The /book/<slug> level-1 headings that are not the store: its error boundary, not-found and offline notices. */
+export const STORE_PAGE_NOT_LOADED = /something went wrong|page not found|temporarily unavailable/i;
+
+/**
+ * The public store page (/book/<slug>) has loaded: its loading screen (a spinner, no heading) has given way to the
+ * page, drawn once the business, its storefront and its catalog have answered, and its level-1 heading is the hero's,
+ * not the error boundary's "Something went wrong" (book/[slug]/error.tsx), "Page Not Found" or "This store is
+ * temporarily unavailable" (book/[slug]/page.tsx).
+ */
+export async function expectStorePageLoaded(shop: Page): Promise<void> {
+  await expect(shop.getByRole("heading", { level: 1 }).first(), "the store page has loaded (its heading)").toBeVisible();
+  await expect(
+    shop.getByRole("heading", { level: 1, name: STORE_PAGE_NOT_LOADED }),
+    "the store page has loaded: not its error, not-found or offline notice",
+  ).toHaveCount(0);
+}
+
+/**
+ * Money > Overview (/app/financial-flow) has loaded: its figures replaced their placeholders (the Cash Balance tile),
+ * and none of its reads failed (no "Some data failed to load" banner: on a failed read the tiles still draw, with 0).
+ */
+export async function expectMoneyOverviewLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  await expect(main.getByText(/^cash balance$/i).first(), "Money > Overview has loaded (its Cash Balance figure)").toBeVisible();
+  await expect(main.getByText(/^Some data failed to load:/), "Money > Overview has loaded: none of its reads failed").toHaveCount(0);
+}
+
+/**
+ * Money in (/app/payments) has loaded its transactions and its payment claims: the page is drawn (its Recent activity
+ * tab), the gateways, transactions and links read has answered ("Loading payments…" gone), and the claims read has
+ * answered ("Reading payment claims…" gone). Not covered: the payments recorded by hand and quick sales, a separate
+ * read with no loading marker (while it is out the list says "No payments recorded by hand or quick sales yet."); a
+ * step that reads them waits for their rows itself.
+ */
+export async function expectMoneyInLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  await expect(main.getByRole("tab", { name: /^recent activity/i }).first(), "Money in has loaded (its tabs)").toBeVisible();
+  await expect(main.getByText("Loading payments…", { exact: true }), "Money in has loaded (its payments read has answered)").toHaveCount(0);
+  await expect(main.getByText("Reading payment claims…", { exact: true }), "Money in has loaded (its claims read has answered)").toHaveCount(0);
+}
+
+/** Your page (/app/store) has loaded: its own doors (tabs and Share, inside main) are drawn; its skeleton has none. */
+export async function expectYourPageLoaded(page: Page): Promise<void> {
+  const main = page.getByRole("main");
+  const doors = /^(share|launch|design)|preview/i;
+  await expect(
+    main.getByRole("tab", { name: doors }).or(main.getByRole("button", { name: doors })).filter({ visible: true }).first(),
+    "Your page has loaded (its doors)",
+  ).toBeVisible();
+}

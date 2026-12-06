@@ -447,6 +447,11 @@ test.describe("journey C: one customer record", () => {
     for (const href of hrefs) {
       await page.goto(href);
       await settle(page, 1_500);
+      // Scanned once the tab has loaded: its header names the customer and its own "Loading ..." line is gone. Every
+      // check below is an absence, so the loading state would pass them all (FU-E2E-SETTLE-READINESS).
+      await expect(page.getByRole("heading", { level: 1, name: `Jade ${last}` }), `${href} has loaded (its header)`).toBeVisible();
+      await expect(page.locator("main").first().getByText(/^Loading\b.*(\.\.\.|…)$/), `${href} has loaded (its tab's read has answered)`).toHaveCount(0);
+      await expect(page.locator("main").first().getByRole("alert"), `${href} has loaded: no error notice`).toHaveCount(0);
       const text = await page.locator("body").innerText();
       for (const m of text.match(/\b[A-Z][a-z]+\.[A-Z][a-z]+\b/g) ?? []) findings.push(`${href}: event code "${m}"`);
       for (const m of text.match(/\b[A-Z]+_[A-Z_]+\b/g) ?? []) findings.push(`${href}: stored value "${m}"`);
@@ -564,12 +569,15 @@ test.describe("journey C: one customer record", () => {
       await page.goto("/app/trash");
       await settle(page, 1_000);
       const contacts = page.getByRole("button", { name: /^contacts$/i }).filter({ visible: true });
-      if (await contacts.count()) await contacts.first().click();
       const row = page
         .locator("div")
         .filter({ hasText: trashedFirst })
         .filter({ has: page.getByRole("button", { name: /^restore$/i }) })
         .last();
+      // The Contacts filter is counted once the trash has loaded (the filter, or the row), not on its loading state
+      // (FU-E2E-SETTLE-READINESS).
+      await expect(contacts.or(row).first(), "the trash has loaded (its Contacts filter or the trashed row)").toBeVisible();
+      if (await contacts.count()) await contacts.first().click();
       await expect(row, `${trashedFirst} in the trash`).toBeVisible();
       const restored = page.waitForResponse(
         (r) => r.request().method() === "POST" && new URL(r.url()).pathname === `/api/businesses/${owner.businessId}/trash/contact/${trashedId}/restore`,
