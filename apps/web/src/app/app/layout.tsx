@@ -61,7 +61,10 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
 
   return (
     <MobileGestureProvider>
-    <div className="h-dvh bg-background text-foreground overflow-hidden relative">
+    {/* V1-FU-WEB-SHELL-ROOT-SCROLL (FU-S2-03): the shell root never scrolls; the page scrolls in data-scroll-root
+        below. overflow-hidden alone stops the wheel, not a script (scrollIntoView still scrolled it), so where the
+        engine has it the root is overflow-clip, which no scroll can move; hidden stays for engines without clip. */}
+    <div className="h-dvh bg-background text-foreground overflow-hidden supports-[overflow:clip]:overflow-clip relative">
       {/* Subtle mesh gradient background */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-40 animate-mesh-shift"
@@ -116,8 +119,11 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
           </div>
           {/* FU-SHELL-BOTTOM-PADDING R2 (review A): below md the bottom navigation is raised by the safe-area inset
               (mobile-bottom-nav-v2.tsx pads by it), so the page's end clears it by the same inset: 7rem plus
-              env(safe-area-inset-bottom). */}
-          <div data-scroll-root="app" className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-6">
+              env(safe-area-inset-bottom).
+              V1-FU-WEB-SHELL-ROOT-SCROLL (FU-S2-03): the page scrolls here, and this is also the containing block for
+              page content (relative): an absolutely positioned element with no positioned parent, such as an sr-only
+              line, is laid out and clipped in here, not against the shell, where it grew the shell root's scroll. */}
+          <div data-scroll-root="app" className="relative flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-6">
             <PageTransition>{children}</PageTransition>
           </div>
         </main>
