@@ -654,6 +654,7 @@ jobs:
           e2e/auth-helpers.spec.ts
           e2e/journey-helpers-covering.spec.ts
           e2e/journey-helpers-new-quote.spec.ts
+          e2e/shell-root-scroll.spec.ts
           e2e/public-flows.spec.ts
           e2e/seed-workspace-session.spec.ts
           e2e/sweep-bulk-delete-undo.spec.ts
