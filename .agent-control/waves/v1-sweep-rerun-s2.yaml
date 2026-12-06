@@ -1,0 +1,16 @@
+wave_branch: "wave/v1-sweep-rerun-s2"
+reviewed_head: "e0cde49d338737f8bb91138f2532bf6e7d7b0b20"
+control_room_issue: 273
+packets:
+  - "SWEEP-RERUN-S2"
+return_comments:
+  - 7451744325
+reviews:
+  - reviewer_id: "claude-sweep2-r2-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e0cde49d338737f8bb91138f2532bf6e7d7b0b20"
+  - reviewer_id: "claude-sweep2-r2-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "e0cde49d338737f8bb91138f2532bf6e7d7b0b20"
