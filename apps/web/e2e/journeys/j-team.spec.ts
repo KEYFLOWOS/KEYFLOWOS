@@ -360,14 +360,24 @@ test.describe("journey J: work with my team safely", () => {
       paymentMethod: "CASH",
     });
     const staff = await memberOf(request, owner, "front desk", { role: "STAFF", scopes: { bookings: "read", crm: "read" } });
+    // The member is refused revenue, as the server reads it (FU-S3-03, round 2 N9): without this the Sales step could
+    // pass for a member given revenue read by default.
+    const access = await api<{ modules: Record<string, string> }>(request, staff, "GET", `/identity/businesses/${owner.businessId}/my-access`);
+    expect(access.modules.revenue, "the J6 member's revenue level (GET my-access)").toBe("none");
+    // A compact zero ("TTD 0", not followed by a digit, ".", "," or "k") or "0%": the Sales strip's placeholders for a
+    // refusal before FU-S3-02. Case-sensitive: a /i would match any word before a 0.
+    const COMPACT_ZERO = /[A-Z]{3}\s?0(?![\d.,k])|(?<!\d)0%/;
     const desk = await signedInContext(browser, staff);
     const page = await desk.newPage();
-    for (const [screen, path] of [
-      ["Expenses & bills", "/app/expenses"],
-      ["Settings > Team", "/app/settings/team"],
+    for (const [screen, path, refusedBy] of [
+      ["Expenses & bills", "/app/expenses", null],
+      ["Settings > Team", "/app/settings/team", null],
+      // Sales (FU-S3-03): its KPI strip says no access (FU-S3-02); a refused read once drew TTD 0, TTD 0 and 0% there.
+      ["Sales", "/app/commerce", "commerce-kpi-strip"],
     ] as const) {
       await test.step(`${screen} says no access and to ask the owner`, async () => {
         await page.goto(path);
+        if (refusedBy) await expect(page.locator("main").first().getByTestId(refusedBy), `${screen}: its figures say no access`).toHaveAttribute("data-state", "no-access");
         // Wait for the refusal, then for the screen's data reads to finish, before the one read (JOURNEY-SPEC-RACES: a
         // fixed 2 s came before the refusal under load). Network quiet matters to the checks below: a screen that shows
         // the refusal and then fills in the owner's figures once its fetch lands must fail them. A screen that never
@@ -380,6 +390,7 @@ test.describe("journey J: work with my team safely", () => {
         expect.soft(text, `${screen} says 'No access'`).toMatch(/no access/i);
         expect.soft(text, `${screen} says to ask the owner`).toMatch(/ask (the|your) owner/i);
         expect.soft(text, `${screen} shows zeros for a refusal (BUG-063, BUG-064)`).not.toMatch(/\b(TTD|TT\$|\$)\s?\$?0\.00\b|no team members yet|\b0 owner\b/i);
+        expect.soft(text, `${screen} shows a compact zero or 0% for a refusal (FU-S3-02)`).not.toMatch(COMPACT_ZERO);
         expect.soft(text.includes(rent), `${screen} shows the owner's expense '${rent}' to a member refused it`).toBe(false);
         expect.soft(amountMentioned(text, 1250), `${screen} shows the owner's 1,250 to a member refused it`).toBe(false);
       });

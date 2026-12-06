@@ -4,6 +4,9 @@ import {
   API_URL,
   VARIANT,
   anonymousContext,
+  expectMoneyOverviewLoaded,
+  expectSalesFiguresLoaded,
+  expectTodayLoaded,
   openNewQuoteSheet,
   press,
   settle,
@@ -519,26 +522,23 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in and as this
     // month's profit (payments received less expenses): the tenant is fresh, with no expenses, so both are 400 and the
     // profit figure carries the revenue claim. Sales still shows owed and revenue / money in.
+    // FU-S3-03 (RND-SALES-KPI-STRIP-TRUTH): each screen is read once its own loaded state says its figures are there.
+    // Sales is read off its KPI strip alone (the hero's and the chip's words cannot meet IN), once the strip says
+    // loaded: it used to be read after a poll for "a figure after Owed", which the placeholder "TTD 0" was, with its
+    // timeout swallowed.
     const SCREENS = [
-      { where: "Sales", path: "/app/commerce", region: null, figures: { owed: [OWED, 600], "revenue / money in": [IN, 400] } },
-      { where: "Today (Pulse)", path: "/app/command-center", region: /^pulse$/i, figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
-      { where: "Money > Overview", path: "/app/financial-flow", region: null, figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
+      { where: "Sales", path: "/app/commerce", ready: expectSalesFiguresLoaded, scope: (page: Page) => page.locator("main").first().getByTestId("commerce-kpi-strip"), figures: { owed: [OWED, 600], "revenue / money in": [IN, 400] } },
+      { where: "Today (Pulse)", path: "/app/command-center", ready: expectTodayLoaded, scope: (page: Page) => page.locator("main").first().getByRole("region", { name: /^pulse$/i }).first(), figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
+      { where: "Money > Overview", path: "/app/financial-flow", ready: expectMoneyOverviewLoaded, scope: (page: Page) => page.locator("main").first(), figures: { owed: [OWED, 600], "cash in": [CASH, 400], "profit (revenue)": [PROFIT, 400] } },
     ] as const;
 
-    for (const { where, path, region, figures } of SCREENS) {
+    for (const { where, path, ready, scope, figures } of SCREENS) {
       await test.step(`${where}: ${Object.entries(figures).map(([name, [, want]]) => `${name} ${want}`).join(", ")}`, async () => {
         await page.goto(path);
         await settle(page, 2_000);
         await page.keyboard.press("Escape");
-        const main = page.locator("main").first();
-        const scope = region ? main.getByRole("region", { name: region }).first() : main;
-        // The figures load after the page: read once the owed figure is shown (or 15 s have passed).
-        // eslint-disable-next-line no-restricted-syntax -- bounded wait: read once the owed figure is shown or 15 s have passed; the checks that follow fail on a wrong figure
-        await expect
-          .poll(async () => amountAfter(fold(await scope.innerText()), OWED), { timeout: 15_000 })
-          .not.toBeNull()
-          .catch(() => {});
-        const text = fold(await scope.innerText());
+        await ready(page);
+        const text = fold(await scope(page).innerText());
         test.info().annotations.push({ type: "d7-screen", description: `${where} (${path}): ${text.slice(0, 600)}` });
         for (const [name, [label, want]] of Object.entries(figures)) {
           expect.soft(amountAfter(text, label), `${where}: ${name}`).toBe(want);

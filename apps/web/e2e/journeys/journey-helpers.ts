@@ -1069,6 +1069,22 @@ export async function expectQuotesTabLoaded(page: Page): Promise<void> {
   await expect(main.getByRole("status", { name: "Loading", exact: true }), "Sales > Quotes has loaded: no loading skeleton left").toHaveCount(0);
 }
 
+/**
+ * Sales (/app/commerce) has loaded its figures (FU-S3-03, RND-SALES-KPI-STRIP-TRUTH): the KPI strip is drawn and its
+ * `data-state` says `loaded`, the server's stats read answered with figures (FU-S3-02), and no tab skeleton is left in
+ * main (TabFrame's exact "Loading" status, as expectQuotesTabLoaded). Loading, refreshing, failed and no-access are
+ * not loaded and are rejected; the failure names the state the strip shows. The marker is the one wait: a poll over
+ * the strip's text would accept a placeholder figure (D7's old poll accepted "TTD 0" and swallowed its timeout), and
+ * a poll counts as a wait only if it rejects the loading and failed states.
+ */
+export async function expectSalesFiguresLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  const strip = main.getByTestId("commerce-kpi-strip");
+  await expect(strip, "Sales has loaded (its KPI strip)").toBeVisible();
+  await expect(strip, "Sales has loaded: its KPI strip says loaded (received: the state it shows)").toHaveAttribute("data-state", "loaded");
+  await expect(main.getByRole("status", { name: "Loading", exact: true }), "Sales has loaded: no loading skeleton left").toHaveCount(0);
+}
+
 // ── shared doors ──
 
 /** Presses a primary button, failing with what covers it when something does (journey F's rule holds everywhere). */

@@ -155,6 +155,7 @@ const HELPERS = [
   "expectMoneyInLoaded",
   "expectYourPageLoaded",
   "expectQuotesTabLoaded",
+  "expectSalesFiguresLoaded",
 ];
 
 describe("journey-helpers.ts readiness helpers wait web-first and fail when the screen never loads", () => {
@@ -237,6 +238,22 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     const skeleton = waitAt(body, /^main\.getByRole\("status",\s*\{\s*name:\s*"Loading",\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)");
     expect(drawn, "the toolbar is drawn").toBeGreaterThanOrEqual(0);
     expect(skeleton, "an absence alone passes before the page is drawn").toBeGreaterThan(drawn);
+  });
+
+  it("expectSalesFiguresLoaded waits for the KPI strip, then for its data-state to say loaded, then for no exact 'Loading' status in main (FU-S3-03)", () => {
+    const body = helper("expectSalesFiguresLoaded");
+    expect(body).toMatch(/const main = page\.locator\("main"\)\.first\(\);/);
+    expect(body).toMatch(/const strip = main\.getByTestId\("commerce-kpi-strip"\);/);
+    const drawn = waitAt(body, /^strip\s*,/, ".toBeVisible()");
+    // The one marker that is the server's answer: loading, refreshing, failed and no-access are rejected (the strip
+    // draws no figure in them), and the failure names the state shown (Playwright prints the received attribute).
+    const loaded = waitAt(body, /^strip\s*,/, '.toHaveAttribute("data-state", "loaded")');
+    const skeleton = waitAt(body, /^main\.getByRole\("status",\s*\{\s*name:\s*"Loading",\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)");
+    expect(drawn, "the strip is drawn").toBeGreaterThanOrEqual(0);
+    expect(loaded, "the strip says loaded, once drawn").toBeGreaterThan(drawn);
+    expect(skeleton, "no tab skeleton is left, once the strip is drawn").toBeGreaterThan(drawn);
+    // A poll over the strip's text would accept a placeholder figure (D7's old poll accepted "TTD 0"): the marker only.
+    expect(body).not.toMatch(/expect\s*\.poll|innerText|textContent/);
   });
 
   it("settle() is unchanged: networkidle plus its fixed wait, the readiness lives in the steps", () => {
@@ -349,6 +366,14 @@ const APP_MARKERS: Array<{ helper: string; file: string; marker: string }> = [
   { helper: "H3 and L5", file: "app/app/payments/page.tsx", marker: 'data-testid="recorded-payment-row"' },
   { helper: "expectQuotesTabLoaded", file: "app/app/commerce/quotes/quotes-panel.tsx", marker: 'aria-label="Search quotes"' },
   { helper: "expectQuotesTabLoaded", file: "app/app/commerce/components/tab-frame.tsx", marker: 'role="status" aria-label="Loading"' },
+  { helper: "expectSalesFiguresLoaded", file: "app/app/commerce/components/commerce-kpi-strip.tsx", marker: 'data-testid="commerce-kpi-strip" data-state={state}' },
+  { helper: "expectSalesFiguresLoaded", file: "app/app/commerce/components/commerce-kpi-strip.tsx", marker: 'state = refreshing ? "refreshing" : "loaded";' },
+  { helper: "expectSalesFiguresLoaded", file: "app/app/commerce/components/commerce-kpi-strip.tsx", marker: 'data-testid="commerce-kpi-strip" data-state="no-access"' },
+  { helper: "expectSalesFiguresLoaded", file: "app/app/commerce/components/tab-frame.tsx", marker: 'role="status" aria-label="Loading"' },
+  { helper: "the deposit sweep's hero", file: "app/app/commerce/components/commerce-overview-tab.tsx", marker: 'data-testid="sales-revenue-hero"' },
+  { helper: "the deposit sweep's hero", file: "app/app/commerce/components/commerce-overview-tab.tsx", marker: "{formatCurrencyCompact(collected, currency)} collected" },
+  { helper: "the deposit sweep's chip", file: "app/app/commerce/components/commerce-header-right.tsx", marker: 'data-testid="commerce-revenue-pulse"' },
+  { helper: "the deposit sweep's chip", file: "app/app/commerce/components/commerce-header-right.tsx", marker: '" received this month"' },
 ];
 
 describe("each readiness marker is still drawn by the app (an app rename cannot make a check vacuous)", () => {
@@ -425,5 +450,86 @@ describe("a button named exactly New is looked up in a container, never page-wid
     const b = code("b-catalog.spec.ts");
     expect(b).toMatch(/await openNewQuoteSheet\(page\);/);
     expect(b).not.toMatch(/async function openNewQuote\b/);
+  });
+});
+
+// ── Sales figures are read once the strip says loaded, never off a placeholder (FU-S3-03, RND-SALES-KPI-STRIP-TRUTH) ──
+
+/** The source of one test, from its title to the next `test(` (comments removed). */
+function testSource(file: string, title: string): string {
+  const src = code(file);
+  const start = src.indexOf(`test("${title}`);
+  expect(start, `${file} has the test "${title}"`).toBeGreaterThanOrEqual(0);
+  const next = src.indexOf("\n  test(", start + 1);
+  return next < 0 ? src.slice(start) : src.slice(start, next);
+}
+
+/**
+ * A branch in the sweep's Sales step: an `if (`, a ternary (spaced or not), `??`, `&&` or `||`. Not a regex group's
+ * `(?!`, `(?<!`, `(?:` (the `?` follows a `(`) nor optional chaining `?.`; so the step's own regexes do not match.
+ */
+const SWEEP_BRANCH = /\bif\s*\(|(?<!\()\?(?![.!=<:])|&&|\|\|/;
+
+describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (FU-S3-03)", () => {
+  it("the sweep's branch pin catches an if, a ternary spaced or not, ?? and short-circuits, and not a regex group or ?.", () => {
+    for (const branch of ["if (shown) check();", "const t = shown ? a : b;", "const t = shown?a:b;", "shown?await hero.innerText():\"\"", "const t = a ?? b;", "const t = a??b;", "shown && check()", "a || b"]) {
+      expect(SWEEP_BRANCH.test(branch), branch).toBe(true);
+    }
+    for (const fine of ["/TTD 400(?![.,\\d])/i", "/(?<!\\d)0%/", "/(?:a|b)/", "x?.y", "x!.y"]) expect(SWEEP_BRANCH.test(fine), fine).toBe(false);
+  });
+
+  it("D7 waits for each screen's own loaded state (Sales' strip, Today, Money > Overview) and reads Sales off the strip alone; no poll, no catch", () => {
+    const d7 = testSource("d-quote-deposit.spec.ts", "D7 ");
+    // The old wait polled for "a figure after Owed", which the placeholder "TTD 0" is, and swallowed its timeout.
+    expect(d7, "D7: no poll over the screen's text (it accepted the placeholder)").not.toMatch(/expect\s*\.poll/);
+    expect(d7, "D7: nothing caught").not.toMatch(SWALLOW);
+    expect(d7, "D7: every expect but the soft figure checks is awaited").not.toMatch(UNAWAITED_EXPECT);
+    expect(d7).toMatch(/where: "Sales", path: "\/app\/commerce", ready: expectSalesFiguresLoaded, scope: \(page: Page\) => page\.locator\("main"\)\.first\(\)\.getByTestId\("commerce-kpi-strip"\)/);
+    expect(d7).toMatch(/where: "Today \(Pulse\)", path: "\/app\/command-center", ready: expectTodayLoaded,/);
+    expect(d7).toMatch(/where: "Money > Overview", path: "\/app\/financial-flow", ready: expectMoneyOverviewLoaded,/);
+    const between = beforeRead("d-quote-deposit.spec.ts", "const text = fold(await scope(page).innerText());");
+    expect(between, "D7 waits for the screen's loaded state between its navigation and its read").toMatch(/await ready\(page\);/);
+    expect(between).not.toMatch(SWALLOW);
+    expect(between).not.toMatch(FLOATING_WRAPPER);
+    expect(between).not.toMatch(UNAWAITED_EXPECT);
+  });
+
+  it("the deposit sweep's Sales step waits for the strip, with no fixed delay, and reads the strip and the hero by element, the hero unconditionally", () => {
+    const src = code("../sweep-deposit-totals.spec.ts");
+    const start = src.indexOf('await test.step("Sales:');
+    expect(start, "the sweep has its Sales step").toBeGreaterThanOrEqual(0);
+    const end = src.indexOf("await test.step(", start + 1);
+    const step = src.slice(start, end < 0 ? undefined : end);
+    expect(step).toMatch(/await page\.goto\("\/app\/commerce"\);\s*await expectSalesFiguresLoaded\(page\);/);
+    expect(step, "no fixed delay in the Sales step").not.toMatch(/settle\(|waitForTimeout/);
+    expect(step, "nothing caught").not.toMatch(SWALLOW);
+    expect(step, "no branch can skip the hero's checks (a Snapshot still loading skipped them)").not.toMatch(SWEEP_BRANCH);
+    expect(step, "never all of main: the chip's figure could satisfy the hero's checks (round 2, B3)").not.toMatch(/locator\("main"\)(\.first\(\))?\.innerText\(\)|mainText\(/);
+    expect(step).toMatch(/getByTestId\("commerce-kpi-strip"\)\.innerText\(\)/);
+    const hero = waitAt(step, /^hero\s*,/, ".toBeVisible()");
+    expect(step).toMatch(/const hero = main\.getByTestId\("sales-revenue-hero"\);/);
+    expect(hero, "the hero is drawn before it is read").toBeGreaterThanOrEqual(0);
+    expect(step.indexOf("await hero.innerText()"), "the hero is read alone, once drawn").toBeGreaterThan(hero);
+    expect(step, "the chip says received this month").toMatch(/getByTestId\("commerce-revenue-pulse"\)/);
+    expect(step).toMatch(/received this month/);
+    expect(step, "and never collected").toMatch(/not\.toContainText\("collected"\)/);
+    expect(src, "the sweep's one-read helper over main is gone").not.toMatch(/async function mainText\(/);
+  });
+
+  it("J6 first asserts through the API that its member's revenue level is none, then opens Sales too, waits for the strip's no-access state and rejects compact zeros and 0%", () => {
+    const j6 = testSource("j-team.spec.ts", "J6 ");
+    const access = j6.search(/api<\{ modules: Record<string, string> \}>\(request, staff, "GET", `\/identity\/businesses\/\$\{owner\.businessId\}\/my-access`\)/);
+    const none = j6.search(/expect\(access\.modules\.revenue, "[^"]*"\)\.toBe\("none"\);/);
+    expect(access, "J6 reads its member's my-access").toBeGreaterThanOrEqual(0);
+    expect(none, "and asserts revenue none").toBeGreaterThan(access);
+    expect(none, "before any screen is opened").toBeLessThan(j6.indexOf("page.goto("));
+    expect(j6).toMatch(/\["Sales", "\/app\/commerce", "commerce-kpi-strip"\]/);
+    expect(j6).toMatch(/if \(refusedBy\) await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\(refusedBy\), [^)]*\)\.toHaveAttribute\("data-state", "no-access"\);/);
+    const zero = j6.match(/const COMPACT_ZERO = \/(.*)\/;/);
+    expect(zero, "J6 has its compact-zero pattern, case-sensitive (a /i would match any word before 0)").not.toBeNull();
+    const re = new RegExp(zero![1]);
+    for (const shown of ["REVENUE TTD 0 OWED", "Revenue TTD 0", "TTD0", "Conversion 0%", "USD 0"]) expect(re.test(shown), shown).toBe(true);
+    for (const fine of ["TTD 0.00", "TTD 05", "TTD 0k", "TTD 0,5", "10%", "100%", "has 0 items", "TTD 400"]) expect(re.test(fine), fine).toBe(false);
+    expect(j6).toMatch(/expect\.soft\(text, `\$\{screen\} [^`]*`\)\.not\.toMatch\(COMPACT_ZERO\);/);
   });
 });
