@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "dab4a9faaeaa8618e6911d3331d4d76c0b93fce9",
+ "main_sha": "4225f85764dd6777cafa25a70980cb8fdbb2c7da",
  "totals": {
-  "packets": 1260,
-  "left": 887,
-  "ready": 200
+  "packets": 1275,
+  "left": 900,
+  "ready": 201
  },
  "milestones": [
   {
@@ -15,18 +15,18 @@
     "latest": "2026-12-15"
    },
    "packets": 342,
-   "left": 46,
-   "points_left": 65,
+   "left": 45,
+   "points_left": 64,
    "readiness": {
-    "done": 296,
+    "done": 297,
     "in flight": 15,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
-    "waits on earlier packets": 20,
+    "waits on earlier packets": 19,
     "ready to code": 10
    },
    "left_without_deterministic_dod": 16,
-   "left_without_record": 11,
+   "left_without_record": 10,
    "max_depth": 8
   },
   {
@@ -34,21 +34,21 @@
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
     "earliest": "2026-12-26",
-    "latest": "2027-01-24"
+    "latest": "2027-01-25"
    },
-   "packets": 398,
-   "left": 341,
-   "points_left": 303,
+   "packets": 413,
+   "left": 355,
+   "points_left": 311,
    "readiness": {
-    "done": 57,
-    "in flight": 23,
+    "done": 58,
+    "in flight": 26,
     "waits on an owner answer": 5,
-    "design or decision first (provisional)": 160,
-    "waits on earlier packets": 11,
-    "ready to code": 142
+    "design or decision first (provisional)": 169,
+    "waits on earlier packets": 12,
+    "ready to code": 143
    },
-   "left_without_deterministic_dod": 179,
-   "left_without_record": 185,
+   "left_without_deterministic_dod": 189,
+   "left_without_record": 194,
    "max_depth": 8
   },
   {
@@ -100,7 +100,7 @@
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
     "earliest": "2027-04-07",
-    "latest": "2027-09-30"
+    "latest": "2027-10-01"
    },
    "packets": 142,
    "left": 137,
@@ -121,7 +121,14 @@
  "problems": {
   "duplicate_ids": [],
   "dependency_cycles": [],
-  "unknown_dependencies": [],
+  "unknown_dependencies": [
+   {
+    "id": "FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
+    "unknown": [
+     "V1-FU-WEB-SHELL-ROOT-SCROLL"
+    ]
+   }
+  ],
   "unknown_statuses": [],
   "unplaced_phase": []
  },
@@ -369,6 +376,7 @@
     "gate"
    ],
    "records": [
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
    "areas": [
@@ -646,6 +654,7 @@
    ],
    "records": [
     "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
    "areas": [
@@ -902,6 +911,49 @@
   {
    "milestone": "M1",
    "wave": 0,
+   "id": "SWP-SHELL-MINOR",
+   "title": "The offline banner is silent while online",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "shrunk",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "W11-WEB-ACTION-DETAIL-WRAP"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "unlocks_direct": [
+    "BIZ-SWITCHER",
+    "SWEEP-RERUN-S5"
+   ],
+   "unlocks_all": 53
+  },
+  {
+   "milestone": "M1",
+   "wave": 0,
    "id": "TOF-CI-PYTHON-HARVESTER",
    "title": "CI runs the scripts/intelligence harvester tests with Python (PRS-M54)",
    "source": "V1-PLAN-RECUT",
@@ -934,36 +986,6 @@
     "GATE-JOURNEY-RUN"
    ],
    "unlocks_all": 49
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "W11-WEB-ACTION-DETAIL-WRAP",
-   "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P3",
-   "kind": "shrunk",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "SWP-CALENDAR-TRUTH"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "web: /app/finance"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "SWP-SHELL-MINOR"
-   ],
-   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -1228,6 +1250,46 @@
   {
    "milestone": "M1",
    "wave": 1,
+   "id": "BIZ-SWITCHER",
+   "title": "A small business switcher in the account menu for owners and accountants with more than one business (D-10)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-SHELL-MINOR",
+    "SWP-REMOVED-MEMBER-NOTICE",
+    "NAV-A1",
+    "SWP-KEY-SHELL-SMOKE"
+   ],
+   "unmet_deps": [
+    "SWP-SHELL-MINOR"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "switcher"
+   ],
+   "records": [],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "J"
+   ],
+   "unlocks_direct": [
+    "H1-S1-GATE",
+    "SWEEP-RERUN-S5"
+   ],
+   "unlocks_all": 52
+  },
+  {
+   "milestone": "M1",
+   "wave": 1,
    "id": "FU-CORTEX-EXECUTE-STRUCTURED-DTO",
    "title": "KEY execute accepts the structured module+action call its handler documents",
    "source": "V1-PLAN-RECUT",
@@ -1339,51 +1401,6 @@
     "W11-ORDER-METADATA-WRITERS"
    ],
    "unlocks_all": 52
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "SWP-SHELL-MINOR",
-   "title": "The offline banner is silent while online",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P3",
-   "kind": "shrunk",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "W11-WEB-ACTION-DETAIL-WRAP"
-   ],
-   "unmet_deps": [
-    "W11-WEB-ACTION-DETAIL-WRAP"
-   ],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K"
-   ],
-   "unlocks_direct": [
-    "BIZ-SWITCHER",
-    "SWEEP-RERUN-S5"
-   ],
-   "unlocks_all": 53
   },
   {
    "milestone": "M1",
@@ -1603,46 +1620,6 @@
     "SWEEP-RERUN-S6"
    ],
    "unlocks_all": 112
-  },
-  {
-   "milestone": "M1",
-   "wave": 2,
-   "id": "BIZ-SWITCHER",
-   "title": "A small business switcher in the account menu for owners and accountants with more than one business (D-10)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "SWP-SHELL-MINOR",
-    "SWP-REMOVED-MEMBER-NOTICE",
-    "NAV-A1",
-    "SWP-KEY-SHELL-SMOKE"
-   ],
-   "unmet_deps": [
-    "SWP-SHELL-MINOR"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "switcher"
-   ],
-   "records": [],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "J"
-   ],
-   "unlocks_direct": [
-    "H1-S1-GATE",
-    "SWEEP-RERUN-S5"
-   ],
-   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -2334,7 +2311,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -2374,7 +2351,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -2460,7 +2437,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -2871,6 +2848,7 @@
     "D-252"
    ],
    "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
    "areas": [
@@ -3039,7 +3017,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 151
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -3088,7 +3066,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 151
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -3555,7 +3533,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -3722,7 +3700,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 182
+   "unlocks_all": 181
   },
   {
    "milestone": "M1",
@@ -4187,7 +4165,8 @@
    "decisions": [],
    "records": [
     "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md"
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
    ],
    "areas": [
     "server: commerce",
@@ -4280,7 +4259,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 122
+   "unlocks_all": 121
   },
   {
    "milestone": "M1",
@@ -4308,7 +4287,8 @@
    "records": [
     "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
     "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md"
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md"
    ],
    "areas": [
     "web: /app/commerce",
@@ -4326,7 +4306,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -4363,7 +4343,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -5147,7 +5127,8 @@
     "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
     "docs/reconstruction/research-recommendations/RR-PACKETS.json",
     "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
-    "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md"
+    "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
    ],
    "areas": [
     "web: shared"
@@ -5160,7 +5141,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 144
+   "unlocks_all": 143
   },
   {
    "milestone": "M1",
@@ -6911,7 +6892,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -8176,7 +8157,7 @@
     "FU-CONTACT-PANEL-PRUNE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 79
+   "unlocks_all": 78
   },
   {
    "milestone": "M1",
@@ -8366,7 +8347,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -8454,7 +8435,7 @@
     "BIZ-SWITCHER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 122
+   "unlocks_all": 121
   },
   {
    "milestone": "M1",
@@ -8641,7 +8622,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -8680,7 +8661,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -9245,7 +9226,7 @@
    "unlocks_direct": [
     "NAV-B-HIDE"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -9566,7 +9547,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -11184,10 +11165,9 @@
    ],
    "unlocks_direct": [
     "NAV-B-HIDE",
-    "SWEEP-RERUN-S5",
-    "W11-WEB-ACTION-DETAIL-WRAP"
+    "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -12035,7 +12015,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -13265,7 +13245,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -13373,7 +13353,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 76
   },
   {
    "milestone": "M1",
@@ -13607,6 +13587,36 @@
     "W11-RELEASE0-INDEX-STALE"
    ],
    "unlocks_all": 51
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "shrunk",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-CALENDAR-TRUTH"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "web: /app/finance"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "SWP-SHELL-MINOR"
+   ],
+   "unlocks_all": 54
   },
   {
    "milestone": "M2",
@@ -15540,8 +15550,8 @@
    "size": "M",
    "priority": "P1",
    "kind": "follow-up",
-   "status": "todo",
-   "readiness": "ready to code",
+   "status": "in-progress",
+   "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [],
@@ -15555,36 +15565,10 @@
     "lane: web"
    ],
    "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
-   "title": "The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper opens the header New menu, whose backdrop then covers the button. It fails intermittently under load on main too: wait for the panel button, then fall back",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "gate",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
+   "unlocks_direct": [
+    "FU-PRODUCT-FORM-LEAVE-NOTES"
    ],
-   "areas": [
-    "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
+   "unlocks_all": 1
   },
   {
    "milestone": "M2",
@@ -15691,6 +15675,36 @@
    "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-S3-02",
+   "title": "Sales KPI strip (/app/commerce): it draws browser-computed figures (PAID totals only) until its server read answers and keeps them when that read fails or is refused, so Sales can say Revenue TTD 0 and Owed TTD 0 for a business that is owed money; show loading, failed and no-access states, never browser figures in place of the server's",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "FU-S3-03"
+   ],
+   "unlocks_all": 1
   },
   {
    "milestone": "M2",
@@ -16629,6 +16643,34 @@
    "records": [],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-COMMERCE-STATS-CACHE-WRITERS",
+   "title": "Commerce stats cache: at least eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
+   ],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -17835,9 +17877,37 @@
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
+   ],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-NEXT-MERGED-UNCOUNTED-READY",
+   "title": "NEXT.md offers packets that are merged but not yet counted as ready to code (SWEEP-RERUN-S2 today, and SWEEP-RERUN-S3 once its dependencies read done; both docs-only sweep checkpoints): next.mjs should not offer a v1 packet that a closed ledger row names",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -18243,15 +18313,17 @@
    "size": "XS",
    "priority": "P2",
    "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": false,
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
-   "records": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md"
+   ],
    "areas": [
     "lane: web"
    ],
@@ -18272,6 +18344,32 @@
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-SERVER-TEST-AWARENESS-DATE-TIE",
+   "title": "Server test genome-reads-residual.spec.ts (key-cortex, about lines 199 to 209) builds two rows with separate new Date() timestamps while the awareness service sorts newest first (key-cortex-awareness.service.ts:340), so the expected order [i1, i2] flips when the two calls land in different milliseconds; use one shared fixed timestamp, or explicit distinct ones that match the expected order",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -19804,6 +19902,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
+   "title": "Triage: a commerce health route answers without sign-in, returning aggregate process-wide cache counters only (no business data); decide whether it should require authentication like the module's other routes",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-COMMUNITY-LIKE-OWN-ACTION",
    "title": "Liking a community post is the member's own action (D-216)",
    "source": "V1-PLAN-RECUT",
@@ -19956,6 +20080,32 @@
    "records": [],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-DOCS-P49-REVIEW-NOTES",
+   "title": "Docs wave P49 review notes: a correction to ledger evidence is made by appending an entry that says what it corrects, never by rewriting an earlier one; the generated board marks a row held by an owner question (as FU-ATTACHED-ASSETS-DRIVE-REVIEW is)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -21008,6 +21158,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-QES-D1-GUARD-NAME-BLIND-SPOTS",
+   "title": "The guard that keeps journey specs off a page-wide button named exactly New recognises a page-wide receiver by its name (page, shop, p, x.page()), so the same call on a page held under another name, or built some other way, is not caught",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-RECEIPT-LINK-RACE",
    "title": "Two simultaneous first receipt-link calls on a never-shared paid invoice write two live tokens (neither can pay; the payment-link route has the same shape): lock or disable the doors while in flight",
    "source": "WORK-LEDGER follow_ups",
@@ -21140,6 +21316,86 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-S3-01",
+   "title": "release0-live.spec.ts builds its run id from a prefix plus Date.now() at module load, so the phone and desktop projects can mint the same tenant ids in one run (the desktop case then read isNewBusiness false); add the worker index or another per-project part",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-S3-CHECKPOINT-NOTES",
+   "title": "Step-3 sweep checkpoint (step-3.md) round-2 notes: the D-107 and D-135 citations are wider than the finding needs (cite them by analogy only, as the R&D record does); \"keeps ... for good\" overstates (a later successful read replaces the figures); section 7 sits before section 6",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-SALES-REFUSED-PAGE",
+   "title": "Sales page refused state: a member without revenue read who opens /app/commerce by its address sees the raw refusal sentence in the banner and the tab; show one no-access state for the page and send no revenue reads when the member's revenue level is known to be none",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-SERVER-TEST-LINT-HEADROOM",
    "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
    "source": "WORK-LEDGER follow_ups",
@@ -21184,6 +21440,34 @@
    "records": [],
    "areas": [
     "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
+   "title": "Shell root scroll: the @harness behaviour case could also assert the shell root's computed overflow-y is clip where the engine supports it, not only that it does not scroll",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [
+    "V1-FU-WEB-SHELL-ROOT-SCROLL"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -21870,6 +22154,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-W11-ACTION-TITLE-TRUNCATE-TEST",
+   "title": "Finance overview ActionList: no test pins that the action title keeps truncate while the detail wraps; add the case to action-list-detail-wraps.test.tsx",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-WEB-FORECAST-IMPACT-LABEL",
    "title": "Money > Overview shows a forecast recommendation's impact as a bare amount: label it",
    "source": "WORK-LEDGER follow_ups",
@@ -21950,6 +22260,32 @@
    "wave": 0,
    "id": "FU-WEB-STORE-DRAWER-INERT",
    "title": "The closed KF Store drawer stays in the accessibility tree",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-WEB-VITEST-LOAD-TIMEOUTS",
+   "title": "Web unit test NMS-18 in nav-member-scope.spec.ts times out under heavy load in full web vitest runs (seen in three independent runs) and passes alone; find the slow step and make the case independent of machine load without raising its timeout blindly",
    "source": "WORK-LEDGER follow_ups",
    "lane": "web",
    "size": "XS",
@@ -23090,6 +23426,68 @@
   {
    "milestone": "M2",
    "wave": 1,
+   "id": "FU-PRODUCT-FORM-LEAVE-NOTES",
+   "title": "Leave-while-saving review notes: audit every write that opts out of the in-flight count; the census of opt-outs matches only the literal nonMutating: true; a GET sent through apiPost counts as a write",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [
+    "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING"
+   ],
+   "unmet_deps": [
+    "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING"
+   ],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 1,
+   "id": "FU-S3-03",
+   "title": "Journey D7's Sales read and sweep-deposit-totals.spec.ts accept the strip's placeholder (D7 waits for any figure after Owed, and \"TTD 0\" is one; the sweep reads main after a fixed delay): wait for the strip's loaded marker, and correct RND-E2E-SETTLE-READINESS's \"Retried\" class for this read",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "FU-S3-02"
+   ],
+   "unmet_deps": [
+    "FU-S3-02"
+   ],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 1,
    "id": "RR-EVAL-RUN-LINEAGE",
    "title": "Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions change without a version bump fails a ratchet",
    "source": "V1-PLAN-RECUT",
@@ -24005,7 +24403,8 @@
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md",
-    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md"
    ],
    "areas": [
     "lane: web"
@@ -24283,6 +24682,34 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
+   "title": "The journey D1 phone spec races its own fallback: when the panel's New Quote button is not rendered yet, its helper opens the header New menu, whose backdrop then covers the button. It fails intermittently under load on main too: wait for the panel button, then fall back",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md"
+   ],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
    "title": "SALES-ORDERS-TAB carries a PARTIAL check recorded before its merge: after PR #476 merges, record a live run on main in the step census and re-do the check (VERIFIED if journey step G7 is green at both widths, else PARTIAL naming what is red)",
    "source": "WORK-LEDGER follow_ups",
@@ -24525,7 +24952,8 @@
    "owner_questions": [],
    "decisions": [],
    "records": [
-    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+    "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md",
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md"
    ],
    "areas": [
     "lane: web"
