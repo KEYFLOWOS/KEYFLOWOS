@@ -31,10 +31,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | kernel: K6 | 39 | 2 | 37 |
 | kernel: K7 | 65 | 1 | 64 |
 | lane: both | 24 | 4 | 20 |
-| lane: docs | 55 | 10 | 45 |
+| lane: docs | 56 | 10 | 46 |
 | lane: gate | 80 | 11 | 69 |
 | lane: server | 210 | 41 | 169 |
-| lane: web | 184 | 31 | 153 |
+| lane: web | 191 | 31 | 160 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
 | repository setup | 6 | 5 | 1 |
@@ -1147,6 +1147,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-PLAN-STALE-PREMISES | Two v1 packets carry premises main no longer matches: W11-RELEASE0-INDEX-STALE (commit ee5eceecf of P293 already drop... | M2 | todo | - | - |
 | FU-L-018 | Two web comments and three prose line citations stale | M2 | todo | - | - |
 | FU-L-025 | Retire sweep S3 in writing | M2 | todo | - | - |
+| FU-S2-05 | LIVE-PROOF-RUNBOOK.md section 3: the expense sweeps need E2E_DATABASE_URL when the run's database is not keyflowos_e2... | M2 | todo | - | - |
 | FU-SOW-DOD-TAB-DEEPLINKS | Plan text: the definition of done of SWP-STORE-OPS-WEB still names the ?tab= deep links that its own scope note moved... | M2 | todo | - | - |
 | HIDDEN-MODULE-FATE | Four server modules with routes and no screen get a recorded fate | M2 | todo | - | - |
 | NETWORK-RANKING-INVARIANTS | Business-network ranking is explainable and fair, and promotion cannot buy trust | M2 | todo | - | - |
@@ -1553,6 +1554,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-QSW-TAX-COMMENT | Quick sale: the page comment and the QSW-13 title say the business tax rate is withheld from a member without revenue... | M2 | todo | - | - |
 | FU-QUICK-SALE-REFUND | Money in offers no Refund for a quick sale's payment (by design in V1-FU-QUICK-SALE-MONEY-IN); a quick sale is refund... | M2 | todo | - | - |
 | FU-QUOTE-EDIT-DRAFTS-ONLY | Edit is offered on draft quotes only (extending the expiry excepted): the quote list's row menu stops offering Edit o... | M2 | todo | - | - |
+| FU-S2-03 | Settings > Business profile at 1440x900: the app shell root (overflow hidden) is taller than the viewport, so a progr... | M2 | todo | - | - |
 | FU-SOT-FAILED-READ-EMPTY-LIST | A failed orders read is shown as an empty list ("No orders found") on the store page and on Sales > Orders: show a fa... | M2 | todo | - | - |
 | FU-SOT-STALE-ROWS-ON-SWITCH | The store orders list keeps the previous business's rows after a business switch made in another browser tab, until t... | M2 | todo | - | - |
 | FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE | The store orders list offers its write actions (status change, cancel, refund) to a member without the scope for them... | M2 | todo | - | - |
@@ -1560,6 +1562,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-STORE-DETAIL-STEPPER-CAP | Public store product detail page: stepper and add are not capped at stock (the cart and card are) | M2 | todo | - | - |
 | FU-STORE-STOCK-COUNT-LOW-ONLY | The public store cart shows the exact stock count only for low stock, as the product grid does; a well-stocked line a... | M2 | todo | - | - |
 | FU-TIER-LOOKUP-FAIL-STALE-PRICE | Invoices and composer: when the client price lookup fails after a change of client, the line keeps the previous clien... | M2 | todo | - | - |
+| FU-TIER-SELECT-READ-FAIL-SILENT | Contacts: when the pricing tier read fails, the tier select stays disabled and shows "Catalog price" with no message ... | M2 | todo | - | - |
 | FU-WEB-CONTACT-TAB-SILENT-ERRORS | The contact tabs other than the header and the timeline swallow a failed read and draw an empty tab, so journey C6 re... | M2 | todo | - | - |
 | FU-WEB-TODAY-QUEUE-SECTION-SCOPE | Today still shows the Command Queue section's 'No operations access' note to a member without operations read (as rul... | M2 | todo | - | - |
 | FU-BPM-ORDER-DETAILS-NOOPENER | The booking confirmation order-details button opens a new tab without noopener; the "business will send you an invoic... | M2 | todo | - | - |
@@ -1584,6 +1587,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-086 | Billing AI history shows raw internal keys (social_caption, crm_analysis): show readable labels (plan-table delta rev... | M2 | todo | - | - |
 | FU-QES-COMPOSER-EDIT-MODE-UNREACHABLE | The revenue composer has an edit branch for a quote that nothing can reach: remove it or wire it to the one draft editor | M2 | todo | - | - |
 | FU-QES-CUSTOMER-PAGE-QUOTE-CARDS | The quote cards on a customer's page are read-only and do not link to the quote: link each card to its quote in Sales | M2 | todo | - | - |
+| FU-S2-01 | Sweep spec sweep-contact-send-quote.spec.ts: its next-action cases (/app/crm/contacts) fail 8 of 8 as written because... | M2 | todo | - | - |
+| FU-S2-02 | Invoices list: a part-paid invoice's row menu offers both "Remind" (WhatsApp with the balance) and "Send reminder" (e... | M2 | todo | - | - |
 | FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY | The Sales page reads a settings state of "idle" as a final no for the Orders tab. That is correct only while the page... | M2 | todo | - | - |
 | FU-SOT-LEGACY-READ-RETRY | The legacy-module reader does not read again after a failed read until the page is mounted again, so a business that ... | M2 | todo | - | - |
 | FU-SOT-MOCKED-E2E-LEGACY-FIXTURE | The mocked browser specs answer the legacy-module read with an empty list, so none of them can open Sales > Orders: a... | M2 | todo | - | - |
@@ -1595,9 +1600,12 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-SSF-WIDGET-MESSAGE-TARGET | Embedded widgets: tighten cross-frame messaging now that framing is allowed (detail held privately) | M2 | todo | - | - |
 | FU-SSF-WIDGET-REDIRECT-HTTPS | Cart widget: restrict the payment redirect to secure addresses | M2 | todo | - | - |
 | FU-SSF-WIDGET-RETURN-URL | After paying from an embedded widget the customer returns to the bare widget page, not to the page that embedded it | M2 | todo | - | - |
+| FU-TIER-CATALOG-PRICE-STALE-PRODUCTS | Invoices and composer: with no client chosen, the catalog price is read from the products list as captured when the l... | M2 | todo | - | - |
 | FU-TIER-PREFILL-TESTS | Tier price prefill: tests that pin the stale-answer race, the copied-line protection and the edit guard (each survive... | M2 | todo | - | - |
 | FU-TIER-PRICING-RUNTIME-CENSUS | Add lib/api/pricing.ts to the runtime census in lib/api/business-scope.spec.ts (it resolves a business for its caller... | M2 | todo | - | - |
+| FU-TIER-PRICING-TIERS-IN-STEP | Keep the web and server PRICING_TIERS lists in step (a test that pins them equal): the wholesale save replaces the wh... | M2 | todo | - | - |
 | FU-TIER-SELECT-WRITE-PERMISSION | Contacts: disable the pricing tier select for a member without revenue write, instead of an optimistic change that th... | M2 | todo | - | - |
+| FU-TIER-WHOLESALE-CLIENT-CHECKS | Products: the wholesale price field does not check at most 2 decimals or the maximum document amount before saving; t... | M2 | todo | - | - |
 | FU-TIER-WHOLESALE-EXPLICIT-BUSINESS | Products: pass the business explicitly to the wholesale price field (and key it by business), as the contact tier alr... | M2 | todo | - | - |
 | FU-TIER-WHOLESALE-SEPARATE-SAVE | Products: the wholesale price field has its own Save, separate from the product editor's Save, so a wholesale price t... | M2 | todo | - | - |
 | FU-WEB-FORECAST-IMPACT-LABEL | Money > Overview shows a forecast recommendation's impact as a bare amount: label it | M2 | todo | - | - |
@@ -3436,7 +3444,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-333 of 390 packets left.
+341 of 398 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
