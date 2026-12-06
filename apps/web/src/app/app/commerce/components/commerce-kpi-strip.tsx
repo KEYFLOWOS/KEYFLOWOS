@@ -1,42 +1,36 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
 import {
   DollarSign,
   TrendingUp,
   Clock,
   AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
-import { Invoice, Quote, Product, fetchCommerceStats, type CommerceStats } from "@/lib/client";
-import { OWED_STATUSES, invoiceRemainingOwed, safeInvoiceAmount } from "@/lib/commerce-status";
+import type { CommerceStats } from "@/lib/client";
+import { readStateLabel } from "@/lib/failure-kit";
 import { formatCurrencyCompact } from "@/lib/currency";
+import { NoAccessState } from "@/components/ui/no-access-state";
+import type { CommerceStatsRead } from "../hooks/use-commerce-stats-read";
 
+/**
+ * The Sales KPI strip (FU-S3-02, RND-SALES-KPI-STRIP-TRUTH; D-339, D-249 to D-252, FAILURE-KIT). It draws the server's
+ * figures (useCommerceStatsRead, one read for the page) and nothing else: no figure computed in the browser from the
+ * invoices and quotes, and no zero standing in for a read that is out, failed or was refused. It used to fall back to
+ * a browser computation under another revenue rule (PAID totals only), which read "TTD 0" while loading and for good
+ * after a failed or refused read: a silent all-clear on receivables.
+ *
+ * `data-state` says which: `loading` | `refreshing` | `loaded` | `failed` | `no-access` (the marker the journeys and
+ * the sweep wait for, FU-S3-03). Figures are in the answer's own currency, the bucket they are in.
+ */
 interface CommerceKpiStripProps {
-  businessId: string | null;
-  invoices: Invoice[];
-  quotes: Quote[];
-  products: Product[];
-  currency?: string;
+  read: CommerceStatsRead;
+  stats: CommerceStats | null;
+  refreshing?: boolean;
+  onRetry?: () => void;
 }
 
-function computeStats(invoices: Invoice[], quotes: Quote[]) {
-  const paidInvoices = invoices.filter((inv) => inv.status === "PAID");
-  const totalRevenue = paidInvoices.reduce((sum, inv) => sum + safeInvoiceAmount(inv.total), 0);
-  const outstandingInvoices = invoices.filter((inv) => OWED_STATUSES.has(inv.status));
-  const outstanding = outstandingInvoices.reduce((sum, inv) => sum + invoiceRemainingOwed(inv), 0);
-  const overdueInvoices = invoices.filter((inv) => inv.status === "OVERDUE");
-  const overdueAmount = overdueInvoices.reduce((sum, inv) => sum + invoiceRemainingOwed(inv), 0);
-  const acceptedQuotes = quotes.filter((q) => q.status === "ACCEPTED").length;
-  const conversionRate = quotes.length > 0 ? Math.round((acceptedQuotes / quotes.length) * 100) : 0;
-
-  return {
-    totalRevenue,
-    outstanding,
-    overdueAmount,
-    overdueCount: overdueInvoices.length,
-    conversionRate,
-  };
-}
+type StripState = "loading" | "refreshing" | "loaded" | "failed" | "no-access";
 
 interface KpiMetricProps {
   icon: React.ElementType;
@@ -61,7 +55,7 @@ function KpiMetric({ icon: Icon, label, value, color, score }: KpiMetricProps) {
         </div>
         <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</span>
       </div>
-      <div className="text-sm font-display font-bold" style={{ color }}>
+      <div data-testid="kpi-value" className="text-sm font-display font-bold" style={{ color }}>
         {value}
       </div>
       {score !== undefined && (
@@ -76,66 +70,68 @@ function KpiMetric({ icon: Icon, label, value, color, score }: KpiMetricProps) {
   );
 }
 
-export function CommerceKpiStrip({ businessId, invoices, quotes, products, currency = "TTD" }: CommerceKpiStripProps) {
-  const [serverStats, setServerStats] = useState<CommerceStats | null>(null);
+const MUTED = "hsl(var(--kf-muted-foreground))";
+const TILES = [
+  { icon: DollarSign, label: "Revenue", color: "hsl(var(--kf-success, 160 70% 45%))" },
+  { icon: Clock, label: "Owed", color: "hsl(var(--kf-warning, 30 90% 55%))" },
+  { icon: AlertTriangle, label: "Overdue", color: "hsl(var(--kf-error, 0 80% 60%))" },
+  { icon: TrendingUp, label: "Conversion", color: "hsl(var(--kf-accent1))" },
+] as const;
 
-  useEffect(() => {
-    if (!businessId) return;
-    let cancelled = false;
-    fetchCommerceStats(businessId).then((res) => {
-      if (!cancelled && res.data) setServerStats(res.data);
-    });
-    return () => { cancelled = true; };
-  }, [businessId, invoices.length, quotes.length, products.length]);
+export function CommerceKpiStrip({ read, stats, refreshing = false, onRetry }: CommerceKpiStripProps) {
+  if (read.kind === "no-access") {
+    return (
+      <div data-testid="commerce-kpi-strip" data-state="no-access">
+        <NoAccessState variant="inline" message={read.message} what="the sales figures" />
+      </div>
+    );
+  }
 
-  const clientStats = useMemo(() => computeStats(invoices, quotes), [invoices, quotes]);
-
-  const stats = useMemo(() => {
-    if (serverStats) {
-      return {
-        totalRevenue: serverStats.totalRevenue,
-        outstanding: serverStats.outstandingAmount,
-        overdueAmount: serverStats.overdueAmount,
-        overdueCount: serverStats.invoiceStatusBreakdown?.OVERDUE?.count ?? 0,
-        conversionRate: serverStats.quoteConversionRate,
-      };
-    }
-    return clientStats;
-  }, [serverStats, clientStats]);
-
-  const metrics = [
-    {
-      icon: DollarSign,
-      label: "Revenue",
-      value: formatCurrencyCompact(stats.totalRevenue, currency),
-      color: "hsl(var(--kf-success, 160 70% 45%))",
-    },
-    {
-      icon: Clock,
-      label: "Owed",
-      value: formatCurrencyCompact(stats.outstanding, currency),
-      color: "hsl(var(--kf-warning, 30 90% 55%))",
-    },
-    {
-      icon: AlertTriangle,
-      label: "Overdue",
-      value: stats.overdueCount > 0 ? formatCurrencyCompact(stats.overdueAmount, currency) : "—",
-      color: stats.overdueCount > 0 ? "hsl(var(--kf-error, 0 80% 60%))" : "hsl(var(--kf-muted-foreground))",
-    },
-    {
-      icon: TrendingUp,
-      label: "Conversion",
-      value: `${stats.conversionRate}%`,
-      color: "hsl(var(--kf-accent1))",
-      score: stats.conversionRate,
-    },
-  ];
+  let state: StripState;
+  let metrics: KpiMetricProps[];
+  if (read.kind === "ok" && stats) {
+    state = refreshing ? "refreshing" : "loaded";
+    const currency = stats.currency;
+    // Overdue is the server's overdueAmount alone (due-date based, like the Snapshot hero). The OVERDUE status count
+    // is not read: nothing on the server sets that status by itself, and an OVERDUE invoice in another currency is
+    // not in this figure.
+    const overdue = stats.overdueAmount > 0;
+    metrics = [
+      { ...TILES[0], value: formatCurrencyCompact(stats.totalRevenue, currency) },
+      { ...TILES[1], value: formatCurrencyCompact(stats.outstandingAmount, currency) },
+      { ...TILES[2], value: overdue ? formatCurrencyCompact(stats.overdueAmount, currency) : "None", color: overdue ? TILES[2].color : MUTED },
+      { ...TILES[3], value: `${stats.quoteConversionRate}%`, score: stats.quoteConversionRate },
+    ];
+  } else {
+    // Loading or failed: the labelled tiles say so, with no figure and no score bar.
+    const shown = read.kind === "failed" ? read : ({ kind: "loading" } as const);
+    state = shown.kind === "failed" ? "failed" : "loading";
+    metrics = TILES.map((t) => ({ ...t, value: readStateLabel(shown), color: MUTED }));
+  }
+  const busy = state === "loading" || state === "refreshing";
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-      {metrics.map((metric) => (
-        <KpiMetric key={metric.label} {...metric} />
-      ))}
+    <div data-testid="commerce-kpi-strip" data-state={state} aria-busy={busy ? true : undefined}>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {metrics.map((metric) => (
+          <KpiMetric key={metric.label} {...metric} />
+        ))}
+      </div>
+      {read.kind === "failed" && (
+        <div role="alert" className="mt-2 flex items-center gap-2 text-xs" style={{ color: "hsl(var(--kf-error))" }}>
+          <span>{read.message}</span>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-1 rounded-md border border-border/60 px-2 py-0.5 text-xs font-medium hover:bg-muted/40"
+            >
+              <RefreshCw className="h-3 w-3" aria-hidden="true" />
+              Retry
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

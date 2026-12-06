@@ -158,6 +158,17 @@ export function readState(res: ApiAnswer, ctx: RefusalContext = {}): ReadState {
   return { kind: "failed", message: `Couldn't load ${what}: ${words}` };
 }
 
+/**
+ * What a tile or block says in place of a figure while its read is out or did not come back (FU-S3-02, lifted from
+ * Expenses' blockState): "…" while loading, "Couldn't load" for a failed read, "No access" for a refused one. Never a
+ * zero: a read with no answer has no figure to show. (An "ok" read shows its figure, not this; it reads "…" here.)
+ */
+export function readStateLabel(read: ReadState | { kind: "loading" }): string {
+  if (read.kind === "no-access") return "No access";
+  if (read.kind === "failed") return "Couldn't load";
+  return "…";
+}
+
 /** The next step a refusal toast offers, if there is one to offer. */
 export function refusalNextStep(res: ApiAnswer): string | undefined {
   return nextStep(res);

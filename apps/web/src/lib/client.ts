@@ -10019,6 +10019,8 @@ export async function aiFollowUpDraft(contactId: string, businessId?: string): P
 }
 
 export type CommerceStats = {
+  /** The business currency the figures below are in (the server answers it; other currencies are not in them). */
+  currency: string;
   totalRevenue: number;
   outstandingAmount: number;
   overdueAmount: number;
@@ -10100,9 +10102,16 @@ export type CommerceExecuteResult = {
   productId?: string;
 };
 
-export async function fetchCommerceStats(businessId?: string): Promise<ApiResult<CommerceStats>> {
+/**
+ * `opts.onStatus` (FU-S3-02) is told the HTTP status of the answer, so the Sales figures can tell ModuleScopeGuard's
+ * refusal (a 403) by its status, not only by its sentence; the result is unchanged.
+ */
+export async function fetchCommerceStats(
+  businessId?: string,
+  opts?: { onStatus?: (status: number) => void },
+): Promise<ApiResult<CommerceStats>> {
   const bid = businessId ?? selectedBusinessId();
-  return apiGet<CommerceStats>(`/commerce/businesses/${encodeURIComponent(bid)}/stats`);
+  return apiGet<CommerceStats>(`/commerce/businesses/${encodeURIComponent(bid)}/stats`, undefined, undefined, opts);
 }
 
 export async function fetchCommerceHealth(): Promise<ApiResult<CommerceHealthResponse>> {

@@ -90,6 +90,11 @@ vi.mock('../components/tab-frame', () => ({
   TabFrame: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 vi.mock('../components/commerce-kpi-strip', () => ({ CommerceKpiStrip: () => null }));
+// FU-S3-02: the page owns the stats read (useCommerceStatsRead) for the strip and the chip, both stubbed here;
+// a fixed answered read keeps the page from sending it.
+vi.mock('../hooks/use-commerce-stats-read', () => ({
+  useCommerceStatsRead: () => ({ read: { kind: "ok" }, stats: null, refreshing: false, retry: () => {} }),
+}));
 vi.mock('../components/revenue-record-drawer', () => ({ RevenueRecordDrawer: () => null }));
 vi.mock('../components/commerce-banners', () => ({ CommerceBanners: () => null }));
 vi.mock('../components/commerce-header-right', () => ({ CommerceHeaderRight: () => null }));

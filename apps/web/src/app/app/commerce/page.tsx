@@ -44,6 +44,7 @@ import { useLegacyModule } from "@/lib/api/legacy-modules";
 import { useCommerceShell, type UseCommerceShellReturn } from "./hooks/use-commerce-shell";
 import { useBillingWorkspace } from "./hooks/use-billing-workspace";
 import { useCommerceOverview } from "./hooks/use-commerce-overview";
+import { useCommerceStatsRead } from "./hooks/use-commerce-stats-read";
 import { useActionQueue } from "./hooks/use-action-queue";
 import { RevenueComposer } from "../finance/components/revenue-composer";
 import RecurringPanel from "./recurring/recurring-panel";
@@ -143,7 +144,13 @@ export default function CommercePage() {
 
   const shell = useCommerceShell();
   const billing = useBillingWorkspace();
-  const overview = useCommerceOverview(shell.invoices, shell.businessCurrency);
+  const overview = useCommerceOverview();
+  // FU-S3-02: the page's one stats read, for the KPI strip and the header chip: the server's figures or the state of
+  // the read, never a figure made in the browser. It reads again when a list's length changes (a new invoice).
+  const salesFigures = useCommerceStatsRead(
+    shell.businessId,
+    `${shell.invoices.length}|${shell.quotes.length}|${shell.products.length}`,
+  );
   const { checkLimit } = usePlan();
 
   // SALES-ORDERS-TAB: Sales > Orders is for a business that sells products, or
@@ -516,7 +523,7 @@ export default function CommercePage() {
             Products
           </Link>
           <CommerceQuickLauncher />
-          <CommerceHeaderRight revenuePulse={overview.revenuePulse} />
+          <CommerceHeaderRight read={salesFigures.read} stats={salesFigures.stats} />
           <RevenueActionMenu
             onNewInvoice={() => { billing.setTriggerNewInvoice((n: number) => n + 1); }}
             onNewQuote={() => { handleTabChange("quotes"); billing.setTriggerNewQuote((n: number) => n + 1); }}
@@ -538,11 +545,10 @@ export default function CommercePage() {
       }
       metricStrip={
         <CommerceKpiStrip
-          businessId={businessId}
-          invoices={invoices}
-          quotes={quotes}
-          products={shell.products}
-          currency={businessCurrency}
+          read={salesFigures.read}
+          stats={salesFigures.stats}
+          refreshing={salesFigures.refreshing}
+          onRetry={salesFigures.retry}
         />
       }
     >
