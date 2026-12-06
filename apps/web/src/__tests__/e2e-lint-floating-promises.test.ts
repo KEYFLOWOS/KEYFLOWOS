@@ -78,8 +78,13 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
           if (entry.name !== "node_modules") walk(full);
           continue;
         }
-        if (/\.[cm]?[jt]sx?$/.test(entry.name)) sources.push(path.relative(WEB, full));
-        readFileSync(full, "utf8")
+        if (!/\.[cm]?[jt]sx?$/.test(entry.name)) continue;
+        sources.push(path.relative(WEB, full));
+        const text = readFileSync(full, "utf8");
+        // ESLint trims a block comment before reading it, so `/*` or `/* eslint` may end its line: a block comment
+        // that opens with `eslint` anywhere in the file is an inline config or a block disable, never allowed.
+        if (/\/\*\s*eslint/.test(text)) directives.push(`${path.relative(WEB, full)}:0: block-comment eslint directive`);
+        text
           .split("\n")
           .forEach((line, i) => {
             if (directive.test(line)) directives.push(`${path.relative(WEB, full)}:${i + 1}: ${line.trim()}`);

@@ -30,6 +30,8 @@ export async function restricted(page: Page): Promise<void> {
   expect(loc).not.toBeVisible; // lint: no-restricted-syntax
   await expect.soft(loc).not.toBeVisible; // lint: no-restricted-syntax
   expect.soft(loc).toBeVisible; // lint: no-restricted-syntax
+  await expect(Promise.resolve(1)).resolves.not.toBe; // lint: no-restricted-syntax
+  expect.soft(Promise.resolve(1)).resolves.not.toBe; // lint: no-restricted-syntax
 
   // An expect whose failure is swallowed asserts nothing.
   await expect(loc).toBeVisible().catch(() => {}); // lint: no-restricted-syntax

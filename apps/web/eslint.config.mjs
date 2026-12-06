@@ -28,10 +28,11 @@ const inheritedTechDebtRules = {
 };
 
 // e2e selectors (FU-E2E-LINT-FLOATING-PROMISES): a member read on an expect chain
-// (`expect(x).m`, `expect.soft(x).m`, and the same after `.not`/`.resolves`), and a
+// (`expect(x).m`, `expect.soft(x).m`, and the same after up to two of `.not`, `.resolves`
+// and `.rejects`), and a
 // call that swallows a rejection (`.catch(f)`, or `.then(f, g)` with a handler).
 const ON_EXPECT =
-  ":matches([object.callee.name='expect'], [object.callee.object.name='expect'], [object.object.callee.name='expect'], [object.object.callee.object.name='expect'])";
+  ":matches([object.callee.name='expect'], [object.callee.object.name='expect'], [object.object.callee.name='expect'], [object.object.callee.object.name='expect'], [object.object.object.callee.name='expect'], [object.object.object.callee.object.name='expect'])";
 const SWALLOW =
   ":matches(CallExpression[callee.property.name='catch'], CallExpression[callee.property.name='then'][arguments.length>=2])";
 
