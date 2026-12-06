@@ -261,9 +261,10 @@ stays red.
    timeout) and remove the entry, and the test would be red for the wrong reason.
    Because both "documents" share one JS realm, and Node 22's global `BroadcastChannel` delivers between instances
    in the same thread, the old module copy would otherwise stay alive and answer the new document's ping. So the test
-   ends the old document explicitly. **Preferred:** the in-memory channel pair of test 7b (a test double of
-   `BroadcastChannel` installed with `vi.stubGlobal`, one registry per test, delivering at once), on which the first
-   document's endpoint is closed. **Alternative:** a test-only teardown exported by the D module (e.g.
+   ends the old document explicitly. **Preferred:** the in-memory channel pair of test 7b (the shared test helper: a test
+   double of `BroadcastChannel` installed with `vi.stubGlobal`, one registry per test, microtask delivery), on which
+   the first document's endpoint is closed. This file uses the same helper, so the same `afterEach` applies here:
+   close every endpoint opened in the case and restore the global. **Alternative:** a test-only teardown exported by the D module (e.g.
    `__endDocumentForTests()`), which closes that instance's channel and clears its in-memory tab id only. Either way
    the teardown clears in-memory state only: it **never touches `localStorage` or `sessionStorage` and never calls the
    report path**. If the export is used, it is a module export only, never attached to `window` or any other global,
@@ -292,22 +293,31 @@ stays red.
    `vi.advanceTimersByTimeAsync` yields to the real loop only once before firing the 500 ms wait, so with real channels
    a correct fix leaves (i) and (iii) red and lets (v) and (vi) pass vacuously (answers land after the decision). So
    7b uses an **in-memory channel pair**: a test double of `BroadcastChannel` installed with `vi.stubGlobal`, one
-   registry per test, that delivers each message to every other open endpoint of the same name synchronously (or in a
-   microtask) and honours `close()`. (Alternative: keep real channels and await real delivery, e.g. a `setImmediate`
-   loop until the answer is observed, before advancing timers.) This is not "stubbing away" the channel: the ping and
-   answer logic runs in full. Each case mints a **fresh tab id** (a fresh module instance per document), and
-   `afterEach` closes **every** channel endpoint opened in the case and restores the global.
+   registry per test, kept in **one shared test helper** used by both test files. Required behaviour of the double:
+   it delivers each message **in a microtask** (not synchronously) to every other open endpoint of the same name,
+   **skipping the sending endpoint**; it dispatches an event `{ data }` to both `onmessage` and every `'message'`
+   listener; it delivers a **structured clone** of the data (so a receiver cannot mutate the sender's object); and it
+   honours `close()` (a closed endpoint neither sends nor receives). The helper's `afterEach` closes **every** endpoint
+   opened in the case and restores the global (`vi.unstubAllGlobals()`; the web vitest config does not set
+   `unstubGlobals`). Real channels with a wait loop are not used: a `setImmediate` loop would work only when just
+   `setTimeout`, `clearTimeout` and `Date` are faked, and it gives no condition to wait on in the cases where no valid
+   answer comes. This is not "stubbing away" the channel: the ping and answer logic runs in full. Each case mints a
+   **fresh tab id** (a fresh module instance per document).
    Cases: (i) another live tab holds the entry's `tab` and answers: the entry is **not** reported; (ii) nobody answers
-   within the wait: it **is** reported; (iii) a duplicated tab (a second instance started while the first is alive, so
-   a new tab id and the first's entry in storage): the duplicate does **not** report the first's live write;
-   (iv) `BroadcastChannel` absent (`vi.stubGlobal("BroadcastChannel", undefined)` in this case only): the entry **is**
-   reported; (v) on the same setup as (i): a malformed answer, an answer for another tab id, or an answer of the wrong
-   shape is ignored and the entry **is** reported, with a **control** inside the case (a valid answer for the right tab
-   on the same setup suppresses the notice), so (v) cannot pass because answers arrive late; (vi) on the same setup as
-   (i): after a valid answer the entry is unchanged in storage (an answer never deletes or changes an entry);
-   (vii) a document does **not** answer a ping for another tab id (the pinged-side check: send a ping carrying a tab
-   id that is not the live document's own, observe no `alive` message on the channel). Because (v) and (vi) share
-   (i)'s setup, (i) passing proves answers arrive in time.
+   within the wait: it **is** reported, and **just before** the wait ends (advance to the wait minus 1 ms) no notice is
+   shown, so an implementation with no real wait fails; (iii) a duplicated tab (a second instance started while the
+   first is alive, so a new tab id and the first's entry in storage): the duplicate does **not** report the first's
+   live write; (iv) `BroadcastChannel` absent (`vi.stubGlobal("BroadcastChannel", undefined)` in this case only): the
+   entry **is** reported; (v) same harness and timing as (i), with answers posted by a **raw test endpoint** and **no
+   live D instance holding that tab id**: a malformed answer, an answer for another tab id, or an answer of the wrong
+   shape is ignored and the entry **is** reported, with a **control** inside the case (a valid answer for the right
+   tab, posted by the same raw endpoint at the same time, suppresses the notice), so (v) cannot pass because answers
+   arrive late, nor fail because a live D answered; (vi) same harness and timing, valid answer posted by a raw test
+   endpoint and no live D instance holding that tab id: after the answer the entry is unchanged in storage (an answer
+   never deletes or changes an entry); (vii) the pinged side: a raw test endpoint pings a tab id that is not the live
+   document's own and observes no `alive` message, with a **positive control** in the same case (a ping for the
+   document's own tab id does produce a valid `alive` answer). Because (v), (vi) and (vii) share (i)'s harness and
+   timing, (i) and the controls passing prove answers arrive in time.
 8. **Transport unit, `lib/__tests__/api-writes-in-flight.test.ts`:** for each counted transport, the count is 1 while
    the stubbed `fetch` is pending (including across the 401 refresh re-send) and 0 after it settles,
    rejects, throws or times out; a request refused by `unsendableRequest` never counts; `apiGet` never counts; an
@@ -520,3 +530,15 @@ member who chooses Leave gets the D notice on the next load.
 - Security MINOR-1: the in-memory channel pair is preferred for test 6. A teardown export, if used, is a module export
   only, never on `window` or any global, never called from app code, gated to the test environment, and does not
   touch storage.
+
+### Round 6 (2026-12-06, reviews of `6cfc84a8c`: both CONFIRMED with minors)
+
+- Correctness M1: 7b (v) and (vi) use the same harness and timing as (i), with answers posted by a raw test endpoint
+  and no live D instance holding that tab id.
+- Correctness M2: the in-memory pair delivers in a microtask, skips the sending endpoint, dispatches `{ data }` to
+  `onmessage` and `'message'` listeners, clones the data, and honours `close()`; the `setImmediate`-loop alternative
+  is dropped, with the reason.
+- Correctness M3: 7b (vii) has a positive control: a ping for the document's own tab id produces an answer.
+- Security M1: 7b (ii) asserts no notice just before the wait ends.
+- Security M2: the pair lives in one shared helper whose `afterEach` closes every endpoint and restores the global,
+  used by test 6's file too (the vitest config does not set `unstubGlobals`).
