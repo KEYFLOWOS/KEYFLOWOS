@@ -271,8 +271,10 @@ stays red.
    tree-shaken from the production bundle). Then `vi.resetModules()`, re-import, mount the notice host, and advance
    fake timers past the liveness wait (and still under 30 s). Expected: the "may not have been saved" notice
    shows once, as text, naming the product only if the current list holds it, and is cleared once dismissed; a write
-   that was answered leaves nothing behind. **The test must not delete or stub away `BroadcastChannel` to reach green**:
-   that would exercise only the absent-channel fallback (covered on its own in test 7b).
+   that was answered leaves nothing behind. **The test must not delete `BroadcastChannel`, nor replace it with anything that
+   skips the ping-and-answer logic, to reach green**: that would exercise only the absent-channel fallback (covered on
+   its own in test 7b (iv)). The in-memory channel pair of test 7b, installed with `vi.stubGlobal`, is allowed: it
+   delivers messages, honours `close()`, and the full liveness path still runs.
 7. **D scoping and purge (RED on main), `lib/__tests__/pending-writes.test.ts`:** an entry written for member A or
    business A is dropped unread when read as member B or business B; an expired entry is dropped; a malformed entry is
    dropped; `clearStoredBusinessId()`, `clearAdminSession()` and `selectBusiness(other)` each remove every entry (one
@@ -513,6 +515,8 @@ member who chooses Leave gets the D notice on the next load.
   stays under the 30 s write timeout. The teardown clears in-memory state only, never touches either storage, and
   never calls the report path.
 - Correctness MINOR-2: `afterEach` closes every channel endpoint, and each case mints a fresh tab id.
+- Consistency: test 6's rule now forbids deleting `BroadcastChannel` or replacing it with anything that skips the
+  ping-and-answer logic, and explicitly allows 7b's in-memory channel pair.
 - Security MINOR-1: the in-memory channel pair is preferred for test 6. A teardown export, if used, is a module export
   only, never on `window` or any global, never called from app code, gated to the test environment, and does not
   touch storage.
