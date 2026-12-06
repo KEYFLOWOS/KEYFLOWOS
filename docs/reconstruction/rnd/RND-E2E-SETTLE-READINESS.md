@@ -86,7 +86,6 @@ exist in all; most follow a web-first wait or an action and are out of scope (se
 | 17 | smoke "no KEY UI", `smoke.spec.ts:45` | `keyUiFindings()`; an absence (required under key-disabled) | false pass | `expectTodayLoaded` |
 | 18 | L5 Money in, `l-quick-sale.spec.ts:363-364` | `main.innerText()`; the 22.00 cash payment is a presence | spurious fail | `expectMoneyInLoaded`, then a `recorded-payment-row` visible (a quick sale's payment is listed among the recorded payments, `payments/page.tsx:833`) |
 | 19 | L `pickItem`, `l-quick-sale.spec.ts:165` (L1, L2, L3, L4, L5, L7) | `if (await search.count())` on the quick-sale form while it says "Loading…" (`commerce/quick-sale/page.tsx:122`) | branch: the search is not filled, the item's row may then not be listed (spurious) | the search box or the item's row visible |
-
 | 20 | D7 Sales, `d-quote-deposit.spec.ts:537-540` (on `16d4a9927`; classed "Retried" here at `:551` until FU-S3-03) | `main.innerText()` after an `expect.poll` for "a figure after Owed", its timeout swallowed by `.catch(() => {})` | spurious fail (revenue `TTD 0` against 400), and the owed check could pass off the browser's figure | the poll's predicate accepted the placeholder `TTD 0` and its timeout was swallowed, so it was never a wait for the loaded state (RND-SALES-KPI-STRIP-TRUTH 1.5). Fixed by FU-S3-03, not by this packet: `expectSalesFiguresLoaded` (the KPI strip's `data-state="loaded"`, the marker FU-S3-02 added, no tab skeleton left) and the strip read alone; D7's Today and Money > Overview reads wait with `expectTodayLoaded` and `expectMoneyOverviewLoaded` in place of the same poll |
 
 (Rows 10, 11 and 15 each cover several reads: H10 four screens, every I test and every K leg that opens Today. Row 20
@@ -126,7 +125,9 @@ G9 (`g-sell-online.spec.ts:807`, `door.all()` after `settle`) is the same class 
 - **Retried:** a read inside `expect.poll` or `expect(...).toPass` whose predicate rejects the loading and failed
   states (`a-start-business.spec.ts:316`, `i-today.spec.ts:310`, `:373`, and b-catalog's polls, at 169, 408, 419 and
   498 on `16d4a9927`: the `b-catalog.spec.ts:430` cited here before is not a poll; each polls for counts or rows that
-  the loading state does not draw). **Rule (FU-S3-03): a poll counts as Retried only when its predicate rejects the
+  the loading state does not draw; also its multi-line polls at 292 (the photo's address stored, through the API,
+  `""` rejected), 306 (the photo loaded, `complete` and a width above 0) and 537 (the line picker lists the kept
+  product exactly once, which the loading picker does not)). **Rule (FU-S3-03): a poll counts as Retried only when its predicate rejects the
   loading and failed states.** A poll whose predicate a placeholder satisfies returns on the placeholder, and a poll
   whose timeout is caught is not a failing wait: neither is a wait for the loaded state. `d-quote-deposit.spec.ts:551`
   was listed here and was neither (row 20). H1 (`h-money.spec.ts:304-307`, cited here before at 292) has the same

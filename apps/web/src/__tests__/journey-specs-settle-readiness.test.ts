@@ -464,7 +464,20 @@ function testSource(file: string, title: string): string {
   return next < 0 ? src.slice(start) : src.slice(start, next);
 }
 
+/**
+ * A branch in the sweep's Sales step: an `if (`, a ternary (spaced or not), `??`, `&&` or `||`. Not a regex group's
+ * `(?!`, `(?<!`, `(?:` (the `?` follows a `(`) nor optional chaining `?.`; so the step's own regexes do not match.
+ */
+const SWEEP_BRANCH = /\bif\s*\(|(?<!\()\?(?![.!=<:])|&&|\|\|/;
+
 describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (FU-S3-03)", () => {
+  it("the sweep's branch pin catches an if, a ternary spaced or not, ?? and short-circuits, and not a regex group or ?.", () => {
+    for (const branch of ["if (shown) check();", "const t = shown ? a : b;", "const t = shown?a:b;", "shown?await hero.innerText():\"\"", "const t = a ?? b;", "const t = a??b;", "shown && check()", "a || b"]) {
+      expect(SWEEP_BRANCH.test(branch), branch).toBe(true);
+    }
+    for (const fine of ["/TTD 400(?![.,\\d])/i", "/(?<!\\d)0%/", "/(?:a|b)/", "x?.y", "x!.y"]) expect(SWEEP_BRANCH.test(fine), fine).toBe(false);
+  });
+
   it("D7 waits for each screen's own loaded state (Sales' strip, Today, Money > Overview) and reads Sales off the strip alone; no poll, no catch", () => {
     const d7 = testSource("d-quote-deposit.spec.ts", "D7 ");
     // The old wait polled for "a figure after Owed", which the placeholder "TTD 0" is, and swallowed its timeout.
@@ -490,7 +503,7 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
     expect(step).toMatch(/await page\.goto\("\/app\/commerce"\);\s*await expectSalesFiguresLoaded\(page\);/);
     expect(step, "no fixed delay in the Sales step").not.toMatch(/settle\(|waitForTimeout/);
     expect(step, "nothing caught").not.toMatch(SWALLOW);
-    expect(step, "no branch can skip the hero's checks (a Snapshot still loading skipped them)").not.toMatch(/\bif\s*\(|\s\?\s|&&|\|\|/);
+    expect(step, "no branch can skip the hero's checks (a Snapshot still loading skipped them)").not.toMatch(SWEEP_BRANCH);
     expect(step, "never all of main: the chip's figure could satisfy the hero's checks (round 2, B3)").not.toMatch(/locator\("main"\)(\.first\(\))?\.innerText\(\)|mainText\(/);
     expect(step).toMatch(/getByTestId\("commerce-kpi-strip"\)\.innerText\(\)/);
     const hero = waitAt(step, /^hero\s*,/, ".toBeVisible()");
