@@ -38,6 +38,12 @@ import { test as plain, type APIRequestContext, type Page } from "@playwright/te
  *   (/app/bookings?tab=catalog); a control clipped out of view by an overflow ancestor (KEY chat's off-canvas "New
  *   chat") is not counted. The check's own guarantees run without a server (@harness, below).
  *
+ * V1-FU-WEB-SHELL-ROOT-SCROLL (FU-S2-03; docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md, section 5.1 step 5): the
+ * app shell's root never scrolls; the page scrolls in data-scroll-root. On each page, once the scroll root is scrolled to
+ * its end, the shell root (the scroll root's ancestor that clips its overflow and is the screen's height) has not
+ * scrolled and has nothing to scroll: its scrollTop is 0 and its scrollHeight equals its clientHeight. Business mode of
+ * the profile is checked at both widths by e2e/sweep-profile-save.spec.ts.
+ *
  * The social OAuth callback's centring (R1 NIT) is pinned in jsdom
  * (app/app/social/oauth/[platform]/callback/__tests__/callback-centred.test.tsx): the page sits behind the dormant
  * Content Scheduler gate (social/layout.tsx), so in this app a browser never reaches it.
@@ -69,7 +75,9 @@ async function post<T>(request: APIRequestContext, owner: Tenant, path: string, 
 /** How far above the bar's top the lowest control must end (R2: flush is not clear). */
 const MARGIN = 8;
 
-type Clearance = { navTop: number | null; lowest: number | null; what: string; scrollable: boolean; errorShown: boolean };
+/** The app shell's root: how far it can scroll and has scrolled (null when there is no such root). */
+type ShellRoot = { scrollTop: number; scrollHeight: number; clientHeight: number } | null;
+type Clearance = { navTop: number | null; lowest: number | null; what: string; scrollable: boolean; errorShown: boolean; shell: ShellRoot };
 
 /**
  * Run in the page: the page's lowest visible control and the bottom navigation's top, after the scroll root is scrolled
@@ -80,9 +88,17 @@ async function measure(): Promise<Clearance> {
   const root = document.querySelector<HTMLElement>('[data-scroll-root="app"]');
   const nav = document.querySelector<HTMLElement>('nav[aria-label="Mobile navigation"]');
   const errorShown = Array.from(document.querySelectorAll('[role="alert"]')).some((el) => /something went wrong/i.test(el.textContent ?? ""));
-  if (!root || !nav) return { navTop: null, lowest: null, what: "no scroll root or bottom navigation", scrollable: false, errorShown };
+  if (!root || !nav) return { navTop: null, lowest: null, what: "no scroll root or bottom navigation", scrollable: false, errorShown, shell: null };
   root.scrollTop = root.scrollHeight;
   await new Promise((r) => setTimeout(r, 400));
+  let shell: ShellRoot = null;
+  for (let n = root.parentElement; n; n = n.parentElement) {
+    const overflowY = getComputedStyle(n).overflowY;
+    if ((overflowY === "hidden" || overflowY === "clip") && n.clientHeight === window.innerHeight) {
+      shell = { scrollTop: n.scrollTop, scrollHeight: n.scrollHeight, clientHeight: n.clientHeight };
+      break;
+    }
+  }
   const floating = (el: Element) => {
     for (let n: Element | null = el; n && n !== root; n = n.parentElement) {
       const pos = getComputedStyle(n).position;
@@ -111,7 +127,7 @@ async function measure(): Promise<Clearance> {
       what = `${el.tagName.toLowerCase()} "${((el as HTMLElement).innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40)}"`;
     }
   }
-  return { navTop: nav.getBoundingClientRect().top, lowest, what, scrollable: root.scrollHeight > root.clientHeight, errorShown };
+  return { navTop: nav.getBoundingClientRect().top, lowest, what, scrollable: root.scrollHeight > root.clientHeight, errorShown, shell };
 }
 const clearance = (page: Page) => page.evaluate(measure);
 
@@ -132,6 +148,14 @@ function unprovenBy(path: string, landed: URL, c: Clearance, mustScroll: boolean
 const underBar = (path: string, c: Clearance) =>
   c.lowest !== null && c.navTop !== null && c.lowest > c.navTop - MARGIN ? [`${path}: ${c.what} ends at ${Math.round(c.lowest)}, the bar at ${Math.round(c.navTop)} (needs ${MARGIN}px)`] : [];
 
+/** V1-FU-WEB-SHELL-ROOT-SCROLL: a page on which the shell root is missing, has scrolled, or has overflow to scroll. */
+const shellMoved = (path: string, c: Clearance) =>
+  c.shell === null
+    ? [`${path}: no shell root (an ancestor of the scroll root that clips its overflow and is the screen's height)`]
+    : c.shell.scrollTop !== 0 || c.shell.scrollHeight !== c.shell.clientHeight
+      ? [`${path}: the shell root's scrollTop is ${c.shell.scrollTop} and its scrollHeight ${c.shell.scrollHeight} against its clientHeight ${c.shell.clientHeight}`]
+      : [];
+
 /** The pages, with the contact's timeline and an expense seeded for this tenant. */
 async function seededPages(request: APIRequestContext, owner: Tenant) {
   const contact = await post<{ id: string }>(request, owner, `/crm/businesses/${owner.businessId}/contacts`, { firstName: "Keisha", lastName: "Clearance" });
@@ -150,20 +174,23 @@ async function sweep(page: Page, pages: Array<{ path: string; mustScroll: boolea
   const covered: string[] = [];
   const unproven: string[] = [];
   const measured: string[] = [];
+  const moved: string[] = [];
   for (const { path, mustScroll } of pages) {
     await page.goto(path);
     await settle(page, 1_500);
     const landed = new URL(page.url());
     const c = await clearance(page);
     expect(c.navTop, `${path}: the bottom navigation and the scroll root are there`).not.toBeNull();
-    measured.push(`${path}: at ${landed.pathname}${landed.search}, lowest ${c.what} at ${c.lowest === null ? "none" : Math.round(c.lowest)}, nav at ${Math.round(c.navTop ?? 0)}, scrollable ${c.scrollable}${c.errorShown ? ", ERROR BOUNDARY" : ""}`);
+    measured.push(`${path}: at ${landed.pathname}${landed.search}, lowest ${c.what} at ${c.lowest === null ? "none" : Math.round(c.lowest)}, nav at ${Math.round(c.navTop ?? 0)}, scrollable ${c.scrollable}${c.errorShown ? ", ERROR BOUNDARY" : ""}, shell root ${c.shell ? `${c.shell.scrollTop} of ${c.shell.scrollHeight}/${c.shell.clientHeight}` : "none"}`);
     unproven.push(...unprovenBy(path, landed, c, mustScroll));
     covered.push(...underBar(path, c));
+    moved.push(...shellMoved(path, c));
   }
   test.info().annotations.push({ type: `clearance${insetLabel}`, description: measured.join("\n") });
   console.log(`clearance${insetLabel}\n${measured.join("\n")}`);
   expect(unproven, "pages that measured nothing (wrong page, an error page, no control, or too short to test the bar)").toEqual([]);
   expect(covered, `pages whose last control is not ${MARGIN}px clear of the bottom navigation`).toEqual([]);
+  expect(moved, "pages on which the shell root scrolled or can scroll (V1-FU-WEB-SHELL-ROOT-SCROLL)").toEqual([]);
 }
 
 test.describe("on a phone, each page's last control can be scrolled clear of the bottom navigation (FU-SHELL-BOTTOM-PADDING, D-319 Q46)", () => {
@@ -215,7 +242,7 @@ plain.describe("the clearance check itself (R2)", { tag: "@harness" }, () => {
   });
 
   plain("a page that lost the query it was asked with is not the page", () => {
-    const c: Clearance = { navTop: 734, lowest: 600, what: "button", scrollable: true, errorShown: false };
+    const c: Clearance = { navTop: 734, lowest: 600, what: "button", scrollable: true, errorShown: false, shell: null };
     expect(unprovenBy("/app/bookings?tab=catalog", new URL("http://localhost/app/bookings"), c, true)).toEqual(["/app/bookings?tab=catalog: landed without tab=catalog"]);
     expect(unprovenBy("/app/bookings?tab=catalog", new URL("http://localhost/app/bookings?tab=catalog"), c, true)).toEqual([]);
   });
