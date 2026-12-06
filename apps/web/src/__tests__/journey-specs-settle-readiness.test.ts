@@ -148,7 +148,14 @@ function beforeRead(file: string, read: string): string {
 
 // ── the readiness helpers ──
 
-const HELPERS = ["expectTodayLoaded", "expectStorePageLoaded", "expectMoneyOverviewLoaded", "expectMoneyInLoaded", "expectYourPageLoaded"];
+const HELPERS = [
+  "expectTodayLoaded",
+  "expectStorePageLoaded",
+  "expectMoneyOverviewLoaded",
+  "expectMoneyInLoaded",
+  "expectYourPageLoaded",
+  "expectQuotesTabLoaded",
+];
 
 describe("journey-helpers.ts readiness helpers wait web-first and fail when the screen never loads", () => {
   for (const name of HELPERS) {
@@ -223,6 +230,15 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     expect(waitAt(body, /^\s*main\.getByRole\("tab",\s*\{\s*name:\s*doors\s*\}\)\.or\(main\.getByRole\("button",\s*\{\s*name:\s*doors\s*\}\)\)/, ".toBeVisible()")).toBeGreaterThanOrEqual(0);
   });
 
+  it("expectQuotesTabLoaded waits for the Quotes toolbar's Search quotes box, then for no exact 'Loading' status in main", () => {
+    const body = helper("expectQuotesTabLoaded");
+    expect(body).toMatch(/const main = page\.locator\("main"\)\.first\(\);/);
+    const drawn = waitAt(body, /^main\.getByRole\("textbox",\s*\{\s*name:\s*"Search quotes",\s*exact:\s*true\s*\}\)/, ".toBeVisible()");
+    const skeleton = waitAt(body, /^main\.getByRole\("status",\s*\{\s*name:\s*"Loading",\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)");
+    expect(drawn, "the toolbar is drawn").toBeGreaterThanOrEqual(0);
+    expect(skeleton, "an absence alone passes before the page is drawn").toBeGreaterThan(drawn);
+  });
+
   it("settle() is unchanged: networkidle plus its fixed wait, the readiness lives in the steps", () => {
     const body = helper("settle");
     expect(body).toMatch(/waitForLoadState\("networkidle"/);
@@ -250,6 +266,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
     ],
   },
   { id: "C7 trash's Contacts filter (branch)", file: "c-customer.spec.ts", read: "if (await contacts.count()) await contacts.first().click();", wait: /await expect\(contacts\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^contacts\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
+  { id: "B3 and D1 openNewQuoteSheet (branch on the panel's New Quote)", file: "journey-helpers.ts", read: "(await panelNewQuote.count()) > 0", wait: /await expectQuotesTabLoaded\(page\)/ },
   { id: "D rowOf (branch on a structural row)", file: "d-quote-deposit.spec.ts", read: "if (await structural.count()) return structural.last();", wait: /await expect\(page\.getByText\(text\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^page\.getByText\(text\)/, ".toBeVisible()"]] },
   { id: "F1 Your page shares /book/<slug> (branch, and an absence)", file: "f-bookings.spec.ts", read: "if (await share.count()) {", wait: /await expectYourPageLoaded\(page\)/ },
   { id: "G1 the store's cards (counted)", file: "g-sell-online.spec.ts", read: "const cards = await cardTexts(shop, product.name);", wait: /await expectStorePageLoaded\(shop\)/ },
@@ -330,6 +347,8 @@ const APP_MARKERS: Array<{ helper: string; file: string; marker: string }> = [
   { helper: "expectMoneyInLoaded", file: "app/app/payments/page.tsx", marker: "Loading payments…" },
   { helper: "expectMoneyInLoaded", file: "app/app/payments/page.tsx", marker: "Reading payment claims…" },
   { helper: "H3 and L5", file: "app/app/payments/page.tsx", marker: 'data-testid="recorded-payment-row"' },
+  { helper: "expectQuotesTabLoaded", file: "app/app/commerce/quotes/quotes-panel.tsx", marker: 'aria-label="Search quotes"' },
+  { helper: "expectQuotesTabLoaded", file: "app/app/commerce/components/tab-frame.tsx", marker: 'role="status" aria-label="Loading"' },
 ];
 
 describe("each readiness marker is still drawn by the app (an app rename cannot make a check vacuous)", () => {
@@ -339,4 +358,72 @@ describe("each readiness marker is still drawn by the app (an app rename cannot 
       expect(src.includes(marker), `${file} no longer has ${JSON.stringify(marker)}: update ${name} and this list together`).toBe(true);
     });
   }
+});
+
+// ── a fallback door to the New Quote sheet is the page's own, never the app shell's (FU-QES-JOURNEY-D1-PHONE-RACE) ──
+
+/**
+ * Every `getByRole("button", { ... })` in `src` whose name is exactly "New" (`name: "New"` with `exact: true`, or
+ * `/^new$/i`), with the receiver it is called on. The app shell's New is the header button (never named exactly "New")
+ * and, on the phone, the bottom bar's (exactly "New", outside main), so a page-wide exact "New" presses a different
+ * control per project and per load phase: on the phone, while the page is loading, the bottom bar's, whose menu has no
+ * New quote and whose click-catcher covers the page (RND-QES-JOURNEY-D1-PHONE-RACE).
+ */
+function exactNewButtons(src: string): Array<{ receiver: string; call: string }> {
+  const found: Array<{ receiver: string; call: string }> = [];
+  for (const m of src.matchAll(/([\w$.()]*?)\.getByRole\(\s*["']button["']\s*,\s*\{([^}]*)\}/g)) {
+    const options = m[2];
+    const exactName = /\bname:\s*["']New["']/.test(options) && /\bexact:\s*true\b/.test(options);
+    if (exactName || /\bname:\s*\/\^new\$\/i/.test(options)) found.push({ receiver: m[1], call: m[0] });
+  }
+  return found;
+}
+
+/** A receiver that is the whole page, not a container locator: `page`, `shop`, `p`, `x.page()`, `this.page`. */
+const PAGE_RECEIVER = /(^|\.)(page|shop|p)$|\.page\(\)$/;
+
+describe("a button named exactly New is looked up in a container, never page-wide", () => {
+  const files = fs.readdirSync(JOURNEYS).filter((f) => f.endsWith(".ts"));
+
+  it("the rule sees the exact New calls (openNewQuoteSheet's Sales New, in main)", () => {
+    const calls = exactNewButtons(code("journey-helpers.ts"));
+    expect(calls.map((c) => c.receiver)).toEqual(["main"]);
+    expect(exactNewButtons('page.getByRole("button", { name: "New", exact: true })').map((c) => c.receiver)).toEqual(["page"]);
+    expect(exactNewButtons("page.getByRole('button', { exact: true, name: 'New' })").map((c) => c.receiver)).toEqual(["page"]);
+    expect(exactNewButtons('scope.page().getByRole("button", { name: /^new$/i })').map((c) => c.receiver)).toEqual(["scope.page()"]);
+    expect(exactNewButtons('page.getByRole("button", { name: /^new\\b/i })')).toEqual([]);
+    for (const receiver of ["page", "shop", "p", "scope.page()", "this.page"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(true);
+    for (const receiver of ["main", "header", "sheet", "page.locator(\"main\").first()"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(false);
+  });
+
+  for (const file of files) {
+    it(`${file}: no page-wide button named exactly New`, () => {
+      const pageWide = exactNewButtons(code(file)).filter((c) => !c.receiver || PAGE_RECEIVER.test(c.receiver));
+      expect(pageWide.map((c) => c.call), `${file}: look the page's own New up in its container (main, its header)`).toEqual([]);
+    });
+  }
+
+  it("openNewQuoteSheet's fallback asserts one Sales New in main before it presses it, and both doors go through press()", () => {
+    const body = helper("openNewQuoteSheet");
+    expect(body).toMatch(/const salesNew = main\.getByRole\("button", \{ name: "New", exact: true \}\);/);
+    const one = waitAt(body, /^salesNew\s*,/, ".toHaveCount(1)");
+    expect(one, "the Sales New is unique in main").toBeGreaterThanOrEqual(0);
+    expect(body.indexOf("await press(salesNew,"), "it is pressed once found unique").toBeGreaterThan(one);
+    expect(body).toMatch(/await press\(panelNewQuote\.first\(\),/);
+    expect(body).toMatch(/await press\(main\.getByRole\("button", \{ name: \/\^new quote\\b\/i \}\)/);
+    expect(body).toMatch(/test\.info\(\)\.annotations\.push\(\{ type: "new-quote-door", description: door \}\)/);
+    expect(body).not.toMatch(SWALLOW);
+    expect(body).not.toMatch(UNAWAITED_EXPECT);
+    expect(body).not.toMatch(/\.click\(|waitForTimeout|menuitem/);
+  });
+
+  it("D1 (KEY on and off) opens New quote from the panel's own door; B3 uses the same opener", () => {
+    const d = code("d-quote-deposit.spec.ts");
+    const doors = [...d.matchAll(/await openNewQuoteSheet\(page\);\s*expect\(door, [^)]*\)\.toBe\("panel"\);/g)];
+    expect(doors, "both D1 tests assert the panel door").toHaveLength(2);
+    expect(d).not.toMatch(/async function openNewQuote\b/);
+    const b = code("b-catalog.spec.ts");
+    expect(b).toMatch(/await openNewQuoteSheet\(page\);/);
+    expect(b).not.toMatch(/async function openNewQuote\b/);
+  });
 });

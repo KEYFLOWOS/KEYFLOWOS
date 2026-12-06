@@ -4,7 +4,8 @@ import {
   API_URL,
   RUN,
   anonymousContext,
-  coveredButtonFindings,
+  openNewQuoteSheet,
+  press,
   signedInContext,
   expectStorePageLoaded,
   settle,
@@ -91,13 +92,6 @@ function rowsOf<T = Record<string, unknown>>(body: unknown, ...keys: string[]): 
   const b = body as Record<string, unknown>;
   for (const k of [...keys, "data", "items", "results"]) if (Array.isArray(b?.[k])) return b[k] as T[];
   return [];
-}
-
-/** Presses a primary button, failing with what covers it when something does. */
-async function press(button: Locator, what: string): Promise<void> {
-  await expect(button, what).toBeVisible();
-  expect(await coveredButtonFindings([{ what, locator: button }]), `${what} can be pressed`).toEqual([]);
-  await button.click();
 }
 
 const stamp = () => `${Date.now().toString(36).slice(-5)}${Math.floor(Math.random() * 1e3)}`;
@@ -202,23 +196,6 @@ async function pickerCount(scope: Locator, name: string): Promise<{ count: numbe
 
 /** The labelled field of a form, whichever control it is. */
 const field = (scope: Locator, label: RegExp) => scope.getByLabel(label).first();
-
-/**
- * Opens the New Quote sheet from Sales > Quotes: its "New Quote" button, or
- * the Sales "New" menu's "New quote". /app/commerce?tab=pipeline&view=quotes
- * is the Quotes door today and lands on Sales > Quotes after MOUNT-QUOTES.
- */
-async function openNewQuote(page: Page): Promise<void> {
-  await page.goto("/app/commerce?tab=pipeline&view=quotes");
-  await settle(page, 1_000);
-  const direct = page.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
-  if (await direct.count()) {
-    await direct.first().click();
-    return;
-  }
-  await page.getByRole("button", { name: "New", exact: true }).filter({ visible: true }).first().click();
-  await page.getByRole("menuitem", { name: /new quote/i }).or(page.getByRole("button", { name: /new quote/i })).filter({ visible: true }).first().click();
-}
 
 /** Opens Sales > Products (CATALOG-1). */
 async function openProducts(page: Page): Promise<void> {
@@ -436,7 +413,7 @@ test.describe("journey B: set up what I sell", () => {
     });
 
     await test.step("New quote: the line picker lists each once", async () => {
-      await openNewQuote(page);
+      await openNewQuoteSheet(page);
       const sheet = page.getByRole("dialog", { name: /new quote/i });
       await expect(sheet).toBeVisible();
       await expect.poll(async () => (await pickerCount(sheet, product.name)).choices.length, { message: "the quote line picker loads" }).toBeGreaterThan(1);

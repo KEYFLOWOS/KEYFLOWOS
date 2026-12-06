@@ -1057,3 +1057,54 @@ export async function expectYourPageLoaded(page: Page): Promise<void> {
     "Your page has loaded (its doors)",
   ).toBeVisible();
 }
+
+/**
+ * Sales > Quotes has loaded: the Quotes panel's toolbar is drawn (its "Search quotes" box, quotes-panel.tsx) and no
+ * tab skeleton is left in main (TabFrame's role="status" "Loading", tab-frame.tsx). Exact names: a substring "Loading"
+ * would also match "Loading overview" and the other statuses.
+ */
+export async function expectQuotesTabLoaded(page: Page): Promise<void> {
+  const main = page.locator("main").first();
+  await expect(main.getByRole("textbox", { name: "Search quotes", exact: true }), "Sales > Quotes has loaded (its Search quotes box)").toBeVisible();
+  await expect(main.getByRole("status", { name: "Loading", exact: true }), "Sales > Quotes has loaded: no loading skeleton left").toHaveCount(0);
+}
+
+// ── shared doors ──
+
+/** Presses a primary button, failing with what covers it when something does (journey F's rule holds everywhere). */
+export async function press(button: Locator, what: string): Promise<void> {
+  await expect(button, what).toBeVisible();
+  expect(await coveredButtonFindings([{ what, locator: button }]), `${what} can be pressed`).toEqual([]);
+  await button.click();
+}
+
+/** Which door opened the New Quote sheet: the Quotes panel's own New Quote, or the Sales page's New menu. */
+export type NewQuoteDoor = "panel" | "sales-menu";
+
+/**
+ * Opens the New Quote sheet from Sales > Quotes (FU-QES-JOURNEY-D1-PHONE-RACE). It waits for the Quotes tab to have
+ * loaded, then reads once: the panel's New Quote when the toolbar has one, else the Sales page's own New (the one
+ * button in main named exactly "New") and its New Quote item. Never the app shell's New (the header's, never named
+ * exactly "New", or the phone bottom bar's, outside main): its menu has no New quote and its click-catcher covers the
+ * page. Both doors go through press(), so a cover is named, not retried into a timeout. The door taken is returned
+ * and recorded as a "new-quote-door" annotation, so a silent switch shows.
+ */
+export async function openNewQuoteSheet(page: Page): Promise<{ sheet: Locator; door: NewQuoteDoor }> {
+  await page.goto("/app/commerce?tab=pipeline&view=quotes");
+  await settle(page, 1_000);
+  await expectQuotesTabLoaded(page);
+  const main = page.locator("main").first();
+  const panelNewQuote = main.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
+  const door: NewQuoteDoor = (await panelNewQuote.count()) > 0 ? "panel" : "sales-menu";
+  test.info().annotations.push({ type: "new-quote-door", description: door });
+  if (door === "panel") await press(panelNewQuote.first(), "Sales > Quotes' New Quote");
+  else {
+    const salesNew = main.getByRole("button", { name: "New", exact: true });
+    await expect(salesNew, "the Sales page offers exactly one New of its own").toHaveCount(1);
+    await press(salesNew, "the Sales page's New");
+    await press(main.getByRole("button", { name: /^new quote\b/i }).filter({ visible: true }).first(), "the Sales New menu's New Quote");
+  }
+  const sheet = page.getByRole("dialog", { name: /new quote/i });
+  await expect(sheet, "the New quote sheet opens").toBeVisible();
+  return { sheet, door };
+}
