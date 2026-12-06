@@ -219,6 +219,14 @@ desktop.
   `/^Loading\b.*(\.\.\.|…)$/` to `/^Loading\b.*…$/` (T11), which would pass at once on the contact tabs that draw
   "Loading notes..." with three dots. The guard now orders those three pairs and pins C6's whole regex literal.
   Guard only; no stack run.
+- **Guard mutations (round 9).** Each, made alone, fails the guard (1 failed, 47 passed): a helper wait moved to
+  another receiver, `today-unavailable`, "Checking what is due…" and "Could not load what is due" scoped to
+  `needsYou` (N1 to N3; the notice and the Due panel sit outside it, so each wait would pass on the error),
+  `command-queue-unavailable` and the KEY-settled marker scoped to `needsYou`, the store page's heading waits on
+  `page` instead of `shop`, Overview's failed-reads banner and Money in's claims line scoped to a tab panel; and
+  the two Due waits moved above the Needs you wait (N4). Every helper wait's subject is now pinned from its
+  receiver (`main.`, `needsYou.` or `shop.`), and the Due waits are ordered after Today is drawn. Guard only; no
+  stack run.
 
 ## Options
 
@@ -348,13 +356,16 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   before it.
 - N17: matcher text planted inside a template literal (or other string) right after an `expect(…)`'s closing
   parenthesis is not told apart from a real matcher call: deliberate sabotage.
+- N18: `const e = expect(x); await e.toBeVisible();` is a false red (the `expect(…)` has no matcher right after it).
+  The specs do not use this form, and in helpers the awaited-expect check bans it anyway.
 - N19: a wait whose subject appears twice in a helper is pinned by its first call only. The second
   `command-queue-unavailable` wait in `expectTodayLoaded` (after the Refresh wait) is therefore unpinned: swapping its
   matcher passes the guard. It is redundant at runtime, because a queue error replaces the component that owns the
   enabled Refresh button, so the Refresh wait before it already fails.
 - N20: a `;` inside C6's wait message makes the guard fail although nothing is wrong (loud, not silent).
-- N18: `const e = expect(x); await e.toBeVisible();` is a false red (the `expect(…)` has no matcher right after it).
-  The specs do not use this form, and in helpers the awaited-expect check bans it anyway.
+- N21: at step level, a wait re-scoped to another landmark (C6's loading or alert wait to a tab panel, H3's row to
+  an `aside`) is not caught: step subjects are pinned by their locator, not their receiver. Left to
+  FU-E2E-LINT-FLOATING-PROMISES with the other classes a regex guard cannot close.
 - At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,
   and G1's and smoke's short-circuits, are legitimate).
 - R3: a named async arrow defined in a step and called without `await` (`const w = async () => { await

@@ -171,26 +171,25 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     expect(body).toMatch(/const needsYou = main\.getByRole\("region",\s*\{\s*name:\s*\/\^needs you\$\/i\s*\}\);/);
     const drawn = waitAt(body, /^needsYou\s*,/, ".toBeVisible()");
     const answered = waitAt(body, /^needsYou\.getByText\("Loading…",\s*\{\s*exact:\s*true\s*\}\)/, ".toHaveCount(0)");
-    const unavailable = waitAt(body, /getByTestId\("today-unavailable"\)/, ".toHaveCount(0)");
+    const unavailable = waitAt(body, /^main\.getByTestId\("today-unavailable"\)/, ".toHaveCount(0)");
     expect(drawn, "the Needs you block is drawn").toBeGreaterThanOrEqual(0);
     expect(answered, "Today's read has answered, once Needs you is drawn").toBeGreaterThan(drawn);
     expect(unavailable, "a failed GET .../today is rejected once the read has answered").toBeGreaterThan(answered);
-    const checking = waitAt(body, /getByText\("Checking what is due…"/, ".toHaveCount(0)");
-    expect(waitAt(body, /getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
+    const checking = waitAt(body, /^main\.getByText\("Checking what is due…"/, ".toHaveCount(0)");
+    expect(checking, "Due this week has answered, once Today is drawn").toBeGreaterThan(drawn);
+    expect(waitAt(body, /^main\.getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
     const refresh = waitAt(body, /^needsYou\.getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)/, ".toBeVisible()");
     expect(refresh, "the queue's Refresh is disabled while its read is out").toBeGreaterThanOrEqual(0);
-    const queueError = waitAt(body, /getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
+    const queueError = waitAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
     expect(queueError, "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeGreaterThanOrEqual(0);
     expect(queueError).toBeLessThan(refresh);
-    expect(waitAt(body, /getByText\("Checking what is due…"/, ".toHaveCount(0)")).toBeGreaterThanOrEqual(0);
-    expect(waitAt(body, /getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)")).toBeGreaterThanOrEqual(0);
-    expect(waitAt(body, /\[data-key-read="settled"\]/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
+            expect(waitAt(body, /^main\.locator\('\[data-key-read="settled"\]'\)/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
   });
 
   it("expectStorePageLoaded waits for the page's h1, then rejects the error boundary, not-found and offline h1s", () => {
     const body = helper("expectStorePageLoaded");
-    const drawn = waitAt(body, /getByRole\("heading",\s*\{\s*level:\s*1\s*\}\)\.first\(\)/, ".toBeVisible()");
-    const notError = waitAt(body, /getByRole\("heading",\s*\{\s*level:\s*1,\s*name:\s*STORE_PAGE_NOT_LOADED\s*\}\)/, ".toHaveCount(0)");
+    const drawn = waitAt(body, /^shop\.getByRole\("heading",\s*\{\s*level:\s*1\s*\}\)\.first\(\)/, ".toBeVisible()");
+    const notError = waitAt(body, /^\s*shop\.getByRole\("heading",\s*\{\s*level:\s*1,\s*name:\s*STORE_PAGE_NOT_LOADED\s*\}\)/, ".toHaveCount(0)");
     expect(drawn).toBeGreaterThanOrEqual(0);
     expect(notError, "an absence alone passes on the loading screen").toBeGreaterThan(drawn);
     const constant = code("journey-helpers.ts").match(/export const STORE_PAGE_NOT_LOADED = \/(.*)\/i;/);
@@ -201,17 +200,17 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
 
   it("expectMoneyOverviewLoaded waits for the Cash Balance tile and rejects the failed-read banner", () => {
     const body = helper("expectMoneyOverviewLoaded");
-    const tile = waitAt(body, /getByText\(\/\^cash balance\$\/i\)\.first\(\)/, ".toBeVisible()");
-    const banner = waitAt(body, /getByText\(\/\^Some data failed to load:\/\)/, ".toHaveCount(0)");
+    const tile = waitAt(body, /^main\.getByText\(\/\^cash balance\$\/i\)\.first\(\)/, ".toBeVisible()");
+    const banner = waitAt(body, /^main\.getByText\(\/\^Some data failed to load:\/\)/, ".toHaveCount(0)");
     expect(tile).toBeGreaterThanOrEqual(0);
     expect(banner, "the banner is checked once the tile is drawn").toBeGreaterThan(tile);
   });
 
   it("expectMoneyInLoaded waits for the page (its tab) before it waits for 'Loading payments…' and 'Reading payment claims…' to go", () => {
     const body = helper("expectMoneyInLoaded");
-    const drawn = waitAt(body, /getByRole\("tab",\s*\{\s*name:\s*\/\^recent activity\/i\s*\}\)/, ".toBeVisible()");
-    const answered = waitAt(body, /getByText\("Loading payments…"/, ".toHaveCount(0)");
-    const claims = waitAt(body, /getByText\("Reading payment claims…"/, ".toHaveCount(0)");
+    const drawn = waitAt(body, /^main\.getByRole\("tab",\s*\{\s*name:\s*\/\^recent activity\/i\s*\}\)/, ".toBeVisible()");
+    const answered = waitAt(body, /^main\.getByText\("Loading payments…"/, ".toHaveCount(0)");
+    const claims = waitAt(body, /^main\.getByText\("Reading payment claims…"/, ".toHaveCount(0)");
     expect(drawn).toBeGreaterThanOrEqual(0);
     expect(answered, "an absence alone passes before the page is drawn").toBeGreaterThan(drawn);
     expect(claims, "the claims read is waited for, after the page is drawn").toBeGreaterThan(drawn);
