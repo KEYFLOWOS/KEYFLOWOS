@@ -2214,6 +2214,84 @@
    "blocked_by": [],
    "next_action": "none: merged",
    "since": "2026-12-06"
+  },
+  {
+   "id": "V1-DOCS-P49",
+   "title": "Docs wave P49: #515 and #516 merged; step-2 sweep follow-ups; two R&D records done (FU-QES-JOURNEY-D1-PHONE-RACE, FU-PRODUCT-FORM-LEAVE-WHILE-SAVING); P48 review minors; ledger and state",
+   "lane": "docs",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p49",
+   "head": "74a04991a",
+   "evidence": [
+    "reviews CONFIRMED by both lenses at 74a04991a (wave record .agent-control/waves/v1-docs-p49.yaml); RETURN #273 7452337702; PR #517, merge 7bdc446c0 (2026-12-06T05:48Z). Their non-blocking notes are carried in docs wave P50 as FU-DOCS-P49-REVIEW-NOTES, FU-NEXT-MERGED-UNCOUNTED-READY and the FU-ATTACHED-ASSETS-DRIVE-REVIEW note"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged",
+   "since": "2026-12-06"
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "title": "Let the LOW_RUNWAY action detail wrap at phone width in the Money ActionList (the Finance overview half; the revenue actions tab half left the packet when it was shrunk)",
+   "lane": "web",
+   "priority": "P3",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/w11-web-action-detail-wrap",
+   "head": "92653317a",
+   "evidence": [
+    "RED ea3827632 (action-list-detail-wraps.test.tsx, ADW-01 fails on main), fix 92653317a (the detail wraps; the text column is flex-1 min-w-0; the title keeps truncate); correctness and security CONFIRMED at 92653317a; RETURN #273 7452416773",
+    "merged in wave w11-web-action-detail-wrap, PR #518, merge 9542caf67 (2026-12-06T05:58Z); reviewed head 92653317a (wave record .agent-control/waves/w11-web-action-detail-wrap.yaml). Review note: FU-W11-ACTION-TITLE-TRUNCATE-TEST"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #518). Review note FU-W11-ACTION-TITLE-TRUNCATE-TEST",
+   "since": "2026-12-06"
+  },
+  {
+   "id": "V1-SWEEP-RERUN-S3",
+   "title": "SWEEP-RERUN-S3: browser sweep checkpoint after step 3",
+   "lane": "web",
+   "priority": "P1",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-sweep-rerun-s3",
+   "head": "9d301871f",
+   "evidence": [
+    "checkpoint docs/reconstruction/sweep-checkpoints/step-3.md, swept main 36dc23cf7 on a local stack, no provider traffic: 909b7ff71 (round 1: security CHANGES_REQUESTED on wording, FU-S3-02 split and rated major; correctness CONFIRMED with seven notes), 9d301871f (round 2: correctness and security CONFIRMED); one docs file, the plan write set; RETURN #273 7453743043",
+    "merged in wave v1-sweep-rerun-s3, PR #520, merge 2f4729bb5 (2026-12-06T07:49Z); reviewed head 9d301871f (wave record .agent-control/waves/v1-sweep-rerun-s3.yaml). No new blocker or major on a step-3 surface; one new major outside step 3 (FU-S3-02, the Sales KPI strip). Follow-ups FU-S3-01, FU-S3-02, FU-S3-03; round-2 notes FU-S3-CHECKPOINT-NOTES",
+    "like SWEEP-RERUN-S2, V1-STATUS reads it todo after the merge: its write set is one docs file and its commits are docs:, which no status route counts until V1-STATUS-RECORDED-DELIVERY part 2 (after OQ-ALIAS2-02). Do not redo it"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #520). Follow-ups FU-S3-01, FU-S3-02 (wave PR #521), FU-S3-03",
+   "since": "2026-12-06",
+   "aliases": [
+    "SWEEP-RERUN-S3"
+   ]
+  },
+  {
+   "id": "V1-FU-WEB-SHELL-ROOT-SCROLL",
+   "title": "The app shell root never scrolls: page content takes the page scroll root as its containing block and the shell root clips; the Business profile sweep waits for Team & Scale to finish opening (folds in FU-S2-03)",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "queued",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-WEB-SHELL-ROOT-SCROLL",
+   "head": "dc1914804",
+   "evidence": [
+    "R&D record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md (cluster RND-SETTINGS-ROOT-SCROLL, landed in docs wave P50); size S",
+    "branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL at dc1914804; RETURN #273 7455521561; wave PR #522 open on auto-merge (as gathered for docs wave P50)"
+   ],
+   "blocked_by": [],
+   "next_action": "wave PR #522: CI green at the exact head, then merge under D-239; record the merge; review note FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
+   "since": "2026-12-06",
+   "aliases": [
+    "FU-S2-03"
+   ]
   }
  ],
  "follow_ups": [
@@ -5721,7 +5799,7 @@
    "size": "XS",
    "priority": "P1",
    "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-QES-JOURNEY-D1-PHONE-RACE",
     "state": "done",
@@ -5731,7 +5809,9 @@
    "note": "R&D done (record RND-QES-JOURNEY-D1-PHONE-RACE): a spec race, not a product defect",
    "evidence": [
     "R&D record on branch rnd/fu-qes-journey-d1-phone-race at ebc069000 (local, not pushed): security CONFIRMED, correctness CHANGES_REQUESTED: the proposed harness spec is not in the mocked e2e job's explicit file list, so it would not run in CI as claimed, and its two RED-first cases were wrong as stated: case 1 would be green on main, and case 2 fails at the readiness wait, not for the stated reason; parked behind M1 work (2026-12-06)",
-    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md, branch rnd/fu-qes-journey-d1-phone-race at 2da8b4dd1 merged into docs wave P49 (the merge touches only the record). Round 1 at ebc069000: security CONFIRMED, correctness CHANGES_REQUESTED; round 2 at 65c0345dc: correctness and security CONFIRMED (minors only); round 3 (2da8b4dd1) folds those minors. Spec (helper) race, not a product defect: high confidence for the mechanism, medium for which load phase CI hit"
+    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md, branch rnd/fu-qes-journey-d1-phone-race at 2da8b4dd1 merged into docs wave P49 (the merge touches only the record). Round 1 at ebc069000: security CONFIRMED, correctness CHANGES_REQUESTED; round 2 at 65c0345dc: correctness and security CONFIRMED (minors only); round 3 (2da8b4dd1) folds those minors. Spec (helper) race, not a product defect: high confidence for the mechanism, medium for which load phase CI hit",
+    "red first 3bb4a5fc1 (the New Quote opener harness spec, RED on the one-shot opener), fix 156191ef6 (one shared openNewQuoteSheet waits for Sales > Quotes, then opens New Quote from the page's own door; a guard keeps journey specs off a page-wide exact New); correctness and security CONFIRMED at 156191ef6; RETURN #273 7452663143",
+    "merged in wave fu-qes-journey-d1-phone-race, PR #519, merge 16d4a9927 (2026-12-06T06:22Z); reviewed head 156191ef6 (wave record .agent-control/waves/fu-qes-journey-d1-phone-race.yaml). Review note: FU-QES-D1-GUARD-NAME-BLIND-SPOTS"
    ]
   },
   {
@@ -6447,10 +6527,11 @@
     "record": "docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md",
     "recommendation": "V1-FU-PRODUCT-FORM-LEAVE-WHILE-SAVING (web, M; options C plus D, products page as the proof screen): lib/api.ts counts its own writes in flight and one beforeunload listener holds the page while any is pending (the same counter feeds useUnsavedChanges); a \"may not have been saved\" notice on the next load for an allow-list of member writes, stored as a fixed label plus UUID resource ids, scoped to the member and business and purged on sign-out and business switch; single-flight Save; RED first over a held global fetch and the real lib/api.ts; guards: a census of lib/api.ts transports and a new census of raw non-GET fetch call sites; no server change, nothing retried. Option A alone is a valid smaller first step but does not meet the guard"
    },
-   "status": "todo",
+   "status": "in-progress",
    "evidence": [
     "R&D record on branch rnd/fu-product-form-leave-while-saving at e6d52594e (local, not pushed): correctness and security CHANGES_REQUESTED: the RED tests as specified mock the layer the recommended option changes, so they cannot go green; a census the record relies on does not exist yet; and the optional saved-notice option must keep no request detail and be scoped to the member and business; parked behind M1 work (2026-12-06)",
-    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md, branch rnd/fu-product-form-leave-while-saving at 0aef707b5 merged into docs wave P49 (the merge touches only the record). Round 1 at e6d52594e: both lenses CHANGES_REQUESTED; rounds 2 to 4 (160d21a6f, 7da62f82f, 541aeefb4): correctness CHANGES_REQUESTED, security CONFIRMED with minors; round 5 at 6cfc84a8c: correctness and security CONFIRMED (minors only); round 6 (0aef707b5) folds those minors. Size S to M as the record says"
+    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md, branch rnd/fu-product-form-leave-while-saving at 0aef707b5 merged into docs wave P49 (the merge touches only the record). Round 1 at e6d52594e: both lenses CHANGES_REQUESTED; rounds 2 to 4 (160d21a6f, 7da62f82f, 541aeefb4): correctness CHANGES_REQUESTED, security CONFIRMED with minors; round 5 at 6cfc84a8c: correctness and security CONFIRMED (minors only); round 6 (0aef707b5) folds those minors. Size S to M as the record says",
+    "build in progress in the Claude lane (local, not pushed as gathered for docs wave P50, 2026-12-06): both lenses CONFIRMED at earlier heads; a last commit and the live proof are pending, then RETURN on #273 and a wave PR. Review notes: FU-PRODUCT-FORM-LEAVE-NOTES"
    ]
   },
   {
@@ -7256,7 +7337,7 @@
     "state": "not_needed"
    },
    "status": "todo",
-   "note": "owner action, not agent work: held by owner question OQ-ATTACHED-ASSETS-DRIVE; no agent moves, untracks or deletes anything in attached_assets/ before the owner rules (docs wave P48 security review N2: the generated map listed this row as ready to code)"
+   "note": "owner action, not agent work: held by owner question OQ-ATTACHED-ASSETS-DRIVE; no agent moves, untracks or deletes anything in attached_assets/ before the owner rules (docs wave P48 security review N2: the generated map listed this row as ready to code). Docs wave P49 review note: the owner action should also say whether a history purge is needed: untracking a file does not remove it from git history, so material that must not stay public needs a purge as well (as with FU-P161-ORPHAN-COMMIT)"
   },
   {
    "id": "FU-TIER-SELECT-READ-FAIL-SILENT",
@@ -7350,11 +7431,17 @@
    "priority": "P2",
    "source": "SWEEP-RERUN-S2 checkpoint docs/reconstruction/sweep-checkpoints/step-2.md section 5 (swept main 55144cfe3), PR #516, RETURN #273 7451744325, 2026-12-06",
    "rnd": {
-    "cluster": null,
-    "state": "needed"
+    "cluster": "RND-SETTINGS-ROOT-SCROLL",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
+    "recommendation": "V1-FU-WEB-SHELL-ROOT-SCROLL (web, S; folds in FU-S2-03): the page scroll root (data-scroll-root, layout.tsx) gains relative so page content takes it as its containing block, and the shell root gains supports-[overflow:clip]:overflow-clip beside overflow-hidden so it never scrolls; sweep-profile-save.spec.ts waits until Team & Scale has finished opening (an exact, non-catching condition) before the covered check; guards: two source pins and a @harness behaviour case in CI, live assertions in the sweeps; any covered finding or larger shift in a GREEN run is stop-and-report; no owner question"
    },
-   "status": "todo",
-   "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass"
+   "status": "in-progress",
+   "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass. R&D done (record RND-SETTINGS-ROOT-SCROLL): a shell defect (an sr-only live region escapes the page scroller) plus a spec race (the spec's own accordion click); built as V1-FU-WEB-SHELL-ROOT-SCROLL; done when wave PR #522 merges",
+   "evidence": [
+    "R&D done (docs wave P50, 2026-12-06): record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md, branch rnd/fu-s2-03-root-scroll at 4cd4347b1 (round 3), landed verbatim in docs wave P50. Round 1 at c57e58c73: correctness CHANGES_REQUESTED, security CONFIRMED; round 2 at 7bb09dcb6: correctness and security CONFIRMED with minors; round 3 (4cd4347b1) folds those minors. Measured on local stacks at 36dc23cf7 and 9542caf67",
+    "built as V1-FU-WEB-SHELL-ROOT-SCROLL: branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL at dc1914804, RETURN #273 7455521561, wave PR #522 open on auto-merge (as gathered for docs wave P50)"
+   ]
   },
   {
    "id": "FU-S2-05",
@@ -7369,6 +7456,237 @@
    },
    "status": "todo",
    "note": "nit (process), step-2.md 3 and 4.5. FU-S2-04 was withdrawn as a duplicate of the owned H1 defect and has no row"
+  },
+  {
+   "id": "FU-S3-01",
+   "title": "release0-live.spec.ts builds its run id from a prefix plus Date.now() at module load, so the phone and desktop projects can mint the same tenant ids in one run (the desktop case then read isNewBusiness false); add the worker index or another per-project part",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S3 checkpoint docs/reconstruction/sweep-checkpoints/step-3.md section 5 (swept main 36dc23cf7), PR #520, RETURN #273 7453743043, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (test), step-3.md 4.6: a harness fixture-id collision, no product failure; the key-disabled run on the same build was green 2/2"
+  },
+  {
+   "id": "FU-S3-02",
+   "title": "Sales KPI strip (/app/commerce): it draws browser-computed figures (PAID totals only) until its server read answers and keeps them when that read fails or is refused, so Sales can say Revenue TTD 0 and Owed TTD 0 for a business that is owed money; show loading, failed and no-access states, never browser figures in place of the server's",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "SWEEP-RERUN-S3 checkpoint docs/reconstruction/sweep-checkpoints/step-3.md section 5 (swept main 36dc23cf7), PR #520, RETURN #273 7453743043, 2026-12-06",
+   "rnd": {
+    "cluster": "RND-SALES-KPI-STRIP-TRUTH",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+    "recommendation": "FU-S3-02 (web, S, major): one stats read for the Sales page through the FAILURE-KIT readState (useCommerceStatsRead) feeds the KPI strip and the header chip, with loading, failed and no-access states and a data-state loaded marker; no browser computation of these figures; the chip says \"received this month\"; unit tests of the loading, failed-read and refused states with no zero figure in any. Then FU-S3-03 (XS): the journey and sweep wait for that marker. FU-SALES-REFUSED-PAGE (XS) is the page-level refused state; FU-COMMERCE-STATS-CACHE-WRITERS (server) clears the stats cache on every writer"
+   },
+   "status": "in-progress",
+   "note": "major (web; truthfulness on money, D-339 and the FAILURE-KIT), step-3.md 4.5 and 5; a surface outside step 3, so not a step-3 regression; the same class covers the header Revenue Pulse chip. Related: FU-MONEY-TILES-REFUSED-ZERO. Done when wave PR #521 merges",
+   "evidence": [
+    "R&D done (docs wave P50, 2026-12-06): record RND-SALES-KPI-STRIP-TRUTH (docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md), branch rnd/fu-s3-02-kpi-strip at ca483d597 (round 2), landed verbatim in docs wave P50; round 1 at 4bce43d30: correctness CHANGES_REQUESTED, folded in round 2; both lenses CONFIRMED",
+    "built on branch pkt/FU-S3-02 at ff9faa952; RETURN #273 7455511781; wave PR #521 open on auto-merge (as gathered for docs wave P50)"
+   ]
+  },
+  {
+   "id": "FU-S3-03",
+   "title": "Journey D7's Sales read and sweep-deposit-totals.spec.ts accept the strip's placeholder (D7 waits for any figure after Owed, and \"TTD 0\" is one; the sweep reads main after a fixed delay): wait for the strip's loaded marker, and correct RND-E2E-SETTLE-READINESS's \"Retried\" class for this read",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S3 checkpoint docs/reconstruction/sweep-checkpoints/step-3.md section 5 (swept main 36dc23cf7), PR #520, RETURN #273 7453743043, 2026-12-06",
+   "rnd": {
+    "cluster": "RND-SALES-KPI-STRIP-TRUTH",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+    "recommendation": "FU-S3-03 (web e2e and docs, XS, after FU-S3-02): expectSalesFiguresLoaded(page) in journey-helpers.ts waits for the strip's data-state loaded (failing with the state it shows) and no TabFrame Loading status in main; D7 and sweep-deposit-totals use it in place of the placeholder-accepting poll and the fixed settle; the sweep reads the hero and the strip by element, never main; J6 gains Sales; RND-E2E-SETTLE-READINESS is corrected"
+   },
+   "status": "todo",
+   "depends_on": [
+    "FU-S3-02"
+   ],
+   "note": "minor (test), step-3.md 4.5; the test half of FU-S3-02, split from it in the checkpoint's round 2. Build after FU-S3-02 (wave PR #521) merges: the loaded marker it waits for is added there"
+  },
+  {
+   "id": "FU-SALES-REFUSED-PAGE",
+   "title": "Sales page refused state: a member without revenue read who opens /app/commerce by its address sees the raw refusal sentence in the banner and the tab; show one no-access state for the page and send no revenue reads when the member's revenue level is known to be none",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "R&D record RND-SALES-KPI-STRIP-TRUTH section 6 (proposed packet), docs wave P50, 2026-12-06",
+   "rnd": {
+    "cluster": "RND-SALES-KPI-STRIP-TRUTH",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+    "recommendation": "FU-SALES-REFUSED-PAGE (web, XS, minor; may ride FU-S3-02's wave): use-commerce-shell keeps each list read's ReadState; CommerceBanners and TabFrame say a refusal through NoAccessState and a failure through the kit's words; with revenue level known none the page shows one NoAccessState and sends no revenue reads; with levels unknown exactly one NoAccessState on screen; RED and GREEN per path"
+   },
+   "status": "todo",
+   "note": "minor (web). The server is right (it returns no figure); only the web's wording and duplicate messages change"
+  },
+  {
+   "id": "FU-COMMERCE-STATS-CACHE-WRITERS",
+   "title": "Commerce stats cache: eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "R&D record RND-SALES-KPI-STRIP-TRUTH section 8 and its round 2 (correctness N2), docs wave P50, 2026-12-06",
+   "rnd": {
+    "cluster": "RND-SALES-KPI-STRIP-TRUTH",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+    "recommendation": "FU-COMMERCE-STATS-CACHE-WRITERS (server lane, S): census every invoice and payment writer, clear the stats cache on each that does not route through CommerceService, with an integration test per writer (read stats, write through that path, read again within the TTL, expect the new figure); the business-time-zone month start of monthlyPaid rides here or gets its own row (same lane)"
+   },
+   "status": "todo",
+   "note": "server lane (Antigravity); a staleness window of up to the cache's 60 s, not a wrong total once it expires"
+  },
+  {
+   "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
+   "title": "Triage: a commerce health route answers without sign-in, returning aggregate process-wide cache counters only (no business data); decide whether it should require authentication like the module's other routes",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "Claude lane triage note, 2026-12-06, recorded in docs wave P50",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor; triage only: confirm what the route returns and who needs it, then keep it open with a recorded reason or put it behind authentication"
+  },
+  {
+   "id": "FU-W11-ACTION-TITLE-TRUNCATE-TEST",
+   "title": "Finance overview ActionList: no test pins that the action title keeps truncate while the detail wraps; add the case to action-list-detail-wraps.test.tsx",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "W11-WEB-ACTION-DETAIL-WRAP reviews at 92653317a, RETURN #273 7452416773, PR #518, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (test), non-blocking review note"
+  },
+  {
+   "id": "FU-QES-D1-GUARD-NAME-BLIND-SPOTS",
+   "title": "The guard that keeps journey specs off a page-wide button named exactly New recognises a page-wide receiver by its name (page, shop, p, x.page()), so the same call on a page held under another name, or built some other way, is not caught",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-QES-JOURNEY-D1-PHONE-RACE reviews at 156191ef6, RETURN #273 7452663143, PR #519, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (guard), non-blocking review note; no journey spec uses such a name today"
+  },
+  {
+   "id": "FU-DOCS-P49-REVIEW-NOTES",
+   "title": "Docs wave P49 review notes: a correction to ledger evidence is made by appending an entry that says what it corrects, never by rewriting an earlier one; the generated board marks a row held by an owner question (as FU-ATTACHED-ASSETS-DRIVE-REVIEW is)",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "docs wave P49 reviews at 74a04991a, RETURN #273 7452337702, PR #517, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "process notes, non-blocking. The board half is a board.mjs change (gate). The other two P49 notes: FU-NEXT-MERGED-UNCOUNTED-READY, and the FU-ATTACHED-ASSETS-DRIVE-REVIEW note (whether a history purge is needed)"
+  },
+  {
+   "id": "FU-NEXT-MERGED-UNCOUNTED-READY",
+   "title": "NEXT.md offers packets that are merged but not yet counted as ready to code (SWEEP-RERUN-S2 today, and SWEEP-RERUN-S3 once its dependencies read done; both docs-only sweep checkpoints): next.mjs should not offer a v1 packet that a closed ledger row names",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P2",
+   "source": "docs wave P49 reviews at 74a04991a, RETURN #273 7452337702, PR #517, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor; the full fix is V1-STATUS-RECORDED-DELIVERY part 2 (waits on OQ-ALIAS2-02); this row is the interim guard in next.mjs, so no merged work is offered again"
+  },
+  {
+   "id": "FU-S3-CHECKPOINT-NOTES",
+   "title": "Step-3 sweep checkpoint (step-3.md) round-2 notes: the D-107 and D-135 citations are wider than the finding needs (cite them by analogy only, as the R&D record does); \"keeps ... for good\" overstates (a later successful read replaces the figures); section 7 sits before section 6",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S3 round 2 reviews at 9d301871f, RETURN #273 7453743043, PR #520, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "wording only; no run, result or count changes. Fold into the next sweep checkpoint or a docs wave"
+  },
+  {
+   "id": "FU-PRODUCT-FORM-LEAVE-NOTES",
+   "title": "Leave-while-saving review notes: audit every write that opts out of the in-flight count; the census of opt-outs matches only the literal nonMutating: true; a GET sent through apiPost counts as a write",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING build reviews, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "depends_on": [
+    "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING"
+   ],
+   "note": "minor, non-blocking review notes; after FU-PRODUCT-FORM-LEAVE-WHILE-SAVING merges"
+  },
+  {
+   "id": "FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
+   "title": "Shell root scroll: the @harness behaviour case could also assert the shell root's computed overflow-y is clip where the engine supports it, not only that it does not scroll",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "V1-FU-WEB-SHELL-ROOT-SCROLL reviews, RETURN #273 7455521561, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "depends_on": [
+    "V1-FU-WEB-SHELL-ROOT-SCROLL"
+   ],
+   "note": "minor (test), non-blocking review note; after wave PR #522 merges"
+  },
+  {
+   "id": "FU-WEB-VITEST-LOAD-TIMEOUTS",
+   "title": "Web unit test NMS-18 in nav-member-scope.spec.ts times out under heavy load in full web vitest runs (seen in three independent runs) and passes alone; find the slow step and make the case independent of machine load without raising its timeout blindly",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "full web vitest runs in the Claude lane (three independent runs), 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (test); not seen in CI yet"
+  },
+  {
+   "id": "FU-SERVER-TEST-AWARENESS-DATE-TIE",
+   "title": "Server test genome-reads-residual.spec.ts (key-cortex, about lines 199 to 209) builds two rows with separate new Date() timestamps while the awareness service sorts newest first (key-cortex-awareness.service.ts:340), so the expected order [i1, i2] flips when the two calls land in different milliseconds; use one shared fixed timestamp, or explicit distinct ones that match the expected order",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P2",
+   "source": "CI on wave PR #521 (a web-only PR), Run Server Tests shard 3/4, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "not_needed"
+   },
+   "status": "todo",
+   "note": "minor (test), a timing-dependent fixture, no product defect; server lane (Antigravity) unless the owner routes test-only fixes to the Claude lane"
   }
  ],
  "owner_queue": [
