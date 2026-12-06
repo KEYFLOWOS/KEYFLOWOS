@@ -7,6 +7,7 @@ import {
   freshTenant,
   keyUiFindings,
   memberOf,
+  expectTodayLoaded,
   settle,
   signedInContext,
   type Tenant,
@@ -191,6 +192,9 @@ const isDeepThinkStreamCarrying = (r: Request, text: string) => {
 async function openToday(page: Page): Promise<void> {
   await page.goto("/app/command-center");
   await settle(page);
+  // KEY UI is fail-closed until the KEY switch read settles: a door counted, or an absence read, before it sees the
+  // loading state (FU-E2E-SETTLE-READINESS).
+  await expectTodayLoaded(page);
 }
 
 /** Today with the drawer closed: waits for a drawer that opens by itself (up to 5 s), then closes it. */
@@ -235,6 +239,9 @@ test.describe("journey K: ask KEY (optional)", () => {
       await test.step(`${name}: no KEY UI`, async () => {
         await page.goto(path);
         await settle(page);
+        // Today says when its KEY switch read has settled (data-key-read); before it, no KEY UI shows on any build
+        // (FU-E2E-SETTLE-READINESS). The other screens carry no such marker (RND-E2E-SETTLE-READINESS, Open).
+        if (path === "/app/command-center") await expectTodayLoaded(page);
         if (then) {
           await then(page);
           await page.waitForTimeout(800);

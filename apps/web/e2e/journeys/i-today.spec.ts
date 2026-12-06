@@ -6,6 +6,8 @@ import {
   anonymousContext,
   memberOf,
   recordLoadTiming,
+  expectMoneyOverviewLoaded,
+  expectTodayLoaded,
   settle,
   signedInContext,
   type Tenant,
@@ -191,9 +193,12 @@ async function openToday(page: Page): Promise<Locator> {
   await settle(page, 2_000);
   const closeKey = page.getByRole("button", { name: /close chat/i }).filter({ visible: true });
   if (await closeKey.count()) await closeKey.first().click();
+  // Today's loading state already shows the Needs you and Today headings, so the heading wait below can pass on it:
+  // wait for Today's own loaded state first (FU-E2E-SETTLE-READINESS).
+  await expectTodayLoaded(page);
   const main = page.locator("main").first();
   const blockHeading = main.getByRole("heading").filter({ hasText: /^\s*(needs you|today|pulse|get set up)\s*$/i });
-  await blockHeading.first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => undefined);
+  await blockHeading.first().waitFor({ state: "visible", timeout: 15_000 });
   let last = -1;
   for (let round = 0; round < 12; round += 1) {
     const now = await main.getByRole("heading").filter({ visible: true }).count();
@@ -422,6 +427,8 @@ test.describe("journey I: know what to do today", () => {
 
     await page.goto("/app/financial-flow");
     await settle(page, 1_500);
+    // Read once its figures have loaded, not its placeholders (FU-E2E-SETTLE-READINESS).
+    await expectMoneyOverviewLoaded(page);
     const overviewText = (await page.locator("main").first().innerText()).replace(/\s+/g, " ");
     const shownOnOverview = Object.fromEntries(Object.entries(LABELS).map(([k, re]) => [k, amountAfter(overviewText, re)]));
     test.info().annotations.push({ type: "pulse-vs-overview", description: `Pulse ${JSON.stringify(shownOnPulse)}; Overview ${JSON.stringify(shownOnOverview)}` });
