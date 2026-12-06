@@ -373,6 +373,15 @@ export default function CommandCenterPage() {
     businessId !== null && (queueLoadedFor !== businessId || queueLoadingFor === businessId);
   const operationsLevel: OperationsLevel = ops && ops.businessId === businessId ? ops.level : "unknown";
   const todayError = todayFailure && todayFailure.businessId === businessId ? todayFailure.message : null;
+  /**
+   * FU-WEB-TODAY-DUE-PERMISSION: "Due this week" reads GET .../items/due, which needs operations read like the queue
+   * read (command.controller.ts, D-40). It is drawn, and its read sent, only once the queue read has answered for this
+   * business and the server has not refused this member operations ("you have none"): a member without operations
+   * gets no tile for it (journey I6), not a permission refusal shown as a load error. Any other answer (success, a
+   * 5xx, no answer) says nothing against the member's access, so the block is drawn as before and a failure of its own
+   * read is still said.
+   */
+  const dueThisWeekShown = businessId !== null && queueLoadedFor === businessId && operationsLevel !== "none";
 
   return (
     <WorkspaceShell
@@ -442,13 +451,15 @@ export default function CommandCenterPage() {
               }
               todayExtra={
                 /* What is OWED, by date: the queue above sorts by priority; this answers "what do I owe". */
-                <CommandSection icon={CalendarClock} title="Due this week">
-                  <DueObligationsPanel
-                    businessId={businessId}
-                    onDischarge={handleDischarge}
-                    dischargeDisabledReason={commandActionsDisabledReason(operationsLevel)}
-                  />
-                </CommandSection>
+                dueThisWeekShown ? (
+                  <CommandSection icon={CalendarClock} title="Due this week">
+                    <DueObligationsPanel
+                      businessId={businessId}
+                      onDischarge={handleDischarge}
+                      dischargeDisabledReason={commandActionsDisabledReason(operationsLevel)}
+                    />
+                  </CommandSection>
+                ) : null
               }
             />
           )
