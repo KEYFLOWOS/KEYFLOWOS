@@ -355,12 +355,12 @@
   },
   {
    "id": "PLAN-TABLE",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "Web copy not done: apps/web/src/app/pricing/page.tsx still shows FREE \"10 products/services\", KEYFLOW tagline \"Full autopilot for your business\" and \"AI Autopilot & suggestions\" (pricing/page.tsx ~:48/:58); apps/web/src/app/app/settings/business/billing-tab.tsx:141 still lists \"Unlimited AI credits\", \"AI Autopilot\". DoD \"copy test finds no autopilot/unlimited\" is only asserted on the server plan table (PT-06), not on these web pages (both are in the write set). No main commit touches pricing/page.tsx since 0b7d165eb.",
-   "note": "Server half complete; code commit 02590bc90 is titled \"server half\". apps/web/src/app/app/settings/billing/page.tsx not checked in detail. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "note": "Re-done after the web half merged; replaces the PARTIAL of 2026-12-02 (checked at dd6fdb05a, kept in git history), which named the web copy as missing. Server half: 02590bc90, 46b06599f and apps/server/test/plan-table.integration.test.ts. Web half: f899b6a3e (wave M204, PR #411, ledger row V1-PLAN-TABLE-WEB) rewrites apps/web/src/app/pricing/page.tsx, billing-tab.tsx and plan-comparison.tsx. The copy check is on the web pages now: apps/web/src/test/plan-copy.ts:15 FORBIDDEN_PLAN_COPY (autopilot, unlimited AI/credits/everything) is asserted by pricing-plan-table.test.tsx:53 [PT-W03] and billing-tab-plan-table.test.tsx [PT-W07] for every plan; git grep finds no autopilot or unlimited-AI copy in pricing/page.tsx, billing-tab.tsx or settings/billing/page.tsx (billing-tab.tsx:132 is a comment saying so). The web unit files named here ran green at main 34e3ddd4e in this check (8 files, 54 tests: store-orders-money-withheld, store-orders-money-withheld-sources, reminder-honesty-queue, money-action-cards-reminders, billing-tab-plan-table, pricing-plan-table, calendar-truth, bookings-waitlist-hidden); server integration tests and proof:release0 not executed by this check."
   },
   {
    "id": "SWP-CENSUS-OPEN-WRITES",
@@ -796,12 +796,12 @@
   },
   {
    "id": "FU-REMINDER-HONESTY",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 3,
-   "missing": "Web half (lane 'both') not on main; no commit touched apps/web. (1) apps/web/src/app/app/financial-flow/page.tsx:929-939 still renders Remind for every AR-queue signal with no canRemind/canRemindInvoice gate. (2) apps/web/src/app/app/money/components/money-action-cards.tsx:48-60 still toasts 'Reminders sent' after Promise.all of sendInvoiceReminder, which returns an ApiResult (apps/web/src/lib/client.ts:2678) and does not throw, so a refused send still shows success. No web unit tests for either.",
-   "note": "Same 'server half only' pattern as batches 1-2. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "note": "Re-done after the web half merged; replaces the PARTIAL of 2026-12-02 (checked at dd6fdb05a, kept in git history), which named the web half as missing. Server half: 6dfb89d6a, 4ee0d2ae9 and apps/server/test/reminder-honesty.integration.test.ts. Web half: a383224d7 (wave M202, PR #409, ledger row V1-FU-REMINDER-HONESTY-WEB). On main apps/web/src/app/app/financial-flow/page.tsx:244-253 derives canRemind from canRemindInvoice and :1062 shows Remind only when it holds; apps/web/src/app/app/money/components/money-action-cards.tsx:56-74 counts refused and not-emailed answers instead of toasting success for every ApiResult. The web unit files named here ran green at main 34e3ddd4e in this check (8 files, 54 tests: store-orders-money-withheld, store-orders-money-withheld-sources, reminder-honesty-queue, money-action-cards-reminders, billing-tab-plan-table, pricing-plan-table, calendar-truth, bookings-waitlist-hidden); server integration tests and proof:release0 not executed by this check."
   },
   {
    "id": "RR-MODEL-LIFECYCLE-GUARD",
@@ -1122,12 +1122,12 @@
   },
   {
    "id": "FU-STORE-ORDERS-MONEY-SCOPE",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 3,
-   "missing": "Web half (lane 'both', write set apps/web/src/app/app/store/**) not done; no commit touched apps/web. The redacted order omits total and item prices, but apps/web/src/app/app/store/components/orders-panel.tsx:104,:206,:500 (order.total.toFixed(2)) and item.total.toFixed(2), customers-panel.tsx:64-84,:328, overview-mode.tsx:318 and fulfillment-panel.tsx:110,:426 still read them unguarded, so for a revenue-none storefront member the Orders screen would throw. DoD 'web screens render' and 'web checks' unproven; no web test for the redacted shape.",
-   "note": "Same server-half-only pattern. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "note": "Re-done after the web half merged; replaces the PARTIAL of 2026-12-02 (checked at dd6fdb05a, kept in git history), which named the web half as missing. Server half: ca760763d, a55af35c3 (P135) and apps/server/test/store-orders-money-scope.integration.test.ts. Web half: 122ec5597 (wave M202, PR #409, ledger row V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB) touches orders-panel, customers-panel, overview-mode, fulfillment-panel and profit-panel and adds components/money-withheld.tsx; 83f6321b9 moves operations-mode onto the money-scoped list. On main apps/web/src/app/app/store/components/orders-panel.tsx:116-118 keeps total null without money and :225-227 renders MoneyWithheldNote instead; customers-panel.tsx:76 and :149-152 handle a withheld total. The web unit files named here ran green at main 34e3ddd4e in this check (8 files, 54 tests: store-orders-money-withheld, store-orders-money-withheld-sources, reminder-honesty-queue, money-action-cards-reminders, billing-tab-plan-table, pricing-plan-table, calendar-truth, bookings-waitlist-hidden); server integration tests and proof:release0 not executed by this check."
   },
   {
    "id": "FU-ATTACHMENT-PERSIST-SEPARATE",
@@ -1401,39 +1401,56 @@
   },
   {
    "id": "SWP-CALENDAR-TRUTH",
-   "verdict": "PARTIAL",
-   "checked_at_main": "48a8a84ce",
-   "checked_on": "2026-12-05",
-   "batch": "docs wave P44 (G-ALIAS-5 after the live run at 48a8a84ce)",
-   "missing": "the definition of done's 'journey F steps green': step F7b (completing a booking whose deposit was paid bills the price less the deposit) failed at both widths in the key-disabled job at e2e-live run 47534053375 (main 48a8a84ce): the paid deposit left the booking PENDING, expected CONFIRMED. It passed in the ai-disabled job of that run and in both jobs of run 47532744306 (main 8add0b8b5). Follow-up: FU-E2E-F7B-DEPOSIT-PENDING",
-   "note": "Recorded because the census records F7b red at run 47534053375 (docs wave P44), so the packet, counted done from its commit subjects, reads in progress (+journey-red) and guard G-ALIAS-5 fires on it. The scope is on main by wave M218, PR #427, merge d1ba13137 (reviewed head fe6397227; commits 35ff3207a RED, 59525b079, fe6397227): every file of the write set exists on main, including apps/web/src/app/app/calendar/__tests__/calendar-truth.test.tsx and apps/web/src/app/app/bookings/__tests__/bookings-waitlist-hidden.test.tsx; read on main, tests not executed by this check. Whether F7b is a spec race or a product defect is not known yet (R&D needed). Re-do as VERIFIED once a recorded run on main shows journey F green in both jobs."
-  }
- ],
- "g_alias_5_acknowledged": [
-  {
-   "id": "FU-CI-MERGE-QUEUE",
-   "reason": "Named by merged PR #241 (8dbcb03cb): RED 393d953bb, a217a9caf (ci: merge_group in the five required workflows); docs half 61a2d13f5 in #240 (293d7f391). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
+   "verdict": "VERIFIED",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "note": "Re-done as the PARTIAL of 2026-12-05 asked (checked at 48a8a84ce, kept in git history: F7b red in the key-disabled job at e2e-live run 47534053375; FU-E2E-F7B-DEPOSIT-PENDING is done). Journey F is green in both jobs in JOURNEY-STEP-CENSUS.json: on main at e2e-live run 47545438292 (main 84f235af2, docs wave P46) and at the HEAD census of this branch, run 47583059387 (main e43c87add, docs wave P47): F6 and F7a to F7e (the steps this packet owns) and F1 to F4 and F9 green in both the ai-disabled and key-disabled jobs; F5 and F8 tagged. The scope is on main by wave M218, PR #427, merge d1ba13137 (RED 35ff3207a, fix 59525b079, fe6397227): event-drawer.tsx:35 opens the booking by name with its own status changes, bookings/page.tsx:244 hides the waitlist, schedule-hints.tsx:60 and performance-view.tsx:385 drop Send Offer. The web unit files named here ran green at main 34e3ddd4e in this check (8 files, 54 tests: store-orders-money-withheld, store-orders-money-withheld-sources, reminder-honesty-queue, money-action-cards-reminders, billing-tab-plan-table, pricing-plan-table, calendar-truth, bookings-waitlist-hidden); server integration tests and proof:release0 not executed by this check."
   },
   {
-   "id": "FU-COA-SEEDER-AND-INPUT",
-   "reason": "Named by merged PR #280 (2baa961da): P146, 48c95b03b and 72cb6d15d. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+   "id": "FU-CI-MERGE-QUEUE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "note": "Delivered in wave M12, PR #241, merge 8dbcb03cb (2026-11-25): RED 393d953bb (scripts/ci/merge-queue.spec.mjs, the merge_group contract), a217a9caf (ci(merge-queue): merge_group trigger and event-SHA fallbacks in the five required workflows) and review fix b7a2ba8e4; docs half (KEYFLOWOS/KEYFLOWOS references, WAVE-RUNBOOK D-278 wording) 61a2d13f5 in PR #240, merge 293d7f391. status.mjs reaches it only through b7a2ba8e4, which names P38 in passing (ledger row P38), because the delivering commit is ci:, not a code type; this check names the real delivering commits (the delivered_by route of RND-STATUS-ID-ALIAS part 2 is not built, OQ-ALIAS2-02). On main seven workflows carry merge_group (agent-control-gate, agent-control-worker-proof, branch-divergence, ci-cd, deploy-production, e2e-live, native-dast); scripts/ci/merge-queue.spec.mjs runs in ci-cd.yml:70 and passed 3/3 in this check."
+  },
+  {
+   "id": "FU-CONTACT-PANEL-PRUNE",
+   "verdict": "PARTIAL",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": "The scope's panel deletion: all seven unmounted apps/web/src/components/contacts/*-tab-panel.tsx (audit, conversations, deals, network, notes, tasks, timeline) are still on main, and the architecture/*.json check is not done. D-277 already rules what goes. Follow-up: FU-CONTACT-PANEL-PRUNE-DELETE",
+   "note": "The read removal is on main as board P31, sweep S4, wave M155, PR #384, merge 3284513e2: RED 6af0dd8b8, fix d00ddb636 (compacted from 6b55f2009); ledger row P31. apps/web/src/app/app/crm/pipeline/hooks/use-contact-detail.ts:21 records that it no longer reads health metrics, journey, conversation context or cross-journey, and hooks/__tests__/use-contact-detail-reads.test.tsx exists. The definition of done as written (no such reads; detail, revenue, insight and auto-select kept) holds on reading; release0-live not run by this check."
   },
   {
    "id": "FU-CONTACTS-AUDIT-FLAKE",
-   "reason": "Named by merged PR #278 (d54b3e15a): P142, 2fc46d57e and 42cdc01cf; partial, its 10/10 full-suite load run is the open proof item. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+   "verdict": "PARTIAL",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": "The definition of done's proof item: apps/server/test/contacts-audit-actor.integration.test.ts passing 10/10 under full-suite load is not recorded (PR #278 records one targeted run, 33/33). Follow-up: FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+   "note": "The deterministic drain is on main as board P142, wave M59, PR #278, merge d54b3e15a: RED a767a98d1, fixes 42cdc01cf and 2fc46d57e; ledger row P142. apps/server/src/modules/crm/contacts-audit-drain.spec.ts exists. Read on main, tests not executed by this check (RND-STATUS-ID-ALIAS P2.3: only the load run is open)."
   },
   {
-   "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
-   "reason": "Named by merged PR #261 (M39) (d0ce114fb): P119, RED 567b9fa48 and fix 07c5b9797. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
-  {
-   "id": "FU-HEALTH-MONEY-SCOPE",
-   "reason": "Named by merged PR #253 (M27) (d2fc23606): P101, 54f77b5d5. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
-  {
-   "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
-   "reason": "Named by merged PR #283 (M67) (f9c8966b7): P153, f50467b35. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
+   "id": "S0-SEC-LANE-DEPLOY",
+   "verdict": "MOOT",
+   "checked_at_main": "34e3ddd4e",
+   "checked_on": "2026-12-06",
+   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
+   "missing": null,
+   "ruling": "D-394",
+   "later_rows_read": [
+    "D-397",
+    "D-399"
+   ],
+   "note": "Never delivered and never to be: BUILD-MAP-001.md D-394 (owner, 2026-12-02, \"All recommended\") holds the sentence \"`S0-SEC-LANE-DEPLOY` is moot.\" (OQ-S0-SEC-LANE-MOOT; RND-STATUS-ID-ALIAS P2.2). The later rows that cite D-394 were read and neither undoes it: D-397 (Med Domain readiness plan, under the mandate of D-396 and D-394) and D-399 (4) (Sentry DSN only after Sentry is on the D-394 processor list); neither names this packet."
+  }
+ ],
+ "g_alias_5_acknowledged": [
   {
    "id": "FU-NMS-SERVER-METADATA",
    "reason": "Named by merged PR #298 (M91) (25a54d5fc); its two test(config) commits eb45f1ae9 and a76384071 name the id (the merge message names NMS-METADATA). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
@@ -1451,16 +1468,8 @@
    "reason": "Named by merged PR #292 (M81) (ee6501155): one test(prisma) commit f17e324fb for a tests-only write set. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
   },
   {
-   "id": "RR-JOB-TENANT-CONTEXT",
-   "reason": "Named by merged PR #282 (178ef4005): P148, 4ca815178. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
-  {
    "id": "TOF-CI-PYTHON-HARVESTER",
    "reason": "Named by merged PR #301 (M95) (b8debee29): 745709155 and c19e1086e (ci:, the subject names the id). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
-  {
-   "id": "TOF-KNOWLEDGE-UPLOAD",
-   "reason": "Named by merged PR #257 (c1cf1b41f): P110, 5d155a0c0 and 3da1f88f2; its journey K step is not checked. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
   }
  ]
 }

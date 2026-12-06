@@ -1876,6 +1876,240 @@
    "blocked_by": [],
    "next_action": "none: merged",
    "since": "2026-12-05"
+  },
+  {
+   "id": "P31",
+   "title": "FU-CONTACT-PANEL-PRUNE (board P31, sweep S4), read removal: the list side panel stops loading what it no longer shows",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-CONTACT-PANEL-PRUNE",
+   "head": "6b55f2009",
+   "evidence": [
+    "merged in sweep S4, wave M155, PR #384, merge 3284513e2 (2026-11-30): RED 6af0dd8b8, fix d00ddb636 (compacted from 6b55f2009); use-contact-detail.ts no longer reads health metrics, journey, conversation context or cross-journey; apps/web/src/app/app/crm/pipeline/hooks/__tests__/use-contact-detail-reads.test.tsx on main",
+    "partial: the scope's panel deletion (the seven components/contacts/*-tab-panel.tsx and the architecture/*.json check, D-277) is not done; V1-VERIFICATION PARTIAL, follow-up FU-CONTACT-PANEL-PRUNE-DELETE",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none for this row: the read removal merged (PR #384); the panel deletion is follow-up FU-CONTACT-PANEL-PRUNE-DELETE",
+   "since": "2026-11-30",
+   "aliases": [
+    "FU-CONTACT-PANEL-PRUNE"
+   ]
+  },
+  {
+   "id": "P347",
+   "title": "FU-CONTACTS-OPEN-DOORS (board P347, sweep S4): every remaining door to a customer opens their page",
+   "lane": "web",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-CONTACTS-OPEN-DOORS",
+   "head": "a6240fce0",
+   "evidence": [
+    "merged in sweep S4, wave M155, PR #384, merge 3284513e2 (2026-11-30): RED fdc6a92d3, fix 3b8dcd002 (compacted from a6240fce0, dual CONFIRMED, #273 7269990930); contacts-open-doors{,-r2,-r3}.test.tsx on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #384)",
+   "since": "2026-11-30",
+   "aliases": [
+    "FU-CONTACTS-OPEN-DOORS"
+   ]
+  },
+  {
+   "id": "P371",
+   "title": "SWP-PUBLIC-SITE-MINOR (board P371, with P319, sweep S5): the Pricing choice carries into sign-up; View demo goes to the pricing page",
+   "lane": "web",
+   "priority": "P3",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-SWP-PUBLIC-SITE-MINOR",
+   "head": "b82491c3c",
+   "evidence": [
+    "merged in sweep S5, wave M153, PR #382, merge 350a1c8bc (2026-11-30): RED 5e096c739, fix 14ee34ec7 (compacted from b82491c3c, #273 7270401650); signup-plan-carry.test.tsx and e2e/sweep-public-site.spec.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #382)",
+   "since": "2026-11-30",
+   "aliases": [
+    "SWP-PUBLIC-SITE-MINOR"
+   ]
+  },
+  {
+   "id": "P119",
+   "title": "FU-CORTEX-INSIGHT-CASH-TRUTH (board P119, V1-84): the KEY insight report reads cash in by payment date and outstanding by remaining balance",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-CORTEX-INSIGHT-CASH-TRUTH",
+   "head": "9930af1f2",
+   "evidence": [
+    "merged in wave M39, PR #261, merge d0ce114fb (2026-11-26): RED 567b9fa48, fix 07c5b9797 (patch-id equal to branch fix 9930af1f2); apps/server/test/cortex-insight-cash-truth.integration.test.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #261)",
+   "since": "2026-11-26",
+   "aliases": [
+    "FU-CORTEX-INSIGHT-CASH-TRUTH"
+   ]
+  },
+  {
+   "id": "P101",
+   "title": "FU-HEALTH-MONEY-SCOPE (board P101): Health withholds money figures from readers without revenue read (D-259)",
+   "lane": "server",
+   "priority": "P1",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-HEALTH-MONEY-SCOPE",
+   "head": "7dd38c6c5",
+   "evidence": [
+    "merged in wave M27, PR #253, merge d2fc23606 (2026-11-26): RED 23e425a70, fix 54f77b5d5 (patch-id equal to branch head 7dd38c6c5); intelligence.controller.ts projectHealthForReader; apps/server/test/health-money-scope.integration.test.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #253)",
+   "since": "2026-11-26",
+   "aliases": [
+    "FU-HEALTH-MONEY-SCOPE"
+   ]
+  },
+  {
+   "id": "P110",
+   "title": "TOF-KNOWLEDGE-UPLOAD (board P110, #134): module-scoped knowledge upload; only approved documents reach cortex.search_knowledge",
+   "lane": "server",
+   "priority": "P2",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-TOF-KNOWLEDGE-UPLOAD",
+   "head": "ec276388f",
+   "evidence": [
+    "merged in wave M33, PR #257, merge c1cf1b41f (2026-11-26): RED 048639489, feat 3da1f88f2, review fix 5d155a0c0; apps/server/test/knowledge-upload-scope.integration.test.ts on main. Caveat: no journey K step names this packet as owner in the census, so the definition of done's K step is not recorded",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #257)",
+   "since": "2026-11-26",
+   "aliases": [
+    "TOF-KNOWLEDGE-UPLOAD"
+   ]
+  },
+  {
+   "id": "P148",
+   "title": "RR-JOB-TENANT-CONTEXT (board P148, V1-72): per-business background work runs inside a tenant context",
+   "lane": "server",
+   "priority": "P2",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-RR-JOB-TENANT-CONTEXT",
+   "head": "b7e9dc9e8",
+   "evidence": [
+    "merged in wave M65, PR #282, merge 178ef4005 (2026-11-27): RED 4b2168565, feat 4ca815178 (patch-id equal to branch head b7e9dc9e8); tenant-context.spec.ts, background-tenancy-census.spec.ts and apps/server/test/job-tenant-context.integration.test.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #282)",
+   "since": "2026-11-27",
+   "aliases": [
+    "RR-JOB-TENANT-CONTEXT"
+   ]
+  },
+  {
+   "id": "P146",
+   "title": "FU-COA-SEEDER-AND-INPUT (board P146): the chart-of-accounts seeder respects the code rule and update input is validated",
+   "lane": "server",
+   "priority": "P2",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-COA-SEEDER-AND-INPUT",
+   "head": "38fc5f923",
+   "evidence": [
+    "merged in wave M63, PR #280, merge 2baa961da (2026-11-27): RED 9253963f0, fixes 72cb6d15d and 48c95b03b (patch-ids equal to branch 37d89cb09 and 38fc5f923); apps/server/test/coa-seeder-input.integration.test.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #280)",
+   "since": "2026-11-27",
+   "aliases": [
+    "FU-COA-SEEDER-AND-INPUT"
+   ]
+  },
+  {
+   "id": "P142",
+   "title": "FU-CONTACTS-AUDIT-FLAKE (board P142): contacts-audit-actor ST-R3/CR-1 drains every async team-activity write before counting",
+   "lane": "server",
+   "priority": "P2",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-CONTACTS-AUDIT-FLAKE",
+   "head": "072e6f643",
+   "evidence": [
+    "merged in wave M59, PR #278, merge d54b3e15a (2026-11-27): RED a767a98d1, fixes 42cdc01cf (deterministic drain) and 2fc46d57e (R1); apps/server/src/modules/crm/contacts-audit-drain.spec.ts on main",
+    "partial: the definition of done's 10/10 run under full-suite load is not recorded (PR #278 records one targeted run, 33/33); V1-VERIFICATION PARTIAL, follow-up FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none for this row: the drain merged (PR #278); the 10/10 load run is follow-up FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+   "since": "2026-11-27",
+   "aliases": [
+    "FU-CONTACTS-AUDIT-FLAKE"
+   ]
+  },
+  {
+   "id": "P153",
+   "title": "FU-KEY-SEND-INVOICE-PAID-REFUSE (board P153, V1-92): KEY's send-invoice refuses a PAID or deleted invoice before emailing",
+   "lane": "server",
+   "priority": "P2",
+   "party": "antigravity",
+   "stage": "merged",
+   "waiting_on": "antigravity",
+   "branch": "pkt/V1-FU-KEY-SEND-INVOICE-PAID-REFUSE",
+   "head": "0cff7c654",
+   "evidence": [
+    "merged in wave M67, PR #283, merge f9c8966b7 (2026-11-27): RED 684cd88cf, fix f50467b35; commerce_send_invoice in flow-orchestrator.service.ts reads with deletedAt null and calls assertPayLinkStatus before any mail; apps/server/test/key-send-invoice-paid-refuse.integration.test.ts on main",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #283)",
+   "since": "2026-11-27",
+   "aliases": [
+    "FU-KEY-SEND-INVOICE-PAID-REFUSE"
+   ]
+  },
+  {
+   "id": "P38",
+   "title": "FU-CI-MERGE-QUEUE (board P38, D-278): the required workflows run on merge_group, for GitHub's merge queue",
+   "lane": "gate",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "pkt/V1-FU-CI-MERGE-QUEUE",
+   "head": "b5a3c63a2",
+   "evidence": [
+    "merged in wave M12, PR #241, merge 8dbcb03cb (2026-11-25): RED 393d953bb, a217a9caf (ci:, merge_group and event-SHA fallbacks in the five required workflows), review fix b7a2ba8e4; docs half 61a2d13f5 in PR #240 (merge 293d7f391)",
+    "status counts it through b7a2ba8e4 only (the delivering commit a217a9caf is ci:, not a code type); the recorded VERIFIED check in V1-VERIFICATION.json names the real delivering commits",
+    "audit 2026-12-06 against main 34e3ddd4e (docs/v1-status-reconcile-m1): retro alias row, so status.mjs counts the merged commits that name only the board number (STATUS-ID-ALIAS option B, RND-STATUS-ID-ALIAS P2.3)"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged (PR #241)",
+   "since": "2026-11-25",
+   "aliases": [
+    "FU-CI-MERGE-QUEUE"
+   ]
   }
  ],
  "follow_ups": [
@@ -6751,6 +6985,34 @@
    },
    "status": "todo",
    "note": "recorded in RND-E2E-SETTLE-READINESS (N19, N21); N19's wait is redundant at runtime"
+  },
+  {
+   "id": "FU-CONTACT-PANEL-PRUNE-DELETE",
+   "title": "FU-CONTACT-PANEL-PRUNE's remaining scope: delete or re-home the seven unmounted components/contacts/*-tab-panel.tsx (audit, conversations, deals, network, notes, tasks, timeline) and check architecture/*.json; the read removal merged as P31 in PR #384",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "status reconciliation audit 2026-12-06 (main 34e3ddd4e); V1-VERIFICATION PARTIAL for FU-CONTACT-PANEL-PRUNE",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "D-277 (2026-11-24) already rules the retired panel's Deals, per-contact Audit log and Network go for v1 and conversations move to the Timeline: re-check whether any owner question on the retired tabs is still open before building"
+  },
+  {
+   "id": "FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+   "title": "FU-CONTACTS-AUDIT-FLAKE's open proof item: record apps/server/test/contacts-audit-actor.integration.test.ts passing 10/10 under full-suite load (the deterministic drain merged as P142 in PR #278)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "status reconciliation audit 2026-12-06 (main 34e3ddd4e); V1-VERIFICATION PARTIAL for FU-CONTACTS-AUDIT-FLAKE",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "proof only, no code expected; re-do the check as VERIFIED once the run is recorded"
   }
  ],
  "owner_queue": [
