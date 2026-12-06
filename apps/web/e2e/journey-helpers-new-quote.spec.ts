@@ -1,5 +1,5 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
-import { settle } from "./journeys/journey-helpers";
+import { test, expect, type Page } from "@playwright/test";
+import { openNewQuoteSheet } from "./journeys/journey-helpers";
 
 /**
  * FU-QES-JOURNEY-D1-PHONE-RACE: the journeys' New Quote opener (D1 KEY on and off, B3) on pages made here: no server,
@@ -82,26 +82,6 @@ async function serve(page: Page, mode: Mode): Promise<void> {
   await page.route("**/*", (route) =>
     route.request().resourceType() === "document" ? route.fulfill({ status: 200, contentType: "text/html", body: standIn(mode) }) : route.abort(),
   );
-}
-
-/**
- * RED copy of main's opener (d-quote-deposit.spec.ts openNewQuote, b-catalog.spec.ts openNewQuote), for this commit
- * only: a one-shot count() after settle(), then a page-wide exact "New" and an .or() click.
- */
-async function openNewQuoteSheet(page: Page): Promise<{ sheet: Locator; door: "panel" | "sales-menu" }> {
-  await page.goto("/app/commerce?tab=pipeline&view=quotes");
-  await settle(page, 1_000);
-  const direct = page.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
-  let door: "panel" | "sales-menu" = "panel";
-  if (await direct.count()) await direct.first().click();
-  else {
-    door = "sales-menu";
-    await page.getByRole("button", { name: "New", exact: true }).filter({ visible: true }).first().click();
-    await page.getByRole("menuitem", { name: /new quote/i }).or(page.getByRole("button", { name: /new quote/i })).filter({ visible: true }).first().click();
-  }
-  const sheet = page.getByRole("dialog", { name: /new quote/i });
-  await expect(sheet).toBeVisible();
-  return { sheet, door };
 }
 
 const doorAnnotations = () => test.info().annotations.filter((a) => a.type === "new-quote-door").map((a) => a.description);

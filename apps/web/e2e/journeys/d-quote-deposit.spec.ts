@@ -4,7 +4,8 @@ import {
   API_URL,
   VARIANT,
   anonymousContext,
-  coveredButtonFindings,
+  openNewQuoteSheet,
+  press,
   settle,
   type Tenant,
 } from "./journey-helpers";
@@ -161,27 +162,6 @@ async function openQuotes(page: Page): Promise<void> {
   await settle(page, 1_000);
 }
 
-/** Presses a primary button, failing with what covers it when something does (journey F's rule holds everywhere). */
-async function press(button: Locator, what: string): Promise<void> {
-  await expect(button, what).toBeVisible();
-  expect(await coveredButtonFindings([{ what, locator: button }]), `${what} can be pressed`).toEqual([]);
-  await button.click();
-}
-
-/** Opens the New Quote sheet: Sales > Quotes' "New Quote", or the Sales "New" menu's "New quote". */
-async function openNewQuote(page: Page): Promise<Locator> {
-  await openQuotes(page);
-  const direct = page.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
-  if (await direct.count()) await direct.first().click();
-  else {
-    await page.getByRole("button", { name: "New", exact: true }).filter({ visible: true }).first().click();
-    await page.getByRole("menuitem", { name: /new quote/i }).or(page.getByRole("button", { name: /new quote/i })).filter({ visible: true }).first().click();
-  }
-  const sheet = page.getByRole("dialog", { name: /new quote/i });
-  await expect(sheet).toBeVisible();
-  return sheet;
-}
-
 /** The row of a list that shows `text`: a table row, list item or option around it, else the card around it. */
 async function rowOf(page: Page, text: string): Promise<Locator> {
   // The list is read once it shows the row's text, so the count below does not see the list still loading and take the
@@ -317,7 +297,8 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     test.setTimeout(5 * 60_000);
     await api(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, { name: "Sponge cake", price: 45, currency: owner.currency, category: "PRODUCT" });
     await seedCustomer(request, owner);
-    const sheet = await openNewQuote(page);
+    const { sheet, door } = await openNewQuoteSheet(page);
+    expect(door, "D1 opens the sheet from the Quotes panel's own New Quote").toBe("panel");
     const box = sheet.getByLabel(/paste the customer.s message/i);
     await expect(box, "New quote offers 'Paste the customer's message' (KEY-PASTE-BOX)").toBeVisible();
     await box.fill("Hi, can I get 3 sponge cakes Saturday, 10% off");
@@ -337,7 +318,8 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     const customer = await seedCustomer(request, owner);
 
     await test.step("open New quote", async () => {
-      await openNewQuote(page);
+      const { door } = await openNewQuoteSheet(page);
+      expect(door, "D1 opens the sheet from the Quotes panel's own New Quote").toBe("panel");
     });
 
     const sheet = page.getByRole("dialog", { name: /new quote/i });
