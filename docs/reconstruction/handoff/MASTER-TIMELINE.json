@@ -1,6 +1,6 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "f5320257157dc7938f15d4efa9a30f3e5fe60ea5",
+ "main_sha": "4225f85764dd6777cafa25a70980cb8fdbb2c7da",
  "totals": {
   "packets": 1275,
   "left": 900,
@@ -16652,7 +16652,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-COMMERCE-STATS-CACHE-WRITERS",
-   "title": "Commerce stats cache: eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
+   "title": "Commerce stats cache: at least eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
    "source": "WORK-LEDGER follow_ups",
    "lane": "server",
    "size": "S",

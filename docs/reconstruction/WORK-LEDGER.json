@@ -2283,8 +2283,8 @@
    "branch": "pkt/V1-FU-WEB-SHELL-ROOT-SCROLL",
    "head": "dc1914804",
    "evidence": [
-    "R&D record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md (cluster RND-SETTINGS-ROOT-SCROLL, landed in docs wave P50); size S",
-    "branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL at dc1914804; RETURN #273 7455521561; wave PR #522 open on auto-merge (as gathered for docs wave P50)"
+    "R&D record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md (cluster RND-SETTINGS-ROOT-SCROLL, landed in docs wave P50; round 2 at 7bb09dcb6 CONFIRMED by both lenses, round 3 4cd4347b1 folds their minors); size S",
+    "branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL: RED ed6089993, fix dc1914804; correctness and security CONFIRMED at dc1914804; RETURN #273 7455521561; wave PR #522 open on auto-merge (as gathered for docs wave P50)"
    ],
    "blocked_by": [],
    "next_action": "wave PR #522: CI green at the exact head, then merge under D-239; record the merge; review note FU-SHELL-ROOT-SCROLL-HARNESS-CLIP",
@@ -6531,7 +6531,8 @@
    "evidence": [
     "R&D record on branch rnd/fu-product-form-leave-while-saving at e6d52594e (local, not pushed): correctness and security CHANGES_REQUESTED: the RED tests as specified mock the layer the recommended option changes, so they cannot go green; a census the record relies on does not exist yet; and the optional saved-notice option must keep no request detail and be scoped to the member and business; parked behind M1 work (2026-12-06)",
     "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md, branch rnd/fu-product-form-leave-while-saving at 0aef707b5 merged into docs wave P49 (the merge touches only the record). Round 1 at e6d52594e: both lenses CHANGES_REQUESTED; rounds 2 to 4 (160d21a6f, 7da62f82f, 541aeefb4): correctness CHANGES_REQUESTED, security CONFIRMED with minors; round 5 at 6cfc84a8c: correctness and security CONFIRMED (minors only); round 6 (0aef707b5) folds those minors. Size S to M as the record says",
-    "build in progress in the Claude lane (local, not pushed as gathered for docs wave P50, 2026-12-06): both lenses CONFIRMED at earlier heads; a last commit and the live proof are pending, then RETURN on #273 and a wave PR. Review notes: FU-PRODUCT-FORM-LEAVE-NOTES"
+    "build in progress in the Claude lane (local, not pushed as gathered for docs wave P50, 2026-12-06): both lenses CONFIRMED at earlier heads; a last commit and the live proof are pending, then RETURN on #273 and a wave PR. Review notes: FU-PRODUCT-FORM-LEAVE-NOTES",
+    "build progress (docs wave P50 round 2, 2026-12-06): build head 08d1eecb0 (local, not pushed): cross-tab dismissal of the not-saved notice, a generation counter, and the transport test failure fixed at its root (a short pattern matched against a random tab id or timestamp); delta reviews in progress"
    ]
   },
   {
@@ -7440,7 +7441,7 @@
    "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass. R&D done (record RND-SETTINGS-ROOT-SCROLL): a shell defect (an sr-only live region escapes the page scroller) plus a spec race (the spec's own accordion click); built as V1-FU-WEB-SHELL-ROOT-SCROLL; done when wave PR #522 merges",
    "evidence": [
     "R&D done (docs wave P50, 2026-12-06): record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md, branch rnd/fu-s2-03-root-scroll at 4cd4347b1 (round 3), landed verbatim in docs wave P50. Round 1 at c57e58c73: correctness CHANGES_REQUESTED, security CONFIRMED; round 2 at 7bb09dcb6: correctness and security CONFIRMED with minors; round 3 (4cd4347b1) folds those minors. Measured on local stacks at 36dc23cf7 and 9542caf67",
-    "built as V1-FU-WEB-SHELL-ROOT-SCROLL: branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL at dc1914804, RETURN #273 7455521561, wave PR #522 open on auto-merge (as gathered for docs wave P50)"
+    "built as V1-FU-WEB-SHELL-ROOT-SCROLL: branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL, RED ed6089993, fix dc1914804; correctness and security CONFIRMED at dc1914804; RETURN #273 7455521561, wave PR #522 open on auto-merge (as gathered for docs wave P50)"
    ]
   },
   {
@@ -7487,8 +7488,8 @@
    "status": "in-progress",
    "note": "major (web; truthfulness on money, D-339 and the FAILURE-KIT), step-3.md 4.5 and 5; a surface outside step 3, so not a step-3 regression; the same class covers the header Revenue Pulse chip. Related: FU-MONEY-TILES-REFUSED-ZERO. Done when wave PR #521 merges",
    "evidence": [
-    "R&D done (docs wave P50, 2026-12-06): record RND-SALES-KPI-STRIP-TRUTH (docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md), branch rnd/fu-s3-02-kpi-strip at ca483d597 (round 2), landed verbatim in docs wave P50; round 1 at 4bce43d30: correctness CHANGES_REQUESTED, folded in round 2; both lenses CONFIRMED",
-    "built on branch pkt/FU-S3-02 at ff9faa952; RETURN #273 7455511781; wave PR #521 open on auto-merge (as gathered for docs wave P50)"
+    "R&D done (docs wave P50, 2026-12-06): record RND-SALES-KPI-STRIP-TRUTH (docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md), branch rnd/fu-s3-02-kpi-strip, landed verbatim in docs wave P50. Round 1 at 4bce43d30: correctness CHANGES_REQUESTED; round 2 at ca483d597: correctness and security CONFIRMED (minors only)",
+    "built on branch pkt/FU-S3-02: RED 09dda7ba4, fix 870b468ce, N1 follow-up ff9faa952; correctness CONFIRMED (build at 870b468ce, delta at ff9faa952) and security CONFIRMED at ff9faa952; RETURN #273 7455511781; wave PR #521 open on auto-merge (as gathered for docs wave P50)"
    ]
   },
   {
@@ -7528,11 +7529,11 @@
   },
   {
    "id": "FU-COMMERCE-STATS-CACHE-WRITERS",
-   "title": "Commerce stats cache: eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
+   "title": "Commerce stats cache: at least eight services outside the commerce service write invoice or payment rows without clearing the per-business stats cache, so the Sales figures can be up to a minute stale after such a write; census every writer and clear the cache on each that does not route through the commerce service",
    "lane": "server",
    "size": "S",
    "priority": "P2",
-   "source": "R&D record RND-SALES-KPI-STRIP-TRUTH section 8 and its round 2 (correctness N2), docs wave P50, 2026-12-06",
+   "source": "R&D record RND-SALES-KPI-STRIP-TRUTH section 8 and its round 2 (round 1 correctness N2, which said only the AI path clears the cache, was withdrawn in round 2 for this narrower gap, which the round-2 correctness reader confirmed), docs wave P50, 2026-12-06",
    "rnd": {
     "cluster": "RND-SALES-KPI-STRIP-TRUTH",
     "state": "done",
@@ -7540,7 +7541,7 @@
     "recommendation": "FU-COMMERCE-STATS-CACHE-WRITERS (server lane, S): census every invoice and payment writer, clear the stats cache on each that does not route through CommerceService, with an integration test per writer (read stats, write through that path, read again within the TTL, expect the new figure); the business-time-zone month start of monthlyPaid rides here or gets its own row (same lane)"
    },
    "status": "todo",
-   "note": "server lane (Antigravity); a staleness window of up to the cache's 60 s, not a wrong total once it expires"
+   "note": "server lane (Antigravity); a staleness window of up to the cache's 60 s, not a wrong total once it expires; the census of writers is this packet's job, so the eight named in the record are a lower bound"
   },
   {
    "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
@@ -7548,7 +7549,7 @@
    "lane": "server",
    "size": "XS",
    "priority": "P3",
-   "source": "Claude lane triage note, 2026-12-06, recorded in docs wave P50",
+   "source": "the security reader's out-of-scope note in its review of R&D record RND-SALES-KPI-STRIP-TRUTH at ca483d597, 2026-12-06; recorded in docs wave P50",
    "rnd": {
     "cluster": null,
     "state": "needed"

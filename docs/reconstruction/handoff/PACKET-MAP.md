@@ -1353,7 +1353,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | GUARD-KEY-TOOL-SIGHT | Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet ... | M2 | in-progress | - | - |
 | FU-BOOKINGS-LIST-SCOPE | Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookin... | M2 | todo | - | - |
 | FU-CED-SERVER-CLEAR-INTERNAL-NOTE | The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an em... | M2 | todo | - | - |
-| FU-COMMERCE-STATS-CACHE-WRITERS | Commerce stats cache: eight services outside the commerce service write invoice or payment rows without clearing the ... | M2 | todo | - | - |
+| FU-COMMERCE-STATS-CACHE-WRITERS | Commerce stats cache: at least eight services outside the commerce service write invoice or payment rows without clea... | M2 | todo | - | - |
 | FU-FLOW-ROUTER-PREFIX-ORDER | Flow router: resolveOwnerRoleHint (apps/server/src/modules/flow-signal/flow-router.service.ts:296) returns the first ... | M2 | todo | - | - |
 | FU-GUARD-CHAT-APPROVAL-HONESTY | KEY chat can reply "added to your approval queue" after the approval-item writer refused the invocation (formal-appro... | M2 | todo | - | - |
 | FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE | identity-boundary integration test, bare-flag logout marker case: waiting until writtenBy + 1 races the 1s margin of ... | M2 | todo | - | - |
