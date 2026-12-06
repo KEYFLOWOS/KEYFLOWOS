@@ -95,6 +95,11 @@ vi.mock("../recurring/recurring-panel", () => ({ default: () => <div data-testid
 vi.mock("../components/commerce-overview-tab", () => ({ CommerceOverviewTab: () => <div data-testid="tab-snapshot" /> }));
 vi.mock("../components/tab-frame", () => ({ TabFrame: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock("../components/commerce-kpi-strip", () => ({ CommerceKpiStrip: () => null }));
+// FU-S3-02: the page owns the stats read (useCommerceStatsRead) for the strip and the chip, both stubbed here;
+// a fixed answered read keeps the page from sending it.
+vi.mock("../hooks/use-commerce-stats-read", () => ({
+  useCommerceStatsRead: () => ({ read: { kind: "ok" }, stats: null, refreshing: false, retry: () => {} }),
+}));
 vi.mock("../components/revenue-record-drawer", () => ({
   RevenueRecordDrawer: ({ record }: { record: { entity: string; id: string } | null }) =>
     record ? <div data-testid="record-drawer">{record.entity}:{record.id}</div> : null,

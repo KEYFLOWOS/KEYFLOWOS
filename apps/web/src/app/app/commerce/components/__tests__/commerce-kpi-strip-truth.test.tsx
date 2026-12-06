@@ -50,19 +50,8 @@ vi.mock("../commerce-hub", () => ({ CommerceHub: () => null }));
 import { CommerceKpiStrip } from "../commerce-kpi-strip";
 import { CommerceHeaderRight } from "../commerce-header-right";
 import { CommerceOverviewTab } from "../commerce-overview-tab";
-import { useCommerceOverview } from "../../hooks/use-commerce-overview";
+import { useCommerceStatsRead } from "../../hooks/use-commerce-stats-read";
 import * as kit from "@/lib/failure-kit";
-
-// RED-BEFORE bridge (this commit only): on a base without the hook, the harness hands the strip and the chip the
-// props they took before FU-S3-02, so each case shows what main draws. The fix commit imports the hook directly.
-type HookModule = { useCommerceStatsRead?: (businessId: string | null, refreshKey: string) => {
-  read: { kind: string; message?: string };
-  stats: CommerceStats | null;
-  refreshing: boolean;
-  retry: () => void;
-} };
-const hookModules = import.meta.glob("../../hooks/use-commerce-stats-read.ts", { eager: true }) as Record<string, HookModule>;
-const useCommerceStatsRead = Object.values(hookModules)[0]?.useCommerceStatsRead;
 
 /** A currency code then a lone 0 (not 0.5k, not 10), or a lone 0%: a zero standing in for a figure. */
 const ZERO = /[A-Z]{3}\s?0(?![\d.,k])|(?<!\d)0%/;
@@ -126,32 +115,16 @@ function deferred() {
 interface HarnessProps {
   businessId: string | null;
   invoices?: Invoice[];
+  /** The page's currency (the shell's default until the business is read). The strip does not take it (KST-16). */
   currency?: string;
 }
 /** The strip and the chip, wired as commerce/page.tsx wires them. */
-function SalesFigures({ businessId, invoices = [], currency = "TTD" }: HarnessProps) {
-  if (!useCommerceStatsRead) {
-    const LegacyStrip = CommerceKpiStrip as unknown as React.ComponentType<Record<string, unknown>>;
-    const LegacyChip = CommerceHeaderRight as unknown as React.ComponentType<Record<string, unknown>>;
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const pulse = (useCommerceOverview(invoices, currency) as unknown as { revenuePulse: string }).revenuePulse;
-    return (
-      <>
-        <div data-testid="chip-slot"><LegacyChip revenuePulse={pulse} /></div>
-        <div data-testid="strip-slot">
-          <LegacyStrip businessId={businessId} invoices={invoices} quotes={[]} products={[]} currency={currency} />
-        </div>
-      </>
-    );
-  }
-  // eslint-disable-next-line react-hooks/rules-of-hooks
+function SalesFigures({ businessId, invoices = [] }: HarnessProps) {
   const r = useCommerceStatsRead(businessId, `${invoices.length}|0|0`);
-  const Strip = CommerceKpiStrip as unknown as React.ComponentType<Record<string, unknown>>;
-  const Chip = CommerceHeaderRight as unknown as React.ComponentType<Record<string, unknown>>;
   return (
     <>
-      <div data-testid="chip-slot"><Chip read={r.read} stats={r.stats} /></div>
-      <div data-testid="strip-slot"><Strip read={r.read} stats={r.stats} refreshing={r.refreshing} onRetry={r.retry} /></div>
+      <div data-testid="chip-slot"><CommerceHeaderRight read={r.read} stats={r.stats} /></div>
+      <div data-testid="strip-slot"><CommerceKpiStrip read={r.read} stats={r.stats} refreshing={r.refreshing} onRetry={r.retry} /></div>
     </>
   );
 }

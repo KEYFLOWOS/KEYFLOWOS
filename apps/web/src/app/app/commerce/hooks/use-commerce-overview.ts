@@ -1,26 +1,21 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { Tab } from "../components/commerce-types";
-import type { Invoice } from "@/lib/client";
-import { formatCurrencyCompact } from "@/lib/currency";
 
-export function useCommerceOverview(invoices: Invoice[], businessCurrency: string) {
+/**
+ * The Sales page's tab state. FU-S3-02: the browser-made revenue pulse (PAID invoice totals, all time, under a "this
+ * month" chip) is gone; the chip reads the server's monthlyPaid through useCommerceStatsRead.
+ */
+export function useCommerceOverview() {
   const [tab, setTab] = useState<Tab>("invoices");
 
   const handleTabChange = useCallback((t: string) => setTab(t as Tab), []);
-
-  const revenuePulse = useMemo(() => {
-    const paidInvoices = invoices.filter((inv) => inv.status === "PAID");
-    const totalRevenue = paidInvoices.reduce((sum, inv) => sum + Number(inv.total), 0);
-    return formatCurrencyCompact(totalRevenue, businessCurrency);
-  }, [invoices, businessCurrency]);
 
   return {
     tab,
     setTab,
     handleTabChange,
-    revenuePulse,
   };
 }
 

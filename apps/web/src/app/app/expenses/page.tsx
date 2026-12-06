@@ -37,6 +37,7 @@ import { ExpenseCategoriesTab } from "./components/expense-categories-tab";
 import RecurringExpensesPanel from "./components/recurring-expenses-panel";
 import { PERIODS, formatCurrency, formatDate, expenseExportFileName, startRefusal, canStartFor, BUSINESS_CHANGED_ELSEWHERE } from "./components/expense-utils";
 import { NoAccessState } from "@/components/ui/no-access-state";
+import { readStateLabel } from "@/lib/failure-kit";
 
 /* ───────────────────────────────────────────
    Types
@@ -329,8 +330,7 @@ export default function ExpensesInboxPage() {
   const summaryOk = d.summaryRead.kind === "ok";
   const budgetsOk = d.budgetsRead.kind === "ok";
   /** What a block whose own read did not come back shows instead of a figure (COR MINOR-7). */
-  const blockState = (r: typeof d.summaryRead) =>
-    r.kind === "no-access" ? "No access" : r.kind === "failed" ? "Couldn't load" : "…";
+  const blockState = (r: typeof d.summaryRead) => readStateLabel(r);
 
   // Attention queue
   const attentionItems = useMemo(() => {
