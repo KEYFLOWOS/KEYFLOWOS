@@ -2181,19 +2181,39 @@
    "lane": "web",
    "priority": "P1",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-SWEEP-RERUN-S2",
-   "head": null,
+   "head": "e0cde49d3",
    "evidence": [
-    "claimed 2026-12-06 by the Claude lane (session_017o9EBgNyts2ZrVypgsj2uz); in progress in a local worktree on base 55144cfe3, not pushed as gathered 2026-12-06T03:44Z"
+    "claimed 2026-12-06 by the Claude lane (session_017o9EBgNyts2ZrVypgsj2uz); in progress in a local worktree on base 55144cfe3, not pushed as gathered 2026-12-06T03:44Z",
+    "branch pkt/V1-SWEEP-RERUN-S2 on base 55144cfe3: 86008ee41 (the checkpoint docs/reconstruction/sweep-checkpoints/step-2.md, swept main 55144cfe3 on a local stack, no provider traffic), round 2 e0cde49d3 (H1 is the owned zoned-range defect, FU-S2-04 withdrawn); one file, the plan write set. Round 1 at 86008ee41: correctness CHANGES_REQUESTED, security CONFIRMED; round 2 at e0cde49d3: correctness and security CONFIRMED; RETURN #273 7451744325 (names swept main 55144cfe3 and the head, the post the definition of done owes, on #273 under D-319)",
+    "merged in wave v1-sweep-rerun-s2, PR #516, merge 36dc23cf7 (2026-12-06T05:00Z); reviewed head e0cde49d3 (wave record .agent-control/waves/v1-sweep-rerun-s2.yaml). Step-2 bugs: 10 closed, 0 reopened; no new blocker or major. Follow-ups FU-S2-01, FU-S2-02 (owner question OQ-S2-PART-PAID-REMINDERS), FU-S2-03, FU-S2-05",
+    "V1-STATUS still reads SWEEP-RERUN-S2 todo after the merge: its write set is one docs file and its commits are docs:, which no status route counts today; it joins the packets done on main but not countable until V1-STATUS-RECORDED-DELIVERY part 2 (delivered_by, docs for a docs-only write set) is built after OQ-ALIAS2-02. Do not redo it"
    ],
    "blocked_by": [],
-   "next_action": "finish the sweep re-run, push the branch, RETURN on #273, then two lens reviews",
+   "next_action": "none: merged (PR #516). Follow-ups FU-S2-01, FU-S2-02 (UX question OQ-S2-PART-PAID-REMINDERS), FU-S2-03 and FU-S2-05; FU-S2-04 was withdrawn as a duplicate of the owned H1 defect (V1-FU-REPORTS-ZONED-RANGE-SERVER, V1-FU-E2E-H1-F1-REGRESSION)",
    "since": "2026-12-06",
    "aliases": [
     "SWEEP-RERUN-S2"
    ]
+  },
+  {
+   "id": "V1-DOCS-P48",
+   "title": "Docs wave P48: #511 to #514 merged; tiered pricing review follow-ups; FU-ARCH-MAP-REFRESH waits on OQ-ARCH-3K-WAIVER; two R&D records sent back; SWEEP-RERUN-S2 claimed; redeploy row to current main; ledger and state",
+   "lane": "docs",
+   "priority": "P2",
+   "party": "claude",
+   "stage": "merged",
+   "waiting_on": "claude",
+   "branch": "wave/v1-docs-p48",
+   "head": "68be1aebd",
+   "evidence": [
+    "reviews CONFIRMED by both lenses at 68be1aebd, no repair round; RETURN #273 7451105026 (wave record .agent-control/waves/v1-docs-p48.yaml); PR #515, merge ce900d639 (2026-12-06T04:15Z). Their non-blocking minors are folded in docs wave P49: the state file's M1 in-progress figure, rows for the unrecorded tiered-pricing minors (FU-TIER-SELECT-READ-FAIL-SILENT, FU-TIER-CATALOG-PRICE-STALE-PRODUCTS, FU-TIER-WHOLESALE-CLIENT-CHECKS, FU-TIER-PRICING-TIERS-IN-STEP), the D1 R&D wording, and FU-ATTACHED-ASSETS-DRIVE-REVIEW held on an owner question"
+   ],
+   "blocked_by": [],
+   "next_action": "none: merged",
+   "since": "2026-12-06"
   }
  ],
  "follow_ups": [
@@ -5703,12 +5723,15 @@
    "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
    "status": "todo",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-QES-JOURNEY-D1-PHONE-RACE",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
+    "recommendation": "FU-QES-JOURNEY-D1-PHONE-RACE (gate, XS; spec, CI list and guard only, no app change): one shared openNewQuoteSheet helper for D1 and B3 waits web-first for the Quotes tab to load, then takes the panel New Quote or the Sales page New (exact, counted once), never the app shell New; D1 asserts the panel door; RED first in a harness spec added to the e2e-mocked job's explicit file list (not exempted); no new eslint-disable"
    },
-   "note": "R&D record changes requested; parked behind M1 work",
+   "note": "R&D done (record RND-QES-JOURNEY-D1-PHONE-RACE): a spec race, not a product defect",
    "evidence": [
-    "R&D record on branch rnd/fu-qes-journey-d1-phone-race at ebc069000 (local, not pushed): security CONFIRMED, correctness CHANGES_REQUESTED: the proposed harness spec is not in the mocked e2e job's explicit file list, so it would not run in CI as claimed, and two of its RED-first cases would not fail on main's logic as stated; parked behind M1 work (2026-12-06)"
+    "R&D record on branch rnd/fu-qes-journey-d1-phone-race at ebc069000 (local, not pushed): security CONFIRMED, correctness CHANGES_REQUESTED: the proposed harness spec is not in the mocked e2e job's explicit file list, so it would not run in CI as claimed, and its two RED-first cases were wrong as stated: case 1 would be green on main, and case 2 fails at the readiness wait, not for the stated reason; parked behind M1 work (2026-12-06)",
+    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md, branch rnd/fu-qes-journey-d1-phone-race at 2da8b4dd1 merged into docs wave P49 (the merge touches only the record). Round 1 at ebc069000: security CONFIRMED, correctness CHANGES_REQUESTED; round 2 at 65c0345dc: correctness and security CONFIRMED (minors only); round 3 (2da8b4dd1) folds those minors. Spec (helper) race, not a product defect: high confidence for the mechanism, medium for which load phase CI hit"
    ]
   },
   {
@@ -6414,17 +6437,20 @@
    "id": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
    "title": "Products: leaving or reloading the product page right after Save or Archive can cancel the write, and the edit is lost with no message; the B1 and B6 races are this in the app, not only in the specs: hold the page while a product write is in flight (the existing useUnsavedChanges), or say the change was not saved",
    "lane": "web",
-   "size": "S",
+   "size": "M",
    "priority": "P1",
    "source": "V1-FU-E2E-B1-SAVE-RACE and V1-FU-E2E-B6-ARCHIVE-RACE, RETURNs #273 7437611401 and 7438213283, 2026-12-05",
-   "note": "both packets changed the specs only; the live proofs held each product write 3 s and the old specs lost it 2 of 2; R&D record changes requested, parked behind M1 work",
+   "note": "both packets changed the specs only; the live proofs held each product write 3 s and the old specs lost it 2 of 2; R&D done (record RND-PRODUCT-FORM-LEAVE-WHILE-SAVING): size S to M with the record (section 5: S fits option A only). The record has no blocking owner question; its one default (the browser's generic leave prompt while a write is in flight, on every screen) was taken as recommended in review",
    "rnd": {
-    "cluster": null,
-    "state": "in-progress"
+    "cluster": "RND-PRODUCT-FORM-LEAVE-WHILE-SAVING",
+    "state": "done",
+    "record": "docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md",
+    "recommendation": "V1-FU-PRODUCT-FORM-LEAVE-WHILE-SAVING (web, M; options C plus D, products page as the proof screen): lib/api.ts counts its own writes in flight and one beforeunload listener holds the page while any is pending (the same counter feeds useUnsavedChanges); a \"may not have been saved\" notice on the next load for an allow-list of member writes, stored as a fixed label plus UUID resource ids, scoped to the member and business and purged on sign-out and business switch; single-flight Save; RED first over a held global fetch and the real lib/api.ts; guards: a census of lib/api.ts transports and a new census of raw non-GET fetch call sites; no server change, nothing retried. Option A alone is a valid smaller first step but does not meet the guard"
    },
    "status": "todo",
    "evidence": [
-    "R&D record on branch rnd/fu-product-form-leave-while-saving at e6d52594e (local, not pushed): correctness and security CHANGES_REQUESTED: the RED tests as specified mock the layer the recommended option changes, so they cannot go green; a census the record relies on does not exist yet; and the optional saved-notice option must keep no request detail and be scoped to the member and business; parked behind M1 work (2026-12-06)"
+    "R&D record on branch rnd/fu-product-form-leave-while-saving at e6d52594e (local, not pushed): correctness and security CHANGES_REQUESTED: the RED tests as specified mock the layer the recommended option changes, so they cannot go green; a census the record relies on does not exist yet; and the optional saved-notice option must keep no request detail and be scoped to the member and business; parked behind M1 work (2026-12-06)",
+    "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md, branch rnd/fu-product-form-leave-while-saving at 0aef707b5 merged into docs wave P49 (the merge touches only the record). Round 1 at e6d52594e: both lenses CHANGES_REQUESTED; rounds 2 to 4 (160d21a6f, 7da62f82f, 541aeefb4): correctness CHANGES_REQUESTED, security CONFIRMED with minors; round 5 at 6cfc84a8c: correctness and security CONFIRMED (minors only); round 6 (0aef707b5) folds those minors. Size S to M as the record says"
    ]
   },
   {
@@ -7230,7 +7256,119 @@
     "state": "not_needed"
    },
    "status": "todo",
-   "note": "owner action: the owner reviews; any change follows the owner's decision"
+   "note": "owner action, not agent work: held by owner question OQ-ATTACHED-ASSETS-DRIVE; no agent moves, untracks or deletes anything in attached_assets/ before the owner rules (docs wave P48 security review N2: the generated map listed this row as ready to code)"
+  },
+  {
+   "id": "FU-TIER-SELECT-READ-FAIL-SILENT",
+   "title": "Contacts: when the pricing tier read fails, the tier select stays disabled and shows \"Catalog price\" with no message and no retry, so the owner cannot tell \"no tier\" from \"could not read\"",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06; recorded in docs wave P49 (docs wave P48 correctness review N2)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "correctness MINOR-3; the optimistic save and its rollback are correct"
+  },
+  {
+   "id": "FU-TIER-CATALOG-PRICE-STALE-PRODUCTS",
+   "title": "Invoices and composer: with no client chosen, the catalog price is read from the products list as captured when the lines last changed, so a products change alone (the composer's create) is not reapplied until a line changes",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06; recorded in docs wave P49 (docs wave P48 correctness review N2)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "correctness MINOR-4; small impact"
+  },
+  {
+   "id": "FU-TIER-WHOLESALE-CLIENT-CHECKS",
+   "title": "Products: the wholesale price field does not check at most 2 decimals or the maximum document amount before saving; the server enforces both and the screen shows its refusal as a toast",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06; recorded in docs wave P49 (docs wave P48 correctness review N2)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "security N3; UX only, the server refuses both"
+  },
+  {
+   "id": "FU-TIER-PRICING-TIERS-IN-STEP",
+   "title": "Keep the web and server PRICING_TIERS lists in step (a test that pins them equal): the wholesale save replaces the whole tier set and keeps only tiers the web knows, so a server tier the web lacks would be dropped",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06; recorded in docs wave P49 (docs wave P48 correctness review N2)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "security N5; data integrity, not security; the two lists are identical today"
+  },
+  {
+   "id": "FU-S2-01",
+   "title": "Sweep spec sweep-contact-send-quote.spec.ts: its next-action cases (/app/crm/contacts) fail 8 of 8 as written because the Action Center moved into the collapsible \"Insights and filters\" panel (D-289); open the panel first",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S2 checkpoint docs/reconstruction/sweep-checkpoints/step-2.md section 5 (swept main 55144cfe3), PR #516, RETURN #273 7451744325, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (test), step-2.md 4.6: 8 of 8 green when the spec opens the panel first; product behaviour is correct; the spec is exempt from the CI lists and was not re-run after CONTACTS-LIST-FIRST"
+  },
+  {
+   "id": "FU-S2-02",
+   "title": "Invoices list: a part-paid invoice's row menu offers both \"Remind\" (WhatsApp with the balance) and \"Send reminder\" (email composer), so the BUG-047 step of sweep-invoices-list.spec.ts hits a strict-mode violation; decide whether a part-paid row offers both, then make the selector exact",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S2 checkpoint docs/reconstruction/sweep-checkpoints/step-2.md section 5 (swept main 55144cfe3), PR #516, RETURN #273 7451744325, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (test) plus a UX question for the owner: OQ-S2-PART-PAID-REMINDERS (step-2.md 4.7); a probe with an exact name passes the whole spec at both widths"
+  },
+  {
+   "id": "FU-S2-03",
+   "title": "Settings > Business profile at 1440x900: the app shell root (overflow hidden) is taller than the viewport, so a programmatic scroll (keyboard focus, find in page) scrolls it and Save Business Info is reported covered; find what overflows the root and keep the root unscrollable",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "source": "SWEEP-RERUN-S2 checkpoint docs/reconstruction/sweep-checkpoints/step-2.md section 5 (swept main 55144cfe3), PR #516, RETURN #273 7451744325, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass"
+  },
+  {
+   "id": "FU-S2-05",
+   "title": "LIVE-PROOF-RUNBOOK.md section 3: the expense sweeps need E2E_DATABASE_URL when the run's database is not keyflowos_e2e, and the standalone web server runs as next-server, so stopping it by the wrapper's PID can leave an older build serving the port",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P3",
+   "source": "SWEEP-RERUN-S2 checkpoint docs/reconstruction/sweep-checkpoints/step-2.md section 5 (swept main 55144cfe3), PR #516, RETURN #273 7451744325, 2026-12-06",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo",
+   "note": "nit (process), step-2.md 3 and 4.5. FU-S2-04 was withdrawn as a duplicate of the owned H1 defect and has no row"
   }
  ],
  "owner_queue": [
@@ -8885,6 +9023,26 @@
     "FU-TIER-LOOKUP-FAIL-STALE-PRICE"
    ],
    "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06"
+  },
+  {
+   "status": "open",
+   "id": "OQ-S2-PART-PAID-REMINDERS",
+   "question": "On a part-paid invoice the list's row menu offers two reminders: \"Remind\" (WhatsApp, with the balance) and \"Send reminder\" (email). Should a part-paid row offer both?",
+   "default": "unchanged until ruled: both entries stay; recommended answer: keep both (they are different channels) and make the sweep step select the exact name",
+   "blocking": [
+    "FU-S2-02"
+   ],
+   "source": "SWEEP-RERUN-S2 checkpoint step-2.md 4.7 (FU-S2-02), RETURN #273 7451744325, 2026-12-06"
+  },
+  {
+   "status": "open",
+   "id": "OQ-ATTACHED-ASSETS-DRIVE",
+   "question": "Which files in the tracked attachments folder (attached_assets/) should move to your Drive and stop being tracked in the public repository (D-390, D-410), and which stay?",
+   "default": "no change until ruled: nothing in attached_assets/ is moved, untracked or deleted; no recommended answer (the owner's material)",
+   "blocking": [
+    "FU-ATTACHED-ASSETS-DRIVE-REVIEW"
+   ],
+   "source": "docs wave P48 repository check and its security review N2, 2026-12-06"
   }
  ]
 }
