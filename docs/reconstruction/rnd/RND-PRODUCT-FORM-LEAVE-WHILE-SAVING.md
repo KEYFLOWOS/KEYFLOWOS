@@ -233,7 +233,10 @@ method and path). The stub answers **every GET** the page makes at once (the pro
 currency, the invoices and quotes the panel reads for product stats; any other GET gets an empty 200), and holds only
 the write under test with a held promise in the style of `held()`. The held promise **rejects with an `AbortError`
 when `init.signal` aborts**, so the transport's 30 s timeout can settle it under fake timers. Only `@/lib/workspace` (stored business and token, `refreshAccessToken`), `next/navigation`
-and `sonner` are mocked. The existing products-page setup (`products-page.test.tsx:20-31`, which replaces `apiPatch`
+and `sonner` are mocked. The stored access token is a **JWT-shaped string with a string `sub`** (`tokenSubject`,
+`lib/token-subject.ts:7-17`, returns null for anything else) and `kf_admin_token` is **absent**; otherwise D records
+nothing and tests 6 to 8 can never go green. The fixture covers whichever read D uses: the mocked `getStoredToken`, or
+`localStorage` directly if D reads it there (the packet states which, and the fixture sets both). The existing products-page setup (`products-page.test.tsx:20-31`, which replaces `apiPatch`
 and `apiDelete` with `vi.fn()`) and the `@/lib/client` mock of `use-products-switch-r5.test.tsx` cannot be reused:
 under option C the counter lives inside the real transports, so with either mock it never moves and a correct fix
 stays red.
@@ -252,17 +255,34 @@ stays red.
 5. **Refusal releases the hold:** a held save answered with a 400 or 403 stops preventing unload; so does a `fetch`
    that rejects (network error) and one that passes the 30 s attempt timeout (fake timers, with the signal-aware held
    stub above; a stub that ignores `init.signal` never settles and would leave the test red for the wrong reason).
-6. **D (RED on main):** with the write held, simulate the unload (do not release; `vi.resetModules()`, re-import, mount
-   the notice host): the "may not have been saved" notice shows once, as text, naming the product only if the current
-   list holds it, and is cleared once dismissed; a write that was answered leaves nothing behind.
+6. **D (RED on main):** with the write held, end the first document and start a second one, then assert the notice.
+   Because both "documents" share one JS realm, and Node 22's global `BroadcastChannel` delivers between instances
+   in the same thread, the old module copy would otherwise stay alive and answer the new document's ping. So the test
+   ends the old document explicitly: it calls the D module's exported test-only teardown (e.g. `__endDocumentForTests()`,
+   which closes that instance's channel and clears its in-memory tab id and held entries), or equivalently gives each
+   document its own stubbed `BroadcastChannel` pair and closes the first. Then `vi.resetModules()`, re-import, mount
+   the notice host, and advance fake timers past the liveness wait. Expected: the "may not have been saved" notice
+   shows once, as text, naming the product only if the current list holds it, and is cleared once dismissed; a write
+   that was answered leaves nothing behind. **The test must not delete or stub away `BroadcastChannel` to reach green**:
+   that would exercise only the absent-channel fallback (covered on its own in test 7b).
 7. **D scoping and purge (RED on main), `lib/__tests__/pending-writes.test.ts`:** an entry written for member A or
    business A is dropped unread when read as member B or business B; an expired entry is dropped; a malformed entry is
    dropped; `clearStoredBusinessId()`, `clearAdminSession()` and `selectBusiness(other)` each remove every entry (one
    test each); a write that is not on the allow-list records nothing; a write made from a public page records
    nothing; the stored value never contains a `/` or `?` (no path or query). A public-page write (a pay-page `POST`
    with a token-shaped fixture value in its path) is made, and that fixture string must appear in **no** storage key or
-   value (`localStorage` and `sessionStorage`); an id that is not a UUID is never captured. Nothing is recorded when no
+   value. The leg first asserts that the stubbed `fetch` received the pay-page `POST` whose path contains the fixture
+   (so the pay flow really reached its write and the absence check is not vacuous), then enumerates **every** key and
+   value of `localStorage` and `sessionStorage` with `Storage.length` and `key(i)` (not only the `kf_pending_write:`
+   prefix) and asserts the fixture string is in none. An id that is not a UUID is never captured. Nothing is recorded when no
    member id can be read from the access token, or when an admin token is in use.
+7b. **D liveness (RED on main), same file, two D module instances or two `BroadcastChannel` endpoints per case, fake
+   timers past the wait:** (i) another live tab holds the entry's `tab` and answers: the entry is **not** reported;
+   (ii) nobody answers within the wait: it **is** reported; (iii) a duplicated tab (a second instance started while
+   the first is alive, so a new tab id and the first's entry in storage): the duplicate does **not** report the
+   first's live write; (iv) `BroadcastChannel` absent (`vi.stubGlobal("BroadcastChannel", undefined)` in this case
+   only): the entry **is** reported; (v) a malformed answer, an answer for another tab id, or an answer of the wrong
+   shape is ignored and the entry **is** reported; (vi) an answer never deletes or changes an entry.
 8. **Transport unit, `lib/__tests__/api-writes-in-flight.test.ts`:** for each counted transport, the count is 1 while
    the stubbed `fetch` is pending (including across the 401 refresh re-send) and 0 after it settles,
    rejects, throws or times out; a request refused by `unsendableRequest` never counts; `apiGet` never counts; an
@@ -323,7 +343,9 @@ before merge, to find specs that reload or navigate straight after a write (opti
 
 1. Shape: `{ op, ids, startedAt, tab }` where `op` is a fixed label from an explicit allow-list of member write
    operations (e.g. `product.update`, `product.archive`, `product.activate`, `product.bulk`) and `ids` are resource
-   ids only. Each allow-list entry is a method plus a full-path pattern anchored at both ends (e.g.
+   ids only. `product.bulk` (`PATCH .../products/bulk`, `lib/client.ts:2367-2372`) carries its product ids in the body,
+   which D never stores, so a bulk entry holds only the business id and its notice is the generic sentence with no
+   product named. Each allow-list entry is a method plus a full-path pattern anchored at both ends (e.g.
    `PATCH ^/commerce/businesses/<uuid>/products/<uuid>$`); ids are captured only from that pattern's named groups and
    each must match the UUID format, so nothing token-shaped can ever be captured as an id. A write not on the allow-list records nothing. No raw path, query, body or answer is ever stored. Writes
    made from public, unauthenticated pages (pay, booking, storefront) record nothing: public pages carry credentials in
@@ -335,11 +357,16 @@ before merge, to find specs that reload or navigate straight after a write (opti
    kept in memory only**, so a reload, a reopened tab and a duplicated tab each get a new one (an id in
    `sessionStorage` would be inherited by "Duplicate tab" and by reopen-closed-tab, and the copy would report the
    original tab's live write at once). On load, for each in-scope entry whose `tab` is not its own, the page asks
-   whether that tab is still alive (a `BroadcastChannel` ping answered by every live document that holds the entry's
-   id in memory; a short wait, e.g. 500 ms); an entry nobody answers for is reported, one that is answered for is
+   whether that tab is still alive (a `BroadcastChannel` ping answered by the live document whose in-memory tab id
+   equals the entry's `tab`; a short wait, e.g. 500 ms); an entry nobody answers for is reported, one that is answered for is
    left alone. Where `BroadcastChannel` is absent, entries are reported (a possible false "may not" to the same
    member in the same business; accepted). No time bound is used, because a hold has none (C item 5). *Rule and wait
-   to be measured in the packet.*
+   to be measured in the packet* (its RED/GREEN cases are test 7b).
+   **Liveness messages:** one fixed channel name (e.g. `kf-pending-write-liveness`). A ping is
+   `{ type: "ping", tab }` and an answer `{ type: "alive", tab }`, where `tab` is the random tab id and nothing else
+   crosses the channel (no member id, business id, `op` or resource ids). A document answers only a ping whose `tab`
+   equals its own in-memory tab id. Both sides validate the shape (exact keys, known `type`, `tab` in UUID format) and
+   ignore anything else. An answer can only suppress the notice for that entry; it never deletes or changes an entry.
    **Member id source:** the subject of the stored access token, read with `tokenSubject` as `refreshAccessToken`
    already does (`lib/workspace.ts:254, 261`); not the user cache, which `selectBusiness` removes and which may be
    absent on load. Nothing is recorded when the subject is unknown or when an admin token is in use (`getAuthHeaders`
@@ -436,3 +463,18 @@ member who chooses Leave gets the D notice on the next load.
   recorded when it is unknown or an admin token is in use.
 - Security minor 6: test rules stated (no skip/todo/only, no `expect` in a swallowed `catch`, no blanket dialog
   accept in e2e) (5.1).
+
+### Round 4 (2026-12-06, reviews of `7da62f82f`: correctness CHANGES_REQUESTED, security CONFIRMED with minors)
+
+- Correctness BLOCKING-1 (part 1): test 6 now ends the old document explicitly (a test-only teardown that closes its
+  channel and clears its in-memory tab id, or a per-document stubbed channel pair), then advances fake timers past the
+  liveness wait; deleting `BroadcastChannel` to reach green is forbidden.
+- Correctness BLOCKING-1 (part 2) and security MINOR-B: new test 7b covers the liveness rule: a live tab answers (not
+  reported), nobody answers (reported), a duplicated tab, `BroadcastChannel` absent (reported), a malformed or
+  other-id answer ignored, and an answer never changing an entry.
+- Security MINOR-A: the liveness messages are specified (fixed channel name, ping and answer carry only the tab id, a
+  document answers only for its own tab id, shapes validated, an answer can only hide a notice); D item 2 says `tab`.
+- Security MINOR-C: test 7's token leg asserts the pay-page `POST` reached the stubbed `fetch`, then enumerates every
+  key and value of both storages.
+- Correctness MINOR-1: the page test's stored token is a JWT with a `sub` and no admin token is present (5.1).
+- Correctness MINOR-2: a `product.bulk` entry stores only the business id and shows the generic notice (5.2 D item 1).
