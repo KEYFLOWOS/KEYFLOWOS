@@ -1,0 +1,16 @@
+wave_branch: "wave/tof-tier-pricing-web"
+reviewed_head: "c8f4ecca948ad36a421ffd4f4d26191884f8fcd7"
+control_room_issue: 273
+packets:
+  - "TOF-TIER-PRICING-WEB"
+return_comments:
+  - 7450298415
+reviews:
+  - reviewer_id: "claude-tier-correctness"
+    role: "correctness"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c8f4ecca948ad36a421ffd4f4d26191884f8fcd7"
+  - reviewer_id: "claude-tier-security"
+    role: "security"
+    verdict: "CONFIRMED"
+    reviewed_sha: "c8f4ecca948ad36a421ffd4f4d26191884f8fcd7"
