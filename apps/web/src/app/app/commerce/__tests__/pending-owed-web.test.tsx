@@ -75,7 +75,6 @@ import { InvoiceStatCards } from "../invoices/components/invoice-stat-cards";
 import { useFinancialSummary } from "../hooks/use-financial-summary";
 import { useBillingStats } from "../hooks/use-billing-stats";
 import { useActionQueue } from "../hooks/use-action-queue";
-import { CommerceKpiStrip } from "../components/commerce-kpi-strip";
 import { CommerceOverviewTab } from "../components/commerce-overview-tab";
 import { BillingDetailModal } from "../components/billing-detail-modal";
 import { ContactIntelligenceCard } from "../components/contact-intelligence-card";
@@ -278,18 +277,17 @@ describe("FU-PENDING-OWED-WEB (D-256): every web owed figure counts PENDING rema
     expect(result.current.aging[1]).toEqual({ label: "1–30 days", count: 1, amount: 200 });
   });
 
-  it("PO-W09 RED-BEFORE (R2): CommerceKpiStrip client fallback nets payments for PENDING/PARTIALLY_PAID and guards NaN totals", () => {
-    const pending = invoice("inv_pend_kpi", "PENDING", 500, [payment("inv_pend_kpi", 100)]);
-    const partial = invoice("inv_part_kpi", "PARTIALLY_PAID", 250, [payment("inv_part_kpi", 50)]);
-    const malformed = invoice("inv_nan_kpi", "PENDING", undefined as unknown as number);
-    const draft = invoice("inv_draft_kpi", "DRAFT", 900);
-
-    render(<CommerceKpiStrip businessId={null} invoices={[pending, partial, malformed, draft]} quotes={[]} products={[]} currency="TTD" />);
-
-    const owedLabel = screen.getByText("Owed");
-    const owedCard = owedLabel.closest("div.rounded-xl") as HTMLElement;
-    expect(owedCard.textContent).toContain("TTD 600");
-    expect(owedCard.textContent).not.toContain("NaN");
+  // PO-W09 pinned the strip's browser fallback (owed netted from the invoices it was handed). FU-S3-02
+  // (RND-SALES-KPI-STRIP-TRUTH) deletes that fallback: the strip draws only the server's answer and computes nothing
+  // from lists. The rendered half moved to KST-09 (components/__tests__/commerce-kpi-strip-truth.test.tsx: no business
+  // id is "loading", no digit, no request); this replacement pins the source, and is stricter than PO-W09: no owed
+  // figure at all may be computed in the strip, not merely a correct one.
+  it("PO-W09 (FU-S3-02 replacement): CommerceKpiStrip takes no lists and shows the server's owed figure only", () => {
+    const src = readFileSync(resolve(__dirname, "../components/commerce-kpi-strip.tsx"), "utf8");
+    expect(src, "the strip takes no invoices").not.toMatch(/\binvoices\s*[?]?\s*:/);
+    expect(src, "the strip nets no payments").not.toMatch(/\binvoiceRemainingOwed\b/);
+    expect(src, "the strip reads no invoice total").not.toMatch(/\bsafeInvoiceAmount\b/);
+    expect(src, "Owed is the server's outstandingAmount").toMatch(/\boutstandingAmount\b/);
   });
 
   it("PO-W10 RED-BEFORE (R2): CommerceOverviewTab At a Glance 'Invoiced' stage nets payments matching RevenueHero and guards NaN totals", () => {
@@ -634,7 +632,6 @@ describe("FU-PENDING-OWED-WEB (D-256): static single-source-of-truth guard", () 
       "../invoices/components/invoice-stat-cards.tsx",
       "../hooks/use-financial-summary.ts",
       "../hooks/use-billing-stats.ts",
-      "../components/commerce-kpi-strip.tsx",
       "../components/commerce-overview-tab.tsx",
       "../components/billing-detail-modal.tsx",
       "../components/contact-intelligence-card.tsx",
@@ -652,5 +649,16 @@ describe("FU-PENDING-OWED-WEB (D-256): static single-source-of-truth guard", () 
         /const\s+OWED_STATUSES\b\s*(?::[^=]*)?=\s*new\s+Set\(/,
       );
     }
+  });
+
+  // The strip's PO-W15 entry is replaced (FU-S3-02): it no longer computes an owed figure, so it no longer imports
+  // OWED_STATUSES. Stricter than the entry it replaces: the strip may name no owed status at all, declare no status
+  // Set and filter nothing by status (KST-10 pins the same, with the rest of the strip's no-lists rule).
+  it("PO-W15 (FU-S3-02 replacement): CommerceKpiStrip computes no owed figure, so it has no owed statuses of its own", () => {
+    const src = readFileSync(resolve(__dirname, "../components/commerce-kpi-strip.tsx"), "utf8");
+    expect(src).not.toMatch(/\bOWED_STATUSES\b/);
+    expect(src).not.toMatch(/new\s+Set\s*[<(]/);
+    expect(src).not.toMatch(/\.status\s*===/);
+    expect(src).not.toMatch(/["'](?:SENT|PENDING|PARTIALLY_PAID|OVERDUE|VIEWED)["']/);
   });
 });
