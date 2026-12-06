@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "9a3ffd0d27096c409b6261caaf449b2e5e88a11b",
+ "main_sha": "91bc9cb7a670a9a9048f52b6f9e3fd8e37708951",
  "totals": {
-  "packets": 1243,
-  "left": 872,
+  "packets": 1252,
+  "left": 879,
   "ready": 200
  },
  "milestones": [
@@ -15,15 +15,15 @@
     "latest": "2026-12-15"
    },
    "packets": 342,
-   "left": 47,
-   "points_left": 67,
+   "left": 46,
+   "points_left": 65,
    "readiness": {
-    "done": 295,
-    "in flight": 14,
+    "done": 296,
+    "in flight": 16,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
     "waits on earlier packets": 20,
-    "ready to code": 12
+    "ready to code": 9
    },
    "left_without_deterministic_dod": 16,
    "left_without_record": 11,
@@ -36,19 +36,19 @@
     "earliest": "2026-12-25",
     "latest": "2027-01-23"
    },
-   "packets": 381,
-   "left": 325,
-   "points_left": 293,
+   "packets": 390,
+   "left": 333,
+   "points_left": 298,
    "readiness": {
-    "done": 56,
-    "in flight": 24,
-    "waits on an owner answer": 2,
-    "design or decision first (provisional)": 148,
+    "done": 57,
+    "in flight": 23,
+    "waits on an owner answer": 3,
+    "design or decision first (provisional)": 153,
     "waits on earlier packets": 11,
-    "ready to code": 140
+    "ready to code": 143
    },
-   "left_without_deterministic_dod": 165,
-   "left_without_record": 170,
+   "left_without_deterministic_dod": 173,
+   "left_without_record": 179,
    "max_depth": 8
   },
   {
@@ -56,7 +56,7 @@
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
     "earliest": "2027-02-06",
-    "latest": "2027-04-27"
+    "latest": "2027-04-28"
    },
    "packets": 186,
    "left": 177,
@@ -78,7 +78,7 @@
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
     "earliest": "2027-03-25",
-    "latest": "2027-08-07"
+    "latest": "2027-08-08"
    },
    "packets": 192,
    "left": 186,
@@ -100,7 +100,7 @@
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
     "earliest": "2027-04-06",
-    "latest": "2027-09-29"
+    "latest": "2027-09-30"
    },
    "packets": 142,
    "left": 137,
@@ -179,7 +179,7 @@
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -220,7 +220,7 @@
     "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -354,7 +354,7 @@
    "priority": "P1",
    "kind": "new",
    "status": "todo",
-   "readiness": "ready to code",
+   "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [
@@ -430,12 +430,14 @@
    "priority": "P2",
    "kind": "new",
    "status": "todo",
-   "readiness": "ready to code",
+   "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [],
+   "owner_questions": [
+    "OQ-ARCH-3K-WAIVER"
+   ],
    "decisions": [],
    "records": [
     "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
@@ -863,46 +865,6 @@
   {
    "milestone": "M1",
    "wave": 0,
-   "id": "TOF-TIER-PRICING-WEB",
-   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "M",
-   "priority": "P2",
-   "kind": "kept",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "TOF-TIER-PRICING-ROUTES",
-    "CATALOG-1",
-    "MOUNT-QUOTES",
-    "KEY-PASTE-BOX"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "web: /app/commerce",
-    "web: /app/finance",
-    "web: shared"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S6"
-   ],
-   "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
    "id": "RR-INDEX-COVERAGE-REPORT",
    "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
    "source": "V1-PLAN-RECUT",
@@ -1054,7 +1016,7 @@
     "SWEEP-RERUN-S5",
     "VAT-BASICS"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -1941,7 +1903,6 @@
     "HARNESS-REMOVAL",
     "W11-QUERY-DTO-COERCION",
     "SWP-QUERY-CORS-HEADERS",
-    "TOF-TIER-PRICING-WEB",
     "SWEEP-RERUN-S5"
    ],
    "owner_questions": [],
@@ -2372,7 +2333,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -2412,7 +2373,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -2461,10 +2422,9 @@
    ],
    "unlocks_direct": [
     "SWEEP-RERUN-S4",
-    "SWP-STORE-FRAME",
-    "TOF-TIER-PRICING-WEB"
+    "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -2499,7 +2459,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -3078,7 +3038,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 151
   },
   {
    "milestone": "M1",
@@ -3127,7 +3087,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 151
   },
   {
    "milestone": "M1",
@@ -3491,7 +3451,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3533,10 +3493,9 @@
     "D"
    ],
    "unlocks_direct": [
-    "SWEEP-RERUN-S4",
-    "TOF-TIER-PRICING-WEB"
+    "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3595,7 +3554,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -3679,7 +3638,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 130
+   "unlocks_all": 129
   },
   {
    "milestone": "M1",
@@ -3721,7 +3680,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -3762,7 +3721,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 183
+   "unlocks_all": 182
   },
   {
    "milestone": "M1",
@@ -3870,7 +3829,7 @@
    "unlocks_direct": [
     "RR-OWNER-RULINGS-RECORD"
    ],
-   "unlocks_all": 151
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -4164,7 +4123,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -4203,7 +4162,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -4245,7 +4204,7 @@
     "FU-LIST-CREDIT-AWARE-REMAINING",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -4283,7 +4242,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -4320,7 +4279,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 123
+   "unlocks_all": 122
   },
   {
    "milestone": "M1",
@@ -4366,7 +4325,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 151
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -4403,7 +4362,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -4534,7 +4493,7 @@
     "RR-ACTION-UNDERSTANDING-WEB",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -4586,7 +4545,7 @@
     "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -4621,7 +4580,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -4659,7 +4618,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -4697,7 +4656,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -4732,7 +4691,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 154
+   "unlocks_all": 153
   },
   {
    "milestone": "M1",
@@ -4767,7 +4726,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 147
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -4807,7 +4766,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -5049,7 +5008,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 54
+   "unlocks_all": 53
   },
   {
    "milestone": "M1",
@@ -5200,7 +5159,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -6808,10 +6767,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "SWEEP-RERUN-S5",
-    "TOF-TIER-PRICING-WEB"
+    "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 53
+   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -6863,7 +6821,7 @@
     "RR-INTENT-PARSER-ONE-TOOL-LIST",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -6952,7 +6910,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -7214,7 +7172,7 @@
     "SWEEP-RERUN-S4",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -7297,7 +7255,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -7950,7 +7908,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -8254,7 +8212,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -8292,7 +8250,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -8372,7 +8330,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -8450,7 +8408,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -8495,7 +8453,7 @@
     "BIZ-SWITCHER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 123
+   "unlocks_all": 122
   },
   {
    "milestone": "M1",
@@ -8611,7 +8569,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -8682,7 +8640,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 153
   },
   {
    "milestone": "M1",
@@ -8793,7 +8751,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -8834,7 +8792,7 @@
    "unlocks_direct": [
     "NAV-B-HIDE"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 148
   },
   {
    "milestone": "M1",
@@ -8873,7 +8831,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -8908,7 +8866,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 118
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -8980,7 +8938,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -9021,7 +8979,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -9062,7 +9020,7 @@
     "RR-ACTION-UNDERSTANDING-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 118
+   "unlocks_all": 117
   },
   {
    "milestone": "M1",
@@ -9103,7 +9061,7 @@
     "RR-CASH-TARGET",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 117
+   "unlocks_all": 116
   },
   {
    "milestone": "M1",
@@ -9561,7 +9519,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -9607,7 +9565,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 149
   },
   {
    "milestone": "M1",
@@ -11303,7 +11261,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -11337,7 +11295,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -11376,7 +11334,7 @@
     "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11410,7 +11368,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -11484,7 +11442,7 @@
     "BIZ-SWITCHER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -11517,7 +11475,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -11557,7 +11515,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -11597,7 +11555,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -11638,7 +11596,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -11672,7 +11630,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -11704,10 +11662,9 @@
    "journeys": [],
    "unlocks_direct": [
     "MIGRATION-SET-B",
-    "SWEEP-RERUN-S6",
-    "TOF-TIER-PRICING-WEB"
+    "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 55
+   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -11745,7 +11702,47 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 55
+   "unlocks_all": 54
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "TOF-TIER-PRICING-WEB",
+   "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "kind": "kept",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "TOF-TIER-PRICING-ROUTES",
+    "CATALOG-1",
+    "MOUNT-QUOTES",
+    "KEY-PASTE-BOX"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "web: /app/commerce",
+    "web: /app/finance",
+    "web: shared"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S6"
+   ],
+   "unlocks_all": 51
   },
   {
    "milestone": "M1",
@@ -11852,7 +11849,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 153
+   "unlocks_all": 152
   },
   {
    "milestone": "M1",
@@ -11892,7 +11889,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -11927,7 +11924,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 115
   },
   {
    "milestone": "M1",
@@ -11963,7 +11960,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -12037,7 +12034,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 154
+   "unlocks_all": 153
   },
   {
    "milestone": "M1",
@@ -12081,7 +12078,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -12159,7 +12156,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 147
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -12230,7 +12227,7 @@
     "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 114
   },
   {
    "milestone": "M1",
@@ -12302,7 +12299,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -14005,6 +14002,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-ATTACHED-ASSETS-DRIVE-REVIEW",
+   "title": "Review the tracked attachments folder (attached_assets/) for material that belongs on the owner's Drive under D-390 and D-410",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-AUDIT-DECISIONS-ADMIN-SCOPE",
    "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open",
    "source": "WORK-LEDGER follow_ups",
@@ -14129,34 +14152,6 @@
    "records": [],
    "areas": [
     "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-E2E-LINT-FLOATING-PROMISES",
-   "title": "e2e lint: typed no-floating-promises and selectors for an expect with no matcher, an uncalled matcher and a swallowed expect, so a wait that asserts nothing fails lint",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "S",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "provisional",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
-   ],
-   "areas": [
-    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -15542,8 +15537,8 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
+   "readiness": "ready to code",
+   "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -15568,8 +15563,8 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
+   "readiness": "ready to code",
+   "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
@@ -18493,6 +18488,34 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-TIER-LOOKUP-FAIL-STALE-PRICE",
+   "title": "Invoices and composer: when the client price lookup fails after a change of client, the line keeps the previous client's tier price",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "waits on an owner answer",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [
+    "OQ-TIER-LOOKUP-FAIL-FALLBACK"
+   ],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
    "title": "Extend the race census C08 to suites that find the waiter through wait_event_type or pg_locks. Three cases there are short of their worst-case wait today: credit-note-reversal CN-14 (not Release 0 bound; it also releases its lock holder outside a finally block) and d11-sibling-writes D11-S14 and D11-S15 (Release 0 bound: OQ-TLP-D11-BOUND)",
    "source": "WORK-LEDGER follow_ups",
@@ -19777,6 +19800,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-CONTACT-SCHEMA-PRICING-TIER",
+   "title": "Contacts: add pricingTier to the contact schema in lib/client.ts and pass it down, so opening a contact no longer sends a second contact read for the tier",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
    "title": "FU-CONTACTS-AUDIT-FLAKE's open proof item: record apps/server/test/contacts-audit-actor.integration.test.ts passing 10/10 under full-suite load (the deterministic drain merged as P142 in PR #278)",
    "source": "WORK-LEDGER follow_ups",
@@ -20925,6 +20974,32 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "FU-REPO-UNTRACK-BUILD-JUNK",
+   "title": "Untrack build and runtime files committed on main (.superpowers/**/.server.pid, __pycache__/*.pyc under .agents/skills, packages/ui/tsconfig.tsbuildinfo) and add .superpowers/ to .gitignore",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "gate",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "FU-SERVER-TEST-LINT-HEADROOM",
    "title": "Server lint:tests sits 3 warnings under its ceiling (13276 of 13279): lower the ceiling as warnings are fixed so new test files cannot reuse the slack",
    "source": "WORK-LEDGER follow_ups",
@@ -21361,6 +21436,136 @@
    ],
    "areas": [
     "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-PREFILL-TESTS",
+   "title": "Tier price prefill: tests that pin the stale-answer race, the copied-line protection and the edit guard (each survives as a mutant today)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-PRICING-RUNTIME-CENSUS",
+   "title": "Add lib/api/pricing.ts to the runtime census in lib/api/business-scope.spec.ts (it resolves a business for its caller like product-cost.ts)",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-SELECT-WRITE-PERMISSION",
+   "title": "Contacts: disable the pricing tier select for a member without revenue write, instead of an optimistic change that the server refuses and the screen reverts",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-WHOLESALE-EXPLICIT-BUSINESS",
+   "title": "Products: pass the business explicitly to the wholesale price field (and key it by business), as the contact tier already is, instead of reading the stored business at call time",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-TIER-WHOLESALE-SEPARATE-SAVE",
+   "title": "Products: the wholesale price field has its own Save, separate from the product editor's Save, so a wholesale price typed before the main Save is lost with no message",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -23525,6 +23730,34 @@
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-E2E-LINT-FLOATING-PROMISES",
+   "title": "e2e lint: typed no-floating-promises and selectors for an expect with no matcher, an uncalled matcher and a swallowed expect, so a wait that asserts nothing fails lint",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "provisional",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md"
    ],
    "areas": [
     "lane: web"

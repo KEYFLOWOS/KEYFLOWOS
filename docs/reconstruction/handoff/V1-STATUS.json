@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "9a3ffd0d27096c409b6261caaf449b2e5e88a11b",
-  "main_commit_date": "2026-12-06T02:17:15Z",
+  "main_sha": "91bc9cb7a670a9a9048f52b6f9e3fd8e37708951",
+  "main_commit_date": "2026-12-06T03:49:50Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -56,9 +56,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 301,
-    "points": 448,
-    "pct_by_points": 78.5
+    "packets": 302,
+    "points": 450,
+    "pct_by_points": 78.9
    },
    "in-progress": {
     "packets": 16,
@@ -66,9 +66,9 @@
     "pct_by_points": 4
    },
    "todo": {
-    "packets": 79,
-    "points": 99.5,
-    "pct_by_points": 17.4
+    "packets": 78,
+    "points": 97.5,
+    "pct_by_points": 17.1
    }
   },
   "by_step": {
@@ -109,9 +109,9 @@
     "total": 92
    },
    "6": {
-    "done": 31,
+    "done": 32,
     "in-progress": 5,
-    "todo": 4,
+    "todo": 3,
     "total": 40
    },
    "7": {
@@ -135,9 +135,9 @@
     "total": 87
    },
    "launch": {
-    "done": 208,
+    "done": 209,
     "in-progress": 14,
-    "todo": 33,
+    "todo": 32,
     "total": 255
    },
    "follow-on": {
@@ -148,12 +148,12 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 46,
+   "prior-status-file": 45,
    "prior-status-file+moot": 1,
    "code-commit-subject+verified": 130,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
-   "code-commit-subject": 17,
+   "code-commit-subject": 18,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
@@ -170,6 +170,7 @@
    "W11-WEB-INVENTORY-REFUSALS",
    "SWP-STORE-PUBLIC-POLISH",
    "SWP-PUBLIC-SITE-MINOR",
+   "TOF-TIER-PRICING-WEB",
    "KEY-TOOL-DOMAIN-HIDE",
    "FU-GENOME-SURFACES-REVENUE",
    "FU-CORTEX-INSIGHT-CASH-TRUTH",
@@ -181,8 +182,8 @@
    "FU-KEY-SEND-INVOICE-PAID-REFUSE",
    "FU-CONTACTS-OPEN-DOORS"
   ],
-  "todo_with_dependencies_met": 48,
-  "todo_with_dependencies_met_launch": 13,
+  "todo_with_dependencies_met": 47,
+  "todo_with_dependencies_met_launch": 12,
   "stalled_ready": 17,
   "stalled_ready_launch": 5
  },
@@ -251,18 +252,6 @@
    "on_critical_path": false,
    "unblocks": 7,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
    "stalled": false
   },
   {
@@ -829,18 +818,6 @@
    "on_critical_path": false,
    "unblocks": 7,
    "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "TOF-TIER-PRICING-WEB",
-   "step": 6,
-   "priority": "P2",
-   "size": "M",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-04T05:57:42Z",
    "stalled": false
   },
   {
@@ -3850,10 +3827,12 @@
    "size": "M",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "c8f4ecca"
+   ],
    "depends_on": [
     "TOF-TIER-PRICING-ROUTES",
     "CATALOG-1",
@@ -3861,7 +3840,7 @@
     "KEY-PASTE-BOX"
    ],
    "title": "Tiered pricing in the web: product wholesale price, contact tier, composer prefill",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWEEP-RERUN-S6",

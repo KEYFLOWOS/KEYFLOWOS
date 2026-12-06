@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "9a3ffd0d27096c409b6261caaf449b2e5e88a11b"
+  "v1_main_sha": "91bc9cb7a670a9a9048f52b6f9e3fd8e37708951"
  },
  "actions": {
   "claude": {
@@ -23,6 +23,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "standing duty, never closed (kept at stage ready so it stays in NEXT.md without taking a WIP slot): every tick, and whenever the owner writes, confirm exactly one pending \"KEYFLOWOS autonomous loop (D-391)\" task exists; if the chain broke, recreate it (ORCHESTRATOR-TAKEOVER.md section 3)"
+    },
+    {
+     "id": "V1-SWEEP-RERUN-S2",
+     "priority": "P1",
+     "stage": "claimed",
+     "next_action": "finish the sweep re-run, push the branch, RETURN on #273, then two lens reviews"
     }
    ],
    "blocked": [
@@ -131,6 +137,12 @@
      "priority": "P1",
      "stage": "ready",
      "next_action": "only if the worker is installed: Stop-ScheduledTask KEYFLOWOS-Claude-Worker, git pull on main, Start-ScheduledTask KEYFLOWOS-Claude-Worker"
+    },
+    {
+     "id": "V1-FU-ARCH-MAP-REFRESH",
+     "priority": "P2",
+     "stage": "changes_requested",
+     "next_action": "the owner rules OQ-ARCH-3K-WAIVER; if waived, cite the ruling in the PR and RETURN, regenerate the maps at the then-current main if it moved, re-confirm both lenses, push and wave"
     }
    ],
    "blocked": [
@@ -155,6 +167,13 @@
      "S0-DEPENDABOT-FREEZE"
     ],
     "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo"
+   },
+   {
+    "id": "OQ-ARCH-3K-WAIVER",
+    "blocks": [
+     "FU-ARCH-MAP-REFRESH"
+    ],
+    "default": "no change until ruled; recommended: yes"
    },
    {
     "id": "OQ-E3-01",
@@ -228,6 +247,13 @@
     "default": null
    },
    {
+    "id": "OQ-TIER-LOOKUP-FAIL-FALLBACK",
+    "blocks": [
+     "FU-TIER-LOOKUP-FAIL-STALE-PRICE"
+    ],
+    "default": "unchanged until ruled: the line keeps the price it has; recommended answer: fall back to the catalog price and show a note"
+   },
+   {
     "id": "OQ-TODAY-QUEUE-SECTION-SCOPE",
     "blocks": [
      "FU-WEB-TODAY-QUEUE-SECTION-SCOPE"
@@ -278,17 +304,11 @@
   ]
  },
  "capacity": {
-  "claude": 2,
+  "claude": 1,
   "antigravity": 5
  },
  "pull": {
   "claude": [
-   {
-    "id": "SWEEP-RERUN-S2",
-    "lane": "gate",
-    "priority": "P1",
-    "source": "v1"
-   },
    {
     "id": "FU-VITEST-DECORATOR-METADATA",
     "lane": "gate",
@@ -302,20 +322,8 @@
     "source": "v1"
    },
    {
-    "id": "TOF-TIER-PRICING-WEB",
-    "lane": "web",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
     "id": "S0-DEPENDABOT-FREEZE",
     "lane": "gate",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-ARCH-MAP-REFRESH",
-    "lane": "docs",
     "priority": "P2",
     "source": "v1"
    },
@@ -377,6 +385,27 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "VAT-BASICS remainder: owner VAT number field and display on public invoice/quote/detail, PDF prints it, 12.5% preset, settings fall back to tax off (phase 1 batch 1)"
+   },
+   {
+    "id": "FU-L-035",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "HARNESS-REMOVAL web half: remove book, public/book, public/social, env-check, chat simulator, directory pages and the KF Store drawer (BUG-119); route-manifest and no-references tests (phase 1 batch 2)"
+   },
+   {
+    "id": "FU-L-040",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "FU-LIST-CREDIT-AWARE-REMAINING web half: OWED_STATUSES includes PARTIALLY_CREDITED; CH-33 updated; web proof (phase 1 batch 2)"
+   },
+   {
+    "id": "FU-L-044",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Purchasing (/app/procurement) menu and pages ungated when procurement is hidden: NAV-B-HIDE gates them with the same switch (W11 review IWR-D2)"
    }
   ],
   "antigravity": [
@@ -514,6 +543,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-ATTACHED-ASSETS-DRIVE-REVIEW",
+    "priority": "P1",
+    "state": "not_needed"
+   },
+   {
     "id": "FU-CED-CUSTOM-SERVER-MERGE",
     "priority": "P1",
     "state": "needed"
@@ -576,12 +610,12 @@
    {
     "id": "FU-PRODUCT-FORM-LEAVE-WHILE-SAVING",
     "priority": "P1",
-    "state": "needed"
+    "state": "in-progress"
    },
    {
     "id": "FU-QES-JOURNEY-D1-PHONE-RACE",
     "priority": "P1",
-    "state": "needed"
+    "state": "in-progress"
    },
    {
     "id": "FU-QES-JOURNEY-D2-EXTENSION",
@@ -904,6 +938,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-TIER-LOOKUP-FAIL-STALE-PRICE",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
     "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
     "priority": "P2",
     "state": "needed"
@@ -1040,6 +1079,11 @@
    },
    {
     "id": "FU-CONTACT-PANEL-PRUNE-DELETE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-CONTACT-SCHEMA-PRICING-TIER",
     "priority": "P3",
     "state": "needed"
    },
@@ -1199,6 +1243,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-REPO-UNTRACK-BUILD-JUNK",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-SERVER-TEST-LINT-HEADROOM",
     "priority": "P3",
     "state": "not_needed"
@@ -1284,6 +1333,31 @@
     "state": "needed"
    },
    {
+    "id": "FU-TIER-PREFILL-TESTS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TIER-PRICING-RUNTIME-CENSUS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TIER-SELECT-WRITE-PERMISSION",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TIER-WHOLESALE-EXPLICIT-BUSINESS",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
+    "id": "FU-TIER-WHOLESALE-SEPARATE-SAVE",
+    "priority": "P3",
+    "state": "needed"
+   },
+   {
     "id": "FU-TLP-CENSUS-NESTED-HOLDERS",
     "priority": "P3",
     "state": "needed"
@@ -1347,8 +1421,8 @@
  },
  "unresolvable": [],
  "counts": {
-  "in_flight_open": 20,
-  "follow_ups_todo": 258,
-  "owner_open": 49
+  "in_flight_open": 22,
+  "follow_ups_todo": 267,
+  "owner_open": 51
  }
 }
