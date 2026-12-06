@@ -8,11 +8,11 @@
   "known_violations.rule2/3/4 and rulings.rule3 are shrink-only ledgers (scripts/os/ledger-sizes.mjs, journeys.census_*): CI fails a PR that lengthens one against main."
  ],
  "recorded_run": {
-  "run_id": "47545438292",
-  "sha": "84f235af22f27d9b78aff419d20f9122bcc25172",
+  "run_id": "47583059387",
+  "sha": "e43c87add9a3d561ea2803bbf4e9536ae1b29da0",
   "jobs": {
-   "ai-disabled": "145753123312",
-   "key-disabled": "145753122860"
+   "ai-disabled": "145871880977",
+   "key-disabled": "145871881177"
   },
   "source": "list-reporter lines in the job logs"
  },
@@ -131,7 +131,7 @@
   {
    "id": "A1",
    "file": "a-start-business.spec.ts",
-   "line": 166,
+   "line": 167,
    "title": "A1 'Start free' on /pricing carries the plan and currency into /auth/signup",
    "tags": [],
    "owners": [],
@@ -142,8 +142,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -161,12 +161,12 @@
     "/pricing"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A2",
    "file": "a-start-business.spec.ts",
-   "line": 194,
+   "line": 195,
    "title": "A2 sign-up, email verification and password reset work against the staging Supabase",
    "tags": [
     "@staging"
@@ -188,12 +188,12 @@
     "/auth/signup"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A3",
    "file": "a-start-business.spec.ts",
-   "line": 250,
+   "line": 251,
    "title": "A3 onboarding opens with the manual form at the top: name, currency (TTD or USD), timezone, what you sell; no scrolling, no KEY card above it",
    "tags": [],
    "owners": [],
@@ -204,8 +204,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -223,12 +223,12 @@
     "/app"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A4",
    "file": "a-start-business.spec.ts",
-   "line": 324,
+   "line": 325,
    "title": "A4 the 'what you sell' answer is saved on the business and sets the hubs and the bottom bar on every device",
    "tags": [],
    "owners": [],
@@ -240,8 +240,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -260,12 +260,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A5",
    "file": "a-start-business.spec.ts",
-   "line": 377,
+   "line": 378,
    "title": "A5 Finish setup lands on Today, with the business name and the Get set up checklist",
    "tags": [],
    "owners": [],
@@ -276,8 +276,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -295,12 +295,12 @@
     "/app"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A6",
    "file": "a-start-business.spec.ts",
-   "line": 391,
+   "line": 392,
    "title": "A6 each Get set up step opens its real page and is ticked only when the thing exists",
    "tags": [],
    "owners": [],
@@ -312,8 +312,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -332,12 +332,12 @@
     "/pricing"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A7",
    "file": "a-start-business.spec.ts",
-   "line": 448,
+   "line": 449,
    "title": "A7 nothing is seeded into the books at onboarding; the sample is a preview",
    "tags": [],
    "owners": [],
@@ -348,8 +348,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -367,12 +367,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A8",
    "file": "a-start-business.spec.ts",
-   "line": 470,
+   "line": 471,
    "title": "A8 day one shows no percentage, no risk count, no red badge and no 'you owe 0'",
    "tags": [],
    "owners": [],
@@ -383,8 +383,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -402,12 +402,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "A9",
    "file": "a-start-business.spec.ts",
-   "line": 508,
+   "line": 511,
    "title": "A9 no KEY drawer opens by itself",
    "tags": [],
    "owners": [],
@@ -418,8 +418,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -437,7 +437,7 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "AK-01",
@@ -453,8 +453,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -472,12 +472,12 @@
     "/app/reports"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B1",
    "file": "b-catalog.spec.ts",
-   "line": 233,
+   "line": 235,
    "title": "B1 Sales > Products > New creates a product (name, price in the business currency, SKU, stock when Tracked); edit and archive work; a photo shows on another device",
    "tags": [],
    "owners": [
@@ -493,8 +493,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -513,12 +513,12 @@
     "/app/commerce/products"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B2",
    "file": "b-catalog.spec.ts",
-   "line": 338,
+   "line": 348,
    "title": "B2 Schedule > Services > New creates a service with name, price, duration, staff and an optional deposit",
    "tags": [],
    "owners": [
@@ -533,8 +533,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -552,12 +552,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B3",
    "file": "b-catalog.spec.ts",
-   "line": 412,
+   "line": 422,
    "title": "B3 each product and service appears exactly once in the invoice and the quote line picker",
    "tags": [],
    "owners": [
@@ -573,8 +573,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -593,12 +593,12 @@
     "/app/commerce/invoices/new"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B4",
    "file": "b-catalog.spec.ts",
-   "line": 440,
+   "line": 450,
    "title": "B4 'Add to store' lists a product exactly once on /book/<slug>; 'Remove from store' takes it off",
    "tags": [],
    "owners": [
@@ -612,8 +612,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -632,12 +632,12 @@
     "/book/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B5",
    "file": "b-catalog.spec.ts",
-   "line": 484,
+   "line": 496,
    "title": "B5 an edit shows everywhere after one reload (line picker, store page)",
    "tags": [],
    "owners": [],
@@ -652,8 +652,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -675,12 +675,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B6",
    "file": "b-catalog.spec.ts",
-   "line": 520,
+   "line": 532,
    "title": "B6 archiving hides the item from new documents only",
    "tags": [],
    "owners": [],
@@ -694,8 +694,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -716,12 +716,12 @@
     "/app/commerce/products"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "B7",
    "file": "b-catalog.spec.ts",
-   "line": 556,
+   "line": 572,
    "title": "B7 applying a business template twice adds nothing the second time",
    "tags": [],
    "owners": [],
@@ -732,8 +732,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -751,7 +751,7 @@
     "/app/templates"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C1",
@@ -768,8 +768,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -788,7 +788,7 @@
     "/app/crm/contacts"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C2",
@@ -804,8 +804,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -823,7 +823,7 @@
     "/app/crm/contacts"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C3",
@@ -839,8 +839,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -858,7 +858,7 @@
     "/app/crm/contacts"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C4",
@@ -880,8 +880,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -902,12 +902,12 @@
     "/app/crm/contacts/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C5",
    "file": "c-customer.spec.ts",
-   "line": 334,
+   "line": 342,
    "title": "C5 the detail page shows only this customer's quotes, invoices, payments, bookings, notes and tasks",
    "tags": [],
    "owners": [],
@@ -918,8 +918,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -937,12 +937,12 @@
     "/app/crm/contacts/<param>/overview"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C6",
    "file": "c-customer.spec.ts",
-   "line": 407,
+   "line": 415,
    "title": "C6 labels are plain on a customer's pages: no event codes, raw ids or stored values",
    "tags": [],
    "owners": [],
@@ -953,8 +953,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -972,12 +972,12 @@
     "/app/crm/contacts/<param>/overview"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C7",
    "file": "c-customer.spec.ts",
-   "line": 459,
+   "line": 472,
    "title": "C7 CSV import, tags, trash and undo work",
    "tags": [],
    "owners": [],
@@ -989,8 +989,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1009,12 +1009,12 @@
     "/app/trash"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C8",
    "file": "c-customer.spec.ts",
-   "line": 586,
+   "line": 602,
    "title": "C8 the customer list is the first thing on screen",
    "tags": [],
    "owners": [
@@ -1027,8 +1027,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1046,7 +1046,7 @@
     "/app/crm/contacts"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "C-WA1",
@@ -1063,8 +1063,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1083,7 +1083,7 @@
     "/app/crm/contacts/<param>/notes"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D-WA1",
@@ -1099,8 +1099,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1118,12 +1118,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 307,
+   "line": 316,
    "title": "D1 KEY on: a pasted WhatsApp message drafts the quote lines from the real catalog",
    "tags": [
     "@ai-on"
@@ -1143,12 +1143,12 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 320,
+   "line": 329,
    "title": "D1 KEY off: the manual New quote form builds the same quote from the catalog",
    "tags": [],
    "owners": [],
@@ -1159,8 +1159,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1178,12 +1178,12 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D2",
    "file": "d-quote-deposit.spec.ts",
-   "line": 360,
+   "line": 369,
    "title": "D2 edit a draft quote",
    "tags": [],
    "owners": [],
@@ -1194,8 +1194,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1213,12 +1213,12 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D3",
    "file": "d-quote-deposit.spec.ts",
-   "line": 379,
+   "line": 388,
    "title": "D3 'WhatsApp' opens the customer's own number with the /quote/<token> link; 'Copy link' works; no Gmail needed",
    "tags": [],
    "owners": [],
@@ -1229,8 +1229,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1248,12 +1248,12 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D4",
    "file": "d-quote-deposit.spec.ts",
-   "line": 417,
+   "line": 426,
    "title": "D4 the customer's quote page shows the business name and logo, the lines, subtotal, discount, tax and total",
    "tags": [],
    "owners": [],
@@ -1264,8 +1264,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1283,12 +1283,12 @@
     "/quote/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D5",
    "file": "d-quote-deposit.spec.ts",
-   "line": 448,
+   "line": 457,
    "title": "D5 the customer accepts naming the terms version; the owner sees the acceptance on Today",
    "tags": [],
    "owners": [],
@@ -1300,8 +1300,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1320,12 +1320,12 @@
     "/quote/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D6",
    "file": "d-quote-deposit.spec.ts",
-   "line": 479,
+   "line": 488,
    "title": "D6 Convert on the accepted quote creates an invoice carrying the lines, tax, discount and notes",
    "tags": [],
    "owners": [],
@@ -1336,8 +1336,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1355,12 +1355,12 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D7",
    "file": "d-quote-deposit.spec.ts",
-   "line": 513,
+   "line": 522,
    "title": "D7 a deposit counts in Owed and Revenue on Today, Sales and Money",
    "tags": [],
    "owners": [],
@@ -1375,8 +1375,8 @@
    ],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1396,12 +1396,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D8",
    "file": "d-quote-deposit.spec.ts",
-   "line": 541,
+   "line": 567,
    "title": "D8 a part-paid invoice offers Record balance and Remind",
    "tags": [],
    "owners": [],
@@ -1412,8 +1412,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1431,12 +1431,12 @@
     "/app/commerce/invoices"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "D9",
    "file": "d-quote-deposit.spec.ts",
-   "line": 553,
+   "line": 579,
    "title": "D9 bulk Void never deletes a quote",
    "tags": [],
    "owners": [],
@@ -1447,8 +1447,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1466,7 +1466,7 @@
     "/app/commerce"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E1",
@@ -1482,8 +1482,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1501,7 +1501,7 @@
     "/app/commerce/invoices/new"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E2",
@@ -1520,8 +1520,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1539,7 +1539,7 @@
     "/app/commerce/invoices/new"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E3",
@@ -1558,8 +1558,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1580,12 +1580,12 @@
     "/public/invoice/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E4",
    "file": "e-invoice-paid.spec.ts",
-   "line": 435,
+   "line": 440,
    "title": "E4 the VAT number prints on the invoice, the receipt and the PDF whenever tax is charged",
    "tags": [],
    "owners": [
@@ -1600,8 +1600,8 @@
    "surfaces_extra": [],
    "state_on_main": "red",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1621,12 +1621,12 @@
     "/public/invoice/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E5",
    "file": "e-invoice-paid.spec.ts",
-   "line": 482,
+   "line": 487,
    "title": "E5 a draft cannot be shared",
    "tags": [],
    "owners": [],
@@ -1637,8 +1637,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1656,12 +1656,12 @@
     "/app/commerce/invoices/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E6",
    "file": "e-invoice-paid.spec.ts",
-   "line": 503,
+   "line": 508,
    "title": "E6 once issued, 'WhatsApp' and 'Copy link' share /public/invoice/<token>",
    "tags": [],
    "owners": [],
@@ -1674,8 +1674,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1693,12 +1693,12 @@
     "/app/commerce/invoices/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E7",
    "file": "e-invoice-paid.spec.ts",
-   "line": 531,
+   "line": 536,
    "title": "E7 the owner records a part payment in cash and the balance by bank transfer; the customer gets a receipt link",
    "tags": [],
    "owners": [],
@@ -1711,8 +1711,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1730,12 +1730,12 @@
     "/app/commerce/invoices/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E8a",
    "file": "e-invoice-paid.spec.ts",
-   "line": 566,
+   "line": 571,
    "title": "E8a the customer says 'I've paid by bank transfer'; Needs you shows it; Confirm records the payment in one tap",
    "template": true,
    "tags": [],
@@ -1750,8 +1750,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1770,12 +1770,12 @@
     "/pay/link/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E8b",
    "file": "e-invoice-paid.spec.ts",
-   "line": 566,
+   "line": 571,
    "title": "E8b the customer says 'I've paid by bank transfer'; Needs you shows it; 'Not yet' leaves the invoice open",
    "template": true,
    "tags": [],
@@ -1790,8 +1790,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1810,12 +1810,12 @@
     "/pay/link/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E8c",
    "file": "e-invoice-paid.spec.ts",
-   "line": 611,
+   "line": 616,
    "title": "E8c the owner is alerted of a bank-transfer claim (push, else email)",
    "tags": [
     "@staging"
@@ -1835,12 +1835,12 @@
     "/pay/link/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E9",
    "file": "e-invoice-paid.spec.ts",
-   "line": 634,
+   "line": 639,
    "title": "E9 the customer pays on /pay/link with WiPay (sandbox); the invoice is paid, the customer gets a receipt and the owner is alerted",
    "tags": [
     "@staging"
@@ -1860,12 +1860,12 @@
     "/pay/link/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E10",
    "file": "e-invoice-paid.spec.ts",
-   "line": 663,
+   "line": 668,
    "title": "E10 refund a manual payment (the whole payment)",
    "tags": [],
    "owners": [],
@@ -1876,8 +1876,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1895,12 +1895,12 @@
     "/app/commerce/invoices/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E11",
    "file": "e-invoice-paid.spec.ts",
-   "line": 682,
+   "line": 687,
    "title": "E11 Duplicate keeps the client, tax, discount and notes",
    "tags": [],
    "owners": [],
@@ -1911,8 +1911,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1930,12 +1930,12 @@
     "/app/commerce/invoices"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E12",
    "file": "e-invoice-paid.spec.ts",
-   "line": 707,
+   "line": 712,
    "title": "E12 'Download PDF' gives a one-invoice A4 document",
    "tags": [],
    "owners": [],
@@ -1946,8 +1946,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -1965,12 +1965,12 @@
     "/app/commerce/invoices/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E13",
    "file": "e-invoice-paid.spec.ts",
-   "line": 722,
+   "line": 727,
    "title": "E13 a voided invoice's link says it is voided",
    "tags": [],
    "owners": [],
@@ -1982,8 +1982,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2002,12 +2002,12 @@
     "/public/invoice/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "E14",
    "file": "e-invoice-paid.spec.ts",
-   "line": 737,
+   "line": 742,
    "title": "E14 the overdue job puts an unpaid invoice in Today's 'ready to send'; email only with Gmail",
    "tags": [
     "@scheduler"
@@ -2027,12 +2027,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F1",
    "file": "f-bookings.spec.ts",
-   "line": 280,
+   "line": 309,
    "title": "F1 /book/<slug> lists the bookable services with staff and prices; the owner shares the slug, not the id",
    "tags": [],
    "owners": [],
@@ -2046,8 +2046,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2066,12 +2066,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F2",
    "file": "f-bookings.spec.ts",
-   "line": 315,
+   "line": 346,
    "title": "F2 the time picker offers exactly the free slots the server lists",
    "tags": [],
    "owners": [],
@@ -2082,8 +2082,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2101,12 +2101,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F3",
    "file": "f-bookings.spec.ts",
-   "line": 334,
+   "line": 365,
    "title": "F3 only the payment methods enabled in Settings > Getting paid are offered; no PayPal for TTD without its own keys",
    "tags": [],
    "owners": [],
@@ -2119,8 +2119,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2138,12 +2138,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F4",
    "file": "f-bookings.spec.ts",
-   "line": 375,
+   "line": 406,
    "title": "F4 an optional deposit can be taken",
    "tags": [],
    "owners": [
@@ -2158,8 +2158,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2177,12 +2177,12 @@
     "/book/<param>"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F5",
    "file": "f-bookings.spec.ts",
-   "line": 415,
+   "line": 452,
    "title": "F5 the owner gets a push alert, or an email as fallback, within a minute",
    "tags": [
     "@staging"
@@ -2202,12 +2202,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F6",
    "file": "f-bookings.spec.ts",
-   "line": 436,
+   "line": 473,
    "title": "F6 the booking shows in Schedule with the customer's and the staff member's names",
    "tags": [],
    "owners": [
@@ -2220,8 +2220,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2239,12 +2239,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F7a",
    "file": "f-bookings.spec.ts",
-   "line": 503,
+   "line": 540,
    "title": "F7a the owner confirms a booking, then completes it: the invoice bills the price",
    "tags": [],
    "owners": [
@@ -2257,8 +2257,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2276,12 +2276,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F7b",
    "file": "f-bookings.spec.ts",
-   "line": 523,
+   "line": 560,
    "title": "F7b completing a booking whose deposit was paid bills the price less the deposit",
    "tags": [],
    "owners": [
@@ -2294,8 +2294,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2313,12 +2313,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F7c",
    "file": "f-bookings.spec.ts",
-   "line": 542,
+   "line": 584,
    "title": "F7c the customer cancelled a booking whose deposit was paid: the owner records it and the deposit is forfeit",
    "tags": [],
    "owners": [
@@ -2333,8 +2333,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2352,12 +2352,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F7d",
    "file": "f-bookings.spec.ts",
-   "line": 561,
+   "line": 608,
    "title": "F7d the owner marks a no-show",
    "tags": [],
    "owners": [
@@ -2370,8 +2370,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2389,12 +2389,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F7e",
    "file": "f-bookings.spec.ts",
-   "line": 569,
+   "line": 616,
    "title": "F7e the business cancels a booking whose deposit was paid: the deposit is not forfeit",
    "tags": [],
    "owners": [
@@ -2407,8 +2407,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2426,12 +2426,12 @@
     "/app/bookings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F8",
    "file": "f-bookings.spec.ts",
-   "line": 587,
+   "line": 639,
    "title": "F8 tomorrow's booking appears in Today's 'ready to send' reminders",
    "tags": [
     "@scheduler"
@@ -2451,12 +2451,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "F9",
    "file": "f-bookings.spec.ts",
-   "line": 598,
+   "line": 650,
    "title": "F9 no primary button is covered at any point (customer checkout, the owner's booking and calendar)",
    "tags": [],
    "owners": [],
@@ -2469,8 +2469,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2490,12 +2490,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G1",
    "file": "g-sell-online.spec.ts",
-   "line": 442,
+   "line": 446,
    "title": "G1 the store shows each listed product once, with its stock state",
    "tags": [],
    "owners": [
@@ -2509,8 +2509,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2529,12 +2529,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G2",
    "file": "g-sell-online.spec.ts",
-   "line": 470,
+   "line": 476,
    "title": "G2 the product page renders from the storefront payload and calls no missing route",
    "tags": [],
    "owners": [],
@@ -2546,8 +2546,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2566,12 +2566,12 @@
     "/book/<param>/product/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G3",
    "file": "g-sell-online.spec.ts",
-   "line": 499,
+   "line": 505,
    "title": "G3 the cart stops at the stock, and checkout refuses an oversell in plain words",
    "tags": [],
    "owners": [
@@ -2585,8 +2585,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2605,12 +2605,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G4",
    "file": "g-sell-online.spec.ts",
-   "line": 611,
+   "line": 617,
    "title": "G4 only the payment methods Settings > Getting paid enables are offered at checkout",
    "tags": [],
    "owners": [],
@@ -2624,8 +2624,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2644,12 +2644,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G5",
    "file": "g-sell-online.spec.ts",
-   "line": 650,
+   "line": 656,
    "title": "G5 a paid order has an invoice, a payment and ledger postings, including COGS",
    "tags": [],
    "owners": [],
@@ -2661,8 +2661,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2681,12 +2681,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G6",
    "file": "g-sell-online.spec.ts",
-   "line": 706,
+   "line": 712,
    "title": "G6 the owner is alerted of a paid order (push, else email)",
    "tags": [
     "@staging"
@@ -2708,12 +2708,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G7",
    "file": "g-sell-online.spec.ts",
-   "line": 724,
+   "line": 730,
    "title": "G7 the order shows in Sales > Orders with its number, customer, items and total in the business currency",
    "tags": [],
    "owners": [
@@ -2728,8 +2728,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2749,12 +2749,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G8",
    "file": "g-sell-online.spec.ts",
-   "line": 755,
+   "line": 761,
    "title": "G8 an offline store says 'temporarily unavailable'",
    "tags": [],
    "owners": [
@@ -2768,8 +2768,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2788,12 +2788,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G9",
    "file": "g-sell-online.spec.ts",
-   "line": 786,
+   "line": 792,
    "title": "G9 the in-app preview and the /widgets/* embeds render; the full booking page frames only inside the app",
    "tags": [],
    "owners": [
@@ -2806,8 +2806,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2825,12 +2825,12 @@
     "/app/store"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G10",
    "file": "g-sell-online.spec.ts",
-   "line": 890,
+   "line": 910,
    "title": "G10 no unearned badge on the store page",
    "tags": [],
    "owners": [],
@@ -2841,8 +2841,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2860,12 +2860,12 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "G11",
    "file": "g-sell-online.spec.ts",
-   "line": 903,
+   "line": 925,
    "title": "G11 /site/<slug> redirects to /book/<slug>, also for a business that published a page in the old builder",
    "tags": [],
    "owners": [],
@@ -2876,8 +2876,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2895,12 +2895,12 @@
     "/site/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H1",
    "file": "h-money.spec.ts",
-   "line": 279,
+   "line": 293,
    "title": "H1 Money > Overview shows cash, owed to you, you owe, this month's profit and safe-to-spend, each equal to the ledger",
    "tags": [],
    "owners": [],
@@ -2913,8 +2913,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2932,12 +2932,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H2",
    "file": "h-money.spec.ts",
-   "line": 312,
+   "line": 326,
    "title": "H2 the cash forecast on Money > Overview opens on the ledger's cash",
    "tags": [],
    "owners": [],
@@ -2948,8 +2948,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -2967,12 +2967,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H3",
    "file": "h-money.spec.ts",
-   "line": 329,
+   "line": 343,
    "title": "H3 Money in lists payments by method, refunds and pending bank-transfer claims",
    "tags": [],
    "owners": [
@@ -2985,8 +2985,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3004,12 +3004,12 @@
     "/app/money"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H4",
    "file": "h-money.spec.ts",
-   "line": 373,
+   "line": 392,
    "title": "H4 add an expense: a category from a list, the date today in Trinidad, a receipt photo from the camera",
    "tags": [],
    "owners": [],
@@ -3020,8 +3020,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3039,12 +3039,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H4b",
    "file": "h-money.spec.ts",
-   "line": 428,
+   "line": 447,
    "title": "H4b the receipt photo uploads and shows on another device",
    "tags": [
     "@staging"
@@ -3066,12 +3066,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H5",
    "file": "h-money.spec.ts",
-   "line": 449,
+   "line": 468,
    "title": "H5 record a bill to pay later, then pay it choosing the account and the method",
    "tags": [],
    "owners": [],
@@ -3083,8 +3083,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3103,12 +3103,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H6",
    "file": "h-money.spec.ts",
-   "line": 496,
+   "line": 515,
    "title": "H6 void a posted expense, with a confirm step",
    "tags": [],
    "owners": [],
@@ -3119,8 +3119,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3138,12 +3138,12 @@
     "/app/expenses/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H7a",
    "file": "h-money.spec.ts",
-   "line": 520,
+   "line": 539,
    "title": "H7a marking an expense recurring creates its schedule",
    "tags": [],
    "owners": [],
@@ -3154,8 +3154,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3173,12 +3173,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H7b",
    "file": "h-money.spec.ts",
-   "line": 538,
+   "line": 557,
    "title": "H7b scheduler run: a recurring expense generates on schedule",
    "tags": [
     "@scheduler"
@@ -3194,12 +3194,12 @@
    "track": "launch",
    "surfaces": [],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H8",
    "file": "h-money.spec.ts",
-   "line": 561,
+   "line": 580,
    "title": "H8 report tabs switch without crashing",
    "tags": [],
    "owners": [],
@@ -3210,8 +3210,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3229,12 +3229,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H9",
    "file": "h-money.spec.ts",
-   "line": 591,
+   "line": 612,
    "title": "H9 'Send to my accountant' asks for the accountant's email and produces the export ZIP",
    "tags": [],
    "owners": [],
@@ -3247,8 +3247,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3266,12 +3266,12 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H9b",
    "file": "h-money.spec.ts",
-   "line": 657,
+   "line": 678,
    "title": "H9b the accountant receives the export by email",
    "tags": [
     "@staging"
@@ -3287,12 +3287,12 @@
    "track": "launch",
    "surfaces": [],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "H10",
    "file": "h-money.spec.ts",
-   "line": 677,
+   "line": 698,
    "title": "H10 no invented figures on the Money screens",
    "tags": [],
    "owners": [],
@@ -3304,8 +3304,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3324,7 +3324,7 @@
     "/app/money"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3351,7 +3351,7 @@
     "/robots.txt"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3372,7 +3372,7 @@
    "track": null,
    "surfaces": [],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3397,7 +3397,7 @@
     "/app"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3422,7 +3422,7 @@
     "/robots.txt"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3447,7 +3447,7 @@
     "/robots.txt"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3472,7 +3472,7 @@
     "/robots.txt"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
@@ -3497,12 +3497,12 @@
     "/robots.txt"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I1",
    "file": "i-today.spec.ts",
-   "line": 230,
+   "line": 235,
    "title": "I1 Today has exactly 4 blocks, served by one server read",
    "tags": [],
    "owners": [],
@@ -3513,8 +3513,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3532,12 +3532,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I2",
    "file": "i-today.spec.ts",
-   "line": 259,
+   "line": 264,
    "title": "I2 Needs you lists approvals and bank-transfer claims, each with its inline actions",
    "tags": [],
    "owners": [],
@@ -3548,8 +3548,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3567,12 +3567,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I2b",
    "file": "i-today.spec.ts",
-   "line": 295,
+   "line": 300,
    "title": "I2b Needs you lists a proposal KEY made on its own",
    "tags": [
     "@ai-on",
@@ -3593,12 +3593,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I3",
    "file": "i-today.spec.ts",
-   "line": 315,
+   "line": 320,
    "title": "I3 the Today block lists today's bookings, due invoices, tasks and orders, each one tap from its action",
    "tags": [],
    "owners": [
@@ -3613,8 +3613,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3632,12 +3632,12 @@
     "/app/command-center"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I3b",
    "file": "i-today.spec.ts",
-   "line": 357,
+   "line": 363,
    "title": "I3b overdue invoices and 'ready to send' reminders show in Today, each one tap from WhatsApp",
    "tags": [
     "@scheduler"
@@ -3657,12 +3657,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I4",
    "file": "i-today.spec.ts",
-   "line": 380,
+   "line": 386,
    "title": "I4 Pulse equals Money > Overview",
    "tags": [],
    "owners": [
@@ -3678,8 +3678,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3698,12 +3698,12 @@
     "/app/financial-flow"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I5",
    "file": "i-today.spec.ts",
-   "line": 439,
+   "line": 447,
    "title": "I5 no metaphor labels or invented statistics on a fresh business's Today",
    "tags": [],
    "owners": [],
@@ -3714,8 +3714,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3733,12 +3733,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I6",
    "file": "i-today.spec.ts",
-   "line": 453,
+   "line": 461,
    "title": "I6 a staff member sees only tiles for their modules, and no Pulse without revenue read",
    "tags": [],
    "owners": [],
@@ -3749,8 +3749,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3768,12 +3768,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "I7",
    "file": "i-today.spec.ts",
-   "line": 490,
+   "line": 498,
    "title": "I7 Today's load at 375px on throttled 3G (tracked against the 3 s budget, not pass/fail)",
    "tags": [],
    "owners": [],
@@ -3784,8 +3784,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3803,7 +3803,7 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J1",
@@ -3819,8 +3819,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3838,7 +3838,7 @@
     "/app/settings/team"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J2",
@@ -3854,8 +3854,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3873,7 +3873,7 @@
     "/app/settings/team"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J3",
@@ -3889,8 +3889,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3908,7 +3908,7 @@
     "/app/settings/team"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J4",
@@ -3924,8 +3924,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3943,12 +3943,12 @@
     "/app/settings/team"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J5",
    "file": "j-team.spec.ts",
-   "line": 335,
+   "line": 338,
    "title": "J5 a staff member's menu shows only the hubs they may open",
    "tags": [],
    "owners": [],
@@ -3959,8 +3959,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -3978,12 +3978,12 @@
     "/app"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J6",
    "file": "j-team.spec.ts",
-   "line": 349,
+   "line": 352,
    "title": "J6 a refused screen says 'No access, ask the owner', never zeros",
    "tags": [],
    "owners": [],
@@ -3995,8 +3995,8 @@
    ],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4015,12 +4015,12 @@
     "/app/settings/team"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J7",
    "file": "j-team.spec.ts",
-   "line": 380,
+   "line": 388,
    "title": "J7 staff cannot read webhook secrets or API keys, nor write stock or projects outside their scope",
    "tags": [],
    "owners": [],
@@ -4029,8 +4029,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4046,12 +4046,12 @@
    "track": "launch",
    "surfaces": [],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J8",
    "file": "j-team.spec.ts",
-   "line": 425,
+   "line": 433,
    "title": "J8 a removed member is told they were removed",
    "tags": [],
    "owners": [
@@ -4064,8 +4064,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4083,12 +4083,12 @@
     "/app/crm/contacts"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J9",
    "file": "j-team.spec.ts",
-   "line": 450,
+   "line": 458,
    "title": "J9 'My account' is the member's own account, separate from Business profile",
    "tags": [],
    "owners": [],
@@ -4100,8 +4100,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4120,12 +4120,12 @@
     "/app/settings/profile"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "J10",
    "file": "j-team.spec.ts",
-   "line": 489,
+   "line": 500,
    "title": "J10 the Staff screen in Schedule says booking staff are not app logins",
    "tags": [],
    "owners": [],
@@ -4136,8 +4136,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4155,12 +4155,12 @@
     "/app/bookings"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K1",
    "file": "k-key.spec.ts",
-   "line": 194,
+   "line": 208,
    "title": "K1 KEY-off: no KEY UI on any v1 screen, and Ctrl+J opens nothing",
    "tags": [],
    "owners": [
@@ -4173,7 +4173,7 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860"
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4191,12 +4191,12 @@
     "/app/settings"
    ],
    "launch_covered": true,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K2",
    "file": "k-key.spec.ts",
-   "line": 248,
+   "line": 265,
    "title": "K2 KEY opens only from the header button (phones too) or Ctrl+J, never by itself, and never covers a button",
    "tags": [],
    "owners": [],
@@ -4210,7 +4210,7 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753123312"
+    "145871880977"
    ],
    "results": {
     "ai-disabled": {
@@ -4229,12 +4229,12 @@
     "/app/schedule/calendar"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K2b",
    "file": "k-key.spec.ts",
-   "line": 295,
+   "line": 312,
    "title": "K2b Space presses the focused control (a button, a tab, a switch); on the page it is still push-to-talk",
    "tags": [],
    "owners": [],
@@ -4248,8 +4248,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4270,12 +4270,12 @@
     "/app/settings/notifications"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K3",
    "file": "k-key.spec.ts",
-   "line": 380,
+   "line": 397,
    "title": "K3 Send, Deep think and Enter all send the message",
    "tags": [],
    "owners": [],
@@ -4288,7 +4288,7 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753123312"
+    "145871880977"
    ],
    "results": {
     "ai-disabled": {
@@ -4306,12 +4306,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K4",
    "file": "k-key.spec.ts",
-   "line": 410,
+   "line": 429,
    "title": "K4 one session-list request per open of the drawer",
    "tags": [],
    "owners": [],
@@ -4324,7 +4324,7 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753123312"
+    "145871880977"
    ],
    "results": {
     "ai-disabled": {
@@ -4342,12 +4342,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K5",
    "file": "k-key.spec.ts",
-   "line": 432,
+   "line": 452,
    "title": "K5 KEY answers who owes me, what's on today and how this month went, from the business's own data and within scopes",
    "tags": [
     "@ai-on"
@@ -4367,12 +4367,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K6",
    "file": "k-key.spec.ts",
-   "line": 510,
+   "line": 530,
    "title": "K6 the paste-message box on New quote, New invoice and New booking drafts from the real catalog",
    "tags": [
     "@ai-on"
@@ -4388,12 +4388,12 @@
    "track": "follow-on",
    "surfaces": [],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K7",
    "file": "k-key.spec.ts",
-   "line": 533,
+   "line": 553,
    "title": "K7 a write asked for in chat shows a draft card with Confirm and Edit in the chat; Confirm makes it",
    "tags": [
     "@ai-on"
@@ -4413,12 +4413,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "K8",
    "file": "k-key.spec.ts",
-   "line": 549,
+   "line": 569,
    "title": "K8 a proposal KEY makes on its own appears in Needs you",
    "tags": [
     "@ai-on",
@@ -4439,12 +4439,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L1",
    "file": "l-quick-sale.spec.ts",
-   "line": 189,
+   "line": 229,
    "title": "L1 + New > Quick sale: pick items and quantities, take cash or a bank transfer; a customer is optional",
    "tags": [],
    "owners": [
@@ -4457,8 +4457,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4476,12 +4476,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L2",
    "file": "l-quick-sale.spec.ts",
-   "line": 225,
+   "line": 265,
    "title": "L2 the sale completes in one confirm",
    "tags": [],
    "owners": [
@@ -4494,8 +4494,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4513,12 +4513,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L3",
    "file": "l-quick-sale.spec.ts",
-   "line": 235,
+   "line": 275,
    "title": "L3 stock goes down, and the ledger posts the sale and its COGS",
    "tags": [],
    "owners": [
@@ -4531,8 +4531,8 @@
    "surfaces_extra": [],
    "state_on_main": "red",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4550,12 +4550,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L4",
    "file": "l-quick-sale.spec.ts",
-   "line": 259,
+   "line": 299,
    "title": "L4 the receipt link can be shared by WhatsApp or shown as a QR code, and the customer can open it",
    "tags": [],
    "owners": [
@@ -4568,8 +4568,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4587,12 +4587,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L5",
    "file": "l-quick-sale.spec.ts",
-   "line": 307,
+   "line": 347,
    "title": "L5 the sale appears in Sales > Orders and in Money > Money in",
    "tags": [],
    "owners": [
@@ -4608,8 +4608,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4629,12 +4629,12 @@
     "/app/payments"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L6",
    "file": "l-quick-sale.spec.ts",
-   "line": 332,
+   "line": 376,
    "title": "L6 a quick sale does not count toward the invoice cap (the plan table)",
    "tags": [],
    "owners": [
@@ -4647,8 +4647,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4666,12 +4666,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": "L7",
    "file": "l-quick-sale.spec.ts",
-   "line": 343,
+   "line": 387,
    "title": "L7 the quick sale works at 375px",
    "tags": [],
    "owners": [
@@ -4684,8 +4684,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4703,12 +4703,12 @@
     "/app/command-center"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
    "file": "smoke.spec.ts",
-   "line": 34,
+   "line": 35,
    "title": "a fresh owner opens Today; no KEY UI under KEY_DISABLED; nothing covers a primary button",
    "tags": [],
    "owners": [],
@@ -4721,8 +4721,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4742,12 +4742,12 @@
     "/app/schedule/calendar"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   },
   {
    "id": null,
    "file": "sweep-public-booking-methods.spec.ts",
-   "line": 136,
+   "line": 137,
    "title": "a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives",
    "tags": [],
    "owners": [],
@@ -4759,8 +4759,8 @@
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
-    "145753122860",
-    "145753123312"
+    "145871880977",
+    "145871881177"
    ],
    "results": {
     "ai-disabled": {
@@ -4779,7 +4779,7 @@
     "/book/<param>"
    ],
    "launch_covered": false,
-   "state_run": "47545438292"
+   "state_run": "47583059387"
   }
  ]
 }
