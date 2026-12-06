@@ -517,7 +517,8 @@
     "merged on 2026-12-05: V1-FU-GENOME-TS-FIGURES (PR #488, merge f21203745), docs wave P44 (PR #489, merge 7cc678950) and V1-FU-E2E-COVER-HELPER-SCROLL (PR #490, merge 84f235af2), which fixes the intermittent F9 red (the covering-element check raced the smooth scroll; R&D record RND-E2E-F9-PLACE-ORDER-COVERED). R&D done for F7b and G5 (record RND-E2E-F7B-G5): both are test races, not product defects; their spec fixes are in build (FU-E2E-F7B-DEPOSIT-PENDING, FU-E2E-G5-CART-QTY-PHONE). No e2e-live run on main is recorded since run 47534053375 (main 48a8a84ce)",
     "merged on 2026-12-05: docs wave P45 (PR #491, merge 99d570085), FU-E2E-G5-CART-QTY-PHONE (PR #493, merge ec0ea0784), FU-E2E-COVER-SPEC-MARGIN (PR #494, merge a24afd9ce) and FU-SERVER-TEST-TS-FIGURES-SWEEP (PR #495, merge 6698dbdac). e2e-live run 47545438292 (push, main 84f235af2, 2026-12-05 17:02Z; jobs 145753123312 ai-disabled and 145753122860 key-disabled; ai-on skipped), the first run since #490 merged, recorded in JOURNEY-STEP-CENSUS.json from the list-reporter log lines in docs wave P46: ai-disabled 213 passed, 4 failed, 3 skipped; key-disabled 209 passed, 4 failed, 7 skipped. Census 108 green, 24 tagged, 2 red (was 5 at run 47534053375). Red only E4 and L3 (both widths, both jobs). F9 green in both jobs (FU-E2E-F9-PLACE-ORDER-COVERED done); F7b, G5 and G9 green in both jobs at this run, which predates the F7b fix (#492, not merged) and the G5 fix (#493, merged after the run), so FU-E2E-F7B-DEPOSIT-PENDING and FU-E2E-G5-CART-QTY-PHONE stay in progress",
     "e2e-live run 47550753015 (push, main 99d570085, the docs-only P45 merge; jobs 145769654306 and 145769654618), read from the job logs in docs wave P46 round 2 and not recorded in the census: the same result as run 47545438292 (213/4/3 and 209/4/7), red only E4 and L3 at both widths in both jobs",
-    "e2e-live run 47583059387 (push, main e43c87add, 2026-12-05 23:33Z; jobs 145871880977 ai-disabled and 145871881177 key-disabled; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): 108 green, 24 tagged, 2 red (E4 and L3). The first live run since the A-journey fixes to run end to end: F7b, F7c, F7e, F9, G5 and G9 green in both jobs. H10 and I6 were false passes on main; FU-E2E-SETTLE-READINESS (#509) makes them read loaded screens, and FU-WEB-MONEY-OVERVIEW-RECS-CRASH (#507) and FU-WEB-TODAY-DUE-PERMISSION (#508) fix what they then found"
+    "e2e-live run 47583059387 (push, main e43c87add, 2026-12-05 23:33Z; jobs 145871880977 ai-disabled and 145871881177 key-disabled; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): 108 green, 24 tagged, 2 red (E4 and L3). The first live run since the A-journey fixes to run end to end: F7b, F7c, F7e, F9, G5 and G9 green in both jobs. H10 and I6 were false passes on main; FU-E2E-SETTLE-READINESS (#509) makes them read loaded screens, and FU-WEB-MONEY-OVERVIEW-RECS-CRASH (#507) and FU-WEB-TODAY-DUE-PERMISSION (#508) fix what they then found",
+    "e2e-live run 47589143379 (push, main 17dd2db2e, after #508, completed 2026-12-06 01:13Z; jobs 145891250295 and 145891250553), read from the job logs in docs wave P47 round 2 and not recorded in the census: 211/6/3 and 207/6/7, red E4, H1 and L3 at both widths in both jobs; H10 and I6 green. H1 reached the profit step after 00:00 UTC (expected -400, received 100): the known zoned-range failure, V1-FU-REPORTS-ZONED-RANGE-SERVER, not a regression. The run for #507 (47588660595) was cancelled; run 47592707585 (main 34e3ddd4e, #509) was still in progress at 01:30Z"
    ],
    "blocked_by": [],
    "next_action": "L3 waits on V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER) and E4 on the VAT-BASICS web half (reviewed, held for V1-DECIMALS-SERVER under D-411): both on the server lane, which has not ACKed on #273 (owner: paste the server-lane start block). Then a live run on main with both green, and make the journeys gate CI",
@@ -1664,18 +1665,19 @@
    "lane": "web",
    "priority": "P0",
    "party": "claude",
-   "stage": "claimed",
+   "stage": "merged",
    "waiting_on": "claude",
    "branch": "pkt/V1-SWP-STORE-FRAME-R2",
-   "head": "055f0fb6d",
+   "head": "9300fcbb9",
    "evidence": [
     "#273 7436053235, ruling D-408",
     "SWP-STORE-FRAME merged in PR #471 (merge 693e509e2, row V1-SWP-STORE-FRAME); e2e-live run 47450606132 at main 4fb162609: G9 failed on desktop in the ai-disabled job, passed on phone and in the key-disabled job",
     "test commit 055f0fb6d (G9 spec race) on pkt/V1-SWP-STORE-FRAME-R2; the same change travels as 7c572269d on pkt/V1-FU-E2E-H1-F1-REGRESSION (reviewed at 36d0c2723, RETURN #273 7436695126)",
-    "G9 at the live runs of 2026-12-05: passed at both widths in both jobs at run 47532744306 (main 8add0b8b5), failed on desktop in the ai-disabled job at run 47534053375 (main 48a8a84ce), as at run 47506069894; the desktop failure is intermittent, not gone"
+    "G9 at the live runs of 2026-12-05: passed at both widths in both jobs at run 47532744306 (main 8add0b8b5), failed on desktop in the ai-disabled job at run 47534053375 (main 48a8a84ce), as at run 47506069894; the desktop failure is intermittent, not gone",
+    "round 2 on this branch: R&D record docs/reconstruction/rnd/RND-E2E-G9-DESKTOP.md (73060f656), spec fix and guard 9300fcbb9 (supersedes 055f0fb6d); correctness and security CONFIRMED at 9300fcbb9; RETURN #273 7446703676; wave v1-swp-store-frame-r2, PR #505, merge 9380c3bed (2026-12-05T23:22Z), MERGED #273 7447521752. e2e-live run 47583059387 (main e43c87add; jobs 145871880977 and 145871881177; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): G9 passed at both widths in both jobs"
    ],
    "blocked_by": [],
-   "next_action": "starts next when a Claude-lane WIP slot frees (limit 3); root cause of the desktop G9 failure, then the fix, tests first; the status re-check stays FU-STATUS-STORE-FRAME-RECHECK",
+   "next_action": "none: merged in #505 (recorded on V1-SWP-STORE-FRAME); 7c572269d on pkt/V1-FU-E2E-H1-F1-REGRESSION is superseded and drops when that branch waves; review follow-ups FU-E2E-G9-GUARD-NAMES and FU-WEB-STORE-DRAWER-INERT; status re-check FU-STATUS-STORE-FRAME-RECHECK",
    "since": "2026-12-05",
    "aliases": [
     "SWP-STORE-FRAME"
@@ -1697,7 +1699,8 @@
     "plan rule for a date-only range is the business-zone day (BUG-029, FU-LEDGER-ZONED-FROM); the general ledger already reads ranges with beginOfZonedDay/endOfZonedDay",
     "R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (cluster RND-REPORTS-ZONED-RANGE, docs wave P41)",
     "D-411 (owner, 2026-12-05, #273 7444223174): the owner approved starting the server lane (Antigravity) for L3 and the other server rows; admits no new packet. This row is 2 of 3 in the Claude lane's work order #273 7444225908 (under D-411 and D-408) orders the server rows V1-QUICK-SALE-SERVER (L3), V1-FU-REPORTS-ZONED-RANGE-SERVER (H1), then V1-DECIMALS-SERVER; IA-012-A R9 stays open on its own work order and is taken when a server-lane slot is free (WIP limit 6). The order is the ledger's order of work, not the owner's ruling",
-    "no ACK from the server lane on #273 as of 2026-12-06 01:30Z (docs wave P47): the work has not started; it waits on the owner pasting the server-lane start block into Antigravity"
+    "no ACK from the server lane on #273 as of 2026-12-06 01:30Z (docs wave P47): the work has not started; it waits on the owner pasting the server-lane start block into Antigravity",
+    "e2e-live run 47589143379 (push, main 17dd2db2e, after #508, completed 2026-12-06 01:13Z; jobs 145891250295 and 145891250553), read from the job logs in docs wave P47 round 2 and not recorded in the census: 211/6/3 and 207/6/7, red E4, H1 and L3 at both widths in both jobs; H10 and I6 green. H1 failed on \"This month's profit, as the P&L\" (expected -400, received 100) in both jobs, at 00:55Z and 01:07Z, after 00:00 UTC: this packet's zoned-range failure, live"
    ],
    "blocked_by": [],
    "next_action": "keep the R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md current on the packet branch (it is reviewed with the packet and reaches main with its wave); make apps/server/test/reports-zoned-range.integration.test.ts pass: in apps/server/src/modules/reports/reports.controller.ts parseRange/pickRange a date-only from becomes beginOfZonedDay(from, business tz) and a date-only to becomes endOfZonedDay(to, tz) - 1 ms (readers use lte); clamp 9999-12-31; 400 for a day not on the calendar; timestamps keep their instant; CSV and PDF names use the requested days. Then two lens reviews and the whole server unit suite at the head; ACK and RETURN on #273",
@@ -6191,7 +6194,7 @@
    "evidence": [
     "R&D done (docs wave P45, record RND-E2E-F7B-G5): a test race, not a product defect. + is pressed while the cart sheet is still animating in (slideUp 300 ms), so the release lands elsewhere and the click never reaches +; one occurrence in 84 job logs; the CI signature reproduced with a harness. Fix in build in the Claude lane: openCart waits for the sheet's finite animations (assertion unchanged); no branch on origin yet",
     "fixed in wave v1-fu-e2e-g5-cart-qty-phone, PR #493, merge ec0ea0784 (2026-12-05T18:34Z); reviewed head beec73dbc, correctness and security CONFIRMED (wave record .agent-control/waves/v1-fu-e2e-g5-cart-qty-phone.yaml); RETURN #273 7442045862, MERGED #273 7443801035. openCart waits, bounded, for the cart sheet slide-in before + is pressed. Done once an e2e-live run on main after this merge shows G5 green (run 47545438292 at 84f235af2 predates it)",
-    "e2e-live run 47583059387 (push, main e43c87add, 2026-12-05 23:33Z; jobs 145871880977 ai-disabled and 145871881177 key-disabled; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): the first completed live run after #493; the step passed at both widths in both jobs. Done"
+    "e2e-live run 47583059387 (push, main e43c87add, 2026-12-05 23:33Z; jobs 145871880977 ai-disabled and 145871881177 key-disabled; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): the first completed live run after #493 that the census records (run 47575680567 at main 26a3557b3, not recorded, also had G5 green in both jobs); the step passed at both widths in both jobs. Done"
    ]
   },
   {
