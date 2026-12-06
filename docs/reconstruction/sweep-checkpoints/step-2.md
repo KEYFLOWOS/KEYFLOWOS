@@ -47,7 +47,7 @@ Live, ai-disabled variant:
 |---|---|---|---|---|---|
 | `release0-live.spec.ts` | phone, desktop | 2 | 0 | 0 | |
 | `journeys/harness-self-check.spec.ts` | phone, desktop | 14 | 0 | 0 | |
-| `journeys/` (less `@harness`) | phone, desktop | 211 | 6 | 3 | E4 x2, L3 x2 (known red), H1 x2 (time window, 4.4); skipped: K1 x2 (KEY-off only), L7 desktop (phone-only step) |
+| `journeys/` (less `@harness`) | phone, desktop | 211 | 6 | 3 | E4 x2, L3 x2 (known red), H1 x2 (known zoned-range server defect, 4.4); skipped: K1 x2 (KEY-off only), L7 desktop (phone-only step) |
 | every `sweep-*.spec.ts` (live) | chromium | 139 | 15 | 96 | the 96 skips are the mocked specs, which skip under E2E_LIVE; failures triaged in 4.5 to 4.8 |
 | re-run of the five failing sweep specs, with `E2E_DATABASE_URL` set | chromium | 15 | 11 | 0 | both expense specs green once their Postgres re-read pointed at the run's database (4.5) |
 | H1 re-run at 04:01 UTC | phone, desktop | 2 | 0 | 0 | 4.4 |
@@ -73,9 +73,9 @@ Two mocked attempts before these did not count: a stale live-build web server fr
 the port (the standalone server renames its process to `next-server`), so the mocked specs loaded the wrong build's
 chunks. It was stopped and the mocked list re-run against the mocked build; only that run is counted.
 
-Journey step state against the committed census (JOURNEY-STEP-CENSUS.json, recorded at `e43c87add`): the census
-records E4 and L3 red and every other untagged step green. This sweep agrees on every step once H1 (time window) and
-G4 phone (single flake, green on re-run) are accounted for. No step recorded green there is red here.
+Journey step state against the committed census (`docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json`, recorded at `e43c87add`): the census
+records E4 and L3 red and every other untagged step green. This sweep agrees on every step once H1 (the known
+zoned-range server defect, 4.4) and G4 phone (single flake, green on re-run) are accounted for. No step recorded green there is red here.
 
 ## 4. Triage
 
@@ -87,7 +87,7 @@ G4 phone (single flake, green on re-run) are accounted for. No step recorded gre
 | BUG-003 quote convert | D6: pass; pass | `sweep-quote-to-invoice` 2/2 | **closed** |
 | BUG-018 preview total vs saved | E1: pass; pass | `sweep-invoice-amounts` 2/2 | **closed** |
 | BUG-122 booking slots | F2: pass; pass | n/a | **closed** |
-| BUG-042 sessions read loop / A manual form | A3: pass; pass. K4: pass (ai-disabled) | `sweep-key-chat` 2/2 (ai-disabled; KEY-on only) | **closed** |
+| BUG-042, two symptoms: (a) the open KEY drawer read `flow/sessions` in a loop; (b) journey A's manual onboarding form (GATE-JOURNEYS-A-F's expected RED) | (a) K4 "one session-list request per open": pass in ai-disabled (KEY UI is on there; skipped under key-disabled, where KEY UI is absent). (b) A3: pass; pass | (a) `sweep-key-chat` 2/2, run in ai-disabled only (it needs KEY UI) | **closed** (both symptoms) |
 | BUG-040 KEY Send | K3: pass (ai-disabled; KEY-on only, skipped under key-disabled by design) | `sweep-key-chat` 2/2 | **closed** (the send request; AI is off, so no answer is judged) |
 | BUG-017 oversell | G3: pass; pass | n/a | **closed** |
 | BUG-022 forecast opens at 0 | H2: pass; pass | `sweep-cash-forecast` 4/4 (BUG-023, BUG-110) | **closed** |
@@ -117,16 +117,21 @@ specs that assert the removal and a read of the code.
 
 ### 4.3 New blockers or majors on a step-2 surface
 
-**None.** Every finding below sits on a surface no step-2 packet touched, and none is a blocker or a major.
+**None.** Journey H1 does sit on a step-2 surface (`h-money.spec.ts` is a GATE-JOURNEYS-G-L file), but its cause is
+the known, owned server defect in 4.4, not a new finding, and not a regression. Every other finding below sits on a
+surface no step-2 packet touched. None is a blocker or a major.
 
-### 4.4 H1 (journey H, both projects, both variants): spec time window, not a regression
+### 4.4 H1 (journey H, both projects, both variants): the known zoned-range server defect, already owned
 
 H1 failed with "This month's profit, as the P&L: expected -400, received 100" in the runs that started between
-02:43 and 03:50 UTC, and passed on both projects when re-run at 04:01 UTC. The spec reads the ledger's P&L with
-`to=<tomorrow in Port of Spain>` as a date; `parseRange` in `reports.controller.ts` turns `2026-12-06` into
-00:00 UTC, so between 00:00 and 04:00 UTC (20:00 to midnight in Trinidad) a payment made "now" falls after `to` and
-the ledger figure drops the 500 the Overview correctly counts. The Overview (100 = 500 - 150 - 250) was right. See
-FU-S2-04.
+02:43 and 03:50 UTC, and passed on both projects when re-run at 04:01 UTC. This is the defect recorded in
+`docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md`: `parseRange` in `reports.controller.ts` reads a date-only
+`to` (`2026-12-06`) as 00:00 UTC, so between 00:00 and 04:00 UTC (20:00 to midnight in Trinidad) a payment made
+"now" falls after `to` and the ledger read drops the 500 that the Overview correctly counts (100 = 500 - 150 - 250).
+The rule is already decided: a date-only range is the business-zone day (BUG-029). The fix is owned by the in-flight
+packets V1-FU-REPORTS-ZONED-RANGE-SERVER (server) and V1-FU-E2E-H1-F1-REGRESSION (spec), both in WORK-LEDGER.json,
+and docs wave P47 already read CI live run 47589143379 as this defect. Not a regression and not a new finding; this
+sweep adds only the local evidence (red before 04:00 UTC, green at 04:01 UTC, same head).
 
 ### 4.5 Expense specs: harness configuration, not a product failure
 
@@ -136,7 +141,7 @@ row null, 0 postings). With `E2E_DATABASE_URL` set to the run's database both ar
 
 ### 4.6 `sweep-contact-send-quote`: stale spec after CONTACTS-LIST-FIRST
 
-The 8 next-action cases (375, 768, 1024, 1440) fail waiting for "Follow Up - <name>" / "Send Quote - <name>". The
+The 8 next-action cases (375, 768, 1024, 1440) fail waiting for "Follow Up — <name>" / "Send Quote — <name>". The
 spec (2026-11-26 00:14) goes to /app/crm/contacts and expects the Action Center's next-action queue; CONTACTS-LIST-FIRST
 (D-289, 2026-11-26 05:59) moved the Action Center into the collapsible "Insights and filters" panel. A probe that
 opens that panel first passes all 8 cases (the member is not offered Send Quote; the owner's Send Quote opens New
@@ -146,8 +151,8 @@ Quote for that customer). The 8 Quick-actions cases pass as written. Product beh
 
 The BUG-047 step clicks `getByRole("button", { name: "Remind" })`, which now matches two entries on a part-paid
 invoice's row menu: "Remind" (WhatsApp with the balance, SWP-INV-LIST) and "Send reminder" (email composer,
-`canRemindInvoice`, which includes PARTIALLY_PAID since FU-PENDING-OWED-WEB). The two branches landed in parallel. A
-probe with an exact name passes the whole spec at both widths. FU-S2-02.
+`canRemindInvoice`, which includes PARTIALLY_PAID since FU-PENDING-OWED-WEB). The spec's selector predates or ignores
+the second entry (it was most likely never re-run against the combined menu). A probe with an exact name passes the whole spec at both widths. FU-S2-02.
 
 ### 4.8 `sweep-profile-save` (desktop 1440x900): the app shell's root scrolls
 
@@ -170,10 +175,12 @@ flake, not a finding.
 | FU-S2-01 | `apps/web/e2e/sweep-contact-send-quote.spec.ts`, next-action cases (/app/crm/contacts) | minor (test) | 4.6: 8/8 red as written at `55144cfe`; 8/8 green when the spec opens the "Insights and filters" panel first. The spec was never re-run after CONTACTS-LIST-FIRST |
 | FU-S2-02 | Invoices list row menu on a PARTIALLY_PAID invoice; `apps/web/e2e/sweep-invoices-list.spec.ts` BUG-047 step | minor (test, plus a UX question) | 4.7: strict-mode violation, "Remind" and "Send reminder" both offered. Decide whether a part-paid row should offer both; then make the selector exact |
 | FU-S2-03 | App shell root on Settings > Business profile (/app/profile?tab=identity), 1440x900 | minor (web) | 4.8: root scrollTop 379, scrollHeight 1495 vs clientHeight 900; Save Business Info reported covered after a programmatic scroll. Find what overflows the root and keep the root unscrollable |
-| FU-S2-04 | `GET /businesses/:b/reports/pnl` date range (`reports.controller.ts` `parseRange`), and journey H1's ledger read | minor (server question, test) | 4.4: `to=YYYY-MM-DD` is taken as 00:00 UTC, so the named day is excluded and, for a UTC-4 business, the evening of the day before is cut off. H1 red 00:00-04:00 UTC, green after. Decide whether `to` is an inclusive end of day in the business's timezone; until then the spec's window should not depend on the hour |
+| FU-S2-04 | withdrawn | n/a | Withdrawn as a duplicate: H1 is the owned zoned-range defect (4.4), already on V1-FU-REPORTS-ZONED-RANGE-SERVER and V1-FU-E2E-H1-F1-REGRESSION |
 | FU-S2-05 | Live browser runbook (LIVE-PROOF-RUNBOOK.md section 3) | nit (process) | 3 and 4.5: the expense sweeps need `E2E_DATABASE_URL` when the run's database is not `keyflowos_e2e`; and the standalone web server shows as `next-server`, so a stop by the wrapper's PID can leave it serving an older build on the port |
 
-Not proposed (already owned): E4 (VAT number, VAT-BASICS web half), L3 (QUICK-SALE-WEB), BUG-119 (HARNESS-REMOVAL),
+Not proposed (already owned): H1 (the zoned-range server defect: RND-REPORTS-ZONED-RANGE.md,
+V1-FU-REPORTS-ZONED-RANGE-SERVER and V1-FU-E2E-H1-F1-REGRESSION in WORK-LEDGER.json, live run 47589143379 read by
+docs wave P47; rule decided, BUG-029), E4 (VAT number, VAT-BASICS web half), L3 (QUICK-SALE-WEB), BUG-119 (HARNESS-REMOVAL),
 BUG-094 FREE-count half (DEMO-PREVIEW), UTB-01 toast overlap (ledgered P287 follow-up).
 
 ## 6. What did not run, and why
@@ -191,5 +198,8 @@ BUG-094 FREE-count half (DEMO-PREVIEW), UTB-01 toast overlap (ledgered P287 foll
   integration suites at merge; the browser cannot reach the hidden modules' writes. Server suites and
   `proof:release0` were not run by this packet.
 - **BUG-094 FREE-count half**: needs a business with legacy demo rows; not set up.
-- **The census** (JOURNEY-STEP-CENSUS.json) is not re-recorded from these local runs: it records CI runs, and it is
+- **The census** (`docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json`) is not re-recorded from these local runs: it records CI runs, and it is
   outside this packet's write set.
+- **Posting the results.** The definition of done says "results posted to #80 with the head SHA". #80 is archived, so
+  that post is owed on #273 (D-319), naming main `55144cfe3` and this branch's head. The orchestrator posts it; this
+  packet does not.
