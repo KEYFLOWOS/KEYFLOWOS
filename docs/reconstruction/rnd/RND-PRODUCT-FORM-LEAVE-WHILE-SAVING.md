@@ -6,6 +6,10 @@ that commit. This record was written from the code and from the two packet RETUR
 (#273 7437611401 and 7438213283). **Nothing was reproduced for this record**: no stack was started and no browser was
 run. Every claim that rests on browser or server behaviour that was not observed here is marked *unverified*.
 
+Round 2 (2026-12-06): revised after the correctness and security reviews of `e6d52594e` (both CHANGES_REQUESTED).
+Blocking items B1 and B2 (correctness) and SEC-PFL-1 and SEC-PFL-2 (security) are answered in sections 4, 5.1, 5.2
+and 6; the non-blocking items are folded in where they apply (list in section 9).
+
 ## 0. Summary
 
 - **The gap.** Sales > Products sends Save (PATCH or POST) and Archive (DELETE) with a plain `fetch` that is not tied to
@@ -24,8 +28,10 @@ run. Every claim that rests on browser or server behaviour that was not observed
 - **Recommendation (section 5).** Hold the page at the **transport**: `lib/api.ts` counts its own write requests in
   flight and one `beforeunload` listener asks the browser to keep the page while the count is above zero, and the
   same counter feeds `useUnsavedChanges`. Add a "may not have been saved" notice on the next load for browsers that
-  do not honour `beforeunload` (iOS Safari, *unverified*). Failing test first on the products page; the guard is a
-  census of `lib/api.ts`'s write transports.
+  do not honour `beforeunload` (iOS Safari, *unverified*), recorded only for an allow-list of member writes, as a fixed
+  label plus resource ids, scoped to the member and business. Failing tests first on the products page over a held
+  global `fetch` and the real `lib/api.ts`; the guard is a census of `lib/api.ts`'s exported transports plus a **new**
+  census of raw non-GET `fetch(` call sites.
 
 ## 1. Evidence
 
@@ -36,13 +42,16 @@ run. Every claim that rests on browser or server behaviour that was not observed
 | Save (edit) | `apps/web/src/app/app/commerce/hooks/use-products.ts:284-313`, `updateProduct` -> `apiPatch` | `saving` (`:152`, set at `:286`, cleared in `finally` `:311`) | success only: `closeProductForm()` `:300`; a refusal keeps the form open with `formError` `:294-297` |
 | Save (new) | same handler, `create()` `:255-282` (POST, then the opening-stock write `:274-280`) | `saving` | success only `:307` |
 | Save and add another | `:315-329` | `saving` | success |
-| Archive | `page.tsx:211-222` -> `handleDeleteProduct` `use-products.ts:410-427` -> `apiDelete` | `archiving` (`page.tsx:62`) | success only: `setArchiveTarget(null)` `:217`; the dialog disables Cancel and backdrop while archiving `:347, 369, 377` |
+| Archive | `page.tsx:211-222` -> `handleArchiveProduct` (`handleDeleteProduct`, `use-products.ts:410-427`, exported at `:453`) -> `apiDelete` | `archiving` (`page.tsx:62`) | success only: `setArchiveTarget(null)` `:217`; while archiving the backdrop (`:347`) and Cancel (`:369`) refuse, and the Archive button is disabled (`:377`) |
 | Activate / deactivate | `use-products.ts:357-372` -> `apiPatch` | none | toast |
-| Bulk activate / deactivate / archive | `products-panel.tsx:333-353` -> `apiPatch .../products/bulk` | `bulkLoading` | toast |
+| Duplicate | `use-products.ts:333-355` -> `createProduct` (POST) | none | toast |
+| Inline save (detail panel) | `use-products.ts:377-403` -> `apiPatch`; wired through `products-panel.tsx:367-374` when an `onInlineSave` is passed (the products page passes none today, so its detail Save opens the form) | none | toast |
+| Bulk activate / deactivate / archive | `products-panel.tsx:333-353` -> `apiPatch .../products/bulk` | `bulkLoading`, **panel** state (`products-panel.tsx:213`), not page state | toast |
 
-So the screen already knows when a write is in flight (`saving`, `archiving`, `bulkLoading`) and already refuses to
-close the form or the archive dialog while it is (`product-form-modal.tsx:322-331`, `if (saving) return;`). That hold
-stops at the edges of the dialog. Nothing holds the **page**.
+So the screen already knows when some writes are in flight (`saving`, `archiving`, `bulkLoading`) and already refuses
+to close the form (`product-form-modal.tsx:322-331`, `if (saving) return;`) or the archive dialog (`page.tsx:347,
+369`) while they are. That hold stops at the edges of the dialog. Nothing holds the **page**. Activate, Duplicate and
+inline save have no in-flight state at all.
 
 Side note found on the way, not part of this row: Cmd/Ctrl+Enter calls `onSave()` with no `saving` check
 (`product-form-modal.tsx:336-347`), and `handleSaveProduct` has no single-flight ref, so a second key press during a
@@ -140,15 +149,34 @@ row; there is no test at the unit level that dispatches `beforeunload` during a 
   the request (section 1.2).
 - `app/_lib/presence-sdk.ts:203-208, 228-229`: the only `keepalive: true` fetch, flushed on `beforeunload` and
   `pagehide`. Public, best-effort analytics; it carries no `Authorization`.
-- `lib/api.ts`: every authenticated JSON write already goes through `apiPost`, `apiPostSimple`, `apiPatch`, `apiPut`,
-  `apiDelete` (and `apiPostOnce`), and `lib/client.ts:2-13` re-exports them. The FOLLOW3-D11 guard
-  (`lib/api/business-scope.spec.ts:895-901`) already treats these as "the transports" and names the escapes
-  (`fetchWithAuthRetry`, raw `fetch()` sites). A hold at that layer covers every screen at once.
-- The held-promise test pattern: `app/app/commerce/hooks/__tests__/use-products-switch-r5.test.tsx` (`held()`,
-  mocked `@/lib/client`).
+- `lib/api.ts` exports the JSON write transports `apiPost` (`:200`), `apiPostOnce` (`:230`), `apiPatch` (`:347`),
+  `apiDelete` (`:366`), `apiPostSimple` (`:389`), `apiPut` (`:393`), and the Response-returning
+  `fetchWithAuthRetry` (`:457`), which takes the caller's method. `lib/client.ts:2-13` **imports** them (renamed
+  `sendPost`, `sendPatch`, ...) and wraps them privately with its own business-id check; it does not re-export them.
+  Most authenticated writes go through these, including the product writes, but not all: `fetchWithAuthRetry` carries
+  writes for `lib/client.ts` and `KeyAwarenessPanel.tsx`, and about 16 files outside `lib/api.ts` send non-GET
+  requests with a raw `fetch(` (section 6.2). A hold at the transport layer covers every screen that uses it.
+- The FOLLOW3-D11 note in `lib/api/business-scope.spec.ts:887-901` **names** the escapes (`fetchWithAuthRetry`, "the
+  screens' raw fetch() sites") in a comment. It is not a census: its one test checks the empty-id refusal of the six
+  transports, and no test in `apps/web` or `scripts/` enumerates `fetch(` call sites.
+- `lib/workspace.ts`: `purgeOnboardingTranscripts` (`:336`), called from `clearStoredBusinessId` (`:436-439`) and
+  `selectBusiness` (`:476-490`), is the pattern for purging per-session browser storage on sign-out, sign-in and
+  business switch; `clearAdminSession` (`:369`) runs before every sign-in and sign-out.
+- The held-promise test pattern: `app/app/commerce/hooks/__tests__/use-products-switch-r5.test.tsx` (`held()`). It
+  mocks `@/lib/client`, and `products/__tests__/products-page.test.tsx:20-31` replaces `apiPatch`/`apiDelete` in
+  `@/lib/api` with `vi.fn()`; neither setup can be reused as is for this row's tests (section 5.1).
 - RND-QUOTE-EDIT-SAVE section 8: one save at a time, a ref plus a `saving` state.
 
 ### 3.2 Outside the repo (from established practice; not re-read for this record)
+
+Sources: HTML standard, unloading documents and `beforeunload`
+(https://html.spec.whatwg.org/multipage/document-lifecycle.html#unloading-documents); MDN, Window: beforeunload event
+(https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event); Fetch standard, `keepalive` and the
+CORS-preflight cache (https://fetch.spec.whatwg.org/#request-keepalive-flag,
+https://fetch.spec.whatwg.org/#http-access-control-max-age); MDN, Access-Control-Max-Age
+(https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age); MDN, Navigator.sendBeacon
+(https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon); MDN, Window: pagehide event
+(https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event).
 
 - **`beforeunload`** (HTML standard; MDN "Window: beforeunload event"). Calling `preventDefault()` (and, for older
   Chromium, setting `returnValue`) asks the browser to show its own generic "Leave site?" prompt; custom text is
@@ -170,16 +198,18 @@ row; there is no test at the unit level that dispatches `beforeunload` during a 
 
 | | What | Covers | Cost and risk |
 |---|---|---|---|
-| A | Products page only: `useUnsavedChanges(saving \|\| archiving \|\| bulkLoading \|\| toggling)` (add a `toggling` state for Activate) | desktop reload / close / URL change on this page | Smallest (S). Fixes this row and nothing else; the next screen repeats the class. Nothing on iOS Safari. |
+| A | Products page only: `useUnsavedChanges(saving \|\| archiving \|\| bulkLoading \|\| writing)`, with `bulkLoading` lifted out of `ProductsPanel` (or reported up by a callback) and a new `writing` state covering Activate, Duplicate and inline save | desktop reload / close / URL change on this page | Smallest (S). Fixes this row and nothing else; the next screen repeats the class. Nothing on iOS Safari. Every new product write must remember to set a flag. |
 | B | Extend the hook: `useUnsavedChanges(isDirty, { inFlight })` and wire it per form | every form that remembers to pass it | Same per-form adoption that let the gap in; a census of forms would be by hand. |
-| C | **Transport hold**: `lib/api.ts` keeps a count of its write requests in flight (incremented before the first attempt, decremented in a `finally`, so the preflight, the 401 refresh and the retry are all inside); one `beforeunload` listener, added when the count goes 0 -> 1 and removed at 1 -> 0, prevents unload while it is above 0. `useUnsavedChanges` reads the same counter so the three dirty forms keep working. An opt-out flag for writes that are background work. | every screen, every write through `lib/api.ts`, on desktop browsers | App-wide behaviour change: any e2e spec elsewhere that reloads or navigates straight after a write would now meet a `beforeunload` dialog instead of a silent race (Playwright's handling of an unhandled `beforeunload` on `reload`/`goto` must be measured: *unverified*; it is likely to turn hidden races red, which is the point, but it must be run before merge). Background writes (if any go through `lib/api.ts`) need the opt-out or they hold the page needlessly. |
-| D | **Say it on the next load**: before a write is sent, record `{method, path, startedAt}` in `sessionStorage`; remove it when the answer arrives. On the next app load, an entry still present means a write was cut off: show "A change you made just before leaving may not have been saved. Check it before you continue." (and, for a product path, the product's name if the list holds it). | every browser, including iOS Safari where C does nothing | Cannot know whether it was saved (section 1.3), so the words must say "may not". Paths are tenant ids, not personal data, and `sessionStorage` is per tab; it must be cleared on sign-out. |
+| C | **Transport hold**: `lib/api.ts` keeps a count of its write requests in flight; one `beforeunload` listener, added when the count goes 0 -> 1 and removed at 1 -> 0, prevents unload while it is above 0. `useUnsavedChanges` reads the same counter so the three dirty forms keep working. Detail in section 5.2. | every screen, every counted write through `lib/api.ts`, on browsers that honour `beforeunload` | App-wide behaviour change. (1) E2E: `waitForResponse` resolves on the network response, while the count drops only when the transport's promise settles, so a spec that reloads or navigates straight after the response (B1 archive `b-catalog.spec.ts:341-343`, B6 `:551-556`; no e2e spec registers a dialog handler) can meet a `beforeunload` and become flaky; Playwright's handling of an unhandled `beforeunload` on `reload`/`goto` is *unverified*. Mitigation in 5.2. (2) Long-running non-mutating POSTs (AI and KEY build and analysis through `apiPost`, e.g. `lib/client.ts:3989, 4048`) would hold the page with a leave prompt for tens of seconds; they need the opt-out. |
+| D | **Say it on the next load**: before an **allow-listed member write** is sent, record a fixed operation label and resource ids (never a path, query, body or answer), scoped to the member and business, with an expiry; remove the entry when the answer arrives. On the next app load an entry still present means a write may have been cut off: show "A change you made just before leaving may not have been saved. Check it before you continue." Detail in section 5.2. | every browser, including iOS Safari where C does nothing; with `localStorage`, also a closed tab | Cannot know whether it was saved (section 1.3), so the words must say "may not". Request paths are **not** safe to store: public pages carry credentials in their paths, and other write paths carry query strings, so only a fixed label plus resource ids is stored. Browser storage survives an in-place sign-out, a sign-in as another member and a business switch, so entries must be scoped and purged (5.2). |
 | E | `keepalive: true` on writes | makes more writes land | Answer unreadable after unload; preflight support uneven; 64 KiB cap. Turns "lost" into "unconfirmed" at best. Not recommended alone. |
 
 ## 5. Recommendation
 
-**One web packet, `V1-FU-PRODUCT-FORM-LEAVE-WHILE-SAVING`, lane web, size S-to-M: C plus D, products page as the
-proof screen.** C holds the page where the browser allows it, D tells the truth where it does not, and both live in
+**One web packet, `V1-FU-PRODUCT-FORM-LEAVE-WHILE-SAVING`, lane web, size M: C plus D, products page as the
+proof screen.** The ledger row says S; S fits option A only. C plus D (transport counter, opt-outs, census, scoped
+pending-write store with purge in three places, tests for each) is M; whoever sets `rnd.state` to done should update
+the row's size or record the difference. C holds the page where the browser allows it, D tells the truth where it does not, and both live in
 `lib/api.ts` so no screen has to opt in. If the owner wants the smallest blast radius first, A is a valid first step
 (the RED test below fails on main and passes with A), with C and D as the next packet; A alone does not meet the guard.
 
@@ -188,49 +218,122 @@ product page); D-398 (this record, a second reader before build); no server chan
 shapes; nothing is retried automatically (a write is not idempotent today).
 
 Also in scope: the Cmd/Ctrl+Enter double save (section 1.1), a single-flight ref in `handleSaveProduct` and
-`handleSaveAndAddAnother`.
+`handleSaveAndAddAnother`. The ref is reset in `finally` (a refused or throwing save must not lock Save for the life of
+the page) and on a business switch, next to the existing `businessRef` guard (SEC-PFL-6).
 
 ### 5.1 Failing test first (vitest, jsdom)
 
-New file `apps/web/src/app/app/commerce/products/__tests__/products-page-leave-while-saving.test.tsx`, built on the
-`held()` pattern and the existing products-page test setup:
+New file `apps/web/src/app/app/commerce/products/__tests__/products-page-leave-while-saving.test.tsx`. It must use
+the **real** `@/lib/api` and `@/lib/client` and hold the **global `fetch`** (`vi.stubGlobal("fetch", ...)` routing by
+method and path: product list and business reads answered at once, the write under test answered by a held promise
+in the style of `held()`). Only `@/lib/workspace` (stored business and token, `refreshAccessToken`), `next/navigation`
+and `sonner` are mocked. The existing products-page setup (`products-page.test.tsx:20-31`, which replaces `apiPatch`
+and `apiDelete` with `vi.fn()`) and the `@/lib/client` mock of `use-products-switch-r5.test.tsx` cannot be reused:
+under option C the counter lives inside the real transports, so with either mock it never moves and a correct fix
+stays red.
 
-1. **RED on main: edit.** Render the products page with one product; open Edit; change the price; press Save with
-   `updateProduct` (or the underlying `fetch`) held. Dispatch `new Event("beforeunload", { cancelable: true })` on
-   `window`: expect `defaultPrevented === true`. Release the answer (success): dispatch again, expect `false`.
-2. **RED on main: archive.** Same, with `deleteProduct` held after the archive dialog's Archive.
-3. **RED on main: Activate** with `updateProduct` held.
+1. **RED on main: edit.** Render the products page with one product; open Edit; change the price; press Save while
+   the `PATCH .../products/<id>` `fetch` is held. Dispatch `new Event("beforeunload", { cancelable: true })` on
+   `window`: expect `defaultPrevented === true`. Resolve the held `fetch` with a 200 and the product: once the form
+   has closed, dispatch again and expect `false`.
+2. **RED on main: archive.** Same, with the `DELETE .../products/<id>` `fetch` held after the archive dialog's Archive.
+3. **RED on main: Activate**, with the `PATCH` held; and **Duplicate**, with the `POST .../products` held.
 4. **Control (green on main, must stay green):** with nothing in flight and nothing typed, a `beforeunload` is not
-   prevented.
-5. **Refusal releases the hold:** a held save answered with an error stops preventing unload.
-6. **D (RED on main):** with the write held, simulate the unload (do not release; clear module state, re-import, mount
-   the app shell or the notice host): the "may not have been saved" notice shows once and is cleared once dismissed;
-   a write that was answered leaves nothing behind.
-7. Unit, `lib/__tests__/api-writes-in-flight.test.ts`: for each write transport, the counter is 1 while the stubbed
-   `fetch` is pending (including across the 401 refresh re-send) and 0 after it settles, rejects or times out; `apiGet`
-   never counts.
+   prevented; a held **GET** (the list re-read) does not prevent it.
+5. **Refusal releases the hold:** a held save answered with a 400 or 403 stops preventing unload; so does a `fetch`
+   that rejects (network error) and one that passes the 30 s attempt timeout (fake timers).
+6. **D (RED on main):** with the write held, simulate the unload (do not release; `vi.resetModules()`, re-import, mount
+   the notice host): the "may not have been saved" notice shows once, as text, naming the product only if the current
+   list holds it, and is cleared once dismissed; a write that was answered leaves nothing behind.
+7. **D scoping and purge (RED on main), `lib/__tests__/pending-writes.test.ts`:** an entry written for member A or
+   business A is dropped unread when read as member B or business B; an expired entry is dropped; a malformed entry is
+   dropped; `clearStoredBusinessId()`, `clearAdminSession()` and `selectBusiness(other)` each remove every entry (one
+   test each); a write that is not on the allow-list records nothing; a write made from a public page records
+   nothing; the stored value never contains a `/` or `?` (no path or query).
+8. **Transport unit, `lib/__tests__/api-writes-in-flight.test.ts`:** for each counted transport, the count is 1 while
+   the stubbed `fetch` is pending (including across the 401 refresh re-send) and 0 after it settles,
+   rejects, throws or times out; a request refused by `unsendableRequest` never counts; `apiGet` never counts; an
+   opted-out request never counts.
 
-Tests 1 to 3 should be written against the hold's observable effect (`defaultPrevented`), not the counter, so they
-pass with option A or C and fail on main.
+Tests 1 to 3 are written against the hold's observable effect (`defaultPrevented`), not the counter, so under a held
+`fetch` they pass with option A or C and fail on main.
 
-**GREEN:** tests 1 to 7 pass; the existing products-page and `use-products-*` suites pass unchanged; the three
+**GREEN:** tests 1 to 8 pass; the existing products-page and `use-products-*` suites pass unchanged; the three
 existing `useUnsavedChanges` users keep their behaviour.
 
 **Proof level:** unit (above) plus one live journey run of B at both widths, with the product writes held 3 s **and**
 the pre-#482 spec shape (reload at once): expected now to stop at the browser's leave prompt or to show the
-"may not have been saved" notice, never a silent old price. Also one full `e2e-live` run of every journey to find
-specs that reload straight after a write (option C's risk). Both are *to be run*; neither was run for this record.
+"may not have been saved" notice, never a silent old price. Also one full `e2e-live` run of every journey, both jobs,
+before merge, to find specs that reload or navigate straight after a write (option C's risk, 5.2 item 4). Both are
+*to be run*; neither was run for this record.
+
+### 5.2 Design constraints for C and D (from the reviews)
+
+**C, the in-flight count.**
+
+1. Incremented once per logical request, before the first attempt, after `unsendableRequest` has passed (a refused
+   request never counts); decremented in a `finally` on every path (success, error answer, network error, abort,
+   timeout, throw), so a leaked count cannot hold every unload for the rest of the tab. The decrement runs when the
+   response has arrived, before the body read, so the hold ends as close to the network response as possible.
+2. Counted: `apiPost`, `apiPostSimple`, `apiPatch`, `apiPut`, `apiDelete`, and `fetchWithAuthRetry` when its method is
+   not GET/HEAD (it carries writes for `lib/client.ts` and `KeyAwarenessPanel.tsx`).
+3. Not counted, each with its reason written in the census list: `apiPostOnce` (the sign-out logout and push release:
+   a member closing the tab during sign-out should not meet a prompt; deliberate, SEC-PFL-4); `apiGet`; and an
+   explicit opt-out option on `apiPost` (and `fetchWithAuthRetry`) for long-running non-mutating POSTs: AI and KEY
+   build, analysis and suggestion calls (e.g. `lib/client.ts:3989, 4048`), which would otherwise hold the page for
+   tens of seconds. The packet lists every opted-out call site.
+4. E2E: the specs that navigate on the network response must wait for the UI outcome before navigating (the dialog
+   closed, the row updated or gone, the success toast), as B1 edit already does (`b-catalog.spec.ts:277`). B1 archive
+   (`:341-343`) and B6 (`:551-556`) do not, and must gain that wait in the same packet. The full `e2e-live` run above
+   decides whether other specs need it.
+5. The count is per tab, not per member: a write of member A still in flight after a client-side sign-out holds the
+   page for a few seconds under member B. No data is exposed; accepted.
+
+**D, the pending-write record.**
+
+1. Shape: `{ op, ids, startedAt, tab }` where `op` is a fixed label from an explicit allow-list of member write
+   operations (e.g. `product.update`, `product.archive`, `product.activate`, `product.duplicate`) and `ids` are resource
+   ids only. A write not on the allow-list records nothing. No raw path, query, body or answer is ever stored. Writes
+   made from public, unauthenticated pages (pay, booking, storefront) record nothing: public pages carry credentials in
+   their paths (SEC-PFL-1).
+2. Storage: `localStorage`, so that a closed tab is covered (`sessionStorage` dies with the tab and would not cover the
+   "closing the tab" case in section 0; it is also copied by "Duplicate tab", which would show a false notice). The key
+   is scoped by the signed-in member id and the business id (`kf_pending_write:<memberId>:<businessId>:<entryId>`).
+   `tab` is a per-tab id kept in `sessionStorage`: on load a tab reports its own entries at once (the reload case);
+   another tab's entries only once they are older than the longest possible hold (two 30 s attempts plus a refresh),
+   so a write still running in another open tab is not reported (*design to be measured in the packet*).
+3. Read: every entry is untrusted (same-origin writable). It is parsed and validated (known `op`, id format, numeric
+   `startedAt`); an entry for another member or business, a malformed one, or one older than its expiry (e.g.
+   10 minutes) is dropped unread and deleted.
+4. Purge: every entry is removed in `clearStoredBusinessId` and `clearAdminSession` (so every sign-out, the forced
+   401 sign-out and every sign-in clear them) and in `selectBusiness` (business switch), mirroring
+   `purgeOnboardingTranscripts`, with a test for each (5.1 item 7) (SEC-PFL-2).
+5. Notice: rendered as text only (never a link or HTML), from the fixed label and, for a product, a name looked up in
+   the current, scoped product list; never from anything stored (SEC-PFL-5).
+6. No change to CORS (`Access-Control-Max-Age` stays unset; if a later packet adds it, keep it short and
+   production-only), no `keepalive`, no change to request or response shapes.
 
 ## 6. Guard
 
-1. **Transport census** (`lib/__tests__/api-writes-in-flight.test.ts`): read `lib/api.ts`'s exports, take every
-   function that can send a method other than GET, and fail if one is not in the test's list of covered transports.
-   A new write transport cannot ship without the hold.
-2. **Escape census**: extend the existing raw-fetch census (the FOLLOW3-D11 list, `lib/api/business-scope.spec.ts`)
-   so a new raw `fetch(` with `method: "POST" | "PATCH" | "PUT" | "DELETE"` outside `lib/api.ts` and an allow-list
-   (presence SDK, uploads) fails until it is either moved onto the transports or listed with a reason.
-3. **Journey rule**: the journey helpers already wait for a write's answer before a reload (B1, B6). With C in, a spec
-   that does not would meet the leave prompt, so the class shows up as a red step instead of a flaky read-back.
+1. **Transport census** (in `lib/__tests__/api-writes-in-flight.test.ts`): read `lib/api.ts`'s exports, take every
+   function that can send a method other than GET (today `apiPost`, `apiPostOnce`, `apiPatch`, `apiDelete`,
+   `apiPostSimple`, `apiPut`, `fetchWithAuthRetry`), and fail unless each is either in the test's list of counted
+   transports (and covered by item 8 of 5.1) or in its list of excluded transports with a written reason (`apiPostOnce`
+   today). A new write transport cannot ship without a decision.
+2. **Raw-fetch census, new**: no such census exists today (section 3.1); this packet builds it. A source-reading test
+   over `apps/web/src` finds every `fetch(` whose method is POST, PATCH, PUT or DELETE outside `lib/api.ts`, and fails
+   on any site not in its allow-list, each entry with a reason. The starting allow-list is not small: at `34e3ddd4e`
+   about 16 files send non-GET requests with a raw `fetch(`, plus the presence SDK (`lib/workspace.ts`,
+   `lib/client.ts`, `hooks/use-upload.ts`, `components/upload/ObjectUploader.tsx`, `components/key/chat/use-key-stream.ts`,
+   `components/key/KeySuggestionCards.tsx`, `components/tts/tts-engine.ts`, `components/device/capture-sheet.tsx`,
+   the three `app/auth/*` pages, `app/admin/system/page.tsx`, `marketplace/components/inventory-command-center.tsx`,
+   `key-connect/components/sheets/sheets-manage-drawer.tsx`, `marketing/components/unified/unified-composer.tsx`,
+   `app/api/ai/suggest/route.ts` (a server route), `app/_lib/presence-sdk.ts`). Moving any of them onto the
+   transports is out of scope; the census freezes the list so it can only shrink. The exact matcher (multi-line
+   `fetch(` calls, a method held in a variable) is to be built and measured in the packet.
+3. **Journey rule**: a step that writes waits for the UI outcome, not only the network response, before it reloads or
+   navigates (5.2 C item 4). With C in, a spec that does not may meet the leave prompt, so the class shows up as a red
+   or flaky step that names the cause instead of a silent wrong read-back.
 
 ## 7. Owner question
 
@@ -248,3 +351,21 @@ member who chooses Leave gets the D notice on the next load.
 - Whether any background write in the web goes through `lib/api.ts` (affects option C's opt-out list).
 - Playwright's behaviour on `page.reload()` / `page.goto()` when a `beforeunload` handler prevents unload and no
   dialog handler is registered.
+- The D cross-tab rule (5.2 D item 2) and the expiry value; the raw-fetch census matcher's precision.
+
+## 9. Review round 2: what changed
+
+- Correctness B1: tests 1 to 3 hold the global `fetch` and use the real `lib/api.ts` and `lib/client.ts` (5.1).
+- Correctness B2: guard 2 is a new census with its real starting allow-list; `fetchWithAuthRetry` is counted when it
+  writes, `apiPostOnce` is excluded with a reason, and guard 1 matches (5.2, 6).
+- Security SEC-PFL-1: D stores a fixed label plus resource ids for allow-listed member writes only, nothing from
+  public pages; the claim that paths are not personal data is withdrawn (4, 5.2).
+- Security SEC-PFL-2: D entries are scoped by member and business, validated at read, expired, and purged in
+  `clearStoredBusinessId`, `clearAdminSession` and `selectBusiness`, with a test each (5.1, 5.2).
+- Correctness minors: 1 `lib/client.ts` imports and wraps the transports (3.1); 2 Duplicate and inline save added,
+  `bulkLoading` is panel state (1.1, option A); 3 archive citations corrected (1.1); 4 e2e flake risk and the
+  wait-for-UI rule (option C, 5.2, 6.3); 5 AI/KEY long POSTs and `apiPostOnce` opt-outs (5.2); 6 size M with the
+  reason (5); 7 links for outside prior art (3.2); 8 `localStorage` chosen so a closed tab is covered (5.2).
+- Security SEC-PFL-3 to 7: unconditional decrement and no count for refused requests; `apiPostOnce` decided; notice
+  as text from the scoped list; single-flight ref reset in `finally` and on business switch; duplicate-tab false
+  notice avoided by `localStorage` plus a per-tab id (5, 5.2).
