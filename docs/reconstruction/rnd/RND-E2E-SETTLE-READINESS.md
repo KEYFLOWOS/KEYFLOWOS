@@ -200,6 +200,12 @@ desktop.
   `||`; M13, an un-awaited `expect.poll(…)` in `expectTodayLoaded`; N8, a closure holding Overview's banner wait,
   fired un-awaited (`rest();`); N9, `.then(() => undefined, () => undefined)` on a Today wait; N11, L5's pinned wait
   nested after a comma inside another `await expect(`. Guard only; no stack run.
+- **Guard mutations (round 6).** Each fails the guard alone (1 failed, 47 passed): the matcher deleted from each of six
+  helper waits (`await expect(x, "msg");`): Today's Needs you `toBeVisible()`, its "Loading…", `today-unavailable`,
+  the first `command-queue-unavailable` and "Checking what is due…" `toHaveCount(0)`, and Money in's "Loading
+  payments…" `toHaveCount(0)`; an uncalled matcher (`….toBeVisible;`, correctness round 5's N13); an un-awaited
+  `expect?.(…)` in `expectTodayLoaded` (N12); an object method shorthand (`{ async run() { await expect(…) } }`) fired
+  un-awaited in `expectMoneyOverviewLoaded` (security round 5's N13). Guard only; no stack run.
 
 ## Options
 
@@ -259,10 +265,12 @@ follow-up for the Open rows.
 
 - each readiness helper asserts with `expect(...)`, has no `.catch(`, no sleep, no `toPass`, no `expect.soft` and no
   timeout override, no `return`, `if (`, `try`, `catch` or `.then(`, no `&&`, `||` or ternary (an early return, a
-  condition, a short-circuit or a rejection handler cannot skip or swallow a wait), no nested function (`=>` or
-  `function` after its signature: a closure fired un-awaited would float its waits), and every `expect(` and
-  `expect.poll(` in it is awaited (an un-awaited assertion floats, and the step's read then runs on whatever is
-  drawn), so a screen that never loads fails in it;
+  condition, a short-circuit or a rejection handler cannot skip or swallow a wait), no nested function (`=>`,
+  `function`, `async` or `class` after its signature: a closure or method fired un-awaited would float its waits),
+  every `expect(`, `expect.poll(` and `expect?.(` in it is awaited (an un-awaited assertion floats, and the step's
+  read then runs on whatever is drawn), and every statement holding an `expect` calls a matcher on it (`await
+  expect(x, "msg");` with its matcher deleted, or `….toBeVisible;` uncalled, asserts nothing, and a lazy marker pin
+  would otherwise match the next line's matcher), so a screen that never loads fails in it;
 - each helper's markers and error exclusions are pinned: Today's eight, the store's h1 then its error-h1 exclusion
   (the `STORE_PAGE_NOT_LOADED` pattern is parsed and checked against the three notices), the Overview's tile then its
   banner, Money in's page then both loading lines, Your page's `main`, its doors pattern and its tab-or-button chain;
@@ -272,8 +280,9 @@ follow-up for the Open rows.
   allowed: B4's `listings()` returns its counts), and no un-awaited wrapper around the wait (an un-awaited
   `test.step(`, an async IIFE, a `void`ed call, `Promise.allSettled` or `race`), and every `expect(` and
   `expect.poll(` in it is awaited (`expect.soft(` is not matched, so L5's synchronous `expect.soft(text, …)` read is
-  untouched) (comments stripped, so a wait named
-  only in a comment does not count); H10's four screens each have theirs; C6 its header, loading-line and
+  untouched), and every statement holding an `expect` calls a matcher (the slice is cut at its last `;` for this,
+  since it ends mid-statement at J9's and L5's `expect.soft(text, ` read) (comments stripped, so a wait named only in
+  a comment does not count); H10's four screens each have theirs; C6 its header, loading-line and
   `role=alert` waits and H3 and L5 their `recorded-payment-row` wait, each pinned as `await expect(` with no `;` or
   `,` before the pinned locator (a comma or `||` cannot hide an un-awaited pinned wait). The step slices are not held
   to a short-circuit ban (G1 and smoke use one legitimately);
@@ -298,8 +307,9 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   its helpers from `./journey-helpers` and does not declare them.)
 - N4: a navigation that is not a boundary (`goBack`, `goForward`, a link click after the wait) re-navigates without
   restarting the slice.
-- N5: an inline wait inverted (`.not.toBeVisible()` on the recorded row) still matches its pin; one softened to
-  `expect.soft` still fails the test at its end, so it is not a false green.
+- N5: an inline wait or a helper's error exclusion inverted (`.not.toBeVisible()` on the recorded row, or
+  `.not.toHaveCount(0)` on a helper's error notice) still matches its pin; it fails loudly on a screen that loads
+  normally. One softened to `expect.soft` still fails the test at its end, so it is not a false green.
 - N6: a module-level `expect.configure({ soft: true })` alias used inside a helper is not seen by the awaited-expect
   check. (Possible close: ban `expect.configure` in `journey-helpers.ts`.)
 - N7: false reds. `code()` strips whole-line `//` and block comments only, so a trailing `// try …` comment, or the
@@ -309,6 +319,13 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
   and on `await` followed by a line break or two spaces before `expect(` (Prettier emits neither); the floating-wrapper
   check fires on `return test.step(` and on any `fn(async () => …)` in a slice (`page.evaluate(async …)`,
   `.map(async …)`).
+- N14: `code()`'s comment stripper is not string-aware: a `/*` inside a string opens a "comment" that runs to the next
+  `*/`. G9's test title (`… /widgets/* …`) already makes it skip about 50 lines of `g-sell-online.spec.ts`,
+  harmlessly (G1 and G10 lie outside that stretch). Hiding a floating wait this way also needs the pinned text planted
+  in a string: deliberate.
+- N15: `helper()` ends a helper at the next column-0 `const`, `function` or `async function`, so code past that point
+  is not scanned. Loud in every case tried (later pins go missing), and code after the cut cannot un-await the waits
+  before it.
 - At step level an `if (`, `&&` or ternary around a wait is not banned (K1's `if (path === "/app/command-center")`,
   and G1's and smoke's short-circuits, are legitimate).
 - R3: a named async arrow defined in a step and called without `await` (`const w = async () => { await
@@ -318,10 +335,10 @@ Known limits of the guard. It is a source scan that catches the usual mistakes (
 - X8: an extra un-awaited helper call appended inside another helper is not caught (harmless: the pinned waits stay
   awaited).
 
-The guard approximates with regexes what a type-aware lint rule checks exactly. Follow-up
-**FU-E2E-LINT-FLOATING-PROMISES**: enable `@typescript-eslint/no-floating-promises` (or `eslint-plugin-playwright`'s
-`missing-playwright-await`) on `apps/web/e2e`; it would close R3, M12, N8, N10 and X8 and the floating-await class
-as a whole.
+The guard approximates with regexes what lint rules check exactly. Follow-up **FU-E2E-LINT-FLOATING-PROMISES**, the
+real long-term close for this class: enable on `apps/web/e2e` the type-aware `@typescript-eslint/no-floating-promises`
+and `eslint-plugin-playwright`'s `missing-playwright-await` and `valid-expect` (a matcher-less or uncalled `expect`).
+It would close R3, M12, N10 and X8, the matcher-less class at lint level, and the floating-await class as a whole.
 
 ## Open
 
@@ -336,7 +353,8 @@ as a whole.
   permission error. An app follow-up (draw Due this week only for a member who can read operations, or show nothing
   rather than the error), FU-WEB-TODAY-DUE-PERMISSION. Until it lands, I6 is red for a real reason; do not relax it.
 - C6 on the contact tabs other than the header and timeline: FU-WEB-CONTACT-TAB-SILENT-ERRORS (see Known limits).
-- FU-E2E-LINT-FLOATING-PROMISES: a type-aware floating-promise lint on `apps/web/e2e` (see the guard's known limits).
+- FU-E2E-LINT-FLOATING-PROMISES: `@typescript-eslint/no-floating-promises` and `eslint-plugin-playwright`'s
+  `missing-playwright-await` and `valid-expect` on `apps/web/e2e` (see the guard's known limits).
 - L3 (ledger revenue 0 after a quick sale) fails at the merge base too on a local stack; not a settle-class read,
   not investigated here.
 - J9's wait names the member's email, which the step then also checks softly: if My account does not show it, the
