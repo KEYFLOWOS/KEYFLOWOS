@@ -1,16 +1,16 @@
 wave_branch: "wave/fu-e2e-lint-floating-promises"
-reviewed_head: "84c3ca1b7eb8e06214d5079631234555fc980caa"
+reviewed_head: "4fe59ebca910bd991bb75364dd93f5e8d0b0caad"
 control_room_issue: 273
 packets:
   - "FU-E2E-LINT-FLOATING-PROMISES"
 return_comments:
   - 7449006274
 reviews:
-  - reviewer_id: "claude-lfp-r3-correctness"
+  - reviewer_id: "claude-lfp-r4-correctness"
     role: "correctness"
     verdict: "CONFIRMED"
-    reviewed_sha: "84c3ca1b7eb8e06214d5079631234555fc980caa"
-  - reviewer_id: "claude-lfp-r3-security"
+    reviewed_sha: "4fe59ebca910bd991bb75364dd93f5e8d0b0caad"
+  - reviewer_id: "claude-lfp-r4-security"
     role: "security"
     verdict: "CONFIRMED"
-    reviewed_sha: "84c3ca1b7eb8e06214d5079631234555fc980caa"
+    reviewed_sha: "4fe59ebca910bd991bb75364dd93f5e8d0b0caad"
