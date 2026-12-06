@@ -69,3 +69,6 @@ screenshot-home.png
 # secret-shaped literals in its .pyc: never commit one.
 __pycache__/
 *.py[cod]
+
+# FU-E2E-LINT-FLOATING-PROMISES: the e2e lint test copies its fixtures here for the run and removes them after.
+apps/web/e2e/lint-probe-*/

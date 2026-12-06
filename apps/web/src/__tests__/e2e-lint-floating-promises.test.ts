@@ -61,33 +61,39 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
   });
 
   it("keeps the e2e exceptions to these rules few, line-scoped and explained", () => {
-    // Six at this packet: five bounded waits (an expect given up to N seconds, then the checks after it judge the
-    // screen) and the watch's tracked response handler. Shrink-only: a new one needs this ceiling raised in review.
-    const CEILING = 6;
+    // Five at this packet, all bounded waits (an expect given up to N seconds, then the checks after it judge the
+    // screen). Shrink-only: a new one needs this ceiling raised in review.
+    const CEILING = 5;
     const rules = /@typescript-eslint\/no-floating-promises|no-restricted-syntax/;
-    const found: string[] = [];
+    // Any ESLint directive at all: a disable or enable in any form, or an inline config comment (`/* eslint … */`).
+    const directive = /eslint-(?:disable|enable)|\/\*\s*eslint\s/;
+    // The one form allowed: a next-line disable that names its rules and gives a reason.
+    const allowed = /^\s*\/\/\s*eslint-disable-next-line\s+(?!--)[@\w/-]+(?:\s*,\s*[@\w/-]+)*\s+--\s+\S.{20,}$/;
+    const directives: string[] = [];
+    const sources: string[] = [];
     const walk = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           if (entry.name !== "node_modules") walk(full);
-        } else if (/\.(ts|tsx|mts)$/.test(entry.name)) {
-          readFileSync(full, "utf8")
-            .split("\n")
-            .forEach((line, i) => {
-              if (/eslint-disable|eslint\s+[a-z@-]+\/?[a-z-]*\s*:\s*(0|off|"off")/.test(line) && rules.test(line)) {
-                found.push(`${path.relative(WEB, full)}:${i + 1}: ${line.trim()}`);
-              }
-            });
+          continue;
         }
+        if (/\.[cm]?[jt]sx?$/.test(entry.name)) sources.push(path.relative(WEB, full));
+        readFileSync(full, "utf8")
+          .split("\n")
+          .forEach((line, i) => {
+            if (directive.test(line)) directives.push(`${path.relative(WEB, full)}:${i + 1}: ${line.trim()}`);
+          });
       }
     };
     walk(path.join(WEB, "e2e"));
-    for (const hit of found) {
-      expect(hit, "only eslint-disable-next-line, never a file or block disable").toMatch(/eslint-disable-next-line /);
-      expect(hit, "a reason after --").toMatch(/ -- \S.{20,}/);
+    // The e2e block and its typed project cover .ts files only: any other script under e2e/ would escape both.
+    expect(sources.filter((f) => !/\.ts$/.test(f) || /\.d\.ts$/.test(f)), "e2e/ holds .ts sources only").toEqual([]);
+    for (const hit of directives) {
+      expect(hit.replace(/^[^:]+:\d+: /, ""), `${hit}: only a named, explained eslint-disable-next-line`).toMatch(allowed);
     }
-    expect(found.length, found.join("\n")).toBeLessThanOrEqual(CEILING);
+    const exceptions = directives.filter((hit) => rules.test(hit));
+    expect(exceptions.length, exceptions.join("\n")).toBeLessThanOrEqual(CEILING);
   });
 
   it("applies the rules to journey specs and helpers", { timeout: 120_000 }, async () => {

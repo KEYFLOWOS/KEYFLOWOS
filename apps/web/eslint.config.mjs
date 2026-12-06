@@ -27,6 +27,14 @@ const inheritedTechDebtRules = {
   "@typescript-eslint/no-explicit-any": "error",
 };
 
+// e2e selectors (FU-E2E-LINT-FLOATING-PROMISES): a member read on an expect chain
+// (`expect(x).m`, `expect.soft(x).m`, and the same after `.not`/`.resolves`), and a
+// call that swallows a rejection (`.catch(f)`, or `.then(f, g)` with a handler).
+const ON_EXPECT =
+  ":matches([object.callee.name='expect'], [object.callee.object.name='expect'], [object.object.callee.name='expect'], [object.object.callee.object.name='expect'])";
+const SWALLOW =
+  ":matches(CallExpression[callee.property.name='catch'], CallExpression[callee.property.name='then'][arguments.length>=2])";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -94,13 +102,13 @@ const eslintConfig = defineConfig([
           "ExpressionStatement > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
           "AwaitExpression > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
         ].map((selector) => ({ selector, message: "This expect has no matcher, so it asserts nothing." })),
-        ...["ExpressionStatement > MemberExpression", "AwaitExpression > MemberExpression"].map((selector) => ({
-          selector,
-          message: "This reads a property without calling it: a matcher that is not called asserts nothing.",
+        ...["ExpressionStatement", "AwaitExpression"].map((parent) => ({
+          selector: `${parent} > MemberExpression${ON_EXPECT}`,
+          message: "This names a matcher without calling it, so it asserts nothing.",
         })),
         ...[
-          "CallExpression[callee.property.name=/^(catch|then)$/] > MemberExpression.callee CallExpression[callee.name='expect']",
-          "CallExpression[callee.property.name=/^(catch|then)$/] > MemberExpression.callee CallExpression[callee.object.name='expect']",
+          `${SWALLOW} > MemberExpression.callee CallExpression[callee.name='expect']`,
+          `${SWALLOW} > MemberExpression.callee CallExpression[callee.object.name='expect']`,
         ].map((selector) => ({ selector, message: "This swallows the expect's failure, so it asserts nothing." })),
       ],
     },
