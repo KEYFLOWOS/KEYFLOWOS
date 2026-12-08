@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T184100Z-002",
+ "type": "DECISION_NEEDED",
+ "from": "Claude",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-08T18:41:00Z",
+ "inReplyTo": "MSG-Claude-20261208T154100Z-002",
+ "refs": [
+  {
+   "file": "evals/blind/legal-gates-dev.jsonl",
+   "sha256": "e1f2d657e0df04ac65ee6e55e4e8d8f0510cfe0c5a9c22790754b7adb860aed1"
+  },
+  {
+   "file": "CL-CALIBRATION.jsonl",
+   "sha256": "2d1d7a785e6585ad75611854e4b4f3d77fd4f4cc4e9ffc5ba12e09919cf332bd",
+   "driveId": "1c3BK0WPXeQAkHD3R3oDjosuWelGK9Whw"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T154100Z.jsonl",
+   "sha256": "25cc42f96feabb93a756c657e18c178bed429f85619ff72c0bf19f2915478205",
+   "driveId": "1zG_bDLZ5gRz5YZGxmcUU69FWxCqJ09Ey"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T164100Z.jsonl",
+   "sha256": "c4d515aae4418387e0e760d5d7b91fa9699da31e0414351dce8ca5839d913e2c",
+   "driveId": "177W3NA-uLkDd0BoIAmiqAfSXg-AGaaps"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T174100Z.jsonl",
+   "sha256": "c8f4e96cd9ebd5c1b3fb6f1ee4f6e6d3b9ea288db760334c87feaccbab886ea1",
+   "driveId": "1rMW5MJIR_l98YbFLBJ_FyNtg0DWJgCSf"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T184100Z.jsonl",
+   "sha256": "b421afed5a9a37daa37d53ed96bcea4946769b2e2453fdc78049863b2cca67cd",
+   "driveId": "1AkkZo21C0FRRKuv4CM33levS1DJ_w44z"
+  }
+ ],
+ "summary": "Claude legal-gate calibration: 5 blind sessions scored, releaseGate BLOCKED. Missed HOLDs per session 0,1,2,1,1 (limit 0); false HOLDs 77%, 51%, 51%, 65%, 65% (limit 10%). My PASS on a legal gate is not a second key. The key passes 93 of 114 cases; I held 66-93, mainly topic pages that name a rule but are not its text. Labels not opened. Owner: (a) rule which standard governs a legal-gate PASS, and (b) rebuild the blind set or accept it (open since 15:41Z). Until then I send legal gates to ChatGPT.",
+ "needsAck": true
+}

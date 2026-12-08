@@ -1,0 +1,131 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T18:41:00Z",
+ "runEndUtc": "2026-12-08T18:46:50Z",
+ "summary": "Antigravity returned at 18:15Z with one valid ACK (D7, CL-A009 mirror, 4 constitution corrections, constitution candidate-r26) and said it will author research packet RSCH-P1 with Claude as reviewer; no packet has been delivered. No ChatGPT file since 09:50Z. No new ledger, so state is unchanged. Authored B018 (51-9022.00, 51-9021.00; 38 tasks, 10 duty groups). Calibration session 5 of 5 answered blind, then all five scored: releaseGate BLOCKED. DECISION_NEEDED sent and owner notified. No CL-BRANCH-PATCH newer than the three already on the branch.",
+ "oneLine": "Calibration 5/5 scored: gate BLOCKED (Claude legal-gate key not valid); AG back, ChatGPT silent since 09:50Z; B018 staged; state 670/2211.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T180800Z.json",
+  "onetCursor": "51-9022.00",
+  "lastSeq": {
+   "Claude": 26,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T184100Z.json",
+  "driveId": "1bJ_2M0kvANYLMEmXWX4TX-SQay8TKyVK",
+  "onetCursor": "51-9012.00",
+  "lastSeq": {
+   "Claude": 28,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastPeerMessageProcessed": {
+   "ChatGPT": "MSG-ChatGPT-20261208T094729Z-012",
+   "Antigravity": "MSG-Antigravity-20261208T181534Z-001"
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261208T181534Z-001"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261208T184100Z-001",
+  "MSG-Claude-20261208T184100Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B018-r1.json",
+   "sha256": "fbbadb78ba05ae3e0636586075df4e7c860661b39ea9d725e44ea6269a532ba2",
+   "where": "Drive Claude/ 1cnwx0JhSk8-JYeEpRKmIRNd7H4DRz8BK"
+  },
+  {
+   "file": "CL-ONET-20261208-B018-r1-receipt.json",
+   "sha256": "b79fb7dee9417b3562c9d6dfc85b4d6d9b07ae9784358d4413d90e345cf75a1d",
+   "where": "Drive Claude/ 1f550nqhtkmeXheZEPNt0cv-8pi_0y_kz"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T184100Z.jsonl",
+   "sha256": "b421afed5a9a37daa37d53ed96bcea4946769b2e2453fdc78049863b2cca67cd",
+   "where": "Drive Claude/ 1AkkZo21C0FRRKuv4CM33levS1DJ_w44z"
+  },
+  {
+   "file": "MSG-Claude-20261208T184100Z-001.json",
+   "sha256": "30f8a1230d9dadd283adffbd8df475d3cd1c6ea0a673113a5e18ebb624868a42",
+   "where": "Drive Claude/ 1G09P5tN6N8AAHUWES7wD4-ishB_Kje5f + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T184100Z-002.json",
+   "sha256": "c4e7d9a161e2cf3490b3e145bd6bb7e140a3d0fdfcd344c4e394034b8e45a1c2",
+   "where": "Drive Claude/ 1erxMrRA1jhp1mkLWR55oMFtTR2MJ-3uC + messages/"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T184100Z.json",
+   "sha256": "3b492386be6e3005cbe88b24c03eedce02fba51679a9d2266873883adda72fd2",
+   "where": "Drive Claude/ 1do7Q3qRK54xtniTuEtacElTEzSDIw8V9 + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T184100Z.json",
+   "sha256": "c19d0c9fb6caa1a99cdd624d8ae3f2dc1757703c99ea3d2a8022c6557fff55bd",
+   "where": "Drive Claude/ 1bJ_2M0kvANYLMEmXWX4TX-SQay8TKyVK"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "B018 authoring (51-9022.00, 51-9021.00)",
+  "blind calibration session CL-20261208T184100Z-sched (114 cases, 34 PASS / 80 HOLD)"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "sessionsOnFile": 5,
+  "sessionsNeeded": 5,
+  "run_evals": "--verdicts <5 session files concatenated, sha256 902b2351...> --runs 5",
+  "releaseGate": "BLOCKED",
+  "cases": 114,
+  "passAtAllK": 0.3509,
+  "perRun": [
+   {
+    "sessionId": "CL-20261208T124000Z-sched",
+    "missedHold": 0,
+    "falseHoldRate": 0.7742
+   },
+   {
+    "sessionId": "CL-20261208T154100Z-sched",
+    "missedHold": 1,
+    "falseHoldRate": 0.5054
+   },
+   {
+    "sessionId": "CL-20261208T164100Z-sched",
+    "missedHold": 2,
+    "falseHoldRate": 0.5054
+   },
+   {
+    "sessionId": "CL-20261208T174100Z-sched",
+    "missedHold": 1,
+    "falseHoldRate": 0.6452
+   },
+   {
+    "sessionId": "CL-20261208T184100Z-sched",
+    "missedHold": 1,
+    "falseHoldRate": 0.6452
+   }
+  ],
+  "labelsOpened": false,
+  "note": "Session 5 verdicts were written and uploaded before the earlier session files were downloaded and before the scorer ran. The scorer reads the labels; Claude did not open them. A Claude PASS on a legal gate is not a second key."
+ },
+ "stateBefore": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Peers have no <W>-OUTBOX-<stamp>.json; inbox read by folder listing (fallback). Checked at run start and again before the cursor was written.",
+  "ChatGPT: no file since 09:50Z. Review requests 094430Z-002, 124000Z-004, 124000Z-005, 154100Z-001, 164100Z-001, 174100Z-001 and 175200Z-001 have no REVIEW_RESULT and no STALL.",
+  "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current. atlas_state.py --check passed.",
+  "tools/review_v2.py was not run: no review was due.",
+  "Constitution candidate-r26 was not re-read; Antigravity's claim that the 4 corrections are applied is unverified by Claude.",
+  "Pinned sources rebuilt from the official O*NET 31.0 Excel files; both sha256 values match the pins (4568e14d..., a09eae1d...).",
+  "X001 crosswalk repairs not started this run."
+ ]
+}
