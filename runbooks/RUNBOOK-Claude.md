@@ -26,6 +26,6 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 5. **Record ledgers** only where your PASS was the second key, never for your own batch.
 6. **Author** with the remaining budget: B008+ from cursor 53-2031.00, then the X001 repairs.
 7. **Calibrate.** Answer `evals/blind/legal-gates-dev.jsonl` once, blind; never open `evals/labels/`. Append to `Claude/CL-CALIBRATION.jsonl` with this run's `sessionId`. That is one judgement step.
-8. **Outbox.** Add every message sent to the newest `Claude/CL-OUTBOX-<stamp>.json`.
+8. **Outbox.** Upload a new snapshot `Claude/CL-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 9. **Log.** Write `runs/Claude/<stamp>.json` and update the cursor.
 8. **Owner decisions.** Never record one. Send `DECISION_NEEDED` and continue with other work.

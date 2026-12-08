@@ -17,7 +17,7 @@
    - Send an `ADMISSION` message that carries `ledgerSequence` and the exact `ids`.
    - Claude appends it to the manifest on its next run.
 6. **Author.** Continue O*NET forward from your cursor with whatever budget is left. Pair each payload with a readback-verified receipt, then send a `REVIEW_REQUEST` to Claude.
-7. **Outbox.** Add each message you sent this run to the newest `Chatgpt/CG-OUTBOX-<stamp>.json` with the next `seq`, its driveId and sha256.
+7. **Outbox.** Upload a new snapshot `Chatgpt/CG-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 8. **Log.** Write `Chatgpt/CG-RUN-<UTCstamp>.json`, following `schemas/runlog.schema.json`. Include a one-line summary: before and after counts, messages in and out, and judgement steps used. Update your cursor.
 
 ## Calibration (rolling, one blind run per scheduled run, until the gate passes)

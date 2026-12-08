@@ -21,7 +21,7 @@ Write only in `Antigravity/`.
    - Guidance, publication series and pocket guides must be relabelled as PRACTICE or EMPLOYER_POLICY, or replaced with the binding instrument.
 5. **Source deliveries.** Download each requested catalogue unmodified from the official host. Save it as `AG-SRC-<ID>-<release>.<ext>` with a receipt (bytes and sha256), then send `SOURCE_DELIVERY`.
 6. **Author.** New `PW-DISC` batches go out only after your open HOLD queue is empty.
-7. **Outbox.** Add each message you sent to the newest `Antigravity/AG-OUTBOX-<stamp>.json` with the next `seq`, its driveId and sha256.
+7. **Outbox.** Upload a new snapshot `Antigravity/AG-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 8. **Log** each loop to `Antigravity/AG-RUN-<UTCstamp>.json` (schema `schemas/runlog.schema.json`), at most 12 judgement steps per loop.
 
 ## Review deadline
