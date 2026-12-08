@@ -7,6 +7,8 @@ Checks (all plain code, no judgement):
   5. Every owner-decision file in decisions/ names who recorded it and says it was recorded live (never by an unattended run).
   6. Every REVIEW_REQUEST in the outbox older than the stale limit without a matching REVIEW_RESULT/STALL on the
      branch is reported (warning only: peers may answer on Drive before Claude mirrors it).
+  8. (LC-D15b) Every owner decision in decisions/ is listed in decisions/ENFORCEMENT.json with enforcedBy paths that
+     exist, or principleOnly with a reason. A decision recorded without its code fails CI.
   7. Every OWNER_DIRECTIVE on the branch (from any worker) must have, from each worker it addresses, an ACK with
      inReplyTo = the directive and an outcome (DONE / STARTED / REFUSED). Past deadlineUtc without one: FAIL.
 usage: python3 tools/check_orchestration.py [--strict-stale]"""
@@ -54,7 +56,21 @@ for f in sorted(glob.glob(J("runs", "Claude", "*.json"))):
         errs.append(f"RUNLOG_SAME_START {os.path.basename(f)} and {starts[s]}")
     starts[s] = os.path.basename(f)
 
+enf_path = J("decisions", "ENFORCEMENT.json")
+enf = (json.load(open(enf_path)).get("entries") or {}) if os.path.exists(enf_path) else {}
 for f in sorted(glob.glob(J("decisions", "*.json"))):
+    name = os.path.basename(f)[:-5]
+    if name == "ENFORCEMENT":
+        continue
+    x = enf.get(name)
+    if not x:
+        errs.append(f"DECISION_WITHOUT_ENFORCEMENT {name}: add it to decisions/ENFORCEMENT.json with the code that enforces it")
+    else:
+        gone = [p for p in x.get("enforcedBy") or [] if not os.path.exists(J(p))]
+        if gone:
+            errs.append(f"DECISION_ENFORCEMENT_MISSING_FILE {name}: {gone}")
+        if not x.get("enforcedBy") and not x.get("principleOnly"):
+            errs.append(f"DECISION_WITHOUT_ENFORCEMENT {name}: neither enforcedBy nor principleOnly")
     d = json.load(open(f))
     rb = str(d.get("recordedBy", ""))
     if "live session" not in rb:

@@ -9,9 +9,12 @@ RESULTS = []
 
 def sandbox():
     d = tempfile.mkdtemp(prefix="orch-")
-    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions"):
+    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "evals", "library", "constitution", "runbooks", "tests"):
         if os.path.isdir(os.path.join(ROOT, sub)):
             shutil.copytree(os.path.join(ROOT, sub), os.path.join(d, sub))
+    for f in ("PROTOCOL.md", "README.md"):
+        if os.path.exists(os.path.join(ROOT, f)):
+            shutil.copy(os.path.join(ROOT, f), d)
     return d
 
 
@@ -198,13 +201,38 @@ def t_directive_answered(d):
 
 
 def deep_record():
-    tasks = {"1": {"importance": 4.2, "frequency": 5.1, "ratingRows": [10, 11], "automation": "ASSIST", "automationReason": "drafts, human signs"},
-             "2": {"ratingUnavailable": "no rating row", "automation": "HUMAN_ONLY", "automationReason": "hands-on"}}
+    tasks = {"1": {"importance": 4.2, "frequency": 5.1, "ratingRows": [10, 11]},
+             "2": {"ratingUnavailable": "no rating row"}}
     j = [{"step": "Take the call"}, {"step": "Triage", "decision": "urgent?", "branches": ["same day", "book"]},
          {"step": "Visit"}, {"step": "Fix or quote", "decision": "parts on van?", "branches": ["fix", "order"]}, {"step": "Invoice"}]
     src = lambda n: [{"name": n, "elementId": "X.1", "sourceFile": "skills.csv"}]
+    auto = lambda act="APPROVE_THEN_EXECUTE": {"acquire": "AUTONOMOUS", "analyse": "SUGGEST", "decide": "APPROVE_THEN_EXECUTE", "act": act}
+    ops = [
+        {"id": "OP-1", "taskIds": ["1"], "actor": "dispatcher", "verb": "schedule", "object": "job", "guard": "service area",
+         "evidence": "booking record", "pre": [{"path": "job.status", "eq": "REQUESTED"}],
+         "post": [{"path": "job.status", "set": "BOOKED"}, {"path": "job.slot", "set": "$param.slot"}], "automation": auto()},
+        {"id": "OP-2", "taskIds": ["2"], "actor": "technician", "verb": "repair", "object": "unit", "guard": "safety check",
+         "evidence": "job card", "pre": [{"path": "job.status", "eq": "BOOKED"}], "post": [{"path": "job.status", "set": "FIXED"}],
+         "automation": auto("MANUAL"), "humanAttestation": {"evidence": ["photo", "reading"]}},
+        {"id": "OP-3", "taskIds": ["2"], "actor": "technician", "verb": "request", "object": "parts", "guard": "stock rule",
+         "evidence": "parts request", "pre": [{"path": "job.status", "eq": "BOOKED"}], "post": [{"path": "job.status", "set": "AWAITING_PARTS"}],
+         "automation": auto()},
+        {"id": "OP-4", "taskIds": ["1"], "actor": "dispatcher", "verb": "notify", "object": "customer", "guard": "consent",
+         "evidence": "message log", "pre": [{"path": "job.status", "in": ["FIXED", "AWAITING_PARTS"]}],
+         "post": [{"path": "job.customerNotified", "set": True}], "automation": auto("EXECUTE_THEN_INFORM")}]
+    s1 = {"id": "S1", "tasksCovered": ["1", "2"], "branches": ["1:same day", "3:fix"], "initialState": {"job": {"status": "REQUESTED"}},
+          "events": [{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}},
+                     {"op": "OP-4", "message": {"to": "customer", "about": "job done"}}],
+          "checkpoints": [{"afterEvent": 0, "expect": {"job.status": "BOOKED"}}],
+          "expectedFinalState": {"job.status": "FIXED", "job.slot": "09:00", "job.customerNotified": True},
+          "requiredCommunications": [{"to": "customer", "about": "job done"}]}
+    s2 = {"id": "S2", "tasksCovered": ["1", "2"], "branches": ["1:book", "3:order"], "initialState": {"job": {"status": "REQUESTED"}},
+          "events": [{"op": "OP-1", "params": {"slot": "next week"}}, {"op": "OP-3"}],
+          "checkpoints": [{"afterEvent": 1, "expect": {"job.status": "AWAITING_PARTS"}}],
+          "expectedFinalState": {"job.status": "AWAITING_PARTS"}}
     return {"occupationId": "99-0001.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
             "depth": {"journey": j, "dutyStates": {"G1": ["REQUESTED", "BOOKED", "ON_SITE", "DONE"]}, "tasks": tasks,
+                      "operations": ops, "scenarios": [s1, s2],
                       "toolsTechnology": src("gauge"), "skills": src("repair"), "knowledge": src("mechanics"),
                       "dataObjects": [{"name": "Job card", "createdBy": ["G1"], "fields": ["a", "b", "c"]},
                                       {"name": "Invoice", "usedBy": ["G1"], "fields": ["a", "b", "c"]}],
@@ -233,6 +261,39 @@ def t_depth_template(d):
                                       "APPROVED_FOR_AUTHORIZED_HANDOFF", "BLOCKED_OR_RECONCILE"]
     rc, out = depth_run(d, r)
     return rc != 0 and "D1_TEMPLATE_JOURNEY" in out and "D2_STATES" in out, "template journey and states rejected"
+
+
+@case("Scenario whose operations do not reach the expected final state: rejected")
+def t_scenario_wrong_goal(d):
+    r = deep_record()
+    r["depth"]["scenarios"][1]["expectedFinalState"] = {"job.status": "FIXED"}
+    rc, out = depth_run(d, r)
+    return rc != 0 and "D9_SCENARIO_FAILS" in out, "D9_SCENARIO_FAILS raised"
+
+
+@case("Physical act without its human-attestation evidence: scenario fails")
+def t_scenario_attestation(d):
+    r = deep_record()
+    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "p.jpg"}
+    rc, out = depth_run(d, r)
+    return rc != 0 and "human attestation missing" in out, "missing reading caught"
+
+
+@case("Untested decision branch and off-vocabulary verb: rejected")
+def t_branch_verb(d):
+    r = deep_record()
+    r["depth"]["scenarios"][1]["branches"] = ["1:book"]
+    r["depth"]["operations"][2]["verb"] = "fiddle"
+    rc, out = depth_run(d, r)
+    return rc != 0 and "D9_BRANCH_UNTESTED" in out and "D4_VERB_NOT_IN_VOCABULARY" in out, "both raised"
+
+
+@case("Owner decision recorded without the code that enforces it: CI fails")
+def t_decision_no_code(d):
+    m = {"recordedBy": "Claude, in a live session with the owner"}
+    open(os.path.join(d, "decisions", "CL-OWNER-DECISION-TEST-D99-r1.json"), "w").write(json.dumps(m))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc != 0 and "DECISION_WITHOUT_ENFORCEMENT" in out, "DECISION_WITHOUT_ENFORCEMENT raised"
 
 
 @case("Depth certified by its own author: rejected in replay")

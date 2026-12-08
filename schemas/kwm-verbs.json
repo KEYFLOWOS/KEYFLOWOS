@@ -1,0 +1,108 @@
+{
+ "schema": "peopleworks.kwm.verbs.v1",
+ "source": "P003 primitive vocabulary (ChatGPT catalogue), adopted as the controlled operation verb list by LC-D15",
+ "domains": {
+  "information": [
+   "capture",
+   "retrieve",
+   "classify",
+   "verify",
+   "transform",
+   "summarize"
+  ],
+  "communication": [
+   "notify",
+   "request",
+   "acknowledge",
+   "negotiate",
+   "escalate"
+  ],
+  "coordination": [
+   "assign",
+   "delegate",
+   "schedule",
+   "reserve",
+   "synchronize"
+  ],
+  "authority": [
+   "authorize",
+   "approve",
+   "reject",
+   "revoke",
+   "consent"
+  ],
+  "resources": [
+   "allocate",
+   "acquire",
+   "consume",
+   "replenish",
+   "transfer"
+  ],
+  "finance": [
+   "price",
+   "quote",
+   "invoice",
+   "pay",
+   "reconcile",
+   "refund"
+  ],
+  "execution": [
+   "initiate",
+   "perform",
+   "pause",
+   "resume",
+   "complete",
+   "compensate"
+  ],
+  "observation": [
+   "monitor",
+   "detect",
+   "measure",
+   "compare",
+   "inspect"
+  ],
+  "intelligence": [
+   "interpret",
+   "predict",
+   "recommend",
+   "plan",
+   "optimize"
+  ],
+  "governance": [
+   "audit",
+   "constrain",
+   "investigate",
+   "enforce",
+   "review"
+  ],
+  "knowledge": [
+   "learn",
+   "remember",
+   "retrieve",
+   "associate",
+   "update"
+  ],
+  "relationships": [
+   "identify",
+   "connect",
+   "segment",
+   "refer",
+   "maintain"
+  ]
+ },
+ "proposedExtensions": {
+  "physical": {
+   "status": "PROPOSED_BY_CLAUDE_PENDING_REVIEW",
+   "verbs": [
+    "move",
+    "handle",
+    "assemble",
+    "install",
+    "repair",
+    "clean",
+    "care"
+   ],
+   "why": "the P003 list has no verbs for hands-on work; 'perform' alone hides what the human attestation must evidence"
+  }
+ }
+}

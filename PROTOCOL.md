@@ -230,12 +230,20 @@ Atlas expansion 40%, independent review and correction 25%, Med Domain research 
    - D1: a job-specific journey of at least 5 steps, at least 2 of them decisions with branches, never the retired generic template.
    - D2: job-specific states for every duty group.
    - D3: O*NET importance and frequency for every task, with the source rows.
-   - D4: an automation call for every task (AUTOMATE, ASSIST or HUMAN_ONLY) with a reason.
+   - D4 (amended by LC-D15): every task is covered by operations, each with actor, controlled verb, object, pre/post state, guard, evidence and a four-stage automation profile (acquire, analyse, decide, act); physical or legal acts carry human-attestation evidence; the task class is derived by code.
    - D5: tools and technology, skills and knowledge, each item sourced.
    - D6: at least 2 records the job creates or uses, with fields.
    - D7: at least 2 measures, each with a direction.
    - D8: a Trinidad and Tobago note with its status.
+   - D9 (LC-D15): end-to-end scenarios covering every core task and every decision branch, each replayed by `tools/scenario_run.py` to its expected final state, with checkpoints.
 3. **Review.** The reviewer judges what code cannot: whether the journey, branches, automation calls and records are true to the work. A PASS goes in a ledger as `depthCertified` entries (`authorWorker`, `depthCheck: DEPTH_OK`, `keys.depthReview`). Replay rejects self-review, self-recording, depth on unadmitted records and missing checks.
 4. **Counting.** `state/ATLAS-STATE.json` keeps breadth (`v1`) and adds `v1_depthCertified`, the headline. Earlier admissions stay admitted, depth pending. A reversal also removes depth.
 5. **Order.** Pilot occupations first: `scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json` (Med Domain, then HVAC, 27 occupations). New batches outside it must also carry depth.
 6. **Sources.** Ratings and elements come only from pinned O*NET 31.0 files with receipts (Antigravity acquires the full archive). Until they land, an author may prepare D1, D2 and D4-D8, but a record cannot pass D3 or D5.
+
+## 16. Decisions ship as code (owner decision LC-D15b)
+
+1. An owner decision is recorded in the same commit as the code, schema or check that enforces it, and is listed in `decisions/ENFORCEMENT.json` with those paths (and a failure test where the rule can be broken).
+2. Where no code can enforce it, the entry says `principleOnly` and why.
+3. `tools/check_orchestration.py` fails CI for a decision file without an entry, or with an entry naming a missing file.
+4. The same habit applies to discussions with the owner: when a conversation settles how work should be done, the worker in that chat turns it into a decision with its enforcing code before ending the session.

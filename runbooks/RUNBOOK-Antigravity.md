@@ -82,3 +82,8 @@ Write only in `Antigravity/`.
 - **Review.** For a depth review, run depth_check yourself, then judge whether the journey, branches, automation calls, records and measures are true to the work, against the O*NET rows. PASS goes into your ledger as `depthCertified` entries; HOLD names the D-check or the claim that is wrong.
 - **Count.** Report the depth-certified count first and breadth second.
 - **Sources (LC-D14d).** Acquire the full O*NET 31.0 CSV archive (`https://www.onetcenter.org/dl_files/database/db_31_0_csv.zip`, expected sha256 `55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd`, 16,237,378 bytes per `SRC-ONET-DB-31.0`) unmodified, with a receipt, and send `SOURCE_DELIVERY`. If the hash differs, send `CONFLICT` and stop.
+
+## LC-D15: work model and decisions as code
+
+- **Dossiers.** Depth now means the KEYFLOW Work Model: operations per task (controlled verbs in `schemas/kwm-verbs.json`, four-stage automation profile, human attestation for physical acts) and end-to-end scenarios that `tools/scenario_run.py` replays to the goal state. Run `python3 -I tools/depth_check.py <payload>`; it runs the scenarios too.
+- **Decisions.** A decision you record (live only) ships with its enforcing code and an entry in `decisions/ENFORCEMENT.json` in the same commit; CI fails otherwise.

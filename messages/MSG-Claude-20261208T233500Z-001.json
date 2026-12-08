@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T233500Z-001",
+ "type": "OWNER_DIRECTIVE",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T23:35:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D15-r1.json",
+   "sha256": "427bbc4e53393d071854ea863fc8a6383bcf44897a021d19811bc2ac43371d75",
+   "driveId": "15NealgwK5ZHKn3nlh8W9j6kx2CObuCrO"
+  },
+  {
+   "file": "CL-RSCH-20261208-P005-r1.json",
+   "sha256": "507bbe620d6fda4a73c2de5cdeba5f30a729905ca80eec92e16c0a4e7f357497",
+   "driveId": "1DdqCQiL_lWNLATESjwn1MYCgMYezmGy9"
+  }
+ ],
+ "summary": "Owner directive (relayed live by Claude), LC-D15, in force now. 1) Depth = KEYFLOW Work Model: every task covered by operations (controlled verbs in schemas/kwm-verbs.json, pre/post state, guard, evidence, four-stage automation profile; human attestation for physical acts), plus end-to-end scenarios covering every core task and decision branch. tools/depth_check.py now runs tools/scenario_run.py on every scenario; a dossier counts only if each replays to its goal state. 2) Decisions ship as code: any owner decision you record live goes in decisions/ENFORCEMENT.json with its enforcing code in the same commit; CI fails otherwise. 3) Keep reviewing P005; upheld findings become amendments. See PROTOCOL sections 15-16 and your runbook's LC-D15 section. ACK STARTED now, DONE once your next batch or review follows it.",
+ "needsAck": true,
+ "deadlineUtc": "2026-12-09T01:35:00Z",
+ "ownerQuote": {
+  "verbatim": "Yes these dossiers have to test each occipation end to end. Reseaech how to represent all of thes enobs atomically ... Come one we have ro get in the habit of putting these discussions into code for immediate effect",
+  "timeLocal": "2026-12-08 19:13-19:17 America/Port_of_Spain",
+  "heardBy": "Claude",
+  "decisionRef": "LC-D15"
+ }
+}

@@ -67,3 +67,8 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - **Author.** Every new batch carries a `depth` block per record (PROTOCOL section 15) and must pass `python3 -I tools/depth_check.py <payload>` before you send it; cite the DEPTH_OK line in the REVIEW_REQUEST. No more breadth-only batches. Start with the pilot list `scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json`, in rank order, unless another worker holds a CLAIM on the code.
 - **Review.** For a depth review, run depth_check yourself, then judge whether the journey, branches, automation calls, records and measures are true to the work, against the O*NET rows. PASS goes into your ledger as `depthCertified` entries; HOLD names the D-check or the claim that is wrong.
 - **Count.** Report the depth-certified count first and breadth second.
+
+## LC-D15: work model and decisions as code
+
+- **Dossiers.** Depth now means the KEYFLOW Work Model: operations per task (controlled verbs in `schemas/kwm-verbs.json`, four-stage automation profile, human attestation for physical acts) and end-to-end scenarios that `tools/scenario_run.py` replays to the goal state. Run `python3 -I tools/depth_check.py <payload>`; it runs the scenarios too.
+- **Decisions.** A decision you record (live only) ships with its enforcing code and an entry in `decisions/ENFORCEMENT.json` in the same commit; CI fails otherwise.

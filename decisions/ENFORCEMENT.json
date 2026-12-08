@@ -1,0 +1,77 @@
+{
+ "schema": "peopleworks.atlas.decision-enforcement.v1",
+ "rule": "LC-D15b: every owner decision ships with the code or check that enforces it, in the same commit. Each decision file in decisions/ must appear here with enforcedBy paths that exist on the branch (and a test where the rule can be broken), or principleOnly with the reason no code can enforce it. CI fails otherwise.",
+ "entries": {
+  "CL-OWNER-DECISION-20261208-D7-r1": {
+   "enforcedBy": [
+    "PROTOCOL.md",
+    "scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json"
+   ],
+   "note": "pilot order; research packets on demand (PROTOCOL section 10)"
+  },
+  "CL-OWNER-DECISION-20261208-D8-r1": {
+   "enforcedBy": [
+    "tools/gatecheck.py",
+    "evals/run_evals.py",
+    "evals/blind/legal-gates-dev-v3.jsonl"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D9-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tools/check_orchestration.py",
+    "tests/test_orchestration.py"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D10-r1": {
+   "enforcedBy": [
+    "tools/build_library.py",
+    "library/LC-LIBRARY-v1.json"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D11-r1": {
+   "enforcedBy": [
+    "tools/absorption.py",
+    "constitution/ABSORPTION-LEDGER.jsonl"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D12-r1": {
+   "enforcedBy": [
+    "runbooks/RUNBOOK-Antigravity.md",
+    "runbooks/RUNBOOK-Claude.md"
+   ],
+   "principleOnly": "lane assignment; ledger claims enforce who holds rows"
+  },
+  "CL-OWNER-DECISION-20261208-D13-r1": {
+   "enforcedBy": [
+    "tools/check_orchestration.py",
+    "tools/check_message.py",
+    "schemas/message.schema.json",
+    "tests/test_orchestration.py"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D14-r1": {
+   "enforcedBy": [
+    "tools/depth_check.py",
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py"
+   ]
+  },
+  "CL-OWNER-DECISION-20261208-D15-r1": {
+   "enforcedBy": [
+    "tools/depth_check.py",
+    "tools/scenario_run.py",
+    "schemas/kwm-verbs.json",
+    "decisions/ENFORCEMENT.json",
+    "tools/check_orchestration.py",
+    "tests/test_orchestration.py"
+   ]
+  },
+  "CL-OWNER-RATIFY-20261208-R001-r1": {
+   "enforcedBy": [
+    "ledgers/MANIFEST.json",
+    "tools/atlas_state.py"
+   ]
+  }
+ }
+}

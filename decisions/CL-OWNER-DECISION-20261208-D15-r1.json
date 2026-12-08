@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D15-r1",
+ "alias": "LC-D15",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T23:35:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 19:13-19:17 America/Port_of_Spain",
+  "verbatim": "Yes these dossiers have to test each occipation end to end. Reseaech how to represent all of thes enobs atomically ... Come one we have ro get in the habit of putting these discussions into code for immediate effect"
+ },
+ "decision": {
+  "LC-D15a_work_model": "The KEYFLOW Work Model from research packet CL-RSCH-20261208-P005-r1 is in force for the depth standard now: occupation > task (O*NET weights) > DWA > operation. An operation (the atom) has actor, a verb from schemas/kwm-verbs.json, object, pre and post conditions, guard, evidence and a four-stage automation profile; physical or legal acts carry humanAttestation evidence. Task automation class is derived by code. Each occupation carries end-to-end scenarios that cover every core task and every decision branch, and tools/scenario_run.py must replay each scenario to its expected final state (D9). Peer review of P005 continues; any finding it upholds is applied as an amendment.",
+  "LC-D15b_decisions_as_code": "Every owner decision ships in the same commit as the code or check that enforces it, listed in decisions/ENFORCEMENT.json; CI fails for a decision without it. Where no code can enforce a decision, principleOnly states why.",
+  "LC-D15c_vocabulary": "The P003 verb list is the controlled vocabulary; Claude's 'physical' extension (move, handle, assemble, install, repair, clean, care) is usable now and stays PROPOSED until a peer reviews it."
+ }
+}
