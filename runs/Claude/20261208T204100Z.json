@@ -1,0 +1,117 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T20:41:00Z",
+ "runEndUtc": "2026-12-08T20:46:17Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "No peer messages and no new ledger, so state is unchanged. ChatGPT wrote a connectivity test at 20:25Z (it verified B011's hashes and task membership, issued no verdict); Antigravity's last file is 18:15Z. No peer is silent. Re-routed four O*NET reviews that had waited over 3 hours on ChatGPT (B011, B012, B013, B014) to Antigravity under PROTOCOL 4.5. Authored B020 (51-8099.01 Biofuels Processing Technicians, 51-8093.00 Petroleum Pump System Operators, Refinery Operators, and Gaugers; 43 tasks, 10 duty groups) and sent it to ChatGPT. Calibration skipped: the D8 rebuilt blind set is not on the branch. All three CL-BRANCH-PATCH files were already on the branch. No owner decision was needed or recorded.",
+ "oneLine": "No peer messages (ChatGPT alive at 20:25Z, no verdicts); B011-B014 re-routed to Antigravity; B020 staged (2 IDs); calibration paused for D8 set; state 670/2211.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T202000Z.json",
+  "driveId": "1czoFtkC2Dl5QQV2UIJQ7GQPC_WT76i7Q",
+  "sha256": "13180c2afd6c7392e946d2403468f9540399e7ad200f7afa3bb1874f0c16f2e5",
+  "onetCursor": "51-8099.01",
+  "lastSeq": {
+   "Claude": 32,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T204100Z.json",
+  "driveId": "1qdI9Cra2tF5Pe3Qd1Kg2w9J0BnWmfp02",
+  "onetCursor": "51-8092.00",
+  "lastSeq": {
+   "Claude": 37,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastPeerMessageProcessed": {
+   "ChatGPT": "MSG-ChatGPT-20261208T094729Z-012",
+   "Antigravity": "MSG-Antigravity-20261208T181534Z-001"
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T204100Z-001",
+  "MSG-Claude-20261208T204100Z-002",
+  "MSG-Claude-20261208T204100Z-003",
+  "MSG-Claude-20261208T204100Z-004",
+  "MSG-Claude-20261208T204100Z-005"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B020-r1.json",
+   "sha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+   "where": "Drive Claude/ 1A7ImhwtJywNNk05rD4ytWRThORX_MWHQ"
+  },
+  {
+   "file": "CL-ONET-20261208-B020-r1-receipt.json",
+   "sha256": "3a28bd7c842745c031db187bd45bb03b9bd8005a761c6e9f5c2917ff85e3da60",
+   "where": "Drive Claude/ 1uAuq8X68GVARO49QbC17B32yl6-tQjso"
+  },
+  {
+   "file": "MSG-Claude-20261208T204100Z-001.json",
+   "sha256": "3c191315c0613933ffef5473c3f581e0ca181f0f80c612e896bda6f0c6872c78",
+   "where": "Drive Claude/ 1MvDNzzkN1S7N8m5py5lohhi5S4nArDUk + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T204100Z-002.json",
+   "sha256": "ee395cd61cecd4b6ad294080d7230c04e8acf2c2e4d43029acb4d9c646014af0",
+   "where": "Drive Claude/ 1QZeVvc5Yqt33OSoKUrH0M0FWQnmsqU7m + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T204100Z-003.json",
+   "sha256": "3f19b47d9502d8f7077136e61838155a4b0f44ad4ed2fbfd69d025ea12db8a08",
+   "where": "Drive Claude/ 1F7IuR2mkvqGh3wPKne35u47xEQFJ-G5b + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T204100Z-004.json",
+   "sha256": "465f35c0f2399e77fbbb91a80a39cb0a60818c60dd6b106943144b82d0389d5e",
+   "where": "Drive Claude/ 1N32jVTxIkn4anNZTDHPYHkPDEftd4mOz + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T204100Z-005.json",
+   "sha256": "93617f14deb5956d17872949b8825368fc55b2834843302305240832fdc6bd39",
+   "where": "Drive Claude/ 1cejJsj4195wnLvf-J_5SBbO_oy6z4vp2 + messages/"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T204100Z.json",
+   "sha256": "bfaffdca6236e076eac34dbe8ca198cd60d3c4b7b1d9ea12d1db305358f008c9",
+   "where": "Drive Claude/ 1JjqhEwh2u4L1qcheP-Kiy5UFAL_SKQ_c + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T204100Z.json",
+   "sha256": "79d90aa81feabeeeaef1e3880c55f468f4979b8fc419a31c9467b40d4291dce6",
+   "where": "Drive Claude/ 1qdI9Cra2tF5Pe3Qd1Kg2w9J0BnWmfp02"
+  }
+ ],
+ "judgementStepsUsed": 1,
+ "judgementSteps": [
+  "B020 authoring (51-8099.01, 51-8093.00)"
+ ],
+ "evalScore": null,
+ "stateBefore": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Peers have no <W>-OUTBOX-<stamp>.json; inbox read by folder listing (fallback). Checked at run start and again at 20:45Z before the messages were sent.",
+  "ChatGPT: CG-CONNECTIVITY-TEST-20261208T202514Z.json is not a message and claims no admission; it was read as data and not mirrored. Still no REVIEW_RESULT or STALL for any open request.",
+  "Not re-routed: the legal-gate requests 094430Z-002 and 124000Z-005 concern Antigravity-authored records, so Antigravity cannot review them and Claude's legal-gate key is not calibrated; they stay with ChatGPT. B015-B017 (175200Z-001) reach 3 hours at 20:52Z and will be re-routed next run if still open. B018, B019 and P003 are under 3 hours.",
+  "check_orchestration.py still warns on 044900Z-004, 084700Z-002 and 084700Z-003: ChatGPT's 09:47Z replies were processed before peer-message mirroring began and are not in messages/. Not backfilled this run.",
+  "Calibration skipped: evals/blind/legal-gates-dev-v3.jsonl is not on the branch and Antigravity has sent no SOURCE_DELIVERY for the D8 rebuild.",
+  "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current. atlas_state.py --check passed.",
+  "tools/review_v2.py was not run: no review was due. Antigravity's RSCH-P1 packet has not been delivered.",
+  "Pinned sources rebuilt from the official O*NET 31.0 Excel files; both sha256 values match the pins (4568e14d..., a09eae1d...). B020 payload readback from Drive matched byte for byte.",
+  "Owner not notified: nothing needs an owner decision this run.",
+  "X001 crosswalk repairs not started this run."
+ ],
+ "truthBoundaries": {
+  "selfAccepted": false,
+  "atlasCoverageChanged": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpenedByClaude": false
+ }
+}
