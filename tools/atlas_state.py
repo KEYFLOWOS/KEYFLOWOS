@@ -25,6 +25,8 @@ def load_manifest():
 def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
+    reversed_ever = {}
+    ratified = set((man.get("ratifiedReadmissions") or {}).get("ids") or [])
     count = base["combined"]
     for i, ent in enumerate(man["order"]):
         raw = open(P("ledgers", ent["file"]), "rb").read()
@@ -48,11 +50,15 @@ def replay(man):
         missing = [x for x in rev if x not in admitted]
         if missing:
             errors.append(f"REVERSAL_OF_UNADMITTED {ent['file']}: {missing[:5]}")
+        for x in d.get("admitted") or []:
+            if x["id"] in reversed_ever and not x.get("readmission") and x["id"] not in ratified:
+                errors.append(f"READMISSION_WITHOUT_AUTHORITY {ent['file']}: {x['id']} was reversed in {reversed_ever[x['id']]}")
         before = count
         for x in adm:
             admitted[x] = ent["file"]
         for x in rev:
             admitted.pop(x, None)
+            reversed_ever[x] = ent["file"]
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -102,6 +108,8 @@ def main():
     state = build()
     out = json.dumps(state, indent=1, ensure_ascii=False) + "\n"
     path = P("state", "ATLAS-STATE.json")
+    for e in state["checks"]["errors"]:
+        print("ERROR", e)
     if "--check" in sys.argv:
         cur = open(path).read() if os.path.exists(path) else ""
         if cur != out:
@@ -114,8 +122,6 @@ def main():
           f"v2 {s['v2_withPairedNames']['covered']}/{s['v2_withPairedNames']['denominator']} "
           f"({s['v2_withPairedNames']['percent']}%)  paired {s['v2_withPairedNames']['pairedNamesCovered']}/455  "
           f"errors {len(s['checks']['errors'])}")
-    for e in s["checks"]["errors"]:
-        print("ERROR", e)
     sys.exit(0 if s["checks"]["ok"] else 1)
 
 
