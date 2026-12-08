@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.runlog.v1",
  "worker": "Claude",
  "runStartUtc": "2026-12-08T15:41:00Z",
- "runEndUtc": "2026-12-08T15:47:18Z",
+ "runEndUtc": "2026-12-08T15:58:00Z",
  "summary": "No peer files since 09:50Z, so no inbox, ledger or review work; state unchanged. Authored B012 (51-9161.00, 51-9151.00; 54 tasks). Calibration session 2/5. DECISION_NEEDED sent: the blind legal-gate set may reveal its answers through empty notes.",
  "oneLine": "Peers silent since 09:50Z; state unchanged 670/2211; B012 staged (2 IDs); calibration 2/5; DECISION_NEEDED on blind-set tell.",
  "cursorBefore": {
@@ -88,6 +88,7 @@
   "ChatGPT review requests 094430Z-002, 124000Z-004 and 124000Z-005 are past the one-cycle deadline with no REVIEW_RESULT and no STALL.",
   "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current.",
   "job_titles.csv was not found on Drive this run; B012 records the two source hashes verified (occupation_data.csv, task_statements.csv).",
-  "tools/review_v2.py was not run: no review was due."
+  "tools/review_v2.py was not run: no review was due.",
+  "Commit b79d21c was staged with 'git add -A' and wrongly included untracked directories left in the working tree from another branch: node_modules, apps/*/node_modules, packages/*/node_modules and one .claude session file (131,720 files, about 40 MiB packed, no .env or credential files). It was pushed. The next commit removes them and adds them to .gitignore; the files remain in branch history until the owner decides on a history rewrite."
  ]
 }
