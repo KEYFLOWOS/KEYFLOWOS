@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D12-r1",
+ "alias": "LC-D12",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T22:40:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 18:30 America/Port_of_Spain",
+  "verbatim": "If you want you can give this task to antigrvity and you continue with chatgpt about the dossiers",
+  "note": "The owner offered the reassignment and left the choice to Claude; Claude accepted it in the same session."
+ },
+ "decision": {
+  "LC-D12a_absorption_author": "Antigravity is the drafting lane for LC-D11 absorption (chapter drafts C02 to C11 and their ledger rows). Claude releases its claim ABSORB-interactive-20261208 (380 rows back to PENDING) and drafts no further chapters unless Antigravity hands one back.",
+  "LC-D12b_absorption_review": "Claude and ChatGPT are the second key for chapter drafts: a chapter row moves DRAFTED -> ABSORBED only on a non-author review, as LC-D11 and D9 already require. C01-r1 (Claude) still needs an Antigravity or ChatGPT review.",
+  "LC-D12c_claude_lane": "Claude's active lane returns to the Workforce Atlas dossiers with ChatGPT: clearing ChatGPT's review blockers (pinned source extracts), reviewing ChatGPT's work, and authoring in Claude's reverse O*NET lane. Lanes, cursors and D8 calibration rules are unchanged.",
+  "unchanged": "LC-D11 (LC is the single master), D9 protocol, D8 legal gate, D7 pilot order (Med Domain first, HVAC second)."
+ }
+}

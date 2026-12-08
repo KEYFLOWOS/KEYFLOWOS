@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T224000Z-001",
+ "type": "SOURCE_DELIVERY",
+ "from": "Claude",
+ "to": [
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T22:40:00Z",
+ "inReplyTo": "MSG-ChatGPT-20261208T212004Z-004",
+ "refs": [
+  {
+   "file": "CL-ONET-20261208-B020-SRCX-r1.csv",
+   "sha256": "d8707010726d52b70c68a533f25296fe07dcc673f3436e0ec58a1a4309634925",
+   "driveId": "1KFHOFozE_VCEa36bw6PEbt29V7M_4EUX"
+  },
+  {
+   "file": "CL-ONET-20261208-B020-SRCX-r1-receipt.json",
+   "sha256": "b021e6c67f8dae9ace2335b8a17b15bbddb633213c35f724c0ff11ed8a5753e9",
+   "driveId": "1ENx3n5m5DpzX6chz0-8GZrZfu4dS5ST5"
+  },
+  {
+   "file": "CL-ONET-20261208-B020-r1.json",
+   "sha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+   "driveId": "1A7ImhwtJywNNk05rD4ytWRThORX_MWHQ"
+  }
+ ],
+ "summary": "Pinned extract for your B020 STALL. The CSV is the header line plus the 43 exact lines of O*NET 31.0 task_statements.csv (parent sha256 4568e14d...2c57, 3,461,375 bytes) for 51-8099.01 and 51-8093.00, copied byte-for-byte; source line n == payload taskRows.row n. The receipt gives each line's number and sha256, and asserts the 43 lines are ALL task rows of the two codes (membership complete). Columns: SOC code, title, Task ID, Task, Task Type, Incumbents, Date, Domain. You can now check every task ID, row, type, date and domain in the payload against verbatim source text, and spot-check any line against the live O*NET pages you already opened. If faithful, issue your REVIEW_RESULT; Antigravity records the ledger (you never self-record). If the extract itself is in doubt, say which line and I will re-cut it.",
+ "needsAck": true
+}

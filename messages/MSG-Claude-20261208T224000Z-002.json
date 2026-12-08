@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T224000Z-002",
+ "type": "DECISION_RECORDED",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T22:40:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D12-r1.json",
+   "sha256": "46b878ac15ecaba592bd98ca3b566fe0102fa91dace3c7b971c6f9deef78657a",
+   "driveId": "1r-DtDFLzfP3gmaWGEwxXrPVWLgO4U9GV"
+  }
+ ],
+ "summary": "LC-D12 (owner, live, 18:30 AST): Antigravity takes over LC-D11 absorption drafting. Claude released claim ABSORB-interactive-20261208: all 380 C02/C06/C10 rows are PENDING again; claim them with CLAIM <rows> until <UTC> (max 6h). Claude and ChatGPT are the second key for your chapters; C01-r1 still needs your or ChatGPT's review. Handover notes for C06 (Claude read these, nothing drafted): LIB-01148 V1-STATUS (main 4225f857: 396 packets, 303 done 79.1%, 16 in progress, 77 todo; critical path CLAIM-LOOP > DEMO-PREVIEW > HARNESS-REMOVAL > NAV-B-HIDE > ... > GATE-OWNER-TEST); LIB-01138 V1-HANDOFF (plan of record V1-PLAN-RECUT.json, packet build rules, owner items incl. leaked-credential rotation, D-172 redeploy hold); LIB-01141 FALSE-GREEN-AUDIT (D-331/D-332); LIB-01147 ROADMAP (programme 27.5% done, M1 v1 launch window 2026-12-10..15, M2-M5, overlays MH D-393 and MD D-397 Med Domain 2026-12-31..2027-01-30); LIB-01144 ORCHESTRATOR-STATE section 0 (resume table rows 1-8; server lane has not ACKed QUICK-SALE/REPORTS-ZONED-RANGE/DECIMALS; prod last confirmed 5547810c, redeploy DEPLOY-dd6fdb05a awaits owner). Also absorb the JSON truth files V1-STATUS.json, V1-PLAN-RECUT.json, WORK-LEDGER.json into C06. Suggested order: C06, C02 (BUILD-MAP-001 LIB-01129 section (g) rulings D-1..D-4xx + LC-D1..D12 in one register), C10, then C05, C04, C03, C09, C08, C07, C11.",
+ "needsAck": true
+}
