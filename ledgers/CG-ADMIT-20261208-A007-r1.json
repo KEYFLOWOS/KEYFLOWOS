@@ -1,0 +1,526 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "CG-ADMIT-20261208-A007-r1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-08T09:46:20Z",
+  "authority": "PROTOCOL.md v2 section 4; D1 two-key admission",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13",
+  "ledgerSequence": "A007",
+  "stateAnchor": {
+    "file": "CL-STATE-20261208T044900Z.json",
+    "sha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+  },
+  "exactIdCount": 20,
+  "exactIdList": [
+    "53-2031.00",
+    "53-2022.00",
+    "53-2021.00",
+    "53-2012.00",
+    "53-2011.00",
+    "53-1044.00",
+    "53-1043.00",
+    "53-1042.01",
+    "53-1042.00",
+    "53-1041.00",
+    "51-9198.00",
+    "51-9197.00",
+    "51-9196.00",
+    "51-9195.05",
+    "51-9195.04",
+    "51-9195.03",
+    "51-9195.00",
+    "51-9194.00",
+    "51-9193.00",
+    "51-9192.00"
+  ],
+  "admitted": [
+    {
+      "id": "53-2031.00",
+      "title": "Flight Attendants",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-2031.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-2022.00",
+      "title": "Airfield Operations Specialists",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-2022.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-2021.00",
+      "title": "Air Traffic Controllers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-2021.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-2012.00",
+      "title": "Commercial Pilots",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-2012.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-2011.00",
+      "title": "Airline Pilots, Copilots, and Flight Engineers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-2011.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-1044.00",
+      "title": "First-Line Supervisors of Passenger Attendants",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-1044.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-1043.00",
+      "title": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B007-r1",
+      "authorPayloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+      "canonicalCandidate": "53-1043.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B007-r1-receipt.json",
+          "sha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "311a3750b56ae16aef1d2f2494417beb22311c815af92685e33f0011dbffc1c5",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-1042.01",
+      "title": "Recycling Coordinators",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B008-r1",
+      "authorPayloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+      "canonicalCandidate": "53-1042.01",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B008-r1-receipt.json",
+          "sha256": "f0c615c0f75f880103d7ebbaa235ed8e84c1c02cfb98b0f07c5b93217fcfc086",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-1042.00",
+      "title": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B008-r1",
+      "authorPayloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+      "canonicalCandidate": "53-1042.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B008-r1-receipt.json",
+          "sha256": "f0c615c0f75f880103d7ebbaa235ed8e84c1c02cfb98b0f07c5b93217fcfc086",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-1041.00",
+      "title": "Aircraft Cargo Handling Supervisors",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B008-r1",
+      "authorPayloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+      "canonicalCandidate": "53-1041.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B008-r1-receipt.json",
+          "sha256": "f0c615c0f75f880103d7ebbaa235ed8e84c1c02cfb98b0f07c5b93217fcfc086",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9198.00",
+      "title": "Helpers--Production Workers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B008-r1",
+      "authorPayloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+      "canonicalCandidate": "51-9198.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B008-r1-receipt.json",
+          "sha256": "f0c615c0f75f880103d7ebbaa235ed8e84c1c02cfb98b0f07c5b93217fcfc086",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9197.00",
+      "title": "Tire Builders",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B008-r1",
+      "authorPayloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+      "canonicalCandidate": "51-9197.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B008-r1-receipt.json",
+          "sha256": "f0c615c0f75f880103d7ebbaa235ed8e84c1c02cfb98b0f07c5b93217fcfc086",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "3a97c72d99d49e35446c548475fedec95e66837d1f33f4365b8b0dc36b9d5730",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9196.00",
+      "title": "Paper Goods Machine Setters, Operators, and Tenders",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B009-r1",
+      "authorPayloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+      "canonicalCandidate": "51-9196.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B009-r1-receipt.json",
+          "sha256": "f46e9846b37fffbb7babee31cddc5eda20e4ca7eadea44cb6fc300ba94d8f783",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9195.05",
+      "title": "Potters, Manufacturing",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B009-r1",
+      "authorPayloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+      "canonicalCandidate": "51-9195.05",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B009-r1-receipt.json",
+          "sha256": "f46e9846b37fffbb7babee31cddc5eda20e4ca7eadea44cb6fc300ba94d8f783",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9195.04",
+      "title": "Glass Blowers, Molders, Benders, and Finishers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B009-r1",
+      "authorPayloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+      "canonicalCandidate": "51-9195.04",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B009-r1-receipt.json",
+          "sha256": "f46e9846b37fffbb7babee31cddc5eda20e4ca7eadea44cb6fc300ba94d8f783",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9195.03",
+      "title": "Stone Cutters and Carvers, Manufacturing",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B009-r1",
+      "authorPayloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+      "canonicalCandidate": "51-9195.03",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B009-r1-receipt.json",
+          "sha256": "f46e9846b37fffbb7babee31cddc5eda20e4ca7eadea44cb6fc300ba94d8f783",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9195.00",
+      "title": "Molders, Shapers, and Casters, Except Metal and Plastic",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B010-r1",
+      "authorPayloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+      "canonicalCandidate": "51-9195.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B010-r1-receipt.json",
+          "sha256": "e9672ad3575dc8874600447d5decb2007c6c6caeb9883b86344c5bd2b58b0ef8",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9194.00",
+      "title": "Etchers and Engravers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B010-r1",
+      "authorPayloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+      "canonicalCandidate": "51-9194.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B010-r1-receipt.json",
+          "sha256": "e9672ad3575dc8874600447d5decb2007c6c6caeb9883b86344c5bd2b58b0ef8",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9193.00",
+      "title": "Cooling and Freezing Equipment Operators and Tenders",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B010-r1",
+      "authorPayloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+      "canonicalCandidate": "51-9193.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B010-r1-receipt.json",
+          "sha256": "e9672ad3575dc8874600447d5decb2007c6c6caeb9883b86344c5bd2b58b0ef8",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "51-9192.00",
+      "title": "Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B010-r1",
+      "authorPayloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+      "canonicalCandidate": "51-9192.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B010-r1-receipt.json",
+          "sha256": "e9672ad3575dc8874600447d5decb2007c6c6caeb9883b86344c5bd2b58b0ef8",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B007-B010-r1.json",
+          "sha256": "0e9884029359fefb1a83ec96fbdb9bbd65ced6966ab4cc4d00be1d100bee82b0",
+          "payloadSha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    }
+  ],
+  "counts": {
+    "newAdmissions": 20,
+    "reversals": 0
+  },
+  "stateBefore": {
+    "v1": {
+      "covered": 531,
+      "denominator": 2211,
+      "percent": 24.0163
+    },
+    "v2": {
+      "covered": 632,
+      "denominator": 2666,
+      "percent": 23.7059,
+      "pairedNamesCovered": 101,
+      "pairedNamesPending": 354
+    }
+  },
+  "stateAfter": "PENDING_DETERMINISTIC_REPLAY_BY_MANIFEST_WRITER; no cumulative count declared",
+  "mirrorRequest": "Claude append exact ledger once and regenerate ATLAS-STATE.json; Antigravity mirror regenerated state. A007 is CG worker-local sequence, distinct from CL-A007.",
+  "truthBoundaries": {
+    "selfAdmitted": false,
+    "legalGateVerdictsUsed": false,
+    "employerValidated": false,
+    "implemented": false,
+    "productionCodeModified": false
+  }
+}

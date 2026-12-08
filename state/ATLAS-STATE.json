@@ -11,7 +11,8 @@
   "CG-ADMIT-20261208-A006-r1.json",
   "CL-ADMIT-20261208-A006-r1.json",
   "CL-ADMIT-20261208-A007-r1.json",
-  "CL-ADMIT-20261208-A008-r1.json"
+  "CL-ADMIT-20261208-A008-r1.json",
+  "CG-ADMIT-20261208-A007-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -21,21 +22,21 @@
   "idsAvailable": false
  },
  "admittedSinceBaseline": {
-  "total": 406,
-  "onet": 56,
+  "total": 426,
+  "onet": 76,
   "global": 350
  },
  "v1": {
-  "covered": 540,
+  "covered": 560,
   "denominator": 2211,
-  "percent": 24.4233
+  "percent": 25.3279
  },
  "v2_withPairedNames": {
-  "covered": 641,
+  "covered": 664,
   "denominator": 2666,
-  "percent": 24.0435,
-  "pairedNamesCovered": 101,
-  "pairedNamesPending": 354
+  "percent": 24.9062,
+  "pairedNamesCovered": 104,
+  "pairedNamesPending": 351
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -119,6 +120,14 @@
    "admitted": 9,
    "reversed": 0,
    "declaredAfter": 540
+  },
+  {
+   "file": "CG-ADMIT-20261208-A007-r1.json",
+   "before": 540,
+   "after": 560,
+   "admitted": 20,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -137,6 +146,26 @@
   "15-2041.00",
   "15-2041.01",
   "15-2051.00",
+  "51-9192.00",
+  "51-9193.00",
+  "51-9194.00",
+  "51-9195.00",
+  "51-9195.03",
+  "51-9195.04",
+  "51-9195.05",
+  "51-9196.00",
+  "51-9197.00",
+  "51-9198.00",
+  "53-1041.00",
+  "53-1042.00",
+  "53-1042.01",
+  "53-1043.00",
+  "53-1044.00",
+  "53-2011.00",
+  "53-2012.00",
+  "53-2021.00",
+  "53-2022.00",
+  "53-2031.00",
   "53-3011.00",
   "53-3031.00",
   "53-3032.00",
@@ -539,6 +568,7 @@
   "PW-DISC-096b7d6ee1af0c3d",
   "PW-DISC-0c3269d7f5d31fbd",
   "PW-DISC-0e53b0aa636a2d39",
+  "PW-DISC-103b58481e19b855",
   "PW-DISC-131216fd2cba6c13",
   "PW-DISC-16e325c22887b42b",
   "PW-DISC-1716570a19e3b130",
@@ -562,6 +592,7 @@
   "PW-DISC-44c755c112d67b62",
   "PW-DISC-4599b58c0f35e9ca",
   "PW-DISC-46725d8d882c06f1",
+  "PW-DISC-4f12240e64b07cf6",
   "PW-DISC-507ee95dc6ed7f34",
   "PW-DISC-53bc3905e9cd2e32",
   "PW-DISC-53ebd3747c287140",
@@ -574,6 +605,7 @@
   "PW-DISC-5f8fc614780e7381",
   "PW-DISC-60114fc2d87933e2",
   "PW-DISC-61e0ffcf3e2d5cbd",
+  "PW-DISC-65872ad399663af0",
   "PW-DISC-65e182e2511e66d3",
   "PW-DISC-667391ce9536bfb2",
   "PW-DISC-689480ce1c345c23",
