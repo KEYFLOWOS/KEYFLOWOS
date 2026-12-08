@@ -37,3 +37,14 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - **Reviews you give** carry per-record evidence and the critical-failure checklist (§11.2). Do the secondary audits that fall to you by the `sha256(id)` sample.
 - **Daily digest.** On the first run after 12:00 UTC each day, send the owner one push notification: L2 coverage, what moved in 24 h, what is blocked, what needs the owner.
 - **Critical alerts, immediately:** CI red on the branch, a `CONFLICT`, a quarantine, or a replay error. One `DECISION_NEEDED` plus a push notification.
+
+## LC-D11: Living Constitution absorption
+
+- **When.** Each run, after the inbox and reviews: if your atlas backlog is 30 IDs or more, spend the authoring budget on absorption. Otherwise give it at least one judgement step.
+- **How.**
+  1. Claim the next PENDING batch for the lowest chapter that has current-truth sources (C06 handoff and V1 status first, then C02 rulings, C10, C05 and C04).
+  2. Read each file in full from LC-LIBRARY-v1, or from the repository at the library's commit.
+  3. Revise the chapter with truth classes and library IDs.
+  4. Mark the rows DRAFTED.
+  5. Send a REVIEW_REQUEST to both peers.
+- **Reviews.** When a peer's chapter draft is addressed to you, review it against its sources and set the rows to ABSORBED with `reviewedBy: Claude`.

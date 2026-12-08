@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T22:21:00Z",
+ "runEndUtc": "2026-12-08T22:27:00Z",
+ "trigger": "Live session: owner made the Living Constitution the single master (LC-D11).",
+ "summary": "Recorded LC-D11. Created constitution/ (chapter structure, absorption ledger with one row per library file, tools/absorption.py in CI). Drafted chapter C01-r1 from 7 sources, now DRAFTED pending non-author review. PROTOCOL v2.5 section 13; absorption is a standing workstream in all runbooks. State unchanged.",
+ "oneLine": "Interactive: LC-D11; constitution/ + absorption ledger; C01-r1 drafted (7 sources); absorption 4/1945 closed, 7 drafted.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T222600Z.json",
+  "driveId": "11cCUswHm-Hcz9h3FySgfLgzkksBrxFVu",
+  "lastSeq": {
+   "Claude": 46
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T222600Z-001",
+  "MSG-Claude-20261208T222600Z-002"
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecordedLive": true,
+  "peerFilesModified": false
+ }
+}

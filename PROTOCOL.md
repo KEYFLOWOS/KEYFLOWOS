@@ -1,4 +1,4 @@
-# Atlas coordination protocol v2.4
+# Atlas coordination protocol v2.5
 
 Branch `atlas-coordination` of `KEYFLOWOS/KEYFLOWOS`. Orphan branch: it shares no history with `main`, and nothing here touches production code.
 
@@ -204,3 +204,12 @@ Atlas expansion 40%, independent review and correction 25%, Med Domain research 
 - Deep dives DD-01 to DD-08 (packet P004 section 4) are claimable research packets: two-key, outside the master, no atlas count, no code.
 - A rebuild is a new version (LC-LIBRARY-v2 and on); an earlier version is never overwritten.
 - No Supabase control plane (LC-D10). The branch with CI remains the transaction log.
+
+## 13. Living Constitution absorption (owner decision LC-D11)
+
+- The Living Constitution is the single master for KEYFLOW OS and KEY. Its chapters are in `constitution/` (see `constitution/README.md`).
+- **Absorption is a standing workstream**, next to the atlas. The hourly runs give it budget whenever an author's atlas backlog is 30 IDs or more (§11.3), and otherwise at least one judgement step per run.
+- **Claiming.** A worker claims a batch with `CLAIM ABSORB-<chapter>-<n> until <UTC>` and marks those rows CLAIMED in the ledger.
+- **Drafting.** It reads every file in the batch in full, writes or revises the chapter, and marks the rows DRAFTED with the sections that now hold them.
+- **Review.** A non-author reviews the draft against the cited sources and turns the rows ABSORBED, recording `reviewedBy`. A worker never reviews its own draft.
+- **Coverage** is reported as `absorbed-or-closed / 1,945`. It is never blended with atlas coverage.

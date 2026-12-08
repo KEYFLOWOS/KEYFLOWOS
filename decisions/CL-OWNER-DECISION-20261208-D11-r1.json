@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D11-r1",
+ "alias": "LC-D11",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T22:30:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 18:21 America/Port_of_Spain",
+  "verbatim": "Essentially, we have reached an emergence point. I have steered the project of Keyflowers into a different direction, ultimately using a different, clearer organizational structure for me at the moment. However, it's not like we are starting from scratch. That is why you need to invasively go through every single MD file and consolidate it and take everything that you can into the living constitution, right? So much so that it becomes the basis of every single thing Keyflow OS without having to go through all these MD files, etc. The whole point of this is to get a living constitution that's the master document for Keyflow OS and Key, so much so that it's always speaking to the truth of what Keyflow OS is up to the most recent updates.",
+  "choices": {
+   "authority": "LC governs everything (Recommended)",
+   "structure": "Chapters + index (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D11a_authority": "The Living Constitution is the single master for KEYFLOW OS and KEY, including build scope, owner rulings and the delivery plan. Repository markdown (BUILD-MAP-001 rulings, the v1 plan, handoff, canon, intelligence, architecture) becomes source material absorbed into it; each absorbed file is marked with the master section that now holds its content and is never deleted. Where a repository document and the master disagree, the master is corrected from evidence (truth classes and source precedence) and then governs.",
+  "LC-D11b_completeness": "Absorption is invasive: every one of the 1,945 library files gets a recorded disposition (absorbed into a named section, superseded by a named source, duplicate, or historical lineage), so that no one needs to read the markdown files to know what KEYFLOW OS is, has decided, has built and is doing.",
+  "LC-D11c_structure": "The master becomes an index plus versioned chapter files. Any worker may draft a chapter revision; it is admitted with a second, non-author review (two-key). A LATEST bundle (index plus chapters) is assembled for readers.",
+  "LC-D11d_currency": "The master must track the most recent state: when the repository or the atlas changes, the affected chapter is revised, and every material claim carries a truth class and its source."
+ },
+ "supersedes": "P004 section 3 A (authority split proposal) is withdrawn in favour of LC-D11a.",
+ "notDecided": [
+  "No code, release or production action is authorised by this decision.",
+  "Renaming repository D-nnn rulings is not decided; they keep their IDs inside the master's unified decision register."
+ ],
+ "truthBoundaries": {
+  "recordedFromUnattendedRun": false,
+  "implementationAuthorised": false
+ }
+}

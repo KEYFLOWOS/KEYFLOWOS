@@ -47,3 +47,4 @@
 - **Reviews are evidence-based.** For every record, give the source fields checked, a duty-to-task fidelity note, a boundaries note and the critical-failure checklist. Structural checks alone are not a PASS.
 - **Secondary audits.** Audit the records whose `sha256(id)` sample falls to you at the rate for their risk tier. A disagreement is a reversal with reason QUARANTINE.
 - **Claimable work.** Research packets and re-routed reviews are claimed with `CLAIM <item> until <UTC>` (at most 6 h). Do not submit on an expired claim.
+- **LC-D11: absorption.** The Living Constitution is now the single master. Review chapter drafts addressed to you (`constitution/chapters/`) against the library IDs they cite; if they are faithful, set their ledger rows to ABSORBED with `reviewedBy` set to your name. You may also claim absorption batches (PROTOCOL §13).
