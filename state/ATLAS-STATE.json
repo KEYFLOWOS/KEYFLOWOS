@@ -10,7 +10,8 @@
   "CL-ADMIT-20261208-A005-r1.json",
   "CG-ADMIT-20261208-A006-r1.json",
   "CL-ADMIT-20261208-A006-r1.json",
-  "CL-ADMIT-20261208-A007-r1.json"
+  "CL-ADMIT-20261208-A007-r1.json",
+  "CL-ADMIT-20261208-A008-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -20,19 +21,19 @@
   "idsAvailable": false
  },
  "admittedSinceBaseline": {
-  "total": 397,
+  "total": 406,
   "onet": 56,
-  "global": 341
+  "global": 350
  },
  "v1": {
-  "covered": 531,
+  "covered": 540,
   "denominator": 2211,
-  "percent": 24.0163
+  "percent": 24.4233
  },
  "v2_withPairedNames": {
-  "covered": 632,
+  "covered": 641,
   "denominator": 2666,
-  "percent": 23.7059,
+  "percent": 24.0435,
   "pairedNamesCovered": 101,
   "pairedNamesPending": 354
  },
@@ -110,6 +111,14 @@
    "admitted": 70,
    "reversed": 0,
    "declaredAfter": 531
+  },
+  {
+   "file": "CL-ADMIT-20261208-A008-r1.json",
+   "before": 531,
+   "after": 540,
+   "admitted": 9,
+   "reversed": 0,
+   "declaredAfter": 540
   }
  ],
  "admittedIds": [
@@ -266,6 +275,7 @@
   "PW-DISC-5df5a972128e915d",
   "PW-DISC-5dffe5ae92d3f92e",
   "PW-DISC-5e0e2ac0c07c8213",
+  "PW-DISC-5e6917ccc4423440",
   "PW-DISC-5ea495fc2d58b6a0",
   "PW-DISC-5ea4e32caf206dda",
   "PW-DISC-5ee47f99fa89302e",
@@ -275,6 +285,7 @@
   "PW-DISC-600edc8c0371d7bd",
   "PW-DISC-6011674d520726b5",
   "PW-DISC-60ecc50303e7391a",
+  "PW-DISC-614af9f934d6d699",
   "PW-DISC-6158d69464fee7d9",
   "PW-DISC-617aeec3b378f60d",
   "PW-DISC-61808d6c76a65bf4",
@@ -313,10 +324,12 @@
   "PW-DISC-6966dc51d01bff35",
   "PW-DISC-6a15568a4817d5e5",
   "PW-DISC-6b0061928be01e88",
+  "PW-DISC-6b60acf286cb272d",
   "PW-DISC-6c270abda840f044",
   "PW-DISC-6c446bd3c5153d79",
   "PW-DISC-6c79779a43015d98",
   "PW-DISC-6ce7b172203a3a5b",
+  "PW-DISC-6cf4903d2148f92a",
   "PW-DISC-6d8e6628594ebfaa",
   "PW-DISC-6da23db71e49bae1",
   "PW-DISC-6dbd0f28d0d97656",
@@ -331,9 +344,11 @@
   "PW-DISC-7003ca14f0144181",
   "PW-DISC-700cdff237581baf",
   "PW-DISC-7031b0c83f912d54",
+  "PW-DISC-706011408dfd2851",
   "PW-DISC-70a065b34c4538f8",
   "PW-DISC-70bd2b45a81ee408",
   "PW-DISC-71322d2c9a749e34",
+  "PW-DISC-7134e52e9236f8c6",
   "PW-DISC-713a8ebbb88b2aef",
   "PW-DISC-7175d41e052114d7",
   "PW-DISC-719a5876e792f3aa",
@@ -343,6 +358,7 @@
   "PW-DISC-72f597141fe5a629",
   "PW-DISC-72f84d9f025e6ff2",
   "PW-DISC-7314a954196a2974",
+  "PW-DISC-73315111f415025c",
   "PW-DISC-73cb803f874aa495",
   "PW-DISC-745d32ff61e2dd2d",
   "PW-DISC-74733b28a3d8d588",
@@ -465,8 +481,10 @@
   "PW-DISC-95c384c09e561131",
   "PW-DISC-95d422fca4e2295d",
   "PW-DISC-95e92b9f7ff40dd8",
+  "PW-DISC-961511b4a1e39e51",
   "PW-DISC-96261252e70840ba",
   "PW-DISC-962c5926dc850e14",
+  "PW-DISC-96dba33bafea8692",
   "PW-DISC-96eaff298ca28af1",
   "PW-DISC-976af1cb807fb10a",
   "PW-DISC-97979285f3d539c9",
