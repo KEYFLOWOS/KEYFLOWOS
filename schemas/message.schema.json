@@ -35,7 +35,8 @@
     "DECISION_NEEDED",
     "SOURCE_DELIVERY",
     "ACK",
-    "STALL"
+    "STALL",
+    "DECISION_RECORDED"
    ]
   },
   "from": {

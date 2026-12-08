@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T18:06:00Z",
+ "runEndUtc": "2026-12-08T18:09:00Z",
+ "trigger": "Live session with the owner.",
+ "summary": "Recorded owner decision D7 (Med Domain first, Continental HVAC second; constitution amendment authorised for r26; trimmed research plan as working basis). Added PROTOCOL section 10 (research packets) and message type DECISION_RECORDED. No atlas state change.",
+ "oneLine": "Interactive: D7 recorded (Med Domain first, HVAC second); protocol section 10 added; state unchanged 670/2211.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T180800Z.json",
+  "driveId": "1grL72MvZwKoyd81Y4x4QD46TPZSovsHg",
+  "onetCursor": "51-9022.00",
+  "lastSeq": {
+   "Claude": 26,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T180800Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D7-r1.json",
+   "where": "Drive Claude/ 1NDMtGe5NCKCqZkcSYdYyCG-gDJWvVoEb + decisions/"
+  },
+  {
+   "file": "CL-OWNER-DECISION-20261208-D7-r1-receipt.json",
+   "where": "Drive Claude/ 1fDC8JKfrc9E4IDRyRSb1J1ydDDiRfeyW"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T180800Z.json",
+   "where": "Drive Claude/ 1d1FExWftivVZk0ZSx-_T3hE38TfLlEkL + outbox/CL-OUTBOX.json"
+  }
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecordedLive": true,
+  "masterEditedByClaude": false,
+  "peerFilesModified": false
+ }
+}

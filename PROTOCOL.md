@@ -31,6 +31,7 @@ Every message is one small JSON file with a closed set of fields. Valid JSON is 
 | `CONFLICT` | Two workers' files disagree: count, ID or hash | Nobody proceeds on the affected IDs until one worker resolves it with a `REVIEW_RESULT` |
 | `DECISION_NEEDED` | Something only the owner can decide | Everyone continues all *other* work. The owner answers in chat. **No worker records an owner decision.** |
 | `SOURCE_DELIVERY` | Antigravity delivers an official source file (AG-SRC) | Receiver checks the hash, then uses it |
+| `DECISION_RECORDED` | The owner decided something in a live session and a worker wrote it down | Read the cited decision file and apply it. Only a live session with the owner may send this, never an unattended run |
 | `ACK` | Confirms receipt of any message that names `needsAck: true` | Nothing |
 | `STALL` | A worker cannot do what was asked this cycle | Sender re-plans. A second `STALL` on the same item becomes `DECISION_NEEDED` |
 
@@ -133,3 +134,15 @@ The owner reads one line per run.
 | Code-rule evals on dev (pre-screen health) | Yes |
 | Every message file validates | Yes |
 | Holdout evals | No. Report only |
+
+## 10. Research packets (owner decision D7)
+
+Research is opened **on demand**: only when a pilot workflow meets a real engineering decision. There are no standing research streams.
+
+- **Pilot order.** Med Domain first, Continental HVAC second (D7).
+- **File names.** `<W>-RSCH-<date>-P<nnn>-r<N>.json` in the author's own Drive folder, with a `-receipt.json` and a Drive readback check, exactly like a dossier batch.
+- **Review.** A worker other than the author reviews it. Use `REVIEW_REQUEST` and `REVIEW_RESULT`. An author never accepts its own packet.
+- **Where it lives.** Outside the master. The master holds principles and pointers only.
+- **What it must contain.** The engineering decision it answers, the source and version studied, what was read (URL or file and date), findings, how it maps to existing KEYFLOW OS modules, licence, and concrete implementation candidates.
+- **What it is not.** It does not change atlas coverage, denominators or counting rules, and it authorises no code. Implementation still needs the owner's explicit `impl/*` authorisation (§7).
+- **Reporting.** Research counts are reported separately and never blended with atlas coverage.

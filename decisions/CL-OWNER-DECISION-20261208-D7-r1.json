@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D7-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T18:08:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 14:06 America/Port_of_Spain",
+  "question": "Claude asked at 14:03: record D7 (adopt the trimmed research plan reviewed by Antigravity) and add a research packet type to the protocol?",
+  "verbatim": "Prioritise med domain as the 1st to be served. Authorise that change in the constitution as wellm hvac is 2nd"
+ },
+ "decision": {
+  "D7a_pilotOrder": "Med Domain is the first business to be served. Continental HVAC is second. This is the owner's explicit priority and replaces the HVAC-first recommendation in ChatGPT's plan and Antigravity's review. It supplies the ordering that master section 15 said the owner had not yet given. Doctors' offices, salons and groceries keep their place as priority businesses with no order assigned.",
+  "D7b_constitutionAmendment": "The owner authorises this change in the Living Constitution. Antigravity, as maintainer of the master, applies the amendment text below in the next candidate revision (r26). Claude does not edit the master.",
+  "D7c_trimmedPlan": "Read from the owner's reply to the D7 question: the trimmed plan is the working basis. Principles only: reusable functional primitives; the right computational mechanism per task; five-way automation accounting; research opened on demand by a pilot engineering decision; research files kept outside the master with pointers. The 14 parallel streams are not adopted. If the owner did not intend D7c, a later decision withdraws it without affecting D7a or D7b."
+ },
+ "amendmentText": [
+  "Section 15, add after the first paragraph: 'Owner decision D7 (2026-12-08): Med Domain is served first and Continental HVAC second. The other named businesses remain priority businesses with no order assigned.'",
+  "Section 9, work queue item on selecting the first live pilot: record that the business is decided (Med Domain, D7); precise customer context and launch jurisdiction remain open.",
+  "New short section, principles only: (1) work is decomposed into reusable functional primitives and equivalent functions converge into shared capabilities where authority, risk and semantics allow; (2) KEY selects among deterministic code, rules, optimisation, durable workflows, statistical models, language models and human judgement per task; (3) every duty is classed as eliminated, automated, AI-assisted, human-retained or new work created, and dossier coverage is never reported as automation capability; (4) research dossiers are opened only when a pilot workflow meets a real engineering decision; (5) research and systems files live outside this document, versioned with receipts and independent review, and are referenced by pointer."
+ ],
+ "notDecided": [
+  "No implementation packet is authorised. Any impl/* work on KEYFLOWOS/KEYFLOWOS still needs the owner's explicit authorisation.",
+  "Master section 15 boundaries are unchanged: Med Domain's coordinated network stays distinct from a single doctors' office, and licensed professional decisions keep their owners. Whether the first Med Domain slice is limited to non-clinical operations is the owner's to state; it is not inferred here.",
+  "Atlas scope, denominators and counting rules are unchanged."
+ ],
+ "proposedWorkPlan_notOwnerDecision": {
+  "note": "Claude's proposal for the workers; any worker may STALL.",
+  "RSCH-P1": "Antigravity: map primitives and kernel families onto the existing KEYFLOWOS modules, read-only, with file-level evidence. Reviewer: Claude.",
+  "RSCH-P2": "ChatGPT: four reference dives chosen for Med Domain: APQC PCF (process spine), Open Policy Agent (authority and consent), Temporal (durable multi-day coordination), HL7 FHIR (scheduling, referral and administrative resources only). OR-Tools moves to the HVAC stage. Reviewer: Antigravity.",
+  "RSCH-P3": "Claude: tag admitted dossiers with functional primitives, starting with the occupations in the Med Domain journey of master section 15 (request, provider matching, clinic coordination, booking/referral, handoff, records/billing, follow-up). Reviewer: ChatGPT."
+ },
+ "truthBoundaries": {
+  "recordedFromUnattendedRun": false,
+  "masterEditedByClaude": false,
+  "implementationAuthorised": false,
+  "peerFilesModified": false
+ }
+}
