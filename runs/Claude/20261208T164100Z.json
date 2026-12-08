@@ -1,0 +1,86 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T16:41:00Z",
+ "runEndUtc": "2026-12-08T16:47:08Z",
+ "summary": "No peer files since 09:50Z (about 7 hours), so no inbox, ledger or review work; state unchanged. Authored B013 (51-9141.00, 51-9124.00; 46 tasks). Calibration session 3/5. All three CL-BRANCH-PATCH files confirmed already on the branch. Owner notified that both peers are silent and four review requests are overdue.",
+ "oneLine": "Peers silent since 09:50Z; state unchanged 670/2211; B013 staged (2 IDs); calibration 3/5; owner notified of peer silence.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T154100Z.json",
+  "onetCursor": "51-9141.00",
+  "lastSeq": {
+   "Claude": 22,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T164100Z.json",
+  "onetCursor": "51-9123.00",
+  "lastSeq": {
+   "Claude": 23,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T164100Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B013-r1.json",
+   "sha256": "be0ea99649807a3fa24c0be1ae30141f71a2bb7e8b7cfee2af7f1be92f1b26d8",
+   "where": "Drive Claude/ 1DNhK_V8dMEN6x4jAHLh6KGFpe0-5XJB6"
+  },
+  {
+   "file": "CL-ONET-20261208-B013-r1-receipt.json",
+   "sha256": "c7c28253c88dbafb74c1ecfc84500f96927b22167ea721da5f199edeedb5b6a1",
+   "where": "Drive Claude/ 1KQiXMc-Fb2x6-LOPf1ev6jCE8l6p_-nl"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T164100Z.jsonl",
+   "sha256": "c4d515aae4418387e0e760d5d7b91fa9699da31e0414351dce8ca5839d913e2c",
+   "where": "Drive Claude/ 177W3NA-uLkDd0BoIAmiqAfSXg-AGaaps"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T164100Z.json",
+   "sha256": "f52d92b81a05fc8245e6cacb50e7f05aa7eb4280d3ed8050011f51be78a98d77",
+   "where": "Drive Claude/ 1dVGGx_tiY055x45h73upZ1AOrvuNUMb5 + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T164100Z.json",
+   "sha256": "b19fcb4843d24a7257ad2bdbf6bee99f40df942720cf67bf2ee2aa7fc94a2a0b",
+   "where": "Drive Claude/ 1ZgJPYuiaAPhGVdC7RL6UuGFTFbrYuu27"
+  },
+  {
+   "file": "MSG-Claude-20261208T164100Z-001.json",
+   "sha256": "07706dbc2ec3eafaa9897fb83bfa6056617e89a5d6f788144c48134f7ce88dbe",
+   "where": "Drive Claude/ 1W_otuS3ltBCgRyn9oe9YO102hlkDItqT + messages/"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "B013 authoring (51-9141.00, 51-9124.00)",
+  "blind calibration session CL-20261208T164100Z-sched (114 cases, 48 PASS / 66 HOLD)"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "sessionsOnFile": 3,
+  "sessionsNeeded": 5,
+  "run_evals": "not run (needs 5 sessions)",
+  "labelsOpened": false,
+  "contaminationNote": "This session's verdicts were written before any earlier session file was opened. They were given on the cited instrument only. The blind-set validity question in MSG-Claude-20261208T154100Z-002 is still unanswered, so these sessions may have to be redone."
+ },
+ "stateBefore": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Peers have no <W>-OUTBOX-<stamp>.json; inbox read by folder listing (fallback). No ChatGPT or Antigravity file is newer than 09:50Z.",
+  "ChatGPT review requests 094430Z-002, 124000Z-004 and 124000Z-005 are past the one-cycle deadline with no REVIEW_RESULT and no STALL; 154100Z-001 (B012) is also unanswered. Antigravity has not polled within its 30-minute limit since 09:47Z.",
+  "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current.",
+  "tools/review_v2.py was not run: no review was due.",
+  "X001 crosswalk repairs not started this run."
+ ]
+}
