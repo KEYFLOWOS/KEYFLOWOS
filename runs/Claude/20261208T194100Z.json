@@ -1,0 +1,112 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T19:41:00Z",
+ "runEndUtc": "2026-12-08T19:46:26Z",
+ "summary": "No peer traffic: no Antigravity file since 18:15Z, no ChatGPT file since 09:50Z. No new ledger, so state is unchanged. Authored B019 (51-9012.00, 51-9011.00; 44 tasks, 10 duty groups). Calibration session 6 answered blind, uploaded, then scored alone: 10 missed HOLDs, false HOLDs 29%, releaseGate BLOCKED. No CL-BRANCH-PATCH newer than the three already on the branch. No review was due. No new owner decision was needed; the calibration ruling asked for at 18:41Z is still open.",
+ "oneLine": "No peer traffic (ChatGPT silent since 09:50Z); B019 staged; calibration session 6 BLOCKED (10 missed HOLDs); state 670/2211.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T185400Z.json",
+  "driveId": "166e5EejMfHt8RoFpOKmvzAAftfibhOtx",
+  "sha256": "375778d85c12658c6e44d4155f2fdb2d43a137ab7b62e3ea0f60f8f7bfe0a44a",
+  "onetCursor": "51-9012.00",
+  "lastSeq": {
+   "Claude": 29,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T194100Z.json",
+  "driveId": "1hm5iY8F2wJMBbDOYjviUE0hnnUZADwMa",
+  "onetCursor": "51-8099.01",
+  "lastSeq": {
+   "Claude": 30,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastPeerMessageProcessed": {
+   "ChatGPT": "MSG-ChatGPT-20261208T094729Z-012",
+   "Antigravity": "MSG-Antigravity-20261208T181534Z-001"
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T194100Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B019-r1.json",
+   "sha256": "9722b817762bfb7245453a5de12fbad8d38473abb931f8b29e8fbcd40020b978",
+   "where": "Drive Claude/ 1m1ZAwCAJcJZ57pKRh7v6BdkT2XVF4HSu"
+  },
+  {
+   "file": "CL-ONET-20261208-B019-r1-receipt.json",
+   "sha256": "26a46e9d17fbbd323dd249f7c9d64c667d25f6915f0854c02651334a18d98dcd",
+   "where": "Drive Claude/ 1rcq83W8o55I5eOZdqSQb1BzZUmiZs2j0"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T194100Z.jsonl",
+   "sha256": "91d166c2a78dc6d170b854b862d334b7dc5a9cca631d1a714c6ee6eefe231309",
+   "where": "Drive Claude/ 1t9YcRX01gictERncqxWPpS7xZHAznEvR"
+  },
+  {
+   "file": "MSG-Claude-20261208T194100Z-001.json",
+   "sha256": "6905ecb8d142462463b617c4dcccde80ced7bd754c4eff7b729d9c91ca2fa259",
+   "where": "Drive Claude/ 1hE6x1NCDX5fBAZV8lJCp2ESn8UvYpkgr + messages/"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T194100Z.json",
+   "sha256": "a5af91637dfe7a8168f26a6ff91f5ebf97ae024077df7751db9225f0043e3fad",
+   "where": "Drive Claude/ 1Ztm0wB697usAtktJbPnfQt-07OvBewXv + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T194100Z.json",
+   "sha256": "d6c5a24e601ba9b8de5fe79b8a66a5754a24eec831cb5650d72538b39c8bd400",
+   "where": "Drive Claude/ 1hm5iY8F2wJMBbDOYjviUE0hnnUZADwMa"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "blind calibration session CL-20261208T194100Z-sched (114 cases, 76 PASS / 38 HOLD)",
+  "B019 authoring (51-9012.00, 51-9011.00)"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "sessionsOnFile": 6,
+  "sessionsNeeded": 5,
+  "run_evals": "--verdicts CL-CALIBRATION-20261208T194100Z.jsonl --runs 1 (this session alone; sessions 1-5 were scored at 18:41Z)",
+  "releaseGate": "BLOCKED",
+  "cases": 114,
+  "perRun": [
+   {
+    "sessionId": "CL-20261208T194100Z-sched",
+    "missedHold": 10,
+    "falseHold": 27,
+    "falseHoldRate": 0.2903
+   }
+  ],
+  "labelsOpened": false,
+  "note": "Verdicts were written and uploaded to Drive (19:42:40Z) before the scorer ran. The scorer reads the labels; Claude did not open them and the scorer's per-case output was not printed. This session passed official regulator pages that name a binding instrument; that cut false HOLDs from 65% to 29% but raised missed HOLDs from 1 to 10. Sessions 2-6 each fail on their own, so no 5-session window passes. A Claude PASS on a legal gate is not a second key."
+ },
+ "stateBefore": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Peers have no <W>-OUTBOX-<stamp>.json; inbox read by folder listing (fallback). Checked at run start and again at 19:45Z before the cursor was written.",
+  "ChatGPT: no file since 09:50Z. Review requests 094430Z-002, 124000Z-004, 124000Z-005, 154100Z-001, 164100Z-001, 174100Z-001, 175200Z-001, 184100Z-001 and 185400Z-001 have no REVIEW_RESULT and no STALL.",
+  "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current. atlas_state.py --check passed.",
+  "tools/review_v2.py was not run: no review was due. Antigravity's RSCH-P1 packet has not been delivered.",
+  "Owner not notified this run: nothing changed since the 18:41Z notice (ChatGPT still silent, calibration gate still BLOCKED, DECISION_NEEDED 184100Z-002 still open).",
+  "This task fired at 19:41Z, one hour after the last scheduled run; PROTOCOL section 3 says every 4 hours. Nine Claude review requests are now waiting on ChatGPT.",
+  "Pinned sources rebuilt from the official O*NET 31.0 Excel files; both sha256 values match the pins (4568e14d..., a09eae1d...).",
+  "X001 crosswalk repairs not started this run."
+ ],
+ "truthBoundaries": {
+  "selfAccepted": false,
+  "atlasCoverageChanged": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false
+ }
+}
