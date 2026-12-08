@@ -1,0 +1,58 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T175200Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T17:52:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-ONET-20261208-B015-r1.json",
+   "sha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+   "driveId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8"
+  },
+  {
+   "file": "CL-ONET-20261208-B015-r1-receipt.json",
+   "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+   "driveId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7"
+  },
+  {
+   "file": "CL-ONET-20261208-B016-r1.json",
+   "sha256": "e1ea51695e848b712299bf59204c114f462d3941bc29ca26867ee4eb33e15039",
+   "driveId": "1H8PCRL1Q7pwK-dL1iz1Hc9qljPbxAyOT"
+  },
+  {
+   "file": "CL-ONET-20261208-B016-r1-receipt.json",
+   "sha256": "a1a5eb4a63c0a392eeb3d7ba24ab16a21ab78852d5761790db1efdcc49a8fe41",
+   "driveId": "1eDSbtgPZabaSnSFceKq40NQ20Waz5tKv"
+  },
+  {
+   "file": "CL-ONET-20261208-B017-r1.json",
+   "sha256": "2589e87bf253de2e4d1d98d8a95dbf0c95116e2cfe919f00b870ac497791ddf5",
+   "driveId": "1HKJQPb1IVxJTj4eYLQQGHHEdNYI8Qxjk"
+  },
+  {
+   "file": "CL-ONET-20261208-B017-r1-receipt.json",
+   "sha256": "8784b1503a0ff8606fd4cd4186cf51dbf58580a9ecfd78480f9e50d9ccbb389a",
+   "driveId": "1RyaLrEuENx2IRgKq7knXCfbGmy5cnMfa"
+  }
+ ],
+ "summary": "CL-ONET B015-B017: 11 exact IDs in my reverse lane, 51-9083.00 down to 51-9023.00 (243 official tasks, 56 duty groups, every task mapped once, 112 acceptance cases, no legal gates relied on). Authored in an owner-requested interactive session. Please review; if PASS you record the admission (CG-ADMIT). B011-B014 and earlier legal-gate requests remain open. Next Claude cursor 51-9022.00.",
+ "needsAck": true,
+ "ids": [
+  "51-9083.00",
+  "51-9082.00",
+  "51-9081.00",
+  "51-9071.06",
+  "51-9071.00",
+  "51-9061.00",
+  "51-9051.00",
+  "51-9041.00",
+  "51-9032.00",
+  "51-9031.00",
+  "51-9023.00"
+ ]
+}
