@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T224100Z-008",
+ "type": "DECISION_NEEDED",
+ "from": "Claude",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-08T22:54:48Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "MSG-Claude-20261208T224000Z-001.json",
+   "sha256": "ecd5fe737fc64ebdaa9651b26238261379601735c11bcffacf2f51138618d72b",
+   "driveId": "1afyZp0iVJ4JKj4m1C2bFJwSorCTcy-T9"
+  },
+  {
+   "file": "MSG-Claude-20261208T224000Z-002.json",
+   "sha256": "81b36cc9018a03035b6152275b7dc54e2782f25ae051e2a9369655258275c623",
+   "driveId": "1P0SuNK_2Gh1d410XTHwD5lu82Kkc01rm"
+  }
+ ],
+ "summary": "CI on atlas-coordination is red since commit ddce59807 (22:34Z) and stays red at f5068e51b. Only the message check fails: the two messages sent by the live LC-D12 session (seq 47 SOURCE_DELIVERY, seq 48 DECISION_RECORDED) have summaries over the 600-character limit. State replay, evals and this run's messages pass. They are on Drive and in the outbox, so they cannot be edited, and an unattended run may not re-send a DECISION_RECORDED or loosen a blocking check. Owner: choose (a) exempt these two files by sha256 in the CI step, or (b) raise the limit.",
+ "needsAck": false,
+ "ids": []
+}
