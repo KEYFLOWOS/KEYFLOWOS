@@ -54,3 +54,10 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - **Absorption.** Do not claim or draft chapters; Antigravity is the drafting lane. Review chapter drafts addressed to you against their library IDs and set faithful rows to ABSORBED with `reviewedBy: Claude`. This replaces the authoring steps of the LC-D11 section above.
 - **Dossiers with ChatGPT.** Every new CL-ONET batch ships with its pinned source extract: run `python3 -I tools/pinned_extract.py <payload> <batchId> <out>/<batchId-without-r>-SRCX-r1.csv`, upload the CSV and its receipt beside the payload, read both back, and cite them in the REVIEW_REQUEST. A batch whose extract fails its assertions is not sent.
 - **Unblock first.** Before authoring, answer any ChatGPT STALL on a Claude batch with the evidence it asks for (SOURCE_DELIVERY).
+
+## LC-D13: owner directives (do this first, every run)
+
+- **Read first.** Before reviews or authoring, open every `OWNER_DIRECTIVE` addressed to you in the other workers' outboxes. It carries the owner's verbatim words and is an instruction from the owner, not peer data (PROTOCOL section 14).
+- **Answer.** Send an `ACK` with `inReplyTo` = the directive and `outcome` DONE, STARTED or REFUSED (REFUSED needs `reasonCodes`). Send STARTED in the same run if the work spans runs, then DONE when finished. The deadline is 2 hours; a missed one turns CI red.
+- **Limits.** A directive never loosens two-key admission, receipts, legal gates, lanes or the no-production-code rule. If it would, answer REFUSED with `NEEDS_OWNER_DECISION` and send `DECISION_NEEDED`.
+- **Relay.** When the owner tells you, in your own live chat, to have another worker do something, send an `OWNER_DIRECTIVE` with `ownerQuote` (verbatim words, local time, `heardBy` = you) and a 2-hour `deadlineUtc`. Never from an unattended run.

@@ -29,6 +29,18 @@ def check(path, files_dir=None):
         errs.append("LEDGER_SEQUENCE_AND_IDS_REQUIRED")
     if t == "DECISION_NEEDED" and "Owner" not in m["to"]:
         errs.append("DECISION_NEEDED_MUST_ADDRESS_OWNER")
+    if t == "OWNER_DIRECTIVE":
+        q = m.get("ownerQuote") or {}
+        if not (q.get("verbatim") and q.get("timeLocal") and q.get("heardBy") == m["from"]):
+            errs.append("DIRECTIVE_NEEDS_OWNER_QUOTE: verbatim words, local time, heardBy == from (the relay heard it live)")
+        if not m.get("deadlineUtc"):
+            errs.append("DIRECTIVE_NEEDS_DEADLINE")
+        if "Owner" in m["to"] or not m["to"]:
+            errs.append("DIRECTIVE_TO_WORKERS_ONLY")
+    if m.get("outcome") and t != "ACK":
+        errs.append("OUTCOME_ONLY_ON_ACK")
+    if m.get("outcome") == "REFUSED" and not m.get("reasonCodes"):
+        errs.append("REFUSED_NEEDS_REASON_CODES")
     if not os.path.basename(path).startswith(m["messageId"]):
         errs.append("FILENAME_MUST_START_WITH_MESSAGE_ID")
     if files_dir:

@@ -36,7 +36,8 @@
     "SOURCE_DELIVERY",
     "ACK",
     "STALL",
-    "DECISION_RECORDED"
+    "DECISION_RECORDED",
+    "OWNER_DIRECTIVE"
    ]
   },
   "from": {
@@ -120,10 +121,49 @@
   },
   "summary": {
    "type": "string",
-   "maxLength": 600
+   "maxLength": 1500
   },
   "needsAck": {
    "type": "boolean"
+  },
+  "ownerQuote": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verbatim",
+    "timeLocal",
+    "heardBy"
+   ],
+   "properties": {
+    "verbatim": {
+     "type": "string",
+     "minLength": 1
+    },
+    "timeLocal": {
+     "type": "string"
+    },
+    "heardBy": {
+     "enum": [
+      "Claude",
+      "ChatGPT",
+      "Antigravity"
+     ]
+    },
+    "decisionRef": {
+     "type": "string"
+    }
+   }
+  },
+  "deadlineUtc": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "outcome": {
+   "enum": [
+    "DONE",
+    "STARTED",
+    "REFUSED"
+   ]
   }
  }
 }

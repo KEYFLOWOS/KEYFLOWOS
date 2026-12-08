@@ -171,6 +171,32 @@ def t_decision(d):
     return rc != 0 and "DECISION_NOT_RECORDED_LIVE" in out, "DECISION_NOT_RECORDED_LIVE raised"
 
 
+def directive(d, deadline, ack=False):
+    m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Antigravity-20200101T000000Z-001", "type": "OWNER_DIRECTIVE",
+         "from": "Antigravity", "to": ["Claude"], "timestampUtc": "2020-01-01T00:00:00Z", "inReplyTo": None, "refs": [],
+         "summary": "test", "needsAck": True, "deadlineUtc": deadline,
+         "ownerQuote": {"verbatim": "do x", "timeLocal": "2019-12-31 20:00", "heardBy": "Antigravity"}}
+    open(os.path.join(d, "messages", m["messageId"] + ".json"), "w").write(json.dumps(m))
+    if ack:
+        a = {"schema": m["schema"], "messageId": "MSG-Claude-20200101T010000Z-001", "type": "ACK", "from": "Claude", "to": ["Antigravity"],
+             "timestampUtc": "2020-01-01T01:00:00Z", "inReplyTo": m["messageId"], "refs": [], "summary": "done", "needsAck": False, "outcome": "DONE"}
+        open(os.path.join(d, "messages", "PEER-" + a["messageId"] + ".json"), "w").write(json.dumps(a))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc, out
+
+
+@case("Owner directive relayed but never answered past its deadline: rejected")
+def t_directive_unanswered(d):
+    rc, out = directive(d, "2020-01-01T02:00:00Z")
+    return rc != 0 and "DIRECTIVE_UNANSWERED" in out, "DIRECTIVE_UNANSWERED raised"
+
+
+@case("Control: owner directive answered with an outcome: accepted")
+def t_directive_answered(d):
+    rc, out = directive(d, "2020-01-01T02:00:00Z", ack=True)
+    return "DIRECTIVE_UNANSWERED" not in out, "no DIRECTIVE_UNANSWERED"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):

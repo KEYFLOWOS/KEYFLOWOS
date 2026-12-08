@@ -7,6 +7,8 @@ Checks (all plain code, no judgement):
   5. Every owner-decision file in decisions/ names who recorded it and says it was recorded live (never by an unattended run).
   6. Every REVIEW_REQUEST in the outbox older than the stale limit without a matching REVIEW_RESULT/STALL on the
      branch is reported (warning only: peers may answer on Drive before Claude mirrors it).
+  7. Every OWNER_DIRECTIVE on the branch (from any worker) must have, from each worker it addresses, an ACK with
+     inReplyTo = the directive and an outcome (DONE / STARTED / REFUSED). Past deadlineUtc without one: FAIL.
 usage: python3 tools/check_orchestration.py [--strict-stale]"""
 import glob, hashlib, json, os, sys, datetime
 
@@ -75,6 +77,26 @@ for e in ents:
     age = (now - t).total_seconds() / 3600
     if age > 3:
         warns.append(f"REVIEW_STALE {e['messageId']} to {e.get('to')} open {age:.1f} h")
+
+acks = {}
+for f in glob.glob(J("messages", "*.json")):
+    m = json.load(open(f))
+    if m.get("type") == "ACK" and m.get("outcome") and m.get("inReplyTo"):
+        acks.setdefault(m["inReplyTo"], set()).add(m.get("from"))
+for f in sorted(glob.glob(J("messages", "*.json"))):
+    m = json.load(open(f))
+    if m.get("type") != "OWNER_DIRECTIVE":
+        continue
+    try:
+        dl = datetime.datetime.strptime(m["deadlineUtc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    except (KeyError, ValueError):
+        errs.append(f"DIRECTIVE_BAD_DEADLINE {m.get('messageId')}")
+        continue
+    missing = [w for w in m.get("to", []) if w not in acks.get(m["messageId"], set())]
+    if missing and now > dl:
+        errs.append(f"DIRECTIVE_UNANSWERED {m['messageId']} by {missing} (deadline {m['deadlineUtc']})")
+    elif missing:
+        warns.append(f"DIRECTIVE_OPEN {m['messageId']} awaiting {missing} until {m['deadlineUtc']}")
 
 for w in warns:
     print("WARN", w)
