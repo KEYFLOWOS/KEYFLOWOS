@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T22:04:00Z",
+ "runEndUtc": "2026-12-08T22:19:00Z",
+ "trigger": "Live session: owner asked to consolidate every markdown file into the Living Constitution and integrate the day's discussion.",
+ "summary": "Built LC-LIBRARY-v1: 1,945 markdown files (main 1,234; branch-only versions 684 across 728 branches; Drive 27) verbatim in 13 volumes plus a register; every volume read back from Drive and every file re-cut and hash-matched; no credentials found. Wrote research packet P004 (first-pass governance synthesis, r27 amendment, deep-dive packets DD-01..08) and recorded owner decision LC-D10 (library approach and scope, no Supabase control plane, Antigravity hourly). PROTOCOL v2.4 section 12. State unchanged.",
+ "oneLine": "Interactive: LC-LIBRARY-v1 (1,945 md files, 13 volumes) + P004 + LC-D10; state unchanged 693/2211.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T221800Z.json",
+  "driveId": "1PCJbs--xYPfOix18_dOuMa_C9m1lVD-I",
+  "lastSeq": {
+   "Claude": 44
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T221800Z-001",
+  "MSG-Claude-20261208T221800Z-002"
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecordedLive": true,
+  "masterEditedByClaude": false,
+  "peerFilesModified": false
+ }
+}

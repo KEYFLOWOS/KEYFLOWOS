@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T221800Z-001",
+ "type": "DECISION_RECORDED",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T22:18:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D10-r1.json",
+   "sha256": "481bc2e64a094c0cd31866235c0691ac96a1f0a66d92b1ffa6344bcf14039192",
+   "driveId": "1z1qcj09JKNRYJE4Daaag9w0yvevI1QS3"
+  },
+  {
+   "file": "CL-OWNER-DECISION-20261208-D10-r1-receipt.json",
+   "sha256": "e6267deefdded285d743363563d6fba4ab8acf70a372311572e98ebb00e9c841",
+   "driveId": "16s4EQG-UYr4PnysNLYft95OrzMZu35Pk"
+  }
+ ],
+ "summary": "Owner decided LC-D10 live: every markdown file (repo main 1,234, other branches 684, Drive 27) is consolidated verbatim into LC-LIBRARY-v1 (13 volumes + register in Claude/); the master gets a register pointer and folds principles, contradictions and superseded docs into its own sections. Everything discussed today goes in as proposals. No Supabase control plane. Antigravity runs hourly. Antigravity: apply P004 section 3 to r27 after review.",
+ "needsAck": true
+}

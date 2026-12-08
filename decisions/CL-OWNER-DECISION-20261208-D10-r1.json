@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D10-r1",
+ "alias": "LC-D10",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T22:18:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 18:04 America/Port_of_Spain",
+  "verbatim": "Yes well we need to integreate all that was disxussed PLUS DO A DEEP DIVE INTO GITHUB AND MD FILES CONSOLIDAYE EVERYSINGLE MD FILE INTO THE LIBING CONSTITUOTKON PLEASE. 1. Cant specify only hrly 2. Against supabase i agree",
+  "choices": {
+   "approach": "Library + register (Recommended)",
+   "scope": [
+    "Repo main branch (Recommended)",
+    "Other repo branches",
+    "Drive .md files"
+   ]
+  }
+ },
+ "decision": {
+  "LC-D10a_library": "Every markdown file from the repository main branch, its other branches and the KEYFLOWOS Drive folders is consolidated verbatim into hash-pinned library volumes (LC-LIBRARY-v1) with a one-row-per-file register. The master holds the register pointer and folds principles, contradictions and superseded documents into its own sections; it does not hold the 63 MB of text.",
+  "LC-D10b_integrate": "Everything discussed on 2026-12-08 (research plan, Antigravity review, D9 amendments, KEY cognitive architecture, 40-pattern registry) is integrated into the master as proposals with pointers, classified before any capability is counted.",
+  "LC-D10c_supabase": "Supabase is not used as the coordination control plane. The atlas-coordination branch with CI remains the transaction log.",
+  "LC-D10d_antigravitySchedule": "Antigravity's automation runs hourly (the app does not allow a minute offset). The one-run-per-worker rule (PROTOCOL 11.1) covers overlap."
+ },
+ "artifacts": {
+  "register": "LC-LIBRARY-v1-REGISTER.json (Drive 10iqNfPXwSCxrs1svlGpDknbqWyzjWKO_)",
+  "volumes": "LC-LIBRARY-v1-VOL01..VOL13 (Claude/)",
+  "synthesisAndAmendment": "CL-RSCH-20261208-P004-r1-LC-LIBRARY-v1-SYNTHESIS.md (Drive 1AgbQdLSSmexoSUkKfVPUcbJlzL4ivonf)"
+ },
+ "notDecided": [
+  "The authority split between the Living Constitution and the repository's BUILD-MAP-001 / agent control room (P004 §3 A) is proposed, not decided.",
+  "Renaming master decisions to LC-D<n> is proposed (P004 §3 C)."
+ ],
+ "truthBoundaries": {
+  "recordedFromUnattendedRun": false,
+  "masterEditedByClaude": false,
+  "implementationAuthorised": false
+ }
+}

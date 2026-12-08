@@ -1,0 +1,118 @@
+{
+ "schema": "peopleworks.lc-library.pointer.v1",
+ "libraryId": "LC-LIBRARY-v1",
+ "repoMain": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "counts": {
+  "files": 1945,
+  "repoMain": 1234,
+  "repoBranch": 684,
+  "drive": 27,
+  "exactDuplicates": 4,
+  "masterRevisionsByPointer": 32
+ },
+ "volumes": [
+  {
+   "volume": "LC-LIBRARY-v1-VOL01-main.md",
+   "files": 619,
+   "bytes": 5890345,
+   "sha256": "db25887c370c91fb520d3b7b7bab815c305b0f2e2853bd903f00a0a1d17b7ca9",
+   "driveId": "12k-bCt6w_I4lBRh3_Rs59Ofk8N9zCugQ"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL02-main.md",
+   "files": 522,
+   "bytes": 5730782,
+   "sha256": "2c2848c98caadb2b9cdb7b955504f2f4885c75b1bde5f95ec5d8e25b1ad3581a",
+   "driveId": "1vV8GOsAMzNVlz3bV0NaLafEsda73IMYN"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL03-main.md",
+   "files": 93,
+   "bytes": 3887020,
+   "sha256": "659d610abc06cb96aa5ef3ede0114e01c6928d5896486add872e72eb69b1da45",
+   "driveId": "1spX4hMdA94N_DZ4o99TiH5Fug9RirVqa"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL04-drive.md",
+   "files": 27,
+   "bytes": 339721,
+   "sha256": "8add9afbc8c2ef1a1e8a79da702da8e4381e22bea27bacdadae4176a78129b74",
+   "driveId": "1u38jot08Z9oZUGLHJXwJ6hltCR9iq04C"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL05-branches.md",
+   "files": 297,
+   "bytes": 5765331,
+   "sha256": "1d8d2c79ab63456af277e716a217b48e509125155b95c016db97ba886e16d1a1",
+   "driveId": "1Al8CIRVaiq7G29JTvqaaLSlYM-FCraHu"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL06-branches.md",
+   "files": 20,
+   "bytes": 5889367,
+   "sha256": "0b9d8f66dc771f8ef24ab6b34e6214f877559f85ba113a8d43ae9ab96d979818",
+   "driveId": "1GXpow72AIGO-z1SAFxxicA-jnXtZJkeN"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL07-branches.md",
+   "files": 27,
+   "bytes": 5767276,
+   "sha256": "a47f1ba92e8587cb60e3a33a1ccaa2c6357f50b6eea6b12c4cc8fe7a7cad15a0",
+   "driveId": "1XhPC-QbY1JdeYKfUhrcZPfp1kCkFbzAj"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL08-branches.md",
+   "files": 17,
+   "bytes": 5724279,
+   "sha256": "49c1cb27d406efcb01d758c002180910202a7584425969f5c9ac44054488c381",
+   "driveId": "1u2K5Qbl7g5BEOodZA2QhsN5SxvNAKa_v"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL09-branches.md",
+   "files": 22,
+   "bytes": 5871123,
+   "sha256": "099f756e1055ddf9c65ace5c4a23509983b49f75841a7c52e2be011bffc22dd3",
+   "driveId": "1S-5w7A8kxePmb-DdvmLgwE01aQWGCW30"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL10-branches.md",
+   "files": 25,
+   "bytes": 5571952,
+   "sha256": "bbc538c4d2d498438de6c156daafcdc3eb839236c8db09387da68d83834a6de5",
+   "driveId": "17s0q5UB0DG3Hnou9qriS-NIVlrXCv7yW"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL11-branches.md",
+   "files": 106,
+   "bytes": 5746133,
+   "sha256": "3987b80c6cac42f4556dc6e7c6461ec2191d13208509cae5a41d7331d7ac1153",
+   "driveId": "1pSPSub4m4e5ql_1lZCQVBKQ4oRjwcb1h"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL12-branches.md",
+   "files": 156,
+   "bytes": 5922244,
+   "sha256": "470d54a19a4fb90239ac1e8bceb0e8e76133d7590fa6d680f92ed64e5b90930d",
+   "driveId": "1PxYxh0wi3UGvDrOi_VJpzdJmGW0d7eHg"
+  },
+  {
+   "volume": "LC-LIBRARY-v1-VOL13-branches.md",
+   "files": 14,
+   "bytes": 383227,
+   "sha256": "a032f85606c23bee9ec4eb66fded1f00de3f1b7141e2cef9712eaf97d3f6c3bf",
+   "driveId": "1gj64LlfQlH68StI6UR4XUNgCg5roQ97k"
+  }
+ ],
+ "register": {
+  "file": "LC-LIBRARY-v1-REGISTER.json",
+  "driveId": "10iqNfPXwSCxrs1svlGpDknbqWyzjWKO_",
+  "sha256": "59fc065fbbfa5f3f0e644b24a63bf33c7e480ae3f87da9b238f73cd49d57892a"
+ },
+ "synthesis": {
+  "file": "CL-RSCH-20261208-P004-r1-LC-LIBRARY-v1-SYNTHESIS.md",
+  "driveId": "1AgbQdLSSmexoSUkKfVPUcbJlzL4ivonf",
+  "sha256": "99b7887036926d59410297c2be5c04b2016119767e238fb4cd3e3f11790f9913"
+ },
+ "rebuild": "tools/build_library.py (paths are the builder's workspace; inputs: a markdown-only clone of main, all branch md blobs, Drive md downloads). A new build is LC-LIBRARY-v2; v1 is never overwritten.",
+ "authority": "Owner decision LC-D10 (CL-OWNER-DECISION-20261208-D10-r1)"
+}

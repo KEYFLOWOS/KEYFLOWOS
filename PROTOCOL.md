@@ -1,4 +1,4 @@
-# Atlas coordination protocol v2.3
+# Atlas coordination protocol v2.4
 
 Branch `atlas-coordination` of `KEYFLOWOS/KEYFLOWOS`. Orphan branch: it shares no history with `main`, and nothing here touches production code.
 
@@ -196,3 +196,11 @@ Atlas expansion 40%, independent review and correction 25%, Med Domain research 
 ### 11.5 Failure tests (CI, blocking)
 
 `tests/test_orchestration.py` proves, on every push, that the guards reject: double admission, a race on one ID, self-review, self-recording, tampered ledgers, reversal of unadmitted records, unauthorised re-admission, count disagreement, stale state, outbox gaps, unlisted messages, and owner decisions not recorded live. It also proves that the state rebuilds exactly from the ledgers and that a valid ledger is accepted. Scenarios that need live services (a worker going offline, Drive unavailable, a new worker joining) are run as drills, and their results are recorded in run logs.
+
+## 12. Living Constitution Library (owner decision LC-D10)
+
+- Every markdown file from the repository main branch, its other branches and the KEYFLOWOS Drive folders is kept verbatim in **LC-LIBRARY-v1** (13 hash-pinned volumes and a one-row-per-file register in `Claude/`). `library/LC-LIBRARY-v1.json` points to them with hashes.
+- The master holds the register pointer and folds principles, contradictions and superseded documents into its own sections. It does not copy the library's text.
+- Deep dives DD-01 to DD-08 (packet P004 section 4) are claimable research packets: two-key, outside the master, no atlas count, no code.
+- A rebuild is a new version (LC-LIBRARY-v2 and on); an earlier version is never overwritten.
+- No Supabase control plane (LC-D10). The branch with CI remains the transaction log.
