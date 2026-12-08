@@ -13,7 +13,8 @@
   "CL-ADMIT-20261208-A007-r1.json",
   "CL-ADMIT-20261208-A008-r1.json",
   "CG-ADMIT-20261208-A007-r1.json",
-  "CL-ADMIT-20261208-A009-r1.json"
+  "CL-ADMIT-20261208-A009-r1.json",
+  "AG-ADMIT-20261208-A001-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -23,21 +24,21 @@
   "idsAvailable": false
  },
  "admittedSinceBaseline": {
-  "total": 536,
-  "onet": 77,
+  "total": 559,
+  "onet": 100,
   "global": 459
  },
  "v1": {
-  "covered": 670,
+  "covered": 693,
   "denominator": 2211,
-  "percent": 30.303
+  "percent": 31.3433
  },
  "v2_withPairedNames": {
-  "covered": 774,
+  "covered": 800,
   "denominator": 2666,
-  "percent": 29.0323,
-  "pairedNamesCovered": 104,
-  "pairedNamesPending": 351
+  "percent": 30.0075,
+  "pairedNamesCovered": 107,
+  "pairedNamesPending": 348
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -137,6 +138,14 @@
    "admitted": 110,
    "reversed": 0,
    "declaredAfter": 670
+  },
+  {
+   "file": "AG-ADMIT-20261208-A001-r1.json",
+   "before": 670,
+   "after": 693,
+   "admitted": 23,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -156,6 +165,29 @@
   "15-2041.01",
   "15-2051.00",
   "15-2051.01",
+  "51-9011.00",
+  "51-9012.00",
+  "51-9021.00",
+  "51-9022.00",
+  "51-9023.00",
+  "51-9031.00",
+  "51-9032.00",
+  "51-9041.00",
+  "51-9051.00",
+  "51-9061.00",
+  "51-9071.00",
+  "51-9071.06",
+  "51-9081.00",
+  "51-9082.00",
+  "51-9083.00",
+  "51-9111.00",
+  "51-9123.00",
+  "51-9124.00",
+  "51-9141.00",
+  "51-9151.00",
+  "51-9161.00",
+  "51-9162.00",
+  "51-9191.00",
   "51-9192.00",
   "51-9193.00",
   "51-9194.00",
@@ -736,6 +768,7 @@
   "PW-DISC-762b346f1138ce40",
   "PW-DISC-7b8df44e6e0b7b81",
   "PW-DISC-7ca9dd7316ae2b50",
+  "PW-DISC-81ee952b0bcf0a5a",
   "PW-DISC-85723aadfd1e6b45",
   "PW-DISC-8842c5c5e22730a5",
   "PW-DISC-89498246e3411dda",
@@ -753,6 +786,7 @@
   "PW-DISC-a3397853833609d9",
   "PW-DISC-a4c8a1e4b809a4a9",
   "PW-DISC-adb602d3a23fd74f",
+  "PW-DISC-b0a8bd707051d082",
   "PW-DISC-b0e1a3444426c69e",
   "PW-DISC-b5dee6a7797a5e3f",
   "PW-DISC-b9457d3f639ac113",
@@ -767,6 +801,7 @@
   "PW-DISC-ccb699aecca47584",
   "PW-DISC-d84191339533863d",
   "PW-DISC-dacda9a9302ae0cf",
+  "PW-DISC-dd07d3448307297a",
   "PW-DISC-e005840d78c5b1fc",
   "PW-DISC-e55821fae6bad74c",
   "PW-DISC-e60fbb1e4dd6facd",

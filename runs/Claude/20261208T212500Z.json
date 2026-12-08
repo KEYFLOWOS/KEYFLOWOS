@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T21:19:00Z",
+ "runEndUtc": "2026-12-08T21:25:00Z",
+ "trigger": "Live session: owner asked for a check after setting up Antigravity's cloud automation.",
+ "summary": "Antigravity's first cloud runs (21:01Z, 21:09Z) recorded AG-ADMIT-20261208-A001-r1: 23 Claude O*NET IDs from B011-B019 with Antigravity's PASS as second key under PROTOCOL 4.5. Ledger hash verified against its receipt and appended to MANIFEST; replay 0 errors. v1 670->693/2211, v2 774->800/2666, paired 104->107. Antigravity's messages, review files and the D8 v3 eval delivery are left for the 21:40Z scheduled run to mirror, ACK and install.",
+ "oneLine": "Interactive: AG-ADMIT-A001 (+23) into manifest; v1 693/2211, v2 800/2666.",
+ "cursorAfter": {
+  "note": "No message sent and no cursor change; the scheduled run owns inbox processing."
+ },
+ "filesWritten": [
+  {
+   "file": "CL-STATE-20261208T212500Z.json",
+   "sha256": "ee9675cb410f4b65cb2e18c1a1f1c59ffd4131478e2b6370f5aac85f6f7495cc",
+   "where": "Drive Claude/ 1_zWCNorRZy1OQWwzlpRBpD-ZKIGK0EKZ"
+  }
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false
+ }
+}

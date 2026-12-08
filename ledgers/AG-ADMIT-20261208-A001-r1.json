@@ -1,0 +1,654 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261208-A001-r1",
+  "ledgerSequence": "A001",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-08T21:01:00Z",
+  "authority": "D1 two-key; PROTOCOL v2.2 sec 4 & sec 4.5 (3h stale-review re-route to Antigravity; Claude is author of CL-ONET B011..B019; Antigravity PASS is the second key)",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+  "exactIdCount": 23,
+  "exactIdList": [
+    "51-9191.00",
+    "51-9162.00",
+    "51-9161.00",
+    "51-9151.00",
+    "51-9141.00",
+    "51-9124.00",
+    "51-9123.00",
+    "51-9111.00",
+    "51-9083.00",
+    "51-9082.00",
+    "51-9081.00",
+    "51-9071.06",
+    "51-9071.00",
+    "51-9061.00",
+    "51-9051.00",
+    "51-9041.00",
+    "51-9032.00",
+    "51-9031.00",
+    "51-9023.00",
+    "51-9022.00",
+    "51-9021.00",
+    "51-9012.00",
+    "51-9011.00"
+  ],
+  "admitted": [
+    {
+      "id": "51-9191.00",
+      "title": "Adhesive Bonding Machine Operators and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B011-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B011-r1.json",
+      "authorPayloadSha256": "c0fc6bbf36724b4d7e4a44d9b61b4afea8b8fda1caa4929b3ac36f26a8c1128c",
+      "authorPayloadDriveFileId": "1Fm1wccxTATbYdGeI851ZJln-aiEE6hPG",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B011-r1-receipt.json",
+          "sha256": "d9bede3fffe2f5d80384a5a1ae9014ca9d889f977dd4af984939c24ed434c5a7",
+          "driveFileId": "1d8a6e0Vx2wS0MtmLUij2qeKvz6taEDGD",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9162.00",
+      "title": "Computer Numerically Controlled Tool Programmers",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B011-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B011-r1.json",
+      "authorPayloadSha256": "c0fc6bbf36724b4d7e4a44d9b61b4afea8b8fda1caa4929b3ac36f26a8c1128c",
+      "authorPayloadDriveFileId": "1Fm1wccxTATbYdGeI851ZJln-aiEE6hPG",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B011-r1-receipt.json",
+          "sha256": "d9bede3fffe2f5d80384a5a1ae9014ca9d889f977dd4af984939c24ed434c5a7",
+          "driveFileId": "1d8a6e0Vx2wS0MtmLUij2qeKvz6taEDGD",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9161.00",
+      "title": "Computer Numerically Controlled Tool Operators",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B012-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B012-r1.json",
+      "authorPayloadSha256": "f56a32384928792e44cfca4dd35c2ec957fc4423ac7ef48d8ad290140fc41306",
+      "authorPayloadDriveFileId": "1q_q16tEpkFbwds40EesePoH2Cd0ck_V4",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B012-r1-receipt.json",
+          "sha256": "cdebbf46bbf3b450446c93cf1352d5c35416ef0f31d6992381fb889f2dac26cd",
+          "driveFileId": "1-j-1LJIDi8JoBZdFCQCJk0LVUoXLFv_A",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9151.00",
+      "title": "Photographic Process Workers and Processing Machine Operators",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B012-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B012-r1.json",
+      "authorPayloadSha256": "f56a32384928792e44cfca4dd35c2ec957fc4423ac7ef48d8ad290140fc41306",
+      "authorPayloadDriveFileId": "1q_q16tEpkFbwds40EesePoH2Cd0ck_V4",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B012-r1-receipt.json",
+          "sha256": "cdebbf46bbf3b450446c93cf1352d5c35416ef0f31d6992381fb889f2dac26cd",
+          "driveFileId": "1-j-1LJIDi8JoBZdFCQCJk0LVUoXLFv_A",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9141.00",
+      "title": "Semiconductor Processing Technicians",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B013-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B013-r1.json",
+      "authorPayloadSha256": "be0ea99649807a3fa24c0be1ae30141f71a2bb7e8b7cfee2af7f1be92f1b26d8",
+      "authorPayloadDriveFileId": "1DNhK_V8dMEN6x4jAHLh6KGFpe0-5XJB6",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B013-r1-receipt.json",
+          "sha256": "c7c28253c88dbafb74c1ecfc84500f96927b22167ea721da5f199edeedb5b6a1",
+          "driveFileId": "1KQiXMc-Fb2x6-LOPf1ev6jCE8l6p_-nl",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9124.00",
+      "title": "Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B013-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B013-r1.json",
+      "authorPayloadSha256": "be0ea99649807a3fa24c0be1ae30141f71a2bb7e8b7cfee2af7f1be92f1b26d8",
+      "authorPayloadDriveFileId": "1DNhK_V8dMEN6x4jAHLh6KGFpe0-5XJB6",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B013-r1-receipt.json",
+          "sha256": "c7c28253c88dbafb74c1ecfc84500f96927b22167ea721da5f199edeedb5b6a1",
+          "driveFileId": "1KQiXMc-Fb2x6-LOPf1ev6jCE8l6p_-nl",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9123.00",
+      "title": "Painting, Coating, and Decorating Workers",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B014-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B014-r1.json",
+      "authorPayloadSha256": "c377f9c5ca75d6ab2cccb9b6c15f3ef246510636881033d8d03c56ab1e497dfc",
+      "authorPayloadDriveFileId": "1CSvhVo1KI2RmFey7rPEvJKdkECjz6tW7",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B014-r1-receipt.json",
+          "sha256": "fefb03ff3b9c634625fd80f6c460c5d68244a6bfb96ad71f96add47a76b8850b",
+          "driveFileId": "1QS92dIQNEgscaaL2nYkqTrdR40_la9WR",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9111.00",
+      "title": "Packaging and Filling Machine Operators and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B014-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B014-r1.json",
+      "authorPayloadSha256": "c377f9c5ca75d6ab2cccb9b6c15f3ef246510636881033d8d03c56ab1e497dfc",
+      "authorPayloadDriveFileId": "1CSvhVo1KI2RmFey7rPEvJKdkECjz6tW7",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B014-r1-receipt.json",
+          "sha256": "fefb03ff3b9c634625fd80f6c460c5d68244a6bfb96ad71f96add47a76b8850b",
+          "driveFileId": "1QS92dIQNEgscaaL2nYkqTrdR40_la9WR",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9083.00",
+      "title": "Ophthalmic Laboratory Technicians",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B015-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B015-r1.json",
+      "authorPayloadSha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+      "authorPayloadDriveFileId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B015-r1-receipt.json",
+          "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+          "driveFileId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9082.00",
+      "title": "Medical Appliance Technicians",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B015-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B015-r1.json",
+      "authorPayloadSha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+      "authorPayloadDriveFileId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B015-r1-receipt.json",
+          "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+          "driveFileId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9081.00",
+      "title": "Dental Laboratory Technicians",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B015-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B015-r1.json",
+      "authorPayloadSha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+      "authorPayloadDriveFileId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B015-r1-receipt.json",
+          "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+          "driveFileId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9071.06",
+      "title": "Gem and Diamond Workers",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B015-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B015-r1.json",
+      "authorPayloadSha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+      "authorPayloadDriveFileId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B015-r1-receipt.json",
+          "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+          "driveFileId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9071.00",
+      "title": "Jewelers and Precious Stone and Metal Workers",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B015-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B015-r1.json",
+      "authorPayloadSha256": "ef6980370898cb8b350521aff3aebba4c6d211305212ec710a8e64e9bda1e607",
+      "authorPayloadDriveFileId": "1eEt98PkH-mKrhxRX2RvtJfvJv5nX6WH8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B015-r1-receipt.json",
+          "sha256": "06bcfb9f86f75d62bddf573c16ed3c9a700f468377afa909537ed8a1b78ab1fa",
+          "driveFileId": "199pW6FlzkXblJswlHdcmxfi8b_aNY0w7",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9061.00",
+      "title": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B016-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B016-r1.json",
+      "authorPayloadSha256": "e1ea51695e848b712299bf59204c114f462d3941bc29ca26867ee4eb33e15039",
+      "authorPayloadDriveFileId": "1H8PCRL1Q7pwK-dL1iz1Hc9qljPbxAyOT",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B016-r1-receipt.json",
+          "sha256": "a1a5eb4a63c0a392eeb3d7ba24ab16a21ab78852d5761790db1efdcc49a8fe41",
+          "driveFileId": "1eDSbtgPZabaSnSFceKq40NQ20Waz5tKv",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9051.00",
+      "title": "Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B016-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B016-r1.json",
+      "authorPayloadSha256": "e1ea51695e848b712299bf59204c114f462d3941bc29ca26867ee4eb33e15039",
+      "authorPayloadDriveFileId": "1H8PCRL1Q7pwK-dL1iz1Hc9qljPbxAyOT",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B016-r1-receipt.json",
+          "sha256": "a1a5eb4a63c0a392eeb3d7ba24ab16a21ab78852d5761790db1efdcc49a8fe41",
+          "driveFileId": "1eDSbtgPZabaSnSFceKq40NQ20Waz5tKv",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9041.00",
+      "title": "Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B016-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B016-r1.json",
+      "authorPayloadSha256": "e1ea51695e848b712299bf59204c114f462d3941bc29ca26867ee4eb33e15039",
+      "authorPayloadDriveFileId": "1H8PCRL1Q7pwK-dL1iz1Hc9qljPbxAyOT",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B016-r1-receipt.json",
+          "sha256": "a1a5eb4a63c0a392eeb3d7ba24ab16a21ab78852d5761790db1efdcc49a8fe41",
+          "driveFileId": "1eDSbtgPZabaSnSFceKq40NQ20Waz5tKv",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9032.00",
+      "title": "Cutting and Slicing Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B017-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B017-r1.json",
+      "authorPayloadSha256": "2589e87bf253de2e4d1d98d8a95dbf0c95116e2cfe919f00b870ac497791ddf5",
+      "authorPayloadDriveFileId": "1HKJQPb1IVxJTj4eYLQQGHHEdNYI8Qxjk",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B017-r1-receipt.json",
+          "sha256": "8784b1503a0ff8606fd4cd4186cf51dbf58580a9ecfd78480f9e50d9ccbb389a",
+          "driveFileId": "1RyaLrEuENx2IRgKq7knXCfbGmy5cnMfa",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9031.00",
+      "title": "Cutters and Trimmers, Hand",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B017-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B017-r1.json",
+      "authorPayloadSha256": "2589e87bf253de2e4d1d98d8a95dbf0c95116e2cfe919f00b870ac497791ddf5",
+      "authorPayloadDriveFileId": "1HKJQPb1IVxJTj4eYLQQGHHEdNYI8Qxjk",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B017-r1-receipt.json",
+          "sha256": "8784b1503a0ff8606fd4cd4186cf51dbf58580a9ecfd78480f9e50d9ccbb389a",
+          "driveFileId": "1RyaLrEuENx2IRgKq7knXCfbGmy5cnMfa",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9023.00",
+      "title": "Mixing and Blending Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B017-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B017-r1.json",
+      "authorPayloadSha256": "2589e87bf253de2e4d1d98d8a95dbf0c95116e2cfe919f00b870ac497791ddf5",
+      "authorPayloadDriveFileId": "1HKJQPb1IVxJTj4eYLQQGHHEdNYI8Qxjk",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B017-r1-receipt.json",
+          "sha256": "8784b1503a0ff8606fd4cd4186cf51dbf58580a9ecfd78480f9e50d9ccbb389a",
+          "driveFileId": "1RyaLrEuENx2IRgKq7knXCfbGmy5cnMfa",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9022.00",
+      "title": "Grinding and Polishing Workers, Hand",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B018-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B018-r1.json",
+      "authorPayloadSha256": "fbbadb78ba05ae3e0636586075df4e7c860661b39ea9d725e44ea6269a532ba2",
+      "authorPayloadDriveFileId": "1cnwx0JhSk8-JYeEpRKmIRNd7H4DRz8BK",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B018-r1-receipt.json",
+          "sha256": "b79fb7dee9417b3562c9d6dfc85b4d6d9b07ae9784358d4413d90e345cf75a1d",
+          "driveFileId": "1f550nqhtkmeXheZEPNt0cv-8pi_0y_kz",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9021.00",
+      "title": "Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B018-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B018-r1.json",
+      "authorPayloadSha256": "fbbadb78ba05ae3e0636586075df4e7c860661b39ea9d725e44ea6269a532ba2",
+      "authorPayloadDriveFileId": "1cnwx0JhSk8-JYeEpRKmIRNd7H4DRz8BK",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B018-r1-receipt.json",
+          "sha256": "b79fb7dee9417b3562c9d6dfc85b4d6d9b07ae9784358d4413d90e345cf75a1d",
+          "driveFileId": "1f550nqhtkmeXheZEPNt0cv-8pi_0y_kz",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9012.00",
+      "title": "Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B019-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B019-r1.json",
+      "authorPayloadSha256": "9722b817762bfb7245453a5de12fbad8d38473abb931f8b29e8fbcd40020b978",
+      "authorPayloadDriveFileId": "1m1ZAwCAJcJZ57pKRh7v6BdkT2XVF4HSu",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B019-r1-receipt.json",
+          "sha256": "26a46e9d17fbbd323dd249f7c9d64c667d25f6915f0854c02651334a18d98dcd",
+          "driveFileId": "1rcq83W8o55I5eOZdqSQb1BzZUmiZs2j0",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "51-9011.00",
+      "title": "Chemical Equipment Operators and Tenders",
+      "lane": "ONET_31.0",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B019-r1",
+      "authorPayloadFile": "CL-ONET-20261208-B019-r1.json",
+      "authorPayloadSha256": "9722b817762bfb7245453a5de12fbad8d38473abb931f8b29e8fbcd40020b978",
+      "authorPayloadDriveFileId": "1m1ZAwCAJcJZ57pKRh7v6BdkT2XVF4HSu",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B019-r1-receipt.json",
+          "sha256": "26a46e9d17fbbd323dd249f7c9d64c667d25f6915f0854c02651334a18d98dcd",
+          "driveFileId": "1rcq83W8o55I5eOZdqSQb1BzZUmiZs2j0",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "reviewFile": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1.json",
+          "receipt": "AG-REVIEW-20261208-CL-ONET-B011-B019-r1-receipt.json",
+          "sha256": "5f134790da340d577a1f3c16beefde4ef218e20567935b29b0fc11be07194a6d",
+          "driveFileId": "1QAre_MtmRumcIpgVqYhTsX7Jv_0ERSHP",
+          "result": "PASS"
+        }
+      }
+    }
+  ],
+  "held": [],
+  "reversed": [],
+  "stateBefore": {
+    "source": "CL-STATE-20261208T125500Z.json",
+    "sha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab",
+    "driveFileId": "1FIj6WmLceDQyc94ZC2nDUjmwGPl2Ki9z",
+    "v1": "670/2211 (30.303%)",
+    "v2": "774/2666 (29.0323%)"
+  },
+  "stateAfter": "PENDING_DETERMINISTIC_REPLAY_BY_MANIFEST_WRITER; no cumulative count declared",
+  "truthBoundaries": {
+    "selfAdmitted": false,
+    "selfAdmission": false,
+    "legalGateVerdictsUsed": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}
