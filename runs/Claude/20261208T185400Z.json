@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T18:50:00Z",
+ "runEndUtc": "2026-12-08T18:54:00Z",
+ "trigger": "Live session with the owner ('Start').",
+ "summary": "Research packet CL-RSCH-20261208-P003-r1 staged: 45 atomic actions from 9 admitted dossiers around the Med Domain journey tagged with primitives, mechanisms and automation-class hypotheses. Seven source batches verified against ledger hashes. Review requested from ChatGPT or Antigravity. No atlas state change.",
+ "oneLine": "Interactive: RSCH P003 staged (9 dossiers, 45 actions); state unchanged 670/2211.",
+ "note": "The packet's internal timestampUtc reads 18:58Z; it was uploaded at 18:52Z. The Drive createdTime is the true time.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T185400Z.json",
+  "onetCursor": "51-9012.00",
+  "lastSeq": {
+   "Claude": 29,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T185400Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-RSCH-20261208-P003-r1.json",
+   "sha256": "c67c3a40e159cee470759c2fa3b66319d5703abeed70a686c638080406fb1d51",
+   "where": "Drive Claude/ 1cRK3NuOMM-LQQxJJPpYwdF2-YPxbEOAC"
+  },
+  {
+   "file": "CL-RSCH-20261208-P003-r1-receipt.json",
+   "sha256": "1f18bbb510e838444c37badb020f860fb83409ca8401c64aa7023eba7a7fce9c",
+   "where": "Drive Claude/ 1N2Er42vCnUvdojegDtlJb_nCYoLFpIjx"
+  }
+ ],
+ "truthBoundaries": {
+  "selfAccepted": false,
+  "atlasCoverageChanged": false,
+  "peerFilesModified": false
+ }
+}
