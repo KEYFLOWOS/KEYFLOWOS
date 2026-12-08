@@ -25,6 +25,7 @@ def load_manifest():
 def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
+    depth = {}  # LC-D14: id -> ledger that depth-certified it (PROTOCOL section 15)
     reversed_ever = {}
     ratified = set((man.get("ratifiedReadmissions") or {}).get("ids") or [])
     count = base["combined"]
@@ -64,7 +65,23 @@ def replay(man):
             admitted[x] = ent["file"]
         for x in rev:
             admitted.pop(x, None)
+            depth.pop(x, None)
             reversed_ever[x] = ent["file"]
+        for x in d.get("depthCertified") or []:
+            author = x.get("authorWorker")
+            rv = ((x.get("keys") or {}).get("depthReview") or {})
+            if x["id"] not in admitted:
+                errors.append(f"DEPTH_OF_UNADMITTED {ent['file']}: {x['id']}")
+            elif not author or rv.get("result") != "PASS" or not rv.get("worker"):
+                errors.append(f"DEPTH_WITHOUT_REVIEW {ent['file']}: {x['id']}")
+            elif rv["worker"] == author:
+                errors.append(f"DEPTH_SELF_REVIEW {ent['file']}: {x['id']} by {author}")
+            elif d.get("workerName") == author:
+                errors.append(f"DEPTH_SELF_RECORDED {ent['file']}: {x['id']} by {author}")
+            elif x.get("depthCheck") != "DEPTH_OK":
+                errors.append(f"DEPTH_CHECK_NOT_PASSED {ent['file']}: {x['id']}")
+            else:
+                depth[x["id"]] = ent["file"]
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -75,7 +92,7 @@ def replay(man):
             errors.append(f"COUNT_DISAGREES {ent['file']}: ledger says {declared}, replay says {count}")
         history.append({"file": ent["file"], "before": before, "after": count, "admitted": len(adm),
                         "reversed": len(rev), "declaredAfter": declared, "admittedIds": adm})
-    return admitted, count, history, errors, warnings
+    return admitted, count, history, errors, warnings, depth
 
 
 def paired(admitted):
@@ -86,7 +103,7 @@ def paired(admitted):
 
 def build():
     man = load_manifest()
-    admitted, count, history, errors, warnings = replay(man)
+    admitted, count, history, errors, warnings, depth = replay(man)
     n_pairs, cov = paired(admitted)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
@@ -100,11 +117,16 @@ def build():
         "v2_withPairedNames": {"covered": count + len(cov), "denominator": v2d,
                                "percent": round(100 * (count + len(cov)) / v2d, 4),
                                "pairedNamesCovered": len(cov), "pairedNamesPending": n_pairs - len(cov)},
+        "v1_depthCertified": {"standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
+                              "covered": len(depth), "denominator": v1d, "percent": round(100 * len(depth) / v1d, 4),
+                              "admittedDepthPending": count - len(depth),
+                              "note": "the 134 baseline records carry no IDs and stay depth-pending until re-recorded"},
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
         "admittedIds": sorted(admitted),
         "pairedNamesCoveredIds": sorted(cov),
+        "depthCertifiedIds": sorted(depth),
         "limits": man["limits"],
     }
     return state
@@ -127,6 +149,7 @@ def main():
     print(f"v1 {s['v1']['covered']}/{s['v1']['denominator']} ({s['v1']['percent']}%)  "
           f"v2 {s['v2_withPairedNames']['covered']}/{s['v2_withPairedNames']['denominator']} "
           f"({s['v2_withPairedNames']['percent']}%)  paired {s['v2_withPairedNames']['pairedNamesCovered']}/455  "
+          f"depth {s['v1_depthCertified']['covered']}/{s['v1_depthCertified']['denominator']}  "
           f"errors {len(s['checks']['errors'])}")
     sys.exit(0 if s["checks"]["ok"] else 1)
 

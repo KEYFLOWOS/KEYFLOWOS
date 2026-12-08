@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D14-r1",
+ "alias": "LC-D14",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T23:20:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 19:09-19:12 America/Port_of_Spain",
+  "verbatim": "So these dossiers have to be comprehnesive and deep enough for the next steps",
+  "choices": {
+   "standard": "Yes, required to count (Recommended)",
+   "order": "Med Domain and HVAC jobs first (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D14a_standard": "A dossier counts only when it meets the depth standard (PROTOCOL section 15): job-specific journey with decisions and branches; job-specific states per duty group; O*NET importance and frequency for every task; an automation call per task (AUTOMATE, ASSIST, HUMAN_ONLY) with a reason; sourced tools/technology, skills and knowledge; the records the job creates and uses; measures; and a Trinidad and Tobago note. tools/depth_check.py must pass and a non-author reviewer must pass the depth review.",
+  "LC-D14b_order": "Deepen the occupations the Med Domain and Continental HVAC pilots need first (scope CL-PILOT-DEPTH-PRIORITY-20261208-r1, 27 occupations, crosswalk pending peer review), then the rest.",
+  "LC-D14c_counting": "Breadth admission is unchanged and still recorded, but the headline is the depth-certified count (state v1_depthCertified). Records admitted before this decision are 'admitted, depth pending' and are not reversed. Progress reports show breadth and depth side by side.",
+  "LC-D14d_sources": "The missing O*NET 31.0 files (task ratings, tools and technology, skills, knowledge, work activities, work context) are acquired from the official pinned archive with receipts before depth authoring relies on them; no rating or element is typed from memory."
+ }
+}

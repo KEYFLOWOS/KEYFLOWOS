@@ -1,0 +1,433 @@
+{
+ "schema": "peopleworks.atlas.scope.v1",
+ "scopeId": "CL-PILOT-DEPTH-PRIORITY-20261208-r1",
+ "authority": "LC-D14b (owner: Med Domain and HVAC jobs first); D7 pilot order",
+ "status": "PROPOSED_CROSSWALK_PENDING_PEER_REVIEW",
+ "method": "Each pilot role in Living Constitution sections 40-41 (MD-R01..07, HVAC-R01..07) mapped by Claude to the nearest O*NET 31.0 occupations; MD-CLINICAL adds the home-care clinician occupations Med Domain dispatches (ROADMAP overlay MD, D-397). Titles verified against pinned occupation_data.csv. The mapping is a judgement and needs a second worker's review; a reviewer may add or drop codes with reasons.",
+ "roles": {
+  "MD-R01": [
+   {
+    "code": "43-4051.00",
+    "title": "Customer Service Representatives"
+   },
+   {
+    "code": "43-4171.00",
+    "title": "Receptionists and Information Clerks"
+   }
+  ],
+  "MD-R02": [
+   {
+    "code": "13-1041.00",
+    "title": "Compliance Officers"
+   },
+   {
+    "code": "43-4161.00",
+    "title": "Human Resources Assistants, Except Payroll and Timekeeping"
+   }
+  ],
+  "MD-R03": [
+   {
+    "code": "43-6013.00",
+    "title": "Medical Secretaries and Administrative Assistants"
+   },
+   {
+    "code": "31-9092.00",
+    "title": "Medical Assistants"
+   },
+   {
+    "code": "43-5032.00",
+    "title": "Dispatchers, Except Police, Fire, and Ambulance"
+   }
+  ],
+  "MD-R04": [
+   {
+    "code": "29-2072.00",
+    "title": "Medical Records Specialists"
+   },
+   {
+    "code": "13-1041.07",
+    "title": "Regulatory Affairs Specialists"
+   }
+  ],
+  "MD-R05": [
+   {
+    "code": "29-1141.00",
+    "title": "Registered Nurses"
+   },
+   {
+    "code": "11-9111.00",
+    "title": "Medical and Health Services Managers"
+   }
+  ],
+  "MD-R06": [
+   {
+    "code": "43-3021.00",
+    "title": "Billing and Posting Clerks"
+   },
+   {
+    "code": "43-3031.00",
+    "title": "Bookkeeping, Accounting, and Auditing Clerks"
+   },
+   {
+    "code": "13-2011.00",
+    "title": "Accountants and Auditors"
+   }
+  ],
+  "MD-R07": [
+   {
+    "code": "11-1021.00",
+    "title": "General and Operations Managers"
+   },
+   {
+    "code": "11-9111.00",
+    "title": "Medical and Health Services Managers"
+   }
+  ],
+  "MD-CLINICAL": [
+   {
+    "code": "31-1121.00",
+    "title": "Home Health Aides"
+   },
+   {
+    "code": "31-1122.00",
+    "title": "Personal Care Aides"
+   },
+   {
+    "code": "31-1131.00",
+    "title": "Nursing Assistants"
+   },
+   {
+    "code": "29-2061.00",
+    "title": "Licensed Practical and Licensed Vocational Nurses"
+   },
+   {
+    "code": "29-1123.00",
+    "title": "Physical Therapists"
+   },
+   {
+    "code": "29-1141.00",
+    "title": "Registered Nurses"
+   }
+  ],
+  "HVAC-R01": [
+   {
+    "code": "11-1021.00",
+    "title": "General and Operations Managers"
+   }
+  ],
+  "HVAC-R02": [
+   {
+    "code": "43-4051.00",
+    "title": "Customer Service Representatives"
+   },
+   {
+    "code": "43-5032.00",
+    "title": "Dispatchers, Except Police, Fire, and Ambulance"
+   }
+  ],
+  "HVAC-R03": [
+   {
+    "code": "13-1051.00",
+    "title": "Cost Estimators"
+   },
+   {
+    "code": "49-9021.00",
+    "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers"
+   }
+  ],
+  "HVAC-R04": [
+   {
+    "code": "49-9021.00",
+    "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers"
+   },
+   {
+    "code": "49-9098.00",
+    "title": "Helpers--Installation, Maintenance, and Repair Workers"
+   }
+  ],
+  "HVAC-R05": [
+   {
+    "code": "13-1023.00",
+    "title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products"
+   },
+   {
+    "code": "43-5071.00",
+    "title": "Shipping, Receiving, and Inventory Clerks"
+   },
+   {
+    "code": "53-7065.00",
+    "title": "Stockers and Order Fillers"
+   }
+  ],
+  "HVAC-R06": [
+   {
+    "code": "43-3021.00",
+    "title": "Billing and Posting Clerks"
+   },
+   {
+    "code": "43-3031.00",
+    "title": "Bookkeeping, Accounting, and Auditing Clerks"
+   }
+  ],
+  "HVAC-R07": [
+   {
+    "code": "49-1011.00",
+    "title": "First-Line Supervisors of Mechanics, Installers, and Repairers"
+   },
+   {
+    "code": "43-4051.00",
+    "title": "Customer Service Representatives"
+   }
+  ]
+ },
+ "depthOrder": [
+  {
+   "rank": 1,
+   "code": "43-4051.00",
+   "title": "Customer Service Representatives",
+   "pilots": [
+    "HVAC",
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 2,
+   "code": "43-4171.00",
+   "title": "Receptionists and Information Clerks",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 3,
+   "code": "13-1041.00",
+   "title": "Compliance Officers",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 4,
+   "code": "43-4161.00",
+   "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 5,
+   "code": "43-6013.00",
+   "title": "Medical Secretaries and Administrative Assistants",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 6,
+   "code": "31-9092.00",
+   "title": "Medical Assistants",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "ADMITTED"
+  },
+  {
+   "rank": 7,
+   "code": "43-5032.00",
+   "title": "Dispatchers, Except Police, Fire, and Ambulance",
+   "pilots": [
+    "HVAC",
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 8,
+   "code": "29-2072.00",
+   "title": "Medical Records Specialists",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "ADMITTED"
+  },
+  {
+   "rank": 9,
+   "code": "13-1041.07",
+   "title": "Regulatory Affairs Specialists",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 10,
+   "code": "29-1141.00",
+   "title": "Registered Nurses",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 11,
+   "code": "11-9111.00",
+   "title": "Medical and Health Services Managers",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 12,
+   "code": "43-3021.00",
+   "title": "Billing and Posting Clerks",
+   "pilots": [
+    "HVAC",
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 13,
+   "code": "43-3031.00",
+   "title": "Bookkeeping, Accounting, and Auditing Clerks",
+   "pilots": [
+    "HVAC",
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 14,
+   "code": "13-2011.00",
+   "title": "Accountants and Auditors",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 15,
+   "code": "11-1021.00",
+   "title": "General and Operations Managers",
+   "pilots": [
+    "HVAC",
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 16,
+   "code": "31-1121.00",
+   "title": "Home Health Aides",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 17,
+   "code": "31-1122.00",
+   "title": "Personal Care Aides",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 18,
+   "code": "31-1131.00",
+   "title": "Nursing Assistants",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 19,
+   "code": "29-2061.00",
+   "title": "Licensed Practical and Licensed Vocational Nurses",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 20,
+   "code": "29-1123.00",
+   "title": "Physical Therapists",
+   "pilots": [
+    "MD"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 21,
+   "code": "13-1051.00",
+   "title": "Cost Estimators",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 22,
+   "code": "49-9021.00",
+   "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 23,
+   "code": "49-9098.00",
+   "title": "Helpers--Installation, Maintenance, and Repair Workers",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 24,
+   "code": "13-1023.00",
+   "title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 25,
+   "code": "43-5071.00",
+   "title": "Shipping, Receiving, and Inventory Clerks",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 26,
+   "code": "53-7065.00",
+   "title": "Stockers and Order Fillers",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  },
+  {
+   "rank": 27,
+   "code": "49-1011.00",
+   "title": "First-Line Supervisors of Mechanics, Installers, and Repairers",
+   "pilots": [
+    "HVAC"
+   ],
+   "breadthStatus": "NOT_IN_LEDGERS (may be in the 134 ID-less baseline)"
+  }
+ ]
+}

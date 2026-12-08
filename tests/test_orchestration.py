@@ -197,6 +197,59 @@ def t_directive_answered(d):
     return "DIRECTIVE_UNANSWERED" not in out, "no DIRECTIVE_UNANSWERED"
 
 
+def deep_record():
+    tasks = {"1": {"importance": 4.2, "frequency": 5.1, "ratingRows": [10, 11], "automation": "ASSIST", "automationReason": "drafts, human signs"},
+             "2": {"ratingUnavailable": "no rating row", "automation": "HUMAN_ONLY", "automationReason": "hands-on"}}
+    j = [{"step": "Take the call"}, {"step": "Triage", "decision": "urgent?", "branches": ["same day", "book"]},
+         {"step": "Visit"}, {"step": "Fix or quote", "decision": "parts on van?", "branches": ["fix", "order"]}, {"step": "Invoice"}]
+    src = lambda n: [{"name": n, "elementId": "X.1", "sourceFile": "skills.csv"}]
+    return {"occupationId": "99-0001.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
+            "depth": {"journey": j, "dutyStates": {"G1": ["REQUESTED", "BOOKED", "ON_SITE", "DONE"]}, "tasks": tasks,
+                      "toolsTechnology": src("gauge"), "skills": src("repair"), "knowledge": src("mechanics"),
+                      "dataObjects": [{"name": "Job card", "createdBy": ["G1"], "fields": ["a", "b", "c"]},
+                                      {"name": "Invoice", "usedBy": ["G1"], "fields": ["a", "b", "c"]}],
+                      "measures": [{"name": "first-time fix", "definition": "x", "direction": "higher"},
+                                   {"name": "callback rate", "definition": "y", "direction": "lower"}],
+                      "ttNote": {"text": "TTBS rules", "status": "OPEN_QUESTION"}}}
+
+
+def depth_run(d, rec):
+    p = os.path.join(d, "dossier.json")
+    open(p, "w").write(json.dumps({"records": [rec]}))
+    return run(d, "tools/depth_check.py", p)
+
+
+@case("Control: a dossier meeting the depth standard passes depth_check")
+def t_depth_ok(d):
+    rc, out = depth_run(d, deep_record())
+    return rc == 0, out.strip()[:80]
+
+
+@case("Dossier with the generic template journey and states: depth_check rejects")
+def t_depth_template(d):
+    r = deep_record()
+    r["depth"]["journey"][0] = {"step": "Receive scoped work order or case and named accountable owner"}
+    r["depth"]["dutyStates"]["G1"] = ["INPUT_RECEIVED", "EVIDENCE_VALIDATED", "DRAFT_READY", "REVIEW_PENDING",
+                                      "APPROVED_FOR_AUTHORIZED_HANDOFF", "BLOCKED_OR_RECONCILE"]
+    rc, out = depth_run(d, r)
+    return rc != 0 and "D1_TEMPLATE_JOURNEY" in out and "D2_STATES" in out, "template journey and states rejected"
+
+
+@case("Depth certified by its own author: rejected in replay")
+def t_depth_self(d):
+    x = admitted_ids(d)[0]
+    add_ledger(d, "CG-DEPTH-TEST-A990-r1.json", {"workerName": "ChatGPT", "depthCertified": [
+        {"id": x, "authorWorker": "Antigravity", "depthCheck": "DEPTH_OK", "keys": {"depthReview": {"worker": "Antigravity", "result": "PASS"}}}]})
+    return "DEPTH_SELF_REVIEW" in replay_errors(d), "DEPTH_SELF_REVIEW raised"
+
+
+@case("Depth certified for a record never admitted: rejected in replay")
+def t_depth_unadmitted(d):
+    add_ledger(d, "CG-DEPTH-TEST-A989-r1.json", {"workerName": "ChatGPT", "depthCertified": [
+        {"id": "99-9999.89", "authorWorker": "Antigravity", "depthCheck": "DEPTH_OK", "keys": {"depthReview": {"worker": "Claude", "result": "PASS"}}}]})
+    return "DEPTH_OF_UNADMITTED" in replay_errors(d), "DEPTH_OF_UNADMITTED raised"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):

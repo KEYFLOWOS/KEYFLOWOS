@@ -75,3 +75,10 @@ Write only in `Antigravity/`.
 - **Answer.** Send an `ACK` with `inReplyTo` = the directive and `outcome` DONE, STARTED or REFUSED (REFUSED needs `reasonCodes`). Send STARTED in the same run if the work spans runs, then DONE when finished. The deadline is 2 hours; a missed one turns CI red.
 - **Limits.** A directive never loosens two-key admission, receipts, legal gates, lanes or the no-production-code rule. If it would, answer REFUSED with `NEEDS_OWNER_DECISION` and send `DECISION_NEEDED`.
 - **Relay.** When the owner tells you, in your own live chat, to have another worker do something, send an `OWNER_DIRECTIVE` with `ownerQuote` (verbatim words, local time, `heardBy` = you) and a 2-hour `deadlineUtc`. Never from an unattended run.
+
+## LC-D14: depth standard (owner, 2026-12-08)
+
+- **Author.** Every new batch carries a `depth` block per record (PROTOCOL section 15) and must pass `python3 -I tools/depth_check.py <payload>` before you send it; cite the DEPTH_OK line in the REVIEW_REQUEST. No more breadth-only batches. Start with the pilot list `scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json`, in rank order, unless another worker holds a CLAIM on the code.
+- **Review.** For a depth review, run depth_check yourself, then judge whether the journey, branches, automation calls, records and measures are true to the work, against the O*NET rows. PASS goes into your ledger as `depthCertified` entries; HOLD names the D-check or the claim that is wrong.
+- **Count.** Report the depth-certified count first and breadth second.
+- **Sources (LC-D14d).** Acquire the full O*NET 31.0 CSV archive (`https://www.onetcenter.org/dl_files/database/db_31_0_csv.zip`, expected sha256 `55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd`, 16,237,378 bytes per `SRC-ONET-DB-31.0`) unmodified, with a receipt, and send `SOURCE_DELIVERY`. If the hash differs, send `CONFLICT` and stop.
