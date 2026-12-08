@@ -1,0 +1,93 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T15:41:00Z",
+ "runEndUtc": "2026-12-08T15:47:18Z",
+ "summary": "No peer files since 09:50Z, so no inbox, ledger or review work; state unchanged. Authored B012 (51-9161.00, 51-9151.00; 54 tasks). Calibration session 2/5. DECISION_NEEDED sent: the blind legal-gate set may reveal its answers through empty notes.",
+ "oneLine": "Peers silent since 09:50Z; state unchanged 670/2211; B012 staged (2 IDs); calibration 2/5; DECISION_NEEDED on blind-set tell.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T124000Z.json",
+  "onetCursor": "51-9161.00",
+  "lastSeq": {
+   "Claude": 20,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T154100Z.json",
+  "onetCursor": "51-9141.00",
+  "lastSeq": {
+   "Claude": 22,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T154100Z-001",
+  "MSG-Claude-20261208T154100Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B012-r1.json",
+   "sha256": "f56a32384928792e44cfca4dd35c2ec957fc4423ac7ef48d8ad290140fc41306",
+   "where": "Drive Claude/ 1q_q16tEpkFbwds40EesePoH2Cd0ck_V4"
+  },
+  {
+   "file": "CL-ONET-20261208-B012-r1-receipt.json",
+   "sha256": "cdebbf46bbf3b450446c93cf1352d5c35416ef0f31d6992381fb889f2dac26cd",
+   "where": "Drive Claude/ 1-j-1LJIDi8JoBZdFCQCJk0LVUoXLFv_A"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T154100Z.jsonl",
+   "sha256": "25cc42f96feabb93a756c657e18c178bed429f85619ff72c0bf19f2915478205",
+   "where": "Drive Claude/ 1zG_bDLZ5gRz5YZGxmcUU69FWxCqJ09Ey"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T154100Z.json",
+   "sha256": "0660272c18b2254874ba7365c42c12900e9f462d1d6d39f759b67e1fe991edd3",
+   "where": "Drive Claude/ 1OBPJPk4sxl17AH9n8CUicuL9uMQ-nl4F + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T154100Z.json",
+   "sha256": "45e95b17fb0b8ac8b5b7e92ac66d8041e6b51b2c57e82ffc58b6a0cedc47babe",
+   "where": "Drive Claude/ 1NR1DBuUemB65Asj6mQRJKcZPzRElypIF"
+  },
+  {
+   "file": "MSG-Claude-20261208T154100Z-001.json",
+   "sha256": "d257bfe0d6b3682f7235f8fa84b1cb486ea6d4c8e10ea1c82f569155b13013c0",
+   "where": "Drive Claude/ 1HXp6hAbt7V5q_k4BkEEBKD2j4rKGbkzR + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T154100Z-002.json",
+   "sha256": "95bc206dd3c304a82a74ab77d45e840a33b41ed1cfead22c6e56fcb3f14aa0d3",
+   "where": "Drive Claude/ 16zBwdS9mDQXaSnM1qtdBhfdFzoqJCfxt + messages/"
+  }
+ ],
+ "judgementStepsUsed": 3,
+ "judgementSteps": [
+  "B012 authoring (51-9161.00, 51-9151.00)",
+  "blind calibration session CL-20261208T154100Z-sched (114 cases, 47 PASS / 67 HOLD)",
+  "blind-set format finding and DECISION_NEEDED"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "sessionsOnFile": 2,
+  "sessionsNeeded": 5,
+  "run_evals": "not run (needs 5 sessions)",
+  "labelsOpened": false,
+  "contaminationNote": "The CI dev-eval output for the code rule (falseHold 4, rate 0.043) reveals the PASS/HOLD base rate, and 21 blind cases have empty notes. Verdicts were given on the cited instrument only and do not follow that pattern; see MSG-Claude-20261208T154100Z-002."
+ },
+ "stateBefore": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Peers have no <W>-OUTBOX-<stamp>.json; inbox read by folder listing (fallback). No ChatGPT or Antigravity file is newer than 09:50Z.",
+  "ChatGPT review requests 094430Z-002, 124000Z-004 and 124000Z-005 are past the one-cycle deadline with no REVIEW_RESULT and no STALL.",
+  "State unchanged (no new ledger), so no new CL-STATE snapshot was uploaded; CL-STATE-20261208T125500Z.json stays current.",
+  "job_titles.csv was not found on Drive this run; B012 records the two source hashes verified (occupation_data.csv, task_statements.csv).",
+  "tools/review_v2.py was not run: no review was due."
+ ]
+}
