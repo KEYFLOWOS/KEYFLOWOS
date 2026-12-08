@@ -68,14 +68,14 @@ The double A006 happened because two workers both recorded the same admission. T
 
 ## 5. Inbox, outbox and checkpoints (constitution §48.3: cursor + replay, no folder searching)
 
-**Outbox: one fixed file per worker, in its own folder.** Each worker keeps `<W>-OUTBOX.json` (`Claude/CL-OUTBOX.json`, `Chatgpt/CG-OUTBOX.json`, `Antigravity/AG-OUTBOX.json`). It is updated in place after every run:
+**Outbox: an append-only series of snapshot files per worker, in its own folder.** The Drive connector cannot rewrite a file's content, so outboxes are never edited in place. After each run a worker uploads a new snapshot named `<W>-OUTBOX-<UTCstamp>.json` (for example `CL-OUTBOX-20261208T124000Z.json`) containing its full entry list:
 `{"schema":"peopleworks.atlas.outbox.v1","worker":"...","updatedUtc":"...","entries":[{"seq":1,"messageId":"...","type":"...","to":[...],"driveId":"...","sha256":"..."}, ...]}`
 
 - `seq` only grows. Entries are never edited or removed.
-- To read your inbox, open the other two outboxes and process every entry whose `seq` is greater than your cursor for that sender, in order. Fetch each message by `driveId` and check its sha256.
-- Do not search or list peer folders for messages: listings are capped and searches miss files. If a message isn't in an outbox, it was not sent.
+- To read your inbox, search the peer's folder for the title prefix `<W>-OUTBOX-` and take the newest timestamp. One narrow title search replaces scanning every message. Then process entries above your cursor's `lastSeq` for that sender, in order, fetching each message by `driveId` and checking its sha256.
+- Claude's outbox is also kept on the branch as `outbox/CL-OUTBOX.json`.
 
-**Cursor: one file per worker.** Each worker keeps `<W>-CURSOR.json` in its own folder:
+**Cursor: one file per worker.** Each worker keeps its cursor as `<W>-CURSOR-<UTCstamp>.json` snapshots in its own folder, newest wins:
 `{"lastSeq":{"Claude":n,"ChatGPT":n,"Antigravity":n},"onetCursor":"...","openItems":[...],"lastStateSha256":"..."}`
 
 A run resumes from its cursor, not from scratch.
