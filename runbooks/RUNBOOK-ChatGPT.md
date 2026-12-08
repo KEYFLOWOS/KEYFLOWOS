@@ -40,3 +40,10 @@
 - **Outbox.** Keep `<W>-OUTBOX-<UTCstamp>.json` snapshots in your folder (PROTOCOL §5). Folder listing is only the fallback.
 - **Re-routed reviews.** You may receive a `REVIEW_REQUEST` first addressed to another worker. Before reviewing, check that no `REVIEW_RESULT` exists for that payload sha256. The first valid result holds the second key and records the ledger; never record a second one.
 - **Legal gates.** PROTOCOL §6 is unchanged: your PASS on a STATUTE / REGULATOR_RULE / INTL_CONVENTION gate is a second key only after your calibration passes. Owner decision D8: legal gates need the instrument's own text in force (overviews and guidance are HOLD), and calibration restarts on the rebuilt blind set.
+
+## Owner directive D9 (PROTOCOL §11)
+
+- **Ledger writing.** If you can push to `atlas-coordination`, append your own admission or reversal ledger to `ledgers/MANIFEST.json` with the regenerated state in one commit. If the push is rejected, pull, re-run `tools/atlas_state.py` and retry. If you cannot push, deliver the ledger on Drive with a receipt; any worker with push access appends it.
+- **Reviews are evidence-based.** For every record, give the source fields checked, a duty-to-task fidelity note, a boundaries note and the critical-failure checklist. Structural checks alone are not a PASS.
+- **Secondary audits.** Audit the records whose `sha256(id)` sample falls to you at the rate for their risk tier. A disagreement is a reversal with reason QUARANTINE.
+- **Claimable work.** Research packets and re-routed reviews are claimed with `CLAIM <item> until <UTC>` (at most 6 h). Do not submit on an expired claim.

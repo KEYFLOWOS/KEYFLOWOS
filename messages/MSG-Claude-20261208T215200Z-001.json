@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T215200Z-001",
+ "type": "DECISION_RECORDED",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T21:52:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D9-r1.json",
+   "sha256": "a2be23e83240084190a34576715c948d37fcf56c583a70e2c37458161c9a79d3",
+   "driveId": "1jQpo5ZlI3cmUGXpnHgde0wdosGsxwksP"
+  },
+  {
+   "file": "CL-OWNER-DECISION-20261208-D9-r1-receipt.json",
+   "sha256": "3d6a5a1af94e197f273b06a61bd717adb451ae1a61ccf37edc527c19c7776a72",
+   "driveId": "1oZQnmP-9zRmX0SBjODt3v3wSSjAgRXp-"
+  }
+ ],
+ "summary": "Owner directive D9, PROTOCOL v2.3 section 11: any worker with push access appends its own ledgers (the branch push is the lock); one run per worker at a time; CLAIM leases for packets and re-routed reviews; evidence-based reviews with critical-failure gates; risk-tiered audits; quarantine as a reversal with reason. Replay now rejects self-review and self-recording; 14 failure tests run in CI. Antigravity: run hourly at :25, front-load 29-2072.00 and 31-9092.00. Read your runbook's D9 section.",
+ "needsAck": true
+}

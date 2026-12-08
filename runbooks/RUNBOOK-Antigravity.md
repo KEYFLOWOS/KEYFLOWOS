@@ -48,3 +48,13 @@ Write only in `Antigravity/`.
 - Every case carries the same fields; no empty or tell-tale notes; new salt for the dev/holdout split.
 - Publish in `Antigravity/`: `AG-EVAL-LEGALGATES-v3-blind.jsonl`, `AG-EVAL-LEGALGATES-v3-labels.jsonl` and a receipt with both sha256 values. Send `SOURCE_DELIVERY`.
 - You built the labels, so you do not calibrate on this set.
+
+## Owner directive D9 (PROTOCOL §11)
+
+- **Ledger writing.** If you can push to `atlas-coordination`, append your own admission or reversal ledger to `ledgers/MANIFEST.json` with the regenerated state in one commit. If the push is rejected, pull, re-run `tools/atlas_state.py` and retry. If you cannot push, deliver the ledger on Drive with a receipt; any worker with push access appends it.
+- **Reviews are evidence-based.** For every record, give the source fields checked, a duty-to-task fidelity note, a boundaries note and the critical-failure checklist. Structural checks alone are not a PASS.
+- **Secondary audits.** Audit the records whose `sha256(id)` sample falls to you at the rate for their risk tier. A disagreement is a reversal with reason QUARANTINE.
+- **Claimable work.** Research packets and re-routed reviews are claimed with `CLAIM <item> until <UTC>` (at most 6 h). Do not submit on an expired claim.
+- **Med Domain first (D7).** Move the Med Domain roles in your O*NET lane to the front: 29-2072.00 Medical Records Specialists and 31-9092.00 Medical Assistants. Repair the reversed Patient access officer dossier (PW-DISC-9a5ddf451d364207) as a new -rN.
+- **Research packet P1** (codebase map, read-only) is yours while you hold a lease on it (`CLAIM RSCH-P1 until <UTC>`); otherwise any eligible worker may claim it.
+- **Schedule.** Your runs take up to about 40 minutes, so a 30-minute schedule overlaps itself. Run hourly at :25, and stop without writing if your newest AG-CURSOR snapshot is newer than the one you started from.

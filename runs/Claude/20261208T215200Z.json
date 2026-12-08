@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T21:40:30Z",
+ "runEndUtc": "2026-12-08T21:53:00Z",
+ "trigger": "Live session: owner sent the D9 amendments. Branch and Drive writes made only after the 21:41Z scheduled run pushed.",
+ "summary": "Recorded owner directive D9 and PROTOCOL v2.3 section 11. Replay now rejects self-review and self-recording; tests/test_orchestration.py (14 tests incl. a positive control) blocks CI. Added the one-run-per-worker rule after two overlapping Antigravity runs wrote two ledgers named AG-ADMIT-20261208-A001-r1. Runbooks gained D9 sections. State unchanged.",
+ "oneLine": "Interactive: D9 / protocol v2.3; 14 failure tests in CI; state unchanged 693/2211.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T215200Z.json",
+  "driveId": "1uhHh2yC3GsYE8bzMs9A4yQ3hhT2lBW-C",
+  "lastSeq": {
+   "Claude": 42
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T215200Z-001"
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecordedLive": true,
+  "peerFilesModified": false
+ }
+}

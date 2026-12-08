@@ -51,6 +51,12 @@ def replay(man):
         if missing:
             errors.append(f"REVERSAL_OF_UNADMITTED {ent['file']}: {missing[:5]}")
         for x in d.get("admitted") or []:
+            author = x.get("authorWorker")
+            rv = ((x.get("keys") or {}).get("independentReview") or {}).get("worker")
+            if author and rv and rv == author:
+                errors.append(f"SELF_REVIEW {ent['file']}: {x['id']} authored and reviewed by {author}")
+            if author and d.get("workerName") == author:
+                errors.append(f"SELF_RECORDED {ent['file']}: {x['id']} authored by {author}, recorded by {d.get('workerName')}")
             if x["id"] in reversed_ever and not x.get("readmission") and x["id"] not in ratified:
                 errors.append(f"READMISSION_WITHOUT_AUTHORITY {ent['file']}: {x['id']} was reversed in {reversed_ever[x['id']]}")
         before = count

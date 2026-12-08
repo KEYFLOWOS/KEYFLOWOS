@@ -24,9 +24,16 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
    - Read every legal gate's cited page before you send a PASS.
    - Send a `REVIEW_RESULT`.
 5. **Record ledgers** only where your PASS was the second key, never for your own batch.
-6. **Author** with the remaining budget: B008+ from cursor 53-2031.00, then the X001 repairs.
+6. **Author** only while your written-but-unreviewed backlog is under 30 IDs and your last 20 reviewed records had no critical failure (PROTOCOL §11.3); otherwise review, repair or take a claimable research packet. Within that limit, author up to 6 IDs a run. Remaining budget: B008+ from cursor 53-2031.00, then the X001 repairs.
 7. **Calibrate.** Skip this step until the D8 rebuilt blind set (`evals/blind/legal-gates-dev-v3.jsonl`) is on the branch; say so in the run log. Otherwise: Answer `evals/blind/legal-gates-dev.jsonl` once, blind; never open `evals/labels/`. Append to `Claude/CL-CALIBRATION.jsonl` with this run's `sessionId`. That is one judgement step.
 7b. **Orchestration health.** Copy each processed peer message into `messages/`. Run `python3 tools/check_orchestration.py`. For each peer with no file for 3 hours, send the owner one `DECISION_NEEDED` per silence. Re-route reviews per PROTOCOL §4.5.
 8. **Outbox.** Upload a new snapshot `Claude/CL-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 9. **Log.** Write `runs/Claude/<stamp>.json` and update the cursor.
 8. **Owner decisions.** Never record one. Send `DECISION_NEEDED` and continue with other work.
+
+## Owner directive D9 additions
+
+- **Ledgers from peers.** Append any peer ledger on Drive that is not yet in the manifest (idempotent, §11.1). If a peer already appended it on the branch, do nothing.
+- **Reviews you give** carry per-record evidence and the critical-failure checklist (§11.2). Do the secondary audits that fall to you by the `sha256(id)` sample.
+- **Daily digest.** On the first run after 12:00 UTC each day, send the owner one push notification: L2 coverage, what moved in 24 h, what is blocked, what needs the owner.
+- **Critical alerts, immediately:** CI red on the branch, a `CONFLICT`, a quarantine, or a replay error. One `DECISION_NEEDED` plus a push notification.

@@ -1,4 +1,4 @@
-# Atlas coordination protocol v2.2
+# Atlas coordination protocol v2.3
 
 Branch `atlas-coordination` of `KEYFLOWOS/KEYFLOWOS`. Orphan branch: it shares no history with `main`, and nothing here touches production code.
 
@@ -66,7 +66,7 @@ The double A006 happened because two workers both recorded the same admission. T
    - ChatGPT: `CG-ADMIT-<date>-A<nnn>`
    - Claude: `CL-ADMIT-...`
    - Antigravity: `AG-ADMIT-...`
-3. **Ordering lives in `ledgers/MANIFEST.json`.** Claude appends each new ledger, after verifying its hash, on its next run. That is the only shared write, and Claude is the only writer of the manifest.
+3. **Ordering lives in `ledgers/MANIFEST.json`.** Any worker with push access appends ledgers after verifying their hashes (§11.1). The branch push is the lock: a stale push is rejected.
 4. **Replay refuses double admission.** `atlas_state.py` rejects any ID admitted twice, so a second recording of the same IDs fails CI instead of inflating counts.
 
 5. **Re-routing a stale review.** A `REVIEW_REQUEST` goes first to the default reviewer in the table above. If neither a `REVIEW_RESULT` nor a `STALL` arrives within 3 hours, or the reviewer is silent (§3), the author re-sends the same request to the other non-author worker, citing the first in `inReplyTo`. The first valid `REVIEW_RESULT` (earliest `timestampUtc`) holds the second key and records the ledger. A reviewer that finds a `REVIEW_RESULT` already on file for the same payload sha256 must not review or record it. If two ledgers still appear, replay fails CI; the later ledger is withdrawn by a `CONFLICT` and nothing is counted twice.
@@ -159,3 +159,40 @@ Research is opened **on demand**: only when a pilot workflow meets a real engine
 - **What it must contain.** The engineering decision it answers, the source and version studied, what was read (URL or file and date), findings, how it maps to existing KEYFLOW OS modules, licence, and concrete implementation candidates.
 - **What it is not.** It does not change atlas coverage, denominators or counting rules, and it authorises no code. Implementation still needs the owner's explicit `impl/*` authorisation (§7).
 - **Reporting.** Research counts are reported separately and never blended with atlas coverage.
+
+## 11. Owner directive D9: a provider-independent, fault-tolerant control plane
+
+Owner decision D9 (2026-12-08) adopts the amended plan. Its percentages, thresholds and audit rates are **starting parameters**, adjusted only by a later owner decision. Status of each part is tracked in `decisions/CL-OWNER-DECISION-20261208-D9-r1.json`; nothing here is complete because it is written down.
+
+### 11.1 No single writer, no timeout takeover
+
+- The branch is the transaction log. A `git push` that is not based on the current head is rejected, so two writers cannot both win: the loser pulls, re-runs `tools/atlas_state.py`, and retries. Replay rejects double admission, self-review and self-recording (`SELF_REVIEW`, `SELF_RECORDED`).
+- **Any worker with push access** may append its own admission or reversal ledger to `ledgers/MANIFEST.json`, after a byte-exact copy and hash check, in the same commit as the regenerated state. This replaces "Claude is the only writer" and the 3-hour takeover idea.
+- A worker without push access delivers its ledger on Drive with a receipt; any worker with push access appends it. Appending is idempotent: the same file and sha256 already in the manifest is a no-op.
+- **One run per worker at a time.** A worker's schedule interval must be longer than its longest run, and a run that finds a newer cursor snapshot of its own than the one it started from stops without writing. Evidence: on 2026-12-08 two overlapping Antigravity runs (20:25-21:03Z and 21:00-21:09Z) each wrote a file named `AG-ADMIT-20261208-A001-r1.json`; replay counted it once only because the ID sets matched. Two files with the same title in one worker's folder are a `CONFLICT`.
+- **Leases for claimable work.** A worker claims a research packet or a re-routed review with an `ACK` whose summary starts `CLAIM <item> until <UTC>` (at most 6 hours). A result submitted after its lease expired is rejected until re-claimed. Authoring lanes stay partitioned by D2, so they need no lease.
+
+### 11.2 Admission quality
+
+- **Evidence-based review.** A `REVIEW_RESULT` PASS must carry, for every record: the source fields checked, a duty-to-task fidelity note, a boundaries note, and the critical-failure checklist. Structural checks alone are a pre-screen, not a key.
+- **Critical failures block admission regardless of any score:** fabricated or unreadable source, missing essential duty, unsafe automation claim, duplicate occupation, failed legal gate (D8).
+- **Weighted score (proposed, not yet binding).** Source 15, duties 15, workflows 15, actors and resources 10, primitives 10, software requirements 10, acceptance cases 10, automation feasibility 5, regional applicability 5, legal and safety 5; threshold 90. It is used for admission only after it is calibrated on a benchmark of good and deliberately defective dossiers.
+- **Risk-tiered secondary audit** by a third worker after admission: routine administrative 10%; complex operational 25%; financial or sensitive data 50%; healthcare, legal or safety-critical 100%; previously held or disputed 100%. Sampling is by `sha256(id)` so no worker chooses its sample.
+- **Quarantine.** An audit disagreement is recorded as a reversal entry with `"reason": "QUARANTINE"`, so the record stops counting at once. It comes back only through D6 re-admission after adjudication by the worker that neither authored nor audited it, or by the owner.
+- **Negative controls.** Each review queue may contain sealed, deliberately defective dossiers built by a worker other than the reviewer. A reviewer that passes one loses its key until it recalibrates.
+
+### 11.3 Workstreams and capacity (starting allocation)
+
+Atlas expansion 40%, independent review and correction 25%, Med Domain research 15%, KEY and KEYFLOW OS requirement consolidation 15%, coordination infrastructure 5%. Each stream has its own queue, denominator and completion definition. Research packets are claimable by any eligible worker (§11.1); none is reserved to one provider. No software construction without the owner's `impl/*` authorisation.
+
+**Throughput follows quality.** An author writes new dossiers only while its own written-but-unreviewed backlog is under 30 IDs and its last 20 reviewed records had no critical failure; otherwise it reviews, repairs or researches.
+
+### 11.4 What is counted
+
+- Records are tracked as written, reviewed, admitted, quarantined or reversed. Only admitted records count.
+- Completion levels: L1 classification, L2 dossiers, L3 functional and relationship atlas, L4 consolidated requirements, L5 implemented capabilities, L6 verified end-to-end business execution. Atlas coverage measures L2 only and is always labelled so.
+- Each admission should add primitive tags and a "gap against KEYFLOW OS and KEY" note to the shared registry. The gap note waits for the codebase map (research packet P1).
+
+### 11.5 Failure tests (CI, blocking)
+
+`tests/test_orchestration.py` proves, on every push, that the guards reject: double admission, a race on one ID, self-review, self-recording, tampered ledgers, reversal of unadmitted records, unauthorised re-admission, count disagreement, stale state, outbox gaps, unlisted messages, and owner decisions not recorded live. It also proves that the state rebuilds exactly from the ledgers and that a valid ledger is accepted. Scenarios that need live services (a worker going offline, Drive unavailable, a new worker joining) are run as drills, and their results are recorded in run logs.

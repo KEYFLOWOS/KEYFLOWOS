@@ -1,0 +1,65 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D9-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T22:00:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 17:39 America/Port_of_Spain",
+  "form": "The owner sent an amended plan answering Claude's proposed fixes 1, 2 and 4-7.",
+  "verbatimInstruction": "Proceed with fixes 1, 2 and 4-7 in principle, but incorporate the following amendments before implementing them.",
+  "directives": [
+   "Eliminate single-worker dependencies",
+   "Replace timeout-only writer takeover with transactional leases, revision checks, idempotent events and conflict prevention",
+   "Evidence-based semantic evaluation, calibrated benchmarks, critical-failure gates, risk-adjusted audits and negative controls",
+   "Independent workstreams with dynamic capacity",
+   "Every admission feeds a shared primitive registry and requirements graph",
+   "Separate written, reviewed, admitted, quarantined and reversed records; only admissions count",
+   "Derive the Living Constitution display from canonical shared state",
+   "Med Domain reference studies independently claimable; no unauthorised construction",
+   "Raise throughput only when quality and capacity permit",
+   "System-level failure tests",
+   "Preserve security boundaries, RLS, worker identities, audit trails and human approval gates",
+   "Versioned decisions; report implemented, proposed, blocked and needing authorisation"
+  ],
+  "parametersNote": "Allocation percentages, the 90% threshold, score weights and audit rates are the owner's proposed starting parameters, not established results."
+ },
+ "supersedes": "Nothing is overwritten. PROTOCOL v2.2 section 4.5 re-routing stays; the writer-takeover idea Claude proposed is not adopted.",
+ "status": {
+  "implementedAndVerified": [
+   "Replay rejects self-review and self-recording (atlas_state.py); all existing ledgers pass",
+   "tests/test_orchestration.py: 14 deterministic failure tests incl. a positive control, blocking in CI",
+   "Any-writer ledger rule using branch push as compare-and-swap (PROTOCOL 11.1); exercised in the double-admission and race tests",
+   "One-run-per-worker rule added (PROTOCOL 11.1) after two overlapping Antigravity runs wrote two ledgers with one name; replay counted it once"
+  ],
+  "adoptedInProtocolNotYetExercised": [
+   "Leases via CLAIM",
+   "Evidence-based review content",
+   "Critical-failure gates",
+   "Risk-tiered secondary audits",
+   "Quarantine as a reversal with reason",
+   "Throughput rule (backlog under 30, no recent critical failure)",
+   "Workstream allocation",
+   "Status categories and L1-L6 labelling",
+   "Daily digest and critical alerts in Claude's runbook"
+  ],
+  "proposedNotBinding": [
+   "Weighted score with 90 threshold: binding only after benchmark calibration"
+  ],
+  "blocked": [
+   "Negative-control dossiers: need a builder other than each reviewer, and a sealed store",
+   "Primitive registry gap notes: need research packet P1 (codebase map)",
+   "Peer ledger appends: depend on whether Antigravity and ChatGPT can push to the branch (unverified)"
+  ],
+  "needsOwnerAuthorisation": [
+   "Change Antigravity's automation from every 30 minutes to hourly at :25 (owner's Antigravity account)",
+   "A Supabase-backed control plane: Claude recommends against for now; the branch plus CI already gives atomic, replayable writes, and the KEY Hub Supabase project should not carry coordination state without an explicit decision",
+   "Any implementation work on KEYFLOWOS/KEYFLOWOS main"
+  ]
+ },
+ "truthBoundaries": {
+  "recordedFromUnattendedRun": false,
+  "peerFilesModified": false,
+  "implementationAuthorised": false
+ }
+}

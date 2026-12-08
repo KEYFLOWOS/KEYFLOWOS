@@ -1,0 +1,183 @@
+"""System-level failure tests for the coordination layer (PROTOCOL §11). Deterministic: no network, no model.
+Each test copies the branch into a temp dir, breaks one thing, and asserts the guard rejects it.
+usage: python3 tests/test_orchestration.py   (exit 1 on any failed test)"""
+import copy, hashlib, json, os, shutil, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = []
+
+
+def sandbox():
+    d = tempfile.mkdtemp(prefix="orch-")
+    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions"):
+        if os.path.isdir(os.path.join(ROOT, sub)):
+            shutil.copytree(os.path.join(ROOT, sub), os.path.join(d, sub))
+    return d
+
+
+def run(d, *args):
+    r = subprocess.run([sys.executable, *args], cwd=d, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def manifest(d):
+    return json.load(open(os.path.join(d, "ledgers", "MANIFEST.json")))
+
+
+def save_manifest(d, m):
+    open(os.path.join(d, "ledgers", "MANIFEST.json"), "w").write(json.dumps(m, indent=1))
+
+
+def add_ledger(d, name, ledger):
+    b = (json.dumps(ledger, indent=1) + "\n").encode()
+    open(os.path.join(d, "ledgers", name), "wb").write(b)
+    m = manifest(d)
+    m["order"].append({"file": name, "sha256": hashlib.sha256(b).hexdigest(), "driveId": "TEST"})
+    save_manifest(d, m)
+
+
+def replay_errors(d):
+    rc, out = run(d, "tools/atlas_state.py")
+    return out
+
+
+def admitted_ids(d):
+    return json.load(open(os.path.join(d, "state", "ATLAS-STATE.json")))["admittedIds"]
+
+
+def entry(i, author, reviewer):
+    return {"id": i, "title": "T", "lane": "TEST", "authorWorker": author, "authorBatch": "TEST-B1",
+            "keys": {"independentReview": {"worker": reviewer, "result": "PASS"}}}
+
+
+def case(name):
+    def wrap(fn):
+        def go():
+            d = sandbox()
+            try:
+                ok, why = fn(d)
+            except Exception as e:  # noqa: BLE001
+                ok, why = False, f"exception {e!r}"
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+            RESULTS.append((name, ok, why))
+        return go
+    return wrap
+
+
+@case("State rebuilds exactly from durable ledgers")
+def t_rebuild(d):
+    os.remove(os.path.join(d, "state", "ATLAS-STATE.json"))
+    run(d, "tools/atlas_state.py")
+    rebuilt = open(os.path.join(d, "state", "ATLAS-STATE.json")).read()
+    return rebuilt == open(os.path.join(ROOT, "state", "ATLAS-STATE.json")).read(), "rebuilt state equals committed state"
+
+
+@case("Control: a valid two-key ledger from a non-author is accepted")
+def t_control(d):
+    add_ledger(d, "CG-ADMIT-TEST-A990-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.90", "Antigravity", "ChatGPT")]})
+    out = replay_errors(d)
+    return "errors 0" in out, "valid ledger replays with 0 errors"
+
+
+@case("Two workers admit the same dossier: second admission rejected")
+def t_double(d):
+    x = admitted_ids(d)[-1]
+    add_ledger(d, "CG-ADMIT-TEST-A999-r1.json", {"workerName": "ChatGPT", "admitted": [entry(x, "Antigravity", "ChatGPT")]})
+    out = replay_errors(d)
+    return "DOUBLE_ADMISSION" in out, "DOUBLE_ADMISSION raised"
+
+
+@case("Concurrent ledgers race on one new ID: only one can count")
+def t_race(d):
+    add_ledger(d, "CG-ADMIT-TEST-A998-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.98", "Antigravity", "ChatGPT")]})
+    add_ledger(d, "CL-ADMIT-TEST-A998-r1.json", {"workerName": "Claude", "admitted": [entry("99-9999.98", "Antigravity", "Claude")]})
+    out = replay_errors(d)
+    return "DOUBLE_ADMISSION" in out, "second racing ledger rejected"
+
+
+@case("Author reviews its own work: rejected")
+def t_self_review(d):
+    add_ledger(d, "CL-ADMIT-TEST-A997-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.97", "Claude", "Claude")]})
+    return "SELF_REVIEW" in replay_errors(d), "SELF_REVIEW raised"
+
+
+@case("Author records its own admission: rejected")
+def t_self_record(d):
+    add_ledger(d, "CL-ADMIT-TEST-A996-r1.json", {"workerName": "Claude", "admitted": [entry("99-9999.96", "Claude", "ChatGPT")]})
+    return "SELF_RECORDED" in replay_errors(d), "SELF_RECORDED raised"
+
+
+@case("Tampered ledger bytes: rejected")
+def t_tamper(d):
+    f = manifest(d)["order"][-1]["file"]
+    p = os.path.join(d, "ledgers", f)
+    open(p, "ab").write(b" ")
+    return "HASH_MISMATCH" in replay_errors(d), "HASH_MISMATCH raised"
+
+
+@case("Reversal of a record never admitted: rejected")
+def t_bad_reversal(d):
+    add_ledger(d, "CG-REVERSAL-TEST-A995-r1.json", {"workerName": "ChatGPT", "reversals": [{"id": "99-9999.95"}]})
+    return "REVERSAL_OF_UNADMITTED" in replay_errors(d), "REVERSAL_OF_UNADMITTED raised"
+
+
+@case("Re-admission of a reversed record without authority: rejected")
+def t_readmit(d):
+    x = admitted_ids(d)[0]
+    add_ledger(d, "CG-REVERSAL-TEST-A994-r1.json", {"workerName": "ChatGPT", "reversals": [{"id": x}]})
+    add_ledger(d, "CG-ADMIT-TEST-A994-r1.json", {"workerName": "ChatGPT", "admitted": [entry(x, "Antigravity", "ChatGPT")]})
+    return "READMISSION_WITHOUT_AUTHORITY" in replay_errors(d), "READMISSION_WITHOUT_AUTHORITY raised"
+
+
+@case("Ledger declares a count the replay disagrees with: rejected")
+def t_count(d):
+    add_ledger(d, "CG-ADMIT-TEST-A993-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.93", "Antigravity", "ChatGPT")],
+                                                  "baseline": {"after": {"combined": 1}}})
+    return "COUNT_DISAGREES" in replay_errors(d), "COUNT_DISAGREES raised"
+
+
+@case("Stale state file (commit without replay): CI check fails")
+def t_stale(d):
+    add_ledger(d, "CG-ADMIT-TEST-A992-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.92", "Antigravity", "ChatGPT")]})
+    rc, out = run(d, "tools/atlas_state.py", "--check")
+    return rc != 0, "--check exits non-zero"
+
+
+@case("Outbox sequence gap: rejected")
+def t_outbox_gap(d):
+    p = os.path.join(d, "outbox", "CL-OUTBOX.json")
+    o = json.load(open(p))
+    o["entries"][-1]["seq"] += 1
+    open(p, "w").write(json.dumps(o))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc != 0 and "OUTBOX_SEQ" in out, "OUTBOX_SEQ raised"
+
+
+@case("Message sent but never listed in the outbox: rejected")
+def t_unlisted(d):
+    p = os.path.join(d, "outbox", "CL-OUTBOX.json")
+    o = json.load(open(p))
+    o["entries"] = o["entries"][:-1]
+    open(p, "w").write(json.dumps(o))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc != 0 and "MESSAGE_NOT_IN_OUTBOX" in out, "MESSAGE_NOT_IN_OUTBOX raised"
+
+
+@case("Owner decision written by an unattended run: rejected")
+def t_decision(d):
+    open(os.path.join(d, "decisions", "CL-OWNER-DECISION-TEST.json"), "w").write(json.dumps({"recordedBy": "scheduled run"}))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc != 0 and "DECISION_NOT_RECORDED_LIVE" in out, "DECISION_NOT_RECORDED_LIVE raised"
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("t_"):
+            fn()
+    bad = 0
+    for name, ok, why in RESULTS:
+        print(("PASS " if ok else "FAIL ") + name + " - " + why)
+        bad += not ok
+    print(f"{len(RESULTS) - bad}/{len(RESULTS)} failure tests pass")
+    sys.exit(1 if bad else 0)
