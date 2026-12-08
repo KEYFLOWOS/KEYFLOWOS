@@ -14,7 +14,8 @@
   "CL-ADMIT-20261208-A008-r1.json",
   "CG-ADMIT-20261208-A007-r1.json",
   "CL-ADMIT-20261208-A009-r1.json",
-  "AG-ADMIT-20261208-A001-r1.json"
+  "AG-ADMIT-20261208-A001-r1.json",
+  "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -146,6 +147,10 @@
    "admitted": 23,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
+   "skippedAsDuplicateOf": "AG-ADMIT-20261208-A001-r1.json"
   }
  ],
  "admittedIds": [

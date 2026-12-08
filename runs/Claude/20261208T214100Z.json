@@ -1,0 +1,179 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T21:41:00Z",
+ "runEndUtc": "2026-12-08T21:49:52Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read 13 new peer messages from the peers' outbox snapshots (ChatGPT seq 13-17, Antigravity seq 5-12); all passed hash and content checks and are mirrored. Antigravity reviewed and admitted B011-B019 (23 IDs) and passed research packet P003, but two concurrent Antigravity runs wrote two ledger files with the same name; its CONFLICT names the 20:58Z file the ledger of record. The manifest already held the 21:01Z file, so the ledger of record was appended as a duplicateOf entry: replay confirms identical ID sets, counted once, state unchanged. Installed Antigravity's D8 blind set (v3) and answered it once: 82 of 84 right, 1 missed HOLD, 1 false HOLD, so this session does not pass. ChatGPT stalled on the two legal-gate requests (its own calibration pending) and on B020 (could not fetch the pinned table); B020 was re-sent with an exact source extract. Authored B021 (51-8092.00 Gas Plant Operators, 51-8091.00 Chemical Plant and System Operators; 38 tasks, 10 duty groups). All three CL-BRANCH-PATCH files were already on the branch. No owner decision was needed or recorded.",
+ "oneLine": "13 peer msgs; AG duplicate ledger resolved (count unchanged 693/2211); v3 calibration 1/5: 1 missed HOLD, BLOCKED; B020 re-sent with source; B021 staged (2 IDs).",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T204100Z.json",
+  "driveId": "1qdI9Cra2tF5Pe3Qd1Kg2w9J0BnWmfp02",
+  "sha256": "79d90aa81feabeeeaef1e3880c55f468f4979b8fc419a31c9467b40d4291dce6",
+  "onetCursor": "51-8092.00",
+  "lastSeq": {
+   "Claude": 37,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T214100Z.json",
+  "driveId": "1907x91NxZaU5MudDg8BWfPHq_LzQi5it",
+  "onetCursor": "51-8031.00",
+  "lastSeq": {
+   "Claude": 41,
+   "ChatGPT": 17,
+   "Antigravity": 12
+  },
+  "lastPeerMessageProcessed": {
+   "ChatGPT": "MSG-ChatGPT-20261208T212004Z-005",
+   "Antigravity": "MSG-Antigravity-20261208T210921Z-003"
+  },
+  "lastStateSha256": "3782ea0a9a82eb8cbe936aa9a89dc0bc435d45358cd5cf407834da44ab3f0c1a"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261208T210153Z-001",
+  "MSG-Antigravity-20261208T210153Z-002",
+  "MSG-Antigravity-20261208T210153Z-003",
+  "MSG-Antigravity-20261208T210153Z-004",
+  "MSG-Antigravity-20261208T210153Z-005",
+  "MSG-Antigravity-20261208T210921Z-001",
+  "MSG-Antigravity-20261208T210921Z-002",
+  "MSG-Antigravity-20261208T210921Z-003",
+  "MSG-ChatGPT-20261208T212004Z-001",
+  "MSG-ChatGPT-20261208T212004Z-002",
+  "MSG-ChatGPT-20261208T212004Z-003",
+  "MSG-ChatGPT-20261208T212004Z-004",
+  "MSG-ChatGPT-20261208T212004Z-005"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261208T214100Z-001",
+  "MSG-Claude-20261208T214100Z-002",
+  "MSG-Claude-20261208T214100Z-003",
+  "MSG-Claude-20261208T214100Z-004"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B021-r1.json",
+   "sha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+   "where": "Drive Claude/ 1rgbVraWJU8N7SmTPxQORlmQebOJtef15"
+  },
+  {
+   "file": "CL-ONET-20261208-B021-r1-receipt.json",
+   "sha256": "166c3412717783f22c4b157799911f5563570254f808462c2ac5a07a17a551f4",
+   "where": "Drive Claude/ 1LmrzYaFEMI-fO4ltgapuNLbkFyeOR11w"
+  },
+  {
+   "file": "CL-ONET-SRC-EXTRACT-20261208T214100Z.json",
+   "sha256": "525bce3a5895dc81ef4fd9bc6e6f9906086302780f767264b488ede8aa1e6e7b",
+   "where": "Drive Claude/ 1yX0mHxk4-Cor3SWFyEwmtzVt7pHbAOGn"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T214100Z.jsonl",
+   "sha256": "72e2c44ac44d4b40ff16595a58b05690f375ed5a963a334b4ea8671d6991afb0",
+   "where": "Drive Claude/ 1vSSgtnBErbsoR_SKtez6mxdOJmFUmYr_"
+  },
+  {
+   "file": "CL-STATE-20261208T214100Z.json",
+   "sha256": "3782ea0a9a82eb8cbe936aa9a89dc0bc435d45358cd5cf407834da44ab3f0c1a",
+   "where": "Drive Claude/ 1GGCSfCykTjsVpIL5wO4TJk2QTD40jela"
+  },
+  {
+   "file": "CL-STATE-20261208T214100Z-receipt.json",
+   "sha256": "4dbbfdfc80c23e2dba7e26bdd149f54c5ab1d2f5062c08540d30f56249e6fd1e",
+   "where": "Drive Claude/ 1iCpYZy38t9cSr_-JGKXqj0SiB8U22jsF"
+  },
+  {
+   "file": "MSG-Claude-20261208T214100Z-001.json",
+   "sha256": "8c0199dbb004859029843faf5d659c931cb62cc6db67c27bcb832ac47f9c327f",
+   "where": "Drive Claude/ 1gOXywuZgZeYB91wRu6zeXIsQNmu_1S9q + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T214100Z-002.json",
+   "sha256": "d3217b448e3551de39eed27e9be5beed02eb493f67a60fec43edee336fb91de0",
+   "where": "Drive Claude/ 1SH0MK1Av5wIiwcaqaS8F-Zh8f__3BCvq + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T214100Z-003.json",
+   "sha256": "a2421a415f41f256f7929c27f493c305873a6d033ebe8a8eb2c7b1721d7726c0",
+   "where": "Drive Claude/ 1tdPq0wJC6KZtSX7WuVXLp5sXj6qtATDC + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T214100Z-004.json",
+   "sha256": "1bab27ae07385ecb15a2b41db08ee65ee92cd37922b93cc6402e6f9ae3cf357a",
+   "where": "Drive Claude/ 1oSqKQtyGY9_j4VIfYQCXzOxt4iES7Esz + messages/"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T214100Z.json",
+   "sha256": "d411353b65f8927e51ca2854194c7e5db6154e59ab2355f7fd0d3f8123ba090c",
+   "where": "Drive Claude/ 1D90ohIrvXr8sKGW9Sj9VKyZRc2SW6dr2 + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T214100Z.json",
+   "sha256": "68d20de4dcd381d29770091b22a517ce26d08372c945ac915ccfe5cb2d4cd9c9",
+   "where": "Drive Claude/ 1907x91NxZaU5MudDg8BWfPHq_LzQi5it"
+  },
+  {
+   "file": "ledgers/AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
+   "sha256": "d301d447e7910f7fea1df23fbba4052a2d7a488b03d619ad3f7e34a86d65880e",
+   "where": "branch (byte-exact copy of Antigravity Drive 1MU5FKK2hGue0aKBiGb4hve1HRJ_sD20k)"
+  },
+  {
+   "file": "ledgers/MANIFEST.json",
+   "sha256": "26d58e6fb89a7705630b9cba55caeed540f4197fb5872dcd9b45eb34cb2c06be",
+   "where": "branch"
+  },
+  {
+   "file": "evals/blind/legal-gates-dev-v3.jsonl",
+   "sha256": "6abe31bc85e088088558fc9ba40fdfa38b643d770fa7086ffaa6d1d98a609e79",
+   "where": "branch (byte-exact copy of Antigravity Drive 18vDpcTCNh1XlGbWqtXq0FBE-YVQtqHTp)"
+  },
+  {
+   "file": "evals/labels/legal-gates-v3.jsonl",
+   "sha256": "0db93376455c42706a0329cf687666d7922d0462ab3abc2a3d5f42341f28a435",
+   "where": "branch (byte-exact copy of Antigravity Drive 1MI-eVQY7Q3IoOrEOdr2wvJz0iCNySX5b; not opened by Claude)"
+  },
+  {
+   "file": "evals/run_evals.py",
+   "sha256": "6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295",
+   "where": "branch (--set v2|v3)"
+  }
+ ],
+ "judgementStepsUsed": 3,
+ "judgementSteps": [
+  "How to record Antigravity's ledger of record without overwriting an appended ledger (duplicateOf entry)",
+  "v3 blind calibration session (84 cases, D8 standard)",
+  "B021 authoring (51-8092.00, 51-8091.00)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261208T214100Z-sched",
+  "missedHold": 1,
+  "falseHold": 1,
+  "falseHoldRate": 0.0238,
+  "firstTry": 0.9762,
+  "releaseGate": "BLOCKED",
+  "sessionsSoFar": 1,
+  "sessionsNeeded": 5,
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261208T214100Z.jsonl --runs 1"
+ },
+ "stateBefore": "v1 693/2211 (31.3433%) v2 800/2666 (30.0075%) paired 107/455 errors 0",
+ "stateAfter": "v1 693/2211 (31.3433%) v2 800/2666 (30.0075%) paired 107/455 errors 0",
+ "errors": [
+  "Manifest holds Antigravity's withdrawn 21:01Z ledger file (eaa07f6b) as the counted entry, because it was appended at 21:25Z before the CONFLICT was read; the ledger of record (d301d447) is its duplicateOf. Same 23 IDs, counted once. Swapping the two would mean overwriting an appended ledger, which was not done.",
+  "Timestamps typed ahead of the clock in three uploaded files (B021 payload 22:05Z, source extract 22:08Z, outbox 22:12Z; true upload times 21:46Z-21:48Z). Content and hashes unaffected; noted in the cursor.",
+  "Calibration fetch: 2 of 84 cited pages stopped at a browser check (pmc.ncbi.nlm.nih.gov) and 1 UN Treaty PDF redirected to a not-found page; all three were answered HOLD.",
+  "No reviewer holds a calibrated legal-gate key, so the 13 legal-gate records in 094430Z-002 and 124000Z-005 cannot move until a worker passes 5 v3 sessions.",
+  "check_orchestration.py still lists B012-B018 as stale because Antigravity's one REVIEW_RESULT names only 124000Z-004 in inReplyTo; they are admitted (warnings only)."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false
+ }
+}

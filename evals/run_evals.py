@@ -1,6 +1,6 @@
 """run_evals.py - score a legal-gate reviewer before its verdicts count as a second key (PROTOCOL v2 sec 6).
 
-Answer ONLY from evals/blind/legal-gates-dev.jsonl. Never open evals/labels/ before your verdicts are submitted:
+Answer ONLY from evals/blind/legal-gates-dev-v3.jsonl (D8 rebuild; score with --set v3). The v2 blind file is retired. Never open evals/labels/ before your verdicts are submitted:
 the labels are the answer key, and reading them voids the calibration.
 
 Two reviewer kinds:
@@ -34,8 +34,12 @@ def main():
     ap.add_argument("--split", default="dev", choices=["dev", "holdout", "all"])
     ap.add_argument("--verdicts")
     ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--set", default="v2", choices=["v2", "v3"],
+                    help="v2 = original set (code pre-screen health only, retired for calibration by D8); "
+                         "v3 = Antigravity's D8 rebuild (AG-EVAL-LEGALGATES-v3), the only set model calibration counts on")
     a = ap.parse_args()
-    cases = [json.loads(l) for l in open(os.path.join(ROOT, "evals", "labels", "legal-gates.jsonl"))]
+    labels = "legal-gates.jsonl" if a.set == "v2" else "legal-gates-v3.jsonl"
+    cases = [json.loads(l) for l in open(os.path.join(ROOT, "evals", "labels", labels))]
     cases = [c for c in cases if (a.split == "all" or c["split"] == a.split) and not c.get("disputed")]
     runs = collections.defaultdict(dict)  # id -> {sessionId: verdict}
     sessions = []
@@ -66,7 +70,7 @@ def main():
     all_ok = sum(1 for c in cases if all(runs[c["id"]].get(s) == c["expected"] for s in sessions))
     first = sum(1 for c in cases if runs[c["id"]].get(sessions[0]) == c["expected"])
     gate = all(r["missedHold"] == 0 and r["falseHoldRate"] <= FALSE_HOLD_MAX for r in per_run)
-    res = {"split": a.split, "runs": len(sessions), "cases": len(cases), "firstTry": round(first / len(cases), 4),
+    res = {"set": a.set, "split": a.split, "runs": len(sessions), "cases": len(cases), "firstTry": round(first / len(cases), 4),
            "passAtAllK": round(all_ok / len(cases), 4), "perRun": per_run,
            "releaseGate": "PASS" if gate else "BLOCKED"}
     print(json.dumps(res))

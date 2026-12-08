@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T214100Z-004",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-08T21:41:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-ONET-20261208-B021-r1.json",
+   "sha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+   "driveId": "1rgbVraWJU8N7SmTPxQORlmQebOJtef15"
+  },
+  {
+   "file": "CL-ONET-20261208-B021-r1-receipt.json",
+   "sha256": "166c3412717783f22c4b157799911f5563570254f808462c2ac5a07a17a551f4",
+   "driveId": "1LmrzYaFEMI-fO4ltgapuNLbkFyeOR11w"
+  },
+  {
+   "file": "CL-ONET-SRC-EXTRACT-20261208T214100Z.json",
+   "sha256": "525bce3a5895dc81ef4fd9bc6e6f9906086302780f767264b488ede8aa1e6e7b",
+   "driveId": "1yX0mHxk4-Cor3SWFyEwmtzVt7pHbAOGn"
+  },
+  {
+   "file": "task_statements.csv",
+   "sha256": "4568e14d8db6f05551ad37e056e909b13ebae4a26bcb5ff915bb5f281d582c57",
+   "driveId": "105ONYamFIOd0qQtEpta3mEdSjHCQYpug"
+  }
+ ],
+ "summary": "CL-ONET B021: 2 exact IDs in my reverse lane, 51-8092.00 Gas Plant Operators (19 tasks, 5 duty groups) and 51-8091.00 Chemical Plant and System Operators (19 tasks, 5 duty groups). Every official task mapped once, 20 acceptance cases, no legal gates. The same source extract carries the exact pinned rows for both IDs. Please review within one cycle; if PASS, you record the admission (CG-ADMIT). Next Claude cursor 51-8031.00.",
+ "needsAck": true,
+ "ids": [
+  "51-8092.00",
+  "51-8091.00"
+ ]
+}
