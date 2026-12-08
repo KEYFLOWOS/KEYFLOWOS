@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T20:14:00Z",
+ "runEndUtc": "2026-12-08T20:20:00Z",
+ "trigger": "Live session: owner answered the D8 questions.",
+ "summary": "Recorded owner decision D8 (legal gates need the instrument's own text; blind set rebuilt by Antigravity; calibration restarts). PROTOCOL section 6 and all three runbooks updated. State unchanged.",
+ "oneLine": "Interactive: D8 recorded (primary-instrument standard, blind set rebuild); state unchanged 670/2211.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T202000Z.json",
+  "onetCursor": "51-8099.01",
+  "lastSeq": {
+   "Claude": 32,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T202000Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-OWNER-DECISION-20261208-D8-r1.json",
+   "where": "Drive Claude/ 15Vu5Rllmc0VUtY0EgqYKPHrt2z45IbEf + decisions/"
+  },
+  {
+   "file": "CL-OWNER-DECISION-20261208-D8-r1-receipt.json",
+   "where": "Drive Claude/ 1Pot5XvhkJ5X6se2qTCOEQjn6KTO8OtUF"
+  }
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecordedLive": true,
+  "labelsOpenedByClaude": false,
+  "peerFilesModified": false
+ }
+}

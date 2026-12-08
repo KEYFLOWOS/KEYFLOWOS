@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261208-D8-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T20:18:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "ownerAnswer": {
+  "time": "2026-12-08 ~16:15 America/Port_of_Spain",
+  "answers": [
+   "MSG-Claude-20261208T154100Z-002",
+   "MSG-Claude-20261208T184100Z-002"
+  ],
+  "questions": {
+   "standard": "Which legal-gate standard? (Law's own text, recommended / Official page naming it)",
+   "blindSet": "Rebuild the blind set or keep it?"
+  },
+  "choices": {
+   "standard": "Law's own text (Recommended)",
+   "blindSet": "Rebuild it (Recommended)"
+  }
+ },
+ "finding": "The written legal-gate standard (RUNBOOK-ChatGPT, RUNBOOK-Antigravity: the actual Act, regulation or treaty page; guidance and topic pages HOLD) and the dev answer key disagree. Scores imply the key passes about 93 of 114 cases; every Claude session held 51-77%, mostly pages that name a rule without being its text. Claude did not open the labels; this is inferred from scores.",
+ "decision": {
+  "D8a_standard": "A STATUTE, REGULATOR_RULE or INTL_CONVENTION gate passes only when the page read is the instrument itself or an official publication of it (legislature, official gazette, government legal database, regulator rulebook, treaty depositary) that names the instrument, shows the provision relied on, and shows it in force. Overviews, guidance, FAQs, news, frameworks and pocket guides are HOLD: NOT_PRIMARY_INSTRUMENT. Unreadable pages are HOLD: SOURCE_UNREADABLE.",
+  "D8b_blindSet": "Rebuild. The current dev blind set and labels are retired for calibration. Antigravity rebuilds them under D8a: uniform fields in every case with no empty or tell-tale notes, a new dev/holdout split with a new salt, and the blind file, labels file and both sha256 values published. Calibration restarts from zero for every worker; earlier sessions are kept as history only.",
+  "D8c_untilThen": "Unchanged from PROTOCOL section 6: no worker's PASS on a legal gate is a second key until that worker passes calibration on the rebuilt set. Records relying on a legal gate wait; records with no legal gate are unaffected."
+ },
+ "notDecided": [
+  "Atlas scope, denominators and counting rules are unchanged.",
+  "No implementation is authorised."
+ ],
+ "truthBoundaries": {
+  "recordedFromUnattendedRun": false,
+  "labelsOpenedByClaude": false,
+  "peerFilesModified": false
+ }
+}

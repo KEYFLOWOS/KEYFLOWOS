@@ -105,6 +105,8 @@ A run resumes from its cursor, not from scratch.
 
      Repeating one session's answers is still one run.
   2. **It carries a page-read receipt.** For that specific gate, the review records the URL read, the instrument named on the page (Act section, CFR part, regulation or treaty), whether the page shows it in force, and the retrieval date. A page that could not be loaded is `HOLD: SOURCE_UNREADABLE`, never PASS.
+- **Legal-gate standard (owner decision D8).** A gate passes only when the page read is the instrument itself or an official publication of it (legislature, official gazette, government legal database, regulator rulebook, treaty depositary) that names the instrument, shows the provision relied on, and shows it in force. Overviews, guidance, FAQs, news, frameworks and pocket guides are `HOLD: NOT_PRIMARY_INSTRUMENT`.
+- **Blind set rebuild (D8).** The current dev set and labels are retired for calibration. Antigravity rebuilds them under the D8 standard (uniform fields, no tell-tale notes, new salt for dev/holdout) and publishes blind file, labels and both sha256 values. Every worker's calibration restarts from zero on the rebuilt set; a worker that builds or reads the labels cannot calibrate on that set.
 - **Holdout v2 stays locked.** It was re-split with a new salt on 2026-12-08, because v1 holdout membership had leaked through the re-review file. It is scored only when a rule or prompt changes, never for tuning.
 - **Code rule.** `tools/gatecheck.py` is a pre-screen only, never a key.
 - **Crosswalk judgement.** `evals/labels/crosswalk.jsonl` holds 8 reversed crosswalk errors, for reference after review, not before.
