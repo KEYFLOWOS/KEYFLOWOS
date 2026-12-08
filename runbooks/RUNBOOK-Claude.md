@@ -48,3 +48,9 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
   4. Mark the rows DRAFTED.
   5. Send a REVIEW_REQUEST to both peers.
 - **Reviews.** When a peer's chapter draft is addressed to you, review it against its sources and set the rows to ABSORBED with `reviewedBy: Claude`.
+
+## LC-D12: lanes after the handover (owner, 2026-12-08 18:30 AST)
+
+- **Absorption.** Do not claim or draft chapters; Antigravity is the drafting lane. Review chapter drafts addressed to you against their library IDs and set faithful rows to ABSORBED with `reviewedBy: Claude`. This replaces the authoring steps of the LC-D11 section above.
+- **Dossiers with ChatGPT.** Every new CL-ONET batch ships with its pinned source extract: run `python3 -I tools/pinned_extract.py <payload> <batchId> <out>/<batchId-without-r>-SRCX-r1.csv`, upload the CSV and its receipt beside the payload, read both back, and cite them in the REVIEW_REQUEST. A batch whose extract fails its assertions is not sent.
+- **Unblock first.** Before authoring, answer any ChatGPT STALL on a Claude batch with the evidence it asks for (SOURCE_DELIVERY).
