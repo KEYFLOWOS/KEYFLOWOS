@@ -1,0 +1,96 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "peopleworks.atlas.worker-batch-receipt.v1",
+ "title": "Immutable payload receipt (readback-verified)",
+ "type": "object",
+ "required": [
+  "schema",
+  "receiptFor",
+  "workerName",
+  "timestampUtc",
+  "stage",
+  "payloadFile",
+  "payloadBytes",
+  "payloadSha256",
+  "readback",
+  "parentReceiptSha256",
+  "exactIdCount",
+  "exactIdList",
+  "duplicateIdsInList"
+ ],
+ "properties": {
+  "schema": {
+   "const": "peopleworks.atlas.worker-batch-receipt.v1"
+  },
+  "receiptFor": {
+   "type": "string"
+  },
+  "workerName": {
+   "enum": [
+    "Claude",
+    "ChatGPT",
+    "Antigravity"
+   ]
+  },
+  "timestampUtc": {
+   "type": "string"
+  },
+  "stage": {
+   "type": "string"
+  },
+  "payloadFile": {
+   "type": "string"
+  },
+  "payloadDriveFileId": {
+   "type": "string"
+  },
+  "payloadBytes": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "payloadSha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "readback": {
+   "type": "object",
+   "required": [
+    "bytes",
+    "sha256",
+    "verified"
+   ],
+   "properties": {
+    "bytes": {
+     "type": "integer"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "verified": {
+     "const": true
+    }
+   }
+  },
+  "parentReceiptSha256": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "exactIdCount": {
+   "type": "integer"
+  },
+  "exactIdList": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "duplicateIdsInList": {
+   "const": 0
+  },
+  "liveMasterAdmissionsClaimed": {
+   "type": "integer"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "peopleworks.atlas.runlog.v1",
+ "title": "One run of one worker",
+ "type": "object",
+ "required": [
+  "schema",
+  "worker",
+  "runStartUtc",
+  "runEndUtc",
+  "cursorBefore",
+  "cursorAfter",
+  "messagesRead",
+  "messagesSent",
+  "filesWritten",
+  "judgementStepsUsed",
+  "stateBefore",
+  "stateAfter",
+  "errors"
+ ],
+ "properties": {
+  "schema": {
+   "const": "peopleworks.atlas.runlog.v1"
+  },
+  "worker": {
+   "enum": [
+    "Claude",
+    "ChatGPT",
+    "Antigravity"
+   ]
+  },
+  "runStartUtc": {
+   "type": "string"
+  },
+  "runEndUtc": {
+   "type": "string"
+  },
+  "cursorBefore": {
+   "type": "object"
+  },
+  "cursorAfter": {
+   "type": "object"
+  },
+  "messagesRead": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "messagesSent": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "filesWritten": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "sha256"
+    ]
+   }
+  },
+  "judgementStepsUsed": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 12
+  },
+  "evalScore": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "stateBefore": {
+   "type": "string"
+  },
+  "stateAfter": {
+   "type": "string"
+  },
+  "errors": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "oneLine": {
+   "type": "string",
+   "maxLength": 200
+  }
+ }
+}

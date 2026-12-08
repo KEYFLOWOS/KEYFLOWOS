@@ -1,0 +1,52 @@
+"""check_message.py - validate inter-worker messages (schema + content rules). Exit 1 on any invalid file.
+usage: python3 tools/check_message.py MSG-*.json [--files-dir DIR]
+With --files-dir, every ref's sha256 is checked against the file of that name in DIR (catches stale or forged refs)."""
+import hashlib, json, os, sys
+from jsonschema import Draft202012Validator
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = Draft202012Validator(json.load(open(os.path.join(ROOT, "schemas", "message.schema.json"))))
+NEEDS_REFS = {"REVIEW_REQUEST", "REVIEW_RESULT", "ADMISSION", "REVERSAL", "HOLD", "CONFLICT", "SOURCE_DELIVERY"}
+
+
+def check(path, files_dir=None):
+    errs = []
+    try:
+        m = json.load(open(path))
+    except Exception as e:  # noqa: BLE001
+        return [f"NOT_JSON: {e}"]
+    errs += [f"SCHEMA: {e.message}" for e in V.iter_errors(m)]
+    if errs:
+        return errs
+    t = m["type"]
+    if t in NEEDS_REFS and not m["refs"]:
+        errs.append("REFS_REQUIRED: this message type must cite file + sha256")
+    if t == "REVIEW_RESULT" and "verdict" not in m:
+        errs.append("VERDICT_REQUIRED")
+    if t in {"REVIEW_RESULT", "HOLD"} and m.get("verdict") in {"HOLD", "MIXED"} and not m.get("reasonCodes"):
+        errs.append("REASON_CODES_REQUIRED for HOLD/MIXED")
+    if t in {"ADMISSION", "REVERSAL"} and not (m.get("ledgerSequence") and m.get("ids")):
+        errs.append("LEDGER_SEQUENCE_AND_IDS_REQUIRED")
+    if t == "DECISION_NEEDED" and "Owner" not in m["to"]:
+        errs.append("DECISION_NEEDED_MUST_ADDRESS_OWNER")
+    if not os.path.basename(path).startswith(m["messageId"]):
+        errs.append("FILENAME_MUST_START_WITH_MESSAGE_ID")
+    if files_dir:
+        for r in m["refs"]:
+            p = os.path.join(files_dir, r["file"])
+            if os.path.exists(p) and hashlib.sha256(open(p, "rb").read()).hexdigest() != r["sha256"]:
+                errs.append(f"REF_HASH_MISMATCH: {r['file']}")
+    return errs
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    fd = None
+    if "--files-dir" in args:
+        i = args.index("--files-dir"); fd = args[i + 1]; del args[i:i + 2]
+    bad = 0
+    for p in args:
+        e = check(p, fd)
+        print(("OK   " if not e else "BAD  ") + p, *e, sep="\n     " if e else "")
+        bad += bool(e)
+    sys.exit(1 if bad else 0)

@@ -1,0 +1,64 @@
+{
+ "schema": "peopleworks.atlas.ledger-manifest.v1",
+ "rule": "Append-only. A new ledger is appended only after its readback receipt verifies. Never reorder or edit entries.",
+ "baseline": {
+  "canonical": 131,
+  "globalResolution": 3,
+  "combined": 134,
+  "source": "CG-ONET-20261206-B022-r1 (master seq 139), as recorded in CL-ADMIT-20261207-A001-r1",
+  "idsAvailable": false
+ },
+ "denominators": {
+  "v1": 2211,
+  "v2": 2666
+ },
+ "limits": [
+  "The 134 baseline records are carried as a count; their IDs are not in any ledger, so a reversal of a baseline record cannot be replayed until ChatGPT publishes the baseline ID list.",
+  "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
+ ],
+ "order": [
+  {
+   "file": "CL-ADMIT-20261207-A001-r1.json",
+   "driveId": "17iteiC1A0XhdJgOV7du0TpfiYF1sqDgM",
+   "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0"
+  },
+  {
+   "file": "CG-REVERSAL-20261207-A001-r1.json",
+   "driveId": "18uZVisZWscuknfJG8k3fuhNjfRGuJaL2",
+   "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6"
+  },
+  {
+   "file": "CG-ADMIT-20261207-A002-r1.json",
+   "driveId": "1lZd9xIEFQ0Zd6wdw3HiRV0lWIShM5UAD",
+   "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
+  },
+  {
+   "file": "CL-ADMIT-20261207-A003-r1.json",
+   "driveId": "1eidlXuLVIFs-CevzV2iAhsz78iIneWfm",
+   "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A004-r1.json",
+   "driveId": "1oaGnRJE9ju8ufaNM2n02ahFXqbZVUq24",
+   "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A005-r1.json",
+   "driveId": "1aue2nKhgOotQyV7C5k-I_jLOCu1vX1Bp",
+   "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A006-r1.json",
+   "driveId": "19ToCI3Sts7CI2jBnXy8rlYCtlmy5Y6z6",
+   "sha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A006-r1.json",
+   "driveId": "1KV1UktzPslLIWcp8zFwevwzsiwnpJ-q8",
+   "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
+   "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
+   "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
+  }
+ ],
+ "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger"
+}

@@ -1,0 +1,749 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261207-A001-r1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-07T23:47:59.551534+00:00",
+  "ownerDecisionSha256": "416b878be6d32c1878813400ca97005f178874825fb20fb1405bd35483a2d9b8",
+  "ownerDecisionReceiptSha256": "f63647f79cd90930b24c247b23ca5cda8ed02376026680beef9207398afdb17c",
+  "A001PayloadSha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0",
+  "A001ReceiptSha256": "aa082595b2a2b682f7c5c932a8cdfac95d38d6489addd6dececf4ecb8b002ab3",
+  "R001ReceiptSha256": "1ac456771b02fb30419fb6ff89c29470d6243b7112f241ffd14332deac57a4b9",
+  "priorCGDecisionSha256": "159847a31e92dfd66b3ca54ebbebc5e1f17c456d85e43025fe361b6a4ca4fc6c",
+  "sourceComponentHashesVerified": {
+    "occupation_data.csv": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+    "task_statements.csv": "4568e14d8db6f05551ad37e056e909b13ebae4a26bcb5ff915bb5f281d582c57",
+    "job_titles.csv": "75a3b46d6edc5996117c10c9ed488c9a06f7495d02969e9d12873ab14a21540c",
+    "software_skills.csv": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016"
+  },
+  "parentReceiptSha256": "880b558b5a1fe78550700bbc0b69ff2a468ce249227d4abfd049e446b4083d60",
+  "auditFile": "CG-AUDIT-20261207-A001-r1.json",
+  "auditSha256": "880b558b5a1fe78550700bbc0b69ff2a468ce249227d4abfd049e446b4083d60",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD",
+  "exactIdList": [
+    "PW-DISC-409859b77266151f",
+    "PW-DISC-4da98ca6d12a5f9d",
+    "PW-DISC-4fb38c8189ef20be",
+    "PW-DISC-4fd1c176fd2f8763",
+    "PW-DISC-53ffb4fd7b884ca6",
+    "PW-DISC-60ecc50303e7391a",
+    "PW-DISC-6966dc51d01bff35",
+    "PW-DISC-6e64e38edc472fef",
+    "PW-DISC-748eb7782fdd31cf",
+    "PW-DISC-7564c2a3100a57de",
+    "PW-DISC-77bc6198b44be028",
+    "PW-DISC-7a3bda0176155bc2",
+    "PW-DISC-895d9e40df0143e2",
+    "PW-DISC-8dfc12d55e494e36",
+    "PW-DISC-9088251ae18e3fc5",
+    "PW-DISC-9337be5c6ff79ab5",
+    "PW-DISC-94f7fc497faeba6c",
+    "PW-DISC-9bcdf90cf8a7b51c",
+    "PW-DISC-9cde7dd490c4fc16"
+  ],
+  "exactIdCount": 19,
+  "reversed": [
+    {
+      "id": "PW-DISC-409859b77266151f",
+      "title": "Coconut grower",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "11-9013.00",
+      "canonicalTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B016-r2.json",
+        "payloadSha256": "153dc8b239d48026c18caf6407400d84aec9617a5f61af3fd085fba004448726",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B016-r2-receipt.json",
+        "authorReceiptSha256": "60d3f8c1a6fec87bb5e3a9990f31479a080d873b1e33601709d82e78da2c34b8",
+        "supersedesReceiptSha256": "bd1b0a557f0966bb1b2c67c043cea9383e8f76c82d0dff02875e105242cc7554"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "21370",
+        "21371",
+        "21372",
+        "21373"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_Coconut.pdf"
+        },
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_Coconut.pdf"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "FAO Coconut Agronomy & Post-Harvest Operations Compendium is cited as INTL_CONVENTION for both gates. Compendium is not identified as a treaty; harvest controls must be classified as proposed practice or employer policy with separate local legal source.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-4da98ca6d12a5f9d",
+      "title": "Fish hatchery manager",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "11-9013.00",
+      "canonicalTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B019-r2.json",
+        "payloadSha256": "f9eead7c03b5084934b4c05b7dff79b6e5cf53850df01906e448e4578c9f73bb",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B019-r2-receipt.json",
+        "authorReceiptSha256": "17fdb4338a7144eef20525b3a338befec8ca68dee177a8336f375d1b4fd7cec3",
+        "supersedesReceiptSha256": "ab61527c8b68fce72c9b4a4f862c95987d9d1c27463884691953bd4888f83017"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "21370",
+        "21371",
+        "21372",
+        "21373"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/4/ae381e/ae381e00.htm"
+        },
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/4/ae381e/ae381e00.htm"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "FAO Guidelines for Broodstock and Hatchery Management & Biosecurity labeled INTL_CONVENTION, including statutory movement certificate gate. Guidelines do not identify an applicable binding instrument; cite jurisdiction-specific movement rule and separate voluntary practice.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-4fb38c8189ef20be",
+      "title": "Artisanal fisher",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "45-3031.00",
+      "canonicalTitle": "Fishing and Hunting Workers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B019-r2.json",
+        "payloadSha256": "f9eead7c03b5084934b4c05b7dff79b6e5cf53850df01906e448e4578c9f73bb",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B019-r2-receipt.json",
+        "authorReceiptSha256": "17fdb4338a7144eef20525b3a338befec8ca68dee177a8336f375d1b4fd7cec3",
+        "supersedesReceiptSha256": "ab61527c8b68fce72c9b4a4f862c95987d9d1c27463884691953bd4888f83017"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "23403",
+        "23410",
+        "23428",
+        "23419"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/voluntary-guidelines-small-scale-fisheries/home/artisanal-fisheries-and-aquaculture/en"
+        },
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/voluntary-guidelines-small-scale-fisheries/home/artisanal-fisheries-and-aquaculture/en"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "Cited FAO source explicitly titled Voluntary Guidelines but both gates labeled INTL_CONVENTION; separate voluntary practices and actual local fisheries/safety law.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-4fd1c176fd2f8763",
+      "title": "Data annotator",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "43-9021.00",
+      "canonicalTitle": "Data Entry Keyers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B020-r2.json",
+        "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B020-r2-receipt.json",
+        "authorReceiptSha256": "30334da4fbf885abae25c8e9b52bc6b6c36b753a9ffc4fd2e7d0d6da4fbd4363",
+        "supersedesReceiptSha256": "404fd60376e7759b1e4b165571a47860c4c43fe2a7269c1cff5d75ce5851e911"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "11405",
+        "11402",
+        "11403",
+        "11404"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.iso.org/standard/81088.html"
+        },
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.iso.org/standard/81088.html"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_SCOPE",
+      "reason": "Data entry tasks 11405/11402/11403/11404 cover clerical entry/verification, not creation of semantic segmentation, NER labels or RLHF preference judgments. Treat as related anchor or narrow explicitly; distinguish judgment from transcription.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-53ffb4fd7b884ca6",
+      "title": "Forest fire lookout",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "33-2022.00",
+      "canonicalTitle": "Forest Fire Inspectors and Prevention Specialists",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B020-r2.json",
+        "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B020-r2-receipt.json",
+        "authorReceiptSha256": "30334da4fbf885abae25c8e9b52bc6b6c36b753a9ffc4fd2e7d0d6da4fbd4363",
+        "supersedesReceiptSha256": "404fd60376e7759b1e4b165571a47860c4c43fe2a7269c1cff5d75ce5851e911"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "11102",
+        "21143",
+        "11104",
+        "11103"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.nwcg.gov/publications/pms-461"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.nwcg.gov/publications/pms-461"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "NWCG Incident Response Pocket Guide is cited as REGULATOR_RULE for check-in and detection procedures; no specific binding rule named. Classify operational practice separately.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-60ecc50303e7391a",
+      "title": "AI operations specialist",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1244.00",
+      "canonicalTitle": "Network and Computer Systems Administrators",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B023-r2.json",
+        "payloadSha256": "a3718aa2d2409c0c10349e5b3e5f1b674d84b57652d9b662d0cb5e6634a2158a",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B023-r2-receipt.json",
+        "authorReceiptSha256": "b1d708afab7e4b1bb381c5d0a18566d4ed7bd663a7a93f040438be10df42573d",
+        "supersedesReceiptSha256": "6e41fd0ecec1b79d020c0e86d554f3cf744beb20ac9b99d99ce455471f2a299f"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "1319",
+        "1317",
+        "15205",
+        "1318"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "authorityBasis": "STATUTE",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "Both REGULATOR_RULE and STATUTE labels point to NIST AI Risk Management Framework rather than a statute or named binding regulation; release and incident controls need policy/standard versus actual legal source separation.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-6966dc51d01bff35",
+      "title": "Systems administrator",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1244.00",
+      "canonicalTitle": "Network and Computer Systems Administrators",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B026-r2.json",
+        "payloadSha256": "2888e1034c425bd5e1bb484a420ecfbd8089f891ab4074efd69dd2c448f061d1",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B026-r2-receipt.json",
+        "authorReceiptSha256": "54fb936cfc6c8ab814237f8ea34068fc410bee587edf8fcbb7fddae1f8bb89f6",
+        "supersedesReceiptSha256": "b245d32cd4d523fbf6d378bcd2b66b83753a32076e4b2aec5e5caadacf4a766a"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "1319",
+        "1317",
+        "15205",
+        "1318"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "Both REGULATOR_RULE gates cite NIST SP 800-53 controls, without a binding rule or covered jurisdiction identified. Backup cadence/patch sign-off are proposed organizational controls; reclassify or cite adoption authority.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-6e64e38edc472fef",
+      "title": "Adjunct lecturer",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "25-1011.00",
+      "canonicalTitle": "Business Teachers, Postsecondary",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B027-r2.json",
+        "payloadSha256": "5ed728c7fb8dbf103b47717013cfec2a4f2870a2d871f8aba3c2d98df7a70cdb",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B027-r2-receipt.json",
+        "authorReceiptSha256": "df7810252654a9a5507d176a65218e51d50a9da4182a2d1778f2f8a08004fdad",
+        "supersedesReceiptSha256": "371e32c3ec0a148993596282a04e4eed09297626d6906cb0988de0a79cd02f42"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "5662",
+        "5663",
+        "5667",
+        "5665"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "STATUTE",
+          "url": "https://studentprivacy.ed.gov/ferpa"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://studentprivacy.ed.gov/ferpa"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_SCOPE",
+      "reason": "Unqualified cross-discipline adjunct lecturer is not narrower than Business Teachers, Postsecondary. Task 5662 is explicitly business instruction; job_titles.csv maps Adjunct Lecturer to several subject-specific codes including 25-1022.00 and 25-1123.00. Resolve subject or mark related.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-748eb7782fdd31cf",
+      "title": "AI infrastructure engineer",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1244.00",
+      "canonicalTitle": "Network and Computer Systems Administrators",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B028-r2.json",
+        "payloadSha256": "317a3baf97b448786b754c38d21f03134cac6c0f3f25ca3cf4fdcb6dbf07ac38",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B028-r2-receipt.json",
+        "authorReceiptSha256": "af1dcb0faedbb91143456ae7867944e3aebe446b7858f9a7e801e887ce135ca4",
+        "supersedesReceiptSha256": "4ef72bfec005f4e264734128dadf8ccc8a2a13b77db3629118054f2e7fd60140"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "1319",
+        "1317",
+        "15205",
+        "1318"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "NIST AI RMF is cited as REGULATOR_RULE for pickle/image policy, GPU isolation, quota and health telemetry; no binding rule identified. Split proposed technical/organizational controls from regulation.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-7564c2a3100a57de",
+      "title": "Storage administrator",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1244.00",
+      "canonicalTitle": "Network and Computer Systems Administrators",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B029-r2.json",
+        "payloadSha256": "83df8680502cad0b1d2adb5dafeddac552b67567df8203351a436a7def3aa693",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B029-r2-receipt.json",
+        "authorReceiptSha256": "1cec73ad06f2a82043eddb315c71f0c87a5d7924377061b48031ba01e97e8cff",
+        "supersedesReceiptSha256": "854bfd9094fc69418962d9db61f0a9f45ba9948fbe7c90dd206ee6bd034b5868"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "1319",
+        "1317",
+        "15205",
+        "1318"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "NIST SP 800-53 cited as binding REGULATOR_RULE for immutable snapshots and quarterly recovery drills; adoption/applicability not established. Reclassify or cite governing instrument.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-77bc6198b44be028",
+      "title": "Solar farm operations technician",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "47-2231.00",
+      "canonicalTitle": "Solar Photovoltaic Installers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B030-r2.json",
+        "payloadSha256": "acd3c4f3f8d98e30363c204933a82862b1b2b5e3b0a399af34ba4effc82d75a1",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B030-r2-receipt.json",
+        "authorReceiptSha256": "2a6f90ed91b2bbe969546896cf6bd9fd1af554adf716bb4b8f7a3b6370e33c08",
+        "supersedesReceiptSha256": "02d5198ddd071b120aada8e6f5f14c07296bd64a633710e02b990c9bf5ecf2fd"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "17742",
+        "17746",
+        "17753",
+        "17754"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e"
+        },
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_TASK_ANCHOR",
+      "reason": "Continuous SCADA O&M, tracker/inverter fault diagnosis and dispatch is not necessarily installation. All four anchors 17742/17746/17753/17754 describe PV installation. Add operating/maintenance anchors and confirm narrower versus related.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-7a3bda0176155bc2",
+      "title": "AI red-team evaluator",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1212.00",
+      "canonicalTitle": "Information Security Analysts",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B030-r2.json",
+        "payloadSha256": "acd3c4f3f8d98e30363c204933a82862b1b2b5e3b0a399af34ba4effc82d75a1",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B030-r2-receipt.json",
+        "authorReceiptSha256": "2a6f90ed91b2bbe969546896cf6bd9fd1af554adf716bb4b8f7a3b6370e33c08",
+        "supersedesReceiptSha256": "02d5198ddd071b120aada8e6f5f14c07296bd64a633710e02b990c9bf5ecf2fd"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "5314",
+        "5316",
+        "5321",
+        "5320"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "NIST AI 600-1 profile is cited as REGULATOR_RULE for internal evaluation scope, release and wellbeing controls. No binding jurisdictional regulation identified; classify as guidance/policy.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-895d9e40df0143e2",
+      "title": "Waste transfer station operator",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "53-7081.00",
+      "canonicalTitle": "Refuse and Recyclable Material Collectors",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B034-r2.json",
+        "payloadSha256": "886a03e4ef3d395fdd91e8e6e9d33d5a495378ac7d78bd9b52d52fc175e6c099",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B034-r2-receipt.json",
+        "authorReceiptSha256": "41cd62ab040aa47067a35319ce7eda1886d1e7720df3f8511e8925f7acef165c",
+        "supersedesReceiptSha256": "cc793ce252eaffc9f1dd0ab5978f0b1117498946afd6a66475de5774e273c185"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "7170",
+        "7174",
+        "7171",
+        "20313"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "STATUTE",
+          "url": "https://www.epa.gov/smm/waste-transfer-stations-manual-decision-making"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.epa.gov/smm/waste-transfer-stations-manual-decision-making"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_CLOSER_CANONICAL",
+      "reason": "53-7081.00 anchors 7170/7174/7171 concern route trucks; record duties are stationary tipping-floor sorting and loading. job_titles.csv lists Transfer Station Operator under 53-7062.04 Recycling and Reclamation Workers; review that specific canonical and its tasks.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-8dfc12d55e494e36",
+      "title": "Coconut vendor",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "41-9091.00",
+      "canonicalTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B035-r2.json",
+        "payloadSha256": "d7c1c018fd4a704306c9f47b1a4d17933e27abe4a17a4b7ee24bab782a19325c",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B035-r2-receipt.json",
+        "authorReceiptSha256": "cc9888d605c3b3b4586b6cadc08dc10846b8d25562d8ffcaa69a00828574558e",
+        "supersedesReceiptSha256": "b699e17028ab578902701a2ef2a67ab55e23de6a1b786bc583200e121543df5d"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "13233",
+        "13238",
+        "13231",
+        "13232"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/food-safety/en/"
+        },
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.fao.org/food-safety/en/"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "FAO food safety landing page cited as INTL_CONVENTION for specific bottle, temperature and disposal gates; no convention identified. Separate proposed vendor controls and applicable food-safety requirements.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-9088251ae18e3fc5",
+      "title": "Telecommunications provisioning specialist",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "49-9052.00",
+      "canonicalTitle": "Telecommunications Line Installers and Repairers",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B035-r2.json",
+        "payloadSha256": "d7c1c018fd4a704306c9f47b1a4d17933e27abe4a17a4b7ee24bab782a19325c",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B035-r2-receipt.json",
+        "authorReceiptSha256": "cc9888d605c3b3b4586b6cadc08dc10846b8d25562d8ffcaa69a00828574558e",
+        "supersedesReceiptSha256": "b699e17028ab578902701a2ef2a67ab55e23de6a1b786bc583200e121543df5d"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "11848",
+        "11847",
+        "11857",
+        "24058"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.fcc.gov/consumers/guides/porting-keeping-your-phone-number-when-you-change-providers"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.fcc.gov/consumers/guides/porting-keeping-your-phone-number-when-you-change-providers"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_TASK_ANCHOR",
+      "reason": "OSS/BSS circuit provisioning, SIP/VLAN/BGP and number portability are not narrower than physical line installers. Tasks 11848/11847/11857 concern cable splicing/testing/tool maintenance; only 24058 relates to customer service setup. Re-crosswalk to a network/telecom service role or related anchor.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-9337be5c6ff79ab5",
+      "title": "Aircraft maintenance planner",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "49-3011.00",
+      "canonicalTitle": "Aircraft Mechanics and Service Technicians",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B036-r2.json",
+        "payloadSha256": "652713a348c7bc62e13bc9fdf262f26d9c5d575f176d8cafb4764abec149e917",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B036-r2-receipt.json",
+        "authorReceiptSha256": "15df98b72efc522b7bdee406b02fc9805e6628de41046a5302997fb3be0b6775",
+        "supersedesReceiptSha256": "04983742efdc02873930801984e91b47930899a120cbeb2e62cdae42fe7605a2"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "9947",
+        "9946",
+        "9948",
+        "9950"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "STATUTE",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/continuing-airworthiness"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/continuing-airworthiness"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_AUTHORITY",
+      "reason": "Work-package scheduling, forecasting and records management differ from mechanical inspection/certification in 9947/9948/9950. The planner does not acquire maintenance-release authority through this mapping. Review planning/scheduling code 43-5061.00 as related, preserve licensed certifier boundary.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-94f7fc497faeba6c",
+      "title": "Cybersecurity analyst",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "15-1212.00",
+      "canonicalTitle": "Information Security Analysts",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B036-r2.json",
+        "payloadSha256": "652713a348c7bc62e13bc9fdf262f26d9c5d575f176d8cafb4764abec149e917",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B036-r2-receipt.json",
+        "authorReceiptSha256": "15df98b72efc522b7bdee406b02fc9805e6628de41046a5302997fb3be0b6775",
+        "supersedesReceiptSha256": "04983742efdc02873930801984e91b47930899a120cbeb2e62cdae42fe7605a2"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "5314",
+        "5316",
+        "5321",
+        "5320"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "authorityBasis": "REGULATOR_RULE",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "AUTHORITY_CLASSIFICATION",
+      "reason": "NIST SP 800-61 incident-response guidance cited as REGULATOR_RULE, including incident commander and technical response controls. No binding rule identified; cite actual applicable law for statutory deadlines, separate internal controls.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-9bcdf90cf8a7b51c",
+      "title": "Additive manufacturing technician",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "51-4041.00",
+      "canonicalTitle": "Machinists",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B038-r2.json",
+        "payloadSha256": "0d8f239e1a6e7ed9181d4b4e526ef9e004fe9da0f064dccc2fb8e3047a16dc76",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B038-r2-receipt.json",
+        "authorReceiptSha256": "f2293f93d87999b96f3f131875caa3dfe4c3ecdbc20d1db129ab15b3f0ffe607",
+        "supersedesReceiptSha256": "8e234fbf2afce47acd6533cda722fc23b548f02d1a67d5929c127ebe995f0f14"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "20292",
+        "3094",
+        "3095",
+        "20293"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.nfpa.org/codes-and-standards/nfpa-484-standard-development/484"
+        },
+        {
+          "authorityBasis": "INDUSTRY_STANDARD",
+          "url": "https://www.nfpa.org/codes-and-standards/nfpa-484-standard-development/484"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_CLOSER_CANONICAL",
+      "reason": "51-4041.00 anchors include subtractive machine tools (3094, 20293), whereas duties are additive powder/resin printing. job_titles.csv explicitly lists Additive Manufacturing Technician and Additive Manufacturing Production Technician under 17-3026.00; review that code.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    },
+    {
+      "id": "PW-DISC-9cde7dd490c4fc16",
+      "title": "DJ",
+      "lane": "GLOBAL_V1",
+      "canonicalCandidate": "27-3011.00",
+      "canonicalTitle": "Broadcast Announcers and Radio Disc Jockeys",
+      "semanticRelation": "narrower",
+      "authorEvidence": {
+        "payloadFile": "AG-GLOBAL-20261207-B038-r2.json",
+        "payloadSha256": "0d8f239e1a6e7ed9181d4b4e526ef9e004fe9da0f064dccc2fb8e3047a16dc76",
+        "authorReceiptFile": "AG-GLOBAL-20261207-B038-r2-receipt.json",
+        "authorReceiptSha256": "f2293f93d87999b96f3f131875caa3dfe4c3ecdbc20d1db129ab15b3f0ffe607",
+        "supersedesReceiptSha256": "8e234fbf2afce47acd6533cda722fc23b548f02d1a67d5929c127ebe995f0f14"
+      },
+      "mechanicalCheck": "PASS",
+      "sourceTaskIds": [
+        "3925",
+        "3935",
+        "3934",
+        "20887"
+      ],
+      "authorGateSources": [
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.who.int/publications/i/item/9789240043114"
+        },
+        {
+          "authorityBasis": "INTL_CONVENTION",
+          "url": "https://www.who.int/publications/i/item/9789240043114"
+        }
+      ],
+      "disposition": "REVERSE_TO_STAGED",
+      "defect": "CROSSWALK_CLOSER_CANONICAL",
+      "reason": "Record is explicitly live club/mobile/event DJ; 27-3011.00 tasks 3925/3935/3934/20887 are broadcast/news/station tasks. 27-2091.00 Disc Jockeys, Except Radio explicitly covers live event mixing, clubs and weddings. Re-link and replace task anchors.",
+      "repairRequestedFrom": "Antigravity; publish immutable r3 and request fresh independent review"
+    }
+  ],
+  "before": {
+    "canonical": 141,
+    "globalResolution": 257,
+    "combined": 398,
+    "percentOf2211": 18.0
+  },
+  "after": {
+    "canonical": 141,
+    "globalResolution": 238,
+    "combined": 379,
+    "denominator": 2211
+  },
+  "mirrorRequest": "Antigravity: subtract exact reversal IDs once, preserve A001, and publish updated pointer and archive. Re-admit only against repaired exact hash with new non-author review.",
+  "truthBoundaries": {
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "productionCodeModified": false,
+    "peerFilesModified": false
+  }
+}

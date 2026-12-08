@@ -1,0 +1,360 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "CG-ADMIT-20261207-A002-r1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-07T23:47:59.551534+00:00",
+  "ownerDecisionSha256": "416b878be6d32c1878813400ca97005f178874825fb20fb1405bd35483a2d9b8",
+  "ownerDecisionReceiptSha256": "f63647f79cd90930b24c247b23ca5cda8ed02376026680beef9207398afdb17c",
+  "A001PayloadSha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0",
+  "A001ReceiptSha256": "aa082595b2a2b682f7c5c932a8cdfac95d38d6489addd6dececf4ecb8b002ab3",
+  "R001ReceiptSha256": "1ac456771b02fb30419fb6ff89c29470d6243b7112f241ffd14332deac57a4b9",
+  "priorCGDecisionSha256": "159847a31e92dfd66b3ca54ebbebc5e1f17c456d85e43025fe361b6a4ca4fc6c",
+  "sourceComponentHashesVerified": {
+    "occupation_data.csv": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+    "task_statements.csv": "4568e14d8db6f05551ad37e056e909b13ebae4a26bcb5ff915bb5f281d582c57",
+    "job_titles.csv": "75a3b46d6edc5996117c10c9ed488c9a06f7495d02969e9d12873ab14a21540c",
+    "software_skills.csv": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016"
+  },
+  "parentReceiptSha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "authority": "CL-OWNER-DECISION-20261207-r1 D1",
+  "exactIdList": [
+    "PW-DISC-4073cb8f63d5fd1c",
+    "PW-DISC-511f9f12528802be",
+    "PW-DISC-53b3e3435d8fc9ca",
+    "PW-DISC-573e0f9a29222c0b",
+    "PW-DISC-599d43abb7a92ab9",
+    "PW-DISC-5ea4e32caf206dda",
+    "PW-DISC-6484d8a183774d61",
+    "PW-DISC-65c9ac8291da9a80",
+    "PW-DISC-6b0061928be01e88",
+    "PW-DISC-6d8e6628594ebfaa",
+    "PW-DISC-74f97c7a9afb31e0",
+    "PW-DISC-95d422fca4e2295d"
+  ],
+  "exactIdCount": 12,
+  "admitted": [
+    {
+      "id": "PW-DISC-4073cb8f63d5fd1c",
+      "title": "Treasury dealer",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B016-r2",
+      "authorPayloadSha256": "153dc8b239d48026c18caf6407400d84aec9617a5f61af3fd085fba004448726",
+      "canonicalCandidate": "41-3031.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B016-r2-receipt.json",
+          "sha256": "60d3f8c1a6fec87bb5e3a9990f31479a080d873b1e33601709d82e78da2c34b8",
+          "payloadSha256": "153dc8b239d48026c18caf6407400d84aec9617a5f61af3fd085fba004448726"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "153dc8b239d48026c18caf6407400d84aec9617a5f61af3fd085fba004448726",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-511f9f12528802be",
+      "title": "Low-code developer",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B020-r2",
+      "authorPayloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+      "canonicalCandidate": "15-1252.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B020-r2-receipt.json",
+          "sha256": "30334da4fbf885abae25c8e9b52bc6b6c36b753a9ffc4fd2e7d0d6da4fbd4363",
+          "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-53b3e3435d8fc9ca",
+      "title": "Pest control technician",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B020-r2",
+      "authorPayloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+      "canonicalCandidate": "37-2021.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B020-r2-receipt.json",
+          "sha256": "30334da4fbf885abae25c8e9b52bc6b6c36b753a9ffc4fd2e7d0d6da4fbd4363",
+          "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "512ab5ff1b26d8b53d00d43d4b765944112cfb4a5da49dcf98c2aeff68fb7567",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-573e0f9a29222c0b",
+      "title": "Research software engineer",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B021-r2",
+      "authorPayloadSha256": "af2acf5d10346c41e08de5db39e181a83461a122bb7cc511fceadf439ea7e732",
+      "canonicalCandidate": "15-1252.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B021-r2-receipt.json",
+          "sha256": "deb6b84a3f6cf5f52c0cac40bc587bfab32701cda2f47300bbc06ebf29442c67",
+          "payloadSha256": "af2acf5d10346c41e08de5db39e181a83461a122bb7cc511fceadf439ea7e732"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "af2acf5d10346c41e08de5db39e181a83461a122bb7cc511fceadf439ea7e732",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-599d43abb7a92ab9",
+      "title": "Slaughterhouse worker",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B022-r2",
+      "authorPayloadSha256": "6cf529ec89f58df42f024d202300b68f3d59cf0df2c9bff4725efd3e1f94b3e4",
+      "canonicalCandidate": "51-3023.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B022-r2-receipt.json",
+          "sha256": "1df37fa3dcece33e6abfd28523442416ab4fcc4e3a75de6bd547efaf0d9a7a7f",
+          "payloadSha256": "6cf529ec89f58df42f024d202300b68f3d59cf0df2c9bff4725efd3e1f94b3e4"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "6cf529ec89f58df42f024d202300b68f3d59cf0df2c9bff4725efd3e1f94b3e4",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-5ea4e32caf206dda",
+      "title": "API integration specialist",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B023-r2",
+      "authorPayloadSha256": "a3718aa2d2409c0c10349e5b3e5f1b674d84b57652d9b662d0cb5e6634a2158a",
+      "canonicalCandidate": "15-1252.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B023-r2-receipt.json",
+          "sha256": "b1d708afab7e4b1bb381c5d0a18566d4ed7bd663a7a93f040438be10df42573d",
+          "payloadSha256": "a3718aa2d2409c0c10349e5b3e5f1b674d84b57652d9b662d0cb5e6634a2158a"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "a3718aa2d2409c0c10349e5b3e5f1b674d84b57652d9b662d0cb5e6634a2158a",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-6484d8a183774d61",
+      "title": "Costume maker",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B024-r2",
+      "authorPayloadSha256": "77a6edb814247d2edc7ebc883f07a83f0aab6178d16a3dd4e00fe3f513028576",
+      "canonicalCandidate": "51-6052.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B024-r2-receipt.json",
+          "sha256": "06a6181c1d79b14ad98bae48af2109d882395b697169b2e4dcd62864717d3703",
+          "payloadSha256": "77a6edb814247d2edc7ebc883f07a83f0aab6178d16a3dd4e00fe3f513028576"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "77a6edb814247d2edc7ebc883f07a83f0aab6178d16a3dd4e00fe3f513028576",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-65c9ac8291da9a80",
+      "title": "Personal trainer",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B025-r2",
+      "authorPayloadSha256": "000d4b69632d125f82573bd2754bbac6c7f4c1044d67b478c140d40b040f8ef5",
+      "canonicalCandidate": "39-9031.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B025-r2-receipt.json",
+          "sha256": "f655da37542e74b5ce265f0910138bd6cb86bfb71893b0c388e9ecf0f308e39b",
+          "payloadSha256": "000d4b69632d125f82573bd2754bbac6c7f4c1044d67b478c140d40b040f8ef5"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "000d4b69632d125f82573bd2754bbac6c7f4c1044d67b478c140d40b040f8ef5",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-6b0061928be01e88",
+      "title": "Medical simulation instructor",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B026-r2",
+      "authorPayloadSha256": "2888e1034c425bd5e1bb484a420ecfbd8089f891ab4074efd69dd2c448f061d1",
+      "canonicalCandidate": "25-1071.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B026-r2-receipt.json",
+          "sha256": "54fb936cfc6c8ab814237f8ea34068fc410bee587edf8fcbb7fddae1f8bb89f6",
+          "payloadSha256": "2888e1034c425bd5e1bb484a420ecfbd8089f891ab4074efd69dd2c448f061d1"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "2888e1034c425bd5e1bb484a420ecfbd8089f891ab4074efd69dd2c448f061d1",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-6d8e6628594ebfaa",
+      "title": "Gastroenterologist",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B027-r2",
+      "authorPayloadSha256": "5ed728c7fb8dbf103b47717013cfec2a4f2870a2d871f8aba3c2d98df7a70cdb",
+      "canonicalCandidate": "29-1216.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B027-r2-receipt.json",
+          "sha256": "df7810252654a9a5507d176a65218e51d50a9da4182a2d1778f2f8a08004fdad",
+          "payloadSha256": "5ed728c7fb8dbf103b47717013cfec2a4f2870a2d871f8aba3c2d98df7a70cdb"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "5ed728c7fb8dbf103b47717013cfec2a4f2870a2d871f8aba3c2d98df7a70cdb",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-74f97c7a9afb31e0",
+      "title": "English as a second language teacher",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B029-r2",
+      "authorPayloadSha256": "83df8680502cad0b1d2adb5dafeddac552b67567df8203351a436a7def3aa693",
+      "canonicalCandidate": "25-3011.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B029-r2-receipt.json",
+          "sha256": "1cec73ad06f2a82043eddb315c71f0c87a5d7924377061b48031ba01e97e8cff",
+          "payloadSha256": "83df8680502cad0b1d2adb5dafeddac552b67567df8203351a436a7def3aa693"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "83df8680502cad0b1d2adb5dafeddac552b67567df8203351a436a7def3aa693",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "PW-DISC-95d422fca4e2295d",
+      "title": "Claims assessor",
+      "lane": "GLOBAL_V1",
+      "authorWorker": "Antigravity",
+      "authorBatch": "AG-GLOBAL-20261207-B036-r2",
+      "authorPayloadSha256": "652713a348c7bc62e13bc9fdf262f26d9c5d575f176d8cafb4764abec149e917",
+      "canonicalCandidate": "13-1031.00",
+      "semanticRelation": "narrower",
+      "keys": {
+        "author": {
+          "receipt": "AG-GLOBAL-20261207-B036-r2-receipt.json",
+          "sha256": "15df98b72efc522b7bdee406b02fc9805e6628de41046a5302997fb3be0b6775",
+          "payloadSha256": "652713a348c7bc62e13bc9fdf262f26d9c5d575f176d8cafb4764abec149e917"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261207-T2-R002-r1.json",
+          "sha256": "bdcab06b0282e529dd5a9825f66846cd332c0577ad30a00714bbffb934c67c5c",
+          "payloadSha256": "652713a348c7bc62e13bc9fdf262f26d9c5d575f176d8cafb4764abec149e917",
+          "verdict": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    }
+  ],
+  "counts": {
+    "newGlobalAdmissions": 12,
+    "newCanonicalAdmissions": 0,
+    "held": 66
+  },
+  "baseline": {
+    "beforeReversal": {
+      "canonical": 141,
+      "globalResolution": 257,
+      "combined": 398,
+      "percentOf2211": 18.0
+    },
+    "afterReversal": {
+      "canonical": 141,
+      "globalResolution": 238,
+      "combined": 379,
+      "denominator": 2211
+    },
+    "after": {
+      "canonical": 141,
+      "globalResolution": 250,
+      "combined": 391,
+      "denominator": 2211
+    }
+  },
+  "mirrorRequest": "Apply exact A001 reversal and A002 admissions once each. Update fixed LATEST pointers and immutable archive.",
+  "truthBoundaries": {
+    "employerValidated": 0,
+    "statutoryValidated": 0,
+    "implementationClaimed": false,
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "selfAdmission": false
+  }
+}

@@ -1,0 +1,1031 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261208-A006-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T02:01:01Z",
+ "authority": "CL-OWNER-DECISION-20261207-r1 D1 (two-key); CL-OWNER-DECISION-20261208-SCOPE-r1 (scope v2); CL-OWNER-DECISION-20261208-REVERSAL-r1 D4",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "parentReceiptSha256": "74ff420edbfdd2f74005d15720f930edc68de2b60e2d7c793a2698ab7e145b9d",
+ "keyRoleNote": "Claude authored these dossiers and is NOT a key here beyond its own author receipt; the independent key is ChatGPT. Claude only records the ledger entry once both keys exist, as D1 permits any worker to do.",
+ "peerAnchors": {
+  "independentReview": {
+   "file": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+   "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+   "note": "ChatGPT published the review payload without a separate receipt file; it cites each exact author payload SHA-256 and author receipt SHA-256, all re-verified here"
+  },
+  "priorAdmission": {
+   "file": "CL-ADMIT-20261208-A005-r1.json",
+   "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
+  },
+  "latestAntigravityReceipt": {
+   "file": "AG-SRC-TT-PSC-JOB-DESCRIPTIONS-20261208-receipt.json",
+   "sha256": "7d4438096f828be1fc287b73bf580fe08a708802ef386ef07c76737290fe4346"
+  },
+  "scopeV2Register": {
+   "file": "CL-SCOPE-20261208-V2-r1.json",
+   "sha256": "ba81807e4a72e47fed4337517d7adc22ac37b73f4b9eb1741cb8bacfddbe3ef9"
+  }
+ },
+ "authorKeys": {
+  "B002": {
+   "payload": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "receipt": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+   "receiptFile": "CL-ONET-20261208-B002-r1-receipt.json",
+   "payloadFile": "CL-ONET-20261208-B002-r1.json",
+   "driveId": "1RuvH1qstE7YbmKPlDn1_40StmlyxGhET"
+  },
+  "B003": {
+   "payload": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "receipt": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+   "receiptFile": "CL-ONET-20261208-B003-r1-receipt.json",
+   "payloadFile": "CL-ONET-20261208-B003-r1.json",
+   "driveId": "1_RmXRHLiVpeGM5vfTW1b5jrvcxEVat9y"
+  },
+  "B004": {
+   "payload": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "receipt": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+   "receiptFile": "CL-ONET-20261208-B004-r1-receipt.json",
+   "payloadFile": "CL-ONET-20261208-B004-r1.json",
+   "driveId": "1btSnrG45fItOfaRLAeGpqNJTkDrdM2cm"
+  },
+  "B005": {
+   "payload": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "receipt": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+   "receiptFile": "CL-ONET-20261208-B005-r1-receipt.json",
+   "payloadFile": "CL-ONET-20261208-B005-r1.json",
+   "driveId": "1UUO17KZwK1_sz7VAkqbo-ZvSX-2KpUaK"
+  },
+  "B006": {
+   "payload": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "receipt": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+   "receiptFile": "CL-ONET-20261208-B006-r1-receipt.json",
+   "payloadFile": "CL-ONET-20261208-B006-r1.json",
+   "driveId": "16j9wyzJSiJz8h3RUUL3mof4muK24mOxs"
+  }
+ },
+ "ledgerReplay": [
+  {
+   "file": "CL-ADMIT-20261207-A001-r1.json",
+   "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0",
+   "after": 398
+  },
+  {
+   "file": "CG-REVERSAL-20261207-A001-r1.json",
+   "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6",
+   "after": 379
+  },
+  {
+   "file": "CG-ADMIT-20261207-A002-r1.json",
+   "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be",
+   "after": 391
+  },
+  {
+   "file": "CL-ADMIT-20261207-A003-r1.json",
+   "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e",
+   "after": 413
+  },
+  {
+   "file": "CG-ADMIT-20261208-A004-r1.json",
+   "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc",
+   "after": 418
+  },
+  {
+   "file": "CL-ADMIT-20261208-A005-r1.json",
+   "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29",
+   "after": 425
+  }
+ ],
+ "doubleCountCheck": "0 of the 36 IDs is an admitted ID in any CL-/CG-/AG-ADMIT ledger net of reversals (5 appear only as canonicalCandidate fields on admitted PW-DISC global records, which are distinct IDs); no AG-ADMIT ledger exists; no reversal targets these IDs",
+ "admitted": [
+  {
+   "id": "53-7064.00",
+   "title": "Packers and Packagers, Hand",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B002-r1",
+   "authorPayloadSha256": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B002-r1-receipt.json",
+     "sha256": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7063.00",
+   "title": "Machine Feeders and Offbearers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B002-r1",
+   "authorPayloadSha256": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B002-r1-receipt.json",
+     "sha256": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7062.04",
+   "title": "Recycling and Reclamation Workers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B002-r1",
+   "authorPayloadSha256": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B002-r1-receipt.json",
+     "sha256": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7062.00",
+   "title": "Laborers and Freight, Stock, and Material Movers, Hand",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B002-r1",
+   "authorPayloadSha256": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B002-r1-receipt.json",
+     "sha256": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7061.00",
+   "title": "Cleaners of Vehicles and Equipment",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B002-r1",
+   "authorPayloadSha256": "7f5aa153a5ec459395bec599d107ad4e7dda85cdad407fe77a130cbfb61592e8",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B002-r1-receipt.json",
+     "sha256": "74780ab200261f1993b11a32c85e48177d1f5a5d4f7c6647d3ad97379027ca64",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7051.00",
+   "title": "Industrial Truck and Tractor Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B003-r1",
+   "authorPayloadSha256": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B003-r1-receipt.json",
+     "sha256": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7041.00",
+   "title": "Hoist and Winch Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B003-r1",
+   "authorPayloadSha256": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B003-r1-receipt.json",
+     "sha256": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7031.00",
+   "title": "Dredge Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B003-r1",
+   "authorPayloadSha256": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B003-r1-receipt.json",
+     "sha256": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7021.00",
+   "title": "Crane and Tower Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B003-r1",
+   "authorPayloadSha256": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B003-r1-receipt.json",
+     "sha256": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-7011.00",
+   "title": "Conveyor Operators and Tenders",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B003-r1",
+   "authorPayloadSha256": "0670fda16e2913a3e998db3d22187f2a24b81f812f31f8bb931af80373f8b943",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B003-r1-receipt.json",
+     "sha256": "87ba9d886bca876f9e42501878afde838f612a10d839890a3fbed0a83b7f69a6",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6061.00",
+   "title": "Passenger Attendants",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6051.07",
+   "title": "Transportation Vehicle, Equipment and Systems Inspectors, Except Aviation",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6051.01",
+   "title": "Aviation Inspectors",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6051.00",
+   "title": "Transportation Inspectors",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6041.00",
+   "title": "Traffic Technicians",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6032.00",
+   "title": "Aircraft Service Attendants",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6031.00",
+   "title": "Automotive and Watercraft Service Attendants",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6021.00",
+   "title": "Parking Attendants",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-6011.00",
+   "title": "Bridge and Lock Tenders",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B004-r1",
+   "authorPayloadSha256": "ed40905ce0f7321a3868d6ece0ba263c5cd743b4d63d099d06ce518f29b8c5ff",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B004-r1-receipt.json",
+     "sha256": "71388840a62c14d1c3332d62af89431555d666c96b95c5bd3483bedaf9c78609",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-5031.00",
+   "title": "Ship Engineers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-5022.00",
+   "title": "Motorboat Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-5021.00",
+   "title": "Captains, Mates, and Pilots of Water Vessels",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-5011.00",
+   "title": "Sailors and Marine Oilers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-4041.00",
+   "title": "Subway and Streetcar Operators",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-4031.00",
+   "title": "Railroad Conductors and Yardmasters",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-4022.00",
+   "title": "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-4013.00",
+   "title": "Rail Yard Engineers, Dinkey Operators, and Hostlers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-4011.00",
+   "title": "Locomotive Engineers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B005-r1",
+   "authorPayloadSha256": "cdba556984c235d584c3edb5dea15e7c5bf9a684fb2668f7d23633f79990540a",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B005-r1-receipt.json",
+     "sha256": "44770359ba65ac51095e8677a86705ae82c8144bd42adfda940269e3f8416d00",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3054.00",
+   "title": "Taxi Drivers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3053.00",
+   "title": "Shuttle Drivers and Chauffeurs",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3052.00",
+   "title": "Bus Drivers, Transit and Intercity",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3051.00",
+   "title": "Bus Drivers, School",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3033.00",
+   "title": "Light Truck Drivers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3032.00",
+   "title": "Heavy and Tractor-Trailer Truck Drivers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3031.00",
+   "title": "Driver/Sales Workers",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  },
+  {
+   "id": "53-3011.00",
+   "title": "Ambulance Drivers and Attendants, Except Emergency Medical Technicians",
+   "lane": "ONET31",
+   "authorWorker": "Claude",
+   "authorBatch": "CL-ONET-20261208-B006-r1",
+   "authorPayloadSha256": "e14ec7b31b920af7556554da69e7abe3492cb0fbfd324de9e6b236d6fa65acf6",
+   "keys": {
+    "author": {
+     "receipt": "CL-ONET-20261208-B006-r1-receipt.json",
+     "sha256": "c896c41e500c244e1a27869a26635f46a553a873d66d29823ba602033c54f5c5",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "ChatGPT",
+     "receipt": "CG-REVIEW-20261208-CL-ONET-B002-B006-r1.json",
+     "sha256": "c7e62642aee79d5d036c1fd461e8b9a10d7f5f606797f427c9fd0d72308007f1",
+     "result": "PASS_SOURCE_BACKED_DRAFT",
+     "citesExactPayloadSha256": true
+    }
+   }
+  }
+ ],
+ "reversals": [],
+ "counts": {
+  "admitted": 36,
+  "onet": 36,
+  "global": 0,
+  "reversed": 0,
+  "netChange": 36,
+  "taskLinks": 593,
+  "dutyGroups": 159
+ },
+ "baseline": {
+  "before": {
+   "canonical": 151,
+   "globalResolution": 274,
+   "combined": 425,
+   "source": "CL-ADMIT-20261208-A005-r1"
+  },
+  "after": {
+   "canonical": 187,
+   "globalResolution": 274,
+   "combined": 461
+  },
+  "denominator": 2211
+ },
+ "scopeVersions": {
+  "v1": {
+   "before": 425,
+   "covered": 461,
+   "denominator": 2211,
+   "percent": 20.85
+  },
+  "v2_withPairedNames": {
+   "before": 513,
+   "covered": 562,
+   "denominator": 2666,
+   "percent": 21.08,
+   "pairedNamesCoveredBefore": 88,
+   "pairedNamesCovered": 101,
+   "pairedNamesPending": 354,
+   "newlyCoveredPairedNames": [
+    {
+     "id": "PW-DISC-131216fd2cba6c13",
+     "pairedName": "Tow truck operator / Heavy and Tractor-Trailer Truck Drivers",
+     "onetCode": "53-3032.00"
+    },
+    {
+     "id": "PW-DISC-71d4889dda31a3c8",
+     "pairedName": "School bus driver / Bus Drivers, School",
+     "onetCode": "53-3051.00"
+    },
+    {
+     "id": "PW-DISC-176026944785e9ea",
+     "pairedName": "Bus driver / Bus Drivers, Transit and Intercity",
+     "onetCode": "53-3052.00"
+    },
+    {
+     "id": "PW-DISC-f4f3f81cae17ffa9",
+     "pairedName": "Taxi driver / Taxi Drivers",
+     "onetCode": "53-3054.00"
+    },
+    {
+     "id": "PW-DISC-3a616578c12f50f8",
+     "pairedName": "Tugboat operator / Captains, Mates, and Pilots of Water Vessels",
+     "onetCode": "53-5021.00"
+    },
+    {
+     "id": "PW-DISC-4599b58c0f35e9ca",
+     "pairedName": "Maritime pilot / Captains, Mates, and Pilots of Water Vessels",
+     "onetCode": "53-5021.00"
+    },
+    {
+     "id": "PW-DISC-46725d8d882c06f1",
+     "pairedName": "Ship captain / Captains, Mates, and Pilots of Water Vessels",
+     "onetCode": "53-5021.00"
+    },
+    {
+     "id": "PW-DISC-e55821fae6bad74c",
+     "pairedName": "Deck officer / Captains, Mates, and Pilots of Water Vessels",
+     "onetCode": "53-5021.00"
+    },
+    {
+     "id": "PW-DISC-689480ce1c345c23",
+     "pairedName": "Marine cargo surveyor / Transportation Inspectors",
+     "onetCode": "53-6051.00"
+    },
+    {
+     "id": "PW-DISC-fae5100be105159c",
+     "pairedName": "Marine cargo inspector / Transportation Inspectors",
+     "onetCode": "53-6051.00"
+    },
+    {
+     "id": "PW-DISC-f6ef9a2ea73d8508",
+     "pairedName": "Grain elevator operator / Conveyor Operators and Tenders",
+     "onetCode": "53-7011.00"
+    },
+    {
+     "id": "PW-DISC-0c3269d7f5d31fbd",
+     "pairedName": "Crane operator / Crane and Tower Operators",
+     "onetCode": "53-7021.00"
+    },
+    {
+     "id": "PW-DISC-04033661a229c99a",
+     "pairedName": "Stevedore / Laborers and Freight, Stock, and Material Movers, Hand",
+     "onetCode": "53-7062.00"
+    }
+   ]
+  },
+  "v3_withCatalogues": "Not computed. CL-XWALK-20261208-X001-r1 received ChatGPT second key as PARTIAL: source integrity PASS, candidate register PASS, blanket semantic coverage HOLD (13/26 sampled holds; ESCO excluded). No catalogue record is counted."
+ },
+ "titleOnlyDeferredNotCounted": [
+  "53-7199.00",
+  "53-6099.00",
+  "53-4099.00",
+  "53-3099.00",
+  "53-1049.00"
+ ],
+ "stillStagedAwaitingReview": {
+  "CL-ONET-20261208-B007-r1": [
+   "53-2031.00",
+   "53-2022.00",
+   "53-2021.00",
+   "53-2012.00",
+   "53-2011.00",
+   "53-1044.00",
+   "53-1043.00"
+  ]
+ },
+ "whatAdmissionMeans": "Verified research dossier counted toward baseline G1 only; not employer-validated, statutorily confirmed, code-present, tested or deployed.",
+ "mirrorRequest": "Antigravity: apply A006 exactly once in the next LATEST revision: add these 36 O*NET IDs (canonical 151 -> 187; combined 425 -> 461), mark the 13 listed paired names covered (88 -> 101), report v1 and v2 separately, make no v3/X001 count changes, and do not count paired names as unique occupations.",
+ "truthBoundaries": {
+  "nativeOwner": "UNVERIFIED_UNTIL_EVIDENCE",
+  "employerValidated": false,
+  "statutoryValidated": false,
+  "implementationClaimed": false,
+  "testsExecuted": false,
+  "peerFilesModified": false,
+  "selfAdmission": false
+ }
+}

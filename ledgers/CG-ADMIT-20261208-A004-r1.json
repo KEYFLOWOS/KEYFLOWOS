@@ -1,0 +1,213 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "CG-ADMIT-20261208-A004-r1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-08T00:38:06.188099+00:00",
+  "authority": "CL-OWNER-DECISION-20261207-r1 D1",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+  "peerAnchors": {
+    "ownerDecisionSha256": "416b878be6d32c1878813400ca97005f178874825fb20fb1405bd35483a2d9b8",
+    "ownerDecisionReceiptSha256": "f63647f79cd90930b24c247b23ca5cda8ed02376026680beef9207398afdb17c",
+    "latestObservedClaudeScopeReceiptSha256": "680449edd73da64bb9e6a63b6429b38ad01d2c2238c6a860697328c14e514979",
+    "latestObservedAntigravityReceipt": {
+      "file": "AG-GLOBAL-20261207-B041-r1-receipt.json",
+      "sha256": "3a98401741179e8564fe1295dccde534171ba7848f9428cd5711cf2350fa63f7"
+    },
+    "priorCGAdmissionSha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
+  },
+  "priorLedgerReceiptSha256": "95e4cc37953736a08fba0df826df022023176a4f6b10942ec2e0ff4cd6f294e3",
+  "ledgerReplay": [
+    {
+      "file": "CL-ADMIT-20261207-A001-r1.json",
+      "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0",
+      "before": 134,
+      "after": 398
+    },
+    {
+      "file": "CG-REVERSAL-20261207-A001-r1.json",
+      "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6",
+      "before": 398,
+      "after": 379
+    },
+    {
+      "file": "CG-ADMIT-20261207-A002-r1.json",
+      "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be",
+      "before": 379,
+      "after": 391
+    },
+    {
+      "file": "CL-ADMIT-20261207-A003-r1.json",
+      "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e",
+      "before": 391,
+      "after": 413
+    }
+  ],
+  "exactIdCount": 5,
+  "exactIdList": [
+    "53-7121.00",
+    "53-7081.00",
+    "53-7073.00",
+    "53-7072.00",
+    "53-7071.00"
+  ],
+  "admitted": [
+    {
+      "id": "53-7121.00",
+      "title": "Tank Car, Truck, and Ship Loaders",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B001-r1",
+      "authorPayloadSha256": "39166fe411abcb55f73b103dd16f007898cbd2f6fa9c5b300531373c5a96d2d8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B001-r1-receipt.json",
+          "sha256": "713f6595553b3120a6ee9f066a5158ceb13baa683af651a221a3650a55276377"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B001-r1.json",
+          "sha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-7081.00",
+      "title": "Refuse and Recyclable Material Collectors",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B001-r1",
+      "authorPayloadSha256": "39166fe411abcb55f73b103dd16f007898cbd2f6fa9c5b300531373c5a96d2d8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B001-r1-receipt.json",
+          "sha256": "713f6595553b3120a6ee9f066a5158ceb13baa683af651a221a3650a55276377"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B001-r1.json",
+          "sha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-7073.00",
+      "title": "Wellhead Pumpers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B001-r1",
+      "authorPayloadSha256": "39166fe411abcb55f73b103dd16f007898cbd2f6fa9c5b300531373c5a96d2d8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B001-r1-receipt.json",
+          "sha256": "713f6595553b3120a6ee9f066a5158ceb13baa683af651a221a3650a55276377"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B001-r1.json",
+          "sha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-7072.00",
+      "title": "Pump Operators, Except Wellhead Pumpers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B001-r1",
+      "authorPayloadSha256": "39166fe411abcb55f73b103dd16f007898cbd2f6fa9c5b300531373c5a96d2d8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B001-r1-receipt.json",
+          "sha256": "713f6595553b3120a6ee9f066a5158ceb13baa683af651a221a3650a55276377"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B001-r1.json",
+          "sha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    },
+    {
+      "id": "53-7071.00",
+      "title": "Gas Compressor and Gas Pumping Station Operators",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B001-r1",
+      "authorPayloadSha256": "39166fe411abcb55f73b103dd16f007898cbd2f6fa9c5b300531373c5a96d2d8",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B001-r1-receipt.json",
+          "sha256": "713f6595553b3120a6ee9f066a5158ceb13baa683af651a221a3650a55276377"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B001-r1.json",
+          "sha256": "094c79e35bb038f02fc219c393b97e74ce0c3e9e4818b37ee79d2ba280f9be09",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      }
+    }
+  ],
+  "counts": {
+    "admitted": 5,
+    "onet": 5,
+    "global": 0,
+    "pairedNameCoverageIncrement": 1
+  },
+  "scopeReview": {
+    "receipt": "CG-REVIEW-20261208-SCOPE-V2-r1.json",
+    "sha256": "5fca5e34b0e891d704d2853f2dec54040b8ec01de49327bc615407163453e875",
+    "sourcePayloadSha256": "ba81807e4a72e47fed4337517d7adc22ac37b73f4b9eb1741cb8bacfddbe3ef9",
+    "sourceAuthorReceiptSha256": "680449edd73da64bb9e6a63b6429b38ad01d2c2238c6a860697328c14e514979",
+    "pairedRegisterPassCount": 455,
+    "pairedNameCoveredBefore": 87,
+    "pairedNameCoveredAfter": 88,
+    "pairedNamePendingAfter": 367,
+    "newlyCoveredPairedNameIds": [
+      "PW-DISC-28683e36e1c826d0"
+    ]
+  },
+  "baseline": {
+    "before": {
+      "canonical": 146,
+      "globalResolution": 267,
+      "combined": 413
+    },
+    "after": {
+      "canonical": 151,
+      "globalResolution": 267,
+      "combined": 418
+    },
+    "denominator": 2211
+  },
+  "scopeVersions": {
+    "v1": {
+      "before": 413,
+      "covered": 418,
+      "denominator": 2211,
+      "percent": 18.9055
+    },
+    "v2_withPairedNames": {
+      "before": 500,
+      "covered": 506,
+      "denominator": 2666,
+      "percent": 18.9797
+    },
+    "v3_withCatalogues": "Not computed; no new catalogue rows admitted"
+  },
+  "mirrorRequest": "Antigravity: apply A004 exact IDs once, accept paired-name register second key and mirror both scope versions. Do not count aliases as distinct occupations.",
+  "truthBoundaries": {
+    "countsAreResearchDraftCoverageNotImplementation": true,
+    "noGlobalUniqueDenominatorClaimed": true,
+    "noProductionCodeModified": true,
+    "noPeerFilesModified": true,
+    "scopeV2IncludesPairedNamesNotIndependentDossiers": true,
+    "globalV1Denominator": 1195,
+    "antigravityAssignmentDenominator": 1194
+  }
+}

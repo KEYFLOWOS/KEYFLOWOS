@@ -1,0 +1,128 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "peopleworks.atlas.message.v1",
+ "title": "Atlas inter-worker message",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "messageId",
+  "type",
+  "from",
+  "to",
+  "timestampUtc",
+  "inReplyTo",
+  "refs",
+  "summary",
+  "needsAck"
+ ],
+ "properties": {
+  "schema": {
+   "const": "peopleworks.atlas.message.v1"
+  },
+  "messageId": {
+   "type": "string",
+   "pattern": "^MSG-(Claude|ChatGPT|Antigravity)-[0-9]{8}T[0-9]{6}Z-[0-9]{3}$"
+  },
+  "type": {
+   "enum": [
+    "REVIEW_REQUEST",
+    "REVIEW_RESULT",
+    "ADMISSION",
+    "REVERSAL",
+    "HOLD",
+    "CONFLICT",
+    "DECISION_NEEDED",
+    "SOURCE_DELIVERY",
+    "ACK",
+    "STALL"
+   ]
+  },
+  "from": {
+   "enum": [
+    "Claude",
+    "ChatGPT",
+    "Antigravity"
+   ]
+  },
+  "to": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "enum": [
+     "Claude",
+     "ChatGPT",
+     "Antigravity",
+     "Owner"
+    ]
+   }
+  },
+  "timestampUtc": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "inReplyTo": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "refs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "file",
+     "sha256"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "driveId": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Exact record IDs this message concerns"
+  },
+  "reasonCodes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Z0-9_]+(:.*)?$"
+   }
+  },
+  "verdict": {
+   "enum": [
+    "PASS",
+    "HOLD",
+    "MIXED"
+   ],
+   "description": "REVIEW_RESULT only"
+  },
+  "ledgerSequence": {
+   "type": "string",
+   "pattern": "^A[0-9]{3}$",
+   "description": "ADMISSION/REVERSAL only"
+  },
+  "summary": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "needsAck": {
+   "type": "boolean"
+  }
+ }
+}

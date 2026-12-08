@@ -1,0 +1,28 @@
+name: atlas-check
+on:
+  push:
+    branches: [atlas-coordination]
+  pull_request:
+    branches: [atlas-coordination]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema==4.26.0
+      - name: State matches deterministic replay (blocking)
+        run: python3 tools/atlas_state.py --check
+      - name: Reviewer evals, dev split, zero missed HOLDs (blocking)
+        run: python3 evals/run_evals.py --split dev
+      - name: Messages valid (blocking)
+        run: |
+          shopt -s nullglob
+          files=(messages/*.json)
+          if [ ${#files[@]} -gt 0 ]; then python3 tools/check_message.py "${files[@]}"; fi
+      - name: Reviewer evals, holdout (report only)
+        run: python3 evals/run_evals.py --split holdout || echo "::warning::holdout gate BLOCKED - code rule is a pre-screen only"

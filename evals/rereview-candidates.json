@@ -1,0 +1,106 @@
+[
+ {
+  "id": "PW-DISC-4122429e98cfb007",
+  "title": "Employee benefits broker",
+  "split": "holdout",
+  "heldGates": [
+   {
+    "basis": "STATUTE",
+    "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/understanding-your-fiduciary-responsibilities-under-a-group-health-plan",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-4c99b41bf65869f8",
+  "title": "Claims handler",
+  "split": "dev",
+  "heldGates": [
+   {
+    "basis": "STATUTE",
+    "url": "https://www.fca.org.uk/publications/good-and-poor-practice/home-travel-claims-handling-arrangements",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   },
+   {
+    "basis": "REGULATOR_RULE",
+    "url": "https://www.fca.org.uk/publications/good-and-poor-practice/home-travel-claims-handling-arrangements",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-65f1ffc06e828eab",
+  "title": "Custody officer",
+  "split": "holdout",
+  "heldGates": [
+   {
+    "basis": "STATUTE",
+    "url": "https://www.gov.uk/government/publications/pace-code-c-2023",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   },
+   {
+    "basis": "REGULATOR_RULE",
+    "url": "https://www.gov.uk/government/publications/pace-code-c-2023",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-7db4e1328285db9b",
+  "title": "Safeguarding officer",
+  "split": "holdout",
+  "heldGates": [
+   {
+    "basis": "STATUTE",
+    "url": "https://www.gov.uk/government/publications/working-together-to-safeguard-children--2",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   },
+   {
+    "basis": "REGULATOR_RULE",
+    "url": "https://www.gov.uk/government/publications/working-together-to-safeguard-children--2",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-7dc0a3a88be4b4e9",
+  "title": "Mortuary assistant",
+  "split": "holdout",
+  "heldGates": [
+   {
+    "basis": "REGULATOR_RULE",
+    "url": "https://www.hta.gov.uk/guidance-professionals/codes-practice-standards-and-legislation/codes-practice",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-8d78490be07e6fb8",
+  "title": "Retail category manager",
+  "split": "dev",
+  "heldGates": [
+   {
+    "basis": "REGULATOR_RULE",
+    "url": "https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   },
+   {
+    "basis": "STATUTE",
+    "url": "https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ },
+ {
+  "id": "PW-DISC-95c384c09e561131",
+  "title": "Religious minister",
+  "split": "dev",
+  "heldGates": [
+   {
+    "basis": "STATUTE",
+    "url": "https://www.gov.uk/government/publications/safeguarding-and-protecting-people-for-charities-and-trustees",
+    "rule": "LEGAL_LABEL_ON_GUIDANCE"
+   }
+  ]
+ }
+]

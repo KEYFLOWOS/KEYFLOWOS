@@ -1,0 +1,436 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261207-A003-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-07T23:59:40Z",
+ "authority": "CL-OWNER-DECISION-20261207-r1 D1",
+ "parentReceiptSha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "counts": {
+  "admitted": 22,
+  "onet": 5,
+  "global": 17
+ },
+ "baseline": {
+  "before": {
+   "canonical": 141,
+   "globalResolution": 250,
+   "combined": 391,
+   "source": "CG-ADMIT-20261207-A002-r1 (after CG-REVERSAL-20261207-A001-r1)"
+  },
+  "after": {
+   "canonical": 146,
+   "globalResolution": 267,
+   "combined": 413,
+   "percentOf2211": 18.7
+  },
+  "denominator": 2211
+ },
+ "whatAdmissionMeans": "Verified dossier counted toward baseline G1 only; not employer-validated, statutory-confirmed, code-present, tested or deployed.",
+ "reversal": "Any non-author worker may reverse with a stated defect.",
+ "mirrorRequest": "Antigravity: apply A001, CG reversal, CG A002 and this A003 exactly once each in the next LATEST revision.",
+ "admitted": [
+  {
+   "id": "15-2021.00",
+   "title": "Mathematicians",
+   "lane": "ONET31",
+   "authorWorker": "ChatGPT",
+   "authorBatch": "CG-ONET-20261207-B025-r1",
+   "authorPayloadSha256": "af4d024c12e2bbace2ebae37b3a22db1eac9fe3903ba96157070a2c5506cc158",
+   "canonicalCandidate": "15-2021.00",
+   "keys": {
+    "author": "CG-ONET-20261207-B025-r1-STAGING-RECEIPT.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "15-2031.00",
+   "title": "Operations Research Analysts",
+   "lane": "ONET31",
+   "authorWorker": "ChatGPT",
+   "authorBatch": "CG-ONET-20261207-B025-r1",
+   "authorPayloadSha256": "af4d024c12e2bbace2ebae37b3a22db1eac9fe3903ba96157070a2c5506cc158",
+   "canonicalCandidate": "15-2031.00",
+   "keys": {
+    "author": "CG-ONET-20261207-B025-r1-STAGING-RECEIPT.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "15-2041.00",
+   "title": "Statisticians",
+   "lane": "ONET31",
+   "authorWorker": "ChatGPT",
+   "authorBatch": "CG-ONET-20261207-B025-r1",
+   "authorPayloadSha256": "af4d024c12e2bbace2ebae37b3a22db1eac9fe3903ba96157070a2c5506cc158",
+   "canonicalCandidate": "15-2041.00",
+   "keys": {
+    "author": "CG-ONET-20261207-B025-r1-STAGING-RECEIPT.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "15-2041.01",
+   "title": "Biostatisticians",
+   "lane": "ONET31",
+   "authorWorker": "ChatGPT",
+   "authorBatch": "CG-ONET-20261207-B025-r1",
+   "authorPayloadSha256": "af4d024c12e2bbace2ebae37b3a22db1eac9fe3903ba96157070a2c5506cc158",
+   "canonicalCandidate": "15-2041.01",
+   "keys": {
+    "author": "CG-ONET-20261207-B025-r1-STAGING-RECEIPT.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "15-2051.00",
+   "title": "Data Scientists",
+   "lane": "ONET31",
+   "authorWorker": "ChatGPT",
+   "authorBatch": "CG-ONET-20261207-B025-r1",
+   "authorPayloadSha256": "af4d024c12e2bbace2ebae37b3a22db1eac9fe3903ba96157070a2c5506cc158",
+   "canonicalCandidate": "15-2051.00",
+   "keys": {
+    "author": "CG-ONET-20261207-B025-r1-STAGING-RECEIPT.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a1ad39746c00bf20",
+   "title": "Vehicle sales consultant",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "41-2031.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a1dc033551e335b8",
+   "title": "General insurance agent",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "41-3021.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a34b5830cbd48c4b",
+   "title": "Agricultural supplies salesperson",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "41-4012.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a3812d9ec69a1aa4",
+   "title": "Pharmacy counter assistant",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "31-9095.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a3f2351b42edd9aa",
+   "title": "Real estate valuer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "13-2023.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a45d49f7c9f64065",
+   "title": "Building supplies salesperson",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "41-4012.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a4829ae04fe7b2c7",
+   "title": "School psychologist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "19-3034.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a504cd5eb08b9fb3",
+   "title": "Plasterer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B040-r1",
+   "authorPayloadSha256": "3827b88a7a69488f4f43d0225d7427ec76c3407c8d4720057753a7e122dab7b8",
+   "canonicalCandidate": "47-2161.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B040-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a62beed7c97b42f8",
+   "title": "Sewer maintenance worker",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "47-4071.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a6790d9b14ec5592",
+   "title": "Assessment moderator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "25-9031.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a772fe2de30f615e",
+   "title": "Debt collection officer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "43-3011.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a8507566c58cb8ad",
+   "title": "Public sector human resources specialist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "13-1071.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a85191a9620a015f",
+   "title": "Residential care manager",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "11-9111.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a86e31a4ebc00a74",
+   "title": "Literary translator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "27-3091.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a87b5062a10415e3",
+   "title": "Industrial hygienist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "19-5011.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a96d82f392b1c037",
+   "title": "Fresh produce buyer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "13-1021.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-a9b92097dfe568d6",
+   "title": "Freight rate analyst",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B041-r1",
+   "authorPayloadSha256": "21a0983934a7789d2ed79a2de2f769362a0458b7ea5b398a3560af9edd14fac6",
+   "canonicalCandidate": "13-1081.00",
+   "keys": {
+    "author": "AG-GLOBAL-20261207-B041-r1-receipt.json (payload hash verified by Claude)",
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261207-R002-r1-receipt.json",
+     "sha256": "9f30363b0056d9ddc7b4606f984a301d7784ed7921204545e9112137cfb6b20a",
+     "result": "PASS (v2 + manual)"
+    }
+   }
+  }
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "employerValidated": 0,
+  "implementationClaimed": false,
+  "peerFilesModified": false
+ }
+}
