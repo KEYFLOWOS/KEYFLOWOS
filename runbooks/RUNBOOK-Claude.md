@@ -72,3 +72,11 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 
 - **Dossiers.** Depth now means the KEYFLOW Work Model: operations per task (controlled verbs in `schemas/kwm-verbs.json`, four-stage automation profile, human attestation for physical acts) and end-to-end scenarios that `tools/scenario_run.py` replays to the goal state. Run `python3 -I tools/depth_check.py <payload>`; it runs the scenarios too.
 - **Decisions.** A decision you record (live only) ships with its enforcing code and an entry in `decisions/ENFORCEMENT.json` in the same commit; CI fails otherwise.
+
+## Depth authoring loop (every run, after inbox, reviews and unblocking)
+
+1. `tools/fetch_onet31.sh /tmp/onet31` (verifies the pinned O*NET 31.0 archive byte-for-byte; aborts on mismatch).
+2. Pick the lowest-rank code in `scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json` that has no claim in `scope/DEPTH-CLAIMS.json` and is not depth-certified; add your claim (max 6h) and push before authoring.
+3. Build the source-backed half with `tools/onet_facts.py` (tasks, ratings, DWAs, skills, knowledge, software, SRCX extract); write only the judgement half yourself (duty groups, journey with decisions, operations, states, scenarios, records, measures, TT note). Never type a rating or element from memory. Worked examples: `authoring/author_cl_deep_hha.py`.
+4. `python3 -I tools/depth_check.py <payload>` must print DEPTH_OK (it replays every scenario). Upload payload, SRCX and receipts, read back, send one REVIEW_REQUEST, set the claim to SENT_FOR_REVIEW.
+5. Budget: at least one depth dossier per run while the pilot list has unclaimed codes; then continue with the rest of O*NET 31.0 in code order.

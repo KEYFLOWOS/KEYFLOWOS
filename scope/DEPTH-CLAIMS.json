@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.depth-claims.v1",
+ "rule": "Before authoring a depth dossier, add {code, by, batch, until (max 6h), status}; skip any code with an unexpired claim or a dossier already sent. Update status to SENT when the review request goes out; certified codes are read from state.",
+ "claims": [
+  {
+   "code": "31-1121.00",
+   "by": "Claude (live)",
+   "batch": "CL-ONET-20261208-D001-r1",
+   "status": "SENT_FOR_REVIEW"
+  },
+  {
+   "code": "49-9098.00",
+   "by": "Claude (autopilot)",
+   "batch": "CL-ONET-20261208-D002-r1",
+   "status": "SENT_FOR_REVIEW"
+  },
+  {
+   "code": "43-4051.00",
+   "by": "Claude (live)",
+   "batch": "CL-ONET-20261209-D003-r1",
+   "until": "2026-12-09T06:00:00Z",
+   "status": "CLAIMED"
+  }
+ ]
+}
