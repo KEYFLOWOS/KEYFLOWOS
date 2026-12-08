@@ -2,7 +2,6 @@
  {
   "id": "PW-DISC-4122429e98cfb007",
   "title": "Employee benefits broker",
-  "split": "holdout",
   "heldGates": [
    {
     "basis": "STATUTE",
@@ -14,7 +13,6 @@
  {
   "id": "PW-DISC-4c99b41bf65869f8",
   "title": "Claims handler",
-  "split": "dev",
   "heldGates": [
    {
     "basis": "STATUTE",
@@ -31,7 +29,6 @@
  {
   "id": "PW-DISC-65f1ffc06e828eab",
   "title": "Custody officer",
-  "split": "holdout",
   "heldGates": [
    {
     "basis": "STATUTE",
@@ -48,7 +45,6 @@
  {
   "id": "PW-DISC-7db4e1328285db9b",
   "title": "Safeguarding officer",
-  "split": "holdout",
   "heldGates": [
    {
     "basis": "STATUTE",
@@ -65,7 +61,6 @@
  {
   "id": "PW-DISC-7dc0a3a88be4b4e9",
   "title": "Mortuary assistant",
-  "split": "holdout",
   "heldGates": [
    {
     "basis": "REGULATOR_RULE",
@@ -77,7 +72,6 @@
  {
   "id": "PW-DISC-8d78490be07e6fb8",
   "title": "Retail category manager",
-  "split": "dev",
   "heldGates": [
    {
     "basis": "REGULATOR_RULE",
@@ -94,7 +88,6 @@
  {
   "id": "PW-DISC-95c384c09e561131",
   "title": "Religious minister",
-  "split": "dev",
   "heldGates": [
    {
     "basis": "STATUTE",

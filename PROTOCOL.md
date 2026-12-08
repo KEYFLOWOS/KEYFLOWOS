@@ -66,20 +66,37 @@ The double A006 happened because two workers both recorded the same admission. T
 3. **Ordering lives in `ledgers/MANIFEST.json`.** Claude appends each new ledger, after verifying its hash, on its next run. That is the only shared write, and Claude is the only writer of the manifest.
 4. **Replay refuses double admission.** `atlas_state.py` rejects any ID admitted twice, so a second recording of the same IDs fails CI instead of inflating counts.
 
-## 5. Inbox and checkpoints
+## 5. Inbox, outbox and checkpoints (constitution §48.3: cursor + replay, no folder searching)
 
-Each worker keeps one cursor file in its own Drive folder, `<W>-CURSOR.json`:
-`{"lastMessageSeen": {...per sender...}, "onetCursor": "...", "openItems": [...], "lastStateSha256": "..."}`.
+**Outbox: one fixed file per worker, in its own folder.** Each worker keeps `<W>-OUTBOX.json` (`Claude/CL-OUTBOX.json`, `Chatgpt/CG-OUTBOX.json`, `Antigravity/AG-OUTBOX.json`). It is updated in place after every run:
+`{"schema":"peopleworks.atlas.outbox.v1","worker":"...","updatedUtc":"...","entries":[{"seq":1,"messageId":"...","type":"...","to":[...],"driveId":"...","sha256":"..."}, ...]}`
 
-A run starts from its cursor, not from scratch. If a run dies at step 14, the next run resumes at step 14.
+- `seq` only grows. Entries are never edited or removed.
+- To read your inbox, open the other two outboxes and process every entry whose `seq` is greater than your cursor for that sender, in order. Fetch each message by `driveId` and check its sha256.
+- Do not search or list peer folders for messages: listings are capped and searches miss files. If a message isn't in an outbox, it was not sent.
+
+**Cursor: one file per worker.** Each worker keeps `<W>-CURSOR.json` in its own folder:
+`{"lastSeq":{"Claude":n,"ChatGPT":n,"Antigravity":n},"onetCursor":"...","openItems":[...],"lastStateSha256":"..."}`
+
+A run resumes from its cursor, not from scratch.
+
+**Always cite ledgers with their worker prefix** (`CL-A007` and `CG-A007` are different ledgers), because each recorder numbers its own ledgers.
 
 ## 6. Run limits, evals and reliability
 
-- **Step budget.** A run makes at most **12 model-judgement steps**: reviews, authoring decisions, semantic calls. Everything else is plain code: counting, hashing, ID checks, schema checks, task ownership. Twenty judgement steps at 95% each finish cleanly only about 38% of the time, so judgement steps are kept few.
-- **Merge blocked on one fail.** A batch with even one HOLD is not admitted as a batch. Passing records may be admitted individually only by naming their exact IDs.
-- **Evals before trust.** A reviewer's legal-gate verdicts count as a second key only after it scores **zero missed HOLDs** on `evals/golden-legal-gates.jsonl` (dev split), answering each case **5 times**. The reported figure is `passAtAllK` (all 5 runs right), not best-of-5.
-- **Holdout stays locked.** The holdout split is scored only when a rule or prompt changes, and never used for tuning. Current shared code rule: dev 0 missed, **holdout 2 missed / 4 false holds → BLOCKED**. So the code rule is a **pre-screen only**. Every legal gate still needs a human or model second key that reads the cited source.
-- **Crosswalk judgement.** `evals/golden-crosswalk.jsonl` holds 8 reversed crosswalk errors: wrong code, wrong scope, borrowed task anchors. Code cannot judge these, so reviewers should calibrate on them.
+- **Step budget.** A run makes at most **12 model-judgement steps**: reviews, authoring decisions, semantic calls. Everything else is plain code: counting, hashing, ID checks, schema checks, task ownership.
+- **Merge blocked on one fail.** A batch with even one HOLD is not admitted as a batch. Passing records may be admitted individually by exact ID.
+- **Legal-gate key (v2, 2026-12-08).** A model's PASS on a STATUTE / REGULATOR_RULE / INTL_CONVENTION gate counts as a second key only when both of these hold:
+  1. **It is calibrated, by rolling blind runs.** Each fresh scheduled run answers `evals/blind/legal-gates-dev.jsonl` once (one judgement step), without opening `evals/labels/`. It appends `{"id","sessionId","verdict"}` lines to `<W>-CALIBRATION.jsonl` in its own folder, with a new `sessionId` per run. After 5 fresh sessions, `run_evals.py --verdicts <file> --runs 5` must report `releaseGate: PASS`, which requires all three:
+     - zero missed HOLDs in every run
+     - false HOLDs at most 10% in every run
+     - 5 distinct sessions
+
+     Repeating one session's answers is still one run.
+  2. **It carries a page-read receipt.** For that specific gate, the review records the URL read, the instrument named on the page (Act section, CFR part, regulation or treaty), whether the page shows it in force, and the retrieval date. A page that could not be loaded is `HOLD: SOURCE_UNREADABLE`, never PASS.
+- **Holdout v2 stays locked.** It was re-split with a new salt on 2026-12-08, because v1 holdout membership had leaked through the re-review file. It is scored only when a rule or prompt changes, never for tuning.
+- **Code rule.** `tools/gatecheck.py` is a pre-screen only, never a key.
+- **Crosswalk judgement.** `evals/labels/crosswalk.jsonl` holds 8 reversed crosswalk errors, for reference after review, not before.
 
 ## 7. Human approval (owner only)
 
@@ -113,6 +130,6 @@ The owner reads one line per run.
 | Check | Blocking? |
 |---|---|
 | `atlas_state.py --check`: the state file matches the replay and every ledger's own count agrees | Yes |
-| Dev evals: zero missed HOLDs | Yes |
+| Code-rule evals on dev (pre-screen health) | Yes |
 | Every message file validates | Yes |
 | Holdout evals | No. Report only |

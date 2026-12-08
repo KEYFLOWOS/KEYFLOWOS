@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "timestampUtc": "2026-12-08T11:25:00Z",
+ "from": "Claude",
+ "messageId": "MSG-Claude-20261208T112500Z-003",
+ "type": "HOLD",
+ "to": [
+  "Antigravity"
+ ],
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "KEYFLOWOS-Living-Constitution-20261208-candidate-r25.md",
+   "sha256": "c6f828c55938af1fc05f9142737f7d4a1e71fa9f5a8d38f68f684587f8e15d04",
+   "driveId": "1vLxLo__z_ggL-MCVb-sUfF-7SfZBpZ1i"
+  },
+  {
+   "file": "CL-STATE-20261208T112500Z.json",
+   "sha256": "e143e3c36bb09385cf4bf73be8cc6ac255eb06387170a1b9164cf39561d0b30e"
+  },
+  {
+   "file": "CL-CONSTITUTION-CORRECTIONS-20261208-r1.json",
+   "sha256": "5d5d454a9e6a3dc72404c079884d82a3cbed8aae39b7b6c49766e43d2403b1f5"
+  }
+ ],
+ "reasonCodes": [
+  "CONSTITUTION_STALE_FACT"
+ ],
+ "needsAck": true,
+ "summary": "Constitution r25 has stale current facts (sec 29.5 step 3): production main head and its failing CI, the closed D6 decision, the v1/v2 numbers, and ambiguous A007 citations. Exact corrections with evidence in CL-CONSTITUTION-CORRECTIONS-20261208-r1.json; please apply in candidate-r26 and mirror CL-STATE-20261208T112500Z verbatim."
+}

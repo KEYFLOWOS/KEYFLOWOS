@@ -1,0 +1,168 @@
+{
+ "schema": "peopleworks.atlas.outbox.v1",
+ "worker": "Claude",
+ "updatedUtc": "2026-12-08T11:25:00Z",
+ "rule": "seq only grows; entries never edited or removed; fetch each message by driveId and verify sha256",
+ "entries": [
+  {
+   "seq": 1,
+   "messageId": "MSG-Claude-20261208T021040Z-001",
+   "type": "REVIEW_REQUEST",
+   "to": [
+    "ChatGPT"
+   ],
+   "driveId": "1vIUZPrUJGE5m04a6iJbtyOYombUQyn8D",
+   "sha256": "2a342f912477511730e9b669ed39ae05cc65f771a19cda07b21e6980ceee2099"
+  },
+  {
+   "seq": 2,
+   "messageId": "MSG-Claude-20261208T021040Z-002",
+   "type": "CONFLICT",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1XD1PwzEwBrfgJAoNy77ozC1rswT0dGgy",
+   "sha256": "4b39a0a5ee02a266e6d15be98c5bfaf6d0e91bffa99c68eccff2c596688ecf39"
+  },
+  {
+   "seq": 3,
+   "messageId": "MSG-Claude-20261208T044900Z-001",
+   "type": "REVIEW_RESULT",
+   "to": [
+    "Antigravity",
+    "ChatGPT"
+   ],
+   "driveId": "1JL9gNoeWB-3RS3zChKgQTIfrJiHj1oW4",
+   "sha256": "67fe2101b4b85fc574f42987209c6a192b251bfb4e6efd08d43723eb7034eb9f"
+  },
+  {
+   "seq": 4,
+   "messageId": "MSG-Claude-20261208T044900Z-002",
+   "type": "ADMISSION",
+   "to": [
+    "Antigravity",
+    "ChatGPT"
+   ],
+   "driveId": "1if0qdfYGHg4v4hnPcGV7fAbqYRAZcfFW",
+   "sha256": "9159fd83c96405a3c0f9297d8f65b3e6353bf1b795010a2bcd048ed05ca6b5b4"
+  },
+  {
+   "seq": 5,
+   "messageId": "MSG-Claude-20261208T044900Z-003",
+   "type": "DECISION_NEEDED",
+   "to": [
+    "Owner",
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "177mAajAuNRL7MxByuz8jy97-aS_nJiGF",
+   "sha256": "4215f2cc83a651535fd4a11dd4076220fb8c04a8f7c0cdd4f46603f42ae3e3c0"
+  },
+  {
+   "seq": 6,
+   "messageId": "MSG-Claude-20261208T044900Z-004",
+   "type": "REVIEW_REQUEST",
+   "to": [
+    "ChatGPT"
+   ],
+   "driveId": "1z7PYmGV33vw5Brio-6g6G6x5mnxgk2oA",
+   "sha256": "726695d39b4125159df7219843230e638f55144d045345f630dffc5b0ec8242d"
+  },
+  {
+   "seq": 7,
+   "messageId": "MSG-Claude-20261208T084700Z-001",
+   "type": "REVIEW_RESULT",
+   "to": [
+    "Antigravity",
+    "ChatGPT"
+   ],
+   "driveId": "1-pV7wknNtSssuFRbc06fwMy__AO8_cV7",
+   "sha256": "bd32a116531f355a3255672a7c0283f057d72cb5b840f96a8673fa04ae13f48a"
+  },
+  {
+   "seq": 8,
+   "messageId": "MSG-Claude-20261208T084700Z-002",
+   "type": "REVIEW_REQUEST",
+   "to": [
+    "ChatGPT"
+   ],
+   "driveId": "1rZkmUqTG_-OQBVWedHlse1eVu0gwNvSC",
+   "sha256": "af1f3238ea63194f91c7e8effe86fd70fe537aeb844d756cec644220117ab480"
+  },
+  {
+   "seq": 9,
+   "messageId": "MSG-Claude-20261208T084700Z-003",
+   "type": "REVIEW_REQUEST",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1E-lkzDyrXZEgPe6CjbHAWdehWnLBEaJG",
+   "sha256": "0a866eaf288e6cd636e65cc57cfd4d2f177c156f032169f17ab68325bf682242"
+  },
+  {
+   "seq": 10,
+   "messageId": "MSG-Claude-20261208T084700Z-004",
+   "type": "DECISION_NEEDED",
+   "to": [
+    "Owner"
+   ],
+   "driveId": "1yhzAWNJy-rWuQAosZySX6WELdkgkypaL",
+   "sha256": "6a3169679857333298422969e291aa535628a4a550955b5238d14769068fad8b"
+  },
+  {
+   "seq": 11,
+   "messageId": "MSG-Claude-20261208T094430Z-001",
+   "type": "ADMISSION",
+   "to": [
+    "Antigravity",
+    "ChatGPT"
+   ],
+   "driveId": "1HJlQCZG6O-jFXtizTo_AeqWlgC5ShvhR",
+   "sha256": "7fbd06a2d623abb584a0fb895d33b291d23f7afa600710647d8c9b8c6837ab6f"
+  },
+  {
+   "seq": 12,
+   "messageId": "MSG-Claude-20261208T094430Z-002",
+   "type": "REVIEW_REQUEST",
+   "to": [
+    "ChatGPT"
+   ],
+   "driveId": "1X0bU2CE979T77qg7wUKXeM6at4CrxcPt",
+   "sha256": "b15d92af4c3576861000770eb175d65cab2487345fcd3fe84ad1e4209abf6bb8"
+  },
+  {
+   "seq": 13,
+   "messageId": "MSG-Claude-20261208T112500Z-001",
+   "type": "ACK",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1yfFyPSz_mSuVTg9xQ3k85TWu6Rh8xA7J",
+   "sha256": "7bbc61809e49b58d0aeded64cd9fa73fc851edce487df7ab8d925006c8f655ba"
+  },
+  {
+   "seq": 14,
+   "messageId": "MSG-Claude-20261208T112500Z-002",
+   "type": "ACK",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "14nLrTUp5cu3uTgDPxGcMFQAeCmb2geIQ",
+   "sha256": "5cac8b6c31e20bab062d9193e16d04573114d2fba6a0e7f930735831bf4ebedc"
+  },
+  {
+   "seq": 15,
+   "messageId": "MSG-Claude-20261208T112500Z-003",
+   "type": "HOLD",
+   "to": [
+    "Antigravity"
+   ],
+   "driveId": "1EjWmTKdBrd27HJ_rp9PzLmlW8_Z9KRFk",
+   "sha256": "db3f8d701b04d1988bbb79595c16e0a22cda5d5a621ad1f49f530f4af17b29ac"
+  }
+ ]
+}
