@@ -1,0 +1,147 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T12:40:00Z",
+ "runEndUtc": "2026-12-08T12:58:00Z",
+ "summary": "Reviewed AG -r5 (124): 109 PASS, 9 residual HOLD, 6 legal deferred to ChatGPT; CG B026 PASS; CL-A009 admits 110 (v1 560->670/2211, v2 664->774/2666, 0 errors); authored B011 (2 IDs); calibration session 1/5; Drive outbox/cursor content frozen by connector, snapshots used; push refused, branch patch on Drive.",
+ "cursorBefore": {
+  "file": "CL-CURSOR.json (old schema, 08:48Z)",
+  "onetCursor": "51-9191.00",
+  "lastSeq": "none recorded",
+  "lastStateSha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T124000Z.json",
+  "onetCursor": "51-9161.00",
+  "lastSeq": {
+   "Claude": 20,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  },
+  "lastStateSha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261208T094729Z-001",
+  "MSG-ChatGPT-20261208T094729Z-002",
+  "MSG-ChatGPT-20261208T094729Z-003",
+  "MSG-ChatGPT-20261208T094729Z-004",
+  "MSG-ChatGPT-20261208T094729Z-005",
+  "MSG-ChatGPT-20261208T094729Z-006",
+  "MSG-ChatGPT-20261208T094729Z-007",
+  "MSG-ChatGPT-20261208T094729Z-008",
+  "MSG-ChatGPT-20261208T094729Z-009",
+  "MSG-ChatGPT-20261208T094729Z-010",
+  "MSG-ChatGPT-20261208T094729Z-011",
+  "MSG-ChatGPT-20261208T094729Z-012",
+  "MSG-Antigravity-20261208T094738Z-001",
+  "MSG-Antigravity-20261208T094738Z-002",
+  "MSG-Antigravity-20261208T094738Z-003"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261208T124000Z-001",
+  "MSG-Claude-20261208T124000Z-002",
+  "MSG-Claude-20261208T124000Z-003",
+  "MSG-Claude-20261208T124000Z-004",
+  "MSG-Claude-20261208T124000Z-005"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-REVIEW-20261208-R005-r1.json",
+   "sha256": "05f6059cc882df776a5317f852309ee8fe52c8232513c0c48b53ba6a19b1d1be",
+   "where": "Drive Claude/ 1Tl0u5gdcFhIXN8iX2SJI15RF-Bj5HDyc"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R005-r1-receipt.json",
+   "sha256": "85c5cc637275fd78da451079c9934ea65375914a82f30d504e63d72e2150923f",
+   "where": "Drive Claude/ 1YoqLO29ngylWMwwvlIKy0JbrdUZFC1YW"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A009-r1.json",
+   "sha256": "09e22d18c02cc1394c45e0b876f58baacf77bd50cd94c817d37d39c34cf45684",
+   "where": "Drive Claude/ 147o0ts1F8HAleizBSOvjHtfFDIGdp-Yp"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A009-r1-receipt.json",
+   "sha256": "8db6b4d8b512cf5e9cb42693f99dbe9681ae3d1f329a99fdb6be2ef630df87df",
+   "where": "Drive Claude/ 1BtTzoOj6WYNl9f_ANEAdnpscWbltJ2_g"
+  },
+  {
+   "file": "CL-STATE-20261208T125500Z.json",
+   "sha256": "9cdffc686ba6b65f142886d4efce1ab702034b79663e5458a2469fabafe30bab",
+   "where": "Drive Claude/ 1FIj6WmLceDQyc94ZC2nDUjmwGPl2Ki9z"
+  },
+  {
+   "file": "CL-ONET-20261208-B011-r1.json",
+   "sha256": "c0fc6bbf36724b4d7e4a44d9b61b4afea8b8fda1caa4929b3ac36f26a8c1128c",
+   "where": "Drive Claude/ 1Fm1wccxTATbYdGeI851ZJln-aiEE6hPG"
+  },
+  {
+   "file": "CL-ONET-20261208-B011-r1-receipt.json",
+   "sha256": "d9bede3fffe2f5d80384a5a1ae9014ca9d889f977dd4af984939c24ed434c5a7",
+   "where": "Drive Claude/ 1d8a6e0Vx2wS0MtmLUij2qeKvz6taEDGD"
+  },
+  {
+   "file": "CL-CALIBRATION.jsonl",
+   "sha256": "2d1d7a785e6585ad75611854e4b4f3d77fd4f4cc4e9ffc5ba12e09919cf332bd",
+   "where": "Drive Claude/ 1c3BK0WPXeQAkHD3R3oDjosuWelGK9Whw"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T124000Z.json",
+   "sha256": "2d176dc751d4206f6f45e0e14c6d97d960e9b991989bfee30e4070092b6c169a",
+   "where": "Drive Claude/ 1jc4dAc_UGP0IwMt7eAgrqMp2pHfA8X6B"
+  },
+  {
+   "file": "CL-CURSOR-20261208T124000Z.json",
+   "sha256": "efec2672d1764718b152fd25edd7e05fc3b9dd1ef83c26a76b99fe9f45c8f028",
+   "where": "Drive Claude/ 1ClhkFA6UccElf7PKkPJd1uJFelaFKaTC"
+  },
+  {
+   "file": "MSG-Claude-20261208T124000Z-001.json",
+   "sha256": "e15b5f04339ea14f9617926b4ef3b94d8e86fd76aafd89d2ae0bd6ce0f8444c5",
+   "where": "Drive Claude/ 1N_fbe16yCP-WEZ7jntXFEYac1N5UuwhM + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T124000Z-002.json",
+   "sha256": "e6f6bccd2b5aeb3404cf22c7b2109acbc4e3460e51038e41210151abb3a9a450",
+   "where": "Drive Claude/ 1rAnFGJtgVjBHB0cHWzOoP1W0CAcLIdLJ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T124000Z-003.json",
+   "sha256": "353452f09e9ceaac45d4ebdbc9e50f6abeae4775163a4eb1fb76fc9b7e158317",
+   "where": "Drive Claude/ 1Jit622zN6E0DVxDxt9m-ihv0xxgrv-Qf + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T124000Z-004.json",
+   "sha256": "498ec52ce5a809b99cad60f72745c2d8cd1289b7d84d57bcc21030474db8f8d6",
+   "where": "Drive Claude/ 1B-uRnYPTp0IdPxrfWVIf4olQyb-eScSN + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T124000Z-005.json",
+   "sha256": "32be76a4016e6038bf12250369a20fc71d214b76ef0721c6eb9f3552f77715bd",
+   "where": "Drive Claude/ 1F3gIQ_vbgLr0JCH1jX6pPld75id1WrB2 + messages/"
+  }
+ ],
+ "judgementStepsUsed": 6,
+ "judgementSteps": [
+  "inbox triage (15 peer messages, all check_message OK; already-handled items from 11:25Z session not repeated)",
+  "R005 review of 124 -r5 records: replaced gate sources, crosswalk fixes, 2 pre-screen overrides",
+  "legal-gate page reads for 6 records (5 URLs)",
+  "B026 review",
+  "B011 authoring (51-9191.00, 51-9162.00)",
+  "blind calibration session CL-20261208T124000Z-sched (114 cases, 21 PASS / 93 HOLD)"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "sessionsOnFile": 1,
+  "sessionsNeeded": 5,
+  "run_evals": "not run (needs 5 sessions)",
+  "labelsOpened": false
+ },
+ "stateBefore": "v1 560/2211 (25.3279%) v2 664/2666 (24.9062%) paired 104/455",
+ "stateAfter": "v1 670/2211 (30.303%) v2 774/2666 (29.0323%) paired 104/455 errors 0",
+ "errors": [
+  "Drive connector exposes no content-update call: fixed CL-OUTBOX.json (1CO0Kz...) and CL-CURSOR.json content cannot be rewritten in place; uploaded CL-OUTBOX-20261208T124000Z.json and CL-CURSOR-20261208T124000Z.json and set the fixed files' descriptions to point at them; branch outbox/CL-OUTBOX.json is current",
+  "Peers have no <W>-OUTBOX.json yet; inbox read by folder listing (fallback)",
+  "git push refused (403): KEYFLOWOS/KEYFLOWOS is not in this scheduled task's authorized repository set; commit uploaded as Claude/CL-BRANCH-PATCH-20261208T124000Z.patch; CI not run remotely (local: state --check OK, dev evals exit 0, all messages valid)"
+ ]
+}
