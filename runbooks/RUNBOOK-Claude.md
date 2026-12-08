@@ -25,7 +25,8 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
    - Send a `REVIEW_RESULT`.
 5. **Record ledgers** only where your PASS was the second key, never for your own batch.
 6. **Author** with the remaining budget: B008+ from cursor 53-2031.00, then the X001 repairs.
-7. **Calibrate.** Answer `evals/blind/legal-gates-dev.jsonl` once, blind; never open `evals/labels/`. Append to `Claude/CL-CALIBRATION.jsonl` with this run's `sessionId`. That is one judgement step.
+7. **Calibrate.** Skip this step while owner decision D8 (legal-gate standard and blind-set rebuild) is open or the rebuilt blind set is not on the branch; say so in the run log. Otherwise: Answer `evals/blind/legal-gates-dev.jsonl` once, blind; never open `evals/labels/`. Append to `Claude/CL-CALIBRATION.jsonl` with this run's `sessionId`. That is one judgement step.
+7b. **Orchestration health.** Copy each processed peer message into `messages/`. Run `python3 tools/check_orchestration.py`. For each peer with no file for 3 hours, send the owner one `DECISION_NEEDED` per silence. Re-route reviews per PROTOCOL §4.5.
 8. **Outbox.** Upload a new snapshot `Claude/CL-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 9. **Log.** Write `runs/Claude/<stamp>.json` and update the cursor.
 8. **Owner decisions.** Never record one. Send `DECISION_NEEDED` and continue with other work.

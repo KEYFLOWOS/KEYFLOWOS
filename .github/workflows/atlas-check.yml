@@ -24,5 +24,7 @@ jobs:
           shopt -s nullglob
           files=(messages/*.json)
           if [ ${#files[@]} -gt 0 ]; then python3 tools/check_message.py "${files[@]}"; fi
+      - name: Orchestration structure (blocking)
+        run: python3 tools/check_orchestration.py
       - name: Reviewer evals, holdout (report only)
         run: python3 evals/run_evals.py --split holdout || echo "::warning::holdout gate BLOCKED - code rule is a pre-screen only"

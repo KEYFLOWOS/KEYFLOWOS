@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T19:55:00Z",
+ "runEndUtc": "2026-12-08T20:08:00Z",
+ "trigger": "Live session: owner asked that the orchestration layer be made sound.",
+ "summary": "PROTOCOL v2.2: hourly cadence table, heartbeat and silent-peer rule, re-routing of stale reviews with first-result-wins, mirroring of processed peer messages, one Claude writer at a time, new blocking CI check tools/check_orchestration.py. Peer runbooks gained an orchestration section. Calibration paused pending owner ruling on legal-gate standard. State unchanged.",
+ "oneLine": "Interactive: protocol v2.2 + orchestration CI check; calibration paused for owner ruling; state unchanged 670/2211.",
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T200800Z.json",
+  "onetCursor": "51-8099.01",
+  "lastSeq": {
+   "Claude": 31,
+   "ChatGPT": 0,
+   "Antigravity": 0
+  }
+ },
+ "messagesSent": [
+  "MSG-Claude-20261208T200800Z-001"
+ ],
+ "truthBoundaries": {
+  "ownerDecisionRecorded": false,
+  "peerFilesModified": false
+ }
+}

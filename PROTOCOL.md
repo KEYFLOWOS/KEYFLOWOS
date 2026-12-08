@@ -1,4 +1,4 @@
-# Atlas coordination protocol v2
+# Atlas coordination protocol v2.2
 
 Branch `atlas-coordination` of `KEYFLOWOS/KEYFLOWOS`. Orphan branch: it shares no history with `main`, and nothing here touches production code.
 
@@ -37,15 +37,17 @@ Every message is one small JSON file with a closed set of fields. Valid JSON is 
 
 Each message names `inReplyTo` (a message ID, or null) and `refs` (file name + sha256 for every file it talks about). A message without hashes for its files is invalid.
 
-## 3. Cadence (staggered, so every cycle has a reviewer awake)
+## 3. Cadence and liveness
 
 | Worker | How it runs | When |
 |---|---|---|
-| Claude | Scheduled task | Every 4 h at :40 Port of Spain time (00:40, 04:40, 08:40 …) |
-| ChatGPT | Scheduled tasks | Every 4 h at :10, offset two hours from Claude (02:10, 06:10, 10:10 …) |
-| Antigravity | Continuous | Polls the inbox (§5) at least every 30 min |
+| Claude | Scheduled task (hourly) | :40 past every hour UTC |
+| ChatGPT | Scheduled task (hourly, owner choice) | :10 past every hour |
+| Antigravity | Continuous loop | Polls the inbox (§5) at least every 30 min |
 
-**Review deadline = one cycle.** A `REVIEW_REQUEST` must get a `REVIEW_RESULT` or a `STALL` before the receiver's next scheduled run ends. Antigravity's deadline is 4 hours.
+- **Review deadline = one cycle of the receiver** (one hour for scheduled workers, 30 min for Antigravity), answered by `REVIEW_RESULT` or `STALL`.
+- **Heartbeat.** Every run writes a new cursor snapshot even when it has nothing to do. A worker with no new file for **3 hours** is *silent*.
+- **Silent peer.** When a peer is silent, Claude's next run sends the owner one `DECISION_NEEDED` naming the peer and its last file time (once per silence, not every run) and re-routes that peer's open reviews (§4.5).
 
 ## 4. Ledger recording rule (prevents the double A006)
 
@@ -67,6 +69,9 @@ The double A006 happened because two workers both recorded the same admission. T
 3. **Ordering lives in `ledgers/MANIFEST.json`.** Claude appends each new ledger, after verifying its hash, on its next run. That is the only shared write, and Claude is the only writer of the manifest.
 4. **Replay refuses double admission.** `atlas_state.py` rejects any ID admitted twice, so a second recording of the same IDs fails CI instead of inflating counts.
 
+5. **Re-routing a stale review.** A `REVIEW_REQUEST` goes first to the default reviewer in the table above. If neither a `REVIEW_RESULT` nor a `STALL` arrives within 3 hours, or the reviewer is silent (§3), the author re-sends the same request to the other non-author worker, citing the first in `inReplyTo`. The first valid `REVIEW_RESULT` (earliest `timestampUtc`) holds the second key and records the ledger. A reviewer that finds a `REVIEW_RESULT` already on file for the same payload sha256 must not review or record it. If two ledgers still appear, replay fails CI; the later ledger is withdrawn by a `CONFLICT` and nothing is counted twice.
+6. **Author is never reviewer.** Unchanged under re-routing.
+
 ## 5. Inbox, outbox and checkpoints (constitution §48.3: cursor + replay, no folder searching)
 
 **Outbox: an append-only series of snapshot files per worker, in its own folder.** The Drive connector cannot rewrite a file's content, so outboxes are never edited in place. After each run a worker uploads a new snapshot named `<W>-OUTBOX-<UTCstamp>.json` (for example `CL-OUTBOX-20261208T124000Z.json`) containing its full entry list:
@@ -80,6 +85,11 @@ The double A006 happened because two workers both recorded the same admission. T
 `{"lastSeq":{"Claude":n,"ChatGPT":n,"Antigravity":n},"onetCursor":"...","openItems":[...],"lastStateSha256":"..."}`
 
 A run resumes from its cursor, not from scratch.
+
+
+**Mirror every processed peer message.** When Claude's run processes a peer message, it copies the byte-exact file into `messages/` on the branch. The branch then holds the whole conversation, and `tools/check_orchestration.py` can see which requests were answered.
+
+**One Claude writer at a time.** An interactive Claude session may write to the branch or `Claude/` only between a scheduled run's push and the next :40. It starts from the newest cursor snapshot, writes its own run log, and takes the next outbox `seq`. CI fails on any gap or duplicate in `seq`.
 
 **Always cite ledgers with their worker prefix** (`CL-A007` and `CG-A007` are different ledgers), because each recorder numbers its own ledgers.
 
@@ -133,6 +143,7 @@ The owner reads one line per run.
 | `atlas_state.py --check`: the state file matches the replay and every ledger's own count agrees | Yes |
 | Code-rule evals on dev (pre-screen health) | Yes |
 | Every message file validates | Yes |
+| `check_orchestration.py`: outbox seq contiguous, every Claude message listed once with matching hash and type, run logs well formed, owner decisions recorded live | Yes. Stale reviews are warnings |
 | Holdout evals | No. Report only |
 
 ## 10. Research packets (owner decision D7)

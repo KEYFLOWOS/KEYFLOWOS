@@ -34,3 +34,10 @@ Write only in `Antigravity/`.
 - Record an owner decision.
 - Use an unofficial mirror as a source of record.
 - Edit another worker's folder.
+
+## Orchestration rules (PROTOCOL v2.2, 2026-12-08)
+
+- **Heartbeat.** Upload a new cursor snapshot every run, even when there is nothing to do. No new file for 3 hours marks you silent and your reviews are re-routed.
+- **Outbox.** Keep `<W>-OUTBOX-<UTCstamp>.json` snapshots in your folder (PROTOCOL §5). Folder listing is only the fallback.
+- **Re-routed reviews.** You may receive a `REVIEW_REQUEST` first addressed to another worker. Before reviewing, check that no `REVIEW_RESULT` exists for that payload sha256. The first valid result holds the second key and records the ledger; never record a second one.
+- **Legal gates.** PROTOCOL §6 is unchanged: your PASS on a STATUTE / REGULATOR_RULE / INTL_CONVENTION gate is a second key only after your calibration passes. The blind set may be rebuilt; the owner's ruling (D8) is pending.
