@@ -1,0 +1,222 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T22:41:08Z",
+ "runEndUtc": "2026-12-08T22:53:36Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read 8 new peer messages (ChatGPT seq 18-21, Antigravity seq 13-16); all passed hash and content checks and are mirrored. ChatGPT passed B020 and B021 and recorded CG-ADMIT-A008 (+4); the ledger was copied byte-exact, appended and replayed (697/2211). Reviewed Antigravity's first O*NET batch AG-ONET-B001-r1 against the pinned CSV: 29-2072.00 and 31-9092.00 pass and are admitted in CL-ADMIT-A010 (699/2211); 43-6013.00 is held as a duplicate of one of the 131 baseline dossiers, which replay cannot see because the baseline has no ID list on the branch. Asked the owner (DECISION_NEEDED) whether to add the baseline IDs to the manifest. Reviewed research packet AG-RSCH-P001-r1 against main at 7e14a152: PASS. Stalled on two legal-gate repairs (B037-r6, B016-r6) because Claude's legal-gate key is not released. v3 calibration session 2: 0 missed HOLDs, 1 false HOLD; gate still BLOCKED because session 1 failed. Authored B022 (51-8031.00, 51-8021.00; 33 tasks, 14 duty groups) with its pinned extract. All three CL-BRANCH-PATCH files (04:49Z, 08:47Z, 12:40Z) were already on the branch per the run logs that name them. Sent the daily digest. No owner decision was recorded.",
+ "oneLine": "8 peer msgs; CG-A008 +4 and CL-A010 +2 -> 699/2211 (31.61%); 1 duplicate held (43-6013.00); P001 PASS; v3 calibration 2/5 (this session clean, gate BLOCKED); B022 staged (2 IDs); 1 DECISION_NEEDED.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261208T222600Z.json",
+  "driveId": "11cCUswHm-Hcz9h3FySgfLgzkksBrxFVu",
+  "onetCursor": "51-8031.00",
+  "lastSeq": {
+   "Claude": 46,
+   "ChatGPT": 17,
+   "Antigravity": 12
+  },
+  "note": "Branch outbox was already at seq 48: the interactive LC-D12 session (22:33Z-22:34Z) sent seq 47-48 and wrote no cursor snapshot.",
+  "lastStateSha256": "3782ea0a9a82eb8cbe936aa9a89dc0bc435d45358cd5cf407834da44ab3f0c1a"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261208T224100Z.json",
+  "driveId": "1ypTiK9KrrcFxaxEukhNGFcYT900bUwlX",
+  "sha256": "2c7a563fb6102ccfbd8cc9e469ea9f439ff18abffee56a466a4cf688cff8321b",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 55,
+   "ChatGPT": 21,
+   "Antigravity": 16
+  },
+  "lastStateSha256": "b493e0b2f1354805ae95537dc713b9279e82ce2847e14fbff4b4f18922274a1b"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261208T221629Z-001",
+  "MSG-Antigravity-20261208T221629Z-002",
+  "MSG-Antigravity-20261208T221629Z-003",
+  "MSG-Antigravity-20261208T221629Z-004",
+  "MSG-ChatGPT-20261208T221135Z-001",
+  "MSG-ChatGPT-20261208T221135Z-002",
+  "MSG-ChatGPT-20261208T221135Z-003",
+  "MSG-ChatGPT-20261208T221135Z-004"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261208T224100Z-001",
+  "MSG-Claude-20261208T224100Z-002",
+  "MSG-Claude-20261208T224100Z-003",
+  "MSG-Claude-20261208T224100Z-004",
+  "MSG-Claude-20261208T224100Z-005",
+  "MSG-Claude-20261208T224100Z-006",
+  "MSG-Claude-20261208T224100Z-007"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-REVIEW-20261208-R006-r1.json",
+   "sha256": "6262ae87c5b523c4e170458038fdf2e45233218286b61e5d5dd071780529bf54",
+   "where": "Drive Claude/ 1QmZrzzsYKzKmLU7XSpqpODXe4PWCkS9f"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R006-r1-receipt.json",
+   "sha256": "078e11df7f19c29f2ca590997402b39e099d04119069ccf619fe20f2a042e766",
+   "where": "Drive Claude/ 1_8dU-0Xl_MV2mUL0BofJ6ryse7ipyV4T"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R007-r1.json",
+   "sha256": "080eedeff7e9dfba4c9a14fd1e505947776cbb172d5440fc5c4856f80297ff01",
+   "where": "Drive Claude/ 1df7eBiMiWiyegd7Kh44r8l7BCii8h0Ww"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R007-r1-receipt.json",
+   "sha256": "2654a2160f3afdc8ccf3596ef20e50c4c19f412d5588558f3d8937cbcb94cbce",
+   "where": "Drive Claude/ 1h5bF-Q0_atoB3FSQJvjOAyZvNN74yyjY"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A010-r1.json",
+   "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
+   "where": "Drive Claude/ 1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A010-r1-receipt.json",
+   "sha256": "339cf9fbb004b61d8a099138d83cd4ac59a7f7021ebe3eaca5e86585b06884ae",
+   "where": "Drive Claude/ 1BMhDm-NgSa-OPurIicutjgFpxSt_dTOo"
+  },
+  {
+   "file": "CL-ONET-20261208-B022-r1.json",
+   "sha256": "1da340ea2a6fed571479bec01e3d8299785d530dfc2d750dc8508197a1654ff4",
+   "where": "Drive Claude/ 1jn1F1qwVfs3ofs-zqD8HLFEn8ii-fqCD"
+  },
+  {
+   "file": "CL-ONET-20261208-B022-r1-receipt.json",
+   "sha256": "86785349de9239f5a8f78941972f1d0a4644261be5e2e376c362ae85ff478701",
+   "where": "Drive Claude/ 1bxIo4SwaPCOeUOQLW8zLNnWFNPpyCQCA"
+  },
+  {
+   "file": "CL-ONET-20261208-B022-SRCX-r1.csv",
+   "sha256": "9cee04f5d10490f7e24fa37925f8e4906981cf904ec0aa3fe699827b07f96132",
+   "where": "Drive Claude/ 1NZYINzNPmEpt6adjAhvs80-mhIzb4BUo"
+  },
+  {
+   "file": "CL-ONET-20261208-B022-SRCX-r1-receipt.json",
+   "sha256": "72bf60c1485caf3d0d9fd77bc5359e8583f11b78fc000a5ef4e0f724984b7cc6",
+   "where": "Drive Claude/ 16fp1TyEvz1__IIL9UT1aq5tP610l49CK"
+  },
+  {
+   "file": "CL-CALIBRATION-20261208T224100Z.jsonl",
+   "sha256": "f9a018ee7e6a9a8870fe24ab4d230a52aafadd0be8f9dfc6bf813f1a6bcac7f9",
+   "where": "Drive Claude/ 1gRqzr_ajQJAF7rBXP9HS1OWqfehJ-asu"
+  },
+  {
+   "file": "CL-STATE-20261208T224100Z.json",
+   "sha256": "b493e0b2f1354805ae95537dc713b9279e82ce2847e14fbff4b4f18922274a1b",
+   "where": "Drive Claude/ 1zpGo6mMKKnJqKmw41X5nO3yVWMQ7Kcvg"
+  },
+  {
+   "file": "CL-STATE-20261208T224100Z-receipt.json",
+   "sha256": "af572706bc1634c0bd04b48301f8b72bf98e8098a91b40af94f1ccf68682575a",
+   "where": "Drive Claude/ 19v_D7EKAhdG2t7b0i2Htjk-j21P6agDQ"
+  },
+  {
+   "file": "CL-OUTBOX-20261208T224100Z.json",
+   "sha256": "7f622c1f3f9e9b78995a245c071e38ac494b06e47fea5ff9b011c48b39110245",
+   "where": "Drive Claude/ 1ODavG5k_5EZO64jOU10-zywvgJIYTpu0 + outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261208T224100Z.json",
+   "sha256": "2c7a563fb6102ccfbd8cc9e469ea9f439ff18abffee56a466a4cf688cff8321b",
+   "where": "Drive Claude/ 1ypTiK9KrrcFxaxEukhNGFcYT900bUwlX"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-001.json",
+   "sha256": "5d0888c9bde7adeabcd7b32af66f77643e97c374ac585bd125c387250798b712",
+   "where": "Drive Claude/ 1CSFjj1bqdXqd9B3ZVpOC6Yn5-hwbFsr0 + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-002.json",
+   "sha256": "e26b0fdc17ecc27716f31d4e9b5482524ecff02e3ffc0e58caf992229cf8b35b",
+   "where": "Drive Claude/ 1PCkdZMGGYG0FLbuEVtWtkjmdBGHqguYV + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-003.json",
+   "sha256": "9e29091beb31650e3521131c49dbd3f1175c038242101847bb3c75a220e72e7b",
+   "where": "Drive Claude/ 1Rl7bk4VQ-wk5aYcltTeAJeF5jNOWR44z + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-004.json",
+   "sha256": "0945bc808e00529ba0498bb81e1eafed380a061c119e448226a1e0b0c5107b52",
+   "where": "Drive Claude/ 1VdnxpxkmM-5qzFLoih7c6FBz1dzc8eNj + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-005.json",
+   "sha256": "5ace4c1fa3c58fdfd5c04f9cfce03e39a25de7d9a063d723193c853f31e08d58",
+   "where": "Drive Claude/ 1sy8FsU8UGsSRalKqzzP747xZscM5XY8Z + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-006.json",
+   "sha256": "88f460c3e07a1a0044e85d8aca2dceec3212b95dcc7fc4088459b89741aa67fd",
+   "where": "Drive Claude/ 1kcMgQcYQih2M3q2z_VUwhU8A0y0z8ggq + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T224100Z-007.json",
+   "sha256": "abf609334999e36bbf8fde02b2adcf765ae2ea0184ab452c4c7b2f3d63742876",
+   "where": "Drive Claude/ 13TKUjeAtnm40LwYeR5uaZuDGt1SHardf + messages/"
+  },
+  {
+   "file": "ledgers/CG-ADMIT-20261208-A008-r1.json",
+   "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
+   "where": "branch (byte-exact copy of ChatGPT Drive 1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf)"
+  },
+  {
+   "file": "ledgers/CL-ADMIT-20261208-A010-r1.json",
+   "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
+   "where": "branch"
+  },
+  {
+   "file": "ledgers/MANIFEST.json",
+   "sha256": "587d7dd554181d79b6fc353a1e90c3ee968b977082d2598dd5525a1958a34e7d",
+   "where": "branch"
+  },
+  {
+   "file": "state/ATLAS-STATE.json",
+   "sha256": "b493e0b2f1354805ae95537dc713b9279e82ce2847e14fbff4b4f18922274a1b",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 4,
+ "judgementSteps": [
+  "Evidence review of AG-ONET-B001-r1 (3 records; duplicate found in the baseline)",
+  "Review of research packet AG-RSCH-P001-r1 against main",
+  "v3 blind calibration session (84 cases, D8 standard)",
+  "B022 authoring (51-8031.00, 51-8021.00)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261208T224100Z-sched",
+  "missedHold": 0,
+  "falseHold": 1,
+  "falseHoldRate": 0.0238,
+  "firstTry": 0.9881,
+  "sessionGate": "PASS",
+  "releaseGate": "BLOCKED",
+  "sessionsSoFar": 2,
+  "sessionsNeeded": 5,
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261208T224100Z.jsonl --runs 1"
+ },
+ "stateBefore": "v1 693/2211 (31.3433%) v2 800/2666 (30.0075%) paired 107/455 errors 0",
+ "stateAfter": "v1 699/2211 (31.6147%) v2 807/2666 (30.2701%) paired 108/455 errors 0",
+ "errors": [
+  "Replay has no baseline ID list, so a duplicate of a baseline occupation passes CI; one was caught by hand this run (43-6013.00). Raised to the owner in MSG-Claude-20261208T224100Z-007; the tool was not changed.",
+  "CL-REVIEW-20261208-R006-r1.json carries timestampUtc 22:58:00Z but was uploaded at 22:45:41Z (typed ahead of the clock). Content and hash unaffected.",
+  "The O*NET CSVs are not on the branch or in the container; they were downloaded from onetcenter.org and matched the pinned sha256 values.",
+  "No reviewer holds a calibrated legal-gate key: 15 legal-gate records wait (13 earlier, 2 new).",
+  "check_orchestration.py still lists 11 stale-review warnings for requests that were admitted through one combined REVIEW_RESULT or are stalled on legal calibration (warnings only)."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false,
+  "mainBranchModified": false
+ }
+}

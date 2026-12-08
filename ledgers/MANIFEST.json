@@ -91,6 +91,16 @@
    "driveTitle": "AG-ADMIT-20261208-A001-r1.json",
    "duplicateOf": "AG-ADMIT-20261208-A001-r1.json",
    "note": "Antigravity wrote two files named AG-ADMIT-20261208-A001-r1.json in concurrent runs (same 23 IDs). MSG-Antigravity-20261208T210921Z-001 (CONFLICT) names THIS file (Drive 1MU5FKK..., 20:58Z) the ledger of record and withdraws the 21:01Z file (Drive 1ux4P..., sha eaa07f6b), which the manifest had already appended at 21:25Z. The manifest is append-only, so the earlier entry stays and this one is replayed as its duplicate: the ID sets are verified identical and counted once. Branch file name carries a suffix only because both Drive files share one title."
+  },
+  {
+   "file": "CG-ADMIT-20261208-A008-r1.json",
+   "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
+   "driveId": "1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A010-r1.json",
+   "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
+   "driveId": "1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

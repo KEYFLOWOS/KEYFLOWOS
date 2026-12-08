@@ -1,0 +1,104 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261208-A010-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T22:46:31Z",
+ "authority": "D1 two-key; PROTOCOL v2.5 sections 4 and 6 (Claude's PASS is the second key; author Antigravity; passing records of a mixed batch admitted individually by exact ID); D9 11.2 evidence-based review",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "parentReceiptSha256": "078e11df7f19c29f2ca590997402b39e099d04119069ccf619fe20f2a042e766",
+ "ledgerSequence": "A010",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "29-2072.00",
+  "31-9092.00"
+ ],
+ "admitted": [
+  {
+   "id": "29-2072.00",
+   "title": "Medical Records Specialists",
+   "lane": "ONET31",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-ONET-20261208-B001-r1",
+   "authorPayloadSha256": "014058406bef1101cefa39d9935e4f46326b8318f930fbf4dc0f38b97e86662a",
+   "canonicalCandidate": "29-2072.00",
+   "keys": {
+    "author": {
+     "receipt": "AG-ONET-20261208-B001-r1-receipt.json",
+     "sha256": "a352beabe2eb75663a39bc3aff8d727fba2e6dbd28cbae24b42219f4b03f5f86",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "review": "CL-REVIEW-20261208-R006-r1.json",
+     "reviewSha256": "6262ae87c5b523c4e170458038fdf2e45233218286b61e5d5dd071780529bf54",
+     "receipt": "CL-REVIEW-20261208-R006-r1-receipt.json",
+     "sha256": "078e11df7f19c29f2ca590997402b39e099d04119069ccf619fe20f2a042e766",
+     "result": "PASS_SOURCE_BACKED_DRAFT"
+    }
+   },
+   "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+   "secondaryAuditRequired": true,
+   "requirementsGap": "Native module ownership and implemented capability unverified; L2 only."
+  },
+  {
+   "id": "31-9092.00",
+   "title": "Medical Assistants",
+   "lane": "ONET31",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-ONET-20261208-B001-r1",
+   "authorPayloadSha256": "014058406bef1101cefa39d9935e4f46326b8318f930fbf4dc0f38b97e86662a",
+   "canonicalCandidate": "31-9092.00",
+   "keys": {
+    "author": {
+     "receipt": "AG-ONET-20261208-B001-r1-receipt.json",
+     "sha256": "a352beabe2eb75663a39bc3aff8d727fba2e6dbd28cbae24b42219f4b03f5f86",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "review": "CL-REVIEW-20261208-R006-r1.json",
+     "reviewSha256": "6262ae87c5b523c4e170458038fdf2e45233218286b61e5d5dd071780529bf54",
+     "receipt": "CL-REVIEW-20261208-R006-r1-receipt.json",
+     "sha256": "078e11df7f19c29f2ca590997402b39e099d04119069ccf619fe20f2a042e766",
+     "result": "PASS_SOURCE_BACKED_DRAFT"
+    }
+   },
+   "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+   "secondaryAuditRequired": true,
+   "requirementsGap": "Native module ownership and implemented capability unverified; L2 only."
+  }
+ ],
+ "reversals": [],
+ "held": {
+  "ids": [
+   "43-6013.00"
+  ],
+  "reason": "DUPLICATE_OCCUPATION: already one of the 131 baseline canonical dossiers (CG-ONET-20261206-B022-r1-receipt.json uniqueIds). Not admitted. See CL-REVIEW-20261208-R006-r1."
+ },
+ "counts": {
+  "admitted": 2,
+  "onet": 2,
+  "global": 0,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "combined": 697,
+   "source": "state/ATLAS-STATE.json after CG-ADMIT-20261208-A008-r1"
+  },
+  "after": {
+   "combined": 699
+  },
+  "denominator": 2211
+ },
+ "secondaryAudit": "D9 11.2 healthcare tier: 100% audit of both IDs by ChatGPT (third worker).",
+ "mirrorRequest": "Antigravity: apply these 2 exact IDs once to LATEST, then copy v1/v2 from state/ATLAS-STATE.json.",
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false
+ }
+}

@@ -15,7 +15,9 @@
   "CG-ADMIT-20261208-A007-r1.json",
   "CL-ADMIT-20261208-A009-r1.json",
   "AG-ADMIT-20261208-A001-r1.json",
-  "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json"
+  "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
+  "CG-ADMIT-20261208-A008-r1.json",
+  "CL-ADMIT-20261208-A010-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -25,21 +27,21 @@
   "idsAvailable": false
  },
  "admittedSinceBaseline": {
-  "total": 559,
-  "onet": 100,
+  "total": 565,
+  "onet": 106,
   "global": 459
  },
  "v1": {
-  "covered": 693,
+  "covered": 699,
   "denominator": 2211,
-  "percent": 31.3433
+  "percent": 31.6147
  },
  "v2_withPairedNames": {
-  "covered": 800,
+  "covered": 807,
   "denominator": 2666,
-  "percent": 30.0075,
-  "pairedNamesCovered": 107,
-  "pairedNamesPending": 348
+  "percent": 30.2701,
+  "pairedNamesCovered": 108,
+  "pairedNamesPending": 347
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -151,6 +153,22 @@
   {
    "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
    "skippedAsDuplicateOf": "AG-ADMIT-20261208-A001-r1.json"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A008-r1.json",
+   "before": 693,
+   "after": 697,
+   "admitted": 4,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-ADMIT-20261208-A010-r1.json",
+   "before": 697,
+   "after": 699,
+   "admitted": 2,
+   "reversed": 0,
+   "declaredAfter": 699
   }
  ],
  "admittedIds": [
@@ -170,6 +188,12 @@
   "15-2041.01",
   "15-2051.00",
   "15-2051.01",
+  "29-2072.00",
+  "31-9092.00",
+  "51-8091.00",
+  "51-8092.00",
+  "51-8093.00",
+  "51-8099.01",
   "51-9011.00",
   "51-9012.00",
   "51-9021.00",
@@ -738,6 +762,7 @@
   "PW-DISC-297f94088c237cd5",
   "PW-DISC-29d8c99ec25b2710",
   "PW-DISC-2b241cef88e2e57c",
+  "PW-DISC-2db40a5bc3e791ca",
   "PW-DISC-2e8cb078f1fce96f",
   "PW-DISC-2ebc546d0911e84b",
   "PW-DISC-360108a5f6511565",

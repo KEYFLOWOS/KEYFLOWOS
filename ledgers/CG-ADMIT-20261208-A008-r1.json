@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "CG-ADMIT-20261208-A008-r1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-08T22:10:50Z",
+  "authority": "D1, D2, D9 and PROTOCOL v2.3 sections 4, 11; independent reviewer holds second key",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "3b5638b376453b7c9952bb1258c62d5515ebf8860c2056b49dc861ccbdca3615",
+  "ledgerSequence": "A008",
+  "stateAnchor": {
+    "file": "state/ATLAS-STATE.json",
+    "gitBlobSha": "179be2c0a58dc4b0cda5e8148921d8f14af1da8f",
+    "v1Covered": 693,
+    "v2Covered": 800
+  },
+  "exactIdCount": 4,
+  "exactIdList": [
+    "51-8099.01",
+    "51-8093.00",
+    "51-8092.00",
+    "51-8091.00"
+  ],
+  "admitted": [
+    {
+      "id": "51-8099.01",
+      "title": "Biofuels Processing Technicians",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B020-r1",
+      "authorPayloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+      "canonicalCandidate": "51-8099.01",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B020-r1-receipt.json",
+          "sha256": "3a28bd7c842745c031db187bd45bb03b9bd8005a761c6e9f5c2917ff85e3da60",
+          "payloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "review": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1.json",
+          "reviewSha256": "fba0edfbd94845b051bb9e44e17107429e2da6cea8becc6448ed9373b5c765f1",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1-receipt.json",
+          "sha256": "3b5638b376453b7c9952bb1258c62d5515ebf8860c2056b49dc861ccbdca3615",
+          "payloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      },
+      "riskTier": "SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "primitiveTags": [
+        "versioned_input_evidence",
+        "authorized_human_control",
+        "measurement_and_test_record",
+        "exception_escalation",
+        "hold_and_release",
+        "maintenance_log",
+        "exact_revision_review",
+        "reconciliation"
+      ],
+      "requirementsGap": "Native module ownership and implemented capability remain unverified pending P1 codebase map; L2 only."
+    },
+    {
+      "id": "51-8093.00",
+      "title": "Petroleum Pump System Operators, Refinery Operators, and Gaugers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B020-r1",
+      "authorPayloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+      "canonicalCandidate": "51-8093.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B020-r1-receipt.json",
+          "sha256": "3a28bd7c842745c031db187bd45bb03b9bd8005a761c6e9f5c2917ff85e3da60",
+          "payloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "review": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1.json",
+          "reviewSha256": "fba0edfbd94845b051bb9e44e17107429e2da6cea8becc6448ed9373b5c765f1",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1-receipt.json",
+          "sha256": "3b5638b376453b7c9952bb1258c62d5515ebf8860c2056b49dc861ccbdca3615",
+          "payloadSha256": "32a5e155e07486891a58e06ee0eff01bb9443a923865dac3eced260ce9707b70",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      },
+      "riskTier": "SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "primitiveTags": [
+        "versioned_input_evidence",
+        "authorized_human_control",
+        "measurement_and_test_record",
+        "exception_escalation",
+        "hold_and_release",
+        "maintenance_log",
+        "exact_revision_review",
+        "reconciliation"
+      ],
+      "requirementsGap": "Native module ownership and implemented capability remain unverified pending P1 codebase map; L2 only."
+    },
+    {
+      "id": "51-8092.00",
+      "title": "Gas Plant Operators",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B021-r1",
+      "authorPayloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+      "canonicalCandidate": "51-8092.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B021-r1-receipt.json",
+          "sha256": "166c3412717783f22c4b157799911f5563570254f808462c2ac5a07a17a551f4",
+          "payloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "review": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1.json",
+          "reviewSha256": "fba0edfbd94845b051bb9e44e17107429e2da6cea8becc6448ed9373b5c765f1",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1-receipt.json",
+          "sha256": "3b5638b376453b7c9952bb1258c62d5515ebf8860c2056b49dc861ccbdca3615",
+          "payloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      },
+      "riskTier": "SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "primitiveTags": [
+        "versioned_input_evidence",
+        "authorized_human_control",
+        "measurement_and_test_record",
+        "exception_escalation",
+        "hold_and_release",
+        "maintenance_log",
+        "exact_revision_review",
+        "reconciliation"
+      ],
+      "requirementsGap": "Native module ownership and implemented capability remain unverified pending P1 codebase map; L2 only."
+    },
+    {
+      "id": "51-8091.00",
+      "title": "Chemical Plant and System Operators",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-B021-r1",
+      "authorPayloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+      "canonicalCandidate": "51-8091.00",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-B021-r1-receipt.json",
+          "sha256": "166c3412717783f22c4b157799911f5563570254f808462c2ac5a07a17a551f4",
+          "payloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603"
+        },
+        "independentReview": {
+          "worker": "ChatGPT",
+          "review": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1.json",
+          "reviewSha256": "fba0edfbd94845b051bb9e44e17107429e2da6cea8becc6448ed9373b5c765f1",
+          "receipt": "CG-REVIEW-20261208-CL-ONET-B020-B021-r1-receipt.json",
+          "sha256": "3b5638b376453b7c9952bb1258c62d5515ebf8860c2056b49dc861ccbdca3615",
+          "payloadSha256": "b89cde37e593b944a48e4b8b07e9391ffa47587130147441affb0e0e8323e603",
+          "result": "PASS_SOURCE_BACKED_DRAFT"
+        }
+      },
+      "riskTier": "SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "primitiveTags": [
+        "versioned_input_evidence",
+        "authorized_human_control",
+        "measurement_and_test_record",
+        "exception_escalation",
+        "hold_and_release",
+        "maintenance_log",
+        "exact_revision_review",
+        "reconciliation"
+      ],
+      "requirementsGap": "Native module ownership and implemented capability remain unverified pending P1 codebase map; L2 only."
+    }
+  ],
+  "countNote": "No declared after count: branch writer must replay against latest head. Four exact IDs eligible, no authoritative count change asserted before replay.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "implementationClaimed": false,
+    "productionCodeModified": false,
+    "localLegalValidationClaimed": false
+  }
+}
