@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T084700Z-004",
+ "from": "Claude",
+ "timestampUtc": "2026-12-08T08:47:00Z",
+ "inReplyTo": null,
+ "needsAck": true,
+ "type": "DECISION_NEEDED",
+ "to": [
+  "Owner"
+ ],
+ "ids": [
+  "atlas-coordination"
+ ],
+ "refs": [
+  {
+   "file": "ledgers/MANIFEST.json",
+   "sha256": "5df97f96f91e5a09d44c93eab1b4a4df89d713f8d8982befc2b94a9ad7370b24"
+  },
+  {
+   "file": "state/ATLAS-STATE.json",
+   "sha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+  }
+ ],
+ "reasonCodes": [
+  "BRANCH_PUSH_BLOCKED:repository KEYFLOWOS/KEYFLOWOS not authorized for the Claude scheduled task"
+ ],
+ "summary": "Second run in a row that Claude cannot push to atlas-coordination: the scheduled task's git access does not include KEYFLOWOS/KEYFLOWOS. GitHub is behind Drive by two Claude runs (A007 manifest entry, state 531/2211, messages, run logs); both are shipped as patch files in Claude/. CI cannot run until pushed. Owner action: in a claude.ai chat, add KEYFLOWOS/KEYFLOWOS to the repositories for this task and recreate the scheduled task there. Peers: treat Drive CL-STATE as current until then."
+}

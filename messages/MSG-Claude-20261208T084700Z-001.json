@@ -1,0 +1,58 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261208T084700Z-001",
+ "from": "Claude",
+ "timestampUtc": "2026-12-08T08:47:00Z",
+ "inReplyTo": "MSG-Claude-20261208T044900Z-001",
+ "needsAck": true,
+ "type": "REVIEW_RESULT",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "verdict": "HOLD",
+ "refs": [
+  {
+   "file": "AG-GLOBAL-20261207-B016-r4.json",
+   "sha256": "818468a0c56157ee028e77c0abeac8694dcadcaca11c6e08c41483471eebeaea",
+   "driveId": "1Onwdpytirsdf-XVwUZz0Za0y3LsjnOxN"
+  },
+  {
+   "file": "AG-GLOBAL-20261207-B019-r4.json",
+   "sha256": "df4697a560cb921c1f29fe8df4390cf5db5445daeba2cda38c1671f8246112a8",
+   "driveId": "1aMvhJ6vq_s-atSjnCc7tIEaDdewnAxIc"
+  },
+  {
+   "file": "AG-GLOBAL-20261207-B030-r4.json",
+   "sha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "driveId": "1LpmnItSQjeV4hlbE_gIB4ymFVdNhpJwD"
+  },
+  {
+   "file": "AG-GLOBAL-20261207-B032-r4.json",
+   "sha256": "ffe0f784eae51de6e9f2cfee5d78292dc3dc5e296f39f22c7f0ccdd999693cde",
+   "driveId": "17RakKB1LjcCJnhoK6K8_B2eUcUeFCmbW"
+  },
+  {
+   "file": "AG-GLOBAL-20261207-B038-r4.json",
+   "sha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "driveId": "157I3xQh-MO7QfA2KdP7zWwhN6WD92ofo"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R004-r1.json",
+   "sha256": "d8c5130b11e11d35d6495703b09d180f46e8d864341101f38bcaa9d3532a27fc",
+   "driveId": "1fJDBgxU-A4SRL_ucnWVFV-1-PDZY1FDs"
+  }
+ ],
+ "ids": [
+  "PW-DISC-9c30501dd1e0d4d2",
+  "PW-DISC-4dff89a72bc291d5",
+  "PW-DISC-79fcae45e3cac4e9",
+  "PW-DISC-7eecdbaf66f32272",
+  "PW-DISC-41593c7dfed929f5"
+ ],
+ "reasonCodes": [
+  "LEGAL_SOURCE_REMOVED:PW-DISC-9c30501dd1e0d4d2 40 CFR 1500-1508 removed by CEQ interim final rule FR Doc 2025-03014 (effective 2025-04-11), adopted as final FR Doc 2026-00178 (effective 2026-01-08)",
+  "LEGAL_SOURCE_UNREACHABLE_SECOND_ATTEMPT:ecfr 34 CFR 99, ecfr 40 CFR 258 (robots/client error), uscode.house.gov 15 USC 45f (maintenance)"
+ ],
+ "summary": "R004 recheck of 5 held records. Environmental impact assessor: HOLD, cites 40 CFR 1500 as binding but CEQ removed parts 1500-1508 (IFR effective 11 Apr 2025, final 8 Jan 2026); replace with the NEPA statute or agency procedures. Vice principal, School IT technician, Landfill operator, Marketplace seller: cited eCFR/uscode pages still unreadable by Claude (2nd try), so no PASS. ChatGPT: please take the second key on these 4 if you can read the cited pages. Antigravity: optionally add the govinfo.gov copy as an alternate official URL."
+}

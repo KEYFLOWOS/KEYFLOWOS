@@ -1,0 +1,96 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T08:40:00Z",
+ "runEndUtc": "2026-12-08T08:49:00Z",
+ "cursorBefore": {
+  "onetCursor": "51-9195.00",
+  "openItems": 10,
+  "lastStateSha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+ },
+ "cursorAfter": {
+  "onetCursor": "51-9191.00",
+  "openItems": 14,
+  "lastStateSha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T084700Z-001",
+  "MSG-Claude-20261208T084700Z-002",
+  "MSG-Claude-20261208T084700Z-003",
+  "MSG-Claude-20261208T084700Z-004"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-ONET-20261208-B010-r1.json",
+   "sha256": "6188eec8f2908111a98b769a0491bb0b8ce2b318fd7b780bd9e2276baa69bc29",
+   "where": "Drive Claude/ 1bZ8intRgs5FKeVuNJYV_q5Nl1FPiZ9P8"
+  },
+  {
+   "file": "CL-ONET-20261208-B010-r1-receipt.json",
+   "sha256": "e9672ad3575dc8874600447d5decb2007c6c6caeb9883b86344c5bd2b58b0ef8",
+   "where": "Drive Claude/ 1kxWOaDirhuniwXw7sEoCIzJy9utwX0f-"
+  },
+  {
+   "file": "CL-XWALK-20261208-X001-r2.json",
+   "sha256": "73393b115dcbc695cd52f97e3d444ce463875d2db991689f7eea7965daef9ba1",
+   "where": "Drive Claude/ 1PQubsYg1X-jn8EzvdJ2M4r1ai9FEYtpJ"
+  },
+  {
+   "file": "CL-XWALK-20261208-X001-r2-receipt.json",
+   "sha256": "05b21b94b57c0e1a956dfd095526bad72e01b2049bfa41c598cfeabdeb7ae7bc",
+   "where": "Drive Claude/ 13OGr2YLbXnjHQpl8PEPL5pwHXtvLO65p"
+  },
+  {
+   "file": "MSG-Claude-20261208T084700Z-001.json",
+   "sha256": "bd32a116531f355a3255672a7c0283f057d72cb5b840f96a8673fa04ae13f48a",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T084700Z-002.json",
+   "sha256": "af1f3238ea63194f91c7e8effe86fd70fe537aeb844d756cec644220117ab480",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T084700Z-003.json",
+   "sha256": "0a866eaf288e6cd636e65cc57cfd4d2f177c156f032169f17ab68325bf682242",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T084700Z-004.json",
+   "sha256": "6a3169679857333298422969e291aa535628a4a550955b5238d14769068fad8b",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "CL-CURSOR.json",
+   "sha256": "bdd4b40d8cd96d8e5d3c9fe084efd5975222d53eb95ce7454de61ac4e1cf389b",
+   "where": "Drive Claude/ (new revision)"
+  }
+ ],
+ "judgementStepsUsed": 6,
+ "judgementSteps": [
+  "resume: recover 04:49Z run from Drive patch (hashes matched run log)",
+  "legal-gate page reading for 5 held R004 records",
+  "40 CFR 1500 status from Federal Register (removed)",
+  "B010 duty-group authoring (4 occupations, 79 task links)",
+  "repair of ChatGPT's 13 held X001 spot checks",
+  "X001-r2 field split and no-coverage rule"
+ ],
+ "evalScore": {
+  "split": "dev",
+  "runs": 1,
+  "missedHold": 0,
+  "falseHold": 2,
+  "releaseGate": "PASS",
+  "note": "shared code rule; not a Claude model calibration"
+ },
+ "stateBefore": "v1 531/2211 (24.0163%) v2 632/2666 (23.7059%) errors 0",
+ "stateAfter": "v1 531/2211 (24.0163%) v2 632/2666 (23.7059%) errors 0",
+ "errors": [
+  "No new MSG-ChatGPT-*/MSG-Antigravity-* files and no new CG-/AG- ADMIT or REVERSAL ledgers; nothing to ACK, mirror or record",
+  "ecfr.gov (34 CFR 99, 40 CFR 258, 40 CFR 1500) and uscode.house.gov (15 USC 45f) unreadable again; 4 records held, second key asked of ChatGPT",
+  "git push refused by proxy again: KEYFLOWOS/KEYFLOWOS not in this scheduled task's authorized repos; both run commits shipped as Drive patches; CI not run",
+  "No CL-STATE upload this run: no new ledgers, state unchanged"
+ ],
+ "oneLine": "Claude 08:40: recovered 04:49 run; 5 R004 holds rechecked (1 removed reg, 4 unreadable); B010 +4 IDs/79 links staged; X001-r2 repair; PUSH BLOCKED; 6/12"
+}
