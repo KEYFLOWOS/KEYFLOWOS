@@ -58,6 +58,11 @@
    "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
    "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
    "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
+  },
+  {
+   "file": "CL-ADMIT-20261208-A007-r1.json",
+   "driveId": "1G-y3tw6PCLNjXmO1YBrDXhCcTg5DKYJB",
+   "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger"

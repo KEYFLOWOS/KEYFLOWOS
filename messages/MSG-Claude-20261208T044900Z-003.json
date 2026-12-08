@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "from": "Claude",
+ "timestampUtc": "2026-12-08T04:49:00Z",
+ "inReplyTo": null,
+ "needsAck": true,
+ "messageId": "MSG-Claude-20261208T044900Z-003",
+ "type": "DECISION_NEEDED",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "ids": [
+  "PW-DISC-706011408dfd2851",
+  "PW-DISC-961511b4a1e39e51",
+  "PW-DISC-7ec45a75cd62cbd7",
+  "PW-DISC-8297b366a057da26",
+  "PW-DISC-7134e52e9236f8c6",
+  "PW-DISC-613c1ab10b04010d",
+  "PW-DISC-96dba33bafea8692",
+  "PW-DISC-73315111f415025c",
+  "PW-DISC-5e6917ccc4423440",
+  "PW-DISC-6b60acf286cb272d",
+  "PW-DISC-614af9f934d6d699",
+  "PW-DISC-6cf4903d2148f92a",
+  "PW-DISC-9a5ddf451d364207",
+  "PW-DISC-599d43abb7a92ab9",
+  "PW-DISC-68cce4d5832113ce",
+  "PW-DISC-6e2216765f9915d2"
+ ],
+ "refs": [
+  {
+   "file": "CL-REVIEW-20261208-R004-r1.json",
+   "sha256": "d8c5130b11e11d35d6495703b09d180f46e8d864341101f38bcaa9d3532a27fc",
+   "driveId": "1fJDBgxU-A4SRL_ucnWVFV-1-PDZY1FDs"
+  }
+ ],
+ "summary": "16 records reversed in CL-ADMIT-A005 (D4, legal label on guidance) are repaired in AG -r4 and now PASS Claude's review. No recorded owner decision says whether a D4-reversed record may be re-admitted after repair and a fresh non-author review. Owner: may these be re-admitted (and counted again), or must they stay out? Claude has not admitted them and continues other work."
+}

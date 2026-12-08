@@ -1,0 +1,1729 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261208-A007-r1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-08T04:46:45Z",
+ "authority": "CL-OWNER-DECISION-20261207-r1 D1 (two-key); PROTOCOL v2 sec 4 (reviewer whose PASS is the second key records; author is Antigravity)",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "parentReceiptSha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+ "peerAnchors": {
+  "remediationSummary": {
+   "file": "AG-GLOBAL-20261208-R4-SUMMARY-r1.json",
+   "sha256": "9520aeec32c49a95ca509d59971478c7ef6eff2da8a7813b7f4f1af2cf4809e8"
+  },
+  "priorLedgerInManifest": {
+   "file": "CL-ADMIT-20261208-A006-r1.json",
+   "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9"
+  }
+ },
+ "doubleCountCheck": "0 of the admitted IDs are in state/ATLAS-STATE.json admittedIds at replay of the 8-ledger manifest; no ID reversed in A005 is admitted here (16 such PASSes deferred to owner).",
+ "admitted": [
+  {
+   "id": "PW-DISC-3fc0c04eaeaf19bb",
+   "title": "Managing director",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B016-r4",
+   "authorPayloadSha256": "818468a0c56157ee028e77c0abeac8694dcadcaca11c6e08c41483471eebeaea",
+   "canonicalCandidate": "11-1011.00",
+   "canonicalTitle": "Chief Executives",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B016-r4-receipt.json",
+     "sha256": "7734b4651127b00901d040d16dd49f1a256005073808c5bab4c1ea11060e884a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-59458508a0827cff",
+   "title": "Founder",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B022-r4",
+   "authorPayloadSha256": "cf72ef0f5267a253099ac0a9b0bd01b961502541510c658bfc8da4e81de3b6e6",
+   "canonicalCandidate": "11-1011.00",
+   "canonicalTitle": "Chief Executives",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B022-r4-receipt.json",
+     "sha256": "8826c451017e1d359b9fbe01c765c291d6812e96d2dceec100cba9d35214bfd0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-562b5755a009d385",
+   "title": "Community manager",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B021-r4",
+   "authorPayloadSha256": "895a93f54bc7e15bc42b9903c0b2b662866a2b58664b7a0af3e58e59d3af288c",
+   "canonicalCandidate": "11-2032.00",
+   "canonicalTitle": "Public Relations Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B021-r4-receipt.json",
+     "sha256": "57a202d65306ecb075f87f7adb338f1fe065ebad9b00f66d8ac4f7e3ab78e56e",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9c6a1f47bf0fd27b",
+   "title": "Municipal administrator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "11-3012.00",
+   "canonicalTitle": "Administrative Services Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-78e46446099219c9",
+   "title": "Materials recovery facility supervisor",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "11-3051.00",
+   "canonicalTitle": "Industrial Production Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-79decd37ad766e4a",
+   "title": "School transport coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "11-3071.00",
+   "canonicalTitle": "Transportation, Storage, and Distribution Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-409859b77266151f",
+   "title": "Coconut grower",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B016-r4",
+   "authorPayloadSha256": "818468a0c56157ee028e77c0abeac8694dcadcaca11c6e08c41483471eebeaea",
+   "canonicalCandidate": "11-9013.00",
+   "canonicalTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B016-r4-receipt.json",
+     "sha256": "7734b4651127b00901d040d16dd49f1a256005073808c5bab4c1ea11060e884a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4da98ca6d12a5f9d",
+   "title": "Fish hatchery manager",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B019-r4",
+   "authorPayloadSha256": "df4697a560cb921c1f29fe8df4390cf5db5445daeba2cda38c1671f8246112a8",
+   "canonicalCandidate": "11-9013.00",
+   "canonicalTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B019-r4-receipt.json",
+     "sha256": "8ab5a7802d18340ed034a42eb5c43aeefdeef7e81be863a63a49433f1714c54a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-95bcae1e3e88c50e",
+   "title": "Smallholder farmer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B036-r4",
+   "authorPayloadSha256": "84a1c5eaa8e90f589094e74809910987509cf943ed9b06339b267e6a7c1d01f3",
+   "canonicalCandidate": "11-9013.00",
+   "canonicalTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B036-r4-receipt.json",
+     "sha256": "632531bbb1d26e3b2fc394a6f9ddec92871063ebfc59198c4ce42051c4823d25",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-5f66d73ab6c0ad62",
+   "title": "Academic programme coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B023-r4",
+   "authorPayloadSha256": "ba51e475797eeeb90920ef9c3fba7058ef3da00c6e9c9e55196a79b811f26b8d",
+   "canonicalCandidate": "11-9033.00",
+   "canonicalTitle": "Education Administrators, Postsecondary",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B023-r4-receipt.json",
+     "sha256": "2f4794ceabef12a685b2321b1d1e50a351b739958c91eb93c0a1813775ea7163",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-860a38b835e615e8",
+   "title": "School meal coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B033-r4",
+   "authorPayloadSha256": "a9e083eaf3a3f2ea7b5a6f57d6c829947c1248e02ffc7b66f1aa54e7277e613c",
+   "canonicalCandidate": "11-9051.00",
+   "canonicalTitle": "Food Service Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B033-r4-receipt.json",
+     "sha256": "9ac702f2feec3b681b4cf39110355a66a96801210244b1734ef726daee07e350",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-85e06b73a3e72de8",
+   "title": "Water resources regulator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B033-r4",
+   "authorPayloadSha256": "a9e083eaf3a3f2ea7b5a6f57d6c829947c1248e02ffc7b66f1aa54e7277e613c",
+   "canonicalCandidate": "11-9121.02",
+   "canonicalTitle": "Water Resource Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B033-r4-receipt.json",
+     "sha256": "9ac702f2feec3b681b4cf39110355a66a96801210244b1734ef726daee07e350",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9c93f19b3ca9f267",
+   "title": "Community arts coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "11-9151.00",
+   "canonicalTitle": "Social and Community Service Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-53612ce53eff839b",
+   "title": "Driving examiner",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B020-r4",
+   "authorPayloadSha256": "94859b96206e113ed30bd83ce60c11180de9f82bb92934ba4f5d7461e7f5af15",
+   "canonicalCandidate": "13-1041.00",
+   "canonicalTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B020-r4-receipt.json",
+     "sha256": "da6c54ebc8acc53e4c9721e2b5fecbfb5128d1d2b35e8b6679822f12c8cf4524",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-6498e079d2e6247b",
+   "title": "Anti-money laundering analyst",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B024-r4",
+   "authorPayloadSha256": "ebfb2ec94940d968d22e73d057036b06ebc233c831575ba556fbce72bcd910ec",
+   "canonicalCandidate": "13-1041.00",
+   "canonicalTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B024-r4-receipt.json",
+     "sha256": "8c24284ff1b5398fcfed21d2f346d35baf7ca3ea563e5bf5f6b193812823a07f",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-96261252e70840ba",
+   "title": "Inspector of weights and measures",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B037-r4",
+   "authorPayloadSha256": "abd96bbc303497909c1a7ebc28fd0f1cc389611a2d914e78b8e7ccc7869a68b4",
+   "canonicalCandidate": "13-1041.00",
+   "canonicalTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B037-r4-receipt.json",
+     "sha256": "7975c080cd3cf5631c9fcd4976d97e4dcbc70e157e18ba6374b488fde63abc93",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-3d5b63ef04f75b19",
+   "title": "Cold chain coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B015-r4",
+   "authorPayloadSha256": "d044717bb78e95fc4743aa4c517c2b299dda1d9d0f0f470d85a6a815f01856d1",
+   "canonicalCandidate": "13-1081.00",
+   "canonicalTitle": "Logisticians",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B015-r4-receipt.json",
+     "sha256": "b208218d4385b53f5873e857805335788b6a5c8e895ac9cb06d811f44b8a3d48",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-479a8613186bd99f",
+   "title": "Programme director",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B018-r4",
+   "authorPayloadSha256": "011255010bf55c5f5b977883fa14c6563b30cb168ca5e98baab3dcc65e922ba3",
+   "canonicalCandidate": "13-1082.00",
+   "canonicalTitle": "Project Management Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B018-r4-receipt.json",
+     "sha256": "c6193f8e7bc8b0660928660ed69b56ea0bc810e8db8d258e6fe028d7a7512c20",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4b990150dd3ff49d",
+   "title": "Public sector monitoring and evaluation officer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B018-r4",
+   "authorPayloadSha256": "011255010bf55c5f5b977883fa14c6563b30cb168ca5e98baab3dcc65e922ba3",
+   "canonicalCandidate": "13-1111.00",
+   "canonicalTitle": "Management Analysts",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B018-r4-receipt.json",
+     "sha256": "c6193f8e7bc8b0660928660ed69b56ea0bc810e8db8d258e6fe028d7a7512c20",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-628ad2c465688100",
+   "title": "Business analyst",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B024-r4",
+   "authorPayloadSha256": "ebfb2ec94940d968d22e73d057036b06ebc233c831575ba556fbce72bcd910ec",
+   "canonicalCandidate": "13-1111.00",
+   "canonicalTitle": "Management Analysts",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B024-r4-receipt.json",
+     "sha256": "8c24284ff1b5398fcfed21d2f346d35baf7ca3ea563e5bf5f6b193812823a07f",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-8a65c0ff6c93d79b",
+   "title": "Vocational qualifications verifier",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B034-r4",
+   "authorPayloadSha256": "9802b5a99b4f880a26a09f5984e2cf0e4f549284dde8d704b1bf2bbe34f83ea9",
+   "canonicalCandidate": "13-1151.00",
+   "canonicalTitle": "Training and Development Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B034-r4-receipt.json",
+     "sha256": "fa561e795519b601e11ca87e7282e236f72e8c7ef1f83aaa166a18fd34d00dbd",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-496845a05893fd75",
+   "title": "Customs and excise collector",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B018-r4",
+   "authorPayloadSha256": "011255010bf55c5f5b977883fa14c6563b30cb168ca5e98baab3dcc65e922ba3",
+   "canonicalCandidate": "13-2081.00",
+   "canonicalTitle": "Tax Examiners and Collectors, and Revenue Agents",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B018-r4-receipt.json",
+     "sha256": "c6193f8e7bc8b0660928660ed69b56ea0bc810e8db8d258e6fe028d7a7512c20",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-7a3bda0176155bc2",
+   "title": "AI red-team evaluator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "15-1212.00",
+   "canonicalTitle": "Information Security Analysts",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-94f7fc497faeba6c",
+   "title": "Cybersecurity analyst",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B036-r4",
+   "authorPayloadSha256": "84a1c5eaa8e90f589094e74809910987509cf943ed9b06339b267e6a7c1d01f3",
+   "canonicalCandidate": "15-1212.00",
+   "canonicalTitle": "Information Security Analysts",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B036-r4-receipt.json",
+     "sha256": "632531bbb1d26e3b2fc394a6f9ddec92871063ebfc59198c4ce42051c4823d25",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4607b4176b5d8679",
+   "title": "AI safety researcher",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B017-r4",
+   "authorPayloadSha256": "2709d641e81649f44643337bd5e59ae3b25614041f1f9b6e6755a4e6170291d7",
+   "canonicalCandidate": "15-1221.00",
+   "canonicalTitle": "Computer and Information Research Scientists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B017-r4-receipt.json",
+     "sha256": "d73f2b1af82768324384e1f3444fa3771a53f046de87cbcc8bfe125ccd220fa9",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-60ecc50303e7391a",
+   "title": "AI operations specialist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B023-r4",
+   "authorPayloadSha256": "ba51e475797eeeb90920ef9c3fba7058ef3da00c6e9c9e55196a79b811f26b8d",
+   "canonicalCandidate": "15-1244.00",
+   "canonicalTitle": "Network and Computer Systems Administrators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B023-r4-receipt.json",
+     "sha256": "2f4794ceabef12a685b2321b1d1e50a351b739958c91eb93c0a1813775ea7163",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-6966dc51d01bff35",
+   "title": "Systems administrator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B026-r4",
+   "authorPayloadSha256": "b6277bde1d2ed0748462d51cc607f8d30dbe3f1c30f87d00dfb799ae2dfa2928",
+   "canonicalCandidate": "15-1244.00",
+   "canonicalTitle": "Network and Computer Systems Administrators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B026-r4-receipt.json",
+     "sha256": "d81b871703f7876d9f13263c5ffcb6df1ec6b2225a2e5f44f218b2ff2eb8b4e1",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-748eb7782fdd31cf",
+   "title": "AI infrastructure engineer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B028-r4",
+   "authorPayloadSha256": "29818c0c0ddb328ed6866795cfd533b93cb083b84c5b6daab61d339be4df4b9e",
+   "canonicalCandidate": "15-1244.00",
+   "canonicalTitle": "Network and Computer Systems Administrators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B028-r4-receipt.json",
+     "sha256": "778187c86da83a0ff738c5fdd2811a8e09e0f1b11b0fc1cd6a7b99f6a225c2eb",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-7564c2a3100a57de",
+   "title": "Storage administrator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B029-r4",
+   "authorPayloadSha256": "5217dba9a6133dd071cd8c4d80e9625e03c6782ae1758c3ffcb7e122af0e7744",
+   "canonicalCandidate": "15-1244.00",
+   "canonicalTitle": "Network and Computer Systems Administrators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B029-r4-receipt.json",
+     "sha256": "0600b142dad49cca5c72022667830fde1b603235927ed55b5533121821c004f1",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-67824fc1cf9ba04f",
+   "title": "Robotic process automation developer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B025-r4",
+   "authorPayloadSha256": "f7f03ae06e9392f1a3874fbe587a67378714542a19a5f9bcabdd1a6c791dfc6a",
+   "canonicalCandidate": "15-1252.00",
+   "canonicalTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B025-r4-receipt.json",
+     "sha256": "36061d111b3837358b2fd2a646e45ceae7ffa238e8fe3f4b7748129790ae839e",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-6fcb4d45f479e4ca",
+   "title": "Security architect",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B027-r4",
+   "authorPayloadSha256": "0e4d80ebc4e77ed8eb80ed907f6d5d70017e4f45168e6f1b9a7068233364758f",
+   "canonicalCandidate": "15-1299.05",
+   "canonicalTitle": "Information Security Engineers",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B027-r4-receipt.json",
+     "sha256": "e0a7e5850ddd21bc03237511f2096227193ad6b13c80997b9b22e84fbfb7ff4d",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-990944486cd99b6f",
+   "title": "Software release manager",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B037-r4",
+   "authorPayloadSha256": "abd96bbc303497909c1a7ebc28fd0f1cc389611a2d914e78b8e7ccc7869a68b4",
+   "canonicalCandidate": "15-1299.09",
+   "canonicalTitle": "Information Technology Project Managers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B037-r4-receipt.json",
+     "sha256": "7975c080cd3cf5631c9fcd4976d97e4dcbc70e157e18ba6374b488fde63abc93",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-564e9e3118074a26",
+   "title": "Land surveyor",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B021-r4",
+   "authorPayloadSha256": "895a93f54bc7e15bc42b9903c0b2b662866a2b58664b7a0af3e58e59d3af288c",
+   "canonicalCandidate": "17-1022.00",
+   "canonicalTitle": "Surveyors",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B021-r4-receipt.json",
+     "sha256": "57a202d65306ecb075f87f7adb338f1fe065ebad9b00f66d8ac4f7e3ab78e56e",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-3f064fe63b8e8c2e",
+   "title": "Spacecraft integration technician",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B016-r4",
+   "authorPayloadSha256": "818468a0c56157ee028e77c0abeac8694dcadcaca11c6e08c41483471eebeaea",
+   "canonicalCandidate": "17-3021.00",
+   "canonicalTitle": "Aerospace Engineering and Operations Technologists and Technicians",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B016-r4-receipt.json",
+     "sha256": "7734b4651127b00901d040d16dd49f1a256005073808c5bab4c1ea11060e884a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-752bcc7b157b96fc",
+   "title": "Instrumentation calibrator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B029-r4",
+   "authorPayloadSha256": "5217dba9a6133dd071cd8c4d80e9625e03c6782ae1758c3ffcb7e122af0e7744",
+   "canonicalCandidate": "17-3028.00",
+   "canonicalTitle": "Calibration Technologists and Technicians",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B029-r4-receipt.json",
+     "sha256": "0600b142dad49cca5c72022667830fde1b603235927ed55b5533121821c004f1",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4a76ceb7235b0245",
+   "title": "Entomologist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B018-r4",
+   "authorPayloadSha256": "011255010bf55c5f5b977883fa14c6563b30cb168ca5e98baab3dcc65e922ba3",
+   "canonicalCandidate": "19-1029.04",
+   "canonicalTitle": "Biologists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B018-r4-receipt.json",
+     "sha256": "c6193f8e7bc8b0660928660ed69b56ea0bc810e8db8d258e6fe028d7a7512c20",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-994b13a056ee0664",
+   "title": "Forester",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B037-r4",
+   "authorPayloadSha256": "abd96bbc303497909c1a7ebc28fd0f1cc389611a2d914e78b8e7ccc7869a68b4",
+   "canonicalCandidate": "19-1032.00",
+   "canonicalTitle": "Foresters",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B037-r4-receipt.json",
+     "sha256": "7975c080cd3cf5631c9fcd4976d97e4dcbc70e157e18ba6374b488fde63abc93",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-5aded0bdf91e2da3",
+   "title": "Hydrologist",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B022-r4",
+   "authorPayloadSha256": "cf72ef0f5267a253099ac0a9b0bd01b961502541510c658bfc8da4e81de3b6e6",
+   "canonicalCandidate": "19-2043.00",
+   "canonicalTitle": "Hydrologists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B022-r4-receipt.json",
+     "sha256": "8826c451017e1d359b9fbe01c765c291d6812e96d2dceec100cba9d35214bfd0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-79c071a1ea8dfe43",
+   "title": "Drone operator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "19-4099.03",
+   "canonicalTitle": "Remote Sensing Technicians",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-3e72074dcbab8d98",
+   "title": "Biosafety officer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B015-r4",
+   "authorPayloadSha256": "d044717bb78e95fc4743aa4c517c2b299dda1d9d0f0f470d85a6a815f01856d1",
+   "canonicalCandidate": "19-5011.00",
+   "canonicalTitle": "Occupational Health and Safety Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B015-r4-receipt.json",
+     "sha256": "b208218d4385b53f5873e857805335788b6a5c8e895ac9cb06d811f44b8a3d48",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-74733b28a3d8d588",
+   "title": "Permit-to-work coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B028-r4",
+   "authorPayloadSha256": "29818c0c0ddb328ed6866795cfd533b93cb083b84c5b6daab61d339be4df4b9e",
+   "canonicalCandidate": "19-5011.00",
+   "canonicalTitle": "Occupational Health and Safety Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B028-r4-receipt.json",
+     "sha256": "778187c86da83a0ff738c5fdd2811a8e09e0f1b11b0fc1cd6a7b99f6a225c2eb",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-6e4cdf202b459391",
+   "title": "Job coach",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B027-r4",
+   "authorPayloadSha256": "0e4d80ebc4e77ed8eb80ed907f6d5d70017e4f45168e6f1b9a7068233364758f",
+   "canonicalCandidate": "21-1015.00",
+   "canonicalTitle": "Rehabilitation Counselors",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B027-r4-receipt.json",
+     "sha256": "e0a7e5850ddd21bc03237511f2096227193ad6b13c80997b9b22e84fbfb7ff4d",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4d5276474d7cc142",
+   "title": "Religious officiant",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B019-r4",
+   "authorPayloadSha256": "df4697a560cb921c1f29fe8df4390cf5db5445daeba2cda38c1671f8246112a8",
+   "canonicalCandidate": "21-2011.00",
+   "canonicalTitle": "Clergy",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B019-r4-receipt.json",
+     "sha256": "8ab5a7802d18340ed034a42eb5c43aeefdeef7e81be863a63a49433f1714c54a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-3e0defb23b9e5592",
+   "title": "Restorative justice facilitator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B015-r4",
+   "authorPayloadSha256": "d044717bb78e95fc4743aa4c517c2b299dda1d9d0f0f470d85a6a815f01856d1",
+   "canonicalCandidate": "23-1022.00",
+   "canonicalTitle": "Arbitrators, Mediators, and Conciliators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B015-r4-receipt.json",
+     "sha256": "b208218d4385b53f5873e857805335788b6a5c8e895ac9cb06d811f44b8a3d48",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-61e4f9b147e5ab6c",
+   "title": "Drama teacher",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B024-r4",
+   "authorPayloadSha256": "ebfb2ec94940d968d22e73d057036b06ebc233c831575ba556fbce72bcd910ec",
+   "canonicalCandidate": "25-1121.00",
+   "canonicalTitle": "Art, Drama, and Music Teachers, Postsecondary",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B024-r4-receipt.json",
+     "sha256": "8c24284ff1b5398fcfed21d2f346d35baf7ca3ea563e5bf5f6b193812823a07f",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-70a065b34c4538f8",
+   "title": "Driving instructor",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B027-r4",
+   "authorPayloadSha256": "0e4d80ebc4e77ed8eb80ed907f6d5d70017e4f45168e6f1b9a7068233364758f",
+   "canonicalCandidate": "25-3021.00",
+   "canonicalTitle": "Self-Enrichment Teachers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B027-r4-receipt.json",
+     "sha256": "e0a7e5850ddd21bc03237511f2096227193ad6b13c80997b9b22e84fbfb7ff4d",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-45beae6d3a96fb88",
+   "title": "Education programme evaluator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B017-r4",
+   "authorPayloadSha256": "2709d641e81649f44643337bd5e59ae3b25614041f1f9b6e6755a4e6170291d7",
+   "canonicalCandidate": "25-9031.00",
+   "canonicalTitle": "Instructional Coordinators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B017-r4-receipt.json",
+     "sha256": "d73f2b1af82768324384e1f3444fa3771a53f046de87cbcc8bfe125ccd220fa9",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4bd540e5762bf1e7",
+   "title": "E-learning content producer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B018-r4",
+   "authorPayloadSha256": "011255010bf55c5f5b977883fa14c6563b30cb168ca5e98baab3dcc65e922ba3",
+   "canonicalCandidate": "25-9031.00",
+   "canonicalTitle": "Instructional Coordinators",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B018-r4-receipt.json",
+     "sha256": "c6193f8e7bc8b0660928660ed69b56ea0bc810e8db8d258e6fe028d7a7512c20",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9cde7dd490c4fc16",
+   "title": "DJ",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "27-3011.00",
+   "canonicalTitle": "Broadcast Announcers and Radio Disc Jockeys",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-7ff8c6557a465df4",
+   "title": "Sports analyst",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B032-r4",
+   "authorPayloadSha256": "ffe0f784eae51de6e9f2cfee5d78292dc3dc5e296f39f22c7f0ccdd999693cde",
+   "canonicalCandidate": "27-3023.00",
+   "canonicalTitle": "News Analysts, Reporters, and Journalists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B032-r4-receipt.json",
+     "sha256": "9460b789e257ca6ea1e9206a566845ef3d62ff9654791021783a59b21a4de2e3",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-62d7b4a953bddc24",
+   "title": "Content creator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B024-r4",
+   "authorPayloadSha256": "ebfb2ec94940d968d22e73d057036b06ebc233c831575ba556fbce72bcd910ec",
+   "canonicalCandidate": "27-3043.00",
+   "canonicalTitle": "Writers and Authors",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B024-r4-receipt.json",
+     "sha256": "8c24284ff1b5398fcfed21d2f346d35baf7ca3ea563e5bf5f6b193812823a07f",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9d2884d68a5db49c",
+   "title": "Plastic surgeon",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "29-1249.00",
+   "canonicalTitle": "Surgeons, All Other",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-53ffb4fd7b884ca6",
+   "title": "Forest fire lookout",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B020-r4",
+   "authorPayloadSha256": "94859b96206e113ed30bd83ce60c11180de9f82bb92934ba4f5d7461e7f5af15",
+   "canonicalCandidate": "33-2022.00",
+   "canonicalTitle": "Forest Fire Inspectors and Prevention Specialists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B020-r4-receipt.json",
+     "sha256": "da6c54ebc8acc53e4c9721e2b5fecbfb5128d1d2b35e8b6679822f12c8cf4524",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9c98bd1bbec6422d",
+   "title": "Customs and excise guard",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "33-3051.04",
+   "canonicalTitle": "Customs and Border Protection Officers",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-8bd5743c36a96c64",
+   "title": "Community garden coordinator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B034-r4",
+   "authorPayloadSha256": "9802b5a99b4f880a26a09f5984e2cf0e4f549284dde8d704b1bf2bbe34f83ea9",
+   "canonicalCandidate": "37-1012.00",
+   "canonicalTitle": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B034-r4-receipt.json",
+     "sha256": "fa561e795519b601e11ca87e7282e236f72e8c7ef1f83aaa166a18fd34d00dbd",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-8258c061d99b5884",
+   "title": "Seafood department supervisor",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B033-r4",
+   "authorPayloadSha256": "a9e083eaf3a3f2ea7b5a6f57d6c829947c1248e02ffc7b66f1aa54e7277e613c",
+   "canonicalCandidate": "41-1011.00",
+   "canonicalTitle": "First-Line Supervisors of Retail Sales Workers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B033-r4-receipt.json",
+     "sha256": "9ac702f2feec3b681b4cf39110355a66a96801210244b1734ef726daee07e350",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4e7131e85ae1002d",
+   "title": "Property leasing agent",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B019-r4",
+   "authorPayloadSha256": "df4697a560cb921c1f29fe8df4390cf5db5445daeba2cda38c1671f8246112a8",
+   "canonicalCandidate": "41-9022.00",
+   "canonicalTitle": "Real Estate Sales Agents",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B019-r4-receipt.json",
+     "sha256": "8ab5a7802d18340ed034a42eb5c43aeefdeef7e81be863a63a49433f1714c54a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-78a158f513595b79",
+   "title": "Fruit and vegetable market vendor",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "41-9091.00",
+   "canonicalTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-89dc2d86c3f76306",
+   "title": "Admissions officer",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B034-r4",
+   "authorPayloadSha256": "9802b5a99b4f880a26a09f5984e2cf0e4f549284dde8d704b1bf2bbe34f83ea9",
+   "canonicalCandidate": "43-4111.00",
+   "canonicalTitle": "Interviewers, Except Eligibility and Loan",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B034-r4-receipt.json",
+     "sha256": "fa561e795519b601e11ca87e7282e236f72e8c7ef1f83aaa166a18fd34d00dbd",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-782cf01cd511ce47",
+   "title": "Virtual assistant",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "43-6014.00",
+   "canonicalTitle": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4fd1c176fd2f8763",
+   "title": "Data annotator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B020-r4",
+   "authorPayloadSha256": "94859b96206e113ed30bd83ce60c11180de9f82bb92934ba4f5d7461e7f5af15",
+   "canonicalCandidate": "43-9021.00",
+   "canonicalTitle": "Data Entry Keyers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B020-r4-receipt.json",
+     "sha256": "da6c54ebc8acc53e4c9721e2b5fecbfb5128d1d2b35e8b6679822f12c8cf4524",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-4fb38c8189ef20be",
+   "title": "Artisanal fisher",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B019-r4",
+   "authorPayloadSha256": "df4697a560cb921c1f29fe8df4390cf5db5445daeba2cda38c1671f8246112a8",
+   "canonicalCandidate": "45-3031.00",
+   "canonicalTitle": "Fishing and Hunting Workers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B019-r4-receipt.json",
+     "sha256": "8ab5a7802d18340ed034a42eb5c43aeefdeef7e81be863a63a49433f1714c54a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-77bc6198b44be028",
+   "title": "Solar farm operations technician",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B030-r4",
+   "authorPayloadSha256": "352ff3cded992efb3825f090adcb3b550a2886b3b5771e940f538ca099544e12",
+   "canonicalCandidate": "47-2231.00",
+   "canonicalTitle": "Solar Photovoltaic Installers",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B030-r4-receipt.json",
+     "sha256": "500fa72bd1e319bb28b95d7779e0cdf9e0c40e9f57af49cd8835d1bc3d06d93a",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-80e1999a9b38bcf1",
+   "title": "Excavator operator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B032-r4",
+   "authorPayloadSha256": "ffe0f784eae51de6e9f2cfee5d78292dc3dc5e296f39f22c7f0ccdd999693cde",
+   "canonicalCandidate": "47-5022.00",
+   "canonicalTitle": "Excavating and Loading Machine and Dragline Operators, Surface Mining",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B032-r4-receipt.json",
+     "sha256": "9460b789e257ca6ea1e9206a566845ef3d62ff9654791021783a59b21a4de2e3",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-7f1e77c9978270b5",
+   "title": "Machine assembler",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B032-r4",
+   "authorPayloadSha256": "ffe0f784eae51de6e9f2cfee5d78292dc3dc5e296f39f22c7f0ccdd999693cde",
+   "canonicalCandidate": "51-2031.00",
+   "canonicalTitle": "Engine and Other Machine Assemblers",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B032-r4-receipt.json",
+     "sha256": "9460b789e257ca6ea1e9206a566845ef3d62ff9654791021783a59b21a4de2e3",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9bcdf90cf8a7b51c",
+   "title": "Additive manufacturing technician",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "51-4041.00",
+   "canonicalTitle": "Machinists",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-440293adade87a8d",
+   "title": "Hydropower technician",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B017-r4",
+   "authorPayloadSha256": "2709d641e81649f44643337bd5e59ae3b25614041f1f9b6e6755a4e6170291d7",
+   "canonicalCandidate": "51-8013.04",
+   "canonicalTitle": "Hydroelectric Plant Technicians",
+   "semanticRelation": "exact",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B017-r4-receipt.json",
+     "sha256": "d73f2b1af82768324384e1f3444fa3771a53f046de87cbcc8bfe125ccd220fa9",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-9b95467446337be5",
+   "title": "Ceramics technician",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B038-r4",
+   "authorPayloadSha256": "253eb8f9ac340c228d9c3a0a610a5ca5611aef535ba951459410ca013387700b",
+   "canonicalCandidate": "51-9195.00",
+   "canonicalTitle": "Molders, Shapers, and Casters, Except Metal and Plastic",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B038-r4-receipt.json",
+     "sha256": "7b15b06573189a15fb42970a41dab456fc652ef8b70197adaf834fbcde0a3bb0",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-8a901593d1c45f8e",
+   "title": "Aviation safety inspector",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B034-r4",
+   "authorPayloadSha256": "9802b5a99b4f880a26a09f5984e2cf0e4f549284dde8d704b1bf2bbe34f83ea9",
+   "canonicalCandidate": "53-6051.00",
+   "canonicalTitle": "Transportation Inspectors",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B034-r4-receipt.json",
+     "sha256": "fa561e795519b601e11ca87e7282e236f72e8c7ef1f83aaa166a18fd34d00dbd",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  },
+  {
+   "id": "PW-DISC-895d9e40df0143e2",
+   "title": "Waste transfer station operator",
+   "lane": "GLOBAL_V1",
+   "authorWorker": "Antigravity",
+   "authorBatch": "AG-GLOBAL-20261207-B034-r4",
+   "authorPayloadSha256": "9802b5a99b4f880a26a09f5984e2cf0e4f549284dde8d704b1bf2bbe34f83ea9",
+   "canonicalCandidate": "53-7081.00",
+   "canonicalTitle": "Refuse and Recyclable Material Collectors",
+   "semanticRelation": "narrower",
+   "keys": {
+    "author": {
+     "receipt": "AG-GLOBAL-20261207-B034-r4-receipt.json",
+     "sha256": "fa561e795519b601e11ca87e7282e236f72e8c7ef1f83aaa166a18fd34d00dbd",
+     "payloadHashVerifiedByClaude": true
+    },
+    "independentReview": {
+     "worker": "Claude",
+     "receipt": "CL-REVIEW-20261208-R004-r1-receipt.json",
+     "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+     "result": "PASS"
+    }
+   }
+  }
+ ],
+ "reversals": [],
+ "counts": {
+  "admitted": 70,
+  "onet": 0,
+  "global": 70,
+  "reversed": 0,
+  "netChange": 70
+ },
+ "baseline": {
+  "before": {
+   "combined": 461,
+   "source": "tools/atlas_state.py replay of ledgers/MANIFEST.json (8 entries)"
+  },
+  "after": {
+   "combined": 531
+  },
+  "denominator": 2211
+ },
+ "whatAdmissionMeans": "Verified research dossier/resolution counted toward baseline G1 only; not employer-validated, statutorily confirmed, code-present, tested or deployed.",
+ "mirrorRequest": "Antigravity: apply A007 exactly once (add the listed IDs); report v1 and v2 separately from state/ATLAS-STATE.json.",
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "employerValidated": 0,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "productionCodeModified": false
+ }
+}

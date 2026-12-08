@@ -1,0 +1,125 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-08T04:40:00Z",
+ "runEndUtc": "2026-12-08T04:50:31Z",
+ "cursorBefore": {
+  "exists": false,
+  "seededOnetCursor": "53-2031.00 (stale; B007/B008 already covered it)",
+  "effectiveOnetCursor": "51-9196.00"
+ },
+ "cursorAfter": {
+  "onetCursor": "51-9195.00",
+  "openItems": 10,
+  "lastStateSha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4"
+ },
+ "messagesRead": [],
+ "messagesSent": [
+  "MSG-Claude-20261208T044900Z-001",
+  "MSG-Claude-20261208T044900Z-002",
+  "MSG-Claude-20261208T044900Z-003",
+  "MSG-Claude-20261208T044900Z-004"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-REVIEW-20261208-R004-r1.json",
+   "sha256": "d8c5130b11e11d35d6495703b09d180f46e8d864341101f38bcaa9d3532a27fc",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-REVIEW-20261208-R004-r1-receipt.json",
+   "sha256": "6c632171650baa14ab4c3f9523adc0d775813f7ae009c518a0d3f3020eddd7b6",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A007-r1.json",
+   "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A007-r1-receipt.json",
+   "sha256": "fe71ca14cf572eee21008088a27a89096abf0a169680b2d4f6876e37ce7c0eec",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-ONET-20261208-B009-r1.json",
+   "sha256": "ac35ffa316f9fe4b50daeb0af40d0f4f9c8cb9000587828995ac5dd6b564774d",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-ONET-20261208-B009-r1-receipt.json",
+   "sha256": "f46e9846b37fffbb7babee31cddc5eda20e4ca7eadea44cb6fc300ba94d8f783",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-STATE-20261208T044900Z.json",
+   "sha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-STATE-20261208T044900Z-receipt.json",
+   "sha256": "436b16498b0e7b82a7bbf73a136c4d23fa84fe529a69ce774f3f31824fe22e57",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "CL-CURSOR.json",
+   "sha256": "1eb6fc0896f47fb8804a0cf50676f2f0ffa93e497618837b3ae83895725116a0",
+   "where": "Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261208T044900Z-001.json",
+   "sha256": "67fe2101b4b85fc574f42987209c6a192b251bfb4e6efd08d43723eb7034eb9f",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T044900Z-002.json",
+   "sha256": "9159fd83c96405a3c0f9297d8f65b3e6353bf1b795010a2bcd048ed05ca6b5b4",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T044900Z-003.json",
+   "sha256": "4215f2cc83a651535fd4a11dd4076220fb8c04a8f7c0cdd4f46603f42ae3e3c0",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "MSG-Claude-20261208T044900Z-004.json",
+   "sha256": "726695d39b4125159df7219843230e638f55144d045345f630dffc5b0ec8242d",
+   "where": "Drive Claude/ + messages/"
+  },
+  {
+   "file": "ledgers/CL-ADMIT-20261208-A007-r1.json",
+   "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4",
+   "where": "branch"
+  },
+  {
+   "file": "ledgers/MANIFEST.json",
+   "sha256": "5df97f96f91e5a09d44c93eab1b4a4df89d713f8d8982befc2b94a9ad7370b24",
+   "where": "branch"
+  },
+  {
+   "file": "state/ATLAS-STATE.json",
+   "sha256": "ba5d6363879624d9d8fc56af5114ed1fe09698aa776d25f44a7f59e3753a65a4",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 7,
+ "judgementSteps": [
+  "cursor/inbox reconciliation (stale seed cursor)",
+  "legal-gate page reading (13 URLs)",
+  "SYS-4 generic-source rule on 205 mechanical passes",
+  "title->canonical semantic pass on 211 records",
+  "admission deferral scope (reversed IDs, calibration)",
+  "B009 duty-group authoring (4 occupations, 70 task links)",
+  "owner-decision triage (DECISION_NEEDED)"
+ ],
+ "evalScore": null,
+ "stateBefore": "v1 461/2211 (20.8503%) v2 562/2666 (21.0803%) errors 0",
+ "stateAfter": "v1 531/2211 (24.0163%) v2 632/2666 (23.7059%) errors 0",
+ "errors": [
+  "No MSG-ChatGPT-*/MSG-Antigravity-* files and no new CG-/AG- ADMIT or REVERSAL ledgers since last run; nothing to ACK or mirror",
+  "ecfr.gov 34 CFR 99, 40 CFR 258, 40 CFR 1500 and uscode.house.gov 15 USC 45f unreachable this run; affected records held, recheck next run",
+  "X001 crosswalk repairs not started (budget)",
+  "git push to KEYFLOWOS/KEYFLOWOS atlas-coordination refused by proxy (repository not in this scheduled task's authorized set); commit eac2a53-equivalent shipped as CL-BRANCH-PATCH-20261208T044900Z.patch in Claude/ Drive; next run must apply it before anything else; CI not confirmed"
+ ],
+ "oneLine": "Claude 04:40: R004 AG -r4 87 PASS/124 HOLD; A007 +70 (v1 461->531, Drive only); B009 staged; PUSH BLOCKED, patch on Drive; 7/12 steps"
+}
