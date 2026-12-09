@@ -1198,8 +1198,8 @@ def t_v211_null_counter(d):
     ev = [{"op": "OP-E", "by": "a", "at": 1, "message": {"to": "emergency services", "about": "x"}}] * 2
     x = sr.execute(rec, {"id": "S", "initialState": {"v": {"status": "OPEN", "calls": None, "log": None}}, "actors": act, "events": ev})
     y = sr.execute(rec, {"id": "S2", "initialState": {"v": {"status": "OPEN", "calls": "x"}}, "actors": act, "events": ev[:1]})
-    ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
-    return ok, f"null counter/log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); a non-numeric counter is still refused: {y['rejectedAt'] == 0}"
+    ok = x["rejectedAt"] is None and y["rejectedAt"] is None  # v2.14: a malformed emergency counter restarts too
+    return ok, f"null counter/log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); a non-numeric counter restarts (v2.14): {y['rejectedAt'] is None}"
 
 @case("Engine v2.12: an emergency call with a NaN or backwards time runs at the current clock; other ops are still refused")
 def t_v212_emergency_bad_time(d):
@@ -1240,6 +1240,26 @@ def t_v213_emergency_bookkeeping(d):
     ok = all(r["rejectedAt"] is None for r in ok_runs) and off["rejectedAt"] == 0 and closed["rejectedAt"] == 0 and other["rejectedAt"] == 0
     return ok, (f"accepted: {[r['rejectedAt'] is None for r in ok_runs]}; off-roster still refused: {off['rejectedAt'] == 0}; "
                 f"closed case still refused: {closed['rejectedAt'] == 0}; non-emergency op keeps its guard: {other['rejectedAt'] == 0}")
+
+@case("Engine v2.14: an emergency op's malformed counter/log restarts instead of refusing; other ops refuse a scalar parent instead of crashing")
+def t_v214_malformed_bookkeeping(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    E = {"id": "OP-E", "actor": "aide", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+         "repeatable": True, "pre": [{"path": "c.status", "ne": "CLOSED"}], "guards": [],
+         "post": [{"path": "c.calls", "add": 1}, {"path": "c.log.callers", "append": "$actor"}]}
+    N = dict(E, id="OP-N", recipients=["supervisor"], object="supervisor told")
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "aide"}], "operations": [E, N]}}
+    act = {"a": {"role": "aide"}}
+    m = {"to": "emergency services", "about": "x"}
+    st = {"c": {"status": "OPEN", "calls": "lots", "log": "x"}}
+    x = sr.execute(rec, {"id": "S", "initialState": st, "actors": act, "events": [{"op": "OP-E", "by": "a", "at": 1, "message": m}] * 2})
+    y = sr.execute(rec, {"id": "T", "initialState": {"c": {"status": "OPEN", "log": "x"}}, "actors": act,
+                         "events": [{"op": "OP-N", "by": "a", "at": 1, "message": {"to": "supervisor", "about": "x"}}]})
+    z = sr.execute(rec, {"id": "U", "initialState": {"c": {"status": "OPEN", "calls": "lots"}}, "actors": act,
+                         "events": [{"op": "OP-N", "by": "a", "at": 1, "message": {"to": "supervisor", "about": "x"}}]})
+    ok = x["rejectedAt"] is None and y["rejectedAt"] == 0 and z["rejectedAt"] == 0
+    return ok, f"emergency with malformed counter and log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); other op refuses scalar parent: {y['rejectedAt'] == 0} ({y.get('why')}); other op refuses non-numeric counter: {z['rejectedAt'] == 0}"
 
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):

@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.13"
+ENGINE = "kwm-engine-v2.14"
 
 
 class Reject(Exception):
@@ -62,8 +62,8 @@ def put(state, path, value):
     ks = path.split(".")
     cur = state
     for k in ks[:-1]:
-        if cur.get(k) is None:  # v2.13: a missing or null parent becomes an object instead of crashing
-            cur[k] = {}
+        if not isinstance(cur.get(k), dict):  # v2.13/2.14: a missing, null (or, for an emergency op, scalar) parent
+            cur[k] = {}                          # becomes an object; apply_post refuses other ops before reaching here
         cur = cur[k]
     cur[ks[-1]] = value
 
@@ -258,14 +258,20 @@ def check_event(op, ev, state, actors, done=None):
 def apply_post(op, state, params):
     """All-or-nothing: every value is resolved before any state changes, so a rejected event leaves no partial change."""
     new = []
+    emerg = None
     for c in op.get("post") or []:
         if c.get("unset"):
             new.append((c["path"], MISSING)); continue
         if "add" in c or "append" in c:
+            if emerg is None:
+                emerg = _calls_emergency_services(op)
             val = resolve(c.get("add", c.get("append")), state, params)
             cur = get(state, c["path"])
             if cur is None:  # v2.11: a null counter or log starts empty instead of refusing (or crashing) the op
                 cur = MISSING
+            if emerg and (("add" in c and (isinstance(cur, bool) or not isinstance(cur, (int, float))))
+                          or ("append" in c and not isinstance(cur, list))):
+                cur = MISSING  # v2.14: an emergency op's own malformed counter or log restarts; the call is never refused
             if val is MISSING:
                 raise Reject("PARAM", f"{op['id']} post needs {c.get('add', c.get('append'))}")
             if "add" in c:
@@ -279,6 +285,13 @@ def apply_post(op, state, params):
         if val is MISSING:
             raise Reject("PARAM", f"{op['id']} post needs {c['set']}")
         new.append((c["path"], val))
+    for path, val in new:  # v2.14: a scalar where an object is needed refuses the event (an emergency op replaces it)
+        ks = path.split(".")
+        for i in range(1, len(ks)):
+            pv = get(state, ".".join(ks[:i]))
+            if pv is not MISSING and pv is not None and not isinstance(pv, dict):
+                if not _calls_emergency_services(op):
+                    raise Reject("PARAM", f"{op['id']} cannot write {path}: {'.'.join(ks[:i])} is not an object")
     for path, val in new:
         drop(state, path) if val is MISSING else put(state, path, val)
 
