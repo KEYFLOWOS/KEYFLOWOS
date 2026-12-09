@@ -238,7 +238,7 @@ def deep_record():
           "expectedFinalState": {"job.status": "FIXED", "job.urgent": True, "job.customerNotified": True},
           "requiredCommunications": [{"to": "customer", "about": "job done"}]}
     s2 = {"id": "S2", "tasksCovered": ["1", "2"], "branches": ["1:book", "3:order"], "initialState": init(), "actors": actors,
-          "events": [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 120}}],
+          "events": [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 120}, "message": {"to": "supplier", "about": "parts"}}],
           "checkpoints": [{"afterEvent": 1, "expect": {"job.status": "AWAITING_PARTS"}}],
           "expectedFinalState": {"job.status": "AWAITING_PARTS"}}
     neg = lambda i, evs, at, fx, init_=None: {"id": i, "expect": "REJECT", "initialState": init_ or init(), "actors": actors,
@@ -248,8 +248,8 @@ def deep_record():
     n_cons = init(); n_cons["customer"]["contactConsent"] = False
     s3 = neg("N1-out-of-area", [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}], 0, ["job.status"], n_area)
     s4 = neg("N2-live-unit", [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}}], 1, ["unit.repaired"], n_live)
-    s5 = neg("N3-over-limit", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 450}}], 1, ["job.partsCost"])
-    s6 = neg("N4-no-consent", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 10}}, {"op": "OP-4"}], 2, ["job.customerNotified"], n_cons)
+    s5 = neg("N3-over-limit", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 450}, "message": {"to": "supplier", "about": "parts"}}], 1, ["job.partsCost"])
+    s6 = neg("N4-no-consent", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 10}, "message": {"to": "supplier", "about": "parts"}}, {"op": "OP-4"}], 2, ["job.customerNotified"], n_cons)
     return {"occupationId": "99-0001.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
             "depth": {"journey": j, "dutyStates": {"G1": ["REQUESTED", "BOOKED", "ON_SITE", "DONE"]}, "tasks": tasks,
                       "operations": ops, "scenarios": [s1, s2, s3, s4, s5, s6],
@@ -379,7 +379,7 @@ def t_v22_attester_quals(d):
 def t_v23(d):
     def rerun(r):
         s1 = r["depth"]["scenarios"][1]
-        s1["events"].append({"op": "OP-3", "by": "t1", "params": {"cost": 10}})
+        s1["events"].append({"op": "OP-3", "by": "t1", "params": {"cost": 10}, "message": {"to": "supplier", "about": "parts"}})
     rc1, o1 = mutate_run(d, rerun)
     def anon(r):
         r["depth"]["scenarios"][1]["events"][0].pop("by")
@@ -418,6 +418,15 @@ def t_v25(d):
         {"op": "ALERT", "at": 5}, {"op": "ESC", "by": "a", "at": t, "attestation": {"client_ok": {"by": signer, "value": True, "bind": {}}}}]})
     early, other, good = run_(15, "c1"), run_(30, "c2"), run_(30, "c1")
     return early["rejectClass"] == "GUARD" and other["rejectClass"] == "ATTEST" and good["rejectedAt"] is None, f"{early['why'][:50]} | {other['why'][:60]}"
+
+
+@case("Engine v2.6: a communication step that sends nothing, and a repeatable step with no re-entry guard on its own result, are rejected")
+def t_v26(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][2].pop("message"))
+    def rep(r):
+        o = r["depth"]["operations"][3]; o["repeatable"] = True
+    rc2, out2 = mutate_run(d, rep)
+    return rc != 0 and "must actually send" in out and rc2 != 0 and "D4_REPEATABLE_UNGUARDED OP-4" in out2, "both rejected"
 
 
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")

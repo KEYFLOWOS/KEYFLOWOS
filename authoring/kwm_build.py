@@ -26,6 +26,8 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
   Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Engine v2.6: communication ops must send their message unless listed in messageOptional; repeatable ops must guard
+  re-entry on a field they change (D4_REPEATABLE_UNGUARDED).
   requiresMessage: [op] makes a notify op fail unless it actually sends its message.
   Engine v2.5: attestSigner {evidenceKey: "@case.clientId"} so only this case's own person signs; attestQuals
   {evidenceKey: [quals]}; event tuples may set "at" via the 6th item (minutes) and guards use "$now".
@@ -292,6 +294,8 @@ def build_record(D, spec):
             x["repeatable"] = True
         if oid in (spec.get("requiresMessage") or []):
             x["requiresMessage"] = True
+        if oid in (spec.get("messageOptional") or []):
+            x["messageOptional"] = True
         if oid in (spec.get("approvers") or {}):
             x["approverRoles"] = spec["approvers"][oid]
         if oid in (spec.get("approverQuals") or {}):

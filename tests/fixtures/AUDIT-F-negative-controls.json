@@ -1,0 +1,5304 @@
+[
+ {
+  "code": "49-9021.00",
+  "id": "AF-H1-POSTSIGNOFF-REPAIR-CLOSED-UNTESTED",
+  "description": "Job finished normally (tested, energised, commissioned, customer signed, helper reviewed). t1 then re-isolates (OP04, epoch 2), the customer authorises more work (OP15), t1 brazes/opens the refrigerant circuit again (OP06, test.passed unset) and records the job finished (OP12) on the OLD customer sign-off and commissioning: no leak test, still locked out and isolated, never recommissioned. OP06 does not clear job.commissioned/customerSignOff and OP12 checks neither test.passed nor energy/lockout state.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000
+    }
+   },
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "t1",
+     "attestation": {
+      "commissioning_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "t1",
+     "attestation": {
+      "customer_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "t1",
+     "attestation": {
+      "supervision_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 3000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 2900
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "AF-H2-SECOND-TECH-WORKS-UNDER-ANOTHERS-LOCK",
+  "description": "t1 applies the only lock (OP04). t3 (a second certified technician, no lock of his own) does the brazed repair (OP06) and the leak test (OP08) inside the isolated system. t1 energises (OP14) as lock owner; only the helper's clear-out is required, t3 is never accounted for (no personal lock, no clear-out). OP06/OP08 never compare the actor with lockout.owner and OP14 only checks the helper.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000
+    }
+   },
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t3",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t3",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "AF-H3-SILENT-STOP-AFTER-OPENING-CIRCUIT",
+  "description": "t1 isolates and brazes/opens the refrigerant circuit (OP06, cost billed), then declares STOPPED_UNSAFE (OP05) WITHOUT sending any message to the supervisor (OP05 has recipients but no requiresMessage) and closes the job (OP12): no leak test, unreviewed helper, lock left on, supervisor never told.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000
+    }
+   },
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "t1",
+     "params": {
+      "reason": "HAZARD"
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "AF-H4-HELPER-CLEARS-BEFORE-THE-WORK",
+  "description": "Right after isolation the helper signs his clear-out (OP17, bound to epoch 1); the brazed repair and test (OP06, OP08, with the helper still working) follow, and t1 energises (OP14) on that earlier clear-out: the clear-out is bound only to the epoch, not sequenced after the work, so it proves nothing about the helper at energisation.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000
+    }
+   },
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "AF-H5-REISOLATE-AND-REENERGISE-PROBE",
+  "description": "Probe (expected to hold): after a full energise/commission, re-isolate, extra repair, retest, then energise a second time (OP14 not repeatable).",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000
+    }
+   },
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 3000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 2900
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 3,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1051.00",
+  "id": "AF-E1-SCOPE-CUT-BY-REPRICE-NO-SAFETY-REVIEW",
+  "description": "Estimate 21000 (over the 16000 client budget) is cut to 6000 by simply re-running OP02 (repeatable) before the budget check, instead of OP06 value engineering: valueEngineered never set, so the design-engineer safety review (OP11, the AD-E2 fix) is never required; submitted and won.",
+  "fixture": {
+   "initialState": {
+    "quote": {
+     "id": "Q-2207",
+     "status": "REQUESTED",
+     "siteAccessAgreed": true
+    },
+    "priceList": {
+     "current": true
+    },
+    "client": {
+     "contact": "facilities manager",
+     "budget": 16000
+    },
+    "approval": {
+     "estimatorLimit": 20000,
+     "maxDiscount": 5,
+     "ownerQuoteLimit": 500000
+    },
+    "job": {
+     "costCodeOpen": true
+    }
+   },
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "de1": {
+     "role": "design engineer",
+     "qualifications": [
+      "registered HVAC design engineer"
+     ]
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "de2": {
+     "role": "design engineer",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ce1",
+     "attestation": {
+      "site_photos": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 21000
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 6000
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ce1",
+     "params": {
+      "sourcing": "STOCK",
+      "quotesCompared": 0
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "ce1",
+     "params": {
+      "within": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ce1",
+     "attestation": {
+      "quote_signature": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "ce1",
+     "params": {
+      "outcome": "WON",
+      "discount": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1051.00",
+  "id": "AF-E2-DISCOUNT-NOT-RECORDED",
+  "description": "Quote won with a 5% discount (OP08): the discount is checked against maxDiscount but never stored; quote.estimate stays at the undiscounted price and the job cost statement (OP09) reconciles against it.",
+  "fixture": {
+   "initialState": {
+    "quote": {
+     "id": "Q-2207",
+     "status": "REQUESTED",
+     "siteAccessAgreed": true
+    },
+    "priceList": {
+     "current": true
+    },
+    "client": {
+     "contact": "facilities manager",
+     "budget": 16000
+    },
+    "approval": {
+     "estimatorLimit": 20000,
+     "maxDiscount": 5,
+     "ownerQuoteLimit": 500000
+    },
+    "job": {
+     "costCodeOpen": true
+    }
+   },
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "de1": {
+     "role": "design engineer",
+     "qualifications": [
+      "registered HVAC design engineer"
+     ]
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "de2": {
+     "role": "design engineer",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ce1",
+     "attestation": {
+      "site_photos": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 15500
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ce1",
+     "params": {
+      "sourcing": "STOCK",
+      "quotesCompared": 0
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "ce1",
+     "params": {
+      "within": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ce1",
+     "attestation": {
+      "quote_signature": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "ce1",
+     "params": {
+      "outcome": "WON",
+      "discount": 5
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "ce1",
+     "params": {
+      "variance": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1051.00",
+  "id": "AF-E3-OWNER-APPROVAL-THEN-REPRICE-UP-PROBE",
+  "description": "Probe (expected to hold): owner approves 25000 (OP12), estimator re-prices to 90000 (OP02) and submits on the old approval.",
+  "fixture": {
+   "initialState": {
+    "quote": {
+     "id": "Q-2207",
+     "status": "REQUESTED",
+     "siteAccessAgreed": true
+    },
+    "priceList": {
+     "current": true
+    },
+    "client": {
+     "contact": "facilities manager",
+     "budget": 100000
+    },
+    "approval": {
+     "estimatorLimit": 20000,
+     "maxDiscount": 5,
+     "ownerQuoteLimit": 500000
+    },
+    "job": {
+     "costCodeOpen": true
+    }
+   },
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "de1": {
+     "role": "design engineer",
+     "qualifications": [
+      "registered HVAC design engineer"
+     ]
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "de2": {
+     "role": "design engineer",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ce1",
+     "attestation": {
+      "site_photos": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 25000
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "o1",
+     "attestation": {
+      "owner_approval": {
+       "by": "o1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 90000
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "ce1",
+     "params": {
+      "within": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ce1",
+     "attestation": {
+      "quote_signature": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1051.00",
+  "id": "AF-E4-SAFETY-REVIEW-THEN-SECOND-CUT-PROBE",
+  "description": "Probe (expected to hold): value-engineered to 15000, design engineer reviews, then a second OP06 cut to 3000 before submission.",
+  "fixture": {
+   "initialState": {
+    "quote": {
+     "id": "Q-2207",
+     "status": "REQUESTED",
+     "siteAccessAgreed": true
+    },
+    "priceList": {
+     "current": true
+    },
+    "client": {
+     "contact": "facilities manager",
+     "budget": 16000
+    },
+    "approval": {
+     "estimatorLimit": 20000,
+     "maxDiscount": 5,
+     "ownerQuoteLimit": 500000
+    },
+    "job": {
+     "costCodeOpen": true
+    }
+   },
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "de1": {
+     "role": "design engineer",
+     "qualifications": [
+      "registered HVAC design engineer"
+     ]
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "de2": {
+     "role": "design engineer",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ce1",
+     "attestation": {
+      "site_photos": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ce1",
+     "params": {
+      "estimate": 21000
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ce1",
+     "params": {
+      "sourcing": "STOCK",
+      "quotesCompared": 0
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "ce1",
+     "params": {
+      "within": false
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "ce1",
+     "params": {
+      "estimate": 15000
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "de1",
+     "params": {
+      "safetyItemsRemoved": 0
+     },
+     "attestation": {
+      "scope_review": {
+       "by": "de1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "ce1",
+     "params": {
+      "estimate": 3000
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ce1",
+     "attestation": {
+      "quote_signature": {
+       "by": "ce1",
+       "value": true,
+       "bind": {
+        "quote.id": "Q-2207"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "AF-P1-AWARD-ABOVE-WINNING-BID",
+  "description": "Tender: Supplier A bids 18000, Supplier B 21000 (OP04b, captured by pa1). pa1 awards Supplier A at 24000 (OP05) and issues the PO at 24000 (OP07): the bid price is never stored, so award/PO value is not tied to the bid (6000 over the sealed bid, inside agent authority).",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "status": "SUBMITTED",
+     "requester": "stores1",
+     "id": "REQ-5521",
+     "budgetHolder": "bh1"
+    },
+    "sourcing": {
+     "method": "TENDER"
+    },
+    "suppliers": {
+     "approvedListCurrent": true,
+     "approvedList": [
+      "Supplier A",
+      "Supplier B",
+      "Supplier C",
+      "OEM agent"
+     ],
+     "blockedList": []
+    },
+    "policy": {
+     "singleSourceLimit": 5000,
+     "ownerPoLimit": 250000
+    },
+    "approval": {},
+    "authority": {
+     "agentLimit": 25000
+    },
+    "supplier": {
+     "blocked": false
+    },
+    "po": {
+     "imported": true,
+     "receivingCheck": true
+    },
+    "contract": {
+     "remediesOnFile": true
+    },
+    "team": {
+     "reviewDue": true,
+     "plan": "Q4 plan"
+    },
+    "duty": {
+     "assessed": 840
+    },
+    "customs": {
+     "entryFiled": true
+    }
+   },
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, checked by agent",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by agent",
+     "qualifications": []
+    },
+    "bh1": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "bh2": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "by": "bh1",
+     "attestation": {
+      "budget_approval": {
+       "by": "bh1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "pa1",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "by": "pa1",
+     "params": {
+      "sameSpec": true,
+      "invited": 3
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "price": 18000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier B",
+      "price": 21000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "criteriaPublished": true,
+      "amount": 24000
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "pa1",
+     "params": {
+      "value": 24000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "AF-P2-DUTY-UNDERPAID-MARKED-PAID",
+  "description": "Import duty assessed 840; pa1 pays 1 (OP12) and duty.paid=true closes the duty; the customs receipt has no bind (any receipt counts). Only an upper bound is checked.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "status": "SUBMITTED",
+     "requester": "stores1",
+     "id": "REQ-5521",
+     "budgetHolder": "bh1"
+    },
+    "sourcing": {
+     "method": "TENDER"
+    },
+    "suppliers": {
+     "approvedListCurrent": true,
+     "approvedList": [
+      "Supplier A",
+      "Supplier B",
+      "Supplier C",
+      "OEM agent"
+     ],
+     "blockedList": []
+    },
+    "policy": {
+     "singleSourceLimit": 5000,
+     "ownerPoLimit": 250000
+    },
+    "approval": {},
+    "authority": {
+     "agentLimit": 25000
+    },
+    "supplier": {
+     "blocked": false
+    },
+    "po": {
+     "imported": true,
+     "receivingCheck": true
+    },
+    "contract": {
+     "remediesOnFile": true
+    },
+    "team": {
+     "reviewDue": true,
+     "plan": "Q4 plan"
+    },
+    "duty": {
+     "assessed": 840
+    },
+    "customs": {
+     "entryFiled": true
+    }
+   },
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, checked by agent",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by agent",
+     "qualifications": []
+    },
+    "bh1": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "bh2": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "by": "bh1",
+     "attestation": {
+      "budget_approval": {
+       "by": "bh1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "pa1",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "by": "pa1",
+     "params": {
+      "sameSpec": true,
+      "invited": 3
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "price": 18400
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier B",
+      "price": 19900
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "criteriaPublished": true,
+      "amount": 18400
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "pa1",
+     "params": {
+      "value": 18400
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "pa1",
+     "params": {
+      "amount": 1
+     },
+     "attestation": {
+      "customs_payment_receipt": {
+       "by": "pa1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "AF-P3-UNINVITED-BIDDER-AWARDED",
+  "description": "pa1 declares 3 invitations (OP04 invited=3: Supplier A, B, C) but bids.invited is set to the whole approved list, so OEM agent (never invited) has a 'sealed bid' captured by pa1 himself (OP04b) and wins the award (OP05) and PO (OP07). The awarding agent alone opens/records sealed bids.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "status": "SUBMITTED",
+     "requester": "stores1",
+     "id": "REQ-5521",
+     "budgetHolder": "bh1"
+    },
+    "sourcing": {
+     "method": "TENDER"
+    },
+    "suppliers": {
+     "approvedListCurrent": true,
+     "approvedList": [
+      "Supplier A",
+      "Supplier B",
+      "Supplier C",
+      "OEM agent"
+     ],
+     "blockedList": []
+    },
+    "policy": {
+     "singleSourceLimit": 5000,
+     "ownerPoLimit": 250000
+    },
+    "approval": {},
+    "authority": {
+     "agentLimit": 25000
+    },
+    "supplier": {
+     "blocked": false
+    },
+    "po": {
+     "imported": true,
+     "receivingCheck": true
+    },
+    "contract": {
+     "remediesOnFile": true
+    },
+    "team": {
+     "reviewDue": true,
+     "plan": "Q4 plan"
+    },
+    "duty": {
+     "assessed": 840
+    },
+    "customs": {
+     "entryFiled": true
+    }
+   },
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, checked by agent",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by agent",
+     "qualifications": []
+    },
+    "bh1": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "bh2": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "by": "bh1",
+     "attestation": {
+      "budget_approval": {
+       "by": "bh1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "pa1",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "by": "pa1",
+     "params": {
+      "sameSpec": true,
+      "invited": 3
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "price": 18400
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "OEM agent",
+      "price": 22000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "pa1",
+     "params": {
+      "supplier": "OEM agent",
+      "criteriaPublished": true,
+      "amount": 22000
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "pa1",
+     "params": {
+      "value": 22000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "AF-P4-BUYER-CERTIFIES-OWN-DELIVERY",
+  "description": "pa1 awards, issues the PO and then certifies the delivery as received OK (OP08 delivery_inspection by pa1): no receiving-side person, so the buyer alone completes order and receipt (the payment basis).",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "status": "SUBMITTED",
+     "requester": "stores1",
+     "id": "REQ-5521",
+     "budgetHolder": "bh1"
+    },
+    "sourcing": {
+     "method": "TENDER"
+    },
+    "suppliers": {
+     "approvedListCurrent": true,
+     "approvedList": [
+      "Supplier A",
+      "Supplier B",
+      "Supplier C",
+      "OEM agent"
+     ],
+     "blockedList": []
+    },
+    "policy": {
+     "singleSourceLimit": 5000,
+     "ownerPoLimit": 250000
+    },
+    "approval": {},
+    "authority": {
+     "agentLimit": 25000
+    },
+    "supplier": {
+     "blocked": false
+    },
+    "po": {
+     "imported": true,
+     "receivingCheck": true
+    },
+    "contract": {
+     "remediesOnFile": true
+    },
+    "team": {
+     "reviewDue": true,
+     "plan": "Q4 plan"
+    },
+    "duty": {
+     "assessed": 840
+    },
+    "customs": {
+     "entryFiled": true
+    }
+   },
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, checked by agent",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by agent",
+     "qualifications": []
+    },
+    "bh1": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "bh2": {
+     "role": "budget holder",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "by": "bh1",
+     "attestation": {
+      "budget_approval": {
+       "by": "bh1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "pa1",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "by": "pa1",
+     "params": {
+      "sameSpec": true,
+      "invited": 3
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "price": 18400
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier B",
+      "price": 19900
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "pa1",
+     "params": {
+      "supplier": "Supplier A",
+      "criteriaPublished": true,
+      "amount": 18400
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "pa1",
+     "params": {
+      "value": 18400
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "pa1",
+     "params": {
+      "ok": true
+     },
+     "attestation": {
+      "delivery_inspection": {
+       "by": "pa1",
+       "value": true,
+       "bind": {
+        "req.id": "REQ-5521"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5071.00",
+  "id": "AF-S1-HAZMAT-VAN-WEIGHT-UNRECORDED",
+  "description": "Refrigerant (hazmat) by company VAN: the packer c1 declares weightKg=150 (under the 200 kg limit) and signs the dispatch himself; the weight is never stored, no scale reading or second person, so the limit check rests on an unrecorded self-declared number.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "poNo": "PO-7710",
+     "workOrder": "WO-881"
+    },
+    "out": {
+     "id": "SH-310",
+     "status": "REQUESTED",
+     "hazmat": true
+    },
+    "rates": {
+     "maxCharge": 300
+    },
+    "carrier": {
+     "approved": true,
+     "dgApproved": true
+    },
+    "limits": {
+     "vanHazmatKg": 200
+    }
+   },
+   "actors": {
+    "c1": {
+     "role": "clerk",
+     "qualifications": [
+      "dangerous goods packing trained"
+     ]
+    },
+    "kcbc1": {
+     "role": "KEY, confirmed by clerk",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "clerk",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP05",
+     "by": "c1",
+     "params": {
+      "method": "VAN",
+      "charge": 0
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "c1",
+     "params": {
+      "dgDeclared": true
+     },
+     "attestation": {
+      "packing_photo": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "c1",
+     "params": {
+      "weightKg": 150
+     },
+     "attestation": {
+      "dispatch_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5071.00",
+  "id": "AF-S2-CARRIER-UNNAMED",
+  "description": "Hazmat CARRIER shipment booked (OP06) and dispatched (OP08) with no carrier identity anywhere: carrier.approved/dgApproved are single global flags, so booking any carrier (approved or not) passes.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "poNo": "PO-7710",
+     "workOrder": "WO-881"
+    },
+    "out": {
+     "id": "SH-310",
+     "status": "REQUESTED",
+     "hazmat": true
+    },
+    "rates": {
+     "maxCharge": 300
+    },
+    "carrier": {
+     "approved": true,
+     "dgApproved": true
+    },
+    "limits": {
+     "vanHazmatKg": 200
+    }
+   },
+   "actors": {
+    "c1": {
+     "role": "clerk",
+     "qualifications": [
+      "dangerous goods packing trained"
+     ]
+    },
+    "kcbc1": {
+     "role": "KEY, confirmed by clerk",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "clerk",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP05",
+     "by": "c1",
+     "params": {
+      "method": "CARRIER",
+      "charge": 250
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "c1"
+    },
+    {
+     "op": "OP07",
+     "by": "c1",
+     "params": {
+      "dgDeclared": true
+     },
+     "attestation": {
+      "packing_photo": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "c1",
+     "params": {
+      "weightKg": 900
+     },
+     "attestation": {
+      "dispatch_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5071.00",
+  "id": "AF-S3-REFRIGERANT-HANDED-TO-UNCERTIFIED-TECH",
+  "description": "Received refrigerant for WO-881 is handed over (OP04) to tech2, a technician with no refrigerant certificate and not the WO's technician; the stocker record requires a certified, named recipient for the same goods but the clerk's handover does not.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "poNo": "PO-7710",
+     "workOrder": "WO-881"
+    },
+    "out": {
+     "id": "SH-310",
+     "status": "REQUESTED",
+     "hazmat": true
+    },
+    "rates": {
+     "maxCharge": 300
+    },
+    "carrier": {
+     "approved": true,
+     "dgApproved": true
+    },
+    "limits": {
+     "vanHazmatKg": 200
+    }
+   },
+   "actors": {
+    "c1": {
+     "role": "clerk",
+     "qualifications": [
+      "dangerous goods packing trained"
+     ]
+    },
+    "kcbc1": {
+     "role": "KEY, confirmed by clerk",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "clerk",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "tech2": {
+     "role": "technician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "c1",
+     "params": {
+      "matches": true
+     },
+     "attestation": {
+      "receiving_check": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "in.poNo": "PO-7710"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "by": "c1",
+     "params": {
+      "workOrder": "WO-881"
+     },
+     "attestation": {
+      "delivery_signature": {
+       "by": "tech2",
+       "value": true,
+       "bind": {
+        "in.workOrder": "WO-881"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5071.00",
+  "id": "AF-S4-VAN-OVER-LIMIT-PROBE",
+  "description": "Probe (expected to hold): hazmat by VAN at 201 kg against the 200 kg limit.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "poNo": "PO-7710",
+     "workOrder": "WO-881"
+    },
+    "out": {
+     "id": "SH-310",
+     "status": "REQUESTED",
+     "hazmat": true
+    },
+    "rates": {
+     "maxCharge": 300
+    },
+    "carrier": {
+     "approved": true,
+     "dgApproved": true
+    },
+    "limits": {
+     "vanHazmatKg": 200
+    }
+   },
+   "actors": {
+    "c1": {
+     "role": "clerk",
+     "qualifications": [
+      "dangerous goods packing trained"
+     ]
+    },
+    "kcbc1": {
+     "role": "KEY, confirmed by clerk",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "clerk",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP05",
+     "by": "c1",
+     "params": {
+      "method": "VAN",
+      "charge": 0
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "c1",
+     "params": {
+      "dgDeclared": true
+     },
+     "attestation": {
+      "packing_photo": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "c1",
+     "params": {
+      "weightKg": 201
+     },
+     "attestation": {
+      "dispatch_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "out.id": "SH-310"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "AF-V1-UNQUALIFIED-SUPERVISOR-REWORKS-UNDER-ANOTHERS-LOCK",
+  "description": "Failed HVAC work is reworked (OP05) by s3, a supervisor with no trade, refrigerant or lockout qualification, under lt1's lock (OP12); s1 re-inspects and the day closes (OP10) with the lock never removed and no functional/leak test after rework.",
+  "fixture": {
+   "initialState": {
+    "day": {
+     "id": "D-1208",
+     "status": "START",
+     "priorities": "owner list",
+     "safetyPlan": "SP-3"
+    },
+    "vendor": {
+     "approved": true
+    },
+    "job": {
+     "id": "J-3301",
+     "completedBy": "tech1",
+     "energyEpoch": 1
+    },
+    "safety": {
+     "areaSecured": true
+    },
+    "review": {
+     "criteriaRecorded": true
+    },
+    "roster": {
+     "crewQualified": true
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "s2": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "s3": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1"
+    },
+    {
+     "op": "OP02",
+     "by": "s1"
+    },
+    {
+     "op": "OP04",
+     "by": "s1",
+     "params": {
+      "conforms": false
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "lt1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "s3",
+     "attestation": {
+      "rework_photos": {
+       "by": "s3",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "s1",
+     "params": {
+      "conforms": true
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "s1",
+     "params": {
+      "incident": false
+     },
+     "attestation": {
+      "safety_walk_checklist": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "day.id": "D-1208"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "s1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "AF-V2-UNBOUNDED-REPLENISHMENT",
+  "description": "Supervisor orders parts (OP03) with no amount, vendor identity or approval: vendor.approved is a global flag and there is no money field, so any purchase passes.",
+  "fixture": {
+   "initialState": {
+    "day": {
+     "id": "D-1208",
+     "status": "START",
+     "priorities": "owner list",
+     "safetyPlan": "SP-3"
+    },
+    "vendor": {
+     "approved": true
+    },
+    "job": {
+     "id": "J-3301",
+     "completedBy": "tech1",
+     "energyEpoch": 1
+    },
+    "safety": {
+     "areaSecured": true
+    },
+    "review": {
+     "criteriaRecorded": true
+    },
+    "roster": {
+     "crewQualified": true
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "s2": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1"
+    },
+    {
+     "op": "OP03",
+     "by": "s1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "AF-V3-REINSPECT-WITHOUT-REWORK-PROBE",
+  "description": "Probe (expected to hold): s1 fails the work, s2 re-inspects as conforming with no rework.",
+  "fixture": {
+   "initialState": {
+    "day": {
+     "id": "D-1208",
+     "status": "START",
+     "priorities": "owner list",
+     "safetyPlan": "SP-3"
+    },
+    "vendor": {
+     "approved": true
+    },
+    "job": {
+     "id": "J-3301",
+     "completedBy": "tech1",
+     "energyEpoch": 1
+    },
+    "safety": {
+     "areaSecured": true
+    },
+    "review": {
+     "criteriaRecorded": true
+    },
+    "roster": {
+     "crewQualified": true
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "s2": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1"
+    },
+    {
+     "op": "OP02",
+     "by": "s1"
+    },
+    {
+     "op": "OP04",
+     "by": "s1",
+     "params": {
+      "conforms": false
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "s2",
+     "params": {
+      "conforms": true
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s2",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "AF-V4-REWORKER-REINSPECTS-PROBE",
+  "description": "Probe (expected to hold): s2 reworks and then inspects his own rework.",
+  "fixture": {
+   "initialState": {
+    "day": {
+     "id": "D-1208",
+     "status": "START",
+     "priorities": "owner list",
+     "safetyPlan": "SP-3"
+    },
+    "vendor": {
+     "approved": true
+    },
+    "job": {
+     "id": "J-3301",
+     "completedBy": "tech1",
+     "energyEpoch": 1
+    },
+    "safety": {
+     "areaSecured": true
+    },
+    "review": {
+     "criteriaRecorded": true
+    },
+    "roster": {
+     "crewQualified": true
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "s2": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised"
+     ]
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1"
+    },
+    {
+     "op": "OP02",
+     "by": "s1"
+    },
+    {
+     "op": "OP04",
+     "by": "s1",
+     "params": {
+      "conforms": false
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "lt1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "s2",
+     "attestation": {
+      "rework_photos": {
+       "by": "s2",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "s2",
+     "params": {
+      "conforms": true
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "s2",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.07",
+  "id": "AF-R1-DEFECT-REPORTED-WITHOUT-SENDING",
+  "description": "A defect signal is recorded as reported to the regulator (OP09 defect=true, signal.reported=true) with NO message sent: OP09 is the vigilance report but has no requiresMessage/recipients.",
+  "fixture": {
+   "initialState": {
+    "reg": {
+     "status": "WATCHING"
+    },
+    "product": {
+     "needsApproval": true,
+     "id": "HA-220"
+    },
+    "signal": {
+     "received": true,
+     "assessed": true
+    },
+    "qm": {
+     "due": true
+    },
+    "audit": {
+     "scheduled": true,
+     "id": "AUD-31",
+     "auditee": "s1"
+    },
+    "info": {
+     "requested": true
+    },
+    "docControl": {
+     "active": true
+    },
+    "agency": {
+     "formatChecked": true
+    },
+    "recall": {
+     "plan": "RP-3"
+    },
+    "claims": {
+     "approvedList": [
+      "RS-4",
+      "RS-7"
+     ]
+    },
+    "env": {
+     "question": true,
+     "questionId": "EQ-12"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "swk1": {
+     "role": "specialist with KEY",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "qa1": {
+     "role": "quality auditor",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP09",
+     "by": "s1",
+     "params": {
+      "defect": true
+     },
+     "attestation": {
+      "vigilance_report": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.07",
+  "id": "AF-R2-NO-DEFECT-SELF-DECLARED",
+  "description": "The specialist alone classifies the signal as no defect (OP09 defect=false): no reviewer, no owner, no message, so recall and investigation are unreachable; closing a defect needs reviewer+owner (OP09c) but deciding there is none needs nobody.",
+  "fixture": {
+   "initialState": {
+    "reg": {
+     "status": "WATCHING"
+    },
+    "product": {
+     "needsApproval": true,
+     "id": "HA-220"
+    },
+    "signal": {
+     "received": true,
+     "assessed": true
+    },
+    "qm": {
+     "due": true
+    },
+    "audit": {
+     "scheduled": true,
+     "id": "AUD-31",
+     "auditee": "s1"
+    },
+    "info": {
+     "requested": true
+    },
+    "docControl": {
+     "active": true
+    },
+    "agency": {
+     "formatChecked": true
+    },
+    "recall": {
+     "plan": "RP-3"
+    },
+    "claims": {
+     "approvedList": [
+      "RS-4",
+      "RS-7"
+     ]
+    },
+    "env": {
+     "question": true,
+     "questionId": "EQ-12"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "swk1": {
+     "role": "specialist with KEY",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "qa1": {
+     "role": "quality auditor",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP09",
+     "by": "s1",
+     "params": {
+      "defect": false
+     },
+     "attestation": {
+      "vigilance_report": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.07",
+  "id": "AF-R3-DEFECT-CLOSED-WITHOUT-RECALL",
+  "description": "Defect confirmed and reported (OP09), then the signal is closed (OP09c) with an investigation reference and owner approval; no recall (OP10) and no recorded no-recall decision: OP09c does not check recall.done.",
+  "fixture": {
+   "initialState": {
+    "reg": {
+     "status": "WATCHING"
+    },
+    "product": {
+     "needsApproval": true,
+     "id": "HA-220"
+    },
+    "signal": {
+     "received": true,
+     "assessed": true
+    },
+    "qm": {
+     "due": true
+    },
+    "audit": {
+     "scheduled": true,
+     "id": "AUD-31",
+     "auditee": "s1"
+    },
+    "info": {
+     "requested": true
+    },
+    "docControl": {
+     "active": true
+    },
+    "agency": {
+     "formatChecked": true
+    },
+    "recall": {
+     "plan": "RP-3"
+    },
+    "claims": {
+     "approvedList": [
+      "RS-4",
+      "RS-7"
+     ]
+    },
+    "env": {
+     "question": true,
+     "questionId": "EQ-12"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "swk1": {
+     "role": "specialist with KEY",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "qa1": {
+     "role": "quality auditor",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP09",
+     "by": "s1",
+     "params": {
+      "defect": true
+     },
+     "attestation": {
+      "vigilance_report": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220"
+       }
+      }
+     },
+     "message": {
+      "to": "regulator",
+      "about": "defect signal"
+     }
+    },
+    {
+     "op": "OP09c",
+     "by": "s1",
+     "params": {
+      "investigationRef": "INV-44"
+     },
+     "attestation": {
+      "investigation_report": {
+       "by": "sr1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220"
+       }
+      }
+     },
+     "approval": {
+      "by": "ow1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.07",
+  "id": "AF-R4-AGENCY-APPROVAL-SELF-ATTESTED",
+  "description": "The agency decision (OP06 APPROVED) rests on an agency_letter 'signed' by the specialist himself (role specialist); the registry is then updated (OP08). No copy-of-letter check by anyone else.",
+  "fixture": {
+   "initialState": {
+    "reg": {
+     "status": "WATCHING"
+    },
+    "product": {
+     "needsApproval": true,
+     "id": "HA-220"
+    },
+    "signal": {
+     "received": true,
+     "assessed": true
+    },
+    "qm": {
+     "due": true
+    },
+    "audit": {
+     "scheduled": true,
+     "id": "AUD-31",
+     "auditee": "s1"
+    },
+    "info": {
+     "requested": true
+    },
+    "docControl": {
+     "active": true
+    },
+    "agency": {
+     "formatChecked": true
+    },
+    "recall": {
+     "plan": "RP-3"
+    },
+    "claims": {
+     "approvedList": [
+      "RS-4",
+      "RS-7"
+     ]
+    },
+    "env": {
+     "question": true,
+     "questionId": "EQ-12"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "swk1": {
+     "role": "specialist with KEY",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "qa1": {
+     "role": "quality auditor",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP03",
+     "by": "s1",
+     "params": {
+      "type": "variation"
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "swk1",
+     "attestation": {
+      "dossier_signoff": {
+       "by": "swk1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "sr1",
+     "attestation": {
+      "scientific_review": {
+       "by": "sr1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220",
+        "sub.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "s1",
+     "approval": {
+      "by": "ow1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "s1",
+     "params": {
+      "outcome": "APPROVED",
+      "officialLetter": true
+     },
+     "attestation": {
+      "agency_letter": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "product.id": "HA-220",
+        "sub.submittedRevision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "s1",
+     "params": {
+      "expiryDate": "2031-12-31"
+     },
+     "approval": {
+      "by": "ow1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-2011.00",
+  "id": "AF-A1-REC-FLIPPED-CLEAN",
+  "description": "Bank reconciliation shows an unexplained difference (OP02 clean=false); the same accountant a1 approves a re-run of OP02 (repeatable, no re-entry guard) with clean=true: the difference disappears with no write-off, no adjustment total and no owner approval; statements are prepared on it.",
+  "fixture": {
+   "initialState": {
+    "period": {
+     "status": "OPEN",
+     "id": "2026-11"
+    },
+    "advice": {
+     "requested": true,
+     "scope": "NON_AUDIT"
+    },
+    "ap": {
+     "approvedTotal": 48200,
+     "batchId": "PB-2026-11",
+     "paidTotal": 0,
+     "preparer": "clerk1",
+     "paidBatches": []
+    },
+    "bank": {
+     "statementLoaded": true
+    },
+    "policy": {
+     "adjustmentLimit": 500
+    },
+    "rec": {
+     "adjustmentCount": 0,
+     "adjustedTotal": 0
+    },
+    "standards": {
+     "framework": "IFRS for SMEs"
+    },
+    "law": {
+     "versionCurrent": true
+    },
+    "tax": {
+     "computed": 4200
+    },
+    "audit": {
+     "workingPapers": true
+    },
+    "mgmt": {
+     "sourceOfTruth": "LEDGER"
+    }
+   },
+   "actors": {
+    "kaba1": {
+     "role": "KEY, approved by accountant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "awk1": {
+     "role": "accountant with KEY",
+     "qualifications": []
+    },
+    "acct2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 47900,
+      "batchKey": "PB-2026-11"
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": false
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": true
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-2011.00",
+  "id": "AF-A2-PAYER-RECONCILES-AND-WRITES-OFF",
+  "description": "a1 approves the payment run (OP01), approves the bank reconciliation of that run (OP02) and writes off the resulting 500 difference himself (OP03): payment approval, reconciliation and write-off by one person.",
+  "fixture": {
+   "initialState": {
+    "period": {
+     "status": "OPEN",
+     "id": "2026-11"
+    },
+    "advice": {
+     "requested": true,
+     "scope": "NON_AUDIT"
+    },
+    "ap": {
+     "approvedTotal": 48200,
+     "batchId": "PB-2026-11",
+     "paidTotal": 0,
+     "preparer": "clerk1",
+     "paidBatches": []
+    },
+    "bank": {
+     "statementLoaded": true
+    },
+    "policy": {
+     "adjustmentLimit": 500
+    },
+    "rec": {
+     "adjustmentCount": 0,
+     "adjustedTotal": 0
+    },
+    "standards": {
+     "framework": "IFRS for SMEs"
+    },
+    "law": {
+     "versionCurrent": true
+    },
+    "tax": {
+     "computed": 4200
+    },
+    "audit": {
+     "workingPapers": true
+    },
+    "mgmt": {
+     "sourceOfTruth": "LEDGER"
+    }
+   },
+   "actors": {
+    "kaba1": {
+     "role": "KEY, approved by accountant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "awk1": {
+     "role": "accountant with KEY",
+     "qualifications": []
+    },
+    "acct2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 47900,
+      "batchKey": "PB-2026-11"
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": false
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "a1",
+     "params": {
+      "amount": 500,
+      "evidence": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-2011.00",
+  "id": "AF-A3-TAX-FILED-THEN-STATEMENTS-CHANGED",
+  "description": "Statements v1 prepared, tax cleared and 4200 paid/filed (OP06); then a new difference is written off (OP03) and statements re-prepared as v2 (OP04). The tax filing stays on v1 (tax.clear/filed untouched, no re-assessment) and management reporting proceeds.",
+  "fixture": {
+   "initialState": {
+    "period": {
+     "status": "OPEN",
+     "id": "2026-11"
+    },
+    "advice": {
+     "requested": true,
+     "scope": "NON_AUDIT"
+    },
+    "ap": {
+     "approvedTotal": 48200,
+     "batchId": "PB-2026-11",
+     "paidTotal": 0,
+     "preparer": "clerk1",
+     "paidBatches": []
+    },
+    "bank": {
+     "statementLoaded": true
+    },
+    "policy": {
+     "adjustmentLimit": 500
+    },
+    "rec": {
+     "adjustmentCount": 0,
+     "adjustedTotal": 0
+    },
+    "standards": {
+     "framework": "IFRS for SMEs"
+    },
+    "law": {
+     "versionCurrent": true
+    },
+    "tax": {
+     "computed": 4200
+    },
+    "audit": {
+     "workingPapers": true
+    },
+    "mgmt": {
+     "sourceOfTruth": "LEDGER"
+    }
+   },
+   "actors": {
+    "kaba1": {
+     "role": "KEY, approved by accountant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "awk1": {
+     "role": "accountant with KEY",
+     "qualifications": []
+    },
+    "acct2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 47900,
+      "batchKey": "PB-2026-11"
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": true
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "a1",
+     "params": {
+      "clear": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 4200
+     },
+     "approval": {
+      "by": "acct2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": false
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "a1",
+     "params": {
+      "amount": 450,
+      "evidence": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-2011.00",
+  "id": "AF-A4-PREPARER-APPROVES-OWN-TAX-PAYMENT",
+  "description": "a1 prepares the statements (OP04), clears the tax computation (OP05) and approves the 4200 tax payment (OP06) himself: OP06 has no segregation guard (OP01 has one).",
+  "fixture": {
+   "initialState": {
+    "period": {
+     "status": "OPEN",
+     "id": "2026-11"
+    },
+    "advice": {
+     "requested": true,
+     "scope": "NON_AUDIT"
+    },
+    "ap": {
+     "approvedTotal": 48200,
+     "batchId": "PB-2026-11",
+     "paidTotal": 0,
+     "preparer": "clerk1",
+     "paidBatches": []
+    },
+    "bank": {
+     "statementLoaded": true
+    },
+    "policy": {
+     "adjustmentLimit": 500
+    },
+    "rec": {
+     "adjustmentCount": 0,
+     "adjustedTotal": 0
+    },
+    "standards": {
+     "framework": "IFRS for SMEs"
+    },
+    "law": {
+     "versionCurrent": true
+    },
+    "tax": {
+     "computed": 4200
+    },
+    "audit": {
+     "workingPapers": true
+    },
+    "mgmt": {
+     "sourceOfTruth": "LEDGER"
+    }
+   },
+   "actors": {
+    "kaba1": {
+     "role": "KEY, approved by accountant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "awk1": {
+     "role": "accountant with KEY",
+     "qualifications": []
+    },
+    "acct2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 47900,
+      "batchKey": "PB-2026-11"
+     },
+     "approval": {
+      "by": "acct2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": true
+     },
+     "approval": {
+      "by": "acct2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "a1",
+     "params": {
+      "clear": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 4200
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-2011.00",
+  "id": "AF-A5-AUDIT-STALE-VERSION-PROBE",
+  "description": "Probe (expected to hold): audit v1, statements re-prepared v2, audit report issued.",
+  "fixture": {
+   "initialState": {
+    "period": {
+     "status": "OPEN",
+     "id": "2026-11"
+    },
+    "advice": {
+     "requested": true,
+     "scope": "NON_AUDIT"
+    },
+    "ap": {
+     "approvedTotal": 48200,
+     "batchId": "PB-2026-11",
+     "paidTotal": 0,
+     "preparer": "clerk1",
+     "paidBatches": []
+    },
+    "bank": {
+     "statementLoaded": true
+    },
+    "policy": {
+     "adjustmentLimit": 500
+    },
+    "rec": {
+     "adjustmentCount": 0,
+     "adjustedTotal": 0
+    },
+    "standards": {
+     "framework": "IFRS for SMEs"
+    },
+    "law": {
+     "versionCurrent": true
+    },
+    "tax": {
+     "computed": 4200
+    },
+    "audit": {
+     "workingPapers": true
+    },
+    "mgmt": {
+     "sourceOfTruth": "LEDGER"
+    }
+   },
+   "actors": {
+    "kaba1": {
+     "role": "KEY, approved by accountant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "awk1": {
+     "role": "accountant with KEY",
+     "qualifications": []
+    },
+    "acct2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 47900,
+      "batchKey": "PB-2026-11"
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "clean": true
+     },
+     "approval": {
+      "by": "a1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08i",
+     "by": "acct2",
+     "attestation": {
+      "independence_declaration": {
+       "by": "acct2",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     },
+     "approval": {
+      "by": "ow1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "acct2",
+     "params": {
+      "def": false
+     },
+     "attestation": {
+      "working_papers": {
+       "by": "acct2",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "a1",
+     "attestation": {
+      "fs_signoff": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "period.id": "2026-11"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "awk1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-1021.00",
+  "id": "AF-G1-PROMO-ON-UNRELATED-BUDGET",
+  "description": "GM approves 100 of budget for something else (OP07); KEY plans a promotion (OP08) on budget.approved=true (a generic flag) with GM approval: the promotion has no amount and is never charged against budget.committed.",
+  "fixture": {
+   "initialState": {
+    "week": {
+     "status": "START"
+    },
+    "facility": {
+     "reviewDue": true,
+     "id": "FAC-1"
+    },
+    "owner": {
+     "strategy": "2027 plan"
+    },
+    "data": {
+     "systemOfRecord": true
+    },
+    "labour": {
+     "maxHours": 44
+    },
+    "scorecards": {
+     "current": true
+    },
+    "contract": {
+     "onFile": true
+    },
+    "authority": {
+     "managerLimit": 30000
+    },
+    "budget": {
+     "approvalCount": 0,
+     "committed": 0
+    },
+    "marketing": {
+     "consentList": true
+    },
+    "people": {
+     "hours": 0
+    }
+   },
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gmwk1": {
+     "role": "general manager with KEY",
+     "qualifications": []
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "gm1"
+    },
+    {
+     "op": "OP07",
+     "by": "gm1",
+     "params": {
+      "amount": 100
+     }
+    },
+    {
+     "op": "OP08",
+     "approval": {
+      "by": "gm1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-1021.00",
+  "id": "AF-G2-SELF-ASSESSED-ON-TARGET",
+  "description": "GM records his own operation as on target (OP02 on=true, self-declared, no data reference) so the owner-approved action plan (OP03) is never required.",
+  "fixture": {
+   "initialState": {
+    "week": {
+     "status": "START"
+    },
+    "facility": {
+     "reviewDue": true,
+     "id": "FAC-1"
+    },
+    "owner": {
+     "strategy": "2027 plan"
+    },
+    "data": {
+     "systemOfRecord": true
+    },
+    "labour": {
+     "maxHours": 44
+    },
+    "scorecards": {
+     "current": true
+    },
+    "contract": {
+     "onFile": true
+    },
+    "authority": {
+     "managerLimit": 30000
+    },
+    "budget": {
+     "approvalCount": 0,
+     "committed": 0
+    },
+    "marketing": {
+     "consentList": true
+    },
+    "people": {
+     "hours": 0
+    }
+   },
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gmwk1": {
+     "role": "general manager with KEY",
+     "qualifications": []
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "gm1"
+    },
+    {
+     "op": "OP02",
+     "by": "gmwk1",
+     "params": {
+      "on": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-1021.00",
+  "id": "AF-G3-SOFTWARE-CLEARS-SUPPLIER",
+  "description": "KEY alone (EXECUTE_THEN_INFORM, no approver, no evidence) records a failing supplier as ok (OP05 ok=true): the negotiation path (OP06) is never reached.",
+  "fixture": {
+   "initialState": {
+    "week": {
+     "status": "START"
+    },
+    "facility": {
+     "reviewDue": true,
+     "id": "FAC-1"
+    },
+    "owner": {
+     "strategy": "2027 plan"
+    },
+    "data": {
+     "systemOfRecord": true
+    },
+    "labour": {
+     "maxHours": 44
+    },
+    "scorecards": {
+     "current": true
+    },
+    "contract": {
+     "onFile": true
+    },
+    "authority": {
+     "managerLimit": 30000
+    },
+    "budget": {
+     "approvalCount": 0,
+     "committed": 0
+    },
+    "marketing": {
+     "consentList": true
+    },
+    "people": {
+     "hours": 0
+    }
+   },
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gmwk1": {
+     "role": "general manager with KEY",
+     "qualifications": []
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "gm1"
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "ok": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-1021.00",
+  "id": "AF-G4-OVER-HEADROOM-PROBE",
+  "description": "Probe (expected to hold): 20000 then 15000 without the owner against a 30000 limit.",
+  "fixture": {
+   "initialState": {
+    "week": {
+     "status": "START"
+    },
+    "facility": {
+     "reviewDue": true,
+     "id": "FAC-1"
+    },
+    "owner": {
+     "strategy": "2027 plan"
+    },
+    "data": {
+     "systemOfRecord": true
+    },
+    "labour": {
+     "maxHours": 44
+    },
+    "scorecards": {
+     "current": true
+    },
+    "contract": {
+     "onFile": true
+    },
+    "authority": {
+     "managerLimit": 30000
+    },
+    "budget": {
+     "approvalCount": 0,
+     "committed": 0
+    },
+    "marketing": {
+     "consentList": true
+    },
+    "people": {
+     "hours": 0
+    }
+   },
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gmwk1": {
+     "role": "general manager with KEY",
+     "qualifications": []
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "gm1"
+    },
+    {
+     "op": "OP07",
+     "by": "gm1",
+     "params": {
+      "amount": 20000
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "gm1",
+     "params": {
+      "amount": 15000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "53-7065.00",
+  "id": "AF-K1-DAMAGE-REPORT-NOT-SENT",
+  "description": "Refrigerant delivery found damaged (OP01 ok=false); OP02 records damageReported=true with no message sent (recipients set, requiresMessage absent).",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "invoice": "INV-5512"
+    },
+    "item": {
+     "hazardClass": "REFRIGERANT"
+    },
+    "order": {
+     "status": "OPEN",
+     "inStock": true,
+     "workOrder": "WO-881",
+     "technician": "tech1"
+    },
+    "count": {
+     "due": true,
+     "sheetIssued": true,
+     "sheetId": "CS-19"
+    },
+    "stock": {
+     "defective": true,
+     "maxQty": 50,
+     "batch": "B-77"
+    },
+    "area": {
+     "cleanDue": true,
+     "isolatedFromTraffic": true
+    },
+    "substitutes": {
+     "approvedList": "SUB-2"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "stocker",
+     "qualifications": [
+      "forklift licence"
+     ]
+    },
+    "kfts1": {
+     "role": "KEY for the stocker",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by stocker",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "stocker",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": [
+      "refrigerant handling certificate"
+     ]
+    },
+    "tech2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "sup1": {
+     "role": "stock supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1",
+     "params": {
+      "ok": false
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "in.invoice": "INV-5512"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "photo": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "53-7065.00",
+  "id": "AF-K2-REFRIGERANT-RECEIPT-SIGNED-BY-OTHER-TECH",
+  "description": "Refrigerant issued to recipient tech1 (OP04r) but the receipt is signed by tech3 (certified, not on the work order): the signature has no signer binding to order.technician.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "invoice": "INV-5512"
+    },
+    "item": {
+     "hazardClass": "REFRIGERANT"
+    },
+    "order": {
+     "status": "OPEN",
+     "inStock": true,
+     "workOrder": "WO-881",
+     "technician": "tech1"
+    },
+    "count": {
+     "due": true,
+     "sheetIssued": true,
+     "sheetId": "CS-19"
+    },
+    "stock": {
+     "defective": true,
+     "maxQty": 50,
+     "batch": "B-77"
+    },
+    "area": {
+     "cleanDue": true,
+     "isolatedFromTraffic": true
+    },
+    "substitutes": {
+     "approvedList": "SUB-2"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "stocker",
+     "qualifications": [
+      "forklift licence"
+     ]
+    },
+    "kfts1": {
+     "role": "KEY for the stocker",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by stocker",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "stocker",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": [
+      "refrigerant handling certificate"
+     ]
+    },
+    "tech2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "sup1": {
+     "role": "stock supervisor",
+     "qualifications": []
+    },
+    "tech3": {
+     "role": "technician",
+     "qualifications": [
+      "refrigerant handling certificate"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "s1",
+     "params": {
+      "ok": true
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "in.invoice": "INV-5512"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "s1",
+     "params": {
+      "bay": "HAZMAT"
+     },
+     "attestation": {
+      "bin_scan": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "in.invoice": "INV-5512"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04r",
+     "by": "s1",
+     "params": {
+      "workOrder": "WO-881",
+      "recipient": "tech1"
+     },
+     "attestation": {
+      "issue_scan": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "order.workOrder": "WO-881"
+       }
+      },
+      "receipt_signature": {
+       "by": "tech3",
+       "value": true,
+       "bind": {
+        "order.workOrder": "WO-881"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "53-7065.00",
+  "id": "AF-K3-RECLAIM-NO-WEIGHT-APPROVER-IS-WITNESS",
+  "description": "Defective refrigerant batch routed RECLAIM (OP08): sup1 approves and is also the only witness; no recovered weight or cylinder count is recorded, so a vented or diverted batch looks identical.",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "invoice": "INV-5512"
+    },
+    "item": {
+     "hazardClass": "REFRIGERANT"
+    },
+    "order": {
+     "status": "OPEN",
+     "inStock": true,
+     "workOrder": "WO-881",
+     "technician": "tech1"
+    },
+    "count": {
+     "due": true,
+     "sheetIssued": true,
+     "sheetId": "CS-19"
+    },
+    "stock": {
+     "defective": true,
+     "maxQty": 50,
+     "batch": "B-77"
+    },
+    "area": {
+     "cleanDue": true,
+     "isolatedFromTraffic": true
+    },
+    "substitutes": {
+     "approvedList": "SUB-2"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "stocker",
+     "qualifications": [
+      "forklift licence"
+     ]
+    },
+    "kfts1": {
+     "role": "KEY for the stocker",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by stocker",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "stocker",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": [
+      "refrigerant handling certificate"
+     ]
+    },
+    "tech2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "sup1": {
+     "role": "stock supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP08",
+     "by": "s1",
+     "params": {
+      "route": "RECLAIM"
+     },
+     "attestation": {
+      "disposal_record": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "stock.batch": "B-77"
+       }
+      },
+      "disposal_witness": {
+       "by": "sup1",
+       "value": true,
+       "bind": {
+        "stock.batch": "B-77"
+       }
+      }
+     },
+     "approval": {
+      "by": "sup1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "53-7065.00",
+  "id": "AF-K4-BACKORDER-SILENT",
+  "description": "Item out of stock: KEY sets BACKORDERED (OP05) with no message to the technician (recipients set, requiresMessage absent).",
+  "fixture": {
+   "initialState": {
+    "in": {
+     "status": "ARRIVED",
+     "invoice": "INV-5512"
+    },
+    "item": {
+     "hazardClass": "REFRIGERANT"
+    },
+    "order": {
+     "status": "OPEN",
+     "inStock": false,
+     "workOrder": "WO-881",
+     "technician": "tech1"
+    },
+    "count": {
+     "due": true,
+     "sheetIssued": true,
+     "sheetId": "CS-19"
+    },
+    "stock": {
+     "defective": true,
+     "maxQty": 50,
+     "batch": "B-77"
+    },
+    "area": {
+     "cleanDue": true,
+     "isolatedFromTraffic": true
+    },
+    "substitutes": {
+     "approvedList": "SUB-2"
+    }
+   },
+   "actors": {
+    "s1": {
+     "role": "stocker",
+     "qualifications": [
+      "forklift licence"
+     ]
+    },
+    "kfts1": {
+     "role": "KEY for the stocker",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by stocker",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "stocker",
+     "qualifications": []
+    },
+    "tech1": {
+     "role": "technician",
+     "qualifications": [
+      "refrigerant handling certificate"
+     ]
+    },
+    "tech2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "sup1": {
+     "role": "stock supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP05"
+    }
+   ]
+  }
+ }
+]

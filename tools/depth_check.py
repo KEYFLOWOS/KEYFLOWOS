@@ -178,8 +178,20 @@ def check_record(r, journeys):
     for o in ops:
         if (o.get("verb") in _D["communication"]) and o.get("recipients") is None and (o.get("automation") or {}).get("act") in ("AUTONOMOUS", "EXECUTE_THEN_INFORM"):
             e.append(f"{oid} D4_RECIPIENTS_UNBOUNDED {o.get('id')} (automatic messages must name who may receive them)")
-        if o.get("repeatable") and not o.get("guards"):
-            e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')}")
+        if o.get("repeatable"):
+            own = {c.get("path") for c in o.get("post") or []}
+            gp = set()
+            stack = list((o.get("guards") or []) + (o.get("pre") or []))
+            while stack:
+                c = stack.pop()
+                if "any" in c or "all" in c:
+                    stack += c.get("any") or c.get("all"); continue
+                gp.add(c.get("path"))
+                for v in c.values():
+                    if isinstance(v, dict) and "$path" in v:
+                        gp.add(v["$path"])
+            if not (gp & own) and not o.get("reentryGuard"):
+                e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')} (a repeatable step must guard re-entry on a field it changes, so a re-run cannot silently reverse its own result)")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
     scs = d.get("scenarios") or []
     pos = [s for s in scs if s.get("expect", "ACCEPT") == "ACCEPT"]
