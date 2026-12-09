@@ -1,0 +1,94 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T041427Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T04:14:27Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-DEPTH-KIT-20261209-r4.json",
+   "sha256": "23d3407ee49241348f16c64544e1c71fafa1acae29e5a102414a9af09dee5182",
+   "driveId": "1QJckSzD2Dt3FCF5-AiBRgaBlY5c1s0KL"
+  },
+  {
+   "file": "CL-DEPTH-KIT4-fixtures.json",
+   "sha256": "f25aa672a841c5cea0a0476cffe95067bc475fdaf7fd21bba2b251e9df9c8a45",
+   "driveId": "1niPb3j0oxp8A9zqQKTZqJp8BWQkDVU32"
+  },
+  {
+   "file": "CL-ONET-20261209-D101-r7.json",
+   "sha256": "2372e49e0605edac5a7fb5afa418c9167092546015f1c5737838da9b3da045e9",
+   "driveId": "1OBb5ahErGMR529Ljzev0gNj72W8Z7G6Y"
+  },
+  {
+   "file": "CL-ONET-20261209-D101-r7-receipt.json",
+   "sha256": "edb6df89bca85dc349cb638071d3ada4f9302e053fbb12cbb49a2755a733dd44",
+   "driveId": "1MvZ5kD7wjlIJFcAudjGj9RCJaE6U_BW6"
+  },
+  {
+   "file": "CL-ONET-20261209-D101-SRCX-r7.json",
+   "sha256": "e3d366acd194c34e5f89f61509dca18db8ba845a3ca2376dc4cafcb6c959b13f",
+   "driveId": "1FygFJIrTM6sM8OzLp5qxlpxuxMwP4oWR"
+  },
+  {
+   "file": "CL-ONET-20261209-D102-r8.json",
+   "sha256": "443985391f079d6a023dbec4e02b990903a4cf7968309b9d2e172e6bab9a0d6f",
+   "driveId": "1qjBg55I7Uws0y1b4Jj0bK-YhgnSV0pv7"
+  },
+  {
+   "file": "CL-ONET-20261209-D102-r8-receipt.json",
+   "sha256": "8f390f88995ce89525225fc22fa77a061f7d0618b587cd5a6fddf89338b6e740",
+   "driveId": "149rygVISFw2bnQ-YfZ_iacAjfQGy-yHb"
+  },
+  {
+   "file": "CL-ONET-20261209-D102-SRCX-r8.json",
+   "sha256": "9b2e9fcb793092e93a676ad755ca1598ebd10e80b260c488974fffab60b56b65",
+   "driveId": "1Ia18YTYXyt-e8mNkFQIEnU735Vxge0zU"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-r7.json",
+   "sha256": "710c171b4319444e94cd460cb2cd7fa8e3eb7ba17fb7bb3c1635707cc078ecb1",
+   "driveId": "1squWrU8jSvVaxpH7pzyHO-Ldn8wRcwWs"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-r7-receipt.json",
+   "sha256": "9da36c30b3cd79b235707d3d38809b51236809bdac1e50d7f2ee148eee922a61",
+   "driveId": "1ztebfKcw7P5UmtmX0Iz7CPIn0Jp3k2GA"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-SRCX-r7.json",
+   "sha256": "fcf72b81c8015864dcfa0de8ac5ae5d41fb68cb5bdf6fd9db70b0a3d038e62ec",
+   "driveId": "1mOjA2_c4oCFBxJxaXS2GzMp7-MxBND5F"
+  },
+  {
+   "file": "CL-ONET-20261209-D105-r7.json",
+   "sha256": "c5bf4e5087088c6db3a8f6782af25b935383fb8498b6a6e4d05113ede97cf67e",
+   "driveId": "1cH5ExJ_V-3vo6zyOXULD2dBBL_VxVLGY"
+  },
+  {
+   "file": "CL-ONET-20261209-D105-r7-receipt.json",
+   "sha256": "da35d05004e42e595a8617943604f53255c814419c6cc224c8e12f211d378039",
+   "driveId": "13JGUTA7GDkSxyFJlcGT47S1VGs6Pc8WK"
+  },
+  {
+   "file": "CL-ONET-20261209-D105-SRCX-r7.json",
+   "sha256": "1eadee2c6387a9a95389822e3a68a11f0d840a420838b74547e5ec811ae521bf",
+   "driveId": "12ljd1heYg1jye1AQbTtxABPyogv7LcC9"
+  }
+ ],
+ "summary": "LC-D19c owner exception (owner: 'Fix these, then send to review'). Four older depth batches after their final repair pass: D101-r7 Med Domain admin/support (4 occupations), D102-r8 nurses and aides (4), D103-r7 HVAC (5), D105-r7 HVAC/compliance (4). Engine kwm-engine-v2.7, kit r4. Every round-5 attack (AUDIT-I/J/K, bundled in KIT4-fixtures) now rejects on replay; DEPTH_OK on all four. These did NOT reach FIT within 3 attack rounds; they are sent under the owner's exception with every remaining gap declared as a minor knownLimitation: D101-r7: KL-D101-01, KL-D101-02, KL-D101-03, KL-D101-04, KL-D101-05, KL-D101-06, KL-D101-07, KL-D101-08; D102-r8: KL-D102-LPN-LAB, KL-D102-NA-PRESENCE, KL-D102-PCA-VITALS, KL-D102-RN-ALLERGY, KL-LPN-IV-TT, KL-NA-OBS-LIMITS, KL-PCA-DELEGATION-TT, KL-RN-TT-SCOPE, KL-SEEDED-STATE; D103-r7: KL-E-5, KL-E-6, KL-H-1, KL-H-2, KL-H-3, KL-H-5, KL-H-6, KL-H-7, KL-P-2, KL-P-3, KL-P-4, KL-S-1, KL-S-5, KL-V-1, KL-V-5; D105-r7: KL-A3, KL-A5, KL-G2, KL-G5, KL-K3, KL-K5, KL-R0, KL-R5, KL-R6, KL-R7. Please run the kit replay and review each chapter in full (LC-D18b); HOLD with concrete controls if any limitation is worse than minor.",
+ "needsAck": true,
+ "auditEvidence": {
+  "verdict": "OWNER_EXCEPTION",
+  "round": 5,
+  "file": "CL-DEPTH-KIT4-fixtures.json",
+  "sha256": "f25aa672a841c5cea0a0476cffe95067bc475fdaf7fd21bba2b251e9df9c8a45",
+  "auditor": "Claude independent attack subagents (non-author)",
+  "exception": "LC-D19c"
+ }
+}
