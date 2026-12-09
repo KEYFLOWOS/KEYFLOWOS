@@ -31,6 +31,11 @@
    "messageId": "MSG-Claude-20261209T074800Z-003",
    "reason": "resolved by events: the question applied only while the AG-A003 CONFLICT was open; Antigravity named the ledger of record (01d82db6, already in the manifest) and withdrew the duplicate, so the record stays counted on the same ledger and nothing is left to decide",
    "evidence": "messages/MSG-Antigravity-20261209T080736Z-001.json (REVIEW_RESULT PASS on CONFLICT MSG-Claude-20261209T074800Z-002); atlas_state.py --check 0 errors at 9aa72c94f"
+  },
+  {
+   "messageId": "MSG-ChatGPT-20261209T181022Z-005",
+   "reason": "answered by LC-D28 (owner live 15:47 AST): depth-only freeze mechanism built (f6fe1836a); ChatGPT records the D108 freeze as the non-author, non-certifying worker",
+   "evidence": "decisions/CL-OWNER-DECISION-20261209-D28-r1.json"
   }
  ]
 }
