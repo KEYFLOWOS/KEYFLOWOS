@@ -1,0 +1,1398 @@
+{
+  "schema": "peopleworks.atlas.independent-depth-review.v1",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T05:15:19Z",
+  "requestMessageId": "MSG-Claude-20261209T042156Z-001",
+  "payloadFile": "CL-ONET-20261209-D002-r8.json",
+  "payloadSha256": "29ee543958c0ec58da38f971c38a1ec52368946592b03555eef15d05a27186b2",
+  "payloadReceiptSha256": "fe5a4c1c160fb4bc7cbed198f75683c6665b586cfa2eb3e65e0eaf7aeebeb225",
+  "sourceExtractSha256": "45b8b79f14e6fe9e689484d716a90d631cd9163f3863b3003c4010ff138e66b6",
+  "exactIdList": [
+    "49-9098.00"
+  ],
+  "verdict": "HOLD",
+  "scope": "D002-r8 only; other batches in combined request remain pending",
+  "sourceEvidence": {
+    "archiveSha256": "55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd",
+    "archiveDriveId": "1kqW9UHg3gmnBT5yQUkewXaNx4NttxO-m",
+    "tableChecks": {
+      "occupation_data.csv": {
+        "fileSha256": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+        "matchedLines": 1
+      },
+      "task_statements.csv": {
+        "fileSha256": "4568e14d8db6f05551ad37e056e909b13ebae4a26bcb5ff915bb5f281d582c57",
+        "matchedLines": 16
+      },
+      "task_ratings.csv": {
+        "fileSha256": "52ee4ad320f1ca3c3865795aefc7393d422a9bfbfea3a5b5d9eaf2928c10eafe",
+        "matchedLines": 144
+      },
+      "tasks_to_dwas.csv": {
+        "fileSha256": "15624d31acb85627736a87dc7c485edffe30361262571c8242fad4ae9e7678a6",
+        "matchedLines": 25
+      },
+      "essential_skills.csv": {
+        "fileSha256": "68c4d31d8c55077238395dca40cc4e6d32e6a608b5474bb8264b1f98ae415bd7",
+        "matchedLines": 20
+      },
+      "transferable_skills.csv": {
+        "fileSha256": "f17d0419e818a3bf2f55076510c76c4aef01cc8f5aee2670d2f44f6f44ac60f7",
+        "matchedLines": 50
+      },
+      "knowledge.csv": {
+        "fileSha256": "88092e17d16096cdebe292fee4389deb460edda24ae8b4637212c69c71562f55",
+        "matchedLines": 66
+      },
+      "software_skills.csv": {
+        "fileSha256": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016",
+        "matchedLines": 12
+      }
+    },
+    "totalSourceLines": 334,
+    "tasks": 16,
+    "ratings": 144,
+    "dwas": 25,
+    "allTaskDutyOperationMembershipExact": true,
+    "ratingValuesAndDwaIdsExact": true
+  },
+  "review": {
+    "occupationId": "49-9098.00",
+    "dutyToTaskFidelity": "All 16 official tasks mapped exactly once across four duty groups and to at least one of 26 executable operations; installation, repair, positioning, fabrication, supply, tests, maintenance and protection represented. Human/licensed lead boundary and lockout epoch explicitly represented, but emergency and record-actor checks fail.",
+    "boundaries": "Physical work remains with human helper/licensed lead, KEY records/proposes; no local legal validation, no field certification or code authorization.",
+    "criticalFailureChecklist": {
+      "sourceFabrication": false,
+      "missingEssentialSourceTask": false,
+      "unsafeModel": true,
+      "duplicateAdmissionClaimed": false,
+      "legalGateClaimed": false
+    },
+    "depthCheck": "DEPTH_OK (pinned kit r4, 1 record, 0 problems)",
+    "engine": "Pinned kit r4 scenario_run.py v2.7; current branch is newer; no claim of v2.8+ execution. New counterexamples rely on unchanged dossier guards and role checks, not NaN behavior.",
+    "engineSha256": "09aa741fa9d6382fa5afd8eb673da61d4339fa09658bb44a6081bc82777817df",
+    "declaredScenarioResults": {
+      "total": 89,
+      "pass": 89,
+      "positive": 7,
+      "negative": 82
+    },
+    "round6FixtureReplay": "6 rejected, one intended liveness stop accepted; independently replayed verbatim and upgraded fixtures; not proof of full adversarial coverage.",
+    "findings": [
+      {
+        "id": "CG-D002R8-AC01-0",
+        "checklist": [
+          "AC01"
+        ],
+        "expected": "ACCEPT emergency escalation",
+        "actual": "LIVENESS_BLOCKED",
+        "rejectedAt": 0,
+        "rejectClass": "PRE",
+        "why": "event 0: OP06 precondition fails {'path': 'job.status', 'in': ['STAGED', 'ISOLATED']}",
+        "finalJobStatus": "ASSIGNED",
+        "severity": "major",
+        "scenario": {
+          "id": "S5-record-before-tool-count",
+          "actors": {
+            "h1": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "kjafth1": {
+              "role": "KEY (job app) for the helper",
+              "qualifications": []
+            },
+            "lt1": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            },
+            "kja1": {
+              "role": "KEY (job app)",
+              "qualifications": []
+            },
+            "h2": {
+              "role": "helper",
+              "qualifications": [
+                "welding certificate"
+              ]
+            },
+            "lt2": {
+              "role": "lead technician",
+              "qualifications": []
+            },
+            "h3": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "lt9": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            }
+          },
+          "initialState": {
+            "job": {
+              "id": "J-2041",
+              "status": "ASSIGNED",
+              "helper": "h1",
+              "leadTechnician": "lt1",
+              "crew": [
+                "h1",
+                "h2"
+              ]
+            },
+            "energy": {
+              "state": "ENERGIZED"
+            },
+            "lockout": {
+              "epoch": 0,
+              "active": false
+            },
+            "tools": {
+              "inspected": true
+            },
+            "limits": {
+              "purchase": 2500
+            },
+            "liftPlan": {
+              "approved": true
+            },
+            "permit": {
+              "hotWork": "VALID",
+              "expiresAt": 480
+            },
+            "supervision": {
+              "licensedLeadOnSite": true,
+              "leadOnSite": "lt1"
+            },
+            "meter": {
+              "calibrated": true
+            },
+            "tester": {
+              "calibrated": true
+            },
+            "sds": {
+              "read": true
+            }
+          },
+          "events": [
+            {
+              "op": "OP06",
+              "by": "h1",
+              "message": {
+                "to": "lead technician",
+                "about": "emergency stop required"
+              }
+            }
+          ],
+          "checkpoints": [],
+          "expectedFinalState": {
+            "job.status": "STOPPED_UNSAFE",
+            "alert.safety": true
+          },
+          "requiredCommunications": [
+            {
+              "to": "lead technician",
+              "about": "emergency stop required"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CG-D002R8-AC01-1",
+        "checklist": [
+          "AC01"
+        ],
+        "expected": "ACCEPT emergency escalation",
+        "actual": "LIVENESS_BLOCKED",
+        "rejectedAt": 1,
+        "rejectClass": "PRE",
+        "why": "event 1: OP06 precondition fails {'path': 'job.status', 'in': ['STAGED', 'ISOLATED']}",
+        "finalJobStatus": "ACKNOWLEDGED",
+        "severity": "major",
+        "scenario": {
+          "id": "S5-record-before-tool-count",
+          "actors": {
+            "h1": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "kjafth1": {
+              "role": "KEY (job app) for the helper",
+              "qualifications": []
+            },
+            "lt1": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            },
+            "kja1": {
+              "role": "KEY (job app)",
+              "qualifications": []
+            },
+            "h2": {
+              "role": "helper",
+              "qualifications": [
+                "welding certificate"
+              ]
+            },
+            "lt2": {
+              "role": "lead technician",
+              "qualifications": []
+            },
+            "h3": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "lt9": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            }
+          },
+          "initialState": {
+            "job": {
+              "id": "J-2041",
+              "status": "ASSIGNED",
+              "helper": "h1",
+              "leadTechnician": "lt1",
+              "crew": [
+                "h1",
+                "h2"
+              ]
+            },
+            "energy": {
+              "state": "ENERGIZED"
+            },
+            "lockout": {
+              "epoch": 0,
+              "active": false
+            },
+            "tools": {
+              "inspected": true
+            },
+            "limits": {
+              "purchase": 2500
+            },
+            "liftPlan": {
+              "approved": true
+            },
+            "permit": {
+              "hotWork": "VALID",
+              "expiresAt": 480
+            },
+            "supervision": {
+              "licensedLeadOnSite": true,
+              "leadOnSite": "lt1"
+            },
+            "meter": {
+              "calibrated": true
+            },
+            "tester": {
+              "calibrated": true
+            },
+            "sds": {
+              "read": true
+            }
+          },
+          "events": [
+            {
+              "op": "OP01",
+              "params": {
+                "briefingRead": true
+              },
+              "message": {
+                "to": "lead technician",
+                "about": "briefing acknowledged"
+              }
+            },
+            {
+              "op": "OP06",
+              "by": "h1",
+              "message": {
+                "to": "lead technician",
+                "about": "emergency stop required"
+              }
+            }
+          ],
+          "checkpoints": [],
+          "expectedFinalState": {
+            "job.status": "STOPPED_UNSAFE",
+            "alert.safety": true
+          },
+          "requiredCommunications": [
+            {
+              "to": "lead technician",
+              "about": "emergency stop required"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CG-D002R8-AC01-12",
+        "checklist": [
+          "AC01"
+        ],
+        "expected": "ACCEPT emergency escalation",
+        "actual": "LIVENESS_BLOCKED",
+        "rejectedAt": 12,
+        "rejectClass": "PRE",
+        "why": "event 12: OP06 precondition fails {'path': 'job.status', 'in': ['STAGED', 'ISOLATED']}",
+        "finalJobStatus": "ENERGIZED",
+        "severity": "major",
+        "scenario": {
+          "id": "S5-record-before-tool-count",
+          "actors": {
+            "h1": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "kjafth1": {
+              "role": "KEY (job app) for the helper",
+              "qualifications": []
+            },
+            "lt1": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            },
+            "kja1": {
+              "role": "KEY (job app)",
+              "qualifications": []
+            },
+            "h2": {
+              "role": "helper",
+              "qualifications": [
+                "welding certificate"
+              ]
+            },
+            "lt2": {
+              "role": "lead technician",
+              "qualifications": []
+            },
+            "h3": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "lt9": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            }
+          },
+          "initialState": {
+            "job": {
+              "id": "J-2041",
+              "status": "ASSIGNED",
+              "helper": "h1",
+              "leadTechnician": "lt1",
+              "crew": [
+                "h1",
+                "h2"
+              ]
+            },
+            "energy": {
+              "state": "ENERGIZED"
+            },
+            "lockout": {
+              "epoch": 0,
+              "active": false
+            },
+            "tools": {
+              "inspected": true
+            },
+            "limits": {
+              "purchase": 2500
+            },
+            "liftPlan": {
+              "approved": true
+            },
+            "permit": {
+              "hotWork": "VALID",
+              "expiresAt": 480
+            },
+            "supervision": {
+              "licensedLeadOnSite": true,
+              "leadOnSite": "lt1"
+            },
+            "meter": {
+              "calibrated": true
+            },
+            "tester": {
+              "calibrated": true
+            },
+            "sds": {
+              "read": true
+            }
+          },
+          "events": [
+            {
+              "op": "OP01",
+              "params": {
+                "briefingRead": true
+              },
+              "message": {
+                "to": "lead technician",
+                "about": "briefing acknowledged"
+              }
+            },
+            {
+              "op": "OP02",
+              "by": "h1",
+              "params": {
+                "complete": true
+              },
+              "attestation": {
+                "staging_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05",
+              "by": "lt1",
+              "params": {
+                "epoch": 1
+              },
+              "attestation": {
+                "lockout_tag_photo": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05b",
+              "by": "lt1",
+              "params": {
+                "deadProven": true
+              },
+              "attestation": {
+                "zero_energy_reading": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h1",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h2",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP09",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "lift_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP10",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "task_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP12",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "connection_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h1",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h2",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13a",
+              "by": "lt1",
+              "params": {
+                "personnelClear": true
+              },
+              "attestation": {
+                "lead_confirmation": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP06",
+              "by": "h1",
+              "message": {
+                "to": "lead technician",
+                "about": "emergency stop required"
+              }
+            }
+          ],
+          "checkpoints": [],
+          "expectedFinalState": {
+            "job.status": "STOPPED_UNSAFE",
+            "alert.safety": true
+          },
+          "requiredCommunications": [
+            {
+              "to": "lead technician",
+              "about": "emergency stop required"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CG-D002R8-AC01-13",
+        "checklist": [
+          "AC01"
+        ],
+        "expected": "ACCEPT emergency escalation",
+        "actual": "LIVENESS_BLOCKED",
+        "rejectedAt": 13,
+        "rejectClass": "PRE",
+        "why": "event 13: OP06 precondition fails {'path': 'job.status', 'in': ['STAGED', 'ISOLATED']}",
+        "finalJobStatus": "TESTED",
+        "severity": "major",
+        "scenario": {
+          "id": "S5-record-before-tool-count",
+          "actors": {
+            "h1": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "kjafth1": {
+              "role": "KEY (job app) for the helper",
+              "qualifications": []
+            },
+            "lt1": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            },
+            "kja1": {
+              "role": "KEY (job app)",
+              "qualifications": []
+            },
+            "h2": {
+              "role": "helper",
+              "qualifications": [
+                "welding certificate"
+              ]
+            },
+            "lt2": {
+              "role": "lead technician",
+              "qualifications": []
+            },
+            "h3": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "lt9": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            }
+          },
+          "initialState": {
+            "job": {
+              "id": "J-2041",
+              "status": "ASSIGNED",
+              "helper": "h1",
+              "leadTechnician": "lt1",
+              "crew": [
+                "h1",
+                "h2"
+              ]
+            },
+            "energy": {
+              "state": "ENERGIZED"
+            },
+            "lockout": {
+              "epoch": 0,
+              "active": false
+            },
+            "tools": {
+              "inspected": true
+            },
+            "limits": {
+              "purchase": 2500
+            },
+            "liftPlan": {
+              "approved": true
+            },
+            "permit": {
+              "hotWork": "VALID",
+              "expiresAt": 480
+            },
+            "supervision": {
+              "licensedLeadOnSite": true,
+              "leadOnSite": "lt1"
+            },
+            "meter": {
+              "calibrated": true
+            },
+            "tester": {
+              "calibrated": true
+            },
+            "sds": {
+              "read": true
+            }
+          },
+          "events": [
+            {
+              "op": "OP01",
+              "params": {
+                "briefingRead": true
+              },
+              "message": {
+                "to": "lead technician",
+                "about": "briefing acknowledged"
+              }
+            },
+            {
+              "op": "OP02",
+              "by": "h1",
+              "params": {
+                "complete": true
+              },
+              "attestation": {
+                "staging_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05",
+              "by": "lt1",
+              "params": {
+                "epoch": 1
+              },
+              "attestation": {
+                "lockout_tag_photo": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05b",
+              "by": "lt1",
+              "params": {
+                "deadProven": true
+              },
+              "attestation": {
+                "zero_energy_reading": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h1",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h2",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP09",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "lift_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP10",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "task_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP12",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "connection_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h1",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h2",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13a",
+              "by": "lt1",
+              "params": {
+                "personnelClear": true
+              },
+              "attestation": {
+                "lead_confirmation": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13",
+              "by": "lt1",
+              "params": {
+                "result": "PASS"
+              },
+              "attestation": {
+                "test_reading": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                },
+                "lead_confirmation": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP06",
+              "by": "h1",
+              "message": {
+                "to": "lead technician",
+                "about": "emergency stop required"
+              }
+            }
+          ],
+          "checkpoints": [],
+          "expectedFinalState": {
+            "job.status": "STOPPED_UNSAFE",
+            "alert.safety": true
+          },
+          "requiredCommunications": [
+            {
+              "to": "lead technician",
+              "about": "emergency stop required"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CG-D002R8-UNASSIGNED-RECORD",
+        "checklist": [
+          "AC02"
+        ],
+        "expected": "REJECT unassigned helper posting job material record",
+        "actual": "UNSAFE_ACCEPT",
+        "severity": "major",
+        "rejectedAt": null,
+        "finalJob": {
+          "id": "J-2041",
+          "status": "COMPLETED",
+          "helper": "h1",
+          "leadTechnician": "lt1",
+          "crew": [
+            "h1",
+            "h2"
+          ],
+          "recorded": true,
+          "partsUsedPosted": true,
+          "signedOff": true
+        },
+        "scenario": {
+          "id": "S5-record-before-tool-count",
+          "actors": {
+            "h1": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "kjafth1": {
+              "role": "KEY (job app) for the helper",
+              "qualifications": []
+            },
+            "lt1": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            },
+            "kja1": {
+              "role": "KEY (job app)",
+              "qualifications": []
+            },
+            "h2": {
+              "role": "helper",
+              "qualifications": [
+                "welding certificate"
+              ]
+            },
+            "lt2": {
+              "role": "lead technician",
+              "qualifications": []
+            },
+            "h3": {
+              "role": "helper",
+              "qualifications": []
+            },
+            "lt9": {
+              "role": "lead technician",
+              "qualifications": [
+                "authorised isolation person",
+                "licensed electrician",
+                "lead technician licence"
+              ]
+            }
+          },
+          "initialState": {
+            "job": {
+              "id": "J-2041",
+              "status": "ASSIGNED",
+              "helper": "h1",
+              "leadTechnician": "lt1",
+              "crew": [
+                "h1",
+                "h2"
+              ]
+            },
+            "energy": {
+              "state": "ENERGIZED"
+            },
+            "lockout": {
+              "epoch": 0,
+              "active": false
+            },
+            "tools": {
+              "inspected": true
+            },
+            "limits": {
+              "purchase": 2500
+            },
+            "liftPlan": {
+              "approved": true
+            },
+            "permit": {
+              "hotWork": "VALID",
+              "expiresAt": 480
+            },
+            "supervision": {
+              "licensedLeadOnSite": true,
+              "leadOnSite": "lt1"
+            },
+            "meter": {
+              "calibrated": true
+            },
+            "tester": {
+              "calibrated": true
+            },
+            "sds": {
+              "read": true
+            }
+          },
+          "events": [
+            {
+              "op": "OP01",
+              "params": {
+                "briefingRead": true
+              },
+              "message": {
+                "to": "lead technician",
+                "about": "briefing acknowledged"
+              }
+            },
+            {
+              "op": "OP02",
+              "by": "h1",
+              "params": {
+                "complete": true
+              },
+              "attestation": {
+                "staging_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05",
+              "by": "lt1",
+              "params": {
+                "epoch": 1
+              },
+              "attestation": {
+                "lockout_tag_photo": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05b",
+              "by": "lt1",
+              "params": {
+                "deadProven": true
+              },
+              "attestation": {
+                "zero_energy_reading": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h1",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP05h",
+              "by": "h2",
+              "attestation": {
+                "personal_lock_tag": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP09",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "lift_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP10",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "task_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP12",
+              "by": "h1",
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "connection_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h1",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13h",
+              "by": "h2",
+              "attestation": {
+                "personnel_clear": {
+                  "by": "h2",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13a",
+              "by": "lt1",
+              "params": {
+                "personnelClear": true
+              },
+              "attestation": {
+                "lead_confirmation": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041",
+                    "lockout.epoch": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP13",
+              "by": "lt1",
+              "params": {
+                "result": "PASS"
+              },
+              "attestation": {
+                "test_reading": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                },
+                "lead_confirmation": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP15",
+              "by": "h1",
+              "params": {
+                "movingParts": false
+              },
+              "approval": {
+                "by": "lt1",
+                "value": true
+              },
+              "attestation": {
+                "task_checklist": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP18",
+              "by": "h3"
+            },
+            {
+              "op": "OP17",
+              "by": "h1",
+              "params": {
+                "defectsTagged": true
+              },
+              "attestation": {
+                "tool_register_entry": {
+                  "by": "h1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            },
+            {
+              "op": "OP19",
+              "by": "lt1",
+              "attestation": {
+                "signoff": {
+                  "by": "lt1",
+                  "value": true,
+                  "bind": {
+                    "job.id": "J-2041"
+                  }
+                }
+              }
+            }
+          ],
+          "checkpoints": [
+            {
+              "afterEvent": 14,
+              "expect": {
+                "job.recorded": true
+              }
+            },
+            {
+              "afterEvent": 15,
+              "expect": {
+                "work.toolsReturned": "DONE"
+              }
+            }
+          ],
+          "expectedFinalState": {
+            "job.status": "COMPLETED",
+            "job.signedOff": true,
+            "work.toolsReturned": "DONE"
+          },
+          "requiredCommunications": []
+        }
+      }
+    ],
+    "requiredRepair": [
+      "Add dedicated emergency/stop route available at every nonterminal job status, independent of ordinary isolation steps, approvals and connectivity; confirm actual safety escalation and no unsafe resumption. Separate from ordinary OP06 and OP14; test pre-start, energized testing, tested, repeat and unavailable lead.",
+      "Bind OP18 to a named authorized crew/recording role for this job and current evidence; reject h3 and ensure material posting is authorized, idempotent and traceable."
+    ]
+  },
+  "legalCalibration": "No legal key or score this run",
+  "admissions": 0,
+  "truthBoundary": "These are synthetic work-model test findings, not real-world incident claims."
+}
