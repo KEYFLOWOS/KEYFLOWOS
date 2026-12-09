@@ -313,6 +313,20 @@ def t_negative_too_late(d):
     return rc != 0 and "forbidden effect job.partsCost changed before the rejection" in out, "late rejection caught"
 
 
+@case("Forbidden effect as {path, value}: a value reached before the rejection fails the negative")
+def t_forbidden_value(d):
+    def f(r):
+        n = next(x for x in r["depth"]["scenarios"] if x["id"] == "N4-no-consent")
+        n["forbiddenEffects"] = [{"path": "job.status", "value": "AWAITING_PARTS"}]
+    rc, out = mutate_run(d, f)
+    ok1 = rc != 0 and "forbidden effect job.status == 'AWAITING_PARTS' happened" in out
+    def g(r):
+        n = next(x for x in r["depth"]["scenarios"] if x["id"] == "N4-no-consent")
+        n["forbiddenEffects"] = [{"path": "job.customerNotified", "value": True}]
+    rc2, out2 = mutate_run(d, g)
+    return ok1 and rc2 == 0, "value form enforced, valid form passes"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))

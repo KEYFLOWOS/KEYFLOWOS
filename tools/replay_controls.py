@@ -3,7 +3,7 @@ report, for each, whether the dossier rejects it, where and why. A control the d
 Fixtures are the reviewer's exact events; engine v2 rejects untyped attestations ("ok") at once, so each control is
 also replayed in an `upgraded` form where every "ok" becomes a valid typed attestation by a qualified person of the
 right role, bound to the current state (false stays false), params the op no longer takes are dropped and new required
-params are copied from the dossier's own positive scenarios: that form tests the dossier's own guards.
+params are copied from the dossier's own positive scenarios, and sign-offs the op now requires are supplied valid: that form tests the dossier's own guards.
 usage: replay_controls.py CONTROLS.json PAYLOAD.json [--out RESULT.json]   (CONTROLS: [{code, id, fixture}])
 Exit 1 if any control (verbatim or upgraded) is accepted."""
 import json, os, sys
@@ -53,6 +53,9 @@ for c in ctl:
                 cur = execute(r, {"initialState": st, "events": evs[:i], "actors": actors})["state"]
                 bind = {p: get(cur, p) for p in (o.get("humanAttestation") or {}).get("bind") or [] if get(cur, p) is not MISSING}
                 roles = {(x if isinstance(x, str) else x["key"]): (role if isinstance(x, str) else x.get("role", role)) for x in (o.get("humanAttestation") or {}).get("evidence") or []}
+                for k in roles:
+                    if form == "upgraded" and k not in (ev.get("attestation") or {}):
+                        ev.setdefault("attestation", {})[k] = "ok"  # the fixture predates this sign-off: supply a valid one
                 for k, v in list((ev.get("attestation") or {}).items()):
                     who = next((p for p, a in actors.items() if a.get("role") == roles.get(k, role)), pid)
                     ev["attestation"][k] = {"by": who, "value": v == "ok" or v is True, "bind": bind}

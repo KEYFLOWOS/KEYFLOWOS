@@ -18,7 +18,8 @@ Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | 
 
 Positive scenarios (expect absent or "ACCEPT") must run every event, score all checkpoints, match expectedFinalState
 and send every requiredCommunications item. Negative scenarios (expect "REJECT") must be rejected exactly at event
-rejectAt (with rejectClass if given), and every path in forbiddenEffects must still equal its initial value.
+rejectAt (with rejectClass if given). forbiddenEffects items: a path (must still equal its initial value) or
+{path, value} (must not hold that value when the run stops, for fields earlier valid steps may change).
 Coverage is derived from what ran: tasks = taskIds of executed ops; branches = op.branch ("<step>:<label>") or
 op.decides {step, param, map} of executed ops. Declared tasksCovered/branches are checked against it by depth_check.
 usage: python3 tools/scenario_run.py DOSSIER.json [--occupation CODE]"""
@@ -230,8 +231,12 @@ def run_scenario(record, sc):
             return False, f"rejected at event {x['rejectedAt']} not {sc.get('rejectAt')} ({x['why']})"
         if sc.get("rejectClass") and x["rejectClass"] != sc["rejectClass"]:
             return False, f"rejected as {x['rejectClass']} not {sc['rejectClass']} ({x['why']})"
-        for p in sc.get("forbiddenEffects") or []:
-            if get(x["state"], p) != get(init, p):
+        fx = sc.get("forbiddenEffects") or []
+        for p in (fx if isinstance(fx, list) else []):
+            if isinstance(p, dict):
+                if get(x["state"], p["path"]) == p["value"]:
+                    return False, f"forbidden effect {p['path']} == {p['value']!r} happened before the rejection"
+            elif get(x["state"], p) != get(init, p):
                 return False, f"forbidden effect {p} changed before the rejection"
         return True, f"rejected as intended: {x['why']}"
     if x["rejectedAt"] is not None:
