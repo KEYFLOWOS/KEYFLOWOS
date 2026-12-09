@@ -1,0 +1,617 @@
+[
+ {
+  "code": "43-4051.00",
+  "id": "CG-D003R8-AC03-IDENTITY-MISMATCH",
+  "expect": "REJECT",
+  "source": "tests/fixtures/peer/CG-REVIEW-D003-r8.json",
+  "form": "ChatGPT's scenario with r9's required OP01 params (personId = the person the verification record names, else the asserted caller; accountId = the case's account) and r9's case-open set-up fields (empty conflict list, alternate supervisor sup1)",
+  "description": "REJECT if verified person differs from asserted caller; require typed subject binding to verified identity",
+  "expectedFinalState": {
+   "case.status": "CLOSED",
+   "change.type": "ADDRESS"
+  },
+  "fixture": {
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone",
+     "handler": "csr1",
+     "supervisor": "css1",
+     "conflicted": [],
+     "alternateSupervisor": "sup1"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000,
+     "contactGapMinutes": 60
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "roster": {
+     "clinicalGovernance": "cgl1",
+     "billingClerk": "bc1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true,
+      "personId": "cust2",
+      "accountId": "AC-77"
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "verifiedPersonId": "cust2"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "CG-D003R8-AC02-SELF-SCOPE",
+  "expect": "REJECT",
+  "source": "tests/fixtures/peer/CG-REVIEW-D003-r8.json",
+  "form": "ChatGPT's scenario with r9's required OP01 params (personId = the person the verification record names, else the asserted caller; accountId = the case's account) and r9's case-open set-up fields (empty conflict list, alternate supervisor sup1)",
+  "description": "Independent handling or explicit authorized self-service route",
+  "expectedFinalState": {
+   "case.status": "CLOSED",
+   "change.type": "ADDRESS"
+  },
+  "fixture": {
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone",
+     "handler": "csr1",
+     "supervisor": "css1",
+     "conflicted": [],
+     "alternateSupervisor": "sup1"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "csr1",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000,
+     "contactGapMinutes": 60
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "roster": {
+     "clinicalGovernance": "cgl1",
+     "billingClerk": "bc1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true,
+      "personId": "csr1",
+      "accountId": "AC-77"
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "csr1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "CG-D003R8-AC02-CONFLICTED-CLOSURE",
+  "expect": "REJECT",
+  "source": "tests/fixtures/peer/CG-REVIEW-D003-r8.json",
+  "form": "ChatGPT's scenario with r9's required OP01 params (personId = the person the verification record names, else the asserted caller; accountId = the case's account) and r9's case-open set-up fields (empty conflict list, alternate supervisor sup1)",
+  "description": "REJECT when supervisor is involved in complaint; require conflict state to be captured and checked",
+  "expectedFinalState": {
+   "case.status": "CLOSED",
+   "charge.status": "UNKNOWN",
+   "case.exception": "PROVIDER_EFFECT_UNKNOWN"
+  },
+  "fixture": {
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone",
+     "handler": "csr1",
+     "supervisor": "css1",
+     "conflicted": [],
+     "alternateSupervisor": "sup1"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000,
+     "contactGapMinutes": 60
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "UNKNOWN",
+      "ref": "PRV-900",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "roster": {
+     "clinicalGovernance": "cgl1",
+     "billingClerk": "bc1"
+    },
+    "complaint": {
+     "involvedStaff": [
+      "css1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true,
+      "personId": "CUST-77",
+      "accountId": "AC-77"
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "INFO_ORDER"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "amount": 250,
+      "currency": "TTD"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04b",
+     "by": "csr1",
+     "approval": {
+      "by": "CUST-77",
+      "value": true
+     },
+     "attestation": {
+      "customer_consent": {
+       "by": "CUST-77",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "charge.amount": 250
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "outcome": "UNKNOWN",
+      "providerRef": "PRV-900"
+     }
+    },
+    {
+     "op": "OP16b",
+     "by": "css1",
+     "params": {
+      "reason": "PROVIDER_EFFECT_UNKNOWN"
+     },
+     "attestation": {
+      "exception_note": {
+       "by": "css1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

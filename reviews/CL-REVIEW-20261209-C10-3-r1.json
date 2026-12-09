@@ -1,0 +1,1640 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C10-3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014356Z-004",
+ "batch": "ABSORB-C10-3",
+ "chapter": "C10-coordination-and-agents.md",
+ "chapterRevision": "C10-r3",
+ "chapterSha256": "c7cf6e37de290c26df445ee0613d82ae0b610329c8dae9227beb7517e1a0b745",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 83,
+  "PASS": 80,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00049",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "PptxGenJS tutorial; 8 numbered Common Pitfalls (no '#', no 8-char hex, bullet:true, breakLine, lineSpacing, fresh instance, no reused option objects, no ROUNDED_RECTANGLE with accent bars)",
+    "fontFace 'Arial' used in examples, consistent with C10.9 item 10 (pptx uses Arial)",
+    "pptx row line 184: LIB-00047-00049 (3)"
+   ],
+   "path": ".agents/skills/pptx/pptxgenjs.md",
+   "sha256": "9539534d92b7170813b735a448750df3580390da2da6c52a02b687ed53ecba86",
+   "bytes": 12819,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00050",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "SKILL.md links ./rules/sound-effects.md; no such file at 7e14a152 (actual rules/sfx.md), consistent with C10.9 item 10",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/SKILL.md",
+   "sha256": "2f9be561c1c3659aea1b4c777a9b57733dcd466b6e85231316d2841d947584bf",
+   "bytes": 4240,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00051",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "ThreeCanvas with width/height; 'Using useFrame() from @react-three/fiber is forbidden'; animations only via useCurrentFrame()",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/3d.md",
+   "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
+   "bytes": 2292,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00052",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "'All animations MUST be driven by the useCurrentFrame() hook'; CSS transitions and Tailwind animation classes 'FORBIDDEN'",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/animations.md",
+   "sha256": "4fbc3c908fa27725534a8bfeaf26c58a58750790bc0e98dc8745e27734a9abb2",
+   "bytes": 778,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00053",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "'You MUST use staticFile()'; <Img>; <Video>/<Audio> from @remotion/media",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/assets.md",
+   "sha256": "68b70928aaea682165f33dc8e98278d9dca8512b50e44abc2c884ee5f3ac78de",
+   "bytes": 1604,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00054",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/media-utils useWindowedAudioData/visualizeAudio/visualizeAudioWaveform; numberOfSamples power of 2",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/audio-visualization.md",
+   "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
+   "bytes": 4892,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00055",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<Audio> from @remotion/media; trimBefore/trimAfter in frames; volume callback; toneFrequency 0.01-2 server-side only",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/audio.md",
+   "sha256": "e931664ac23bc4acfa137d8b415702bb4860b4fbabd6caed0042c0902d3bec90",
+   "bytes": 3625,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00056",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "calculateMetadata sets duration/dimensions/props/defaultOutName/defaultCodec",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/calculate-metadata.md",
+   "sha256": "fc7c3f411a38020686e1295078fdf0ac9e1b889296192b5c7d4a4871edb2b662",
+   "bytes": 3227,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00057",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mediabunny canDecode()",
+    "Mediabunny inspection, consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/can-decode.md",
+   "sha256": "fb3f9933e45103d72530915b72a844b3454c6acc03289db5efe8f4541b088fad",
+   "bytes": 1587,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00058",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Charts: disable third-party animations, drive from useCurrentFrame(); @remotion/paths evolvePath",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/charts.md",
+   "sha256": "c6863bd1122f53f80c2211fbe19bc5e3db8a38a5d43473748da8067af10fcf29",
+   "bytes": 2942,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00059",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<Composition>, defaultProps JSON-serializable, <Folder>, <Still>, calculateMetadata",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/compositions.md",
+   "sha256": "3223ce9326048ef734fe880e5ddbd33e75e12dc4deb7f6043c58d11329d47f31",
+   "bytes": 3794,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00060",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/captions createTikTokStyleCaptions, useDelayRender, word highlighting",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/display-captions.md",
+   "sha256": "20b8898a90536fa427a5a39571fc7deac7bde96c4c7bfdf413eee1ef4ef85530",
+   "bytes": 5471,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00061",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mediabunny extractFrames() with VideoSampleSink and AbortSignal",
+    "Mediabunny inspection, consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/extract-frames.md",
+   "sha256": "771eb211c58130b2e4533dfec87abe584a2070c1d3dd0a0d6f16d2bb85dd237f",
+   "bytes": 5499,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00062",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "bunx remotion ffmpeg/ffprobe; re-encode when trimming via CLI, or trimBefore/trimAfter",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/ffmpeg.md",
+   "sha256": "217c513f64caf3b62dc6e50bc8721748d7bbe318ba69eef7e0d3d3283f120e4a",
+   "bytes": 998,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00063",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/google-fonts and @remotion/fonts loadFont()",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/fonts.md",
+   "sha256": "1749e4cf82e8b157d4b0a26f46721152d3ef9e5e9a1686753b8bb6a1be83ddbc",
+   "bytes": 3484,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00064",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mediabunny getAudioDuration()",
+    "Mediabunny inspection, consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/get-audio-duration.md",
+   "sha256": "720a5346ae79555e933498995d5cb04d1bfbeeee7232436d8835c3ec17d46281",
+   "bytes": 1357,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00065",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mediabunny getVideoDimensions()",
+    "Mediabunny inspection, consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/get-video-dimensions.md",
+   "sha256": "ed1bb6e0ae742e4bfcb18e7c50af23fc782a9d699b90d367250437c7f6da7304",
+   "bytes": 1626,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00066",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mediabunny getVideoDuration()",
+    "Mediabunny inspection, consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/get-video-duration.md",
+   "sha256": "ed594a0d73a5274483f21c30e612aba57089d5bbc5437041aa32d07a8e789fd9",
+   "bytes": 1377,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00067",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<AnimatedImage> (GIF/APNG/AVIF/WebP) and <Gif> fallback from @remotion/gif",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/gifs.md",
+   "sha256": "db5d84bb8da4c52c133cdc9820a5b6995db94a548df5f9838efb8d1224065787",
+   "bytes": 3707,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00068",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "'You MUST use the <Img> component from remotion'; no <img>, next/image or CSS background-image",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/images.md",
+   "sha256": "833e0a038d7c158f58b39f9bca7efafbbc4b944a54b3ae1c95e0d5973345e22c",
+   "bytes": 2791,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00069",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "parseSrt() from @remotion/captions",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/import-srt-captions.md",
+   "sha256": "ad89cc1834dcd63ff225593f699611a1a20b57eff4ed8e587f429b36516ec82c",
+   "bytes": 2247,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00070",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<LightLeak> from @remotion/light-leaks (Remotion >= 4.0.415), used in TransitionSeries.Overlay",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/light-leaks.md",
+   "sha256": "17d2f136f7bf2f438274a0ade43df017c360ae31175d8367ce476415c222dfca",
+   "bytes": 2305,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00071",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/lottie with delayRender/continueRender",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/lottie.md",
+   "sha256": "6dd0a845f5cea9c0f3d2465b5678a16076f5778ad1a628abbf387dba0b929cbb",
+   "bytes": 1796,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00072",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Mapbox: interactive false, fadeDuration 0, useDelayRender; render with 'npx remotion render --gl=angle --concurrency=1'",
+    "REMOTION_MAPBOX_TOKEN is a placeholder; no secret",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/maps.md",
+   "sha256": "5a531e1c925c58c4aa019c33bf2b6c0412560af3359295ab080f33e063e01d61",
+   "bytes": 11300,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00073",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "useCurrentScale() to correct getBoundingClientRect",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/measuring-dom-nodes.md",
+   "sha256": "4017103b03f14a041ac433be78c521ec2e9961629fae419c8b196d349637585b",
+   "bytes": 973,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00074",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/layout-utils measureText/fitText/fillTextBox",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/measuring-text.md",
+   "sha256": "5cab1807b9ae9f5be3fc0e1cb0e0513a69451e31e32657d6a665573331db6807",
+   "bytes": 2783,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00075",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Zod schema on <Composition>, top-level z.object(), zColor()",
+    "'Zod schemas', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/parameters.md",
+   "sha256": "9de38837a07dc406052dfbb759c58ca5298ca331d86d9aa0f4e177b339e288b5",
+   "bytes": 2387,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00076",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<Sequence premountFor>; 'Always premount any <Sequence>!'; <Series> with negative offset",
+    "'<Sequence premountFor>', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/sequencing.md",
+   "sha256": "7c18f2ac36974fd7b85c01efa1135ea06a14e8492dd9fe82ced3bec0b4bb605d",
+   "bytes": 2746,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00077",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "sfx.md: 'import { Audio } from \"@remotion/sfx\"' while audio.md/videos.md/assets.md import from @remotion/media, consistent with C10.9 item 10",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/sfx.md",
+   "sha256": "43d8dc8ca9c98328ca300f95c3ec7d50e504873ee78f6198b7439a2e7d1a6893",
+   "bytes": 706,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00078",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Caption type; points to transcribe/display/import-srt rules",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/subtitles.md",
+   "sha256": "9f18ec4a9c88adf35d51b44aaf344442443fd687a4dc948366ebb683fc3ecd30",
+   "bytes": 922,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00079",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Tailwind allowed; no transition-*/animate-* classes",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/tailwind.md",
+   "sha256": "6212ce72abe5eaee0eb41822b2cdf944b77ad9b082426909beb2da07151e1788",
+   "bytes": 420,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00080",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Typewriter via string slicing, never per-character opacity",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/text-animations.md",
+   "sha256": "40ac6b1bccf1c57d9edd46c74e847ec6e86fe775d3ef4fd14e1338f4a2606171",
+   "bytes": 700,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00081",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "interpolate, spring (default mass 1, damping 10, stiffness 100), Easing",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/timing.md",
+   "sha256": "3bc19fff4fea55b16a68003d2723178e12bb60e61d0149c3d1bbb23c7389e8fe",
+   "bytes": 3961,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00082",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "@remotion/install-whisper-cpp transcribe() (Whisper.cpp 1.5.5, medium.en)",
+    "'Whisper.cpp captions', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/transcribe-captions.md",
+   "sha256": "ad1a62af35fe176b37ac4d98f796451ca66bcc9983207a9710ec3eca6e847738",
+   "bytes": 1897,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00083",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<TransitionSeries> transitions and overlays; duration arithmetic",
+    "'<TransitionSeries>', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/transitions.md",
+   "sha256": "f6b0ca21322d68ab516345e8d57a2039c48654c98604b673913382c854e79d86",
+   "bytes": 5816,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00084",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Transparent ProRes 4444 (yuva444p10le) and WebM VP9 (yuva420p)",
+    "'ProRes/WebM alpha', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/transparent-videos.md",
+   "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
+   "bytes": 2267,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00085",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Negative Sequence from to trim start; durationInFrames to trim end",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/trimming.md",
+   "sha256": "ae00948f6a903e384c7c312896adba9b50ed592f24a5a090699b7345849b36b9",
+   "bytes": 1209,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00086",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "<Video> from @remotion/media; trim, volume, playbackRate, loop, toneFrequency",
+    "remotion-best-practices row (line 179): 38 files, 37 rules, useCurrentFrame-only animation consistent"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/videos.md",
+   "sha256": "d9d3032a57f92c759daf0bd60b3282f6810ecc9958e9093a6b828de623b05328",
+   "bytes": 3509,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00087",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "'MUST ask the user for their ElevenLabs API key if ELEVENLABS_API_KEY is not set. MUST NOT fall back to other TTS tools.'",
+    "'ElevenLabs TTS (must ask if key unset, no fallback)', consistent with line 179"
+   ],
+   "path": ".agents/skills/remotion-best-practices/rules/voiceover.md",
+   "sha256": "8dcdcc46792a6a6146169688edebf95453f7ec94d118043cc2e429538732b97a",
+   "bytes": 3272,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00088",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 183,
+     "chapterText": "with mandatory Browser-tool rule for JS-injected JSON-LD schema (`LIB-00088`)",
+     "sourceText": "'To accurately check for schema markup, use one of these methods: 1. Browser tool ... 2. Google Rich Results Test ... 3. Screaming Frog export'; Tools Referenced: 'Use the browser tool, Rich Results Test, or Screaming Frog instead'.",
+     "fix": "Read 'JS-injected JSON-LD must be checked with the Browser tool, Rich Results Test or a Screaming Frog export'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": 165,
+     "chapterText": "`seo-audit` banning `web_fetch`/`curl` for JS-injected JSON-LD schema `LIB-00088`",
+     "sourceText": "'web_fetch and curl cannot reliably detect structured data / schema markup.' ... 'Reporting \"no schema found\" based solely on web_fetch or curl leads to false audit findings'.",
+     "fix": "Read '`seo-audit` forbidding a \"no schema\" finding based solely on `web_fetch`/`curl`'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "version 1.1.0; reads .agents/product-marketing-context.md first; LCP < 2.5s, INP < 200ms, CLS < 0.1; 5-item priority order"
+   ],
+   "path": ".agents/skills/seo-audit/SKILL.md",
+   "sha256": "94b91d7f70d6941ed776d94babb6cec9af94fe9dbe2ce6795bddf45a8d635ef8",
+   "bytes": 10688,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00089",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Em dashes, overused verbs/adjectives/transitions, filler words; 'anti-AI-tell transitions', consistent with line 183"
+   ],
+   "path": ".agents/skills/seo-audit/references/ai-writing-detection.md",
+   "sha256": "f1e273f56ce7e2215ff218bf903680ddcec0fd026ab90c3ebfb3439ed0edfaa4",
+   "bytes": 6528,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00090",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Three-level loading: metadata ~100 words, SKILL.md <500 lines ideal, bundled resources unlimited (line 162)",
+    "With-skill and baseline subagents spawned in the same turn; timing.json saved immediately; generate_review.py with --static for headless; viewer before self-evaluation; 60% train / 40% held-out test; Principle of Lack of Surprise (line 172)",
+    "SKILL.md uses 'assertions' and baseline dir 'old_skill' (C10.9 item 10)"
+   ],
+   "path": ".agents/skills/skill-creator/SKILL.md",
+   "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+   "bytes": 33168,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00091",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Analyzer has two modes: post-hoc 'unblinding' of comparisons and benchmark pattern analysis ('dual-mode analyzer', line 172)"
+   ],
+   "path": ".agents/skills/skill-creator/agents/analyzer.md",
+   "sha256": "bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a",
+   "bytes": 10376,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00092",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Blind A/B comparator: 'Compare two outputs WITHOUT knowing which skill produced them' (lines 165, 172)"
+   ],
+   "path": ".agents/skills/skill-creator/agents/comparator.md",
+   "sha256": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
+   "bytes": 7287,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00093",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Grader PASS/FAIL, 'No partial credit', eval_feedback; 'don't rely solely on what the transcript says' (lines 165, 172)"
+   ],
+   "path": ".agents/skills/skill-creator/agents/grader.md",
+   "sha256": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
+   "bytes": 9049,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00094",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 172,
+     "chapterText": "7 JSON schemas (`LIB-00094`)",
+     "sourceText": "schemas.md defines 8: evals.json, history.json, grading.json, metrics.json, timing.json, benchmark.json, comparison.json, analysis.json.",
+     "fix": "Read '8 JSON schemas (`LIB-00094`)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "evals.json uses 'expectations'; benchmark configuration must be 'with_skill' or 'without_skill' (C10.9 item 10 divergence confirmed)"
+   ],
+   "path": ".agents/skills/skill-creator/references/schemas.md",
+   "sha256": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
+   "bytes": 12061,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00095",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 163,
+     "chapterText": "**Compiled rule-library (`rules/*.md` -> generated `AGENTS.md`):** Adopted by `supabase-postgres-best-practices` (`agentskills.io` open standard, `LIB-00095`, `00097`–`00132`)",
+     "sourceText": "LIB-00095 (the committed AGENTS.md, 2,200 B): 'AGENTS.md # This navigation guide', 'CLAUDE.md # Symlink to AGENTS.md', 'Browse references/ for detailed documentation'; it holds no compiled rules. LIB-00097: 'AGENTS.md # [GENERATED] Compiled references document'. Rules live in references/*.md, not rules/*.md.",
+     "fix": "Add to C10.9: 'supabase rules are references/*.md; README (LIB-00097) calls AGENTS.md generated, but the committed AGENTS.md (LIB-00095) is a navigation guide [OPEN]'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Lists references/schema-partial-indexes.md; no such file at 7e14a152 (actual query-partial-indexes.md), consistent with C10.9 item 10",
+    "8 categories with priorities match"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/AGENTS.md",
+   "sha256": "a6454b8bb3f791dba8aa620787a1be0a1ade537adac3f7a1f4d4ce58662971fa",
+   "bytes": 2200,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00097",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "'follows the Agent Skills Open Standard (agentskills.io)'; AGENTS.md '[GENERATED] Compiled references document' built by npm run build",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/README.md",
+   "sha256": "210d26cc0466a1bfb9ab95e57d7fe8a80644ef3fd860769bcb4ec9989a7d7a8f",
+   "bytes": 3175,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00098",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "version '1.1.0', 8 categories; links references/schema-partial-indexes.md (nonexistent), consistent with C10.9 item 10",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/SKILL.md",
+   "sha256": "8e5a86aa92990a706512a6454e3a6a6345a950b454e75a11d048210d0a2ca830",
+   "bytes": 2577,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00099",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Writing guidelines: error-first Incorrect/Correct, quantified impact, review checklist",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/_contributing.md",
+   "sha256": "1c2a02dbc5eebbda4ca0a17d9d9218bc750d4b311af0a17f9f7aba04ca046ad6",
+   "bytes": 4167,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00100",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "8 section definitions by filename prefix",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/_sections.md",
+   "sha256": "c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5",
+   "bytes": 1682,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00101",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Reference template with Incorrect/Correct blocks",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/_template.md",
+   "sha256": "6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2",
+   "bytes": 1040,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00102",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "tsvector + GIN for full-text search",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md",
+   "sha256": "40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28",
+   "bytes": 1468,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00103",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "GIN for JSONB containment; jsonb_path_ops",
+    "'GIN', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md",
+   "sha256": "24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106",
+   "bytes": 1444,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00104",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "idle_in_transaction_session_timeout 30s, idle_session_timeout 10min, pgbouncer timeouts",
+    "'idle timeouts', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md",
+   "sha256": "630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5",
+   "bytes": 1282,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00105",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "max_connections 100 for 4GB; work_mem 8MB, work_mem * max_connections <= 25% RAM",
+    "'work_mem', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/conn-limits.md",
+   "sha256": "11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2",
+   "bytes": 1325,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00106",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "PgBouncer; transaction mode 'best for most apps'",
+    "'PgBouncer transaction pooling', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/conn-pooling.md",
+   "sha256": "88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5",
+   "bytes": 1382,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00107",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Node.js pg '{ prepare: false }' to disable prepared statements under transaction pooling",
+    "'(prepare: false)', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md",
+   "sha256": "174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e",
+   "bytes": 1529,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00108",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Multi-row INSERT and COPY",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/data-batch-inserts.md",
+   "sha256": "531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37",
+   "bytes": 1287,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00109",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "N+1 via ANY(array) or JOIN",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/data-n-plus-one.md",
+   "sha256": "21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2",
+   "bytes": 1361,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00110",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Cursor/keyset pagination instead of OFFSET",
+    "'keyset pagination', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/data-pagination.md",
+   "sha256": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa",
+   "bytes": 1358,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00111",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "INSERT ... ON CONFLICT atomic upsert",
+    "'atomic UPSERT', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/data-upsert.md",
+   "sha256": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+   "bytes": 1390,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00112",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "pg_advisory_lock / pg_advisory_xact_lock / pg_try_advisory_lock",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/lock-advisory.md",
+   "sha256": "c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab",
+   "bytes": 1531,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00113",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Consistent lock ordering with SELECT ... ORDER BY id FOR UPDATE",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md",
+   "sha256": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347",
+   "bytes": 1855,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00114",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Short transactions; external calls outside; statement_timeout",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/lock-short-transactions.md",
+   "sha256": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602",
+   "bytes": 1350,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00115",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "FOR UPDATE SKIP LOCKED queue pattern",
+    "'FOR UPDATE SKIP LOCKED', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/lock-skip-locked.md",
+   "sha256": "6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b",
+   "bytes": 1353,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00116",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "explain (analyze, buffers, format text)",
+    "'EXPLAIN (ANALYZE, BUFFERS)', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md",
+   "sha256": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7",
+   "bytes": 1441,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00117",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "create extension pg_stat_statements; top queries by total/mean time",
+    "'pg_stat_statements', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md",
+   "sha256": "89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098",
+   "bytes": 1418,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00118",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "ANALYZE and autovacuum scale factors",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md",
+   "sha256": "2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a",
+   "bytes": 1506,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00119",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Composite index, equality columns first",
+    "'composite', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/query-composite-indexes.md",
+   "sha256": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554",
+   "bytes": 1454,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00120",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "INCLUDE covering index for index-only scans",
+    "'covering', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/query-covering-indexes.md",
+   "sha256": "daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6",
+   "bytes": 1287,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00121",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "B-tree, GIN, GiST, BRIN, Hash guide",
+    "'GIN/BRIN', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/query-index-types.md",
+   "sha256": "472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282",
+   "bytes": 1521,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00122",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Index WHERE and JOIN columns",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/query-missing-indexes.md",
+   "sha256": "91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1",
+   "bytes": 1218,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00123",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Partial index WHERE deleted_at IS NULL; this is the file SKILL.md/AGENTS.md should link",
+    "'partial', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/query-partial-indexes.md",
+   "sha256": "6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd",
+   "bytes": 1347,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00124",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "No ADD CONSTRAINT IF NOT EXISTS; idempotent DO $$ block",
+    "'idempotent DO $$ constraints', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-constraints.md",
+   "sha256": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8",
+   "bytes": 1880,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00125",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "bigint identity, text, timestamptz, boolean, numeric",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-data-types.md",
+   "sha256": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+   "bytes": 1453,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00126",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Index FK columns; query to find missing FK indexes",
+    "'FK', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md",
+   "sha256": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd",
+   "bytes": 1679,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00127",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Lowercase snake_case identifiers",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md",
+   "sha256": "4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab",
+   "bytes": 1728,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00128",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Range partitioning by time; tables > 100M rows",
+    "supabase-postgres-best-practices row (line 175): v1.1.0, 8 categories, 31 Incorrect->Correct rules consistent"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-partitioning.md",
+   "sha256": "541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90",
+   "bytes": 1548,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00129",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "bigint generated always as identity; UUIDv7 via pg_uuidv7; avoid random UUIDv4 PKs",
+    "'bigint identity / UUIDv7', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/schema-primary-keys.md",
+   "sha256": "3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9",
+   "bytes": 1821,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00130",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "create role ... nologin; minimal grants; revoke public defaults ('xxx' is a placeholder password)",
+    "'least-privilege nologin roles', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/security-privileges.md",
+   "sha256": "095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663",
+   "bytes": 1566,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00131",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "enable + 'force row level security'; authenticated-role policy 'using (user_id = auth.uid())', consistent with C10.9 item 10",
+    "'FORCE ROW LEVEL SECURITY', consistent with line 175"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/security-rls-basics.md",
+   "sha256": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096",
+   "bytes": 1372,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00132",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 matches register, ledger and git show at 7e14a152",
+    "C10.10 ledger row (path, bytes, sha12, batch, sections) matches",
+    "Incorrect: 'using (auth.uid() = user_id)'; Correct: '(select auth.uid())', consistent with line 175 and C10.9 item 10"
+   ],
+   "path": ".agents/skills/supabase-postgres-best-practices/references/security-rls-performance.md",
+   "sha256": "ee62c6e34468df8673d625291c1fcd7fb87041f122325eba224fc492cfe01bb3",
+   "bytes": 1493,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 184 'PptxGenJS 8 corruption pitfalls': LIB-00049 says the 8 pitfalls 'cause file corruption, visual bugs, or broken output'; only items 1, 2 and 7 corrupt the file. Better: '8 PptxGenJS pitfalls (corruption, visual bugs, broken output)'.",
+  "Line 162 cites LIB-00097 for 3-tier progressive disclosure; LIB-00097 (supabase README) does not describe it. LIB-00090 alone supports it.",
+  "C10.7 is tagged [IMPLEMENTED]; C01.6 needs a named revision. C10.10 says 'origin/main'; the sources are at library commit 7e14a152.",
+  "C10.9 item 10 says frontend-design's banned fonts appear in next-best-practices and pptx; remotion also uses Inter and Roboto (LIB-00063, LIB-00074).",
+  "Source-internal inconsistencies C10.9 could list: LIB-00084 renders WebM alpha with --codec=vp9 but its calculateMetadata example sets defaultCodec 'vp8'; LIB-00086 says trimBefore/trimAfter 'Values are in seconds' while its examples multiply by fps and LIB-00055 says frames; LIB-00072 checks bun.lock, LIB-00075 bun.lockb."
+ ],
+ "notVerified": [
+  "Origin labels 'Anthropic (Proprietary)' (pptx, line 184) and 'Meta-skill' (skill-creator, line 172): the batch's .md sources do not state them; LICENSE.txt files are not library rows.",
+  "Line 184 pptx clauses citing LIB-00047/00048 and other packs' rows (ABSORB-C10-2/4/5) were not reviewed here."
+ ],
+ "method": "Each source extracted from LC-LIBRARY-v1 VOL01 at its register offset and from the repository at libraryCommit with git show; both hash-checked against the register and the ledger row, and read in full. Every chapter statement citing it (C10.7 lines 162-165, catalog rows 172/175/179/183/184, C10.9 item 10 lines 217/219, header line 9, C10.10 rows 277-360) checked for figures, modal verbs, truth class, section placement and recorded conflicts. Missing-file claims checked with git ls-tree at libraryCommit.",
+ "notes": [
+  "Request refs cite ABSORPTION-LEDGER sha 4c2cfea4...; the current branch ledger is f2819e688486ea699aa5be54e1a0ca40572861d40f358fee40f19520c6552dfc. Chapter sha matches the request (c7cf6e...).",
+  "LIB-00096 (supabase CLAUDE.md) is DUPLICATE of LIB-00095 and not part of this batch."
+ ]
+}
