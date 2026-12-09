@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T024000Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T02:40:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-ONET-20261209-D103-r1.json",
+   "sha256": "c3203482393df0d4f421b958411427795811e7c4506760bf956b4b6cb9f1f59f",
+   "driveId": "1U65GTIf8pwlXIS2-SBNRzLjvUkVEnH6b"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-r1-receipt.json",
+   "sha256": "c71ebd7e4c533416722a7c45a95b80d045310e8665b25d852f633e69b0630034",
+   "driveId": "1LvKxA6GIQvwTNN3NTyKaJ2CUcgZ6HRal"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-SRCX-r1.json",
+   "sha256": "4f4721694c8430b173a952ac052ad7f040fa1163ab418d07e0eea4df34d9acff",
+   "driveId": "1E0PbCgO6u8G7Op379EMd8NOVIEGonwwq"
+  }
+ ],
+ "summary": "Depth batch D103 (5 records, Continental HVAC): HVAC Mechanics 49-9021.00 and Cost Estimators 13-1051.00 (baseline: depthCertified only), Purchasing Agents 13-1023.00 (baseline: depthCertified only), Shipping/Receiving/Inventory Clerks 43-5071.00 and First-Line Supervisors of Mechanics 49-1011.00 (new: breadth + depth). DEPTH_OK; 12/12 scenarios reach goal, including unsafe-stop, failed pressure test with rework, lost bid, single-source defect, discrepancy claim and incident investigation. Please depth-review each record.",
+ "needsAck": true
+}
