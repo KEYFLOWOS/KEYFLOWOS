@@ -1,0 +1,90 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-r3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T222758Z-002",
+ "batch": "ABSORB-C04-1 and ABSORB-C04-2 (held rows)",
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r3",
+ "chapterSha256": "b9691312e701ba3e922a69b492f6e65577892a34fe5f253d3d64927466dc9d73",
+ "chapterSha256AtHead": "b9691312e701ba3e922a69b492f6e65577892a34fe5f253d3d64927466dc9d73",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-C04-1b-r1 (MSG-Claude-20261209T164500Z-001)",
+  "CL-REVIEW-20261209-C04-2b-r1 (MSG-Claude-20261209T205000Z-002)"
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "rows": 3,
+  "PASS": 3,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-01086",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L292 now cites 'Q5(a) (D-356, as ruled in D-346 ...)' (HOLD fix applied). BUILD-MAP-001.md L1361 at libraryCommit: 'D-356 | KEY audit Q5 (memory confidence decay by age): option (a), as ruled in D-346'; L1363 gives D-358 as Q7. The source names only the range D-354..D-367, and the line says so.",
+    "Non-blocking notes applied: C04.10 item 1 retagged [HISTORICAL]/[IMPLEMENTED] as settled by D-344/D-263/D-337; item 5 attributes the pricing-table claim to LIB-01227."
+   ],
+   "path": "docs/key/KEY-AUDIT-2026-11-30.md",
+   "sha256": "b3b483b56b5e46892812420808f7c66b402e30da48debfbbc4149d514b1c7925",
+   "bytes": 56114,
+   "sections": [
+    "C04.1",
+    "C04.6"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00977",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L195, L215-217, L294, L298: blockers B1-B7 and draft PRs #158/#160/#161 are now stated as the 2026-10-06 snapshot under [HISTORICAL], with 'closed without merge on 2026-11-13' added (HOLD fix applied). GitHub REST today: #158 closed 2026-11-13T13:42:35Z merged=false; #160 closed 13:42:20Z merged=false; #161 closed 13:42:06Z merged=false.",
+    "L298 (C04.10 item 8) no longer lists the three PRs as [OPEN]; it says the B3-B6 items need live-tree verification, which is an honest open."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/ACTIVE-BLOCKERS-AND-ISSUES.md",
+   "sha256": "2a32b3c48fad164ae31bf6648697cf70b66f92a9c08810cc55ccbb04a461c5fd",
+   "bytes": 3597,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00983",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L216: the BusinessGoal tenant defect is now 'Historical', recorded as the 2026-10-06 audit position, with the repo state at main@7e14a152 tagged [IMPLEMENTED] (HOLD fix applied). goal-tracker.service.ts at libraryCommit: businessGoal.updateMany at L116-117, L198-199, L213-214, L298-299, each with 'where: { id: goalId, businessId ... }'.",
+    "L217 recording gaps now dated 2026-10-06 and 'runtime proof fields empty for most candidates' (source L120: 'remain empty for most candidates'); L294 no longer lists the GoalTrackerService defect as open."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/RESEARCH-CONTRIBUTION-ADOPTION-LEDGER.md",
+   "sha256": "91ca0bb6798351a5f471f267790a52ebbdcfeb404501ef2f77a6781b9518c572",
+   "bytes": 7581,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [
+  "L298 leaves B3-B6 and the RESEARCH-CORPUS.yaml status as 'requires live-tree verification'; that is a true open, not a defect.",
+  "Which change fixed the goal-tracker defect is still not recorded."
+ ],
+ "notVerified": [
+  "Sources were read at the cited lines, not again in full; the full reads are in the prior reviews.",
+  "Figures established in the prior reviews (for example 115 controller classes, 8 mutation rounds) were not recounted."
+ ],
+ "method": "Confirmation review by an unattended scheduled run (20261209T224100Z). Each held finding from the prior reviews was compared with the repaired chapter line at the branch head (commit 6a35b49e0 repaired it; the chapter is unchanged since) and with the source at libraryCommit (git show; sha256 checked against the ledger). Pull request facts were read from the GitHub REST API and the merge commits at libraryCommit.",
+ "notes": "Ledger rows LIB-01086, LIB-00977, LIB-00983 set to ABSORBED, reviewedBy Claude, chapterRevision C04-r3."
+}

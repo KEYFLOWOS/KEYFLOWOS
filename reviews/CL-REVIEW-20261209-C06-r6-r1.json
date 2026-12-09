@@ -1,0 +1,279 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-r6-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T222758Z-001",
+ "batch": "ABSORB-C06-4, -5, -6, -13, -14, -15, -16 (held rows)",
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r6",
+ "chapterSha256": "1574bd7f6b1608570c7893ab597dcb4bf3065fbacf4ba8fc33fb297e242425c3",
+ "chapterSha256AtHead": "1574bd7f6b1608570c7893ab597dcb4bf3065fbacf4ba8fc33fb297e242425c3",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-C06-4-6-r1",
+  "CL-REVIEW-20261209-C06-5-r1",
+  "CL-REVIEW-20261209-C06-13-r1",
+  "CL-REVIEW-20261209-C06-14-r1",
+  "CL-REVIEW-20261209-C06-15-r1",
+  "CL-REVIEW-20261209-C06-16-r1"
+ ],
+ "verdict": "HOLD",
+ "counts": {
+  "rows": 14,
+  "PASS": 13,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-01135",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L449 now reads '606 pinned rows spanning 115 controller classes (106 per-controller-file sections holding 570 rows)' (HOLD fix applied); the figures are those established in CL-REVIEW-20261209-C06-4-6-r1."
+   ],
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "sha256": "64b19cef68bdd02d5df3504a06e76cc5097ce9986664e1c6cb655e49b3c8d3eb",
+   "bytes": 138526,
+   "sections": [
+    "C06.16"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01136",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L465 Q2: product writes are now stated as applied at revenue:write per P87 SWP-CENSUS-V1-A (HOLD fix 1 applied). Source L1282-1287: bulkUpdateProducts, createProduct, deleteProduct, updateProduct each 'applied | revenue:write (P87 SWP-CENSUS-V1-A)'.",
+    "L465 Q18: Drive rename/move/trash/delete now need operations:write since SWP-CENSUS-HIDDEN and only the GETs stay membership-only (HOLD fix 2 applied). Source L1744-1758: move, rename, trash, deleteFile 'applied | operations:write (SWP-CENSUS-HIDDEN, D-152 ...)'; source L224: the reads 'stay open to members by the W8 note on D-99, so a member with revenue none still reads'."
+   ],
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "sha256": "9af6984d4bc278ad88a6da3ea99499860610004d798a9843f2fbfee13ac9cd41",
+   "bytes": 328672,
+   "sections": [
+    "C06.16"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01190",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L552 now reads '8 guard mutation rounds (rounds 2-9)' (HOLD fix applied; the count was established in CL-REVIEW-20261209-C06-13-r1)."
+   ],
+   "path": "docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md",
+   "sha256": "3ad773d2238db6f7c4636549343987fa6b3ea8871b57646eefa75adc6f3a9357",
+   "bytes": 44990,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01191",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L531 now reads 'Wave M201 (#408, at ea34f6b23; #425 is the 2026-12-03 docs-branch merge)' (HOLD fix applied). Source L66: 'Wave M201 (#408, at `ea34f6b23`)'; L96: '#408 opened 19:00:13 UTC at `ea34f6b23`'. GitHub REST: #408 'Wave M201: docs and agent-memory tools', merged 2026-12-02; #425 'Docs wave P19 ... reconcile with main', merged 2026-12-03T08:39:44Z."
+   ],
+   "path": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
+   "sha256": "9b29b9cdd9b0a477cd811896799a7053af173a97b0cd330e9348d7b7119c764d",
+   "bytes": 76542,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01193",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L532 now reads '2 under-budget 30s < 60s race cases in onboarding-manual-complete plus BCS-01 (5 trials under a 60s timeout ...)' (HOLD fix applied; established in CL-REVIEW-20261209-C06-14-r1 from source L373 and L594-600)."
+   ],
+   "path": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
+   "sha256": "6466754c8013ecd57d8c2e0df072d537f6bfabb0ca7b58525066af998fca4ae5",
+   "bytes": 77624,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01195",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L536 now reads 'v1-tool-allowlist.ts classifies 295 FLOW tools (114 core, 181 hidden in 28 modules) while v1-modules.ts names the 56 hidden modules' (HOLD fix applied). Source L24-25: 'v1-modules.ts names 56 hidden modules ... and v1-tool-allowlist.ts classifies every one of the 295 FLOW tools'; L46: 'V1_HIDDEN_MODULES, 56 entries'; L49: '295 FLOW tools, 114 core, 181 in hidden modules'."
+   ],
+   "path": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+   "sha256": "9ce8a9d2aae79e4db5e76cdc39d33b6ecfc8f468d6872c1929d03686ab4625d4",
+   "bytes": 42456,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01204",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L539 no longer cites D-24; it reads 'Site-level security detail held in a separate private brief' (HOLD fix applied)."
+   ],
+   "path": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
+   "sha256": "f474fe7f07dc2f790dbfca45d2e02373e0d8a467f8dd66b4b1002c3b0a0c646c",
+   "bytes": 13793,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01206",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L551 is now its own item tagged [HISTORICAL]/[TARGET]: 'recommends expectQuotesTabLoaded + shared openNewQuoteSheet + ban ... source recommends the packet and records no merge' (HOLD fix applied). L550 keeps [IMPLEMENTED] only for LIB-01187..01189."
+   ],
+   "path": "docs/reconstruction/rnd/RND-QES-JOURNEY-D1-PHONE-RACE.md",
+   "sha256": "4a386961258bc06dcf5a43463d9958c829ead8a4aa2732507c97a34dd27d5b47",
+   "bytes": 27254,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01207",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L556 no longer says 'round 8 hardened'; no round number is claimed for this record (HOLD fix applied)."
+   ],
+   "path": "docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md",
+   "sha256": "971ba66c01d0362dfeda9d8429259cf49ee84f7f6958df02e453dca54bec9285",
+   "bytes": 14700,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01209",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      558
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "and opens `FU-COMMERCE-STATS-CACHE-WRITERS` (`8` outside services not invalidating 60s stats cache) & `FU-SALES-REFUSED-PAGE` (subsequently merged as `#521` and `#524` per `repo main@7e14a152`, `C06.1`)",
+     "sourceText": "PR #521 is 'wave(FU-S3-02): Sales KPI strip and chip show the server's figures or the read's state' and PR #524 is 'wave(FU-S3-03): Sales e2e reads wait for the strip's loaded state' (GitHub REST; merge commits 20405e4e2 and 7e14a152b). At libraryCommit docs/reconstruction/handoff/MASTER-TIMELINE.md L497 lists FU-COMMERCE-STATS-CACHE-WRITERS as 'todo | ready to code' and L666 lists FU-SALES-REFUSED-PAGE as 'todo | ready to code'. LIB-01209 L324 and L369 only propose those two packets.",
+     "fix": "Move the merge note to the packets it belongs to: 'specifies `FU-S3-02` (...) & `FU-S3-03` (subsequently merged as `#521` and `#524` per `repo main@7e14a152`, `C06.1`), and opens `FU-COMMERCE-STATS-CACHE-WRITERS` (...) & `FU-SALES-REFUSED-PAGE` (both `todo` at `main@7e14a152`)'.",
+     "ruling": "Blocking: as written the line says the two opened follow-ups were merged, and both are unbuilt at the library commit. Same treatment as the '#408/#425' wording held on LIB-01191 in C06-13."
+    }
+   ],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L558 now says the record is read-only and cites 'repo main@7e14a152' as the merge record, which answers the earlier CLAIM_UNSUPPORTED. Merges at libraryCommit: 20405e4e2 'Merge pull request #521 from KEYFLOWOS/wave/v1-fu-s3-02'; 7e14a152b 'Merge pull request #524 from KEYFLOWOS/wave/v1-fu-s3-03'.",
+    "The repaired sentence attaches that merge note to the wrong packets; see the finding."
+   ],
+   "path": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+   "sha256": "175c0ed32677a5dafc15105155f5099a1e6a336234d4ca35e8661d278c249dc4",
+   "bytes": 40730,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01210",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L559 now says the record is read-only ('changed no product or spec file'), keeps the measured '8/8 pass, 0/56 shifts in probe', and cites 'subsequently merged as #522 per repo main@7e14a152' with the tag [HISTORICAL]/[TARGET]/[OPEN] (HOLD fix applied by citing the record). Merge at libraryCommit: ee9ec8183 'Merge pull request #522 from KEYFLOWOS/wave/v1-fu-web-shell-root-scroll'; PR title 'wave(V1-FU-WEB-SHELL-ROOT-SCROLL): the shell root never scrolls', the packet this record recommends."
+   ],
+   "path": "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
+   "sha256": "5dc1af9d5fee0711d2610f2b01f47a44b69662487d959c8f53c6e016ba1fe871",
+   "bytes": 40470,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01211",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L544 now reads 'Pass 1 read against origin/main@34d98e85c [PR #450]; Pass 2 read against origin/main@f57b9667d [PR #462]; STATUS-ID-ALIAS is PR #459' (HOLD fix 1 applied).",
+    "L544 now reads '3 are delivered (...), 1 is moot by owner ruling (S0-SEC-LANE-DEPLOY, D-394, never delivered), 1 is superseded in substance (S0-DEPENDABOT-FREEZE), and 3 are genuinely open' (HOLD fix 2 applied); merged PRs are no longer claimed for the moot and superseded items."
+   ],
+   "path": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
+   "sha256": "554b69fa657d6b81fea7b90055b60bc858c16234b80f9d0c5a6cd4dfb1e55955",
+   "bytes": 68744,
+   "sections": [
+    "C06.20"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01212",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L565-567: 'folded into #522 root scroll' is gone; '#522' no longer occurs in the step-2 item (HOLD fix applied)."
+   ],
+   "path": "docs/reconstruction/sweep-checkpoints/step-2.md",
+   "sha256": "982e0f59a6db5d5bfebdb95bc3b30357307b9ac9891e53b8bca219f167fe4ff9",
+   "bytes": 17519,
+   "sections": [
+    "C06.21"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01213",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read at the cited lines from the repository at libraryCommit with git show; sha256 matches the ledger row",
+    "L570 now reads '#521 & #524 subsequently merged on repo main@7e14a152 per C06.1, outside LIB-01213' (HOLD fix applied by citing the record and marking it as outside the source). Merge commits 20405e4e2 (#521, FU-S3-02) and 7e14a152b (#524, FU-S3-03) are at libraryCommit."
+   ],
+   "path": "docs/reconstruction/sweep-checkpoints/step-3.md",
+   "sha256": "1c39986879696085b315c3745705f767a2ebc8b5c79bdecd93d1565ec6a959b9",
+   "bytes": 28278,
+   "sections": [
+    "C06.21"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [
+  "L570 gives '#521 & #524' after naming only FU-S3-02; #524 is FU-S3-03 (the Sales e2e reads). True as a pair, could name both packets.",
+  "Six other C06 rows held in earlier reviews (LIB-01171, 01172, 01178, 01180, 01181, 01184; C06-9 to C06-12) are not in this request and stay DRAFTED."
+ ],
+ "notVerified": [
+  "Sources were read at the cited lines, not again in full; the full reads are in the prior reviews.",
+  "Figures established in the prior reviews (for example 115 controller classes, 8 mutation rounds) were not recounted."
+ ],
+ "method": "Confirmation review by an unattended scheduled run (20261209T224100Z). Each held finding from the prior reviews was compared with the repaired chapter line at the branch head (commit 6a35b49e0 repaired it; the chapter is unchanged since) and with the source at libraryCommit (git show; sha256 checked against the ledger). Pull request facts were read from the GitHub REST API and the merge commits at libraryCommit.",
+ "notes": "Ledger rows for the 13 passing IDs set to ABSORBED, reviewedBy Claude, chapterRevision C06-r6. LIB-01209 stays DRAFTED: one sentence to re-order."
+}
