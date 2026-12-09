@@ -1261,6 +1261,20 @@ def t_v214_malformed_bookkeeping(d):
     ok = x["rejectedAt"] is None and y["rejectedAt"] == 0 and z["rejectedAt"] == 0
     return ok, f"emergency with malformed counter and log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); other op refuses scalar parent: {y['rejectedAt'] == 0} ({y.get('why')}); other op refuses non-numeric counter: {z['rejectedAt'] == 0}"
 
+@case("D11_ANYTIME_NARROW: an 'any time' op limited to some open statuses fails a new payload (ChatGPT A010, D001 consent withdrawal)")
+def t_d11_anytime_narrow(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import depth_check as dc
+    ops = [{"id": "OP1", "actor": "aide", "verb": "update", "object": "visit started", "pre": [{"path": "v.status", "eq": "NEW"}], "guards": [], "post": [{"path": "v.status", "set": "A"}]},
+           {"id": "OP2", "actor": "aide", "verb": "update", "object": "measured", "pre": [{"path": "v.status", "eq": "A"}], "guards": [], "post": [{"path": "v.status", "set": "B"}]},
+           {"id": "OP3", "actor": "aide", "verb": "update", "object": "closed", "pre": [{"path": "v.status", "in": ["A", "B"]}], "guards": [], "post": [{"path": "v.status", "set": "CLOSED"}]},
+           {"id": "OPW", "actor": "aide", "verb": "escalate", "object": "consent withdrawn: client may withdraw at any time, stop at once", "pre": [{"path": "v.status", "in": ["A"]}], "guards": [], "post": [{"path": "v.ok", "set": False}]}]
+    bad = [f for f in dc.lint_d11({"occupationId": "T", "depth": {"operations": ops}}) if f[0] == "D11_ANYTIME_NARROW"]
+    ops[3]["pre"] = [{"path": "v.status", "ne": "CLOSED"}]
+    good = [f for f in dc.lint_d11({"occupationId": "T", "depth": {"operations": ops}}) if f[0] == "D11_ANYTIME_NARROW"]
+    ok = len(bad) == 1 and bad[0][1] == "OPW" and "B" in bad[0][2] and not good
+    return ok, f"narrow flagged: {[b[1] for b in bad]}; ne CLOSED clean: {not good}"
+
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):
     rec = deep_record()

@@ -40,6 +40,8 @@ Code checks per record (judgement on quality is the reviewer's job):
                  between two person ids. Escape: depth.lintWaivers [{rule, op, kl, reason}] where kl is a
                  depth.knownLimitations id whose text names the op (or the rule); unused or invalid waivers fail.
  D12 batch size  (LC-D20d) at most 2 records per payload.
+ D11_ANYTIME_NARROW (ChatGPT A010): an op whose text says "any time"/"at once"/"immediately"/"whenever" but whose status
+                precondition omits an open status. Gating from 2026-12-09T10:30:00Z.
  D11 and D12 fail only payloads with timestampUtc >= 2026-12-09T05:00:00Z (or no readable timestamp); for older
  payloads, which are already under review, the findings print as WARN.
 """
@@ -321,7 +323,12 @@ def rest(r, d):
 # older payloads (already under review) get the same findings printed as WARN and are not failed retroactively.
 GATE_FROM = "2026-12-09T05:00:00Z"
 MAX_RECORDS = 2
-D11_RULES = ("D11_EMERGENCY_GATED", "D11_NO_EMERGENCY_OP", "D11_SELF_DEALING", "D11_SUBJECT_UNBOUND")
+D11_RULES = ("D11_EMERGENCY_GATED", "D11_NO_EMERGENCY_OP", "D11_SELF_DEALING", "D11_SUBJECT_UNBOUND", "D11_ANYTIME_NARROW")
+# D11_ANYTIME_NARROW (ChatGPT CG-AUDIT D001-r10, reversal A010): an op that says it may happen "at any time" (consent
+# withdrawal, refusal, stop, complaint) but whose status precondition lists only some open statuses. Gating for payloads
+# stamped at or after ANYTIME_FROM; earlier payloads get it as a warning.
+ANYTIME_FROM = "2026-12-09T10:30:00Z"
+ANYTIME = _re.compile(r"(any ?time|at once|immediately|whenever)", _re.I)
 TERMINAL = {"CLOSED", "CANCELLED", "CANCELED", "DONE", "COMPLETED", "COMPLETE", "ARCHIVED", "WITHDRAWN", "DISCHARGED",
             "FILED", "ENDED", "TERMINATED", "VOID", "VOIDED"}
 EMERG_RECIP = _re.compile(r"(emergency services|emergency number|\b(911|990|999|112)\b|ambulance|\bEMS\b|fire (service|brigade|department)|police)", _re.I)
@@ -496,6 +503,27 @@ def lint_d11(r):
     elif physical or clinical:
         why = (f"physical ops {physical[:4]}" if physical else "") + (" clinical content" if clinical else "")
         out.append(("D11_NO_EMERGENCY_OP", None, f"{why.strip()} but no operation calls emergency services"))
+    # D11_ANYTIME_NARROW: open statuses of a status path = statuses some op sets, minus terminal ones and those no op leaves
+    sets, froms = {}, {}
+    for o in ops:
+        for c in o.get("post") or []:
+            if isinstance(c, dict) and isinstance(c.get("set"), str) and str(c.get("path", "")).endswith("status"):
+                sets.setdefault(c["path"], set()).add(c["set"])
+        for c in o.get("pre") or []:
+            if isinstance(c, dict) and str(c.get("path", "")).endswith("status"):
+                v = c.get("in") if "in" in c else ([c["eq"]] if "eq" in c else [])
+                if isinstance(v, list):
+                    froms.setdefault(c["path"], set()).update(x for x in v if isinstance(x, str))
+    for o in ops:
+        text = " ".join(str(o.get(k, "")) for k in ("verb", "object", "name", "description", "notes", "text"))
+        if not ANYTIME.search(text):
+            continue
+        for c in o.get("pre") or []:
+            if isinstance(c, dict) and "in" in c and isinstance(c["in"], list) and str(c.get("path", "")).endswith("status"):
+                open_ = {x for x in sets.get(c["path"], set()) if x not in TERMINAL and x in froms.get(c["path"], set())}
+                missing = sorted(open_ - set(c["in"]))
+                if missing:
+                    out.append(("D11_ANYTIME_NARROW", o.get("id"), f"{o.get('verb')} {o.get('object', '')!s:.40} reads as allowed at any time but {c['path']} in {c['in']} leaves out open statuses {missing}; use {c['path']} ne <terminal> (other preconditions still apply) or declare it"))
     # field inventory: every state path seen in ops and scenario states
     fields = set()
     for o in ops:
@@ -566,14 +594,14 @@ def apply_waivers(r, findings):
     return left, used, errs
 
 
-def gated(p):
-    """D11/D12 bind payloads stamped at or after GATE_FROM; a payload with no readable timestamp is treated as new."""
+def gated(p, since=None):
+    """D11/D12 bind payloads stamped at or after GATE_FROM (or `since`); a payload with no readable timestamp is new."""
     from datetime import datetime
     try:
         t = datetime.strptime(str(p.get("timestampUtc")), "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         return True
-    return t >= datetime.strptime(GATE_FROM, "%Y-%m-%dT%H:%M:%SZ")
+    return t >= datetime.strptime(since or GATE_FROM, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def check_ex(path):
@@ -596,8 +624,10 @@ def check_ex(path):
         errs += check_record(r, journeys)
         left, n, werr = apply_waivers(r, lint_d11(r))
         waived += n
-        lines = [f"{r.get('occupationId', '?')} {rule} {op + ' ' if op else ''}{msg}" for rule, op, msg in left] + werr
+        ga = gated(p, ANYTIME_FROM)
+        lines = [f"{r.get('occupationId', '?')} {rule} {op + ' ' if op else ''}{msg}" for rule, op, msg in left if rule != "D11_ANYTIME_NARROW"] + werr
         (errs if g else warns).extend(lines)
+        (errs if ga else warns).extend(f"{r.get('occupationId', '?')} {rule} {op} {msg}" for rule, op, msg in left if rule == "D11_ANYTIME_NARROW")
     return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g}
 
 
