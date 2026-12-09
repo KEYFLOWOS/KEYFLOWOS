@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.8"
+ENGINE = "kwm-engine-v2.9"
 
 
 class Reject(Exception):
@@ -283,7 +283,7 @@ def execute(record, sc):
         op = ops.get(ev.get("op"))
         try:
             if "at" in ev:
-                if not isinstance(ev["at"], (int, float)) or isinstance(ev["at"], bool) or ev["at"] < out.get("_clock", 0):
+                if not isinstance(ev["at"], (int, float)) or isinstance(ev["at"], bool) or not math.isfinite(ev["at"]) or ev["at"] < out.get("_clock", 0):
                     raise Reject("PARAM", f"event time {ev.get('at')!r} is not a number moving forward")
                 out["_clock"] = ev["at"]
             if not op:
