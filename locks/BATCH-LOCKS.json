@@ -9,20 +9,6 @@
    "expiresUtc": "2026-12-09T12:21:13Z",
    "token": 1
   },
-  "D107": {
-   "holder": "live",
-   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
-   "sinceUtc": "2026-12-09T18:37:51Z",
-   "expiresUtc": "2026-12-09T20:49:03Z",
-   "token": 1
-  },
-  "D109": {
-   "holder": "live",
-   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
-   "sinceUtc": "2026-12-09T18:36:07Z",
-   "expiresUtc": "2026-12-09T20:49:03Z",
-   "token": 2
-  },
   "D111": {
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
