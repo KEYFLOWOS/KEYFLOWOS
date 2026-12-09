@@ -250,9 +250,12 @@
     "tools/depth_check.py",
     "tests/test_orchestration.py",
     "authoring/ATTACKER_BRIEF.md",
-    "runbooks/RUNBOOK-Claude.md"
+    "runbooks/RUNBOOK-Claude.md",
+    "tools/control_corpus.py",
+    "tools/pre_attack.py",
+    "corpus/CONTROL-CORPUS.json"
    ],
-   "note": "LC-D31a: D13 repeat-mistake lints in depth_check (D13_EMERGENCY_ROSTER_GATED, D13_CARE_AFTER_CLOSE, D13_REFUSAL_NOT_REMEMBERED, D13_REFUSED_TASK_UNGUARDED, D13_ABSENT_ACTOR, D13_SETUP_UNBOUNDED, D13_SELF_ATTESTED_IDENTITY) fail payloads stamped from 2026-12-10T00:00:00Z (WARN before), waivable only through depth.lintWaivers tied to a KL; tests 'D13_*' and 'LC-D31a gate'. LC-D31c: D14_OPS_CAP, at most 40 ops per record for batches D114 onward stamped from the same gate (test 'LC-D31c D14_OPS_CAP'). LC-D31d: packages of 3-4 ready batches, a held batch waits at most about 1 hour (runbook only, no ship.py change). LC-D31b (shared control corpus) is enforced by the corpus tooling listed alongside when it lands."
+   "note": "LC-D31a: D13 repeat-mistake lints in depth_check (D13_EMERGENCY_ROSTER_GATED, D13_CARE_AFTER_CLOSE, D13_REFUSAL_NOT_REMEMBERED, D13_REFUSED_TASK_UNGUARDED, D13_ABSENT_ACTOR, D13_SETUP_UNBOUNDED, D13_SELF_ATTESTED_IDENTITY) fail payloads stamped from 2026-12-10T00:00:00Z (WARN before), waivable only through depth.lintWaivers tied to a KL; tests 'D13_*' and 'LC-D31a gate'. LC-D31c: D14_OPS_CAP, at most 40 ops per record for batches D114 onward stamped from the same gate (test 'LC-D31c D14_OPS_CAP'). LC-D31d: packages of 3-4 ready batches, a held batch waits at most about 1 hour (runbook only, no ship.py change). LC-D31b (shared control corpus): tools/control_corpus.py build extracts every attacker audit and peer (AG, CG, tests/fixtures) control into corpus/CONTROL-CORPUS.json. It deduplicates, is deterministic, classifies each control by defect class, and keeps findings, severe controls and held controls that pin an important guard. control_corpus.py probe replays a new payload against class-based probes mapped onto its own ops, and replays the occupation's newest-round corpus findings verbatim. tools/pre_attack.py (depth_check + probe) exits non-zero on any unsafe-accept or liveness block not covered by a depth.corpusWaivers KL waiver; critical hits are never waivable. ATTACKER_BRIEF and RUNBOOK-Claude say authors run pre_attack before requesting an attack round. Tests 'LC-D31b: ...'."
   }
  }
 }

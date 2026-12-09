@@ -44,6 +44,13 @@ format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as ev
   A D13 finding waived through `lintWaivers` points at a declared gap. Test that it behaves as declared (AC11).
   Batches D114 onward are core versions (LC-D31c, at most 40 ops per record). Still attack every O*NET task they
   cover.
+- The author's `tools/pre_attack.py` result (LC-D31b). Authors run pre_attack before requesting an attack round, and
+  a batch reaches you only with PRE_ATTACK_OK. That means depth_check passed and the payload was replayed against the
+  shared control corpus `corpus/CONTROL-CORPUS.json` (every earlier attacker and reviewer control) with no unwaived
+  unsafe-accept or liveness block. The probes are class-based mappings of past attacks: emergency gating, withdrawal,
+  refusal, post-close, self-dealing, laundering, absent actor, set-up bounds, proxy identity, critical value and
+  closure. They are a floor. Read the result's `skipped` list (classes it could not map) and its `corpusWaivers`, and
+  attack those first.
 - The fixed checklist `schemas/attack-checklist.json` (AC01 to AC11).
 
 ## What to do

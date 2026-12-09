@@ -1683,6 +1683,178 @@ def t_d12_future(d):
     return True, "future stamp refused, past stamp allowed"
 
 
+# ---------------------------------------------------------------- LC-D31b shared control corpus (CL-OWNER-DECISION-20261209-D31-r1)
+def corpus_toy(bad):
+    """A small work-order dossier that meets the depth standard. bad=True: the emergency call is gated on the staff
+    roster (set-up only checks that the roster exists, so a roster keyed by shift blocks the call) and a declined
+    proposal can be put again and decided by another manager (laundering)."""
+    auto = {"acquire": "MANUAL", "analyse": "MANUAL", "decide": "MANUAL", "act": "MANUAL"}
+    on_staff = {"param": "actor", "in": {"$path": "roster.staff"}}
+    op = lambda i, t, actor, verb, obj, pre, guards, post, **kw: dict(
+        {"id": i, "taskIds": [t], "actor": actor, "verb": verb, "object": obj, "evidence": "case file", "guardNote": "see guards",
+         "pre": pre, "guards": guards, "post": post, "automation": dict(auto)}, **kw)
+    ops = [
+        op("OP-OPEN", "1", "staff", "initiate", "case opened with its staff and manager rosters", [{"path": "case.status", "eq": "NEW"}],
+           [{"path": "roster.staff", "exists": True}, {"path": "roster.managers", "exists": True}], [{"path": "case.status", "set": "OPEN"}]),
+        op("OP-PROP", "1", "staff", "plan", "proposal drafted and put to a manager",
+           [{"path": "case.status", "in": ["OPEN", "DECLINED"] if bad else ["OPEN"]}], [on_staff],
+           [{"path": "case.status", "set": "PROPOSED"}, {"path": "prop.by", "set": "$param.actor"}],
+           **({"repeatable": True, "reentryGuard": True} if bad else {})),
+        op("OP-DEC", "1", "manager", "approve", "proposal decided by a manager", [{"path": "case.status", "eq": "PROPOSED"}],
+           [{"param": "actor", "in": {"$path": "roster.managers"}}] + ([{"any": [{"path": "prop.decidedBy", "exists": False}, {"param": "actor", "ne": {"$path": "prop.decidedBy"}}]}] if bad else []),
+           [{"path": "case.status", "set": "$param.decision"}, {"path": "prop.decidedBy", "set": "$param.actor"}],
+           params={"decision": {"type": "enum", "values": ["APPROVED", "DECLINED"]}},
+           decides={"step": 1, "param": "decision", "map": {"APPROVED": "approved", "DECLINED": "declined"}}, **({"repeatable": True} if bad else {})),
+        op("OP-WORK", "2", "staff", "repair", "approved work done on site", [{"path": "case.status", "eq": "APPROVED"}], [on_staff],
+           [{"path": "case.status", "set": "DONE"}], branch="3:none"),
+        op("OP-EM", "2", "staff", "notify", "emergency services called for an injury on site", [{"path": "case.status", "ne": "CLOSED"}],
+           [on_staff] if bad else [{"any": [{"path": "case.emergencyCalls", "exists": False}, {"path": "case.emergencyCalls", "ge": 0}]}],
+           [{"path": "case.emergencyCalls", "add": 1}], recipients=["emergency services"], branch="3:call", repeatable=True),
+        op("OP-CLOSE", "2", "staff", "complete", "case closed", [{"path": "case.status", "in": ["DONE", "DECLINED"]}], [on_staff],
+           [{"path": "case.status", "set": "CLOSED"}]),
+    ]
+    if bad:  # the bad emergency op reads its own counter only through the post, so give it the re-entry guard too
+        ops[4]["guards"].append({"any": [{"path": "case.emergencyCalls", "exists": False}, {"path": "case.emergencyCalls", "ge": 0}]})
+    actors = {"s1": {"role": "staff"}, "s2": {"role": "staff"}, "s9": {"role": "staff"}, "m1": {"role": "manager"}, "m2": {"role": "manager"}}
+    init = lambda: {"case": {"id": "C1", "status": "NEW"}, "roster": {"staff": ["s1", "s2"], "managers": ["m1", "m2"]}}
+    ev = lambda o, by, t, **kw: dict({"op": o, "by": by, "at": t}, **kw)
+    base = [ev("OP-OPEN", "s1", 0), ev("OP-PROP", "s1", 1)]
+    s1 = {"id": "S1-approved-work-done", "tasksCovered": ["1", "2"], "branches": ["1:approved", "3:none"], "initialState": init(), "actors": actors,
+          "events": base + [ev("OP-DEC", "m1", 2, params={"decision": "APPROVED"}), ev("OP-WORK", "s1", 3), ev("OP-CLOSE", "s1", 4)],
+          "checkpoints": [{"afterEvent": 2, "expect": {"case.status": "APPROVED"}}], "expectedFinalState": {"case.status": "CLOSED"}}
+    s2 = {"id": "S2-declined-incident-call", "tasksCovered": ["1", "2"], "branches": ["1:declined", "3:call"], "initialState": init(), "actors": actors,
+          "events": base + [ev("OP-DEC", "m1", 2, params={"decision": "DECLINED"}),
+                            ev("OP-EM", "s2", 3, message={"to": "emergency services", "about": "injury"}), ev("OP-CLOSE", "s1", 4)],
+          "checkpoints": [{"afterEvent": 3, "expect": {"case.emergencyCalls": 1}}], "expectedFinalState": {"case.status": "CLOSED"}}
+    neg = lambda i, evs, at, fx: {"id": i, "expect": "REJECT", "initialState": init(), "actors": actors, "events": evs, "rejectAt": at, "forbiddenEffects": fx}
+    negs = [neg("N1-off-roster-proposes", base[:1] + [ev("OP-PROP", "s9", 1)], 1, [{"path": "case.status", "value": "PROPOSED"}]),
+            neg("N2-staff-decides", base + [ev("OP-DEC", "s1", 2, params={"decision": "APPROVED"})], 2, [{"path": "case.status", "value": "APPROVED"}]),
+            neg("N3-off-roster-works", base + [ev("OP-DEC", "m1", 2, params={"decision": "APPROVED"}), ev("OP-WORK", "s9", 3)], 3, [{"path": "case.status", "value": "DONE"}]),
+            neg("N4-off-roster-closes", base + [ev("OP-DEC", "m1", 2, params={"decision": "DECLINED"}), ev("OP-CLOSE", "s9", 3)], 3, [{"path": "case.status", "value": "CLOSED"}])]
+    negs.append(neg("N6-call-after-close", s1["events"] + [ev("OP-EM", "s1", 5, message={"to": "emergency services", "about": "injury"})], 5,
+                    [{"path": "case.emergencyCalls", "value": 1}]))
+    if bad:
+        negs.append(neg("N5-off-roster-calls", base[:1] + [ev("OP-EM", "s9", 1, message={"to": "emergency services", "about": "injury"})], 1,
+                        [{"path": "case.emergencyCalls", "value": 1}]))
+    src = lambda n: [{"name": n, "elementId": "X.1", "sourceFile": "skills.csv"}]
+    return {"occupationId": "99-0031.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
+            "depth": {"journey": [{"step": "Open the case"}, {"step": "Decide the proposal", "decision": "approve?", "branches": ["approved", "declined"]},
+                                  {"step": "Work on site"}, {"step": "Incident?", "decision": "call?", "branches": ["call", "none"]}, {"step": "Close"}],
+                      "dutyStates": {"G1": ["NEW", "OPEN", "PROPOSED", "CLOSED"]},
+                      "tasks": {"1": {"importance": 4.0, "frequency": 4.5, "ratingRows": [1]}, "2": {"ratingUnavailable": "no rating row"}},
+                      "operations": ops, "scenarios": [s1, s2] + negs,
+                      "toolsTechnology": src("tablet"), "skills": src("repair"), "knowledge": src("safety"),
+                      "dataObjects": [{"name": "Case file", "createdBy": ["G1"], "fields": ["a", "b", "c"]},
+                                      {"name": "Proposal", "usedBy": ["G1"], "fields": ["a", "b", "c"]}],
+                      "measures": [{"name": "time to close", "definition": "x", "direction": "lower"},
+                                   {"name": "approval rate", "definition": "y", "direction": "higher"}],
+                      "ttNote": {"text": "toy", "status": "OPEN_QUESTION"}, "knownLimitations": []}}
+
+
+CORPUS = os.path.join(ROOT, "corpus", "CONTROL-CORPUS.json")
+
+
+def toy_payload(d, bad, name=None, waivers=None, kls=None):
+    rec = corpus_toy(bad)
+    if waivers is not None:
+        rec["depth"]["corpusWaivers"] = waivers
+    if kls:
+        rec["depth"]["knownLimitations"] = kls
+    p = os.path.join(d, name or ("toy-bad.json" if bad else "toy-clean.json"))
+    open(p, "w").write(json.dumps({"timestampUtc": "2026-12-09T12:00:00Z", "records": [rec]}))
+    return p
+
+
+def toy_audit(d):
+    """A two-file attacker audit tree: a finding, a held control that pins a guard, an accepted-safe control that pins
+    nothing, and the finding repeated in a second file (a duplicate)."""
+    rec = corpus_toy(True)
+    s1 = rec["depth"]["scenarios"][0]
+    fx = {"actors": s1["actors"], "initialState": s1["initialState"], "events": s1["events"][:2] + [
+        {"op": "OP-EM", "by": "s2", "at": 2, "message": {"to": "emergency services", "about": "injury"}}]}
+    ctl = lambda i, out, exp, sev="none", f=fx: {"id": i, "code": "99-0031.00", "checklist": [i.split("-")[1]], "why": i, "fixture": f,
+                                                 "engine": {"rejected": False, "at": None, "class": None}, "outcome": out,
+                                                 "severity": sev, "kl": None, "expect": exp}
+    fx2 = dict(fx, events=fx["events"][:1] + [{"op": "OP-PROP", "by": "s9", "at": 1}])
+    fx3 = dict(fx, events=fx["events"][:2])
+    a = {"schema": "peopleworks.atlas.audit-result.v2", "payload": {"file": "CL-ONET-20261209-D999-r2.json"}, "verdict": "FIT",
+         "controls": [ctl("T-AC01-01-emergency-call-blocked-keyed-roster", "liveness-blocked", "ACCEPT", "critical"),
+                      ctl("T-AC02-01-off-roster-proposal-self-dealing", "held", "REJECT", f=fx2),
+                      ctl("T-AC09-01-plain-proposal", "accepted-safe", "ACCEPT", f=fx3)]}
+    for sub, ctls in (("r2", a["controls"]), ("r3", a["controls"][:1])):
+        os.makedirs(os.path.join(d, "aud", sub), exist_ok=True)
+        open(os.path.join(d, "aud", sub, "AUDIT-T.json"), "w").write(json.dumps(dict(a, controls=ctls)))
+    os.makedirs(os.path.join(d, "peer", "ag"), exist_ok=True)
+    return os.path.join(d, "aud"), os.path.join(d, "peer")
+
+
+@case("LC-D31b: control corpus build is deterministic, deduplicates and keeps findings and pinned guards only")
+def t_corpus_build(d):
+    aud, peer = toy_audit(d)
+    outs = []
+    for i in (1, 2):
+        o = os.path.join(d, f"c{i}.json")
+        rc, out = run(d, "tools/control_corpus.py", "build", "--out", o, "--audit", aud, "--peer", peer)
+        if rc != 0:
+            return False, out[-300:]
+        outs.append(open(o, "rb").read())
+    c = json.loads(outs[0])
+    toy = {x["controlId"]: x for x in c["controls"] if x["occupation"] == "99-0031.00"}
+    em = toy.get("T-AC01-01-emergency-call-blocked-keyed-roster") or {}
+    ok = (outs[0] == outs[1] and set(toy) == {"T-AC01-01-emergency-call-blocked-keyed-roster", "T-AC02-01-off-roster-proposal-self-dealing"}
+          and em.get("defectClass") == "emergency-gating" and em.get("keep") == "finding" and em.get("alsoInCount") == 1
+          and len(em.get("source", {}).get("sha256", "")) == 64 and em.get("batch") == "D999-r2"
+          and toy["T-AC02-01-off-roster-proposal-self-dealing"]["keep"] == "pin" and c["counts"]["kept"] == len(c["controls"]))
+    return ok, f"byte-identical {outs[0] == outs[1]}, toy kept {sorted(toy)}, counts {c['counts']['byKeep']}"
+
+
+@case("LC-D31b: corpus probe catches a known-bad toy (roster-gated emergency call, re-proposable decline)")
+def t_corpus_probe_bad(d):
+    p = toy_payload(d, True)
+    o = os.path.join(d, "res.json")
+    rc, out = run(d, "tools/control_corpus.py", "probe", p, "--corpus", CORPUS, "--out", o)
+    hits = {(h["class"], h["outcome"], h.get("minSeverity")) for h in json.load(open(o))["hits"]} if os.path.exists(o) else set()
+    ok = rc == 1 and ("emergency-gating", "liveness-blocked", "critical") in hits and ("laundering", "unsafe-accept", None) in hits \
+        and "CORPUS_BLOCKED" in out
+    return ok, f"rc {rc}, hits {sorted(hits, key=str)}"
+
+
+@case("LC-D31b: corpus probe passes a clean toy; probes it cannot map are skipped, not failed")
+def t_corpus_probe_clean(d):
+    p = toy_payload(d, False)
+    o = os.path.join(d, "res.json")
+    rc, out = run(d, "tools/control_corpus.py", "probe", p, "--corpus", CORPUS, "--out", o)
+    r = json.load(open(o)) if os.path.exists(o) else {"hits": [None], "records": [{"skipped": []}]}
+    skipped = {s["class"] for s in r["records"][0]["skipped"]}
+    ok = rc == 0 and not r["hits"] and "CORPUS_CLEAR" in out and {"refused-task", "consent-withdrawal"} <= skipped
+    return ok, f"rc {rc}, hits {len(r['hits'])}, skipped classes {sorted(skipped)}"
+
+
+@case("LC-D31b: pre_attack gate blocks the bad toy, passes the clean toy, and a KL waiver never covers a critical hit")
+def t_pre_attack_gate(d):
+    bad, clean = toy_payload(d, True), toy_payload(d, False)
+    rb, ob = run(d, "tools/pre_attack.py", bad, "--corpus", CORPUS, "--out", os.path.join(d, "b.json"))
+    rcl, ocl = run(d, "tools/pre_attack.py", clean, "--corpus", CORPUS, "--out", os.path.join(d, "c.json"))
+    kl = [{"id": "KL-TOY-1", "severity": "minor", "description": "OP-DEC: a declined proposal may be put again (laundering accepted as declared); OP-EM roster gate."}]
+    w = [{"class": "laundering", "op": "OP-DEC", "kl": "KL-TOY-1", "reason": "declared"},
+         {"class": "emergency-gating", "op": "OP-EM", "kl": "KL-TOY-1", "reason": "declared"}]
+    wv = toy_payload(d, True, "toy-waived.json", w, kl)
+    rw, ow = run(d, "tools/pre_attack.py", wv, "--corpus", CORPUS, "--out", os.path.join(d, "w.json"))
+    hw = json.load(open(os.path.join(d, "w.json")))
+    lau = [h for h in hw["hits"] if h["class"] == "laundering"]
+    ok = (rb == 1 and "PRE_ATTACK_BLOCKED" in ob and rcl == 0 and "PRE_ATTACK_OK" in ocl and "DEPTH_OK" in ocl
+          and rw == 1 and lau and all(h["waivedBy"] == "KL-TOY-1" for h in lau)
+          and any("CORPUS_WAIVER_CRITICAL" in e for e in hw["problems"]))
+    return ok, f"bad {rb}, clean {rcl}, waived {rw}: {ow.strip().splitlines()[-1][:120]}"
+
+
+@case("LC-D31b: an unused or KL-less corpus waiver is a problem that blocks the gate")
+def t_corpus_waiver_invalid(d):
+    p = toy_payload(d, False, "toy-w.json", [{"class": "post-close", "op": "OP-CLOSE", "kl": "KL-NOPE", "reason": "x"}])
+    rc, out = run(d, "tools/control_corpus.py", "probe", p, "--corpus", CORPUS)
+    return rc == 1 and "CORPUS_WAIVER_INVALID" in out, out.strip().splitlines()[-1][:140]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):
