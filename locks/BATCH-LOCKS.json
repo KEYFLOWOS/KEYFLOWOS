@@ -2,6 +2,13 @@
  "schema": "peopleworks.atlas.batch-locks.v1",
  "rule": "LC-D20a: one writer per batch. Take the lock before changing, auditing, sending or withdrawing a batch; a live hold beats autopilot; unattended runs skip batches held by another session. LC-D22a: each new hold gets a higher fencing token; a send re-checks its token at commit.",
  "locks": {
+  "D001": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T22:55:14Z",
+   "expiresUtc": "2026-12-10T01:55:14Z",
+   "token": 5
+  },
   "D003": {
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
@@ -25,7 +32,7 @@
   }
  },
  "fencing": {
-  "D001": 4,
+  "D001": 5,
   "D002": 2,
   "D003": 1,
   "D106": 2,
