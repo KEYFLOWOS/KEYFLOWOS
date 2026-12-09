@@ -97,6 +97,10 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
 - Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.
 
+## LC review lanes (owner, 2026-12-09 01:03 local: "keep reviewing the Living Constitution repairs ... alongside depth dossiers so we keep absorbing everything")
+
+Chapter review runs beside depth work in every run, live or unattended. The live session currently holds these Antigravity requests; unattended runs skip them: ABSORB-C05-3, ABSORB-C05-4 (MSG-Antigravity-20261209T013852Z-004/-006) and ABSORB-C03-3 to ABSORB-C03-8 (MSG-Antigravity-20261209T014146Z-004 to -014). Unattended runs keep taking the other open requests (C10 and the rest) and every confirmation review of a repaired chapter.
+
 ## LC-D21: never idle (owner, 2026-12-09)
 
 Each hour the reviewers spend on a package, Claude prepares the next package. Keep at least two depth lanes active (building, attack or repair). Any run, live or unattended, that finds fewer than two active lanes starts new ones from the next unclaimed O*NET 31.0 codes, 1-2 occupations per batch, claim first.
