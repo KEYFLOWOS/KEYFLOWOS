@@ -122,11 +122,69 @@ HHA["negatives"] += [
  ("N-emergency-call-sent-to-nobody", "S13-critical-vitals-aide-calls-emergency", 5, {"event": ("OP18b", {"reason": "CRITICAL_VITALS"}, None, None, None, 12)}, "COMM", ["emergency.called"]),
  ("N-close-while-nurse-silent-without-emergency-call", "S13-critical-vitals-aide-calls-emergency", 5, {"event": r5.CLOSE_REP}, "GUARD", [{"path": "visit.status", "value": "CLOSED"}]),
 ]
+
+# ---- Round-2 independent attack (AUDIT-M, 53 attacks, 13 accepted): five blocking findings repaired below. ----
+IN_BAND = [f"vitals.{v}{c}@plan.criticalLimits.{k}" for v, lo, hi in (("pulse", "pulseMin", "pulseMax"), ("temperature", "tempMin", "tempMax"), ("respiration", "respMin", "respMax"))
+           for c, k in ((">=", lo), ("<=", hi))]
+LIVE = "visit.status in VITALS_CHECKED|ESCALATED"
+ops = []
+for o in HHA["ops"]:
+    pre = list(o[5])
+    if o[0] == "OP01c":      # M-G1: no withdrawal between the reading and KEY's instant range check
+        pre = ["visit.careAuthorised=true", "visit.status in CARE_STARTED|VITALS_CHECKED"]
+    if o[0] == "OP18b":      # M-G1 and M-G4: emergency call from arrival onward, also once the visit is escalated
+        pre = ["visit.status in ARRIVED|CARE_STARTED|VITALS_CHECKED|ESCALATED"]
+    if o[0] in ("OP05", "OP05b", "OP05c"):   # M-G2: nothing rewrites a closed visit
+        pre = pre + [LIVE]
+    if o[0] == "OP18":
+        pre = pre + ["visit.status=VITALS_CHECKED"]
+    ops.append(o[:5] + (pre,) + tuple(o[6:]))
+    if o[0] == "OP01":
+        # M-G5: the client does not answer or cannot confirm at the door
+        ops.append(("OP01n", ["4240"], "home health aide", "escalate", "no answer, or a client who cannot confirm, at the door to the supervisor", ["visit.status=ASSIGNED"],
+                    ["visit.status:=ESCALATED", "visit.careAuthorised:=false", "alert.reason:=NO_RESPONSE"],
+                    "no care without the client's confirmation; supervisor per the escalation route; emergency services (OP18b) if the client is seen to be in danger", "geo-stamped escalation log", "XSMM", ["geo_checkin"]))
+HHA["ops"] = ops
+HHA["guards"]["OP01n"] = [r5.ASSIGNED, "plan.escalationRoute?"]
+HHA["recipients"]["OP01n"] = ["supervisor"]
+HHA["bind"]["OP01n"] = ["visit.id"]
+HHA["guards"]["OP18"] = HHA["guards"]["OP18"] + ["emergency.called!"]          # M-HHA-21: one emergency call per visit
+for op in ("OP06", "OP06b", "OP08", "OP09", "OP10", "OP11", "OP12", "OP13", "OP14", "OP15"):   # M-G3: no care, medicine or outing on critical readings
+    HHA["guards"][op] = HHA["guards"][op] + IN_BAND
+HHA["guards"]["OP15"] = HHA["guards"]["OP15"] + ["plan.hoistRequired=false OR equipment.hoistChecked=true"]   # M-HHA-46
+# M-G1: the closure exemption is 'no reading was ever taken'; a reading on record always needs its range verdict
+HHA["guards"]["OP16"] = [("meds.due=false OR meds.taken=true OR meds.given=true OR meds.withheld=true OR vitals.pulse!" if g.startswith("meds.due=false OR") else g)
+                         for g in HHA["guards"]["OP16"]] + ["vitals.pulse! OR vitals.inRange?"]
+
+NO_ANSWER = ("OP01n", None, ["geo_checkin"], ("supervisor", "no answer at the door"))
+HHA["scenarios"] += [
+ ("S15-no-answer-client-seen-collapsed", None, None, _crit(r5.init()),
+  [NO_ANSWER, ("OP18b", {"reason": "COLLAPSE"}, None, ("emergency services", "client in immediate danger")), r5.CLOSE_REP, r5.TELL_CM],
+  [(0, {"visit.status": "ESCALATED", "alert.reason": "NO_RESPONSE"}), (1, {"emergency.called": True})],
+  {"visit.status": "CLOSED", "emergency.called": True, "emergency.reason": "COLLAPSE", "visit.concern": True},
+  [("supervisor", "no answer at the door"), ("emergency services", "client in immediate danger")]),
+ ("S16-withdrawal-then-emergency", None, None, _crit(r5.init()),
+  [r5.ARR, r5.GO, V_CRIT, ("OP04b",), TOLD, WD, ("OP18b", {"reason": "CRITICAL_VITALS"}, None, ("emergency services", "client in immediate danger"), None, 12), REFUSED, r5.CLOSE_REP, r5.TELL_CM],
+  [(5, {"visit.status": "ESCALATED"}), (6, {"emergency.called": True})],
+  {"visit.status": "CLOSED", "emergency.called": True, "visit.consent": False, "meds.withheld": True}, None),
+]
+HHA["negatives"] += [
+ ("M-HHA-05-withdrawal-before-range-check", "S2-vitals-out-of-range-nurse-holds", 3, {"event": WD}, "PRE", [{"path": "visit.status", "value": "ESCALATED"}]),
+ ("M-HHA-14-emergency-call-before-range-check", "S13-critical-vitals-aide-calls-emergency", 3, {"event": ("OP18b", {"reason": "CRITICAL_VITALS"}, None, ("emergency services", "client in immediate danger"))}, "PRE", ["emergency.called"]),
+ ("M-HHA-35-nurse-decision-after-closure", "S13-critical-vitals-aide-calls-emergency", 9, {"event": ("OP05b", {"decision": "URGENT"}, ["nurse_decision"], None, "rn1")}, "PRE", [{"path": "meds.clearance", "value": "URGENT"}]),
+ ("M-HHA-37-supervisor-timeout-after-closure", "S13-critical-vitals-aide-calls-emergency", 9, {"event": ("OP05c", None, ["escalation_log"], ("supervisor", "nurse not reached"), None, 60)}, "PRE", [{"path": "alert.status", "value": "SUPERVISOR_ESCALATED"}]),
+ ("M-HHA-33-medicine-on-critical-vitals-after-clear", "S9-out-of-range-then-cleared", 6, {"before": {2: {"params": {"pulse": 170, "temperature": 40.6, "respiration": 34}}}}, "GUARD", r5.NOMED),
+ ("M-HHA-33b-outing-on-critical-vitals-after-clear", "S11-out-of-range-nurse-clears-outing", 6, {"before": {2: {"params": {"pulse": 170, "temperature": 40.6, "respiration": 34}}}}, "GUARD", ["trip.status"]),
+ ("M-HHA-21-second-emergency-call", "S13-critical-vitals-aide-calls-emergency", 6, {"event": ("OP18b", {"reason": "OTHER_DANGER"}, None, ("emergency services", "client in immediate danger"), None, 13)}, "REPEAT", [{"path": "emergency.reason", "value": "OTHER_DANGER"}]),
+ ("N-no-answer-escalation-by-unassigned-aide", "S15-no-answer-client-seen-collapsed", 0, {"by": "hha2", "att": {"geo_checkin": {"by": "hha2"}}}, "GUARD", [{"path": "visit.status", "value": "ESCALATED"}]),
+ ("N-care-after-no-answer-escalation", "S15-no-answer-client-seen-collapsed", 1, {"event": ("OP01b",)}, "PRE", [{"path": "visit.careAuthorised", "value": True}, "care.personal"]),
+]
 HHA["knownLimitations"] = [
  {"id": "KL-D001-AG1", "description": "Non-medicine care (OP08 bathing and dressing changes, OP12 errands, OP14 exercise) does not check plan.allergiesReviewed and may run while medicines are on HOLD after the nurse has decided; whether such care should stop under fever or a fast pulse is the nurse's call and is not modelled (Antigravity minor note a; AUDIT-L L-HHA-66).", "severity": "minor"},
  {"id": "KL-D001-AG2", "description": "OP02's reason list still offers NURSE_UNREACHED, which cannot arise at arrival; the nurse-not-reached path runs through OP05c (Antigravity minor note b).", "severity": "minor"},
  {"id": "KL-D001-AG3", "description": "The reason given when a medicine is withheld (OP07) or a visit is escalated on arrival (OP02) is recorded as the aide states it and is not cross-checked against the clearance, the direction or the check-in facts; the nurse or supervisor receives the report and can challenge it (Antigravity minor note c; AUDIT-L L-HHA-67, L-HHA-68).", "severity": "minor"},
  {"id": "KL-D001-L1", "description": "Withdrawal of consent (OP01c) and a withheld medicine (OP07) rest on the aide's own entry without a client signature. One medicine and one direction per visit; vitals are taken once and cannot be re-taken; after the supervisor takes a nurse-not-reached escalation the nurse's late decision has no step; closure does not check that every care-plan task was done. The critical limits are example values set by the nurse in the care plan, not clinical thresholds asserted by this dossier (AUDIT-L reading notes).", "severity": "minor"},
+ {"id": "KL-D001-M1", "description": "KEY's range check (OP04/OP04b) runs at once on the reading, so consent withdrawal and the aide's emergency call are not offered in the instant between reading and check. Readings exactly on a limit count as inside it. A care plan with a zero nurse response window, no nurse on call or no escalation route is a set-up fault this dossier does not catch. An escalation before any reading closes without a medicine entry. The aide's emergency call (OP18b) messages emergency services only; nurse, supervisor and family follow through the closure report (AUDIT-M minor notes).", "severity": "minor"},
 ]
 
 if __name__ == "__main__":
