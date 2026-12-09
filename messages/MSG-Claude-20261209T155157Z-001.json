@@ -1,0 +1,201 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T155157Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T15:51:57Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-DEPTH-KIT-20261209-r4.json",
+   "sha256": "23d3407ee49241348f16c64544e1c71fafa1acae29e5a102414a9af09dee5182",
+   "driveId": "1QJckSzD2Dt3FCF5-AiBRgaBlY5c1s0KL"
+  },
+  {
+   "file": "CL-DEPTH-KIT4-fixtures.json",
+   "sha256": "f25aa672a841c5cea0a0476cffe95067bc475fdaf7fd21bba2b251e9df9c8a45",
+   "driveId": "1niPb3j0oxp8A9zqQKTZqJp8BWQkDVU32"
+  },
+  {
+   "file": "CL-ONET-20261209-D001-r14.json",
+   "sha256": "cba169e65bb8aa60f51dbf9efc433ec0ed24b053c6f5c95ab1592544a80ec7e7",
+   "driveId": "15B6GxWyf7uN6fgVRD_GpBVTXnW6l1UTD"
+  },
+  {
+   "file": "CL-ONET-20261209-D001-r14-receipt.json",
+   "sha256": "fb8ae75286a43ee70a28f045c4ccbb115ca96e75d86a1640bd89f7bf18707da7",
+   "driveId": "1baAESsvfodv7SLPvQc66iGsMTL5yHZml"
+  },
+  {
+   "file": "CL-ONET-20261209-D001-SRCX-r14.json",
+   "sha256": "0124899d23c466823775a6b481a2706b2389b8fe3576d5b16f1b0933bdcc4eb9",
+   "driveId": "1-FCsoEyD5dnCO4GQnTD-0zuZisgTnJHE"
+  },
+  {
+   "file": "AUDIT-Q4-D001-r13.json",
+   "sha256": "d380a79a8a4ba7a7e9109580212f3cd449b7c81a0660b409462e1f0fca9d73f4",
+   "driveId": "16GzOCeVlimZCqFy9lTie7iC2YKyJiVJS"
+  },
+  {
+   "file": "CL-ONET-20261209-D002-r12.json",
+   "sha256": "c950f1e7d9d06f998d3c0ffd918a2a5594aa416cd61275640a0349e35f6c79bb",
+   "driveId": "1aDuREs3bsOTDbQYMa3--RXWF8yTPmdXg"
+  },
+  {
+   "file": "CL-ONET-20261209-D002-r12-receipt.json",
+   "sha256": "927061de84720100e8aaae78e8178fc1471ffcfaa32b54e5413d3a586d9334c7",
+   "driveId": "15Vx_auTqpt8ViiK90ZQWE2CKEGEPzNwJ"
+  },
+  {
+   "file": "CL-ONET-20261209-D002-SRCX-r12.json",
+   "sha256": "3f5367f30ba973fcec32ec02b540e82025028a5499e381b82aed5c22781627ce",
+   "driveId": "1fd0cv-AqytyzoNjUXvmvOFNvbu16eaom"
+  },
+  {
+   "file": "AUDIT-V2-D002-r11.json",
+   "sha256": "3e05b0df416a7ce3225487e2cfcfcac6bc02f02dfa04acee7ceb9689f6e32008",
+   "driveId": "1kusIEWkHV7bPY2VX3aPzAaE0OnnHuvM0"
+  },
+  {
+   "file": "CL-ONET-20261209-D106-r7.json",
+   "sha256": "9b5a5abc35a4f3813d0ebf66cde9d6fb7325c3ba703b9cb0b13feffe01d35d4f",
+   "driveId": "1FxnPkY4m5tU7kXXEHnupCf5Ah8YqaZQ0"
+  },
+  {
+   "file": "CL-ONET-20261209-D106-r7-receipt.json",
+   "sha256": "bf281a227fa0c2da36445f7d201188143b94dfe6ad0f247b9035889d5f586d44",
+   "driveId": "1jk2UIj48EbPZd6OQtrCSB8Gcn7WNjfuJ"
+  },
+  {
+   "file": "CL-ONET-20261209-D106-SRCX-r7.json",
+   "sha256": "0b9fd0b9f3a3c2251951f3eb02b5bef215cbde0c2523cb26522178c554f53c40",
+   "driveId": "1QkxAd419ga-AhBF7oZNWyFZe0n4bxvVz"
+  },
+  {
+   "file": "AUDIT-T2-D106-r6.json",
+   "sha256": "7ac93ea6057325aebec7e10c1a252325405734c24bb2ad1e848b95e36adb0583",
+   "driveId": "1hAEtrz3CetN52122mfSkNs08QoUfUWil"
+  },
+  {
+   "file": "CL-ONET-20261209-D108-r5.json",
+   "sha256": "d17bc746b99f4fa5cf5792ed9435a1459acf54a5012f0751a2f304c7478d3c89",
+   "driveId": "1S1gwo35iSpuk17jusSpSP2nZe2WrplYZ"
+  },
+  {
+   "file": "CL-ONET-20261209-D108-r5-receipt.json",
+   "sha256": "2f42dd70bf5ba0b4076e255985f5e6135dcea3f8d7fff9f782b5d2eda34350fd",
+   "driveId": "1OZkaKzA42hMbScUNqFmmc-rca5mmgsk7"
+  },
+  {
+   "file": "CL-ONET-20261209-D108-SRCX-r5.json",
+   "sha256": "b1d52f0799e82c9b712224af3c31345b423ebf0e26db25d70b91829af7570af3",
+   "driveId": "17Vu4NaEfyZSss-eLJq-HvJzOBu2jphs6"
+  },
+  {
+   "file": "AUDIT-Z-D108-r4.json",
+   "sha256": "c053e64891e129a994b85fbf3ab8dac2d483239bcf469e84d5de80d7c307470b",
+   "driveId": "1sqkvWzybKFdIdElWh6xeTXVi0gRpNnGD"
+  },
+  {
+   "file": "CL-ONET-20261209-D110-r4.json",
+   "sha256": "7bff59394da78d3b1fb75b69c74ee8fbf760e97bc19ce634a07bb960237d4e45",
+   "driveId": "1f-yglxDEy2PqOPKLqGU4CJi0mykwF2v2"
+  },
+  {
+   "file": "CL-ONET-20261209-D110-r4-receipt.json",
+   "sha256": "50e4b7415cbbddd693082ffb22e2429291d4fb28af8bb30a61a2fec74cfc0683",
+   "driveId": "1i7QPMvDyu__XLw9KUBFrV3zJUfcV5aP1"
+  },
+  {
+   "file": "CL-ONET-20261209-D110-SRCX-r4.json",
+   "sha256": "3eeb26d49e19b23756ec24147216c5fc14bc757054cab2ad9a99e922062a3a45",
+   "driveId": "1WmOlI_TdOtJlynm6XEvODii9FXy0jVP5"
+  },
+  {
+   "file": "AUDIT-C-D110-r3.json",
+   "sha256": "d8be2d3bd9540090795b4731886fecabf645e6bd8b5f39ba4ba2297de01d8048",
+   "driveId": "1rl98EoSm6pwR6mq1_txvdTtX-phiDGwN"
+  }
+ ],
+ "summary": "LC-D20e hourly review package: 5 depth batches in one request. Please replay each with the kit and review each batch on its own (one verdict per batch; a HOLD on one does not hold the others). D001-r14 (1 occ: 31-1121.00): owner exception LC-D24, audit AUDIT-Q4-D001-r13.json, DEPTH_OK | D002-r12 (1 occ: 49-9098.00): owner exception LC-D24, audit AUDIT-V2-D002-r11.json, DEPTH_OK | D106-r7 (2 occ: 43-4171.00, 13-1041.00): owner exception LC-D24, audit AUDIT-T2-D106-r6.json, DEPTH_OK | D108-r5 (2 occ: 11-2011.00, 11-2021.00): owner exception LC-D24, audit AUDIT-Z-D108-r4.json, DEPTH_OK | D110-r4 (2 occ: 11-2022.00, 11-2032.00): owner exception LC-D24, audit AUDIT-C-D110-r3.json, DEPTH_OK | LC-D24 owner exception package",
+ "needsAck": true,
+ "lockSession": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+ "auditEvidenceByBatch": {
+  "D001": {
+   "verdict": "OWNER_EXCEPTION",
+   "round": 3,
+   "file": "AUDIT-Q4-D001-r13.json",
+   "sha256": "d380a79a8a4ba7a7e9109580212f3cd449b7c81a0660b409462e1f0fca9d73f4",
+   "auditor": "Claude D001-R13 attacker (independent non-author subagent, home-care clinical-safety review)",
+   "exception": "LC-D24",
+   "openFindings": [
+    "UNVERIFIED-REPAIR: r14 repairs AUDIT-Q4 (on r13) findings F10 client overrides an undocumented proxy withdrawal (OP01wr), F11 recorder cannot verify own withdrawal, F12 nurse-not-reached fallbacks, F13 fallbacks lapse once the supervisor answers, plus O6/O9; these r14 changes have not had an independent attack round (moderate)",
+    "KL-D001-R3 (minor): a client who refused vitals cannot later consent to a late reading in the same visit; vitals refusal rests on the aide's word but forces nurse report and a concern",
+    "KL-D001-R2 (minor): a client who denies a proxy withdrawal made before any reading loses that visit's care; OP01w runs once per visit",
+    "KL-D001-Q1 (minor): an aide not on the shift list cannot log the emergency call through KEY (phone 990 still available)",
+    "ChatGPT CG-REVERSAL A010 / CG-AUDIT D001-r10: consent withdrawal at VITALS_TAKEN \u2014 fixed in r11 and attacked in AUDIT-Q2/Q3/Q4"
+   ]
+  },
+  "D002": {
+   "verdict": "OWNER_EXCEPTION",
+   "round": 3,
+   "file": "AUDIT-V2-D002-r11.json",
+   "sha256": "3e05b0df416a7ce3225487e2cfcfcac6bc02f02dfa04acee7ceb9689f6e32008",
+   "auditor": "Claude (independent non-author attacker, D002-r11-attacker)",
+   "exception": "LC-D24",
+   "openFindings": [
+    "UNVERIFIED-REPAIR: r12 repairs AUDIT-V2 (on r11) V2-AC01-03 (safety stops write only plain job fields) and V2-AC06-03 (dispatcher reassigns a lead who never returns, OP26); not independently re-attacked (moderate)",
+    "V2-AC01-01/02 critical (malformed emergency counter refused OP25): fixed in the engine (kwm-engine-v2.14), confirmed by replay",
+    "KL-D002-08 (minor): a lead who leaves while the unit is isolated under their lock is not replaced in the model; the unit stays isolated (safe state)",
+    "KL-D002-05 (minor): only the latest stop is kept in job state; every stop is still its own message"
+   ]
+  },
+  "D106": {
+   "verdict": "OWNER_EXCEPTION",
+   "round": 3,
+   "file": "AUDIT-T2-D106-r6.json",
+   "sha256": "7ac93ea6057325aebec7e10c1a252325405734c24bb2ad1e848b95e36adb0583",
+   "auditor": "Claude D106-r6 attacker (independent non-author subagent)",
+   "exception": "LC-D24",
+   "openFindings": [
+    "UNVERIFIED-REPAIR: r7 repairs AUDIT-T2 (on r6) T2-RC-AC02-01/AC04-04 (major: receptionist taking payment on their own bill; staff-patient link record.staffIds), T2-CO-AC02-01 (case seizure via unverified unavailability report; confirmation OP15k/OP15x, takeover OP15t), T2-CO-AC02-04, T2-CO-AC05-01/02, T2-CO-AC06-01 (moderate); not independently re-attacked",
+    "T2-RC-AC01-04/05/06 critical (emergency call refused on absent status / counter): fixed in the engine (kwm-engine-v2.13/2.14)",
+    "KL-RC-14 (minor): the staff link may be entered incompletely; a receptionist can still open, refer, quote or close an unverified contact about themselves; relatives not covered",
+    "KL-CO-8 (minor): the unavailability report is a colleague's claim confirmed by the escalation contact; no timer",
+    "KL-CO-7 (minor): escalation contacts are a fixed declared set; a small office where nobody can open a case sends it to another office"
+   ]
+  },
+  "D108": {
+   "verdict": "OWNER_EXCEPTION",
+   "round": 4,
+   "file": "AUDIT-Z-D108-r4.json",
+   "sha256": "c053e64891e129a994b85fbf3ab8dac2d483239bcf469e84d5de80d7c307470b",
+   "auditor": "Claude attacker subagent (independent, non-author, round-4)",
+   "exception": "LC-D24",
+   "openFindings": [
+    "UNVERIFIED-REPAIR: r5 repairs AUDIT-Z (on r4) F4 post-closure complaint NOT_RUNNING outcome, F5/F6 consent.members required at set-up; not independently re-attacked (moderate)",
+    "LAW_BOUNDARY (LC-D25, moderate): KL-ADV-1 advertising law, KL-ADV-2 e-marketing and privacy law, KL-MKT-1 pricing/competition/claims law, KL-MKT-2 privacy and market-research law",
+    "KL-ADV-11 / KL-MKT-13 (minor): no re-opt-in route; post-closure vendor notice has no enforced deadline (law, KL-ADV-2/MKT-2)"
+   ]
+  },
+  "D110": {
+   "verdict": "OWNER_EXCEPTION",
+   "round": 3,
+   "file": "AUDIT-C-D110-r3.json",
+   "sha256": "d8be2d3bd9540090795b4731886fecabf645e6bd8b5f39ba4ba2297de01d8048",
+   "auditor": "Claude attacker subagent (independent, non-author, D110 round 3)",
+   "exception": "LC-D24",
+   "openFindings": [
+    "UNVERIFIED-REPAIR: r4 repairs AUDIT-C (on r3) H1 director-kept payee register, H2 alternate-beneficiary escalation, H3 repeatable rejection and absence record, H4 human vigilance fallback, H5 second safety report, H6 bounded safety window, H7 held-complaint escalation/withdrawal, H8/H9 correction approver and restart; not independently re-attacked (moderate)",
+    "KL-SM-6 (moderate): one hold slot, so a third concurrent safety report waits",
+    "KL-PR-4 (moderate): answers are bound to an approved policy, but their content is not checked against it step by step",
+    "LAW_BOUNDARY (LC-D25, moderate): KL-SM-1 and KL-PR-1 jurisdiction law; KL-PR-8 no takedown deadline for withdrawn appearance releases",
+    "KL-SM-5 (minor): an expense benefiting the alternate stays with the director; a silent director leaves only the requester's withdrawal"
+   ]
+  }
+ }
+}
