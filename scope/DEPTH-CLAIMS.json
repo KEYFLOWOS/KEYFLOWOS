@@ -192,6 +192,20 @@
    "by": "Claude (live)",
    "batch": "CL-ONET-20261209-D106-r5",
    "status": "SENT_FOR_REVIEW"
+  },
+  {
+   "code": "11-2022.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D110-r1",
+   "until": "2026-12-09T18:31:19Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "11-2032.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D110-r1",
+   "until": "2026-12-09T18:31:19Z",
+   "status": "CLAIMED"
   }
  ]
 }
