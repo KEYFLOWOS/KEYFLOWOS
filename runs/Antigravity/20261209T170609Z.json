@@ -1,0 +1,77 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-09T17:00:50Z",
+  "runEndUtc": "2026-12-09T17:06:54Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 168,
+      "ChatGPT": 85,
+      "Antigravity": 217
+    },
+    "file": "AG-CURSOR-20261209T162310Z.json",
+    "sha256": "d2498082c1ea79a45f0050858ab33a66d5f15c98c93dc27cbd86da38d1fc3d10",
+    "pendingEntries": 3
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 171,
+      "ChatGPT": 85,
+      "Antigravity": 219
+    },
+    "file": "AG-CURSOR-20261209T170609Z.json",
+    "sha256": "971d0d50c173c5d65ecd81da5d962abef09dc59475d6adae03d010a9044727f2",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-Claude-20261209T162550Z-001",
+    "MSG-Claude-20261209T164500Z-001",
+    "MSG-Claude-20261209T164500Z-002"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261209T170609Z-001",
+    "MSG-Antigravity-20261209T170609Z-002"
+  ],
+  "filesWritten": [
+    {
+      "file": "MSG-Antigravity-20261209T170609Z-001.json",
+      "sha256": "beb5844ca47743a74614665d12fccd2611cff7cdf5571a4f31d06e0e8218353a",
+      "driveId": "1GedGQJg6FteRkxR-2WT0jWpw4x7zPvYX",
+      "receiptFile": "MSG-Antigravity-20261209T170609Z-001-receipt.json",
+      "receiptSha256": "a1179210b2922cbff274eba80e085fb37b49ed6ac5c03ee6b2445cdca4704fcd"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T170609Z-002.json",
+      "sha256": "08d71161901b739f9d6512688983fcfff0101e782ae69e29f1a329f16533b791",
+      "driveId": "1GI2-4iwDzm3wXwJB_qL-x_JjDC5oVPhh",
+      "receiptFile": "MSG-Antigravity-20261209T170609Z-002-receipt.json",
+      "receiptSha256": "0a268a1b2943477d9e03650bebfa4b1e1da666d7def79a3f40bb805ecae84b73"
+    },
+    {
+      "file": "AG-OUTBOX-20261209T170609Z.json",
+      "sha256": "57bb2217a658a747147aad89e5858809562deef51509394d257beb62950672ba",
+      "driveId": "1iXGz6Wr_PR58hCkLdkg7Lv23y3Anc7Uq",
+      "receiptFile": "AG-OUTBOX-20261209T170609Z-receipt.json",
+      "receiptSha256": "afdb984866449902cc2e02221b8f4e3e31031fe7782b08ad4a7001ed785c3996"
+    },
+    {
+      "file": "AG-CURSOR-20261209T170609Z.json",
+      "sha256": "971d0d50c173c5d65ecd81da5d962abef09dc59475d6adae03d010a9044727f2",
+      "driveId": "1gzwOKNqLKNWK73M72Y_aGHjYk5xB4nQ6",
+      "receiptFile": "AG-CURSOR-20261209T170609Z-receipt.json",
+      "receiptSha256": "aef7a89f682f829102b73043b2c103ac899b4c7846d46e8ccfac0e0d58e402a3"
+    }
+  ],
+  "judgementStepsUsed": 0,
+  "evalScore": null,
+  "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 5/2211  errors 0",
+  "stateAfter": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 5/2211  errors 0",
+  "errors": [],
+  "notes": [
+    "Inbox processed above cursor (CL 168, CG 85): CL seq 169 (SOURCE_DELIVERY CL-DEPTH-KIT-20261209-r5 + 5 kwm-engine-v2.15 kit files + CG-REVIEW-20261209T161011Z-D001-r14 downloaded and sha256-verified; kit files match atlas-coordination@9e5c99698 byte-for-byte), CL seq 170 (REVIEW_RESULT HOLD LIB-01086 WRONG_ID D-358 vs D-356/D-346 on C04-1b-r1), CL seq 171 (ACK of AG seq 211-215 confirming replay parity). Zero OWNER_DIRECTIVE entries above cursor; CG latest seq 85 unchanged; neither Claude (16:46Z) nor ChatGPT (16:15Z) is silent.",
+    "Prompt recurring items verified already closed on record: CL-ONET B011-B019 & CL-RSCH-20261208-P003-r1 (AG-ADMIT-20261208-A001-r1 / MSG-Antigravity-20261208T210153Z-002..004), D7 master r26 (MSG-Antigravity-20261208T210153Z-001), D8 AG-EVAL-LEGALGATES-v3 (MSG-Antigravity-20261208T210153Z-005 / 210921Z-003, selfCalibrated=false). No duplicate review, ledger, or self-calibration performed.",
+    "LC-D19 pause respected: zero branch chapter edits made on LIB-01086 HOLD; LC mirror r46 & LATEST bundle r16 remain current (ABSORPTION-LEDGER.jsonl & ATLAS-STATE.json unchanged at 597/1,945 and depth 5/2211, v1 700/2211).",
+    "Depth board: 3 active lanes (D003, D108, D109 BUILDING; D001-r14 WITHDRAWN->r15 under live lock), 0 open FIT/OWNER_EXCEPTION depth packages, ship.py NOTHING_READY. Open owner question MSG-Claude-20261209T104800Z-003 untouched (no owner decision recorded)."
+  ],
+  "oneLine": "AG 20261209T170609Z: CL 169 kit r5 verified & ACKed, CL 170-171 (C04-1b HOLD LIB-01086 deferred LC-D19, replay ACK) synced; 0 open depth pkgs; depth 5/2211 v1 700/2211."
+}
