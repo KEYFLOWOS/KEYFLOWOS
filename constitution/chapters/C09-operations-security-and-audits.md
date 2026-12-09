@@ -1,9 +1,9 @@
 # Chapter C09 — Operations, Security, Testing, and Audits
 
-- **Revision:** `C09-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; absorbs **100% of C09 — all 45/45 files, 817,742 B** across `ABSORB-C09-1` through `ABSORB-C09-4`; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C09-r4` (DRAFTED by `Antigravity`, 2026-12-09 UTC; pre-review source hardening on `ABSORB-C09-1` & `ABSORB-C09-2` following `C09-r3` repair of the 6 held rows in `C09-3/4`; preserves all `17` `ABSORBED` rows across `C09-3/4`; awaiting non-author review under `LC-D11c` / `LC-D12b`)
 - **Chapter scope:** Production deployment, fork-close & schema deployment runbooks (`DEPLOYMENT.md`, `docs/DEPLOY_RUNBOOK.md`, `FORK_CLOSE_DEPLOY.md`, `SCHEMA_DEPLOYMENT.md`, archived `AUDIT_REPORT.md`), database maintenance (`MAINTENANCE.md`), security posture, Native DAST & Vanta compliance (`SECURITY.md`, `SECURITY_DAST_SETUP.md`), SLO baseline (`docs/ops/SLO.md`), testing standards (`docs/TESTING.md`), operational scripts (`scripts/dev/README.md`, `scripts/intelligence/README-project-thread-harvester.md`), full-surface frontend/UIUX/feature/repo/financial/FTUE/calendar/storefront/connector/tenant-model audits (`FRONTEND_PAGE_AUDIT_REPORT.md`, `KEYFLOWOS-PRODUCT-AUDIT.md`, `docs/*AUDIT*`, `docs/audits/*`), KEY subsystem audits/backlog/effectiveness ratings (`KEY_AUDIT_*`, `KEY_CAPABILITIES_ASSESSMENT.md`, `KEY_CURRENT_VS_TARGET.md`, `KEY_EFFECTIVENESS_RATING.md`, `KEY_ROLE_REPLACEABILITY_MATRIX.md`), and the intelligence backward re-audits, whole-system re-audit, and Layer-3 orchestration convergence audit (`docs/intelligence/investigations/*BACKWARD-REAUDIT*`, `WHOLE-SYSTEM-REAUDIT-2026-09-17.md`, `RD-03-LAYER-3-ORCHESTRATION-CONVERGENCE-AUDIT.md`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Sensitive host IPs, personal emails, and legacy bucket UUIDs are intentionally redacted per owner security rules.
-- **Batches absorbed in `C09-r2` (`45/45` files = 100% of C09, `817,742 B`):**
+- **Batches in `C09` (`17` ABSORBED + `28` DRAFTED = `45/45` files = 100% of C09, `817,742 B`):**
   - `ABSORB-C09-1` (`8` files, `171,530 B`): `LIB-00265`–`00267`, `00272`, `00275`, `00428`, `00465`, `01127`.
   - `ABSORB-C09-2` (`14` files, `258,207 B`): `LIB-00430`, `00431`, `00433`, `00439`, `00444`, `00462`, `00463`, `00466`, `00471`, `00476`–`00480`.
   - `ABSORB-C09-3` (`11` files, `242,300 B`): `LIB-00481`–`00490`, `00787`.
@@ -16,10 +16,9 @@
 Absorbed from `LIB-00265` (`DEPLOYMENT.md`, 14,805 B) and `LIB-00428` (`docs/DEPLOY_RUNBOOK.md`, 32,423 B).
 
 ### Canonical Production Host `[IMPLEMENTED]` (`LIB-00265`, `LIB-00428`)
-- **Active runtime:** Production runs on a **Hetzner VPS** (IP address held in owner's records) in `/opt/keyflowos` via Docker Compose (`docker-compose.prod.yml`) behind **Caddy** reverse proxy (`LIB-00265`, `LIB-00428`).
-- **Production database truth:** PostgreSQL (`pgvector`) on the VPS hosts **`443` tables** and **`24` applied Prisma migrations** (`LIB-00265`).
-- **Decommissioned platform `[HISTORICAL]` / `[DEPRECATED]` (`LIB-00265`):** Render (`keyflow-api`, `keyflow-web`, `keyflow-db`) was **deleted on 2026-08-08** after causing a 5-day debugging failure where a 29-table Render database was mistaken for the live 443-table production database (`LIB-00265`).
-- **Legacy hosting prose warning `[DEPRECATED]` (`LIB-00265`):** Although the top banner of `DEPLOYMENT.md` establishes Hetzner VPS as the sole production host, the legacy body below the banner still documents multi-platform deployment recipes for Railway, Vercel, Render, Fly.io, and Docker, along with pre-VPS environment-variable tables (`DATABASE_URL`, `JWT_SECRET`, `NEXT_PUBLIC_API_BASE_URL`, `CORS_ORIGIN`, `OPENAI_API_KEY`, Stripe/WiPay/PayPal, Google/Gmail/Calendar OAuth, WhatsApp, LiveKit, Resend/SMTP, Redis, S3/MinIO) (`LIB-00265`). See `C09.8` `[OPEN]` item 1.
+- **Active runtime:** Production runs on a **Hetzner VPS** (IP address held in owner's records) in `/opt/keyflowos` via Docker Compose (`docker-compose.prod.yml`) behind **Caddy** reverse proxy; manual box deploys run `./scripts/deploy.sh <git-ref>` (see `DEPLOY_REEXEC` caveat in `LIB-00428`) (`LIB-00265`, `LIB-00428`).
+- **Decommissioned platform `[HISTORICAL]` / `[DEPRECATED]` (`LIB-00265`):** The Render workspace referenced in the legacy body was **deleted on 2026-08-08** after it was found returning `502` with no database credentials and had never served a request (`LIB-00265`). *(For the separate 443-table fork-close production DB verification, see `C09.8` `LIB-00431`; for the 29/433-table historical DB alert, see `C03.10` `LIB-00461`.)*
+- **Build constraints & legacy hosting prose warning `[HISTORICAL]` / `[DEPRECATED]` (`LIB-00265`):** The top banner points to `render.yaml` for measured build constraints that still apply (memory ceilings, why `tsx` cannot start the server, why `NODE_ENV=production` breaks install) and to `docs/CRITICAL_ANALYSIS_2026-08.md` for why deploy tooling lived on a non-`main` branch. Below the banner, `DEPLOYMENT.md` retains platform-agnostic recipes for Docker, Vercel + Railway, Render, Fly.io, and Replit migration, plus environment-variable tables (`DATABASE_URL`, `JWT_SECRET`, `NEXT_PUBLIC_API_BASE_URL`, `CORS_ORIGIN`, `OPENAI_API_KEY`, Stripe/WiPay/PayPal, Google/Gmail/Calendar OAuth, WhatsApp, LiveKit, Resend/SMTP, Redis, S3/MinIO) (`LIB-00265`). See `C09.12` `[OPEN]` item 1.
 
 ### Deploy-by-Approval Pipeline (`V1-FU-DEPLOY-ON-APPROVAL`) `[IMPLEMENTED]` (`LIB-00428`)
 - **Human-gated CI/CD workflow:** `.github/workflows/deploy-production.yml` triggers **exclusively** on `workflow_dispatch` (or authorized approval gate) targeting GitHub Environment `production` with required human reviewers — **no automatic deploy on push to `main`** (`LIB-00428`).
@@ -61,7 +60,7 @@ Absorbed from `LIB-00272` (`MAINTENANCE.md`, 23,818 B).
 - **Required migration workflow:** Always author versioned SQL migrations (`prisma migrate dev` in isolated dev, `prisma migrate deploy` in staging/production) and preserve custom partial indexes (`LIB-00272`).
 - **Post-merge enforcement (`post-merge.sh`):** The repository post-merge script enforces (1) schema/migration drift gating, (2) `prisma migrate deploy`, and (3) `assert-contact-identity-uniques.sql` verification so dropped partial unique indexes fail immediately (`LIB-00272`).
 - **Schema & workspace layout recorded in `MAINTENANCE.md` (`LIB-00272`):** Covers pnpm monorepo (`apps/server`, `apps/web`, `packages/db`, `packages/api`, `packages/shared`, `packages/ui`), PostgreSQL + `pgvector` extension prerequisite, Redis/BullMQ queue inspection, dependency upgrade discipline, backup/restore commands (`pg_dump` / `pg_restore`), log/disk housekeeping, and troubleshooting playbooks (port collisions, Prisma client regeneration, stale `.next` / `.turbo` caches, auth/CORS errors).
-- **Historical runtime drift in `MAINTENANCE.md` `[DEPRECATED]` (`LIB-00272`):** Sections of `MAINTENANCE.md` still describe Replit autoscale deployment and a legacy `start-prod.sh` script invoking `tsx` for the NestJS server. Both are superseded by Hetzner VPS Docker Compose (`LIB-00265`, `LIB-00428`) and compiled `tsc` / `node dist/main.js` execution (`C10.2`). See `C09.8` `[OPEN]` items 1–2.
+- **Historical runtime drift in `MAINTENANCE.md` `[DEPRECATED]` (`LIB-00272`):** Sections of `MAINTENANCE.md` still describe Replit autoscale deployment and a legacy `start-prod.sh` script invoking `tsx` for the NestJS server. Both are superseded by Hetzner VPS Docker Compose (`LIB-00265`, `LIB-00428`) and compiled `tsc` / `node dist/main.js` execution (`C10.2`). See `C09.12` `[OPEN]` items 1–2.
 
 ---
 
@@ -71,14 +70,14 @@ Absorbed from `LIB-00275` (`SECURITY.md`, 3,572 B).
 
 ### Vulnerability Reporting & Response Policy `[IMPLEMENTED]` (`LIB-00275`)
 - **Reporting channel:** Security vulnerabilities must be reported privately to the **Founder / Security Contact** (personal email address held in owner's records — never file public GitHub issues for unpatched vulnerabilities) (`LIB-00275`).
-- **Disclosure expectations:** Include reproduction steps, affected endpoint/component, impact assessment, and proof-of-concept where safe; follow responsible disclosure prior to public reporting (`LIB-00275`).
+- **Disclosure & response SLA:** Include description, reproduction steps, impact assessment, and suggested fix (if any); stated response target is **within 48 hours** (acknowledgment) and **7 days** (initial assessment) (`LIB-00275`).
 
 ### Implemented Application Security Controls `[IMPLEMENTED]` (`LIB-00275`)
-- **Fail-closed authentication:** Dual-mode auth (Supabase JWT primary + local HMAC-JWT fallback) with **`AUTH_BYPASS` hard-blocked at boot** in production (`LIB-00275`).
-- **Session & transport security:** `httpOnly` secure cookies, strict CORS allowlisting, Helmet security headers, rate limiting (`@nestjs/throttler`), and `sanitize-html` input sanitization against XSS (`LIB-00275`).
-- **Secrets & BYOK encryption:** **AES-256** encryption at rest for BYOK API keys and stored third-party connector credentials (`LIB-00275`).
-- **Multi-tenant data isolation:** Business/tenant scoping enforced across API guards and Prisma database access (`LIB-00275`).
-- **Repository security checklist `[HISTORICAL]` / `[OPEN]` (`LIB-00275`):** The 2026-06 operational checklist inside `SECURITY.md` lists GitHub Advanced Security (GHAS), CodeQL static analysis, Dependabot alerts/security updates, and secret scanning push protection with **unchecked boxes**. Because later governance decisions (`C02.3` `D-332`) record repository security controls, live GitHub security settings must be verified before treating these items as either absent or complete. See `C09.8` `[OPEN]` item 3.
+- **Authentication & authorization:** Supabase JWT with token validation, **HMAC-JWT admin tokens for super-admin operations**, dev auth bypass hard-blocked at boot (server refuses to start if enabled), and `httpOnly` cookies for session management (`LIB-00275`).
+- **Transport, rate limiting & input hardening:** Helmet security headers, rate limiting (`express-rate-limit`), browser key guard (prevents secret key exposure), `sanitize-html` input sanitization, and HMAC-SHA256 tracking pixel signing (`LIB-00275`).
+- **Secrets, ACL & tenant isolation:** **AES-256** encryption for BYOK user-supplied AI keys and connector credentials, tenant-scoped object ACL with `PRIVATE_OBJECT_DIR`, and multi-tenant isolation via `businessId` throughout (`LIB-00275`).
+- **AI safety gate:** Human-in-the-loop approval for financial actions (`CREATE_INVOICE`, `UPDATE_CRM`, etc.) via `KeyCortexActionsService`; autonomous action execution requires explicit user confirmation (`LIB-00275`).
+- **Repository security checklist `[HISTORICAL]` / `[OPEN]` (`LIB-00275`):** The `2026-06-25` operational checklist inside `SECURITY.md` records `pnpm audit` passing (1 high, 2 moderate residual) and Trufflehog secret scan (`continue-on-error`), while listing **GitHub Advanced Security (GHAS)**, **CodeQL analysis** (`.github/workflows/codeql.yml`), **Dependabot alerts/security updates**, and **secret scanning push protection** with **unchecked boxes** (`Not yet configured` / `Not enabled`). Because later governance decisions (`C02.3` `D-332`) record repository security controls, live GitHub security settings must be verified before treating these items as either absent or complete. See `C09.12` `[OPEN]` item 3.
 
 ---
 
@@ -87,15 +86,15 @@ Absorbed from `LIB-00275` (`SECURITY.md`, 3,572 B).
 Absorbed from `LIB-01127` (`docs/ops/SLO.md`, 2,732 B).
 
 ### Proposed Availability Target `[TARGET]` / `[OPEN]` (`LIB-01127`)
-- **Status:** Explicitly marked **Proposed — awaiting owner confirmation** (`LIB-01127`).
-- **Target availability:** **`99.5%`** over a **rolling 30-day UTC window**, corresponding to an error budget of **`~3 hours 36 minutes`** (`~216 minutes`) per 30 days (`LIB-01127`).
-- **SLI definition (dual-probe):** Each measurement interval is counted healthy only when **both** probes succeed (`LIB-01127`):
-  1. `web.healthz` returns HTTP 200 with JSON `"apiReachable":true`.
-  2. `api.readyz` returns HTTP 200 with JSON `"ok":true`.
-- **Measurement cadence & alerting (`LIB-01127`):**
-  - `uptime-monitor.sh` probes every **5 minutes** and appends results to rolling availability history.
-  - Emits a one-shot **`SLO_BUDGET_EXHAUSTED`** alert when the rolling 30-day error budget is depleted (with deduplication so alerting does not storm).
-- **Explicit non-goals (`LIB-01127`):** The SLO does **not** automatically block deployments, halt KEY agent execution, or trigger automated rollbacks — budget burn informs human engineering prioritization only.
+- **Status:** Explicitly marked **Proposed baseline (`99.5%`) — the target number belongs to the owner** (once confirmed/updated by owner ruling, record in `SLO.md` and `SLO_TARGET_PCT`) (`LIB-01127`).
+- **Target availability:** **`99.5%`** per probed endpoint over a **rolling 30-day UTC window** (`today - 29 days` through `today`), corresponding to a **`0.5%`** monthly error budget (`~3h 36m / 30 days`) (`LIB-01127`).
+- **SLI definition (two independent endpoints tracked separately):** `.github/workflows/uptime-monitor.yml` runs `scripts/uptime-monitor.sh` every **5 minutes**, maintaining a bounded per-UTC-day `{good, total}` tally in `STATE_FILE` independently for each probe (`LIB-01127`):
+  1. `web.healthz` (`GET /api/healthz`): HTTP `200` with JSON `"apiReachable":true`.
+  2. `api.readyz` (`GET /readyz`): HTTP `200` with JSON `"ok":true`.
+- **Alerting policy (`LIB-01127`):**
+  - Prints `availability_30d` and `error_budget_remaining` for both endpoints on every run.
+  - Emits **one** `SLO_BUDGET_EXHAUSTED` alert per endpoint (via `SLACK_WEBHOOK_URL`, `ALERT_WEBHOOK_URL`, `ALERT_EMAIL`) when that endpoint transitions from healthy (`budget_exhausted: false`) to exhausted (`availability < SLO_TARGET_PCT` with at least `SLO_MIN_SAMPLES`, default `2`), without re-paging until recovery and subsequent re-exhaustion. Existing `FAIL_THRESHOLD` (`2`) `DOWN`/`RECOVERED` paging and exit codes (`0`/`1`/`2`) remain unchanged.
+- **Explicit non-goals (`LIB-01127`):** Latency and error-rate SLOs (require APM/OTLP telemetry); automatic release freezes, deploy blocks, or KEY autonomy changes based on error-budget state (changing human authority requires an explicit owner ruling).
 
 ---
 
