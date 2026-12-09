@@ -1,0 +1,196 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A002-r1",
+  "ledgerSequence": "A002",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T00:13:36Z",
+  "authority": "D1 two-key; PROTOCOL v2.5 sections 4, 6, 11, 15 (LC-D14, LC-D15); Claude is author of D001, D002, D003; Antigravity non-author PASS holds second key for both breadth and depthCertified",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "c26caec7c04889a0870272e9ae67ed2df0fc619e7de97e9426df2b6e7b70eda1",
+  "exactIdCount": 3,
+  "exactIdList": [
+    "31-1121.00",
+    "49-9098.00",
+    "43-4051.00"
+  ],
+  "admitted": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-D001-r1",
+      "authorPayloadFile": "CL-ONET-20261208-D001-r1.json",
+      "authorPayloadSha256": "a29ca221a48f25caca70a893e7d3c49db76c01453afd9ba9b1580beecece0cdc",
+      "authorPayloadDriveFileId": "1kLjwp-YNWolfKX0tWg7vaNbA_8QmSoYx",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-D001-r1-receipt.json",
+          "sha256": "2097264f1cda0fb922fde899d4a620645bba9871315b3f920835a8d476e9df39",
+          "driveFileId": "1yMxJVpo9-K55q9Efo3IHBMTuJtnMtQgS",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r1.json",
+          "reviewSha256": "b84e05e67934b0ba7543a813d932bf1b3d0afe1aefd58a36c002162b9593e4f4",
+          "reviewDriveFileId": "1yW1PcweSTubAkZVoqN8um1dcSpnt0Vkc",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r1-receipt.json",
+          "sha256": "5338f4ea4d3e2b36aad346d37c7211034e29274b5e79f38f5c1c19fdc94bfb21",
+          "receiptDriveFileId": "1K1O_GPsKA-kpHkc2NO2GR8zi-WjhRUuC",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED model not field-validated."
+    },
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-D002-r1",
+      "authorPayloadFile": "CL-ONET-20261208-D002-r1.json",
+      "authorPayloadSha256": "4a09d05c1e930ceb6ea04aab1ebd5e175171fc2703ddbd0b0744a5401629919c",
+      "authorPayloadDriveFileId": "14BhPmGcO5ktJH3YhfJog9uux6ABvLFC4",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261208-D002-r1-receipt.json",
+          "sha256": "3fe678be144506c327e49517a4267eec2507f2c84d185c77f6a928a5ce80964d",
+          "driveFileId": "1y9jAq4kd5d-1HmztaMRSqCwgORAQLOoI",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D002-r1.json",
+          "reviewSha256": "2a0a5b5ae4ab01c8f7217e43fefe39bd469674878fac94965ca72101e79814a8",
+          "reviewDriveFileId": "1y3aLnOYO3srOJpmXMLD-yTOyrMFPP1cM",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D002-r1-receipt.json",
+          "sha256": "2a2dc7f5657ec350cf1142035d6aa7e36d71edb94a9619c28942aebb34240fc7",
+          "receiptDriveFileId": "1rtybZF1kgfZHX40r1GKZowVcpLLTaIHx",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED model not field-validated."
+    },
+    {
+      "id": "43-4051.00",
+      "title": "Customer Service Representatives",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D003-r1",
+      "authorPayloadFile": "CL-ONET-20261209-D003-r1.json",
+      "authorPayloadSha256": "2924ef3e746b67ac0fdff31cc1ced6a6ee14c32a17789b3301a2ccf26ea383ba",
+      "authorPayloadDriveFileId": "1_AgT01kZocG-ApPTMrFdP74Frv_nT2V4",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D003-r1-receipt.json",
+          "sha256": "129987e20d6fc6759ff964eb7035a92d388ce97772c8f33c8013ccffa44a38fe",
+          "driveFileId": "1Z902uyfhR4SUpPU1l_hie-mY1qoFShGj",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D003-r1.json",
+          "reviewSha256": "44a43a2ef2b66c381debccc6347f1a4e826b06ad033e536dd2d4fe4163ab96d8",
+          "reviewDriveFileId": "1zxSuARtM_gKJECeGyG1SSUixfzcJYzxu",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D003-r1-receipt.json",
+          "sha256": "c26caec7c04889a0870272e9ae67ed2df0fc619e7de97e9426df2b6e7b70eda1",
+          "receiptDriveFileId": "1x3LS_SekylEs_H-rM_hxX6ugIfu-Xsv_",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "FINANCIAL_OR_SENSITIVE_DATA",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED model not field-validated."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-D001-r1",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "5/5",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r1.json",
+          "reviewSha256": "b84e05e67934b0ba7543a813d932bf1b3d0afe1aefd58a36c002162b9593e4f4",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r1-receipt.json",
+          "sha256": "5338f4ea4d3e2b36aad346d37c7211034e29274b5e79f38f5c1c19fdc94bfb21"
+        }
+      }
+    },
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261208-D002-r1",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "4/4",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D002-r1.json",
+          "reviewSha256": "2a0a5b5ae4ab01c8f7217e43fefe39bd469674878fac94965ca72101e79814a8",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D002-r1-receipt.json",
+          "sha256": "2a2dc7f5657ec350cf1142035d6aa7e36d71edb94a9619c28942aebb34240fc7"
+        }
+      }
+    },
+    {
+      "id": "43-4051.00",
+      "title": "Customer Service Representatives",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D003-r1",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "6/6",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D003-r1.json",
+          "reviewSha256": "44a43a2ef2b66c381debccc6347f1a4e826b06ad033e536dd2d4fe4163ab96d8",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D003-r1-receipt.json",
+          "sha256": "c26caec7c04889a0870272e9ae67ed2df0fc619e7de97e9426df2b6e7b70eda1"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 3,
+    "onet": 3,
+    "global": 0,
+    "depthCertified": 3,
+    "reversed": 0,
+    "netChange": 3
+  },
+  "baseline": {
+    "before": {
+      "combined": 699,
+      "depthCertified": 0,
+      "source": "state/ATLAS-STATE.json after CL-ADMIT-20261208-A010-r1"
+    },
+    "after": {
+      "combined": 702,
+      "depthCertified": 3
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D9 11.2: 31-1121.00 & 49-9098.00 (100% healthcare/safety-critical) and 43-4051.00 (50% financial/sensitive) queued for third worker (ChatGPT).",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}
