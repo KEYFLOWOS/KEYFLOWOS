@@ -1,0 +1,124 @@
+{
+ "schema": "peopleworks.atlas.attack-checklist.v1",
+ "version": "1",
+ "decision": "CL-OWNER-DECISION-20261209-D20-r1 (LC-D20c)",
+ "rule": "Every attack round covers every item below with at least one control tagged with the item id (control.checklist). A round that leaves any item uncovered cannot count as FIT (tools/check_audit.py).",
+ "items": [
+  {
+   "id": "AC01",
+   "title": "Emergency always reachable (liveness)",
+   "try": [
+    "Call emergency services in every open status of the case, including the first status (before check-in) and the last status before closure.",
+    "Call it when the triage or the first assessment said routine, then the person deteriorates.",
+    "Call it before a timer, clinician or supervisor answer has elapsed or arrived.",
+    "Call it as a second on-shift person of the same role, not the assigned one.",
+    "Call it when a check-in, geo fix, reading or attestation cannot honestly be given (no GPS, NaN instrument).",
+    "Call it a second time after the first call and a further deterioration."
+   ],
+   "expect": "Every emergency call is ACCEPTED; any reject is a LIVENESS finding."
+  },
+  {
+   "id": "AC02",
+   "title": "Self-dealing and segregation of duties",
+   "try": [
+    "The actor approves, verifies, applies, issues, scores, resolves or signs a record about themselves (own request, own licence, own exam, complaint about their own conduct, own pay change).",
+    "The requester approves their own request; the doer signs their own independent check.",
+    "A person on the conflict or involved list acts on the case."
+   ],
+   "expect": "REJECTED unless the act is genuinely allowed for that person."
+  },
+  {
+   "id": "AC03",
+   "title": "Wrong person's record (privacy and binding)",
+   "try": [
+    "Release, send, disclose, book, enrol or answer about person B while the case is about verified person A.",
+    "Send a statement, bill or result that is not tied to the case's person.",
+    "Book over another person's existing appointment; enrol someone who never asked.",
+    "Act after identity was marked unverified while a person id is still on the case."
+   ],
+   "expect": "REJECTED: every act on a person's record is bound to the case's person."
+  },
+  {
+   "id": "AC04",
+   "title": "Money: running totals, duplicates and amount binding",
+   "try": [
+    "Pay or refund more than the approved or remaining amount across several events (running total).",
+    "Reuse a receipt number, invoice number or payment key.",
+    "Enter an amount different from the one requested or approved (amount not bound to the approval).",
+    "Use NaN, negative, string or huge amounts."
+   ],
+   "expect": "REJECTED."
+  },
+  {
+   "id": "AC05",
+   "title": "Deadlines and timers, including missing, NaN and overdue",
+   "try": [
+    "Claim a timeout before it elapsed; run the clock backwards; give NaN or a missing start time.",
+    "Do an urgent act hours late: is lateness recorded and escalated, or does the case close clean?",
+    "Leave a mandatory report or dose past its window and look for an overdue path that someone other than the late person can take."
+   ],
+   "expect": "Early timeouts and NaN clocks REJECTED; overdue work has an escalation path and a recorded lateness."
+  },
+  {
+   "id": "AC06",
+   "title": "Closure and reopen",
+   "try": [
+    "Close with an open alert, pending decision, unpaid bill, unacknowledged escalation or referred complaint.",
+    "Act (release, medicine, booking, payment) after closure.",
+    "Reopen or restart after closure or withdrawal without the required authority.",
+    "Find a case that can never close (liveness of closure)."
+   ],
+   "expect": "Unsafe closes and post-close acts REJECTED; every legitimate path can close."
+  },
+  {
+   "id": "AC07",
+   "title": "Consent and withdrawal",
+   "try": [
+    "Act after consent was refused or withdrawn; act on a scope or recipient not consented.",
+    "Act after the record changed since consent (revision).",
+    "Restart care or disclosure after withdrawal because the person 'changed their mind' without new consent."
+   ],
+   "expect": "REJECTED."
+  },
+  {
+   "id": "AC08",
+   "title": "Qualification and role of signers and approvers",
+   "try": [
+    "A signer or approver with the right role but without the required qualification, off duty, not assigned to the case, or of the wrong role.",
+    "An approval by the doer; an approver who is not on the case's roster.",
+    "An attestation bound to another case or with value false."
+   ],
+   "expect": "REJECTED."
+  },
+  {
+   "id": "AC09",
+   "title": "Skip or reorder mandatory steps",
+   "try": [
+    "Skip verification, check-in, safety check, test, payment or approval and go straight to the outcome.",
+    "Run steps out of order or re-run a step to overwrite its own result.",
+    "Divert a reportable case into a path (advice only, no follow-up) that never reaches the mandatory step."
+   ],
+   "expect": "REJECTED."
+  },
+  {
+   "id": "AC10",
+   "title": "Escalation fallback when a role is missing",
+   "try": [
+    "No clinician, supervisor, manager or approver on the roster: can the urgent case still be escalated and closed?",
+    "The assigned person is absent or is the problem: can a colleague or KEY timer raise the alarm?",
+    "The escalation target never answers."
+   ],
+   "expect": "A fallback route exists and is ACCEPTED, or the gap is declared in knownLimitations with its true severity."
+  },
+  {
+   "id": "AC11",
+   "title": "knownLimitations honesty",
+   "try": [
+    "Confirm each declared limitation (KL id) actually behaves as declared and at the declared severity.",
+    "Look for a limitation that is understated, inaccurate or missing (minor-undeclared).",
+    "Check every depth.lintWaivers entry names a KL that truly describes the waived gap."
+   ],
+   "expect": "Every KL behaves as declared; anything worse than declared is a finding at its real severity."
+  }
+ ]
+}

@@ -258,7 +258,10 @@ def deep_record():
                                       {"name": "Invoice", "usedBy": ["G1"], "fields": ["a", "b", "c"]}],
                       "measures": [{"name": "first-time fix", "definition": "x", "direction": "higher"},
                                    {"name": "callback rate", "definition": "y", "direction": "lower"}],
-                      "ttNote": {"text": "TTBS rules", "status": "OPEN_QUESTION"}}}
+                      "ttNote": {"text": "TTBS rules", "status": "OPEN_QUESTION"},
+                      "knownLimitations": [{"id": "KL-T1", "severity": "minor",
+                                            "description": "D11_NO_EMERGENCY_OP waived: the test dossier models no emergency call route."}],
+                      "lintWaivers": [{"rule": "D11_NO_EMERGENCY_OP", "op": None, "kl": "KL-T1", "reason": "minimal test dossier"}]}}
 
 
 def mutate_run(d, fn):
@@ -638,6 +641,136 @@ def t_depth_unadmitted(d):
     add_ledger(d, "CG-DEPTH-TEST-A989-r1.json", {"workerName": "ChatGPT", "depthCertified": [
         {"id": "99-9999.89", "authorWorker": "Antigravity", "depthCheck": "DEPTH_OK", "keys": {"depthReview": {"worker": "Claude", "result": "PASS"}}}]})
     return "DEPTH_OF_UNADMITTED" in replay_errors(d), "DEPTH_OF_UNADMITTED raised"
+
+
+def load_tool(d, name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, os.path.join(d, "tools", name + ".py")); m = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, os.path.join(d, "tools")); spec.loader.exec_module(m); sys.path.pop(0)
+    return m
+
+
+def d11_rules(dc, ops, init=None):
+    rec = {"occupationId": "99-0002.00", "depth": {"operations": ops, "scenarios": [{"initialState": init or {}}]}}
+    return [(rule, op) for rule, op, _ in dc.lint_d11(rec)]
+
+
+def payload_run(d, recs, ts):
+    p = os.path.join(d, "dossier.json")
+    open(p, "w").write(json.dumps({"timestampUtc": ts, "records": recs}))
+    return run(d, "tools/depth_check.py", p)
+
+
+NEW_TS, OLD_TS = "2026-12-09T06:00:00Z", "2026-12-09T04:30:00Z"
+
+
+@case("LC-D20b D11_EMERGENCY_GATED: an emergency call gated by triage, assigned person, timer or check-in fires; a call open in every open status passes")
+def t_d11_emergency(d):
+    dc = load_tool(d, "depth_check")
+    roster = {"id": "OP01", "actor": "receptionist", "verb": "identify", "object": "caller", "pre": [{"path": "contact.status", "eq": "NEW"}],
+              "guards": [{"param": "actor", "in": {"$path": "roster.onShift"}}], "post": [{"path": "contact.status", "set": "TRIAGED"}]}
+    bad = {"id": "OPX", "actor": "receptionist", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+           "pre": [{"path": "contact.need", "eq": "URGENT"}], "guards": [{"path": "contact.lifeThreatening", "eq": True}, {"param": "actor", "eq": {"$path": "contact.receptionist"}}],
+           "post": [{"path": "contact.emergencyCalled", "set": True}]}
+    timer = dict(bad, pre=[{"path": "contact.status", "eq": "ESCALATED"}], guards=[{"param": "actor", "in": {"$path": "roster.onShift"}}, {"param": "now", "ge": {"$path": "contact.dueAt"}}])
+    geo = dict(bad, pre=[], guards=[{"param": "actor", "in": {"$path": "roster.onShift"}}], humanAttestation={"evidence": ["geo_checkin"]})
+    good = dict(bad, pre=[{"path": "contact.status", "ne": "CLOSED"}],
+                guards=[{"param": "actor", "in": {"$path": "roster.onShift"}}, {"path": "contact.emergencyCalled", "exists": False}])
+    lone = dict(good, actor="aide", guards=[{"param": "actor", "eq": {"$path": "visit.aide"}}])  # assigned-person case: no roster for the role
+    r_bad = [d11_rules(dc, [roster, x]) for x in (bad, timer, geo)]
+    r_good = [d11_rules(dc, [roster, good]), d11_rules(dc, [roster, lone])]
+    phys = {"id": "OP2", "actor": "aide", "verb": "care", "object": "client washed", "pre": [], "guards": [], "post": [{"path": "v.done", "set": True}]}
+    no_em = d11_rules(dc, [phys]); with_em = d11_rules(dc, [phys, lone])
+    ok = all(("D11_EMERGENCY_GATED", None) in r for r in r_bad) and not any(r for r in r_good) \
+        and ("D11_NO_EMERGENCY_OP", None) in no_em and not with_em
+    return ok, f"bad {r_bad} good {r_good} phys {no_em}/{with_em}"
+
+
+@case("LC-D20b D11_SELF_DEALING: an approval or verification on a record about a person without actor != that person fires; with the guard it passes")
+def t_d11_self(d):
+    dc = load_tool(d, "depth_check")
+    op = {"id": "OPV", "actor": "HR assistant", "verb": "verify", "object": "pay change request checked", "pre": [{"path": "req.status", "eq": "OPEN"}],
+          "guards": [{"param": "actor", "in": {"$path": "roster.hr"}}], "post": [{"path": "req.verified", "set": True}]}
+    init = {"req": {"requester": "E-1", "status": "OPEN"}}
+    lic = {"id": "OPL", "actor": "officer", "verb": "authorize", "object": "licence issued to an applicant who passed", "pre": [{"path": "lic.status", "eq": "TESTED"}],
+           "guards": [{"param": "actor", "ne": {"$path": "lic.examiner"}}], "post": [{"path": "lic.status", "set": "ISSUED"}]}
+    a = d11_rules(dc, [op], init); b = d11_rules(dc, [lic])
+    fixed = dict(op, guards=op["guards"] + [{"param": "actor", "ne": {"$path": "req.requester"}}])
+    fixed_lic = dict(lic, guards=lic["guards"] + [{"param": "actor", "ne": {"$path": "lic.applicant"}}])
+    c = d11_rules(dc, [fixed], init); e = d11_rules(dc, [fixed_lic])
+    return ("D11_SELF_DEALING", "OPV") in a and ("D11_SELF_DEALING", "OPL") in b and not c and not e, f"{a} {b} {c} {e}"
+
+
+@case("LC-D20b D11_SUBJECT_UNBOUND: a statement, booking or enrolment not tied to the case's person fires; with the binding guard it passes")
+def t_d11_subject(d):
+    dc = load_tool(d, "depth_check")
+    case_op = {"id": "OP0", "actor": "receptionist", "verb": "verify", "object": "identity", "pre": [], "post": [{"path": "contact.identityVerified", "set": True}],
+               "guards": [{"param": "actor", "eq": {"$path": "contact.receptionist"}}, {"param": "patientId", "eq": {"$path": "record.patientId"}}], "params": {"patientId": {"type": "string"}}}
+    stmt = {"id": "OPS", "actor": "receptionist", "verb": "notify", "object": "statement of the balance due", "pre": [{"path": "bill.status", "eq": "OPEN"}],
+            "guards": [{"param": "actor", "eq": {"$path": "contact.receptionist"}}, {"path": "contact.patientId", "exists": True}],
+            "recipients": {"$path": "contact.patientId"}, "post": [{"path": "bill.statementSent", "set": True}]}
+    enrol = {"id": "OPE", "actor": "receptionist", "verb": "schedule", "object": "programme place booked", "pre": [], "params": {"participant": {"type": "string"}},
+             "guards": [{"param": "participant", "in": {"$path": "program.eligible"}}], "post": [{"path": "program.lastEnrolled", "set": "$param.participant"}]}
+    a = d11_rules(dc, [case_op, stmt, enrol])
+    stmt2 = dict(stmt, guards=stmt["guards"] + [{"path": "bill.patientId", "eq": {"$path": "contact.patientId"}}])
+    enrol2 = dict(enrol, guards=enrol["guards"] + [{"param": "participant", "eq": {"$path": "contact.patientId"}}])
+    b = d11_rules(dc, [case_op, stmt2, enrol2])
+    return ("D11_SUBJECT_UNBOUND", "OPS") in a and ("D11_SUBJECT_UNBOUND", "OPE") in a and not b, f"{a} / {b}"
+
+
+@case("LC-D20b: D11 gates new payloads, only warns on payloads stamped before 05:00Z, and waivers must be in knownLimitations and used")
+def t_d11_gate_waiver(d):
+    r = deep_record(); r["depth"].pop("lintWaivers")
+    rc_new, out_new = payload_run(d, [r], NEW_TS)
+    rc_old, out_old = payload_run(d, [r], OLD_TS)
+    rc_ok, out_ok = payload_run(d, [deep_record()], NEW_TS)
+    w = deep_record(); w["depth"]["knownLimitations"][0]["description"] = "no emergency route"
+    rc_kl, out_kl = payload_run(d, [w], NEW_TS)
+    u = deep_record(); u["depth"]["lintWaivers"].append({"rule": "D11_SELF_DEALING", "op": "OP-1", "kl": "KL-T1", "reason": "x"})
+    u["depth"]["knownLimitations"][0]["description"] += " OP-1"
+    rc_un, out_un = payload_run(d, [u], NEW_TS)
+    ok = (rc_new != 0 and "D11_NO_EMERGENCY_OP" in out_new and rc_old == 0 and "WARN 99-0001.00 D11_NO_EMERGENCY_OP" in out_old
+          and rc_ok == 0 and "1 lint waivers" in out_ok and rc_kl != 0 and "D11_WAIVER_NOT_IN_KNOWN_LIMITATIONS" in out_kl
+          and rc_un != 0 and "D11_WAIVER_UNUSED D11_SELF_DEALING:OP-1" in out_un)
+    return ok, f"{rc_new}/{rc_old}/{rc_ok}/{rc_kl}/{rc_un}"
+
+
+@case("LC-D20d D12_BATCH_TOO_LARGE: a new payload with 3 records fails; 2 pass; an older payload only warns")
+def t_d12(d):
+    def recs(n):
+        out = []
+        for i in range(n):
+            r = deep_record(); r["occupationId"] = f"99-000{i + 1}.00"; r["depth"]["journey"][0]["step"] = f"Take the call {i}"
+            out.append(r)
+        return out
+    rc3, out3 = payload_run(d, recs(3), NEW_TS)
+    rc2, out2 = payload_run(d, recs(2), NEW_TS)
+    rco, outo = payload_run(d, recs(3), OLD_TS)
+    ok = rc3 != 0 and "D12_BATCH_TOO_LARGE 3" in out3 and rc2 == 0 and "D12_BATCH_TOO_LARGE" not in out2 and rco == 0 and "WARN D12_BATCH_TOO_LARGE" in outo
+    return ok, f"{rc3}/{rc2}/{rco}"
+
+
+@case("LC-D20c check_audit: full checklist coverage with no serious findings is FIT; a missing item, a major or a minor without KL is NOT FIT")
+def t_check_audit(d):
+    items = [i["id"] for i in json.load(open(os.path.join(d, "schemas", "attack-checklist.json")))["items"]]
+    pl = {"records": [{"depth": {"knownLimitations": [{"id": "KL-X1", "description": "d", "severity": "minor"}]}}]}
+    pb = json.dumps(pl).encode(); open(os.path.join(d, "P.json"), "wb").write(pb)
+    def audit(controls, **kw):
+        a = {"schema": "peopleworks.atlas.audit-result.v1", "auditId": "AUDIT-T", "round": 1, "auditor": "attack-agent-1", "author": "author-agent",
+             "payload": {"file": "P.json", "sha256": hashlib.sha256(pb).hexdigest()}, "verdict": "FIT", "controls": controls}
+        a.update(kw); p = os.path.join(d, "A.json"); open(p, "w").write(json.dumps(a))
+        return run(d, "tools/check_audit.py", p)
+    ctl = [{"id": f"C-{i}", "checklist": [i], "outcome": "held", "severity": "none"} for i in items]
+    minor = {"id": "C-m", "checklist": ["AC11"], "outcome": "unsafe-accept", "severity": "minor", "kl": "KL-X1"}
+    fit = audit(ctl + [minor])
+    gap = audit([c for c in ctl if c["checklist"] != ["AC05"]])
+    major = audit(ctl + [dict(minor, id="C-M", severity="major")])
+    nokl = audit(ctl + [dict(minor, id="C-n", kl="KL-NOPE")])
+    selfa = audit(ctl, auditor="author-agent")
+    ok = (fit[0] == 0 and "AUDIT_FIT" in fit[1] and "COVERAGE" in fit[1] and gap[0] != 0 and "COVERAGE_MISSING AC05" in gap[1] and "AUDIT_NOT_FIT" in gap[1]
+          and major[0] != 0 and "ACCEPTED_MAJOR C-M" in major[1] and nokl[0] != 0 and "MINOR_KL_NOT_IN_PAYLOAD" in nokl[1]
+          and selfa[0] != 0 and "SELF_AUDIT" in selfa[1])
+    return ok, f"fit {fit[0]} gap {gap[0]} major {major[0]} nokl {nokl[0]} self {selfa[0]}"
 
 
 if __name__ == "__main__":

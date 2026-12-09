@@ -134,17 +134,21 @@
   },
   "CL-OWNER-DECISION-20261209-D20-r1": {
    "enforcedBy": [
-    "PENDING: tools/batch_lock.py, tools/depth_check.py D11, tools/check_audit.py, tools/ship.py, tools/pipeline_board.py, tools/check_message.py"
+    "tools/depth_check.py",
+    "tools/check_audit.py",
+    "schemas/attack-checklist.json",
+    "authoring/ATTACKER_BRIEF.md",
+    "tests/test_orchestration.py",
+    "runbooks/RUNBOOK-Claude.md"
    ],
-   "note": "being built 2026-12-09"
+   "note": "D11/D12 lint, attack checklist; batch locks, ship.py and pipeline board are added to this list when they land"
   },
   "CL-OWNER-DECISION-20261209-D21-r1": {
    "enforcedBy": [
-    "tools/pipeline_board.py (IDLE flag, pending)",
     "runbooks/RUNBOOK-Claude.md",
     "scope/DEPTH-CLAIMS.json"
    ],
-   "note": "never idle; >=2 active lanes"
+   "note": "never idle; pipeline_board.py IDLE flag added when it lands"
   }
  }
 }

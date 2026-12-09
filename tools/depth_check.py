@@ -29,6 +29,19 @@ Code checks per record (judgement on quality is the reviewer's job):
                  from the operations each scenario actually ran, and declared tasksCovered/branches must match it;
                  every critical operation (human-attested, qualified, value-limited or marked critical) is proven by >= 1 negative scenario (expect REJECT) that is rejected at
                  that operation with no forbidden side effects (D9_GUARD_NOT_PROVEN); >= 3 negative scenarios.
+ D11 lint        (LC-D20b) D11_EMERGENCY_GATED: among the ops that call emergency services (recipients or name), at least
+                 one must exclude only terminal statuses, need no attestation/approval/qualification/timer/triage value,
+                 and be open to any rostered person of the role (the assigned person only where the role has no roster);
+                 its own re-entry guard is allowed. D11_NO_EMERGENCY_OP: physical, safety or clinical ops and no
+                 emergency op. D11_SELF_DEALING: approve/verify/apply/issue/score/resolve/sign/authorise on a record
+                 about a person (subject/applicant/requester... field, or applicant/complaint/claim/licence text) with
+                 no actor ne <that field> or actor nin <conflict list>. D11_SUBJECT_UNBOUND: send/release/book/enrol/
+                 answer about a person (recipient, param or non-case record carrying a person id) with no eq guard
+                 between two person ids. Escape: depth.lintWaivers [{rule, op, kl, reason}] where kl is a
+                 depth.knownLimitations id whose text names the op (or the rule); unused or invalid waivers fail.
+ D12 batch size  (LC-D20d) at most 2 records per payload.
+ D11 and D12 fail only payloads with timestampUtc >= 2026-12-09T05:00:00Z (or no readable timestamp); for older
+ payloads, which are already under review, the findings print as WARN.
 """
 import json, os, sys
 
@@ -303,22 +316,285 @@ def rest(r, d):
     return e
 
 
-def check(path):
+# ---------------------------------------------------------------------------------------------------------------
+# D11 shift-left lint (LC-D20b) and D12 batch size (LC-D20d). Gating only for payloads stamped at or after GATE_FROM;
+# older payloads (already under review) get the same findings printed as WARN and are not failed retroactively.
+GATE_FROM = "2026-12-09T05:00:00Z"
+MAX_RECORDS = 2
+D11_RULES = ("D11_EMERGENCY_GATED", "D11_NO_EMERGENCY_OP", "D11_SELF_DEALING", "D11_SUBJECT_UNBOUND")
+TERMINAL = {"CLOSED", "CANCELLED", "CANCELED", "DONE", "COMPLETED", "COMPLETE", "ARCHIVED", "WITHDRAWN", "DISCHARGED",
+            "FILED", "ENDED", "TERMINATED", "VOID", "VOIDED"}
+EMERG_RECIP = _re.compile(r"(emergency services|emergency number|\b(911|990|999|112)\b|ambulance|\bEMS\b|fire (service|brigade|department)|police)", _re.I)
+EMERG_NAME = _re.compile(r"(emergency (services|call|number)|\b(911|990|999|112)\b|ambulance)", _re.I)
+CLINICAL = _re.compile(r"(vital|symptom|deteriorat|collapse|unwell|life.?threat|medicat|medicine|\bdoses?\b|wound|injur|\bfall(s|en)?\b)", _re.I)
+SAFETY = _re.compile(r"(hazard|gas leak|electric|isolat|lockout|injur|\bfire\b|chemical|refrigerant)", _re.I)
+DECISIONAL = _re.compile(r"\b(approve|approves|approval|verify|verifies|verification|apply|applies|applied|issue|issues|issued|score|scores|scored|scoring|resolve|resolves|resolved|sign|signs|signed|sign.?off|authori[sz]e|authori[sz]es|authori[sz]ed|authori[sz]ation)\b", _re.I)
+SUBJ_FIELD = _re.compile(r"^(subject|subjectId|applicant|applicantId|requester|requesterId|requestedBy|raisedBy|about|aboutId|concerns|candidate|candidateId|claimant|claimantId|complainant|employeeId|holder|holderId)$")
+SUBJ_TEXT = _re.compile(r"\b(applicant|applicants|requester|complaint|claim|candidate|employee|licen[cs]e)\b", _re.I)
+CONFLICT_FIELD = _re.compile(r"(involved|conflict\w*|recused|excluded)$", _re.I)
+DISCLOSE_VERBS = {"transfer", "notify", "schedule", "reserve"}
+DISCLOSE_TEXT = _re.compile(r"\b(release\w*|disclos\w*|send|sent|book\w*|enrol\w*|answer\w*|statement)\b", _re.I)
+PID_SEG = _re.compile(r"^(patient|employee|client|subject|person|member|participant|customer|applicant|resident|student|caller|holder|claimant|complainant)(Id|ID)?$|^requester$")
+PERSON_ROOT = _re.compile(r"^(emp|employee|patient|client|app|applicant|person|member|resident|student|participant)$")
+
+
+def _pid(path):
+    """True when a state path or param name names a person's identity (patientId, emp.id, req.requester, participant)."""
+    if not isinstance(path, str):
+        return False
+    segs = path.split(".")
+    return bool(PID_SEG.match(segs[-1]) or (len(segs) == 2 and segs[1] == "id" and PERSON_ROOT.match(segs[0])))
+
+
+def _leaves(conds, under_any=False):
+    """Flatten conditions to (leaf, under_any) pairs."""
+    out = []
+    for c in conds or []:
+        if "any" in c:
+            out += _leaves(c["any"], True)
+        elif "all" in c:
+            out += _leaves(c["all"], under_any)
+        else:
+            out.append((c, under_any))
+    return out
+
+
+def _rhs_path(c):
+    for k in ("eq", "ne", "in", "nin", "lt", "le", "gt", "ge"):
+        v = c.get(k)
+        if isinstance(v, dict) and "$path" in v:
+            return k, v["$path"]
+    return None, None
+
+
+def _is_actor(c):
+    return c.get("param") in ("actor", "approver")
+
+
+def _op_paths(o, skip_actor=True):
+    """State paths an op reads or writes, leaving out paths used only to name who may act."""
+    ps = set()
+    for c, _ in _leaves((o.get("pre") or []) + (o.get("guards") or [])):
+        if skip_actor and _is_actor(c):
+            continue
+        if c.get("path"):
+            ps.add(c["path"])
+        k, p = _rhs_path(c)
+        if p:
+            ps.add(p)
+    for c in o.get("post") or []:
+        if c.get("path"):
+            ps.add(c["path"])
+    if isinstance(o.get("recipients"), dict) and "$path" in o["recipients"]:
+        ps.add(o["recipients"]["$path"])
+    return ps
+
+
+def _state_paths(x, pre=""):
+    out = set()
+    if isinstance(x, dict):
+        for k, v in x.items():
+            p = f"{pre}.{k}" if pre else k
+            out.add(p)
+            out |= _state_paths(v, p)
+    return out
+
+
+def is_emergency_op(o):
+    rc = o.get("recipients")
+    if o.get("emergencyRoute"):
+        return True
+    if isinstance(rc, list) and any(isinstance(x, str) and EMERG_RECIP.search(x) for x in rc):
+        return True
+    return bool(EMERG_NAME.search(" ".join(str(o.get(k) or "") for k in ("id", "object"))))
+
+
+def emergency_gates(o, rostered_roles):
+    """Reasons an emergency op cannot be used at any moment of an open case. Allowed: excluding a terminal status,
+    any rostered person of the role (or the assigned person where the dossier has no roster for that role), excluding
+    conflicted people, an id must exist, and the op's own re-entry guard on a field it writes."""
+    own = {c.get("path"): c.get("set") for c in o.get("post") or [] if c.get("path")}
+
+    def ok(c):
+        p = c.get("path") or ""
+        if _is_actor(c):
+            k, rp = _rhs_path(c)
+            if k in ("in", "ne", "nin"):
+                return True, None
+            if k == "eq" and o.get("actor") not in rostered_roles:
+                return True, None
+            return False, f"ASSIGNED_ONLY actor {k} {rp} while a roster exists for {o.get('actor')!r}"
+        if c.get("param") == "now" or c.get("param") in (o.get("params") or {}):
+            return False, f"TIMER_OR_INPUT {c.get('param')}"
+        if p.split(".")[-1].lower().endswith("status"):
+            if "ne" in c and str(c["ne"]).upper() in TERMINAL:
+                return True, None
+            if "nin" in c and isinstance(c["nin"], list) and all(str(v).upper() in TERMINAL for v in c["nin"]):
+                return True, None
+            return False, f"STATUS {p} {json.dumps({k: v for k, v in c.items() if k != 'path'})}"
+        if c.get("exists") is True and _re.search(r"(^|\.)(id|\w+Id)$", p):
+            return True, None
+        if p in own and (c.get("exists") is False or ("ne" in c and c["ne"] == own[p]) or c.get("eq") in (False, None) and "eq" in c):
+            return True, None
+        return False, f"CONDITION {p or c.get('param')} {json.dumps({k: v for k, v in c.items() if k not in ('path', 'param')})}"
+
+    def walk(conds):
+        why = []
+        for c in conds or []:
+            if "any" in c:
+                sub = [walk([x]) for x in c["any"]]
+                if all(sub):
+                    why.append("ANY(" + " | ".join(s[0] for s in sub) + ")")
+            elif "all" in c:
+                why += walk(c["all"])
+            else:
+                good, w = ok(c)
+                if not good:
+                    why.append(w)
+        return why
+
+    why = walk((o.get("pre") or []) + (o.get("guards") or []))
+    if (o.get("humanAttestation") or {}).get("evidence"):
+        why.append("ATTESTATION " + ",".join(x if isinstance(x, str) else str(x.get("key")) for x in o["humanAttestation"]["evidence"]))
+    if o.get("qualifications"):
+        why.append(f"QUALIFICATION {o['qualifications']}")
+    a = o.get("automation") or {}
+    if o.get("approverRoles") or "APPROVE_THEN_EXECUTE" in (a.get("decide"), a.get("act")):
+        why.append("NEEDS_APPROVAL")
+    return why
+
+
+def lint_d11(r):
+    """LC-D20b shift-left lint. Returns [(rule, opId or None, message)]."""
+    d = r.get("depth") or {}
+    ops = d.get("operations") or []
+    out = []
+    rostered = {o.get("actor") for o in ops for c, _ in _leaves(o.get("guards") or []) if c.get("param") == "actor" and _rhs_path(c)[0] == "in"}
+    # D11_EMERGENCY_GATED / D11_NO_EMERGENCY_OP: at least one emergency call usable in every open status
+    em = [o for o in ops if is_emergency_op(o)]
+    text = json.dumps([[o.get("object"), _op_paths(o, False) and sorted(_op_paths(o, False))] for o in ops])
+    physical = [o.get("id") for o in ops if o.get("verb") in _D["physical"] or (o.get("humanAttestation") and SAFETY.search(str(o.get("object"))))]
+    clinical = bool(CLINICAL.search(text))
+    if em:
+        gates = {o.get("id"): emergency_gates(o, rostered) for o in em}
+        if all(gates.values()):
+            detail = "; ".join(f"{k}: {', '.join(v)}" for k, v in gates.items())
+            out.append(("D11_EMERGENCY_GATED", None, f"no emergency call is reachable in every open status ({detail}); one emergency op must exclude only terminal statuses, need no attestation, approval or timer, and be open to any rostered person of the role"))
+    elif physical or clinical:
+        why = (f"physical ops {physical[:4]}" if physical else "") + (" clinical content" if clinical else "")
+        out.append(("D11_NO_EMERGENCY_OP", None, f"{why.strip()} but no operation calls emergency services"))
+    # field inventory: every state path seen in ops and scenario states
+    fields = set()
+    for o in ops:
+        fields |= _op_paths(o, False)
+    for s in d.get("scenarios") or []:
+        fields |= _state_paths(s.get("initialState") or {})
+    roots_with = lambda rx: {p.split(".")[0] for p in fields if "." in p and rx(p)}
+    subj_roots = roots_with(lambda p: bool(SUBJ_FIELD.match(p.split(".")[-1])))
+    pid_roots = roots_with(_pid)
+    case_roots = {_rhs_path(c)[1].split(".")[0] for o in ops for c, _ in _leaves(o.get("guards") or [])
+                  if c.get("param") == "actor" and _rhs_path(c)[0] == "eq" and _rhs_path(c)[1]}
+    for o in ops:
+        oi = o.get("id")
+        if str(o.get("actor", "")).startswith("KEY"):
+            continue
+        leaves = _leaves((o.get("pre") or []) + (o.get("guards") or []))
+        roots = {p.split(".")[0] for p in _op_paths(o)}
+        # D11_SELF_DEALING
+        words = f"{o.get('verb')} {o.get('object')}"
+        if o.get("verb") in ("approve", "authorize", "verify") or DECISIONAL.search(words):
+            about = sorted(roots & subj_roots) or ([m.group(0) for m in [SUBJ_TEXT.search(str(o.get("object")))] if m])
+            seg = any(c.get("param") == "actor" and _rhs_path(c)[0] in ("ne", "nin") and
+                      (SUBJ_FIELD.match(_rhs_path(c)[1].split(".")[-1]) or CONFLICT_FIELD.search(_rhs_path(c)[1]))
+                      for c, under in leaves if not under)
+            if about and not seg:
+                out.append(("D11_SELF_DEALING", oi, f"{o.get('verb')} on a record about a person ({', '.join(about)}) with no guard that the actor is not that person (actor ne <subject/applicant/requester field> or nin a conflict list)"))
+        # D11_SUBJECT_UNBOUND
+        if o.get("verb") in DISCLOSE_VERBS or DISCLOSE_TEXT.search(str(o.get("object"))):
+            rc = o.get("recipients")
+            person = []
+            if isinstance(rc, dict) and _pid(rc.get("$path")):
+                person.append(f"recipient {rc['$path']}")
+            person += [f"param {k}" for k in (o.get("params") or {}) if _pid(k)]
+            person += [f"record {x}" for x in sorted((roots & pid_roots) - case_roots)]
+            bound = False
+            for c, under in leaves:
+                if under:
+                    continue
+                k, rp = _rhs_path(c)
+                lhs = c.get("path") or c.get("param")
+                if k == "eq" and _pid(lhs) and _pid(rp):
+                    bound = True
+            if person and not bound:
+                out.append(("D11_SUBJECT_UNBOUND", oi, f"{o.get('verb')} about a person ({', '.join(person)}) with no guard tying that record's person id to the case's person (e.g. record.patientId eq contact.patientId)"))
+    return out
+
+
+def apply_waivers(r, findings):
+    """depth.lintWaivers [{rule, op, reason, kl}]: each must match a finding and name a knownLimitations entry whose text
+    names the op (or the rule, for record-level rules). Returns (remaining findings, waived count, waiver errors)."""
+    d = r.get("depth") or {}
+    oid = r.get("occupationId", "?")
+    kls = {k.get("id"): k for k in d.get("knownLimitations") or [] if isinstance(k, dict)}
+    errs, used, left = [], 0, list(findings)
+    for w in d.get("lintWaivers") or []:
+        rule, op, kl = w.get("rule"), w.get("op"), w.get("kl")
+        if rule not in D11_RULES or not w.get("reason"):
+            errs.append(f"{oid} D11_WAIVER_INVALID {rule}:{op} (rule must be one of {', '.join(D11_RULES)} and a reason given)"); continue
+        k = kls.get(kl)
+        txt = json.dumps(k) if k else ""
+        if not k or (op and op not in txt) or (not op and rule not in txt):
+            errs.append(f"{oid} D11_WAIVER_NOT_IN_KNOWN_LIMITATIONS {rule}:{op} (kl {kl!r} must be a depth.knownLimitations id whose text names {op or rule})"); continue
+        hit = [f for f in left if f[0] == rule and f[1] == op]
+        if not hit:
+            errs.append(f"{oid} D11_WAIVER_UNUSED {rule}:{op} (no such finding; remove the waiver)"); continue
+        left = [f for f in left if f not in hit]
+        used += 1
+    return left, used, errs
+
+
+def gated(p):
+    """D11/D12 bind payloads stamped at or after GATE_FROM; a payload with no readable timestamp is treated as new."""
+    from datetime import datetime
+    try:
+        t = datetime.strptime(str(p.get("timestampUtc")), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return True
+    return t >= datetime.strptime(GATE_FROM, "%Y-%m-%dT%H:%M:%SZ")
+
+
+def check_ex(path):
     p = json.load(open(path))
-    journeys, errs = {}, []
-    if not p.get("records"):
+    journeys, errs, warns, waived = {}, [], [], 0
+    recs = p.get("records") or []
+    if not recs:
         errs.append("NO_RECORDS (a file with no dossier records cannot be DEPTH_OK)")
-    for r in p.get("records") or []:
+    g = gated(p)
+    if len(recs) > MAX_RECORDS:
+        (errs if g else warns).append(f"D12_BATCH_TOO_LARGE {len(recs)} records (LC-D20d: a new depth batch holds at most {MAX_RECORDS} occupations)")
+    for r in recs:
         errs += check_record(r, journeys)
-    return errs, len(p.get("records") or [])
+        left, n, werr = apply_waivers(r, lint_d11(r))
+        waived += n
+        lines = [f"{r.get('occupationId', '?')} {rule} {op + ' ' if op else ''}{msg}" for rule, op, msg in left] + werr
+        (errs if g else warns).extend(lines)
+    return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g}
+
+
+def check(path):
+    x = check_ex(path)
+    return x["errors"], x["records"]
 
 
 if __name__ == "__main__":
     bad = 0
     for f in sys.argv[1:]:
-        errs, n = check(f)
-        print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems)")
-        for x in errs[:40]:
-            print("   ", x)
+        x = check_ex(f)
+        errs, n = x["errors"], x["records"]
+        print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems, {x['waivers']} lint waivers, D11/D12 {'GATING' if x['gated'] else 'WARN-ONLY (stamped before ' + GATE_FROM + ')'})")
+        for e_ in errs[:40]:
+            print("   ", e_)
+        for w_ in x["warnings"][:40]:
+            print("    WARN", w_)
         bad += bool(errs)
     sys.exit(1 if bad else 0)
