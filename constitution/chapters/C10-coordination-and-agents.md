@@ -1,9 +1,15 @@
 # Chapter C10 — Coordination and Agents
 
-- **Revision:** `C10-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; repairs all 4 held rows `LIB-00264`, `LIB-00528`, `LIB-00519`, `LIB-00527` plus minor notes and 3 missed conflicts from `CL-REVIEW-20261209-R009-r1`, alongside the 19 rows already `ABSORBED` by Claude in `C10-r1`; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
-- **Chapter scope:** Multi-worker coordination protocol (`atlas-coordination` v2.5), repository agent entry points & runtime environment (`AGENTS.md`, `CLAUDE.md`), the GitHub Agent Control Plane & Autopilot (`AGENT_CONTROL_PLANE.md`, `AGENT_AUTOPILOT.md`, `AGENT_AUTOPILOT_OPERATIONS.md`), the Multi-AI Review Architecture proposal & Kimi removal (`MULTI_AI_REVIEW_ARCHITECTURE.md`), the 6-layer Agent Memory System, briefs, checklists, live-proof/wave runbooks, multi-account takeover & D-274 workflow improvements (`docs/development/agent-memory/*`), and GitHub Copilot / PR review contracts (`.github/*`).
-- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx` or `atlas-coordination` branch path at commit `b1254939d`.
-- **Batch absorbed in `C10-r1`/`C10-r2` (`ABSORB-C10-1`, 23 core files, 252,101 B):** `LIB-00257`–`LIB-00264`, `LIB-00504`–`LIB-00506`, `LIB-00519`, `LIB-00523`–`LIB-00528`, `LIB-00530`–`LIB-00534` (note: `OWNER-QUESTION-FORMAT.md` is assigned to and absorbed in `C02.1`). Remaining `260` PENDING `C10` files (`.agents/skills/*` and `docs/superpowers/*`) are queued for `ABSORB-C10-2+`.
+- **Revision:** `C10-r3` (DRAFTED by `Antigravity`, 2026-12-09 UTC; preserves all 19 `ABSORBED` + 4 repaired `C10-r2` rows intact and absorbs ALL 260 remaining `C10` files — `.agents/skills/*` and `docs/superpowers/*` — bringing `C10` to **283 DRAFTED/ABSORBED + 2 DUPLICATE = 285/285 = 100%**, 0 PENDING; awaiting non-author two-key review under `LC-D11c` / `LC-D12b`)
+- **Chapter scope:** Multi-worker coordination protocol (`atlas-coordination` v2.5), repository agent entry points (`AGENTS.md`, `CLAUDE.md`), GitHub Agent Control Plane & Autopilot, Multi-AI Review Architecture proposal & Kimi removal, 6-layer Agent Memory System & runbooks, GitHub Copilot/PR review contracts (`ABSORB-C10-1`), the complete 252-file `.agents/skills/*` repository skills library across 17 skill packs (`LIB-00002`–`LIB-00255`), and the 8 `docs/superpowers/*` design specs & implementation plans (`LIB-01217`–`LIB-01224`).
+- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx` or `atlas-coordination` branch path. Example tenant CUIDs flagged in `LIB-01224` have been redacted.
+- **Batches absorbed in `C10-r3` (`19` ABSORBED + `264` DRAFTED + `2` DUPLICATE = `285 / 285` = 100% of `C10`; 0 PENDING):**
+  - `ABSORB-C10-1` (23 core files, 252,101 B, `C10-r1`/`C10-r2`): `LIB-00257`–`00264`, `00504`–`00506`, `00519`, `00523`–`00528`, `00530`–`00534`.
+  - `ABSORB-C10-2` (47 files, 276,240 B): `LIB-00002`–`00048` (`agent-tools`, `audit-website`, `better-auth`, `brainstorming`, `browser-use`, `codebase-architect`, `copywriting`, `find-skills`, `frontend-design`, `next-best-practices`, `pdf`, `pptx`).
+  - `ABSORB-C10-3` (83 files, 268,971 B): `LIB-00049`–`00132` (`pptx/pptxgenjs`, `remotion-best-practices`, `seo-audit`, `skill-creator`, `supabase-postgres-best-practices`).
+  - `ABSORB-C10-4` (76 files, 279,532 B): `LIB-00133`–`00208` (`ui-ux-pro-max`, `vercel-composition-patterns`, `vercel-react-best-practices` part 1).
+  - `ABSORB-C10-5` (51 files, 252,773 B): `LIB-00209`–`00255` + `LIB-01217`–`01221` (`vercel-react-best-practices` part 2, `vercel-react-native-skills`, `web-design-guidelines`, superpowers plans + Key Connect/Inbox spec).
+  - `ABSORB-C10-6` (3 files, 124,513 B): `LIB-01222`–`01224` (Business Genesis Patch 1, Market Strategy Patch 3, Business Genome Phase 1 specs).
 
 ---
 
@@ -147,7 +153,53 @@ Absorbed from `.github/copilot-instructions.md` (`LIB-00257`), `.github/instruct
 
 ---
 
-## C10.7 Surfaced `[OPEN]` Conflicts & Discrepancies
+---
+
+## C10.7 Repository Agent Skills Library (`.agents/skills/*` — 252 Files Across 17 Skill Packs, `LIB-00002`–`LIB-00255`) `[IMPLEMENTED]`
+
+### 1. Skill Packaging Standards & Cross-Cutting Governance Patterns
+- **Three skill packaging patterns coexist in `.agents/skills/`:**
+  1. **Hub-and-spoke `SKILL.md` + `references/` or `rules/` + `scripts/`:** Standard across `codebase-architect`, `brainstorming`, `skill-creator`, `next-best-practices`, `remotion-best-practices`, `pdf`, `pptx`, `copywriting`, `seo-audit`, `audit-website`, `agent-tools`. Follows 3-tier progressive disclosure (~100-word trigger metadata -> `<500`-line `SKILL.md` -> unlimited on-demand resources, `LIB-00090`, `LIB-00097`).
+  2. **Compiled rule-library (`rules/*.md` -> generated `AGENTS.md`):** Adopted by `supabase-postgres-best-practices` (`agentskills.io` open standard, `LIB-00095`, `00097`–`00132`), `vercel-composition-patterns` (`LIB-00134`–`00146`), `vercel-react-best-practices` (`LIB-00147`–`00213`), and `vercel-react-native-skills` (`LIB-00214`–`00254`). **Governance invariant (`[OPEN]` compiler defect):** Upstream build scripts corrupted compiled `AGENTS.md` in both `LIB-00147` (dropped/shifted code blocks in §§3.4, 6.8, 6.10, 7.1, 8.2) and `LIB-00214` (dropped snippets in 5 rules); **individual `rules/*.md` files are strictly authoritative over compiled `AGENTS.md`**.
+  3. **CLI-backed persistence / remote-fetch skills:** `ui-ux-pro-max` (`LIB-00133`, `scripts/search.py --design-system --persist` -> `design-system/MASTER.md` + `design-system/pages/<page>.md` Master+Overrides hierarchy) and `web-design-guidelines` (`LIB-00255`, fetches live rules via `WebFetch` from `vercel-labs/web-interface-guidelines`).
+- **Multi-agent discipline invariants encoded across skills:** Mandatory human-approval gates (`brainstorming` `<HARD-GATE>` + User Review Gate, `audit-website` pre-edit confirmation, `browser-use` auth-mode & domain-scoped cookie confirmation); fresh-eyes isolated review/QA subagents (`spec-document-reviewer` max 5 iterations `LIB-00012`, `pptx` mandatory Visual QA subagent `LIB-00047`, `skill-creator` `grader`/`comparator`/`analyzer` triad `LIB-00091`–`00093`); sequential structural mutations vs parallel leaf-file subagents (`pptx/editing.md` `LIB-00048`, `audit-website` `LIB-00008`); and epistemic verification rules (`seo-audit` banning `web_fetch`/`curl` for JS-injected JSON-LD schema `LIB-00088`, `grader.md` requiring direct output-file verification `LIB-00093`).
+
+### 2. Complete 17-Pack Skills Catalog (`LIB-00002`–`LIB-00255`) `[IMPLEMENTED]` / `[EXTERNAL]`
+| Skill Pack | `LIB` Range (Files) | Origin | Core Scope, Triggers, Rules & Contracts |
+| --- | --- | --- | --- |
+| **`codebase-architect`** | `LIB-00015`–`00018` (4) | **KEYFLOWOS-native** (`user-invocable: true`) | **`MAP BEFORE MODIFYING`**: canonical `/architecture/` (9 `.md` + `architecture.json` + 5 read-only generated YAML registries), deterministic `inventory.py` & `dependency_scan.py`, 16-label Layer Taxonomy, bounded-context module rules (NestJS `@nestjs/event-emitter` primary), 10 safety refactoring rules (tests first, small reversible steps, never break bootstrap path, `// ARCHITECTURE-DEBT:` + `architecture-risks.md`). |
+| **`brainstorming`** | `LIB-00011`–`00013` (3) | Superpowers | `<HARD-GATE>` before ANY feature/creative work; 1 question/msg; optional browser Visual Companion (`.superpowers/brainstorm/`, 30m idle exit); commit spec to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`; isolated `spec-document-reviewer` (max 5 loops); User Review Gate; terminal handoff strictly to `writing-plans`. |
+| **`skill-creator`** | `LIB-00090`–`00094` (5) | Meta-skill | Full skill authoring/eval/benchmark/optimization loop: parallel with-skill & baseline runs, immediate `timing.json`, 3 subagents (`grader` strict PASS/FAIL + `eval_feedback`, blind A/B `comparator`, dual-mode `analyzer`), `eval-viewer/generate_review.py` (`--static` headless) before self-iteration, 60/40 train/test description optimization, Principle of Lack of Surprise, 7 JSON schemas (`LIB-00094`). |
+| **`find-skills`** | `LIB-00022` (1) | `skills.sh` | `npx skills find/add/check/update/init` with vetting gate (prefer `>=1K` installs, cautious `<100`, skeptical `<100` GitHub stars, prefer official orgs). |
+| **`next-best-practices`** | `LIB-00024`–`00043` (20) | Vercel (`user-invocable: false`) | 19 Next.js App Router rule docs (v14–v16.1): async `params`/`searchParams`/`cookies`/`headers`, `serverExternalPackages`/Turbopack, Server Components vs Server Actions vs Route Handlers, `/_next/mcp` debug, `'use cache'`, never swallow `redirect`/`notFound` in `try/catch`, v16 `middleware -> proxy`, `next/font`, `next/image`, `next/og`, `@slot/default.tsx` + `router.back()`, JSON-serializable RSC props, Node default runtime, `next/script`, standalone self-hosting + Redis ISR cacheHandler, `<Suspense>` around `useSearchParams`/`usePathname`. |
+| **`supabase-postgres-best-practices`** | `LIB-00095`, `00097`–`00132` (37) | Supabase (`v1.1.0`, `agentskills.io`) | 31 concrete `Incorrect -> Correct` SQL rules across 8 categories (`query`, `conn`, `security`, `schema`, `lock`, `data`, `monitor`, `advanced`): composite/covering/partial/FK/GIN/BRIN indexes, PgBouncer transaction pooling (`prepare: false`), idle timeouts & `work_mem`, `FORCE ROW LEVEL SECURITY` + `(select auth.uid())` perf wrapping, least-privilege `nologin` roles, idempotent `DO $$` constraints, `bigint` identity / UUIDv7, `FOR UPDATE SKIP LOCKED`, keyset pagination, atomic UPSERT, `EXPLAIN (ANALYZE, BUFFERS)`, `pg_stat_statements`. |
+| **`vercel-react-best-practices`** | `LIB-00147`–`00213` (67) | Vercel (`v1.0.0`, Jan 2026) | 62 rules across 8 priority categories (`async` CRITICAL waterfalls, `bundle` CRITICAL no barrel imports / `next/dynamic`, `server` HIGH incl. **`server-auth-actions` CRITICAL** independent validation/authN/authZ inside every Server Action + `after()` + `React.cache()` + LRU + parallel RSC + minimal serialization, `client` SWR + versioned/try-caught `localStorage` with zero tokens/PII, `rerender` 13 rules, `rendering` 11 rules incl. `content-visibility` & `<Activity>`, `js` 13 perf rules incl. `toSorted()`, `advanced` 3 rules). |
+| **`vercel-composition-patterns`** | `LIB-00134`–`00146` (13) | Vercel (`v1.0.0`, Jan 2026) | 8 React composition rules: ban boolean prop proliferation (CRITICAL), compound components, `{ state, actions, meta }` generic context DI, lift state into providers, explicit variants, children over render props, React 19+ `ref` prop & `use()` (no `forwardRef`). |
+| **`vercel-react-native-skills`** | `LIB-00214`–`00254` (41) | Vercel (`v1.0.0`, Jan 2026) | 35 RN/Expo rules across 14 sections: wrap text in `<Text>` & ban falsy `&&` (CRITICAL), `LegendList`/`FlashList` virtualization & stable refs, Reanimated GPU-only `transform`/`opacity` & `GestureDetector`, native navigators/modals/menus (`zeego`), `expo-image`, monorepo autolinking native deps in app `package.json`, React Compiler destructuring & `.get()`/`.set()`. |
+| **`remotion-best-practices`** | `LIB-00050`–`00087` (38) | Remotion | 37 rules for deterministic React video rendering: `useCurrentFrame()` only (ban CSS/Tailwind animations & `useFrame()`), `staticFile()`, `<Img>`, `<Video>`/`<Audio>` (`@remotion/media`), `<Sequence premountFor>`, `<TransitionSeries>`, Mediabunny inspection, Whisper.cpp captions, Zod schemas, Mapbox `--gl=angle --concurrency=1`, ElevenLabs TTS (must ask if key unset, no fallback), ProRes/WebM alpha. |
+| **`ui-ux-pro-max`** | `LIB-00133` (1) | External | 10-priority UI/UX checklist + `scripts/search.py` CLI + `MASTER.md`/`pages/<page>.md` persistence; locks stack to React Native in Step 1 with App-UI scope notices despite 10-stack header. |
+| **`web-design-guidelines`** | `LIB-00255` (1) | Vercel (`v1.0.0`) | Remote-fetch UI/UX/a11y review (`file:line` findings) via `WebFetch` against `vercel-labs/web-interface-guidelines`. |
+| **`frontend-design`** | `LIB-00023` (1) | Anthropic | Bold conceptual UI direction; bans generic AI aesthetics (`Inter`/`Roboto`/`Arial`, purple-on-white gradients, converging on `Space Grotesk`). |
+| **`copywriting`** & **`seo-audit`** | `LIB-00019`–`00021` (3); `LIB-00088`–`00089` (2) | External (`v1.1.0`) | Read `.agents/product-marketing-context.md` first; conversion copywriting frameworks & anti-AI-tell transitions (`LIB-00021`, `00089`); 5-step SEO audit (`LCP<2.5s`, `INP<200ms`, `CLS<0.1`) with mandatory Browser-tool rule for JS-injected JSON-LD schema (`LIB-00088`). |
+| **`pdf`** & **`pptx`** | `LIB-00044`–`00046` (3); `LIB-00047`–`00049` (3) | Anthropic (Proprietary) | Ordered PDF extraction/creation/form-filling pipeline (`check_fillable_fields`, `check_bounding_boxes`, ReportLab `<sub>`/`<super>`); PPTX editing via unpacked OOXML (main agent structural edits, parallel subagent leaf slide edits, `defusedxml`, PptxGenJS 8 corruption pitfalls, mandatory Visual QA subagent + fix-and-verify loop). |
+| **`agent-tools`**, **`audit-website`**, **`better-auth`**, **`browser-use`** | `LIB-00002`–`00010` (9); `LIB-00014` (1) | External (`squirrelscan v1.22`, `inference.sh`, `better-auth`, `browser-use`) | `infsh` CLI (150+ cloud apps, `INFSH_API_KEY`); `squirrel` CLI (230+ rules, `--format llm`, `--diff`/`--regression-since`, user confirm before fixes); Better Auth TS setup (6 steps, CSRF/origin-check warnings); `browser-use` CLI (chromium/real/remote modes, mandatory user auth & domain-only cookie gates, cloudflared tunnel cleanup). |
+
+---
+
+## C10.8 Superpowers Design Specs & Execution Plans (`docs/superpowers/*` — 8 Files, `LIB-01217`–`LIB-01224`) `[TARGET]` / `[HISTORICAL]`
+
+| `LIB` | Date / Status / Author | Spec / Plan & Core Execution Contracts (CUIDs redacted) |
+| --- | --- | --- |
+| `LIB-01221` & `LIB-01217` | `2026-05-31` · Spec `Reviewed — ready for planning` (`Author: Kimi Code CLI`); Plan pending approval | **Key Connect (`/app/key-connect`) + Key Inbox (`/app/key-inbox`):** Unifies Drive (5m poll), Email/SMS (`INBOUND_WEBHOOK_SECRET`), WhatsApp & Meta webhooks into `IngestionItem` + `IngestionOrchestrator` + `KeyInboxController` (`operations:read/write`, cursor pagination, Prisma optimistic locking `409 Conflict`, idempotent approve, 3-attempt 1s/3s/9s backoff, 60 rpm webhook / 30 rpm AI limits, human-in-loop `GovernanceService`, opt-in `autoApproveThreshold` default `null`, deterministic `ki_mig_` backfill). Feedback-loop learning deferred to Phase 7. |
+| `LIB-01222` | `2026-06-14` · Header `Draft — pending review` vs §18 `Milestone 5 (complete)` (`Author: Kimi Code CLI`) | **Business Genesis Patch 1 (`/app/onboarding`):** Extends `BusinessBlueprint` in-place (`schemaVersion` 1->2, 14 JSONB cols, 5-domain `readinessScore` separate from `completeness >= 60`), `BusinessGenesisModule`, `genesis_idea_extraction` (10 req/hr, non-persisting preview), deterministic `TrinidadComplianceEngine` (`TTD 500,000` VAT, BIR/NIS), `GenesisProjectionService`, legal disclaimer modal (`disclaimerAcceptedAt`), 12-step `OnboardingConciergeService`. **Superseded in UX by `LIB-01224` 3 days later.** |
+| `LIB-01223` | `2026-06-14` · Undated status banner | **Patch 3 — Market Strategy & Intelligence (`/app/market`):** `MarketStrategy` & `Competitor` models, 6-unit backend, 3 parallel AI contracts (`genesis_swot_pestle_positioning`, `genesis_competitors`, `genesis_launch_plan` @ `temperature: 0.4` with `coerceToContract`), deterministic `DocumentInstance` id `market-strategy:${businessId}`, updated `scoreMarket` formula. |
+| `LIB-01224` & `LIB-01218` | `2026-06-17` · Spec `Approved for implementation`; Plan pending approval | **Business Genome Phase 1:** Consolidates onboarding/blueprint into `/app/profile?tab=business-genome` + sibling `Constitution` tab (auto-versioned on `>=1` integrity delta); replaces `completeness < 60%` guard with Three-Pillar Minimum (`Founder/Business/Market >= 50%`, `useGenomeGate`/`GenomeGateGuard`); 11 weighted DNA sections, 7-stage `GenomeStage`, `GenomeChatMessage` (`genome_update` JSON fence requiring `[Save]` -> `POST /apply-updates`, 30 msg/min), `scripts/backfill-genome-integrity.ts`. *(Example tenant CUID redacted.)* |
+| `LIB-01219` | `2026-06-30` · Proposal w/ open questions | **Document Intelligence / Contract Registry Revival:** Recommends Option A extending `BusinessAsset` (`type=CONTRACT`, `retentionPolicy`/`retentionUntil`) + `ContractTerm` & `ContractAlert`, `ContractRegistryModule` (`/contracts/businesses/:businessId`), daily expiry cron, `/app/contracts` UI. |
+| `LIB-01220` | Undated · Phases 1–6 `Done`, Phase 7 `Not Done` | **Unified Bespoke KEY Chat Shell:** Replaces 4 legacy chat surfaces (`CopilotPanel`, `KeyCommandCenter`, `KeyPresence`, `KeyVoiceButton`) with first-party shell wired to `FlowOrchestratorService` & `FlowSession`. Audits KEY as co-pilot only, logging 5 unbuilt Phase 7 trust/safety blockers (`7.1` safety-shell wiring, `7.2` rollback/compensation, `7.3` webhook security, `7.4` unified ingestion split, `7.5` closed learning loop). |
+
+---
+
+## C10.9 Surfaced `[OPEN]` Conflicts & Discrepancies
 
 1. **`[OPEN]` Kimi Code exclusion (`LIB-00519`) vs residual references (`LIB-00263`, `LIB-00524`):** Operator settled on 2026-10-12 (`LIB-00519` §8) to exclude Kimi Code from development, orchestration, and review (retaining Kimi only as a customer AI provider), yet `AGENTS.md` (`LIB-00263` line 153) still names Kimi Code under Execution Control Standard and `CHECKLISTS.md` (`LIB-00524` line 120) still lists Kimi as an advisory review model.
 2. **`[OPEN]` Squash merge (`LIB-00504`, `LIB-00506`) vs Merge commit (`LIB-00524`, `LIB-00533`, `D-239`):** The automated `impl/*` autopilot (`LIB-00504` line 106, `LIB-00506` line 601) issues a **squash merge** under a ChatGPT merge grant, whereas the active v1 wave discipline (`LIB-00524` D, `LIB-00533` §5, `D-239`/`D-272`) mandates a **merge commit** (not squash, not rebase) without a ChatGPT merge grant.
@@ -159,31 +211,304 @@ Absorbed from `.github/copilot-instructions.md` (`LIB-00257`), `.github/instruct
 8. **`[OPEN]` Approved semantic reviewers (`LIB-00506` vs v1 standing workflow `LIB-00264`, `LIB-00530`):** `AGENT_CONTROL_PLANE.md` (`LIB-00506`) restricts approved semantic reviewers to `copilot-pull-request-reviewer[bot]` (primary) and `chatgpt` (sole fallback), whereas the active v1 standing workflow (`LIB-00264`, `LIB-00530`) relies on two fresh Claude sub-agent reviews per packet.
 
 ---
+9. **`[OPEN]` Upstream `AGENTS.md` build-compiler corruption (`LIB-00147`, `LIB-00214` vs `rules/*.md`):** Both `vercel-react-best-practices/AGENTS.md` (drops/shifts code blocks in §§3.4, 6.8, 6.10, 7.1, 8.2) and `vercel-react-native-skills/AGENTS.md` (drops snippets in 5 rules; `SKILL.md` drifts from `_sections.md` and omits 3 rules) are corrupted relative to source `rules/*.md`; agents must read atomic `rules/*.md` as canonical.
+10. **`[OPEN]` Inter-skill conflicts & broken internal references (`LIB-00002`–`LIB-00255`):**
+    - `brainstorming` `<HARD-GATE>` (`LIB-00011`) forbids invoking `frontend-design` or any implementation skill directly, whereas `frontend-design`/`audit-website`/`copywriting`/`pdf`/`pptx` trigger direct execution.
+    - `supabase-postgres-best-practices/references/security-rls-basics.md` (`LIB-00131`) recommends `user_id = auth.uid()`, explicitly flagged **Incorrect** by sibling `security-rls-performance.md` (`LIB-00132`, mandating `(select auth.uid())`); both `AGENTS.md` & `SKILL.md` link nonexistent `references/schema-partial-indexes.md` (actual: `query-partial-indexes.md`).
+    - `ui-ux-pro-max` (`LIB-00133`) locks Step 1 to React Native App UI while advertising 10 web/mobile stacks and omitting `.agents/` in its CLI path; `better-auth-best-practices` (`LIB-00010`) targets `better-auth` rather than KEYFLOWOS's NestJS/Supabase auth stack; `frontend-design` bans `Inter`/`Roboto`/`Arial` used in `next-best-practices` & `pptx`.
+    - Broken links/imports/mismatches: `remotion` `SKILL.md` links nonexistent `sound-effects.md` (actual `sfx.md`) and `sfx.md` imports `<Audio>` from `@remotion/sfx` instead of `@remotion/media`; `skill-creator` `SKILL.md` vs `schemas.md` diverge on `assertions` vs `expectations` and `old_skill` vs `without_skill`; `audit-website` completion target conflicts (`85+` vs `>95 Grade A FULL`); `pdf/SKILL.md` cites uppercase `FORMS.md`/`REFERENCE.md` vs lowercase filenames.
+11. **`[OPEN]` `GenomeGateGuard` self-deadlock & superpowers spec drift (`LIB-01217`–`LIB-01224`):** `LIB-01224` §9.4 & `LIB-01218` attach `GenomeGateGuard` (`403` when Three-Pillar Minimum unmet) onto `PATCH .../dna/:section` and `POST .../apply-updates` — the very write routes needed to meet the minimum. Additional drifts: `LIB-01222` vs `01223` on `offerArchitecture.coreOffer`, `marketingSystem.channels`, and `country` path; `LIB-01224` Financial DNA 9 vs 7 fields & `GenomeChatService` module path (`business-genome` vs `business-genesis`); `LIB-01219` relational `BusinessAsset` vs `LIB-01224` JSONB `businessAssets`; `LIB-01221` `dedupeHash` with vs without `businessId`; `LIB-01220` stale Recommended Next Tasks footer.
 
-## C10.8 Absorption Traceability Table (`ABSORB-C10-1` — 23 core files, 252,101 B)
+- **Remaining `C10` queue:** `0` PENDING files (`19` ABSORBED + `264` DRAFTED + `2` DUPLICATE = `285 / 285` = 100%).
 
-| `libId` | Bytes | `sha256` (12-char) | Source Path (`origin/main`) | Absorbed Into Sections |
-|---|---:|---|---|---|
-| `LIB-00257` | 2,378 | `a41986c1944a` | `.github/copilot-instructions.md` | `C10.6`, `C10.7` |
-| `LIB-00258` | 1,270 | `5a64e05d07bb` | `.github/instructions/control-plane.instructions.md` | `C10.6` |
-| `LIB-00259` | 797 | `b7ab79ffcaab` | `.github/instructions/database.instructions.md` | `C10.6` |
-| `LIB-00260` | 822 | `187403d55fe9` | `.github/instructions/server.instructions.md` | `C10.6` |
-| `LIB-00261` | 778 | `324714721e8f` | `.github/instructions/web.instructions.md` | `C10.6` |
-| `LIB-00262` | 768 | `f805ed1dcea1` | `.github/pull_request_template.md` | `C10.6` |
-| `LIB-00263` | 17,617 | `e72a7f17ceaa` | `AGENTS.md` | `C10.2`, `C10.7` |
-| `LIB-00264` | 6,972 | `87109cee69ab` | `CLAUDE.md` | `C10.2`, `C10.7` |
-| `LIB-00504` | 16,419 | `de08de40d047` | `docs/development/AGENT_AUTOPILOT.md` | `C10.3`, `C10.7` |
-| `LIB-00505` | 29,335 | `202e3ca9f864` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | `C10.3`, `C10.7` |
-| `LIB-00506` | 49,280 | `7fc48a4ec5a6` | `docs/development/AGENT_CONTROL_PLANE.md` | `C10.3`, `C10.7` |
-| `LIB-00519` | 19,250 | `fe9ddb0f3fd3` | `docs/development/MULTI_AI_REVIEW_ARCHITECTURE.md` | `C10.4`, `C10.7` |
-| `LIB-00523` | 4,119 | `c2f4a8450779` | `docs/development/agent-memory/ACCEPTANCE-REVIEW-BRIEF.md` | `C10.5` |
-| `LIB-00524` | 9,085 | `67cca3924b5c` | `docs/development/agent-memory/CHECKLISTS.md` | `C10.5`, `C10.7` |
-| `LIB-00525` | 2,103 | `5b8c9cab5da9` | `docs/development/agent-memory/CONFIRMATION-REVIEW-BRIEF.md` | `C10.5` |
-| `LIB-00526` | 12,899 | `460ae852b296` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | `C10.5` |
-| `LIB-00527` | 7,548 | `a129c0763687` | `docs/development/agent-memory/MEASUREMENT.md` | `C10.5` |
-| `LIB-00528` | 12,267 | `b65bddb6ed85` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | `C10.5`, `C10.7` |
-| `LIB-00530` | 5,517 | `c425700ac297` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | `C10.5` |
-| `LIB-00531` | 23,837 | `66fd3c47ed5f` | `docs/development/agent-memory/README.md` | `C10.5`, `C10.7` |
-| `LIB-00532` | 6,964 | `abea699e1e11` | `docs/development/agent-memory/SECOND-ACCOUNT-SETUP.md` | `C10.5` |
-| `LIB-00533` | 9,656 | `3259228186e0` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | `C10.5`, `C10.7` |
-| `LIB-00534` | 12,420 | `60a9bba8c34c` | `docs/development/agent-memory/WORKFLOW-IMPROVEMENTS.md` | `C10.5` |
+---
+
+## C10.10 Complete Chapter Absorption Ledger (`ABSORB-C10-1`..`ABSORB-C10-6` + 2 `DUPLICATE`s = 285 files)
+
+| `libId` | Batch | Disposition | Path (`origin/main`) | Bytes | `sha256[:12]` | Absorbed Section(s) |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `LIB-00002` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/agent-tools/SKILL.md` | 6,107 | `ef78df1409ca` | `C10.7`, `C10.9` |
+| `LIB-00003` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/agent-tools/references/app-discovery.md` | 2,120 | `99a6745ccf5e` | `C10.7`, `C10.9` |
+| `LIB-00004` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/agent-tools/references/authentication.md` | 1,084 | `65924807bfa8` | `C10.7`, `C10.9` |
+| `LIB-00005` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/agent-tools/references/cli-reference.md` | 3,181 | `f5e64c46a4e9` | `C10.7`, `C10.9` |
+| `LIB-00006` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/agent-tools/references/running-apps.md` | 3,705 | `b320745c7f8a` | `C10.7`, `C10.9` |
+| `LIB-00007` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/audit-website/README.md` | 1,146 | `dac344f4ff78` | `C10.7`, `C10.9` |
+| `LIB-00008` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/audit-website/SKILL.md` | 17,058 | `f438c268920a` | `C10.7`, `C10.9` |
+| `LIB-00009` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/audit-website/references/OUTPUT-FORMAT.md` | 7,706 | `4e508b7a055d` | `C10.7`, `C10.9` |
+| `LIB-00010` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/better-auth-best-practices/SKILL.md` | 6,524 | `c62acc0464f8` | `C10.7`, `C10.9` |
+| `LIB-00011` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/brainstorming/SKILL.md` | 10,571 | `108ec2f11ec5` | `C10.7`, `C10.9` |
+| `LIB-00012` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/brainstorming/spec-document-reviewer-prompt.md` | 1,788 | `c9a094a4c8f8` | `C10.7`, `C10.9` |
+| `LIB-00013` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/brainstorming/visual-companion.md` | 11,455 | `a6c01cefbf87` | `C10.7`, `C10.9` |
+| `LIB-00014` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/browser-use/SKILL.md` | 22,226 | `a5460082df71` | `C10.7`, `C10.9` |
+| `LIB-00015` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/codebase-architect/SKILL.md` | 7,279 | `1a369cc4626e` | `C10.7`, `C10.9` |
+| `LIB-00016` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/codebase-architect/references/mapping-standard.md` | 3,694 | `8a41913b09b5` | `C10.7`, `C10.9` |
+| `LIB-00017` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/codebase-architect/references/module-design.md` | 3,663 | `42cc09416b67` | `C10.7`, `C10.9` |
+| `LIB-00018` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/codebase-architect/references/refactoring-rules.md` | 2,676 | `2f83a60b91be` | `C10.7`, `C10.9` |
+| `LIB-00019` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/copywriting/SKILL.md` | 7,533 | `f5d879acc5ca` | `C10.7`, `C10.9` |
+| `LIB-00020` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/copywriting/references/copy-frameworks.md` | 7,887 | `f387b6ed4b51` | `C10.7`, `C10.9` |
+| `LIB-00021` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/copywriting/references/natural-transitions.md` | 5,684 | `4ff23f8943af` | `C10.7`, `C10.9` |
+| `LIB-00022` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/find-skills/SKILL.md` | 5,446 | `1e85f6f9686e` | `C10.7`, `C10.9` |
+| `LIB-00023` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/frontend-design/SKILL.md` | 4,440 | `b81e2ff87ed8` | `C10.7`, `C10.9` |
+| `LIB-00024` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/SKILL.md` | 4,004 | `c78f952d4e98` | `C10.7`, `C10.9` |
+| `LIB-00025` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/async-patterns.md` | 1,664 | `3a5e4a91d839` | `C10.7`, `C10.9` |
+| `LIB-00026` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/bundling.md` | 4,456 | `5496b3370739` | `C10.7`, `C10.9` |
+| `LIB-00027` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/data-patterns.md` | 6,687 | `538c8e24cd60` | `C10.7`, `C10.9` |
+| `LIB-00028` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/debug-tricks.md` | 2,953 | `62617a7cb131` | `C10.7`, `C10.9` |
+| `LIB-00029` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/directives.md` | 1,476 | `60b82ee24a8d` | `C10.7`, `C10.9` |
+| `LIB-00030` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/error-handling.md` | 4,736 | `30b4e825b625` | `C10.7`, `C10.9` |
+| `LIB-00031` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/file-conventions.md` | 3,464 | `95eeb1c6e1c9` | `C10.7`, `C10.9` |
+| `LIB-00032` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/font.md` | 5,196 | `cb1f8d43e8fb` | `C10.7`, `C10.9` |
+| `LIB-00033` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/functions.md` | 4,388 | `39a8a418af50` | `C10.7`, `C10.9` |
+| `LIB-00034` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/hydration-error.md` | 1,801 | `d4baec07ab81` | `C10.7`, `C10.9` |
+| `LIB-00035` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/image.md` | 3,882 | `231a15ddea67` | `C10.7`, `C10.9` |
+| `LIB-00036` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/metadata.md` | 7,140 | `19b002748770` | `C10.7`, `C10.9` |
+| `LIB-00037` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/parallel-routes.md` | 7,171 | `d8a1c2546d90` | `C10.7`, `C10.9` |
+| `LIB-00038` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/route-handlers.md` | 3,244 | `976a17de8024` | `C10.7`, `C10.9` |
+| `LIB-00039` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/rsc-boundaries.md` | 4,309 | `2b50b0310884` | `C10.7`, `C10.9` |
+| `LIB-00040` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/runtime-selection.md` | 985 | `7abb95f9af0f` | `C10.7`, `C10.9` |
+| `LIB-00041` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/scripts.md` | 3,326 | `fff3bc7530d5` | `C10.7`, `C10.9` |
+| `LIB-00042` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/self-hosting.md` | 8,334 | `f59e9afa0ff4` | `C10.7`, `C10.9` |
+| `LIB-00043` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/next-best-practices/suspense-boundaries.md` | 1,366 | `63e2e7125b1a` | `C10.7`, `C10.9` |
+| `LIB-00044` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/pdf/SKILL.md` | 8,072 | `9f78b8359fbd` | `C10.7`, `C10.9` |
+| `LIB-00045` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/pdf/forms.md` | 11,854 | `9530b3f57034` | `C10.7`, `C10.9` |
+| `LIB-00046` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/pdf/reference.md` | 16,692 | `03a5f964f8ab` | `C10.7`, `C10.9` |
+| `LIB-00047` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/pptx/SKILL.md` | 9,182 | `e5b0df918cbe` | `C10.7`, `C10.9` |
+| `LIB-00048` | `ABSORB-C10-2` | `DRAFTED` | `.agents/skills/pptx/editing.md` | 6,885 | `6cb47c3ab17e` | `C10.7`, `C10.9` |
+| `LIB-00049` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/pptx/pptxgenjs.md` | 12,819 | `9539534d92b7` | `C10.7`, `C10.9` |
+| `LIB-00050` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/SKILL.md` | 4,240 | `2f9be561c1c3` | `C10.7`, `C10.9` |
+| `LIB-00051` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/3d.md` | 2,292 | `42cef6d68fb4` | `C10.7`, `C10.9` |
+| `LIB-00052` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/animations.md` | 778 | `4fbc3c908fa2` | `C10.7`, `C10.9` |
+| `LIB-00053` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/assets.md` | 1,604 | `68b70928aaea` | `C10.7`, `C10.9` |
+| `LIB-00054` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/audio-visualization.md` | 4,892 | `0f4043de8663` | `C10.7`, `C10.9` |
+| `LIB-00055` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/audio.md` | 3,625 | `e931664ac23b` | `C10.7`, `C10.9` |
+| `LIB-00056` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/calculate-metadata.md` | 3,227 | `fc7c3f411a38` | `C10.7`, `C10.9` |
+| `LIB-00057` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/can-decode.md` | 1,587 | `fb3f9933e451` | `C10.7`, `C10.9` |
+| `LIB-00058` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/charts.md` | 2,942 | `c6863bd1122f` | `C10.7`, `C10.9` |
+| `LIB-00059` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/compositions.md` | 3,794 | `3223ce932604` | `C10.7`, `C10.9` |
+| `LIB-00060` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/display-captions.md` | 5,471 | `20b8898a9053` | `C10.7`, `C10.9` |
+| `LIB-00061` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/extract-frames.md` | 5,499 | `771eb211c581` | `C10.7`, `C10.9` |
+| `LIB-00062` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/ffmpeg.md` | 998 | `217c513f64ca` | `C10.7`, `C10.9` |
+| `LIB-00063` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/fonts.md` | 3,484 | `1749e4cf82e8` | `C10.7`, `C10.9` |
+| `LIB-00064` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/get-audio-duration.md` | 1,357 | `720a5346ae79` | `C10.7`, `C10.9` |
+| `LIB-00065` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/get-video-dimensions.md` | 1,626 | `ed1bb6e0ae74` | `C10.7`, `C10.9` |
+| `LIB-00066` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/get-video-duration.md` | 1,377 | `ed594a0d73a5` | `C10.7`, `C10.9` |
+| `LIB-00067` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/gifs.md` | 3,707 | `db5d84bb8da4` | `C10.7`, `C10.9` |
+| `LIB-00068` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/images.md` | 2,791 | `833e0a038d7c` | `C10.7`, `C10.9` |
+| `LIB-00069` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/import-srt-captions.md` | 2,247 | `ad89cc1834dc` | `C10.7`, `C10.9` |
+| `LIB-00070` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/light-leaks.md` | 2,305 | `17d2f136f7bf` | `C10.7`, `C10.9` |
+| `LIB-00071` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/lottie.md` | 1,796 | `6dd0a845f5ce` | `C10.7`, `C10.9` |
+| `LIB-00072` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/maps.md` | 11,300 | `5a531e1c925c` | `C10.7`, `C10.9` |
+| `LIB-00073` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/measuring-dom-nodes.md` | 973 | `4017103b03f1` | `C10.7`, `C10.9` |
+| `LIB-00074` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/measuring-text.md` | 2,783 | `5cab1807b9ae` | `C10.7`, `C10.9` |
+| `LIB-00075` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/parameters.md` | 2,387 | `9de38837a07d` | `C10.7`, `C10.9` |
+| `LIB-00076` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/sequencing.md` | 2,746 | `7c18f2ac3697` | `C10.7`, `C10.9` |
+| `LIB-00077` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/sfx.md` | 706 | `43d8dc8ca9c9` | `C10.7`, `C10.9` |
+| `LIB-00078` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/subtitles.md` | 922 | `9f18ec4a9c88` | `C10.7`, `C10.9` |
+| `LIB-00079` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/tailwind.md` | 420 | `6212ce72abe5` | `C10.7`, `C10.9` |
+| `LIB-00080` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/text-animations.md` | 700 | `40ac6b1bccf1` | `C10.7`, `C10.9` |
+| `LIB-00081` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/timing.md` | 3,961 | `3bc19fff4fea` | `C10.7`, `C10.9` |
+| `LIB-00082` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/transcribe-captions.md` | 1,897 | `ad1a62af35fe` | `C10.7`, `C10.9` |
+| `LIB-00083` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/transitions.md` | 5,816 | `f6b0ca21322d` | `C10.7`, `C10.9` |
+| `LIB-00084` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/transparent-videos.md` | 2,267 | `394ccda476e0` | `C10.7`, `C10.9` |
+| `LIB-00085` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/trimming.md` | 1,209 | `ae00948f6a90` | `C10.7`, `C10.9` |
+| `LIB-00086` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/videos.md` | 3,509 | `d9d3032a57f9` | `C10.7`, `C10.9` |
+| `LIB-00087` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/remotion-best-practices/rules/voiceover.md` | 3,272 | `8dcdcc46792a` | `C10.7`, `C10.9` |
+| `LIB-00088` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/seo-audit/SKILL.md` | 10,688 | `94b91d7f70d6` | `C10.7`, `C10.9` |
+| `LIB-00089` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/seo-audit/references/ai-writing-detection.md` | 6,528 | `f1e273f56ce7` | `C10.7`, `C10.9` |
+| `LIB-00090` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/skill-creator/SKILL.md` | 33,168 | `dcd4803e61e9` | `C10.7`, `C10.9` |
+| `LIB-00091` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/skill-creator/agents/analyzer.md` | 10,376 | `bf68f4cac5a5` | `C10.7`, `C10.9` |
+| `LIB-00092` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/skill-creator/agents/comparator.md` | 7,287 | `fe1fc9787c49` | `C10.7`, `C10.9` |
+| `LIB-00093` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/skill-creator/agents/grader.md` | 9,049 | `57134da0c1a4` | `C10.7`, `C10.9` |
+| `LIB-00094` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/skill-creator/references/schemas.md` | 12,061 | `8e8876180a89` | `C10.7`, `C10.9` |
+| `LIB-00095` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/AGENTS.md` | 2,200 | `a6454b8bb3f7` | `C10.7`, `C10.9` |
+| `LIB-00096` | `DUPLICATE` | `DUPLICATE` | `.agents/skills/supabase-postgres-best-practices/CLAUDE.md` | 2,200 | `a6454b8bb3f7` | `DUPLICATE` (closed) |
+| `LIB-00097` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/README.md` | 3,175 | `210d26cc0466` | `C10.7`, `C10.9` |
+| `LIB-00098` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/SKILL.md` | 2,577 | `8e5a86aa9299` | `C10.7`, `C10.9` |
+| `LIB-00099` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/_contributing.md` | 4,167 | `1c2a02dbc5ee` | `C10.7`, `C10.9` |
+| `LIB-00100` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/_sections.md` | 1,682 | `c9e992612b42` | `C10.7`, `C10.9` |
+| `LIB-00101` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/_template.md` | 1,040 | `6299954250f2` | `C10.7`, `C10.9` |
+| `LIB-00102` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md` | 1,468 | `40c2606bbb4c` | `C10.7`, `C10.9` |
+| `LIB-00103` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md` | 1,444 | `24cacf6a8bc3` | `C10.7`, `C10.9` |
+| `LIB-00104` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md` | 1,282 | `630588902c00` | `C10.7`, `C10.9` |
+| `LIB-00105` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/conn-limits.md` | 1,325 | `11b2a67a7c76` | `C10.7`, `C10.9` |
+| `LIB-00106` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/conn-pooling.md` | 1,382 | `88cf086bf98b` | `C10.7`, `C10.9` |
+| `LIB-00107` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md` | 1,529 | `174e9332fe3d` | `C10.7`, `C10.9` |
+| `LIB-00108` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/data-batch-inserts.md` | 1,287 | `531933b82d6a` | `C10.7`, `C10.9` |
+| `LIB-00109` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/data-n-plus-one.md` | 1,361 | `21a44905e5b1` | `C10.7`, `C10.9` |
+| `LIB-00110` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/data-pagination.md` | 1,358 | `73c9fa10a3d4` | `C10.7`, `C10.9` |
+| `LIB-00111` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/data-upsert.md` | 1,390 | `2612af83b20a` | `C10.7`, `C10.9` |
+| `LIB-00112` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/lock-advisory.md` | 1,531 | `c88d259dbf81` | `C10.7`, `C10.9` |
+| `LIB-00113` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md` | 1,855 | `09aee46f51d7` | `C10.7`, `C10.9` |
+| `LIB-00114` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/lock-short-transactions.md` | 1,350 | `5aa7f6109591` | `C10.7`, `C10.9` |
+| `LIB-00115` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/lock-skip-locked.md` | 1,353 | `6c45077f430f` | `C10.7`, `C10.9` |
+| `LIB-00116` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md` | 1,441 | `4cb67ffbf8e5` | `C10.7`, `C10.9` |
+| `LIB-00117` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md` | 1,418 | `89dca99d4e89` | `C10.7`, `C10.9` |
+| `LIB-00118` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md` | 1,506 | `289227201171` | `C10.7`, `C10.9` |
+| `LIB-00119` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/query-composite-indexes.md` | 1,454 | `73e42424e671` | `C10.7`, `C10.9` |
+| `LIB-00120` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/query-covering-indexes.md` | 1,287 | `daf2a7f0477f` | `C10.7`, `C10.9` |
+| `LIB-00121` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/query-index-types.md` | 1,521 | `472a74f22c2d` | `C10.7`, `C10.9` |
+| `LIB-00122` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/query-missing-indexes.md` | 1,218 | `91ad8b0ff436` | `C10.7`, `C10.9` |
+| `LIB-00123` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/query-partial-indexes.md` | 1,347 | `6448982bc855` | `C10.7`, `C10.9` |
+| `LIB-00124` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-constraints.md` | 1,880 | `90e8efda3e9e` | `C10.7`, `C10.9` |
+| `LIB-00125` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-data-types.md` | 1,453 | `e01b58c14c7f` | `C10.7`, `C10.9` |
+| `LIB-00126` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md` | 1,679 | `7587713d12a6` | `C10.7`, `C10.9` |
+| `LIB-00127` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md` | 1,728 | `4bc80f70865f` | `C10.7`, `C10.9` |
+| `LIB-00128` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-partitioning.md` | 1,548 | `541e13fbeaf4` | `C10.7`, `C10.9` |
+| `LIB-00129` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/schema-primary-keys.md` | 1,821 | `3c8beabef820` | `C10.7`, `C10.9` |
+| `LIB-00130` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/security-privileges.md` | 1,566 | `095909274a4f` | `C10.7`, `C10.9` |
+| `LIB-00131` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/security-rls-basics.md` | 1,372 | `e04dd1a3a382` | `C10.7`, `C10.9` |
+| `LIB-00132` | `ABSORB-C10-3` | `DRAFTED` | `.agents/skills/supabase-postgres-best-practices/references/security-rls-performance.md` | 1,493 | `ee62c6e34468` | `C10.7`, `C10.9` |
+| `LIB-00133` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/ui-ux-pro-max/SKILL.md` | 44,776 | `9bd26c52dfd1` | `C10.7`, `C10.9` |
+| `LIB-00134` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/AGENTS.md` | 22,627 | `89e3ddd58fcf` | `C10.7`, `C10.9` |
+| `LIB-00135` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/README.md` | 2,140 | `85915a43a6f0` | `C10.7`, `C10.9` |
+| `LIB-00136` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/SKILL.md` | 2,886 | `e38e0eaa6093` | `C10.7`, `C10.9` |
+| `LIB-00137` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/_sections.md` | 829 | `a174213b87e6` | `C10.7`, `C10.9` |
+| `LIB-00138` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/_template.md` | 329 | `587f7d16b066` | `C10.7`, `C10.9` |
+| `LIB-00139` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md` | 2,267 | `007555ebb020` | `C10.7`, `C10.9` |
+| `LIB-00140` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md` | 2,600 | `f246af13dc26` | `C10.7`, `C10.9` |
+| `LIB-00141` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md` | 1,886 | `7c45a0d21b3c` | `C10.7`, `C10.9` |
+| `LIB-00142` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/patterns-explicit-variants.md` | 2,395 | `8c19e596e618` | `C10.7`, `C10.9` |
+| `LIB-00143` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/react19-no-forwardref.md` | 953 | `881830adb753` | `C10.7`, `C10.9` |
+| `LIB-00144` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/state-context-interface.md` | 4,974 | `09e73afbf928` | `C10.7`, `C10.9` |
+| `LIB-00145` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/state-decouple-implementation.md` | 2,699 | `76a8c1eb29a7` | `C10.7`, `C10.9` |
+| `LIB-00146` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-composition-patterns/rules/state-lift-state.md` | 3,224 | `74c54038a6c5` | `C10.7`, `C10.9` |
+| `LIB-00147` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/AGENTS.md` | 90,832 | `ddf4a114b379` | `C10.7`, `C10.9` |
+| `LIB-00148` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/README.md` | 3,360 | `9eafb2123d3b` | `C10.7`, `C10.9` |
+| `LIB-00149` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/SKILL.md` | 6,530 | `0ae7b4706da6` | `C10.7`, `C10.9` |
+| `LIB-00150` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/_sections.md` | 1,554 | `01c59969e4e8` | `C10.7`, `C10.9` |
+| `LIB-00151` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/_template.md` | 631 | `99df2a3ea088` | `C10.7`, `C10.9` |
+| `LIB-00152` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md` | 1,483 | `a3097edeecfb` | `C10.7`, `C10.9` |
+| `LIB-00153` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/advanced-init-once.md` | 958 | `3e4dc22173eb` | `C10.7`, `C10.9` |
+| `LIB-00154` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md` | 1,072 | `8a3f64dfe5a7` | `C10.7`, `C10.9` |
+| `LIB-00155` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/async-api-routes.md` | 1,125 | `523338540d73` | `C10.7`, `C10.9` |
+| `LIB-00156` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/async-defer-await.md` | 2,028 | `9b9166c7fc58` | `C10.7`, `C10.9` |
+| `LIB-00157` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/async-dependencies.md` | 1,293 | `16ef469f877e` | `C10.7`, `C10.9` |
+| `LIB-00158` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/async-parallel.md` | 654 | `6d2f84189627` | `C10.7`, `C10.9` |
+| `LIB-00159` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md` | 2,510 | `de05fedac2eb` | `C10.7`, `C10.9` |
+| `LIB-00160` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md` | 2,370 | `9e61a5d579a8` | `C10.7`, `C10.9` |
+| `LIB-00161` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/bundle-conditional.md` | 949 | `09c8259c3efb` | `C10.7`, `C10.9` |
+| `LIB-00162` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md` | 920 | `3719fb47b191` | `C10.7`, `C10.9` |
+| `LIB-00163` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md` | 791 | `401817a7369f` | `C10.7`, `C10.9` |
+| `LIB-00164` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/bundle-preload.md` | 1,149 | `d1f7cc28da7c` | `C10.7`, `C10.9` |
+| `LIB-00165` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/client-event-listeners.md` | 1,969 | `242a873349fe` | `C10.7`, `C10.9` |
+| `LIB-00166` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md` | 1,950 | `0fb7cdf9dc93` | `C10.7`, `C10.9` |
+| `LIB-00167` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md` | 1,644 | `1f35016f9053` | `C10.7`, `C10.9` |
+| `LIB-00168` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md` | 1,159 | `644652c39c6c` | `C10.7`, `C10.9` |
+| `LIB-00169` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md` | 3,266 | `480b891b9eaf` | `C10.7`, `C10.9` |
+| `LIB-00170` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md` | 1,949 | `3daaa11d24f4` | `C10.7`, `C10.9` |
+| `LIB-00171` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md` | 532 | `73e47431e748` | `C10.7`, `C10.9` |
+| `LIB-00172` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-cache-storage.md` | 1,651 | `11b826b04338` | `C10.7`, `C10.9` |
+| `LIB-00173` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md` | 753 | `71add08aeeb4` | `C10.7`, `C10.9` |
+| `LIB-00174` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-early-exit.md` | 1,133 | `925ce5ce87f3` | `C10.7`, `C10.9` |
+| `LIB-00175` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-flatmap-filter.md` | 1,411 | `9e5b166a4191` | `C10.7`, `C10.9` |
+| `LIB-00176` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md` | 1,028 | `f9e9aef2f7c2` | `C10.7`, `C10.9` |
+| `LIB-00177` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-index-maps.md` | 837 | `5df1bdc2cfab` | `C10.7`, `C10.9` |
+| `LIB-00178` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-length-check-first.md` | 1,747 | `8b54a311c826` | `C10.7`, `C10.9` |
+| `LIB-00179` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md` | 2,290 | `87dfb67e2f39` | `C10.7`, `C10.9` |
+| `LIB-00180` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md` | 532 | `a7fd781a6ba9` | `C10.7`, `C10.9` |
+| `LIB-00181` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md` | 1,782 | `d0a5e1b0fec4` | `C10.7`, `C10.9` |
+| `LIB-00182` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-activity.md` | 564 | `1e5e7eaf3555` | `C10.7`, `C10.9` |
+| `LIB-00183` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md` | 1,185 | `9c6ae0ca7a51` | `C10.7`, `C10.9` |
+| `LIB-00184` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md` | 980 | `2ec2fa23c414` | `C10.7`, `C10.9` |
+| `LIB-00185` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md` | 815 | `64eee6d5b916` | `C10.7`, `C10.9` |
+| `LIB-00186` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md` | 1,039 | `93b229560fae` | `C10.7`, `C10.9` |
+| `LIB-00187` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md` | 2,308 | `dc7ab358c67c` | `C10.7`, `C10.9` |
+| `LIB-00188` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md` | 872 | `915bacb934e2` | `C10.7`, `C10.9` |
+| `LIB-00189` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-resource-hints.md` | 2,549 | `351b1095d641` | `C10.7`, `C10.9` |
+| `LIB-00190` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-script-defer-async.md` | 1,868 | `4cea07b7875b` | `C10.7`, `C10.9` |
+| `LIB-00191` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md` | 588 | `ed468533f6e9` | `C10.7`, `C10.9` |
+| `LIB-00192` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md` | 2,074 | `3a1249c3f130` | `C10.7`, `C10.9` |
+| `LIB-00193` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md` | 973 | `234050a77faf` | `C10.7`, `C10.9` |
+| `LIB-00194` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md` | 824 | `17eb5830956f` | `C10.7`, `C10.9` |
+| `LIB-00195` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md` | 1,201 | `cb11ec76f50a` | `C10.7`, `C10.9` |
+| `LIB-00196` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md` | 728 | `1c326bb67b01` | `C10.7`, `C10.9` |
+| `LIB-00197` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md` | 2,968 | `5e68df6b2ae8` | `C10.7`, `C10.9` |
+| `LIB-00198` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md` | 2,016 | `4ae844740f26` | `C10.7`, `C10.9` |
+| `LIB-00199` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md` | 1,173 | `81c47476564a` | `C10.7`, `C10.9` |
+| `LIB-00200` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-memo.md` | 1,148 | `1f258990c2f2` | `C10.7`, `C10.9` |
+| `LIB-00201` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md` | 1,268 | `abc2cbf167be` | `C10.7`, `C10.9` |
+| `LIB-00202` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-no-inline-components.md` | 2,135 | `1cc32907a770` | `C10.7`, `C10.9` |
+| `LIB-00203` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md` | 1,018 | `5bdcf2d1558b` | `C10.7`, `C10.9` |
+| `LIB-00204` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-transitions.md` | 1,055 | `60f4033909a6` | `C10.7`, `C10.9` |
+| `LIB-00205` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md` | 1,742 | `f1a649af9d1d` | `C10.7`, `C10.9` |
+| `LIB-00206` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md` | 2,012 | `d0b8d24a3db9` | `C10.7`, `C10.9` |
+| `LIB-00207` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-auth-actions.md` | 2,649 | `a2ca8aa10283` | `C10.7`, `C10.9` |
+| `LIB-00208` | `ABSORB-C10-4` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-cache-lru.md` | 1,353 | `1924b6456184` | `C10.7`, `C10.9` |
+| `LIB-00209` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-cache-react.md` | 2,228 | `fddeea6c870b` | `C10.7`, `C10.9` |
+| `LIB-00210` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-dedup-props.md` | 2,060 | `c2747424cdac` | `C10.7`, `C10.9` |
+| `LIB-00211` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md` | 4,393 | `f90610d0f0db` | `C10.7`, `C10.9` |
+| `LIB-00212` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md` | 1,554 | `569a2e9fc04f` | `C10.7`, `C10.9` |
+| `LIB-00213` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-best-practices/rules/server-serialization.md` | 996 | `f4c7d68b29c8` | `C10.7`, `C10.9` |
+| `LIB-00214` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/AGENTS.md` | 73,771 | `72996343b826` | `C10.7`, `C10.9` |
+| `LIB-00215` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/README.md` | 5,064 | `d60d7623005a` | `C10.7`, `C10.9` |
+| `LIB-00216` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/SKILL.md` | 4,439 | `4012750a5ccb` | `C10.7`, `C10.9` |
+| `LIB-00217` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/_sections.md` | 2,228 | `21d7445e92bd` | `C10.7`, `C10.9` |
+| `LIB-00218` | `DUPLICATE` | `DUPLICATE` | `.agents/skills/vercel-react-native-skills/rules/_template.md` | 631 | `99df2a3ea088` | `DUPLICATE` (closed) |
+| `LIB-00219` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/animation-derived-value.md` | 1,373 | `689228e9d592` | `C10.7`, `C10.9` |
+| `LIB-00220` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/animation-gesture-detector-press.md` | 2,559 | `69408d4be669` | `C10.7`, `C10.9` |
+| `LIB-00221` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/animation-gpu-properties.md` | 2,059 | `f885e4179445` | `C10.7`, `C10.9` |
+| `LIB-00222` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/design-system-compound-components.md` | 1,625 | `dcb10900a58f` | `C10.7`, `C10.9` |
+| `LIB-00223` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/fonts-config-plugin.md` | 1,393 | `b92568774064` | `C10.7`, `C10.9` |
+| `LIB-00224` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/imports-design-system-folder.md` | 1,418 | `aa6337f7f286` | `C10.7`, `C10.9` |
+| `LIB-00225` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/js-hoist-intl.md` | 1,645 | `b4b08622465f` | `C10.7`, `C10.9` |
+| `LIB-00226` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-callbacks.md` | 1,059 | `db800e9dfe00` | `C10.7`, `C10.9` |
+| `LIB-00227` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-function-references.md` | 4,133 | `b54470e41d57` | `C10.7`, `C10.9` |
+| `LIB-00228` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-images.md` | 1,417 | `e88f16ac113c` | `C10.7`, `C10.9` |
+| `LIB-00229` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-inline-objects.md` | 2,308 | `e2a80aac0f29` | `C10.7`, `C10.9` |
+| `LIB-00230` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-item-expensive.md` | 2,466 | `a68cc8ec5dba` | `C10.7`, `C10.9` |
+| `LIB-00231` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-item-memo.md` | 2,250 | `38ec1d149ee4` | `C10.7`, `C10.9` |
+| `LIB-00232` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-item-types.md` | 2,749 | `eed225f4e9e5` | `C10.7`, `C10.9` |
+| `LIB-00233` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/list-performance-virtualize.md` | 1,742 | `98cad308118a` | `C10.7`, `C10.9` |
+| `LIB-00234` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/monorepo-native-deps-in-app.md` | 1,091 | `8368b109027f` | `C10.7`, `C10.9` |
+| `LIB-00235` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/monorepo-single-dependency-versions.md` | 1,351 | `61c01b9eaab1` | `C10.7`, `C10.9` |
+| `LIB-00236` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/navigation-native-navigators.md` | 4,941 | `6642dedb57e7` | `C10.7`, `C10.9` |
+| `LIB-00237` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/react-compiler-destructure-functions.md` | 1,274 | `8048926a4fa3` | `C10.7`, `C10.9` |
+| `LIB-00238` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/react-compiler-reanimated-shared-values.md` | 1,268 | `3174303a72b6` | `C10.7`, `C10.9` |
+| `LIB-00239` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/react-state-dispatcher.md` | 2,255 | `7ec5b653e3ff` | `C10.7`, `C10.9` |
+| `LIB-00240` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/react-state-fallback.md` | 1,735 | `eb76e386d716` | `C10.7`, `C10.9` |
+| `LIB-00241` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/react-state-minimize.md` | 1,740 | `31b989de61de` | `C10.7`, `C10.9` |
+| `LIB-00242` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/rendering-no-falsy-and.md` | 1,812 | `7300fa45ac3a` | `C10.7`, `C10.9` |
+| `LIB-00243` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/rendering-text-in-text-component.md` | 697 | `fc67897b6126` | `C10.7`, `C10.9` |
+| `LIB-00244` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/scroll-position-no-state.md` | 1,936 | `70aa1ee679e7` | `C10.7`, `C10.9` |
+| `LIB-00245` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/state-ground-truth.md` | 2,172 | `9f3efc73d2e6` | `C10.7`, `C10.9` |
+| `LIB-00246` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-expo-image.md` | 1,648 | `c3c13cce3dd2` | `C10.7`, `C10.9` |
+| `LIB-00247` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-image-gallery.md` | 2,546 | `b34d1ba03710` | `C10.7`, `C10.9` |
+| `LIB-00248` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-measure-views.md` | 2,232 | `170d058abc49` | `C10.7`, `C10.9` |
+| `LIB-00249` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-menus.md` | 4,598 | `5964adbecfe9` | `C10.7`, `C10.9` |
+| `LIB-00250` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-native-modals.md` | 1,859 | `d803493b3046` | `C10.7`, `C10.9` |
+| `LIB-00251` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-pressable.md` | 1,534 | `52cdbad127d7` | `C10.7`, `C10.9` |
+| `LIB-00252` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-safe-area-scroll.md` | 1,579 | `3dd776caef23` | `C10.7`, `C10.9` |
+| `LIB-00253` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md` | 1,317 | `89e4bbe5e9a6` | `C10.7`, `C10.9` |
+| `LIB-00254` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/vercel-react-native-skills/rules/ui-styling.md` | 2,212 | `cdef4d8b1a09` | `C10.7`, `C10.9` |
+| `LIB-00255` | `ABSORB-C10-5` | `DRAFTED` | `.agents/skills/web-design-guidelines/SKILL.md` | 1,231 | `f4647ca866a3` | `C10.7`, `C10.9` |
+| `LIB-00257` | `ABSORB-C10-1` | `ABSORBED` | `.github/copilot-instructions.md` | 2,378 | `a41986c1944a` | `C10.6`, `C10.7` |
+| `LIB-00258` | `ABSORB-C10-1` | `ABSORBED` | `.github/instructions/control-plane.instructions.md` | 1,270 | `5a64e05d07bb` | `C10.6` |
+| `LIB-00259` | `ABSORB-C10-1` | `ABSORBED` | `.github/instructions/database.instructions.md` | 797 | `b7ab79ffcaab` | `C10.6` |
+| `LIB-00260` | `ABSORB-C10-1` | `ABSORBED` | `.github/instructions/server.instructions.md` | 822 | `187403d55fe9` | `C10.6` |
+| `LIB-00261` | `ABSORB-C10-1` | `ABSORBED` | `.github/instructions/web.instructions.md` | 778 | `324714721e8f` | `C10.6` |
+| `LIB-00262` | `ABSORB-C10-1` | `ABSORBED` | `.github/pull_request_template.md` | 768 | `f805ed1dcea1` | `C10.6` |
+| `LIB-00263` | `ABSORB-C10-1` | `ABSORBED` | `AGENTS.md` | 17,617 | `e72a7f17ceaa` | `C10.2`, `C10.7` |
+| `LIB-00264` | `ABSORB-C10-1` | `DRAFTED` | `CLAUDE.md` | 6,972 | `87109cee69ab` | `C10.2`, `C10.7` |
+| `LIB-00504` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/AGENT_AUTOPILOT.md` | 16,419 | `de08de40d047` | `C10.3`, `C10.7` |
+| `LIB-00505` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 29,335 | `202e3ca9f864` | `C10.3`, `C10.7` |
+| `LIB-00506` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/AGENT_CONTROL_PLANE.md` | 49,280 | `7fc48a4ec5a6` | `C10.3`, `C10.7` |
+| `LIB-00519` | `ABSORB-C10-1` | `DRAFTED` | `docs/development/MULTI_AI_REVIEW_ARCHITECTURE.md` | 19,250 | `fe9ddb0f3fd3` | `C10.4`, `C10.7` |
+| `LIB-00523` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/ACCEPTANCE-REVIEW-BRIEF.md` | 4,119 | `c2f4a8450779` | `C10.5` |
+| `LIB-00524` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/CHECKLISTS.md` | 9,085 | `67cca3924b5c` | `C10.5`, `C10.7` |
+| `LIB-00525` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/CONFIRMATION-REVIEW-BRIEF.md` | 2,103 | `5b8c9cab5da9` | `C10.5` |
+| `LIB-00526` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | 12,899 | `460ae852b296` | `C10.5` |
+| `LIB-00527` | `ABSORB-C10-1` | `DRAFTED` | `docs/development/agent-memory/MEASUREMENT.md` | 7,548 | `a129c0763687` | `C10.5` |
+| `LIB-00528` | `ABSORB-C10-1` | `DRAFTED` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | 12,267 | `b65bddb6ed85` | `C10.5`, `C10.7` |
+| `LIB-00530` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 5,517 | `c425700ac297` | `C10.5` |
+| `LIB-00531` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/README.md` | 23,837 | `66fd3c47ed5f` | `C10.5`, `C10.7` |
+| `LIB-00532` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/SECOND-ACCOUNT-SETUP.md` | 6,964 | `abea699e1e11` | `C10.5` |
+| `LIB-00533` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 9,656 | `3259228186e0` | `C10.5`, `C10.7` |
+| `LIB-00534` | `ABSORB-C10-1` | `ABSORBED` | `docs/development/agent-memory/WORKFLOW-IMPROVEMENTS.md` | 12,420 | `60a9bba8c34c` | `C10.5` |
+| `LIB-01217` | `ABSORB-C10-5` | `DRAFTED` | `docs/superpowers/plans/2026-05-31-key-connect-key-inbox-plan.md` | 12,252 | `ffb55ba95798` | `C10.8`, `C10.9` |
+| `LIB-01218` | `ABSORB-C10-5` | `DRAFTED` | `docs/superpowers/plans/2026-06-17-business-genome-phase-1-plan.md` | 20,151 | `9cfd8dd2efa9` | `C10.8`, `C10.9` |
+| `LIB-01219` | `ABSORB-C10-5` | `DRAFTED` | `docs/superpowers/plans/2026-06-30-document-intelligence-contract-registry-plan.md` | 8,175 | `6ef90db1e6cf` | `C10.8`, `C10.9` |
+| `LIB-01220` | `ABSORB-C10-5` | `DRAFTED` | `docs/superpowers/plans/unified-key-chat-shell-plan.md` | 7,193 | `d23d11396406` | `C10.8`, `C10.9` |
+| `LIB-01221` | `ABSORB-C10-5` | `DRAFTED` | `docs/superpowers/specs/2026-05-31-key-connect-key-inbox-design.md` | 35,045 | `06a0b1f4c402` | `C10.8`, `C10.9` |
+| `LIB-01222` | `ABSORB-C10-6` | `DRAFTED` | `docs/superpowers/specs/2026-06-14-business-genesis-patch-1-design.md` | 49,496 | `e46cefcd0284` | `C10.8`, `C10.9` |
+| `LIB-01223` | `ABSORB-C10-6` | `DRAFTED` | `docs/superpowers/specs/2026-06-14-market-strategy-design.md` | 39,455 | `effbb4f907ad` | `C10.8`, `C10.9` |
+| `LIB-01224` | `ABSORB-C10-6` | `DRAFTED` | `docs/superpowers/specs/2026-06-17-business-genome-phase-1-design.md` | 35,562 | `5fbff5d1ebbc` | `C10.8`, `C10.9` |
