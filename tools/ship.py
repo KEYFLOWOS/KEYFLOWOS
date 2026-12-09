@@ -114,7 +114,7 @@ def find_srcx(payload):
     raise ShipError(f"SRCX_MISSING: no CL-ONET-{m.group(1)}-{m.group(2)}-SRCX-r{m.group(3)}.json/.csv beside {n}")
 
 
-def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
+def resolve_audit(ctx, spec, payload_sha, verdict, rnd, parent_shas=(), exception=None):
     kit = {r["file"]: r for r in ctx.cfg["kitRefs"]}
     if spec in kit:
         if verdict == "FIT":  # LC-D22a N07: a FIT claim must be bound to the exact payload bytes by an audit result file
@@ -140,11 +140,16 @@ def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
         v = pipeline_board.norm_verdict(s["verdict"])
         # an OWNER_EXCEPTION claim may carry evidence that scores FIT (a re-score of the earlier round against the repaired
         # revision is not a new independent round, so the weaker exception is the honest claim); the reverse is refused
-        if v != verdict and not (verdict == "OWNER_EXCEPTION" and v == "FIT"):
+        if v != verdict and not (verdict == "OWNER_EXCEPTION" and v == "FIT") \
+                and not (verdict == "OWNER_EXCEPTION" and exception == "LC-D24" and v == "NOT_FIT"):
+            # LC-D24: the owner sends a batch whose final audit was NOT_FIT; its findings travel as openFindings
             raise ShipError(f"AUDIT_FILE_DISAGREES: {os.path.basename(path)} says {v}, the package claims {verdict}")
-        if s.get("targetSha256") and s["targetSha256"] != payload_sha:
+        if s.get("targetSha256") and s["targetSha256"] != payload_sha and not (
+                verdict == "OWNER_EXCEPTION" and exception == "LC-D24" and s["targetSha256"] in parent_shas):
+            # LC-D24: the final audit attacked the revision before the last repair; the repair itself is listed as an
+            # open finding (not independently re-attacked), never claimed as passing
             raise ShipError(f"AUDIT_TARGET_MISMATCH: {os.path.basename(path)} attacked sha {s['targetSha256'][:12]}, payload is {payload_sha[:12]}")
-        if isinstance(s.get("round"), int) and s["round"] != rnd:
+        if isinstance(s.get("round"), int) and s["round"] != rnd and exception != "LC-D24":
             raise ShipError(f"AUDIT_ROUND_MISMATCH: {os.path.basename(path)} is round {s['round']}, the package claims {rnd}")
     return {"file": os.path.basename(path), "sha256": sha(path), "path": os.path.abspath(path), "upload": True,
             "auditor": raw.get("auditor") if isinstance(raw, dict) else None}
@@ -152,10 +157,11 @@ def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
 
 def parse_item(ctx, spec, auditor):
     parts = spec.split(":")
-    if len(parts) not in (4, 5):
-        raise ShipError(f"--item wants PAYLOAD:VERDICT:ROUND:AUDIT[:EXCEPTION], got {spec}")
+    if len(parts) not in (4, 5, 6):
+        raise ShipError(f"--item wants PAYLOAD:VERDICT:ROUND:AUDIT[:EXCEPTION[:OPEN_FINDINGS.json]], got {spec}")
     payload, verdict, rnd, audit = parts[:4]
-    exception = parts[4] if len(parts) == 5 else None
+    exception = parts[4] if len(parts) >= 5 else None
+    findings_path = parts[5] if len(parts) == 6 else None
     if not os.path.isabs(payload) and not os.path.exists(payload):
         payload = os.path.join(ctx.payload_dir, payload)
     payload = os.path.abspath(payload)
@@ -166,11 +172,24 @@ def parse_item(ctx, spec, auditor):
     if verdict not in ("FIT", "OWNER_EXCEPTION"):
         raise ShipError(f"VERDICT must be FIT or OWNER_EXCEPTION, got {verdict}")
     psha = sha(payload)
-    a = resolve_audit(ctx, audit, psha, verdict, int(rnd))
+    parents = []
+    if exception == "LC-D24":  # every earlier revision of the same batch beside the payload
+        for q in glob.glob(os.path.join(os.path.dirname(payload), f"CL-ONET-{m.group(1)}-{m.group(2)}-r*.json")):
+            mq = PAYLOAD.match(os.path.basename(q))
+            if mq and int(mq.group(3)) < int(m.group(3)):
+                parents.append(sha(q))
+    a = resolve_audit(ctx, audit, psha, verdict, int(rnd), tuple(parents), exception)
     d = json.load(open(payload))
     ev = {"verdict": verdict, "round": int(rnd), "file": a["file"], "sha256": a["sha256"], "auditor": a["auditor"] or auditor}
     if exception:
         ev["exception"] = exception
+    if findings_path:
+        of = json.load(open(findings_path))
+        if not (isinstance(of, list) and of and all(isinstance(x, str) and x.strip() for x in of)):
+            raise ShipError(f"OPEN_FINDINGS_INVALID: {findings_path} must be a non-empty list of strings")
+        ev["openFindings"] = of
+    elif exception == "LC-D24":
+        raise ShipError("LC-D24 items need an OPEN_FINDINGS.json (6th field) listing every remaining gap")
     return {"batch": m.group(2), "batchId": os.path.basename(payload)[:-5], "rev": int(m.group(3)),
             "payload": payload, "payloadSha256": psha, "srcx": find_srcx(payload), "audit": a, "evidence": ev,
             "ids": d.get("exactIdList") or [r.get("occupationId") for r in d.get("records", [])],
@@ -310,8 +329,11 @@ def cmd_prepare(ctx, a):
             args = [x.format(audit=it["audit"]["path"], payload=it["payload"]) for x in ca.get("args", ["{audit}", "--payload", "{payload}"])]
             r = subprocess.run([sys.executable, "-I", cap, *args], capture_output=True, text=True)
             print(f"check_audit {it['batch']}: rc={r.returncode} {(r.stdout + r.stderr).strip().splitlines()[-1:] or ''}")
-            if r.returncode:
+            lcd24 = it["evidence"].get("exception") == "LC-D24" and it["evidence"].get("openFindings")
+            if r.returncode and not lcd24:
                 problems.append(f"CHECK_AUDIT_FAILED {it['batchId']}: {(r.stdout + r.stderr).strip()[-300:]}")
+            elif r.returncode:  # LC-D24: the owner sends it with every remaining gap listed; the audit stays NOT_FIT
+                print(f"  LC-D24 {it['batch']}: final audit NOT_FIT on the parent revision; {len(it['evidence']['openFindings'])} open findings listed")
         elif not os.path.exists(cap):
             print(f"check_audit {it['batch']}: skipped ({os.path.relpath(cap, ctx.root)} not present)")
         ok, lk = batch_lock.check(it["batch"], session, path=ctx.lock_file)
