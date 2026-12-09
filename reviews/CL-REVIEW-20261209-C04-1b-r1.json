@@ -1,0 +1,152 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-1b-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T003952Z-004",
+ "batch": [
+  "ABSORB-C04-1"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "The source was extracted with git show at the library commit and matched to its ledger sha256 and byte count (LIB-01086 b3b483b5..., 56,114 B, 533 lines). The main session read all 533 lines, with no sub-agent, against the chapter at the branch head: lines 13-53 (C04.1), 291, 292 and 295 (C04.10 items 1, 2 and 5) and the chapter ledger line 362. Every number, ruling id, question answer, law and security row in those lines was compared with the source. The three ruling numbers the chapter gives for single questions (D-358, D-364, D-365) are not in the source, which names only the range D-354 to D-367, so they were checked by search in docs/reconstruction/BUILD-MAP-001.md at the same commit (lines 1349-1370). Not checked: what the same lines attribute to LIB-01087 (reviewed in CL-REVIEW-20261209-C04-1a-r1), LIB-01226 and LIB-01227 (not yet reviewed), and anything against the code itself.",
+ "verdict": "HOLD",
+ "counts": {
+  "rows": 1,
+  "PASS": 0,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-01086",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 533,
+   "supported": "Revision 2 and its make-up (src L3-10, L31). The size figures: about 200k lines, key-cortex about 89k with 155 specs and 155 non-spec TypeScript files, ai about 64k with 117 specs, 96 integration tests, 102 of 136 packets and 153.5 of 198.5 points (src L40-41). The name ruling D-337 (L153). v1 with KEY off, GATE-JOURNEY-RUN, the three-prompt smoke and the V2 plan packets S3-E7 and S3-E9 (L49-52). Every live capability on chapter line 21 against the section 2 table (L76-89), including 295 tools and 114 allowlisted, 120 a minute, the 503 keyless answer, tiers 2 to 4, three autonomy stores under D-47, 10 of 13 memory packets, the embedding and voice model names. The gaps on line 23 (L53-63, L91-92, L361) and the six off switches on line 24 (L100-106). The standing principle (L169). Each of the 17 ruling entries on line 29 against sections 3 and 3b (L150-165, L195-208). All sixteen answers on line 30 against L487-504. The twelve pairs in the source's order (L216) and the degraded-cognition sentence (L217, second half from LIB-01087). The five security rows by id, size, status and home, with no exploit detail (L412-420). C04.10 item 1 (L189, L463) and the code facts of item 2 (L293, L464).",
+   "fidelityNote": "C04.1 keeps the audit's standing as a dated snapshot of 2026-11-30 and reports built, planned and open items as the source does. One ruling number in C04.10 is wrong (finding 1).",
+   "boundariesNote": "The D-24 rule is kept: the security rows carry ids, sizes and homes only. Nothing is presented as proven against a real model.",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      292
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "contradicting both the memory design and owner ruling `Q5(a)` (`D-358`) to decay retrieval priority only.",
+     "sourceText": "LIB-01086 gives no ruling number for Q5; L504 says only that the answers are 'recorded as D-354 to D-367'. BUILD-MAP-001.md at the library commit: 'D-356 | KEY audit Q5 (memory confidence decay by age): option (a), as ruled in D-346' (L1361) and 'D-358 | KEY audit Q7 (Loop 3 and the parked Builder KEY): option (a), revive the D-268 design for Stage 4' (L1363).",
+     "fix": "Replace `D-358` with `D-356` (as ruled in D-346), and cite the BUILD-MAP library id beside LIB-01086 for it."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      30
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "Q13(a+b) ... (`D-364`); Q14(a) ... (`D-365`)",
+     "sourceText": "Both numbers are right (BUILD-MAP L1369-1370) but are not in LIB-01086, which names only the range D-354 to D-367 (L504).",
+     "fix": "Cite the BUILD-MAP library id for the per-question numbers."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      26,
+      30
+     ],
+     "code": "OMISSION",
+     "chapterText": "Governing Owner Rulings ... Q3(a) separate store/product for personal JARVIS memory post-beta; Q4(a) coding agents & KEY share laws/contracts with separate stores",
+     "sourceText": "Src L504: 'the Claude lane decided Q3 and Q4 under the owner's delegation'.",
+     "fix": "Add 'Q3 and Q4 decided by the Claude lane under the owner's delegation (D-354, D-355)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      20
+     ],
+     "code": "OMISSION",
+     "chapterText": "real-model beta usage is governed by `V2-BETA-CONVERGENCE-PLAN.json` Stages 1-4 (`S3-E7`, `S3-E9`, `MT-01..16`)",
+     "sourceText": "Src L52: 'Neither has code yet, and the plan has no \"KEY-on with a real model\" gate of its own before Stage 3'; repeated as gap 1 (L383).",
+     "fix": "Add that S3-E7 and S3-E9 have no code and that no KEY-on gate exists before Stage 3."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      291
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "1. **`[OPEN]` Strategic pivot vs v1 product posture",
+     "sourceText": "Src L504 and chapter line 30: the owner answered Q1 (a); D-344 records the pivot as a ruling scoped to H2 and H3 with v1 unchanged.",
+     "fix": "The item states the ruling correctly; drop [OPEN] or say what remains open."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      295
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "Three disagreeing pricing tables, unmetered contract failures & 2024 model catalogue (`LIB-01086`, `LIB-01227`)",
+     "sourceText": "LIB-01086 supports only the 2024-era, unverified catalogue (L57-59, L134, L388). It has nothing on three pricing tables or unmetered contract failures; those must come from LIB-01227, not reviewed here.",
+     "fix": "Attach LIB-01086 to the catalogue clause only."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      15
+     ],
+     "code": "WORDING",
+     "chapterText": "four independent read-only audits against `main` `f9819d7b1` / `384ab3fd1` / `350a1c8bc`",
+     "sourceText": "Src L9-10: the four audits ran at f9819d7b1 / 384ab3fd1; 350a1c8bc is the commit the rev 2 chat items were checked against.",
+     "fix": "'four audits at f9819d7b1 / 384ab3fd1; chat claims checked at 350a1c8bc'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      19,
+      29
+     ],
+     "code": "OMISSION",
+     "chapterText": "`D-337` ... `D-331` (no false green)",
+     "sourceText": "Src L61, L153, L208: D-325 to D-340 are only on wave/v1-docs-p19 and D-322 to D-324 and D-329 only on #273 at the audit date; BUILD-MAP on main ended at D-321.",
+     "fix": "Optional: note the record drift as of the audit date (it is gap 9 in the source)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      362
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "| `LIB-01086` | `ABSORB-C04-1` | ... | `C04.1`, `C04.10` |",
+     "sourceText": "The chapter table is right. The absorption ledger row names sections C04.1 and C04.6; C04.6 no longer cites this file.",
+     "fix": "Ledger row: C04.1, C04.10. This review left the ledger untouched."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      13,
+      53
+     ],
+     "code": "OMISSION",
+     "chapterText": "C04.1 as a whole",
+     "sourceText": "Not carried into C04.1 or C04.10: the D-129 mismatch (upload controller checks ai:write, L84, L477), the twelve gaps of section 5 other than the catalogue (L382-406), fifteen of the seventeen chat-versus-repo disagreements (L461-479), and the recommended workstream (L424-453).",
+     "fix": "None required for absorption; a pointer line to sections 5, 7 and 8 of the source would do."
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": true,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   }
+  }
+ ],
+ "notVerified": [
+  "Claims the same lines attribute to LIB-01226 and LIB-01227.",
+  "Any statement against the code; the source is a document."
+ ],
+ "notes": [
+  "Held on one token: chapter line 292 gives the Builder KEY ruling's number (D-358) for the memory-decay ruling (D-356). Everything else in C04.1 agrees with the source.",
+  "The row stays DRAFTED; this review changed neither the chapter nor the absorption ledger.",
+  "Still unreviewed in ABSORB-C04-1: LIB-01226 and LIB-01227 (2 rows, 134,692 B)."
+ ]
+}
