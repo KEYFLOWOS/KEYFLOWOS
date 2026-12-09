@@ -669,7 +669,7 @@ def payload_run(d, recs, ts):
     return run(d, "tools/depth_check.py", p)
 
 
-NEW_TS, OLD_TS = "2026-12-09T06:00:00Z", "2026-12-09T04:30:00Z"
+NEW_TS, OLD_TS = "2026-12-09T05:10:00Z", "2026-12-09T04:30:00Z"
 
 
 @case("LC-D20b D11_EMERGENCY_GATED: an emergency call gated by triage, assigned person, timer or check-in fires; a call open in every open status passes")
@@ -1184,6 +1184,17 @@ def t_v210_emergency_time(d):
     y = sr.execute(rec, {"id": "S2", "initialState": {"v": {"status": "OPEN"}}, "actors": act, "events": [{"op": "OP-A", "by": "a"}]})
     ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
     return ok, f"emergency without time accepted: {x['rejectedAt'] is None} ({x.get('why')}); other op without time still refused: {y['rejectedAt'] == 0}"
+
+@case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
+def t_d12_future(d):
+    rec = deep_record()
+    for ts, want in (("2099-01-01T00:00:00Z", True), ("2026-12-09T05:10:00Z", False)):
+        p = os.path.join(d, "F.json"); open(p, "w").write(json.dumps({"timestampUtc": ts, "records": [rec]}))
+        rc, out = run(d, "tools/depth_check.py", p)
+        if ("D12_TIMESTAMP_FUTURE" in out) != want:
+            return False, f"{ts}: {out[-200:]}"
+    return True, "future stamp refused, past stamp allowed"
+
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

@@ -583,6 +583,13 @@ def check_ex(path):
     if not recs:
         errs.append("NO_RECORDS (a file with no dossier records cannot be DEPTH_OK)")
     g = gated(p)
+    from datetime import datetime
+    try:  # D12_TIMESTAMP_FUTURE: a payload stamped more than 10 minutes ahead of the clock is refused (no invented build times)
+        ts = datetime.strptime(str(p.get("timestampUtc")), "%Y-%m-%dT%H:%M:%SZ")
+        if (ts - datetime.utcnow()).total_seconds() > 600:
+            errs.append(f"D12_TIMESTAMP_FUTURE timestampUtc {p.get('timestampUtc')} is in the future; stamp payloads with the real build time")
+    except ValueError:
+        pass
     if len(recs) > MAX_RECORDS:
         (errs if g else warns).append(f"D12_BATCH_TOO_LARGE {len(recs)} records (LC-D20d: a new depth batch holds at most {MAX_RECORDS} occupations)")
     for r in recs:
