@@ -72,7 +72,8 @@ def d19_errors(m):
             r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
         ae = m.get("auditEvidence")
         d001 = any(r["file"].startswith("CL-ONET-") and r["file"].split("-")[3:4] == ["D001"] for r in m["refs"])
-        if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ((ae.get("round") == 4 and ae.get("exception") == "LC-D19d") or (ae.get("round") == 5 and ae.get("exception") == "LC-D19e"))):
+        if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ((ae.get("round") == 4 and ae.get("exception") == "LC-D19d") or (ae.get("round") == 5 and ae.get("exception") == "LC-D19e"))) \
+                and not (ae and ae.get("verdict") == "OWNER_EXCEPTION" and ae.get("round") == 5 and ae.get("exception") == "LC-D19f"):
             errs.append("D001_NEEDS_LC_D19D_ROUND4: after the owner's LC-D19d decision, D001 goes to review only with a FIT 4th independent attack round (exception LC-D19d)")
         if not ae:
             errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
@@ -83,6 +84,11 @@ def d19_errors(m):
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
+        elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D19f":
+            # LC-D19f: D001 goes to review after its round-5 repair, D001 only
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if bs != {"D001"} or ae.get("round") != 5:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D19f covers D001 only, after round 5")
         elif ae["verdict"] == "OWNER_EXCEPTION":
             older = {"D002", "D003", "D101", "D102", "D103", "D104", "D105"}
             batches = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}

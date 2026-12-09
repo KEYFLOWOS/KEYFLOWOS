@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19f-r1",
+ "alias": "LC-D19f",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:49:29Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:49 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "D001AfterRound5": "Fix, then send to reviewers (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D19f_D001_send_after_fix": "D001-r8 was NOT FIT in round 5 (AUDIT-Q: emergency call limited to the assigned aide; roster/plan set-up fields unvalidated so closure can stall or a backup alert can go to the wrong person). D001 is repaired to r9; Claude verifies that every AUDIT-Q finding is fixed or declared and that no earlier fixture regresses; then D001 goes to reviewers in the next hourly package with auditEvidence verdict OWNER_EXCEPTION, round 5, exception LC-D19f, and every remaining gap in knownLimitations. No further attack rounds for D001 before review."
+ }
+}

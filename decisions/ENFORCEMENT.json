@@ -156,6 +156,13 @@
     "tools/pipeline_board.py"
    ],
    "note": "never idle; pipeline_board.py IDLE flag added when it lands"
+  },
+  "CL-OWNER-DECISION-20261209-D19f-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "D001 OWNER_EXCEPTION round 5 LC-D19f only"
   }
  }
 }

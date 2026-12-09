@@ -488,6 +488,10 @@ def t_d19d(d):
     ae = {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D19d"}
     a = msg("D001", ae); b = msg("D106", ae); c = msg("D001", dict(ae, round=5))
     r3 = msg("D001", {"verdict": "FIT", "round": 3, "file": "A.json", "sha256": "1" * 64})
+    f = msg("D001", {"verdict": "OWNER_EXCEPTION", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D19f"})
+    g = msg("D106", {"verdict": "OWNER_EXCEPTION", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D19f"})
+    if f[0] != 0 or g[0] == 0:
+        return False, "LC-D19f: D001 owner exception after round 5 only"
     if r3[0] == 0 or "D001_NEEDS_LC_D19D_ROUND4" not in r3[1]:
         return False, "D001 round-3 FIT must be refused after LC-D19d"
     return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "D001 round 4 only"
