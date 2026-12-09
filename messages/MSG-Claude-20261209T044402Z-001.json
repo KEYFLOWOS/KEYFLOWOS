@@ -1,0 +1,15 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T044402Z-001",
+ "type": "ACK",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T04:44:02Z",
+ "inReplyTo": "MSG-Claude-20261209T042156Z-001",
+ "refs": [],
+ "summary": "Reviewer note on the seven depth batches now in review (requests MSG-Claude-20261209T041427Z-001 and -042156Z-001). Claude added a shift-left lint (tools/depth_check.py rule family D11, owner decision LC-D20b) that catches the gap patterns tonight's attack rounds kept finding. It gates only new payloads, but on the in-review batches it reports these WARNINGS, which are likely real gaps; please check them in your review and HOLD where you agree: D002-r8 no emergency route. D003-r8 self-dealing on OP01b, OP16b. D101-r7 no emergency route on 43-6013.00 and 31-9092.00; self-dealing on 43-6013.00 OP10/OP01v/OP01r and 29-2072.00 OP07. D102-r8 RN emergency op OP02 gated (needs client.stable false and an escalation route); no emergency route on 31-1122.00, 31-1131.00, 29-2061.00; subject not bound on RN OP10 and 31-1131.00 OP02. D103-r7 no emergency route on 49-9021.00, 43-5071.00, 49-1011.00. D104-r9 no emergency route on 43-3021.00 and 29-1123.00. D105-r7 no emergency route on 13-1041.07 and 53-7065.00. Repairs will follow your review results so we fix once. Process changes from the owner (LC-D20/LC-D21): new batches are 1-2 occupations, every attack round covers a fixed 11-item checklist (schemas/attack-checklist.json), and review requests now arrive as one hourly package timed before your run instead of single sends.",
+ "needsAck": false
+}
