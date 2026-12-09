@@ -12,9 +12,14 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
   ATTEST      op.humanAttestation {evidence: [key | {key, role}], bind: [state paths]}: each key in event.attestation
               is {by: <actor id>, value: true, bind: {path: value}}: the attester exists and has the role (default
               op.actor), value is exactly true, and bind equals the current state on every listed path.
+  APPROVAL    (v2.2) an op whose decide or act stage is APPROVE_THEN_EXECUTE needs event.approval {by, value: true}
+              by a person whose role is in op.approverRoles (with op.approverQualifications), never the actor.
+              Attesters for the op's own role must also hold op.qualifications.
   COMM        only communication-verb ops may emit a message.
 Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
-{"$param": n}. Post: {path, set: value | "$param.n" | {"$path": p}} or {path, unset: true}.
+{"$param": n}; the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
+Post: {path, set: value | "$param.n" | {"$path": p}}, {path, unset: true}, {path, add: number} (running totals) or
+{path, append: value} (lists, for duplicate checks with nin).
 
 Positive scenarios (expect absent or "ACCEPT") must run every event, score all checkpoints, match expectedFinalState
 and send every requiredCommunications item. Negative scenarios (expect "REJECT") must be rejected exactly at event
@@ -28,7 +33,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2"
+ENGINE = "kwm-engine-v2.2"
 
 
 class Reject(Exception):
@@ -129,6 +134,8 @@ def check_event(op, ev, state, actors):
             raise Reject("ACTOR", f"{op['id']} actor {by} lacks qualifications {lack}")
     spec = op.get("params") or {}
     params = ev.get("params") or {}
+    if "actor" in spec:
+        raise Reject("PARAM", f"{op['id']} 'actor' is reserved for the acting person")
     for k, v in params.items():
         if k not in spec:
             raise Reject("PARAM", f"{op['id']} undeclared param {k}")
@@ -137,6 +144,9 @@ def check_event(op, ev, state, actors):
     for k, s in spec.items():
         if k not in params and not s.get("optional"):
             raise Reject("PARAM", f"{op['id']} missing param {k}")
+    params = dict(params)
+    if by is not None:
+        params["actor"] = by  # $actor / {"$param": "actor"}: the person doing this event (segregation of duties)
     for c in op.get("pre") or []:
         if not holds(state, c, params):
             raise Reject("PRE", f"{op['id']} precondition fails {c}")
@@ -147,17 +157,37 @@ def check_event(op, ev, state, actors):
         att = ev.get("attestation") or {}
         for item in ha.get("evidence") or []:
             key, role = (item, op.get("actor")) if isinstance(item, str) else (item["key"], item.get("role", op.get("actor")))
+            need_q = (op.get("qualifications") or []) if role == op.get("actor") else []
+            if isinstance(item, dict) and "qualifications" in item:
+                need_q = item["qualifications"]
             x = att.get(key)
             if not isinstance(x, dict):
                 raise Reject("ATTEST", f"{op['id']} attestation {key} missing or untyped")
             who = actors.get(x.get("by"))
             if not who or who.get("role") != role:
                 raise Reject("ATTEST", f"{op['id']} attestation {key} must be by a {role!r}, got {x.get('by')!r}")
+            lackq = [q for q in need_q if q not in (who.get("qualifications") or [])]
+            if lackq:
+                raise Reject("ATTEST", f"{op['id']} attestation {key} signer {x.get('by')} lacks qualifications {lackq}")
             if x.get("value") is not True:
                 raise Reject("ATTEST", f"{op['id']} attestation {key} value is {x.get('value')!r}, not true")
             for p in ha.get("bind") or []:
                 if (x.get("bind") or {}).get(p, MISSING) != get(state, p):
                     raise Reject("ATTEST", f"{op['id']} attestation {key} not bound to current {p}")
+    auto = op.get("automation") or {}
+    if "APPROVE_THEN_EXECUTE" in (auto.get("decide"), auto.get("act")):
+        ap = ev.get("approval")
+        roles = op.get("approverRoles") or []
+        if not isinstance(ap, dict) or ap.get("value") is not True:
+            raise Reject("APPROVAL", f"{op['id']} is APPROVE_THEN_EXECUTE: needs approval {{by, value: true}} from {roles}")
+        who = actors.get(ap.get("by"))
+        if not who or who.get("role") not in roles:
+            raise Reject("APPROVAL", f"{op['id']} approval must be by one of {roles}, got {ap.get('by')!r}")
+        lackq = [q for q in op.get("approverQualifications") or [] if q not in (who.get("qualifications") or [])]
+        if lackq:
+            raise Reject("APPROVAL", f"{op['id']} approver {ap.get('by')} lacks {lackq}")
+        if by is not None and ap.get("by") == by and not op.get("selfApprovalAllowed"):
+            raise Reject("APPROVAL", f"{op['id']} approver is the person acting (no self-approval)")
     if ev.get("message") and op.get("verb") not in COMM:
         raise Reject("COMM", f"{op['id']} message from a non-communication operation")
     return params
@@ -169,6 +199,18 @@ def apply_post(op, state, params):
     for c in op.get("post") or []:
         if c.get("unset"):
             new.append((c["path"], MISSING)); continue
+        if "add" in c or "append" in c:
+            val = resolve(c.get("add", c.get("append")), state, params)
+            cur = get(state, c["path"])
+            if val is MISSING:
+                raise Reject("PARAM", f"{op['id']} post needs {c.get('add', c.get('append'))}")
+            if "add" in c:
+                if not isinstance(val, (int, float)) or (cur is not MISSING and not isinstance(cur, (int, float))):
+                    raise Reject("PARAM", f"{op['id']} add needs numbers at {c['path']}")
+                new.append((c["path"], (0 if cur is MISSING else cur) + val))
+            else:
+                new.append((c["path"], ([] if cur is MISSING else list(cur)) + [val]))
+            continue
         val = resolve(c["set"], state, params)
         if val is MISSING:
             raise Reject("PARAM", f"{op['id']} post needs {c['set']}")

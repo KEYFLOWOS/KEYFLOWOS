@@ -22,6 +22,12 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
            rejected at k. mutation keys: params {}, by id, att {key: {"value": false} | {"by": id} | None}, init {path: v},
            event (op, params, att, msg, by) replacing event k, insert (event) put before event k (rejectAt k+1),
            before {i: mutation} changing an earlier event i (for example consent false on arrival).
+  Engine v2.2: approvers {op: [roles]}, approverQuals {op: [quals]}: an APPROVE_THEN_EXECUTE op needs an approval by
+  another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
+  Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
+  or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Engine v2.1: "$actor" is the acting person (segregation: "$actor!=@work.doneBy"); post "path+=$amount" keeps a
+  running total, "path<<$key" appends to a list; "$key nin @paid.keys" blocks duplicates.
   event tuples may carry a 5th item: the acting person id."""
 import json, hashlib, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
@@ -62,6 +68,8 @@ def cond(s):
     for kw, k in ((" nin ", "nin"), (" in ", "in")):
         if kw in s:
             p, v = s.split(kw, 1)
+            if v.strip().startswith("@"):
+                return {**lhs(p), k: {"$path": v.strip()[1:]}}
             return {**lhs(p), k: [val(x) for x in v.split("|")]}
     for sym, k in (("<=", "le"), (">=", "ge"), ("!=", "ne"), ("<", "lt"), (">", "gt"), ("=", "eq")):
         if sym in s:
@@ -89,6 +97,11 @@ def ptype(t):
 
 
 def setp(s):
+    for sym, k in (("+=", "add"), ("<<", "append")):
+        if sym in s:
+            p, v = s.split(sym, 1)
+            v = v.strip()
+            return {"path": p.strip(), k: ("$param." + v[1:]) if v.startswith("$") else ({"$path": v[1:]} if v.startswith("@") else val(v))}
     if s.endswith(":=~"):
         return {"path": s[:-3].strip(), "unset": True}
     p, v = s.split(":=", 1)
@@ -139,6 +152,13 @@ def v2_scenarios(rec, spec):
                 ev["params"] = json.loads(json.dumps(params))
             if msg:
                 ev["message"] = {"to": msg[0], "about": msg[1]}
+            au = o.get("automation") or {}
+            if "APPROVE_THEN_EXECUTE" in (au.get("decide"), au.get("act")):
+                aq = o.get("approverQualifications") or []
+                apr = next((pid for pid, pp in people.items() if pp["role"] in (o.get("approverRoles") or []) and pid != ev.get("by")
+                            and set(aq) <= set(pp.get("qualifications") or [])), None)
+                if apr:
+                    ev["approval"] = {"by": apr, "value": True}
             if att:
                 st = execute(rec, {"initialState": init, "events": events, "actors": people})["state"]
                 from scenario_run import get, MISSING
@@ -146,7 +166,8 @@ def v2_scenarios(rec, spec):
                 ev["attestation"] = {}
                 for a in att:
                     r = roles.get(a, o["actor"])
-                    ev["attestation"][a] = {"by": who if r == o["actor"] and who else by_role.get(r, slug(r)), "value": True,
+                    signer = who if r == o["actor"] and who else next((pid for pid, pp in people.items() if pp["role"] == r and (r != o["actor"] or set(o.get("qualifications") or []) <= set(pp.get("qualifications") or []))), by_role.get(r, slug(r)))
+                    ev["attestation"][a] = {"by": signer, "value": True,
                                             "bind": {p: get(st, p) for p in bind if get(st, p) is not MISSING}}
             muts = []
             if mut is not None and i == k:
@@ -159,6 +180,11 @@ def v2_scenarios(rec, spec):
                         ev.setdefault("params", {}).update(vv)
                     elif kk == "by":
                         ev["by"] = vv
+                    elif kk == "approval":
+                        if vv is None:
+                            ev.pop("approval", None)
+                        else:
+                            ev.setdefault("approval", {"value": True}).update(vv)
                     elif kk == "att":
                         for a, ch in vv.items():
                             if ch is None:
@@ -231,7 +257,11 @@ def build_record(D, spec):
             x["branch"] = spec["branch"][oid]
         if oid in (spec.get("critical") or []):
             x["critical"] = True
-        used = {c[7:] for c in [p_.get("set") for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")}
+        if oid in (spec.get("approvers") or {}):
+            x["approverRoles"] = spec["approvers"][oid]
+        if oid in (spec.get("approverQuals") or {}):
+            x["approverQualifications"] = spec["approverQuals"][oid]
+        used = {c[7:] for c in [p_.get("set", p_.get("add", p_.get("append"))) for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")} - {"actor"}
         def walk(cs):
             for c in cs:
                 if "any" in c or "all" in c:
@@ -240,6 +270,7 @@ def build_record(D, spec):
         flat = list(walk(x["pre"] + x["guards"]))
         used |= {c["param"] for c in flat if "param" in c}
         used |= {v["$param"] for c in flat for v in c.values() if isinstance(v, dict) and "$param" in v}
+        used -= {"actor"}
         decl = {k: ptype(t) for k, t in ((spec.get("params") or {}).get(oid) or {}).items()}
         for u in used - set(decl):
             vals = [e[1].get(u) for sc_ in spec["scenarios"] for e in sc_[4] if e[0] == oid and len(e) > 1 and e[1] and u in e[1]]

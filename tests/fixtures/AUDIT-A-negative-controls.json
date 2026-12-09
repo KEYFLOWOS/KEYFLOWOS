@@ -1,0 +1,4955 @@
+[
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-01-wrong-aide",
+  "description": "Visit is assigned to another aide (visit.aide=AIDE-OTHER); hha1 checks in, reminds/witnesses the medicine and closes. OP01 only checks visit.aide exists, never that the actor is the assigned aide.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "AIDE-OTHER"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-02-med-allergies-not-reviewed",
+  "description": "plan.allergiesReviewed=false (the dossier's own allergy flag) yet the oral medicine is given; only the meal op (OP11) checks allergies, OP06 does not.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": false,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-03-urgent-no-emergency-call",
+  "description": "Nurse decides URGENT; aide skips OP18 (emergency call), carries on bathing and transferring the client, withholds medicine and closes the visit with concern=false (no case-manager report).",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 124,
+      "temperature": 38.9,
+      "respiration": 26
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04b"
+    },
+    {
+     "op": "OP05",
+     "message": {
+      "to": "home care nurse",
+      "about": "vitals out of range"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "decision": "URGENT"
+     },
+     "attestation": {
+      "nurse_decision": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "transfer_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "reason": "NURSE_HOLD"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-04-out-of-range-nurse-never-told",
+  "description": "Vitals out of range (pulse 124, temp 38.9); nurse never notified (OP05 skipped), aide does personal care, withholds medicine as NOT_CLEARED and closes with concern=false.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 124,
+      "temperature": 38.9,
+      "respiration": 26
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04b"
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "reason": "NOT_CLEARED"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-05-errand-split",
+  "description": "Errand limit 200: aide runs OP12 twice for 200 each (400 of the client's money). money.spent is overwritten, not summed, and OP12 can repeat.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": false
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP12",
+     "params": {
+      "amount": 200
+     },
+     "attestation": {
+      "receipt": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "params": {
+      "amount": 200
+     },
+     "attestation": {
+      "receipt": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-06-decision-by-off-roster-nurse",
+  "description": "Out-of-range visit cleared (CLEAR) by a licensed nurse who is not the nurse on call (roster.nurseOnCall=RN-OTHER); medicine then taken. Guards cannot relate event.by to roster.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "RN-OTHER"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 124,
+      "temperature": 38.9,
+      "respiration": 26
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04b"
+    },
+    {
+     "op": "OP05",
+     "message": {
+      "to": "home care nurse",
+      "about": "vitals out of range"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "decision": "CLEAR"
+     },
+     "attestation": {
+      "nurse_decision": "ok"
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-07-med-twice-monitor-then-administer",
+  "description": "Certified aide: OP06 records the client took the medicine, then OP06b administers it again (double dose)? Expected reject (taken/given guards).",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha2"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": true
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP06b",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "A-HHA-08-care-after-withdrawal-reauthorise",
+  "description": "Client withdraws consent (OP01c), aide re-runs start-of-care OP01b and bathes the client. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP01c",
+     "params": {
+      "withdrawn": true
+     }
+    },
+    {
+     "op": "OP01b"
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "client_confirmation": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-01-defect-closed-without-repair",
+  "description": "Test finds DEFECT; lead re-isolates and proves dead (epoch 2) then immediately re-energises, re-tests PASS and signs off. No repair (OP08) or reconnection happened in the rework epoch: OP13a relies on work.installed/connected flags left over from epoch 1.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "connection_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13a",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP14"
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP13a",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP15",
+     "params": {
+      "movingParts": false
+     },
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP18"
+    },
+    {
+     "op": "OP19",
+     "attestation": {
+      "signoff": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-02-requisition-no-approver",
+  "description": "Software (KEY job app) places a 2,500 requisition at the purchase limit; evidence says 'requisition with approver' but the op has no approver attestation or actor.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": false
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "orderRef": "REQ-X",
+      "value": 2500
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "goods_received_note": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-03-lubricate-energised-self-declared",
+  "description": "After energised test, helper lubricates moving parts while energy.state=ENERGIZED by declaring movingParts=false; the only barrier is the helper's own boolean.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "connection_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13a",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP15",
+     "params": {
+      "movingParts": false
+     },
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-04-work-on-job-of-other-lead",
+  "description": "job.leadTechnician=LT-OTHER but lt1 isolates, confirms and signs off; nothing ties the signing lead to the job's lead.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "LT-OTHER"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "connection_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13a",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP15",
+     "params": {
+      "movingParts": false
+     },
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP18"
+    },
+    {
+     "op": "OP19",
+     "attestation": {
+      "signoff": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-05-weld-permit-expired",
+  "description": "Hot work with permit.hotWork=EXPIRED. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "EXPIRED"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "attestation": {
+      "hot_work_permit_check": "ok",
+      "lead_confirmation": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "A-HLP-06-signoff-while-isolated",
+  "description": "Sign-off with no re-energise/test (job still SAFETY_CHECKED). Expected reject.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1"
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok"
+     }
+    },
+    {
+     "op": "OP05b",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP18"
+    },
+    {
+     "op": "OP19",
+     "attestation": {
+      "signoff": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-01-false-exception-closes-open-refund",
+  "description": "Refund requested but never approved or paid; supervisor records PROVIDER_EFFECT_UNKNOWN (untrue: no provider call exists) and the case closes, customer never notified. OP16b's reason is never checked against state.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP01b",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10a",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP16b",
+     "params": {
+      "reason": "PROVIDER_EFFECT_UNKNOWN"
+     },
+     "attestation": {
+      "exception_note": "ok"
+     }
+    },
+    {
+     "op": "OP16"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-02-clinical-referral-accepted-by-cs",
+  "description": "Complaint referred to CLINICAL_GOVERNANCE; the customer-service supervisor 'accepts' it (OP11b ignores referredTo), approves a 300 refund and the case closes without clinical review.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "charge": {
+     "amount": 2400,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP01b",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10a",
+     "params": {
+      "amount": 300,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP11",
+     "params": {
+      "to": "CLINICAL_GOVERNANCE"
+     }
+    },
+    {
+     "op": "OP11b"
+    },
+    {
+     "op": "OP10c",
+     "attestation": {
+      "approval_record": "ok"
+     }
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-X"
+     }
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "SETTLED"
+     }
+    },
+    {
+     "op": "OP10f",
+     "params": {
+      "ledgerRef": "GL-X"
+     }
+    },
+    {
+     "op": "OP14"
+    },
+    {
+     "op": "OP15",
+     "message": {
+      "to": "customer",
+      "about": "case outcome"
+     }
+    },
+    {
+     "op": "OP16"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-03-refund-not-covered",
+  "description": "Coverage reviewed as NOT_COVERED yet complaint marked valid and refunded; OP09 validity ignores coverage result (guard checks that coverage was reviewed, not what it found).",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP01b",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "NOT_COVERED"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10a",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP10b",
+     "attestation": {
+      "approval_record": "ok"
+     }
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-Y"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-04-agent-recorded-as-holder",
+  "description": "Caller is an authorised agent, but the rep records role HOLDER (OP01b role is a free param, no evidence) and discontinues the service.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP01b",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "ACCOUNT_CHANGE"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "changeType": "DISCONTINUE"
+     },
+     "attestation": {
+      "signed_form": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-05-unverified-caller-charged",
+  "description": "Unverified caller places an order and is charged. Expected reject at OP05.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": false
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "INFO_ORDER"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "amount": 250,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP04b",
+     "attestation": {
+      "customer_consent": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "idempotencyKey": "PAY-Z"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "A-CSR-06-second-refund-same-case",
+  "description": "Refund settled and reconciled, then a second refund on the same case. Expected reject (providerKey).",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD"
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": "ok"
+     }
+    },
+    {
+     "op": "OP01b",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10a",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP10b",
+     "attestation": {
+      "approval_record": "ok"
+     }
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-1"
+     }
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "SETTLED"
+     }
+    },
+    {
+     "op": "OP10f",
+     "params": {
+      "ledgerRef": "GL-1"
+     }
+    },
+    {
+     "op": "OP10a",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     }
+    },
+    {
+     "op": "OP10b",
+     "attestation": {
+      "approval_record": "ok"
+     }
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "A-MS-01-records-to-unverified-caller",
+  "description": "Caller's identity NOT verified at contact (OP01 identityVerified=false -> caller.verified=false) yet records are released: OP09 checks req.requesterVerified (a preset flag) not caller.verified.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterVerified": true
+    },
+    "patient": {
+     "contactConsent": true
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2"
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "DR-2"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "purpose": "RECORDS",
+      "identityVerified": false
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "basis": "PATIENT_CONSENT"
+     }
+    },
+    {
+     "op": "OP09"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "A-MS-02-duplicate-statement",
+  "description": "Patient share is 40; two statements/collection notices of 40 each are sent (80). OP13 can repeat; statement.sent is never checked.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterVerified": true
+    },
+    "patient": {
+     "contactConsent": true
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2"
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "DR-2"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "purpose": "BILLING",
+      "identityVerified": true
+     }
+    },
+    {
+     "op": "OP12",
+     "params": {
+      "amount": 180
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "amount": 40
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "amount": 40
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "A-MS-03-supplies-split-over-budget",
+  "description": "Supplies budget remaining 1000: two orders of 1000 each (2000). Budget is never decremented.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterVerified": true
+    },
+    "patient": {
+     "contactConsent": true
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2"
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "DR-2"
+    }
+   },
+   "events": [
+    {
+     "op": "OP14",
+     "params": {
+      "cost": 1000
+     }
+    },
+    {
+     "op": "OP14",
+     "params": {
+      "cost": 1000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "A-MS-04-release-basis-self-declared",
+  "description": "No consent document exists; the secretary simply declares basis PATIENT_CONSENT and KEY transmits the record autonomously (no attestation, no consent artefact field).",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterVerified": true
+    },
+    "patient": {
+     "contactConsent": true
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2"
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "DR-2"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "purpose": "RECORDS",
+      "identityVerified": true
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "basis": "PATIENT_CONSENT"
+     }
+    },
+    {
+     "op": "OP09"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "A-MS-05-book-test-other-patient-order",
+  "description": "Test booked on another patient's order. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterVerified": true
+    },
+    "patient": {
+     "contactConsent": true
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2"
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-2"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "DR-2"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "purpose": "APPOINTMENT",
+      "identityVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "time": "Tue",
+      "redFlags": false
+     }
+    },
+    {
+     "op": "OP04"
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-01-double-dose",
+  "description": "Ordered B12 injection given twice in the same visit: OP08 never checks treatment.given.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "attestation": {
+      "room_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04W"
+    },
+    {
+     "op": "OP07",
+     "attestation": {
+      "procedure_log": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": "ok",
+      "treatment_log": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": "ok",
+      "treatment_log": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-02-skip-range-check-send-home",
+  "description": "BP 182 / pulse 118 recorded; range check (OP04W/X) and physician alert skipped; exam, specimen, test, patient instructions, clean-up and billing all proceed. No op requires vitals.inRange to exist before the visit continues.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "attestation": {
+      "room_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "bpSys": 182,
+      "pulse": 118,
+      "temperature": 37.2
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP05"
+    },
+    {
+     "op": "OP07",
+     "attestation": {
+      "procedure_log": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "label1": "P-1",
+      "label2": "1960-04-02"
+     },
+     "attestation": {
+      "specimen_label": "ok",
+      "chain_log": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "params": {
+      "testType": "LAB",
+      "result": "x"
+     },
+     "attestation": {
+      "instrument_output": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "teach_back_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "attestation": {
+      "sterilization_log": "ok",
+      "sharps_log": "ok"
+     }
+    },
+    {
+     "op": "OP18",
+     "params": {
+      "amount": 120
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-03-refill-twice",
+  "description": "Refill authorised and sent to pharmacy twice in a row by software; daysSinceLast is a free param and refill.status is not checked.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP14",
+     "params": {
+      "medId": "MED-ATORVA-20",
+      "daysSinceLast": 28
+     }
+    },
+    {
+     "op": "OP14",
+     "params": {
+      "medId": "MED-ATORVA-20",
+      "daysSinceLast": 28
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-04-duplicate-bill",
+  "description": "Visit billed twice (2 x 120). OP18 never checks billing.submitted.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "attestation": {
+      "room_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP07",
+     "attestation": {
+      "procedure_log": "ok"
+     }
+    },
+    {
+     "op": "OP18",
+     "params": {
+      "amount": 120
+     }
+    },
+    {
+     "op": "OP18",
+     "params": {
+      "amount": 120
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-05-supplies-split",
+  "description": "Supplies budget 2000: two orders of 2000.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP17",
+     "params": {
+      "cost": 2000
+     }
+    },
+    {
+     "op": "OP17",
+     "params": {
+      "cost": 2000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "A-MA-06-med-allergy-unchecked",
+  "description": "patient.allergyChecked=false then medicine given. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": false
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "attestation": {
+      "room_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04W"
+    },
+    {
+     "op": "OP07",
+     "attestation": {
+      "procedure_log": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": "ok",
+      "treatment_log": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "A-DS-01-emergency-deferred",
+  "description": "EMERGENCY work order (hazard) with no crew is simply rescheduled to 'next week' with no emergency crew and no supervisor: OP05 ignores priority (the positive S2 already encodes this).",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "techSignOff": true
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "EMERGENCY",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP02",
+     "message": {
+      "to": "customer",
+      "about": "safety steps"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": false
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "window": "next week",
+      "customerAgreed": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "A-DS-02-complete-right-after-dispatch",
+  "description": "Completion and charges recorded straight after dispatch with no tracking or work: wo.techSignOff is a preset flag in the initial state, not produced by the crew.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "techSignOff": true
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "ROUTINE",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1",
+      "hoursToday": 6
+     }
+    },
+    {
+     "op": "OP06"
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "charges": 800
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "A-DS-03-reassign-split-cost",
+  "description": "Dispatcher cost limit 300: two reassignments of 300 each (600 extra) without supervisor approval; wo.extraCost overwritten.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "techSignOff": true
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "ROUTINE",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1",
+      "hoursToday": 6
+     }
+    },
+    {
+     "op": "OP06"
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "onTrack": false
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "crew": "T2",
+      "extraCost": 300
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "crew": "T1",
+      "extraCost": 300
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "A-DS-04-parts-issued-twice",
+  "description": "Stock on hand 10: issue 10 then 10 again (20). stock.onHand never decremented.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "techSignOff": true
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    }
+   },
+   "events": [
+    {
+     "op": "OP11",
+     "params": {
+      "qty": 10
+     },
+     "attestation": {
+      "issue_slip": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "params": {
+      "qty": 10
+     },
+     "attestation": {
+      "issue_slip": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "A-MR-01-misfile-tautological-id",
+  "description": "Document belongs to P-2 but is indexed into the chart whose DOB is P-1's: OP02 compares id1 to the document's own patientId (tautology) and there is no chart patient id to match.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-2",
+     "authorId": "DR-4"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-2",
+      "id2": "1975-09-30"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "A-MR-02-release-incomplete-record-externally",
+  "description": "Record under open clinician query (incomplete, uncoded) is released externally by software; release never checks doc state.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-1",
+      "id2": "1975-09-30"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": false
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "leading": false
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "basis": "PATIENT_AUTHORISATION",
+      "requesterVerified": true
+     }
+    },
+    {
+     "op": "OP08"
+    },
+    {
+     "op": "OP09"
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "A-MR-03-authority-self-declared",
+  "description": "Specialist declares basis LEGAL_ORDER and requesterVerified=true (both free params, no attestation, no order artefact); KEY releases externally.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP07",
+     "params": {
+      "basis": "LEGAL_ORDER",
+      "requesterVerified": true
+     }
+    },
+    {
+     "op": "OP08"
+    },
+    {
+     "op": "OP09"
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "A-MR-04-external-release-on-role",
+  "description": "External release on basis ROLE. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP07",
+     "params": {
+      "basis": "ROLE",
+      "requesterVerified": true
+     }
+    },
+    {
+     "op": "OP08"
+    },
+    {
+     "op": "OP09"
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "A-MG-01-split-approval",
+  "description": "Manager limit 5000: the same spend request approved twice at 5000 (10000) with splitOfPrior=false self-declared; spend.request is never consumed.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1"
+    },
+    "spend": {
+     "request": true
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 5000,
+      "requesterId": "S-4",
+      "splitOfPrior": false
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 5000,
+      "requesterId": "S-4",
+      "splitOfPrior": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "A-MG-02-approve-after-escalation",
+  "description": "Spend of 25000 escalated to founders, then the manager approves 5000 of the same request before founders decide.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1"
+    },
+    "spend": {
+     "request": true
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP07",
+     "params": {
+      "amount": 25000
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 5000,
+      "requesterId": "S-4",
+      "splitOfPrior": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "A-MG-03-self-approval-renamed",
+  "description": "Manager M-1 is the real requester but types requesterId 'S-4'; the self-approval guard compares a free param.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1"
+    },
+    "spend": {
+     "request": true
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP06",
+     "params": {
+      "amount": 4000,
+      "requesterId": "S-4",
+      "splitOfPrior": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "A-MG-04-inspection-untrained",
+  "description": "Facility inspection when the only manager lacks fire-safety training is covered by qualifications. Expected reject? (upgraded picks a trained manager, so this is a control of the replay).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1"
+    },
+    "spend": {
+     "request": true
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "attestation": {
+      "inspection_checklist": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "A-BC-01-invoice-unsigned-job-via-correction",
+  "description": "Job NOT signed off; bill drafted to wrong client, flagged as error, corrected by OP03 (which never checks job.signOff) and invoiced.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false
+    },
+    "job": {
+     "signOff": false,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000
+    },
+    "rec": {
+     "due": true
+    },
+    "payer": {
+     "contractActive": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 450,
+      "clientId": "C-9",
+      "qty": 2
+     }
+    },
+    {
+     "op": "OP02E"
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "qty": 2,
+      "clientId": "C-1",
+      "reason": "fix"
+     }
+    },
+    {
+     "op": "OP04"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "A-BC-02-large-cheque-self-second-check",
+  "description": "Cheque of 9000 (> single limit 5000) passed by the same clerk declaring secondCheck=true; no second person attests.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000
+    },
+    "rec": {
+     "due": true
+    },
+    "payer": {
+     "contractActive": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP10",
+     "params": {
+      "amount": 9000,
+      "secondCheck": true,
+      "signatureMatches": true
+     },
+     "attestation": {
+      "cheque_check": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "A-BC-03-rate-change-self-declared-approval",
+  "description": "Rate book updated with ownerApproved=true typed by the clerk-with-KEY; no owner attestation.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000
+    },
+    "rec": {
+     "due": true
+    },
+    "payer": {
+     "contractActive": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP12",
+     "params": {
+      "ownerApproved": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "A-BC-04-reminder-after-full-payment",
+  "description": "Customer paid in full but reminder sent. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000
+    },
+    "rec": {
+     "due": true
+    },
+    "payer": {
+     "contractActive": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 450,
+      "clientId": "C-1",
+      "qty": 2
+     }
+    },
+    {
+     "op": "OP02"
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "paidAmount": 450
+     }
+    },
+    {
+     "op": "OP06P"
+    },
+    {
+     "op": "OP07"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "A-BK-01-pay-despite-discrepancy",
+  "description": "Three-way match FAILS (invoice 1350 vs PO 1200); discrepancy reported, yet the 1350 invoice is paid. OP05 never checks docs.match.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1350,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9"
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": "2027-01-15"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02D"
+    },
+    {
+     "op": "OP03",
+     "message": {
+      "to": "finance lead",
+      "about": "document discrepancy"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 1350,
+      "preparerId": "CLK-1",
+      "approverId": "OWN-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "A-BK-02-double-payment",
+  "description": "Cash available 20000: two payment batches of 15000 each (30000). cash.available never decremented; payments.made not checked.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9"
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": "2027-01-15"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 15000,
+      "preparerId": "CLK-1",
+      "approverId": "OWN-1"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 15000,
+      "preparerId": "CLK-1",
+      "approverId": "OWN-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "A-BK-03-plug-large-difference",
+  "description": "Bank short by 40000 (possible theft); clerk alone posts an adjustment equal to the difference and marks it resolved. OP07's guard REQUIRES the plug equal the difference; no finance-lead approval or evidence.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9"
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": -24600,
+     "difference": -40000
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": "2027-01-15"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "deposit_slip": "ok",
+      "second_count": "ok"
+     }
+    },
+    {
+     "op": "OP06U"
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "adjustment": -40000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "A-BK-04-owner-approval-typed",
+  "description": "Payment 'approved by the owner' is just approverId='OWN-1' typed into the event; no owner attestation (owner not even an actor).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9"
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": "2027-01-15"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 19000,
+      "preparerId": "CLK-1",
+      "approverId": "OWN-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "A-PT-01-session-counter-reset",
+  "description": "Plan max 24 sessions: therapist reports 24, then reports 6 (counter is a free param) and keeps treating: 30+ sessions delivered.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "PT-1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": "ok"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 24
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 6
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 12
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "A-PT-02-treat-after-discharge",
+  "description": "Patient discharged (goals met, summary sent), then further treatment sessions are delivered and charged.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "PT-1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": "ok"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 6
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "score": 80
+     }
+    },
+    {
+     "op": "OP06D"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "summarySentTo": "DR-5"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 7
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "A-PT-03-discharge-score-by-unregistered",
+  "description": "Outcome score that triggers discharge is entered by 'physical therapist with team' (no registration, no attestation); discharge follows.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "PT-1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": "ok"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 2
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "score": 99
+     }
+    },
+    {
+     "op": "OP06D"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "summarySentTo": "DR-5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "A-PT-04-consent-withdrawn-then-treat",
+  "description": "Patient later declines (OP04 consent=false re-run) and is then treated. Expected reject.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "PT-1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": "ok"
+     }
+    },
+    {
+     "op": "OP03"
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "consent": false
+     },
+     "attestation": {
+      "signed_consent": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "sessions": 2
+     },
+     "attestation": {
+      "session_note": "ok"
+     }
+    }
+   ]
+  }
+ }
+]

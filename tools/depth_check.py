@@ -56,10 +56,16 @@ TEMPLATE_FIRST_STEP = "Receive scoped work order or case and named accountable o
 LOCAL = {"SOURCE_BACKED", "FIELD_OBSERVED", "OPEN_QUESTION"}
 
 
+_D = _V["domains"]
+CONSEQUENTIAL = set(_D["finance"]) | set(_D["authority"]) | set(_D["physical"]) | {"perform", "transfer", "acquire", "allocate"}
+
+
 def critical(o):
     """Operations whose guard must be proven by a rejected negative scenario: human-attested or qualified acts, ops whose
     guards limit an event value (amounts, ranges), and any op the author marks critical."""
-    return bool(o.get("humanAttestation") or o.get("qualifications") or o.get("critical")
+    auto = o.get("automation") or {}
+    return bool(o.get("humanAttestation") or o.get("qualifications") or o.get("critical") or o.get("approverRoles")
+                or "APPROVE_THEN_EXECUTE" in (auto.get("decide"), auto.get("act"))
                 or "$param" in json.dumps(o.get("guards") or []) or '"param"' in json.dumps(o.get("guards") or []))
 
 
@@ -117,6 +123,10 @@ def check_record(r, journeys):
             e.append(f"{oid} D4_ATTESTATION {oi}")
         if not o.get("guards"):
             e.append(f"{oid} D4_GUARD_NOT_EXECUTABLE {oi}")
+        if "APPROVE_THEN_EXECUTE" in (a.get("decide"), a.get("act")) and not o.get("approverRoles"):
+            e.append(f"{oid} D4_APPROVER_UNDEFINED {oi}")
+        if a.get("act") in ("AUTONOMOUS", "EXECUTE_THEN_INFORM") and (o.get("verb") in CONSEQUENTIAL or o.get("consequential")):
+            e.append(f"{oid} D4_SOFTWARE_ACTS_ALONE {oi}:{o.get('verb')} (money, authority, physical, purchase or record transfer needs a human act or approval)")
         spec = o.get("params") or {}
         used = set()
         flat = []
@@ -133,10 +143,10 @@ def check_record(r, journeys):
                 if isinstance(v, dict) and "$param" in v:
                     used.add(v["$param"])
         for c in o.get("post") or []:
-            v = c.get("set")
+            v = c.get("set", c.get("add", c.get("append")))
             if isinstance(v, str) and v.startswith("$param."):
                 used.add(v[7:])
-        for u in sorted(used - set(spec)):
+        for u in sorted(used - set(spec) - {"actor"}):
             e.append(f"{oid} D4_PARAM_UNDECLARED {oi}:{u}")
         for k, sp in spec.items():
             if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):

@@ -207,7 +207,7 @@ def deep_record():
     j = [{"step": "Take the call"}, {"step": "Triage", "decision": "urgent?", "branches": ["same day", "book"]},
          {"step": "Visit"}, {"step": "Fix or quote", "decision": "parts on van?", "branches": ["fix", "order"]}, {"step": "Invoice"}]
     src = lambda n: [{"name": n, "elementId": "X.1", "sourceFile": "skills.csv"}]
-    auto = lambda act="APPROVE_THEN_EXECUTE": {"acquire": "AUTONOMOUS", "analyse": "SUGGEST", "decide": "APPROVE_THEN_EXECUTE", "act": act}
+    auto = lambda act="MANUAL": {"acquire": "AUTONOMOUS", "analyse": "SUGGEST", "decide": "MANUAL", "act": act}
     ops = [
         {"id": "OP-1", "taskIds": ["1"], "actor": "dispatcher", "verb": "schedule", "object": "job", "guardNote": "service area",
          "evidence": "booking record", "pre": [{"path": "job.status", "eq": "REQUESTED"}],
@@ -325,6 +325,54 @@ def t_forbidden_value(d):
         n["forbiddenEffects"] = [{"path": "job.customerNotified", "value": True}]
     rc2, out2 = mutate_run(d, g)
     return ok1 and rc2 == 0, "value form enforced, valid form passes"
+
+
+@case("Engine v2.1: running total over a limit, duplicate key and self-inspection are rejected")
+def t_v21_totals_dupes_sod(d):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sr", os.path.join(d, "tools", "scenario_run.py")); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+    ops = [{"id": "PAY", "actor": "clerk", "params": {"amount": {"type": "number", "min": 0}, "key": {"type": "string"}},
+            "guards": [{"param": "amount", "le": {"$path": "budget.remaining"}}, {"param": "key", "nin": {"$path": "paid.keys"}}],
+            "post": [{"path": "budget.remaining", "add": -1}, {"path": "spent", "add": "$param.amount"}, {"path": "paid.keys", "append": "$param.key"},
+                     {"path": "work.doneBy", "set": "$param.actor"}]},
+           {"id": "INSPECT", "actor": "clerk", "guards": [{"param": "actor", "ne": {"$path": "work.doneBy"}}], "post": [{"path": "work.ok", "set": True}]}]
+    rec = {"depth": {"operations": ops}}
+    act = {"a": {"role": "clerk"}, "b": {"role": "clerk"}}
+    base = {"budget": {"remaining": 100}, "paid": {"keys": []}}
+    x1 = sr.execute(rec, {"initialState": base, "actors": act, "events": [{"op": "PAY", "by": "a", "params": {"amount": 60, "key": "K1"}}, {"op": "PAY", "by": "a", "params": {"amount": 30, "key": "K1"}}]})
+    x2 = sr.execute(rec, {"initialState": base, "actors": act, "events": [{"op": "PAY", "by": "a", "params": {"amount": 60, "key": "K1"}}, {"op": "INSPECT", "by": "a"}]})
+    x3 = sr.execute(rec, {"initialState": base, "actors": act, "events": [{"op": "PAY", "by": "a", "params": {"amount": 60, "key": "K1"}}, {"op": "INSPECT", "by": "b"}]})
+    ok = x1["rejectedAt"] == 1 and x2["rejectedAt"] == 1 and x3["rejectedAt"] is None and x3["state"]["spent"] == 60
+    return ok, f"dup {x1['why']} | self {x2['why']}"
+
+
+@case("Engine v2.2: APPROVE_THEN_EXECUTE needs a real approver (not missing, wrong role or self); software may not pay alone")
+def t_v22_approval(d):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sr", os.path.join(d, "tools", "scenario_run.py")); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+    op = {"id": "PAY", "actor": "clerk", "verb": "pay", "approverRoles": ["owner"], "guards": [{"path": "inv.ok", "eq": True}],
+          "automation": {"acquire": "AUTONOMOUS", "analyse": "SUGGEST", "decide": "APPROVE_THEN_EXECUTE", "act": "APPROVE_THEN_EXECUTE"},
+          "post": [{"path": "inv.paid", "set": True}]}
+    rec = {"depth": {"operations": [op]}}
+    act = {"c": {"role": "clerk"}, "o": {"role": "owner"}, "c2": {"role": "owner"}}
+    run_ = lambda ev: sr.execute(rec, {"initialState": {"inv": {"ok": True}}, "actors": act, "events": [ev]})
+    a = run_({"op": "PAY", "by": "c"})
+    b = run_({"op": "PAY", "by": "c", "approval": {"by": "c", "value": True}})
+    op2 = dict(op, approverRoles=["clerk"]); rec2 = {"depth": {"operations": [op2]}}
+    c = sr.execute(rec2, {"initialState": {"inv": {"ok": True}}, "actors": act, "events": [{"op": "PAY", "by": "c", "approval": {"by": "c", "value": True}}]})
+    ok_ = run_({"op": "PAY", "by": "c", "approval": {"by": "o", "value": True}})
+    r = deep_record(); r["depth"]["operations"][2]["verb"] = "pay"; r["depth"]["operations"][2]["automation"]["act"] = "AUTONOMOUS"
+    rc, out = depth_run(d, r)
+    good = a["rejectClass"] == b["rejectClass"] == c["rejectClass"] == "APPROVAL" and ok_["rejectedAt"] is None and rc != 0 and "D4_SOFTWARE_ACTS_ALONE OP-3" in out
+    return good, f"{a['why'][:60]} | {c['why'][:60]}"
+
+
+@case("Engine v2.2: a signer with the right role but without the op's qualification is rejected")
+def t_v22_attester_quals(d):
+    def f(r):
+        r["depth"]["scenarios"][0]["events"][1]["attestation"]["reading"]["by"] = "t2"
+    rc, out = mutate_run(d, f)
+    return rc != 0 and "signer t2 lacks qualifications" in out, "unqualified signer rejected"
 
 
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
