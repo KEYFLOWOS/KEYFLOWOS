@@ -26,6 +26,7 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
   Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Headroom: "$amount<=@limit-@spent" (subtraction/addition between two operands).
   Engine v2.1: "$actor" is the acting person (segregation: "$actor!=@work.doneBy"); post "path+=$amount" keeps a
   running total, "path<<$key" appends to a list; "$key nin @paid.keys" blocks duplicates.
   event tuples may carry a 5th item: the acting person id."""
@@ -51,6 +52,11 @@ def lhs(p):
 
 def rhs(v):
     v = v.strip()
+    for sym, k in (("-", "$sub"), ("+", "$add")):
+        if sym in v[1:] and v[0] in "@$":
+            a, b = v.split(sym, 1) if v[0] != "-" else (v, "")
+            if b and b.strip()[:1] in "@$0123456789":
+                return {k: [rhs(a), rhs(b)]}
     if v.startswith("@"):
         return {"$path": v[1:]}
     if v.startswith("$"):

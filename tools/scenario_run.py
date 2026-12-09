@@ -17,7 +17,7 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
               Attesters for the op's own role must also hold op.qualifications.
   COMM        only communication-verb ops may emit a message.
 Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
-{"$param": n}; the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
+{"$param": n} or {"$sub": [x, y]} / {"$add": [x, y]} (headroom: amount <= limit - spent); the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
 Post: {path, set: value | "$param.n" | {"$path": p}}, {path, unset: true}, {path, add: number} (running totals) or
 {path, append: value} (lists, for duplicate checks with nin).
 
@@ -67,6 +67,11 @@ def drop(state, path):
 
 
 def resolve(v, state, params):
+    if isinstance(v, dict) and ("$sub" in v or "$add" in v):
+        a, b = (resolve(x, state, params) for x in (v.get("$sub") or v.get("$add")))
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, b)):
+            return MISSING
+        return a - b if "$sub" in v else a + b
     if isinstance(v, dict) and "$path" in v:
         return get(state, v["$path"])
     if isinstance(v, dict) and "$param" in v:
