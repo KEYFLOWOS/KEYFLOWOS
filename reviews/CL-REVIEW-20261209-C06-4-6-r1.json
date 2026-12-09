@@ -1,0 +1,150 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-4-6-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-4",
+  "ABSORB-C06-6"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count. Two sub-agents of this run each read one source in full (LIB-01135, 1,195 lines, against chapter lines 448-451 and the LIB-01135 half of line 463; LIB-01140, 589 lines, against chapter lines 471-472 and the BOARD.md halves of lines 479-480) and counted the tables by script. The main session then re-ran the counts behind every finding it ruled on (LIB-01135: 606 route rows, 106 per-file sections holding 570 of them, 115 distinct controller classes, source lines 17-33, 757, 1180; LIB-01140: lines 9, 52, 59, 83, 84, 110, 119, 340, 345, 550 and a search for any byte size) and ruled. Not checked: anything the chapter attributes to LIB-01136, LIB-01142 or LIB-01145 (those rows are not reviewed), so the MASTER-TIMELINE halves of lines 479-480 and the write-route half of line 463 are outside this verdict.",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 2,
+  "PASS": 1,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-01135",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 1195,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      449
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "`606` pinned rows across `106` controllers",
+     "sourceText": "L33: 'Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; ...'; L95: '## Remaining Membership-Only GET/SSE Routes by Controller' (106 '###' controller-file sections follow, holding 570 rows). The source never states 106.",
+     "fix": "106 is the number of per-controller-file sections, and they hold 570 of the 606 rows; the other 36 rows are in the applied and secret-read tables (L53-57, L63-93). The 606 rows span 115 distinct controller classes. Suggested: '`606` pinned rows (`570` in `106` per-controller-file sections, `5` pinned applied, `31` secret-read; `115` controller classes)', or drop 'across `106` controllers'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      449
+     ],
+     "code": "WORDING",
+     "chapterText": "`0` internal drift",
+     "sourceText": "Not a statement of the source. On recount the disposition table (L35-47), the 106 section-header counts and L33 all agree.",
+     "fix": "'`0` internal drift on recount', so it does not read as a claim made by LIB-01135."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      451
+     ],
+     "code": "WORDING",
+     "chapterText": "High-priority remaining open read gaps: ... `FlowController.universalSearch` ... `TrashController.listTrashed` ... `[OPEN]`",
+     "sourceText": "L17: '## High-Priority Non-Secret Findings'; L757 and L1180: both rows carry disposition `exempt-check`, not `open`; L25: 'though its handler honestly enforces per-model module scope via `readAccess` + `readRefusal` (D-95)'.",
+     "fix": "The facts given for both are right, but neither is one of the 429 `open` rows, and listTrashed has no read gap (only an inert decorator). Suggested heading 'High-priority remaining findings', with '(`exempt-check`)' on those two."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      463
+     ],
+     "code": "WORDING",
+     "chapterText": "`LIB-01135` proves `SeoAdminGuard` is solely a `comingSoon` feature-flag rollout gate ..., leaving all `12` GET and `14` write routes ... membership-only",
+     "sourceText": "L20: 'is only a `comingSoon` feature-flag rollout gate (`if (!status.exists || !status.comingSoon) return true;`), NOT a role or module-authority guard; once live, all 12 routes ... are membership-only.' LIB-01135 covers GET and SSE routes only.",
+     "fix": "LIB-01135 supports the guard finding and the 12 GETs; the 14 write routes and `connectGsc` can rest only on LIB-01136 (not reviewed here) or on inference. 'records' rather than 'proves'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01140",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 589,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      471
+     ],
+     "code": "WORDING",
+     "chapterText": "175,394 bytes",
+     "sourceText": "The source states no size. The file at the library commit is 175,512 bytes (ledger row and wc agree, sha256 91810afe...).",
+     "fix": "'175,512 bytes', or drop the size. Ruled non-blocking: it is a figure about the file, not a delivery fact, and the hash-pinned ledger row carries the right one."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      471
+     ],
+     "code": "WORDING",
+     "chapterText": "generated from `WORK-LEDGER.json`",
+     "sourceText": "L3: 'Generated by `scripts/agent-memory/board.mjs` from `docs/reconstruction/WORK-LEDGER.json`, V1-STATUS.json (main `4225f857`), PROGRAMME-PLAN-001.json and `scripts/agent-control/control-room.json`.'",
+     "fix": "Optional: name the generator and the other three inputs."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      472
+     ],
+     "code": "WORDING",
+     "chapterText": "Single-owner queue view",
+     "sourceText": "L5: '**One owner per row.** This is the one place that says who does what next.'",
+     "fix": "'One-owner-per-row queue view'; the board has four parties."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      472
+     ],
+     "code": "WORDING",
+     "chapterText": "production still at `5547810c`",
+     "sourceText": "L52: 'security-relevant fixes merged since the last confirmed deploy (5547810c)'; the redeploy row DEPLOY-dd6fdb05a is open, owner, stage ready.",
+     "fix": "'last confirmed production deploy `5547810c`'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      472
+     ],
+     "code": "WORDING",
+     "chapterText": "server `lint:tests` at `13,276/13,279`",
+     "sourceText": "L550: 'Server lint:tests sits 3 warnings under its ceiling (13276 of 13279)' (follow-up FU-SERVER-TEST-LINT-HEADROOM, todo).",
+     "fix": "'13,276 warnings against a ceiling of 13,279', so it is not read as a pass ratio."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      480
+     ],
+     "code": "WORDING",
+     "chapterText": "`FU-VITEST-DECORATOR-METADATA` ... recorded merged on `BOARD.md`",
+     "sourceText": "The other four are closed rows at stage `merged` (L83, L84, L110, L119). This one has no row; L345: 'FU-VITEST-DECORATOR-METADATA still reads todo and is offered as new work although it merged in PR #239 (wave M10, merge 45d302ef6 ...)'; also L340.",
+     "fix": "True as far as it goes (the board says it merged). More exact: 'has no row on the board but is stated as merged in PR #239 inside the open follow-ups FU-STATUS-VITEST-DECORATOR-MERGED and FU-STATUS-GENOME-ID-ALIAS'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      472
+     ],
+     "code": "NOTE",
+     "chapterText": "`359` follow-ups; `118` answered owner questions",
+     "sourceText": "L9 gives 286, 21 and 52 (sum 359, equal to the 359 table rows at L231-589) and '53 open, 118 answered'; answered questions are not listed in the file (L167).",
+     "fix": "No change needed."
+    }
+   ]
+  }
+ ]
+}
