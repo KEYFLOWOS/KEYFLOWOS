@@ -44,6 +44,21 @@ Code checks per record (judgement on quality is the reviewer's job):
                 precondition omits an open status. Gating from 2026-12-09T10:30:00Z.
  D11 and D12 fail only payloads with timestampUtc >= 2026-12-09T05:00:00Z (or no readable timestamp); for older
  payloads, which are already under review, the findings print as WARN.
+ D13 lint        (LC-D31a, the defect classes that kept recurring in the 2026-12-09 attack and review rounds)
+                 D13_EMERGENCY_ROSTER_GATED: an op that calls emergency services reads a roster/assignment (actor guard or
+                 roster path), or no such op is gated only by the role, status ne <terminal> and its own counter.
+                 D13_CARE_AFTER_CLOSE: a non-KEY op that writes state has no precondition on the case status (the status
+                 path some op sets CLOSED), unless every close op rules out the item status it needs, or it declares
+                 postCloseDuty {reason}. D13_REFUSAL_NOT_REMEMBERED: an approve/decline decision whose re-request reads
+                 no declined list or memory. D13_REFUSED_TASK_UNGUARDED: a task op of a class the person can refuse
+                 (shared O*NET task or class name) that does not read that refusal record. D13_ABSENT_ACTOR: an act by
+                 the holder of a path whose absence is recorded with no check on the absence record (an act that clears
+                 it is the declared presence rule). D13_SETUP_UNBOUNDED: a set-up timer/cap/threshold the opening op
+                 checks without an upper bound or a type check (bounds carry through set-up comparisons).
+                 D13_SELF_ATTESTED_IDENTITY: a proxy withdrawal records no proxy person id, or a proxy authority check
+                 does not refuse that person. Waivers as for D11. Gating from 2026-12-10T00:00:00Z, WARN before.
+ D14 ops cap     (LC-D31c) batches D114 onward (batchId or file name; none = new), stamped from the D13 gate: at most
+                 40 operations per record. D4 still requires every O*NET task to be covered.
 """
 import json, os, sys
 
@@ -571,6 +586,365 @@ def lint_d11(r):
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# D13 repeat-mistake lints (LC-D31a) and D14 ops cap (LC-D31c). Each D13 rule is a defect class that recurred in the
+# 2026-12-09 attack and review rounds. Gating only for payloads stamped at or after D13_FROM; older payloads print the
+# same findings as WARN. Waivers work as for D11 (depth.lintWaivers tied to a knownLimitations entry).
+D13_FROM = "2026-12-10T00:00:00Z"
+D13_RULES = ("D13_EMERGENCY_ROSTER_GATED", "D13_CARE_AFTER_CLOSE", "D13_REFUSAL_NOT_REMEMBERED", "D13_REFUSED_TASK_UNGUARDED",
+             "D13_ABSENT_ACTOR", "D13_SETUP_UNBOUNDED", "D13_SELF_ATTESTED_IDENTITY")
+D14_MAX_OPS = 40        # LC-D31c: core version of a new batch, hard cap per record
+D14_FIRST_BATCH = 114   # batches D114 onward; earlier batches are exempt
+ROSTER_RX = _re.compile(r"(roster|on_?shift|on_?duty|on_?unit|on_?site|on_?call|assign|crew|present|staff|team|lpns$|rns$|aides?$|members|handler)", _re.I)
+DECLINE_VAL = _re.compile(r"^(DECLINED|REJECTED|REFUSED|DENIED|NOT_APPROVED)$")
+APPROVE_VAL = _re.compile(r"^(APPROVED|ACCEPTED|AUTHORI[SZ]ED|GRANTED|AWARDED|HIRED|SIGNED_OFF)$")
+OWN_DECISION = _re.compile(r"\b(customer|client|patient|resident|donor|caller|requester|applicant|employee)'s (own )?(decision|refusal|decline|choice|withdrawal)", _re.I)
+MEMORY_RX = _re.compile(r"(declin|reject|refus|denied|barred)", _re.I)
+REFUSAL_TEXT = _re.compile(r"\brefusal\b|\brefuses\b", _re.I)
+PERSON_REFUSAL = _re.compile(r"((client|patient|resident|person|customer|member|caller)'s (own )?(refusal|stop)|refusal (of|by) the (client|patient|resident)|(client|patient|resident) refuses)", _re.I)
+REFUSED_PATH = _re.compile(r"refus", _re.I)
+ABSENT_PATH = _re.compile(r"absen", _re.I)
+NUM_NAME = _re.compile(r"(minutes|mins?|hours|days|seconds|limit|cap|threshold|max|min|ceiling|floor|window|sla|timer|rate|pct|percent|quota)$", _re.I)
+PROXY_ID = _re.compile(r"(proxy\w*Id|proxyPerson\w*|withdrawerId|withdrawnById|proxyBy)$", _re.I)
+WITHDRAW_SEG = _re.compile(r"^(withdrawn|consentWithdrawn|careDeclined|declined|withdrawalLog|withdrawals?|proxyLog)$")
+PROXY_VAL = _re.compile(r"(PROXY|ATTORNEY|GUARDIAN|FAMILY|RELATIVE)", _re.I)
+PROXY_TEXT = _re.compile(r"(\bproxy\b|on (the )?\w+'s behalf|family member|attorney|guardian)", _re.I)
+TASK_VERBS = set(_D["physical"]) | {"measure", "perform", "consume", "retrieve", "monitor"}
+
+
+def _cond_paths(c):
+    """Every state path a leaf condition reads: its own path and any $path on the right, also inside $add/$sub."""
+    out = {c["path"]} if c.get("path") else set()
+    def walk(v):
+        if isinstance(v, dict):
+            if "$path" in v:
+                out.add(v["$path"])
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for k in ("eq", "ne", "in", "nin", "lt", "le", "gt", "ge"):
+        if k in c:
+            walk(c[k])
+    return out
+
+
+def _is_status(p):
+    return isinstance(p, str) and p.split(".")[-1].lower().endswith("status")
+
+
+def _excludes_terminal(c):
+    """A status leaf that only keeps terminal statuses out (ne CLOSED, nin [CLOSED, ...])."""
+    if "ne" in c and str(c["ne"]).upper() in TERMINAL:
+        return True
+    return "nin" in c and isinstance(c["nin"], list) and bool(c["nin"]) and all(str(v).upper() in TERMINAL for v in c["nin"])
+
+
+def _requires(conds, pred):
+    """True when every way through the conditions passes a leaf that satisfies pred (an `any` counts only if each branch does)."""
+    for c in conds or []:
+        if "all" in c:
+            if _requires(c["all"], pred):
+                return True
+        elif "any" in c:
+            if c["any"] and all(_requires([x], pred) for x in c["any"]):
+                return True
+        elif pred(c):
+            return True
+    return False
+
+
+def _conds(o):
+    return (o.get("pre") or []) + (o.get("guards") or [])
+
+
+def _reads(o):
+    ps = set()
+    for c, _ in _leaves(_conds(o)):
+        ps |= _cond_paths(c)
+    return ps
+
+
+def _under(p, roots):
+    return any(p == r or p.startswith(r + ".") or r.startswith(p + ".") for r in roots)
+
+
+def _case_status_paths(ops):
+    """Status paths that some op closes: set to CLOSED, or (when nothing sets CLOSED) set to another terminal status."""
+    sets = [(c["path"], c.get("set")) for o in ops for c in o.get("post") or [] if _is_status(c.get("path")) and isinstance(c.get("set"), str)]
+    closed = {p for p, v in sets if v.upper() == "CLOSED"}
+    return closed or {p for p, v in sets if v.upper() in TERMINAL}
+
+
+def _post_close_ok(o):
+    v = o.get("postCloseDuty")
+    return bool((isinstance(v, dict) and str(v.get("reason") or "").strip()) or (isinstance(v, str) and v.strip()))
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _setup_bounds(o, written):
+    """For the seeded numeric set-up values an opening op checks (name ends in Minutes/Limit/Cap/Max/...): whether each
+    has an upper bound and a type check. Bounds carry through comparisons between set-up values (sysMin lt sysMax,
+    sysMax le critSysMax, critSysMax le 260). A type check is p ge {$sub: [p, p]} (a non-number makes it absent), or a
+    lower bound above 1 (true compares as 1, false as 0; text never compares with a number)."""
+    leaves = [c for c, under in _leaves(o.get("guards") or []) if not under and c.get("path")]
+    seed = lambda p: p and p not in written and not any(w.startswith(p + ".") for w in written)
+    up, lo, typed, seen = {}, {}, set(), set()
+    rel = []  # (a, b): a <= b
+    for c in leaves:
+        p = c["path"]
+        if not seed(p):
+            continue
+        for k in ("lt", "le", "gt", "ge"):
+            if k not in c:
+                continue
+            v = c[k]
+            if NUM_NAME.search(p.split(".")[-1]):
+                seen.add(p)
+            if _num(v):
+                if k in ("lt", "le"):
+                    up[p] = True
+                else:
+                    lo[p] = max(lo.get(p, float("-inf")), v + (1e-9 if k == "gt" else 0))
+            elif isinstance(v, dict) and ("$sub" in v or "$add" in v) and p in json.dumps(v):
+                typed.add(p)
+            elif isinstance(v, dict) and "$path" in v and seed(v["$path"]):
+                rel.append((p, v["$path"]) if k in ("lt", "le") else (v["$path"], p))
+        if c.get("exists") is True and NUM_NAME.search(p.split(".")[-1]):
+            seen.add(p)
+    for _ in range(len(rel) + 1):  # propagate: a <= b gives a b's upper bound and b a's lower bound
+        for a, b in rel:
+            if up.get(b):
+                up[a] = True
+            if a in lo:
+                lo[b] = max(lo.get(b, float("-inf")), lo[a])
+    out = {}
+    for p in seen:
+        out[p] = {"upper": bool(up.get(p)), "typed": p in typed or lo.get(p, float("-inf")) > 1}
+    return out
+
+
+def lint_d13(r):
+    """LC-D31a repeat-mistake lints. Returns [(rule, opId or None, message)]."""
+    d = r.get("depth") or {}
+    ops = d.get("operations") or []
+    out = []
+    key = lambda o: str(o.get("actor", "")).startswith("KEY") or bool(o.get("software"))
+    written = {c["path"] for o in ops for c in o.get("post") or [] if c.get("path")}
+
+    # D13_EMERGENCY_ROSTER_GATED (D113 rounds 2-4: the 990 call blocked by the roster's shape). The narrow detector (the
+    # op contacts emergency services itself) is used so that acknowledgements whose text mentions a call do not count.
+    em = [o for o in ops if calls_emergency_services(o)] or [o for o in ops if is_emergency_op(o) and o.get("verb") in ("escalate", "notify")]
+    clean, roster_hit = [], False
+    for o in em:
+        book = {c["path"] for c in o.get("post") or [] if c.get("path") and ("add" in c or "append" in c)}
+        roster, other = [], []
+        for c, _ in _leaves(_conds(o)):
+            ps = _cond_paths(c)
+            desc = json.dumps(c)[:90]
+            if _is_actor(c) or c.get("param") == "approver" or any(ROSTER_RX.search(p) for p in ps):
+                roster.append(desc)
+            elif c.get("path") in book and ps == {c["path"]}:
+                continue  # its own bookkeeping; the engine never refuses an emergency call over it (v2.13)
+            elif _is_status(c.get("path")) and _excludes_terminal(c):
+                continue
+            else:
+                other.append(desc)
+        if roster:
+            roster_hit = True
+            out.append(("D13_EMERGENCY_ROSTER_GATED", o.get("id"), f"emergency call reads a roster or assignment ({'; '.join(roster[:3])}); a roster of the wrong shape (empty, dict, nested) then blocks the call. Gate it on the actor's role and the case status ne CLOSED only"))
+        elif not other:
+            clean.append(o.get("id"))
+    if em and not clean and not roster_hit:
+        out.append(("D13_EMERGENCY_ROSTER_GATED", None, f"no emergency call is gated only by the actor's role and a status ne CLOSED (ops {[o.get('id') for o in em]} add other conditions)"))
+
+    # D13_CARE_AFTER_CLOSE (D111 r1-r2, D113 r3: feeding, film release, policy approval on a closed case)
+    cs = _case_status_paths(ops)
+    if cs:
+        # The precondition must be on the case status itself (or `exists false` on it: no case open yet). An item's own
+        # lifecycle (film.status eq CHECKED, lic.status eq TESTED) survives the close: that was D111-r1 F18d/F18c/F05a.
+        on_status = lambda c: c.get("path") in cs and (any(k in c for k in ("eq", "in", "ne", "nin")) or c.get("exists") is False)
+        # An op pinned to an item status that every close op rules out (close needs budget.status in [APPROVED, REJECTED],
+        # the op needs SUBMITTED) cannot run after close unless an item op re-opens it; that op is checked on its own.
+        closers = [o for o in ops if any(c.get("path") in cs and isinstance(c.get("set"), str) and c["set"].upper() in TERMINAL for c in o.get("post") or [])]
+        def _ruled_out(o):
+            for c, under in _leaves(o.get("pre") or []):
+                if under or not _is_status(c.get("path")) or c["path"] in cs:
+                    continue
+                V = {c["eq"]} if isinstance(c.get("eq"), str) else set(c["in"]) if isinstance(c.get("in"), list) else set()
+                if V and closers and all(_requires(_conds(k), lambda x, p=c["path"], V=V: x.get("path") == p and (
+                        x.get("exists") is False or (isinstance(x.get("eq"), str) and x["eq"] not in V)
+                        or (isinstance(x.get("in"), list) and not set(x["in"]) & V)
+                        or (V == {x.get("ne")}) or (isinstance(x.get("nin"), list) and V <= set(x["nin"])))) for k in closers):
+                    return True
+            return False
+        for o in ops:
+            if not o.get("post") or key(o):
+                continue
+            if "postCloseDuty" in o:
+                if not _post_close_ok(o):
+                    out.append(("D13_CARE_AFTER_CLOSE", o.get("id"), "postCloseDuty needs a reason ({\"reason\": \"...\"})"))
+                continue
+            if not _requires(_conds(o), on_status) and not _ruled_out(o):
+                out.append(("D13_CARE_AFTER_CLOSE", o.get("id"), f"{o.get('verb')} {o.get('object', '')!s:.50} changes the record with no precondition on {'/'.join(sorted(cs))}, so it runs after the case is closed; add {sorted(cs)[0]} ne CLOSED (or eq an open status), or declare postCloseDuty {{reason}}"))
+
+    # D13_REFUSAL_NOT_REMEMBERED (D111 r1-r3: a declined gift, order, disposal or termination re-requested and approved)
+    for dop in ops:
+        for c in dop.get("post") or []:
+            P, v = c.get("path"), c.get("set")
+            if not _is_status(P):
+                continue
+            vals = [v] if isinstance(v, str) and not v.startswith("$param.") else \
+                (((dop.get("params") or {}).get(v[7:]) or {}).get("values") or [] if isinstance(v, str) else [])
+            if not any(DECLINE_VAL.match(str(x)) for x in vals) or OWN_DECISION.search(str(dop.get("object"))):
+                continue  # (a customer's own decision not to take a quote is not a decider's refusal)
+            need = set()
+            for x, under in _leaves(dop.get("pre") or []):
+                if x.get("path") == P and not under:
+                    need |= {x["eq"]} if isinstance(x.get("eq"), str) else set(x.get("in") or []) if isinstance(x.get("in"), list) else set()
+            if not need:
+                continue
+            # only a real approve/decline decision: some op can also approve the item from the same state (a refused
+            # complaint or enquiry is a handling outcome, and a person may always complain again)
+            pre_on = lambda o: {x["eq"] for x, u in _leaves(o.get("pre") or []) if x.get("path") == P and not u and isinstance(x.get("eq"), str)} | \
+                {y for x, u in _leaves(o.get("pre") or []) if x.get("path") == P and not u and isinstance(x.get("in"), list) for y in x["in"]}
+            if not any(o is not dop and pre_on(o) & need and (o.get("verb") in ("approve", "authorize") or any(
+                    x.get("path") == P and isinstance(x.get("set"), str) and APPROVE_VAL.match(x["set"]) for x in o.get("post") or []))
+                    for o in ops):
+                continue
+            root = P.split(".")[0]
+            mem = {x["path"] for x in dop.get("post") or [] if x.get("path") and x["path"].split(".")[0] not in (root, "runs")}
+            for rq in ops:
+                if rq is dop or not any(x.get("path") == P and x.get("set") in need for x in rq.get("post") or []):
+                    continue
+                if pre_on(rq) & need:
+                    continue  # a step inside the decision (RECORDED -> ACCEPTED), not a new request
+                reads = _reads(rq) - {P}
+                if not (any(_under(p, mem) for p in reads) or any(MEMORY_RX.search(p) for p in reads)):
+                    out.append(("D13_REFUSAL_NOT_REMEMBERED", rq.get("id"), f"{rq.get('verb')} {rq.get('object', '')!s:.40} puts {P} back to {sorted(need)} for decision, but {dop.get('id')} can decline it and {rq.get('id')} reads no declined list or memory ({sorted(mem) or 'the decline keeps none'}); a declined item can be re-put to another decider"))
+
+    # D13_REFUSED_TASK_UNGUARDED (D001 r14/r15, D113 r1/r2: care recorded after the client refused that task)
+    # A refusal op records the person's own refusal of a task (not a manager refusing a disposal). A task op is of a
+    # refusable class when it shares an O*NET task with a refusal op, or its text names a refused class (MEAL -> meal).
+    refusers = [o for o in ops if REFUSAL_TEXT.search(str(o.get("object"))) and PERSON_REFUSAL.search(str(o.get("object")))
+                and o.get("verb") != "consent" and any(REFUSED_PATH.search(str(c.get("path", ""))) for c in o.get("post") or [])]
+    if refusers:
+        ids = {o.get("id") for o in refusers}
+        prof = []  # per refusal op: (id, taskIds, class words, refusal paths it writes)
+        for o in refusers:
+            classes = set()
+            for c in o.get("post") or []:
+                m = _re.search(r"refus\w*\.([A-Z][A-Z_]+)(\.|$)", str(c.get("path", "")))
+                classes |= {m.group(1)} if m else set()
+                for v in (c.get("set"), c.get("append")):
+                    classes |= {v} if isinstance(v, str) and _re.fullmatch(r"[A-Z][A-Z_]{2,}", v) else set()
+            for s in (o.get("params") or {}).values():
+                if isinstance(s, dict) and s.get("type") == "enum":
+                    classes |= {v for v in s.get("values") or [] if isinstance(v, str)}
+            words = {w.replace("_", " ").lower() for w in classes} | {w.split("_")[0].lower() for w in classes if len(w.split("_")[0]) > 3}
+            paths = {c["path"] for c in o.get("post") or [] if c.get("path") and REFUSED_PATH.search(c["path"]) and not _re.search(r"(reason|by|at)$", c["path"], _re.I)}
+            prof.append((o.get("id"), set(o.get("taskIds") or []), words, paths))
+        for o in ops:
+            if o.get("id") in ids or key(o) or not o.get("post") or calls_emergency_services(o) or o.get("verb") == "consent":
+                continue
+            if o.get("verb") not in TASK_VERBS:
+                continue
+            text = (str(o.get("object", "")) + " " + " ".join(str(c.get("path", "")) for c in o.get("post") or [])).lower()
+            rel = [x for x in prof if x[1] & set(o.get("taskIds") or []) or any(w in text for w in x[2])]
+            if not rel:
+                continue
+            need = set().union(*(x[3] for x in rel))
+            if any(_under(p, need) for p in _reads(o)):
+                continue
+            out.append(("D13_REFUSED_TASK_UNGUARDED", o.get("id"), f"{o.get('verb')} {o.get('object', '')!s:.50} is a task the client can refuse ({', '.join(x[0] for x in rel)} records that refusal in {', '.join(sorted(need))}) but does not read it; a refused task can still be recorded done"))
+
+    # D13_ABSENT_ACTOR (D109 r5: an absent handler released salary and issued a badge)
+    # The absence is recorded for the holder of a path (absent list append {$path: req.handler}); a handler act is an op
+    # whose actor is bound to that same path (actor eq/in req.handler), so it must also check actor ne/nin the absence.
+    absent_of, recorders = {}, set()
+    for o in ops:
+        for c in o.get("post") or []:
+            p = c.get("path")
+            src = c.get("append") if "append" in c else c.get("set")
+            if p and ABSENT_PATH.search(p.split(".")[-1]) and isinstance(src, dict) and "$path" in src:
+                recorders.add(o.get("id"))
+                # every path this recorder copies from the absent holder is part of the absence record (lapsedDirector)
+                absent_of.setdefault(src["$path"], set()).update(
+                    x["path"] for x in o.get("post") or [] if x.get("path") and (x.get("set") == src or x.get("append") == src))
+    for o in ops:
+        if not absent_of or key(o) or o.get("id") in recorders or calls_emergency_services(o) or not o.get("post"):
+            continue
+        bound = {_rhs_path(c)[1] for c, _ in _leaves(o.get("guards") or []) if c.get("param") == "actor" and _rhs_path(c)[0] in ("eq", "in")} & set(absent_of)
+        if not bound:
+            continue
+        paths = set().union(*(absent_of[b] for b in bound))
+        # A check is any condition on the absence record; an act that itself clears the absence (set [] / NONE) is the
+        # dossier's declared presence rule (the person acting is present, D111 KL-FR-7) and counts as handling it.
+        checks = bool(_reads(o) & paths) or any(c.get("path") in paths and ("set" in c or "unset" in c) for c in o.get("post") or [])
+        if not checks:
+            out.append(("D13_ABSENT_ACTOR", o.get("id"), f"{o.get('verb')} {o.get('object', '')!s:.40} by the holder of {', '.join(sorted(bound))}, whose absence the record keeps ({', '.join(sorted(paths))}), with no check that the actor is not recorded absent; add actor nin <absent list> (or ne <absent holder>)"))
+
+    # D13_SETUP_UNBOUNDED (D111 r1, D112 r2/r3: timers, caps and thresholds of 1e15, true or 'x' accepted at set-up)
+    numeric = set()  # paths the record uses as numbers (compared with lt/le/gt/ge or inside $add/$sub), not lists
+    for o in ops:
+        for c, _ in _leaves(_conds(o)):
+            if c.get("path") and any(k in c and not isinstance(c[k], list) for k in ("lt", "le", "gt", "ge")):
+                numeric.add(c["path"])
+            for k in ("lt", "le", "gt", "ge", "eq", "ne"):
+                v = c.get(k)
+                if isinstance(v, dict) and ("$add" in v or "$sub" in v) or (k in ("lt", "le", "gt", "ge") and isinstance(v, dict) and "$path" in v):
+                    numeric |= _cond_paths({k: v})
+    for S in cs or {c["path"] for o in ops for c in o.get("post") or [] if _is_status(c.get("path"))}:
+        set_vals = {c.get("set") for o in ops for c in o.get("post") or [] if c.get("path") == S}
+        openers = []
+        for o in ops:
+            if not any(c.get("path") == S for c in o.get("post") or []):
+                continue
+            lv = [c for c, under in _leaves(o.get("pre") or []) if c.get("path") == S and not under]
+            if any(c.get("exists") is False or (isinstance(c.get("eq"), str) and c["eq"] not in set_vals)
+                   or (isinstance(c.get("in"), list) and not set(c["in"]) & set_vals) for c in lv):
+                openers.append(o)
+        for o in openers:
+            checked = {p: e for p, e in _setup_bounds(o, written).items() if p in numeric}
+            for pm, spec in (o.get("params") or {}).items():
+                if isinstance(spec, dict) and spec.get("type") in ("number", "integer") and NUM_NAME.search(pm) and "max" not in spec:
+                    checked[f"$param.{pm}"] = {"upper": False, "typed": True}
+            for p, e in sorted(checked.items()):
+                if not (e["upper"] and e["typed"]):
+                    miss = " and ".join(x for x, ok in (("an upper bound", e["upper"]), ("a type check", e["typed"])) if not ok)
+                    out.append(("D13_SETUP_UNBOUNDED", o.get("id"), f"set-up value {p} is checked at open without {miss}; a value of 1e15, true or 'x' opens the case (use {p} le <max> and {p} ge {{$sub: [{p}, {p}]}})"))
+
+    # D13_SELF_ATTESTED_IDENTITY (D112 r2-r3: the proxy verified their own authority)
+    for o in ops:
+        txt = str(o.get("object"))
+        if _re.search(r"\bauthority\b", txt, _re.I) and PROXY_TEXT.search(txt) and o.get("verb") in ("verify", "capture", "classify", "approve", "authorize", "inspect"):
+            proxy_param = lambda n: bool(_re.search(r"(proxy|withdrawer)", str(n), _re.I))
+            refuses = any((_is_actor(c) and _rhs_path(c)[0] in ("ne", "nin") and PROXY_ID.search(str(_rhs_path(c)[1]).split(".")[-1]))
+                          or (_is_actor(c) and isinstance(c.get("ne"), dict) and proxy_param(c["ne"].get("$param")))
+                          or (proxy_param(c.get("param")) and c.get("ne") == {"$param": "actor"}) for c, _ in _leaves(_conds(o)))
+            # or the named proxy is excluded from every person the actor guard admits (proxy ne each actor eq-path)
+            who = {_rhs_path(c)[1] for c, _ in _leaves(o.get("guards") or []) if _is_actor(c) and _rhs_path(c)[0] == "eq"}
+            if not refuses and who and not any(_is_actor(c) and _rhs_path(c)[0] == "in" for c, _ in _leaves(o.get("guards") or [])):
+                refuses = any(who <= {_rhs_path(c)[1] for c, _ in _leaves(_conds(o)) if c.get("param") == pp and _rhs_path(c)[0] == "ne"}
+                              for pp in {c.get("param") for c, _ in _leaves(_conds(o)) if proxy_param(c.get("param"))})
+            if not refuses:
+                out.append(("D13_SELF_ATTESTED_IDENTITY", o.get("id"), f"{o.get('verb')} {txt:.50} does not refuse the proxy as checker (no actor ne <proxy person id>); the proxy can verify their own authority"))
+        posts = o.get("post") or []
+        withdraws = any(WITHDRAW_SEG.match(str(c.get("path", "")).split(".")[-1]) and (c.get("set") is True or "append" in c) for c in posts)
+        pinned = {c.get("param") for c, under in _leaves(o.get("guards") or []) if not under and c.get("param") and isinstance(c.get("eq"), str) and not PROXY_VAL.search(c["eq"])}
+        by_proxy = any(isinstance(s, dict) and s.get("type") == "enum" and any(PROXY_VAL.search(str(x)) for x in s.get("values") or []) and k not in pinned
+                       for k, s in (o.get("params") or {}).items()) or any(isinstance(c.get("set"), str) and PROXY_VAL.fullmatch(c["set"]) for c in posts)
+        if withdraws and by_proxy:
+            names = any(PROXY_ID.search(str(c.get("path", "")).split(".")[-1]) and ("set" in c or "append" in c) and c.get("set") is not None for c in posts)
+            if not names:
+                out.append(("D13_SELF_ATTESTED_IDENTITY", o.get("id"), f"withdrawal by a proxy ({txt:.50}) records no proxy identity (no <...>.proxyPersonId set from the event); the authority check cannot refuse the proxy"))
+    return out
+
+
 def apply_waivers(r, findings):
     """depth.lintWaivers [{rule, op, reason, kl}]: each must match a finding and name a knownLimitations entry whose text
     names the op (or the rule, for record-level rules). Returns (remaining findings, waived count, waiver errors)."""
@@ -580,8 +954,8 @@ def apply_waivers(r, findings):
     errs, used, left = [], 0, list(findings)
     for w in d.get("lintWaivers") or []:
         rule, op, kl = w.get("rule"), w.get("op"), w.get("kl")
-        if rule not in D11_RULES or not w.get("reason"):
-            errs.append(f"{oid} D11_WAIVER_INVALID {rule}:{op} (rule must be one of {', '.join(D11_RULES)} and a reason given)"); continue
+        if rule not in D11_RULES + D13_RULES or not w.get("reason"):
+            errs.append(f"{oid} D11_WAIVER_INVALID {rule}:{op} (rule must be one of {', '.join(D11_RULES + D13_RULES)} and a reason given)"); continue
         k = kls.get(kl)
         txt = json.dumps(k) if k else ""
         if not k or (op and op not in txt) or (not op and rule not in txt):
@@ -620,15 +994,31 @@ def check_ex(path):
         pass
     if len(recs) > MAX_RECORDS:
         (errs if g else warns).append(f"D12_BATCH_TOO_LARGE {len(recs)} records (LC-D20d: a new depth batch holds at most {MAX_RECORDS} occupations)")
+    g13 = gated(p, D13_FROM)
+    bn = batch_number(p, path)
     for r in recs:
         errs += check_record(r, journeys)
-        left, n, werr = apply_waivers(r, lint_d11(r))
+        left, n, werr = apply_waivers(r, lint_d11(r) + lint_d13(r))
         waived += n
         ga = gated(p, ANYTIME_FROM)
-        lines = [f"{r.get('occupationId', '?')} {rule} {op + ' ' if op else ''}{msg}" for rule, op, msg in left if rule != "D11_ANYTIME_NARROW"] + werr
-        (errs if g else warns).extend(lines)
+        line = lambda rule, op, msg: f"{r.get('occupationId', '?')} {rule} {op + ' ' if op else ''}{msg}"
+        (errs if g else warns).extend([line(*f) for f in left if f[0] in D11_RULES and f[0] != "D11_ANYTIME_NARROW"] + werr)
         (errs if ga else warns).extend(f"{r.get('occupationId', '?')} {rule} {op} {msg}" for rule, op, msg in left if rule == "D11_ANYTIME_NARROW")
-    return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g}
+        (errs if g13 else warns).extend(line(*f) for f in left if f[0] in D13_RULES)
+        # D14_OPS_CAP (LC-D31c): a new batch (D114 onward, stamped from D13_FROM) starts as a core version
+        nops = len((r.get("depth") or {}).get("operations") or [])
+        if g13 and (bn is None or bn >= D14_FIRST_BATCH) and nops > D14_MAX_OPS:
+            errs.append(f"{r.get('occupationId', '?')} D14_OPS_CAP {nops} operations (LC-D31c: a new batch from D{D14_FIRST_BATCH} is a core version of at most {D14_MAX_OPS} ops per record; every O*NET task must still be covered; add depth only where review asks)")
+    return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g, "gated13": g13}
+
+
+def batch_number(p, path=""):
+    """The batch number (D114 -> 114) from batchId, else from the file name; None when neither names one (treated as new)."""
+    for s in (str(p.get("batchId") or ""), os.path.basename(str(path))):
+        m = _re.search(r"-D(\d+)(?:-|\.|$)", s)
+        if m:
+            return int(m.group(1))
+    return None
 
 
 def check(path):
@@ -641,7 +1031,7 @@ if __name__ == "__main__":
     for f in sys.argv[1:]:
         x = check_ex(f)
         errs, n = x["errors"], x["records"]
-        print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems, {x['waivers']} lint waivers, D11/D12 {'GATING' if x['gated'] else 'WARN-ONLY (stamped before ' + GATE_FROM + ')'})")
+        print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems, {x['waivers']} lint waivers, D11/D12 {'GATING' if x['gated'] else 'WARN-ONLY (stamped before ' + GATE_FROM + ')'}, D13/D14 {'GATING' if x['gated13'] else 'WARN-ONLY (stamped before ' + D13_FROM + ')'})")
         for e_ in errs[:40]:
             print("   ", e_)
         for w_ in x["warnings"][:40]:

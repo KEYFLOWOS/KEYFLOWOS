@@ -22,6 +22,28 @@ format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as ev
 - The engine `tools/scenario_run.py` (kwm-engine-v2.15) and `tools/depth_check.py`. Run `depth_check.py` first. It
   must say `DEPTH_OK`, which includes the D11 lint (emergency route, self-dealing, person binding). Read any
   `lintWaivers` and their knownLimitations entries.
+- From payloads stamped 2026-12-10T00:00:00Z, `DEPTH_OK` also includes the D13 repeat-mistake lints (LC-D31a). They
+  are static checks for the defects that kept coming back in the 2026-12-09 rounds:
+  - D13_EMERGENCY_ROSTER_GATED: the emergency call reads a roster or assignment, or depends on more than the role and
+    status ne CLOSED.
+  - D13_CARE_AFTER_CLOSE: a record-changing op has no case-status precondition and no declared `postCloseDuty`.
+  - D13_REFUSAL_NOT_REMEMBERED: a re-request reads no declined list.
+  - D13_REFUSED_TASK_UNGUARDED: a task op does not read the refusal record of its class.
+  - D13_ABSENT_ACTOR: the recorded-absent handler can still act.
+  - D13_SETUP_UNBOUNDED: a set-up timer, cap or threshold has no upper bound or type check at open.
+  - D13_SELF_ATTESTED_IDENTITY: the proxy is not named, or is not refused as the checker of their own authority.
+
+  The D13 lints check the shape only. Look beyond them:
+  - values of the right shape that are still wrong, such as a decline memory keyed on free text the requester types
+    (D111 r2/r3);
+  - a roster that is present but stale;
+  - status chains that reopen an item after the close;
+  - signatures that are bound but replayable across steps;
+  - refusals that cannot be recorded in some open status.
+
+  A D13 finding waived through `lintWaivers` points at a declared gap. Test that it behaves as declared (AC11).
+  Batches D114 onward are core versions (LC-D31c, at most 40 ops per record). Still attack every O*NET task they
+  cover.
 - The fixed checklist `schemas/attack-checklist.json` (AC01 to AC11).
 
 ## What to do

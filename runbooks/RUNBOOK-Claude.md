@@ -135,3 +135,19 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
 - **LC-D24b:** D107 and D109 get one last repair and a 4th independent attack round; only FIT on it (exception "LC-D24b") sends them; otherwise back to the owner.
 - **LC-D25:** law-dependent gaps are an external boundary. Mark the KL `"boundary": "LAW"`; check_audit then lists a MODERATE finding on it as LAW_BOUNDARY instead of blocking. MAJOR/CRITICAL still block. Only a gap whose fix is a rule of law (not a model rule) may be marked LAW.
 - **LC-D26:** D101-D105 are repaired against Antigravity's HOLDs and split into batches of at most 2 occupations, each through the normal pipeline (up to 3 rounds); the old revisions are retired.
+
+## LC-D31: faster dossiers (owner, 2026-12-09 18:42 AST, decision CL-OWNER-DECISION-20261209-D31-r1)
+
+- **LC-D31a, repeat-mistake lints.** `tools/depth_check.py` runs the D13 lints on every record. They fail payloads stamped from 2026-12-10T00:00:00Z. Older payloads only get a WARN, and sent batches are not failed after the fact.
+  - D13_EMERGENCY_ROSTER_GATED: the emergency call must use only the role and `status ne CLOSED`, plus its own counter. It must read no roster and no assignment.
+  - D13_CARE_AFTER_CLOSE: every non-KEY op that writes state needs a precondition on the case status. Duties that run after close are declared with `postCloseDuty: {"reason": ...}`.
+  - D13_REFUSAL_NOT_REMEMBERED: an item that can be declined is re-requested only through a read of the decline memory.
+  - D13_REFUSED_TASK_UNGUARDED: each task op reads the refusal record of its class.
+  - D13_ABSENT_ACTOR: acts by a holder whose absence is recorded check `actor nin <absent list>`.
+  - D13_SETUP_UNBOUNDED: each set-up timer, cap or threshold gets `le <max>` and `ge {$sub: [p, p]}`, or a chain bounded on both sides.
+  - D13_SELF_ATTESTED_IDENTITY: a proxy withdrawal records `proxyPersonId`, and the authority check refuses that person.
+
+  Fix a finding before the attack round. If you cannot fix it, waive it like D11: add `depth.lintWaivers` `{rule, op, kl, reason}`, where the KL text names the op. Unused or invalid waivers fail.
+- **LC-D31b, shared control corpus.** Every past attacker and reviewer control is replayed against a new batch before it goes to an attacker. A corpus failure blocks the attack round. The corpus tooling has its own entry in decisions/ENFORCEMENT.json.
+- **LC-D31c, smaller first versions.** Batches from D114 onward start as a core version, about 30 ops per record. `depth_check` enforces a hard cap of 40 (D14_OPS_CAP) on payloads stamped from the gate. Every O*NET task must still be covered (D4), with the safety and consent rules in place. Add depth only where review asks for it. D113 and earlier are exempt.
+- **LC-D31d, bigger packages.** A review package should carry 3-4 ready batches where possible, not 1-2. You may hold a ready batch back to fill a package, but for no more than about 1 hour. After that, ship what is ready. This is a working rule only: `ship.py` is unchanged and its package window still applies.

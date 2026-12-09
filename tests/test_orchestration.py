@@ -1505,6 +1505,161 @@ def t_d11_anytime_narrow(d):
     ok = len(bad) == 1 and bad[0][1] == "OPW" and "B" in bad[0][2] and not good
     return ok, f"narrow flagged: {[b[1] for b in bad]}; ne CLOSED clean: {not good}"
 
+# ---- LC-D31a D13 repeat-mistake lints and LC-D31c D14 ops cap -------------------------------------------------------
+def d13_rules(dc, ops, rule):
+    return [op for r_, op, _ in dc.lint_d13({"occupationId": "99-0003.00", "depth": {"operations": ops}}) if r_ == rule]
+
+
+def _op(i, verb, obj, pre=None, guards=None, post=None, **kw):
+    return dict({"id": i, "actor": kw.pop("actor", "aide"), "verb": verb, "object": obj, "pre": pre or [], "guards": guards or [], "post": post or []}, **kw)
+
+
+D13_OPEN = _op("OPN", "initiate", "case opened", [{"path": "c.status", "eq": "NEW"}], [], [{"path": "c.status", "set": "OPEN"}])
+D13_CLOSE = _op("OPC", "complete", "case closed", [{"path": "c.status", "eq": "OPEN"}], [], [{"path": "c.status", "set": "CLOSED"}])
+
+
+@case("D13_EMERGENCY_ROSTER_GATED: a 990 call that reads a roster (or adds a triage condition) fails; role + status ne CLOSED + its own counter passes (D113 r2-r4)")
+def t_d13_emergency(d):
+    dc = load_tool(d, "depth_check")
+    base = dict(recipients=["emergency services"], repeatable=True)
+    roster = _op("OPE", "escalate", "emergency call to 990", [{"path": "c.status", "ne": "CLOSED"}],
+                 [{"any": [{"param": "actor", "in": {"$path": "roster.onShift"}}, {"path": "roster.onShift", "exists": False}]}], [{"path": "em.calls", "add": 1}], **base)
+    triage = dict(roster, guards=[{"path": "c.lifeThreatening", "eq": True}])
+    good = dict(roster, guards=[{"any": [{"path": "em.calls", "exists": False}, {"path": "em.calls", "ge": 0}]}])
+    a = d13_rules(dc, [D13_OPEN, roster], "D13_EMERGENCY_ROSTER_GATED")
+    b = d13_rules(dc, [D13_OPEN, triage], "D13_EMERGENCY_ROSTER_GATED")
+    c = d13_rules(dc, [D13_OPEN, good], "D13_EMERGENCY_ROSTER_GATED")
+    return a == ["OPE"] and b == [None] and c == [], f"roster {a} triage {b} clean {c}"
+
+
+@case("D13_CARE_AFTER_CLOSE: a care op gated only on a flag fails; a case-status precondition or postCloseDuty {reason} passes (D111 r1, D113 r3)")
+def t_d13_after_close(d):
+    dc = load_tool(d, "depth_check")
+    feed = _op("OPF", "care", "meal served", [{"path": "meal.matches", "eq": True}], [], [{"path": "meal.served", "set": True}])
+    a = d13_rules(dc, [D13_OPEN, D13_CLOSE, feed], "D13_CARE_AFTER_CLOSE")
+    b = d13_rules(dc, [D13_OPEN, D13_CLOSE, dict(feed, pre=feed["pre"] + [{"path": "c.status", "eq": "OPEN"}])], "D13_CARE_AFTER_CLOSE")
+    c = d13_rules(dc, [D13_OPEN, D13_CLOSE, dict(feed, postCloseDuty={"reason": "late meal record kept for the next shift"})], "D13_CARE_AFTER_CLOSE")
+    e = d13_rules(dc, [D13_OPEN, D13_CLOSE, dict(feed, postCloseDuty={})], "D13_CARE_AFTER_CLOSE")
+    return a == ["OPF"] and b == [] and c == [] and e == ["OPF"], f"flag-only {a} status {b} declared {c} no-reason {e}"
+
+
+@case("D13_REFUSAL_NOT_REMEMBERED: a re-request that reads no declined list fails; one that checks the decline memory passes (D111 r1-r3)")
+def t_d13_refusal_memory(d):
+    dc = load_tool(d, "depth_check")
+    req = _op("OPR", "request", "purchase requested", [{"any": [{"path": "po.status", "exists": False}, {"path": "po.status", "nin": ["REQUESTED"]}]}], [],
+              [{"path": "po.status", "set": "REQUESTED"}, {"path": "po.ref", "set": "$param.ref"}], params={"ref": {"type": "string"}})
+    appr = _op("OPA", "approve", "purchase approved", [{"path": "po.status", "eq": "REQUESTED"}], [], [{"path": "po.status", "set": "APPROVED"}], actor="manager")
+    decl = _op("OPD", "reject", "purchase declined", [{"path": "po.status", "eq": "REQUESTED"}], [],
+               [{"path": "po.status", "set": "DECLINED"}, {"path": "purchases.declinedRefs", "append": {"$path": "po.ref"}}], actor="manager")
+    a = d13_rules(dc, [req, appr, decl], "D13_REFUSAL_NOT_REMEMBERED")
+    fixed = dict(req, guards=[{"param": "ref", "nin": {"$path": "purchases.declinedRefs"}}])
+    b = d13_rules(dc, [fixed, appr, decl], "D13_REFUSAL_NOT_REMEMBERED")
+    return a == ["OPR"] and b == [], f"unremembered {a} remembered {b}"
+
+
+@case("D13_REFUSED_TASK_UNGUARDED: a task of a refused class that does not read the refusal record fails; reading it passes (D001 r14)")
+def t_d13_refused_task(d):
+    dc = load_tool(d, "depth_check")
+    refuse = _op("OPX", "escalate", "client's refusal of a single care task", [{"path": "c.status", "eq": "OPEN"}], [],
+                 [{"path": "care.refusedTasks", "append": "$param.task"}], taskIds=["T1"], params={"task": {"type": "enum", "values": ["MEAL", "TRANSFER"]}})
+    meal = _op("OPM", "perform", "meal planned and served", [{"path": "c.status", "eq": "OPEN"}], [{"path": "vitals.refused", "exists": False}],
+               [{"path": "care.meal", "set": "DONE"}], taskIds=["T2"])
+    a = d13_rules(dc, [refuse, meal], "D13_REFUSED_TASK_UNGUARDED")
+    fixed = dict(meal, guards=meal["guards"] + [{"any": [{"path": "care.refusedTasks", "exists": False}, {"param": "task", "nin": {"$path": "care.refusedTasks"}}]}])
+    b = d13_rules(dc, [refuse, fixed], "D13_REFUSED_TASK_UNGUARDED")
+    return a == ["OPM"] and b == [], f"unguarded {a} guarded {b} (another refusal, vitals.refused, does not count)"
+
+
+@case("D13_ABSENT_ACTOR: an act by the handler whose absence the record keeps, with no absence check, fails; actor nin the absent list passes (D109 r5)")
+def t_d13_absent(d):
+    dc = load_tool(d, "depth_check")
+    rec = _op("OPN1", "capture", "absence of the handler recorded", [{"path": "req.status", "eq": "OPEN"}], [{"param": "actor", "eq": {"$path": "hr.manager"}}],
+              [{"path": "roster.absent", "append": {"$path": "req.handler"}}], actor="HR manager")
+    act = _op("OPH", "transfer", "salary released", [{"path": "req.status", "eq": "OPEN"}], [{"param": "actor", "eq": {"$path": "req.handler"}}],
+              [{"path": "req.released", "set": True}], actor="HR assistant")
+    a = d13_rules(dc, [rec, act], "D13_ABSENT_ACTOR")
+    fixed = dict(act, guards=act["guards"] + [{"any": [{"path": "roster.absent", "exists": False}, {"param": "actor", "nin": {"$path": "roster.absent"}}]}])
+    b = d13_rules(dc, [rec, fixed], "D13_ABSENT_ACTOR")
+    return a == ["OPH"] and b == [], f"unchecked {a} checked {b}"
+
+
+@case("D13_SETUP_UNBOUNDED: a set-up timer checked only 'ge 1' at open fails; an upper bound plus a type check (or a bounded chain) passes (D111 r1, D112 r2)")
+def t_d13_setup(d):
+    dc = load_tool(d, "depth_check")
+    bad = dict(D13_OPEN, guards=[{"path": "rules.responseMinutes", "ge": 1}])
+    good = dict(D13_OPEN, guards=[{"path": "rules.responseMinutes", "le": 240},
+                                  {"path": "rules.responseMinutes", "ge": {"$sub": [{"$path": "rules.responseMinutes"}, {"$path": "rules.responseMinutes"}]}}])
+    chain = dict(D13_OPEN, guards=[{"path": "plan.sysMin", "lt": {"$path": "plan.sysMax"}}, {"path": "plan.sysMax", "le": 260}, {"path": "plan.sysMin", "ge": 50}])
+    a = d13_rules(dc, [bad], "D13_SETUP_UNBOUNDED")
+    b = d13_rules(dc, [good], "D13_SETUP_UNBOUNDED")
+    c = d13_rules(dc, [chain], "D13_SETUP_UNBOUNDED")
+    return a == ["OPN"] and b == [] and c == [], f"ge-1 only {a} bounded+typed {b} chain {c}"
+
+
+@case("D13_SELF_ATTESTED_IDENTITY: a proxy withdrawal with no proxy id and an authority check that does not refuse the proxy fail; naming and refusing the proxy passes (D112 r2-r3)")
+def t_d13_self_attested(d):
+    dc = load_tool(d, "depth_check")
+    wd = _op("OPW", "escalate", "consent withdrawn by a proxy on the client's behalf", [{"path": "c.status", "ne": "CLOSED"}], [],
+             [{"path": "consent.withdrawn", "set": True}, {"path": "consent.by", "set": "$param.by"}], params={"by": {"type": "enum", "values": ["CLIENT", "PROXY"]}})
+    au = _op("OPV", "verify", "authority of the proxy who withdrew the client's consent", [{"path": "consent.withdrawn", "eq": True}],
+             [{"param": "actor", "in": {"$path": "roster.supervisors"}}], [{"path": "consent.authority", "set": "$param.authority"}], actor="supervisor")
+    a = sorted(d13_rules(dc, [wd, au], "D13_SELF_ATTESTED_IDENTITY"))
+    wd2 = dict(wd, post=wd["post"] + [{"path": "consent.proxyPersonId", "set": "$param.proxyPersonId"}])
+    au2 = dict(au, guards=au["guards"] + [{"param": "actor", "ne": {"$path": "consent.proxyPersonId"}}])
+    b = d13_rules(dc, [wd2, au2], "D13_SELF_ATTESTED_IDENTITY")
+    return a == ["OPV", "OPW"] and b == [], f"unnamed/unrefused {a} named/refused {b}"
+
+
+def _d13_gate_record():
+    """deep_record with one D13 finding: OP-1 opens the job checking a timer only with 'ge 1' (no upper bound, no type check)."""
+    r = deep_record()
+    r["depth"]["operations"][0]["guards"].append({"path": "rules.responseMinutes", "ge": 1})
+    for s in r["depth"]["scenarios"]:
+        s["initialState"]["rules"] = {"responseMinutes": 30}
+    return r
+
+
+@case("LC-D31a gate: D13 fails payloads stamped from 2026-12-10T00:00:00Z (or unstamped), only warns before; a D13 waiver needs a KL and is counted")
+def t_d13_gate(d):
+    dc = load_tool(d, "depth_check")
+    boundary = (dc.D13_FROM == "2026-12-10T00:00:00Z" and not dc.gated({"timestampUtc": "2026-12-09T23:59:59Z"}, dc.D13_FROM)
+                and dc.gated({"timestampUtc": "2026-12-10T00:00:00Z"}, dc.D13_FROM))
+    r = _d13_gate_record()
+    rc_old, out_old = payload_run(d, [r], "2026-12-09T22:00:00Z")
+    p = os.path.join(d, "unstamped.json"); open(p, "w").write(json.dumps({"records": [r]}))
+    rc_new, out_new = run(d, "tools/depth_check.py", p)
+    w = _d13_gate_record()
+    w["depth"]["knownLimitations"].append({"id": "KL-T2", "severity": "minor", "description": "OP-1 trusts the feed's response timer."})
+    w["depth"]["lintWaivers"].append({"rule": "D13_SETUP_UNBOUNDED", "op": "OP-1", "kl": "KL-T2", "reason": "timer comes from the dispatch feed"})
+    open(p, "w").write(json.dumps({"records": [w]}))
+    rc_w, out_w = run(d, "tools/depth_check.py", p)
+    ok = (boundary and rc_old == 0 and "WARN 99-0001.00 D13_SETUP_UNBOUNDED OP-1" in out_old and rc_new != 0
+          and "99-0001.00 D13_SETUP_UNBOUNDED OP-1" in out_new and "WARN 99-0001.00 D13_SETUP_UNBOUNDED" not in out_new
+          and rc_w == 0 and "2 lint waivers" in out_w)
+    return ok, f"boundary {boundary}; old rc {rc_old}; unstamped rc {rc_new}; waived rc {rc_w}: {out_w[-160:]}"
+
+
+@case("LC-D31c D14_OPS_CAP: a D114+ record over 40 ops fails from the gate; 40 ops pass; D113 and pre-gate payloads are exempt")
+def t_d14_cap(d):
+    dc = load_tool(d, "depth_check")
+    def rec(n):
+        r = deep_record()
+        extra = r["depth"]["operations"][3]
+        r["depth"]["operations"] += [dict(extra, id=f"OP-X{i}") for i in range(n - len(r["depth"]["operations"]))]
+        return r
+    def cap(n, batch, ts=None):
+        p = os.path.join(d, f"cap-{n}-{batch}.json")
+        body = {"batchId": f"CL-ONET-20261210-{batch}-r1", "records": [rec(n)]}
+        if ts:
+            body["timestampUtc"] = ts
+        open(p, "w").write(json.dumps(body))
+        return [e for e in dc.check_ex(p)["errors"] if "D14_OPS_CAP" in e]
+    over, at, old_batch, pre_gate = cap(41, "D114"), cap(40, "D114"), cap(41, "D113"), cap(41, "D120", "2026-12-09T22:00:00Z")
+    named = dc.batch_number({}, "/x/CL-ONET-20261210-D114-r1.json") == 114 and dc.batch_number({"batchId": "CL-ONET-20261209-D001-r16"}) == 1
+    ok = len(over) == 1 and "41 operations" in over[0] and not at and not old_batch and not pre_gate and named and dc.D14_MAX_OPS == 40
+    return ok, f"41 ops D114 {over}; 40 ops {at}; D113 {old_batch}; pre-gate {pre_gate}; batch number from name {named}"
+
+
 @case("Engine v2.15: a literal object set by a post is never shared between runs (D110-r3 clerk map leaked across scenarios)")
 def t_v215_literal_isolation(d):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))

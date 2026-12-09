@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T22:42:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D31-r1",
+ "alias": "LC-D31",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 18:42 America/Port_of_Spain",
+  "verbatim": "Auto-checks for repeat mistakes (Recommended), Reuse all past attacks (Recommended), Smaller first versions, Bigger, fewer packages",
+  "context": "Owner: 'We need to deliver dossiers more efficiently' (18:32 AST)."
+ },
+ "decision": {
+  "LC-D31a_repeat_mistake_lints": "Recurring defect classes found in today's attack and review rounds become depth_check lints that gate new payloads before any attack round.",
+  "LC-D31b_shared_control_corpus": "Every past attacker and reviewer control becomes a shared corpus; each new batch is replayed against the adapted corpus before it goes to an attacker, and corpus failures block the attack round.",
+  "LC-D31c_smaller_first_versions": "New batches (D114 onward) start as a core version: every O*NET task covered, safety and consent rules, about 30 ops per record (hard cap enforced by depth_check); depth is added only where review asks.",
+  "LC-D31d_bigger_packages": "Review packages carry 3-4 batches where ready, instead of 1-2."
+ }
+}
