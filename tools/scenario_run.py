@@ -18,7 +18,7 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
   REPEAT      (v2.3) an op runs at most once per case unless op.repeatable (a repeatable op must guard its own
               re-entry, e.g. a re-test only after rework); results are never silently overwritten.
               (v2.3) a human act (act MANUAL or APPROVE_THEN_EXECUTE, actor not KEY/software) must name its person.
-  COMM        only communication-verb ops may emit a message; (v2.4) op.recipients (list or {"$path"}) limits to whom.
+  COMM        only communication-verb ops may emit a message; op.requiresMessage makes sending mandatory; (v2.4) op.recipients (list or {"$path"}) limits to whom.
   (v2.5) event.at (minutes, non-decreasing) gives "$now" for timeouts ("$now>=@alert.sentAt+20" via $add);
   an evidence item may name "signer" (a value or {"$path"}) so only this case's own person can sign.
   (v2.4) "$approver" is the approving person, so guards can require the approver to be assigned or on duty.
@@ -218,6 +218,8 @@ def check_event(op, ev, state, actors, done=None):
             raise Reject("APPROVAL", f"{op['id']} approver is the person acting (no self-approval)")
     if ev.get("message") and op.get("verb") not in COMM:
         raise Reject("COMM", f"{op['id']} message from a non-communication operation")
+    if op.get("requiresMessage") and not ev.get("message"):
+        raise Reject("COMM", f"{op['id']} must actually send its message (requiresMessage)")
     if ev.get("message") and op.get("recipients") is not None:
         allowed = resolve(op["recipients"], state, params)
         allowed = allowed if isinstance(allowed, list) else [allowed]
