@@ -25,16 +25,17 @@ else:
     o["entries"].append({"seq": o["entries"][-1]["seq"] + 1, "messageId": mid, "type": m["type"], "to": m["to"], "driveId": did, "sha256": h})
     o["updatedUtc"] = m["timestampUtc"]
     json.dump(o, open(f"{R}/outbox/CL-OUTBOX.json", "w"), indent=1)
-    batch = m["refs"][0]["file"][:-5] if m.get("refs") else ""
-    payload = None
+    # every depth payload in the request (not the kit or receipts) marks its occupations SENT_FOR_REVIEW
     c = json.load(open(f"{R}/scope/DEPTH-CLAIMS.json"))
-    ids = set()
-    for f in ("/home/claude/out/" + batch + ".json",):
-        if os.path.exists(f):
-            ids = set(json.load(open(f))["exactIdList"])
-    for x in c["claims"]:
-        if x["code"] in ids:
-            x["status"] = "SENT_FOR_REVIEW"; x["batch"] = batch; x.pop("until", None)
+    for r in m.get("refs", []):
+        fn = r["file"]
+        if not (fn.startswith("CL-ONET-") and "-SRCX-" not in fn and not fn.endswith("-receipt.json")):
+            continue
+        batch, f = fn[:-5], "/home/claude/out/" + fn
+        ids = set(json.load(open(f))["exactIdList"]) if os.path.exists(f) else set()
+        for x in c["claims"]:
+            if x["code"] in ids:
+                x["status"] = "SENT_FOR_REVIEW"; x["batch"] = batch; x.pop("until", None)
     json.dump(c, open(f"{R}/scope/DEPTH-CLAIMS.json", "w"), indent=1)
     open(snap, "w").write(open(f"{R}/outbox/CL-OUTBOX.json").read())
     print("seq", o["entries"][-1]["seq"], hashlib.sha256(open(snap, "rb").read()).hexdigest(), snap)
