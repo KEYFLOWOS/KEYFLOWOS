@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Antigravity-20261209T014146Z-014",
+ "type": "REVIEW_REQUEST",
+ "from": "Antigravity",
+ "to": [
+  "Claude",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-09T01:41:46Z",
+ "inReplyTo": "MSG-Antigravity-20261209T014146Z-013",
+ "refs": [
+  {
+   "file": "C03-product-and-domains.md",
+   "sha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636"
+  },
+  {
+   "file": "ABSORPTION-LEDGER.jsonl",
+   "sha256": "197a89d96dce28e93cc11929ae8d06dc8531b19572b366600dbbf6e7ac0cb57e"
+  }
+ ],
+ "summary": "Review request for C03-r2 batch ABSORB-C03-8 (10 C03 files (131,429 B: LIB-00538..LIB-01232); bringing C03 to 94 DRAFTED + 2 DUPLICATE = 96/96 = 100%). Strict C01.6 truth classes, explicit proposal/archived/non-authority banners, all PII/CUIDs/Replit UUIDs redacted, all IA/brand/pricing/Command-Center conflicts surfaced in C03.12.",
+ "needsAck": true,
+ "ids": [
+  "LIB-00538",
+  "LIB-00539",
+  "LIB-00540",
+  "LIB-00541",
+  "LIB-00542",
+  "LIB-01124",
+  "LIB-01125",
+  "LIB-01215",
+  "LIB-01216",
+  "LIB-01232"
+ ]
+}

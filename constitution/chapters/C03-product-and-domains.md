@@ -1,9 +1,17 @@
 # Chapter C03 — Product Vision, Domains, and User Experience
 
-- **Revision:** `C03-r1` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
-- **Chapter scope:** Complete code-verified application specification (`docs/KEYFLOWOS_APP_SPEC.md`), repository product overview (`README.md`), CRM flagship execution specification (`KEYFLOW_CRM_SPEC.md`), and the founding five-pillar Master Execution Blueprint (`KEYFLOW_BLUEPRINT.md`).
-- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Where founding blueprint specs (`LIB-00269`) diverge from code-verified implementation (`LIB-00437`), live code wins and the delta is recorded explicitly.
-- **Batch absorbed in `C03-r1` (`ABSORB-C03-1`, 4 core files, 207,506 B):** `LIB-00269`, `LIB-00270`, `LIB-00274`, `LIB-00437`. Remaining `90` PENDING `C03` files (`1,720,600 B`, plus `2` exact `DUPLICATE` rows: product plans, UX/IA docs, domain specs, and system-map domain slices) are queued for `ABSORB-C03-2+`.
+- **Revision:** `C03-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Chapter scope:** Complete product, UI/UX, brand, domain, journey, auth/RISC, catalog/revenue, capability-audit, and historical roadmap specification across all 96 files routed to `C03` (`94` drafted + `2` closed `DUPLICATE`s = **100% of `C03`**, 0 PENDING).
+- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Proposals, unverified overhaul specs, archived snapshots, and superseded runbooks are explicitly labeled `[TARGET]` / `[HISTORICAL]` / `[DEPRECATED]` (never `[LC]` or `[PROVEN]`). All personal emails, customer names, tenant CUIDs, and legacy Replit UUIDs flagged during full reading have been redacted.
+- **Batches absorbed in `C03-r2` (`94` DRAFTED + `2` DUPLICATE = `96 / 96` = 100% of `C03`; 0 PENDING):**
+  - `ABSORB-C03-1` (4 core files, 207,506 B, drafted in `C03-r1`): `LIB-00269`, `LIB-00270`, `LIB-00274`, `LIB-00437`.
+  - `ABSORB-C03-2` (18 files, 269,612 B): `LIB-00001`, `00256`, `00271`, `00405`–`00407`, `00409`–`00416`, `00418`–`00421`.
+  - `ABSORB-C03-3` (3 files, 255,940 B): `LIB-00422`–`00424`.
+  - `ABSORB-C03-4` (13 files, 242,914 B): `LIB-00425`–`00427`, `00429`, `00432`, `00434`–`00436`, `00438`, `00440`–`00443`.
+  - `ABSORB-C03-5` (16 files, 267,011 B): `LIB-00445`–`00460`.
+  - `ABSORB-C03-6` (15 files, 263,059 B): `LIB-00461`, `00464`, `00467`, `00472`–`00475`, `00491`, `00492`, `00498`–`00503`.
+  - `ABSORB-C03-7` (15 files, 256,495 B): `LIB-00507`, `00508`, `00511`, `00512`, `00514`–`00518`, `00520`–`00522`, `00535`–`00537`.
+  - `ABSORB-C03-8` (10 files, 131,429 B): `LIB-00538`–`00542`, `01124`, `01125`, `01215`, `01216`, `01232`.
 
 ---
 
@@ -106,19 +114,207 @@ Absorbed from `LIB-00437` §§4, 6.
 
 ---
 
-## C03.8 Surfaced `[OPEN]` Drift, Caveats & Remaining Queue
+---
 
-1. **`[OPEN]` Code-audited product caveats (`LIB-00437` §14):** Ethics gate deliberately unwired from execution path; 3 tool registries coexist (`FLOW_TOOLS` canonical); `KeyLiveVoice` UI unmounted & transcripts unpersisted; tRPC unused by web & `/key-connector` duplicates `core/connectors/`; `LandingPage` orphaned; `WebhookDeliveryLog` in-memory; `directory` mock-backed; `BankConnection` lacks live Plaid/Yodlee client; `86` of `441` Prisma models have zero server references; commerce money columns remain `Float` while Finance OS uses `Decimal(18,4)`; credit-note status flips bypass `InvoiceWorkflowService`; recurring invoices generate `SENT` with zero tax; daily autonomy spend cap is TTD-only; Genesis compliance inference is T&T-only.
-2. **`[OPEN]` Navigation & SSE documentation drift (`LIB-00437` §14):** Older docs describe 7-item or 4-surface navigation vs the shipped Cockpit/KEY/Operate/Build/Me rail, and describe Cortex chat SSE as `POST` when Nest `@Sse` serves `GET` with query params.
-3. **`[OPEN]` Remaining `C03` corpus (`90` PENDING files, `1.72 MB`):** Product plans, IA specs, feature audits, and domain system-map slices (`05-crm`, `06-commerce`, `07-finance`, `08-bookings`, etc.) remain queued for `ABSORB-C03-2+`.
+## C03.8 Workspace Overhaul Specs, Design System Tokens, Navigation IA & UI Mount Registry (`LIB-00405`–`00416`, `00418`, `00434`, `00455`, `00467`, `00500`, `00501`, `01232`)
+
+### 1. Design System v2 & Live Typography Override (`LIB-00501`, `LIB-00467`, `LIB-00418`) `[IMPLEMENTED]` / `[TARGET]` / `[HISTORICAL]`
+- **Design System v2 ("Playful Luminous", `LIB-00501` `[TARGET]`):** Brand primary orange `#F97316` (`hsl(24 95% 53%)`), secondary teal `#14B8A6` (`hsl(173 58% 39%)`), KEY orange->teal gradient; 5 accents (`violet #7C5CFF` AI/KEY, `gold #F5C542` milestones, `rose #F43F7A` urgent, `mint #34D399` ready, `sky #38BDF8` info); Light/Dark surfaces (`#FAF8F5/#131316` bg, `#FFFFFF/#1C1C21` card, `#FFFFFF/#23232A` elevated, `#F2F0EC/#25252C` muted, `#E8E4DD/#2E2E36` border); 8-step type scale (`12..40px`); radii (`16px` card, `24px` hero, `12px` button/input, `9999px` floating); motion tokens (`120/200/350ms`, spring & flow eases); **no emojis anywhere (Lucide icons + geometric SVGs)**; WCAG `>=4.5:1` contrast, `2px` violet focus ring, `>=44x44px` touch targets, `prefers-reduced-motion`, 11 `ui-v2` component families.
+- **Typography supersession (`LIB-00467`, `2026-07-23` `[IMPLEMENTED]`):** Replaced `LIB-00501`'s `Fredoka`/`Nunito` fonts in `layout.tsx`, `tailwind.config.js`, and `globals.css` with **Geist** & **Geist Mono** (`--font-geist`, `--font-geist-mono`; display tracking `-0.02em`, `tnum` tabular numerals for finance/KPIs) and switched local serving from cold-compile webpack dev (~27s/route) to `next build && next start`.
+- **Contact Detail UI Refactor (`LIB-00500`, Task `#412` `[IMPLEMENTED]`):** Consolidated 10+ cards into 4 top-level sections across 6 `components/contacts/*` files: (1) Momentum + Next Action (`MomentumPrimaryCTA`, `NextBestActionCard`), (2) clickable Financial KPIs (Revenue/Outstanding/Invoices/Bookings drill-downs), (3) Contact & Channels (inline `Marketing Opt-In`/`Do Not Contact` confirm dialogs, single `"More details"` expander), (4) Recent Activity (last 3 events + Timeline link).
+
+### 2. Twelve Attached Workspace & Continuity Overhaul Proposals (`LIB-00405`–`00416`, `LIB-00418`) `[TARGET]`
+> **Posture:** All 12 `attached_assets/keyflow_*_spec_*.md` files are undated target-state implementation proposals without built-state verification; personal/example customer names in `LIB-00406`/`00414` are redacted.
+
+| `LIB` | Target Surface / Mission | Proposed IA, Modes, Models & Non-Negotiable UX Contracts `[TARGET]` |
+| --- | --- | --- |
+| `LIB-00418` | Master UI Overhaul | 4 master surfaces (`Cockpit`, `Workspaces` [Clients/Calendar/Revenue/Content/Messages/Flows], `Studio` [replacing Settings], `Public`), 7-item left rail, 12-col grid, 4 layout templates, deep neutral/graphite restrained tone (anti-neon/anti-playful), 3-tier disclosure. |
+| `LIB-00405` | Calendar / Bookings | Sidebar `Calendar`, title `Bookings` (`Schedule, booking health, and capacity`), 3 modes (`Schedule`, `Performance`, `Setup` [Services/Staff/Availability/Hours]), KPI strip + action queue + calendar grid + right `BookingInspector`. |
+| `LIB-00406` | Clients (CRM) | Standardize label `Clients` (resolving "Contacts" drift), 3-zone layout (Nav / List-triage / Right inspector), Core vs Support rail split, `SegmentChips`, 10-section `InspectorAccordion`, 7-tab `ClientTimelineTabs`, stage selector tied to workflow consequences. |
+| `LIB-00407` | Content (Marketing) | Sidebar/title `Content` (over "Marketing"), modes `Create & Schedule` (Compose/Campaigns/Posts/Scheduled), `Calendar`, `Audiences & Forms` (6 audience health states + lead-capture forms). |
+| `LIB-00409` | Expenses | Modes `Transactions`, `Budgets`, `Categories`, `Insights` (future `Vendors`); links Revenue margin, Projects cost pressure, Reports P&L, and 6 Flows triggers/actions. |
+| `LIB-00410` | Flows (Automations) | Standardize label `Flows` (over "Automations"), 3 tabs (`My Flows`, `Templates`, `Activity Log`), dismissible secondary entitlement banner, step-block builder (18 triggers / 11 conditions / 14 actions). |
+| `LIB-00411` | Mission 1: Outbound & Social | 5-layer unified outbound comms (`ChannelConnection` 7 health states -> `ChannelDestination` 11 flags -> `OutboundContent`/`Variant` -> `OutboundDelivery` 10 statuses -> `DeliveryEvent`); Phase 1 FB/IG/Email/WhatsApp (template-compliant, not feed post), Phase 2 TikTok/LinkedIn/X; contextual setup drawer preserving drafts. |
+| `LIB-00412` | Mission 2: Commerce & Fulfillment | 6-layer fulfillment (`Supplier Product -> Normalized Product -> Listing -> Order -> Fulfillment`), 6 mandatory fulfillment models (`local_stock`, `dropship`, `preorder`, `manual`, `hybrid`, `bundle`), 16 models, 4 adapters, 7 internal tabs (`Catalog`, `Listings`, `Orders`, `Fulfillment`, `Inventory`, `Suppliers`, `Insights`), landed-cost & margin intelligence. |
+| `LIB-00413` | Profile & Intelligence | 5 modes (`Overview`, `Business`, `Professional`, `Documents & Intelligence` [4 maturity lanes, 8-section IntelligencePackage], `Security & Preferences` isolated from planning). |
+| `LIB-00414` | Navigation Continuity | 3 surface classes (Working/Configuration/Detail), Task Continuity Layer, 5-step Redirect Pattern priority (`Inline Fix -> Contextual Drawer -> Modal Wizard -> Dedicated Setup w/ Return Banner -> Settings last resort`), origin-aware breadcrumbs & `ResumeTaskSystem`. |
+| `LIB-00415` | Projects | Execution-first 6 delivery stages (`Not Started`, `In Progress`, `Waiting on Client`, `Review`, `Blocked`, `Completed`), 10-tab `ProjectDetailWorkspace`, templates with due offsets. *(Conflicts with `LIB-00424` §3.4 refusal of deep PM.)* |
+| `LIB-00416` | Revenue (Commerce) | Mandate user-facing title `Revenue` (keep "Commerce" internal), 3 modes (`Operations` [Invoices/Quotes/Payments/Recurring], `Catalog`, `Setup`), `RevenueCommandStrip`, elevated quote conversion pipeline. |
+
+### 3. Historical Navigation Proposals & Pre-v1 UI Mount Registry (`LIB-00434`, `LIB-00455`, `LIB-00467`, `LIB-01232`) `[HISTORICAL]` / `[TARGET]`
+- **`INFORMATION_ARCHITECTURE.md` (`LIB-00434`, `2026-05-12` `[TARGET]`):** 4 surfaces (`Cockpit` [4 sections only: `URGENT`, `TODAY`, `PULSE`, `KEY COMMAND`], `Workspaces` [MONEY/TIME/PEOPLE], `Studio` [10 items], `Public`); 52px rail / 208px drawer; zero URL changes; single `Cmd+K` KEY Command Bar retiring 5 scattered AI triggers.
+- **`NAVIGATION_OVERHAUL_PLAN.md` (`LIB-00455`, `2026-05-25` `[TARGET]`):** 4-icon rail (`Cockpit | Operate [6 sections, 29 items] | Build [4 visible + 5 dormant More] | Me`) + 39-row 301 redirect map to `/app/{money,people,work,schedule,communicate,intelligence,build}/*`.
+- **`UI_MODULE_MAP_AND_IA_REVIEW.md` (`LIB-00467`, `2026-07-23` `[HISTORICAL]`):** Inventoried ~95 page routes (~40 orphans) on 5-item rail (`Cockpit`, `KEY`, `Operate` 47 links, `Build` 16 links, `Me`), caught broken/duplicate links (`Deals -> contacts`, `Tasks -> approvals`, `fetch_seo_* -> /app/marketing/seo` 404, 308 middleware drift), proposed utility/frequency regroup + Command-K palette.
+- **`docs/ui-surfaces.md` (`LIB-01232`, undated pre-v1 mount registry `[HISTORICAL]`):** Documented 5-item rail (`Cockpit /app/keyflow-command`, `Store`, `Workspaces` 16 items, `Studio` 7 items, `Public` 4 items) and 10 canonical routes with below-the-fold `next/dynamic({ ssr: false })` convention — superseded by `LIB-00538` (`D-152`/`D-153`) hiding ~45 screens for v1.
 
 ---
 
-## C03.9 Batch Absorption Ledger (`ABSORB-C03-1`)
+## C03.9 Code-Verified Product Reality, Capability Audits & Historical Scorecards (`LIB-00419`, `00422`–`00425`, `00427`, `00440`, `00445`, `00448`, `00449`, `00454`, `00457`, `00464`, `00474`, `00475`, `00521`, `00536`, `00537`)
 
-| `libId` | Source | Path | Bytes | `sha256[:12]` | Absorbed Section(s) |
-| --- | --- | --- | ---: | --- | --- |
-| `LIB-00269` | `repo-main` | `KEYFLOW_BLUEPRINT.md` | 130,282 | `2fe02429b3f9` | `C03.1`, `C03.7` |
-| `LIB-00270` | `repo-main` | `KEYFLOW_CRM_SPEC.md` | 6,366 | `dedfbf0cd35c` | `C03.4` |
-| `LIB-00274` | `repo-main` | `README.md` | 5,938 | `0e57c2fdcd9e` | `C03.1`, `C03.6`, `C03.7` |
-| `LIB-00437` | `repo-main` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `d24371fdbefa` | `C03.1`–`C03.8` |
+### 1. Chronological Audit Trajectory `[HISTORICAL]` / `[IMPLEMENTED]`
+| Date / Anchor | Source(s) | Measured Footprint & Headline Verdict |
+| --- | --- | --- |
+| `2026-05-13..19` (Archived/Superseded) | `LIB-00445`, `00440`, `00422`, `00474`, `00475` | Early May baseline (~46 modules, 180+ models, 60–96 tools): "Category B+ platform with Category D UX" (`00445`), 7.0/10 KEY score (`00474`, archived), 7 architectural gaps (`00440`: missing `BusinessEvent`, `Evidence`, `ApprovalRequest`, `ContentRequest`, polymorphic tasks, `CallLog`), stale `audit-plan.md` (`00475`, archived). Overstated PDF invoicing & connector sync (`00422`). |
+| `2026-07-20..23` | `LIB-00448`, `00449`, `00419` | `KEY_CAPACITY_MAP` (`00448`, `2840eb2`): 77/97 tasks covered (79%), 13 partial, 7 missing; closed 4 Phase-0 security holes & added `StaffChatBridgeService`/Procurement/Structure tools. `00449` claimed ~95 pages, 196 tools, 28/175 replaceable roles (~4–8 FTEs), Geist UI. `00419` (Kimi Playwright audit; PII/CUID redacted) caught `/app/crm`/`/app/finance` timeouts, 500 on `TemporalOverviewService`, aggressive polling, and proposed gamified "business ship" aesthetic. |
+| `2026-08-03..06` | `LIB-00425`, `00423`, `00454` | Direct measurements: 101 modules, 428–430 models, 2,125 routes, 118->137 `FLOW_TOOLS`, 202–259 pages, 3,107–3,126 tests green (`00425`, `00423`, `00454`). Proved `KeyCortexEthicsService` denies 0/78 write tools (left unwired), fixed lying tools & 17 hidden settings screens, added 10–19 standing gates, and noted nothing had touched prod since `2025-11-30`. |
+| `2026-08-07` (`400e74f8`) | `LIB-00427` | `CRITICAL_ANALYSIS_2026-08.md` (Rev 3): **5.3/10** overall (722k LOC, 428 models, 77/340 scoped, 0 Postgres RLS, 154 tools, 76/203 nav-unreachable routes, 3,177 CI tests). Surfaced **Caribbean SMB wedge** (`TTD 0/99/249`, WiPay, TTD/VAT) and unbounded "Unlimited" AI unit-economics risk (`PlanLimitGuard` absent on chat). |
+| `2026-08-09` (`f502aee4`) | `LIB-00424`, `LIB-00457` | **Highest-authority Aug capability baseline (`00424`, 96 findings):** 722k LOC, 110 modules, 439 models, 209 `/app` pages (132 writable/77 read-only), 100 nav entries (95 hrefs; 86/176 static routes doorless; 5 broken hrefs), **245** tools naming only 40 routes (`0` web renders of `manualEquivalentRoute`), 0 Radix/shadcn deps (`dialog.tsx` lacks focus trap; 2,169 `useState` vs 1 `react-hook-form`), 19/25 SMART actions unimplemented yet logging `success`, 2/22 connectors pulling real data (`gmail`, `google_forms`), 5/18 money modules posting to ledger, 3 disconnected role systems, **23% weighted / 27% unweighted vision score**. Established **AGPL network-sidecar license rule** and **11 explicit refusals** (no T&T statutory payroll engine, custom workflow engine, BI builder, ESP, growing `helpdesk` over Chatwoot, connector #23, new `key-cortex` subsystem, new domain module, Asana PM depth, premature multi-entity, forking MinIO). `00457` logged first live `main` deploy (2,174 routes) + top 3 operational risks (`sw.js` hardcoded `kf-*-v3` cache, VPS-only `.env.production`, single-instance crons) & `/app/document-intelligence` fabricated screen. |
+| `2026-08-10` | `LIB-00464` | `STRATEGIC_AUTOMATION_MAP.md` (with §9 code-verified corrections): **282** `FLOW_TOOLS`, **8** `RoleEngineService` personas (3 disconnected role systems), closed at-rest token encryption (`798a651f`), 3 genuine greenfield gaps (waitlist/staff reassignment, staff availability/capacity, paid social/ads) + unreachable Twilio voice backend, 5 priority bounded autonomy domains (AR, scheduling, L1 support, expenses, lead routing). |
+| `2026-08-30` | `LIB-00536`, `LIB-00537` | `e2e-hardening-plan.md` (20 same-day fixes, 6 E2E smoke journeys, 7 open decisions) & `feature-inventory.md` (**285** tiered features across 15 domains: 202 Working / 43 Partial / 5 Broken / 16 Stub / 19 Orphaned — printed total `284` is an arithmetic slip; 3,366 server + 180 web tests; Native DAST `V1-13`/`V1-30` required; 157 `/app/**` routes unlinked). |
+| `2026-10-21` (`98ee0202`) | `LIB-00521` | Historical Programme Appraisal (`2026-11-12` banner: "read it as history"): ~790k LOC, 110 modules, ~2,190 routes, 441 models, 251 pages (~37% unreachable), 286 tools, 260 npm advisories (12 critical, 107 high); scores Product 4.5/10, Craft 7/10, Control safety 8/10, Throughput 2/10; KEY 7/10 copilot / 3/10 autonomous employee; 5/35 app packets checkpointed, 63 inactive Platform DAG packets. |
+
+---
+
+## C03.10 Authoritative Auth, RISC, v1 Scope, Catalog, Revenue & Operational Contracts (`LIB-00420`, `00421`, `00426`, `00429`, `00452`, `00453`, `00456`, `00459`–`00461`, `00491`, `00522`, `00535`, `00538`–`00540`, `00542`, `01124`, `01125`, `01216`)
+
+### 1. Authentication, Ownership & Google RISC Security Contract (`LIB-00491`, `LIB-00421`, `LIB-00539`, `LIB-00542`) `[LC]` / `[IMPLEMENTED]`
+- **Frontend & Backend Auth Journeys (`LIB-00491`, `LIB-00421`):** Frontend routes `/auth/{start,signup,login,callback,reset-password}` + `<RequireAuth>` + `handleLogout()`. Backend endpoints `/identity/{signup,login,logout,refresh,resend-verification,forgot-password,reset-password,change-password,me,bootstrap,admin/auth-audit}`. Passwords `>=12` chars + HIBP k-anonymity (`HIBP_DISABLED=true` in Release 0); `KEYFLOW_DEV_AUTH_BYPASS` hard-fails boot; Release 0 leaves `SUPABASE_JWT_SECRET` empty so `getUserFromToken` calls `supabase.auth.getUser(token)` (`D-02` Option C / `R0-SEC-02`); `AUTH_REQUIRE_EMAIL_VERIFICATION` forced on in prod (requires `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS`); Postgres sliding-window rate limits (Login 10/8 per 15m, Signup 5/3 per hr, Resend 10/5, Forgot 8/4, Reset 10, Refresh 120, Change-pw 5 -> `429 rate_limited`); 4 build-failing gates (`no-direct-supabase-auth`, `public-surface`, `identity-password`, `env-documented`).
+- **Owner Membership Single Rule (`LIB-00539`, `D-104`):** `Membership` row is the sole authority for business access; `Business.ownerId` alone is refused everywhere (`POST /identity/bootstrap` returns `403 OWNER_MEMBERSHIP_REQUIRED`, never auto-heals; backfill via `pnpm backfill:owner-memberships`).
+- **Google RISC Cross-Account Protection (`LIB-00491`, `LIB-00542`, `D-97`/`D-113`):** `POST /webhooks/risc` (JWKS verified, `risc_events` `jti` dedupe) handles 8 event types, writes 24h Redis + durable monotonic `users.meta_data.signInCutoffAt` (503 on failure), deletes `Session` rows, enforces 401 cutoff codes (`password_reset_required`, `google_or_email_link_required`, `signed_in_before_cutoff`), 90-day GDPR retention cron + `eraseForUser(userId)`, and `pnpm backfill:google-identities`.
+- **Known Auth Residuals (`LIB-00421`, `LIB-00491` `[OPEN]`):** Shared Supabase per-IP bucket (capacity 30) DoS risk (Defect #3); `/auth/callback` missing explicit UI mapping for `account_email_in_use`/`invite_email_unverified`; `signin_unavailable` misleading copy; silent `localhost:5000` forgot-password fallback when base URL envs unset; no MFA/TOTP or account lockout; unbranded Supabase recovery emails; Google OAuth bypasses Nest rate-limit/audit.
+
+### 2. v1 Hidden-Module Scope (`D-152`/`D-153`), Shared Catalog (S1) & Revenue Audit (R0) (`LIB-00538`, `LIB-01125`, `LIB-01216`) `[LC]` / `[IMPLEMENTED]`
+- **v1 Scope & Operator Cleanup (`LIB-00538`, `D-152`/`D-153`):** v1 hides **~45 screens** via single canonical list `packages/shared/src/v1-modules.ts` (`automations`, `presence_pages` `/site/<slug>`, `connectors` except Gmail/payments/WhatsApp, `accounting_sync`, `whatsapp`, `goals`, `performance`, `legal` [genesis docs stay under Settings > Business profile], `evidence`, `payroll` [D-144 Safe-to-Spend disclosure], `api_keys`, `webhooks`, `projects`, `contracts`, plus hubs); tenants with existing rows receive read-only access (`NAV-B-HIDE`) and WhatsApp auto-confirm stays active (`D-153`). Documents 7 dry-run-by-default scripts (`cleanup:custom-field-values`, `backfill:timeline-contacts`, read-only `usage:v1-modules` [never publish `--per-business`], `cleanup:memory-copies` excluding BYOK `settings`, `backfill:phone-keys` defaulting `+1 868` T&T, `cleanup:storefront-reservations`, `cleanup:planted-stock-rows`).
+- **Shared Catalog Migration S1 (`LIB-01125`):** `CatalogService` is sole owner of `Product` & `Service` (`catalog.boundary.spec.ts`), exposing canonical `/catalog/businesses/:businessId/{products,services}` & `/catalog/public/businesses/:id/products` + `catalog.{product,service}.*` events; 11 deprecated pass-through routes under `/commerce` & `/bookings` deferred for removal post-S5.
+- **Revenue Audit R0 (`LIB-01216`):** 1:1 non-mocked mapping of 11 KPIs from `CommerceStatsService` to `commerce-kpi-strip.tsx`; 8-state `InvoiceWorkflowService` (`409` on illegal transitions); pure 2dp `computeBalance` (`TTD/USD/JMD`); 2-layer webhook idempotency (`WebhookEvent` + `Payment.providerPaymentId`) with mandatory Stripe HMAC-SHA256 / PayPal API / WiPay MD5 verification.
+
+### 3. Operational Runbooks, Plugins & Infrastructure Reality (`LIB-00420`, `00426`, `00429`, `00452`, `00453`, `00456`, `00459`–`00461`, `00522`, `00535`, `00540`, `01124`) `[IMPLEMENTED]` / `[HISTORICAL]`
+- **AI Usage Monitoring (`LIB-00420`):** 18 AI services -> `AiUsageService` -> 5-min `AiUsageAlertSchedulerService` (50%/80% warnings, 100% `403` block; `/admin/ai-usage` console + 6 `SUPER_ADMIN` endpoints).
+- **Shipped Dark-by-Default Plugins (`LIB-00459`):** (1) Langfuse zero-SDK HTTP shim in `model-gateway.service.ts`; (2) GrowthBook `GrowthBookModule` (distinct from DB `FeatureFlagsService`); (3) Native DAST (`native-dast.yml`, `V1-13`/`V1-30`) required PR gate + manual-only HawkScan (`D-22`) + Vanta MCP; (4) Apollo CRM enrichment (`POST crm/businesses/:id/contacts/:id/enrich`, fill-blanks-only, 7d guard).
+- **Connectors, Sequence Dispatch & Launch/DB Baseline (`LIB-00426`, `00429`, `00452`, `00453`, `00456`, `00460`, `00461`, `00522`, `00535`, `00540`, `01124`):** Google Suite & Meta/WhatsApp fail-closed HMAC setup (`00426`); `06e8652a` CRM sequence dispatch fix (`00535`: Gmail/Resend + WhatsApp live, SMS unwired); Zod env spec (`00429`); single Ubuntu 24.04 VPS Docker Compose + Caddy launch checklist (`00452`), third-party fixed cost ~$45–$110/mo (`00522`), off-Replit proxy `/__api` checklist (`00456`, Replit UUID redacted), unchecked pre-flight checklist (`00460`), and `0_baseline` pgvector migration reset (`00540`, superseding `01124`). **Historical DB alert (`00461`, `2026-08-03`):** `/readyz` reported `ok: true` while prod `public` schema was frozen at 29/433 tables (since `2025-11-30`) alongside 19 real `auth` accounts; `00453` (`2026-06-03` `"PRODUCTION READY"`) is explicitly stale/disproven.
+
+---
+
+## C03.11 Product Roadmaps, KEY Evolution Plans, Repo Hygiene & Cross-Routed Control-Plane Records (`LIB-00001`, `00256`, `00271`, `00432`, `00435`, `00436`, `00438`, `00441`–`00443`, `00446`, `00447`, `00450`, `00451`, `00458`, `00472`, `00473`, `00492`, `00498`, `00499`, `00502`, `00503`, `00507`, `00508`, `00511`, `00512`, `00514`–`00518`, `00520`, `00541`, `01215`)
+
+- **Completed Product/KEY Milestones `[IMPLEMENTED]` / `[HISTORICAL]`:**
+  - `LIB-00271` (`KEY_10_ROADMAP_v2.md`, root): Phases A–E complete (279 tests / 20 files; `PromptVersion`, `CognitionMemory`, 7-task gateway, `AdaptiveRouter`, `KeyBiEngineService`, `KeyCortexLearningService`, evals). *(Compare `LIB-00515` `docs/development/KEY_10_ROADMAP_v2.md` with internal status contradiction between header `Completed` vs §4 `In progress` / §8 `Land Phase 0 first`.)*
+  - `LIB-00442` (Phases 11–16 Summary: Executive Brief, Living Constitution v2, Document Pack, 8 KEY Executive Modes, Permission-Based Autonomy, Command Center aggregator — no inline execution) & `LIB-00458` (Phase 17 Stabilization: 7 workstreams `17.1–17.24`, smoke tests, empty-state copy, no inline Command Center mutation).
+  - `LIB-00443` (`feat/key-phase-d-proactive`, `2026-06-28..29`, 1,753 tests): wired real Command Spine actions (`SNOOZED`, inline `CommandQueue`/`CommandCard`), Cockpit snapshot, Meta/Twilio fail-closed signatures, Device Capture `publicUrl`, `JarvisVoice` session sync, Flow Studio test runs, and 8 `next.config.ts` redirects.
+  - `LIB-00502` (`key-cortex-role-aware-cognition.md`, `2026-11-12` banner): **Implemented in `PR #51`** (`KeyCortexExpertiseLensService`): 4 orthogonal axes (`Persona`, deterministic `ExpertiseLens` from `JobRole` names with `generalist` fallback, 7 `ReasoningMode`s, `Module`) & 5 output formats; strictly NOT a permissions gate.
+  - `LIB-00520` (`PHASE_0_BASELINE.md`, `2026-06-26`): 9/9 Phase 0 checks green (45 files / 330 tests; `BusinessAutonomyProfile` kill switch & TTD caps, `IdempotencyKey`, `SagaExecution`, unified memory).
+- **Target / Unexecuted Product Roadmaps `[TARGET]` / `[HISTORICAL]`:**
+  - `LIB-00432` (Freelancer Hardening: 6 unchecked phases — Time Tracking, Kanban/Gantt, Retainers, `/portal/:token`, Budgets, Change Orders); `LIB-00435` (100% Roadmap `$46.5k`, 14–18w, USD `$0/$29/$79/$149` proposal); `LIB-00436` (10/10 Construction Manual: no internal tier terms, 20 universal components, 7 semantic colors, 17 models); `LIB-00438` (Automation/Bot/Flow Master Plan: 5 engines, 11 agent types, 46 playbooks, 36 templates); `LIB-00441` (Implementation Plan: 9 models, 38 endpoints, 8 KEY tools); `LIB-00446` (World-Plugged OS Master Plan: 9 blueprints, 7 KEY modes, 10-tab `BusinessObjectDrawer`, 20 integrations); `LIB-00447` (KEYPORTAL v1.0 `2026-06-18`: 7 models, `/portal/[slug]`, `/app/keyportal` 12 tabs, 6 open questions — cross-ref `C04.9`); `LIB-00450` (KEY Genome 12-domain 10-phase roadmap); `LIB-00451` (`2026-06-26` Mind/Soul/Evolution 72-week plan auditing 10 blockers incl. live `processQuery` autonomy bypass, 5 overlapping approval services, `$queryRawUnsafe`, 3 conflicting autonomy settings); `LIB-00514` (12–18m 10-system / 13-department / 7-phase `KEY_10_10_ROADMAP`); `LIB-00516` (15 Replaceable + 20 Tier-1 Partially Replaceable role plans & 7 cross-cutting UI principles).
+- **Repository Hygiene & Consolidation History (`LIB-00472`, `00473`, `00492`, `00498`, `00499`, `00503`, `01215`) `[IMPLEMENTED]` / `[HISTORICAL]` / `[DEPRECATED]`:**
+  - `LIB-00492` (`2026-05-02` Branch Hygiene Policy `[LC]`): `main` is sole integration branch (`develop` retired), 14-day stale PR closure, archive-first `archive/<branch>-<date>` tags, `branch-divergence.yml` guardrail (25 commits / 50 files, nightly 06:00 UTC) — supersedes `LIB-01215` (`develop`/Vercel consolidation runbook `[DEPRECATED]`).
+  - `LIB-00472` (archived branch cleanup of 115 `subrepl-*`, `replit-agent`, `develop`), `LIB-00473` (archived `2026-05-02` Health Report: 0 critical CVEs post-patch, `xlsx->exceljs` on server, 1,497 web ESLint debt), `LIB-00498` (Cursor Cloud tmux bootstrap), `LIB-00499` & `LIB-00503` (Tasks `#238/#239` `develop->main` selective triage: `/auth/start`, `robots.ts`, `#F97316` PWA themeColor, `TRACKING_HMAC_SECRET`, same-origin OAuth `state.next`, `main` precedence over `develop`; author names redacted).
+- **Cross-Routed Engineering Control-Plane & Recovery Docs (`LIB-00001`, `00256`, `00507`, `00508`, `00511`, `00512`, `00517`, `00518`, `00541`, cross-ref `C10`/`C04`) `[IMPLEMENTED]` / `[HISTORICAL]` / `[TARGET]`:**
+  - Active repo controls: `LIB-00001` (`.agent-control/README.md`: `active-packet.yaml`, `claude-return.yaml`, `programme-state.yaml`, per-wave `waves/<name>.yaml` under `P288`/`D-331`), `LIB-00256` (`.claude/hooks/README.md`: `session-guard.mjs` 6 PreToolUse guards, 46 verified cases, `RR-HOOK-PACKET-SCOPE`, 30m file claims), `LIB-00511` (`KEYFLOWOS_AUTONOMOUS_AGENT_ROLES.md`: *"Claude writes. Copilot reviews. CI proves. ChatGPT admits. GitHub records."*).
+  - Historical / non-authoritative / deferred records (explicit banners preserved): `LIB-00507` (`2026-11-06` Control-Plane Recovery Evidence: `#80` 1,830 comments, 5/35 checkpoints, 3 malformed Oct 30 REVIEWs, `merge_authority: false`), `LIB-00508` (`DRAFT-DIRECTIVES-UNSTICK-001` inert drafts), `LIB-00512` (`IRP-01..08` proposed recovery programme — never activated, superseded by `BUILD-MAP-001`), `LIB-00517` (`KF-AGENT-PARALLEL-ORCHESTRATION-PLAN-001` — never adopted), `LIB-00518` (`KF-MEMORY-CONTEXT-GENOME-PLAN-001` `DEFER V1+` with 3 code-verified tie-off corrections at `f5d58ef7` matching `C04.3`), and `LIB-00541` (`WORKER-OWNERSHIP-HARDENING-PROPOSAL-001` Rev 3 `DOCUMENT_ONLY_PROPOSAL`, `implementation_authorized: false`, 31 test cases & 5 contradictions following the Oct 30 dual-worker collision).
+
+---
+
+## C03.12 Surfaced `[OPEN]` Contradictions, Stale Claims & Owner Decisions
+
+1. **`[OPEN]` Top-level Navigation & Naming Conflicts (`LIB-00437` vs `00418` vs `00406` vs `00416` vs `00419` vs `00434` vs `00455` vs `00424` vs `01232` vs `00538`):** Competing IA proposals (`Cockpit/Workspaces/Studio/Public` vs `Cockpit/Operate/Build/Me` vs 7-group shipped nav vs 5-item rail) and user-facing workspace naming (`Revenue` vs `Money` vs `Commerce`; `Clients` vs `Contacts`; `Flows` vs `Automations`; `/app/command-center` vs `/app/keyflow-command`; `/app/finance -> /app/money` vs `/app/financial-flow`; canonical Documents hub `/app/documents` vs `/app/profile?tab=outputs` vs Settings > Business profile). Meanwhile `LIB-00538` (`D-152`/`D-153`) hides ~45 screens for v1.
+2. **`[OPEN]` Brand Casing & Visual Aesthetic Conflict (`LIB-00418`/`00467` vs `00419`/`00501`):** Four casing variants (`KEYFLOWOS`, `KEYFLOW OS`, `KEYFlowOS`, `KeyFlowOS`); calm restrained graphite + Geist UI (`LIB-00418`, `LIB-00467`) vs gamified illustrative "business ship" (`LIB-00419`) and superseded `Fredoka`/`Nunito` fonts (`LIB-00501`).
+3. **`[OPEN]` Pricing & AI Unit-Economics Conflict (`LIB-00427`/`00437` vs `00435`/`00445`):** Shipped repo prices in `TTD 0/99/249` (~USD 0/15/39) with "Unlimited" AI credits and WiPay, whereas May roadmaps propose `USD $0/$29/$79/$149`; `PlanLimitGuard` is absent on chat and `llm-cost.service.ts` logs `$0` for unlisted models (`LIB-00424`, `LIB-00427`).
+4. **`[OPEN]` Module Scope Refusals vs Early Overhaul Specs (`LIB-00424` §3.4 vs `00415`/`00422`/`00432`):** Reconcile `LIB-00424`'s 11 explicit refusals (no Asana-depth PM, replace `helpdesk` with Chatwoot sidecar, no T&T statutory payroll engine, no BI builder) against earlier overhaul/freelancer roadmaps.
+5. **`[OPEN]` Command Center Execution Boundary (`LIB-00443` vs `00442`/`00458`):** Phase D (`LIB-00443`) wired inline Approve/Execute buttons on `/app/command-center`, whereas Phases 11–17 (`LIB-00442`, `00458`) prohibit inline mutation outside `/app/key-autonomy`.
+6. **`[OPEN]` Live Code & Security Caveats (`LIB-00437`, `00424`, `00457`, `00491`, `00537`):** Auth Defect #3 (shared Supabase per-IP bucket 30), `/auth/callback` error mapping, no MFA/lockout, `sw.js` hardcoded cache version, 86–157 doorless routes, 19/25 unimplemented SMART actions logging `success`, 3 disconnected role systems, 13/18 money modules not posting to ledger, 5 broken + 16 stub + 19 orphaned items in `LIB-00537` (plus arithmetic slip `284` vs `285` and internal FX contradiction), `LIB-00515` internal status contradiction, and operator rotation of historical audit/Supabase credentials (`D-30`, `LIB-00454`, `LIB-00461`).
+7. **`[OPEN]` Public Surface & Governance Questions (`LIB-00447`, `00502`, `00536`, `00541`):** `/site/[slug]` vs `/portal/[slug]` vs `/book/[slug]`; expertise-lens user visibility (`LIB-00502`); LiveKit full-duplex disposition (`LIB-00536`); `NO_STATE_CHANGE` release channel Decision A vs B (`LIB-00541`).
+
+- **Remaining `C03` queue:** `0` PENDING files (`94` DRAFTED + `2` DUPLICATE = `96 / 96` = 100%, awaiting non-author two-key review).
+
+---
+
+## C03.13 Complete Chapter Absorption Ledger (`ABSORB-C03-1`..`ABSORB-C03-8` + 2 `DUPLICATE`s = 96 files)
+
+| `libId` | Batch | Source | Path | Bytes | `sha256[:12]` | Absorbed Section(s) |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `LIB-00001` | `ABSORB-C03-2` | `repo-main` | `.agent-control/README.md` | 2,602 | `0c0129fe4f4e` | `C03.11`, `C03.12` |
+| `LIB-00256` | `ABSORB-C03-2` | `repo-main` | `.claude/hooks/README.md` | 7,451 | `dd7cc2e7d7aa` | `C03.11`, `C03.12` |
+| `LIB-00269` | `ABSORB-C03-1` | `repo-main` | `KEYFLOW_BLUEPRINT.md` | 130,282 | `2fe02429b3f9` | `C03.1`, `C03.7` |
+| `LIB-00270` | `ABSORB-C03-1` | `repo-main` | `KEYFLOW_CRM_SPEC.md` | 6,366 | `dedfbf0cd35c` | `C03.4` |
+| `LIB-00271` | `ABSORB-C03-2` | `repo-main` | `KEY_10_ROADMAP_v2.md` | 11,050 | `b2103b4a1e2a` | `C03.11`, `C03.12` |
+| `LIB-00274` | `ABSORB-C03-1` | `repo-main` | `README.md` | 5,938 | `0e57c2fdcd9e` | `C03.1`, `C03.6`, `C03.7` |
+| `LIB-00405` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_calendar_workspace_overhaul_spec_1776032545522.md` | 16,574 | `1e407bbd94c9` | `C03.8`, `C03.12` |
+| `LIB-00406` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_clients_workspace_overhaul_spec_1776028475404.md` | 17,393 | `536bbc089dd1` | `C03.8`, `C03.12` |
+| `LIB-00407` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_content_workspace_overhaul_spec_1776040536877.md` | 17,565 | `3822b33e0ba7` | `C03.8`, `C03.12` |
+| `LIB-00408` | `DUPLICATE` | `repo-main` | `attached_assets/keyflow_content_workspace_overhaul_spec_1776040957146.md` | 17,565 | `3822b33e0ba7` | `DUPLICATE` (closed) |
+| `LIB-00409` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_expenses_workspace_overhaul_spec_1776087442546.md` | 14,747 | `3fc1e766acb0` | `C03.8`, `C03.12` |
+| `LIB-00410` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_flows_workspace_overhaul_spec_1776043944831.md` | 16,653 | `e82db869c436` | `C03.8`, `C03.12` |
+| `LIB-00411` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_mission1_social_connections_publishing_spec_1776092065169.md` | 22,849 | `9c2c372dbcf9` | `C03.8`, `C03.12` |
+| `LIB-00412` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_mission2_commerce_fulfillment_spec_1776092497610.md` | 20,960 | `035f6bc57eb7` | `C03.8`, `C03.12` |
+| `LIB-00413` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_my_profile_workspace_overhaul_spec_1776046609376.md` | 18,567 | `08d602babd9f` | `C03.8`, `C03.12` |
+| `LIB-00414` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_navigation_continuity_overhaul_spec_1776088283739.md` | 16,494 | `b8b5e2e0beb1` | `C03.8`, `C03.12` |
+| `LIB-00415` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_projects_workspace_overhaul_spec_1776045374326.md` | 16,307 | `d46662488352` | `C03.8`, `C03.12` |
+| `LIB-00416` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_revenue_workspace_overhaul_spec_1776036943198.md` | 16,575 | `0a78b17150d0` | `C03.8`, `C03.12` |
+| `LIB-00417` | `DUPLICATE` | `repo-main` | `attached_assets/keyflow_revenue_workspace_overhaul_spec_1776038622801.md` | 16,575 | `0a78b17150d0` | `DUPLICATE` (closed) |
+| `LIB-00418` | `ABSORB-C03-2` | `repo-main` | `attached_assets/keyflow_ui_overhaul_spec_1776023837448.md` | 14,404 | `353ddd1ed06a` | `C03.8`, `C03.12` |
+| `LIB-00419` | `ABSORB-C03-2` | `repo-main` | `audit-output/KEYFLOWOS-AUDIT-REPORT.md` | 18,028 | `2b917e420029` | `C03.9`, `C03.12` |
+| `LIB-00420` | `ABSORB-C03-2` | `repo-main` | `docs/AI_USAGE_MONITORING_RUNBOOK.md` | 7,750 | `9d1861aa55f8` | `C03.10`, `C03.12` |
+| `LIB-00421` | `ABSORB-C03-2` | `repo-main` | `docs/AUTHENTICATION.md` | 13,643 | `543839f325e4` | `C03.10`, `C03.12` |
+| `LIB-00422` | `ABSORB-C03-3` | `repo-main` | `docs/BUSINESS_CAPABILITIES_ASSESSMENT.md` | 12,291 | `7e2ce34b0b24` | `C03.9`, `C03.12` |
+| `LIB-00423` | `ABSORB-C03-3` | `repo-main` | `docs/CAPABILITY_MAP.md` | 32,782 | `1f4d77409518` | `C03.9`, `C03.12` |
+| `LIB-00424` | `ABSORB-C03-3` | `repo-main` | `docs/CAPABILITY_MAP_2026-08-09.md` | 210,867 | `41ade5fedbc8` | `C03.9`, `C03.12` |
+| `LIB-00425` | `ABSORB-C03-4` | `repo-main` | `docs/CODEBASE_MAP.md` | 21,060 | `ddda37d6231a` | `C03.9`, `C03.12` |
+| `LIB-00426` | `ABSORB-C03-4` | `repo-main` | `docs/CONNECTORS_SETUP.md` | 4,703 | `16d795bb01fb` | `C03.10`, `C03.12` |
+| `LIB-00427` | `ABSORB-C03-4` | `repo-main` | `docs/CRITICAL_ANALYSIS_2026-08.md` | 33,666 | `8d214078fc17` | `C03.9`, `C03.12` |
+| `LIB-00429` | `ABSORB-C03-4` | `repo-main` | `docs/ENVIRONMENT.md` | 6,650 | `20fcc8aabf24` | `C03.10`, `C03.12` |
+| `LIB-00432` | `ABSORB-C03-4` | `repo-main` | `docs/FREELANCER_HARDENING_ROADMAP.md` | 7,701 | `4d459dfc3f3d` | `C03.11`, `C03.12` |
+| `LIB-00434` | `ABSORB-C03-4` | `repo-main` | `docs/INFORMATION_ARCHITECTURE.md` | 11,183 | `f4d6cab8aab2` | `C03.8`, `C03.12` |
+| `LIB-00435` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_100_PERCENT_ROADMAP.md` | 16,716 | `1d14f02954bc` | `C03.11`, `C03.12` |
+| `LIB-00436` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_10_OUT_OF_10_CONSTRUCTION_MANUAL.md` | 50,519 | `fdc757295f53` | `C03.11`, `C03.12` |
+| `LIB-00437` | `ABSORB-C03-1` | `repo-main` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `d24371fdbefa` | `C03.1`–`C03.6`, `C03.12` |
+| `LIB-00438` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_AUTOMATION_BOT_FLOW_AGENT_MASTER_PLAN.md` | 27,894 | `2f82072f0b90` | `C03.11`, `C03.12` |
+| `LIB-00440` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_GAP_ANALYSIS.md` | 16,043 | `8ad116fd28a1` | `C03.9`, `C03.12` |
+| `LIB-00441` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_IMPLEMENTATION_PLAN.md` | 20,768 | `588a0ca692c2` | `C03.11`, `C03.12` |
+| `LIB-00442` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_PHASE_11_16_SUMMARY.md` | 3,462 | `3b96d382bd8f` | `C03.11`, `C03.12` |
+| `LIB-00443` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_PHASE_D_REMAINING_WORK_PLAN.md` | 22,549 | `766267826518` | `C03.11`, `C03.12` |
+| `LIB-00445` | `ABSORB-C03-5` | `repo-main` | `docs/KEYFLOWOS_STRATEGIC_CROSS_REFERENCE.md` | 36,482 | `5063e41488e8` | `C03.9`, `C03.12` |
+| `LIB-00446` | `ABSORB-C03-5` | `repo-main` | `docs/KEYFLOWOS_WORLD_PLUGGED_OS_MASTER_PLAN.md` | 18,172 | `c19feb1f00a7` | `C03.11`, `C03.12` |
+| `LIB-00447` | `ABSORB-C03-5` | `repo-main` | `docs/KEYPORTAL_IMPLEMENTATION_PLAN.md` | 26,702 | `8bf02ef625e1` | `C03.11`, `C03.12` |
+| `LIB-00448` | `ABSORB-C03-5` | `repo-main` | `docs/KEY_CAPACITY_MAP.md` | 22,199 | `06c2be2bd235` | `C03.9`, `C03.12` |
+| `LIB-00449` | `ABSORB-C03-5` | `repo-main` | `docs/KEY_COMPLETION_STATUS_2026-07-23.md` | 8,366 | `5ccca94a649c` | `C03.9`, `C03.12` |
+| `LIB-00450` | `ABSORB-C03-5` | `repo-main` | `docs/KEY_GENOME_ROADMAP.md` | 34,350 | `7c87822b23a8` | `C03.11`, `C03.12` |
+| `LIB-00451` | `ABSORB-C03-5` | `repo-main` | `docs/KEY_MIND_SOUL_EVOLUTION_MASTER_PLAN.md` | 32,412 | `d580ebd27e52` | `C03.11`, `C03.12` |
+| `LIB-00452` | `ABSORB-C03-5` | `repo-main` | `docs/LAUNCH_CHECKLIST.md` | 3,420 | `26edd04367f8` | `C03.10`, `C03.12` |
+| `LIB-00453` | `ABSORB-C03-5` | `repo-main` | `docs/LAUNCH_GUIDE.md` | 4,146 | `56cce192c945` | `C03.10`, `C03.12` |
+| `LIB-00454` | `ABSORB-C03-5` | `repo-main` | `docs/MASTER_ROLLOUT_PLAN.md` | 9,340 | `a7cdd3e9936d` | `C03.9`, `C03.12` |
+| `LIB-00455` | `ABSORB-C03-5` | `repo-main` | `docs/NAVIGATION_OVERHAUL_PLAN.md` | 24,772 | `432c9ed5c9ed` | `C03.8`, `C03.12` |
+| `LIB-00456` | `ABSORB-C03-5` | `repo-main` | `docs/OFF_REPLIT_MIGRATION.md` | 8,527 | `3ba11c06b4a6` | `C03.10`, `C03.12` |
+| `LIB-00457` | `ABSORB-C03-5` | `repo-main` | `docs/OPEN_GAPS_2026-08-09.md` | 6,736 | `8e2b95805e9f` | `C03.9`, `C03.12` |
+| `LIB-00458` | `ABSORB-C03-5` | `repo-main` | `docs/PHASE_17_STABILIZATION.md` | 16,860 | `c4d97e4df9e6` | `C03.11`, `C03.12` |
+| `LIB-00459` | `ABSORB-C03-5` | `repo-main` | `docs/PLUGIN_INTEGRATION_ROADMAP.md` | 10,321 | `13263139ebfa` | `C03.10`, `C03.12` |
+| `LIB-00460` | `ABSORB-C03-5` | `repo-main` | `docs/PRODUCTION_READINESS.md` | 4,206 | `b55fd1b4204c` | `C03.10`, `C03.12` |
+| `LIB-00461` | `ABSORB-C03-6` | `repo-main` | `docs/PRODUCTION_STATE.md` | 4,796 | `828bd2a125ee` | `C03.10`, `C03.12` |
+| `LIB-00464` | `ABSORB-C03-6` | `repo-main` | `docs/STRATEGIC_AUTOMATION_MAP.md` | 30,120 | `1c43baf86156` | `C03.9`, `C03.12` |
+| `LIB-00467` | `ABSORB-C03-6` | `repo-main` | `docs/UI_MODULE_MAP_AND_IA_REVIEW.md` | 11,477 | `7b4272d41111` | `C03.8`, `C03.12` |
+| `LIB-00472` | `ABSORB-C03-6` | `repo-main` | `docs/archive/BRANCH_CLEANUP_REPORT.md` | 23,233 | `a7bfa177de09` | `C03.11`, `C03.12` |
+| `LIB-00473` | `ABSORB-C03-6` | `repo-main` | `docs/archive/HEALTH_REPORT.md` | 9,898 | `b22cd9136da0` | `C03.11`, `C03.12` |
+| `LIB-00474` | `ABSORB-C03-6` | `repo-main` | `docs/archive/KEY_AI_CAPABILITY_ASSESSMENT.md` | 18,008 | `887e75f977ad` | `C03.9`, `C03.12` |
+| `LIB-00475` | `ABSORB-C03-6` | `repo-main` | `docs/archive/audit-plan.md` | 3,897 | `a299b5c71f4d` | `C03.9`, `C03.12` |
+| `LIB-00491` | `ABSORB-C03-6` | `repo-main` | `docs/auth-pathway.md` | 85,021 | `75e7234f1c7d` | `C03.10`, `C03.12` |
+| `LIB-00492` | `ABSORB-C03-6` | `repo-main` | `docs/branch-hygiene-policy.md` | 9,026 | `77e7d23e6c90` | `C03.11`, `C03.12` |
+| `LIB-00498` | `ABSORB-C03-6` | `repo-main` | `docs/cloud-app-usage.md` | 1,295 | `52a55eedfd48` | `C03.11`, `C03.12` |
+| `LIB-00499` | `ABSORB-C03-6` | `repo-main` | `docs/consolidation-pr-summary.md` | 10,326 | `c0d8fe651c7d` | `C03.11`, `C03.12` |
+| `LIB-00500` | `ABSORB-C03-6` | `repo-main` | `docs/contact-view-audit.md` | 7,952 | `e7295b06585b` | `C03.8`, `C03.12` |
+| `LIB-00501` | `ABSORB-C03-6` | `repo-main` | `docs/design-system-v2.md` | 4,816 | `1d2db61a29fd` | `C03.8`, `C03.12` |
+| `LIB-00502` | `ABSORB-C03-6` | `repo-main` | `docs/design/key-cortex-role-aware-cognition.md` | 4,500 | `90fce7560e95` | `C03.11`, `C03.12` |
+| `LIB-00503` | `ABSORB-C03-6` | `repo-main` | `docs/develop-vs-main-triage.md` | 38,694 | `5b8f2143d24b` | `C03.11`, `C03.12` |
+| `LIB-00507` | `ABSORB-C03-7` | `repo-main` | `docs/development/CONTROL-PLANE-RECOVERY-EVIDENCE-2026-11-06.md` | 10,672 | `098a2c3542d0` | `C03.11`, `C03.12` |
+| `LIB-00508` | `ABSORB-C03-7` | `repo-main` | `docs/development/DRAFT-DIRECTIVES-UNSTICK-001.md` | 6,127 | `80e6a878355f` | `C03.11`, `C03.12` |
+| `LIB-00511` | `ABSORB-C03-7` | `repo-main` | `docs/development/KEYFLOWOS_AUTONOMOUS_AGENT_ROLES.md` | 4,030 | `e134dde6d8b9` | `C03.11`, `C03.12` |
+| `LIB-00512` | `ABSORB-C03-7` | `repo-main` | `docs/development/KEYFLOWOS_INTEGRATED_EXECUTION_RECOVERY_PROGRAMME.md` | 39,112 | `ace9f5536cb0` | `C03.11`, `C03.12` |
+| `LIB-00514` | `ABSORB-C03-7` | `repo-main` | `docs/development/KEY_10_10_ROADMAP.md` | 16,268 | `eee9e5bffb30` | `C03.11`, `C03.12` |
+| `LIB-00515` | `ABSORB-C03-7` | `repo-main` | `docs/development/KEY_10_ROADMAP_v2.md` | 12,530 | `ff9469161b3e` | `C03.11`, `C03.12` |
+| `LIB-00516` | `ABSORB-C03-7` | `repo-main` | `docs/development/KEY_ROLE_IMPLEMENTATION_PLANS.md` | 34,699 | `482525425cb5` | `C03.11`, `C03.12` |
+| `LIB-00517` | `ABSORB-C03-7` | `repo-main` | `docs/development/KF-AGENT-PARALLEL-ORCHESTRATION-PLAN-001.md` | 14,797 | `401cda08552f` | `C03.11`, `C03.12` |
+| `LIB-00518` | `ABSORB-C03-7` | `repo-main` | `docs/development/KF-MEMORY-CONTEXT-GENOME-PLAN-001.md` | 13,807 | `d9d075f872bd` | `C03.11`, `C03.12` |
+| `LIB-00520` | `ABSORB-C03-7` | `repo-main` | `docs/development/PHASE_0_BASELINE.md` | 4,658 | `f2ccbe7a71ae` | `C03.11`, `C03.12` |
+| `LIB-00521` | `ABSORB-C03-7` | `repo-main` | `docs/development/PROGRAMME-APPRAISAL-2026-10-21.md` | 31,072 | `e7b75af7619e` | `C03.9`, `C03.12` |
+| `LIB-00522` | `ABSORB-C03-7` | `repo-main` | `docs/development/THIRD_PARTY_ACCOUNTS.md` | 10,243 | `794fa2bbb88a` | `C03.10`, `C03.12` |
+| `LIB-00535` | `ABSORB-C03-7` | `repo-main` | `docs/development/deploy-notes/2026-08-30-crm-sequence-dispatch.md` | 1,963 | `211deb7df06a` | `C03.10`, `C03.12` |
+| `LIB-00536` | `ABSORB-C03-7` | `repo-main` | `docs/development/e2e-hardening-plan.md` | 23,644 | `bbf7c65ffd37` | `C03.9`, `C03.12` |
+| `LIB-00537` | `ABSORB-C03-7` | `repo-main` | `docs/development/feature-inventory.md` | 32,873 | `3655149501c6` | `C03.9`, `C03.12` |
+| `LIB-00538` | `ABSORB-C03-8` | `repo-main` | `docs/development/operator-data-cleanup-scripts.md` | 40,233 | `e7df918625cc` | `C03.10`, `C03.12` |
+| `LIB-00539` | `ABSORB-C03-8` | `repo-main` | `docs/development/owner-membership-backfill.md` | 7,594 | `30be46ba1ba4` | `C03.10`, `C03.12` |
+| `LIB-00540` | `ABSORB-C03-8` | `repo-main` | `docs/development/prisma-migration-repair.md` | 3,548 | `0843cea2bb9e` | `C03.10`, `C03.12` |
+| `LIB-00541` | `ABSORB-C03-8` | `repo-main` | `docs/development/proposals/WORKER-OWNERSHIP-HARDENING-PROPOSAL-001.md` | 49,447 | `49c4d0af1fc7` | `C03.11`, `C03.12` |
+| `LIB-00542` | `ABSORB-C03-8` | `repo-main` | `docs/development/risc-setup.md` | 10,963 | `54a4ccc216a1` | `C03.10`, `C03.12` |
+| `LIB-01124` | `ABSORB-C03-8` | `repo-main` | `docs/migrations/2026-06-17-shadow-db-marketplace-orders-debt.md` | 3,078 | `b7dad8f77c70` | `C03.10`, `C03.12` |
+| `LIB-01125` | `ABSORB-C03-8` | `repo-main` | `docs/migrations/shared-catalog.md` | 4,290 | `3ae24c8e5b7b` | `C03.10`, `C03.12` |
+| `LIB-01215` | `ABSORB-C03-8` | `repo-main` | `docs/repo-consolidation-runbook.md` | 2,142 | `c3590aeaa4ec` | `C03.11`, `C03.12` |
+| `LIB-01216` | `ABSORB-C03-8` | `repo-main` | `docs/revenue-audit.md` | 6,365 | `c0bb2e68bcbb` | `C03.10`, `C03.12` |
+| `LIB-01232` | `ABSORB-C03-8` | `repo-main` | `docs/ui-surfaces.md` | 3,769 | `7607e34e8c70` | `C03.8`, `C03.12` |
