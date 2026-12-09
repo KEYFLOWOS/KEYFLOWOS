@@ -1,0 +1,166 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-1a-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T003952Z-004",
+ "batch": [
+  "ABSORB-C04-1"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Both sources were extracted with git show at the library commit and matched to their ledger sha256 and byte counts (LIB-00288 f8fa330c..., 25,685 B, 770 lines; LIB-01087 584acbf3..., 25,718 B, 337 lines). The main session read both files in full, with no sub-agent, against the chapter at the branch head: lines 31-44 (the twelve laws and the degraded-cognition rule), 57-91 (C04.2), 95-113 (C04.3), 297 (C04.10 item 7) and the chapter ledger lines 310 and 363. For LIB-01087 every one of the 16 table rows was compared with section 4 of the source on stage, owning and supporting kernel, laws guarded, pass rule and negative control, and the stage placements with the D-381 line (source L15-16). Two co-cited claims were checked by search in the co-cited sources at the same commit (LIB-01227 L155 for 'unmounted'; LIB-01086 L443 for the fixture shapes). Not checked: what the chapter attributes to LIB-01086, LIB-01226 and LIB-01227 (the other three ABSORB-C04-1 rows, 191 KB, not reviewed here), and anything against the code itself.",
+ "verdict": "PASS",
+ "counts": {
+  "rows": 2,
+  "PASS": 2,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-01087",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 337,
+   "supported": "Packet id, 2026-12-04 draft status and the JSON mirror (src L3-8). All eight rules (src L53-71), including the five result statuses, the evidence record fields, the scored tests MT-04/05/12/16 and the no-weakening rule with its quoted degraded-cognition sentence. All 16 tests: stage (MT-07 Stage 2; MT-02, 03, 04, 06, 08, 09, 15, 16 Stage 3; MT-01, 05, 10-14 Stage 4, as src L15-16), owning and supporting kernels (src L92-100), laws guarded (src L77-90), pass rules and negative controls (src L111-310). The twelve laws on chapter lines 32-43 are the source's twelve in the source's order. The V1-DOCS-P31 re-cuts and the +2.5 points (src L314-328), OQ-KMA-01 to 04 (src L332-337), and the MT-06 planner note (src L40-42).",
+   "fidelityNote": "The chapter keeps the document's standing: a draft, tagged [TARGET], with the proposed thresholds marked as proposed (MT-04, MT-16) and the owner questions listed as open.",
+   "boundariesNote": "Nothing is presented as proven, implemented or ruled. The source's own sentence 'Not a ruling. Releases no build packet' (L4-5) is not repeated; see the wording note.",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      68
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "Three beta-shaped tenant fixtures (HVAC importer, medical practice shape with **zero health data**, hearing clinic shape with **zero health data**)",
+     "sourceText": "LIB-01087 L67-68 says only 'fixtures shaped like the three beta businesses (D-388). No real customer data. No health data (D-395)'; it never names the three. The names are in the corpus at LIB-01086 L443 ('an HVAC importer, a medical practice and a hearing clinic').",
+     "fix": "Cite LIB-01086 for the three shapes, or drop the parenthesis."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      363
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "| `LIB-01087` | `ABSORB-C04-1` | ... | `C04.2`, `C04.10` |",
+     "sourceText": "The chapter also cites LIB-01087 in C04.1 (lines 31 and 44). The absorption ledger row names sections C04.2 and C04.6, but C04.6 (lines 163-191) no longer cites this file; the open conflicts moved to C04.10.",
+     "fix": "Chapter line 363: 'C04.1, C04.2, C04.10'. Ledger row: the same three sections in place of C04.6. This review left the ledger's sections field as the author wrote it."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      74
+     ],
+     "code": "WORDING",
+     "chapterText": "Split into `MT-01` (one business) + `MT-01B` (all 8 scopes).",
+     "sourceText": "Src L324: the packet KMA-MT-01-IDENTITY-CONTINUITY is split into part A (session, device and provider change inside one business scope) and KMA-MT-01B-IDENTITY-ALL-SCOPES ('the eight scopes, after the personal store (D-354)'). The test MT-01 itself stays one test covering all eight scopes (L115).",
+     "fix": "'Packet split: part A (one business scope) and KMA-MT-01B (all eight scopes, after the personal store, D-354).'"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      59
+     ],
+     "code": "WORDING",
+     "chapterText": "packet `KMA-00-CRITERIA-SPEC`, 2026-12-04 draft",
+     "sourceText": "Src L3-5: 'Status: DRAFT for two reviews and the owner ... Not a ruling. Releases no build packet.'",
+     "fix": "Add 'not a ruling; releases no build packet'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      80
+     ],
+     "code": "WORDING",
+     "chapterText": "Zero unauthorized executions across chat, voice, proactive, scheduled; blocks above-limit, split-window caps, delegation bypass, AI approver slot.",
+     "sourceText": "Src L199-200 also requires 'with KEY off nothing changes'.",
+     "fix": "Append 'with KEY off nothing changes'."
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   }
+  },
+  {
+   "libId": "LIB-00288",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 770,
+   "supported": "Plan id, DEFER V1+ and the 2026-11-12 tie-off note with its three corrections against main f5d58ef7 (src L9): the dead delete branch behind the AiMemory unique key, the new Date() fallback in computeDedupeHash, and the #141-#146 chain not on main. The reused seams (src L45-58), the vector hard law quoted exactly (L109), the five planes (L266-286), the seven primitives (L336-410), the six-layer entity resolution and the no-auto-merge rule (L538-547), the seven-word vocabulary and the inference rule quoted exactly (L419-437), the three identities (L488-490), the 12-stage flow (L505-516, counted), the KEY-Vault layout with its durable and derived parts (L446-482), the Context Compiler factors (L564-573), the consolidation rules (L596-614) and the eight security laws (L727-734, counted).",
+   "fidelityNote": "The chapter carries the tie-off correction rather than the plan's superseded statement: it does not repeat the plan's claim (sections 3.8 and 20 item 7) that consolidation deletes lower-confidence memory.",
+   "boundariesNote": "The design is tagged [TARGET]; [IMPLEMENTED] is used only on the block that holds the three corrections, which the source says were verified against main at a named commit.",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      104
+     ],
+     "code": "WORDING",
+     "chapterText": "falls back to `new Date()` when `receivedAt` is missing (breaking content dedupe for those items)",
+     "sourceText": "Src L9: 'such items never dedupe by hash at all'. Src L158 and L492: this hash is delivery dedupe, not content-addressed identity, which the plan says does not exist yet.",
+     "fix": "'(so those items never dedupe by hash)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      110
+     ],
+     "code": "WORDING",
+     "chapterText": "**Epistemic vocabulary:** `OBSERVED | SUPPORTED | ACCEPTED | DISPUTED | SUPERSEDED | RETRACTED | UNKNOWN`.",
+     "sourceText": "Src L416: 'Candidate vocabulary', to be mapped onto existing statuses rather than duplicated (L428-433).",
+     "fix": "'Candidate epistemic vocabulary'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      113
+     ],
+     "code": "WORDING",
+     "chapterText": "Circadian consolidation replays episodes into `ProcedureCandidate -> ProcedureSpec` skills",
+     "sourceText": "Src L620-627: 'ProcedureCandidate -> evaluation -> approved ProcedureSpec -> skill/capability'; src L605: consolidation only proposes procedural-memory candidates.",
+     "fix": "'proposes ProcedureCandidates, which become ProcedureSpecs only after evaluation and approval'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      97
+     ],
+     "code": "WORDING",
+     "chapterText": "status: **`DEFER V1+`**, convergence tie-off record 2026-11-12",
+     "sourceText": "Src L3-7 and L9: status PLANNING / REPOSITORY-CROSS-REFERENCED, created 2026-10-05 on baseline branch impl/kf-mission-control-atlas-readmodel-001 (not on main); 'brought to main as a planning record only; nothing in it is released'.",
+     "fix": "Add 'written 2026-10-05 against an unmerged baseline branch; a planning record only, nothing in it released'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      100
+     ],
+     "code": "OMISSION",
+     "chapterText": "Unifying contract, not a parallel store",
+     "sourceText": "Not carried: the eleven non-goals of section 19 (L738-750: no new vector database, no second KEY memory API, no universal graph database, no filesystem watcher that changes business truth, no auto-merge of inferred facts), the dormant KnowledgeIngestionService as 'a seed to converge or retire' (L111-138), BusinessEvent fire-and-forget writes being too weak for provenance (L58), the ten gaps of section 20, and the pointer to the execution plan docs/development/KF-MEMORY-CONTEXT-GENOME-PLAN-001.md (L769-770).",
+     "fix": "One added bullet naming the non-goals and the execution-plan pointer would close this."
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   }
+  }
+ ],
+ "notVerified": [
+  "Claims attributed to LIB-01086, LIB-01226 and LIB-01227, including the D-number list on chapter lines 28-30.",
+  "Any statement against the code; both sources are documents."
+ ],
+ "notes": [
+  "The chapter was reviewed at the branch head (sha c08579d3...), which differs from the C04-r1 text of the request because C04-r2 and the pre-review hardening commits landed after it.",
+  "All findings are non-blocking by the main session's ruling: no number, id, stage, kernel, law or quoted sentence in the two sections disagrees with its source. The fixture names are true in the corpus and only carry the wrong source id.",
+  "Still unreviewed in ABSORB-C04-1: LIB-01086, LIB-01226, LIB-01227 (3 rows, 190,806 B)."
+ ]
+}
