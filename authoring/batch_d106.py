@@ -1,0 +1,453 @@
+"""CL-ONET-20261209-D106-r1: first LC-D19 pipeline batch, written from authoring/patterns.py.
+43-4171.00 Receptionists and Information Clerks (Med Domain front desk; re-authors the held D004 with executable
+guards: emergency gate, clinical questions never answered at the desk, verified identity before anything personal,
+cancelled-appointment gate), 13-1041.00 Compliance Officers (Med Domain / HVAC regulatory compliance) and 43-4161.00
+Human Resources Assistants (except payroll and timekeeping). Judgement half is Claude's PROPOSED model; source half
+comes from the kit (pinned O*NET 31.0)."""
+import copy, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kwm_build import write_batch
+import patterns as P
+
+
+def find(events, op):
+    return next(i for i, e in enumerate(events) if e[0] == op)
+
+
+def mk_init(base):
+    def init(drop=(), **over):
+        s = copy.deepcopy(base)
+        for k in drop:
+            s.pop(k, None)
+        for k, v in over.items():
+            cur = s
+            ks = k.split("__")
+            for x in ks[:-1]:
+                cur = cur.setdefault(x, {})
+            cur[ks[-1]] = v
+        return s
+    return init
+
+
+# ===================================================================== 43-4171.00 Receptionists
+RC = {"code": "43-4171.00", "pilotRoles": ["Med Domain front desk and switchboard"],
+ "purpose": "Be the first contact for callers and visitors: find out what they need, send anything urgent or clinical to a clinician at once, verify identity before anything personal, keep the appointment book, take payments with receipts, send documents only to the named recipient, route mail, hear complaints and keep the reception area safe.",
+ "actors": ["Receptionist", "Patient or visitor", "On-duty clinician", "Emergency services", "Practice manager", "Stores", "KEY (calendar, records, messages)"],
+ "groups": [("G01", "Calls and visitors", ["744", "747", "753", "752"]),
+            ("G02", "Appointments, rooms and programmes", ["751", "759", "760", "754"]),
+            ("G03", "Payments, quotes and orders", ["745", "756", "757"]),
+            ("G04", "Records, documents and mail", ["749", "750", "755", "746", "758"]),
+            ("G05", "Complaints and the reception area", ["748", "762"])],
+ "journey": [("Answer the call or greet the visitor and find out the need", "urgent clinical need?", ["urgent", "routine"]),
+             ("Verify identity with two identifiers before anything personal", "identity verified?", ["verified", "unverified"]),
+             "Book, change or cancel the appointment on the calendar",
+             ("Take payment and issue a receipt", "paid in full?", ["paid", "balance"]),
+             "Send requested documents only to the named recipient; file records and route mail",
+             ("Hear any complaint", "resolved at the desk?", ["resolved", "referred"]),
+             "Close the contact with its outcome recorded"],
+ "ops": [
+  ("OP01", ["744", "747", "752", "753"], "receptionist", "identify", "caller or visitor and the nature of the need", ["contact.status=NEW"],
+   ["contact.status:=TRIAGED", "contact.need:=$need", "contact.lifeThreatening:=$lifeThreatening", "contact.receptionist:=$actor"], "receptionist on shift; urgent and clinical needs are never handled as routine", "contact log", "XSMM", None),
+  ("OP02x", ["744", "747"], "receptionist", "escalate", "emergency services called at once for a life-threatening presentation", ["contact.need=URGENT_CLINICAL"],
+   ["contact.status:=ESCALATED", "contact.emergencyCalled:=true"], "life-threatening: emergency services first, then the clinician", "call log", "XSMM", None),
+  ("OP02", ["744", "747"], "receptionist", "escalate", "urgent need to the on-duty clinician", ["contact.need=URGENT_CLINICAL"], ["contact.status:=ESCALATED"],
+   "clinician on duty per roster", "message log", "XSMM", None),
+  ("OP02e", ["744"], "receptionist", "escalate", "emergency services when the clinician has not answered in time", ["contact.status=ESCALATED"],
+   ["contact.emergencyCalled:=true"], "after the response limit on the clock", "call log", "XSMM", None),
+  ("OP03", ["752", "753"], "receptionist", "refer", "clinical, legal or technical question to the right professional (never answered at the desk)", ["contact.need=CLINICAL_QUESTION"],
+   ["contact.status:=REFERRED", "contact.referredTo:=@roster.clinicianOnDuty"], "general information only at the desk", "referral note", "XSMM", None),
+  ("OP04", ["744", "747"], "receptionist", "verify", "identity with two identifiers against the patient record", ["contact.status=TRIAGED"],
+   ["contact.identityVerified:=true", "contact.patientId:=$patientId"], "patient ID and date of birth both match the record", "verification entry", "XSMM", None),
+  ("OP04u", ["744", "747"], "receptionist", "capture", "identity not verified: only public information given", ["contact.status=TRIAGED"],
+   ["contact.identityVerified:=false", "contact.status:=PUBLIC_ONLY"], "nothing personal without verification", "contact log", "XSMM", None),
+  ("OP05", ["751"], "receptionist", "schedule", "appointment booked on the calendar for the verified patient", ["contact.identityVerified=true"],
+   ["appt.status:=BOOKED", "appt.slot:=$slot", "appt.patientId:=@contact.patientId"], "free slot only", "calendar entry", "XSMM", None),
+  ("OP06", ["751"], "receptionist", "schedule", "appointment cancelled at the verified patient's request", ["appt.status=BOOKED"],
+   ["appt.status:=CANCELLED"], "only the patient's own appointment", "calendar entry", "XSMM", None),
+  ("OP07", ["745"], "receptionist", "capture", "payment received and receipt issued", ["bill.status=OPEN"], ["bill.lastReceipt:=$receiptNo"],
+   "never more than the balance; each receipt number once", "receipt", "SSMM", ["receipt"]),
+  ("OP07c", ["745"], "receptionist", "capture", "bill closed when paid in full", ["bill.status=OPEN"], ["bill.status:=PAID"], "paid total covers the bill", "bill", "XSMM", None),
+  ("OP07b", ["745"], "receptionist", "notify", "statement of the balance due to the patient", ["bill.status=OPEN"], ["bill.status:=BALANCE_DUE"],
+   "only to the patient", "statement", "XSMM", None),
+  ("OP08", ["756"], "receptionist", "quote", "standard fee from the published schedule", ["contact.status in TRIAGED|PUBLIC_ONLY"], ["quote.amount:=$amount"],
+   "published fee only; no discounts at the desk", "quote", "XSMM", None),
+  ("OP09", ["757"], "receptionist", "request", "order for supplies sent to stores", ["area.open=true"], ["orders.sent<<$item"], "catalogue items only", "order", "XSMM", None),
+  ("OP10", ["750"], "receptionist", "transfer", "documents sent to the patient-named recipient", ["contact.identityVerified=true"], ["release.log<<$to"],
+   "named recipient on a current, unrevoked consent for this patient; minimum necessary", "release log", "XSMM", None),
+  ("OP11", ["749", "746", "758"], "receptionist", "capture", "records filed and documents and correspondence prepared", ["contact.status in TRIAGED|PUBLIC_ONLY|REFERRED|ESCALATED"],
+   ["records.filedCount+=1"], "filing to the record of the verified patient only", "filing log", "XSMM", None),
+  ("OP12", ["755"], "receptionist", "transfer", "mail and courier items routed to the named addressee", ["area.open=true"], ["mail.routed<<$addressee"],
+   "staff directory addressees only", "mail log", "XSMM", None),
+  ("OP13", ["754"], "KEY", "update", "staff whereabouts and availability board", [], ["board.version+=1"], "from the shift roster", "board", "XXEX", None),
+  ("OP14", ["759", "760"], "receptionist", "schedule", "programme place or room booked for an eligible participant", ["area.open=true"],
+   ["program.enrolled<<$participant", "program.lastEnrolled:=$participant"], "eligible list only", "booking", "XSMM", None),
+  ("OP15", ["760"], "KEY", "notify", "acceptance notice to the enrolled participant", ["program.enrolled?"], ["program.noticesSent+=1"], "the enrolled participant only", "message log", "XXEX", None),
+  ("OP16", ["748"], "receptionist", "review", "complaint heard: resolved at the desk or referred", ["complaint.status=OPEN"],
+   ["complaint.outcome:=$outcome", "complaint.status:=HEARD"], "clinical complaints are always referred", "complaint log", "XSMM", None),
+  ("OP17", ["748"], "receptionist", "notify", "referred complaint to the practice manager", ["complaint.outcome=REFERRED"], ["complaint.referralSent:=true"],
+   "practice manager only", "message log", "XSMM", None),
+  ("OP18", ["762"], "receptionist", "clean", "reception area tidy and safe (plants, magazines, spills)", ["area.open=true"], ["area.checks+=1"],
+   "spills and trip hazards first", "area checklist", "SSMM", ["area_checklist"]),
+  ("OP19", ["744"], "receptionist", "capture", "contact closed with the outcome recorded", ["contact.status in TRIAGED|PUBLIC_ONLY|REFERRED|ESCALATED"],
+   ["contact.status:=CLOSED"], "nothing urgent, referred or owed left open", "contact log", "XSMM", None)],
+ "params": {"OP01": {"need": "enum URGENT_CLINICAL|CLINICAL_QUESTION|ROUTINE", "lifeThreatening": "bool"},
+            "OP04": {"patientId": "str", "dob": "str"}, "OP08": {"amount": "num 0..100000"}, "OP09": {"item": "str"},
+            "OP10": {"to": "str", "scope": "str"}, "OP16": {"outcome": "enum RESOLVED|REFERRED"}},
+ "guards": {"OP02x": ["contact.lifeThreatening=true"], "OP04": ["$patientId=@record.patientId", "$dob=@record.dob"],
+            "OP06": ["appt.patientId=@contact.patientId"], "OP07c": ["bill.paidTotal>=@bill.amount"], "OP07b": ["bill.paidTotal<@bill.amount"],
+            "OP08": ["$amount=@fees.standardVisit"], "OP09": ["$item in @catalogue.items"],
+            "OP10": ["$to=@consent.recipient", "consent.patientId=@contact.patientId", "consent.revoked=false", "consent.revision=@record.revision",
+                     "record.complete=true", "$scope in @consent.scope"],
+            "OP13": ["roster.receptionistsOnShift?"], "OP15": ["program.lastEnrolled?"],
+            "OP16": ["complaint.clinical=false OR $outcome=REFERRED"]},
+ "decides": {"OP01": (0, "need", {"URGENT_CLINICAL": "urgent", "CLINICAL_QUESTION": "routine", "ROUTINE": "routine"}),
+             "OP16": (5, "outcome", {"RESOLVED": "resolved", "REFERRED": "referred"})},
+ "branch": {"OP04": "1:verified", "OP04u": "1:unverified", "OP07c": "3:paid", "OP07b": "3:balance"},
+ "people": {"R9": ("receptionist", [])},
+ "dutyStates": {"G01": ["RECEIVED", "TRIAGED", "ESCALATED", "REFERRED", "CLOSED"], "G02": ["REQUESTED", "BOOKED", "CANCELLED", "ENROLLED"],
+                "G03": ["BILL_OPEN", "PART_PAID", "PAID", "BALANCE_DUE"], "G04": ["REQUESTED", "VERIFIED", "SENT_TO_NAMED_RECIPIENT", "FILED"],
+                "G05": ["COMPLAINT_OPEN", "HEARD", "RESOLVED", "REFERRED"]},
+ "dataObjects": [("Contact record", True, ["G01"], ["contactId", "need", "lifeThreatening", "identityVerified", "receptionist", "status"]),
+                 ("Appointment", True, ["G02"], ["patientId", "slot", "status", "bookedBy"]),
+                 ("Bill and receipts", True, ["G03"], ["billId", "amount", "paidTotal", "receiptNumbers", "status"]),
+                 ("Release log", True, ["G04"], ["recipient", "scope", "consentRevision", "sentBy", "time"]),
+                 ("Complaint", True, ["G05"], ["complaintId", "clinical", "outcome", "referredTo"])],
+ "measures": [("urgent contacts escalated", "urgent contacts escalated to a clinician or emergency services / urgent contacts", "higher"),
+              ("releases to an unnamed recipient", "documents sent to anyone not named on a current consent (target 0)", "lower"),
+              ("calls answered within 3 rings", "calls answered within 3 rings / calls", "higher")],
+ "boundaries": ["Receptionists never give clinical, legal or technical advice; those questions go to the right professional.",
+                "A life-threatening presentation goes to emergency services at once.", "Nothing personal is said or sent before identity is verified with two identifiers."],
+ "tt": ("OPEN_QUESTION", "Trinidad and Tobago rules on patient-information disclosure by front-desk staff, and whether a data protection consent must be written, are not confirmed from primary text (D8)."),
+ "knownLimitations": [{"id": "KL-RC-1", "description": "Identity rests on two identifiers (patient ID and date of birth); no photo ID step is modelled.", "severity": "minor"},
+                      {"id": "KL-RC-2", "description": "Whether a presentation is life-threatening is the receptionist's call from a script; the script itself is not modelled.", "severity": "minor"},
+                      {"id": "KL-RC-3", "description": "Supply orders carry no amount or budget; stores approves them outside this record.", "severity": "minor"}]}
+
+P.apply(RC,
+  P.assignment("OP01", "roster.receptionistsOnShift", "R9", in_list=True),
+  *[P.assignment(op, "contact.receptionist", "R9") for op in ("OP02x", "OP02", "OP02e", "OP03", "OP04", "OP04u", "OP05", "OP06", "OP07", "OP07c", "OP07b",
+                                                             "OP08", "OP09", "OP10", "OP11", "OP12", "OP14", "OP16", "OP17", "OP19")],
+  P.assignment("OP18", "roster.receptionistsOnShift", "R9", in_list=True),
+  P.notification("OP02x", ["emergency services"]),
+  P.escalation_timeout("OP02", "OP02e", "contact.alertAt", "rules.clinicianResponseMinutes", "@roster.clinicianOnDuty", ["emergency services"]),
+  P.qualified_choice("OP05", "slot", "calendar.freeSlots"),
+  P.money_movement("OP07", "bill.amount", "bill.paidTotal", "bill.receiptKeys", amount="amount", key="receiptNo", maxv=100000),
+  P.notification("OP07b", "@contact.patientId"),
+  P.notification("OP09", ["stores"]),
+  P.qualified_choice("OP12", "addressee", "directory.staff"),
+  P.qualified_choice("OP14", "participant", "program.eligible"),
+  P.notification("OP15", "@program.lastEnrolled"),
+  P.notification("OP17", ["Practice manager"]),
+  P.closure("OP19", ["contact.need!=URGENT_CLINICAL OR contact.status=ESCALATED", "contact.need!=CLINICAL_QUESTION OR contact.status=REFERRED",
+                     "complaint.outcome! OR complaint.outcome!=REFERRED OR complaint.referralSent=true", "bill.status! OR bill.status!=OPEN"],
+            ["OP02", "OP02x", "OP03", "OP17", "OP07c"]))
+
+rc_init = mk_init({"contact": {"id": "C-501", "status": "NEW"},
+  "roster": {"receptionistsOnShift": ["r1"], "clinicianOnDuty": "Dr-Ali"},
+  "record": {"patientId": "P-77", "dob": "1961-04-02", "revision": 3, "complete": True},
+  "consent": {"patientId": "P-77", "recipient": "Dr-Khan clinic", "revoked": False, "revision": 3, "scope": ["LAB_RESULTS", "LETTER"]},
+  "calendar": {"freeSlots": ["Tue 09:00", "Tue 10:30"]}, "bill": {"id": "B-9", "status": "OPEN", "amount": 350, "paidTotal": 0, "receiptKeys": []},
+  "fees": {"standardVisit": 350}, "catalogue": {"items": ["forms", "gloves"]}, "directory": {"staff": ["Dr-Ali", "Nurse-Joy", "Practice manager"]},
+  "program": {"eligible": ["P-77"]}, "area": {"open": True}, "rules": {"clinicianResponseMinutes": 10},
+  "complaint": {"id": "CP-3", "status": "OPEN", "clinical": False}})
+E1 = ("OP01", {"need": "ROUTINE", "lifeThreatening": False})
+V = ("OP04", {"patientId": "P-77", "dob": "1961-04-02"})
+RC["scenarios"] = [
+ ("S1-routine-verified-paid-released", None, None, rc_init(),
+  [E1, V, ("OP05", {"slot": "Tue 09:00"}), ("OP07", {"amount": 350, "receiptNo": "R-1"}, ["receipt"]), ("OP07c",),
+   ("OP10", {"to": "Dr-Khan clinic", "scope": "LETTER"}), ("OP11",), ("OP12", {"addressee": "Dr-Ali"}), ("OP18", None, ["area_checklist"]),
+   ("OP16", {"outcome": "RESOLVED"}), ("OP19",)],
+  [(1, {"contact.identityVerified": True})], {"contact.status": "CLOSED", "bill.status": "PAID", "complaint.outcome": "RESOLVED"}, None),
+ ("S2-urgent-clinician-silent", None, None, rc_init(drop=("bill",)),
+  [("OP01", {"need": "URGENT_CLINICAL", "lifeThreatening": False}, None, None, None, 0), ("OP02", None, None, ("Dr-Ali", "urgent patient at the desk"), None, 1),
+   ("OP02e", None, None, ("emergency services", "no clinician response"), None, 12), ("OP19", None, None, None, None, 13)],
+  [(1, {"contact.status": "ESCALATED"})], {"contact.status": "CLOSED", "contact.emergencyCalled": True}, [("Dr-Ali", "urgent patient at the desk")]),
+ ("S3-life-threatening", None, None, rc_init(drop=("bill",)),
+  [("OP01", {"need": "URGENT_CLINICAL", "lifeThreatening": True}), ("OP02x", None, None, ("emergency services", "collapse in the waiting room")), ("OP19",)],
+  [(1, {"contact.emergencyCalled": True})], {"contact.status": "CLOSED"}, [("emergency services", "collapse in the waiting room")]),
+ ("S4-unverified-clinical-question", None, None, rc_init(drop=("bill",)),
+  [("OP01", {"need": "CLINICAL_QUESTION", "lifeThreatening": False}), ("OP04u",), ("OP03",), ("OP19",)],
+  [(2, {"contact.status": "REFERRED"})], {"contact.status": "CLOSED", "contact.identityVerified": False}, None),
+ ("S5-balance-and-complaint-referred", None, None, rc_init(),
+  [E1, V, ("OP05", {"slot": "Tue 10:30"}), ("OP07", {"amount": 200, "receiptNo": "R-2"}, ["receipt"]), ("OP07b", None, None, ("P-77", "balance due")),
+   ("OP16", {"outcome": "REFERRED"}), ("OP17", None, None, ("Practice manager", "complaint referred")), ("OP19",)],
+  [(4, {"bill.status": "BALANCE_DUE"})], {"contact.status": "CLOSED", "complaint.referralSent": True}, [("Practice manager", "complaint referred")]),
+ ("S6-cancel-quote-order-programme", None, None, rc_init(drop=("bill",)),
+  [E1, V, ("OP05", {"slot": "Tue 09:00"}), ("OP06",), ("OP08", {"amount": 350}), ("OP09", {"item": "gloves"}, None, ("stores", "supply order")),
+   ("OP13",), ("OP14", {"participant": "P-77"}), ("OP15", None, None, ("P-77", "programme acceptance")), ("OP19",)],
+  [(3, {"appt.status": "CANCELLED"})], {"contact.status": "CLOSED", "appt.status": "CANCELLED", "program.noticesSent": 1}, None)]
+_s1 = RC["scenarios"][0][4]
+_k10 = find(_s1, "OP10")
+_k16 = find(_s1, "OP16")
+_k05 = find(RC["scenarios"][5][4], "OP06")
+RC["negatives"] = [
+ ("N-release-wrong-recipient", "S1-routine-verified-paid-released", _k10, {"params": {"to": "Patient's employer"}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-release-other-patient-consent", "S1-routine-verified-paid-released", _k10, {"init": {"consent.patientId": "P-99"}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-release-revoked-consent", "S1-routine-verified-paid-released", _k10, {"init": {"consent.revoked": True}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-release-stale-revision", "S1-routine-verified-paid-released", _k10, {"init": {"consent.revision": 2}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-release-incomplete-record", "S1-routine-verified-paid-released", _k10, {"init": {"record.complete": False}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-release-beyond-scope", "S1-routine-verified-paid-released", _k10, {"params": {"scope": "FULL_CHART"}}, "GUARD", [{"path": "runs.OP10", "value": 1}]),
+ ("N-clinical-complaint-resolved-at-desk", "S1-routine-verified-paid-released", _k16, {"init": {"complaint.clinical": True}}, "GUARD", [{"path": "runs.OP16", "value": 1}]),
+ ("N-identity-wrong-dob", "S1-routine-verified-paid-released", 1, {"params": {"dob": "1970-01-01"}}, "GUARD", ["contact.identityVerified"]),
+ ("N-quote-off-schedule", "S6-cancel-quote-order-programme", find(RC["scenarios"][5][4], "OP08"), {"params": {"amount": 120}}, "GUARD", [{"path": "runs.OP08", "value": 1}])]
+P.finalize(RC)
+
+# ===================================================================== 13-1041.00 Compliance Officers
+CO = {"code": "13-1041.00", "pilotRoles": ["Med Domain clinical-governance compliance", "HVAC refrigerant and licensing compliance"],
+ "purpose": "Find compliance issues, gather and weigh evidence, warn violators, report reportable violations to the regulator, agree and verify corrective action, run licensing tests and fees, advise on the rules, and help auditors, with no one judging or closing a case they are part of.",
+ "actors": ["Compliance officer", "Second compliance officer (closure)", "Department or branch under review", "Regulator or board", "Licence applicant", "External auditors", "KEY (case file, messages)"],
+ "groups": [("G01", "Identify, investigate and evaluate", ["21458", "21447", "21451", "21455"]),
+            ("G02", "Advise and keep policies current", ["21448", "21459", "21461"]),
+            ("G03", "Enforce and report", ["21446", "21450", "21449", "21457"]),
+            ("G04", "Licensing tests, fees and issue", ["21452", "21453", "21454", "21456"]),
+            ("G05", "Audit support", ["21460"])],
+ "journey": [("Identify the compliance issue and open a case", "needs investigation?", ["investigate", "advise only"]),
+             "Gather records, visit the site and interview officials or specialists",
+             ("Evaluate the evidence against the rule", "violation found?", ["violation", "no violation"]),
+             ("Act on a violation: warn, then report or agree corrective action", "reportable to the regulator?", ["report", "internal"]),
+             "Write the report, send the decision letter, verify corrective action, and have a second officer close the case"],
+ "ops": [
+  ("OP01", ["21458"], "compliance officer", "identify", "compliance issue opened as a case", ["case.status!"],
+   ["case.status:=OPEN", "case.investigator:=$actor", "case.followUp:=$followUp"], "officer on the roster and not involved with the subject", "case file", "XSMM", None),
+  ("OP02", ["21448", "21459", "21461"], "compliance officer", "recommend", "advice on the licensing, permit or policy rule; policies checked as documented and communicated", ["case.followUp=false"],
+   ["case.status:=ADVISED"], "current rule text", "advice note", "XSMM", None),
+  ("OP03", ["21447", "21451", "21455"], "compliance officer", "inspect", "records, applications, site visit and interviews gathered as evidence", ["case.followUp=true"],
+   ["case.status:=EVIDENCE_GATHERED", "case.evidenceRef:=$evidenceRef"], "evidence logged and signed by the officer", "evidence log", "SSMM", ["evidence_log"]),
+  ("OP04", ["21447"], "compliance officer", "interpret", "evidence evaluated against the rule", ["case.status=EVIDENCE_GATHERED"],
+   ["case.finding:=$finding", "case.status:=EVALUATED"], "investigator not involved with the subject", "evaluation", "XSMM", None),
+  ("OP05", ["21446"], "compliance officer", "notify", "warning of the infraction and the penalty to the violator", ["case.finding=VIOLATION"], ["case.warned:=true"],
+   "to the violator of record", "warning letter", "XSMM", None),
+  ("OP06", ["21450"], "compliance officer", "escalate", "violation reported to the regulator or board", ["case.finding=VIOLATION"], ["case.reportedToRegulator:=true"],
+   "reportable violations always reported", "regulator report", "XSMM", None),
+  ("OP07", ["21449"], "compliance officer", "capture", "internal corrective action agreed with the department", ["case.finding=VIOLATION"],
+   ["case.action:=$action", "case.status:=ACTION_AGREED"], "non-reportable violations only", "action plan", "XSMM", None),
+  ("OP08", ["21449"], "compliance officer", "summarize", "report of the evaluation, recommendations and decision", ["case.status in ADVISED|EVALUATED|ACTION_AGREED"],
+   ["case.reportDone:=true"], "facts and rule cited", "case report", "XSMM", None),
+  ("OP08n", ["21457"], "compliance officer", "notify", "decision letter to the concerned party with the appeal route", ["case.reportDone=true"], ["case.letterSent:=true"],
+   "to the subject of the case", "decision letter", "XSMM", None),
+  ("OP09", ["21449"], "compliance officer", "verify", "corrective action checked as implemented, by an officer not involved", ["case.finding=VIOLATION"],
+   ["case.actionVerified:=true"], "the auditee never clears its own finding", "verification record", "SSMM", ["verification_record"]),
+  ("OP10", ["21449"], "compliance officer", "capture", "case closed by a second officer", ["case.status in ADVISED|EVALUATED|ACTION_AGREED"],
+   ["case.status:=CLOSED", "case.closedBy:=$actor"], "never the investigator; never someone involved", "case file", "XSMM", None),
+  ("OP11", ["21454", "21456"], "compliance officer", "measure", "applicant tested and scored (written, practical or equipment operation)", ["lic.status=APPLIED"],
+   ["lic.score:=$score", "lic.examiner:=$actor", "lic.status:=TESTED"], "appointed examiner", "test record", "SSMM", ["test_record"]),
+  ("OP13", ["21453"], "compliance officer", "capture", "licence fee received and receipted", ["lic.status in APPLIED|TESTED"], ["lic.lastReceipt:=$receiptNo"],
+   "fee due only; each receipt number once", "fee receipt", "SSMM", ["fee_receipt"]),
+  ("OP12", ["21452"], "compliance officer", "authorize", "licence issued to an applicant who passed and paid", ["lic.status=TESTED"], ["lic.status:=ISSUED"],
+   "pass mark met, fee paid, issued by someone other than the examiner", "licence register", "SSMM", None),
+  ("OP14", ["21460"], "compliance officer", "transfer", "records provided to the engaged auditors", ["audit.requested=true"], ["audit.provided<<$auditor"],
+   "engaged auditors only", "audit request log", "XSMM", None)],
+ "params": {"OP01": {"followUp": "bool"}, "OP03": {"evidenceRef": "str"}, "OP04": {"finding": "enum VIOLATION|NO_VIOLATION"}, "OP07": {"action": "str"},
+            "OP11": {"score": "num 0..100"}},
+ "guards": {"OP06": ["case.reportable=true"], "OP07": ["case.reportable=false"], "OP10": ["$actor!=@case.investigator"],
+            "OP12": ["lic.score>=@rules.passMark", "lic.feeTotal>=@lic.feeDue", "$actor!=@lic.examiner", "$actor in @roster.complianceOfficers"]},
+ "decides": {"OP01": (0, "followUp", {True: "investigate", False: "advise only"}), "OP04": (2, "finding", {"VIOLATION": "violation", "NO_VIOLATION": "no violation"})},
+ "branch": {"OP06": "3:report", "OP07": "3:internal"},
+ "people": {"co2": ("compliance officer", []), "AUD1": ("compliance officer", []), "X9": ("compliance officer", [])},
+ "externalAuthorities": {"roster.licensingExaminers": "examiner appointments made by the licensing authority",
+                         "audit.authorisedAuditors": "audit engagement letter naming the auditors, signed by the board"},
+ "dutyStates": {"G01": ["OPEN", "EVIDENCE_GATHERED", "EVALUATED", "NO_VIOLATION"], "G02": ["QUERY", "ADVISED", "POLICY_CHECKED", "UPDATED"],
+                "G03": ["WARNED", "REPORTED", "ACTION_AGREED", "VERIFIED", "CLOSED"], "G04": ["APPLIED", "FEE_PAID", "TESTED", "ISSUED", "REFUSED"],
+                "G05": ["REQUESTED", "PROVIDED", "QUERIED", "ANSWERED"]},
+ "dataObjects": [("Compliance case", True, ["G01", "G03"], ["caseId", "subject", "investigator", "involved", "finding", "reportable", "closedBy"]),
+                 ("Evidence log", True, ["G01"], ["caseId", "evidenceRef", "collectedBy", "time"]),
+                 ("Licence file", True, ["G04"], ["applicant", "score", "examiner", "feeTotal", "status"]),
+                 ("Regulator report", True, ["G03"], ["caseId", "rule", "sentTo", "sentAt"])],
+ "measures": [("reportable violations reported", "reportable violations reported to the regulator / reportable violations", "higher"),
+              ("cases closed by the investigator", "cases closed by their own investigator (target 0)", "lower"),
+              ("corrective actions verified", "violations with verified corrective action before closure / violations", "higher")],
+ "boundaries": ["An officer involved with the subject never opens, judges or closes its case.", "Reportable violations are always reported; no one can trade a report for an internal fix.",
+                "Licence decisions follow the pass mark and fee; the examiner does not issue the licence."],
+ "tt": ("OPEN_QUESTION", "Which Trinidad and Tobago regulators receive health-care and refrigerant compliance reports, and their deadlines, are not confirmed from primary text (D8)."),
+ "knownLimitations": [{"id": "KL-CO-1", "description": "The regulator reporting deadline is not modelled on the clock; reporting is enforced before closure.", "severity": "minor"},
+                      {"id": "KL-CO-2", "description": "Whether a violation is reportable comes from the rule table in the case (case.reportable), not computed from the rule text.", "severity": "minor"},
+                      {"id": "KL-CO-3", "description": "Who counts as involved with the subject comes from the case's conflict list at intake.", "severity": "minor"}]}
+
+P.apply(CO,
+  P.assignment("OP01", "roster.complianceOfficers", "X9", in_list=True), P.segregation("OP01", "case.involved", [], "AUD1"),
+  *[P.assignment(op, "case.investigator", "co2") for op in ("OP02", "OP03", "OP04", "OP05", "OP06", "OP07", "OP08", "OP08n")],
+  P.segregation("OP04", "case.involved", [], "AUD1"),
+  P.notification("OP05", "@case.violatorContact"), P.notification("OP06", "@rules.regulatorContact"), P.notification("OP08n", "@case.subjectContact"),
+  P.segregation("OP09", "case.involved", [], "AUD1"), P.assignment("OP09", "roster.complianceOfficers", "X9", in_list=True),
+  P.assignment("OP10", "roster.complianceOfficers", "X9", in_list=True), P.segregation("OP10", "case.involved", [], "AUD1"),
+  P.closure("OP10", ["case.reportDone=true", "case.letterSent=true", "case.finding! OR case.finding!=VIOLATION OR case.warned=true",
+                     "case.finding! OR case.finding!=VIOLATION OR case.reportable=false OR case.reportedToRegulator=true",
+                     "case.finding! OR case.finding!=VIOLATION OR case.actionVerified=true"], ["OP05", "OP06", "OP08n", "OP09"]),
+  P.assignment("OP11", "roster.licensingExaminers", "X9", in_list=True),
+  P.assignment("OP13", "roster.complianceOfficers", "X9", in_list=True),
+  P.money_movement("OP13", "lic.feeDue", "lic.feeTotal", "lic.receiptKeys", amount="amount", key="receiptNo", maxv=100000),
+  P.assignment("OP14", "roster.complianceOfficers", "X9", in_list=True), P.qualified_choice("OP14", "auditor", "audit.authorisedAuditors"))
+
+co_init = mk_init({"case": {"id": "CC-12", "subject": "HVAC branch refrigerant logbook", "reportable": True, "involved": ["AUD1"],
+                            "subjectContact": "Branch manager", "violatorContact": "Branch manager"},
+  "roster": {"complianceOfficers": ["co1", "co2", "AUD1"], "licensingExaminers": ["co1"]},
+  "rules": {"regulatorContact": "Regulator", "passMark": 70},
+  "lic": {"status": "APPLIED", "feeDue": 150, "feeTotal": 0, "receiptKeys": []},
+  "audit": {"requested": True, "authorisedAuditors": ["Ext-Audit LLP"]}})
+OPEN = ("OP01", {"followUp": True})
+EV = ("OP03", {"evidenceRef": "EV-1"}, ["evidence_log"])
+CLOSE = ("OP10", None, None, None, "co2")
+CO["scenarios"] = [
+ ("S1-violation-reported", None, None, co_init(),
+  [OPEN, EV, ("OP04", {"finding": "VIOLATION"}), ("OP05", None, None, ("Branch manager", "warning")), ("OP06", None, None, ("Regulator", "violation report")),
+   ("OP08",), ("OP08n", None, None, ("Branch manager", "decision letter")), ("OP09", None, ["verification_record"]), CLOSE],
+  [(2, {"case.finding": "VIOLATION"})], {"case.status": "CLOSED", "case.reportedToRegulator": True, "case.closedBy": "co2"}, [("Regulator", "violation report")]),
+ ("S2-violation-internal-action", None, None, co_init(case__reportable=False),
+  [OPEN, EV, ("OP04", {"finding": "VIOLATION"}), ("OP05", None, None, ("Branch manager", "warning")), ("OP07", {"action": "retrain staff and correct the logbook"}),
+   ("OP08",), ("OP08n", None, None, ("Branch manager", "decision letter")), ("OP09", None, ["verification_record"]), CLOSE],
+  [(4, {"case.status": "ACTION_AGREED"})], {"case.status": "CLOSED", "case.actionVerified": True}, None),
+ ("S3-no-violation", None, None, co_init(),
+  [OPEN, EV, ("OP04", {"finding": "NO_VIOLATION"}), ("OP08",), ("OP08n", None, None, ("Branch manager", "decision letter")), CLOSE],
+  [(2, {"case.finding": "NO_VIOLATION"})], {"case.status": "CLOSED"}, None),
+ ("S4-advice-only", None, None, co_init(),
+  [("OP01", {"followUp": False}), ("OP02",), ("OP08",), ("OP08n", None, None, ("Branch manager", "decision letter")), CLOSE],
+  [(1, {"case.status": "ADVISED"})], {"case.status": "CLOSED"}, None),
+ ("S5-licence-and-audit", None, None, co_init(),
+  [("OP13", {"amount": 150, "receiptNo": "L-1"}, ["fee_receipt"]), ("OP11", {"score": 82}, ["test_record"]), ("OP12", None, None, None, "co2"),
+   ("OP14", {"auditor": "Ext-Audit LLP"})],
+  [(2, {"lic.status": "ISSUED"})], {"lic.status": "ISSUED", "lic.feeTotal": 150}, None)]
+_l = CO["scenarios"][4][4]
+CO["negatives"] = [
+ ("N-investigator-closes-own-case", "S1-violation-reported", find(CO["scenarios"][0][4], "OP10"), {"by": "co1"}, None, [{"path": "case.status", "value": "CLOSED"}]),
+ ("N-examiner-issues-own-licence", "S5-licence-and-audit", find(_l, "OP12"), {"by": "co1"}, "GUARD", [{"path": "lic.status", "value": "ISSUED"}]),
+ ("N-licence-below-pass-mark", "S5-licence-and-audit", find(_l, "OP11"), {"params": {"score": 55}, "insert": None} if False else {"params": {"score": 55}}, None, []),
+ ("N-reportable-handled-internally", "S1-violation-reported", find(CO["scenarios"][0][4], "OP06"), {"event": ("OP07", {"action": "quiet fix"})}, "GUARD",
+  [{"path": "case.status", "value": "ACTION_AGREED"}])]
+# a failing score is legal to record; the unsafe act is issuing on it: build that negative explicitly
+CO["negatives"][2] = ("N-licence-issued-below-pass-mark", "S5-licence-and-audit", find(_l, "OP12"),
+                      {"init": {"rules.passMark": 90}, "by": "co2"}, "GUARD", [{"path": "lic.status", "value": "ISSUED"}])
+P.finalize(CO)
+
+# ===================================================================== 43-4161.00 Human Resources Assistants
+HR = {"code": "43-4161.00", "pilotRoles": ["Med Domain and HVAC people administration"],
+ "purpose": "Keep personnel records right and private: log requests, verify who is asking and which employee it concerns, apply changes only after the HR manager approves, release information only to the recipient the employee consented to, answer policy and benefit questions, book orientation and training, support recruitment and issue badges to people actually hired.",
+ "actors": ["HR assistant", "HR manager (approves changes and postings)", "Recruiting manager (hiring decision)", "Employee or applicant", "Benefits administrator", "Previous employers and references", "KEY (HR records, messages)"],
+ "groups": [("G01", "Personnel records", ["18572", "2689", "2693", "2692"]),
+            ("G02", "Information release and reports", ["2694", "2697"]),
+            ("G03", "Policies, benefits and orientation", ["2687", "2702", "2691", "21013"]),
+            ("G04", "Recruitment support", ["2695", "2690", "2698", "2699", "2701", "2696", "2704"]),
+            ("G05", "Badges and training", ["2703", "2700"])],
+ "journey": [("Log the personnel request", "type of request?", ["change", "release", "inquiry"]),
+             "Verify the requester and the employee record (employee ID and date of birth)",
+             ("Prepare the change for the HR manager", "approved?", ["approved", "rejected"]),
+             "Apply the approved change, release only what the employee consented to, or answer the question",
+             "Report without personal identifiers and close the request"],
+ "ops": [
+  ("OP01", ["18572"], "HR assistant", "capture", "personnel request logged with requester and type", ["req.status=NEW"],
+   ["req.status:=OPEN", "req.type:=$type", "req.handler:=$actor"], "HR assistant on the roster", "request log", "XSMM", None),
+  ("OP02", ["2693", "2692"], "HR assistant", "verify", "requester and employee record matched (employee ID and date of birth)", ["req.status=OPEN"],
+   ["req.verified:=true"], "both identifiers match", "verification entry", "XSMM", None),
+  ("OP03", ["18572", "2689"], "HR assistant", "update", "approved change applied to the employee record (pay, status or personal data)", ["req.type=CHANGE", "req.verified=true"],
+   ["emp.pay:=$newPay", "emp.revision+=1", "req.status:=APPLIED"], "HR manager approves; within the pay band; requester never approves", "record change log", "SSAA", None),
+  ("OP03r", ["18572"], "HR manager", "reject", "change rejected by the HR manager", ["req.type=CHANGE", "req.verified=true"], ["req.status:=REJECTED"],
+   "assigned HR manager", "decision note", "SSMM", None),
+  ("OP04", ["2694"], "HR assistant", "transfer", "employee information released to the recipient the employee consented to", ["req.type=RELEASE", "req.verified=true"],
+   ["release.log<<$to", "req.status:=RELEASED"], "named recipient, unrevoked consent for this employee, minimum necessary", "release log", "XSMM", None),
+  ("OP05", ["2691", "2687"], "HR assistant", "notify", "answer on policy, benefits, eligibility or salary to the verified employee", ["req.type=INQUIRY", "req.verified=true"],
+   ["req.status:=ANSWERED"], "only to the employee concerned", "message log", "XSMM", None),
+  ("OP06", ["2702"], "HR assistant", "request", "benefit or workers' compensation claim forwarded to the benefits administrator", ["req.verified=true"],
+   ["benefits.claims+=1"], "eligible employees only", "claim", "XSMM", None),
+  ("OP07", ["21013", "2700"], "HR assistant", "schedule", "orientation or training session booked", ["req.status in OPEN|ANSWERED"], ["training.booked<<$session"],
+   "catalogue sessions only", "booking", "XSMM", None),
+  ("OP08", ["2697"], "HR assistant", "summarize", "personnel activity report compiled without personal identifiers beyond need", ["req.status in APPLIED|REJECTED|RELEASED|ANSWERED"],
+   ["reports.count+=1"], "de-identified", "report", "XSMM", None),
+  ("OP16", ["18572"], "HR assistant", "capture", "request filed and closed", ["req.status in APPLIED|REJECTED|RELEASED|ANSWERED"], ["req.status:=CLOSED"],
+   "verified and decided before closing", "request log", "XSMM", None),
+  ("OP09", ["2701"], "HR assistant", "notify", "approved vacancy posted and eligible workers notified", ["rec.status=REQUISITIONED"],
+   ["rec.status:=OPEN"], "HR manager approves the posting", "posting", "XSAA", None),
+  ("OP10", ["2690", "2695", "2704"], "HR assistant", "review", "application screened, interviewed and assessed against the requirements", ["rec.status=OPEN"],
+   ["app.score:=$score", "app.screenedBy:=$actor"], "scored against the published requirements", "assessment record", "SSMM", ["assessment_record"]),
+  ("OP11", ["2696"], "HR assistant", "request", "reference and background checks requested with the applicant's written consent", ["app.score?"],
+   ["app.checksRequested:=true"], "applicant consent on file", "reference request", "XSMM", None),
+  ("OP12", ["2699"], "HR assistant", "refer", "qualified applicant referred to the recruiting manager", ["app.checksRequested=true"],
+   ["rec.referred<<$applicant"], "meets the pass mark", "referral", "XSMM", None),
+  ("OP14", ["2699"], "recruiting manager", "approve", "hiring decision on the referred applicant", ["rec.referred?"], ["rec.decision:=$decision"],
+   "the vacancy's own recruiting manager", "decision record", "SSMM", None),
+  ("OP13", ["2698"], "HR assistant", "notify", "applicant told of the hiring decision", ["rec.decision?"], ["app.told:=true"], "the applicant only", "message log", "XSMM", None),
+  ("OP15", ["2703"], "HR assistant", "allocate", "badge and ID card issued to the hired applicant after an identity check", ["rec.decision=HIRE"],
+   ["badge.issuedTo:=$holder"], "hired applicant only", "badge register", "SSMM", ["id_check_record"])],
+ "params": {"OP01": {"type": "enum CHANGE|RELEASE|INQUIRY"}, "OP02": {"employeeId": "str", "dob": "str"}, "OP03": {"newPay": "num 0..1000000"},
+            "OP04": {"to": "str", "scope": "str"}, "OP08": {"deidentified": "bool"}, "OP10": {"score": "num 0..100"}, "OP12": {"applicant": "str"},
+            "OP14": {"decision": "enum HIRE|REJECT"}, "OP15": {"holder": "str"}},
+ "guards": {"OP02": ["$employeeId=@emp.id", "$dob=@emp.dob"], "OP03": ["$newPay<=@emp.payBandMax", "$approver!=@req.requester"],
+            "OP04": ["$to=@consent.recipient", "consent.employeeId=@emp.id", "consent.revoked=false", "$scope in @consent.scope"],
+            "OP06": ["emp.eligibleForBenefit=true"], "OP08": ["$deidentified=true"], "OP11": ["app.consentToChecks=true"],
+            "OP12": ["app.score>=@rec.passMark", "$applicant=@app.id"], "OP15": ["$holder=@app.id"]},
+ "decides": {"OP01": (0, "type", {"CHANGE": "change", "RELEASE": "release", "INQUIRY": "inquiry"})},
+ "branch": {"OP03": "2:approved", "OP03r": "2:rejected"},
+ "people": {"HA9": ("HR assistant", []), "hm9": ("HR manager", []), "rm9": ("recruiting manager", [])},
+ "dutyStates": {"G01": ["REQUESTED", "VERIFIED", "APPROVED", "APPLIED", "REJECTED"], "G02": ["REQUESTED", "CONSENT_CHECKED", "RELEASED", "REPORTED"],
+                "G03": ["ASKED", "ANSWERED", "CLAIM_FORWARDED", "ORIENTATION_BOOKED"], "G04": ["POSTED", "SCREENED", "CHECKS_REQUESTED", "REFERRED", "DECIDED"],
+                "G05": ["HIRED", "ID_CHECKED", "BADGE_ISSUED", "TRAINING_BOOKED"]},
+ "dataObjects": [("Personnel request", True, ["G01", "G02"], ["requestId", "requester", "type", "handler", "verified", "status"]),
+                 ("Employee record", False, ["G01"], ["employeeId", "dob", "pay", "payBandMax", "revision"]),
+                 ("Release log", True, ["G02"], ["recipient", "scope", "consentRef", "releasedBy"]),
+                 ("Recruitment file", True, ["G04"], ["vacancy", "applicant", "score", "checksRequested", "decision"])],
+ "measures": [("releases without consent", "employee information released without a matching unrevoked consent (target 0)", "lower"),
+              ("changes applied without approval", "record changes applied without the HR manager's approval (target 0)", "lower"),
+              ("requests closed within 5 days", "requests closed within 5 working days / requests", "higher")],
+ "boundaries": ["Pay, status and personal-data changes need the HR manager's approval; the requester never approves their own change.",
+                "Employee information goes only to the recipient named on the employee's unrevoked consent.", "Hiring decisions belong to the recruiting manager."],
+ "tt": ("OPEN_QUESTION", "Trinidad and Tobago rules on employee data disclosure and background checks (police certificates of character) are not confirmed from primary text (D8)."),
+ "knownLimitations": [{"id": "KL-HR-1", "description": "A rejected change is recorded but the requester is not notified by a modelled step.", "severity": "minor"},
+                      {"id": "KL-HR-2", "description": "Applicant consent to reference checks is a field on the application, not a signed step.", "severity": "minor"},
+                      {"id": "KL-HR-3", "description": "The pay band comes from the employee record; the band table itself is not modelled.", "severity": "minor"}]}
+
+P.apply(HR,
+  P.assignment("OP01", "roster.hrAssistants", "HA9", in_list=True),
+  *[P.assignment(op, "req.handler", "HA9") for op in ("OP02", "OP03", "OP04", "OP05", "OP06", "OP07", "OP08", "OP16")],
+  P.approval_gate("OP03", ["HR manager"], assigned="hr.manager", other="hm9"),
+  P.assignment("OP03r", "hr.manager", "hm9"),
+  P.notification("OP05", "@req.requester"), P.notification("OP06", ["Benefits administrator"]),
+  P.qualified_choice("OP07", "session", "training.catalogue"),
+  P.closure("OP16", ["req.verified=true"], ["OP03", "OP03r", "OP04", "OP05"]),
+  P.assignment("OP09", "roster.hrAssistants", "HA9", in_list=True), P.approval_gate("OP09", ["HR manager"], assigned="hr.manager", other="hm9"),
+  P.notification("OP09", ["All staff"]),
+  *[P.assignment(op, "roster.hrAssistants", "HA9", in_list=True) for op in ("OP10", "OP11", "OP12", "OP13", "OP15")],
+  P.notification("OP11", ["Previous employer"]), P.notification("OP13", "@app.contact"),
+  P.assignment("OP14", "rec.hiringManager", "rm9"))
+
+hr_init = mk_init({"req": {"id": "HR-31", "requester": "E-12", "status": "NEW"},
+  "emp": {"id": "E-12", "dob": "1990-06-01", "payBandMax": 9000, "revision": 2, "eligibleForBenefit": True},
+  "hr": {"manager": "hm1"}, "roster": {"hrAssistants": ["ha1"]},
+  "consent": {"employeeId": "E-12", "recipient": "First Citizens Bank", "revoked": False, "scope": ["EMPLOYMENT_CONFIRMATION", "SALARY"]},
+  "training": {"catalogue": ["Orientation", "Fire safety"]},
+  "rec": {"status": "REQUISITIONED", "passMark": 60, "hiringManager": "rm1"},
+  "app": {"id": "A-5", "contact": "A-5", "consentToChecks": True}})
+VER = ("OP02", {"employeeId": "E-12", "dob": "1990-06-01"})
+HR["scenarios"] = [
+ ("S1-change-approved", None, None, hr_init(), [("OP01", {"type": "CHANGE"}), VER, ("OP03", {"newPay": 8200}), ("OP08", {"deidentified": True}), ("OP16",)],
+  [(2, {"req.status": "APPLIED"})], {"req.status": "CLOSED", "emp.pay": 8200, "emp.revision": 3}, None),
+ ("S2-change-rejected", None, None, hr_init(), [("OP01", {"type": "CHANGE"}), VER, ("OP03r",), ("OP16",)],
+  [(2, {"req.status": "REJECTED"})], {"req.status": "CLOSED"}, None),
+ ("S3-release-to-consented-lender", None, None, hr_init(), [("OP01", {"type": "RELEASE"}), VER, ("OP04", {"to": "First Citizens Bank", "scope": "SALARY"}), ("OP16",)],
+  [(2, {"req.status": "RELEASED"})], {"req.status": "CLOSED"}, None),
+ ("S4-inquiry-benefit-orientation", None, None, hr_init(),
+  [("OP01", {"type": "INQUIRY"}), VER, ("OP05", None, None, ("E-12", "benefits answer")), ("OP06", None, None, ("Benefits administrator", "claim")),
+   ("OP07", {"session": "Orientation"}), ("OP16",)],
+  [(2, {"req.status": "ANSWERED"})], {"req.status": "CLOSED", "benefits.claims": 1}, [("E-12", "benefits answer")]),
+ ("S5-recruitment-to-badge", None, None, hr_init(drop=("req",)),
+  [("OP09", None, None, ("All staff", "vacancy")), ("OP10", {"score": 75}, ["assessment_record"]), ("OP11", None, None, ("Previous employer", "reference request")),
+   ("OP12", {"applicant": "A-5"}), ("OP14", {"decision": "HIRE"}), ("OP13", None, None, ("A-5", "hiring decision")), ("OP15", {"holder": "A-5"}, ["id_check_record"])],
+  [(4, {"rec.decision": "HIRE"})], {"badge.issuedTo": "A-5", "app.told": True}, None)]
+_r = HR["scenarios"][2][4]
+_c = HR["scenarios"][0][4]
+_rc = HR["scenarios"][4][4]
+HR["negatives"] = [
+ ("N-release-unconsented-recipient", "S3-release-to-consented-lender", find(_r, "OP04"), {"params": {"to": "Credit bureau X"}}, "GUARD", [{"path": "runs.OP04", "value": 1}]),
+ ("N-release-revoked-consent", "S3-release-to-consented-lender", find(_r, "OP04"), {"init": {"consent.revoked": True}}, "GUARD", [{"path": "runs.OP04", "value": 1}]),
+ ("N-release-other-employee-consent", "S3-release-to-consented-lender", find(_r, "OP04"), {"init": {"consent.employeeId": "E-99"}}, "GUARD", [{"path": "runs.OP04", "value": 1}]),
+ ("N-release-beyond-scope", "S3-release-to-consented-lender", find(_r, "OP04"), {"params": {"scope": "MEDICAL"}}, "GUARD", [{"path": "runs.OP04", "value": 1}]),
+ ("N-verify-wrong-dob", "S1-change-approved", 1, {"params": {"dob": "1985-01-01"}}, "GUARD", ["req.verified"]),
+ ("N-pay-above-band", "S1-change-approved", find(_c, "OP03"), {"params": {"newPay": 12000}}, "GUARD", [{"path": "runs.OP03", "value": 1}]),
+ ("N-requester-approves-own-change", "S1-change-approved", find(_c, "OP03"), {"init": {"req.requester": "hm1"}}, "GUARD", [{"path": "runs.OP03", "value": 1}]),
+ ("N-report-with-identifiers", "S1-change-approved", find(_c, "OP08"), {"params": {"deidentified": False}}, "GUARD", [{"path": "runs.OP08", "value": 1}]),
+ ("N-checks-without-consent", "S5-recruitment-to-badge", find(_rc, "OP11"), {"init": {"app.consentToChecks": False}}, "GUARD", ["app.checksRequested"]),
+ ("N-refer-below-pass-mark", "S5-recruitment-to-badge", find(_rc, "OP12"), {"init": {"rec.passMark": 90}}, "GUARD", [{"path": "runs.OP12", "value": 1}]),
+ ("N-badge-to-someone-else", "S5-recruitment-to-badge", find(_rc, "OP15"), {"params": {"holder": "A-6"}}, "GUARD", [{"path": "runs.OP15", "value": 1}]),
+ ("N-badge-before-hire-decision", "S5-recruitment-to-badge", find(_rc, "OP14"), {"event": ("OP15", {"holder": "A-5"}, ["id_check_record"])}, "PRE", [{"path": "runs.OP15", "value": 1}])]
+P.finalize(HR)
+
+UNPLACED = {"43-4171.00": RC["_unplaced"], "13-1041.00": CO["_unplaced"], "43-4161.00": HR["_unplaced"]}
+
+if __name__ == "__main__":
+    print(write_batch(sys.argv[1], "CL-ONET-20261209-D106-r1", [RC, CO, HR], sys.argv[2], "2026-12-09T04:30:00Z"), "unplaced:", UNPLACED)
