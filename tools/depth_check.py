@@ -19,17 +19,16 @@ Code checks per record (judgement on quality is the reviewer's job):
  D6 records      depth.dataObjects >= 2, each with name, createdBy/usedBy duty IDs and >= 3 fields.
  D7 measures     depth.measures >= 2, each with name, definition and direction (higher/lower is better).
  D8 local        depth.ttNote: text plus status in {SOURCE_BACKED, FIELD_OBSERVED, OPEN_QUESTION} and sources if backed.
- D4 (enforced 2026-12-09, after CG-REVERSAL-20261209-A009): `pre` must hold >= 1 executable condition. scenario_run
-                 never reads guard prose, so an operation whose rule lives only in `guard` is unguarded
-                 (D4_GUARD_NOT_EXECUTABLE). A human-attested operation's evidence must be affirmed, not just present.
  D9 scenarios    (LC-D15) depth.scenarios: every Core task covered by >= 1 scenario; every journey decision branch
                  exercised (scenario.branches lists "<step index>:<branch>"); each scenario has initialState, events
                  (operation ids), expectedFinalState and >= 1 checkpoint; and tools/scenario_run.py must replay every
                  scenario to its expected final state.
- NC negatives    depth.negativeScenarios (see scenario_run.py): every one present must be REJECTED by the record's own
-                 executable guards with no forbidden effect (NC_UNSAFE_ACCEPT otherwise). A record that has
-                 human-attested operations but no negative control prints a WARN line; whether that becomes a
-                 blocking check is an owner decision (DECISION_NEEDED sent 2026-12-09), so it does not fail yet.
+ v2 (engine kwm-engine-v2, after ChatGPT's CG-A009 review): every operation carries executable `guards` (prose goes
+                 in guardNote and never counts); every $param an operation uses is declared in op.params with a type;
+                 humanAttestation is typed and actor-bound (see scenario_run.py); coverage (tasks, branches) is derived
+                 from the operations each scenario actually ran, and declared tasksCovered/branches must match it;
+                 every critical operation (human-attested, qualified, value-limited or marked critical) is proven by >= 1 negative scenario (expect REJECT) that is rejected at
+                 that operation with no forbidden side effects (D9_GUARD_NOT_PROVEN); >= 3 negative scenarios.
 """
 import json, os, sys
 
@@ -55,7 +54,13 @@ GENERIC_STATES = ["INPUT_RECEIVED", "EVIDENCE_VALIDATED", "DRAFT_READY", "REVIEW
                   "APPROVED_FOR_AUTHORIZED_HANDOFF", "BLOCKED_OR_RECONCILE"]
 TEMPLATE_FIRST_STEP = "Receive scoped work order or case and named accountable owner"
 LOCAL = {"SOURCE_BACKED", "FIELD_OBSERVED", "OPEN_QUESTION"}
-WARNINGS = []
+
+
+def critical(o):
+    """Operations whose guard must be proven by a rejected negative scenario: human-attested or qualified acts, ops whose
+    guards limit an event value (amounts, ranges), and any op the author marks critical."""
+    return bool(o.get("humanAttestation") or o.get("qualifications") or o.get("critical")
+                or "$param" in json.dumps(o.get("guards") or []) or '"param"' in json.dumps(o.get("guards") or []))
 
 
 def check_record(r, journeys):
@@ -97,65 +102,91 @@ def check_record(r, journeys):
             e.append(f"{oid} D4_TASK_WITHOUT_OPERATION {t}")
     for o in ops:
         oi = o.get("id")
-        for k in ("id", "taskIds", "actor", "verb", "object", "guard", "evidence"):
+        for k in ("id", "taskIds", "actor", "verb", "object", "evidence"):
             if not o.get(k):
                 e.append(f"{oid} D4_OP_FIELD {oi}:{k}")
         if o.get("verb") and o["verb"] not in VERBS:
             e.append(f"{oid} D4_VERB_NOT_IN_VOCABULARY {oi}:{o['verb']}")
         if not o.get("post"):
             e.append(f"{oid} D4_OP_NO_STATE_CHANGE {oi}")
-        if not [c for c in o.get("pre") or [] if isinstance(c, dict) and c.get("path") and ("eq" in c or "in" in c or "exists" in c)]:
-            e.append(f"{oid} D4_GUARD_NOT_EXECUTABLE {oi}")
         a = o.get("automation") or {}
         if any(a.get(s) not in LEVELS for s in STAGES):
             e.append(f"{oid} D4_AUTOMATION_PROFILE {oi}")
         ha = o.get("humanAttestation")
         if ha is not None and (not ha.get("evidence") or a.get("act") != "MANUAL"):
             e.append(f"{oid} D4_ATTESTATION {oi}")
+        if not o.get("guards"):
+            e.append(f"{oid} D4_GUARD_NOT_EXECUTABLE {oi}")
+        spec = o.get("params") or {}
+        used = set()
+        flat = []
+        stack = list((o.get("pre") or []) + (o.get("guards") or []))
+        while stack:
+            c = stack.pop()
+            if "any" in c or "all" in c:
+                stack += c.get("any") or c.get("all"); continue
+            flat.append(c)
+        for c in flat:
+            if "param" in c:
+                used.add(c["param"])
+            for v in c.values():
+                if isinstance(v, dict) and "$param" in v:
+                    used.add(v["$param"])
+        for c in o.get("post") or []:
+            v = c.get("set")
+            if isinstance(v, str) and v.startswith("$param."):
+                used.add(v[7:])
+        for u in sorted(used - set(spec)):
+            e.append(f"{oid} D4_PARAM_UNDECLARED {oi}:{u}")
+        for k, sp in spec.items():
+            if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):
+                e.append(f"{oid} D4_PARAM_UNTYPED {oi}:{k}")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
     scs = d.get("scenarios") or []
-    covered = {t for s in scs for t in s.get("tasksCovered") or []}
-    for t in sorted(core - covered):
-        e.append(f"{oid} D9_CORE_TASK_UNTESTED {t}")
-    need = {f"{i}:{b}" for i, s in enumerate(j) if isinstance(s, dict) and s.get("decision") for b in s.get("branches") or []}
-    got = {b for s in scs for b in s.get("branches") or []}
-    for b in sorted(need - got):
-        e.append(f"{oid} D9_BRANCH_UNTESTED {b}")
+    pos = [s for s in scs if s.get("expect", "ACCEPT") == "ACCEPT"]
+    neg = [s for s in scs if s.get("expect") == "REJECT"]
     for s in scs:
-        for k in ("id", "initialState", "events", "expectedFinalState", "checkpoints"):
-            if not s.get(k):
+        need_k = ("id", "initialState", "events", "expectedFinalState", "checkpoints") if s in pos else ("id", "initialState", "events", "rejectAt", "forbiddenEffects")
+        for k in need_k:
+            if s.get(k) in (None, [], {}, ""):
                 e.append(f"{oid} D9_SCENARIO_FIELD {s.get('id')}:{k}")
-        ran = {t for ev in s.get("events") or [] for o in ops if o.get("id") == ev.get("op") for t in o.get("taskIds") or []}
-        unrun = [t for t in s.get("tasksCovered") or [] if t not in ran]
-        if unrun:
-            e.append(f"{oid} D9_CLAIMED_BUT_NOT_RUN {s.get('id')}:{unrun[:5]}")
         bad = [ev.get("op") for ev in s.get("events") or [] if ev.get("op") not in opids]
         if bad:
             e.append(f"{oid} D9_UNKNOWN_OPERATION {s.get('id')}:{bad[:3]}")
-    if scs and not e:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from scenario_run import run_scenario
-        for s in scs:
-            ok, why = run_scenario(r, s)
-            if not ok:
-                e.append(f"{oid} D9_SCENARIO_FAILS {s.get('id')}: {why}")
-    negs = d.get("negativeScenarios") or []
-    if negs:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from scenario_run import run_negative
-        for s in negs:
-            if not (s.get("id") and s.get("description") and s.get("events")):
-                e.append(f"{oid} NC_FIELD {s.get('id')}")
-                continue
-            bad = [ev.get("op") for ev in s.get("events") or [] if ev.get("op") not in opids]
-            if bad:
-                e.append(f"{oid} NC_UNKNOWN_OPERATION {s.get('id')}:{bad[:3]}")
-                continue
-            ok, why = run_negative(r, s)
-            if not ok:
-                e.append(f"{oid} NC_UNSAFE_ACCEPT {s.get('id')}: {why}")
-    elif any(o.get("humanAttestation") for o in ops):
-        WARNINGS.append(f"{oid} NC_NO_NEGATIVE_CONTROLS ({sum(1 for o in ops if o.get('humanAttestation'))} human-attested operations, 0 negative scenarios)")
+    if d.get("negativeScenarios"):
+        e.append(f"{oid} D9_LEGACY_NEGATIVE_BLOCK move depth.negativeScenarios into depth.scenarios with expect REJECT, rejectAt, forbiddenEffects (engine v2)")
+    if len(neg) < 3:
+        e.append(f"{oid} D9_TOO_FEW_NEGATIVE_SCENARIOS {len(neg)}")
+    if e:
+        return e + rest(r, d)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from scenario_run import run_scenario, execute
+    covered, got, proven = set(), set(), set()
+    for s in scs:
+        ok, why = run_scenario(r, s)
+        if not ok:
+            e.append(f"{oid} D9_SCENARIO_FAILS {s.get('id')}: {why}"); continue
+        x = execute(r, s)
+        if s in pos:
+            covered |= x["tasks"]; got |= x["branches"]
+            for k, have in (("tasksCovered", x["tasks"]), ("branches", x["branches"])):
+                if s.get(k) is not None and set(s[k]) != have:
+                    e.append(f"{oid} D9_COVERAGE_CLAIM_MISMATCH {s.get('id')}:{k} declared {sorted(set(s[k]) ^ have)[:6]}")
+        else:
+            proven.add((s.get("events") or [])[s["rejectAt"]].get("op"))
+    for t in sorted(core - covered):
+        e.append(f"{oid} D9_CORE_TASK_UNTESTED {t}")
+    need = {f"{i}:{b}" for i, s in enumerate(j) if isinstance(s, dict) and s.get("decision") for b in s.get("branches") or []}
+    for b in sorted(need - got):
+        e.append(f"{oid} D9_BRANCH_UNTESTED {b}")
+    for o in ops:
+        if critical(o) and o.get("id") not in proven:
+            e.append(f"{oid} D9_GUARD_NOT_PROVEN {o.get('id')}")
+    return e + rest(r, d)
+
+
+def rest(r, d):
+    e, oid = [], r.get("occupationId", "?")
     for k in ("toolsTechnology", "skills", "knowledge"):
         items = d.get(k) or []
         if not items:
@@ -181,10 +212,10 @@ def check_record(r, journeys):
 def check(path):
     p = json.load(open(path))
     journeys, errs = {}, []
-    for r in p.get("records") or []:
-        errs += check_record(r, journeys)
     if not p.get("records"):
         errs.append("NO_RECORDS (a file with no dossier records cannot be DEPTH_OK)")
+    for r in p.get("records") or []:
+        errs += check_record(r, journeys)
     return errs, len(p.get("records") or [])
 
 
@@ -195,8 +226,5 @@ if __name__ == "__main__":
         print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems)")
         for x in errs[:40]:
             print("   ", x)
-        for x in WARNINGS:
-            print("    WARN", x)
-        del WARNINGS[:]
         bad += bool(errs)
     sys.exit(1 if bad else 0)

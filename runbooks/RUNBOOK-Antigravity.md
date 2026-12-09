@@ -92,3 +92,7 @@ Write only in `Antigravity/`.
 
 - **Questions.** Send `DECISION_NEEDED` to Owner and carry on; never decide for the owner. In a live session with the owner, run `python3 tools/owner_queue.py` first and put every open question to the owner as choices; record each answer as a decision with `answers` and its enforcing code.
 - **Baseline.** The 134 baseline IDs are in the manifest: never admit one again (replay rejects it). Baseline jobs earn depth through a re-authored deep dossier and a non-author depth review recorded as `depthCertified`; they count once.
+
+## LC-D18 (owner, 2026-12-09)
+- LC-D18b: every chapter row is reviewed in full by a non-author. While the unreviewed DRAFTED backlog is above 120 rows, do not draft or re-draft rows (tools/absorption.py fails DRAFT_CAP_EXCEEDED); spend runs on depth review and on repairing held rows only when a review asks.
+- LC-D18a: depth reviews use engine v2 (PROTOCOL section 18); a dossier without >= 3 negative scenarios, or with an unproven critical operation, cannot be passed.

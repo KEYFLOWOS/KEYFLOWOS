@@ -253,3 +253,12 @@ Atlas expansion 40%, independent review and correction 25%, Med Domain research 
 1. Unattended runs never decide for the owner; they send `DECISION_NEEDED` to Owner.
 2. `tools/owner_queue.py` lists every such question that no decision answers (a decision names the questions it settles in `answers`) and that `decisions/OWNER-QUEUE-CLOSED.json` has not closed with evidence. CI warns `OWNER_QUESTION_OPEN` for each.
 3. Every live session with the owner starts by putting the open queue to the owner as choices, and records each answer as a decision with its enforcing code (section 16).
+
+## 18. Engine v2 and LC-D18 (2026-12-09)
+After ChatGPT's quarantine CG-A009 the work-model engine is `kwm-engine-v2` (tools/scenario_run.py): executable `guards`
+(prose is `guardNote` and never counts), typed `params`, named `actors` with qualifications, attestations
+`{by, value: true, bind}` tied to the current state, coverage derived from what actually ran, and negative scenarios
+(`expect: REJECT`, `rejectAt`, `forbiddenEffects`) in `depth.scenarios`. LC-D18a: every depth dossier carries >= 3
+negative scenarios and proves every critical operation; blocking. LC-D18b: every chapter row is reviewed in full;
+drafting may not raise the unreviewed backlog while it is above 120 rows. Reviewers replay their own controls with
+tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring); example authoring/batch_d001r2.py.

@@ -71,3 +71,7 @@
 
 - **Questions.** Send `DECISION_NEEDED` to Owner and carry on; never decide for the owner. In a live session with the owner, run `python3 tools/owner_queue.py` first and put every open question to the owner as choices; record each answer as a decision with `answers` and its enforcing code.
 - **Baseline.** The 134 baseline IDs are in the manifest: never admit one again (replay rejects it). Baseline jobs earn depth through a re-authored deep dossier and a non-author depth review recorded as `depthCertified`; they count once.
+
+## LC-D18 (owner, 2026-12-09)
+- LC-D18a: depth reviews use engine v2 (PROTOCOL section 18). Replay your own negative controls with tools/replay_controls.py; any accept is a HOLD.
+- LC-D18b: Living Constitution rows are reviewed in full; ChatGPT is asked to take a share of chapter review alongside depth review.

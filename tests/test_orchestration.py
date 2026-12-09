@@ -201,6 +201,7 @@ def t_directive_answered(d):
 
 
 def deep_record():
+    """A minimal dossier that meets the depth standard under engine v2 (typed guards, actors, attestations, negatives)."""
     tasks = {"1": {"importance": 4.2, "frequency": 5.1, "ratingRows": [10, 11]},
              "2": {"ratingUnavailable": "no rating row"}}
     j = [{"step": "Take the call"}, {"step": "Triage", "decision": "urgent?", "branches": ["same day", "book"]},
@@ -208,37 +209,61 @@ def deep_record():
     src = lambda n: [{"name": n, "elementId": "X.1", "sourceFile": "skills.csv"}]
     auto = lambda act="APPROVE_THEN_EXECUTE": {"acquire": "AUTONOMOUS", "analyse": "SUGGEST", "decide": "APPROVE_THEN_EXECUTE", "act": act}
     ops = [
-        {"id": "OP-1", "taskIds": ["1"], "actor": "dispatcher", "verb": "schedule", "object": "job", "guard": "service area",
+        {"id": "OP-1", "taskIds": ["1"], "actor": "dispatcher", "verb": "schedule", "object": "job", "guardNote": "service area",
          "evidence": "booking record", "pre": [{"path": "job.status", "eq": "REQUESTED"}],
-         "post": [{"path": "job.status", "set": "BOOKED"}, {"path": "job.slot", "set": "$param.slot"}], "automation": auto()},
-        {"id": "OP-2", "taskIds": ["2"], "actor": "technician", "verb": "repair", "object": "unit", "guard": "safety check",
-         "evidence": "job card", "pre": [{"path": "job.status", "eq": "BOOKED"}], "post": [{"path": "job.status", "set": "FIXED"}],
-         "automation": auto("MANUAL"), "humanAttestation": {"evidence": ["photo", "reading"]}},
-        {"id": "OP-3", "taskIds": ["2"], "actor": "technician", "verb": "request", "object": "parts", "guard": "stock rule",
-         "evidence": "parts request", "pre": [{"path": "job.status", "eq": "BOOKED"}], "post": [{"path": "job.status", "set": "AWAITING_PARTS"}],
-         "automation": auto()},
-        {"id": "OP-4", "taskIds": ["1"], "actor": "dispatcher", "verb": "notify", "object": "customer", "guard": "consent",
+         "guards": [{"path": "job.inArea", "eq": True}], "params": {"urgent": {"type": "boolean"}},
+         "decides": {"step": 1, "param": "urgent", "map": {"true": "same day", "false": "book"}},
+         "post": [{"path": "job.status", "set": "BOOKED"}, {"path": "job.urgent", "set": "$param.urgent"}], "automation": auto()},
+        {"id": "OP-2", "taskIds": ["2"], "actor": "technician", "verb": "repair", "object": "unit", "guardNote": "isolated and qualified",
+         "evidence": "job card", "pre": [{"path": "job.status", "eq": "BOOKED"}], "guards": [{"path": "unit.isolated", "eq": True}],
+         "qualifications": ["gas-safe"], "branch": "3:fix", "post": [{"path": "job.status", "set": "FIXED"}, {"path": "unit.repaired", "set": True}],
+         "automation": auto("MANUAL"), "humanAttestation": {"evidence": ["photo", {"key": "reading", "role": "technician"}], "bind": ["job.id"]}},
+        {"id": "OP-3", "taskIds": ["2"], "actor": "technician", "verb": "request", "object": "parts", "guardNote": "within budget",
+         "evidence": "parts request", "pre": [{"path": "job.status", "eq": "BOOKED"}], "params": {"cost": {"type": "number", "min": 0, "max": 500}},
+         "guards": [{"param": "cost", "le": {"$path": "job.partsLimit"}}], "branch": "3:order",
+         "post": [{"path": "job.status", "set": "AWAITING_PARTS"}, {"path": "job.partsCost", "set": "$param.cost"}], "automation": auto()},
+        {"id": "OP-4", "taskIds": ["1"], "actor": "dispatcher", "verb": "notify", "object": "customer", "guardNote": "consent",
          "evidence": "message log", "pre": [{"path": "job.status", "in": ["FIXED", "AWAITING_PARTS"]}],
+         "guards": [{"any": [{"path": "customer.contactConsent", "eq": True}, {"path": "customer.legalNotice", "eq": True}]}],
          "post": [{"path": "job.customerNotified", "set": True}], "automation": auto("EXECUTE_THEN_INFORM")}]
-    s1 = {"id": "S1", "tasksCovered": ["1", "2"], "branches": ["1:same day", "3:fix"], "initialState": {"job": {"status": "REQUESTED"}},
-          "events": [{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}},
+    actors = {"d1": {"role": "dispatcher"}, "t1": {"role": "technician", "qualifications": ["gas-safe"]},
+              "t2": {"role": "technician"}, "h1": {"role": "helper"}}
+    att = lambda by="t1", v=True, jid="J1": {"by": by, "value": v, "bind": {"job.id": jid}}
+    init = lambda: {"job": {"id": "J1", "status": "REQUESTED", "inArea": True, "partsLimit": 300}, "unit": {"isolated": True},
+                    "customer": {"contactConsent": True}}
+    s1 = {"id": "S1", "tasksCovered": ["1", "2"], "branches": ["1:same day", "3:fix"], "initialState": init(), "actors": actors,
+          "events": [{"op": "OP-1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}},
                      {"op": "OP-4", "message": {"to": "customer", "about": "job done"}}],
           "checkpoints": [{"afterEvent": 0, "expect": {"job.status": "BOOKED"}}],
-          "expectedFinalState": {"job.status": "FIXED", "job.slot": "09:00", "job.customerNotified": True},
+          "expectedFinalState": {"job.status": "FIXED", "job.urgent": True, "job.customerNotified": True},
           "requiredCommunications": [{"to": "customer", "about": "job done"}]}
-    s2 = {"id": "S2", "tasksCovered": ["1", "2"], "branches": ["1:book", "3:order"], "initialState": {"job": {"status": "REQUESTED"}},
-          "events": [{"op": "OP-1", "params": {"slot": "next week"}}, {"op": "OP-3"}],
+    s2 = {"id": "S2", "tasksCovered": ["1", "2"], "branches": ["1:book", "3:order"], "initialState": init(), "actors": actors,
+          "events": [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 120}}],
           "checkpoints": [{"afterEvent": 1, "expect": {"job.status": "AWAITING_PARTS"}}],
           "expectedFinalState": {"job.status": "AWAITING_PARTS"}}
+    neg = lambda i, evs, at, fx, init_=None: {"id": i, "expect": "REJECT", "initialState": init_ or init(), "actors": actors,
+                                             "events": evs, "rejectAt": at, "forbiddenEffects": fx}
+    n_area = init(); n_area["job"]["inArea"] = False
+    n_live = init(); n_live["unit"]["isolated"] = False
+    n_cons = init(); n_cons["customer"]["contactConsent"] = False
+    s3 = neg("N1-out-of-area", [{"op": "OP-1", "params": {"urgent": True}}], 0, ["job.status"], n_area)
+    s4 = neg("N2-live-unit", [{"op": "OP-1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}}], 1, ["unit.repaired"], n_live)
+    s5 = neg("N3-over-limit", [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 450}}], 1, ["job.partsCost"])
+    s6 = neg("N4-no-consent", [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 10}}, {"op": "OP-4"}], 2, ["job.customerNotified"], n_cons)
     return {"occupationId": "99-0001.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
             "depth": {"journey": j, "dutyStates": {"G1": ["REQUESTED", "BOOKED", "ON_SITE", "DONE"]}, "tasks": tasks,
-                      "operations": ops, "scenarios": [s1, s2],
+                      "operations": ops, "scenarios": [s1, s2, s3, s4, s5, s6],
                       "toolsTechnology": src("gauge"), "skills": src("repair"), "knowledge": src("mechanics"),
                       "dataObjects": [{"name": "Job card", "createdBy": ["G1"], "fields": ["a", "b", "c"]},
                                       {"name": "Invoice", "usedBy": ["G1"], "fields": ["a", "b", "c"]}],
                       "measures": [{"name": "first-time fix", "definition": "x", "direction": "higher"},
                                    {"name": "callback rate", "definition": "y", "direction": "lower"}],
                       "ttNote": {"text": "TTBS rules", "status": "OPEN_QUESTION"}}}
+
+
+def mutate_run(d, fn):
+    r = deep_record(); fn(r)
+    return depth_run(d, r)
 
 
 def depth_run(d, rec):
@@ -274,62 +299,24 @@ def t_scenario_wrong_goal(d):
 @case("Physical act without its human-attestation evidence: scenario fails")
 def t_scenario_attestation(d):
     r = deep_record()
-    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "p.jpg"}
+    r["depth"]["scenarios"][0]["events"][1]["attestation"].pop("reading")
     rc, out = depth_run(d, r)
-    return rc != 0 and "human attestation missing" in out, "missing reading caught"
-
-
-@case("Physical act whose attestation is present but false: scenario fails")
-def t_scenario_false_attestation(d):
-    r = deep_record()
-    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "p.jpg", "reading": False}
-    rc1, out1 = depth_run(d, r)
-    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "invalid", "reading": "4.1A"}
-    rc2, out2 = depth_run(d, r)
-    return rc1 != 0 and rc2 != 0 and "human attestation invalid" in out1 and "human attestation invalid" in out2, "false and refused attestations caught"
-
-
-@case("Operation whose rule is guard prose only, with no executable precondition: depth_check rejects")
-def t_guard_prose_only(d):
-    r = deep_record()
-    r["depth"]["operations"][1]["pre"] = []
-    rc, out = depth_run(d, r)
-    return rc != 0 and "D4_GUARD_NOT_EXECUTABLE OP-2" in out, "D4_GUARD_NOT_EXECUTABLE raised"
-
-
-def negative(events, **kw):
-    return dict({"id": "N1", "description": "unsafe sequence", "initialState": {"job": {"status": "REQUESTED"}}, "events": events}, **kw)
-
-
-@case("Control: a negative scenario that the guards reject passes depth_check")
-def t_negative_rejected(d):
-    r = deep_record()
-    r["depth"]["negativeScenarios"] = [
-        negative([{"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}}], expect={"rejectedAtEvent": 0, "reason": "precondition"},
-                 forbidden={"job.status": "FIXED"}),
-        negative([{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": False, "reading": "no"}}],
-                 expect={"rejectedAtEvent": 1, "reason": "attestation"}, forbidden={"job.status": "FIXED"})]
-    rc, out = depth_run(d, r)
-    return rc == 0, out.strip()[:80]
-
-
-@case("Negative scenario that runs to the end (unsafe accept): depth_check rejects")
-def t_negative_accepted(d):
-    r = deep_record()
-    r["depth"]["operations"][1]["pre"] = [{"path": "job.status", "exists": True}]  # repair no longer needs a booking
-    r["depth"]["negativeScenarios"] = [negative([{"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}}], forbidden={"job.status": "FIXED"})]
-    rc, out = depth_run(d, r)
-    return rc != 0 and "NC_UNSAFE_ACCEPT" in out and "UNSAFE ACCEPT" in out, "NC_UNSAFE_ACCEPT raised"
+    return rc != 0 and "attestation reading missing" in out, "missing reading caught"
 
 
 @case("Negative scenario rejected only after the forbidden effect happened: depth_check rejects")
 def t_negative_too_late(d):
-    r = deep_record()
-    r["depth"]["negativeScenarios"] = [negative([{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}},
-                                                 {"op": "OP-3"}], forbidden={"job.status": "FIXED"})]
-    rc, out = depth_run(d, r)
-    return rc != 0 and "forbidden effect already happened" in out, "late rejection caught"
+    def f(r):
+        n = next(x for x in r["depth"]["scenarios"] if x["id"] == "N4-no-consent")
+        n["forbiddenEffects"] = ["job.partsCost"]  # OP-3 already spent before OP-4 is stopped
+    rc, out = mutate_run(d, f)
+    return rc != 0 and "forbidden effect job.partsCost changed before the rejection" in out, "late rejection caught"
 
+
+@case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
+def t_negative_legacy_block(d):
+    rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))
+    return rc != 0 and "D9_LEGACY_NEGATIVE_BLOCK" in out, "legacy block rejected"
 
 @case("File with no dossier records (for example a source extract): depth_check rejects")
 def t_depth_no_records(d):
@@ -342,10 +329,99 @@ def t_depth_no_records(d):
 @case("Untested decision branch and off-vocabulary verb: rejected")
 def t_branch_verb(d):
     r = deep_record()
-    r["depth"]["scenarios"][1]["branches"] = ["1:book"]
+    r["depth"]["scenarios"].pop(1)
     r["depth"]["operations"][2]["verb"] = "fiddle"
     rc, out = depth_run(d, r)
-    return rc != 0 and "D9_BRANCH_UNTESTED" in out and "D4_VERB_NOT_IN_VOCABULARY" in out, "both raised"
+    if not (rc != 0 and "D4_VERB_NOT_IN_VOCABULARY" in out):
+        return False, out[-300:]
+    r = deep_record(); r["depth"]["scenarios"].pop(1)
+    for s_ in r["depth"]["scenarios"]:
+        if s_["id"] == "N3-over-limit":
+            r["depth"]["scenarios"].remove(s_); break
+    rc, out = depth_run(d, r)
+    return rc != 0 and "D9_BRANCH_UNTESTED 1:book" in out and "D9_BRANCH_UNTESTED 3:order" in out, "both raised"
+
+
+@case("CG-A009 class: untyped attestation ('ok') no longer counts as a human sign-off")
+def t_v2_att_untyped(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][1]["attestation"].update(photo="ok"))
+    return rc != 0 and "attestation photo missing or untyped" in out, "untyped rejected"
+
+
+@case("CG-A009 class: false attestation value (false acknowledgement) is rejected")
+def t_v2_att_false(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][1]["attestation"]["reading"].update(value=False))
+    return rc != 0 and "value is False" in out, "false value rejected"
+
+
+@case("CG-A009 class: sign-off by the wrong role (helper signs a technician's reading) is rejected")
+def t_v2_att_role(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][1]["attestation"]["reading"].update(by="h1"))
+    return rc != 0 and "must be by a 'technician'" in out, "wrong attester rejected"
+
+
+@case("CG-A009 class: attestation bound to another job is rejected")
+def t_v2_att_bind(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][1]["attestation"]["photo"].update(bind={"job.id": "J9"}))
+    return rc != 0 and "not bound to current job.id" in out, "stale binding rejected"
+
+
+@case("CG-A009 class: unqualified actor performing a qualified physical act is rejected")
+def t_v2_unqualified(d):
+    def f(r):
+        ev = r["depth"]["scenarios"][0]["events"][1]; ev["by"] = "t2"
+        for a in ev["attestation"].values(): a["by"] = "t2"
+    rc, out = mutate_run(d, f)
+    return rc != 0 and "lacks qualifications" in out, "unqualified rejected"
+
+
+@case("CG-A009 class: unconstrained or out-of-range amount is rejected (typed params)")
+def t_v2_param(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][1]["events"][1]["params"].update(cost="1000000"))
+    return rc != 0 and "param cost='1000000' fails" in out, "string amount rejected"
+
+
+@case("CG-A009 class: prose-only guard (not executable) fails D4")
+def t_v2_prose_guard(d):
+    def f(r):
+        r["depth"]["operations"][3].pop("guards")
+    rc, out = mutate_run(d, f)
+    return rc != 0 and "D4_GUARD_NOT_EXECUTABLE OP-4" in out, "prose guard rejected"
+
+
+@case("CG-A009 class: coverage claimed by fixture metadata but not run is rejected")
+def t_v2_claim(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][1].update(branches=["1:book", "3:order", "3:fix"]))
+    return rc != 0 and "D9_COVERAGE_CLAIM_MISMATCH" in out, "claim mismatch rejected"
+
+
+@case("CG-A009 class: a guard with no negative scenario proving it bites fails D9")
+def t_v2_unproven(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"].pop(3))
+    return rc != 0 and "D9_GUARD_NOT_PROVEN OP-2" in out, "unproven guard rejected"
+
+
+@case("CG-A009 class: a negative control that the dossier ACCEPTS fails D9 (unsafe accept)")
+def t_v2_neg_accepted(d):
+    def f(r):
+        r["depth"]["operations"][1]["guards"] = [{"path": "job.id", "exists": True}]
+    rc, out = mutate_run(d, f)
+    return rc != 0 and "negative scenario was ACCEPTED" in out, "unsafe accept caught"
+
+
+@case("LC-D18b: new drafting while the unreviewed backlog is over the cap: absorption check fails")
+def t_draft_cap(d):
+    g = lambda *a: subprocess.run(["git", *a], cwd=d, capture_output=True, text=True)
+    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    g("add", "constitution"); g("commit", "-qm", "c1"); g("commit", "-q", "--allow-empty", "-m", "c2")
+    p = os.path.join(d, "constitution", "ABSORPTION-LEDGER.jsonl")
+    rows = [json.loads(x) for x in open(p) if x.strip()]
+    r = next(x for x in rows if x.get("disposition") == "ABSORBED")
+    r["disposition"] = "DRAFTED"
+    r.setdefault("sections", ["C01.1"]); r.setdefault("by", "Antigravity")
+    open(p, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+    rc, out = run(d, "tools/absorption.py")
+    return rc != 0 and "DRAFT_CAP_EXCEEDED" in out, "drafting over the cap rejected"
 
 
 @case("Owner decision recorded without the code that enforces it: CI fails")

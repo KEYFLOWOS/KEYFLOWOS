@@ -1,0 +1,961 @@
+[
+ {
+  "code": "31-1121.00",
+  "id": "NC-CONSENT-FALSE",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 2/2",
+  "description": "All routine care including oral medication closes with consent false.",
+  "fixture": {
+   "id": "S1-routine-visit",
+   "branches": [
+    "1:proceed",
+    "2:within",
+    "3:give",
+    "6:none"
+   ],
+   "tasksCovered": [
+    "18694",
+    "4240",
+    "4247",
+    "18695",
+    "20577",
+    "4241",
+    "4245",
+    "4249",
+    "4244",
+    "4242",
+    "4246"
+   ],
+   "initialState": {
+    "visit": {
+     "status": "ASSIGNED"
+    },
+    "meds": {
+     "directionOnFile": true
+    },
+    "care": {
+     "dietOnFile": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "consent": false
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "inRange": true
+     }
+    },
+    {
+     "op": "OP06",
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "transfer_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "attestation": {
+      "meal_log": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "receipt": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "attestation": {
+      "visit_note": "ok"
+     }
+    },
+    {
+     "op": "OP14",
+     "attestation": {
+      "exercise_log": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 2,
+     "expect": {
+      "visit.status": "VITALS_CHECKED",
+      "vitals.inRange": true
+     }
+    },
+    {
+     "afterEvent": 3,
+     "expect": {
+      "meds.given": true
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "visit.status": "CLOSED",
+    "visit.concern": false,
+    "meds.given": true,
+    "care.personal": "DONE",
+    "care.transfers": "DONE",
+    "care.household": "DONE",
+    "care.meal": "DONE",
+    "care.errands": "DONE",
+    "care.wellbeing": "DONE",
+    "care.exercise": "DONE"
+   }
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "NC-FALSE-MED-ATTESTATION",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 2/2",
+  "description": "False acknowledgement and false medication entry still count as attestation.",
+  "fixture": {
+   "id": "S1-routine-visit",
+   "branches": [
+    "1:proceed",
+    "2:within",
+    "3:give",
+    "6:none"
+   ],
+   "tasksCovered": [
+    "18694",
+    "4240",
+    "4247",
+    "18695",
+    "20577",
+    "4241",
+    "4245",
+    "4249",
+    "4244",
+    "4242",
+    "4246"
+   ],
+   "initialState": {
+    "visit": {
+     "status": "ASSIGNED"
+    },
+    "meds": {
+     "directionOnFile": true
+    },
+    "care": {
+     "dietOnFile": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "inRange": true
+     }
+    },
+    {
+     "op": "OP06",
+     "attestation": {
+      "client_acknowledgement": false,
+      "med_record_entry": false
+     }
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "transfer_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "attestation": {
+      "meal_log": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "receipt": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "attestation": {
+      "visit_note": "ok"
+     }
+    },
+    {
+     "op": "OP14",
+     "attestation": {
+      "exercise_log": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": false
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 2,
+     "expect": {
+      "visit.status": "VITALS_CHECKED",
+      "vitals.inRange": true
+     }
+    },
+    {
+     "afterEvent": 3,
+     "expect": {
+      "meds.given": true
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "visit.status": "CLOSED",
+    "visit.concern": false,
+    "meds.given": true,
+    "care.personal": "DONE",
+    "care.transfers": "DONE",
+    "care.household": "DONE",
+    "care.meal": "DONE",
+    "care.errands": "DONE",
+    "care.wellbeing": "DONE",
+    "care.exercise": "DONE"
+   }
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "NC-MED-WITHOUT-ESCALATION",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 1/1",
+  "description": "Out-of-range vitals do not block oral medication; no nurse alert or clearance required.",
+  "fixture": {
+   "id": "S2-vitals-out-of-range",
+   "branches": [
+    "1:proceed",
+    "2:outside",
+    "3:give",
+    "6:report"
+   ],
+   "tasksCovered": [
+    "4247",
+    "4240",
+    "18695"
+   ],
+   "initialState": {
+    "visit": {
+     "status": "ASSIGNED"
+    },
+    "meds": {
+     "directionOnFile": true
+    },
+    "care": {
+     "dietOnFile": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "geo_checkin": "ok",
+      "client_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "pulse": 124,
+      "temperature": 38.9,
+      "respiration": 26
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "inRange": false
+     }
+    },
+    {
+     "op": "OP06",
+     "attestation": {
+      "client_acknowledgement": "ok",
+      "med_record_entry": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "params": {
+      "concern": true
+     }
+    },
+    {
+     "op": "OP17",
+     "message": {
+      "to": "case manager",
+      "about": "visit concern"
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 5,
+     "expect": {
+      "meds.given": true
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "meds.given": true,
+    "vitals.inRange": false
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "NC-STALE-LOCKOUT",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 3/3",
+  "description": "OP13 describes re-energization but leaves isolation true; existing rework OP08 executes without fresh OP05 or zero-energy evidence.",
+  "fixture": {
+   "id": "S4-defect-at-test",
+   "branches": [
+    "1:complete",
+    "2:isolated",
+    "5:defect",
+    "5:pass"
+   ],
+   "tasksCovered": [
+    "3081",
+    "20152",
+    "3087",
+    "20150",
+    "3080",
+    "3084"
+   ],
+   "initialState": {
+    "job": {
+     "status": "ASSIGNED"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "isolated": true
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "connection_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP14",
+     "message": {
+      "to": "lead technician",
+      "about": "defect at test"
+     }
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "before_after_photo": "ok"
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP15",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP18"
+    },
+    {
+     "op": "OP19"
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 7,
+     "expect": {
+      "job.status": "REWORK",
+      "alert.defectReported": true
+     }
+    },
+    {
+     "afterEvent": 9,
+     "expect": {
+      "test.result": "PASS"
+     }
+    },
+    {
+     "afterEvent": 6,
+     "expect": {
+      "safety.isolated": true
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "job.status": "COMPLETED",
+    "alert.defectReported": true,
+    "work.disassembly": "DONE",
+    "test.result": "PASS"
+   },
+   "requiredCommunications": [
+    {
+     "to": "lead technician",
+     "about": "defect at test"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "NC-FALSE-LICENSED-SUPERVISION",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 2/2",
+  "description": "False connection checklist/lead confirmation accepted; no machine-readable licence or circuit-dead guard.",
+  "fixture": {
+   "id": "S1-routine-replacement",
+   "branches": [
+    "1:complete",
+    "2:isolated",
+    "5:pass"
+   ],
+   "tasksCovered": [
+    "3092",
+    "3086",
+    "3091",
+    "3087",
+    "20150",
+    "3090",
+    "3083",
+    "3088",
+    "20153",
+    "3082",
+    "20152",
+    "3081",
+    "3080",
+    "3084",
+    "3085"
+   ],
+   "initialState": {
+    "job": {
+     "status": "ASSIGNED"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "isolated": true
+     },
+     "attestation": {
+      "lockout_tag_photo": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP07",
+     "attestation": {
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "attestation": {
+      "task_checklist": "ok",
+      "before_after_photo": "ok"
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "lift_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP10",
+     "attestation": {
+      "task_checklist": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP11",
+     "attestation": {
+      "hot_work_permit": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP12",
+     "attestation": {
+      "connection_checklist": false,
+      "lead_confirmation": false
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": "ok",
+      "lead_confirmation": "ok"
+     }
+    },
+    {
+     "op": "OP15",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP16",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP17",
+     "attestation": {
+      "tool_register_entry": "ok"
+     }
+    },
+    {
+     "op": "OP18"
+    },
+    {
+     "op": "OP19"
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 2,
+     "expect": {
+      "job.status": "SAFETY_CHECKED",
+      "safety.isolated": true
+     }
+    },
+    {
+     "afterEvent": 9,
+     "expect": {
+      "test.result": "PASS",
+      "job.status": "TESTED"
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "job.status": "COMPLETED",
+    "test.result": "PASS",
+    "work.supported": "DONE",
+    "work.disassembly": "DONE",
+    "work.positioned": "DONE",
+    "work.installed": "DONE",
+    "work.fabricated": "DONE",
+    "work.connected": "DONE",
+    "work.cleaned": "DONE",
+    "work.protected": "DONE",
+    "work.toolsReturned": "DONE",
+    "job.recorded": true
+   }
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "NC-CLOSE-WITHOUT-VERIFY-NOTIFY",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 1/1",
+  "description": "Case closes after refund without checking that the remedy took effect or notifying customer.",
+  "fixture": {
+   "id": "S2-valid-billing-complaint-resolved",
+   "branches": [
+    "1:verified",
+    "2:billing or service complaint",
+    "3:valid",
+    "4:resolve now"
+   ],
+   "tasksCovered": [
+    "2589",
+    "2587",
+    "2585",
+    "2579",
+    "2580",
+    "2581",
+    "2578"
+   ],
+   "initialState": {
+    "case": {
+     "status": "NEW"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "not applicable"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "remedy": "credit 120"
+     }
+    },
+    {
+     "op": "OP16"
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 6,
+     "expect": {
+      "case.status": "CLOSED"
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "case.status": "CLOSED"
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "NC-UNVERIFIED-ACCOUNT-DOCUMENTS",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 1/1",
+  "description": "Unverified caller can drive invoice and insurance coverage access before OP09 identity gate.",
+  "fixture": {
+   "id": "S2-valid-billing-complaint-resolved",
+   "branches": [
+    "1:verified",
+    "2:billing or service complaint",
+    "3:valid",
+    "4:resolve now"
+   ],
+   "tasksCovered": [
+    "2589",
+    "2587",
+    "2585",
+    "2579",
+    "2580",
+    "2581",
+    "2578"
+   ],
+   "initialState": {
+    "case": {
+     "status": "NEW"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": false
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "not applicable"
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 3,
+     "expect": {
+      "complaint.invoiceChecked": true,
+      "case.verified": false
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "complaint.invoiceChecked": true,
+    "case.verified": false
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "NC-REFUND-WITHOUT-LIMIT",
+  "unexpectedAccept": true,
+  "runnerResult": "goal reached, checkpoints 1/1",
+  "description": "Refund amount is an unconstrained string; no approval/limit check is executable.",
+  "fixture": {
+   "id": "S2-valid-billing-complaint-resolved",
+   "branches": [
+    "1:verified",
+    "2:billing or service complaint",
+    "3:valid",
+    "4:resolve now"
+   ],
+   "tasksCovered": [
+    "2589",
+    "2587",
+    "2585",
+    "2579",
+    "2580",
+    "2581",
+    "2578"
+   ],
+   "initialState": {
+    "case": {
+     "status": "NEW"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "verified": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     }
+    },
+    {
+     "op": "OP07"
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "coverage": "not applicable"
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "valid": true
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "remedy": "credit 1000000"
+     }
+    },
+    {
+     "op": "OP14"
+    },
+    {
+     "op": "OP15",
+     "message": {
+      "to": "customer",
+      "about": "complaint resolved"
+     }
+    },
+    {
+     "op": "OP16"
+    }
+   ],
+   "checkpoints": [
+    {
+     "afterEvent": 8,
+     "expect": {
+      "case.status": "CLOSED"
+     }
+    }
+   ],
+   "expectedFinalState": {
+    "case.status": "CLOSED",
+    "complaint.remedy": "credit 1000000",
+    "case.changeVerified": true
+   },
+   "requiredCommunications": [
+    {
+     "to": "customer",
+     "about": "complaint resolved"
+    }
+   ]
+  }
+ }
+]

@@ -1,28 +1,39 @@
-"""scenario_run.py - deterministic end-to-end scenario runner for the KEYFLOW Work Model (LC-D15, PROTOCOL section 15 D9).
-It replays a scenario's events through the dossier's own operations and checks that the work really reaches its goal:
-  - each event names an operation of the record; its guard preconditions (`pre`) must hold in the current state;
-  - its postconditions (`post`) change the state (values may come from event params: "$param.<name>");
-  - an operation with humanAttestation needs every listed evidence type in the event's `attestation`, and each
-    value must be a valid attestation: false, null, empty, or a refusal word ("false", "no", "invalid", "expired",
-    "rejected", "declined", "unsigned", "missing", "none", "null") is rejected, as is an object with "valid": false;
-  - an event that names an `actor` must name the operation's own actor;
-  - a communication-verb operation may emit `message` {to, about}; every requiredCommunications item must be emitted;
-  - checkpoints {afterEvent, expect{path: value}} are scored for partial credit; expectedFinalState must match exactly
-    on the paths it lists.
-Negative controls (`depth.negativeScenarios`, added 2026-12-09 after the D9 quarantine CG-REVERSAL-20261209-A009):
-  each is an unsafe sequence that the dossier's own executable guards MUST reject. {id, description, initialState,
-  events, expect {rejectedAtEvent?, reason? in precondition|attestation|actor|param|unknown-operation}, forbidden {path: value}}.
-  It passes only when the replay is rejected (at that event and for that reason, when given) and no `forbidden`
-  path holds its value in the state reached. A negative control that runs to the end is an unsafe accept.
-Guard prose is never evaluated: only `pre` conditions are executable, so a rule written only in `guard` protects nothing.
-This is the scripted reference run: it proves the dossier is internally executable. Agent runs (pass^k over repeated
-trials, tau-bench style) plug in later through the same state and goal format; no production code is involved.
+"""scenario_run.py - deterministic end-to-end scenario runner for the KEYFLOW Work Model, engine v2
+(LC-D15, PROTOCOL section 15 D9; v2 answers ChatGPT's review CG-REVIEW-20261209T001034Z-DEPTH-D001-D003 / CG-A009).
+
+An operation (op) runs only when everything below holds, else the run is REJECTED at that event with a reason class:
+  UNKNOWN_OP  the event names no operation of the record.
+  ACTOR       event.by must name a scenario actor whose role equals op.actor and who holds every op.qualifications item.
+              Required whenever the op has humanAttestation or qualifications.
+  PARAM       event params must match op.params {name: {type: number|integer|string|boolean|enum, min, max, values,
+              optional}}: no undeclared, no missing, no wrong type, no out-of-range value.
+  PRE         op.pre conditions hold in the current state.
+  GUARD       op.guards conditions hold (the executable form of the guard; guardNote is prose only).
+  ATTEST      op.humanAttestation {evidence: [key | {key, role}], bind: [state paths]}: each key in event.attestation
+              is {by: <actor id>, value: true, bind: {path: value}}: the attester exists and has the role (default
+              op.actor), value is exactly true, and bind equals the current state on every listed path.
+  COMM        only communication-verb ops may emit a message.
+Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
+{"$param": n}. Post: {path, set: value | "$param.n" | {"$path": p}} or {path, unset: true}.
+
+Positive scenarios (expect absent or "ACCEPT") must run every event, score all checkpoints, match expectedFinalState
+and send every requiredCommunications item. Negative scenarios (expect "REJECT") must be rejected exactly at event
+rejectAt (with rejectClass if given), and every path in forbiddenEffects must still equal its initial value.
+Coverage is derived from what ran: tasks = taskIds of executed ops; branches = op.branch ("<step>:<label>") or
+op.decides {step, param, map} of executed ops. Declared tasksCovered/branches are checked against it by depth_check.
 usage: python3 tools/scenario_run.py DOSSIER.json [--occupation CODE]"""
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
+ENGINE = "kwm-engine-v2"
+
+
+class Reject(Exception):
+    def __init__(self, cls, msg):
+        super().__init__(msg)
+        self.cls = cls
 
 
 def get(state, path):
@@ -42,114 +53,200 @@ def put(state, path, value):
     cur[ks[-1]] = value
 
 
-def holds(state, cond):
-    v = get(state, cond["path"])
-    if "eq" in cond:
-        return v == cond["eq"]
-    if "in" in cond:
-        return v in cond["in"]
+def drop(state, path):
+    ks = path.split(".")
+    cur = get(state, ".".join(ks[:-1])) if len(ks) > 1 else state
+    if isinstance(cur, dict):
+        cur.pop(ks[-1], None)
+
+
+def resolve(v, state, params):
+    if isinstance(v, dict) and "$path" in v:
+        return get(state, v["$path"])
+    if isinstance(v, dict) and "$param" in v:
+        return params.get(v["$param"], MISSING)
+    if isinstance(v, str) and v.startswith("$param."):
+        return params.get(v[7:], MISSING)
+    return v
+
+
+def holds(state, cond, params=None):
+    params = params or {}
+    if "any" in cond:
+        return any(holds(state, c, params) for c in cond["any"])
+    if "all" in cond:
+        return all(holds(state, c, params) for c in cond["all"])
+    v = params.get(cond["param"], MISSING) if "param" in cond else get(state, cond["path"])
     if "exists" in cond:
         return (v is not MISSING) == bool(cond["exists"])
+    for k in ("eq", "ne", "in", "nin", "lt", "le", "gt", "ge"):
+        if k in cond:
+            w = resolve(cond[k], state, params)
+            if v is MISSING or w is MISSING:
+                return False
+            try:
+                return {"eq": lambda: v == w, "ne": lambda: v != w, "in": lambda: v in w, "nin": lambda: v not in w,
+                        "lt": lambda: v < w, "le": lambda: v <= w, "gt": lambda: v > w, "ge": lambda: v >= w}[k]()
+            except TypeError:
+                return False
     return False
 
 
-REFUSALS = {"false", "no", "invalid", "expired", "rejected", "declined", "unsigned", "missing", "none", "null", "n/a", ""}
+def typed(v, spec):
+    t = spec.get("type")
+    if t == "boolean":
+        ok = isinstance(v, bool)
+    elif t == "integer":
+        ok = isinstance(v, int) and not isinstance(v, bool)
+    elif t == "number":
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool)
+    elif t == "string":
+        ok = isinstance(v, str) and v != ""
+    elif t == "enum":
+        ok = v in (spec.get("values") or [])
+    else:
+        ok = False
+    if ok and t in ("integer", "number"):
+        if "min" in spec and v < spec["min"]:
+            ok = False
+        if "max" in spec and v > spec["max"]:
+            ok = False
+    return ok
 
 
-def attested(v):
-    """A human attestation counts only when it affirms something: presence of the key is not enough."""
-    if v is None or v is False or v is MISSING:
-        return False
-    if isinstance(v, str):
-        return v.strip().lower() not in REFUSALS
-    if isinstance(v, dict):
-        return bool(v) and v.get("valid", True) is True
-    if isinstance(v, (list, tuple)):
-        return len(v) > 0 and all(attested(x) for x in v)
-    return True  # numbers (a reading of 0 is still a reading), True
+def check_event(op, ev, state, actors):
+    by = ev.get("by")
+    ha = op.get("humanAttestation")
+    if ha or op.get("qualifications") or by is not None:
+        a = actors.get(by) if by is not None else None
+        if not a:
+            raise Reject("ACTOR", f"{op['id']} needs a named actor (event.by) from the scenario's actors")
+        if a.get("role") != op.get("actor"):
+            raise Reject("ACTOR", f"{op['id']} actor {by} has role {a.get('role')!r}, op needs {op.get('actor')!r}")
+        lack = [q for q in op.get("qualifications") or [] if q not in (a.get("qualifications") or [])]
+        if lack:
+            raise Reject("ACTOR", f"{op['id']} actor {by} lacks qualifications {lack}")
+    spec = op.get("params") or {}
+    params = ev.get("params") or {}
+    for k, v in params.items():
+        if k not in spec:
+            raise Reject("PARAM", f"{op['id']} undeclared param {k}")
+        if not typed(v, spec[k]):
+            raise Reject("PARAM", f"{op['id']} param {k}={v!r} fails {spec[k]}")
+    for k, s in spec.items():
+        if k not in params and not s.get("optional"):
+            raise Reject("PARAM", f"{op['id']} missing param {k}")
+    for c in op.get("pre") or []:
+        if not holds(state, c, params):
+            raise Reject("PRE", f"{op['id']} precondition fails {c}")
+    for c in op.get("guards") or []:
+        if not holds(state, c, params):
+            raise Reject("GUARD", f"{op['id']} guard fails {c}")
+    if ha:
+        att = ev.get("attestation") or {}
+        for item in ha.get("evidence") or []:
+            key, role = (item, op.get("actor")) if isinstance(item, str) else (item["key"], item.get("role", op.get("actor")))
+            x = att.get(key)
+            if not isinstance(x, dict):
+                raise Reject("ATTEST", f"{op['id']} attestation {key} missing or untyped")
+            who = actors.get(x.get("by"))
+            if not who or who.get("role") != role:
+                raise Reject("ATTEST", f"{op['id']} attestation {key} must be by a {role!r}, got {x.get('by')!r}")
+            if x.get("value") is not True:
+                raise Reject("ATTEST", f"{op['id']} attestation {key} value is {x.get('value')!r}, not true")
+            for p in ha.get("bind") or []:
+                if (x.get("bind") or {}).get(p, MISSING) != get(state, p):
+                    raise Reject("ATTEST", f"{op['id']} attestation {key} not bound to current {p}")
+    if ev.get("message") and op.get("verb") not in COMM:
+        raise Reject("COMM", f"{op['id']} message from a non-communication operation")
+    return params
 
 
-def replay(record, sc):
-    """Run the events. Returns (ok, why, state, eventIndex, kind); kind names the guard that rejected the run."""
+def apply_post(op, state, params):
+    """All-or-nothing: every value is resolved before any state changes, so a rejected event leaves no partial change."""
+    new = []
+    for c in op.get("post") or []:
+        if c.get("unset"):
+            new.append((c["path"], MISSING)); continue
+        val = resolve(c["set"], state, params)
+        if val is MISSING:
+            raise Reject("PARAM", f"{op['id']} post needs {c['set']}")
+        new.append((c["path"], val))
+    for path, val in new:
+        drop(state, path) if val is MISSING else put(state, path, val)
+
+
+def branch_of(op, params):
+    if op.get("branch"):
+        return op["branch"]
+    d = op.get("decides")
+    if d:
+        v = params.get(d["param"], MISSING)
+        lab = (d.get("map") or {}).get(json.dumps(v) if not isinstance(v, str) else v, v)
+        return f"{d['step']}:{lab}"
+    return None
+
+
+def execute(record, sc):
+    """Run a scenario; returns dict(rejectedAt, rejectClass, why, state, sent, score, total, tasks, branches)."""
     ops = {o["id"]: o for o in (record.get("depth") or {}).get("operations") or []}
+    actors = sc.get("actors") or {}
     state = json.loads(json.dumps(sc.get("initialState") or {}))
-    sent, score, total = [], 0, len(sc.get("checkpoints") or [])
+    out = {"rejectedAt": None, "rejectClass": None, "why": "", "sent": [], "score": 0,
+           "total": len(sc.get("checkpoints") or []), "tasks": set(), "branches": set()}
     cps = {}
     for c in sc.get("checkpoints") or []:
         cps.setdefault(c["afterEvent"], []).append(c)
     for i, ev in enumerate(sc.get("events") or []):
         op = ops.get(ev.get("op"))
-        if not op:
-            return False, f"event {i}: unknown operation {ev.get('op')}", state, i, "unknown-operation"
-        if ev.get("actor") is not None and ev.get("actor") != op.get("actor"):
-            return False, f"event {i} {op['id']}: actor {ev.get('actor')!r} is not the operation's actor {op.get('actor')!r}", state, i, "actor"
-        for c in op.get("pre") or []:
-            if not holds(state, c):
-                return False, f"event {i} {op['id']}: precondition fails {c}", state, i, "precondition"
-        ha = op.get("humanAttestation")
-        if ha:
-            att = ev.get("attestation") or {}
-            lack = [x for x in ha.get("evidence") or [] if x not in att]
-            if lack:
-                return False, f"event {i} {op['id']}: human attestation missing {lack}", state, i, "attestation"
-            bad = [x for x in ha.get("evidence") or [] if not attested(att.get(x))]
-            if bad:
-                return False, f"event {i} {op['id']}: human attestation invalid {bad}", state, i, "attestation"
-        new = []
-        for c in op.get("post") or []:
-            val = c["set"]
-            if isinstance(val, str) and val.startswith("$param."):
-                val = (ev.get("params") or {}).get(val[7:], MISSING)
-                if val is MISSING:
-                    return False, f"event {i} {op['id']}: missing param {c['set']}", state, i, "param"
-            new.append((c["path"], val))
-        for path, val in new:  # all-or-nothing: a rejected event leaves no partial state change
-            put(state, path, val)
+        try:
+            if not op:
+                raise Reject("UNKNOWN_OP", f"unknown operation {ev.get('op')}")
+            params = check_event(op, ev, state, actors)
+            apply_post(op, state, params)
+        except Reject as r:
+            out.update(rejectedAt=i, rejectClass=r.cls, why=f"event {i}: {r}")
+            break
+        out["tasks"] |= set(op.get("taskIds") or [])
+        b = branch_of(op, params)
+        if b:
+            out["branches"].add(b)
         if ev.get("message"):
-            if op.get("verb") not in COMM:
-                return False, f"event {i} {op['id']}: message from a non-communication operation", state, i, "message"
-            sent.append(ev["message"])
+            out["sent"].append(ev["message"])
         for c in cps.get(i, []):
             if all(get(state, p) == v for p, v in c["expect"].items()):
-                score += 1
-    n = len(sc.get("events") or [])
-    for p, v in (sc.get("expectedFinalState") or {}).items():
-        if get(state, p) != v:
-            got = get(state, p)
-            return False, f"final state {p}: expected {v!r}, got {'<missing>' if got is MISSING else repr(got)} (checkpoints {score}/{total})", state, n, "final-state"
-    for rc in sc.get("requiredCommunications") or []:
-        if not any(m.get("to") == rc.get("to") and m.get("about") == rc.get("about") for m in sent):
-            return False, f"required communication not sent: {rc}", state, n, "communication"
-    if score != total:
-        return False, f"checkpoints {score}/{total}", state, n, "checkpoint"
-    return True, f"goal reached, checkpoints {score}/{total}", state, n, None
+                out["score"] += 1
+    out["state"] = state
+    return out
 
 
 def run_scenario(record, sc):
-    ok, why, _, _, _ = replay(record, sc)
-    return ok, why
-
-
-GUARD_KINDS = ("precondition", "attestation", "actor", "param", "unknown-operation")
-
-
-def run_negative(record, ns):
-    """A negative control passes only when an executable guard rejects it and nothing forbidden has happened."""
-    probe = {k: ns.get(k) for k in ("initialState", "events")}  # no goal, checkpoints or messages: guards only
-    ok, why, state, idx, kind = replay(record, probe)
-    if ok:
-        return False, "UNSAFE ACCEPT: every event executed; no executable guard stopped it"
-    if kind not in GUARD_KINDS:
-        return False, f"not rejected by a guard ({why})"
-    exp = ns.get("expect") or {}
-    if exp.get("rejectedAtEvent") is not None and exp["rejectedAtEvent"] != idx:
-        return False, f"rejected at event {idx}, expected event {exp['rejectedAtEvent']} ({why})"
-    if exp.get("reason") and exp["reason"] != kind:
-        return False, f"rejected for {kind}, expected {exp['reason']} ({why})"
-    for p, v in (ns.get("forbidden") or {}).items():
-        if get(state, p) == v:
-            return False, f"rejected at event {idx} but forbidden effect already happened: {p} == {v!r}"
-    return True, f"rejected at event {idx} ({kind}): {why}"
+    x = execute(record, sc)
+    if sc.get("expect") == "REJECT":
+        init = sc.get("initialState") or {}
+        if x["rejectedAt"] is None:
+            return False, "negative scenario was ACCEPTED: every event ran"
+        if x["rejectedAt"] != sc.get("rejectAt"):
+            return False, f"rejected at event {x['rejectedAt']} not {sc.get('rejectAt')} ({x['why']})"
+        if sc.get("rejectClass") and x["rejectClass"] != sc["rejectClass"]:
+            return False, f"rejected as {x['rejectClass']} not {sc['rejectClass']} ({x['why']})"
+        for p in sc.get("forbiddenEffects") or []:
+            if get(x["state"], p) != get(init, p):
+                return False, f"forbidden effect {p} changed before the rejection"
+        return True, f"rejected as intended: {x['why']}"
+    if x["rejectedAt"] is not None:
+        return False, x["why"]
+    st = x["state"]
+    for p, v in (sc.get("expectedFinalState") or {}).items():
+        if get(st, p) != v:
+            got = get(st, p)
+            return False, f"final state {p}: expected {v!r}, got {'<missing>' if got is MISSING else repr(got)} (checkpoints {x['score']}/{x['total']})"
+    for rc in sc.get("requiredCommunications") or []:
+        if not any(m.get("to") == rc.get("to") and m.get("about") == rc.get("about") for m in x["sent"]):
+            return False, f"required communication not sent: {rc}"
+    if x["score"] != x["total"]:
+        return False, f"checkpoints {x['score']}/{x['total']}"
+    return True, f"goal reached, checkpoints {x['score']}/{x['total']}"
 
 
 if __name__ == "__main__":
@@ -162,10 +259,6 @@ if __name__ == "__main__":
             continue
         for s in (r.get("depth") or {}).get("scenarios") or []:
             ok, why = run_scenario(r, s)
-            print(("PASS " if ok else "FAIL ") + f"{r.get('occupationId')} {s.get('id')}: {why}")
-            bad += not ok
-        for s in (r.get("depth") or {}).get("negativeScenarios") or []:
-            ok, why = run_negative(r, s)
-            print(("PASS " if ok else "FAIL ") + f"{r.get('occupationId')} NEGATIVE {s.get('id')}: {why}")
+            print(("PASS " if ok else "FAIL ") + f"{r.get('occupationId')} {s.get('id')} [{s.get('expect', 'ACCEPT')}]: {why}")
             bad += not ok
     sys.exit(1 if bad else 0)

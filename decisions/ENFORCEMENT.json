@@ -90,6 +90,15 @@
     "runbooks/RUNBOOK-Claude.md"
    ],
    "note": "closed feedback loop on relayed directives"
+  },
+  "CL-OWNER-DECISION-20261209-D18-r1": {
+   "enforcedBy": [
+    "tools/depth_check.py",
+    "tools/scenario_run.py",
+    "tools/absorption.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "D9_TOO_FEW_NEGATIVE_SCENARIOS / D9_GUARD_NOT_PROVEN; DRAFT_CAP_EXCEEDED"
   }
  }
 }

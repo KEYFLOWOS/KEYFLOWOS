@@ -8,8 +8,23 @@ Source-backed half comes from tools/onet_facts.py; the author writes a short spe
                 E execute-then-inform, X autonomous;   attest = list of evidence types or None (needs act = M)
   scenarios: [(id, [branches], [tasksCovered], init, [events], [(afterEvent, {path: v})], {final}, [(to, about)])]
            event = (op, {params} or None, [attestations] or None, (to, about) or None)
-Every value is parsed as JSON when it can be (true/false/numbers), else kept as text."""
+Every value is parsed as JSON when it can be (true/false/numbers), else kept as text.
+
+Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op id:
+  guards:  {op: [cond]}  executable guard; cond grammar "path=V" "path!=V" "path in A|B" "path nin A|B" "path?" "path!"
+           "path<V" "path<=V" "path>V" "path>=V", "a OR b OR c"; V "@other.path" compares with state; LHS "$name" tests an event param.
+           The op tuple's guard text becomes guardNote (prose, never counts).
+  params:  {op: {name: "bool" | "int A..B" | "num A..B" | "str" | "enum A|B|C"}}   (bool params are inferred)
+  quals:   {op: [qualification]}       people: {id: (role, [qualifications])}  (default: one person per op role)
+  attestRoles: {evidenceKey: role}     bind: [state paths every attestation is bound to] or {op: [paths]}
+  decides: {op: (step, param, {value: label})}    branch: {op: "step:label"}    critical: [op]
+  negatives: [(id, baseScenario, k, mutation, rejectClass, [forbiddenEffects])]: base events[:k] + mutated event k,
+           rejected at k. mutation keys: params {}, by id, att {key: {"value": false} | {"by": id} | None}, init {path: v},
+           event (op, params, att, msg, by) replacing event k, insert (event) put before event k (rejectAt k+1),
+           before {i: mutation} changing an earlier event i (for example consent false on arrival).
+  event tuples may carry a 5th item: the acting person id."""
 import json, hashlib, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 from onet_facts import Facts, ARCH, SRCX_FILES
 
@@ -23,20 +38,170 @@ def val(s):
         return s
 
 
+def lhs(p):
+    p = p.strip()
+    return {"param": p[1:]} if p.startswith("$") else {"path": p}
+
+
+def rhs(v):
+    v = v.strip()
+    if v.startswith("@"):
+        return {"$path": v[1:]}
+    if v.startswith("$"):
+        return {"$param": v[1:]}
+    return val(v)
+
+
 def cond(s):
+    if " OR " in s:
+        return {"any": [cond(x.strip()) for x in s.split(" OR ")]}
     if s.endswith("?"):
-        return {"path": s[:-1], "exists": True}
-    if " in " in s:
-        p, v = s.split(" in ", 1)
-        return {"path": p.strip(), "in": [val(x) for x in v.split("|")]}
-    p, v = s.split("=", 1)
-    return {"path": p.strip(), "eq": val(v.strip())}
+        return {**lhs(s[:-1]), "exists": True}
+    if s.endswith("!"):
+        return {**lhs(s[:-1]), "exists": False}
+    for kw, k in ((" nin ", "nin"), (" in ", "in")):
+        if kw in s:
+            p, v = s.split(kw, 1)
+            return {**lhs(p), k: [val(x) for x in v.split("|")]}
+    for sym, k in (("<=", "le"), (">=", "ge"), ("!=", "ne"), ("<", "lt"), (">", "gt"), ("=", "eq")):
+        if sym in s:
+            p, v = s.split(sym, 1)
+            return {**lhs(p), k: rhs(v)}
+    raise ValueError(f"bad condition {s!r}")
+
+
+def ptype(t):
+    if t == "bool":
+        return {"type": "boolean"}
+    if t == "str":
+        return {"type": "string"}
+    if t.startswith("enum "):
+        return {"type": "enum", "values": [val(x) for x in t[5:].split("|")]}
+    k, rng = (t.split(" ", 1) + [""])[:2]
+    x = {"type": {"int": "integer", "num": "number"}[k]}
+    if rng:
+        lo, hi = rng.split("..")
+        if lo:
+            x["min"] = val(lo)
+        if hi:
+            x["max"] = val(hi)
+    return x
 
 
 def setp(s):
+    if s.endswith(":=~"):
+        return {"path": s[:-3].strip(), "unset": True}
     p, v = s.split(":=", 1)
     v = v.strip()
+    if v.startswith("@"):
+        return {"path": p.strip(), "set": {"$path": v[1:]}}
     return {"path": p.strip(), "set": ("$param." + v[1:]) if v.startswith("$") else val(v)}
+
+
+def slug(role):
+    return "".join(w[0] for w in role.replace("(", " ").replace(")", " ").split() if w[0].isalnum()).lower() + "1"
+
+
+TOOLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")
+
+
+def v2_scenarios(rec, spec):
+    """Turn spec scenarios and negatives into engine-v2 scenarios: named people, typed bound attestations."""
+    from scenario_run import execute
+    ops = {o["id"]: o for o in rec["depth"]["operations"]}
+    people = {}
+    for o in ops.values():
+        r = o["actor"]
+        pid = slug(r)
+        while pid in people and people[pid]["role"] != r:
+            pid = pid[:-1] + str(int(pid[-1]) + 1)
+        people.setdefault(pid, {"role": r, "qualifications": []})
+        for q in o.get("qualifications") or []:
+            if q not in people[pid]["qualifications"]:
+                people[pid]["qualifications"].append(q)
+    for pid, (role, qs) in (spec.get("people") or {}).items():
+        people[pid] = {"role": role, "qualifications": list(qs)}
+    by_role = {}
+    for pid, p in people.items():
+        by_role.setdefault(p["role"], pid)
+    roles = spec.get("attestRoles") or {}
+
+    def build(sc_id, init, evs, mut=None, k=None):
+        events = []
+        for i, e in enumerate(evs):
+            op, params, att, msg, by = (list(e) + [None] * 5)[:5]
+            o = ops[op]
+            ev = {"op": op}
+            who = by or ((o.get("humanAttestation") or o.get("qualifications")) and by_role.get(o["actor"]))
+            if who:
+                ev["by"] = who
+            if params:
+                ev["params"] = json.loads(json.dumps(params))
+            if msg:
+                ev["message"] = {"to": msg[0], "about": msg[1]}
+            if att:
+                st = execute(rec, {"initialState": init, "events": events, "actors": people})["state"]
+                from scenario_run import get, MISSING
+                bind = (o.get("humanAttestation") or {}).get("bind") or []
+                ev["attestation"] = {}
+                for a in att:
+                    r = roles.get(a, o["actor"])
+                    ev["attestation"][a] = {"by": who if r == o["actor"] and who else by_role.get(r, slug(r)), "value": True,
+                                            "bind": {p: get(st, p) for p in bind if get(st, p) is not MISSING}}
+            muts = []
+            if mut is not None and i == k:
+                muts.append(mut)
+            if mut is not None and i in (mut.get("before") or {}):
+                muts.append(mut["before"][i])
+            for m_ in muts:
+                for kk, vv in m_.items():
+                    if kk == "params":
+                        ev.setdefault("params", {}).update(vv)
+                    elif kk == "by":
+                        ev["by"] = vv
+                    elif kk == "att":
+                        for a, ch in vv.items():
+                            if ch is None:
+                                ev.get("attestation", {}).pop(a, None)
+                            else:
+                                ev.setdefault("attestation", {}).setdefault(a, {"by": ev.get("by"), "value": True, "bind": {}}).update(ch)
+            events.append(ev)
+        return events
+    out = []
+    base = {}
+    for s_ in spec["scenarios"]:
+        sid, br, tc, init, evs, cps, final, comms = s_
+        base[sid] = (init, evs)
+        x = {"id": sid, "actors": people, "initialState": json.loads(json.dumps(init)), "events": build(sid, init, evs),
+             "checkpoints": [{"afterEvent": a, "expect": e} for a, e in cps], "expectedFinalState": final,
+             "requiredCommunications": [{"to": t, "about": a} for t, a in (comms or [])]}
+        if br is not None:
+            x["branches"] = br
+        if tc is not None:
+            x["tasksCovered"] = tc
+        out.append(x)
+    for n in spec.get("negatives") or []:
+        nid, bsid, k, mut, cls, forb = n
+        init, evs = base[bsid]
+        init = json.loads(json.dumps(init))
+        for p_, v_ in (mut.get("init") or {}).items():
+            cur = init
+            ks = p_.split(".")
+            for kk in ks[:-1]:
+                cur = cur.setdefault(kk, {})
+            cur[ks[-1]] = v_
+        if "insert" in mut:
+            evs = list(evs[:k]) + [mut["insert"], evs[k]]
+            k = k + 1
+        else:
+            evs = list(evs[:k]) + [mut["event"] if "event" in mut else evs[k]]
+        m2 = {kk: vv for kk, vv in mut.items() if kk not in ("init", "event", "insert")}
+        x = {"id": nid, "expect": "REJECT", "actors": people, "initialState": init, "events": build(nid, init, evs, m2, k),
+             "rejectAt": k, "forbiddenEffects": forb}
+        if cls:
+            x["rejectClass"] = cls
+        out.append(x)
+    return out
 
 
 def build_record(D, spec):
@@ -48,32 +213,48 @@ def build_record(D, spec):
     for o in spec["ops"]:
         oid, tids, actor, verb, obj, pre, post, guard, ev, auto, att = o
         x = {"id": oid, "taskIds": tids, "actor": actor, "verb": verb, "object": obj, "pre": [cond(c) for c in pre],
-             "post": [setp(p) for p in post], "guard": guard, "evidence": ev,
+             "guards": [cond(c) for c in (spec.get("guards") or {}).get(oid, [])],
+             "post": [setp(p) for p in post], "guardNote": guard, "evidence": ev,
              "automation": dict(zip(("acquire", "analyse", "decide", "act"), (LV[c] for c in auto)))}
         if att:
-            x["humanAttestation"] = {"evidence": att}
+            b = spec.get("bind") or []
+            b = b.get(oid, []) if isinstance(b, dict) else b
+            x["humanAttestation"] = {"evidence": [a if a not in (spec.get("attestRoles") or {}) else {"key": a, "role": spec["attestRoles"][a]} for a in att]}
+            if b:
+                x["humanAttestation"]["bind"] = b
+        if oid in (spec.get("quals") or {}):
+            x["qualifications"] = spec["quals"][oid]
+        if oid in (spec.get("decides") or {}):
+            st, pa, mp = spec["decides"][oid]
+            x["decides"] = {"step": st, "param": pa, "map": {json.dumps(k) if not isinstance(k, str) else k: v for k, v in mp.items()}}
+        if oid in (spec.get("branch") or {}):
+            x["branch"] = spec["branch"][oid]
+        if oid in (spec.get("critical") or []):
+            x["critical"] = True
+        used = {c[7:] for c in [p_.get("set") for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")}
+        def walk(cs):
+            for c in cs:
+                if "any" in c or "all" in c:
+                    yield from walk(c.get("any") or c.get("all")); continue
+                yield c
+        flat = list(walk(x["pre"] + x["guards"]))
+        used |= {c["param"] for c in flat if "param" in c}
+        used |= {v["$param"] for c in flat for v in c.values() if isinstance(v, dict) and "$param" in v}
+        decl = {k: ptype(t) for k, t in ((spec.get("params") or {}).get(oid) or {}).items()}
+        for u in used - set(decl):
+            vals = [e[1].get(u) for sc_ in spec["scenarios"] for e in sc_[4] if e[0] == oid and len(e) > 1 and e[1] and u in e[1]]
+            if vals and all(isinstance(v, bool) for v in vals):
+                decl[u] = {"type": "boolean"}
+            else:
+                raise ValueError(f"{spec['code']} {oid}: declare type of param {u} (values seen {vals[:3]})")
+        if decl:
+            x["params"] = decl
         ops.append(x)
     f.op_dwas(ops)
     sc = []
-    for s in spec["scenarios"]:
-        sid, br, tc, init, evs, cps, final, comms = s
-        events = []
-        for e in evs:
-            op, params, att, msg = (list(e) + [None, None, None])[:4]
-            ev = {"op": op}
-            if params:
-                ev["params"] = params
-            if att:
-                ev["attestation"] = {a: "ok" for a in att}
-            if msg:
-                ev["message"] = {"to": msg[0], "about": msg[1]}
-            events.append(ev)
-        sc.append({"id": sid, "branches": br, "tasksCovered": tc, "initialState": json.loads(json.dumps(init)), "events": events,
-                   "checkpoints": [{"afterEvent": a, "expect": x} for a, x in cps], "expectedFinalState": final,
-                   "requiredCommunications": [{"to": t, "about": a} for t, a in (comms or [])]})
     gid = {g: f"{f.c}:{g}" for g, _, _ in spec["groups"]}
     dobj = [{"name": n, ("createdBy" if c else "usedBy"): [gid[g] for g in gs], "fields": fl} for n, c, gs, fl in spec["dataObjects"]]
-    depth = {"model": "KEYFLOW Work Model v0 (LC-D15)", "journey": journey,
+    depth = {"model": "KEYFLOW Work Model v0 (LC-D15), engine kwm-engine-v2", "journey": journey,
              "dutyStates": {gid[g]: st for g, st in spec["dutyStates"].items()},
              "tasks": {t: f.weight(t) for t in f.tasks}, "operations": ops, "scenarios": sc,
              "toolsTechnology": f.software(set(spec.get("software") or [])) or f.software()[:6],
@@ -81,7 +262,7 @@ def build_record(D, spec):
              "dataObjects": dobj,
              "measures": [{"name": n, "definition": d, "direction": dr} for n, d, dr in spec["measures"]],
              "ttNote": {"status": spec["tt"][0], "text": spec["tt"][1]}}
-    return {"occupationId": f.c, "title": f.title, "sourceRelease": f"O*NET 31.0 August 2026 (full CSV archive sha256 {ARCH})",
+    rec = {"occupationId": f.c, "title": f.title, "sourceRelease": f"O*NET 31.0 August 2026 (full CSV archive sha256 {ARCH})",
             "jurisdiction": "United States occupational source; Trinidad and Tobago and Caribbean not validated",
             "status": "DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW",
             "provenance": {"source": "SRC-ONET-DB-31.0", "archiveSha256": ARCH, "taskTable": "task_statements.csv", "taskRows": f.task_rows(),
@@ -89,7 +270,9 @@ def build_record(D, spec):
             "pilotRoles": spec.get("pilotRoles", []), "purposeAndOutputs": spec["purpose"], "actorsAndHandoffs": spec["actors"],
             "dutyGroups": G, "endToEndJourney": [s["step"] for s in journey], "humanPhysicalRegulatoryBoundaries": spec["boundaries"],
             "openLocalQuestions": spec.get("open", []), "depth": depth,
-            "reviewed": False, "employerValidated": False, "codeReady": False, "implemented": False}, f
+            "reviewed": False, "employerValidated": False, "codeReady": False, "implemented": False}
+    rec["depth"]["scenarios"] = v2_scenarios(rec, spec)
+    return rec, f
 
 
 def write_batch(D, batch, specs, out, ts):
@@ -111,7 +294,9 @@ def write_batch(D, batch, specs, out, ts):
         f.srcx(batch, tmp)
         sx["occupations"][f.c] = json.load(open(tmp))
         os.remove(tmp)
-    so = out.replace("-r1.json", "-SRCX-r1.json")
+    import re
+    so = re.sub(r"-(r\d+)\.json$", r"-SRCX-\1.json", out)
+    assert so != out
     t = json.dumps(sx, indent=1, ensure_ascii=False) + "\n"
     open(so, "w").write(t)
     return hashlib.sha256(s.encode()).hexdigest(), hashlib.sha256(t.encode()).hexdigest()

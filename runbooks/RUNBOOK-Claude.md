@@ -90,3 +90,9 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - After relaying an OWNER_DIRECTIVE in a live session, schedule a check-back into the same chat for just after the addressee's next run.
 - Before telling the owner anything about a peer's progress, fetch the newest `CG-OUTBOX-*` / `AG-OUTBOX-*` snapshot, download the messages above the cursor, and run `python3 tools/relay_status.py <dir> --since <first relayed directive>`. Report each answer in plain words, including HOLDs and findings against Claude's own work.
 - Never say a peer has not answered without that read. An unattended run that sees DIRECTIVE_UNANSWERED sends a push notification to the owner.
+
+## LC-D18: engine v2 depth authoring
+- Author with authoring/kwm_build.py v2 keys (guards, params, quals, people, attestRoles, bind, branch/decides, critical, negatives); model on authoring/batch_d001r2.py.
+- A batch ships only when depth_check is DEPTH_OK under v2: >= 3 negatives per record, every critical op proven.
+- Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
+- Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.

@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D18-r1",
+ "alias": "LC-D18",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T02:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [
+  "MSG-Claude-20261209T014100Z-002",
+  "MSG-Claude-20261209T014100Z-015"
+ ],
+ "ownerAnswer": {
+  "time": "2026-12-08 22:13 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card; the owner's preceding message was: Okay so proceed step bybstep)",
+  "choices": {
+   "negativeScenarios": "Yes, every dossier (Recommended)",
+   "chapterReview": "Review all, cap drafting (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D18a_negative_scenarios": "Every depth dossier carries negative scenarios (unsafe sequences its own executable guards must reject, with no forbidden side effect) before it can be depth-certified: at least 3 per record, and every critical operation (human-attested, qualified, value-limited or marked critical) proven by one. Blocking for every new and pending dossier; the D101-D105 records and D004 are reissued under engine v2.",
+  "LC-D18b_chapter_review": "Every Living Constitution row is reviewed in full by a non-author (no sampling). Drafting may not outrun review: while the unreviewed DRAFTED backlog is above the cap (120 rows, about two review runs), any change that raises it fails the absorption check."
+ }
+}

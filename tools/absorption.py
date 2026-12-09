@@ -69,8 +69,28 @@ def check():
     tgt = collections.Counter(r["target"] for r in rows)
     print(f"absorption {done}/{len(rows)} absorbed-or-closed, drafted {by['DRAFTED']}, ({100*done/max(1,len(rows)):.1f}%) " + " ".join(f"{k}={v}" for k, v in sorted(by.items())))
     print("by chapter: " + " ".join(f"{c}={tgt[c]}" for c in CH if tgt[c]))
+    # LC-D18b: every drafted row gets a full non-author review; drafting may not outrun review. While the unreviewed
+    # DRAFTED backlog is above DRAFT_CAP, a commit that raises it (new drafts or re-drafts) fails.
+    prev = previous_drafted()
+    if by["DRAFTED"] > DRAFT_CAP:
+        print(f"WARN DRAFT_BACKLOG {by['DRAFTED']} unreviewed DRAFTED rows (cap {DRAFT_CAP}): review first, no new drafting (LC-D18b)")
+        if prev is not None and by["DRAFTED"] > prev:
+            errs.append(f"DRAFT_CAP_EXCEEDED backlog rose {prev} -> {by['DRAFTED']} while above the cap of {DRAFT_CAP} (LC-D18b)")
     for e in errs[:20]: print("FAIL", e)
     return 1 if errs else 0
+
+
+DRAFT_CAP = int(os.environ.get("LC_DRAFT_CAP", "120"))  # about two full review runs
+
+
+def previous_drafted():
+    """DRAFTED count in the parent commit's ledger, or None when there is no parent (or no git)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "show", "HEAD~1:constitution/ABSORPTION-LEDGER.jsonl"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return None
+    return sum(1 for ln in out.splitlines() if ln.strip() and json.loads(ln).get("disposition") == "DRAFTED")
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--init": init(sys.argv[2])
     else: sys.exit(check())
