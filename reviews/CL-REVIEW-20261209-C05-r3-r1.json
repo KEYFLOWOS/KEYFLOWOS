@@ -1,0 +1,990 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C05-r3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T052732Z-001",
+ "batch": "ABSORB-C05-3 + ABSORB-C05-4 (held rows)",
+ "chapter": "C05-architecture-and-code.md",
+ "chapterRevision": "C05-r3",
+ "chapterSha256": "65dab3c98123fa0e5e59b9997bc4d0db1073e4465efcf0feeb2544a2918e3cea",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-C05-3-r1 (MSG-Claude-20261209T051500Z-001)",
+  "CL-REVIEW-20261209-C05-4-r1 (MSG-Claude-20261209T051500Z-002)"
+ ],
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 54,
+  "PASS": 53,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-00347",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-03-audit-13.md",
+   "sha256": "2ea77d1af6c4ce239d0cb6f4c2309f16b5d47ca0831e5531d0b5d6c2d7f59674",
+   "bytes": 3437,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00348",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-03-audit-19.md",
+   "sha256": "1a3452da6650329f9f2bc8638bcf4a3998bbe02b013fc90c75f147d9dc7f0651",
+   "bytes": 2929,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00349",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-03-truth.md",
+   "sha256": "d061fd670400917c79cb50da796ec24425136254ac1324b977e99b4e3a520453",
+   "bytes": 6162,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00350",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-01.md",
+   "sha256": "051e1243b30b3cc7ba24761ce88dc2cea19ed3941d8ecb359d6df7f7af11840e",
+   "bytes": 3667,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00351",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-07.md",
+   "sha256": "0dc2c3366fe4dd889e8b68572cf1aa536f0371b81d529ed737d880bae72b8518",
+   "bytes": 2145,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00352",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-13.md",
+   "sha256": "669430a634f2e67060652f41e7dbe8f0215d23240eee038b79119fbb4be76633",
+   "bytes": 2314,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00353",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-19.md",
+   "sha256": "563c94d6706d58f54e839eda177533b419281a5695d6013c6030f0738b8adc44",
+   "bytes": 2449,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00354",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-04-truth.md",
+   "sha256": "8cf7888073651bbef40d85dd9fa5c35b6c17d392201573b0d1ac8a7e9b2ccc3c",
+   "bytes": 6296,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00355",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-01.md",
+   "sha256": "fdd2043a6bfb4598fbf4268492e76d918f5880f1dd9a0cd0d3cdb164a240f0d8",
+   "bytes": 2512,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00356",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-07.md",
+   "sha256": "5510f4f9c245d5a681f57f8d960119d5892e45ec505737a4b368c654cabdf62b",
+   "bytes": 2795,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00357",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-13.md",
+   "sha256": "e57dd657364582d15f977c403c2c1876ae11e2bd008583c53d6189b0d04cc12f",
+   "bytes": 2900,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00358",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-19.md",
+   "sha256": "7e50bb3a16f7c65a1b573d47bc07d06c5f0827f21947fc0d970fafe6aeb7ac7a",
+   "bytes": 3109,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00359",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-05-truth.md",
+   "sha256": "23ab6127dd890eb01a5e295e2e31e0a13e25364f1e536683cb673b2709e9d804",
+   "bytes": 9113,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00360",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-01.md",
+   "sha256": "3f8ae1d497361eff837531f1b84813b57917404010b668fa790a8622c9953e89",
+   "bytes": 4866,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00361",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-07.md",
+   "sha256": "d7e538667efd95655c78f2ca01469ce4f9655b795682a206839d6dea9da2d098",
+   "bytes": 4367,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00362",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-13.md",
+   "sha256": "448a604b2331dbce4e05a4c2e1d7df186440d406d9fd17aa71514886e23582b4",
+   "bytes": 3418,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00363",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-19.md",
+   "sha256": "3472a7a98ef200523df9f2d24468268c20725984bb7c035a0f8c99c265b0dcea",
+   "bytes": 3721,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00364",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-06-truth.md",
+   "sha256": "3e3cb98788c1fbe3e4231a40039bf7203374db2f38bbc6c72d784d6ee063c7a5",
+   "bytes": 6505,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00365",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-01.md",
+   "sha256": "1faadba84317df5d6c6d23fb5f623adc29e7cbd08161dd2515759bf1ebfec34d",
+   "bytes": 4342,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00366",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-07.md",
+   "sha256": "2e782d304608296a43d517209b94fd579a879bdb10b7cf42a531589ba67a0ac9",
+   "bytes": 3387,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00367",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-13.md",
+   "sha256": "4d4127b1b9e5ff6b6e9b5ab404f9e494b439c96279eddf8f6dcc14513f8ca286",
+   "bytes": 3247,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00368",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-19.md",
+   "sha256": "08d0e8ddec65fcd97651fb528456293b2af8ca81349cded7190a747357e1e34e",
+   "bytes": 3205,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00369",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-07-truth.md",
+   "sha256": "16026e47b929f03ccf790fdff2efbc953a57ae120245a07a0d4dc0f0639fb985",
+   "bytes": 6071,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00370",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-01.md",
+   "sha256": "cd63650e82f5be77e217a85ae055ba25651a98ef0494639e81d2bd9e70a5cbba",
+   "bytes": 4435,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00371",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-07.md",
+   "sha256": "a23a44b67c13c8415f03731d985a642c2f20ccfced351fd9b90c80a28b4e0e2e",
+   "bytes": 3715,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00372",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195 keeps 00372 in the head_sha misreading list with the [INFERENCE] tag the fix asked for",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-13.md",
+   "sha256": "04b7b91fcd3c7694337271964529f1cf9a5a1ebfd6f15c965fa1121a6e246c58",
+   "bytes": 3280,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00373",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195/L207 newly list 00373 among head_sha 'zero drift' readings: source reads run 34203590374 'head_sha 11fc6691 — that was origin/main HEAD at the time the workflow ran' as 'zero drift, prod current'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-19.md",
+   "sha256": "4fd815b0fa27cfd077497fa0569cc50662be0ccac2306450893ae6ed02c3afa1",
+   "bytes": 3486,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00374",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-08-truth.md",
+   "sha256": "8a2af9f903bbe4fe6259615d75319d9c1b407c04a8c2ef083c175020b38708ec",
+   "bytes": 6008,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00375",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195/L207 newly list 00375 among head_sha 'zero drift' readings: source reads run 34203590374 'head_sha 11fc6691 — that was origin/main HEAD at the time the workflow ran' as 'zero drift, prod current'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-01.md",
+   "sha256": "bf375bae2f4b4ca6bcb9db92f8bad6c575a6979ce32f41cac0d9dacd83d908cf",
+   "bytes": 3278,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00376",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195/L207 newly list 00376 among head_sha 'zero drift' readings: source reads run 34203590374 'head_sha 11fc6691 — that was origin/main HEAD at the time the workflow ran' as 'zero drift, prod current'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-07.md",
+   "sha256": "f9906ccecbc0c077b93d428815c72da6c5132e69f48b7a456210971198449c01",
+   "bytes": 3310,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00377",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195 keeps 00377 in the head_sha misreading list with the [INFERENCE] tag the fix asked for",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-13.md",
+   "sha256": "70b08abb53f6c3e5719781fafa69047e7e1a4321d27b9906a076ef48f796e4a2",
+   "bytes": 3035,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00378",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-19.md",
+   "sha256": "992e506699da2f438e8df5c3128fbcf61f6c572718c3aecf6feebcc83a7a268c",
+   "bytes": 3783,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00379",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-09-truth.md",
+   "sha256": "4965d5380ab8e4f82072905ad5d26b5afe95a7c6baa288fb99916014223accee",
+   "bytes": 6009,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00380",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-01.md",
+   "sha256": "2f82a4257c0608ba6ff2637f82f9329b7f15959de5ae373d5172a046a5499584",
+   "bytes": 3593,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00381",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-07.md",
+   "sha256": "6e00dc663fc7ea9af165128fa4e0fc9e42f4bc7c05c2ea5a85ac2f471f151c9a",
+   "bytes": 3708,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00382",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195 keeps 00382 in the head_sha misreading list with the [INFERENCE] tag the fix asked for",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-13.md",
+   "sha256": "2fe42342ecdc470a4acf559266d66c2323480937b819951176eceaf9a648a4b6",
+   "bytes": 3487,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00383",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-19.md",
+   "sha256": "179abf9835712a21c3e54e236e0b9e7d84e2a78847fd46f890fa41352c343e65",
+   "bytes": 3701,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00384",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-10-truth.md",
+   "sha256": "980c33d803f51372997a0533dd18263125317c6e4d53a2e691435bca1f41f720",
+   "bytes": 5816,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00385",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-01.md",
+   "sha256": "b7a9a57244f2cff66b55bb719b96e2f3416604e014942d51597194c8903fae14",
+   "bytes": 3464,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00386",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-07.md",
+   "sha256": "07917e116bb24092be7ef833aa8b0b7297b801f97090643170f2cf47d496da43",
+   "bytes": 3433,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00387",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "L195 now reads 'followed 24h later by `LIB-00387` showing prod `2c3da5d4569e` missing commits back to `2026-09-03` `[INFERENCE: already behind at 00372/00377/00382]`' (HOLD fix applied). Source: 'prod is ~8d behind main (44 commits, oldest 2026-09-03T06:32:39Z)' and 'prod was current as recently as ~29h ago'; 00382 ran 2026-09-10T13:02Z, 00387 2026-09-11T13:02Z (24h)",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-13.md",
+   "sha256": "8b31be1e51389a38b5f192466e76fb255ba758cc8abe1b57bd4c840f12e1096d",
+   "bytes": 6721,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00388",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-19.md",
+   "sha256": "67c2a48ca1775890e8e2edaaaed375f78b850ffef1a40228232a6024e37cab85",
+   "bytes": 3563,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00389",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-11-truth.md",
+   "sha256": "7baf6b5a285e4bff551f307990472d6b20854a63ce474c8344ed92166176c380",
+   "bytes": 6941,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00390",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-12-audit-01.md",
+   "sha256": "136a430700fff289093c29a40bda1b5d8740cc1bc937f605d4c9fafed8c40168",
+   "bytes": 4585,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00391",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-12-audit-07.md",
+   "sha256": "1f8ba41a99d5d709bdbccde784b0ff7bd521cf84a67e9c41d025c2be8762e602",
+   "bytes": 3950,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00392",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L182 now reads '`LIB-00343`–`LIB-00392` = 50 files, `207,877 B`' and '**20 nightly `truth` cycles**, and **78 6-hourly `audit` cycles** (all 78 with direct egress blocked)' (HOLD fix of MSG-Claude-20261209T051500Z-001 applied). Recomputed: register bytes LIB-00343..00392 sum to 207,877; the 100 journals LIB-00293..00392 carry 20 'cycle: truth', 78 'cycle: audit', 1 bootstrap, 1 maintenance; LIB-00391: '78th consecutive audit run with'",
+    "Changed lines 182, 195, 207 introduce no new error for this row"
+   ],
+   "path": "architecture/os/journal/2026-09-12-truth.md",
+   "sha256": "c7cadd56811af11ba4ac85d43413033928d9e719ec692956812679e68cea0bec",
+   "bytes": 6281,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00468",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L128 now '### 1. ADR-0001: Flow Is the Execution Substrate (`LIB-00468`) `[TARGET]`': [LC] dropped (HOLD fix applied); source: '**Status:** Accepted (2026-08-11)', '**Decision owner:** product/architecture'",
+    "L129 adds 'accepted architecture decision by `product/architecture`', matching the source",
+    "L130 records both guard placements: source line 53 'Then item 3, then a CI import-boundary guard (invariant 5).'; line 64 'added once item 1 lands so the allowlist is minimal' (non-blocking note cleared)",
+    "L219 (C05.11 item 6) now cites LIB-00468 alongside the LIB-00469/00470 vs LIB-00494 route-parity conflict; no new claim about the ADR"
+   ],
+   "path": "docs/architecture/ADR-0001-flow-is-the-execution-substrate.md",
+   "sha256": "2f62c4b65d8b9987bf1a6266694726a3d910c9f0a707068fcfb0b5f9cc0ccbf9",
+   "bytes": 6984,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00469",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L132 now '(`LIB-00469`, `LIB-00470`) `[IMPLEMENTED]`': [LC] dropped (HOLD fix applied)",
+    "L219 adds the conflict: LIB-00469 'The **manual UI already exists** for every tool via its CI-enforced `manualEquivalentRoute`' vs LIB-00494 'the route check proves a page *exists*, not that it can perform the write'; LIB-00470: '`manualEquivalentRoute` (the manual-UI floor)'",
+    "C05.11 now cites this row, resolving the earlier note that the ledger gives section C05.11 with no C05.11 citation"
+   ],
+   "path": "docs/architecture/capability-map/KEY_CAPABILITY_MAP.md",
+   "sha256": "ec25854288f6e9ef9a8623272d8655d0b8222c0a5ab1bf2fa03914381a3ae4f2",
+   "bytes": 38764,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00470",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L132 now '(`LIB-00469`, `LIB-00470`) `[IMPLEMENTED]`': [LC] dropped (HOLD fix applied)",
+    "L219 adds the conflict: LIB-00469 'The **manual UI already exists** for every tool via its CI-enforced `manualEquivalentRoute`' vs LIB-00494 'the route check proves a page *exists*, not that it can perform the write'; LIB-00470: '`manualEquivalentRoute` (the manual-UI floor)'",
+    "C05.11 now cites this row, resolving the earlier note that the ledger gives section C05.11 with no C05.11 citation"
+   ],
+   "path": "docs/architecture/capability-map/README.md",
+   "sha256": "5eacda5a9e0583780f812c291bc67a080f1caa945a10424a6cd99def61a14d65",
+   "bytes": 3666,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00494",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L138 now 'risk-tiered KEY tools with `manualEquivalentRoute`; outside-world actions also need a compensating action or an honest `compensation_unavailable`' (HOLD fix applied); source lines 44-47: 'Plus, for anything that touches the outside world: a **compensating action** registered in `KeyCortexCompensationService`, or the saga honestly records `compensation_unavailable`.'",
+    "L219: route-check warning matches source 'Known gap in the gates'"
+   ],
+   "path": "docs/business-organism-map.md",
+   "sha256": "959b01a5b89a6a089ea80e47ee2b0bd165c244654fc19a7af3816240a5e6afc0",
+   "bytes": 8371,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01126",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L220 adds C05.11 item 7 (HOLD fix applied): source line 296 'Link autonomy tier to observed business velocity (actions/day).', line 324 'Auto-apply low-risk DNA evolution proposals after reflection.'; quotes exact; sections are §41 Thyroid Axis and §45 Neurodevelopment",
+    "C02 line 504 D-336 [LC]: 'OQ-33 (A, Human-Agency Doctrine permanently closed)', matching L220",
+    "L139 cross-reference to C05.11 item 7 is consistent"
+   ],
+   "path": "docs/neuro-atlas-code-mapping.md",
+   "sha256": "4d6b92d5c9edc33e6214a41224dfe5f172f6e20f6c37a4d8e52517c2802c5f75",
+   "bytes": 28856,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01225",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L155 and L216 now read 'social.listConnections` (client-supplied `businessId`, no access check)' (HOLD fix applied at both lines); source: '`social.listConnections`, which takes a client-supplied `businessId` with no access check'",
+    "L153 (from non-blocking note): 'There are eight guards.' (There are eight guards.) with nine table rows, as the chapter now says; '227 handlers reachable with no `AuthGuard` (10.4%) across 54 controllers (150 with no guard decorator ...)' matches source lines 160-161",
+    "L151 tag [HISTORICAL]/[OPEN] (non-blocking note cleared)"
+   ],
+   "path": "docs/system-map/02-server-core.md",
+   "sha256": "256fb483f3ba2f622867aee614b8cd9c332b119e90960c5acb372150498ebc40",
+   "bytes": 75296,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01230",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L170 now '**8 read sites in 7 services**' (HOLD fix applied); source line 260: 'Deciding this changes eight read sites.'",
+    "L176 now '*(conflicts with `LIB-00287` section 14; see `C05.11` item 5)*' (HOLD fix applied)",
+    "L169 heading 'Seven Summarized Integrity & Wiring Defect Groups' lists 7 items; source has 14 numbered defects, grouped; L167 tag [HISTORICAL]/[OPEN]"
+   ],
+   "path": "docs/system-map/07-finance.md",
+   "sha256": "59794e9004ddc0d3b609bb0a0a84c774f6c0e5f0f66e8ee5250d1ad9b8ddfa7b",
+   "bytes": 63105,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01231",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 148,
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "`13` web calls hit no server route (`3` are test fixtures; `16` more are `UNVERIFIED`, down from `166`)",
+     "sourceText": "LIB-01231 correction table: '| web calls with no server route | seven false-positive classes ... | 166 → 13 |'; line 75: '13 web calls hit no server route (3 are test fixtures); 16 more are UNVERIFIED'. The 166 is the old count of web calls with no server route, not of UNVERIFIED calls.",
+     "fix": "Read 'web calls with no server route `166 -> 13` (`3` are test fixtures); `16` more are `UNVERIFIED`'."
+    }
+   ],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L145 now '> **Trust Governance Rule `[IMPLEMENTED]` (`LIB-01231`, `docs/system-map/README.md`):**': 'Binding' and [LC] dropped (HOLD fix applied)",
+    "L149 and line 6 use [HISTORICAL]/[OPEN] for the narratives, consistent with the fix",
+    "New error introduced by the repair of the non-blocking note on line 148 (see finding)"
+   ],
+   "path": "docs/system-map/README.md",
+   "sha256": "37cea627f2f585b97de1dda8c297f7f1b2b321d3c8442a0b722bcac93f7c5c70",
+   "bytes": 4539,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [
+  "L130: the source orders only items 2 and 3 first (line 51) and item 6 last; 'sandbox (code-executor, third) -> executor -> reasoning/chat -> memory' is the chapter's reading, carried from C05-r2.",
+  "L195 list is not exhaustive: LIB-00378 and LIB-00380 ('prod current') and LIB-00381 ('prod current, zero drift') read the then-latest deploy-drift run the same way.",
+  "L220 status label '[CLOSED BY D-336 / OQ-33]' is not a C01.6 truth class; D-336 is [LC] in C02, so '[LC]' with 'closed by D-336' would fit the vocabulary.",
+  "LIB-01228 (already ABSORBED) lines 159-165 were edited: 'CRITICAL' removed, heading 'Six Summarized Defect Groups (ordered most severe first in source)'. Checked against LIB-01228 line 374 'most severe first' and its six items; no new error."
+ ],
+ "notVerified": [
+  "C05-3/C05-4 r1 notVerified items (line 208 'open at halt' list; ADR-0001 vs D-17) remain unverified; they are not in any HOLD fix."
+ ],
+ "method": "Confirmation review of a repair. Each held row's source re-extracted from LC-LIBRARY-v1 at its register offset and hash-checked against register and ledger; the source passages behind every HOLD fix read again. The r-1 to r diff of the chapter (git show of the repair commit) read hunk by hunk: each HOLD fix checked against its exact fix wording, and every other changed line checked against its source for figures, modal verbs, truth class and attribution. Chapter sha checked against the request.",
+ "notes": [
+  "Chapter sha matches the request (65dab3c9...).",
+  "Current repo ledger (atlas-coordination 2b5035573) sha 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee; the message's ledger ref is that ledger with the combined patch CL-CONFIRM-20261209T054000Z-ledger-patch.jsonl applied. Other reviewers may be patching the same ledger concurrently; apply by libId, not by sha.",
+  "The r2 to r3 diff (commit 8beddf6f7) touches lines 3, 5-10, 128-130, 132, 138-139, 145, 148-149, 151, 153, 155, 157, 159-161, 167, 169-170, 176, 182, 195, 207, 216-217, 219-220, 222; all were read."
+ ]
+}

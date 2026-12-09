@@ -1,0 +1,280 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C09-4-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T012851Z-006",
+ "batch": "ABSORB-C09-4",
+ "chapter": "C09-operations-security-and-audits.md",
+ "chapterRevision": "C09-r2",
+ "chapterSha256": "67932ab5824c1881aea137003e3a3935a6acc6a538266e044dba13a3b17fb835",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 12,
+  "PASS": 9,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00788",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 319) matches path, bytes, sha12, batch, sections",
+    "Audit date 2026-09-06, head 168732d0; 'Implementation authorized: NO'; 'no runtime tests were executed'",
+    "Inputs F161-F166, F175-F178, C111-C116, C125-C128, KF-REC-049; verdict: no RDF/PROV store, no knowledge-graph DB, no ML-unlearning platform, no new ID",
+    "10 journeys re-audited (J1, J25, J2, J15, J6, J14, J23, J18, J16, J19); J19 'ADMITTED AS MATERIAL K4 CONSTELLATION MEMBER'; 12 refinements in §14; P1-P16 in §17; OUTCOME_UNKNOWN blocks causal learning (§10, P9)"
+   ],
+   "path": "docs/intelligence/investigations/J1-J25-J2-J15-J6-J14-J23-J18-J16-J19-K4-BACKWARD-REAUDIT.md",
+   "sha256": "7e34a91a7a01717be49d321527295cde97e939341b5fcb226fb28257b69c5f00",
+   "bytes": 20148,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00790",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 320) matches path, bytes, sha12, batch, sections",
+    "Last updated 2026-09-07, main@4e9f60c6; 'Production implementation: READ-ONLY / NOT AUTHORIZED'; 'RUNTIME PROOF = NOT EXECUTED'",
+    "F206-F214 / C156-C164, KF-REC-054 not invalidated, J10 'PROVISIONALLY CONVERGED'; boundary sections J7, J3/J4, J18, J23, K9, J17 (PASS) and K4 (no collision) = 7",
+    "OrderOperationalState != PaymentCompletionEvidence; RequiredFulfilmentSet/StrategyEffectIdentity 'survives scheduling delay, restart and replay'; ExternalEntityIdentity provider-independent and business-scoped"
+   ],
+   "path": "docs/intelligence/investigations/J10-J7-J3-J4-J18-J23-K9-J17-COMMERCE-FULFILMENT-BACKWARD-REAUDIT.md",
+   "sha256": "fa920a670864e5298942563303349b38e4c3acf59f1c464ca2668e1a71f28b2b",
+   "bytes": 9353,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00793",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 321) matches path, bytes, sha12, batch, sections",
+    "Last updated 2026-09-07, main@8f173bfe; 'Production implementation: READ-ONLY / UNAUTHORIZED'; 'Runtime proof: NOT EXECUTED'",
+    "KF-REC-055, F215-F218 / C165-C168; ownership matrix 12 rows all PASS; 9 owner sections (§§3-11) PASS; §13 lists 11 mega-runtimes all NO incl. EDMS/CLM",
+    "ContractLifecycleState != RenewalDecision != RenewalOccurrence != RetentionDisposition (§9)"
+   ],
+   "path": "docs/intelligence/investigations/J11-J12-J23-J18-J17-J7-J3-J4-K4-K6-K7-K8-K11-CONTRACT-INTEGRITY-BACKWARD-REAUDIT.md",
+   "sha256": "394833a22dffbdcef0b7cf98da02d41967e185c739ccd6ad9d528dafd7486e9e",
+   "bytes": 15160,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00797",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 322) matches path, bytes, sha12, batch, sections",
+    "Last updated 2026-09-07, main@8f173bfe; READ-ONLY / UNAUTHORIZED; 'Runtime proof: NOT EXECUTED'",
+    "KF-REC-056 not invalidated, J12 provisionally converged; 8 re-audited areas; no universal EDMS / second document engine; DocumentInstance retained",
+    "F219/C169 admission, F220/C170 Drive revision dedupe, F221/C171 destructive disposition orthogonal (§10)"
+   ],
+   "path": "docs/intelligence/investigations/J12-J16-J14-J18-J7-J11-J19-J17-DOCUMENT-EVIDENCE-INTEGRITY-BACKWARD-REAUDIT.md",
+   "sha256": "f68c6f64462b57c36518a793051fec96c55cb8aad9d72023554b3faec97c3aa2",
+   "bytes": 8402,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00849",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 323) matches path, bytes, sha12, batch, sections",
+    "Last updated 2026-09-06; no commit SHA recorded; 'Production implementation: NOT AUTHORIZED'; 'No runtime fault injection has been executed'",
+    "KF-REC-053, F197-F205 / C147-C155; 'NO EARLIER TARGET IS REFUTED', 'NO NEW UNIVERSAL RUNTIME IS JUSTIFIED'",
+    "J17 absence-derived attention (F199, F201); CommercialObligationId -> stable EffectId; no fabricated Invoice for temporal visibility; PF-J34-COM-001..028 (28) and FI-J34-COM-01..12 (12)"
+   ],
+   "path": "docs/intelligence/investigations/J3-J4-J17-J18-J23-COMMERCIAL-RELATIONSHIP-OBLIGATION-BACKWARD-REAUDIT.md",
+   "sha256": "3698ac77f0700dde898cd28434d34ce10b93ee2761c62d9b543bfedb2bfaae9d",
+   "bytes": 11415,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00850",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      238
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 238 'Every document in this section explicitly carries **`Production implementation authorized: NO`** and **`Runtime proof: NOT EXECUTED`**'",
+     "sourceText": "LIB-00850 has no runtime-proof statement anywhere, and its only authorization marker is the closing line 'No production implementation authorized.' (header: Status/Date/head/Primary target/Re-audited roots). By contrast LIB-00787/00788 ('no runtime tests were executed'), LIB-00790/00793/00797/00855 ('runtime proof ... NOT EXECUTED' / '= NO'), LIB-00849 ('No runtime fault injection has been executed') and LIB-00873 ('No ... tests ran') do state it.",
+     "fix": "At line 238 read 'Every document states production implementation is not authorized; all but LIB-00850, LIB-00858 and LIB-00964 also state no runtime proof was executed.'"
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 324) matches path, bytes, sha12, batch, sections",
+    "Date 2026-09-06, main@4e9f60c6; KF-REC-052, F185-F196 / C135-C146; 'No new ID'",
+    "§8 lists 5 whole-system laws; CUSTOMER PAID != CASH POSITION CONVERGED (§2) and the closed-period REVERSE rule (§5) are in the file; J3/J4/J17/J18/J23 and K8/K9/K10/K11/K3 survive (§9)",
+    "Table row (line 246) otherwise correct; held on line 238 only"
+   ],
+   "path": "docs/intelligence/investigations/J3-J4-J17-J18-J23-J7-FINANCIAL-TRUTH-BACKWARD-REAUDIT.md",
+   "sha256": "8ba0b871806efd9bc7fdbddb0c9c3d0acc1adb4539ac00c2c238f08933ff90ea",
+   "bytes": 8317,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00855",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 325) matches path, bytes, sha12, batch, sections",
+    "Date 2026-09-10, main@8f173bfe; READ-ONLY / UNAUTHORIZED; 'Runtime proof has NOT been executed'",
+    "KF-REC-057, F222-F227 / C172-C177; J5 provisionally converged; reopen triggers J13 and J22; collision matrix 9 rows PASS",
+    "APPROVED != CLEARANCE_GRANTED; model confidence cannot become ControlEvidence; key_inbox.action_executed zero-listener is not a new root, F225 stands"
+   ],
+   "path": "docs/intelligence/investigations/J5-J14-J15-J18-J13-J22-J2-J16-J17-CONVERSATION-ACTION-BACKWARD-REAUDIT.md",
+   "sha256": "e32e1b79f9b0fac6697353f6f0babf3fe1001e879b5a2b715d4246b4fca49846",
+   "bytes": 10322,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00858",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      238
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 238 'Every document in this section explicitly carries **`Production implementation authorized: NO`** and **`Runtime proof: NOT EXECUTED`**'",
+     "sourceText": "LIB-00858 carries 'Production implementation authorized: **NO**' (header) but says nothing about runtime proof or tests anywhere in the file. By contrast LIB-00787/00788 ('no runtime tests were executed'), LIB-00790/00793/00797/00855 ('runtime proof ... NOT EXECUTED' / '= NO'), LIB-00849 ('No runtime fault injection has been executed') and LIB-00873 ('No ... tests ran') do state it.",
+     "fix": "At line 238 read 'Every document states production implementation is not authorized; all but LIB-00850, LIB-00858 and LIB-00964 also state no runtime proof was executed.'"
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 326) matches path, bytes, sha12, batch, sections",
+    "Date 2026-09-06, main@9bff44f8; KF-REC-051, F179-F184 / C129-C134; no universal command/attention table or priority scalar",
+    "IMPORTANT != ... != RESOLVED chain; 8 refinements (§15) incl. 'High priority never bypasses current Clearance'; 8 metrics (§14) 'monitoring/proof metrics, not direct control variables'",
+    "Table row (line 245) correct; held on line 238 only"
+   ],
+   "path": "docs/intelligence/investigations/J6-J7-J15-J17-J18-J23-OPERATOR-ATTENTION-BACKWARD-REAUDIT.md",
+   "sha256": "2310e62264434c1d4b6076bc6956755bf65f449fda0f29f3caec2fd00c0333f9",
+   "bytes": 13205,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00873",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 327) matches path, bytes, sha12, batch, sections",
+    "WSR-2026-09-17-01, intelligence 153a078b, baseline 8f173bfe; read-only, 'No application/provider/database/model/billing/boot/concurrency/migration tests ran'",
+    "Verdict quote exact; 23/25 (92%), buckets A 10 / B 6 / C 7 / D 2 (J21, J22); 12/12 kernels; K1/K2/K3 blockers, K5/K6/K8 distributed, K4/K7/K9/K10/K11/K12 strongest",
+    "Layers: backend strongest, API incomplete convergence, frontend uneven, runtime proof weakest with J24 'passWithNoTests: true'; CURRENT-STATE.yaml 22/25 drift repaired; B1-B6; 10 reuse items (§10); 3 stages, waves A-E"
+   ],
+   "path": "docs/intelligence/investigations/WHOLE-SYSTEM-REAUDIT-2026-09-17.md",
+   "sha256": "7f8027416dcf1b0d3541d761106ba35fdce89b8707d94d9887cc92642c15e43c",
+   "bytes": 28578,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00964",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      238
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 238 'Every document in this section explicitly carries **`Production implementation authorized: NO`** and **`Runtime proof: NOT EXECUTED`**'",
+     "sourceText": "LIB-00964 header reads 'Scope: research/architecture only; no production mutation authorized by this record.' It has no runtime-proof statement; its 'Implementation convergence: NOT YET' and proof-obligation list are future proof, not a runtime-proof status line. By contrast LIB-00787/00788 ('no runtime tests were executed'), LIB-00790/00793/00797/00855 ('runtime proof ... NOT EXECUTED' / '= NO'), LIB-00849 ('No runtime fault injection has been executed') and LIB-00873 ('No ... tests ran') do state it.",
+     "fix": "At line 238 read 'Every document states production implementation is not authorized; all but LIB-00850, LIB-00858 and LIB-00964 also state no runtime proof was executed.'"
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 328) matches path, bytes, sha12, batch, sections",
+    "Date 2026-10-05, main@6fdffc26; 7 subjects (LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Pydantic AI, Microsoft Agent Framework)",
+    "Do not adopt a second orchestration runtime; concept PROVISIONALLY CONVERGED, implementation NOT YET; ai-output-contracts.ts duality and IntentParserService.AVAILABLE_TOOLS vs FLOW_TOOLS; 10 primitives as listed; 2 supporting facilities; ChildBudget <= ParentRemainingBudget; one durability owner; 11 proof obligations",
+    "Line 259-260 correct; held on line 238 only"
+   ],
+   "path": "docs/intelligence/research/RD-03-LAYER-3-ORCHESTRATION-CONVERGENCE-AUDIT.md",
+   "sha256": "b6fa688d4834b04b59fdd3ad3cb825a474e64d95b8ab30eddc7161b97d238339",
+   "bytes": 10846,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01233",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 330) matches path, bytes, sha12, batch, sections",
+    "gen-admin-token.ts and get-dev-user.ts (dev@keyflow.local); 'enforce NODE_ENV=development at runtime and exit immediately if run in any other environment' (line 179)"
+   ],
+   "path": "scripts/dev/README.md",
+   "sha256": "13b739139e0f9f238ce9dd48e671533d871b629ad093d5cdc450b85b7beac89a",
+   "bytes": 527,
+   "sections": [
+    "C09.8"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01234",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 331) matches path, bytes, sha12, batch, sections",
+    "CLI flags --input/--output/--project-term/--no-redact; inputs conversations.json, export directories, Markdown and text transcripts; 5 outputs",
+    "Output only outside every work tree or under ignored top-level .artifacts/; no override flag; exits 0/2/3",
+    "Redaction gaps: unnamed prose passwords, ':=' / '=>', double-escaped JSON, values with spaces, fenced code under sensitive labels; 'no repository-side API that can enumerate every ChatGPT Project thread'"
+   ],
+   "path": "scripts/intelligence/README-project-thread-harvester.md",
+   "sha256": "b68f16e992fb200759b7348d49f66061abbd2c1a9de69d4645dbf58a49a90901",
+   "bytes": 9432,
+   "sections": [
+    "C09.8"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "LIB-00849 line 247 '(undated SHA)': the file is dated 2026-09-06 and records no commit SHA; 'no SHA recorded' is exact.",
+  "LIB-00850 line 246 'Strengthened 5 whole-system laws (CUSTOMER PAID != CASH POSITION CONVERGED, TRANSPORT COMPLETE != FINANCIAL COMPLETION, closed-period REVERSE ...)': §8's five laws are BUSINESS OUTCOME, TRANSPORT/PROCESS, FINANCIAL IMPORTANCE, DERIVED FINANCIAL READ and CORRECTION ACCEPTED; the first and third examples come from §2 (J3) and §5 (J18). The source also says recovery 'may' create the current-period correction.",
+  "LIB-01234 line 180: the '2026-11-13' verification covers only the last two gaps (values with spaces, fenced code blocks); the first three are undated known gaps, and a fourth (owner named only in another message) is omitted. 'Read-only CLI' is loose for a tool that writes five output files.",
+  "LIB-01233 is tagged [IMPLEMENTED] on the README's own assertion; the scripts were not read (they are not .md and not in the library)."
+ ],
+ "notes": [
+  "Chapter sha matches both requests (67932ab5...); C09-r2 is the only C09 file in constitution/chapters/ and its only later commit is the r2 draft (5681e0bd), so no later revision exists. The requests cite ABSORPTION-LEDGER sha 8249e929...; the branch ledger at review time is 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee.",
+  "ABSORB-C09-1 and ABSORB-C09-2 (22 rows) are still DRAFTED and have no REVIEW_RESULT in messages/; they are not reviewed here. Only this batch's rows are touched.",
+  "All sources extracted from LC-LIBRARY-v1 volumes VOL01/VOL02/VOL03 (each volume sha256 matches LC-LIBRARY-v1.json; register sha 59fc065f... matches its pointer); every row's sha256 and byte count match the register and the ledger. No clone of the repository at 7e14a152 was used.",
+  "Every C09.13 row was checked mechanically against the ledger (path, bytes, sha12, batch, sections). Every chapter line citing a row was located by grep and checked against the full source text.",
+  "The LIB-00850/00858/00964 holds share one fix at line 238; their own C09.11 statements (lines 246, 245, 258-260) are correct apart from the non-blocking notes."
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C10-6-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014356Z-010",
+ "batch": "ABSORB-C10-6",
+ "chapter": "C10-coordination-and-agents.md",
+ "chapterRevision": "C10-r3",
+ "chapterSha256": "c7cf6e37de290c26df445ee0613d82ae0b610329c8dae9227beb7517e1a0b745",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 3,
+  "PASS": 2,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-01222",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/specs/2026-06-14-business-genesis-patch-1-design.md; C10.10 row (line 512) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-14, Status 'Draft — pending review', Author Kimi Code CLI vs §18 'Milestone 5 — Integration (complete)' (line 194)",
+    "schemaVersion 1 to 2, 14 new JSONB columns, readinessScore over 5 weighted domains separate from completeness >= 60, BusinessGenesisModule, genesis_idea_extraction at 10 requests/business/hour with no persistence, deterministic T&T rules (TTD 500,000 VAT, BIR, NIS), GenesisProjectionService, disclaimer modal storing disclaimerAcceptedAt, setup status expanded to 12 steps (line 194)",
+    "coreOffer string, marketingSystem.channels string[], identity.country mapped to legalProfile.country: supports the LIB-01222 vs 01223 drift at line 220",
+    "LIB-01224 §6 'supersedes the onboarding/blueprint UX' of this spec, dated 3 days later (line 194)"
+   ],
+   "path": "docs/superpowers/specs/2026-06-14-business-genesis-patch-1-design.md",
+   "sha256": "e46cefcd028492dc05e9ad30ff72ea4e63dfc52bc7a2feae571c04014ef3c637",
+   "bytes": 49496,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01223",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/specs/2026-06-14-market-strategy-design.md; C10.10 row (line 513) matches path, bytes, sha12, batch, sections",
+    "No date or status header in the file; 2026-06-14 comes from the filename (see nonBlocking on 'Undated status banner')",
+    "MarketStrategy and Competitor models, 6 service units, 3 contracts in parallel via Promise.all at temperature 0.4 with validateOutputContract + coerceToContract, instanceId market-strategy:${businessId}, replaced scoreMarket (line 195)",
+    "Reads offerArchitecture.coreOffer.name/description, marketingSystem.channels[].channel and identity.country: supports line 220 drift"
+   ],
+   "path": "docs/superpowers/specs/2026-06-14-market-strategy-design.md",
+   "sha256": "effbb4f907ad8cccddf698c299c739706b52d41803ef8d96a4ccd371c652fb07",
+   "bytes": 39455,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01224",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      220
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 220 '`GenomeGateGuard` self-deadlock ... onto `PATCH .../dna/:section` and `POST .../apply-updates` — the very write routes needed to meet the minimum'",
+     "sourceText": "LIB-01224 §9.4 (lines 252-256) guards only 'PATCH /blueprint/businesses/:id/dna/:section', 'POST /genome-chat/businesses/:id/apply-updates' and generation endpoints; §12.5 line 458 keeps the Advanced Genome Editor on the unguarded 'PATCH /blueprint/businesses/:id' endpoint, reachable under the allowed path /app/profile, and line 584 says 'Existing endpoints remain for backward compatibility during the transition.' A business below the minimum can therefore still fill Founder/Business/Market DNA; the guard blocks the two primary Genome write paths, not every path.",
+     "fix": "At line 220 read 'blocks the two primary Genome write paths needed to meet the minimum (DNA drawer, Genome Chat); only the de-emphasised Advanced Editor (`PATCH /blueprint/businesses/:id`, unguarded) remains', and drop 'self-deadlock' from the item title."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/specs/2026-06-17-business-genome-phase-1-design.md; C10.10 row (line 514) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-17, Status 'Approved for implementation' (line 196)",
+    "/app/profile?tab=business-genome + sibling Constitution tab; version bump on >= 1 point integrity change; replaces completeness < 60% guard with Three-Pillar Minimum >= 50%; useGenomeGate + GenomeGateGuard; 11 weighted DNA sections; 7 GenomeStage values; genome_update json fence, [Save] then POST apply-updates; 'e.g., 30 messages/minute'; scripts/backfill-genome-integrity.ts (line 196)",
+    "Financial DNA 'Fields captured: 4 of 9' (lines 358, 625) vs 7 Appendix A fields; GenomeChatService at modules/business-genome (line 549) vs LIB-01218 business-genesis (line 220)",
+    "Only CUID in the file is the example businessId at line 594; it does not appear in the chapter (line 5 redaction claim holds)"
+   ],
+   "path": "docs/superpowers/specs/2026-06-17-business-genome-phase-1-design.md",
+   "sha256": "5fbff5d1ebbcabb6ed6e9ad578da659c881986603585491c8e74f5a3b6affd6b",
+   "bytes": 35562,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 195 calls LIB-01223 'Undated status banner'; the file has no date and no status header at all (2026-06-14 comes from the filename; its migration is dated 20260615). Say 'No date or status header (date from filename)'.",
+  "LIB-01224 §9.4 decision matrix lets a business with genesisCompleted=true but below the minimum use all /app paths, while GenomeGateGuard still returns 403 on its DNA writes; worth one clause in C10.9 item 11 when it is reworded.",
+  "LIB-01224 numbers §22 before §§20-21; cosmetic."
+ ],
+ "notes": [
+  "Request refs cite ABSORPTION-LEDGER sha 4c2cfea4...; the branch ledger at review time is 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee (C10-3 and C10-4 patches landed). Chapter sha matches the request (c7cf6e37...).",
+  "All 3 sources extracted from LC-LIBRARY-v1 (register sha 59fc065f...) and compared byte-for-byte with git show 7e14a152:<path>; every sha256 and byte count matches the register and the ledger; batch total matches line 12.",
+  "Method: every source read in full; every chapter statement citing it (header lines 4-12, C10.7 lines 163-164 and catalog rows 176/178/181, C10.8 rows 193-198, C10.9 items 9-11 at lines 214-220, C10.10 rows) checked for figures, modal verbs, truth class and recorded conflicts. Specs read line by line against lines 194-196 and 220.",
+  "C10-r4 (commit c2dcfd79f, chapter sha 79fe09b1b0e3dc9d...) landed on the branch during this review; this record reviews C10-r3 as requested (sha c7cf6e37...). In C10-r4 the GenomeGateGuard wording is unchanged (now line 221).",
+  "Fixes touch lines 220 only; the PASS rows do not depend on them."
+ ]
+}

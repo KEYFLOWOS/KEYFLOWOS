@@ -1,0 +1,954 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C10-5-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014356Z-008",
+ "batch": "ABSORB-C10-5",
+ "chapter": "C10-coordination-and-agents.md",
+ "chapterRevision": "C10-r3",
+ "chapterSha256": "c7cf6e37de290c26df445ee0613d82ae0b610329c8dae9227beb7517e1a0b745",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 51,
+  "PASS": 49,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-00209",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-best-practices/rules/server-cache-react.md; C10.10 row (line 437) matches path, bytes, sha12, batch, sections",
+    "Rule 'Per-Request Deduplication with React.cache()', impact MEDIUM, prefix server-; supports line 176 'React.cache()'",
+    "Primitive-argument and same-reference blocks are the §3.7 blocks LIB-00147 drops (supports the C10-4 finding on LIB-00147)"
+   ],
+   "path": ".agents/skills/vercel-react-best-practices/rules/server-cache-react.md",
+   "sha256": "fddeea6c870bb3da4134b61d54b7d09b83d2603f929b7547cd3dc1dc269edd5c",
+   "bytes": 2228,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00210",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-best-practices/rules/server-dedup-props.md; C10.10 row (line 438) matches path, bytes, sha12, batch, sections",
+    "Rule 'Avoid Duplicate Serialization in RSC Props', impact LOW, prefix server-; counted in line 176 server category"
+   ],
+   "path": ".agents/skills/vercel-react-best-practices/rules/server-dedup-props.md",
+   "sha256": "c2747424cdac46be62f835f245a0aa887b0090b416d28e2ac8676702645eeb37",
+   "bytes": 2060,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00211",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md; C10.10 row (line 439) matches path, bytes, sha12, batch, sections",
+    "Rule 'Hoist Static I/O to Module Level', impact HIGH; its 4 code blocks are the §3.4 blocks LIB-00147 drops (supports line 163/214 §3.4)"
+   ],
+   "path": ".agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md",
+   "sha256": "f90610d0f0db0fa8da5cf99790ed3369544a5b9b671bc4198347c95ec3325db4",
+   "bytes": 4393,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00212",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md; C10.10 row (line 440) matches path, bytes, sha12, batch, sections",
+    "Rule 'Parallel Data Fetching with Component Composition', impact CRITICAL; supports line 176 'parallel RSC'"
+   ],
+   "path": ".agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md",
+   "sha256": "569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472",
+   "bytes": 1554,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00213",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-best-practices/rules/server-serialization.md; C10.10 row (line 441) matches path, bytes, sha12, batch, sections",
+    "Rule 'Minimize Serialization at RSC Boundaries', impact HIGH; supports line 176 'minimal serialization'"
+   ],
+   "path": ".agents/skills/vercel-react-best-practices/rules/server-serialization.md",
+   "sha256": "f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f",
+   "bytes": 996,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00214",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      178
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 178 '35 RN/Expo rules across 14 sections'",
+     "sourceText": "LIB-00214 table of contents lists 36 rules in 14 sections (1.1-1.2, 2.1-2.8, 3.1-3.3, 4.1, 5.1, 6.1-6.3, 7.1, 8.1-8.2, 9.1-9.9, 10.1, 11.1-11.2, 12.1, 13.1, 14.1; lines 21-73); README (LIB-00215) lists the same 36 rule files; rules/ holds 36 rule files (LIB-00219..00254). Only the AGENTS.md abstract says 'Contains 35+ rules across 13 categories' (line 17).",
+     "fix": "At line 178 read '36 RN/Expo rules across 14 sections'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      163,
+      214
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "line 163 'individual `rules/*.md` files are strictly authoritative over compiled `AGENTS.md`'; line 214 'agents must read atomic `rules/*.md` as canonical'",
+     "sourceText": "Same finding as CL-REVIEW-20261209-C10-4-r1 LIB-00147 F2, now for the React Native pack: no source or owner ruling makes rules/*.md binding. LIB-00215 line 13: '`AGENTS.md` - Compiled output (generated)'; LIB-00216 line 121 sends readers to it: 'For the complete guide with all rules expanded: `AGENTS.md`'. The defect itself is real: diffed against LIB-00219..00254, AGENTS.md drops code blocks in §§2.4, 9.2, 11.1, 12.1, 14.1.",
+     "fix": "Tag both [INFERENCE] and read 'prefer rules/*.md (the build source) over the generated AGENTS.md' (one fix with LIB-00147). C10-r4 (c2dcfd79f, landed during this review) already makes this change at lines 163 and 214."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/AGENTS.md; C10.10 row (line 442) matches path, bytes, sha12, batch, sections",
+    "Header 'Version 1.0.0 / Engineering / January 2026' (line 178 'v1.0.0, Jan 2026')",
+    "TOC: 36 rules in 14 sections; abstract 'Contains 35+ rules across 13 categories'",
+    "Every section diffed against its rule file: code blocks dropped in §§2.4, 9.2, 11.1, 12.1, 14.1 (5 rules, supports line 163/214); blocks moved in §§2.4, 2.8; §5.1 loses its 4 ### subheadings; other differences are added Impact lines, label punctuation and bare-URL references",
+    "References section (8 links) read"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/AGENTS.md",
+   "sha256": "72996343b8260800fbeb9af63ddaed91f14b65dc547e0922f9f8e9bd72076cbf",
+   "bytes": 73771,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00215",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/README.md; C10.10 row (line 443) matches path, bytes, sha12, batch, sections",
+    "'`AGENTS.md` - Compiled output (generated)' supports line 163 pattern 2",
+    "Lists 36 rule files in 14 sections with _sections.md impacts (Core Rendering CRITICAL ... Fonts LOW)"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/README.md",
+   "sha256": "d60d7623005a833b928be6a109ed9d14dea43d7217fb534e8f2e4de5fc1f0ddf",
+   "bytes": 5064,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00216",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/SKILL.md; C10.10 row (line 444) matches path, bytes, sha12, batch, sections",
+    "author vercel, version '1.0.0', license MIT (line 178 'Vercel (v1.0.0')",
+    "8 categories (List Performance CRITICAL, Rendering MEDIUM) vs _sections.md 14 sections (Core Rendering CRITICAL, List Performance HIGH): supports line 214 'SKILL.md drifts from _sections.md'",
+    "Quick Reference lists 33 rules; omits scroll-position-no-state, state-ground-truth, design-system-compound-components: supports line 214 'omits 3 rules'"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/SKILL.md",
+   "sha256": "4012750a5ccbe064ca04af3835d5d1b011979d2d09d9b6df1c8128fac58e0a66",
+   "bytes": 4439,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00217",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/_sections.md; C10.10 row (line 445) matches path, bytes, sha12, batch, sections",
+    "14 sections with impacts; supports line 178 '14 sections'"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/_sections.md",
+   "sha256": "21d7445e92bd7d393b420118c3fb9ebbf30aaf123a15143afb6c0b1b562cfdfd",
+   "bytes": 2228,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00219",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/animation-derived-value.md; C10.10 row (line 447) matches path, bytes, sha12, batch, sections",
+    "Rule 'Prefer useDerivedValue Over useAnimatedReaction, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/animation-derived-value.md",
+   "sha256": "689228e9d59227934f296563963951aa9368be0afb2a188f650de161203b1862",
+   "bytes": 1373,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00220",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/animation-gesture-detector-press.md; C10.10 row (line 448) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use GestureDetector for Animated Press States, MEDIUM (line 178 'GestureDetector')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/animation-gesture-detector-press.md",
+   "sha256": "69408d4be669e74689d865c5f50a22fc3a802d521fe493371761abd20526e58e",
+   "bytes": 2559,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00221",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/animation-gpu-properties.md; C10.10 row (line 449) matches path, bytes, sha12, batch, sections",
+    "Rule 'Animate Transform and Opacity Instead of Layout Properties, HIGH (line 178 'Reanimated GPU-only transform/opacity')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/animation-gpu-properties.md",
+   "sha256": "f885e4179445da27cbc225e0a4aa3ed9016fc3507ca6f864392ba7a9d0bd7516",
+   "bytes": 2059,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00222",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/design-system-compound-components.md; C10.10 row (line 450) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Compound Components Over Polymorphic Children, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/design-system-compound-components.md",
+   "sha256": "dcb10900a58fcf57cca2e27c062d02df2325a7949e08fb45e9e05cc2b132b1a6",
+   "bytes": 1625,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00223",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/fonts-config-plugin.md; C10.10 row (line 451) matches path, bytes, sha12, batch, sections",
+    "Rule 'Load fonts natively at build time, LOW; its app.json block is one AGENTS §14.1 drops'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/fonts-config-plugin.md",
+   "sha256": "b92568774064a604e7a479d4c8d7263aed5609740e9161d2f2764bfff761905d",
+   "bytes": 1393,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00224",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/imports-design-system-folder.md; C10.10 row (line 452) matches path, bytes, sha12, batch, sections",
+    "Rule 'Import from Design System Folder, LOW; 3 of its blocks are dropped in AGENTS §12.1'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/imports-design-system-folder.md",
+   "sha256": "aa6337f7f2869a46a9141ec65e02c3da5c3bf051023899b82e0f0aef5bff8423",
+   "bytes": 1418,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00225",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/js-hoist-intl.md; C10.10 row (line 453) matches path, bytes, sha12, batch, sections",
+    "Rule 'Hoist Intl Formatter Creation, LOW-MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/js-hoist-intl.md",
+   "sha256": "b4b08622465ffcd5e5961878eb8c6d7359aa242d16c990b59941c9111962fe46",
+   "bytes": 1645,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00226",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-callbacks.md; C10.10 row (line 454) matches path, bytes, sha12, batch, sections",
+    "Rule 'Hoist callbacks to the root of lists, frontmatter MEDIUM (body says HIGH; template tags and example.com reference left in)'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-callbacks.md",
+   "sha256": "db800e9dfe0080eb4954b96e2a362ee8344d08e08b1ed06bc8059450f3e6f0dd",
+   "bytes": 1059,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00227",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-function-references.md; C10.10 row (line 455) matches path, bytes, sha12, batch, sections",
+    "Rule 'Optimize List Performance with Stable Object References, CRITICAL (line 178 'stable refs'); its zustand block is dropped in AGENTS §2.4'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-function-references.md",
+   "sha256": "b54470e41d578b207ee3223f6853efb7fbf8e5f83d9aecf8da16989072f99544",
+   "bytes": 4133,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00228",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-images.md; C10.10 row (line 456) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Compressed Images in Lists, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-images.md",
+   "sha256": "e88f16ac113c29230d674b7aa2c66c31d5772a74b1ea378d48a97b1143fe6c19",
+   "bytes": 1417,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00229",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-inline-objects.md; C10.10 row (line 457) matches path, bytes, sha12, batch, sections",
+    "Rule 'Avoid Inline Objects in renderItem, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-inline-objects.md",
+   "sha256": "e2a80aac0f29c6abaf0163c1cc273d09cc8a0030ec077ca2022bbf5c309e4625",
+   "bytes": 2308,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00230",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-item-expensive.md; C10.10 row (line 458) matches path, bytes, sha12, batch, sections",
+    "Rule 'Keep List Items Lightweight, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-item-expensive.md",
+   "sha256": "a68cc8ec5dba3c55761bd5df9dfd3d98485f63076868d3e03af15f1e58907ce3",
+   "bytes": 2466,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00231",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-item-memo.md; C10.10 row (line 459) matches path, bytes, sha12, batch, sections",
+    "Rule 'Pass Primitives to List Items for Memoization, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-item-memo.md",
+   "sha256": "38ec1d149ee485434d11c2b9e2101dfc914afadae4a0738ca905f26b05f708c1",
+   "bytes": 2250,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00232",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-item-types.md; C10.10 row (line 460) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Item Types for Heterogeneous Lists, HIGH; its last block is moved ahead in AGENTS §2.8'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-item-types.md",
+   "sha256": "eed225f4e9e504bfa7db01f5395d1402545cc47de8adf1829a9408cd5d158cf6",
+   "bytes": 2749,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00233",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/list-performance-virtualize.md; C10.10 row (line 461) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use a List Virtualizer for Any List, HIGH: LegendList / FlashList (line 178)'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/list-performance-virtualize.md",
+   "sha256": "98cad308118acb4d6e8e975c0168ce56e2d48ca52ed47f23bc9a30667c066ada",
+   "bytes": 1742,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00234",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/monorepo-native-deps-in-app.md; C10.10 row (line 462) matches path, bytes, sha12, batch, sections",
+    "Rule 'Install Native Dependencies in App Directory, CRITICAL: autolinking scans only the app's node_modules (line 178 'monorepo autolinking native deps in app package.json'); one tree block dropped in AGENTS §11.1'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/monorepo-native-deps-in-app.md",
+   "sha256": "8368b109027fcec1b8a81bfb99718aef2b64edaba77107f73d7c465cc5a14217",
+   "bytes": 1091,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00235",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/monorepo-single-dependency-versions.md; C10.10 row (line 463) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Single Dependency Versions Across Monorepo, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/monorepo-single-dependency-versions.md",
+   "sha256": "61c01b9eaab1e319bf078204231fb573bdfea3c43a6eb99e7ef73ee95d474ccc",
+   "bytes": 1351,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00236",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/navigation-native-navigators.md; C10.10 row (line 464) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Native Navigators for Navigation, HIGH (line 178 'native navigators')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/navigation-native-navigators.md",
+   "sha256": "6642dedb57e72f0b56df5fbc3d5b8aaa91fc4456932c12712cfd076d393f32c6",
+   "bytes": 4941,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00237",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/react-compiler-destructure-functions.md; C10.10 row (line 465) matches path, bytes, sha12, batch, sections",
+    "Rule 'Destructure Functions Early in Render (React Compiler), HIGH (line 178 'React Compiler destructuring')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/react-compiler-destructure-functions.md",
+   "sha256": "8048926a4fa3fbd28fc0ecf4ba4c383a2f0ed06c2fd7330dd4a15d7f4e548044",
+   "bytes": 1274,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00238",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/react-compiler-reanimated-shared-values.md; C10.10 row (line 466) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use .get() and .set() for Reanimated Shared Values (not .value), LOW (line 178 '.get()/.set()')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/react-compiler-reanimated-shared-values.md",
+   "sha256": "3174303a72b6849ff0eda5cd9f9650f26baa5f31ed28d35a75076af714fb2ffc",
+   "bytes": 1268,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00239",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/react-state-dispatcher.md; C10.10 row (line 467) matches path, bytes, sha12, batch, sections",
+    "Rule 'useState Dispatch updaters for State That Depends on Current Value, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/react-state-dispatcher.md",
+   "sha256": "7ec5b653e3ff8d9ca97d8d66981cce5590c0e49fa79ab708fd6324542b588870",
+   "bytes": 2255,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00240",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/react-state-fallback.md; C10.10 row (line 468) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use fallback state instead of initialState, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/react-state-fallback.md",
+   "sha256": "eb76e386d71680bfdfc0ab64dba1221f4d3d0fdcb4980bb4a871381d58e9e58b",
+   "bytes": 1735,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00241",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/react-state-minimize.md; C10.10 row (line 469) matches path, bytes, sha12, batch, sections",
+    "Rule 'Minimize State Variables and Derive Values, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/react-state-minimize.md",
+   "sha256": "31b989de61defda1c61d8578c4700efd64a427218c3f3dbb7062a1666e1cbe43",
+   "bytes": 1740,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00242",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/rendering-no-falsy-and.md; C10.10 row (line 470) matches path, bytes, sha12, batch, sections",
+    "Rule 'Never Use && with Potentially Falsy Values, CRITICAL (line 178 'ban falsy && (CRITICAL)')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/rendering-no-falsy-and.md",
+   "sha256": "7300fa45ac3a4968db144727a21052421bc62de9b5e9f6f59e28bd16d2fff001",
+   "bytes": 1812,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00243",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/rendering-text-in-text-component.md; C10.10 row (line 471) matches path, bytes, sha12, batch, sections",
+    "Rule 'Wrap Strings in Text Components, CRITICAL (line 178 'wrap text in <Text>')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/rendering-text-in-text-component.md",
+   "sha256": "fc67897b6126b6b5574f4d284a6c5b2282528fe89de8ec08e6cfd2a86ab5b235",
+   "bytes": 697,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00244",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/scroll-position-no-state.md; C10.10 row (line 472) matches path, bytes, sha12, batch, sections",
+    "Rule 'Never Track Scroll Position in useState, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/scroll-position-no-state.md",
+   "sha256": "70aa1ee679e755556d7b01b326431fe898d3c23ddba40d0da6bdac23c87a1525",
+   "bytes": 1936,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00245",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/state-ground-truth.md; C10.10 row (line 473) matches path, bytes, sha12, batch, sections",
+    "Rule 'State Must Represent Ground Truth, HIGH'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/state-ground-truth.md",
+   "sha256": "9f3efc73d2e66a5deb3199c9774f42524cd6a0f69784af38301946be5d747cb5",
+   "bytes": 2172,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00246",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-expo-image.md; C10.10 row (line 474) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use expo-image for Optimized Images, HIGH (line 178 'expo-image')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-expo-image.md",
+   "sha256": "c3c13cce3dd2cc7f8a9b4861e5743af98f62e28f5699f72f492e79a335cfae55",
+   "bytes": 1648,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00247",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-image-gallery.md; C10.10 row (line 475) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Galeria for Image Galleries and Lightbox, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-image-gallery.md",
+   "sha256": "b34d1ba03710ed9622187716541ae618968e7d03bc28895c2ac918d3cc5853f1",
+   "bytes": 2546,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00248",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-measure-views.md; C10.10 row (line 476) matches path, bytes, sha12, batch, sections",
+    "Rule 'Measuring View Dimensions, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-measure-views.md",
+   "sha256": "170d058abc4900ea9e851e54f5e8b437ffffc2c9d3847ae35e30a515c8990c3d",
+   "bytes": 2232,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00249",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-menus.md; C10.10 row (line 477) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Native Menus for Dropdowns and Context Menus, HIGH: zeego (line 178 'menus (zeego)')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-menus.md",
+   "sha256": "5964adbecfe9aeb28d736a4eaacec6469a1c4ca3f48779d243eb38b6d181cfe9",
+   "bytes": 4598,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00250",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-native-modals.md; C10.10 row (line 478) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Native Modals Over JS-Based Bottom Sheets, HIGH (line 178 'modals')'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-native-modals.md",
+   "sha256": "d803493b3046ad31cbb2c189f1fffb948fd0055050e3c322589bd548421e23a8",
+   "bytes": 1859,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00251",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-pressable.md; C10.10 row (line 479) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use Pressable Instead of Touchable Components, LOW'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-pressable.md",
+   "sha256": "52cdbad127d713d7d32c59ef74ab1bbd6dca211edc9b25993453f7f4545e79fa",
+   "bytes": 1534,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00252",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-safe-area-scroll.md; C10.10 row (line 480) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use contentInsetAdjustmentBehavior for Safe Areas, MEDIUM'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-safe-area-scroll.md",
+   "sha256": "3dd776caef2344d73529010940b50042861d06d31a192122a4df64bc06aed0e8",
+   "bytes": 1579,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00253",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md; C10.10 row (line 481) matches path, bytes, sha12, batch, sections",
+    "Rule 'Use contentInset for Dynamic ScrollView Spacing, LOW'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-scrollview-content-inset.md",
+   "sha256": "89e4bbe5e9a602660f4155e9d4c0dee09db1adf21c73f47213cd67ec896e5a13",
+   "bytes": 1317,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00254",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/vercel-react-native-skills/rules/ui-styling.md; C10.10 row (line 482) matches path, bytes, sha12, batch, sections",
+    "Rule 'Modern React Native Styling Patterns, MEDIUM; its borderCurve block is dropped in AGENTS §9.2'; body matches its LIB-00214 section apart from the differences listed; counted in line 178"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/rules/ui-styling.md",
+   "sha256": "cdef4d8b1a097b844e5992ab78e66a2dc604faf1e90f8d325a0eb116e8ef6a7e",
+   "bytes": 2212,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00255",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:.agents/skills/web-design-guidelines/SKILL.md; C10.10 row (line 483) matches path, bytes, sha12, batch, sections",
+    "author vercel, version '1.0.0' (line 181)",
+    "Fetches command.md from raw.githubusercontent.com/vercel-labs/web-interface-guidelines via WebFetch; findings in terse 'file:line' format (lines 164, 181)"
+   ],
+   "path": ".agents/skills/web-design-guidelines/SKILL.md",
+   "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+   "bytes": 1231,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01217",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/plans/2026-05-31-key-connect-key-inbox-plan.md; C10.10 row (line 507) matches path, bytes, sha12, batch, sections",
+    "Date 2026-05-31; 'Start Phase 1.1 ... once this plan is approved' (line 193 'Plan pending approval')",
+    "Phase 7 'Feedback Loop (separate spec) Deferred' (line 193 'deferred to Phase 7')",
+    "ki_mig_ backfill, cursor pagination, optimistic lock; C10.9 item 11 does not cite it beyond line 220 range"
+   ],
+   "path": "docs/superpowers/plans/2026-05-31-key-connect-key-inbox-plan.md",
+   "sha256": "ffb55ba9579816d829cdce77bea852ec90179f997d14252fcb0f7df3cc1b4ecd",
+   "bytes": 12252,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01218",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      220
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 220 '`GenomeGateGuard` self-deadlock ... onto `PATCH .../dna/:section` and `POST .../apply-updates` — the very write routes needed to meet the minimum'",
+     "sourceText": "LIB-01218 §2.2 (lines 161-173) applies GenomeGateGuard to 'PATCH /blueprint/businesses/:id/dna/:section' and 'POST /genome-chat/businesses/:id/apply-updates' only; §5.3 line 368 has the Advanced Editor 'Reuse existing Blueprint form fields and `PATCH /blueprint/businesses/:id`', which no guard covers. The minimum stays reachable through that route; the guard blocks the DNA drawer and Genome Chat saves, not every write path.",
+     "fix": "At line 220 read 'blocks the two primary Genome write paths needed to meet the minimum (DNA drawer, Genome Chat); only the de-emphasised Advanced Editor (`PATCH /blueprint/businesses/:id`, unguarded) remains', and drop 'self-deadlock' from the item title."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/plans/2026-06-17-business-genome-phase-1-plan.md; C10.10 row (line 508) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-17; 'Approve this plan and start Phase 1.1' (line 196 'Plan pending approval')",
+    "11 DNA keys with weights, 7 GenomeStage values, Financial DNA 7 fields, 30 messages/minute, GenomeChatService under modules/business-genesis (line 220 module-path drift confirmed)",
+    "GenomeGateGuard 403 GENOME_GATE_BLOCKED on dna/:section and apply-updates (line 220)"
+   ],
+   "path": "docs/superpowers/plans/2026-06-17-business-genome-phase-1-plan.md",
+   "sha256": "9cfd8dd2efa9405db35749753b2dd0452373600a737df592f16023be4e106c64",
+   "bytes": 20151,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01219",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/plans/2026-06-30-document-intelligence-contract-registry-plan.md; C10.10 row (line 509) matches path, bytes, sha12, batch, sections",
+    "No date in file; 2026-06-30 comes from the filename",
+    "Option A recommended: BusinessAsset type=CONTRACT + retentionPolicy/retentionUntil, ContractTerm, ContractAlert, ContractRegistryModule under /contracts/businesses/:businessId, daily job, /app/contracts; 3 open questions (line 197)",
+    "Relational BusinessAsset vs LIB-01224 businessAssets Json (line 220) confirmed"
+   ],
+   "path": "docs/superpowers/plans/2026-06-30-document-intelligence-contract-registry-plan.md",
+   "sha256": "6ef90db1e6cfcd96f1ccf9112e0b1c7ec0ff9f5b7f19c4ebf3c40f99851e866f",
+   "bytes": 8175,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01220",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/plans/unified-key-chat-shell-plan.md; C10.10 row (line 510) matches path, bytes, sha12, batch, sections",
+    "Undated; Phases 1-6 all Done, Phase 7 items 7.1-7.5 Not Done (line 198)",
+    "Replaces CopilotPanel, KeyCommandCenter, KeyPresence, KeyVoiceButton; FlowOrchestratorService + FlowSession; audit 'KEY is a broad co-pilot, not yet autonomous'",
+    "Recommended Next Tasks 1-2 (S3/objectPath fallback, Anthropic multimodal) already Done in 3.7 and 3.6: supports line 220 'stale footer'"
+   ],
+   "path": "docs/superpowers/plans/unified-key-chat-shell-plan.md",
+   "sha256": "d23d11396406cfb23bdcb7f98ec1361e2d71ee2ba51e4484ec4a405942fb73f3",
+   "bytes": 7193,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01221",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register, ledger and git show 7e14a152:docs/superpowers/specs/2026-05-31-key-connect-key-inbox-design.md; C10.10 row (line 511) matches path, bytes, sha12, batch, sections",
+    "Date 2026-05-31, Author Kimi Code CLI, status 'Reviewed — ready for implementation planning' (line 193 paraphrase, see nonBlocking)",
+    "Drive 5-minute poll, INBOUND_WEBHOOK_SECRET email/SMS pseudo-connectors, WhatsApp and Meta webhooks, IngestionItem/IngestionOrchestrator/KeyInboxController with operations:read/write, cursor pagination (25/100), status-in-where optimistic lock with 409, idempotent approve, 3 attempts 1s/3s/9s, 60 req/min webhook and 30 req/min AI, GovernanceService approval items, autoApproveThreshold default null, ki_mig_ rollback prefix (line 193)",
+    "dedupeHash includes businessId in §4.3 (line 260) and omits it in §9 (line 570): supports line 220"
+   ],
+   "path": "docs/superpowers/specs/2026-05-31-key-connect-key-inbox-design.md",
+   "sha256": "06a0b1f4c4028f8c3b60e9d540e20e1e6a535a00dc01e0223d4c33c9d3629b45",
+   "bytes": 35045,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 193 quotes the LIB-01221 status as `Reviewed — ready for planning`; the source reads 'Reviewed — ready for implementation planning' (line 4). Quote it exactly.",
+  "Unrecorded drift between LIB-01221 and LIB-01217: the spec puts messaging in Phase 3, the UI in Phase 4 and the feedback loop in Phase 6; the plan puts Key Inbox UI in Phase 3, Key Connect in 4, messaging in 5 and the feedback loop in 7. The spec backfills ConnectorStatus.intakeEnabled for whatsapp and meta_social from Business.messageIntakeEnabled (line 555); plan 2.4 sets it for google_drive where Drive was connected.",
+  "LIB-01221 is internally inconsistent: §12 puts replacing /app/crm/intake out of scope, §15 Q3 recommends routing it through IngestionItem.",
+  "LIB-00214 also moves blocks in §§2.4 and 2.8 and drops the 4 ### subheadings of §5.1; lines 163 and 214 could say 'drops or shifts' as they do for LIB-00147.",
+  "LIB-00226 (hoist callbacks) carries template residue: frontmatter impact MEDIUM vs body 'Impact: HIGH', tags 'tag1, tag2', reference https://example.com, and a 'Correct' example that reads item outside renderItem. Not recorded in C10.9.",
+  "Chapter-wide (not owned by this batch): lines 4, 158 and 167 say 17 skill packs; the C10 .agents/skills paths in the ledger name 21 pack directories (the catalog groups several per row). The 252-file figure matches (254 files less 2 DUPLICATE).",
+  "Header counts at lines 3, 6 and 222 ('19 ABSORBED + 264 DRAFTED') predate the C10-3/C10-4 reviews; C10-r4 (c2dcfd79f) already refreshes them."
+ ],
+ "notes": [
+  "Request refs cite ABSORPTION-LEDGER sha 4c2cfea4...; the branch ledger at review time is 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee (C10-3 and C10-4 patches landed). Chapter sha matches the request (c7cf6e37...).",
+  "All 51 sources extracted from LC-LIBRARY-v1 (register sha 59fc065f...) and compared byte-for-byte with git show 7e14a152:<path>; every sha256 and byte count matches the register and the ledger; batch total matches line 11.",
+  "Method: every source read in full; every chapter statement citing it (header lines 4-12, C10.7 lines 163-164 and catalog rows 176/178/181, C10.8 rows 193-198, C10.9 items 9-11 at lines 214-220, C10.10 rows) checked for figures, modal verbs, truth class and recorded conflicts. LIB-00214 (73,771 B) was checked by a word-level diff of each of its 36 sections against LIB-00219..00254 plus direct reading of its header, abstract, TOC and References; every difference was read by hand.",
+  "C10-r4 (commit c2dcfd79f, chapter sha 79fe09b1b0e3dc9d...) landed on the branch during this review; this record reviews C10-r3 as requested (sha c7cf6e37...). In C10-r4 the LIB-00214 [INFERENCE] fix is already made at lines 163/214; line 178 still reads '35 RN/Expo rules' and the GenomeGateGuard wording is unchanged (now line 221).",
+  "Fixes touch lines 163, 178, 214 and 220 only; the PASS rows do not depend on them."
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C09-3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T012851Z-004",
+ "batch": "ABSORB-C09-3",
+ "chapter": "C09-operations-security-and-audits.md",
+ "chapterRevision": "C09-r2",
+ "chapterSha256": "67932ab5824c1881aea137003e3a3935a6acc6a538266e044dba13a3b17fb835",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 11,
+  "PASS": 8,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00481",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 308) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-29, branch feat/key-phase-1-organ-maturation (line 223); 22 numbered domain sections",
+    "Line 225: counted 185 table rows (19 R, 106 P, 50 N, 8 R/P, 1 P/R, 1 N/P) and 155 summary bullets (23 R, 95 P, 37 N); exact",
+    "Line 225 R/P/N glosses: N and P match LIB-00481 'How to Read'; 'Digital + rule-based + low liability = R' is LIB-00479 line 369, cited on the same line",
+    "Line 277: Project Coordinator (table R, summary P), Talent Acquisition Coordinator (table R, summary P), L1 Support Agent (table R, summary 'L1 / L2 Support Agent' P), Copywriter listed twice in the P summary; exact"
+   ],
+   "path": "docs/audits/KEY_ROLE_REPLACEABILITY_MATRIX.md",
+   "sha256": "501d6aec908eeaae4847437526d8b2407b63c26bf99b2584b81f60901d03dbfe",
+   "bytes": 30034,
+   "sections": [
+    "C09.10",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00482",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 309) matches path, bytes, sha12, batch, sections",
+    "Line 206: 22 registered connectors; families 6 Google (plaintext Business columns) + 1 Microsoft + 4 Social + 3 Webhook-form + 7 Commerce/Accounting/Email (encrypted) + 1 WhatsApp (encrypted)",
+    "Commits 11444c71 (4 social -> UNSUPPORTED) and 809d7fb8 (13 others -> PULL_SYNC_NOT_IMPLEMENTED; table rows sum to 13); 17 + 3 webhook-form + gmail/google_forms = 22; spec 14 tests; connector-sync-modes.ts",
+    "Microsoft 'plaintext' is not stated in this file but LIB-00490 Finding 1 lists msContactsAccessToken/RefreshToken among the 14 plaintext Business columns",
+    "Line 276: google-calendar.sync called real at source lines 24, 37, 131 and count-only/FIXED at line 102, gmail/google_forms keep genuine sync at 119-120; exact"
+   ],
+   "path": "docs/audits/connectors/functional-inventory.md",
+   "sha256": "713e642b07bb05c43f4df4a30db9932caee12eaa6777180284ad710878433919",
+   "bytes": 8286,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00483",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 310) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-11, read-only method; summary table 15 High / 40 Medium / 15 Low = 70",
+    "Line 196 FE Medium body F4-F14 = 11 vs table 8; F1, B1-B8, B7/B10, D1, D2 descriptions match their sections",
+    "Line 278 matches (8 vs 11)"
+   ],
+   "path": "docs/audits/financial-flow-module.md",
+   "sha256": "841536653a0a90ce64849613a862df99d9d730fead9b5f51b45d044797553cfb",
+   "bytes": 23958,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00484",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 311) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-30, branch feat/key-phase-1-organ-maturation; scores UI/flow ~7, reliability ~4, data consistency ~5, tests ~5 (line 200); no other FTUE audit in the batch carries numeric scores",
+    "6 Critical C1-C6, 15 Major M1-M15, 15 Minor m1-m15 = 36; named defects (autoConfigureFromTemplate, CompletionStep, fail-open useGenomeGate, intake chat, refresh_token/referral, missing middleware.ts, inverted hasEmployees) all present"
+   ],
+   "path": "docs/audits/ftue-audit-2026-06-30.md",
+   "sha256": "eb263cc4475eb1e48293aa585538812f911d627f5203aae19861a8112c6c711e",
+   "bytes": 21942,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00485",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      199,
+      273
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 199 'LIB-00485 (file header dated 2026-06-26, yet inspects post-LIB-00487 artifacts oauth-pkce.ts, middleware.ts, safeResolve, ensureWorkspace, entity-type.helpers.ts, pendingStepRef)'; line 273 'yet audits code (`oauth-pkce.ts`, `middleware.ts`, `safeResolve`, `ensureWorkspace`, `pendingStepRef`) that only existed *after* `LIB-00487` (`2026-07-02`)'",
+     "sourceText": "Three of the listed artifacts already exist in the earlier audits. middleware.ts: LIB-00486 (2026-06-30) 'Files: apps/web/src/middleware.ts:64-68 ... Middleware allows /app/onboarding through', repeated in LIB-00487 §5 ('middleware.ts whitelists /app/onboarding as public'). ensureWorkspace: LIB-00487 §4 'Fixed - Missing businessId recovery via ensureWorkspace()' (LIB-00486 already says 'call ensureWorkspace() to re-bootstrap'). safeResolve: LIB-00487 §4 'Fixed - Snapshot dependencies isolated via safeResolve / safeResolveSync'. Only the PKCE code path (LIB-00487 §5 'OAuth callback does not support PKCE ... Still open'; LIB-00485 #5 oauth-pkce.ts), the optimistic-rollback/pendingStepRef path (LIB-00487 'Optimistic step update is not rolled back ... Still open'; LIB-00485 #2) and entity-type.helpers.ts (LIB-00487 places synonym mapping in business-genesis.service.ts:104-137) postdate LIB-00487. The inversion itself stands.",
+     "fix": "At lines 199 and 273 cite only oauth-pkce.ts, pendingStepRef and entity-type.helpers.ts as post-LIB-00487; drop middleware.ts, safeResolve and ensureWorkspace (present in LIB-00486/00487)."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 312) matches path, bytes, sha12, batch, sections",
+    "Header 'Date: 2026-06-26'; 37 numbered findings: #1 P0, #2-#7 P1, #8-#29 P2 (22), #30-#37 P3 (8); 5 'Verified non-issues' rows; line 203 exact",
+    "Line 199/273 date inversion against LIB-00484/00486/00487 checked symbol by symbol against all three files (see finding)"
+   ],
+   "path": "docs/audits/ftue-reaudit-2026-06-26.md",
+   "sha256": "9f3db90cfae332ddfdfeae5f04b87505cd577f3fe2bf968f0ef0ed1138b05d3b",
+   "bytes": 19003,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00486",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      201
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 201 'logged `33` findings (`6` P0/P1 blockers incl. missing storefront slug, `isPopulated(false)`, no Command Center `ensureWorkspace()`, hash-only OAuth breaking Supabase PKCE; `5` P1 integration gaps; `18` P2 data/UX gaps; `6` P3 polish)'",
+     "sourceText": "LIB-00486 has 35 finding headings: 6 under 'Verified P0 / P1 Blockers', 5 under 'P1 Integration / Consistency Gaps', 8 under 'P2 Data / Transaction Integrity Gaps', 10 under 'P2 Frontend UX / State Gaps', 6 under 'P3 Polish / Cleanup'. The chapter's own breakdown (6+5+18+6) also sums to 35.",
+     "fix": "At line 201 read 'logged `35` findings'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 313) matches path, bytes, sha12, batch, sections",
+    "Date 2026-06-30, 'after the previous hardening pass'; /app/onboarding 404 'was a false positive'",
+    "Blockers named on line 201 (slug, isPopulated(false), ensureWorkspace, hash-only OAuth vs PKCE) present; group counts 6/5/18/6 correct; total wrong (see finding)"
+   ],
+   "path": "docs/audits/ftue-reaudit-2026-06-30.md",
+   "sha256": "1e3fe2d6b4e06f3ce4638ca9d5d6db746b0e9e1d9f3726be3cf6027c2f6b452b",
+   "bytes": 21352,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00487",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 314) matches path, bytes, sha12, batch, sections",
+    "Date 2026-07-02; Fixed areas: 19 passing username tests, transactional slug, isPopulated/hasEmployees, ensureWorkspace + safeResolve",
+    "Remaining: 6 P1 (submit checking-state + 5 cross-cutting incl. PKCE, ?step=, optimistic rollback, GENOME_GATE_BLOCKED), 11 P2, 1 P3 = 18; line 202 exact",
+    "Cited again on lines 199/273; the misstatement there is held on LIB-00485"
+   ],
+   "path": "docs/audits/ftue-reaudit-2026-07-02.md",
+   "sha256": "3cfc8ba01b0fa52ea95cf6904185261ac6daf4b9b07ca7ca3960072a1310a433",
+   "bytes": 9889,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00488",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      207
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 207 '`13` web surfaces (`4` overlapping calendars across Bookings, Marketing/Social, Command Center)'",
+     "sourceText": "LIB-00488 §5 C5: 'Four overlapping web calendars exist: 1. bookings/calendar/calendar-view.tsx ... 2. bookings/components/week-calendar.tsx ... 3. marketing-calendar-tab.tsx ... and social/content-calendar.tsx ... 4. keyflow-command/components/unified-calendar.tsx (the master calendar candidate)'; §8 route '/app/keyflow-command'. The audit never mentions the Command Center (/app/command-center), a different surface.",
+     "fix": "At line 207 read 'across Bookings, Marketing/Social, Keyflow Command'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 315) matches path, bytes, sha12, batch, sections",
+    "Commit 347c47f3, schema 5443 lines, 'Phase 1 - C0', 'Audit only'",
+    "6 server surfaces (§1a), 13 web surfaces (§1b), 49 date-bearing models, 7 calendar columns on Business, GOOGLE_STATE_SECRET 10-min state, supportsWebhook false, 8 EventEmitter2 rows, no calendar_event.deleted, C1-C7, 10 risks incl. the 5 named; all exact apart from the finding"
+   ],
+   "path": "docs/audits/master-calendar.md",
+   "sha256": "2442377f0159c127ba4e88080eb71f038655534c82bf65e8d37110b42fb2bae1",
+   "bytes": 35873,
+   "sections": [
+    "C09.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00489",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 316) matches path, bytes, sha12, batch, sections",
+    "10 public routes; no /store, /p/ or (public) on disk; /book/[slug] 1485 lines; 5 in-app routes, no /app/site",
+    "5 controllers incl. unguarded commerce public products, unguarded identity endpoints (G15), unauthenticated site analytics (G2); 23 models (17 rows + 6 in the last row); 8 modules; flows A-D; 3 parallel CRUD implementations; G1-G19 incl. G7 oversell; verify-presence.sh uses paymentMethod=CASH (§7)"
+   ],
+   "path": "docs/audits/storefront-presence.md",
+   "sha256": "0d2a91b922546663889f7f6ada700330f51fcddc8ce5bfc577eab270bbe93c76",
+   "bytes": 34655,
+   "sections": [
+    "C09.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00490",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 317) matches path, bytes, sha12, batch, sections",
+    "430 models / 12,398 lines; 'Do not treat this as proof of enforcement.'; no Workspace model",
+    "Tally 335 (10 optional) / 68 / 7 / 14 / 3 / 1 / 1 / 1 = 430; 14 plaintext OAuth columns; TaskAssignment in BUSINESS_ID_MODELS at client.ts:78 fails closed",
+    "12 listed op counts sum to 6,602 vs stated ~7,600 (line 278 correct); findUnique+update+delete = 682+1034+186 = 1,902; 19 raw-SQL sites; 102 $transaction files"
+   ],
+   "path": "docs/audits/tenant-isolation/tenant-model-inventory.md",
+   "sha256": "c78c0ea049298b9a159a081f81871b4f3a9383c946986f46b7650a63b22fed23",
+   "bytes": 6319,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00787",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full; sha256 and bytes match register and ledger (library 7e14a152); C09.13 row (line 318) matches path, bytes, sha12, batch, sections",
+    "Audit date 2026-09-05; head 168732d0, forensic baseline d7c5b86c; 'Implementation authorized: NO'; 'no runtime tests were executed' (line 238 holds for this file)",
+    "Verdict block: target root invalidated NO, new finding/contradiction ID NO; 16 invariants in §2; refinements A-E; 39 proof obligations survive; ranges F160/C110/KF-REC-048; 4 candidate slices A-D",
+    "§11 rejects 7 parallel-truth risks A-G (see non-blocking note on 'mega-tables')"
+   ],
+   "path": "docs/intelligence/investigations/J1-J25-J2-J15-J6-J14-J23-J18-BACKWARD-REAUDIT.md",
+   "sha256": "e227494059d7253c7c72cacf75914b7e5901ba256fd4c0e1a001fc0cf415dda1",
+   "bytes": 30989,
+   "sections": [
+    "C09.11"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "LIB-00483 body/table drift is wider than line 278 records: table Back-end Medium 16 vs B11-B22 (12, headed 'Selected'), DB Medium 16 vs D3-D14 (12), DB Low 5 vs D15-D18 (4 bullets); C1 is marked High but is outside the 15-High tally. Line 196 'upserting 25 RevenueAction rows'; source says 'up to 25'.",
+  "LIB-00787 line 243 'rejected 7 parallel-truth mega-tables': §11 rejects 7 parallel-truth risks, of which only A and B are tables (C a service, D a lens, E a boolean, F a ledger, G an engine). '7 parallel-truth risks' is exact.",
+  "Line 186 'All items below are dated point-in-time static audits': LIB-00482, LIB-00489 and LIB-00490 carry no date, and LIB-00488 only a commit.",
+  "LIB-00489 line 208 'G19 CASH-only scripts/verify-presence.sh': G19 records that the script was missing before the audit; CASH comes from §7."
+ ],
+ "notes": [
+  "Chapter sha matches both requests (67932ab5...); C09-r2 is the only C09 file in constitution/chapters/ and its only later commit is the r2 draft (5681e0bd), so no later revision exists. The requests cite ABSORPTION-LEDGER sha 8249e929...; the branch ledger at review time is 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee.",
+  "ABSORB-C09-1 and ABSORB-C09-2 (22 rows) are still DRAFTED and have no REVIEW_RESULT in messages/; they are not reviewed here. Only this batch's rows are touched.",
+  "All sources extracted from LC-LIBRARY-v1 volumes VOL01/VOL02/VOL03 (each volume sha256 matches LC-LIBRARY-v1.json; register sha 59fc065f... matches its pointer); every row's sha256 and byte count match the register and the ledger. No clone of the repository at 7e14a152 was used.",
+  "Every C09.13 row was checked mechanically against the ledger (path, bytes, sha12, batch, sections). Every chapter line citing a row was located by grep and checked against the full source text.",
+  "Fixes for LIB-00485/00486/00488 touch lines 199, 201, 207 and 273 only; the line 199/273 fix also cites LIB-00484/00486/00487, whose own rows pass."
+ ]
+}

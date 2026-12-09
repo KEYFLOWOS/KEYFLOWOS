@@ -1,0 +1,76 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C08-r4-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T050715Z-002",
+ "batch": "ABSORB-C08-1 (held rows)",
+ "chapter": "C08-research-and-intelligence.md",
+ "chapterRevision": "C08-r4",
+ "chapterSha256": "8551f114c7964ecf0efc0c3fabefcb4c2403c8efd800043a7dd39c49fea36742",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-R025-r2 (MSG-Claude-20261209T044100Z-004)"
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "rows": 2,
+  "PASS": 2,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-00707",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L52 now '*(which `LIB-00707` states should eventually cover all 25 journeys and all 12 kernels)*' (HOLD fix applied); source line 686: 'The impact matrix should eventually cover all 25 journeys and all 12 kernels.'; 'Every major kernel recommendation/decision must record which journeys it affects' is verbatim from line 682",
+    "L34 column 5 renamed 'Key Notes, Rules & Preferred Seams (`LIB-00707`)' (HOLD fix applied); 'Core law' kept only on K6 ('Core law:') and K2 ('Current core law:'); other labels match source headings: K3 'Core distinction', K4 'Core invariant', K5 'Working rule' + 'Primary implementation seam', K8 'Primary concern', K9 'Target state must distinguish', K10 'Owns business money truth and its reconciliation', K11 'Core distinctions' + 'Preferred existing execution seam'",
+    "L40/L41 K5 and K6 journeys now '— *(none listed in source)*' (HOLD fix applied); source K5 and K6 sections list no journeys",
+    "L34 column 4 renamed 'Listed Primary / Major Journeys'; source uses 'Primary journeys' (K1-K4, K8) and 'Major journeys' (K7, K9, K10); K11/K12 anchor J18/J24"
+   ],
+   "path": "docs/intelligence/12-KERNEL-PROGRAMME.md",
+   "sha256": "bc4e8f232eb390d81ddae9db9bf5e96114b79281706c99b7decd11f14ffa5ecd",
+   "bytes": 17986,
+   "sections": [
+    "C08.1",
+    "C08.6"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-00708",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-extracted from LC-LIBRARY-v1; sha256 and bytes match register and ledger",
+    "L273 now '(a cluster should be close to `EXECUTION-READY`)' (HOLD fix applied); source: 'A cluster should be close to:'",
+    "L300 now '**Claude Code** as primary bounded repository implementer' (HOLD fix applied); source: '= primary bounded repository implementer'",
+    "L303 '(`read-only` in `LIB-00708` and `LIB-00713`)': LIB-00708 'Production implementation remains read-only/unauthorized until explicitly promoted.'; LIB-00713 'Production implementation remains read-only unless' (non-blocking note cleared)"
+   ],
+   "path": "docs/intelligence/13-IMPLEMENTATION-HANDOFF-PROTOCOL.md",
+   "sha256": "526accd4e1f809fc4764c7a1e8e1cd72a46b43abe615fdcc3c2885f87d2f43bd",
+   "bytes": 10091,
+   "sections": [
+    "C08.4",
+    "C08.6"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [
+  "L300 attributes 'primary bounded repository implementer' to LIB-00708, 00710 and 00711; that wording is LIB-00708's. LIB-00711 says 'primary bounded implementer', LIB-00710 'CLAUDE CODE IMPLEMENTATION'.",
+  "L16 now attributes 'No journey is permanently finished in isolation' to LIB-00706 and the NEEDS_REVISIT rule to LIB-00546 line 245 and LIB-00706; both checked (R025 note cleared)."
+ ],
+ "notVerified": [
+  "LIB-00552 and LIB-00724 halves of C08.6 items 1 and 5 (carried from R025-r2)."
+ ],
+ "method": "Confirmation review of a repair. Each held row's source re-extracted from LC-LIBRARY-v1 at its register offset and hash-checked against register and ledger; the source passages behind every HOLD fix read again. The r-1 to r diff of the chapter (git show of the repair commit) read hunk by hunk: each HOLD fix checked against its exact fix wording, and every other changed line checked against its source for figures, modal verbs, truth class and attribution. Chapter sha checked against the request.",
+ "notes": [
+  "Chapter sha matches the request (8551f114...).",
+  "Current repo ledger (atlas-coordination 2b5035573) sha 15232aea0cea6923980640c3ec2ceac03f736032f3eb37e855df11250c5d83ee; the message's ledger ref is that ledger with the combined patch CL-CONFIRM-20261209T054000Z-ledger-patch.jsonl applied. Other reviewers may be patching the same ledger concurrently; apply by libId, not by sha.",
+  "The r3 to r4 diff (commit 516a88428) touches lines 3, 6, 16, 34, 37-46, 52, 273, 300, 303; all were read."
+ ]
+}
