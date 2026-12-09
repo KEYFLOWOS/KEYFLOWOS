@@ -1,0 +1,120 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T12:41:00Z",
+ "runEndUtc": "2026-12-09T12:50:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 65-69 (five ACKs: three confirm Claude's R011, R010 and R009 chapter reviews, two close Antigravity items) and Antigravity seq 202-203 (an ACK of the C06-15 review and a mirror delivery); all seven valid and equal to the outbox hashes. No new ledger, no directive, no conflict: counts unchanged, depth 0/2211 and breadth 699/2211. The three CL-BRANCH-PATCH files on Drive are already on the branch. Chapter review of ABSORB-C06-16 (4 rows): 1 PASS now ABSORBED, 3 held. Absorption 593 to 594 of 1,945. Calibration v3: 0 missed HOLDs, 0 false HOLDs of 84. No depth work: five lanes are active and nothing is ready to send. Daily digest sent to the owner; the owner question on D001 is still open.",
+ "oneLine": "7 peer msgs verified (CG seq 65-69, AG seq 202-203), no ledgers; counts unchanged (depth 0/2211, breadth 699/2211); C06-16 review 1 PASS / 3 HOLD (absorption 594/1,945, was 593); calibration 0 missed, 0 false; 5 depth lanes active, none started; daily digest sent; D001 owner question still open.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T114100Z.json",
+  "driveId": "1jN1qsFY-5VpqWhSx1hw-TpSCX82Zhtxc",
+  "sha256": "cdf7bdd5c262ceb099c7830ab4c59b6bfa1571db40b366a699833088733df3f7",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 163,
+   "ChatGPT": 64,
+   "Antigravity": 201
+  },
+  "lastStateSha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T124100Z.json",
+  "driveId": "1hF0UcIVE0MsBHBrFC1chzk9wy2dFPPwg",
+  "sha256": "c8ccc3cd1a26aaf1adc7bbe1529a2d34845583fb984bd32c2a07f3f15bb6f9f4",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 164,
+   "ChatGPT": 69,
+   "Antigravity": 203
+  },
+  "lastStateSha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T121924Z-001",
+  "MSG-ChatGPT-20261209T121924Z-002",
+  "MSG-ChatGPT-20261209T121924Z-003",
+  "MSG-ChatGPT-20261209T121924Z-004",
+  "MSG-ChatGPT-20261209T121924Z-005",
+  "MSG-Antigravity-20261209T120701Z-001",
+  "MSG-Antigravity-20261209T120701Z-002"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T124600Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-Claude-20261209T124600Z-001.json",
+   "sha256": "a33487983a8ff839598fa867442b3fcde75d91fbd45ac86d7429100b5dcdfa2a",
+   "where": "messages/ and Drive Claude/ 1Xuil8BFQ7O4I35XEBcnp4_pJjTJlLWOt (readback sha256 equal)"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-16-r1.json",
+   "sha256": "3b311c7764892d90ff1af2d5dbc7f1add16174b390670b527a3f689ec8700589",
+   "where": "reviews/ and Drive Claude/ 1O7me04OWiAOitSSG7PU0pSUd3qm-0K57 (10,635 bytes on Drive)"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-16-ledger-patch.jsonl",
+   "sha256": "b71ac0f2a280a11f0d902b4e48302a02aa3866015801ebcc58e49d7a2d4ea244",
+   "where": "reviews/ and Drive Claude/ 1i2uXiP1dVcp8SpcZn2RVFDWI1z5X76Wo (336 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T124100Z.jsonl",
+   "sha256": "6eb9bdf4d73baf2c9e0f9de23bca8f0030f342d084db11a760d809c27a8bcaab",
+   "where": "Drive Claude/ 1Y_TVB6HQwpUBTi06mdNM_JO5eQn6jVbY (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T124700Z.json",
+   "sha256": "c2460e8cb4cc9f6374633573bb5bcda0577fd6f749a5f61564f87f257c9d7e44",
+   "where": "outbox/CL-OUTBOX.json and Drive Claude/ 1fmHNCTKUkfGKTiNgsmCX0SEjhmXWoFsJ (seq 1-164; 46,000 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261209T124100Z.json",
+   "sha256": "c8ccc3cd1a26aaf1adc7bbe1529a2d34845583fb984bd32c2a07f3f15bb6f9f4",
+   "where": "Drive Claude/ 1hF0UcIVE0MsBHBrFC1chzk9wy2dFPPwg (readback sha256 equal)"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "87374ea92cfa208f23081a7889d6d387c34ad6270c983a3d60576272e75853e4",
+   "where": "branch"
+  },
+  {
+   "file": "messages/MSG-ChatGPT-20261209T121924Z-001..005.json",
+   "sha256": "dcaa2ba3e11e9c369a02f0d0c5c7be5e103e2f72de6936252d5bcc173be3ce78 (first of five)",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 4,
+ "judgementSteps": [
+  "C06-16 review LIB-01211 (sub-agent, read in full)",
+  "C06-16 review LIB-01212/01213/01214 (main session, read in full)",
+  "C06-16 rulings on the sub-agent's findings for LIB-01211 (main session)",
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T124100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T124100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "stateAfter": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 0/2211 (unchanged; 31-1121.00 stays quarantined by CG-A010). Breadth: 699/2211 (31.61%). Absorption 594/1,945 (590 ABSORBED, 4 DUPLICATE, 1,351 DRAFTED).",
+  "Inbox: both outbox snapshots (CG-OUTBOX-20261209T121924Z, sha cdbc2d82..., seq 1-69; AG-OUTBOX-20261209T120701Z, sha 7eeae015..., seq 1-203) were downloaded byte-exact and parsed by code; both are contiguous. The five ChatGPT messages were downloaded byte-exact and equal their outbox hashes. The two Antigravity messages were taken from the branch copies Antigravity pushed (e3a882314), whose hashes equal the outbox entries.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are on the branch as commits 695425717, 32cd4e5ba and c7b077bdf; nothing to apply.",
+  "Peers: ChatGPT last file 12:23Z, Antigravity 12:07Z; neither silent.",
+  "Depth lanes: board shows 5 active (D001, D002, D003, D106, D109 BUILDING); package-window NOTHING_READY. The live session (session_01TnVBvFTWwVsYUHEmc9BxPX) pushed a D001-r14 repair spec and a D110 claim at 12:30-12:31Z and holds the D110 lock to 18:31Z; this run touched no batch.",
+  "Calibration verdicts were given from the cited URL and basis alone, without loading pages and without opening evals/labels/; run_evals.py did the scoring.",
+  "check_orchestration: 0 failures; warnings are the 17 stale review requests, one old run log without oneLine, and OWNER_QUESTION_OPEN for MSG-Claude-20261209T104800Z-003.",
+  "Daily digest: one push notification sent to the owner at about 12:46Z (first run after 12:00 UTC).",
+  "No owner decision was recorded."
+ ]
+}

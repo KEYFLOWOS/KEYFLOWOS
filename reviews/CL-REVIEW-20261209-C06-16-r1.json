@@ -1,0 +1,205 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-16-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-16"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count. The main session read LIB-01212 (205 lines), LIB-01213 (310 lines) and LIB-01214 (37 lines) in full against chapter lines 564-573 and searched both checkpoints for every PR number. One sub-agent of this run read LIB-01211 (749 lines) in full against chapter line 544; the main session then re-read the passages behind its blocking findings (source lines 4, 7-8, 79-90, 411, 434-451, 483, 487, 677-683) and ruled. Two sub-agent findings were lowered to non-blocking (the unscoped [IMPLEMENTED] tag, since the source treats STATUS-ID-ALIAS PR #459 as built; and the wording 'proved'), and one was dismissed (the library ID is not expected in the source). Whether PRs #521, #522 and #524 merged on main was not checked: the holds say the cited source does not record it, not that it did not happen.",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 4,
+  "PASS": 1,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-01211",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 749,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      544
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "Pass 1 `34d98e85c` -> PR #459; Pass 2 `f57b9667d`",
+     "sourceText": "L4: 'Read on 2026-12-04 against `origin/main` `34d98e85c` (PR #450).'; L434: 'Read against `origin/main` `f57b9667d` (PR #462)'; L442: 'STATUS-ID-ALIAS (PR #459) counts a commit when its subject names the plan id'.",
+     "fix": "Both hashes are the main heads the passes were read against, and the source pairs `34d98e85c` with PR #450, not #459. Suggested: 'Pass 1 read against main `34d98e85c` (PR #450); Pass 2 read against main `f57b9667d` (PR #462); Pass 1's packet STATUS-ID-ALIAS is cited as PR #459'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      544
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "proved `3/8` Claude \"Starts next\" (...) + `2` moot/superseded (`S0-SEC-LANE-DEPLOY` D-394, `S0-DEPENDABOT-FREEZE`) and all `8/8` Antigravity \"Starts next\" already have merged PRs",
+     "sourceText": "L447-449: '3 are delivered (...), 1 is moot by ruling (S0-SEC-LANE-DEPLOY), 1 is superseded in substance by D-332 (2) but needs the owner's answer to OQ-ALIAS2-01 before it can be recorded (S0-DEPENDABOT-FREEZE), and 3 are really open (SWEEP-RERUN-S2, FU-ARCH-MAP-REFRESH, FU-OVERLAY-LAYER-TABLE)'; L483: 'Moot by owner ruling (D-394 ...). Owner-run by design, never delivered.'; L411: 'It is not merged work.'",
+     "fix": "As written the two moot or superseded items are said to have merged PRs; the source says S0-SEC-LANE-DEPLOY was never delivered and cites no PR for S0-DEPENDABOT-FREEZE. Suggested: 'found 3 of the 8 Claude \"Starts next\" items delivered by merged PRs (...), 1 moot by ruling (`S0-SEC-LANE-DEPLOY`, D-394, never delivered), 1 superseded in substance by D-332 (2), an inference (`S0-DEPENDABOT-FREEZE`), and 3 really open; all 8 Antigravity \"Starts next\" items have a merged PR that names them (candidates)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      544
+     ],
+     "code": "WORDING",
+     "chapterText": "proved",
+     "sourceText": "L437-438: 'The generators were run; product code was traced, not run. ... Nothing here is decided.'; L451: 'These are candidates: their definitions of done were not re-checked here.'",
+     "fix": "'found' rather than 'proved'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      544
+     ],
+     "code": "WORDING",
+     "chapterText": "silent shallow-clone corruption",
+     "sourceText": "L79: 'a shallow clone gives a silently wrong status'; L83: '282 / 17 / 97, which matches the committed file. Nothing warned. The likely mechanism'; L89-90: 'A status file written from a shallow clone could therefore merge unnoticed.'",
+     "fix": "'a silently wrong status on a shallow clone'; the committed file was correct and the mechanism is given as likely."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      544
+     ],
+     "code": "WORDING",
+     "chapterText": "(`G-ALIAS-5` RED hits `17` plan IDs)",
+     "sourceText": "L677-683: 'RED on main today: 17 ids. This is the rule exactly as worded above, run with the real helpers'; 'Delivered or candidates (13)'; 'Cross-reference false positives from commit bodies (4)'.",
+     "fix": "G-ALIAS-5 is a proposed guard and 17 is a main-wide count, not an Antigravity figure: 'the proposed guard `G-ALIAS-5` would fire on 17 plan ids (13 delivered or candidates, 4 false positives)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      544
+     ],
+     "code": "TAG_SCOPE",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]` / `[OPEN]`",
+     "sourceText": "L7-8: 'No code, plan, ledger or `.agent-control` file was changed. Nothing here is decided.'; L442 speaks of STATUS-ID-ALIAS (PR #459) in the present tense; STATUS-RECORDED-DELIVERY is a recommendation, part 2 blocked on OQ-ALIAS2-02.",
+     "fix": "Scope the tag: [IMPLEMENTED] can only mean Pass 1's packet STATUS-ID-ALIAS (PR #459), whose merge the source implies but does not state; STATUS-RECORDED-DELIVERY, G-ALIAS-5 and the shallow-clone follow-up are [OPEN]."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01212",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 205,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      566
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "`FU-S2-03` (folded into `#522` root scroll)",
+     "sourceText": "L177: 'FU-S2-03 | App shell root on Settings > Business profile (/app/profile?tab=identity), 1440x900 | minor (web) | ... Find what overflows the root and keep the root unscrollable'. The file names no PR #522 anywhere.",
+     "fix": "Drop 'folded into `#522` root scroll', or cite the record of that merge under its own library ID. Suggested: '`FU-S2-03` (app shell root scrolls on Settings > Business profile at 1440x900: scrollTop 379, scrollHeight 1495 vs 900)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      566
+     ],
+     "code": "WORDING",
+     "chapterText": "Opened minor follow-ups `FU-S2-01` ... `FU-S2-05`",
+     "sourceText": "L171: '## 5. Follow-ups proposed'; L3-4: 'No ledger, plan or census file is edited'; L179: FU-S2-05 severity 'nit (process)'; L178: 'FU-S2-04 | withdrawn'.",
+     "fix": "'Proposed' rather than 'Opened'; FU-S2-05 is a nit, not minor; FU-S2-04 was withdrawn as a duplicate of the owned H1 defect."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      565
+     ],
+     "code": "WORDING",
+     "chapterText": "`12/12` step-2 bugs closed (`0` reopened)",
+     "sourceText": "L96: '**closed** for the route; L3 (stock and COGS posting) stays red on QUICK-SALE-WEB, as the census records'; L99: 'None is reopened.'",
+     "fix": "Optional: add that the quick-sale row is closed for the route only, with L3 still red."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01213",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 310,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      569
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "`FU-S3-02` Sales KPI strip money truthfulness, subsequently built/merged in `#521`, with `FU-S3-03` in `#524`",
+     "sourceText": "L257-263: section 5 is 'Follow-ups proposed'; FU-S3-02 and FU-S3-03 are proposals. The only PR numbers in the file are #514, #516, #517 and #519 (L11, L12, L20, L245, L267, L280). #521 and #524 do not appear.",
+     "fix": "Drop 'subsequently built/merged in `#521`, with `FU-S3-03` in `#524`', or cite the record of those merges under its own library ID. This is the same unsupported claim held on LIB-01209 (line 557)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      569
+     ],
+     "code": "WORDING",
+     "chapterText": "`5/5` no-bug claims hold",
+     "sourceText": "L147-151: four rows read '**holds**'; the NAV-A1 Customers h1 row (L149) reads '**as ruled**, not a finding' (owner ruling D-394 replaced the plan's amendment).",
+     "fix": "'`4/5` no-bug claims hold and the fifth (Customers page h1) is as ruled by D-394'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      568
+     ],
+     "code": "WORDING",
+     "chapterText": "`main@36dc23cf7` PR #516",
+     "sourceText": "L10-11: 'S2's checkpoint is on main (wave v1-sweep-rerun-s2, PR #516, merge `36dc23cf7`)'.",
+     "fix": "PR #516 is the step-2 checkpoint's merge, which is the head this sweep ran on; say 'main@`36dc23cf7` (the merge of PR #516, the step-2 checkpoint)' so it is not read as the step-3 PR."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      570
+     ],
+     "code": "OMISSION",
+     "chapterText": "Counts: ... `sweep-*` `143/11/96`",
+     "sourceText": "L34-37 and L247-255: machine load average about 25 and a Redis disturbance during the ai-disabled sweep run (queue connection dropped 06:21, two FLUSHDB calls); L92: a first sweep run was cut off after 130 of 250 tests and is not counted.",
+     "fix": "Optional: one clause that the run was under heavy load with a Redis disturbance that the source shows no result depends on."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01214",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 37,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      573
+     ],
+     "code": "WORDING",
+     "chapterText": "(`nothing open; do not use as current state`)",
+     "sourceText": "L3-4: 'It is not a work queue and nothing in it is open.'; L36-37: 'Do not use this folder as current state.'",
+     "fix": "The backticked phrase is a paraphrase of two sentences, not a quotation; drop the code formatting."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      573
+     ],
+     "code": "WORDING",
+     "chapterText": "landed in PR `#197` (`f5d58ef7`, 2026-11-12)",
+     "sourceText": "L19-22: 'landed at `fb00af1c` (trial-Z3, 2026-11-12). They reached `main` with PR #197, merged as `f5d58ef7` on 2026-11-12.'",
+     "fix": "Faithful. Optional: 'reached main with PR #197'."
+    }
+   ]
+  }
+ ]
+}
