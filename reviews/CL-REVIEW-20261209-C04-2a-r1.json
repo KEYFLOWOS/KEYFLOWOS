@@ -1,0 +1,105 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-2a-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "batch": [
+  "ABSORB-C04-2"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "request": "MSG-Antigravity-20261209T013625Z-002",
+ "verdict": "PASS",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count (LIB-00722 bf7c7245..., 4,271 B, 41 lines; LIB-00981 c44f1eb2..., 3,092 B, 71 lines). The main session read every line of both, with no sub-agent, against the chapter at the branch head: lines 165 and 188 (C04.6) and 317 for LIB-00722; lines 206, 208 (C04.7) and 323 for LIB-00981. Every count, name, date and commit in those lines was compared with the source. Where line 208 cites several sources together, the part not found in LIB-00981 was traced by a text search to LIB-00983 lines 77-85; LIB-00983 itself was not read in full and is not reviewed here.",
+ "notVerified": [
+  "What chapter lines 206-208 attribute to LIB-00977 to LIB-00979, LIB-00983 and LIB-00988 to LIB-01003. LIB-00983 and LIB-00988 stay DRAFTED.",
+  "The other 18 rows of ABSORB-C04-2.",
+  "Any statement against the code or the external links in LIB-00722; both sources are research documents and the chapter treats them as such."
+ ],
+ "counts": {
+  "rows": 2,
+  "PASS": 2,
+  "HOLD": 0
+ },
+ "notes": [
+  "The chapter was reviewed at the branch head (sha c08579d3...), unchanged since the C04-1 reviews.",
+  "All four findings are non-blocking: none changes a figure and none overstates a truth class.",
+  "ABSORB-C04-2 now has 2 of 20 rows ABSORBED; the other 18 are unreviewed."
+ ],
+ "rows": [
+  {
+   "libId": "LIB-00722",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 41,
+   "supported": "Line 165: date 2026-10-10 (src L1), observed main 7d2619c7 (L14), the status 'additive research proposal only. ZERO implementation credit' (L3) and 'not an Issue #80 DIRECTIVE' (L42). Line 188: both slogans are hypotheses, not measurements (L6); skill = procedural knowledge, not authority, and harness = execution, tools, identity, durable state and verification (L6); the three repository seams: codebase-architect SKILL.md (L15), capability-map.service.ts with keyword-overlap v0 retrieval (L16), OS.md scheduled cycles HALTED (L19); offline or shadow only (L25); B0, B1 and optional B2 (L26-28); six trial cohorts (L30, counted); six negative controls (L30, counted: malicious reference text, tenant crossover, missing proof, stale state, skipped tests, approval bypass); >=20 frozen cases per cohort and >=3 trials (L32); no benchmark verdict grants runtime authority (L34); the K2/K3/K5/K8/K11/K12 references (L23).",
+   "fidelityNote": "The bullet reports the note as the source does: a proposal to test skills against duplicate agents on the existing harness, with nothing run and nothing authorised. Every figure agrees with the source.",
+   "boundariesNote": "Line 165 carries the source's own limits (research proposal, zero implementation credit, not a directive) and the chapter gives it no LC or IMPLEMENTED standing. The repository observations are tied to main 7d2619c7, as in the source.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   },
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      188
+     ],
+     "code": "QUOTE_NOT_VERBATIM",
+     "chapterText": "\"99% replaceable\"",
+     "sourceText": "L6: \"99% can be replaced\"",
+     "note": "Shown in quotation marks but paraphrased."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      188
+     ],
+     "code": "IMPRECISE_WORDING",
+     "chapterText": ">=3 trials/case",
+     "sourceText": "L32: 'Before any promotion, expand to >=20 frozen cases per cohort and >=3 isolated trials per nondeterministic case'",
+     "note": "The source limits the three trials to nondeterministic cases and makes both numbers a condition of promotion, not the size of the first experiment."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      188
+     ],
+     "code": "OMISSION",
+     "note": "The bullet leaves out the canonical owners (#135, #151, #153, #122/#123, L23), the rule 'No new kernel, evaluator, memory store, agent factory or permission path' (L23), the four promotion conditions (L34) and the stop conditions (L40). None is misstated. The label 'OS-kernel' for K2..K12 is the chapter's own; the source gives the K numbers without that name."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-00981",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 71,
+   "supported": "Line 206: the four read-only audits are C2, C3, C5 and C9 (src L8-11). Line 208: 9 existing owners to strengthen (L14-22, counted), 8 genuine gaps (L25-32, counted), waves R0 to R3 (L43-68). Of the nine 'avoided duplicate architectures', five are in this source (L35-39: GoalV2, CapabilityRegistryV2, HomeostasisV2, separate Identity database, universal brain service); the other four (memory/world graph, parallel policy engine, multi-agent runtime, universal relationship graph) and the count of nine come from LIB-00983 L77-85, which the same bullet cites.",
+   "fidelityNote": "The bullet states this source's three counts correctly and its wave structure correctly. It is a one-sentence summary of a 71-line result; nothing in it disagrees with the source.",
+   "boundariesNote": "The source is RESEARCH_ONLY (L3) and the chapter section presents the audits as research routing, not as implemented or decided. No truth class is raised.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   },
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      208
+     ],
+     "code": "ATTRIBUTION_BLURRED",
+     "chapterText": "Identified 9 existing owners to strengthen, 8 genuine gaps, and 9 explicitly avoided duplicate architectures",
+     "sourceText": "L34-39 'Do not build' lists five items",
+     "note": "Read alone, the sentence says the four audits named nine architectures to avoid. This source names five; the nine are the adoption ledger's list (LIB-00983). The joint citation covers it, so it is not an error, but the two lists would be clearer apart. Also left out: the eight gaps by name, the R0-R2 work items (R0-A to R2-D) and the no-fake-green exit criteria (L70-71)."
+    }
+   ]
+  }
+ ]
+}
