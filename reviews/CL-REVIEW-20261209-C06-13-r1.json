@@ -1,0 +1,483 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-13-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-13"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count. Five sub-agents of this run read the seven files in full against chapter lines 81-87, 530, 531, 543, 550, 551; the main session re-read only the disputed source lines and checked merge status on main. PASS rows rest on the sub-agents' reads.",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 7,
+  "PASS": 5,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-01186",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 564,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      530
+     ],
+     "code": "WORDING",
+     "chapterText": "2nd reader ACCEPT",
+     "sourceText": "L401: 'Reviewer verdict: REVISE (minor), 2026-12-02. None of the corrections changes the recommendation (option C). Corrections' / L421: 'The second reader's delta check accepted all 8 required changes and raised two items, both now fixed in packet 3:' / L564: 'Second reader: REVISE with two changes, both made. [...] Final verdict: ACCEPT.'",
+     "fix": "2nd reader REVISE (minor), corrections made in place; final verdict ACCEPT"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      530
+     ],
+     "code": "WORDING",
+     "chapterText": "`7` under-billing sites (`6` fixed on `DECIMALS-WEB`, `1` open; U4 `invoices-panel.tsx` withdrawn as dead per `RND-B`)",
+     "sourceText": "L88: 'Counts of the hand-verified paths: **under-billing 7** (6 fixed on the DECIMALS-WEB branch, 1 open)' / L68: '| U4 | (withdrawn) `commerce/invoices/invoices-panel.tsx:542` | ... | none a user can reach | Deleted by RND-B packet 4; not a money path |'",
+     "fix": "No change required: the chapter reproduces the source's own count line (L88) and its U4 withdrawal. Note the source is internally uneven: the table rows give U1 open, U2/U3/U5/U6/U7 fixed (5), U4 withdrawn, while L88 still says 6 fixed."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      530
+     ],
+     "code": "WORDING",
+     "chapterText": "across `2,926` non-test files (`15` `parseInt`, `119` `parseFloat`, `212` `Math.round*100/100`, `276` `.toFixed`, `383` inline `@Body()`)",
+     "sourceText": "L194: 'There are 383 inline `@Body() x: {...}` parameters in server controllers, 82 of them in the commerce, finance,' / L347-348: 'independent re-run on 2,902 files (the prototype read 2,926, probably a different root set) reproduced R1 (15), R2 (119) and S2 (3) exactly, found 213 for R3 and 232 for R4 (report-only), and 119 for S1.'",
+     "fix": "Optional: 383 inline @Body() is a count over server controllers (root-cause section), not one of the census rules run on the 2,926 files; 212 and 276 are prototype figures (independent re-run 213 and 232). Facts are not changed."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      530
+     ],
+     "code": "WORDING",
+     "chapterText": "drawer hidden inside `{false && (...)}`",
+     "sourceText": "L24: 'line list is dead code inside a `{false && (...)}` block.'",
+     "fix": "drawer's line list is dead code inside `{false && (...)}`"
+    }
+   ],
+   "checked": [
+    "Ch. L81 '`LIB-01186` `docs/reconstruction/rnd/RND-E-MONEY-MATHS.md`' -> src L1 '# RND-E-MONEY-MATHS: money and quantity arithmetic'. OK (title matches file name; path as given in the assignment)",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (`rnd/README.md`). Cluster `RND-E-MONEY-MATHS`.'. OK",
+    "Ch. L530 '`dd6fdb05a`' -> src L3 'Read from `origin/main` at `dd6fdb05a`'. OK",
+    "Ch. L530 '2nd reader ACCEPT' -> src L564 'Final verdict: ACCEPT.' (main record L401 'Reviewer verdict: REVISE (minor)', L421 'delta check accepted all 8 required changes'). OK with wording note",
+    "Ch. L530 'Confirms `D-13` integer-cents on `Float` holds for v1' -> src L13 'The decision of record is D-13: integer-cents arithmetic at every write and balance boundary, on the existing Float' and L216 'D-13: cents on Float for v1; TTD and USD; one currency per business.'. OK",
+    "Ch. L530 '(`DM-005` stays V1+)' -> src L302 '**Option C: do B now, keep DM-005 in V1+ as D-13 ruled, and freeze the existing Float columns today.**'. OK",
+    "Ch. L530 'via `money.ts`/`document-amounts.ts`' -> src L15-16 'helpers exist and are good: `apps/server/src/modules/commerce/money.ts` (V1-22) and its web copy `apps/web/src/lib/finance/document-amounts.ts` (SWP-INV-MATH)'. OK",
+    "Ch. L530 'freezing all `333` Prisma `Float` columns' -> src L105 '`schema.prisma` has **333** `Float` columns in all ... Packet 3 freezes all 333 `Float` columns' and L294 'the schema census freezing every existing `Float` column (333)'. OK",
+    "Ch. L530 '`139`/`119` money-named' -> src L105 '**139** (63 in billing, commerce and orders); not reproduced by the name list in section 9 (an independent re-run gives 119)'. OK",
+    "Ch. L530 '`63` billing' -> src L105 '**139** (63 in billing, commerce and orders)' and L109 'The 63 billing Float columns include Quote (5)'. OK",
+    "Ch. L530 '`3` qty Floats' -> src L106 '| S2 | Float columns with a quantity name | **3** (`QuoteItem.quantity`, `InvoiceItem.quantity`, `MarginSnapshot.quantity`)'. OK",
+    "Ch. L530 '`35` Decimal money' -> src L107 '| S3 | Decimal columns with a money name | 35 (ledger, bank, tax liability, payroll, receipts, attribution)'. OK",
+    "Ch. L530 '`2,926` non-test files' -> src L97 '### 2.2 Census on main (prototype rules from section 9, measured on 2,926 non-test source files)'. OK",
+    "Ch. L530 '`15` `parseInt`' -> src L101 '| R1 | `parseInt(` whose argument names a money or quantity field | **15** (web 11, server 4; 12 files)'. OK",
+    "Ch. L530 '`119` `parseFloat`' -> src L102 '| R2 | `parseFloat(` on a money or quantity name | **119** (web 105, server 14; 43 files)'. OK",
+    "Ch. L530 '`212` `Math.round*100/100`' -> src L103 '| R3 | `Math.round(x * 100) / 100` (ad-hoc cents) | **212** (server 205, web 7; 58 files; an independent re-run found 213'. OK",
+    "Ch. L530 '`276` `.toFixed`' -> src L104 '| R4 | `.toFixed(` on a money name | **276** (server 191, web 85; 97 files)'. OK",
+    "Ch. L530 '`383` inline `@Body()`' -> src L194 'There are 383 inline `@Body() x: {...}` parameters in server controllers'. OK (not a census rule; wording note)",
+    "Ch. L530 '`7` under-billing sites (`6` fixed on `DECIMALS-WEB`, `1` open' -> src L88 '**under-billing 7** (6 fixed on the DECIMALS-WEB branch, 1 open)'. OK",
+    "Ch. L530 'U4 `invoices-panel.tsx` withdrawn as dead per `RND-B`' -> src L68 '| U4 | (withdrawn) `commerce/invoices/invoices-panel.tsx:542` | same, in a file no route reaches (dead on main, on DECIMALS-WEB and at the M202 head) | none a user can reach | Deleted by RND-B packet 4; not a money path |' and L433 'U4 is withdrawn as a money path'. OK",
+    "Ch. L530 '`FU-L-079` severe recurring-panel contract mismatch' -> src L18 '**FU-L-079 is worse than the follow-up states.** The recurring panel's save body does not match the server at all.' and L7 'FU-L-079 (P0)'. OK",
+    "Ch. L530 'no `amount`/`startDate`/`metadata`' -> src L19-20 'with no `amount`, no `startDate` and no `metadata`.'. OK",
+    "Ch. L530 '`items: []`' -> src L23 'because `openEdit` hard-codes `items: []` and `taxRate: \"0\"` and reads nothing from the row.'. OK",
+    "Ch. L530 'drawer hidden inside `{false && (...)}`' -> src L23-24 'The drawer's line list is dead code inside a `{false && (...)}` block.'. OK with wording note",
+    "Ch. L530 'tax/discount ignored' -> src L27-29 'recurring generation always computes with `taxRate: 0` and no discount (`recurring-invoice.service.ts:582-585`), so the panel's preview of tax and discount is never what gets billed.'. OK",
+    "Ch. L530 '`FU-L-080` dropped `productId`' -> src L36-40 '**FU-L-080 covers more pages than the follow-up names.** Two live invoice writers send no `productId` ... an edit-page save also drops a stored `productId`'. OK",
+    "Ch. L530 '`FU-L-032` 4 forms defaulting VAT `12.5%` vs `D-165`' -> src L41-43 '**The tax default is on in four forms.** The default is 12.5% in `use-invoice-form.ts`, `use-quote-form.ts`, the recurring panel and the settings fallback ... This is against D-165' and L72 'Open (FU-L-032 remainder)'. OK",
+    "Ch. L530 '`DECIMALS-SERVER` already on `main` via P108 (PR #257) yet `todo` in plan' -> src L30-33 '**DECIMALS-SERVER's code is already on main.** The commits are a88d948b3, cd34756aa and fe547cd87 (\"P108\"), merged in PR #257. ... The plan still marks the packet todo'. OK",
+    "Ch. L530 '`9` packets' -> src L306-312 (packets 1 to 7 in the section 8 table), L538 '| 8 | `DOCUMENT-SAVE-PATH-PINS`' and L539 '| 9 | `PRODUCT-STOCK-TRACKED-FIELD`'. OK (7 + 2 = 9)",
+    "Ch. L530 '`2` OQs (per-product tax `FU-L-064`' -> src L385 '1. **Tax per product (FU-L-064).** Should a product or service carry its own tax rate'. OK",
+    "Ch. L530 'store checkout tax order extending `D-164`)' -> src L389 '2. **Store checkout tax order (extends D-164).**'. OK",
+    "Ch. L530 'FU-L-079/080/032/064 as cluster follow-ups' -> src L7 'Follow-ups in the cluster: FU-L-079 (P0), FU-L-080, FU-L-032, FU-L-064.'. OK",
+    "Ch. L530 '`[HISTORICAL]` / `[OPEN]`' -> src L3-4 'Read from `origin/main` at `dd6fdb05a` on 2026-12-02 ... Read-only: no code was changed.' (dated record) and L65/L71-86 status column 'Open' for U1, W1, W2, C1, C2, D1-D11 plus L383 '## 10. Owner questions'. OK"
+   ]
+  },
+  {
+   "libId": "LIB-01187",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 247,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "UNSUPPORTED",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]` (`LIB-01187`, `LIB-01188`, `LIB-01189`, `LIB-01206`)",
+     "sourceText": "L11-12: '**Outcome (added in docs wave P45):** both fixes below are spec-only and in build in the Claude lane (follow-ups in progress): F7b polls the same booking read until CONFIRMED; G5's `openCart` waits for the sheet's finite animations.' ; L7: 'nothing was edited in the repository' ; L244-245: 'No tracked file changed.'",
+     "fix": "C00-index L56 defines [IMPLEMENTED] as 'Present in repository source on `main`'. This source says both fixes are only 'in build' with follow-ups FU-E2E-F7B-DEPOSIT-PENDING and FU-E2E-G5-CART-QTY-PHONE in progress; it records no PR, merge or landed commit. Split the tag: `[HISTORICAL]` / `[OPEN]` for `LIB-01187` (fixes proposed, spec-only, in build), keeping `[IMPLEMENTED]` only for the ids whose source records a merge. E.g. '... (`LIB-01187`: ... -> proposed `expect.poll` 15s ...; ... -> proposed await `getAnimations`; both spec-only fixes in build, not landed)'.",
+     "ruling": "Main-session ruling: downgraded. This source (L11-12) says both fixes were 'in build'; that is stale at the library commit. git log at main 7e14a152 shows 'Merge pull request #492 from KEYFLOWOS/wave/v1-fu-e2e-f7b-deposit-pending' (0da9aa75b) and 'Merge pull request #493 from KEYFLOWOS/wave/v1-fu-e2e-g5-cart-qty-phone' (ec0ea0784), so [IMPLEMENTED] is true on main but not supported by the cited file. Requested fix: cite PR #492 / #493 beside the tag."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "unexplained 6/6 occurrence in `key-disabled`",
+     "sourceText": "L52-53: 'Observation I have not explained: all six intermittent failing jobs are the **key-disabled** variant. Over the same period the ai-disabled variant had none.'",
+     "fix": "The source never writes '6/6' for this (its only '6/6' is L80 'F7b unmodified, x3 per project: 6/6 passed', a local PASS count). Prefer 'all six intermittent failing jobs were `key-disabled` (unexplained)' to avoid confusion with the local 6/6 pass figure."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "Pure test/helper races isolated from product bugs",
+     "sourceText": "L21: 'Neither step points to a product defect that a user would hit.' ; L19 G5 confidence: 'Medium-high: ... The CI trigger (a pending animation start on a loaded runner) is inferred from measurements, not caught in a CI trace.' ; L233: 'A real user's tap during the 300 ms slide can be lost the same way, but that is minor UX, not the cause of this failure.'",
+     "fix": "Label is supported. Optional nuance: G5's CI trigger is inferred (medium-high confidence) and the G5 signature was seen once in 84 jobs (L129)."
+    }
+   ],
+   "checked": [
+    "Ch. L82 '`LIB-01187` `docs/reconstruction/rnd/RND-E2E-F7B-G5.md`' -> src L1 '# RND-E2E-F7B-G5: \"a paid deposit confirms the booking\" (journey F7b) and \"2 in the cart\" on phone (journey G5)'. OK",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`).'. OK",
+    "Ch. L550 'F7b async `@OnEvent('invoice.paid')` race' -> src L62 'The confirmation is `FlowListener.handleInvoicePaid`, `@OnEvent('invoice.paid')` (flow.listener.ts:134-149).' ; L65 'EventEmitter2 `emit` does not await an async handler, so the HTTP response does not wait for this write.' ; L18 'Test race (read after an async write)'. OK",
+    "Ch. L550 '-> `expect.poll` 15s' -> src L93-95 'await expect .poll(async () => (await bookingById(request, owner, booked.id))?.status, { message: \"a paid deposit confirms the booking\", timeout: 15_000 }) .toBe(\"CONFIRMED\");' ; L98 'now within 15 s of the payment'. OK as the PROPOSED fix (section heading L88 'Fix (spec only, the assertion is unchanged)'); not landed per L11-12.",
+    "Ch. L550 'unexplained 6/6 occurrence in `key-disabled`' -> src L52 'Observation I have not explained: all six intermittent failing jobs are the **key-disabled** variant.' ; L37-43 list six job ids. OK (wording nit recorded).",
+    "Ch. L550 'G5 phone `slideUp 300ms` animation click miss' -> src L19 'The spec presses the cart line's + while the cart sheet is still sliding in (`slideUp 300ms`). ... The press lands on +, the sheet then moves, and the release lands on another element. The browser sends `click` to the common ancestor, so +'s onClick never runs and Playwright still reports success.' ; L141 '`animation: slideUp 300ms cubic-bezier(0.16,1,0.3,1)`'. OK",
+    "Ch. L550 '-> await `getAnimations`' -> src L202 'const moving = el.getAnimations({ subtree: true }).filter((a) => a.playState !== \"finished\" && a.effect?.getComputedTiming().endTime !== Infinity);' ; L204 'await Promise.all(moving.map((a) => a.finished.catch(() => undefined)));' ; L209 '`getAnimations()` includes a pending animation'. OK as the PROPOSED fix (L193 'Fix (spec only, the assertion is unchanged)').",
+    "Ch. L550 group label 'Pure test/helper races isolated from product bugs' -> src L18 'Test race (read after an async write)' ; L19 'Test race (input during an entrance animation)' ; L21 'Neither step points to a product defect that a user would hit.'. OK",
+    "Ch. L550 tag '[HISTORICAL]' -> src L4 'Read on 2026-12-05: product code at `origin/main` `f21203745`' (dated diagnosis record). OK",
+    "Ch. L550 tag '[IMPLEMENTED]' -> src L11-12 'both fixes below are spec-only and in build in the Claude lane (follow-ups in progress)'. NOT OK: in build, not on main (blocking finding)."
+   ]
+  },
+  {
+   "libId": "LIB-01188",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 107,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "PR #490 instant scroll + single `evaluate` + `journey-helpers-covering.spec.ts`",
+     "sourceText": "L69: 'In `coveringElement`, inside a single `target.evaluate`:' (Recommendation) ; L81-83: 'As built (PR #490): the helper scrolls instantly, waits for the box to be still for 3 frames (2 s cap), then samples every frame for at least 150 ms, re-reading the box and hit-testing its current points on each sample, and reports the union of covers; no `setTimeout`; a hidden page is refused with an error.'",
+     "fix": "'single evaluate' is stated only in the Recommendation (L69); the As-built sentence for PR #490 does not say 'single evaluate' and describes a different shape (3 still frames, per-frame re-read and hit-test for >=150 ms). Safer: 'PR #490: instant scroll, box still for 3 frames, per-frame re-read + hit-test (>=150 ms), guarded by `journey-helpers-covering.spec.ts`'."
+    }
+   ],
+   "checked": [
+    "Ch. L83 '`LIB-01188` `docs/reconstruction/rnd/RND-E2E-F9-PLACE-ORDER-COVERED.md`' -> src L1 '# RND-E2E-F9-PLACE-ORDER-COVERED: \"Place Order is covered\" on desktop (journey F9)'. OK",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Follow-up **FU-E2E-F9-PLACE-ORDER-COVERED**.'. OK",
+    "Ch. L550 'smooth-scroll stale `boundingBox`' -> src L16-20 '`coveringElement` ... scrolls the button with `scrollIntoView` and sleeps a fixed 150 ms, then reads the box with `boundingBox()`, then hit-tests the box's points with `elementFromPoint` in a *later* `evaluate`. The app sets `html { scroll-behavior: smooth }` ... When the animation is still running at 150 ms (a loaded runner), the box is read mid-scroll and the hit-test runs further along the scroll' ; L62 'the box is stale by the time of the hit-test'. OK",
+    "Ch. L550 '-> PR #490' -> src L9-10 'the recommended fix was built as V1-FU-E2E-COVER-HELPER-SCROLL and merged in wave `v1-fu-e2e-cover-helper-scroll`, PR #490, merge `84f235af2` (2026-12-05; reviewed head `31fed3c95`, both lenses CONFIRMED, RETURN #273 7441251599).'. OK",
+    "Ch. L550 'instant scroll' -> src L81 'As built (PR #490): the helper scrolls instantly' ; L70 'behavior: \"instant\"'. OK",
+    "Ch. L550 'single `evaluate`' -> src L69 'inside a single `target.evaluate`' (recommendation only; as-built L81-83 does not repeat it). OK with nit recorded.",
+    "Ch. L550 '`journey-helpers-covering.spec.ts`' -> src L96 'As built: `apps/web/e2e/journey-helpers-covering.spec.ts` (@harness, in the mocked chromium job).'. OK",
+    "Ch. L550 group label 'Pure test/helper races isolated from product bugs' -> src L15 '**Spec (helper) race, not a product defect. Confidence: high.**' ; L54 'A real user can press Place Order.'. OK",
+    "Ch. L550 tag '[HISTORICAL]' -> src L4 'Read on 2026-12-05 against `origin/main` `48a8a84ce`'. OK",
+    "Ch. L550 tag '[IMPLEMENTED]' -> src L9-10 'built as V1-FU-E2E-COVER-HELPER-SCROLL and merged in wave `v1-fu-e2e-cover-helper-scroll`, PR #490, merge `84f235af2`' ; L100 'The helper spec above runs in CI on every PR'. OK (landed on main)."
+   ]
+  },
+  {
+   "libId": "LIB-01189",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 137,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "UNSUPPORTED",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]` (`LIB-01187`, `LIB-01188`, `LIB-01189`, `LIB-01206`)",
+     "sourceText": "L116-120: '## Recommendation and what was built  Option A, spec-only, on `pkt/V1-SWP-STORE-FRAME-R2`. `055f0fb6d` was not cherry-picked, because A supersedes it (see Prior art). No expected value or assertion changed, there is no fixed wait, and the journey-sleep ratchet's ceilings are unchanged.' ; L126-127: 'It fails on the base spec and passes with the fix.'",
+     "fix": "The source says the fix was BUILT (not merely proposed), but only on packet branch `pkt/V1-SWP-STORE-FRAME-R2`; it records no PR number, merge commit or presence on `main`. C00-index L56 defines [IMPLEMENTED] as 'Present in repository source on `main`'. Not a contradiction, but the source alone does not prove landing: say 'built on `pkt/V1-SWP-STORE-FRAME-R2` (merge not recorded in this source)' or confirm the merge from another source before keeping [IMPLEMENTED] for this id."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "`settle()` before `identity/me` clicking off-screen KF Store drawer",
+     "sourceText": "L12: 'The only match for `/^launch/i` is then the off-screen KF Store drawer's \"Launch & First Revenue\", whose trial click fails after 10 s. By the `/^design/i` pass the page has loaded, so the spec clicks **Design**. The Launch tab holds the preview, and the spec never opens it.' ; L55: 'Its trial click fails (\"outside of the viewport\") after 10 s (FU-L-035).'",
+     "fix": "The spec does not succeed in clicking the drawer: the TRIAL click on the off-screen drawer door fails after 10 s, and the real click then lands on Design (which has no preview). Suggested: '`settle()` resolving before `identity/me`, so doors are listed on the skeleton: only match is the off-screen KF Store drawer (trial click fails 10 s), then Design is clicked instead of Launch'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "`toBeVisible()` scoped to `main`, `40/40` `ai-disabled` + `20/20` `key-disabled` green",
+     "sourceText": "L89: '| **G2 (GREEN, no probe)** | fix | 6 busy CPU loops, 4 workers, ai-disabled, desktop + phone, `--repeat-each=20` | **40/40 pass** |' ; L90: '| **G3 (GREEN, no probe)** | fix | as G2, key-disabled (API with `KEY_DISABLED=1`), `--repeat-each=10` | **20/20 pass** |'",
+     "fix": "Accurate; optional qualifier that these are LOCAL runs under CPU load (not CI) on a stack built at `e99062eb0`."
+    }
+   ],
+   "checked": [
+    "Ch. L84 '`LIB-01189` `docs/reconstruction/rnd/RND-E2E-G9-DESKTOP.md`' -> src L1 '# RND-E2E-G9-DESKTOP: \"Your page has a preview of /book/<slug>\" (journey G9, desktop, ai-disabled)'. OK",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Ledger row **V1-SWP-STORE-FRAME-R2**'. OK",
+    "Ch. L550 '`settle()` before `identity/me`' -> src L64-65 '656  networkidle   tabs=0      <- settle() resolves here' / '696  > GET /identity/me        <- the app's first API read' ; L71-72 'So `networkidle` resolved at 656 ms, before the app had sent a single read.'. OK",
+    "Ch. L550 'clicking off-screen KF Store drawer' -> src L12 'The only match for `/^launch/i` is then the off-screen KF Store drawer's \"Launch & First Revenue\", whose trial click fails after 10 s.' ; L52-55 '`KeyflowOSStoreDrawer` outside `<main>` ... translated off-screen ... still \"visible\" to Playwright'. OK (compression nit recorded: it is a failed trial click, then Design is clicked).",
+    "Ch. L550 '-> `toBeVisible()` scoped to `main`' -> src L111 '**A. Web-first wait for Your page's doors, scoped to `<main>` (recommended)** | Before listing the doors, `await expect(doors(/^(share\\|launch\\|design)\\|preview/i).first()).toBeVisible()`, where `doors` looks for tabs and buttons inside `getByRole(\"main\")`.' ; L118 'Option A, spec-only, on `pkt/V1-SWP-STORE-FRAME-R2`.'. OK",
+    "Ch. L550 '`40/40` `ai-disabled`' -> src L89 '| **G2 (GREEN, no probe)** | fix | 6 busy CPU loops, 4 workers, ai-disabled, desktop + phone, `--repeat-each=20` | **40/40 pass** |'. OK",
+    "Ch. L550 '`20/20` `key-disabled` green' -> src L90 '| **G3 (GREEN, no probe)** | fix | as G2, key-disabled (API with `KEY_DISABLED=1`), `--repeat-each=10` | **20/20 pass** |'. OK",
+    "Ch. L550 group label 'Pure test/helper races isolated from product bugs' -> src L12 'Test race (doors listed before the page has loaded)' ; L14 'This is not a product defect and not a server problem.'. OK",
+    "Ch. L550 tag '[HISTORICAL]' -> src L4 'Read on 2026-12-05 at `origin/main` `e99062eb0`.'. OK",
+    "Ch. L550 tag '[IMPLEMENTED]' -> src L116-118 '## Recommendation and what was built  Option A, spec-only, on `pkt/V1-SWP-STORE-FRAME-R2`.' ; L124-127 guard test 'fails on the base spec and passes with the fix'. Built on a packet branch; landing on main not stated here (non-blocking finding recorded)."
+   ],
+   "rulings": [
+    "Main-session check: the source records the fix as built on pkt/V1-SWP-STORE-FRAME-R2 with no merge; main 7e14a152 has 'Merge pull request #505 from KEYFLOWOS/wave/v1-swp-store-frame-r2' (9380c3bed), so [IMPLEMENTED] holds on main. Requested fix: cite PR #505."
+   ]
+  },
+  {
+   "libId": "LIB-01190",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 425,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      551
+     ],
+     "code": "WRONG_NUMBER",
+     "chapterText": "`9` mutation rounds",
+     "sourceText": "L192: '- **Guard mutations (round 2).**' ; L198: '- **Guard mutations (round 3).**' ; L204: '(round 4)' ; L210: '(round 5)' ; L215: '(round 6)' ; L221: '(round 7)' ; L227: '(round 8)' ; L234: '- **Guard mutations (round 9).** Each, made alone, fails the guard (1 failed, 47 passed)'. The source never states a count of 9 mutation rounds: guard mutations are recorded for rounds 2 to 9, which is eight rounds; round 1 has no guard mutations (L16-18: 'Round 1 of this record counted 26 ... review round 2 found both'). 9 is the highest round number, not the number of mutation rounds.",
+     "fix": "guard mutations in review rounds 2 to 9 (eight rounds)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      551
+     ],
+     "code": "WORDING",
+     "chapterText": "finding **`30` at-risk reads**",
+     "sourceText": "L10: '`settle()` is not a page-loaded signal, and 30 journey steps or helpers treat it as one' ; L91: '(Rows 10, 11 and 15 each cover several reads: H10 four screens, every I test and every K leg that opens Today.'",
+     "fix": "finding 30 at-risk journey steps or helpers"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      551
+     ],
+     "code": "WORDING",
+     "chapterText": "`277` non-retrying reads after `82` `settle()` calls",
+     "sourceText": "L62-64: 'made after one of the 82 `settle()` calls or a navigation (`goto`, `reload`, Money's door) before anything else waits for the state the read needs. 277 such reads exist in all; most follow a web-first wait or an action and are out of scope'",
+     "fix": "277 non-retrying reads after one of the 82 settle() calls or a navigation"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      551
+     ],
+     "code": "WORDING",
+     "chapterText": "fixed `19` via `5` web-first readiness helpers",
+     "sourceText": "L13-15: 'This packet adds a web-first wait for the screen's own loaded state to 19 of them (11 false-pass, 8 spurious-fail), through five shared readiness helpers and step-local waits, and pins each in a guard test.'",
+     "fix": "fixed 19 via 5 shared readiness helpers and step-local waits"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      551
+     ],
+     "code": "WORDING",
+     "chapterText": "left `11` open (`O1–O11` needing app markers)",
+     "sourceText": "L15-16: 'The other 11 (6 false-pass, 5 spurious-fail) need a loaded marker the app does not draw, or a wait that would also be the step's assertion; they are listed under Open.' ; L99 (O2): 'A hard wait for the door would also turn \"this screen has no such door\" into a failure: a decision for the K1 owner.'",
+     "fix": "left 11 open (O1-O11: need an app-side loaded marker, or a wait that would be the step's own assertion)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      551
+     ],
+     "code": "WORDING",
+     "chapterText": "I6 staff Today Due-this-week permission leak",
+     "sourceText": "L25-29: 'I6 passes on a staff member's Today whose \"Due this week\" block shows \"Could not load what is due: Insufficient permissions: operations requires read access (you have none)\" ... An app defect (Today draws Due this week without checking the member's operations scope, `command-center/page.tsx:443-450`)'. The source describes a tile drawn for a module the member cannot read, showing a permission error; it does not say data leaked.",
+     "fix": "I6 staff Today draws Due this week (showing its permission error) for a member without operations access"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      557
+     ],
+     "code": "WORDING",
+     "chapterText": "D7 poll accepted `TTD 0` with `.catch(() => {})` (**correcting `LIB-01190`**)",
+     "sourceText": "L89 (row 20): 'D7 Sales, `d-quote-deposit.spec.ts:537-540` (on `16d4a9927`; classed \"Retried\" here at `:551` until FU-S3-03) ... the poll's predicate accepted the placeholder `TTD 0` and its timeout was swallowed ... (RND-SALES-KPI-STRIP-TRUTH 1.5). Fixed by FU-S3-03, not by this packet' ; L91-92: 'Row 20 was added by FU-S3-03 after this census: the census had classed it \"Retried\".' ; L132-133: '`d-quote-deposit.spec.ts:551` was listed here and was neither (row 20).'",
+     "fix": "none required: LIB-01190 did class the D7 poll as Retried and the copy read already carries the correction (row 20, added by FU-S3-03). Optional: say 'correcting LIB-01190's Retried classification of the D7 poll'."
+    }
+   ],
+   "checked": [
+    "Ch. L85 register '`LIB-01190` `docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md`' -> src L1 '# RND-E2E-SETTLE-READINESS: one-shot reads of page state right after `settle()` (journeys)'. OK",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`).' OK",
+    "Ch. L551 '`cfe8e59af`' -> src L4-5 'Read on 2026-12-05 at `origin/main` `cfe8e59af`. Line numbers below are on that commit.' OK",
+    "Ch. L551 '`277` non-retrying reads' -> src L63-64 '277 such reads exist in all; most follow a web-first wait or an action and are out of scope'. OK (number)",
+    "Ch. L551 '`82` `settle()` calls' -> src L62 'made after one of the 82 `settle()` calls or a navigation' ; L248 'all 82 call sites'. OK (number; 'or a navigation' dropped, non-blocking finding)",
+    "Ch. L551 '`30` at-risk' -> src L10 '30 journey steps or helpers treat it as one'. OK (number; unit is steps/helpers, non-blocking finding)",
+    "Ch. L551 '`17` false-pass' -> src L11-12 '17 of them can **pass falsely**'. OK",
+    "Ch. L551 '`13` spurious-fail' -> src L12-13 'the other 13 can only **fail spuriously**'. OK",
+    "Ch. L551 'fixed `19`' -> src L13-14 'adds a web-first wait for the screen's own loaded state to 19 of them (11 false-pass, 8 spurious-fail)'. OK",
+    "Ch. L551 '`5` web-first readiness helpers' -> src L14 'through five shared readiness helpers and step-local waits' ; L256-272 name expectTodayLoaded, expectStorePageLoaded, expectMoneyOverviewLoaded, expectMoneyInLoaded, expectYourPageLoaded ; L273 'Each is a web-first `expect` with the configured timeout; none is caught.' OK",
+    "Ch. L551 '`48/48` guard cases' -> src L339-340 'RED on `cfe8e59af`: 29 of 48 cases fail ... GREEN on this branch: 48 of 48.' OK",
+    "Ch. L551 '`9` mutation rounds' -> src L192-241 guard mutations recorded for rounds 2,3,4,5,6,7,8,9 (eight rounds); no count of 9 stated. NOT OK (blocking finding)",
+    "Ch. L551 'left `11` open (`O1–O11`' -> src L15-16 'The other 11 (6 false-pass, 5 spurious-fail) ... are listed under Open.' ; rows O1..O11 at L98-108 ; L407 'O1 to O3 (K1)' ; L409 'O4 to O11: each needs its screen's loaded marker'. OK",
+    "Ch. L551 'needing app markers' -> src L98 'Needs an app-side marker in the shell' ; L102 'Needs an app marker.' ; L108 'Needs an app marker on the Payment step.' ; L409 'each needs its screen's loaded marker'. OK (compressed, non-blocking finding)",
+    "Ch. L551 '2 live false passes on `main`' -> src L21 'Two of the fixed false passes are live on main:' ; L174 '**H10 is a real false pass on main.**'. OK",
+    "Ch. L551 'H10 crashed Money > Overview (React error `#31`' -> src L23 'H10 passes on a Money > Overview that has crashed (React error #31, see Local proof).' ; L175-176 'with React error #31 (\"object with keys {title, description, impact}\") in the console'. OK",
+    "Ch. L551 '-> `FU-WEB-MONEY-OVERVIEW-RECS-CRASH`' -> src L24 'the crash is being fixed separately as FU-WEB-MONEY-OVERVIEW-RECS-CRASH.' ; L413. OK",
+    "Ch. L551 'I6 staff Today Due-this-week ... (`FU-WEB-TODAY-DUE-PERMISSION`)' -> src L25-29 'I6 passes on a staff member's Today whose \"Due this week\" block shows \"Could not load what is due: Insufficient permissions ...\" ... being fixed as FU-WEB-TODAY-DUE-PERMISSION.' ; L414-416. OK (the word 'leak' is a non-blocking finding)",
+    "Ch. L551 'plus C6 silent contact-tab errors (`FU-WEB-CONTACT-TAB-SILENT-ERRORS`)' -> src L276-279 'the other contact tabs swallow a failed read silently (an empty tab), which C6 then reads as loaded. That is an app gap, follow-up FU-WEB-CONTACT-TAB-SILENT-ERRORS' ; L417 'C6 on the contact tabs other than the header and timeline: FU-WEB-CONTACT-TAB-SILENT-ERRORS'. OK",
+    "Ch. L551 tag '[HISTORICAL]' -> src L3-5 'Gap R&D record under D-398 ... Read on 2026-12-05 at `origin/main` `cfe8e59af`.' OK",
+    "Ch. L551 tag '[IMPLEMENTED]' -> src L247 'A. Per-step web-first waits ... (recommended, built)' ; L254 'Option A, test-side only, on `pkt/FU-E2E-SETTLE-READINESS`' ; L340 'GREEN on this branch: 48 of 48.' OK (built on the packet branch; the source does not itself state a merge to main)",
+    "Ch. L551 tag '[OPEN]' -> src L405 '## Open' with L407-425 (O1 to O11, H10 and I6 red until their app follow-ups land, FU-E2E-LINT-FLOATING-PROMISES). OK",
+    "Ch. L550 'correcting `LIB-01190`'s SAFE classification' (openNewQuote) -> src L114 '### SAFE' ; L139-140 '- **Either branch is accepted:** B and D `openNewQuote` (`b-catalog.spec.ts:214`, `d-quote-deposit.spec.ts:175`): Sales > Quotes' New Quote, else the header New menu's New quote; both end on a web-first wait for the sheet.' OK: LIB-01190 does class openNewQuote as SAFE, and this copy carries no note that it was later corrected.",
+    "Ch. L557 'D7 poll accepted `TTD 0` with `.catch(() => {})` (correcting `LIB-01190`)' -> src L89 'classed \"Retried\" here at `:551` until FU-S3-03 ... the poll's predicate accepted the placeholder `TTD 0` and its timeout was swallowed' ; L132-133 '`d-quote-deposit.spec.ts:551` was listed here and was neither (row 20).' OK: LIB-01190 did contain the Retried (SAFE) classification of the D7 poll; the copy read already records the correction as row 20, crediting RND-SALES-KPI-STRIP-TRUTH 1.5 and FU-S3-03."
+   ],
+   "rulings": [
+    "Main-session ruling: HOLD upheld. Source headings 'Guard mutations (round 2)' L192 through '(round 9)' L234 are eight rounds; L16 says round 1 found gaps by review, not a mutation round. The chapter's count of 9 is not in the source."
+   ]
+  },
+  {
+   "libId": "LIB-01191",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 722,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      531
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "scrubbed in part by M201/PR #425",
+     "sourceText": "L66: 'Wave M201 (#408, at `ea34f6b23`) already' / L67: 'scrubs `BUILD-MAP-001.md:1147` and `PRODUCTION_STATE.md:68` in its compaction commits.' ; L429: 'Wave M201 (#408) at `ea34f6b23` already scrubs `BUILD-MAP-001.md:1147` (D-148 now refers to the owner's records)' ; L432-433: 'The public docs branch (`docs-local` = `wave/v1-docs-p19`) held both raw values when this was written. Since its reconcile with main and merge (#425, 2026-12-03) its tip holds neither in the scrubbed locations'",
+     "fix": "scrubbed in part by wave M201 (PR #408), and on the docs-branch tip since its merge #425 (2026-12-03). Note: the source gives M201 as PR #408 three times (L66, L429, L601); #425 is the docs-branch reconcile-and-merge, not M201. If the slash was meant as 'M201 and, separately, PR #425' the facts are right but the wording reads as M201 = PR #425; reviewer may downgrade to WORDING on that reading."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      531
+     ],
+     "code": "WORDING",
+     "chapterText": "Groups `18` gaps into `7` systemic classes (`C1`–`C7`)",
+     "sourceText": "L70: '6. **Six of the 17 follow-ups are not pipeline gaps.**' ; L112-115 inventory Class column for FU-L-011/016/044/024: 'product (web)', 'proof level', 'product (web)', 'release coupling' ; L528: '### Folded gaps (one paragraph each; their packets belong to other owners)'",
+     "fix": "Records `18` gaps; `14` sit in `7` systemic classes (`C1`–`C7`) and `4` (FU-L-011, 016, 044, 024) are folded into other owners' packets"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      531
+     ],
+     "code": "WORDING",
+     "chapterText": "2nd reader ACCEPT",
+     "sourceText": "L679: 'Verdict: **REVISE**, 2026-12-02.' ; L722: 'The second reader's delta check accepted all 15 required changes and raised two one-sentence errors, both fixed ... Final verdict: ACCEPT.'",
+     "fix": "2nd reader REVISE then ACCEPT on delta check (optional; final verdict ACCEPT is correct)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      531
+     ],
+     "code": "WORDING",
+     "chapterText": "`3` divergent CI-verdict readers (`deploy.sh`, `deploy-production.yml`, ruleset app `15368`)",
+     "sourceText": "L227-228: 'Today the two script readers agree at `dd6fdb05a` ... The gap is that the three readings can disagree.' ; L250: 'Three readings of one rule (the CI verdict): two script implementations written months apart ... and the ruleset's app pin, which neither script copies.'",
+     "fix": "`3` readings of the CI verdict that can disagree (2 script readers + the ruleset's app-`15368` pin); the 2 script readers are unified via `ci-verdict-for-commit.sh`, the ruleset pin is held in `settings-expected.json`"
+    }
+   ],
+   "checked": [
+    "Ch. L86 register '`LIB-01191` `docs/reconstruction/rnd/RND-F-PIPELINE.md`' -> src L1 '# RND-F-PIPELINE: the delivery pipeline (gates, required checks, deploys, status tools, public safety)'. OK",
+    "Ch. L527 'Gap R&D Loop (`D-398`)' -> src L3 'Gap R&D record under D-398 (`rnd/README.md`). Cluster `RND-F-PIPELINE`.'. OK",
+    "Ch. L531 '`dd6fdb05a`' -> src L3 'Read from `origin/main` at `dd6fdb05a` on' / L4 '2026-12-02'. OK",
+    "Ch. L531 '18 gaps' -> src L13 'Gaps in this record (18):' ; L15 'The 17 follow-ups tagged to the cluster' ; L17 'One fresh gap observed on 2026-12-02, called **PIPE-NEW-1**'. OK",
+    "Ch. L531 '11 new packets' -> src L576-586 packet table rows numbered 1 to 11 (PIPELINE-WATCHDOG ... STOCK-WRITE-ONE-PATH) ; L615 'Packets 10 and 11 are server lane' ; L616 'The other nine packets (1 to 9; ...'. OK",
+    "Ch. L531 '2nd reader ACCEPT' -> src L722 'Final verdict: ACCEPT.' (after L679 'Verdict: **REVISE**, 2026-12-02.'). OK, see non-blocking note",
+    "Ch. L531 '7 systemic classes (C1–C7)' -> src headings L119 '### C1. Detection', L212 '### C2.', L278 '### C3.', L351 '### C4.', L398 '### C5.', L416 '### C6.', L493 '### C7. Single-path rules with no census' ; L628 '## 4. Guards, one per class' with 7 rows C1..C7. OK (count of classes); see non-blocking note on '18 into 7'",
+    "Ch. L531 'event-only watchers missing absent/delayed events' -> src L25 '**Every watcher in the pipeline fires on an event, so a missing event is invisible.**' ; L27-29 'When GitHub delays or drops a `pull_request` run (PIPE-NEW-1 was a delay of about 17 minutes), no run completes, so nothing fires, and a delay cannot be told from a drop.'. OK",
+    "Ch. L531 '`#330` main-red never closes' -> src L30-31 'the `main-red` issue #330 has been open since 2026-11-29 through every green main push, because `open-main-red-issue.mjs` opens or comments and never closes'. OK",
+    "Ch. L531 'E2E Live `0/46` green since 2026-11-29' -> src L36 'E2E Live has not had one green run in its 46 runs since 2026-11-29.'. OK",
+    "Ch. L531 '3 ... CI-verdict readers (deploy.sh, deploy-production.yml, ruleset app 15368)' -> src L44-47 'The deploy gate reads CI two different ways: the workflow reads the `ci-cd.yml` workflow run, and `scripts/deploy.sh` reads check runs by name (FU-L-001). A third reading is the ruleset's own: it pins every required context to the GitHub Actions app (`integration_id: 15368`)' ; L99 '`deploy-production.yml:144-146`'. OK",
+    "Ch. L531 'unified via `ci-verdict-for-commit.sh` + `settings-expected.json`' -> src L47-49 'Guard: one CI-verdict reader for both scripts, and an expected-settings file (holding the app id, the CodeQL rule and the `pull_request` rule)' ; L272 '**One reader script** (`scripts/ci/ci-verdict-for-commit.sh`)' ; L578 '`.github/settings-expected.json` lists the 7 required contexts'. OK",
+    "Ch. L531 '`63` `pnpm.overrides` with `0` exits' -> src L50-51 'Of 63 `pnpm.overrides`, about 29 have a recorded reason somewhere ... and none has an exit condition.' ; L281 '`package.json` `pnpm.overrides` has 63 entries (`:60-123`)'. OK",
+    "Ch. L531 '`pnpm audit` (`0` crit / `13` high `tar` / `56` mod / `13` low)' -> src L298-300 '| Scope | Critical | High | Moderate | Low |' '| All dependencies | 0 | 13 | 56 | 13 |' ; L33 '**13 high advisories against `tar` 7.5.21, all published 2026-12-02**'. OK",
+    "Ch. L531 'missing `5` high Dependabot alerts (`4` in `artifacts/mockup-sandbox/package-lock.json`, `1` `path-to-regexp`)' -> src L311-316 'There are 77 open alerts: 5 high, 56 medium and 16 low' '4 of the 5 highs (vite, source-map-js, browserslist and postcss) are in `artifacts/mockup-sandbox/package-lock.json`, a second tracked lockfile that `pnpm audit` never reads.' 'The fifth high is `path-to-regexp` (`>=4.0.0 <6.3.0`) in `pnpm-lock.yaml`, which resolves `6.1.0`, yet `pnpm audit` does not report it as high.'. OK",
+    "Ch. L531 'rename/`NEXT_PUBLIC_*` census' -> src L60-61 'Guard: a rename follower and a `NEXT_PUBLIC_*` env census (packet 7).'. OK",
+    "Ch. L531 '`vi.resetModules()` census' -> src L413-414 '**a census of bare-package mocks without a reset** (recommended)' ; L581 'every unit spec that `vi.mock`s a bare package specifier calls `vi.resetModules()`'. OK",
+    "Ch. L531 'structural public-safety census (`FU-L-076` under `D-24`' -> src L68-69 'Guard: a structural public-safety census that holds no secret values (packet 8).' ; L10 'the precedent is D-24, which routes withheld findings privately' ; L583 Rulings 'D-24, D-388'. OK",
+    "Ch. L531 'prod IP in `4` files' -> src L63 'The production address is in 4 tracked files, not 3'. OK",
+    "Ch. L531 'personal freemail in `3` files' -> src L64-65 'Personal freemail addresses are in 3 non-test files'. OK",
+    "Ch. L531 'scrubbed in part by M201' -> src L66-67 'Wave M201 (#408, at `ea34f6b23`) already scrubs `BUILD-MAP-001.md:1147` and `PRODUCTION_STATE.md:68`' ; L431 'After M201 merges, main holds the address in 3 files and personal addresses in 2.'. OK for 'in part' and 'M201'; PR number is the blocking finding",
+    "Ch. L531 'PR #425' -> src L433 'Since its reconcile with main and merge (#425, 2026-12-03) its tip holds neither in the scrubbed locations'. #425 exists in source but is the docs-branch merge, not M201 (M201 = #408). BLOCKING as written",
+    "Ch. L531 'zero values printed' -> src L9-11 'this record names no server address, no person and no email address ... FU-L-076 is described by file and category only.'. OK",
+    "Ch. L531 '`pageAllById` keyset helper (`21` cursor sites)' -> src L585 'One `pageAllById(fetch)` helper in `core` using `where: { id: { gt: last } }`. The internal full scans at the 21 sites (11 files) use it' ; L80 'FU-L-006, cursor paging (21 sites in 11 files)'. OK",
+    "Ch. L531 'locked `inventoryStock` single path (`2/17` unfloored)' -> src L80-81 'FU-L-056, stock writes (17 write calls in 7 files, 2 bypass the D-139 floor)' ; L638 '17 write calls in 7 files, 2 without the D-139 floor' ; L586 '`adjustInventory` and the Sheets apply go through `setInventoryStock` or its lock-and-floor core'. OK",
+    "Ch. L531 '`2` OQs (`FU-L-009` audit level; `FU-L-076` `SECURITY.md` reporting)' -> src L655 '1. **Moderate and low advisories (FU-L-009).** Should the blocking audit stay at high ... Or should it block at moderate?' ; L665-667 '2. **The security contact in `SECURITY.md` (FU-L-076).** ... Keep it, or switch to GitHub's private vulnerability reporting'. OK (exactly 2 numbered questions in section 5)",
+    "Ch. L531 tags '[HISTORICAL] / [OPEN]' -> src L3-7 dated read-only record ('Read-only: no code was changed, nothing was deployed') ; L564 '## 3. Recommendation: packets, in order' (packets proposed, not built) ; L653 '## 5. Owner questions' unanswered in the source. OK"
+   ],
+   "rulings": [
+    "Main-session ruling: HOLD upheld. Source L66 'Wave M201 (#408, at ea34f6b23)', L429, L601; '#425' appears only at L433 as the docs-branch merge of 2026-12-03. The chapter's 'M201/PR #425' gives the wrong PR for M201."
+   ]
+  },
+  {
+   "libId": "LIB-01192",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 138,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      543
+     ],
+     "code": "WORDING",
+     "chapterText": "excluding pending wave-branch heads from `G-ALIAS-5`",
+     "sourceText": "L15: 'Fix (this packet): the guard, and only the guard, leaves out the commits an unmerged wave will deliver, for the' / L16: 'packets its record lists. The status files do not change. Everything else fires as before.' / L84: 'any parent). A commit is left out for a packet only when it is a pending commit of a record that lists the packet's' / L85: 'plan id exactly.'",
+     "fix": "Built Option D (`32/32` tests in `status-recorded-delivery.spec.mjs`): the `G-ALIAS-5` guard leaves out the commits an unmerged (pending) wave will deliver, only for the packets its record lists, so `D-404` wave PRs do not self-fail prior to merge."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      543
+     ],
+     "code": "WORDING",
+     "chapterText": "(`LIB-01192`, `4293fa8de`, PR #470/#473)",
+     "sourceText": "L4: 'Read from `origin/main` at `4293fa8de` (the merge of PR #470) on 2026-12-04, and from the head' / L5: 'of PR #473 (`wave/v1-swp-store-ops-web` at `ab5787f35`). Local git only. Nothing was posted or merged.' / L14: 'merge. PR #473 is the first case: `SWP-STORE-OPS-WEB`, `test d5e47919a`.' / L27: 'The guard entered CI with PR #470 (`1f022eba3`, the `gate-ledgers` job), merged 2026-12-04 18:55 UTC.'",
+     "fix": "Optional: (`LIB-01192`, read at `4293fa8de` = merge of PR #470 which put the guard in CI; PR #473 is the first failing case). The hash and PRs are the record's read points / evidence, not the PRs that delivered the fix."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      543
+     ],
+     "code": "WORDING",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]`",
+     "sourceText": "L65: '## 6. Recommendation: option D, as built' / L100: 'gaps the reviewers found by mutation). GREEN: all 32 pass, and the generated status is byte-identical with and' / L5: '... Local git only. Nothing was posted or merged.'",
+     "fix": "No change required. The source says the fix was built and is GREEN in this packet (so 'Built' and [IMPLEMENTED] are supported, it is not only a recommendation), but the source itself does not say it merged to main ('Nothing was posted or merged' at the time of reading). Outside the source, origin/main does hold the change (commits 803b7f814 / fee29fd07 touch the spec; GA5-20..23 present on origin/main), so the tag is true in fact. Also the cost is omitted: L17-18 'a wave whose merged record would not make the packet read done is no longer stopped at its pull request' (compression, not an error)."
+    }
+   ],
+   "checked": [
+    "Ch. L87 'LIB-01192 docs/reconstruction/rnd/RND-G-ALIAS-5-PENDING-WAVE.md' -> src L1 '# RND-G-ALIAS-5-PENDING-WAVE: the guard fails a wave's own pull request before the merge that would count it'. OK",
+    "Ch. L527 'Gap R&D Loop (D-398)' -> src L3 'Gap R&D record under D-398 (method: `docs/reconstruction/rnd/README.md`). Follow-up **FU-G-ALIAS-5-PENDING-WAVE**.'. OK",
+    "Ch. L543 '4293fa8de' -> src L4 'Read from `origin/main` at `4293fa8de` (the merge of PR #470) on 2026-12-04, and from the head'. OK (it is the read ref, not the fix commit)",
+    "Ch. L543 'PR #470' -> src L4 '(the merge of PR #470)' and L27 'The guard entered CI with PR #470 (`1f022eba3`, the `gate-ledgers` job), merged 2026-12-04 18:55 UTC.'. OK",
+    "Ch. L543 'PR #473' -> src L5 'of PR #473 (`wave/v1-swp-store-ops-web` at `ab5787f35`).' and L14 'merge. PR #473 is the first case: `SWP-STORE-OPS-WEB`, `test d5e47919a`.'. OK",
+    "Ch. L543 'Built Option D' -> src L62 '| D | The guard leaves out the commits an unmerged wave will deliver, for the packets its record lists. | Chosen. |' and L65 '## 6. Recommendation: option D, as built' and L15 'Fix (this packet): the guard, and only the guard, leaves out the commits an unmerged wave will deliver, for the'. OK (built, not only recommended)",
+    "Ch. L543 '32/32 tests' -> src L99 'main's code). GA5-19 to GA5-23 for the hardening (4 of 32 fail on `81cf258dc`'s code; ...' and L100 '... GREEN: all 32 pass, and the generated status is byte-identical with and'. OK",
+    "Ch. L543 'status-recorded-delivery.spec.mjs' -> src L98 'RED first, twice. GA5-14 to GA5-18 in `scripts/agent-memory/tests/status-recorded-delivery.spec.mjs` (5 of 27 fail on'. OK",
+    "Ch. L543 'excluding pending ... from G-ALIAS-5' -> src L9 'Guard G-ALIAS-5 fails when a v1 plan packet that does not read done, and has no check, is named by a `test` or' and L76 'At a ref with a known base, a record is **pending** when all hold: ...' and L82 'Its **pending commits** are those reachable from `reviewed_head` and not from the **base line**: ...'. OK in substance; 'heads' is imprecise (commits are left out, per listed packet) - see WORDING finding",
+    "Ch. L543 'so D-404 wave PRs do not self-fail prior to merge' -> src L12 'At the wave's own pull request the merge does not exist yet. A wave whose fix commits name no id (the D-404 shape)' and L13 'and whose RED test names the packet therefore fails the guard on its own pull request, and passes right after the' and L31-32 'The gap is the wave that follows D-404 (fix commits name no id) and proves RED first with a test commit that names the packet.'. OK",
+    "Ch. L543 '[HISTORICAL]' -> src L4 'Read from `origin/main` at `4293fa8de` (the merge of PR #470) on 2026-12-04' (dated R&D record). OK",
+    "Ch. L543 '[IMPLEMENTED]' -> src L65 '## 6. Recommendation: option D, as built' and L67 'The rule was hardened after two independent reviews of `81cf258dc` (both accepted it; their tightening points are in).' and L100 'GREEN: all 32 pass'. OK (built per source; merge to main not stated in source, L5 'Nothing was posted or merged', but confirmed on origin/main out of source)",
+    "Ch. L541 group heading 'Control-plane, status-derivation & CI-harness clusters' -> src L27 'The guard entered CI with PR #470 (`1f022eba3`, the `gate-ledgers` job)' and L36 '`readWaves` (status.mjs) resolves a record's commits from `findWaveMerge`'. OK"
+   ],
+   "rulings": [
+    "Main-session check: 803b7f814 and fee29fd07 (named by the reader as carrying the change) are ancestors of main 7e14a152."
+   ]
+  }
+ ]
+}
