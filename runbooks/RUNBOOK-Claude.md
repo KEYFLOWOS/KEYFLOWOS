@@ -97,6 +97,10 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
 - Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.
 
+## LC-D20 (owner, 2026-12-09 00:3x local): live-session holds until locks/BATCH-LOCKS.json exists
+
+The live session holds D001 (LC-D19e: r8 repair, then exactly one 5th round) and D106 (r3 repair, then round 3), and the LC-D20 tooling (batch locks, D11 lint, attack checklist, ship.py, pipeline board). Unattended runs: do not audit, repair, send or withdraw D001 or D106, and do not edit tools/depth_check.py, tools/check_message.py, authoring/patterns.py or tests/test_orchestration.py until the lock tool lands. Reviews now go out as one hourly package (LC-D20e), not trickled single sends.
+
 ## LC-D19d: D001 (owner, 2026-12-09, live session)
 
 D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (AUDIT-N fixture) found the aide's emergency call blockable. D001-r7 gets exactly one more independent, non-author attack round (round 4). Send D001 only with auditEvidence {verdict FIT, round 4, exception LC-D19d}; `check_message.py` refuses anything else (D001_NEEDS_LC_D19D_ROUND4). If round 4 is not FIT, raise DECISION_NEEDED to the owner. Unattended runs: do not re-audit or re-send D001 on your own.
