@@ -83,6 +83,13 @@
     "tests/test_orchestration.py",
     "schemas/kwm-verbs.json"
    ]
+  },
+  "CL-OWNER-DECISION-20261209-D17-r1": {
+   "enforcedBy": [
+    "tools/relay_status.py",
+    "runbooks/RUNBOOK-Claude.md"
+   ],
+   "note": "closed feedback loop on relayed directives"
   }
  }
 }

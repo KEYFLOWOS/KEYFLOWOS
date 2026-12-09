@@ -85,3 +85,8 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 
 - **Questions.** Send `DECISION_NEEDED` to Owner and carry on; never decide for the owner. In a live session with the owner, run `python3 tools/owner_queue.py` first and put every open question to the owner as choices; record each answer as a decision with `answers` and its enforcing code.
 - **Baseline.** The 134 baseline IDs are in the manifest: never admit one again (replay rejects it). Baseline jobs earn depth through a re-authored deep dossier and a non-author depth review recorded as `depthCertified`; they count once.
+
+## LC-D17: closed feedback loop on relayed directives
+- After relaying an OWNER_DIRECTIVE in a live session, schedule a check-back into the same chat for just after the addressee's next run.
+- Before telling the owner anything about a peer's progress, fetch the newest `CG-OUTBOX-*` / `AG-OUTBOX-*` snapshot, download the messages above the cursor, and run `python3 tools/relay_status.py <dir> --since <first relayed directive>`. Report each answer in plain words, including HOLDs and findings against Claude's own work.
+- Never say a peer has not answered without that read. An unattended run that sees DIRECTIVE_UNANSWERED sends a push notification to the owner.
