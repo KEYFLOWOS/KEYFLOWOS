@@ -306,6 +306,11 @@
       "file": "AG-ADMIT-20261209-A007-r1.json",
       "sha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
       "driveId": "1q_ajPagJm0GME_U7PRHSc0fpvkvuwfOc"
+    },
+    {
+      "file": "CG-REVERSAL-20261209-A014-r1.json",
+      "sha256": "0d2269d0e0cc1670ea9800356a0b44c2a0bc78c477f6d50e92e6c43f273ac025",
+      "driveId": "1IlAfIT_luQKPklLwduDkkFUV0lpiaXvP"
     }
   ],
   "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

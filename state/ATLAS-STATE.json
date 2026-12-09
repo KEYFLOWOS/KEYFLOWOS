@@ -28,7 +28,8 @@
   "AG-ADMIT-20261209-A006-r1.json",
   "CG-FREEZE-20261209-A012-r1.json",
   "CG-REVERSAL-20261209-A013-r1.json",
-  "AG-ADMIT-20261209-A007-r1.json"
+  "AG-ADMIT-20261209-A007-r1.json",
+  "CG-REVERSAL-20261209-A014-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -188,27 +189,27 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 567,
-  "onet": 108,
+  "total": 566,
+  "onet": 107,
   "global": 459
  },
  "v1": {
-  "covered": 701,
+  "covered": 700,
   "denominator": 2211,
-  "percent": 31.7051
+  "percent": 31.6599
  },
  "v2_withPairedNames": {
-  "covered": 809,
+  "covered": 808,
   "denominator": 2666,
-  "percent": 30.3451,
+  "percent": 30.3076,
   "pairedNamesCovered": 108,
   "pairedNamesPending": 347
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 6,
+  "covered": 5,
   "denominator": 2211,
-  "percent": 0.2714,
+  "percent": 0.2261,
   "admittedDepthPending": 695,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
@@ -429,6 +430,14 @@
    "admitted": 1,
    "reversed": 0,
    "declaredAfter": 701
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A014-r1.json",
+   "before": 701,
+   "after": 700,
+   "admitted": 0,
+   "reversed": 1,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -449,7 +458,6 @@
   "15-2051.00",
   "15-2051.01",
   "29-2072.00",
-  "31-1121.00",
   "31-9092.00",
   "49-9098.00",
   "51-8091.00",
@@ -1114,7 +1122,6 @@
   "11-2022.00",
   "11-2032.00",
   "13-1041.00",
-  "31-1121.00",
   "43-4171.00",
   "49-9098.00"
  ],

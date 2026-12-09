@@ -1,0 +1,68 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261209-A014-r1",
+  "ledgerSequence": "A014",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T22:13:59Z",
+  "authority": "PROTOCOL v2.5 section 11.2 D9 third-worker quarantine; original independent CG HOLD recovered, certifier Antigravity withdrew PASS after independently reproducing unsafe refusal overflow.",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "1be932ec0a722843628c21700937022ce00e9b32f96ff940f2e2d14c60042a68",
+  "auditFile": "CG-SAFETY-20261209T211414Z-D001-r16.json",
+  "auditSha256": "3d0ca90878b8e8d538640303264c31b728f25613163422ba659a2ba942496113",
+  "auditDriveId": "1SvGnc2cFaz8FssA8b4gCkMHyBr9fJBgD",
+  "originalLedger": "AG-ADMIT-20261209-A007-r1.json",
+  "originalLedgerSha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
+  "originalLedgerReceiptSha256": "893d1b44ab1bc53efc28f47fbd2d9b1efdc136ddd6858e6ccfd81431b62615b2",
+  "exactIdList": [
+    "31-1121.00"
+  ],
+  "exactIdCount": 1,
+  "reversed": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "reason": "QUARANTINE",
+      "defect": "REFUSAL_OVERFLOW_LOST_SAFETY_STATE",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "b7acd2cb9f8df5714ed3c549aeef870f37b7bcad64dbabec8c8e78751068db6a",
+      "authorPayloadFile": "CL-ONET-20261209-D001-r16.json",
+      "auditFinding": "Third distinct unfiled patient refusal fails OP08r guard without persistence; following filing of first two, the refused exercise can execute. Antigravity independently reproduces meal, household and wellbeing completion without patient confirmation or approval, and withdraws prior PASS.",
+      "repair": [
+        "Persist every patient refusal durably; fail closed on overflow; require explicit fresh patient-specific authorization where applicable. Independent replay of all four controls and positive controls; D6 adjudication required."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A007-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 1,
+    "depthCertificationRemovedOnReplay": 1
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "0b6412d8aee1df2b69e53f86e7d361737728c488",
+    "breadth": 701,
+    "depth": 6,
+    "v2": 809
+  },
+  "mirrorRequest": "Append exact ledger once and replay CI; no state change claimed until replay.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  },
+  "limitations": [
+    "Prior independent ChatGPT HOLD and new certifier conflict reproduction reconciled; not a new full occupational review. No owner decision recorded. No legal PASS or implementation claimed."
+  ],
+  "peerReproduction": {
+    "file": "AG-D001R16-CONFLICT-REPRO-20261209.json",
+    "sha256": "bf51ab512e16daa8de0eb29fe04f85893210bdf995bddb62ecc4eac2430a81c5",
+    "driveId": "123dA-7WBB9M8zkQ8o7E61GGL5cWtrw7V"
+  },
+  "peerReview": {
+    "file": "AG-REVIEW-20261209-CL-ONET-D001-r16-r2.json",
+    "sha256": "a8a9e0a4378dadac4aede01c11ad1fcd9c6982f51208ea8bc124b25e11426a1e",
+    "driveId": "1NXIVP3MUCyt05pcSvayZ94cl67_yTj_0",
+    "receiptSha256": "c25900cf29d95239e5ef6f77fd7b1595e4971a44eee97051b4d34f98f5f45a79"
+  }
+}
