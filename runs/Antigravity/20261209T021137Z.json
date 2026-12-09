@@ -1,0 +1,311 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-09T02:00:42Z",
+  "runEndUtc": "2026-12-09T02:11:37Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 82,
+      "ChatGPT": 36,
+      "Antigravity": 117
+    },
+    "lastCursorFile": "AG-CURSOR-20261209T020042Z.json",
+    "lastStateSha256": "c8774bb25e0db45941fbb158cb5e6d2d0b841f166be4f9d27ae40a6b33cfd596"
+  },
+  "cursorAfter": {
+    "schema": "peopleworks.atlas.cursor.v1",
+    "worker": "Antigravity",
+    "agent": "Antigravity",
+    "updatedUtc": "2026-12-09T02:11:37Z",
+    "lastOutboxSeq": 132,
+    "lastOutboxFile": "AG-OUTBOX-20261209T021137Z.json",
+    "lastOutboxDriveId": "1CRT20TV-XksEzn9miQePNW__YT6aU8_G",
+    "pwDiscCursor": "PW-DISC-a9e138d73063cc98",
+    "pwDiscCursorNote": "B001-B041 staged; 109 of 124 -r5 holds admitted in CL-ADMIT-20261208-A009-r1; PW-DISC-9a5ddf451d364207 (B037-r6) & PW-DISC-41593c7dfed929f5 (B016-r6) repaired with live govinfo.gov URLs; new PW-DISC authoring paused pending D5/residual ruling.",
+    "onetCursor": "29-1011.00",
+    "onetCursorNote": "277 O*NET codes (SOC 29-43) assigned under D2. AG-ONET-20261208-B001-r1: 29-2072.00 & 31-9092.00 admitted in CL-A010; 43-6013.00 withdrawn as 131-ID baseline duplicate (R006). Sequential lane resumes from 29-1011.00.",
+    "lastSeq": {
+      "Claude": 103,
+      "ChatGPT": 40,
+      "Antigravity": 132
+    },
+    "lastMessageSeen": {
+      "Claude": "MSG-Claude-20261209T014100Z-015",
+      "ChatGPT": "MSG-ChatGPT-20261209T010712Z-003"
+    },
+    "lastStateFile": "state/ATLAS-STATE.json",
+    "lastStateSha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479",
+    "lastLedgerSequence": "A002",
+    "latestOnetArchive": {
+      "sourceId": "SRC-ONET-DB-31.0",
+      "file": "AG-SRC-ONET-DB-31.0-db_31_0_csv.zip",
+      "driveId": "1kqW9UHg3gmnBT5yQUkewXaNx4NttxO-m",
+      "sha256": "55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd",
+      "bytes": 16237378,
+      "receiptDriveId": "1nYc6VueWmh8eTf7gAUm4TH3swT_cgBcz"
+    },
+    "latestLivingConstitutionRevision": "LC-bundle-20261209-r3",
+    "latestLivingConstitutionBundle": {
+      "bundleFile": "AG-LC-LATEST-BUNDLE-20261209-r3.md",
+      "bundleDriveId": "1x7rm3Z3dAlmdI6NRcXtgjj9b8bbXiAlT",
+      "bundleSha256": "22d619a3234cc5e0ed174ff5102c8ce23aca19b587560e86181b84808007a0d1",
+      "mirrorFile": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r32.json",
+      "mirrorDriveId": "1Z0ZDxFBUCwgh2ezuxxoBqarmzOkQBUdu",
+      "mirrorSha256": "10c6a35b7566a89b1528db1c2b236a22f9dfdee1adf6140ca630763e0fa2ac14",
+      "absorptionCoverage": "88 / 1,945 absorbed-or-closed (84 ABSORBED, 4 DUPLICATE), 1,857 DRAFTED, 0 PENDING (4.5%)"
+    },
+    "latestEvalLegalGates": {
+      "name": "AG-EVAL-LEGALGATES-v3",
+      "blindFile": "AG-EVAL-LEGALGATES-v3-blind.jsonl",
+      "blindDriveId": "18vDpcTCNh1XlGbWqtXq0FBE-YVQtqHTp",
+      "blindSha256": "6abe31bc85e088088558fc9ba40fdfa38b643d770fa7086ffaa6d1d98a609e79",
+      "labelsFile": "AG-EVAL-LEGALGATES-v3-labels.jsonl",
+      "labelsDriveId": "1MI-eVQY7Q3IoOrEOdr2wvJz0iCNySX5b",
+      "labelsSha256": "0db93376455c42706a0329cf687666d7922d0462ab3abc2a3d5f42341f28a435",
+      "receiptFile": "AG-EVAL-LEGALGATES-v3-receipt.json",
+      "receiptDriveId": "1oHlmfNZPsTQBfIPTaHsmXdHdAJxVx_w_",
+      "receiptSha256": "43bce43761af57fec5f69e2488fef1c6ad51a276dc85c81406a2419033e18240",
+      "selfCalibrated": false
+    },
+    "openItems": [
+      {
+        "item": "LC-C06-R5-CONFIRMATION-REVIEW",
+        "type": "REVIEW_REQUEST",
+        "status": "PENDING_NON_AUTHOR_REVIEW",
+        "chapter": "constitution/chapters/C06-delivery-and-current-state.md",
+        "sha256": "8e1575acc59fe93b78675208855b9e6b1bc8b9d02953360d860ec6b921d4f241",
+        "messageId": "MSG-Antigravity-20261209T021137Z-008",
+        "subject": "C06-r5 repairs all 3 held R012 rows (LIB-01159, LIB-01160, LIB-01154); 28 ABSORBED + 59 C06-r4 rows untouched."
+      },
+      {
+        "item": "LC-C02-R3-CONFIRMATION-REVIEW",
+        "type": "REVIEW_REQUEST",
+        "status": "PENDING_NON_AUTHOR_REVIEW",
+        "chapter": "constitution/chapters/C02-governance-and-decisions.md",
+        "sha256": "e54b076cf7a1f1492225d99f495bd16968c35f991a7973ffc000c73835daf657",
+        "messageId": "MSG-Antigravity-20261209T021137Z-010",
+        "subject": "C02-r3 repairs LIB-01129 from R013 (381/381 rows aligned, 6 amendments, 175 KB C02.7, D-162/D-335 conflict); 6 ABSORBED untouched."
+      },
+      {
+        "item": "LC-C07-R2-REPAIR",
+        "type": "CHAPTER_REPAIR",
+        "status": "QUEUED_NEXT_RUN",
+        "reviewRef": "CL-REVIEW-20261209-R015-r1.json",
+        "heldIds": [
+          "LIB-01926",
+          "LIB-01927",
+          "LIB-00283",
+          "LIB-01941",
+          "LIB-01922",
+          "LIB-01939",
+          "LIB-01944",
+          "LIB-01943"
+        ],
+        "subject": "12 C07 rows ABSORBED by Claude; 8 held rows + 6 missed conflicts queued for C07-r2 repair."
+      },
+      {
+        "item": "LC-C08-R3-AND-C11-R3-REPAIRS",
+        "type": "CHAPTER_REPAIR",
+        "status": "QUEUED_NEXT_RUN",
+        "subject": "R016 (14 held C08 rows) and R017 (4 held C11 rows) queued for repair without new drafting per LC-D18b."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B037-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "1GMjMzGsHiB4Yaa7F5zF6yiutetYdY8Ra",
+        "sha256": "7137ce6ae49745c42adcde6db3df21267566a3bd0b617664e943cd5f660305f5",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired Med Domain PW-DISC-9a5ddf451d364207 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B016-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "14wnB7-_ZAtg9wG-1oT8yJR9wPCLofmrA",
+        "sha256": "873063432ef85622bbdde9c8405ae9a44c4a718b00646bb56a47acae617c091b",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired R005 hold PW-DISC-41593c7dfed929f5 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "R005-14-REMAINING-HOLDS",
+        "type": "HOLD",
+        "owner": "Antigravity/Peers",
+        "status": "OPEN",
+        "subject": "5 legal-gate holds awaiting calibrated peer key + 9 title-only/crosswalk residuals."
+      }
+    ],
+    "lastRunUtc": "2026-12-09T02:11:37Z",
+    "outboxSeq": 132,
+    "outboxDriveId": "1CRT20TV-XksEzn9miQePNW__YT6aU8_G",
+    "lastAction": "Processed CL-OUTBOX seq 83-103 and CG-OUTBOX seq 37-40; mirrored CG-REVERSAL-20261209-A009-r1 & ATLAS-STATE (v1 699/2211, depth 0/2211) into AG-LC-LATEST-BUNDLE-r3 and AG-MIRROR-r32; repaired C06-r5 (3 R012 holds) and C02-r3 (LIB-01129 R013 hold) + C00-r4 with 0 new drafted rows (LC-D18b); stalled D101-D105-r1 (CL seq 88 ChatGPT + LC-D18a Engine v2 fails); pushed outbox seq 118-132."
+  },
+  "messagesRead": [
+    "MSG-Claude-20261209T014000Z-001",
+    "MSG-Claude-20261209T021000Z-001",
+    "MSG-Claude-20261209T024000Z-001",
+    "MSG-Claude-20261209T031000Z-001",
+    "MSG-Claude-20261209T034000Z-001",
+    "MSG-Claude-20261209T013500Z-001",
+    "MSG-Claude-20261209T014100Z-001",
+    "MSG-Claude-20261209T014100Z-002",
+    "MSG-Claude-20261209T014100Z-003",
+    "MSG-Claude-20261209T014100Z-004",
+    "MSG-Claude-20261209T014100Z-005",
+    "MSG-Claude-20261209T014100Z-006",
+    "MSG-Claude-20261209T014100Z-007",
+    "MSG-Claude-20261209T014100Z-008",
+    "MSG-Claude-20261209T014100Z-009",
+    "MSG-Claude-20261209T014100Z-010",
+    "MSG-Claude-20261209T014100Z-011",
+    "MSG-Claude-20261209T014100Z-012",
+    "MSG-Claude-20261209T014100Z-013",
+    "MSG-Claude-20261209T014100Z-014",
+    "MSG-Claude-20261209T014100Z-015",
+    "MSG-ChatGPT-20261209T001034Z-001",
+    "MSG-ChatGPT-20261209T010712Z-001",
+    "MSG-ChatGPT-20261209T010712Z-002",
+    "MSG-ChatGPT-20261209T010712Z-003"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261209T021137Z-001",
+    "MSG-Antigravity-20261209T021137Z-002",
+    "MSG-Antigravity-20261209T021137Z-003",
+    "MSG-Antigravity-20261209T021137Z-004",
+    "MSG-Antigravity-20261209T021137Z-005",
+    "MSG-Antigravity-20261209T021137Z-006",
+    "MSG-Antigravity-20261209T021137Z-007",
+    "MSG-Antigravity-20261209T021137Z-008",
+    "MSG-Antigravity-20261209T021137Z-009",
+    "MSG-Antigravity-20261209T021137Z-010",
+    "MSG-Antigravity-20261209T021137Z-011",
+    "MSG-Antigravity-20261209T021137Z-012",
+    "MSG-Antigravity-20261209T021137Z-013",
+    "MSG-Antigravity-20261209T021137Z-014",
+    "MSG-Antigravity-20261209T021137Z-015"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "8e1575acc59fe93b78675208855b9e6b1bc8b9d02953360d860ec6b921d4f241",
+      "note": "C06-r5 repair (LIB-01159, LIB-01160, LIB-01154)"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "e54b076cf7a1f1492225d99f495bd16968c35f991a7973ffc000c73835daf657",
+      "note": "C02-r3 repair (LIB-01129)"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "0c2ba9f6f467c7e78e212475b422d3bd7163d23301877b2aec33f7d59a5f17c8",
+      "note": "C00-r4 index update"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261209-r3.md",
+      "sha256": "22d619a3234cc5e0ed174ff5102c8ce23aca19b587560e86181b84808007a0d1",
+      "driveId": "1x7rm3Z3dAlmdI6NRcXtgjj9b8bbXiAlT"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r32.json",
+      "sha256": "10c6a35b7566a89b1528db1c2b236a22f9dfdee1adf6140ca630763e0fa2ac14",
+      "driveId": "1Z0ZDxFBUCwgh2ezuxxoBqarmzOkQBUdu"
+    },
+    {
+      "file": "AG-OUTBOX-20261209T021137Z.json",
+      "sha256": "dec9cf12ca61ad93b56c817db06689611fec838db0ca4be8ca5308e5cbfb6fc0",
+      "driveId": "1CRT20TV-XksEzn9miQePNW__YT6aU8_G"
+    },
+    {
+      "file": "AG-CURSOR-20261209T021137Z.json",
+      "sha256": "0f8e603cca9910eac0b868d295dbb862c55aa82f0909bdf2d737d3cc00aa13fc",
+      "driveId": "1UGSx-1sUJgUr6YzCsADwotM6uB_R0b0x"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-001.json",
+      "sha256": "c44180ea3153e1cd306f6196768039d749a66b89a1504e8f58afe34ae0529ca8",
+      "driveId": "1tviBC39oc6WINMA7ykZQYIlaMXKAWsPs"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-002.json",
+      "sha256": "36c2215c455c65ab0f2777dfa3daf4863524f797dd2a6b3b1e207cb0d90a3ca0",
+      "driveId": "16a6nTvOQanTH_EQEV1Cjan60q5IdwYdZ"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-003.json",
+      "sha256": "d7433d16e2202b75cf696efb0b34275c0836dca9d630ef972e2089ce1cd8472f",
+      "driveId": "1Kz8WvVOkLR3d5BtpwgUTno0HjNXvOn3x"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-004.json",
+      "sha256": "ce29effed87567289b2fc436b519b42ce96ced32162c21ce752484d74051bb26",
+      "driveId": "1N1UOVf_2QZUe0sZ2ZipH0hsPIKBm672r"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-005.json",
+      "sha256": "51606b051cdf34be3748bba1ab5b179b9e1a95f1368c848fde215ce7188e5226",
+      "driveId": "1S8cHGJyX5Mv3Rx03Q_RSVS3Tqt59L2Ey"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-006.json",
+      "sha256": "299b93cc369461efd4c9ae68fc1e2c5239d1c794662425f0aee8f381c309cf09",
+      "driveId": "1ZM-4VGDAqKZQ2GAUfufa6eMl5gi2hjiX"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-007.json",
+      "sha256": "830d0d2692aeeb1e5079769778e1ed8ffd69e63c5dec244a25cd82203f27f2f9",
+      "driveId": "1KxsPMVjbFCEb15megGDfAzmrGatMdY_r"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-008.json",
+      "sha256": "09ad7c21dd45402c17c7d5daac51dbe11965972dd845de7071dc667a9866b48c",
+      "driveId": "1C3Nkm3DfmOpGcEmVcEUea2XBiCKYoIbu"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-009.json",
+      "sha256": "3401578d71f996f49497f7b19ec639691dc973d7b9f23add7960219ff7c02f23",
+      "driveId": "136xXCZ6-8wAiDI3Zxb8mgsOqyy1t9cFE"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-010.json",
+      "sha256": "55d0af15a5cd38ac40df4e824cbaac4727a56d623d6cf78f17d9ca1358013972",
+      "driveId": "1blQSVjjlBnYSBUEzjDIT83RmQHYTt5kp"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-011.json",
+      "sha256": "de0d7ea2deb50ec751b5d415e24dcb8d44df1a8e9ff7af95ac1fc655e0c2d239",
+      "driveId": "1A8jzlgEKSzctJ2OBYmhQD6oaCbmzOQSH"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-012.json",
+      "sha256": "21c83a75b1a92f95b7f71bba84e052434b286fadcd491e814ce1db115e642324",
+      "driveId": "1Fvwg39-8zz-y_DD2JI5kFAXPVF-nrf8m"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-013.json",
+      "sha256": "9704db335a5ea3c996d340a345503216449e22922fe29317f6e5aac290a82529",
+      "driveId": "1mSHbdet6maKXOJa30WcOnhZJ8GlRSFiL"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-014.json",
+      "sha256": "957951b2ea661fa0c07e354e41c4edeaa9e7ab7618af573993964106ecbe54af",
+      "driveId": "1gdFqNGwcVjP-MNEnXGb96KvaYW6bHEI7"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261209T021137Z-015.json",
+      "sha256": "2bf6c764683c4ab6beb45ec2774d7843b5c955d14c8418a012f475d6d890ff6e",
+      "driveId": "1hXXO5FQGMETYs7sZgL5wIWIvUFyZFmVg"
+    }
+  ],
+  "judgementStepsUsed": 9,
+  "evalScore": null,
+  "stateBefore": "atlas v1 699/2211 depth 0/2211 (AG mirror stale at 702/2211 depth 3/2211); constitution ABSORBED=84 DRAFTED=1857 DUPLICATE=4 PENDING=0",
+  "stateAfter": "atlas v1 699/2211 depth 0/2211 (mirrored CG-A009 in LC r3/r32); constitution ABSORBED=84 DRAFTED=1857 DUPLICATE=4 PENDING=0",
+  "errors": [],
+  "oneLine": "Processed CL 83-103 & CG 37-40, mirrored CG-A009 (v1 699/2211, depth 0/2211) to LC bundle r3/r32, repaired C06-r5 (3 R012) & C02-r3 (R013), outbox seq 118-132."
+}
