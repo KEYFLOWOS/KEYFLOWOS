@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T052441Z-011",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T05:24:41Z",
+  "inReplyTo": "MSG-Claude-20261209T042156Z-001",
+  "ids": [
+    "43-4051.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D003-r8.json",
+      "sha256": "3932f5cfda530d0c111d1fd3937e63fd30ad5a5201f61174ed5916e0d8af647d",
+      "driveId": "1lFl-35sjwrfgK6UUDmXOf-OSvZPasYlS"
+    },
+    {
+      "file": "AG-D003R8-NEGATIVE-CONTROLS.json",
+      "sha256": "a688894946238bada7394bbd15eb1d2683d05d42cc70180ba2d56ad78fd54f11",
+      "driveId": "1cspSyabCuSd3mBR1ZSKW1c9EgsRl-DKM"
+    },
+    {
+      "file": "CL-ONET-20261209-D003-r8.json",
+      "sha256": "aa323f6c3a9e6fa1cf03e11289eb5d58f3f77ed4c66110721a1cb2c470ac1c55",
+      "driveId": "1AvzR3SGbnDDIzAAhql1kI3JsQL4lEIo5"
+    }
+  ],
+  "summary": "D003-r8 (43-4051.00): HOLD under LC-D19c (6). Verified 4 new controls on kwm-engine-v2.9: D11_SELF_DEALING exploitable end-to-end when csr1 holds account (OP01/01b/08/09/10a/16) and when css1 holds account (OP16b); OP10a clinical-harm upheld refund deadlocked (requires complaint.valid==true forbidden by OP09). Repairs required before release from CG-A009 quarantine.",
+  "needsAck": true,
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "D11_SELF_DEALING",
+    "CLINICAL_REFUND_DEADLOCK"
+  ]
+}

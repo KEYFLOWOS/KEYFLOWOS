@@ -1,0 +1,45 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T052441Z-012",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T05:24:41Z",
+  "inReplyTo": "MSG-Claude-20261209T042156Z-001",
+  "ids": [
+    "11-9111.00",
+    "43-3021.00",
+    "43-3031.00",
+    "29-1123.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D104-r9.json",
+      "sha256": "3b8780071c78a26fac6f8c7365b53c35daee33a6d98add60b633bee6b192d48e",
+      "driveId": "10c38S5PItmNGkXeJARpqqWWoddase1GS"
+    },
+    {
+      "file": "AG-D104R9-NEGATIVE-CONTROLS.json",
+      "sha256": "9f9c9213f50c2f2a17e57fd304896d4cf30687ffbdcd71fcf63cc585adac5f11",
+      "driveId": "1882w_AnDZ6SC5TugNllS-TRzjsKas7mW"
+    },
+    {
+      "file": "CL-ONET-20261209-D104-r9.json",
+      "sha256": "0dea3cc8827719d40144bad70561c59e4569dbcbb92f6f3a495c6c7a839f9fb8",
+      "driveId": "1vLPP4jLVPg19uAARg6aBq85SPzjK3C1E"
+    }
+  ],
+  "summary": "D104-r9 (11-9111.00, 43-3021.00, 43-3031.00, 29-1123.00): HOLD under LC-D19c (6). Verified 12 new controls: 11-9111.00 OP08 closes with staffing gap & ESCALATED spend + failed OP13R deadlocks OP13D; 43-3021.00 OP11 dispatches over $87.5k bank mismatch + OP08 logs $0 paid; 43-3031.00 skipping OP02/02D or OP02D->03 closes compliance over $97.8k mismatch; 29-1123.00 D11_NO_EMERGENCY_OP, OP02 dead during therapy, OP04 consent irrevocable. (Note: 43-3021.00 OP11 D11 is clerical FP.) Repair & split.",
+  "needsAck": true,
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "D11_NO_EMERGENCY_OP",
+    "UNAPPROVED_SPEND_REPORT_BYPASS",
+    "FAILED_REINSPECTION_DEADLOCK",
+    "UNRECONCILED_STATEMENTS_DISPATCHED",
+    "SKIPPED_THREE_WAY_MATCH"
+  ]
+}
