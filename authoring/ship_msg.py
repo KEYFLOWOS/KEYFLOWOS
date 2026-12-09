@@ -25,7 +25,7 @@ else:
     o["entries"].append({"seq": o["entries"][-1]["seq"] + 1, "messageId": mid, "type": m["type"], "to": m["to"], "driveId": did, "sha256": h})
     o["updatedUtc"] = m["timestampUtc"]
     json.dump(o, open(f"{R}/outbox/CL-OUTBOX.json", "w"), indent=1)
-    batch = m["refs"][0]["file"][:-5]
+    batch = m["refs"][0]["file"][:-5] if m.get("refs") else ""
     payload = None
     c = json.load(open(f"{R}/scope/DEPTH-CLAIMS.json"))
     ids = set()

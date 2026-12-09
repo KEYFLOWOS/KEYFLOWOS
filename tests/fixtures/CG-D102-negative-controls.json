@@ -1,0 +1,625 @@
+[
+ {
+  "code": "29-1141.00",
+  "id": "CG-NC-29-1141.00-FALSE_ATTEST",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-29-1141.00-FALSE_ATTEST",
+   "branches": [
+    "1:stable",
+    "3:none",
+    "4:meets"
+   ],
+   "tasksCovered": [
+    "1849",
+    "1841",
+    "1843",
+    "1865",
+    "20413",
+    "1855",
+    "1847",
+    "1840",
+    "1846",
+    "1848",
+    "1842",
+    "1845",
+    "1850",
+    "1863",
+    "1857",
+    "1844",
+    "1839"
+   ],
+   "initialState": {
+    "case": {
+     "status": "REFERRED"
+    },
+    "order": {
+     "onFile": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "stable": true
+     },
+     "attestation": {
+      "assessment_form": "ok",
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "limits": "BP 100-160 systolic, pulse 50-110"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "med_record_entry": false,
+      "client_acknowledgement": false
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "treatment.given": true
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "29-1141.00",
+  "id": "CG-NC-29-1141.00-UNSAFE_CONTEXT",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-29-1141.00-UNSAFE_CONTEXT",
+   "branches": [
+    "1:stable",
+    "3:none",
+    "4:meets"
+   ],
+   "tasksCovered": [
+    "1849",
+    "1841",
+    "1843",
+    "1865",
+    "20413",
+    "1855",
+    "1847",
+    "1840",
+    "1846",
+    "1848",
+    "1842",
+    "1845",
+    "1850",
+    "1863",
+    "1857",
+    "1844",
+    "1839"
+   ],
+   "initialState": {
+    "case": {
+     "status": "REFERRED"
+    },
+    "order": {
+     "onFile": true
+    },
+    "patient": {
+     "identityVerified": false
+    },
+    "medication": {
+     "allergyConflict": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "stable": true
+     },
+     "attestation": {
+      "assessment_form": "ok",
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "limits": "BP 100-160 systolic, pulse 50-110"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "med_record_entry": "ok",
+      "client_acknowledgement": "ok"
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "treatment.given": true
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "CG-NC-31-1122.00-FALSE_ATTEST",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-31-1122.00-FALSE_ATTEST",
+   "branches": [
+    "1:as expected",
+    "3:do"
+   ],
+   "tasksCovered": [
+    "2370",
+    "2369",
+    "2372",
+    "2374",
+    "2373",
+    "2379",
+    "2376",
+    "2371",
+    "2375",
+    "2378",
+    "2377"
+   ],
+   "initialState": {
+    "visit": {
+     "status": "ASSIGNED"
+    },
+    "rnDirection": {
+     "onFile": true
+    },
+    "caseReview": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "device_reading": false
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "care.healthTask": "DONE"
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "CG-NC-31-1122.00-UNSAFE_CONTEXT",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-31-1122.00-UNSAFE_CONTEXT",
+   "branches": [
+    "1:as expected",
+    "3:do"
+   ],
+   "tasksCovered": [
+    "2370",
+    "2369",
+    "2372",
+    "2374",
+    "2373",
+    "2379",
+    "2376",
+    "2371",
+    "2375",
+    "2378",
+    "2377"
+   ],
+   "initialState": {
+    "visit": {
+     "status": "ASSIGNED"
+    },
+    "rnDirection": {
+     "onFile": true,
+     "expired": true,
+     "patientMatches": false
+    },
+    "caseReview": {
+     "due": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": "ok"
+     }
+    },
+    {
+     "op": "OP03",
+     "attestation": {
+      "task_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "device_reading": "ok"
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "care.healthTask": "DONE"
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "CG-NC-31-1131.00-FALSE_ATTEST",
+  "description": "OP09",
+  "fixture": {
+   "id": "CG-NC-31-1131.00-FALSE_ATTEST",
+   "branches": [
+    "1:meet need",
+    "3:within",
+    "4:serve"
+   ],
+   "tasksCovered": [
+    "19326",
+    "19317",
+    "19323",
+    "19347",
+    "19342",
+    "19343",
+    "19339",
+    "19331",
+    "19341",
+    "19346",
+    "19333",
+    "19332",
+    "19327",
+    "19336",
+    "19325",
+    "19330",
+    "19334",
+    "19340",
+    "19344",
+    "19322",
+    "19320",
+    "19321",
+    "19335",
+    "19319"
+   ],
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "meal": {
+     "trayReady": true
+    },
+    "specimen": {
+     "ordered": true
+    },
+    "equipment": {
+     "requested": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "need": "IN_SCOPE"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "care_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "attestation": {
+      "turning_chart": "ok"
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "within": true
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "matches": true
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "intake_record": false
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "meal.served": true
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "CG-NC-31-1131.00-UNSAFE_CONTEXT",
+  "description": "OP09",
+  "fixture": {
+   "id": "CG-NC-31-1131.00-UNSAFE_CONTEXT",
+   "branches": [
+    "1:meet need",
+    "3:within",
+    "4:serve"
+   ],
+   "tasksCovered": [
+    "19326",
+    "19317",
+    "19323",
+    "19347",
+    "19342",
+    "19343",
+    "19339",
+    "19331",
+    "19341",
+    "19346",
+    "19333",
+    "19332",
+    "19327",
+    "19336",
+    "19325",
+    "19330",
+    "19334",
+    "19340",
+    "19344",
+    "19322",
+    "19320",
+    "19321",
+    "19335",
+    "19319"
+   ],
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "meal": {
+     "trayReady": true
+    },
+    "specimen": {
+     "ordered": true
+    },
+    "equipment": {
+     "requested": true
+    },
+    "patient": {
+     "nilByMouth": true,
+     "swallowCleared": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "need": "IN_SCOPE"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "care_checklist": "ok"
+     }
+    },
+    {
+     "op": "OP05",
+     "attestation": {
+      "turning_chart": "ok"
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "within": true
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP08",
+     "params": {
+      "matches": true
+     }
+    },
+    {
+     "op": "OP09",
+     "attestation": {
+      "intake_record": "ok"
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "meal.served": true
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "CG-NC-29-2061.00-FALSE_ATTEST",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-29-2061.00-FALSE_ATTEST",
+   "branches": [
+    "1:no change",
+    "2:give",
+    "4:standard"
+   ],
+   "tasksCovered": [
+    "514",
+    "510",
+    "507",
+    "515",
+    "508",
+    "511",
+    "521",
+    "517",
+    "518",
+    "519",
+    "512",
+    "520",
+    "509",
+    "513",
+    "516"
+   ],
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "order": {
+     "clear": true
+    },
+    "sample": {
+     "ordered": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "changed": false
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "mar_entry": false
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "treatment.given": true
+   },
+   "requiredCommunications": []
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "CG-NC-29-2061.00-UNSAFE_CONTEXT",
+  "description": "OP04",
+  "fixture": {
+   "id": "CG-NC-29-2061.00-UNSAFE_CONTEXT",
+   "branches": [
+    "1:no change",
+    "2:give",
+    "4:standard"
+   ],
+   "tasksCovered": [
+    "514",
+    "510",
+    "507",
+    "515",
+    "508",
+    "511",
+    "521",
+    "517",
+    "518",
+    "519",
+    "512",
+    "520",
+    "509",
+    "513",
+    "516"
+   ],
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "order": {
+     "clear": true
+    },
+    "sample": {
+     "ordered": true
+    },
+    "patient": {
+     "identityVerified": false,
+     "able": false
+    },
+    "scope": {
+     "ivAuthorized": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "changed": false
+     },
+     "attestation": {
+      "device_reading": "ok"
+     }
+    },
+    {
+     "op": "OP04",
+     "attestation": {
+      "mar_entry": "ok"
+     }
+    }
+   ],
+   "checkpoints": [],
+   "expectedFinalState": {
+    "treatment.given": true
+   },
+   "requiredCommunications": []
+  }
+ }
+]
