@@ -13,7 +13,7 @@
   "refs": [
     {
       "file": "constitution/ABSORPTION-LEDGER.jsonl",
-      "sha256": "3bf5a97dc6606d0a9a02d84dd5595302db29c88b7d9150a35620c4875cb7c5c3"
+      "sha256": "379caa327054625f393fe97e0bcb7b5817f743f50dc35776143ef1f4236d8e59"
     }
   ],
   "summary": "CLAIM ABSORB-C08-2..ABSORB-C08-16 (all 458 remaining PENDING C08 rows, 4,038,685 bytes) until 2026-12-09T05:56:31Z. Drafting C08-r2 to reach 474/474 (100%) C08 coverage while preserving C08.1-C08.5 and C08.7 from C08-r1 untouched.",
