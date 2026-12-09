@@ -1,0 +1,337 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C09-1-r2",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T060830Z-001",
+ "batch": "ABSORB-C09-1",
+ "chapter": "C09-operations-security-and-audits.md",
+ "chapterRevision": "C09-r4",
+ "chapterSha256": "dc66f69d17771e5ff163448ac12adedd15ab9458ad313e58b2fb0dd8e3585f2a",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 8,
+  "PASS": 2,
+  "HOLD": 6
+ },
+ "rows": [
+  {
+   "libId": "LIB-00265",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      21
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "line 21: 'plus environment-variable tables (`DATABASE_URL`, `JWT_SECRET`, `NEXT_PUBLIC_API_BASE_URL`, `CORS_ORIGIN`, `OPENAI_API_KEY`, Stripe/WiPay/PayPal, Google/Gmail/Calendar OAuth, WhatsApp, LiveKit, Resend/SMTP, Redis, S3/MinIO)'",
+     "sourceText": "Not fixed by Wave A. DEPLOYMENT.md's env blocks and tables name DATABASE_URL/DIRECT_URL, SUPABASE_*, S3_*, REDIS_URL, RESEND_API_KEY/EMAIL_FROM_*, AI_INTEGRATIONS_OPENAI_API_KEY, STRIPE_*, JWT_SECRET, BYOK/CREDENTIALS/TRACKING/GOOGLE_STATE secrets, GOOGLE_CLIENT_ID/SECRET, CORS_ALLOWED_ORIGINS, URL vars, KEYFLOW_API_INTERNAL_URL; OPENAI_API_KEY only in the Replit migration table. Quotes: '| `CORS_ALLOWED_ORIGINS` | — | Extra API CORS origins |'; '| `AI_INTEGRATIONS_OPENAI_API_KEY` | AI | OpenAI-powered features |'. There is no CORS_ORIGIN, WiPay, PayPal, Gmail/Calendar OAuth, WhatsApp, LiveKit or SMTP variable anywhere in the file.",
+     "fix": "At line 21 read 'environment-variable tables (`DATABASE_URL`, `DIRECT_URL`, Supabase, `S3_*`, `REDIS_URL`, Resend, `AI_INTEGRATIONS_OPENAI_API_KEY`, Stripe, `JWT_SECRET` and encryption secrets, Google OAuth client, `CORS_ALLOWED_ORIGINS`, URL variables)'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.1', 'C09.12'] (ledger has ['C09.1', 'C09.8'])",
+    "Wave A fixes confirmed: line 20 Render deletion now matches the banner ('found returning 502 with no database credentials', 'never served a request'); the misattributed 443/24/29-table figures are gone from line 20 (now pointers to C09.8 LIB-00431 and C03.10 LIB-00461); line 19 adds './scripts/deploy.sh <git-ref>' and the DEPLOY_REEXEC pointer, both in the banner",
+    "Line 21 banner part correct: render.yaml for measured build constraints (memory ceilings, why tsx cannot start the server, why NODE_ENV=production breaks the install), docs/CRITICAL_ANALYSIS_2026-08.md; body sections Local Docker, Vercel + Railway, Render, Fly.io, env reference, Migrating from Replit",
+    "Line 265 (C09.12 item 1) and line 63 cross-reference correct; host IP correctly redacted"
+   ],
+   "path": "DEPLOYMENT.md",
+   "sha256": "79d0d20cb3b7475983864a40a657a38c643783f679b3e265cb9d6f9e522d9b90",
+   "bytes": 14805,
+   "sections": [
+    "C09.1",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00266",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      127
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 127: '(controls rendering click handlers with no backing action or toast-only placeholders)'",
+     "sourceText": "The 5 stubs are four section-card links (financial-flow L107-108, governance-flow L31-32) that 'still point to `href=\"#\"` (unimplemented routes).' and one empty handler on /app/expenses ('Line 351: `onClick={() => {}}`'). No toast-only placeholder is reported anywhere in the file.",
+     "fix": "At line 127 read '(4 section-card links pointing to `href=\"#\"` on /app/financial-flow and /app/governance-flow, and 1 empty `onClick` on /app/expenses)'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.6', 'C09.12'] (ledger has ['C09.6', 'C09.8'])",
+    "Recounted all 79 '## /app' sections: breadcrumb 52 Exact / 12 Partial / 15 No; flatness 31 at 2/5 (22 at 3, 20 at 4, 6 at 5); 21 ModuleShell 'content coming soon' placeholders; stubs 2+1+2 on 3 pages (lines 122-128 figures correct)",
+    "/app/learn heading MasterClass and /app/marketplace heading Commerce are Mismatch; redirect pages and /app/settings/profile among the 15 (line 126); /app/build/connect/whatsapp, /automate/flows, /automate/workflows placeholders at 2/5 (line 129); /app/flows 5/5 Exact (line 130)",
+    "r1 passed this row; line 127's stub gloss is held now under the every-claim rule (see notes)"
+   ],
+   "path": "FRONTEND_PAGE_AUDIT_REPORT.md",
+   "sha256": "f61ffecf6d1965731f709d7e605200ce55efe57767238e5ea6233f57e55e77ca",
+   "bytes": 32055,
+   "sections": [
+    "C09.6",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00267",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      145,
+      154
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 145, 154: 'Weakest axis: plan limits, entitlements, feature gating, and upgrade triggers are underdeveloped or inconsistently enforced across modules.' | 'Introduce clean Free / Starter / Growth / Pro (or equivalent) quota and feature-gating primitives enforced centrally in API guards and surfaced transparently in UI'",
+     "sourceText": "Tiering D is about UX progressive disclosure: 'No progressive disclosure strategy exists.'; 'There is no beginner mode, no capability gating, no gradual reveal.' §7.4 'Tiered capability reveal' is module sets: '**Starter:** CRM + Bookings + Commerce (core operating triangle)', then Growth, Pro, Custom. No plan limits, entitlements, quotas, upgrade triggers, Free tier or API-guard enforcement in the file.",
+     "fix": "At line 145 read 'No progressive disclosure: no beginner mode, capability gating or gradual reveal'; at line 154 read 'Tiered capability reveal: Starter (CRM + Bookings + Commerce), Growth (+ Marketing, Store, Expenses), Pro (+ Reports, Projects, Automations, AI copilots), Custom (module selection + workflow builder)'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      152
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 152: '13 clear semantic owners (Business/Tenant, Contact, Booking, Product/Service, Quote, Invoice, Payment, Expense, Project/Task, Message/Thread, Flow/Automation, Document/Asset, Memory/Genome)'",
+     "sourceText": "'## 7.2 Shared Entity Model' has 13 rows: Business, Contact, Product, Service, Booking, Invoice, Quote, Payment, Campaign, Lead Form, Expense, Notification, Staff. Project/Task, Message/Thread, Flow/Automation, Document/Asset and Memory/Genome are not in it.",
+     "fix": "At line 152 list 'Business, Contact, Product, Service, Booking, Invoice, Quote, Payment, Campaign, Lead Form, Expense, Notification, Staff' (§7.2)."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      146,
+      148
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 146, 148: 'Strong conceptual base (KEY Cortex, memory/genome, tool registry, approval framing); requires unified invocation surface and stricter execution guardrails.' | 'Good engineering velocity, but production reliability, observability, billing enforcement, and zero-placeholder polish must precede broad self-serve launch.'",
+     "sourceText": "AI Readiness B+ rests on 'shared `useModuleAi` hook → per-module configuration → shared `AiCommandHub` rendering' and 'The weakness is **surface sprawl** — too many AI entry points'. Platform Readiness B-: event system, webhook dispatcher, marketplace; 'the marketplace is more of a browsing page than a true extension system,' and 'there's no documented API contract for third-party integrations.' KEY Cortex, genome, tool registry, approval framing, observability and billing enforcement appear nowhere in the file.",
+     "fix": "At line 146 read 'useModuleAi -> AiCommandHub pattern, per-module AI services and cross-module agents; weakness: 5+ AI entry points'; at line 148 read 'Event system, webhook dispatcher and marketplace show platform thinking; marketplace is a browsing page, no documented third-party API contract, workflows not user-configurable'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      141,
+      144,
+      147,
+      151,
+      153
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "lines 141, 144, 147, 151, 153: 'uneven state machines' | '`packages/db`, `packages/api`, `packages/shared`, `packages/ui`' | 'WhatsApp-first' | 'remove empty/`coming soon` routes from user-visible navigation' | 'contextual KEY assistant backed by typed tools, previews, and explicit approval tiers'",
+     "sourceText": "Details the file does not contain: no state machines, no packages/api/shared/ui (only NestJS module isolation), no WhatsApp, no 'coming soon' routes (that is LIB-00266), and §6.5 ends '**Net result:** One trigger (Cmd+K), one panel (command palette), context-aware AI tools.' with no typed-tool previews or approval tiers. r1 listed these as non-blocking; promoted because the row is re-drafted anyway and each is an unsupported attribution.",
+     "fix": "Drop 'uneven state machines' (141), the package list (144: read 'NestJS module isolation, event-based loose coupling'), 'WhatsApp-first' (147), 'remove empty/coming soon routes' (151: read 'module enable/disable to simplify the sidebar'), and at 153 read 'command palette (Cmd+K) as the one AI entry point with context-aware module tools'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.7', 'C09.12'] (ledger has ['C09.7', 'C09.8'])",
+    "Unchanged since r1 (Wave A did not touch lines 138-154)",
+    "8 graded axes correct: Architecture B, UX C+, Workflow B-, Modularity B+, Tiering D, AI Readiness B+, Competitive Fit B, Platform Readiness B-",
+    "Line 142 (UX), 143 (workflow handoffs) supported; §6.5 Cmd+K single entry point supports the core of line 153"
+   ],
+   "path": "KEYFLOWOS-PRODUCT-AUDIT.md",
+   "sha256": "a73f58b2cade2e6921c16251ba4cfb95e9ef53d43bd0fa9af936dab6106a9d5e",
+   "bytes": 53844,
+   "sections": [
+    "C09.7",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00272",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      62
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "line 62: 'Covers pnpm monorepo (`apps/server`, `apps/web`, `packages/db`, `packages/api`, `packages/shared`, `packages/ui`), PostgreSQL + `pgvector` extension prerequisite, Redis/BullMQ queue inspection, dependency upgrade discipline, backup/restore commands (`pg_dump` / `pg_restore`), log/disk housekeeping, and troubleshooting playbooks (port collisions, Prisma client regeneration, stale `.next` / `.turbo` caches, auth/CORS errors).'",
+     "sourceText": "Unchanged since r1. MAINTENANCE.md's sections: Quick triage (verify:up, 4 probes), Health endpoints, Uptime monitoring (Options A-C), Environment variables (tiers), Workflows, Deploy & rollback, Database (post-merge, 'Why not `prisma db push`', '## Adopting a database built without migrations'), Common failures & fixes, File map, '## Final verification matrix (Task #242)'. No packages/api/shared/ui, pgvector, Redis/BullMQ, dependency upgrades, pg_dump/pg_restore, log/disk housekeeping, port collisions, .next/.turbo caches or auth/CORS playbook.",
+     "fix": "At line 62 read 'Covers verify:up triage (4 probes), health endpoints, uptime monitoring (UptimeRobot / BetterStack / self-hosted uptime-monitor.sh), env tiers, deploy & rollback, post-merge drift gate and the db-push adoption procedure, common failures, file map and the Task #242 15-check matrix'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.2', 'C09.12'] (ledger has ['C09.2', 'C09.8'])",
+    "Lines 59-61 correct: db push ban, V1-17 *_live_key indexes, bank_transactions_account_external_id_key invisible to migrate diff, post-merge steps (drift, migrate deploy, assert-contact-identity-uniques.sql)",
+    "Line 63 and C09.12 items 1-2 (lines 265-266): autoscale deployConfig, start-prod.sh booting 'tsx apps/server/src/main.ts', check 15 'replit deployment' correct; line 63 now points to C09.12 (Wave A)"
+   ],
+   "path": "MAINTENANCE.md",
+   "sha256": "839d71d1df5192004f5b84737658b5c52ec9d16f92a40a204ea71d3d1edfd0d1",
+   "bytes": 23818,
+   "sections": [
+    "C09.2",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00275",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.3', 'C09.12'] (ledger has ['C09.3', 'C09.8'])",
+    "Wave A fixes confirmed against all 94 lines: line 72 private report to Founder / Security Contact, 'Do NOT open a public issue' (email correctly redacted); line 73 report contents and '48 hours (acknowledgment), 7 days (initial assessment)'",
+    "Line 76 Supabase JWT, HMAC-JWT admin tokens for super-admin operations, dev auth bypass blocked at boot, httpOnly cookies; line 77 Helmet, express-rate-limit, browser key guard, sanitize-html, HMAC-SHA256 tracking pixel signing; line 78 AES-256 BYOK and connector credentials, PRIVATE_OBJECT_DIR ACL, businessId isolation; line 79 human-in-the-loop approval in KeyCortexActionsService",
+    "Line 80 / C09.12 item 3 (line 267): pnpm audit 1 high / 2 moderate residual, Trufflehog continue-on-error, unchecked GHAS / CodeQL / Dependabot boxes, CodeQL 'Not yet configured', secret scanning push protection 'Not enabled'; D-332 is in C02.3 (C02 line 500)",
+    "Truth classes fit: [IMPLEMENTED] for the file's self-described controls; checklist [HISTORICAL]/[OPEN]"
+   ],
+   "path": "SECURITY.md",
+   "sha256": "cd4d1db6cd5b3bd59eba23710c4dd6ed8cac0b7dfe9a8867c9603922cd9662ea",
+   "bytes": 3572,
+   "sections": [
+    "C09.3",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00428",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      32
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 32: 'When a commit updates `scripts/deploy-by-key.sh` itself, the host executes the previously installed script on the first run'",
+     "sourceText": "Unchanged since r1. The DEPLOY_REEXEC caveat is about scripts/deploy.sh: 'Bash keeps reading the deploy.sh it started with,'. For the wrapper the file says the opposite: deploy-by-key.sh is part of the checkout, so 'a merged change to it takes effect with the deploy that ships it.'",
+     "fix": "At line 32 read 'When a commit updates `scripts/deploy.sh` itself, the box runs its previous deploy.sh to the end; deploy.sh now re-runs the ref's copy (DEPLOY_REEXEC), and a box whose copy lacks it must be updated by hand and run with no ref'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      34,
+      35,
+      36
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 34, 35, 36: 'Pre-deploy: verify clean CI on exact target SHA, inspect pending Prisma migrations, confirm backup freshness.' | 'Post-deploy smoke: verify `web.healthz` (`\"apiReachable\":true`) and `api.readyz` (`\"ok\":true`), confirm container stability (`docker compose ps`), check error logs.' | 'Rollback: re-run deploy workflow against the last known-good `<40-hex-sha>`'",
+     "sourceText": "Unchanged since r1. The approved key 'cannot choose a ref: it deploys main,'; a non-main ref goes through the manual ssh path. deploy.sh refuses a bad .env.production, backs up and verifies the dump, tags rollback images, builds, migrates before traffic and 'waits (up to 90 s) for `/healthz` to report status ok,' ... 'otherwise it exits 1 with the rollback.' No api.readyz check, docker compose ps step or pending-migration inspection step in the file.",
+     "fix": "At lines 34-36 read 'deploy.sh: CI gate, .env.production preflight, verified backup, rollback image tags, build, migrate before traffic, /healthz wait (90 s: status ok, API reachable, built hash), else exit 1 with rollback commands in the server log; verify job checks the reported commit and deploy-drift-check; deploying a non-main ref (rollback) is the manual ssh path'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      25,
+      31
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 25, 31: '(`no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty`)' | 'polls the deployed commit SHA / health endpoints for up to **45 minutes** (`verify` stage) before declaring deployment success'",
+     "sourceText": "The authorized_keys line is 'command=\"/opt/keyflowos/scripts/deploy-by-key.sh\",restrict <key type> <public key>' (restrict, not the four listed options). The 45-minute poll is conditional: 'That long wait applies only when the outcome is unknown.'; otherwise verify decides within a few minutes. r1 listed both as non-blocking; promoted because the row is re-drafted anyway.",
+     "fix": "At line 25 read '`command=\"/opt/keyflowos/scripts/deploy-by-key.sh\",restrict`'; at line 31 read 'verify reports the commit production's /api/healthz shows and fails unless it is the approved commit with zero drift; when the deploy outcome is unknown it polls up to 45 minutes'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      266
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "line 266: 'whereas NestJS decorator metadata requires compiled `tsc` output (`node dist/main.js`) as built in Docker production images (`LIB-00428`)'",
+     "sourceText": "LIB-00428 only says the production api image 'ships `apps/server/dist` and `packages/db/dist`' (without scripts/ or src/). It says nothing about NestJS decorator metadata or why tsx cannot run production; that reason is C10.2's (and render.yaml per LIB-00265's banner). r1 listed this as non-blocking.",
+     "fix": "At line 266 cite the decorator-metadata reason to `C10.2`, keeping `LIB-00428` only for 'the production api image ships apps/server/dist'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.1', 'C09.12'] (ledger has ['C09.1', 'C09.8'])",
+    "Lines 24, 26-28, 30 correct: no-input approval workflow on the Production environment with required reviewers; forced command accepting only 'ping' and 'deploy <40-hex sha>'; env -i plus fixed list (SAFE_PATH); detached deploy; log directory mode 0700 under /var/log/keyflowos-deploy",
+    "Lines 38-50 correct: never DISABLE_SCHEDULERS / KF_DISABLE_SCHEDULERS (invoice overdue, booking reminders, recurring invoices/expenses); the five narrow flags exact; MEM-CLASS-BACKFILL dry-run default, --apply under D-254, idempotent 'data_class IS NULL', counts only; C09.12 item 5 (line 269) correct"
+   ],
+   "path": "docs/DEPLOY_RUNBOOK.md",
+   "sha256": "11e11cb783a45d12f481f95be1ed56ca6081db986893bf34a9a884658ef2d83a",
+   "bytes": 32423,
+   "sections": [
+    "C09.1",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00465",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      106,
+      113
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 106, 113: 'Flaky tests are treated as real defects and fixed or isolated immediately' | 'Covers unit/service tests (Vitest/Jest), API/controller integration tests, Prisma/DB tenant-isolation and migration invariants, web component/route checks, and deterministic proof-manifest verification.'",
+     "sourceText": "Unchanged since r1. 'A flaky test gets fixed or deleted,' not parked. Server categories are Vitest unit/controller/service, smoke, integration/e2e and test:ci (everything); web has Vitest unit/structural specs and 'Playwright e2e (not in CI)'; then proof manifests. No Jest, and no tenant-isolation / migration-invariant test layer.",
+     "fix": "At line 106 read 'fixed or deleted, not parked'; at line 113 read 'Server Vitest unit/controller/service, smoke and integration/e2e (test:ci runs all), web Vitest unit/structural specs and Playwright e2e (not in CI), and proof manifests'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      111,
+      112
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "lines 111, 112: 'guarded against `KF_PROOF_RESOURCE_TARGET_OVERRIDE` bypasses' | 'an **up-to-date compiled `dist/`** matching the tested commit SHA'",
+     "sourceText": "KF_PROOF_RESOURCE_TARGET_OVERRIDE is the name of the refused case (a 'URL whose query string overrides its connection target'), not a bypass guarded against. The dist/ rule is an mtime check under --skip-build: the runner 'refuses a `dist/` whose newest file is older than the newest' apps/server/src file; no SHA match. Exact-head also requires the runner to run the suites itself from the committed manifests directory. r1 listed the dist/ point as non-blocking; promoted because the row is re-drafted anyway.",
+     "fix": "At line 111 read 'refusing query-string target overrides (`?host=`, `?port=`, `?user=` ...; refusal code `KF_PROOF_RESOURCE_TARGET_OVERRIDE`)'; at line 112 read 'requires the runner to run the suites itself from the committed manifests on a clean tree; with --skip-build it refuses a dist/ older than the newest apps/server/src file'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.5'] (ledger has ['C09.5'])",
+    "Line 107 sequence.shuffle: true (unit config) and line 108 '0 skipped' pass criterion correct; admit-resources.mjs refuses non-local DATABASE_URL/DIRECT_URL/REDIS_URL (line 111 core claim correct)"
+   ],
+   "path": "docs/TESTING.md",
+   "sha256": "37a0fbd6b3964967a1be34871e398baa16382f5981a8775bfc9d324ac912f0ea",
+   "bytes": 8281,
+   "sections": [
+    "C09.5"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01127",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.4', 'C09.12'] (ledger has ['C09.4', 'C09.8'])",
+    "Wave A fix confirmed: line 91 now gives independent per-endpoint tallies ('For each probed endpoint ... per-UTC-day { good, total } tally ... STATE_FILE'); the old both-probes SLI is gone",
+    "Line 89 status 'Proposed baseline (99.5%) — the target number belongs to the owner', SLO_TARGET_PCT; line 90 99.5% per endpoint, rolling 30 UTC days (today - 29 days through today), 0.5% (~3h 36m / 30 days); lines 92-93 /api/healthz apiReachable:true and /readyz ok:true",
+    "Lines 95-96 alerting: availability_30d and error_budget_remaining printed for both; one SLO_BUDGET_EXHAUSTED per endpoint on healthy->exhausted with SLO_MIN_SAMPLES default 2, via SLACK_WEBHOOK_URL / ALERT_WEBHOOK_URL / ALERT_EMAIL, no re-page until recovery; FAIL_THRESHOLD 2 and exit codes 0/1/2 unchanged; line 97 non-goals exact",
+    "C09.12 item 4 (line 268) correct; truth class [TARGET]/[OPEN] fits a proposed owner-pending number"
+   ],
+   "path": "docs/ops/SLO.md",
+   "sha256": "dff477c4da8b1ba58e62e916aad80adf5d5074c64285efb9fdcb3a2b9cfe77fa",
+   "bytes": 2732,
+   "sections": [
+    "C09.4",
+    "C09.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 110 heading 'Local Proof Isolation & Exact-Head Receipts (`LIB-00465`)' carries no truth class; the other C09.5 heading carries [IMPLEMENTED]. Suggest [IMPLEMENTED].",
+  "Line 80 dates the SECURITY.md checklist '2026-06-25'. The checklist itself is undated; the date is the audit-log entry 'CODEOWNERS + SECURITY.md added', so it is a lower bound. 'Dependabot ... security updates' appears in the manual steps, not as an unchecked box.",
+  "Line 21 says deploy tooling 'lived' on a non-main branch; the banner says it 'lives on a branch `main` does not have' (present tense at the file's date)."
+ ],
+ "notes": [
+  "Re-review of C09-r4 (chapter sha dc66f69d17771e5ff163448ac12adedd15ab9458ad313e58b2fb0dd8e3585f2a, commit b6d26d194; unchanged at branch HEAD 4d8516454). Supersedes CL-REVIEW-20261209-C09-1-r1 / -C09-2-r1 (C09-r2, sha b0e194c5...), which were never delivered; they served only as a checklist of claims, and every verdict here comes from re-reading the current lines against the full source.",
+  "Wave A (MSG-Antigravity-20261209T060830Z-001) changed lines 3, 6, 19-21, 63, 72-80 and 88-97 of this batch pair. LIB-00275 and LIB-01127 now pass. LIB-00265's line 20 is fixed, but its line 21 env list was not touched. Every other r1 hold is unchanged in the text and still holds.",
+  "All 22 sources were fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152ba962119d680dd76f0050be0c6bda5bf with gh api (raw contents, read-only) and read in full. 22/22 sha256 and byte counts match the library register (LC-LIBRARY-v1) and the ledger. Every C09.13 row matches the ledger on path, bytes, sha12 and batch.",
+  "Rule applied: a finding is blocking when the chapter attributes to the source a fact, figure or detail the source lacks or contradicts. Imprecise wording that is still true of the source is non-blocking. This is stricter than r1 in four places: LIB-00266 line 127 and LIB-00462 line 166 (r1 PASS rows, now HOLD on one sentence each), and r1 non-blocking notes on LIB-00267, LIB-00428 and LIB-00465, which are now blocking inside rows that hold anyway. If the owner prefers the r1 standard, the two flipped rows can be passed by downgrading those findings; nothing else changes.",
+  "Ledger sections: for every row the patch sets sections to the current C09.13 value. The 7 C09-1 rows (00265, 00266, 00267, 00272, 00275, 00428, 01127) still carried the C09-r1 'C09.8' and now get 'C09.12'; the other 15 already matched. Cross-references are not counted as absorbing sections: LIB-00265/00428 at line 63 (C09.2) and LIB-00431 at line 20 (C09.1). Held rows keep disposition DRAFTED with corrected sections only.",
+  "Prior review: CL-REVIEW-20261209-C09-1-r1 (C09-r2): 1 PASS / 7 HOLD. This review: LIB-00275 and LIB-01127 move to PASS; LIB-00266 moves to HOLD (line 127)."
+ ]
+}

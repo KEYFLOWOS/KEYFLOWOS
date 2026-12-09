@@ -1,0 +1,323 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C09-2-r2",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T060830Z-001",
+ "batch": "ABSORB-C09-2",
+ "chapter": "C09-operations-security-and-audits.md",
+ "chapterRevision": "C09-r4",
+ "chapterSha256": "dc66f69d17771e5ff163448ac12adedd15ab9458ad313e58b2fb0dd8e3585f2a",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 14,
+  "PASS": 11,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00430",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.9', 'C09.12'] (ledger has ['C09.9', 'C09.12'])",
+    "Line 194: dated 2026-06-09, Kimi Code CLI; ~75% complete for 100% accounting control; scorecard 10 Strong / 9 Partial / 3 Missing (Fixed Assets, Payroll, Credit/Debit Notes) counted row by row; LedgerEntry Decimal(18,4), PostingService, CSV reconciliation ±0.01 / ±3 days / ≥0.5; gaps 5 High + 9 Medium = 14 and 9 Low bullets; 3-phase roadmap",
+    "Line 278 (C09.12 item 10): reports 'all in JSON/CSV/PDF' correct"
+   ],
+   "path": "docs/FINANCIAL_FLOW_AUDIT_REPORT.md",
+   "sha256": "2cd6900f8c00796ccb7c205d85098cd07759c15edd2bf7de60df0aee4b6ac0ab",
+   "bytes": 14122,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00431",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.8', 'C09.12'] (ledger has ['C09.8', 'C09.12'])",
+    "Line 162: 2026-08-09 13:33 UTC, 8394e9529c5e, from hotfix/tenant-security-2026-08 @ 4e1b64a (221 commits behind), 6 migrations after recording 0_baseline, 31 applied migrations (17 squashed names), 443 tables, 433 of 433 baseline tables present, 2,174 routes zero errors, / 200 in 175ms, conversation tables dropped (one smoke-test thread on a 555 number, already in key_inbox_threads), partial expression index checked with \\di",
+    "Line 163: no node on host, keyflowos-api-1, single-branch clone, pg_dump to /root/pre-deploy-<stamp>.sql with CREATE TABLE count check, tag swap not a full rollback, never pipe exit codes, 8394e952 deploy.sh docker commit fallback, single-tenant caveat; line 20 cross-reference and C09.12 item 6 (line 270) correct"
+   ],
+   "path": "docs/FORK_CLOSE_DEPLOY.md",
+   "sha256": "55e127f58d063a1547e79ac04ec7800a9943cb3896d3c7f1850bd1b9d127e11f",
+   "bytes": 9497,
+   "sections": [
+    "C09.8",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00433",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.9', 'C09.12'] (ledger has ['C09.9', 'C09.12'])",
+    "Line 189: 2026-05-15, Kimi Code CLI, 116 page routes, 13,292-line client.ts, ~500+ functions across 34 domains (Appendix A rows counted), kf_token in localStorage (XSS risk), no TanStack Query / react-hook-form / virtualized lists, TTD fallback, 'CSV only' export, no test files in audited directories",
+    "Line 278: 'Next.js 14+ (App Router)' correct"
+   ],
+   "path": "docs/FRONTEND_AUDIT_REPORT.md",
+   "sha256": "bba38f6e7716f74db8dd811327f57543b9acff4cd577c6ebac9908310e9e28a2",
+   "bytes": 23214,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00439",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.9', 'C09.12'] (ledger has ['C09.9', 'C09.12'])",
+    "Line 190: 2026-05-17, 47 numbered modules, 65+ controllers / 50+ routes / 180+ models, '~30 real features, but only ~18 are discoverable', Finance and Payments 9/10, Storefront/AI Copilot/CRM/Bookings/Connect 8/10, Time Tracking and Task Assignments 1/10, Communications/Growth Intelligence/Documents/Payments settings/Gamification 2/10, five redundancy problems (four dashboards, two calendars, two revenue views, three content tools, two project tools), 18 top-level items down from 35+"
+   ],
+   "path": "docs/KEYFLOWOS_FEATURE_AUDIT.md",
+   "sha256": "94e3862909e392c8d59c3832e09fa1342085de74087eac739cb97c9abfc0dda3",
+   "bytes": 32879,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00444",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.9', 'C09.12'] (ledger has ['C09.9', 'C09.12'])",
+    "Line 191: undated; Next.js 16 / React 19; 6 core + 34 feature modules (counted in §3); packages/db/src/middlewear candidate; passes 12A-12D (businessIntent stripped under whitelist, blank email/phone vs @IsEmail(), startTime @IsISO8601()); last line 'No source code ... were changed' contradicts 12B-12D (C09.12 item 9, line 274, correct)",
+    "Line 278: 'Next.js 16 App Router' correct"
+   ],
+   "path": "docs/KEYFLOWOS_REPO_AUDIT.md",
+   "sha256": "141d86bc0e734e1d88f899f8c5d80602888958446c81eb04a20b88ed7dc20970",
+   "bytes": 17308,
+   "sections": [
+    "C09.9",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00462",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      166
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 166: 'to `prisma/migrations-archive/ORPHAN_TABLES.sql` and `CLOSE_LOCAL_DRIFT.sql` (`LIB-00462` §4)'",
+     "sourceText": "'Everything was dumped **with data** to' prisma/migrations-archive/ORPHAN_TABLES.sql. CLOSE_LOCAL_DRIFT.sql is a separate cleanup script: 'One piece is **not yet applied**' — it removes the 'Test Payroll Clerk' org_assignments row and the dead contact-only columns. It is not an archive of the orphans. r1 listed this as non-blocking; held now under the every-claim rule (see notes).",
+     "fix": "At line 166 read 'dumped with data to `prisma/migrations-archive/ORPHAN_TABLES.sql` (restore verified); `CLOSE_LOCAL_DRIFT.sql` (not yet applied) removes the Test Payroll Clerk row and dead contact-only columns'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.8', 'C09.12'] (ledger has ['C09.8', 'C09.12'])",
+    "Line 166 otherwise correct: correction of 1f2bd678 (11 tables), 404 tables of DDL in 19 migrations, 1 table produced (P3018/42P01, 20250626 before 20251128), 433 = 430 models + 3 join tables, 29 never created, 0_baseline with CREATE EXTENSION vector and pgvector/pgvector:pg16, 10-agent audit (16/16 enums, 1641/1641 defaults, 179/179 uniques, 534/534 FKs), 11 tables + 1 column from c7ab974a, five held a row each",
+    "Line 167 correct: V1-83 / D-62 update 2026-11-03, post-merge step [4/4] and start-cloud-app.sh run migrate deploy + assert-contact-identity-uniques.sql, schema-sync-path.integration.test.ts and its lexical limit, never record 20261101000000 unless both *_live_key indexes exist; C09.12 item 6 (line 270) correct"
+   ],
+   "path": "docs/SCHEMA_DEPLOYMENT.md",
+   "sha256": "dcde8024a0cb025574bf79cbdc01a62297a4ad870a3ba0276b9b188ba383867f",
+   "bytes": 10045,
+   "sections": [
+    "C09.8",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00463",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.8'] (ledger has ['C09.8'])",
+    "Line 170: native-dast.yml on every PR to main + workflow_dispatch, no secret, per-run keys, loopback only; job 1 node --test native-dast.spec.mjs, job 2 compiled API on pgvector pg16 + Redis with real migrations, exact harness command; 401/403 and 401 cases (malformed, alg none, wrong key, expired, wrong audience, foreign issuer), 403 for non-member; 404/5xx/2xx/3xx/stack frame/Prisma marker fail; exit 0/1/2; workflow-integrity.spec.mjs",
+    "Line 171: V1-30 / D-22 / PRS-M08, hawkscan.yml workflow_dispatch only, continue-on-error, excludes /healthz/events and webhooks, vacuous green without HAWK_API_KEY, no OpenAPI spec, @nestjs/swagger and HAWK_TEST_JWT as follow-ups ([TARGET]); line 172 Vanta configuration-only ([TARGET])"
+   ],
+   "path": "docs/SECURITY_DAST_SETUP.md",
+   "sha256": "729b0517e1380888d2557ac0cefd546e8e3fb4c18f5951f5f0dbc96f312ab6ec",
+   "bytes": 8294,
+   "sections": [
+    "C09.8"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00466",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.9'] (ledger has ['C09.9'])",
+    "Line 188: 2026-05-12, Kimi Code CLI, 10 screens, no screenshots; Cockpit 52 (21 components in the render-order inventory), Commerce 64 (7 tabs, 5 banners), CRM 61, Bookings 63, Calendar 58* est., Settings 48 (not fully audited), KEY/AI 55 (8+ entry points), Storefront 55* est., public pages not audited; 6-layer chrome, 400-600px; 'Do not start visual redesign until Phase 2 (IA) is complete.'",
+    "'7 cross-cutting P0/P1 findings' supported: finding 4 is tagged P2 in its body, but the Priority Matrix lists 'Metric strips are inconsistent' under P1 (withdraws r1's non-blocking note)"
+   ],
+   "path": "docs/UIUX_AUDIT_REPORT.md",
+   "sha256": "f59c2bf967555819e019df15063eb6650ba6aac1720cf4f7633ab01ee8982616",
+   "bytes": 26717,
+   "sections": [
+    "C09.9"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00471",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      175
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "line 175: '`NotificationsModule` TDZ circular-import fix & resolving all 11 TS errors'",
+     "sourceText": "Unchanged since r1. §11 (Task #304) says the section-6 build errors 'have already been resolved by intervening feature work'. #304's own fixes were the NotificationsModule TDZ, 4 lint errors, 10 stale warnings and the REPL_SLUG/REPL_OWNER CORS block.",
+     "fix": "At line 175 read '#304 NotificationsModule TDZ fix, 4 lint errors and the REPL_SLUG/REPL_OWNER CORS block, confirming the 11 section-6 TS errors already resolved by intervening feature work'."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.8'] (ledger has ['C09.8'])",
+    "Line 175 otherwise correct: archive banner 2026-07-20 (L1), Task #174 2026-05-01, S3 adapter under core/object-storage, runtime-urls.ts, 62-var .env.example; #311 19 overrides, 51 -> 3; #312 Dockerfile --prod / prisma CLI fix; #321 NestJS 11.1.19, GHSA-36xv-jgw5-4q75; #322 Uppy removal, 0 high / 1 moderate"
+   ],
+   "path": "docs/archive/AUDIT_REPORT.md",
+   "sha256": "f2b0af98e7c269520b79d03040d9fd59ec8e8c90d6ea9677ab5c846432578618",
+   "bytes": 29305,
+   "sections": [
+    "C09.8"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00476",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.10', 'C09.12'] (ledger has ['C09.10', 'C09.12'])",
+    "Backlog holds 5 P0 + 14 P1 + 14 P2 = 33 items; every P-id cited on lines 217-220 maps to the stated task (P1-1/P1-2 rollbacks, P1-3 semantic indexing, P2-2 voice, P2-1 ingestUrl, P2-14 Copilot UI, P0-5, P1-12, P1-6..P1-8, P0-3, P0-4, P1-13, P1-9, P2-9, P2-10, P0-1, P2-3..P2-8, P1-10, P0-2, P1-4, P1-14, P1-5, P2-12, P2-11, P2-13); C09.12 item 7 (line 271) correct"
+   ],
+   "path": "docs/audits/KEY_AUDIT_BACKLOG.md",
+   "sha256": "d123e5415f4921bbb0e2dd90d2ff9768bf3bcec6b2992a0c1f47cc7822ec8cdb",
+   "bytes": 11104,
+   "sections": [
+    "C09.10",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00477",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.10', 'C09.12'] (ledger has ['C09.10', 'C09.12'])",
+    "Line 215: 2026-06-29, feat/key-phase-1-organ-maturation; backend ~7/10, features ~5/10, tests ~6/10, security/governance ~5/10; ~57 KeyCortex specs ~22%, 4 Key Inbox specs with no ingestion tests, ~27 Genome, 3 Command Center, 8 KeyAutonomy, 5 eval suites",
+    "Lines 216-220: KC 7 + KI 13 + BG 9 + KA 8 = 37 gaps, details (business-genesis.service.ts:448 'VERIFIED'/'ASSUMED', unsigned Meta webhooks, optional WhatsApp verification, unwired SafetyShell, log-only rollback, $executeRawUnsafe) correct; C09.12 items 7 and 10 correct"
+   ],
+   "path": "docs/audits/KEY_AUDIT_REPORT.md",
+   "sha256": "c76de19db8ce491efdaa308ad25b7d9889a24560fb53262db0eff00e3c657914",
+   "bytes": 17611,
+   "sections": [
+    "C09.10",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00478",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.10', 'C09.12'] (ledger has ['C09.10', 'C09.12'])",
+    "Line 223: 'architecture is not capability'; co-pilot, not safe unsupervised in customer-facing, financial or compliance-sensitive roles; cannot claim self-improvement; 90% completion without escalation and <1 escalation per critical decision unproven; role table 60-70 / 50-60 / 40-50 / 35-45 / 30-40 / 10-20%; 7 critical blockers; phases A 4-6w, B 6-8w, C 8-12w, D 12-18w"
+   ],
+   "path": "docs/audits/KEY_CAPABILITIES_ASSESSMENT.md",
+   "sha256": "b8980dcf9b7a103a8ab124f20773ca18874770210c5eae8fa78305caab99b177",
+   "bytes": 17703,
+   "sections": [
+    "C09.10",
+    "C09.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00479",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      224
+     ],
+     "code": "FIGURE_WRONG",
+     "chapterText": "line 224: '`LIB-00479` maps `173` role rows (noting its \"Today\" column includes broad aspirational AI mappings beyond audited SMB scope)'",
+     "sourceText": "Unchanged since r1. The 22 domain tables hold 185 role rows (19 R, 106 P, 50 N, 8 R/P, 1 P/R, 1 N/P), recounted row by row. The parenthetical is the chapter's own reading: the file makes no such note; its legend starts '| **R** | Replaceable — KEY can own the majority of routine work. |'.",
+     "fix": "At line 224 read '`LIB-00479` maps `185` role rows (19 R, 106 P, 50 N, 8 R/P, 1 P/R, 1 N/P)', and drop the 'aspirational' parenthetical or tag it `[INFERENCE]`."
+    }
+   ],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.10'] (ledger has ['C09.10'])",
+    "22 domain sections; R/P/N meanings and the 'Key Insight' digital/physical dividing line as used on line 224 correct"
+   ],
+   "path": "docs/audits/KEY_CURRENT_VS_TARGET.md",
+   "sha256": "d6350a7a9b3dce66cc4c2bf417d29b0f5c4f565be118541794efd7574c9f4329",
+   "bytes": 27201,
+   "sections": [
+    "C09.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00480",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152 (gh api contents, raw) and read in full; sha256 and bytes match the library register and the ledger",
+    "C09.13 row matches ledger path, bytes, sha12 and batch; sections ['C09.10', 'C09.12'] (ledger has ['C09.10', 'C09.12'])",
+    "Line 227: ~120k LOC across ai, key-cortex, key-autonomy; ≈7/10 vs ≈3/10",
+    "Lines 229-231: governance 5/5 (flow-orchestrator.ts:1766, ai-oversight.ts:321, ai-oversight-fails-closed.spec.ts); safetyShell.check() wired at key-action-executor.ts:31, rollback() unwired at safety-shell.service.ts:113 and refusing to report success; parameterized $executeRaw/$queryRaw at :42,88,138; six fail-open checks fixed in 4b74c873; consciousness 1617 L, one caller flow-orchestrator.ts:823, skipped on action verbs; ethics service injected only in consciousness; 282 tools / 389-case dispatch vs 207 capabilities, 4 bridged; 115/282 = 41%, 167 unnamed, handler-coverage-ratchet.spec.ts; knowledge-ingestion dormant; KEY_10_ROADMAP_v2.md contradicted three days later; doc credibility 4.5-5/5 vs 2-3/5",
+    "Line 220 '(later wired for check() per LIB-00480)' and C09.12 items 7 and 10 (lines 271, 278) correct"
+   ],
+   "path": "docs/audits/KEY_EFFECTIVENESS_RATING.md",
+   "sha256": "6fde1efda9c8bde9fcad6d5b66d7e7b043bc150c3e820fe1538293e7ca5589fb",
+   "bytes": 13207,
+   "sections": [
+    "C09.10",
+    "C09.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 185 calls every C09.9 item a 'dated point-in-time' audit; LIB-00444 is undated (line 191 says so).",
+  "Line 271 (C09.12 item 7) uses the ids KA-1/P0-2 and KA-5/P1-5; LIB-00480 says 'older audits calling it \"never invoked\" are stale' and 'Prior SQL-injection ... Fixed at HEAD' without naming the ids. The mapping is correct."
+ ],
+ "notes": [
+  "Re-review of C09-r4 (chapter sha dc66f69d17771e5ff163448ac12adedd15ab9458ad313e58b2fb0dd8e3585f2a, commit b6d26d194; unchanged at branch HEAD 4d8516454). Supersedes CL-REVIEW-20261209-C09-1-r1 / -C09-2-r1 (C09-r2, sha b0e194c5...), which were never delivered; they served only as a checklist of claims, and every verdict here comes from re-reading the current lines against the full source.",
+  "Wave A (MSG-Antigravity-20261209T060830Z-001) changed lines 3, 6, 19-21, 63, 72-80 and 88-97 of this batch pair. LIB-00275 and LIB-01127 now pass. LIB-00265's line 20 is fixed, but its line 21 env list was not touched. Every other r1 hold is unchanged in the text and still holds.",
+  "All 22 sources were fetched from KEYFLOWOS/KEYFLOWOS at 7e14a152ba962119d680dd76f0050be0c6bda5bf with gh api (raw contents, read-only) and read in full. 22/22 sha256 and byte counts match the library register (LC-LIBRARY-v1) and the ledger. Every C09.13 row matches the ledger on path, bytes, sha12 and batch.",
+  "Rule applied: a finding is blocking when the chapter attributes to the source a fact, figure or detail the source lacks or contradicts. Imprecise wording that is still true of the source is non-blocking. This is stricter than r1 in four places: LIB-00266 line 127 and LIB-00462 line 166 (r1 PASS rows, now HOLD on one sentence each), and r1 non-blocking notes on LIB-00267, LIB-00428 and LIB-00465, which are now blocking inside rows that hold anyway. If the owner prefers the r1 standard, the two flipped rows can be passed by downgrading those findings; nothing else changes.",
+  "Ledger sections: for every row the patch sets sections to the current C09.13 value. The 7 C09-1 rows (00265, 00266, 00267, 00272, 00275, 00428, 01127) still carried the C09-r1 'C09.8' and now get 'C09.12'; the other 15 already matched. Cross-references are not counted as absorbing sections: LIB-00265/00428 at line 63 (C09.2) and LIB-00431 at line 20 (C09.1). Held rows keep disposition DRAFTED with corrected sections only.",
+  "Prior review: CL-REVIEW-20261209-C09-2-r1 (C09-r2): 12 PASS / 2 HOLD. This review: LIB-00462 moves to HOLD (line 166); LIB-00471 and LIB-00479 still hold."
+ ]
+}
