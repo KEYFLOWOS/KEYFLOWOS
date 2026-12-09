@@ -88,21 +88,23 @@
    "segment",
    "refer",
    "maintain"
+  ],
+  "physical": [
+   "move",
+   "handle",
+   "assemble",
+   "install",
+   "repair",
+   "clean",
+   "care"
   ]
  },
- "proposedExtensions": {
+ "proposedExtensions": {},
+ "adopted": {
   "physical": {
-   "status": "PROPOSED_BY_CLAUDE_PENDING_REVIEW",
-   "verbs": [
-    "move",
-    "handle",
-    "assemble",
-    "install",
-    "repair",
-    "clean",
-    "care"
-   ],
-   "why": "the P003 list has no verbs for hands-on work; 'perform' alone hides what the human attestation must evidence"
+   "by": "LC-D16c after non-author review PASS",
+   "review": "MSG-Antigravity-20261209T001723Z-002",
+   "date": "2026-12-09"
   }
  }
 }
