@@ -1,0 +1,16 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D17-r1",
+ "alias": "LC-D17",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T01:50:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-08 21:47 America/Port_of_Spain",
+  "verbatim": "So this is a problem. When i talk throigg yiu i should have a closwrd feedback loop with chat and you"
+ },
+ "decision": {
+  "LC-D17_closed_loop": "Every OWNER_DIRECTIVE Claude relays is reported back to the owner with each addressee's actual answer. In a live session Claude fetches the peers' newest outbox snapshots and runs tools/relay_status.py before saying anything about a peer's progress, and schedules a check-back into the same chat after the addressee's next run. Claude never reports 'no answer' without having read the peer outbox. A directive past its deadline with no ACK fails relay_status.py (DIRECTIVE_UNANSWERED) and is raised to the owner."
+ }
+}
