@@ -6,7 +6,7 @@
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
    "sinceUtc": "2026-12-09T04:47:21Z",
-   "expiresUtc": "2026-12-09T12:21:13Z",
+   "expiresUtc": "2026-12-09T08:21:58Z",
    "token": 1
   },
   "D002": {
@@ -27,7 +27,7 @@
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
    "sinceUtc": "2026-12-09T04:47:21Z",
-   "expiresUtc": "2026-12-09T12:21:13Z",
+   "expiresUtc": "2026-12-09T08:21:58Z",
    "token": 1
   },
   "D107": {
@@ -46,7 +46,7 @@
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
    "sinceUtc": "2026-12-09T04:59:17Z",
-   "expiresUtc": "2026-12-09T12:21:13Z",
+   "expiresUtc": "2026-12-09T08:21:58Z",
    "token": 1
   }
  },
