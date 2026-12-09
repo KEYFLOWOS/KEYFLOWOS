@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.owner-queue-closed.v1",
+ "rule": "Close a DECISION_NEEDED here only when an existing decision or a verifiable event answers it; never to make the queue look empty.",
+ "closed": [
+  {
+   "messageId": "MSG-Claude-20261208T044900Z-003",
+   "reason": "answered by the owner's D6 re-admission ruling and ratification R001",
+   "evidence": "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json"
+  },
+  {
+   "messageId": "MSG-Claude-20261208T084700Z-004",
+   "reason": "resolved by events: the scheduled run pushes to atlas-coordination again",
+   "evidence": "commits d239cef75, cead32b84 by the scheduled run"
+  },
+  {
+   "messageId": "MSG-Claude-20261208T154100Z-002",
+   "reason": "answered by D8 (rebuild the blind set; calibration restarts)",
+   "evidence": "decisions/CL-OWNER-DECISION-20261208-D8-r1.json"
+  },
+  {
+   "messageId": "MSG-Claude-20261208T184100Z-002",
+   "reason": "answered by D8 (law's own text governs a legal-gate PASS; blind set rebuilt)",
+   "evidence": "decisions/CL-OWNER-DECISION-20261208-D8-r1.json"
+  },
+  {
+   "messageId": "MSG-Claude-20261208T224100Z-008",
+   "reason": "answered by LC-D13d (summary limit raised to 1,500)",
+   "evidence": "decisions/CL-OWNER-DECISION-20261208-D13-r1.json"
+  }
+ ]
+}

@@ -60,7 +60,7 @@ enf_path = J("decisions", "ENFORCEMENT.json")
 enf = (json.load(open(enf_path)).get("entries") or {}) if os.path.exists(enf_path) else {}
 for f in sorted(glob.glob(J("decisions", "*.json"))):
     name = os.path.basename(f)[:-5]
-    if name == "ENFORCEMENT":
+    if name in ("ENFORCEMENT", "OWNER-QUEUE-CLOSED"):
         continue
     x = enf.get(name)
     if not x:
@@ -113,6 +113,11 @@ for f in sorted(glob.glob(J("messages", "*.json"))):
         errs.append(f"DIRECTIVE_UNANSWERED {m['messageId']} by {missing} (deadline {m['deadlineUtc']})")
     elif missing:
         warns.append(f"DIRECTIVE_OPEN {m['messageId']} awaiting {missing} until {m['deadlineUtc']}")
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from owner_queue import open_questions
+for q in open_questions()[0]:
+    warns.append(f"OWNER_QUESTION_OPEN {q['messageId']} from {q['from']}: put it to the owner in the next live session (LC-D16d)")
 
 for w in warns:
     print("WARN", w)

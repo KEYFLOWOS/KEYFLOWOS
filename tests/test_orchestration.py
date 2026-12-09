@@ -296,6 +296,22 @@ def t_decision_no_code(d):
     return rc != 0 and "DECISION_WITHOUT_ENFORCEMENT" in out, "DECISION_WITHOUT_ENFORCEMENT raised"
 
 
+@case("Admission of a baseline record (a duplicate): rejected in replay")
+def t_baseline_dup(d):
+    b = manifest(d)["baseline"]["ids"]["canonical"][0]
+    add_ledger(d, "CG-ADMIT-TEST-A988-r1.json", {"workerName": "ChatGPT", "admitted": [entry(b, "Antigravity", "ChatGPT")]})
+    return "BASELINE_DUPLICATE" in replay_errors(d), "BASELINE_DUPLICATE raised"
+
+
+@case("Control: depth certification of a baseline record by a non-author is accepted")
+def t_baseline_depth(d):
+    b = manifest(d)["baseline"]["ids"]["canonical"][0]
+    add_ledger(d, "CG-DEPTH-TEST-A987-r1.json", {"workerName": "ChatGPT", "depthCertified": [
+        {"id": b, "authorWorker": "Claude", "depthCheck": "DEPTH_OK", "keys": {"depthReview": {"worker": "ChatGPT", "result": "PASS"}}}]})
+    out = replay_errors(d)
+    return "DEPTH_OF_UNADMITTED" not in out and "ERROR" not in out, out.strip()[-80:]
+
+
 @case("Depth certified by its own author: rejected in replay")
 def t_depth_self(d):
     x = admitted_ids(d)[0]

@@ -29,6 +29,10 @@ def replay(man):
     reversed_ever = {}
     ratified = set((man.get("ratifiedReadmissions") or {}).get("ids") or [])
     count = base["combined"]
+    bids = base.get("ids") or {}
+    baseline_ids = set(bids.get("canonical") or []) | set(bids.get("globalResolution") or [])
+    if base.get("idsAvailable") and len(baseline_ids) != base["combined"]:
+        errors.append(f"BASELINE_IDS_DISAGREE: {len(baseline_ids)} ids vs combined {base['combined']}")
     for i, ent in enumerate(man["order"]):
         raw = open(P("ledgers", ent["file"]), "rb").read()
         got = sha(raw)
@@ -48,6 +52,9 @@ def replay(man):
             continue
         if dup_in:
             errors.append(f"DOUBLE_ADMISSION {ent['file']}: {dup_in[:5]}")
+        base_dup = [x for x in adm if x in baseline_ids]
+        if base_dup:
+            errors.append(f"BASELINE_DUPLICATE {ent['file']}: {base_dup[:5]} are baseline records (LC-D16a)")
         missing = [x for x in rev if x not in admitted]
         if missing:
             errors.append(f"REVERSAL_OF_UNADMITTED {ent['file']}: {missing[:5]}")
@@ -70,7 +77,7 @@ def replay(man):
         for x in d.get("depthCertified") or []:
             author = x.get("authorWorker")
             rv = ((x.get("keys") or {}).get("depthReview") or {})
-            if x["id"] not in admitted:
+            if x["id"] not in admitted and x["id"] not in baseline_ids:
                 errors.append(f"DEPTH_OF_UNADMITTED {ent['file']}: {x['id']}")
             elif not author or rv.get("result") != "PASS" or not rv.get("worker"):
                 errors.append(f"DEPTH_WITHOUT_REVIEW {ent['file']}: {x['id']}")
@@ -120,7 +127,7 @@ def build():
         "v1_depthCertified": {"standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
                               "covered": len(depth), "denominator": v1d, "percent": round(100 * len(depth) / v1d, 4),
                               "admittedDepthPending": count - len(depth),
-                              "note": "the 134 baseline records carry no IDs and stay depth-pending until re-recorded"},
+                              "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"},
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],

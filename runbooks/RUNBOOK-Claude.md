@@ -80,3 +80,8 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 3. Build the source-backed half with `tools/onet_facts.py` (tasks, ratings, DWAs, skills, knowledge, software, SRCX extract); write only the judgement half yourself (duty groups, journey with decisions, operations, states, scenarios, records, measures, TT note). Never type a rating or element from memory. Worked examples: `authoring/author_cl_deep_hha.py`.
 4. `python3 -I tools/depth_check.py <payload>` must print DEPTH_OK (it replays every scenario). Upload payload, SRCX and receipts, read back, send one REVIEW_REQUEST, set the claim to SENT_FOR_REVIEW.
 5. Budget: at least one depth dossier per run while the pilot list has unclaimed codes; then continue with the rest of O*NET 31.0 in code order.
+
+## LC-D16: owner questions and baseline records
+
+- **Questions.** Send `DECISION_NEEDED` to Owner and carry on; never decide for the owner. In a live session with the owner, run `python3 tools/owner_queue.py` first and put every open question to the owner as choices; record each answer as a decision with `answers` and its enforcing code.
+- **Baseline.** The 134 baseline IDs are in the manifest: never admit one again (replay rejects it). Baseline jobs earn depth through a re-authored deep dossier and a non-author depth review recorded as `depthCertified`; they count once.

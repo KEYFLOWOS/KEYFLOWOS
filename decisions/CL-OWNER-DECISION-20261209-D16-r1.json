@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D16-r1",
+ "alias": "LC-D16",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T00:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [
+  "MSG-Claude-20261208T224100Z-007"
+ ],
+ "ownerAnswer": {
+  "time": "2026-12-08 20:02-20:05 America/Port_of_Spain",
+  "verbatim": "Yes turn off for now also make sure i can answwer all the questions here",
+  "choices": {
+   "baselineIds": "Yes, add the IDs (Recommended)",
+   "baselineDepth": "Re-author them deep (Recommended)",
+   "physicalVerbs": "Wait for peer review",
+   "questionFlow": "Here, every live session (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D16a_baseline_ids": "The 131 baseline O*NET IDs and 3 global-resolution IDs, taken from ChatGPT's receipt CG-ONET-20261206-B022-r1 (uniqueIds, globalResolutionCompletedDraftIds), are stored in ledgers/MANIFEST.json. Replay rejects any later admission of a baseline ID (BASELINE_DUPLICATE). Counts do not change.",
+  "LC-D16b_baseline_depth": "Baseline records earn depth like every other record: a re-authored deep dossier and a non-author depth review, recorded as depthCertified. It counts once in the depth headline and adds nothing to breadth. The 12 pilot jobs among them stay in the pilot depth order.",
+  "LC-D16c_physical_verbs": "The physical verb extension (move, handle, assemble, install, repair, clean, care) stays usable but PROPOSED until ChatGPT or Antigravity reviews it.",
+  "LC-D16d_question_flow": "Every open owner question (DECISION_NEEDED from any worker, not answered by a decision or closed with evidence) is put to the owner as choices at the start of each live session with Claude; the answer is recorded with its enforcing code. tools/owner_queue.py lists the queue; CI warns OWNER_QUESTION_OPEN; decisions list the questions they answer in `answers`.",
+  "LC-D16e_housekeeping": "The old scheduled task 'Queue check-in: M159 then the next waves' (failing since late November) is turned off."
+ }
+}

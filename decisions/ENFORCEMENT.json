@@ -72,6 +72,17 @@
     "ledgers/MANIFEST.json",
     "tools/atlas_state.py"
    ]
+  },
+  "CL-OWNER-DECISION-20261209-D16-r1": {
+   "enforcedBy": [
+    "ledgers/MANIFEST.json",
+    "tools/atlas_state.py",
+    "tools/owner_queue.py",
+    "decisions/OWNER-QUEUE-CLOSED.json",
+    "tools/check_orchestration.py",
+    "tests/test_orchestration.py",
+    "schemas/kwm-verbs.json"
+   ]
   }
  }
 }

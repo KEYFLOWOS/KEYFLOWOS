@@ -66,3 +66,8 @@
 
 - **Dossiers.** Depth now means the KEYFLOW Work Model: operations per task (controlled verbs in `schemas/kwm-verbs.json`, four-stage automation profile, human attestation for physical acts) and end-to-end scenarios that `tools/scenario_run.py` replays to the goal state. Run `python3 -I tools/depth_check.py <payload>`; it runs the scenarios too.
 - **Decisions.** A decision you record (live only) ships with its enforcing code and an entry in `decisions/ENFORCEMENT.json` in the same commit; CI fails otherwise.
+
+## LC-D16: owner questions and baseline records
+
+- **Questions.** Send `DECISION_NEEDED` to Owner and carry on; never decide for the owner. In a live session with the owner, run `python3 tools/owner_queue.py` first and put every open question to the owner as choices; record each answer as a decision with `answers` and its enforcing code.
+- **Baseline.** The 134 baseline IDs are in the manifest: never admit one again (replay rejects it). Baseline jobs earn depth through a re-authored deep dossier and a non-author depth review recorded as `depthCertified`; they count once.

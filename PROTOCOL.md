@@ -247,3 +247,9 @@ Atlas expansion 40%, independent review and correction 25%, Med Domain research 
 2. Where no code can enforce it, the entry says `principleOnly` and why.
 3. `tools/check_orchestration.py` fails CI for a decision file without an entry, or with an entry naming a missing file.
 4. The same habit applies to discussions with the owner: when a conversation settles how work should be done, the worker in that chat turns it into a decision with its enforcing code before ending the session.
+
+## 17. The owner's question queue (owner decision LC-D16d)
+
+1. Unattended runs never decide for the owner; they send `DECISION_NEEDED` to Owner.
+2. `tools/owner_queue.py` lists every such question that no decision answers (a decision names the questions it settles in `answers`) and that `decisions/OWNER-QUEUE-CLOSED.json` has not closed with evidence. CI warns `OWNER_QUESTION_OPEN` for each.
+3. Every live session with the owner starts by putting the open queue to the owner as choices, and records each answer as a decision with its enforcing code (section 16).
