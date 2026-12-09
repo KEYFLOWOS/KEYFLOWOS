@@ -53,30 +53,26 @@
   {
    "code": "29-1141.00",
    "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D1xx",
-   "until": "2026-12-09T07:00:00Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D102-r1",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "31-1122.00",
    "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D1xx",
-   "until": "2026-12-09T07:00:00Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D102-r1",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "31-1131.00",
    "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D1xx",
-   "until": "2026-12-09T07:00:00Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D102-r1",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "29-2061.00",
    "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D1xx",
-   "until": "2026-12-09T07:00:00Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D102-r1",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "49-9021.00",

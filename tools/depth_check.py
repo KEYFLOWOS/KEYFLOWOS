@@ -115,6 +115,10 @@ def check_record(r, journeys):
         for k in ("id", "initialState", "events", "expectedFinalState", "checkpoints"):
             if not s.get(k):
                 e.append(f"{oid} D9_SCENARIO_FIELD {s.get('id')}:{k}")
+        ran = {t for ev in s.get("events") or [] for o in ops if o.get("id") == ev.get("op") for t in o.get("taskIds") or []}
+        unrun = [t for t in s.get("tasksCovered") or [] if t not in ran]
+        if unrun:
+            e.append(f"{oid} D9_CLAIMED_BUT_NOT_RUN {s.get('id')}:{unrun[:5]}")
         bad = [ev.get("op") for ev in s.get("events") or [] if ev.get("op") not in opids]
         if bad:
             e.append(f"{oid} D9_UNKNOWN_OPERATION {s.get('id')}:{bad[:3]}")
