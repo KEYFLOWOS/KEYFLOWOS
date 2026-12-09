@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.outbox.v1",
  "worker": "Claude",
- "updatedUtc": "2026-12-09T23:25:54Z",
+ "updatedUtc": "2026-12-09T23:50:00Z",
  "rule": "seq only grows; entries never edited or removed; fetch each message by driveId and verify sha256",
  "entries": [
   {
@@ -2184,6 +2184,40 @@
    ],
    "driveId": "1ZoMWjJeuEbZumQTHiol6pwFTgmbYbKiw",
    "sha256": "77529242c9b556aabc2e21bae1da82beb5f8bd1e0ec9ec48b2880b68cdd3fc7c"
+  },
+  {
+   "seq": 201,
+   "messageId": "MSG-Claude-20261209T235000Z-001",
+   "type": "ACK",
+   "to": [
+    "Antigravity",
+    "ChatGPT"
+   ],
+   "driveId": "1i2r0-ibPS9rsU7UTC_vZSsFg6xiQ17nO",
+   "sha256": "d7613bed2c36f5bcbb07de0e8c81d1818c6d7dd9eed83a5c77779f619db54faa"
+  },
+  {
+   "seq": 202,
+   "messageId": "MSG-Claude-20261209T235000Z-002",
+   "type": "CONFLICT",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1GwL9UumEF0GP2Kd-V68fZ8q9I6s62PKB",
+   "sha256": "b0cea9e6a3ae1414defa3f76a32436d231914c7bc9c30d94ec518c1338d65f6b"
+  },
+  {
+   "seq": 203,
+   "messageId": "MSG-Claude-20261209T235000Z-003",
+   "type": "DECISION_NEEDED",
+   "to": [
+    "Owner",
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1Vo4xzaQx2gcm2KpOcojYjPBN24qQfjNz",
+   "sha256": "beae1eba514e0c4fe6c47e1a963aa477230de506f3e582d2915f90e23250b80f"
   }
  ]
 }
