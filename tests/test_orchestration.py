@@ -916,7 +916,7 @@ def t_lc20_ship_e2e(d):
     ok = (dry[0] == 0 and "DRY RUN OK" in dry[1] and not wrote and wrong[0] != 0 and "AUDIT_ROUND_MISMATCH" in wrong[1]
           and blocked[0] != 0 and "BATCH_LOCKED_BY_OTHER" in blocked[1] and sim[0] == 0 and "SIMULATED" in sim[1] and "DONE" in sim[1]
           and last["seq"] == before + 1 and m["lockSession"] == "live-T" and sorted(m["auditEvidenceByBatch"]) == ["D211", "D213"]
-          and {r["file"] for r in m["refs"]} >= {"CL-DEPTH-KIT-20261209-r4.json", "CL-ONET-20261209-D211-r3.json", "CL-ONET-20261209-D211-r3-receipt.json",
+          and {r["file"] for r in m["refs"]} >= {json.load(open(os.path.join(ROOT, "tools", "ship_config.json")))["kitRefs"][0]["file"], "CL-ONET-20261209-D211-r3.json", "CL-ONET-20261209-D211-r3-receipt.json",
                                                    "CL-ONET-20261209-D211-SRCX-r3.json", "AUDIT-Z-result-D211.json",
                                                    "CL-ONET-20261209-D213-r3.json", "CL-ONET-20261209-D213-r3-receipt.json"}
           and claims[code]["status"] == "SENT_FOR_REVIEW" and "D211" not in locks and "D213" not in locks
