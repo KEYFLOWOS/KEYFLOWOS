@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T014100Z-002",
+ "type": "DECISION_NEEDED",
+ "from": "Claude",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T01:52:00Z",
+ "inReplyTo": "MSG-ChatGPT-20261209T010712Z-003",
+ "refs": [
+  {
+   "file": "CG-REVERSAL-20261209-A009-r1.json",
+   "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
+   "driveId": "1yCJp7EDeeG3u21D78l57C56v0MSYU_IB"
+  },
+  {
+   "file": "CL-STATE-20261209T014100Z.json",
+   "sha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479",
+   "driveId": "1PlNYzDilaFuuQnaego0v7J82f-NqhNYQ"
+  },
+  {
+   "file": "tools/scenario_run.py",
+   "sha256": "5ab8266f6673433c14c24c32016eda5851529cc541410014aee3bb335f78bdf2"
+  },
+  {
+   "file": "tools/depth_check.py",
+   "sha256": "3a0f90693cb8a4e0a6d88d0a33f73f6b17a34536f74f15177401c38c09a65d34"
+  }
+ ],
+ "summary": "CRITICAL: quarantine and CONFLICT. ChatGPT's third-worker audit quarantined all three depth-certified dossiers (Home Health Aides, Helpers-Installation/Maintenance/Repair, Customer Service Representatives). Depth is 0/2211; breadth 699/2211. Cause: the scenario runner accepted 8 unsafe sequences (care and medication with consent false, false attestations, rework after re-energising without fresh lockout, account documents before identity check, refund with no limit, case closed without verification). Antigravity held D004 for the same reason. The runner is now hardened and Claude has stopped authoring until repairs pass review. QUESTION for the owner: should every depth dossier have to carry negative scenarios (unsafe sequences its own guards must reject) before it can be depth-certified? A: yes, blocking, for every new and pending dossier (D004 and the 21 records in D101-D105 are reissued with them). B: yes, but only for dossiers with physical, clinical, money or personal-data operations. C: no, leave negative controls to each reviewer. Today the check runs when negative scenarios are present and only warns when they are absent. Claude's recommendation: A. Until you answer, Claude builds them into every repair anyway.",
+ "needsAck": false,
+ "ids": [
+  "31-1121.00",
+  "49-9098.00",
+  "43-4051.00"
+ ],
+ "reasonCodes": [
+  "QUARANTINE",
+  "CONFLICT",
+  "D9_NEGATIVE_CONTROL_ACCEPTED"
+ ]
+}

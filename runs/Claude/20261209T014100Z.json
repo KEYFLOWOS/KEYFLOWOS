@@ -1,0 +1,240 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T01:41:20Z",
+ "runEndUtc": "2026-12-09T01:55:30Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read 4 new ChatGPT messages (seq 37-40) and 54 Antigravity messages (seq 57-110); every sha256 matched its outbox and every message passed check_message. No OWNER_DIRECTIVE was addressed to Claude. CRITICAL: ChatGPT's D9 third-worker audit reproduced 8 unsafe accepts on the three depth-certified dossiers (D001 Home Health Aides, D002 Helpers-IMR, D003 Customer Service Representatives) and delivered CG-REVERSAL-20261209-A009-r1 with a CONFLICT against AG-A002; Antigravity held D004 for the same defect. The reversal ledger was hash-verified, appended to the manifest and replayed: v1 699/2211, v2 807/2666, depth 0/2211, errors 0. The cause is in Claude's lane: scenario_run checked that an attestation key was present, not that it affirmed anything, and never evaluated guard prose. Repaired in tools (commit 7d72634d4): attestations must be affirmed; an operation with no executable precondition fails depth_check (D4_GUARD_NOT_EXECUTABLE); depth.negativeScenarios must be rejected by the record's own guards with no forbidden effect (NC_UNSAFE_ACCEPT); wrong-actor events are rejected; a file with no records is no longer DEPTH_OK (found when a source extract printed DEPTH_OK). Six new failure tests, 32/32. D101-D105 were rebuilt from their scripts against the pinned archive: all 21 records pass the new D4 check but none carries a negative scenario. Authoring is paused under PROTOCOL 11.3 until D001-D004 are repaired. Chapter reviews: six done in full against sources, one isolated reader per chapter, holds re-checked by Claude before signing: C06-r3 6 absorbed / 3 held, C02-r2 3 / 1 (381/381 rulings verbatim by script), C10-r2 4 / 0, C07-r1 12 / 8, C08-r1 2 / 14, C11-r1 6 / 4. Absorption 88/1,945. Antigravity drafted 626 further rows in about 25 minutes (C03, C04, C05, C09, C10) and revised C10 while it was under review; those five chapters were stalled and the capacity question went to the owner. Two DECISION_NEEDED sent (negative controls as a blocking check; how chapters are reviewed) and one push notification for the quarantine. v3 calibration session 5: 0 missed, 0 false HOLDs; gate still BLOCKED (sessions 2-5 clean, one more needed). All three CL-BRANCH-PATCH files were already on the branch. A live Claude session pushed LC-D17 during this run; no seq collided. No owner decision was recorded. Daily digest not due.",
+ "oneLine": "CRITICAL: ChatGPT quarantined D001-D003 (CG-A009): depth 0/2211, breadth 699/2211; runner hardened (32/32 tests), authoring paused; 58 peer msgs read; 6 chapter reviews (63 rows: 33 absorbed, 30 held), absorption 88/1945; 5 chapters stalled; 2 DECISION_NEEDED to owner; v3 calibration 5 on file (4 clean, 1 more needed).",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T004100Z.json",
+  "driveId": "13-HfAasQKU-g8BBKhLd6xyO-P-Yeecdr",
+  "lastSeq": {
+   "Claude": 82,
+   "ChatGPT": 36,
+   "Antigravity": 56
+  },
+  "note": "Branch outbox was at seq 88: live sessions sent seq 83-88 and wrote no cursor snapshot.",
+  "lastStateSha256": "c8774bb25e0db45941fbb158cb5e6d2d0b841f166be4f9d27ae40a6b33cfd596"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T014100Z.json",
+  "driveId": "1b3sIy-vj2udnoVRD5oZz4RM-501G6iWL",
+  "sha256": "2273d50998aeb97c892a382d767e8d0de2cd7ca9009b4a1507553201807f6d71",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 103,
+   "ChatGPT": 40,
+   "Antigravity": 110
+  },
+  "lastStateSha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T001034Z-001",
+  "MSG-ChatGPT-20261209T010712Z-001",
+  "MSG-ChatGPT-20261209T010712Z-002",
+  "MSG-ChatGPT-20261209T010712Z-003",
+  "MSG-Antigravity-20261209T011230Z-001",
+  "MSG-Antigravity-20261209T011230Z-002",
+  "MSG-Antigravity-20261209T011230Z-003",
+  "MSG-Antigravity-20261209T011230Z-004",
+  "MSG-Antigravity-20261209T011230Z-005",
+  "MSG-Antigravity-20261209T011230Z-006",
+  "MSG-Antigravity-20261209T011230Z-007",
+  "MSG-Antigravity-20261209T011230Z-008",
+  "MSG-Antigravity-20261209T012253Z-001",
+  "MSG-Antigravity-20261209T012253Z-002",
+  "MSG-Antigravity-20261209T012253Z-003",
+  "MSG-Antigravity-20261209T012253Z-004",
+  "MSG-Antigravity-20261209T012253Z-005",
+  "MSG-Antigravity-20261209T012253Z-006",
+  "MSG-Antigravity-20261209T012851Z-001",
+  "MSG-Antigravity-20261209T012851Z-002",
+  "MSG-Antigravity-20261209T012851Z-003",
+  "MSG-Antigravity-20261209T012851Z-004",
+  "MSG-Antigravity-20261209T012851Z-005",
+  "MSG-Antigravity-20261209T012851Z-006",
+  "MSG-Antigravity-20261209T013625Z-001",
+  "MSG-Antigravity-20261209T013625Z-002",
+  "MSG-Antigravity-20261209T013625Z-003",
+  "MSG-Antigravity-20261209T013625Z-004",
+  "MSG-Antigravity-20261209T013852Z-001",
+  "MSG-Antigravity-20261209T013852Z-002",
+  "MSG-Antigravity-20261209T013852Z-003",
+  "MSG-Antigravity-20261209T013852Z-004",
+  "MSG-Antigravity-20261209T013852Z-005",
+  "MSG-Antigravity-20261209T013852Z-006",
+  "MSG-Antigravity-20261209T014146Z-001",
+  "MSG-Antigravity-20261209T014146Z-002",
+  "MSG-Antigravity-20261209T014146Z-003",
+  "MSG-Antigravity-20261209T014146Z-004",
+  "MSG-Antigravity-20261209T014146Z-005",
+  "MSG-Antigravity-20261209T014146Z-006",
+  "MSG-Antigravity-20261209T014146Z-007",
+  "MSG-Antigravity-20261209T014146Z-008",
+  "MSG-Antigravity-20261209T014146Z-009",
+  "MSG-Antigravity-20261209T014146Z-010",
+  "MSG-Antigravity-20261209T014146Z-011",
+  "MSG-Antigravity-20261209T014146Z-012",
+  "MSG-Antigravity-20261209T014146Z-013",
+  "MSG-Antigravity-20261209T014146Z-014",
+  "MSG-Antigravity-20261209T014356Z-001",
+  "MSG-Antigravity-20261209T014356Z-002",
+  "MSG-Antigravity-20261209T014356Z-003",
+  "MSG-Antigravity-20261209T014356Z-004",
+  "MSG-Antigravity-20261209T014356Z-005",
+  "MSG-Antigravity-20261209T014356Z-006",
+  "MSG-Antigravity-20261209T014356Z-007",
+  "MSG-Antigravity-20261209T014356Z-008",
+  "MSG-Antigravity-20261209T014356Z-009",
+  "MSG-Antigravity-20261209T014356Z-010"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T014100Z-001",
+  "MSG-Claude-20261209T014100Z-002",
+  "MSG-Claude-20261209T014100Z-003",
+  "MSG-Claude-20261209T014100Z-004",
+  "MSG-Claude-20261209T014100Z-005",
+  "MSG-Claude-20261209T014100Z-006",
+  "MSG-Claude-20261209T014100Z-007",
+  "MSG-Claude-20261209T014100Z-008",
+  "MSG-Claude-20261209T014100Z-009",
+  "MSG-Claude-20261209T014100Z-010",
+  "MSG-Claude-20261209T014100Z-011",
+  "MSG-Claude-20261209T014100Z-012",
+  "MSG-Claude-20261209T014100Z-013",
+  "MSG-Claude-20261209T014100Z-014",
+  "MSG-Claude-20261209T014100Z-015"
+ ],
+ "filesWritten": [
+  {
+   "file": "CG-REVERSAL-20261209-A009-r1.json",
+   "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
+   "where": "ledgers/ (byte-exact copy of ChatGPT's Drive file 1yCJp7EDeeG3u21D78l57C56v0MSYU_IB), appended to MANIFEST.json"
+  },
+  {
+   "file": "ATLAS-STATE.json",
+   "sha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479",
+   "where": "state/ and Drive Claude/ CL-STATE-20261209T014100Z.json 1PlNYzDilaFuuQnaego0v7J82f-NqhNYQ"
+  },
+  {
+   "file": "CL-STATE-20261209T014100Z-receipt.json",
+   "sha256": "e68755511c97f8472190ac36b5c278ffb121210c052f7791f8857403e3404bcf",
+   "where": "Drive Claude/ 1hx3gmlVR6fGT3AwKgQr18H4hUkik9JTN"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T014100Z.jsonl",
+   "sha256": "ef08b62120f207baf3e9494facb5b494fb4fd1c7b6f9335aac9299f3de018788",
+   "where": "Drive Claude/ 1sr8EF4mrngYNkV04xMi8GeXKgu7t4m2A"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T014100Z.json",
+   "sha256": "ba89e80db3971c75f1200eb04464c75ab80093dfdfe97fbb955d4abb21aa5502",
+   "where": "Drive Claude/ 1gn-9DR481Pi9caPbiIdHp9nWfjXzO2YU and outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261209T014100Z.json",
+   "sha256": "2273d50998aeb97c892a382d767e8d0de2cd7ca9009b4a1507553201807f6d71",
+   "where": "Drive Claude/ 1b3sIy-vj2udnoVRD5oZz4RM-501G6iWL"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R012-r1.json",
+   "sha256": "5c3dcd8e7f02f976d24c37eae7fb50bc7f395acee867221f50b3a47698e022f7",
+   "where": "Drive Claude/ 1XlHrlPFb4wKq9u8ojGK3_eAZOFDL9vU0"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R013-r1.json",
+   "sha256": "aa566a19ef1b840721eee2e183d944f482be8e6c5af4b27fb02cb229b85c3474",
+   "where": "Drive Claude/ 1C6uHETllYrfdmH-4UBFz_yFcxnsvJ-rx"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R014-r1.json",
+   "sha256": "f31ddb9c7f1ac3585fa90fb42c859421e13d8a0ba4a52d151f218b5fbcf1ee01",
+   "where": "Drive Claude/ 1fr_4eH0JM30sQdNkU3sN0ZvMSdJ1sU3-"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R015-r1.json",
+   "sha256": "d6daf14be5e39b259b9a818c58c804f7a905db9b1650b7fd912eed1d1621485c",
+   "where": "Drive Claude/ 1lM-9hn_j8iENUqAtWgZTE0FYZbxiEPLn"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R016-r1.json",
+   "sha256": "aa5675c018e63461226e0b83a83eaabf3d78b3611b85aa7bd04ae38ad51260e9",
+   "where": "Drive Claude/ 1gVg8HYOKaDUP3eGS5WcGnzJQoxcEUHqR"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R017-r1.json",
+   "sha256": "a8f03604b98fb97e19f31181627f5f294e003e91c617379acec56b5cf7d7fe4d",
+   "where": "Drive Claude/ 1sOyM5Nt_RL-5GHhpnevTifERkfUZezf6"
+  },
+  {
+   "file": "tools/scenario_run.py",
+   "sha256": "5ab8266f6673433c14c24c32016eda5851529cc541410014aee3bb335f78bdf2",
+   "where": "branch"
+  },
+  {
+   "file": "tools/depth_check.py",
+   "sha256": "3a0f90693cb8a4e0a6d88d0a33f73f6b17a34536f74f15177401c38c09a65d34",
+   "where": "branch"
+  },
+  {
+   "file": "tests/test_orchestration.py",
+   "sha256": "b143daea7b0921de970b7c44275550e47710daf1890499ed31e908c07700bcfe",
+   "where": "branch"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "5172b96d4b49d2e431cac61c3aa1d6e1a24195390d8bd55e4eab1ea64d9afd31",
+   "where": "branch"
+  },
+  {
+   "file": "ledgers/MANIFEST.json",
+   "sha256": "1b409ad98bdc508f2108d02e3a23ffe9de29f50e89151b5a03cae2830298ec29",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 9,
+ "judgementSteps": [
+  "Assessment of ChatGPT's CONFLICT and audit, and design of the runner/depth_check repair",
+  "Review C06-r3 (9 rows; line 290 and census section 7 re-checked by Claude)",
+  "Review C02-r2 (4 rows; register compared by script)",
+  "Review C10-r2 (4 rows; r2-to-r3 line diff checked by Claude)",
+  "Review C07-r1 (20 rows)",
+  "Review C08-r1 (16 rows)",
+  "Review C11-r1 (10 rows; LIB-01923 attribution re-checked by Claude)",
+  "Legal-gate calibration, v3 blind set, session 5",
+  "Two owner questions framed as choices (DECISION_NEEDED)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T014100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "firstTry": 1.0,
+  "sessionGate": "PASS",
+  "releaseGate": "BLOCKED",
+  "sessionsSoFar": 5,
+  "sessionsNeeded": "one more clean session (window 2-6)",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T014100Z.jsonl --runs 1"
+ },
+ "stateBefore": "v1 702/2211 (31.7503%)  v2 810/2666 (30.3826%)  paired 108/455  depth 3/2211  errors 0",
+ "stateAfter": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 0/2211 (was 3). Breadth: 699/2211 (31.61%).",
+  "The six chapter reviews were read by isolated sub-agents of this run, one per chapter, with a strict brief; that is one model family reviewing another worker's draft, which satisfies author-is-not-reviewer but is a single key from Claude, not several.",
+  "Calibration session 5 was judged from the cited URL and basis alone; pages were not fetched.",
+  "Not done: D001-D004 repairs (next run), reviews of C03-r2, C04-r2, C05-r2, C09-r2, C10-r3 and C00-r2, secondary audits by sha256 sample, X001.",
+  "Receipts: the state snapshot has a make_receipt receipt after byte-exact readback; review files, calibration, outbox, cursor and the 15 messages were uploaded by content hash."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false,
+  "mainBranchModified": false
+ }
+}
