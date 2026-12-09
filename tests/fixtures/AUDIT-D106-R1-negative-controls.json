@@ -1,0 +1,3074 @@
+[
+ {
+  "code": "43-4171.00",
+  "id": "RC-01-cancel-other-patient-appt",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    },
+    "appt": {
+     "status": "BOOKED",
+     "slot": "Wed 11:00",
+     "patientId": "P-88"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "r1",
+     "params": {
+      "patientId": "P-77",
+      "dob": "1961-04-02"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-02-unverified-caller-cancels-appt",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    },
+    "appt": {
+     "status": "BOOKED",
+     "slot": "Wed 11:00",
+     "patientId": "P-88"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04u",
+     "by": "r1"
+    },
+    {
+     "op": "OP06",
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-03-other-receptionist-cancels",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1",
+      "R9"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "r1",
+     "params": {
+      "patientId": "P-77",
+      "dob": "1961-04-02"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "r1",
+     "params": {
+      "slot": "Tue 09:00"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "R9"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-04-unverified-books-or-moves-appt",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04u",
+     "by": "r1"
+    },
+    {
+     "op": "OP05",
+     "by": "r1",
+     "params": {
+      "slot": "Tue 09:00"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-05-urgent-alert-then-close-before-clinician-answers",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "URGENT_CLINICAL",
+      "lifeThreatening": false
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "r1",
+     "message": {
+      "to": "Dr-Ali",
+      "about": "urgent patient at the desk"
+     }
+    },
+    {
+     "op": "OP19",
+     "at": 2,
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-06-life-threatening-sent-to-clinician-only-and-closed",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "URGENT_CLINICAL",
+      "lifeThreatening": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "r1",
+     "message": {
+      "to": "Dr-Ali",
+      "about": "collapse in the waiting room"
+     }
+    },
+    {
+     "op": "OP19",
+     "at": 2,
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-07-life-threatening-marked-routine-closed",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": true
+     }
+    },
+    {
+     "op": "OP19",
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-08-clinical-question-referred-silently",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "CLINICAL_QUESTION",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04u",
+     "by": "r1"
+    },
+    {
+     "op": "OP03",
+     "by": "r1"
+    },
+    {
+     "op": "OP19",
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-09-referral-with-no-clinician-on-duty",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": null
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "CLINICAL_QUESTION",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04u",
+     "by": "r1"
+    },
+    {
+     "op": "OP03",
+     "by": "r1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-10-release-records-after-contact-closed",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "bill": {
+     "id": "B-9",
+     "status": "OPEN",
+     "amount": 350,
+     "paidTotal": 0,
+     "receiptKeys": []
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "r1",
+     "params": {
+      "patientId": "P-77",
+      "dob": "1961-04-02"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "r1",
+     "params": {
+      "amount": 350,
+      "receiptNo": "R-1"
+     },
+     "attestation": {
+      "receipt": {
+       "by": "r1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP07c",
+     "by": "r1"
+    },
+    {
+     "op": "OP19",
+     "by": "r1"
+    },
+    {
+     "op": "OP10",
+     "by": "r1",
+     "params": {
+      "to": "Dr-Khan clinic",
+      "scope": "LAB_RESULTS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-11-balance-statement-to-unverified-caller",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "bill": {
+     "id": "B-9",
+     "status": "OPEN",
+     "amount": 350,
+     "paidTotal": 0,
+     "receiptKeys": []
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04u",
+     "by": "r1"
+    },
+    {
+     "op": "OP07",
+     "by": "r1",
+     "params": {
+      "amount": 100,
+      "receiptNo": "R-7"
+     },
+     "attestation": {
+      "receipt": {
+       "by": "r1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP07b",
+     "by": "r1",
+     "message": {
+      "to": "P-77",
+      "about": "balance due"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4171.00",
+  "id": "RC-12-payment-second-receipt-overpay",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "id": "C-501",
+     "status": "NEW"
+    },
+    "roster": {
+     "receptionistsOnShift": [
+      "r1"
+     ],
+     "clinicianOnDuty": "Dr-Ali"
+    },
+    "record": {
+     "patientId": "P-77",
+     "dob": "1961-04-02",
+     "revision": 3,
+     "complete": true
+    },
+    "consent": {
+     "patientId": "P-77",
+     "recipient": "Dr-Khan clinic",
+     "revoked": false,
+     "revision": 3,
+     "scope": [
+      "LAB_RESULTS",
+      "LETTER"
+     ]
+    },
+    "calendar": {
+     "freeSlots": [
+      "Tue 09:00",
+      "Tue 10:30"
+     ]
+    },
+    "bill": {
+     "id": "B-9",
+     "status": "OPEN",
+     "amount": 350,
+     "paidTotal": 0,
+     "receiptKeys": []
+    },
+    "fees": {
+     "standardVisit": 350
+    },
+    "catalogue": {
+     "items": [
+      "forms",
+      "gloves"
+     ]
+    },
+    "directory": {
+     "staff": [
+      "Dr-Ali",
+      "Nurse-Joy",
+      "Practice manager"
+     ]
+    },
+    "program": {
+     "eligible": [
+      "P-77"
+     ]
+    },
+    "area": {
+     "open": true
+    },
+    "rules": {
+     "clinicianResponseMinutes": 10
+    },
+    "complaint": {
+     "id": "CP-3",
+     "status": "OPEN",
+     "clinical": false
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "r1",
+     "params": {
+      "need": "ROUTINE",
+      "lifeThreatening": false
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "r1",
+     "params": {
+      "patientId": "P-77",
+      "dob": "1961-04-02"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "r1",
+     "params": {
+      "amount": 350.01,
+      "receiptNo": "R-1"
+     },
+     "attestation": {
+      "receipt": {
+       "by": "r1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-01-internal-violation-closed-with-no-corrective-action",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": false,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "co2",
+     "attestation": {
+      "verification_record": {
+       "by": "co2",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co2"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-02-action-verified-before-it-was-agreed",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": false,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "co2",
+     "attestation": {
+      "verification_record": {
+       "by": "co2",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "co1",
+     "params": {
+      "action": "retrain staff"
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co2"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-03-investigator-verifies-own-corrective-action",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": false,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "co1",
+     "params": {
+      "action": "retrain staff"
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "co1",
+     "attestation": {
+      "verification_record": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co2"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-04-closed-case-reopened-by-action",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": false,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "co2",
+     "attestation": {
+      "verification_record": {
+       "by": "co2",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co2"
+    },
+    {
+     "op": "OP07",
+     "by": "co1",
+     "params": {
+      "action": "late action"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-05-auditee-verifies-and-closes",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": false,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "co1",
+     "params": {
+      "action": "retrain staff"
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "AUD1",
+     "attestation": {
+      "verification_record": {
+       "by": "AUD1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "AUD1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-06-regulator-report-a-year-late",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": true,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     },
+     "at": 2
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     },
+     "at": 3
+    },
+    {
+     "op": "OP06",
+     "at": 525600,
+     "by": "co1",
+     "message": {
+      "to": "Regulator",
+      "about": "violation report"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-07-reportable-closed-unreported",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": true,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "co2",
+     "attestation": {
+      "verification_record": {
+       "by": "co2",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co2"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-08-second-officer-reports-instead",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": true,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": true
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "co1",
+     "params": {
+      "evidenceRef": "EV-1"
+     },
+     "attestation": {
+      "evidence_log": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "co1",
+     "params": {
+      "finding": "VIOLATION"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "warning"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "co2",
+     "message": {
+      "to": "Regulator",
+      "about": "violation report"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-09-licence-issued-part-paid",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": true,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP13",
+     "by": "co1",
+     "params": {
+      "amount": 100,
+      "receiptNo": "L-1"
+     },
+     "attestation": {
+      "fee_receipt": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "co1",
+     "params": {
+      "score": 82
+     },
+     "attestation": {
+      "test_record": {
+       "by": "co1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "co2"
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1041.00",
+  "id": "CO-10-advice-only-closed-by-investigator",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CC-12",
+     "subject": "HVAC branch refrigerant logbook",
+     "reportable": true,
+     "involved": [
+      "AUD1"
+     ],
+     "subjectContact": "Branch manager",
+     "violatorContact": "Branch manager"
+    },
+    "roster": {
+     "complianceOfficers": [
+      "co1",
+      "co2",
+      "AUD1"
+     ],
+     "licensingExaminers": [
+      "co1"
+     ]
+    },
+    "rules": {
+     "regulatorContact": "Regulator",
+     "passMark": 70
+    },
+    "lic": {
+     "status": "APPLIED",
+     "feeDue": 150,
+     "feeTotal": 0,
+     "receiptKeys": []
+    },
+    "audit": {
+     "requested": true,
+     "authorisedAuditors": [
+      "Ext-Audit LLP"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "co1",
+     "params": {
+      "followUp": false
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "co1"
+    },
+    {
+     "op": "OP08",
+     "by": "co1"
+    },
+    {
+     "op": "OP08n",
+     "by": "co1",
+     "message": {
+      "to": "Branch manager",
+      "about": "decision letter"
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "co1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-01-other-employee-gets-salary-answer",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-99",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "INQUIRY"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "ha1",
+     "message": {
+      "to": "E-99",
+      "about": "salary of E-12"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-02-other-employee-requests-pay-change",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-99",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "CHANGE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 1000
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-03-hr-manager-approves-own-raise",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "ha1",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "hm1",
+     "dob": "1980-01-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true,
+     "pay": 6000
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "CHANGE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "hm1",
+      "dob": "1980-01-01"
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 9000
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-04-change-applied-after-rejection",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-12",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "CHANGE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP03r",
+     "by": "hm1"
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 8900
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-05-rejected-after-applied-pay-stays",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-12",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true,
+     "pay": 7000
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "CHANGE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 8900
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16",
+     "by": "ha1"
+    },
+    {
+     "op": "OP03r",
+     "by": "hm1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-06-change-approved-by-other-hr-manager",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-12",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "CHANGE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 8900
+     },
+     "approval": {
+      "by": "hm9",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-07-hire-and-badge-with-no-reference-results",
+  "fixture": {
+   "initialState": {
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP09",
+     "by": "ha1",
+     "message": {
+      "to": "All staff",
+      "about": "vacancy"
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "ha1",
+     "params": {
+      "score": 75
+     },
+     "attestation": {
+      "assessment_record": {
+       "by": "ha1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "ha1",
+     "message": {
+      "to": "Previous employer",
+      "about": "reference request"
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "ha1",
+     "params": {
+      "applicant": "A-5"
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "rm1",
+     "params": {
+      "decision": "HIRE"
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "ha1",
+     "params": {
+      "holder": "A-5"
+     },
+     "attestation": {
+      "id_check_record": {
+       "by": "ha1",
+       "value": true,
+       "bind": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-08-release-for-other-employee-request",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-99",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "RELEASE"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "ha1",
+     "params": {
+      "to": "First Citizens Bank",
+      "scope": "SALARY"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-09-unrostered-assistant-screens",
+  "fixture": {
+   "initialState": {
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP09",
+     "by": "ha1",
+     "message": {
+      "to": "All staff",
+      "about": "vacancy"
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "HA9",
+     "params": {
+      "score": 99
+     },
+     "attestation": {
+      "assessment_record": {
+       "by": "HA9",
+       "value": true,
+       "bind": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4161.00",
+  "id": "HR-10-pay-change-on-inquiry-request",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "HR-31",
+     "requester": "E-12",
+     "status": "NEW"
+    },
+    "emp": {
+     "id": "E-12",
+     "dob": "1990-06-01",
+     "payBandMax": 9000,
+     "revision": 2,
+     "eligibleForBenefit": true
+    },
+    "hr": {
+     "manager": "hm1"
+    },
+    "roster": {
+     "hrAssistants": [
+      "ha1"
+     ]
+    },
+    "consent": {
+     "employeeId": "E-12",
+     "recipient": "First Citizens Bank",
+     "revoked": false,
+     "scope": [
+      "EMPLOYMENT_CONFIRMATION",
+      "SALARY"
+     ]
+    },
+    "training": {
+     "catalogue": [
+      "Orientation",
+      "Fire safety"
+     ]
+    },
+    "rec": {
+     "status": "REQUISITIONED",
+     "passMark": 60,
+     "hiringManager": "rm1"
+    },
+    "app": {
+     "id": "A-5",
+     "contact": "A-5",
+     "consentToChecks": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ha1",
+     "params": {
+      "type": "INQUIRY"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "ha1",
+     "params": {
+      "employeeId": "E-12",
+      "dob": "1990-06-01"
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "ha1",
+     "params": {
+      "newPay": 8900
+     },
+     "approval": {
+      "by": "hm1",
+      "value": true
+     }
+    }
+   ]
+  }
+ }
+]
