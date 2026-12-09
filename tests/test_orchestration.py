@@ -678,6 +678,175 @@ def t_depth_unadmitted(d):
     return "DEPTH_OF_UNADMITTED" in replay_errors(d), "DEPTH_OF_UNADMITTED raised"
 
 
+# ---- LC-D28: depth-only freeze (decisions/CL-OWNER-DECISION-20261209-D28-r1.json) ----
+D108_IDS = ["11-2011.00", "11-2021.00"]
+D108_BATCH, D108_SHA = "CL-ONET-20261209-D108-r6", "140c480779ce2156563f4010a8600f5298bf040a7e40fe66975a96b945b6d77f"
+
+
+def freeze(worker="ChatGPT", ids=None, batch=D108_BATCH, sha=D108_SHA, n="A990"):
+    ids = list(D108_IDS if ids is None else ids)
+    return {"schema": "peopleworks.atlas.depth-freeze-ledger.v1", "freezeId": f"CG-FREEZE-TEST-{n}-r1",
+            "workerName": worker, "timestampUtc": "2026-12-09T20:00:00Z", "authority": "LC-D28",
+            "parentReceiptSha256": "7" * 64, "exactIdCount": len(ids), "exactIdList": ids,
+            "frozenBatch": batch, "frozenRevision": int(batch.rsplit("-r", 1)[1]), "frozenPayloadSha256": sha,
+            "evidence": [{"file": "CG-REVIEW-TEST.json", "sha256": "6" * 64}], "reason": "test"}
+
+
+def lift(reviewer="Antigravity", recorder="Antigravity", batch="CL-ONET-20261209-D108-r7", sha="8" * 64, ids=None):
+    return {"workerName": recorder, "depthCertified": [
+        {"id": i, "authorWorker": "Claude", "authorBatch": batch, "authorPayloadSha256": sha, "depthCheck": "DEPTH_OK",
+         "keys": {"depthReview": {"worker": reviewer, "result": "PASS"}}} for i in (D108_IDS if ids is None else ids)]}
+
+
+def state(d):
+    return json.load(open(os.path.join(d, "state", "ATLAS-STATE.json")))
+
+
+@case("LC-D28: a depth freeze removes depth and keeps breadth (v1/v2 unchanged)")
+def t_freeze_ok(d):
+    before = state(d)
+    add_ledger(d, "CG-FREEZE-TEST-A990-r1.json", freeze())
+    out = replay_errors(d)
+    s = state(d)
+    fz = {x["id"]: x for x in s.get("depthFrozen") or []}
+    ok = ("errors 0" in out and s["v1"] == before["v1"] and s["v2_withPairedNames"] == before["v2_withPairedNames"]
+          and s["admittedIds"] == before["admittedIds"]
+          and s["v1_depthCertified"]["covered"] == before["v1_depthCertified"]["covered"] - 2
+          and not set(D108_IDS) & set(s["depthCertifiedIds"]) and sorted(fz) == D108_IDS
+          and all(x["freezeLedger"] == "CG-FREEZE-TEST-A990-r1" for x in fz.values()))
+    return ok, f"depth {before['v1_depthCertified']['covered']}->{s['v1_depthCertified']['covered']}, v1 {s['v1']['covered']}, frozen {sorted(fz)}; {out.strip()[-60:]}"
+
+
+@case("LC-D28: freezing an ID that is not depth-certified is refused")
+def t_freeze_uncertified(d):
+    b = manifest(d)["baseline"]["ids"]["canonical"][0]
+    add_ledger(d, "CG-FREEZE-TEST-A991-r1.json", freeze(ids=[b]))
+    out = replay_errors(d)
+    return "FREEZE_OF_UNCERTIFIED" in out and not state(d)["depthFrozen"], "FREEZE_OF_UNCERTIFIED raised, nothing frozen"
+
+
+@case("LC-D28: freezing the same ID twice is refused and depth is subtracted once")
+def t_freeze_double(d):
+    before = state(d)["v1_depthCertified"]["covered"]
+    add_ledger(d, "CG-FREEZE-TEST-A992-r1.json", freeze(n="A992"))
+    add_ledger(d, "CG-FREEZE-TEST-A993-r1.json", freeze(n="A993"))
+    out = replay_errors(d)
+    s = state(d)
+    ok = ("FREEZE_ALREADY_FROZEN" in out and s["v1_depthCertified"]["covered"] == before - 2
+          and all(x["freezeLedger"] == "CG-FREEZE-TEST-A992-r1" for x in s["depthFrozen"]))
+    return ok, f"FREEZE_ALREADY_FROZEN raised; depth {before}->{s['v1_depthCertified']['covered']}"
+
+
+@case("LC-D28: a freeze recorded by the batch author is refused")
+def t_freeze_author(d):
+    add_ledger(d, "CL-FREEZE-TEST-A994-r1.json", freeze(worker="Claude"))
+    out = replay_errors(d)
+    return "FREEZE_BY_AUTHOR" in out and not state(d)["depthFrozen"], "FREEZE_BY_AUTHOR raised, nothing frozen"
+
+
+@case("LC-D28: a freeze recorded by the worker whose admission certified the batch is refused")
+def t_freeze_certifier(d):
+    add_ledger(d, "AG-FREEZE-TEST-A995-r1.json", freeze(worker="Antigravity"))
+    out = replay_errors(d)
+    return "FREEZE_BY_CERTIFIER" in out and not state(d)["depthFrozen"], "FREEZE_BY_CERTIFIER raised, nothing frozen"
+
+
+@case("LC-D28: a freeze with no evidence, no parent receipt or a wrong batch is refused")
+def t_freeze_malformed(d):
+    got = []
+    for mut, code in ((lambda f: f.update(evidence=[]), "FREEZE_MALFORMED"),
+                      (lambda f: f.update(parentReceiptSha256=None), "FREEZE_MALFORMED"),
+                      (lambda f: f.update(frozenRevision=5), "FREEZE_MALFORMED"),
+                      (lambda f: f.update(frozenBatch="CL-ONET-20261209-D108-r5", frozenRevision=5), "FREEZE_BATCH_MISMATCH")):
+        dd = sandbox()
+        try:
+            f = freeze(); mut(f)
+            add_ledger(dd, "CG-FREEZE-TEST-A996-r1.json", f)
+            got.append(code in replay_errors(dd) and not state(dd)["depthFrozen"])
+        finally:
+            shutil.rmtree(dd, ignore_errors=True)
+    return all(got), f"refused: {got}"
+
+
+@case("LC-D28: a newer revision certified by a worker other than the freezer lifts the freeze")
+def t_freeze_lift_ok(d):
+    before = state(d)
+    add_ledger(d, "CG-FREEZE-TEST-A997-r1.json", freeze())
+    add_ledger(d, "AG-ADMIT-TEST-A997-r1.json", lift())
+    out = replay_errors(d)
+    s = state(d)
+    ok = ("errors 0" in out and not s["depthFrozen"] and set(D108_IDS) <= set(s["depthCertifiedIds"])
+          and s["v1_depthCertified"]["covered"] == before["v1_depthCertified"]["covered"] and s["v1"] == before["v1"])
+    return ok, f"frozen {s['depthFrozen']}; depth {s['v1_depthCertified']['covered']}; {out.strip()[-60:]}"
+
+
+@case("LC-D28: re-certifying the frozen payload sha (or the same revision) does not lift the freeze")
+def t_freeze_lift_same_sha(d):
+    add_ledger(d, "CG-FREEZE-TEST-A998-r1.json", freeze())
+    add_ledger(d, "AG-ADMIT-TEST-A998-r1.json", lift(sha=D108_SHA))
+    out = replay_errors(d)
+    s = state(d)
+    same_sha = "FREEZE_LIFT_SAME_PAYLOAD" in out and sorted(x["id"] for x in s["depthFrozen"]) == D108_IDS
+    dd = sandbox()
+    try:
+        add_ledger(dd, "CG-FREEZE-TEST-A998-r1.json", freeze())
+        add_ledger(dd, "AG-ADMIT-TEST-A998-r1.json", lift(batch=D108_BATCH))
+        out2 = replay_errors(dd)
+        same_rev = "FREEZE_LIFT_NOT_NEWER" in out2 and len(state(dd)["depthFrozen"]) == 2
+        add_ledger(dd, "AG-ADMIT-TEST-A999-r1.json", lift(sha=None))
+        no_sha = "FREEZE_LIFT_NO_PAYLOAD_SHA" in replay_errors(dd) and len(state(dd)["depthFrozen"]) == 2
+    finally:
+        shutil.rmtree(dd, ignore_errors=True)
+    return same_sha and same_rev and no_sha, f"same sha refused {same_sha}; same revision refused {same_rev}; no sha refused {no_sha}"
+
+
+@case("LC-D28: the freezing worker cannot lift its own freeze (as reviewer or as recorder)")
+def t_freeze_lift_self(d):
+    add_ledger(d, "CG-FREEZE-TEST-A989-r1.json", freeze())
+    add_ledger(d, "AG-ADMIT-TEST-A989-r1.json", lift(reviewer="ChatGPT", recorder="Antigravity"))
+    out = replay_errors(d)
+    rv = "FREEZE_LIFT_BY_FREEZER" in out and len(state(d)["depthFrozen"]) == 2
+    dd = sandbox()
+    try:
+        add_ledger(dd, "CG-FREEZE-TEST-A989-r1.json", freeze())
+        add_ledger(dd, "CG-ADMIT-TEST-A989-r1.json", lift(reviewer="Antigravity", recorder="ChatGPT"))
+        rec = "FREEZE_LIFT_BY_FREEZER" in replay_errors(dd) and len(state(dd)["depthFrozen"]) == 2
+    finally:
+        shutil.rmtree(dd, ignore_errors=True)
+    return rv and rec, f"refused as reviewer {rv}, as recorder {rec}"
+
+
+@case("LC-D28: state with a freeze rebuilds identically, and the freeze schema accepts the ledger")
+def t_freeze_rebuild(d):
+    f = freeze()
+    add_ledger(d, "CG-FREEZE-TEST-A988-r1.json", f)
+    run(d, "tools/atlas_state.py")
+    p = os.path.join(d, "state", "ATLAS-STATE.json")
+    first = open(p).read()
+    os.remove(p)
+    run(d, "tools/atlas_state.py")
+    rc, out = run(d, "tools/atlas_state.py", "--check")
+    same = open(p).read() == first and rc == 0
+    try:
+        import jsonschema
+        sch = json.load(open(os.path.join(d, "schemas", "depth-freeze.schema.json")))
+        jsonschema.validate(f, sch)
+        bad = dict(f); bad.pop("frozenPayloadSha256")
+        try:
+            jsonschema.validate(bad, sch); schema_ok = False
+        except jsonschema.ValidationError:
+            schema_ok = True
+    except ImportError:
+        schema_ok = os.path.exists(os.path.join(d, "schemas", "depth-freeze.schema.json"))
+    return same and schema_ok and "depthFrozen" in first, f"identical rebuild {same}; schema {schema_ok}"
+
+
+@case("LC-D28: a freeze ledger on the branch but not in the manifest fails check_orchestration")
+def t_freeze_unlisted(d):
+    open(os.path.join(d, "ledgers", "CG-FREEZE-TEST-A987-r1.json"), "w").write(json.dumps(freeze(n="A987"), indent=1))
+    rc, out = run(d, "tools/check_orchestration.py")
+    return rc != 0 and "FREEZE_NOT_IN_MANIFEST" in out, "FREEZE_NOT_IN_MANIFEST raised"
+
 def load_tool(d, name):
     import importlib.util
     spec = importlib.util.spec_from_file_location(name, os.path.join(d, "tools", name + ".py")); m = importlib.util.module_from_spec(spec)

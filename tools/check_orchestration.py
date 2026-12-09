@@ -11,6 +11,8 @@ Checks (all plain code, no judgement):
      exist, or principleOnly with a reason. A decision recorded without its code fails CI.
   7. Every OWNER_DIRECTIVE on the branch (from any worker) must have, from each worker it addresses, an ACK with
      inReplyTo = the directive and an outcome (DONE / STARTED / REFUSED). Past deadlineUtc without one: FAIL.
+  9. (LC-D28) Every depth freeze ledger in ledgers/ is listed in ledgers/MANIFEST.json (a freeze that is not replayed
+     freezes nothing: FAIL), and its freezeId matches its file name (warning). Replay itself enforces the freeze rules.
 usage: python3 tools/check_orchestration.py [--strict-stale]"""
 import glob, hashlib, json, os, sys, datetime
 
@@ -113,6 +115,20 @@ for f in sorted(glob.glob(J("messages", "*.json"))):
         errs.append(f"DIRECTIVE_UNANSWERED {m['messageId']} by {missing} (deadline {m['deadlineUtc']})")
     elif missing:
         warns.append(f"DIRECTIVE_OPEN {m['messageId']} awaiting {missing} until {m['deadlineUtc']}")
+
+man_files = {e["file"] for e in json.load(open(J("ledgers", "MANIFEST.json"))).get("order") or []}
+for f in sorted(glob.glob(J("ledgers", "*.json"))):
+    try:
+        lg = json.load(open(f))
+    except Exception:  # noqa: BLE001
+        continue
+    if not isinstance(lg, dict) or lg.get("schema") != "peopleworks.atlas.depth-freeze-ledger.v1":
+        continue
+    fn = os.path.basename(f)
+    if fn not in man_files:
+        errs.append(f"FREEZE_NOT_IN_MANIFEST {fn}: append it to ledgers/MANIFEST.json and commit the regenerated state")
+    if lg.get("freezeId") != fn[:-5]:
+        warns.append(f"FREEZE_ID_NOT_FILE_NAME {fn}: freezeId {lg.get('freezeId')}")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from owner_queue import open_questions

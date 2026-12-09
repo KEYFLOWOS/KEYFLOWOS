@@ -1,0 +1,127 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "peopleworks.atlas.depth-freeze-ledger.v1",
+ "title": "Depth freeze ledger (owner decision LC-D28)",
+ "description": "Suspends the depth certification of named IDs without touching breadth (v1/v2). Recorded by a worker that neither authored the frozen batch nor certified it (reviewer or recorder of the certifying admission). Replayed by tools/atlas_state.py; lifted only by a later depthCertified entry for a newer revision of the same batch (higher rN, different payload sha256) whose depth reviewer and recorder are not the freezing worker. PROTOCOL section 19.",
+ "type": "object",
+ "required": [
+  "schema",
+  "freezeId",
+  "workerName",
+  "timestampUtc",
+  "authority",
+  "parentReceiptSha256",
+  "exactIdCount",
+  "exactIdList",
+  "frozenBatch",
+  "frozenRevision",
+  "frozenPayloadSha256",
+  "evidence",
+  "reason"
+ ],
+ "properties": {
+  "schema": {
+   "const": "peopleworks.atlas.depth-freeze-ledger.v1"
+  },
+  "freezeId": {
+   "type": "string",
+   "description": "Same as the file name without .json, e.g. CG-FREEZE-20261209-A012-r1 (the recorder's own ledger sequence)."
+  },
+  "ledgerSequence": {
+   "type": "string"
+  },
+  "workerName": {
+   "enum": [
+    "Claude",
+    "ChatGPT",
+    "Antigravity"
+   ]
+  },
+  "timestampUtc": {
+   "type": "string"
+  },
+  "authority": {
+   "type": "string"
+  },
+  "stage": {
+   "type": "string"
+  },
+  "parentReceiptSha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Chain link: sha256 of the receipt of the evidence (review) this freeze rests on, as reversal ledgers do."
+  },
+  "exactIdCount": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "exactIdList": {
+   "type": "array",
+   "minItems": 1,
+   "uniqueItems": true,
+   "items": {
+    "type": "string"
+   }
+  },
+  "frozenBatch": {
+   "type": "string",
+   "pattern": "-r[0-9]+$",
+   "description": "Exact batch and revision whose depth certificate is frozen, e.g. CL-ONET-20261209-D108-r6."
+  },
+  "frozenRevision": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "The rN of frozenBatch, as a number."
+  },
+  "frozenPayloadSha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "sha256 of the author payload whose certificate is frozen. Re-certifying this sha never lifts the freeze."
+  },
+  "certifyingLedger": {
+   "type": "string",
+   "description": "Optional: the admission ledger that certified the batch. Replay works this out itself and does not trust this field."
+  },
+  "evidence": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "sha256"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "driveId": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "reason": {
+   "type": "string"
+  },
+  "after": {
+   "type": "object",
+   "description": "Optional declared counts; replay fails COUNT_DISAGREES if they differ.",
+   "properties": {
+    "combined": {
+     "type": "integer"
+    },
+    "depthCertified": {
+     "type": "integer"
+    }
+   }
+  },
+  "truthBoundaries": {
+   "type": "object"
+  }
+ }
+}

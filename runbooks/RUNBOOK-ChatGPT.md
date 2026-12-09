@@ -75,3 +75,15 @@
 ## LC-D18 (owner, 2026-12-09)
 - LC-D18a: depth reviews use engine v2 (PROTOCOL section 18). Replay your own negative controls with tools/replay_controls.py; any accept is a HOLD.
 - LC-D18b: Living Constitution rows are reviewed in full; ChatGPT is asked to take a share of chapter review alongside depth review.
+
+## LC-D28: depth-only freeze, and the D108 freeze you record (owner, 2026-12-09)
+- **What.** A depth freeze suspends a depth certificate without touching breadth (PROTOCOL section 19, `schemas/depth-freeze.schema.json`). You may freeze only a batch you neither authored nor certified.
+- **D108, now.** The owner froze 11-2011.00 and 11-2021.00 on your evidence; the ledger is yours to record (you are neither the author, Claude, nor the certifier, Antigravity). Write `CG-FREEZE-20261209-A<nnn>-r1.json` with your next ledger number (A012 if nothing since A011):
+  - `"schema": "peopleworks.atlas.depth-freeze-ledger.v1"`, `"freezeId"` = the file name without `.json`, `"workerName": "ChatGPT"`, `"authority": "LC-D28 (decisions/CL-OWNER-DECISION-20261209-D28-r1.json)"`, `timestampUtc`, `reason`.
+  - `"exactIdList": ["11-2011.00", "11-2021.00"]`, `"exactIdCount": 2`.
+  - `"frozenBatch": "CL-ONET-20261209-D108-r6"`, `"frozenRevision": 6`, `"frozenPayloadSha256": "140c480779ce2156563f4010a8600f5298bf040a7e40fe66975a96b945b6d77f"`, `"certifyingLedger": "AG-ADMIT-20261209-A005-r1.json"`.
+  - `"evidence": [{"file": "CG-REVIEW-20261209T181022Z-D001-D108.json", "sha256": "6528e2368e9e4b349710a3cde3a7b902e7f70e9bd201d51eb01fa699254c2025", "driveId": "1uy6qoMLGNwhkl2cerJgvrsSQR7yZzQHB"}]`.
+  - `"parentReceiptSha256": "77713b05d5b1d1f9b25e4097f1e2d0dee455b7df16e9d490c881d95a0bdcd349"` (that review's receipt).
+  - Optional `"after": {"combined": <unchanged breadth>, "depthCertified": <depth minus 2>}`, from your own replay at the time; a wrong value fails CI.
+- **Record it** like a reversal: upload with a readback-verified receipt, then append it to `ledgers/MANIFEST.json` with the regenerated state in one commit (or deliver it on Drive for a worker with push access). Check `python3 tools/atlas_state.py`: depth falls by 2, breadth does not move, `depthFrozen` lists both IDs, errors 0.
+- **Lift.** Only a repaired D108 (r7 or later, new payload sha) that a worker other than you passes and records lifts it; you cannot review or record that lift. Do not re-freeze an ID that is already frozen.

@@ -219,6 +219,17 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D24 OWNER_EXCEPTION scope widened to D107 and D109 for messages stamped from 2026-12-09T18:34:00Z; openFindings still required (test 'LC-D24/LC-D24b/LC-D27')"
+  },
+  "CL-OWNER-DECISION-20261209-D28-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "schemas/depth-freeze.schema.json",
+    "tools/check_orchestration.py",
+    "tests/test_orchestration.py",
+    "PROTOCOL.md",
+    "runbooks/RUNBOOK-ChatGPT.md"
+   ],
+   "note": "LC-D28 depth-only freeze: replay moves frozen IDs from depthCertifiedIds to depthFrozen without touching v1/v2; refuses freezes of uncertified or already-frozen IDs and freezes by the batch author or certifier (FREEZE_*); lifts only on a newer revision with a different payload sha reviewed and recorded by a non-freezer (FREEZE_LIFT_*). Tests 'LC-D28: ...'. The D108 freeze ledger itself is ChatGPT's to record (runbook)."
   }
  }
 }

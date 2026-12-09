@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T19:47:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D28-r1",
+ "alias": "LC-D28",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 15:47 America/Port_of_Spain",
+  "verbatim": "Add a depth-only freeze (Recommended)",
+  "choices": {
+   "D108 dispute": "Add a depth-only freeze (Recommended) - I build and test a way to suspend a depth certificate without touching the baseline count; D108 stays frozen until the repair passes."
+  }
+ },
+ "context": "MSG-ChatGPT-20261209T181022Z-004 (CONFLICT) and -005 (DECISION_NEEDED): AG-ADMIT-20261209-A005-r1 depth-certified baseline IDs 11-2011.00 and 11-2021.00 (D108-r6) while ChatGPT independently reproduced vendor-share suppression failures; atlas_state.py refuses reversal of baseline IDs.",
+ "decision": {
+  "LC-D28_depth_freeze": "A non-author worker may record a depth freeze ledger (two-key rules unchanged) that suspends depth certification of named IDs without touching breadth (v1/v2) counts. A frozen ID does not count in depthCertified and is listed as frozen. The freeze lifts only by a later depth admission of a newer revision of the same batch that a reviewer other than the freezing worker passes. 11-2011.00 and 11-2021.00 (D108) are frozen now, on ChatGPT's evidence, until a repaired D108 passes review.",
+  "enforcement": "tools/atlas_state.py replays freeze ledgers deterministically; tests prove freeze, no breadth change, no double subtraction, lift only by a newer passing revision, no self-lift."
+ }
+}

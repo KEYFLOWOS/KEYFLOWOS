@@ -10,12 +10,56 @@ Inputs (all committed on this branch):
   ledgers/MANIFEST.json   ordered list of ledger files with sha256 + Drive id (append-only)
   ledgers/*.json          byte-exact copies of the Drive ledgers of record
   scope/CL-SCOPE-*.json   paired-name register (scope v2)
+
+Ledger kinds, told apart by their "schema" field:
+  admission / reversal ledgers   admitted[], reversed[]/reversals[], depthCertified[]
+  depth freeze ledgers (LC-D28)  peopleworks.atlas.depth-freeze-ledger.v1, schemas/depth-freeze.schema.json.
+      A freeze moves IDs out of depthCertifiedIds into depthFrozen; breadth (v1/v2) never moves. It is refused
+      whole (nothing frozen) on any failed check. It lifts only when a later depthCertified entry for the same
+      ID certifies a newer revision of the frozen batch (higher rN, different payload sha256) with a depth
+      reviewer and recorder other than the freezing worker. PROTOCOL section 19.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 sha = lambda b: hashlib.sha256(b).hexdigest()
+
+
+FREEZE_SCHEMA = "peopleworks.atlas.depth-freeze-ledger.v1"
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def batch_rev(b):
+    """'CL-ONET-20261209-D108-r6' -> ('CL-ONET-20261209-D108', 6); anything else -> (b, None)."""
+    m = re.match(r"^(.+)-r(\d+)$", b or "")
+    return (m.group(1), int(m.group(2))) if m else (b, None)
+
+
+def freeze_shape_errors(d):
+    """Required fields of schemas/depth-freeze.schema.json, checked in plain code (no jsonschema dependency)."""
+    bad = []
+    for k in ("freezeId", "workerName", "parentReceiptSha256", "exactIdList", "frozenBatch", "frozenRevision",
+              "frozenPayloadSha256", "evidence"):
+        if d.get(k) in (None, "", []):
+            bad.append(f"missing {k}")
+    if d.get("workerName") not in (None, "Claude", "ChatGPT", "Antigravity"):
+        bad.append(f"unknown worker {d.get('workerName')}")
+    for k in ("parentReceiptSha256", "frozenPayloadSha256"):
+        if d.get(k) and not HEX64.match(str(d[k])):
+            bad.append(f"{k} is not a sha256")
+    ids = d.get("exactIdList") or []
+    if len(ids) != len(set(ids)):
+        bad.append("duplicate IDs in exactIdList")
+    if d.get("exactIdCount") is not None and d["exactIdCount"] != len(ids):
+        bad.append(f"exactIdCount {d['exactIdCount']} != {len(ids)}")
+    if d.get("frozenBatch") and batch_rev(d["frozenBatch"])[1] != d.get("frozenRevision"):
+        bad.append("frozenRevision does not match the rN of frozenBatch")
+    ev = d.get("evidence") or []
+    if not isinstance(ev, list) or any(not isinstance(e, dict) or not e.get("file") or not HEX64.match(str(e.get("sha256", "")))
+                                      for e in ev):
+        bad.append("evidence entries need file and sha256")
+    return bad
 
 
 def load_manifest():
@@ -26,6 +70,8 @@ def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
     depth = {}  # LC-D14: id -> ledger that depth-certified it (PROTOCOL section 15)
+    cert = {}   # id -> who/what certified it: author, batch, payload sha, reviewer, recorder (LC-D28 checks)
+    frozen = {}  # LC-D28: id -> the freeze that suspends its depth certificate
     reversed_ever = {}
     ratified = set((man.get("ratifiedReadmissions") or {}).get("ids") or [])
     count = base["combined"]
@@ -40,6 +86,18 @@ def replay(man):
             errors.append(f"HASH_MISMATCH {ent['file']} manifest={ent['sha256'][:12]} file={got[:12]}")
             continue
         d = json.loads(raw)
+        if d.get("schema") == FREEZE_SCHEMA:
+            before_depth = len(depth)
+            n = apply_freeze(ent["file"], d, depth, cert, frozen, errors)
+            declared_after = d.get("after") if isinstance(d.get("after"), dict) else {}
+            if declared_after.get("combined") is not None and declared_after["combined"] != count:
+                errors.append(f"COUNT_DISAGREES {ent['file']}: ledger says {declared_after['combined']}, replay says {count}")
+            if declared_after.get("depthCertified") is not None and declared_after["depthCertified"] != len(depth):
+                errors.append(f"COUNT_DISAGREES {ent['file']}: ledger says depth {declared_after['depthCertified']}, replay says {len(depth)}")
+            history.append({"file": ent["file"], "before": count, "after": count, "admitted": 0, "reversed": 0,
+                            "declaredAfter": declared_after.get("combined"), "depthFrozen": n,
+                            "depthBefore": before_depth, "depthAfter": len(depth), "admittedIds": []})
+            continue
         adm = [x["id"] for x in d.get("admitted") or []]
         rev = [x["id"] for x in (d.get("reversed") or []) + (d.get("reversals") or [])]
         dup_in = [x for x in adm if x in admitted]
@@ -74,6 +132,8 @@ def replay(man):
             admitted.pop(x, None)
             depth.pop(x, None)
             reversed_ever[x] = ent["file"]
+        lifted = []
+        adm_sha = {x["id"]: x.get("authorPayloadSha256") for x in d.get("admitted") or []}
         for x in d.get("depthCertified") or []:
             author = x.get("authorWorker")
             rv = ((x.get("keys") or {}).get("depthReview") or {})
@@ -87,8 +147,16 @@ def replay(man):
                 errors.append(f"DEPTH_SELF_RECORDED {ent['file']}: {x['id']} by {author}")
             elif x.get("depthCheck") != "DEPTH_OK":
                 errors.append(f"DEPTH_CHECK_NOT_PASSED {ent['file']}: {x['id']}")
+            elif x["id"] in frozen and not lift_ok(ent["file"], d, x, frozen[x["id"]], adm_sha, errors):
+                pass  # stays frozen; lift_ok recorded why
             else:
+                if x["id"] in frozen:
+                    lifted.append(x["id"])
+                    frozen.pop(x["id"])
                 depth[x["id"]] = ent["file"]
+                cert[x["id"]] = {"file": ent["file"], "author": author, "batch": x.get("authorBatch"),
+                                 "payloadSha256": x.get("authorPayloadSha256") or adm_sha.get(x["id"]),
+                                 "reviewer": rv["worker"], "recorder": d.get("workerName")}
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -97,9 +165,68 @@ def replay(man):
             declared = d["after"].get("combined")
         if declared is not None and declared != count:
             errors.append(f"COUNT_DISAGREES {ent['file']}: ledger says {declared}, replay says {count}")
-        history.append({"file": ent["file"], "before": before, "after": count, "admitted": len(adm),
-                        "reversed": len(rev), "declaredAfter": declared, "admittedIds": adm})
-    return admitted, count, history, errors, warnings, depth
+        h = {"file": ent["file"], "before": before, "after": count, "admitted": len(adm),
+             "reversed": len(rev), "declaredAfter": declared, "admittedIds": adm}
+        if lifted:
+            h["depthFreezeLifted"] = sorted(lifted)
+        history.append(h)
+    return admitted, count, history, errors, warnings, depth, frozen
+
+
+def apply_freeze(fname, d, depth, cert, frozen, errors):
+    """LC-D28. All-or-nothing: any failed check freezes nothing from this ledger. Returns the number frozen."""
+    errs = [f"FREEZE_MALFORMED {fname}: {b}" for b in freeze_shape_errors(d)]
+    w = d.get("workerName")
+    ids = d.get("exactIdList") or []
+    if not errs:
+        for i in ids:
+            if i in frozen:
+                errs.append(f"FREEZE_ALREADY_FROZEN {fname}: {i} is already frozen by {frozen[i]['freezeLedger']}")
+                continue
+            if i not in depth:
+                errs.append(f"FREEZE_OF_UNCERTIFIED {fname}: {i} is not depth-certified; nothing to freeze")
+                continue
+            c = cert.get(i) or {}
+            if c.get("batch") != d["frozenBatch"]:
+                errs.append(f"FREEZE_BATCH_MISMATCH {fname}: {i} is certified from {c.get('batch')}, not {d['frozenBatch']}")
+            if c.get("payloadSha256") and c["payloadSha256"] != d["frozenPayloadSha256"]:
+                errs.append(f"FREEZE_PAYLOAD_MISMATCH {fname}: {i} certified payload {c['payloadSha256'][:12]}, freeze names {d['frozenPayloadSha256'][:12]}")
+            if w == c.get("author"):
+                errs.append(f"FREEZE_BY_AUTHOR {fname}: {i} authored by {w}; the author may not freeze its own batch")
+            if w in (c.get("reviewer"), c.get("recorder")):
+                errs.append(f"FREEZE_BY_CERTIFIER {fname}: {i} was certified by {w} in {c.get('file')}; the certifier may not freeze it")
+    if errs:
+        errors.extend(errs)
+        return 0
+    fid = d.get("freezeId") or fname[:-5]
+    for i in ids:
+        frozen[i] = {"id": i, "freezeLedger": fid, "freezeFile": fname, "workerName": w,
+                     "frozenBatch": d["frozenBatch"], "frozenPayloadSha256": d["frozenPayloadSha256"],
+                     "certifiedIn": cert[i]["file"]}
+        depth.pop(i)
+    return len(ids)
+
+
+def lift_ok(fname, d, x, fz, adm_sha, errors):
+    """LC-D28 lift: newer revision of the frozen batch, different payload sha, reviewed and recorded by a non-freezer."""
+    i = x["id"]
+    reviewer = ((x.get("keys") or {}).get("depthReview") or {}).get("worker")
+    fb, fr = batch_rev(fz["frozenBatch"])
+    nb, nr = batch_rev(x.get("authorBatch"))
+    sha_new = x.get("authorPayloadSha256") or adm_sha.get(i)
+    why = None
+    if fz["workerName"] in (reviewer, d.get("workerName")):
+        why = f"FREEZE_LIFT_BY_FREEZER {fname}: {i} frozen by {fz['workerName']}, who may not review or record its lift"
+    elif nb != fb or nr is None or fr is None or nr <= fr:
+        why = f"FREEZE_LIFT_NOT_NEWER {fname}: {i} frozen at {fz['frozenBatch']}; {x.get('authorBatch')} is not a newer revision of it"
+    elif not sha_new:
+        why = f"FREEZE_LIFT_NO_PAYLOAD_SHA {fname}: {i} lift must carry authorPayloadSha256 of the repaired payload"
+    elif sha_new == fz["frozenPayloadSha256"]:
+        why = f"FREEZE_LIFT_SAME_PAYLOAD {fname}: {i} re-certifies the frozen payload {sha_new[:12]}"
+    if why:
+        errors.append(why)
+        return False
+    return True
 
 
 def paired(admitted):
@@ -110,7 +237,7 @@ def paired(admitted):
 
 def build():
     man = load_manifest()
-    admitted, count, history, errors, warnings, depth = replay(man)
+    admitted, count, history, errors, warnings, depth, frozen = replay(man)
     n_pairs, cov = paired(admitted)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
@@ -134,6 +261,7 @@ def build():
         "admittedIds": sorted(admitted),
         "pairedNamesCoveredIds": sorted(cov),
         "depthCertifiedIds": sorted(depth),
+        "depthFrozen": [frozen[k] for k in sorted(frozen)],
         "limits": man["limits"],
     }
     return state
