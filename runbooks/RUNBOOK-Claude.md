@@ -79,7 +79,7 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 2. Pick the lowest-rank code in `scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json` that has no claim in `scope/DEPTH-CLAIMS.json` and is not depth-certified; add your claim (max 6h) and push before authoring.
 3. Build the source-backed half with `tools/onet_facts.py` (tasks, ratings, DWAs, skills, knowledge, software, SRCX extract); write only the judgement half yourself (duty groups, journey with decisions, operations, states, scenarios, records, measures, TT note). Never type a rating or element from memory. Worked examples: `authoring/author_cl_deep_hha.py`.
 4. `python3 -I tools/depth_check.py <payload>` must print DEPTH_OK (it replays every scenario). Upload payload, SRCX and receipts, read back, send one REVIEW_REQUEST, set the claim to SENT_FOR_REVIEW.
-5. Budget: at least one depth dossier per run while the pilot list has unclaimed codes; then continue with the rest of O*NET 31.0 in code order.
+5. Budget: a batch of up to 4 depth dossiers per run, written as compact specs with `authoring/kwm_build.py` (worked batches: `authoring/batch_d101.py` to `batch_d105.py`) and shipped with `authoring/ship_msg.py`. Pilot codes first; once none are unclaimed, continue through O*NET 31.0 in code order, skipping codes already depth-certified or claimed.
 
 ## LC-D16: owner questions and baseline records
 
