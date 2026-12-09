@@ -6,9 +6,7 @@
    "code": "31-1121.00",
    "by": "Claude (autopilot)",
    "batch": "CL-ONET-20261209-D001-r6",
-   "status": "CLAIMED",
-   "until": "2026-12-09T09:50:00Z",
-   "note": "repair of Antigravity HOLD MSG-Antigravity-20261209T031840Z-011 on r5"
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "49-9098.00",
