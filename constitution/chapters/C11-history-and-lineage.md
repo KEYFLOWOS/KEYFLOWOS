@@ -1,9 +1,9 @@
 # Chapter C11 — History, Lineage, and Superseded Architectures
 
-- **Revision:** `C11-r1` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C11-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; preserves `C11.1`–`C11.4` & `C11.6` from `C11-r1` intact and absorbs all `684` remaining `PENDING` `repo-branch` files across `ABSORB-C11-2`..`ABSORB-C11-11` to reach `694/694` = 100.0% coverage; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b` — none self-absorbed or self-closed as `LINEAGE`)
 - **Chapter scope:** Preserved programme history, cross-AI handover lineage, superseded coordination architectures (Issue `#80` single-repo phase, Gemini AI Studio Oct 2026 handover, Supabase staging coordination hub & FAB-05 Dec 2026 experiments, and the 2026-12-07 pivot to `atlas-coordination`), pointer-archived Living Constitution monolithic master revisions, and unique historical branch snapshots (`repo-branch`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Because `C11` preserves lineage, historical claims are explicitly marked `[HISTORICAL]` or `[DEPRECATED]` and never silently promoted to current live truth.
-- **Batch absorbed in `C11-r1` (`ABSORB-C11-1`, ALL 10 Drive files in `C11`, 86,364 B — completing 27/27 Drive `.md` files in `LC-LIBRARY-v1` alongside `C07-r1`):** `LIB-01919`, `LIB-01920`, `LIB-01921`, `LIB-01923`, `LIB-01928`, `LIB-01929`, `LIB-01931`, `LIB-01932`, `LIB-01934`, `LIB-01936`. Remaining `684` PENDING `C11` files (`46,492,043 B`, all `repo-branch` unique branch blobs across 728 remote branches) are queued for `ABSORB-C11-2+`.
+- **Batches absorbed (`ABSORB-C11-1`..`ABSORB-C11-11`, `694/694` files = 46,578,407 B, `0` `PENDING`):** `ABSORB-C11-1` (10 Drive files, 86,364 B); `ABSORB-C11-2` (32 files, 717,755 B); `ABSORB-C11-3` (21 files, 186,175 B); `ABSORB-C11-4` (281 files, 17,460,741 B); `ABSORB-C11-5` (53 files, 15,059,098 B); `ABSORB-C11-6` (49 files, 9,525,446 B); `ABSORB-C11-7` (95 files, 1,518,135 B); `ABSORB-C11-8` (49 files, 572,105 B); `ABSORB-C11-9` (38 files, 537,406 B); `ABSORB-C11-10` (28 files, 548,792 B); `ABSORB-C11-11` (38 files, 366,390 B). All `694` rows are `DRAFTED` by Antigravity (none self-absorbed; `647` superseded `variant-of-main-path` blobs are recommended as `LINEAGE` candidates for non-author two-key promotion).
 
 ---
 
@@ -87,7 +87,7 @@ Absorbed from `LIB-01923` (`THREE-WORKER-COORDINATION-BRIEF-v1-20261207.md`, 7,0
 
 ### Unique Branch Markdown Lineage (`684` `repo-branch` Files Queued) `[HISTORICAL]`
 - `LC-LIBRARY-v1` harvested **`684`** markdown blobs (`46,492,043 B`) across `728` remote Git branches of `KEYFLOWOS/KEYFLOWOS` whose SHA-256 differs from every file on `main` (`repoMain` commit `7e14a152ba962119d680dd76f0050be0c6bda5bf`).
-- These `684` files remain `PENDING` in `constitution/ABSORPTION-LEDGER.jsonl` for systematic triage and historical distillation in `ABSORB-C11-2+` (identifying genuine abandoned specs, branch-only decisions, or unique audit evidence vs superseded drafts of files already absorbed from `main`).
+- All `684` `repo-branch` files (unpacked from `LC-LIBRARY-v1-VOL05-branches.md`..`VOL13-branches.md` and SHA-256 verified `684/684` against `ABSORPTION-LEDGER.jsonl`) are now triaged and absorbed in `C11.7`–`C11.11` (`32` `branch-only-path` files read in full, `21` substantive non-census variants read in full, and `631` remaining `variant-of-main-path` snapshots deterministically catalogued across `8` lineage families for non-author `LINEAGE` promotion).
 
 ---
 
@@ -96,7 +96,8 @@ Absorbed from `LIB-01923` (`THREE-WORKER-COORDINATION-BRIEF-v1-20261207.md`, 7,0
 1. **`[OPEN]` Repository organization migration (`LIB-01920` vs `LIB-01936` / `LIB-01923`):** October 2026 handovers cite `github.com/SaCH-PRO/KEYFLOWOS` and Issue `#80` as canonical, whereas December 2026 records and the active `atlas-coordination` branch operate on `github.com/KEYFLOWOS/KEYFLOWOS`. Preserve historical `SaCH-PRO/KEYFLOWOS` references strictly as `[HISTORICAL]` provenance without breaking old URLs.
 2. **`[OPEN]` Unfinished FAB-05 / Supabase hub & mobile acceptance proofs (`LIB-01928`, `LIB-01929`, `LIB-01931`, `LIB-01932`, `LIB-01936`):** Live native MCP proof for Antigravity, ChatGPT OAuth 2.1 consent on `osbfsyetfhlgxebyjsly`, the `PROOF-CHATGPT-ANTIGRAVITY-ROUNDTRIP-001` live roundtrip, and Android/iOS mobile acceptance (`LIB-01928`) were never closed before `LC-D10c` retired Supabase as the coordination plane. **Owner question:** Confirm whether the Supabase `keyflow-agent-hub-staging` / `keyflow-agent-bridge-staging` Edge Functions and `LIB-01928` mobile acceptance checklist are permanently retired or retained as a future product/runtime R&D track for KEY's own mobile workspace.
 3. **`[OPEN]` Historical Workforce Atlas denominator shift (`LIB-01932` vs `C07`):** December 5 staging registers tracked `31/1,016` O*NET occupations (cursor `11-3061.00`), whereas the live `atlas-coordination` `v1` scope (`C07`) expanded to `2,211` entries (O*NET + ISCO + regional/SME additions). Clearly distinguish the `1,016` O*NET-only denominator from the `2,211` `v1` Atlas denominator in all reporting.
-4. **`[OPEN]` `repo-branch` historical absorption backlog (`684` files, `46.49 MB`):** `C11-r1` completes **100% of all Drive `.md` files** (`10/10` in `C11`, `27/27` across `C07` + `C11`), while `684` branch-divergent markdown blobs remain `PENDING` for `ABSORB-C11-2+` lineage triage.
+4. **`[OPEN]` Overwritten research & governance sections recovered from branches (`LIB-01460`, `LIB-01907`):** `LIB-01460` (`docs/intelligence/research/memory/EVALUATION-PLAN.md` on `docs/kf-memory-rnd-001`) holds the complete 8-section `KF-MEMORY-RND-001` Deliverable 5 evaluation blueprint that was overwritten in place on `origin/main` by `MEM-EVAL-SUITE` (2026-11-27); `LIB-01907` (`04A-CANONICAL-TAXONOMY-AND-NAMING-REGISTRY.md` on `tmp`) holds `7` foundational taxonomy/governance sections dropped in `main`'s 2026-09-08 rewrite (`Distinction matrix`, `Alias registry`, `Rename/merge procedure`, `6` prohibited K4 synonyms). Owner/reviewer disposition needed on whether to restore those sections into active docs or preserve them strictly here as `[HISTORICAL]` / `[TARGET]` lineage.
+5. **`[OPEN]` Branch-vs-`main` contradictions & repudiated historical hazards (`LIB-01235`–`01909`):** (a) `LIB-01253` (`docs/TESTING.md`) describes a `vitest.flaky.config.ts` / `test:flaky` suite that `main` explicitly states never existed in-tree; (b) `LIB-01252` (`SECURITY_DAST_SETUP.md`) promotes dark-by-default `hawkscan.yml` vs `main`'s required `native-dast.yml`; (c) `LIB-01332` (`owner-membership-backfill.md`) writes `OWNER` over `with_another_owner` by default vs `main`'s `SEC-W10OM-2/3` skip-by-default grant policy; (d) `LIB-01865` (`LIVE-PROOF-RUNBOOK.md`) permits ignoring `TS2688`, which `main` warns silently skipped all typechecking; (e) Builder KEY (`LIB-01290`, `LIB-01294`) declared merge queue unnecessary and retired autopilot/worker-proof workflows, whereas `main` later adopted GitHub Merge Queue (`D-278`) while retaining the legacy workflow files; (f) `LIB-01602` declared PC-hosted `claude-worker.ps1` permanently retired while `origin/main` still carries `claude-worker.ps1` without the Phase 1 cloud-dispatch code; (g) `LIB-01235` (`PROTOCOL.md` v2.3) specifies hourly cadences and 30m review deadlines whereas runbooks `LIB-01237`–`01239` cite v2.2 with 4-hour cadences/deadlines; (h) legacy branch docs diverge from `origin/main` on Node (`20.x` vs `22.23.4`), workspaces (`5` vs `7`), Prisma models (`302` in `LIB-01573` vs `442` on `main`), and `25` vs `26` journeys (`LIB-01455`).
 
 ---
 
@@ -114,3 +115,773 @@ Absorbed from `LIB-01923` (`THREE-WORKER-COORDINATION-BRIEF-v1-20261207.md`, 7,0
 | `LIB-01932` | `drive` | `FAB05-CrossAI-Architecture-v0.4.0.md` | 8,311 | `6f890c3540ca` | `C11.2`, `C11.5` |
 | `LIB-01934` | `drive` | `KEYFLOWOS-ChatGPT-Independent-Readback-20261205.md` | 2,359 | `24842b728a66` | `C11.2` |
 | `LIB-01936` | `drive` | `KEYFLOWOS-Antigravity-Handoff-v0.3.md` | 8,444 | `43240a8f474d` | `C11.2`, `C11.5` |
+---
+
+## C11.7 Unmerged Branch-Only Architectures: Builder KEY, Cloud Control Plane, AI Review Gate, Handoff Monitor & PR Unlock (`ABSORB-C11-2`, Part 1 — 12 Files)
+
+Absorbed in full from `12` branch-only architecture specifications (`LIB-01289`–`01294`, `LIB-01464`, `LIB-01480`, `LIB-01588`, `LIB-01595`, `LIB-01602`, `LIB-01605`). None of these paths exists on `origin/main@7e14a152b`; all are preserved strictly as `[HISTORICAL]` / `[TARGET]` unmerged branch designs.
+
+1. **Builder KEY Autonomous Self-Coding Orchestrator (`docs/key-builder/*`, `ccr-1eadc8f4-aqfqne`, `2026-11-24`, `LIB-01289`–`01294`, `[HISTORICAL]` / `[TARGET]`):**
+   - **Design 001 (`LIB-01289`, D-268/D-269/D-270) & Plan 001 (`LIB-01290`):** Establishes a hard security boundary between **Business KEY** (tenant-scoped, `apps/server`) and **Builder KEY** (owner-only, `scripts/key-builder/` -> separate service, own GitHub App & API keys, zero access to prod/staging/customer data). Defines a `5`-layer stack (`L0` git/`#80` protocol, `L1` `kf` CLI with `9` commands wrapping existing `~7,200` LOC tooling, `L2` tool-agnostic runners, `L3` Foreman capped at `4` workers with no review-round cap, `L4` owner surface) and **`9` hard code gates (`kf gate`)**. Plan 001 synthesizes Research A–D into a **`22`-packet roadmap** (`Phase S` security pre-work + `M0`–`M4`, self-coding starting at `KB-008`, M0 pilot `SWP-QUOTE-PUBLIC-PAGE`, est. `5–8` wks, `~$30–$50`/packet, proposed `$40/run`, `$120/packet`, `$300/day` API caps — personal OAuth plans disallowed), explicitly rejecting LangGraph/CrewAI/AutoGen/ruflo/OpenHands/Aider/claude-squad/Restate BSL/Inngest SSPL in favor of Git/`#80` truth + BullMQ + separate Postgres run table (Temporal MIT upgrade path). *(Parked under `D-271` until v1 completes; `execute_custom_logic` and `/admin` server gate were later partially addressed via V1 packets `P1`/`P97`/`P202`/`KEY-TOOL-ALLOWLIST` rather than `KB-*`.)*
+   - **Research A (`LIB-01291` — Product AI & Security Boundaries):** Proved zero GitHub/codegen code inside `apps/*`/`packages/*`; mapped all **`5` Business KEY tool paths (`R1`–`R5`)** (`286` `FLOW_TOOLS`, `4` `CORTEX_TOOL_BRIDGE`, `KeyCortexToolRegistryService`, `KeyToolRegistryService`, remote MCP); exposed **`execute_custom_logic` local Node child-process escape** (`Function('return process')()`), soft `ModelGatewayService` spend caps with stale model IDs, client-only `/admin` middleware, and specified `10`-case `builder-boundary.spec.ts` (`KB-010-01..10`).
+   - **Research B (`LIB-01292` — Programme Tooling & `37` Empirical Lessons `L-01..L-37`):** Audited `182` PRs, `1,990` `#80` comments (`1,386` bot `AUTO_EVENT`s incl. `906` `REPORT_DRIFT` & `335` `claude is not on PATH`, plus `2` spoofed external comments), and `210` branches across `4` self-automation attempts (`architecture/os/` HALTED Sep 12; ChatGPT-era `scripts/agent-control/` `7,222` LOC + `1,104` L `claude-worker.ps1`; Nov 20–24 hand process; Builder KEY), documenting `status.mjs` blind spots, `55m` Windows worker proof, `46` proof manifests, and `239` fixture prefixes.
+   - **Research C (`LIB-01293` — `7` Agent Runtimes & ToS/Pricing):** Evaluated Claude Code (`--bare -p` required so repo `.claude/settings.json` hooks & `.mcp.json` cannot auto-execute; warns background-subagent early exit 0 trap), Claude Agent SDK, Gemini CLI (`v0.71.0` paid `GEMINI_API_KEY`, pin `-m`), Google Antigravity `agy` (interactive manual only until enterprise/terms confirmation), Codex CLI (`0.172.0`), Kimi Code CLI (no OS sandbox -> container + outer timeout), and ChatGPT (advisory), defining TypeScript `RunRequest`/`RunResult`. *(Five vendor doc hosts were blocked during research and marked unverified.)*
+   - **Research D (`LIB-01294` — Orchestrators, Sandboxes, GitHub App & Evals):** Compared `19` orchestrators, `6` durable execution engines, and `10` sandboxes; specified least-privilege GitHub App (`Workflows/Admin/Secrets/Deployments: NONE`; AI reviews as check runs), gitleaks + TruffleHog + TS-AST test-weakening guards (citing ImpossibleBench/EvilGenie) + StrykerJS incremental mutation testing, Willison's lethal trifecta / OWASP LLM01/LLM06, and rejected SWE-bench Verified in favor of a private `20–30` merged-packet replay benchmark & monthly canary defect injection.
+
+2. **Tamper-Evident AI PR Review Gate (`docs/development/AI_PR_REVIEW_GATE.md`, `LIB-01595`, `impl/kf-ai-pr-review-gate-001`, 2026-09-26):**
+   - Defined an `8`-piece exact-head AI PR review admission gate (`ai-review.mjs`, `ai-review-gate.yml`, `NC-AIGATE-*`) pinning bots strictly by GraphQL/REST node ID (`copilot-pull-request-reviewer` `BOT_kgDOCnlnWA`, `chatgpt-codex-connector` `BOT_kgDOC98s_g`), blocking on any non-`STYLE` finding (`LOW`/`UNCLASSIFIED` block), requiring allowlisted `KF-DISPOSITION: RESOLVED fixed_in=<40-hex>` or `REJECTED_WITH_EVIDENCE` (`>=40` chars), writing an un-deletable `kf-ai-review-gate:register` COMMENT ledger to defeat deleted findings, and recomputing from trusted `main` to counter Copilot `action_required` stalls. Never landed on `origin/main`. `[HISTORICAL]` / `[TARGET]` (`LIB-01595`)
+
+3. **Cloud-Native Multi-Agent Control Plane (`docs/development/CLOUD_AGENT_CONTROL_PLANE.md`, `LIB-01602`, `impl/kf-meta-cloud-control-001`, 2026-11-08):**
+   - Designed `KF-META-CLOUD-DISPATCH-001` Phase 1 to replace PC-hosted `claude-worker.ps1` (under hold `CG-HOLD-CLAUDE-CAPACITY-20261106-001`) across `5` providers (`chatgpt`, `gemini`, `kimi`, `claude-cloud`, `copilot`) with strict `SELF_REVIEW_FORBIDDEN`, `keyflowos.cloud-task/v1` + `cloud-handoff/v1`, separation of `READ_ONLY_EVENT_IDENTITY` from Ed25519 `CRYPTOGRAPHICALLY_SIGNED` authority, `UNCERTAIN_RESULT` replay/failover lock persisting past lease expiry, `LOCAL_SINGLE_HOST_ONLY` `FileBackedCloudRegistry`, and read-only `cloud-dispatch.mjs` rejecting `--merge`/`--deploy`/`--touch-production`/`--post-issue-80` with exit code `2`. Never landed on `origin/main`. `[HISTORICAL]` / `[TARGET]` (`LIB-01602`)
+
+4. **Handoff Monitor H1 (`docs/development/HANDOFF_MONITOR.md`, `LIB-01605`, `impl/kf-meta-handoff-monitor-001`, 2026-10-17):**
+   - Read-only `/admin/mission-control/handoffs` viewer tracking `6` handoff stages (`POSTED`..`DECISION_RECORDED`) across `5` dimensions via explicit-reference correlation (`in_reply_to`, `ack_ref`, `return_comment_id`), `SENDER_ALIASES` confidence capping, GET-only allowlisted incremental collector (`DEGRADED->STALE` at `3` min), and loopback fixture proofs (`NC-HANDOFF-*`). Never landed on `origin/main` (though `worker-observation.mjs` referenced as PR #172 did land). `[HISTORICAL]` / `[TARGET]` (`LIB-01605`)
+
+5. **Value-Aware PR Unlock Contract (`LIB-01480`), Procedural Intelligence Skill (`LIB-01464`) & P263 Cross-Browser Harness (`LIB-01588`):**
+   - `PR_UNLOCK_CONTRACT.md` (`LIB-01480`, PR #152): `5`-state `DECLARED -> IMPLEMENTED -> PROVEN -> ADMITTED -> LIVE` admission layer with `7` classifications, `5`-level ordinal scale (`NONE..CANONICAL`) across `4` value surfaces (avoiding fabricated percentages), `10` KEY capability dimensions, `U0–U3` rollout, and `13`-field `rnd_lineage`. Never landed on `origin/main`. `[HISTORICAL]` / `[TARGET]` (`LIB-01480`)
+   - `.agents/skills/procedural-intelligence/SKILL.md` (`LIB-01464`): `9`-step morphogenesis workflow separating `7` planes, `8`-tier taxonomy (`one-off episode` -> `scale-unit candidate`), `9`-stage ladder (`EPISODE -> PROMOTED|QUARANTINED|RETIRED`), and `12` laws (`procedure != permission`, `evidence != authority`) bound to `#106`. Skill file never landed on `origin/main`, though its two JSON schemas (`procedure-spec.v0.schema.json`, `scale-unit.v0.schema.json`) did land. `[HISTORICAL]` / `[TARGET]` (`LIB-01464`)
+   - `tools/p263-browser-matrix/README.md` (`LIB-01588`, `harness/p263-browser-matrix`, 2026-11-28): Zero-server esbuild + SSR + Playwright 3-engine (`chromium`/`firefox`/`webkit`) + CDP IME/leak evidence harness (`12` scripts) for commerce `SideSheet` & overlay layers (`#273` P263 rounds 3–8). Entire `tools/` harness stays branch-only. `[HISTORICAL]` (`LIB-01588`)
+
+---
+
+## C11.8 Branch-Only Coordination, Live Board, Triage & Historical Audits (`ABSORB-C11-2`, Part 2 — 20 Files)
+
+Absorbed in full from the remaining `20` `branch-only-path` files (`LIB-01235`, `01237`–`01239`, `01306`, `01357`, `01382`–`01383`, `01392`, `01405`–`01406`, `01408`, `01410`–`01411`, `01413`, `01445`, `01455`, `01469`, `01573`, `01578`).
+- **PeopleWorks Atlas Orphan Branch Snapshot (`atlas-coordination`, 2026-12-08, `LIB-01235`, `01237`–`01239`, `[HISTORICAL]`):** Preserves `PROTOCOL.md` v2.3 (`11` JSON message types, `D1–D5` + `D7/D8/D9`, 5-session blind legal-gate key v2, `sha256(id)` risk-tiered secondary audits, `QUARANTINE`, L1–L6 levels, `2026-12-08` overlap incident) and the `3` worker runbooks (`RUNBOOK-Antigravity`, `RUNBOOK-ChatGPT`, `RUNBOOK-Claude`, all citing v2.2 with 4h cadences contradicting `PROTOCOL` v2.3 §3 — later superseded on live `atlas-coordination` by `PROTOCOL` v2.5 and `LC-D11`/`LC-D12` in `C10`).
+- **Live Two-Lane `coord/board` (`BOARD.md`, `LIB-01357`, 259,122 B, 2026-11-24..30, `[HISTORICAL]`):** Primary record of the Nov 24–30 v1 execution surge under `D-378` (`EXECUTION-PLAN-001`), `#80 -> #273` rollover, `29` Merge Order rows (frozen at `M40`), and **`416` Packet rows (`P1`–`P449`**, duplicate `P157`, `6` pipe-corrupted rows): **`266` fully merged** (waves through `M157` PR #386), `4` split/server-merged, `100` `open`, `22` `todo`, `7` `returned`, `6` `closed` duplicates, `2` `blocked`, `2` `moot`, `2` `absorbed`, `5` single-state rows; records `39/41` Ring-1 false-green closures, Wave `M149` PR #376 reaching `0` crit / `0` high `pnpm audit`, `100%` server P0 launch merges (`M27`), and Phase-2 KEY workstream (`P439`–`P446`, `KEY-ODK-DESIGN`). *(Session ID redacted.)*
+- **Nov 21 Session Checkpoint (`LIB-01306`, `ccr-346cd8e3-pcfafw`, `main@8c11a847`):** Repaired red PR #215 (`BA-04` D-14 refunded-payment sum -> `13,925` server tests, `39/39` R0 MET) & PR #216 (`1,445` web tests), built `W11-CORTEX-SESSION-SNAPSHOT-SCOPE` & `FU-KEY-CHAT-GENOME-MONEY-SIGHT`, authored `scripts/dev/claude-cloud-env.sh`, and seeded the mobile read-only `/admin/` Operator Console idea. `[HISTORICAL]` (`LIB-01306`)
+- **Oct 2026 Continuity, Convergence & Atlas Triage (`LIB-01382`, `01383`, `01392`, `01445`, `01455`, `01469`, `[HISTORICAL]`):** `KIMI.md` (`LIB-01382`) and root `PROJECT-SOURCE-BOOTSTRAP.md` revisions (`LIB-01383` Oct 4; `LIB-01445` Oct 7 — expanded version later landed at `docs/intelligence/PROJECT-SOURCE-BOOTSTRAP.md`), `CURRENT-PROGRAMME-LINES-OF-WORK-2026-10-05` (`LIB-01392`: `8` workstreams, `7` streams incl. PR #38 parallel 9-layer consciousness stack, One-KEY rule), `PACKET-SEMANTIC-CHARACTERIZATION.md` (`LIB-01455`: audited `35` packets, `6` broad-scope, `6` missing headers, formal `J26` vs `25`-journey contradiction node), and `KF-OPEN-PR-CONVERGENCE-BOARD-001` (`LIB-01469`: `33`-PR triage at `main@ac3a6384`).
+- **Nov 8 Product Completion Tracker & June Schema Patch (`LIB-01573`, `LIB-01578`, `[HISTORICAL]`):** `PRODUCT_COMPLETION_TRACKER.md` (`LIB-01573`, `feat/core-journeys-and-foundation-completion`, tied to PR #195/#196) claimed `286` sub-features (`217` Working / `41` Partial / `0` Broken / `13` Stub / `15` Orphaned; `302` Prisma models vs `442` on `main`; `152` tools; header says `15` domains while table lists `13`). `SCHEMA_UPDATE_INSTRUCTIONS.md` (`LIB-01578`, `feat/key-connector-db-trpc`) documented adding `IntegrationConnection.displayName`/`authData`/`healthScore` + `ConnectorAuditLog` (actual Prisma schema changes landed on `origin/main`).
+- **May–Jul 2026 Historical Audits & Stray File (`LIB-01405`, `01406`, `01408`, `01410`, `01411`, `01413`, `[HISTORICAL]`):**
+  - `AUDIT_REPORT.md` (`LIB-01405`, Tasks #174/#304/#311/#312/#321/#322): Replit-independence migration (`replit_integrations` -> S3 adapter, `runtime-urls.ts`, `Dockerfile`, NestJS `11.1.19`, `@uppy/*` removed, `pnpm audit --prod` `51 -> 3`; code landed on `main`; Replit bucket UUID redacted).
+  - `BRANCH_CLEANUP_REPORT.md` (`LIB-01406`, Tasks #240/#264/#273): `115` `subrepl-*` branches, `replit-agent` (`1,029` commits), `119` archive tags plan; shipped `docs/branch-hygiene-policy.md`, `scripts/check-branch-divergence.sh`, and `.github/workflows/branch-divergence.yml` (`25` commits / `50` files — all landed on `main`).
+  - `HEALTH_REPORT.md` (`LIB-01408`, 2026-05-02): Monorepo audit (`5` workspaces, Node `20.20.0`), fixed `5` TS errors + `5` Next 16 Suspense prerender bugs, patched `2` crit + `5` high CVEs (`xlsx -> exceljs`), deferred `1,497` web ESLint issues.
+  - `KEY_AI_CAPABILITY_ASSESSMENT.md` (`LIB-01410`, 2026-05-19, Grade `B+ 7.0/10`, `96` tools / `14` domains / `7` roles) and `audit-plan.md` (`LIB-01413`, `18` defects: `9` P0 incl. 100% stub `key-tool.registry.ts`, `5` P1 incl. `10/20` unemitted triggers, `4` P2 incl. `60+` tools bypassing module services).
+  - `LIB-01411` (`11` B, single line `test: 30121`): Accidental scratch file whose raw filename embeds a local workstation username (redacted in `C11.11`; zero architectural content).
+
+---
+
+## C11.9 Substantive Branch Variants: Preserved Lost Material & Repudiated Hazards (`ABSORB-C11-3` — 21 Files Read in Full)
+
+All `21` non-census, non-handoff branch variants with `>=2` unique headings or unique decision IDs vs `origin/main` (`186,175` B) were read in full:
+
+1. **Five Branch Variants Carrying Substantive Material Not on `origin/main` (`BRANCH-ONLY PRESERVE`):**
+   - **`LIB-01460` (`docs/intelligence/research/memory/EVALUATION-PLAN.md`, `docs/kf-memory-rnd-001`, 2026-11-22, `RESEARCH_ONLY` — HIGH PRIORITY):** Complete `KF-MEMORY-RND-001` Deliverable 5 evaluation blueprint **overwritten in place on `origin/main`** on 2026-11-27 by `MEM-EVAL-SUITE` (`LIB-01008`): §1 clinical disorder checks (`E-AMN-A`, `E-AMN-R`, `E-CONF`, `E-KOR`, `E-SEM`, `E-SRC`, `E-TGA`, `E-HYP`), §2 Agent PROJECT resume/confabulation checks, §3 leak suite (`D-100/128/130/226/227/233/234/238`), §4 poisoning/injection checks (`E-POI-1..4`, `E-TOL`), §5 retrieval/staleness/rebuild/checkpoint (`E-RET..E-CHK`), §6 token/cost/latency discipline, §7 `10`-row ablation matrix (`E-ABL-0..9`), and §8 `19`-row `#106` benchmark map. `[TARGET]` / `[HISTORICAL]` (`LIB-01460`)
+   - **`LIB-01907` (`docs/intelligence/04A-CANONICAL-TAXONOMY-AND-NAMING-REGISTRY.md`, `tmp`, 2026-09-05 — HIGH PRIORITY):** Preserves **`7` foundational governance sections dropped in `main`'s 2026-09-08 rewrite**: §4 `7`-axis `Canonical naming dimensions` (`IDENTITY/LAYER/OWNER/STATUS/SCOPE/TEMPORALITY/AUTHORITY`), §5 `15`-row `Alias registry`, §6 J16/K4 reserved vocabulary + `6` prohibited synonyms (`BeliefVersion`, `FactRevision`, `TruthRevision`, `GenomeRevisionRecord`, `KnowledgeApproval`, `LearningConfidenceGate`), §7 `16`-row `Distinction matrix` (Blueprint vs Genome, Accepted vs Verified, Verification vs Clearance, Approval vs Clearance, EffectId vs AttemptId, Learning vs Authority, Projection vs Authoritative truth), §8 canonical entry template, §9 rename/merge/split procedure, and §10 `10` index integrity rules. `[HISTORICAL]` / `[TARGET]` (`LIB-01907`)
+   - **`LIB-01589` (`.github/copilot-instructions.md`, `impl/kf-ai-pr-review-gate-001`, 2026-09-26):** Unmerged AI Review Gate policy requiring inline `KF-SEVERITY: CRITICAL|HIGH|MEDIUM|LOW|STYLE` tags, explicit `4,000`-char Copilot truncation boundary, high-risk globs (`apps/web/public/sw.js`, `widgets/**`), NestJS inline `@Body()` & no-global-auth-guard checks, and `AI_PR_REVIEW_GATE.md` link. `[HISTORICAL]` / `[TARGET]` (`LIB-01589`)
+   - **`LIB-01600` (`architecture/dependency-map.md`, `impl/kf-meta-cloud-control-001`, 2026-11-08):** Unmerged Phase 1 Cloud-Native Multi-Agent Dispatch map (`KF-META-CLOUD-DISPATCH-001`, `execution-paths.md` §14, `agent-cloud-control.yml -> cloud-dispatch.mjs -> lib/cloud-control.mjs`, `LOCAL_SINGLE_HOST_ONLY` `FileBackedCloudRegistry`). `[HISTORICAL]` / `[TARGET]` (`LIB-01600`)
+   - **`LIB-01446` (`docs/intelligence/00-START-HERE.md`, `docs/kf-convergence-introspection-001`, PR #157, 2026-10-07):** Operational state is stale (`FAIL_RECOVERING`), but `main`'s own `00-START-HERE.md` & `CANONICAL-SOURCE.md` still cite PR #157 as unmerged continuity owner; consolidates the `7`-tier source precedence, `10`-stage GenAI spine, `7` key laws, and `7`-stream active ownership map. `[HISTORICAL]` (`LIB-01446`)
+
+2. **Sixteen Pure `LINEAGE` Variants Read in Full (Including Four Repudiated Historical Hazards):**
+   - **Repudiated/dangerous stale docs superseded on `main`:** `LIB-01253` (`docs/TESTING.md` — fabricated `vitest.flaky.config.ts` / `test:flaky` suite never in-tree); `LIB-01252` (`docs/SECURITY_DAST_SETUP.md` — dark-by-default HawkScan PR gate replaced by `native-dast.yml` per V1-30/D-22/PRS-M08); `LIB-01332` (`owner-membership-backfill.md` — pre-review default overwrite of `with_another_owner`, reversed by `SEC-W10OM-2/3`); `LIB-01865` (`LIVE-PROOF-RUNBOOK.md` — unsafe permission to ignore `TS2688` + missing port `5000` `lsof` guard; loopback dev URIs omitted). `[DEPRECATED]` / `[HISTORICAL]` (`LIB-01252`, `01253`, `01332`, `01865`)
+   - **Twelve clean superseded snapshots (`LINEAGE` candidates):** `LIB-01285`, `01349`, `01682` (3 pre-`#273` `agent-memory/README.md` revisions citing `D-249`), `LIB-01336` (Wave 10 WIP README before PR #197), `LIB-01381` (Oct 17 `CLAUDE.md`), `LIB-01404` & `01575` (June/July `AGENTS.md`, Node `20.x`), `LIB-01443` (pre-tie-off `CANONICAL-SOURCE.md`), `LIB-01641` (pre-2026-12-04 E3/E4 re-cut `HEALTH-BETA-V1.md`: `69` vs `71` MUST), `LIB-01906`/`01908`/`01909` (2026-09-05 `tmp` intelligence snapshots, `10H` expanded from `A–L` to `A–M` on `main`). `[HISTORICAL]` (`LIB-01285`, `01336`, `01349`, `01381`, `01404`, `01443`, `01575`, `01641`, `01682`, `01906`, `01908`, `01909`)
+
+---
+
+## C11.10 Eight-Family Lineage Catalog of Remaining `631` `variant-of-main-path` Snapshots (`ABSORB-C11-4`..`ABSORB-C11-11`)
+
+Every one of the remaining `631` `repo-branch` blobs (`45,588,113` B) shares an exact file path already present on `origin/main@7e14a152b` and absorbed into `C01`–`C10` (older commits of handoffs, REST scope censuses, `BUILD-MAP-001`, agent-memory/control docs, intelligence files, architecture maps, and root contracts). Per two-key protocol, Antigravity marks all `631` rows `DRAFTED` (never self-closing `LINEAGE`) and recommends them for non-author `LINEAGE` promotion by Claude or ChatGPT. `[HISTORICAL]`
+
+| Batch | Lineage Family | Variant Files | Unique Paths | Total Bytes | Commit Span | Main-Lineage Chapter(s) | Recommended Non-Author Disposition |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| `ABSORB-C11-4` | Reconstruction Handoffs (V1-STATUS/BOARD/TIMELINE/ROADMAP/NEXT) | 281 | 8 | 17,460,741 | `2026-11-22..2026-12-06` | `C06` (Delivery & Current State) | `LINEAGE` candidate |
+| `ABSORB-C11-5` | REST Scope Censuses (Write & Read Census Snapshots) | 53 | 2 | 15,059,098 | `2026-11-17..2026-12-03` | `C06.16` (REST Scope Censuses) | `LINEAGE` candidate |
+| `ABSORB-C11-6` | Reconstruction Plans, BUILD-MAP, Module & R&D Snapshots | 49 | 17 | 9,525,446 | `2026-10-29..2026-12-06` | `C02`, `C06` (Build Map, Plans, R&D) | `LINEAGE` candidate |
+| `ABSORB-C11-7` | Agent-Control, Agent-Memory & Development Runbook Snapshots | 95 | 25 | 1,518,135 | `2026-08-27..2026-12-04` | `C06`, `C09`, `C10` (Agent Control/Memory) | `LINEAGE` candidate |
+| `ABSORB-C11-8` | Intelligence Register, Dossier & Research Snapshots | 49 | 39 | 572,105 | `2026-09-05..2026-11-22` | `C08` (Research & Intelligence) | `LINEAGE` candidate |
+| `ABSORB-C11-9` | Architecture Map & Schema Contract Snapshots | 38 | 19 | 537,406 | `2026-08-11..2026-11-30` | `C05` (Architecture & Code) | `LINEAGE` candidate |
+| `ABSORB-C11-10` | Product, Operations, Security & Audit Doc Snapshots | 28 | 20 | 548,792 | `2026-06-25..2026-12-04` | `C03`, `C04`, `C09` (Product, KEY, Ops) | `LINEAGE` candidate |
+| `ABSORB-C11-11` | Root Contracts, Instructions & Package README Snapshots | 38 | 12 | 366,390 | `2026-07-30..2026-12-08` | `C01`, `C05`, `C10` (Root Contracts) | `LINEAGE` candidate |
+
+---
+
+## C11.11 Complete `repo-branch` Absorption & Lineage Ledger (`ABSORB-C11-2`..`ABSORB-C11-11` — 684 Files)
+
+*(Note: `LIB-01411` display path redacts the developer's local OS username embedded in the raw filename; exact byte count and SHA-256 remain pinned in `constitution/ABSORPTION-LEDGER.jsonl`.)*
+
+| `libId` | Path (display) | Bytes | `sha256[:12]` | Batch | Branches | Rec. | Section(s) |
+| --- | --- | ---: | --- | --- | ---: | --- | --- |
+| `LIB-01235` | `PROTOCOL.md` | 18,463 | `6e598e624046` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01236` | `README.md` | 1,587 | `2ea8b9f349df` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01237` | `runbooks/RUNBOOK-Antigravity.md` | 5,232 | `aa1b87375832` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01238` | `runbooks/RUNBOOK-ChatGPT.md` | 5,237 | `4a7f4c64790f` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01239` | `runbooks/RUNBOOK-Claude.md` | 3,486 | `a55eb285afe1` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01240` | `AGENTS.md` | 9,234 | `db774ab35e86` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01241` | `DEPLOYMENT.md` | 14,025 | `c0aa53670ead` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01242` | `MAINTENANCE.md` | 15,977 | `5de653d8ee41` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01243` | `README.md` | 5,417 | `918aa2f8464d` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01244` | `architecture/README.md` | 1,266 | `fa94233f3617` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01245` | `audit-output/KEYFLOWOS-AUDIT-REPORT.md` | 17,991 | `b6b776551f53` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01246` | `docs/CAPABILITY_MAP_2026-08-09.md` | 61,141 | `24c914fe6e45` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01247` | `docs/DEPLOY_RUNBOOK.md` | 15,208 | `5f6b402a445f` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01248` | `docs/LAUNCH_GUIDE.md` | 4,119 | `d698b721dae3` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01249` | `docs/PLUGIN_INTEGRATION_ROADMAP.md` | 10,025 | `901f1eea4958` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01250` | `docs/PRODUCTION_STATE.md` | 4,822 | `571c5dbcb3b1` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01251` | `docs/SCHEMA_DEPLOYMENT.md` | 7,469 | `e6b93528c363` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01252` | `docs/SECURITY_DAST_SETUP.md` | 5,009 | `06116efd0e74` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01253` | `docs/TESTING.md` | 3,911 | `da241056f59b` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01254` | `docs/architecture/capability-map/KEY_CAPABILITY_MAP.md` | 38,452 | `cbeafdb75961` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01255` | `docs/audits/KEY_EFFECTIVENESS_RATING.md` | 10,588 | `5fc1b758d9cb` | `ABSORB-C11-10` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01256` | `docs/auth-pathway.md` | 12,270 | `1d25915e48d5` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01257` | `docs/development/prisma-migration-repair.md` | 3,598 | `b8d94722c973` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01258` | `docs/development/risc-setup.md` | 5,746 | `b6b15646163c` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01259` | `.agent-control/README.md` | 1,833 | `2a5edd45f2e9` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01260` | `.claude/hooks/README.md` | 6,076 | `aa07446127d8` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01261` | `AGENTS.md` | 13,942 | `ed8ea47291ae` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01262` | `CLAUDE.md` | 2,703 | `8cd726c0bc57` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01263` | `architecture/data-model.md` | 8,207 | `9b877cb58544` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01264` | `architecture/dependency-map.md` | 8,755 | `8964a32de325` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01265` | `architecture/execution-paths.md` | 31,631 | `2369507a184c` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01266` | `architecture/system-overview.md` | 5,466 | `fe56f1193a3c` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01267` | `docs/AUTHENTICATION.md` | 13,070 | `c51b55359587` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01268` | `docs/TESTING.md` | 3,229 | `7e9aefdf3b60` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01269` | `docs/development/AGENT_AUTOPILOT.md` | 13,829 | `ef9cf6c0c82c` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01270` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 19,259 | `63a2b31d5366` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01271` | `docs/development/AGENT_CONTROL_PLANE.md` | 34,798 | `1184cef4b9a1` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01272` | `docs/development/DRAFT-DIRECTIVES-UNSTICK-001.md` | 5,780 | `6f7563780cf4` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01273` | `docs/development/PROGRAMME-APPRAISAL-2026-10-21.md` | 30,292 | `edd668fa484d` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01274` | `docs/development/feature-inventory.md` | 32,611 | `ef4eab4d5304` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01275` | `docs/system-map/02-server-core.md` | 75,115 | `917fb6ba9f7b` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01276` | `AGENTS.md` | 15,103 | `58207b56e6ff` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01277` | `CLAUDE.md` | 4,957 | `cf008a3b1189` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01278` | `apps/web/e2e/journeys/README.md` | 13,794 | `c56234c59f25` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01279` | `docs/DEPLOY_RUNBOOK.md` | 16,302 | `e86834b1d1f2` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01280` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 29,317 | `c3febf65267d` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01281` | `docs/development/AGENT_CONTROL_PLANE.md` | 45,555 | `0e1ca7689b4d` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01282` | `docs/development/agent-memory/MEASUREMENT.md` | 7,458 | `e3b00661c66f` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01283` | `docs/development/agent-memory/OWNER-QUESTION-FORMAT.md` | 2,514 | `0639c9031802` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01284` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 5,266 | `9f3155b7fc7d` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01285` | `docs/development/agent-memory/README.md` | 12,350 | `80a573fd1ca8` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01286` | `docs/development/agent-memory/SECOND-ACCOUNT-SETUP.md` | 5,695 | `c3def41abc91` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01287` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 8,007 | `8d0d1f874e3b` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01288` | `docs/development/operator-data-cleanup-scripts.md` | 34,363 | `b4a5abd507a8` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01289` | `docs/key-builder/KEY-BUILDER-DESIGN-001.md` | 17,106 | `3b44933186ca` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01290` | `docs/key-builder/KEY-BUILDER-PLAN-001.md` | 25,263 | `af072c5b8299` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01291` | `docs/key-builder/research/A-repo-key-infrastructure.md` | 34,457 | `3cbb6b7a6ad7` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01292` | `docs/key-builder/research/B-programme-tooling-and-lessons.md` | 61,762 | `a56117454b3f` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01293` | `docs/key-builder/research/C-agent-runtimes.md` | 52,146 | `4083930c71f5` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01294` | `docs/key-builder/research/D-orchestrators-sandboxes-gates.md` | 46,015 | `959267ec1408` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01295` | `docs/reconstruction/BUILD-MAP-001.md` | 252,129 | `11f0df57d2ba` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01296` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,295 | `10c717317c3e` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01297` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 18,420 | `0562040ca258` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01298` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,797 | `13126498a810` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01299` | `docs/reconstruction/product/evidence/COST-LEDGER-001.md` | 38,795 | `a098ced19ff4` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01300` | `AGENTS.md` | 14,446 | `e7299b8fefbb` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01301` | `CLAUDE.md` | 3,072 | `bca924c90a48` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01302` | `docs/development/operator-data-cleanup-scripts.md` | 31,188 | `a6cf4b903c94` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01303` | `docs/reconstruction/BUILD-MAP-001.md` | 227,819 | `3828a7f241d3` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01304` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 353,933 | `48683fea09be` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01305` | `docs/reconstruction/V1-HANDOFF-2026-11-20.md` | 11,664 | `289b985b26c4` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01306` | `docs/reconstruction/handoff/SESSION-CHECKPOINT-2026-11-21.md` | 8,603 | `5a05d437c13d` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01307` | `.agent-control/README.md` | 1,116 | `023e6c958bf3` | `ABSORB-C11-7` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01308` | `architecture/data-model.md` | 6,603 | `6821c50d1efe` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01309` | `architecture/dependency-map.md` | 5,858 | `d8f5aa7491cc` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01310` | `architecture/execution-paths.md` | 17,988 | `259c3c93fe66` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01311` | `architecture/migration-plan.md` | 6,030 | `07c812f42297` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01312` | `architecture/target-architecture.md` | 4,637 | `add125809d5f` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01313` | `docs/development/AGENT_AUTOPILOT.md` | 3,833 | `deb1fa9fdd9c` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01314` | `docs/development/AGENT_CONTROL_PLANE.md` | 7,320 | `6a0087b73ecb` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01315` | `.github/copilot-instructions.md` | 1,797 | `0d6239b7e00f` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01316` | `docs/development/AGENT_AUTOPILOT.md` | 9,089 | `ca0d4dd9f214` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01317` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 7,067 | `4215dbc7244c` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01318` | `docs/development/AGENT_CONTROL_PLANE.md` | 9,000 | `2a7cd5218ee7` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01319` | `AGENTS.md` | 13,942 | `eb7b774e44a6` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01320` | `DEPLOYMENT.md` | 14,025 | `300d88b63227` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01321` | `README.md` | 5,417 | `b8d587784c48` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01322` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `ba3be1b5b229` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01323` | `docs/LAUNCH_GUIDE.md` | 4,119 | `02211a9d0645` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01324` | `docs/development/feature-inventory.md` | 32,608 | `7d9c51a8b21f` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01325` | `DEPLOYMENT.md` | 14,625 | `4b18b971f7d3` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01326` | `README.md` | 5,444 | `f0ab33c69a96` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01327` | `architecture/execution-paths.md` | 32,834 | `3a12f9f2a31f` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01328` | `docs/auth-pathway.md` | 83,218 | `3dfbbda459a1` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01329` | `docs/development/AGENT_AUTOPILOT.md` | 15,151 | `6db0c5856b58` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01330` | `docs/development/AGENT_CONTROL_PLANE.md` | 45,362 | `b1cc113215db` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01331` | `docs/development/operator-data-cleanup-scripts.md` | 9,930 | `1c310aebaa0a` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01332` | `docs/development/owner-membership-backfill.md` | 3,312 | `c71c3f423a84` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01333` | `docs/development/risc-setup.md` | 10,616 | `9562bc80f4ef` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01334` | `docs/reconstruction/BUILD-MAP-001.md` | 181,312 | `6e9f4532c5f5` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01335` | `docs/reconstruction/product/evidence/RELEASE0-TRUST-CENSUS-001.md` | 48,942 | `66aa603b7762` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01336` | `docs/reconstruction/wave10-wip/README.md` | 2,382 | `c85b8f376d6c` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01337` | `CLAUDE.md` | 2,874 | `c4cbee522a96` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01338` | `docs/development/operator-data-cleanup-scripts.md` | 26,686 | `7884d714b7cb` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01339` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 291,868 | `ab13e23b4d26` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01340` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 351,349 | `5abe8ace7b2a` | `ABSORB-C11-5` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01341` | `docs/development/operator-data-cleanup-scripts.md` | 34,158 | `6e8785295f63` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01342` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 288,562 | `bde3f42b6965` | `ABSORB-C11-5` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01343` | `apps/web/e2e/journeys/README.md` | 13,284 | `1b72d2816f3e` | `ABSORB-C11-11` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01344` | `docs/reconstruction/BUILD-MAP-001.md` | 223,717 | `9686bad68511` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01345` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 284,651 | `1e456479de8d` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01346` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 263,430 | `0b3333413ab2` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01347` | `docs/development/agent-memory/CHECKLISTS.md` | 8,280 | `0c7e57daef59` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01348` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | 11,994 | `281ab8122905` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01349` | `docs/development/agent-memory/README.md` | 12,678 | `b354b33818db` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01350` | `docs/development/agent-memory/SECOND-ACCOUNT-SETUP.md` | 6,811 | `ef953e935371` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01351` | `docs/reconstruction/BUILD-MAP-001.md` | 254,594 | `4e09f0989fe8` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01352` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,126 | `62219c1b818d` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01353` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 21,689 | `2173ed92aaa8` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01354` | `docs/reconstruction/handoff/V1-STATUS.md` | 5,112 | `ac87f81301fd` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01355` | `docs/architecture/capability-map/KEY_CAPABILITY_MAP.md` | 37,254 | `2581eccd89c1` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01356` | `docs/PLUGIN_INTEGRATION_ROADMAP.md` | 10,452 | `d29020b73ea5` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01357` | `BOARD.md` | 259,122 | `60d3d46c3c87` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01358` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 4,884 | `51725ebe7680` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01359` | `docs/reconstruction/BUILD-MAP-001.md` | 249,336 | `1119b059891e` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01360` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 11,752 | `9ce17a096e0d` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01361` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,797 | `72c200f0fda8` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01362` | `AGENTS.md` | 15,621 | `ffc1199c79e1` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01363` | `CLAUDE.md` | 6,073 | `3b0bd57c177c` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01364` | `docs/DEPLOY_RUNBOOK.md` | 21,117 | `0d212a205772` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01365` | `docs/development/AGENT_CONTROL_PLANE.md` | 45,556 | `d953dc3b6cb0` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01366` | `docs/development/agent-memory/CHECKLISTS.md` | 8,395 | `39ab6f661dc4` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01367` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | 12,147 | `6cb0680498fa` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01368` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 5,355 | `844bf2c6efa7` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01369` | `docs/development/agent-memory/README.md` | 14,537 | `efcb9d8b1ece` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01370` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 8,659 | `f6d2e95fe589` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01371` | `docs/reconstruction/BUILD-MAP-001.md` | 280,919 | `6a35a00eee8a` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01372` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,675 | `2aec19f8d697` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01373` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,906 | `8e2ce9f044d5` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01374` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 42,245 | `e85cb68071c5` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01375` | `docs/reconstruction/handoff/V1-STATUS.md` | 12,589 | `741308cfa632` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01376` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,402 | `833c3a8fc119` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01377` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,979 | `00c1fdb085a9` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01378` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 330,482 | `347a5fbe42a9` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01379` | `docs/development/AGENT_CONTROL_PLANE.md` | 6,358 | `7916b81250f4` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01380` | `AGENTS.md` | 11,701 | `bf01d40ea608` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01381` | `CLAUDE.md` | 2,584 | `01d7180768b5` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01382` | `KIMI.md` | 804 | `e38eb87abf3a` | `ABSORB-C11-2` | 11 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01383` | `PROJECT-SOURCE-BOOTSTRAP.md` | 4,435 | `407492096fc5` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01384` | `architecture/os/OS.md` | 6,542 | `080ccd47f3ed` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01385` | `architecture/os/playbooks/audit.md` | 7,371 | `558a7562d9a5` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01386` | `architecture/os/playbooks/burndown.md` | 2,287 | `883a233d8625` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01387` | `architecture/os/playbooks/reflect.md` | 2,071 | `595f17ed8d73` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01388` | `architecture/os/playbooks/truth.md` | 5,238 | `b8a5f27d927b` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01389` | `architecture/os/state/STATE.md` | 9,105 | `d68f33a8096e` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01390` | `docs/intelligence/00-START-HERE.md` | 904 | `251378ae388c` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01391` | `docs/intelligence/AGENT-CONTINUITY.md` | 11,138 | `62e688509ecc` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01392` | `docs/intelligence/CURRENT-PROGRAMME-LINES-OF-WORK-2026-10-05.md` | 11,180 | `57f590aabb15` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01393` | `docs/intelligence/KEY-COGNITIVE-ARCHAEOLOGY-AND-CONVERGENCE-PASS-001.md` | 22,305 | `9af08f8c12b3` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01394` | `docs/intelligence/KEY-COGNITIVE-IMPLEMENTATION-CROSSWALK-001.md` | 16,652 | `28dfef1998c5` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01395` | `docs/intelligence/KEY-COGNITIVE-REACHABILITY-MAP-002.md` | 12,702 | `47841d1966a0` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01396` | `docs/intelligence/KEY-CONCURRENCY-CONNECTIVITY-ADAPTIVE-RECEPTOR-RESEARCH-001.md` | 31,927 | `d0320c5c7d36` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01397` | `docs/intelligence/KEY-CONTINUOUS-LEARNING-WORLD-STREAM-RESEARCH-001.md` | 22,452 | `317b24f92187` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01398` | `docs/intelligence/KEYFLOWOS-CONTINUOUS-ASSURANCE-SECURITY-SURVEILLANCE-QUALITY-RESEARCH-001.md` | 50,717 | `944212d9579e` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01399` | `docs/intelligence/PROJECT-SOURCE-BOOTSTRAP.md` | 7,051 | `1e9546357f9e` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01400` | `docs/intelligence/execution/IMPLEMENTATION-WAVE-EXECUTION-BOARD.md` | 13,201 | `55298c6a8c04` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01401` | `docs/intelligence/execution/MULTI-AGENT-EXECUTION-PROTOCOL.md` | 5,363 | `ae10df7ee797` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01402` | `docs/intelligence/handoff/CURRENT-HANDOFF.md` | 4,219 | `be65ec0f8e40` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01403` | `docs/intelligence/handoff/NEXT-CHAT-ROLLOVER.md` | 1,670 | `c5eaac349fb3` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01404` | `AGENTS.md` | 4,986 | `c482c16a04e2` | `ABSORB-C11-3` | 2 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01405` | `AUDIT_REPORT.md` | 29,101 | `b3356e39e766` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01406` | `BRANCH_CLEANUP_REPORT.md` | 23,038 | `64910c8abc0c` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01407` | `DEPLOYMENT.md` | 13,276 | `594081cc7d51` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01408` | `HEALTH_REPORT.md` | 9,635 | `257624d6a1fe` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01409` | `KEYFLOWOS-STRATEGY.md` | 26,901 | `c2b696d86ad3` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01410` | `KEY_AI_CAPABILITY_ASSESSMENT.md` | 17,746 | `3fada022cc2f` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01411` | `Users<REDACTED>.kimiplansspeed-liberty-belle-kid-flash.md` | 11 | `33ecf7acad9d` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01412` | `apps/web/src/components/ai/README-PATTERN.md` | 4,148 | `5dd52dfbba68` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01413` | `audit-plan.md` | 3,493 | `163ff83a5afc` | `ABSORB-C11-2` | 7 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01414` | `docs/auth-pathway.md` | 11,589 | `d6ab39f6ed47` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01415` | `docs/design/key-cortex-role-aware-cognition.md` | 4,225 | `8572af5d2b1f` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01416` | `docs/canon/00-CANON-GOVERNANCE.md` | 4,648 | `e137951f774d` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01417` | `docs/canon/01-CONSTITUTION-AND-EXECUTIVE-DOCTRINE.md` | 6,109 | `268000959634` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01418` | `docs/canon/README.md` | 5,327 | `7dc2677d165e` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01419` | `docs/intelligence/execution/IMPLEMENTATION-WAVE-EXECUTION-BOARD.md` | 11,456 | `76e63ed786f0` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01420` | `docs/intelligence/execution/KF-EXEC-ACTION-001-CAPABILITY-CLEARANCE-BOUNDARY.md` | 3,921 | `f3a0499d6a03` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01421` | `docs/intelligence/execution/KF-EXEC-RELEASE-001-CONTROLLED-CANARY-RELEASE-EVIDENCE.md` | 2,656 | `1e78309736cc` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01422` | `docs/intelligence/execution/MULTI-AGENT-EXECUTION-PROTOCOL.md` | 4,671 | `459bb2a33bdf` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01423` | `docs/intelligence/handoff/CURRENT-HANDOFF.md` | 3,186 | `f34a14c0cf98` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01424` | `docs/intelligence/handoff/NEXT-CHAT-ROLLOVER.md` | 2,137 | `4918d6257f25` | `ABSORB-C11-8` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01425` | `docs/intelligence/packages/PACKAGE-STANDARD.md` | 3,718 | `3da027ed6294` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01426` | `docs/intelligence/architecture/CONNECTOR_FABRIC_PACKET_OWNERSHIP.md` | 7,340 | `7dd8ca73e787` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01427` | `docs/intelligence/architecture/KEYFLOW_CONNECTOR_FABRIC_MASTER_PLAN.md` | 22,983 | `52d365dc0dab` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01428` | `docs/intelligence/execution/IMPLEMENTATION-WAVE-EXECUTION-BOARD.md` | 13,948 | `3f49b85dfd5f` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01429` | `architecture/execution-paths.md` | 31,523 | `900a20aa63a2` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01430` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 15,019 | `adb8e691ef5b` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01431` | `docs/development/AGENT_CONTROL_PLANE.md` | 32,551 | `526699781fe0` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01432` | `docs/development/AGENT_AUTOPILOT.md` | 14,283 | `5f22ee9bf873` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01433` | `docs/development/AGENT_CONTROL_PLANE.md` | 43,465 | `bf547ca84b50` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01434` | `docs/reconstruction/SOURCE-CENSUS.md` | 2,644 | `5de6bd6f840d` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01435` | `docs/reconstruction/product/DECISION-LEDGER-CONTACTS-001.md` | 4,357 | `bdb9f815d487` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01436` | `docs/reconstruction/product/V1-MODULE-SCOPE.md` | 6,498 | `ba8c1563d26f` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01437` | `architecture/dependency-map.md` | 6,880 | `87e8720e3a5e` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01438` | `architecture/execution-paths.md` | 23,922 | `bda7311918a3` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01439` | `architecture/migration-plan.md` | 15,882 | `46dc4844eb10` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01440` | `docs/development/KF-AGENT-PARALLEL-ORCHESTRATION-PLAN-001.md` | 13,998 | `f637e1f05c7c` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01441` | `.agent-control/README.md` | 2,423 | `3a361a494395` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01442` | `CLAUDE.md` | 2,991 | `0b6e1c718cde` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01443` | `docs/intelligence/CANONICAL-SOURCE.md` | 12,125 | `b3d3a46b7941` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01444` | `docs/intelligence/packages/KF-EXEC-TIME-001/ADMISSION-PREPARATION.md` | 6,168 | `6167c4ad82cb` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01445` | `PROJECT-SOURCE-BOOTSTRAP.md` | 5,312 | `6c8c18ad75bc` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01446` | `docs/intelligence/00-START-HERE.md` | 6,644 | `378e1033b0f7` | `ABSORB-C11-3` | 1 | BRANCH-ONLY PRESERVE | `C11.9`, `C11.11` |
+| `LIB-01447` | `docs/intelligence/handoff/CURRENT-HANDOFF.md` | 6,913 | `3f02b735327d` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01448` | `docs/intelligence/handoff/NEXT-CHAT-ROLLOVER.md` | 4,136 | `7346a9d816bb` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01449` | `docs/development/KEYFLOWOS_INTEGRATED_EXECUTION_RECOVERY_PROGRAMME.md` | 38,430 | `a837fa254baa` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01450` | `AGENTS.md` | 14,497 | `7d18cfee5602` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01451` | `architecture/README.md` | 2,124 | `9493ad073852` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01452` | `architecture/atlas/MISSION-CONTROL-INTEGRATION.md` | 6,679 | `deb13c36ccc9` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01453` | `architecture/atlas/README.md` | 13,059 | `49b65171dcc7` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01454` | `architecture/atlas/SCHEMA.md` | 4,413 | `495f2d0bace1` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01455` | `architecture/atlas/PACKET-SEMANTIC-CHARACTERIZATION.md` | 3,945 | `00548f8432e0` | `ABSORB-C11-2` | 4 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01456` | `architecture/atlas/README.md` | 14,056 | `e63703f7c280` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01457` | `architecture/memory/KEY-MEMORY-CONTEXT-GENOME.md` | 24,315 | `47e9bee3867f` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01458` | `docs/development/KF-MEMORY-CONTEXT-GENOME-PLAN-001.md` | 12,437 | `6a340c22ae02` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01459` | `CLAUDE.md` | 3,755 | `c5f5d68f686c` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01460` | `docs/intelligence/research/memory/EVALUATION-PLAN.md` | 14,066 | `10396557cee8` | `ABSORB-C11-3` | 1 | BRANCH-ONLY PRESERVE | `C11.9`, `C11.11` |
+| `LIB-01461` | `docs/intelligence/research/memory/README.md` | 2,690 | `8f22ccd1a720` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01462` | `docs/reconstruction/BUILD-MAP-001.md` | 237,504 | `25730b5ab90c` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01463` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,178 | `61342e083e8f` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01464` | `.agents/skills/procedural-intelligence/SKILL.md` | 3,855 | `1819ae201591` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01465` | `architecture/migration-plan.md` | 9,270 | `e68b554888d4` | `ABSORB-C11-9` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01466` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 13,822 | `e4fb2a69f926` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01467` | `docs/development/AGENT_CONTROL_PLANE.md` | 19,613 | `364c2e3f1105` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01468` | `docs/development/MULTI_AI_REVIEW_ARCHITECTURE.md` | 18,468 | `5a6dee323777` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01469` | `docs/development/KF-OPEN-PR-CONVERGENCE-BOARD-001.md` | 8,062 | `ded6be9178bd` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01470` | `docs/intelligence/00-START-HERE.md` | 3,745 | `281fabe34847` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01471` | `docs/intelligence/handoff/ACCEPTED-CAPABILITY-ROADMAP-2026-10-17.md` | 9,659 | `b3cfbb3df616` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01472` | `docs/intelligence/sessions/2026-10-17-correction-candidates-and-admission/README.md` | 15,988 | `66e77b877d76` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01473` | `docs/intelligence/sessions/2026-10-17-correction-candidates-and-admission/flow/README.md` | 9,290 | `3e0bc4716973` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01474` | `docs/intelligence/sessions/2026-10-17-f9-review-and-proof-closeout/README.md` | 8,133 | `c3db691bbf78` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01475` | `docs/intelligence/sessions/2026-10-17-h1-review-and-continuation/README.md` | 14,262 | `301156bd397c` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01476` | `docs/intelligence/sessions/2026-10-17-p0-safety-review/README.md` | 28,357 | `a30b1930847d` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01477` | `docs/intelligence/sessions/2026-10-17-worker-review-followthrough/README.md` | 15,866 | `4dbdc39af35e` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01478` | `AGENTS.md` | 14,126 | `f1848f001f9a` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01479` | `docs/development/EXECUTION_CONTROL_STANDARD.md` | 14,843 | `3591c1c4836d` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01480` | `docs/development/PR_UNLOCK_CONTRACT.md` | 5,204 | `54fdaafd776a` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01481` | `docs/intelligence/sessions/2026-10-28-release-recovery/READ-ONLY-BASELINE.md` | 12,024 | `599af24a350e` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01482` | `docs/intelligence/packages/BACKLOG-CORRECTNESS-RELIABILITY.md` | 8,078 | `87f0b22e70ba` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01483` | `docs/development/AGENT_AUTOPILOT.md` | 13,316 | `dbe9e78499b1` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01484` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 10,365 | `9626b8719c1f` | `ABSORB-C11-7` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01485` | `docs/development/AGENT_CONTROL_PLANE.md` | 11,905 | `85227de33548` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01486` | `docs/intelligence/investigations/ARCHITECTURE-MAP-RELIABILITY-ACTIONS-2026-10-05.md` | 7,137 | `4db7b4b6212a` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01487` | `docs/intelligence/investigations/CONTROL-RECOVERY-PROCEDURAL-ACTION-PLAN-2026-10-05.md` | 9,206 | `a2f4fed24f49` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01488` | `docs/intelligence/investigations/PR120-CONTROL-RECOVERY-RESEARCH-2026-10-05.md` | 20,361 | `0242befba948` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01489` | `docs/intelligence/research/GENAI-RD-MASTER-CONTINUATION.md` | 17,712 | `9ff21ea07194` | `ABSORB-C11-8` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01490` | `docs/intelligence/research/HARDENING-LEDGER.md` | 3,889 | `bd9195c8b9c8` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01491` | `docs/reconstruction/BUILD-MAP-001.md` | 342,841 | `47e71923f032` | `ABSORB-C11-6` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01492` | `docs/reconstruction/handoff/BOARD.md` | 124,848 | `08df51fa4441` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01493` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 418,831 | `6d416b0f8f3d` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01494` | `docs/reconstruction/handoff/NEXT.md` | 13,968 | `8e382e6777f0` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01495` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 45,463 | `64bd8a9ab135` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01496` | `docs/reconstruction/handoff/PACKET-MAP.md` | 406,239 | `91e7c4077a2c` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01497` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `a5ddfcd22410` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01498` | `docs/reconstruction/handoff/ROADMAP.md` | 12,076 | `6083ca3bd99e` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01499` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,241 | `82070589637c` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01500` | `docs/reconstruction/BUILD-MAP-001.md` | 340,064 | `50f5c53a21a8` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01501` | `docs/reconstruction/handoff/BOARD.md` | 128,257 | `ce69e398c72e` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01502` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 417,348 | `3e704187dabf` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01503` | `docs/reconstruction/handoff/NEXT.md` | 13,892 | `cd8eab34dffe` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01504` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 45,977 | `e8b33accd490` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01505` | `docs/reconstruction/handoff/PACKET-MAP.md` | 405,163 | `db73e63c2ae3` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01506` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `d574b0efac87` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01507` | `docs/reconstruction/handoff/ROADMAP.md` | 12,080 | `e66f5f445cc8` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01508` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,219 | `c0053814afbd` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01509` | `docs/reconstruction/BUILD-MAP-001.md` | 344,682 | `930bf244944f` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01510` | `docs/reconstruction/handoff/BOARD.md` | 130,040 | `df7c144e865e` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01511` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 421,963 | `d7b9dce526a8` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01512` | `docs/reconstruction/handoff/NEXT.md` | 14,075 | `f6bdb58b6631` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01513` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 47,437 | `25213e0b1806` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01514` | `docs/reconstruction/handoff/PACKET-MAP.md` | 408,484 | `885ab725a046` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01515` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `41a8a4bcbe48` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01516` | `docs/reconstruction/handoff/ROADMAP.md` | 12,078 | `6ffbcc911a19` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01517` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,348 | `5101dcc349c4` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01518` | `docs/reconstruction/BUILD-MAP-001.md` | 345,710 | `a2f32c28cd02` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01519` | `docs/reconstruction/handoff/BOARD.md` | 135,683 | `c54aeb188727` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01520` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 423,879 | `65b4aadb6fd1` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01521` | `docs/reconstruction/handoff/NEXT.md` | 14,090 | `2aab2a5c1998` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01522` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 47,746 | `cea57b1d7b4f` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01523` | `docs/reconstruction/handoff/PACKET-MAP.md` | 409,882 | `77ab10309660` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01524` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `d483a997c550` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01525` | `docs/reconstruction/handoff/ROADMAP.md` | 12,080 | `4b4916e19ec2` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01526` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,410 | `6d9853aad18a` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01527` | `docs/reconstruction/handoff/BOARD.md` | 136,970 | `ff5c13b78b1d` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01528` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 424,484 | `629871642355` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01529` | `docs/reconstruction/handoff/NEXT.md` | 13,813 | `7020ba4f9aee` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01530` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 49,401 | `b944a5e4d593` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01531` | `docs/reconstruction/handoff/PACKET-MAP.md` | 410,149 | `dbf0a85f82c3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01532` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,978 | `29ee4c8330ac` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01533` | `docs/reconstruction/handoff/ROADMAP.md` | 12,083 | `8c463b43a004` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01534` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,200 | `dca07759a3b5` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01535` | `docs/reconstruction/handoff/BOARD.md` | 143,501 | `ff4378d9f7c4` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01536` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 427,564 | `8dfd5e62bf68` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01537` | `docs/reconstruction/handoff/NEXT.md` | 14,050 | `ad4d781a7f43` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01538` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 53,163 | `1963e136eae8` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01539` | `docs/reconstruction/handoff/PACKET-MAP.md` | 412,465 | `cf2ede77f154` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01540` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,978 | `cbcda997abe2` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01541` | `docs/reconstruction/handoff/ROADMAP.md` | 12,079 | `f0a0d22d8359` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01542` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,200 | `200177c2c7df` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01543` | `docs/reconstruction/handoff/BOARD.md` | 150,029 | `612a24999d30` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01544` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 431,710 | `12d00ea5007d` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01545` | `docs/reconstruction/handoff/NEXT.md` | 13,835 | `904253fec41e` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01546` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 54,248 | `257e5cfd7fc4` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01547` | `docs/reconstruction/handoff/PACKET-MAP.md` | 415,328 | `f141674d9469` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01548` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,978 | `9b5efa5fc11b` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01549` | `docs/reconstruction/handoff/ROADMAP.md` | 12,079 | `aedf9a5d8c07` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01550` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,200 | `b370fef6e5af` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01551` | `docs/reconstruction/rnd/RND-E2E-SETTLE-READINESS.md` | 42,914 | `ed47bd3c3da8` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01552` | `docs/reconstruction/handoff/BOARD.md` | 161,099 | `8ca3d43d6972` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01553` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 433,639 | `b502c62dc790` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01554` | `docs/reconstruction/handoff/NEXT.md` | 15,782 | `87f7ee1fde07` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01555` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 59,638 | `84d4535fc2cf` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01556` | `docs/reconstruction/handoff/PACKET-MAP.md` | 416,252 | `eaad69cc0ae2` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01557` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `43620b90692a` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01558` | `docs/reconstruction/handoff/ROADMAP.md` | 12,080 | `31781b6df9d8` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01559` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,553 | `43dbbd42ab7d` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01560` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 7,210 | `2b200630ec4b` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01561` | `docs/reconstruction/BUILD-MAP-001.md` | 244,919 | `581c8950c8ff` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01562` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 9,403 | `97c75a4dac6c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01563` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,818 | `95f112489960` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01564` | `docs/reconstruction/research-recommendations/README.md` | 43,671 | `c5a9ea9a236e` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01565` | `docs/reconstruction/handoff/BOARD.md` | 155,815 | `7e8350a3a0b8` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01566` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 431,587 | `ee396e5b4c59` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01567` | `docs/reconstruction/handoff/NEXT.md` | 14,710 | `a0880d65fd36` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01568` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 56,398 | `0776089400f3` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01569` | `docs/reconstruction/handoff/PACKET-MAP.md` | 415,013 | `a0f8348c55da` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01570` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,976 | `a95c588d2c8f` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01571` | `docs/reconstruction/handoff/ROADMAP.md` | 12,080 | `654ac9851b48` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01572` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,551 | `800f140c5b63` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01573` | `docs/development/PRODUCT_COMPLETION_TRACKER.md` | 10,901 | `0ceb1691b91f` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01574` | `docs/development/feature-inventory.md` | 34,135 | `656689dd7f44` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01575` | `AGENTS.md` | 3,395 | `e8eb766c0041` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01576` | `docs/ENVIRONMENT.md` | 6,556 | `ecb02780f199` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01577` | `docs/PRODUCTION_READINESS.md` | 4,111 | `bf0979f3d3d8` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01578` | `packages/db/prisma/SCHEMA_UPDATE_INSTRUCTIONS.md` | 803 | `8267e6806395` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.8`, `C11.11` |
+| `LIB-01579` | `docs/intelligence/historical-reconciliation/KF-HIR-001.md` | 3,180 | `293b670a2693` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01580` | `scripts/intelligence/README-project-thread-harvester.md` | 2,602 | `fbdd48ae4fea` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01581` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 20,457 | `356574bbd2c4` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01582` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 20,245 | `387f97a7edf2` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01583` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 20,472 | `7c9476f42679` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01584` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 24,215 | `940aea90e334` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01585` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 20,687 | `25f48ea2cbd4` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01586` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 141,089 | `4bf13036e09a` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01587` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,305 | `75da0283622e` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01588` | `tools/p263-browser-matrix/README.md` | 5,304 | `af045cbc440a` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01589` | `.github/copilot-instructions.md` | 4,829 | `2a6617bf6106` | `ABSORB-C11-3` | 1 | BRANCH-ONLY PRESERVE | `C11.9`, `C11.11` |
+| `LIB-01590` | `AGENTS.md` | 15,458 | `0bf26707c383` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01591` | `architecture/dependency-map.md` | 6,596 | `3fb753559c6b` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01592` | `architecture/execution-paths.md` | 19,649 | `acc680579fdf` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01593` | `docs/development/AGENT_AUTOPILOT.md` | 12,189 | `28c9ad5d951c` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01594` | `docs/development/AGENT_CONTROL_PLANE.md` | 10,793 | `41eb12462e1a` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01595` | `docs/development/AI_PR_REVIEW_GATE.md` | 11,038 | `2e4446fb3df8` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01596` | `docs/development/AGENT_AUTOPILOT.md` | 15,551 | `503a089dcbf9` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01597` | `docs/branch-hygiene-policy.md` | 9,750 | `463ad7416fb8` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01598` | `docs/development/AGENT_AUTOPILOT_OPERATIONS.md` | 11,248 | `0e4144833655` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01599` | `docs/development/AGENT_CONTROL_PLANE.md` | 14,093 | `011002723e03` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01600` | `architecture/dependency-map.md` | 9,990 | `70b46c2dd9e4` | `ABSORB-C11-3` | 1 | BRANCH-ONLY PRESERVE | `C11.9`, `C11.11` |
+| `LIB-01601` | `architecture/execution-paths.md` | 35,886 | `b8ad86cc26d1` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01602` | `docs/development/CLOUD_AGENT_CONTROL_PLANE.md` | 15,320 | `2264759b10b2` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01603` | `architecture/dependency-map.md` | 9,634 | `13ded9751ba6` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01604` | `architecture/execution-paths.md` | 33,989 | `0605a0b972a3` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01605` | `docs/development/HANDOFF_MONITOR.md` | 11,676 | `93e98a647a8d` | `ABSORB-C11-2` | 1 | BRANCH-ONLY PRESERVE | `C11.7`, `C11.11` |
+| `LIB-01606` | `docs/development/AGENT_AUTOPILOT.md` | 13,827 | `7d5a1529505c` | `ABSORB-C11-7` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01607` | `CLAUDE.md` | 3,633 | `bc9b863d3a38` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01608` | `docs/reconstruction/BUILD-MAP-001.md` | 230,545 | `2347c0a5efd4` | `ABSORB-C11-6` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01609` | `architecture/architecture-risks.md` | 29,888 | `aac246415cb9` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01610` | `architecture/migration-plan.md` | 4,746 | `e6a72aa663c5` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01611` | `architecture/os/state/STATE.md` | 7,300 | `35fae96f8f65` | `ABSORB-C11-9` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01612` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,639 | `8ee10973f9e2` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01613` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 330,106 | `12a573b838a9` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01614` | `docs/reconstruction/handoff/BOARD.md` | 138,398 | `1d75e7aec606` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01615` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 424,797 | `99db7e2fcbef` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01616` | `docs/reconstruction/handoff/NEXT.md` | 13,668 | `edf9182a6818` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01617` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 50,538 | `b41800b83154` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01618` | `docs/reconstruction/handoff/PACKET-MAP.md` | 410,342 | `fc4ba47071f7` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01619` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,978 | `6ee3bdcf60d5` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01620` | `docs/reconstruction/handoff/ROADMAP.md` | 12,083 | `38dce89eb650` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01621` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,200 | `0b5d9480d77c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01622` | `docs/reconstruction/handoff/BOARD.md` | 166,407 | `0823799caa0e` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01623` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 435,831 | `17d300ba7471` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01624` | `docs/reconstruction/handoff/NEXT.md` | 16,119 | `5d29073f2ab3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01625` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 61,751 | `d9e106de99e4` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01626` | `docs/reconstruction/handoff/PACKET-MAP.md` | 417,595 | `9bed46c409ea` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01627` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `d735330e291f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01628` | `docs/reconstruction/handoff/ROADMAP.md` | 12,080 | `a09ab26d83c7` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01629` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,553 | `3d6e02291076` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01630` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,516 | `3828f3c390eb` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01631` | `AGENTS.md` | 16,110 | `c2d3d6a9d708` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01632` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | 8,735 | `baa7ce241c24` | `ABSORB-C11-7` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01633` | `docs/development/agent-memory/README.md` | 15,458 | `4085bec5fbb2` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01634` | `docs/reconstruction/BUILD-MAP-001.md` | 327,310 | `c374a4bd51e8` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01635` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,129 | `53c58269ddeb` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01636` | `docs/reconstruction/handoff/NEXT.md` | 5,479 | `9f2f825bad46` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01637` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 20,147 | `a79ec45b170a` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01638` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `175bd187b442` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01639` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `3f7b15356828` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01640` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,483 | `56d754dc07a8` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01641` | `docs/reconstruction/programme-designs/HEALTH-BETA-V1.md` | 24,641 | `c7644170f115` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01642` | `docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md` | 113,825 | `f72acfbf6cc1` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01643` | `docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md` | 33,761 | `0fbb219cb81d` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01644` | `docs/reconstruction/rnd/RND-H-HYGIENE.md` | 30,083 | `fc97b17b2c8f` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01645` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 138,403 | `698f4087dbe6` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01646` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,380 | `4128e026c7e1` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01647` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 138,619 | `4aa4eeeeb8dd` | `ABSORB-C11-5` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01648` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,473 | `e02df71f1332` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01649` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,724 | `a67971156076` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01650` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | 12,011 | `724ac5a0a47b` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01651` | `docs/reconstruction/BUILD-MAP-001.md` | 330,307 | `3fd2cbf175e9` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01652` | `docs/reconstruction/handoff/NEXT.md` | 6,658 | `780d411ad3a7` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01653` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 28,504 | `e3ed3891abb9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01654` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `5afc51dbf057` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01655` | `docs/reconstruction/handoff/ROADMAP.md` | 11,913 | `dad79fce9512` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01656` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `186e4663c63d` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01657` | `docs/key/MISSION-ACCEPTANCE-CRITERIA.md` | 25,538 | `a4295b73c9e3` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01658` | `docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md` | 20,073 | `213ef21a0452` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01659` | `docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md` | 20,397 | `89f4f91d960f` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01660` | `docs/reconstruction/BUILD-MAP-001.md` | 249,021 | `397fe40540e7` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01661` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 10,698 | `1ba387570899` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01662` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,819 | `f6f7b063a599` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01663` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 4,632 | `0795fedfd59d` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01664` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 6,848 | `e160c0783223` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01665` | `docs/reconstruction/BUILD-MAP-001.md` | 241,968 | `a16ebfbee7f3` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01666` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 10,211 | `1d9a7473e925` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01667` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,814 | `1cbc2a7a13b7` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01668` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 329,906 | `5ce3d3286726` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01669` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 330,682 | `20e7ef43e1ef` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01670` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 330,524 | `d1d3b7d4f42b` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01671` | `docs/development/agent-memory/README.md` | 16,417 | `416014efa3be` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01672` | `docs/reconstruction/BUILD-MAP-001.md` | 332,071 | `076ac3e735b0` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01673` | `docs/reconstruction/handoff/BOARD.md` | 66,558 | `b67b32e20ebc` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01674` | `docs/reconstruction/handoff/NEXT.md` | 9,620 | `a83df56cf8de` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01675` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 33,682 | `f50bb4a96eef` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01676` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,976 | `65f218789a67` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01677` | `docs/reconstruction/handoff/ROADMAP.md` | 11,918 | `4d4ac52680b3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01678` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,078 | `27110ff99945` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01679` | `CLAUDE.md` | 4,960 | `1f8b77c5b707` | `ABSORB-C11-11` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01680` | `docs/development/agent-memory/MEASUREMENT.md` | 7,459 | `edd24ac289e5` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01681` | `docs/development/agent-memory/PACKET-WORKER-BRIEF.md` | 5,267 | `c8224cdcf537` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01682` | `docs/development/agent-memory/README.md` | 12,880 | `9c34a0d2f9d9` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01683` | `docs/development/agent-memory/SECOND-ACCOUNT-SETUP.md` | 6,817 | `8ee8bab7da8d` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01684` | `docs/development/agent-memory/WAVE-RUNBOOK.md` | 8,490 | `2d97cd4e962b` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01685` | `docs/development/agent-memory/WORKFLOW-IMPROVEMENTS.md` | 12,059 | `1bee95134a19` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01686` | `docs/reconstruction/BUILD-MAP-001.md` | 257,773 | `bc2f334a333a` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01687` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,373 | `6b35f38d6e1e` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01688` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 23,316 | `66c871b29ad3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01689` | `docs/reconstruction/handoff/V1-STATUS.md` | 6,900 | `6c69fc3caad4` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01690` | `docs/reconstruction/BUILD-MAP-001.md` | 259,915 | `27992ba9d166` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01691` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 351,283 | `c834c78d6fc8` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01692` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 27,427 | `1bc20878a6ca` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01693` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,847 | `c6e1fdef00c1` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01694` | `docs/reconstruction/BUILD-MAP-001.md` | 321,058 | `80edd87281dc` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01695` | `docs/reconstruction/handoff/NEXT.md` | 5,501 | `bdef070d228b` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01696` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 33,729 | `a9a46bb0edcf` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01697` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,842 | `497243aa2184` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01698` | `docs/reconstruction/handoff/ROADMAP.md` | 11,913 | `48a09efb831f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01699` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,453 | `735672987ea0` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01700` | `docs/reconstruction/BUILD-MAP-001.md` | 338,524 | `fd8634741f65` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01701` | `docs/reconstruction/handoff/BOARD.md` | 121,878 | `487e7970327a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01702` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 416,416 | `99ac783b3b5f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01703` | `docs/reconstruction/handoff/NEXT.md` | 11,600 | `f8d6af932d5c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01704` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 45,475 | `7085c2bead74` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01705` | `docs/reconstruction/handoff/PACKET-MAP.md` | 404,456 | `56bab5795e4f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01706` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `afa5bce16cdb` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01707` | `docs/reconstruction/handoff/ROADMAP.md` | 12,082 | `ade6e2c4ae12` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01708` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,187 | `259552853c3b` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01709` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 345,195 | `d60b0164f5c9` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01710` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 35,008 | `c5cc38b93434` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01711` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,845 | `a0fbf8067035` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01712` | `docs/reconstruction/BUILD-MAP-001.md` | 262,752 | `4b272d9d6481` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01713` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 337,595 | `5ebbc86e92f2` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01714` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 38,338 | `96bd54a03009` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01715` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,458 | `ee46fc612ee9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01716` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 341,929 | `9dbd87954d5e` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01717` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,332 | `5f61ea36c7d5` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01718` | `docs/development/agent-memory/README.md` | 13,869 | `8b184e568e3c` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01719` | `docs/reconstruction/BUILD-MAP-001.md` | 270,695 | `00835300dca1` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01720` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 140,743 | `c5b2e6fc676a` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01721` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 42,067 | `1f58daede3fd` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01722` | `docs/reconstruction/handoff/V1-STATUS.md` | 10,551 | `7b4b1e562c97` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01723` | `docs/development/agent-memory/README.md` | 15,171 | `1bb00e0e6a5e` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01724` | `docs/reconstruction/BUILD-MAP-001.md` | 326,309 | `88da2339d168` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01725` | `docs/reconstruction/handoff/NEXT.md` | 4,913 | `92c8b4651be3` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01726` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 19,094 | `7d80332d5043` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01727` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `39aa6eb8f52c` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01728` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `f70a8d45a8f4` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01729` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,483 | `1ef5f0599191` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01730` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | 9,574 | `66fa97572a36` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01731` | `docs/reconstruction/handoff/NEXT.md` | 5,573 | `9c3734deec05` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01732` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 21,913 | `53a8f9888022` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01733` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `7648c80fed0d` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01734` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `f6c900fa10f1` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01735` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,483 | `637a73697c2b` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01736` | `docs/reconstruction/handoff/NEXT.md` | 5,620 | `480af5ff91f3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01737` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `cb9e1e64791a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01738` | `docs/reconstruction/handoff/ROADMAP.md` | 11,911 | `0849f3a80e12` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01739` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,003 | `fc18c41beac0` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01740` | `docs/development/agent-memory/ORCHESTRATOR-TAKEOVER.md` | 11,944 | `8a3572683840` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01741` | `docs/reconstruction/handoff/NEXT.md` | 5,695 | `929c454874c6` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01742` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 25,323 | `ae8d97650ef1` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01743` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `4b064ce14848` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01744` | `docs/reconstruction/handoff/ROADMAP.md` | 11,911 | `2b233f8e24e7` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01745` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `047ed5c465fa` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01746` | `docs/reconstruction/handoff/NEXT.md` | 6,985 | `c379bf9d864b` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01747` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 26,529 | `24abaaa9daf7` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01748` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `2b640d2787dd` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01749` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `73073e2d35bf` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01750` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `0152402c8844` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01751` | `docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md` | 27,282 | `79a05fed86df` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01752` | `docs/reconstruction/handoff/NEXT.md` | 7,689 | `1e1fdb8783da` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01753` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 28,502 | `534ff9ff9447` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01754` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `d9fbf332242b` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01755` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `d04459723bf5` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01756` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `3ed5ebc216ba` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01757` | `docs/reconstruction/handoff/NEXT.md` | 7,406 | `4b15d44f48ff` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01758` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 29,835 | `a0668210bf1e` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01759` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,843 | `f0e672eef7dc` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01760` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `d917335120a9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01761` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `0564cdd8d329` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01762` | `docs/reconstruction/handoff/NEXT.md` | 7,835 | `f3fd06c8aebe` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01763` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 31,474 | `570eac4b40a1` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01764` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,977 | `b5fdc2c1a7f5` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01765` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `a9691956e393` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01766` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `8bdd448b663c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01767` | `docs/reconstruction/handoff/NEXT.md` | 8,782 | `1b44edefb7b2` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01768` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 31,710 | `a181cf6a6186` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01769` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `136829639364` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01770` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `c2a46536e7b2` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01771` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,998 | `17a473655f57` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01772` | `docs/reconstruction/handoff/BOARD.md` | 70,333 | `e76b21004608` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01773` | `docs/reconstruction/handoff/NEXT.md` | 9,609 | `05315eb99838` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01774` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 36,052 | `eb7693d142ea` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01775` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,976 | `0e66af38aba9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01776` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `f1b90a67ab88` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01777` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,078 | `401eebfacdb7` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01778` | `docs/reconstruction/handoff/BOARD.md` | 73,128 | `64d292c469e3` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01779` | `docs/reconstruction/handoff/NEXT.md` | 9,518 | `71cf1b7d5d1f` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01780` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 36,541 | `60fdd73d0a5f` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01781` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,976 | `158a10a9a4d4` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01782` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `761992a91870` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01783` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,078 | `45af1752acd1` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01784` | `docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md` | 35,919 | `7dee0450b994` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01785` | `docs/reconstruction/BUILD-MAP-001.md` | 334,147 | `5e5f6809d055` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01786` | `docs/reconstruction/handoff/BOARD.md` | 70,243 | `196b5459af2e` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01787` | `docs/reconstruction/handoff/NEXT.md` | 9,029 | `250f8fe2c886` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01788` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 36,874 | `6929026d22b9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01789` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,976 | `2582b8453cb9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01790` | `docs/reconstruction/handoff/ROADMAP.md` | 11,914 | `471a9e0e8b9a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01791` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,078 | `da6fa38a8fe4` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01792` | `docs/development/agent-memory/README.md` | 17,541 | `79572fa8d8d1` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01793` | `docs/reconstruction/handoff/BOARD.md` | 78,625 | `231370654a3d` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01794` | `docs/reconstruction/handoff/NEXT.md` | 8,608 | `4674cdcc178e` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01795` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 36,814 | `3226ed2adcc2` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01796` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `fc1338b56df6` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01797` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `cf0ae37f54c5` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01798` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,107 | `7f761f5e6416` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01799` | `docs/reconstruction/handoff/BOARD.md` | 81,531 | `b4ce56af2a12` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01800` | `docs/reconstruction/handoff/NEXT.md` | 9,174 | `617296d35aa5` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01801` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 37,376 | `4e4a8b30d849` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01802` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `d8dfe672fe7b` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01803` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `fe8deacc758b` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01804` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,107 | `bc21091e8a34` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01805` | `docs/reconstruction/handoff/BOARD.md` | 82,817 | `afa85d56677a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01806` | `docs/reconstruction/handoff/NEXT.md` | 9,605 | `191e46f4b6ac` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01807` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 37,553 | `e7dc5f4ea148` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01808` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `61c150ecc259` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01809` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `ab24dcfcee8c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01810` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,983 | `1778736f496a` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01811` | `docs/development/agent-memory/README.md` | 21,353 | `f8767b1b956a` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01812` | `docs/reconstruction/handoff/BOARD.md` | 102,140 | `b367f464fa19` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01813` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 405,114 | `748e1db14056` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01814` | `docs/reconstruction/handoff/NEXT.md` | 9,773 | `6d3fa0fc2911` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01815` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 39,784 | `54a224e0e259` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01816` | `docs/reconstruction/handoff/PACKET-MAP.md` | 395,976 | `eef24ebadffc` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01817` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `1a4d1ff8bd7c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01818` | `docs/reconstruction/handoff/ROADMAP.md` | 12,083 | `c44a09df66e5` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01819` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,083 | `34cda74b2a52` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01820` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,422 | `cec675c6e39d` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01821` | `docs/development/agent-memory/WORKFLOW-IMPROVEMENTS.md` | 11,810 | `f2b7d0bf6cee` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01822` | `docs/reconstruction/BUILD-MAP-001.md` | 257,707 | `3eba39b93c87` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01823` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 23,528 | `d12b5ef9216d` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01824` | `docs/reconstruction/handoff/V1-STATUS.md` | 6,466 | `abb5530559d2` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01825` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,175 | `d8a8c1d71937` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01826` | `docs/DEPLOY_RUNBOOK.md` | 20,249 | `7311ceeeb058` | `ABSORB-C11-10` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01827` | `docs/reconstruction/BUILD-MAP-001.md` | 265,877 | `442f5dceb2b5` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01828` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 39,770 | `f19f037635b6` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01829` | `docs/reconstruction/handoff/V1-STATUS.md` | 9,241 | `3f501f939881` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01830` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 35,407 | `abf18a7f072f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01831` | `docs/reconstruction/handoff/V1-STATUS.md` | 11,284 | `5b3a6878d56c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01832` | `docs/reconstruction/handoff/BOARD.md` | 72,833 | `3e21043268f0` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01833` | `docs/reconstruction/handoff/NEXT.md` | 9,099 | `4fcccf6a04af` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01834` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,980 | `5d40740e6d8a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01835` | `docs/reconstruction/handoff/ROADMAP.md` | 11,920 | `dad5a869bb7a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01836` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,107 | `4d3bfecce687` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01837` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 33,821 | `7e72e3fe68c9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01838` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,024 | `a7c6de8d7b6f` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01839` | `docs/development/operator-data-cleanup-scripts.md` | 37,722 | `faaea7ec0d73` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01840` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 36,412 | `fc1895635c9a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01841` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,162 | `472dacf926ef` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01842` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 40,276 | `474e05193344` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01843` | `docs/reconstruction/handoff/V1-STATUS.md` | 12,472 | `3912ed2672f9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01844` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,180 | `72bd3426a710` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01845` | `docs/development/agent-memory/README.md` | 23,178 | `e8c4a149ec9e` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01846` | `docs/reconstruction/handoff/V1-STATUS.md` | 7,983 | `621219fb25de` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01847` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,881 | `a704bcb0db3c` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01848` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,078 | `9536e5053906` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01849` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,293 | `d554fdff1f3d` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01850` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,346 | `042b15689f90` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01851` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 38,077 | `cc4ae83d09a9` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01852` | `docs/reconstruction/handoff/V1-STATUS.md` | 9,260 | `06473ca6d9fb` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01853` | `docs/reconstruction/handoff/NEXT.md` | 4,558 | `3fcd2ef029a3` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01854` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 17,958 | `a8783166aaac` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01855` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,844 | `e28cb99e3dcb` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01856` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `b55089fcad64` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01857` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,176 | `1ddfd419cfea` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01858` | `docs/reconstruction/rnd/RND-F-PIPELINE.md` | 76,321 | `0de1417f716f` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01859` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 37,084 | `9461cca6f581` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01860` | `docs/reconstruction/handoff/V1-STATUS.md` | 11,300 | `762891b35cb5` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01861` | `docs/reconstruction/BUILD-MAP-001.md` | 269,219 | `022a57a9af3a` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01862` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 41,519 | `a749aa18bc04` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01863` | `docs/reconstruction/handoff/V1-STATUS.md` | 10,189 | `7029a6fc7f60` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01864` | `docs/development/agent-memory/CHECKLISTS.md` | 7,887 | `1d5f6ceddd39` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01865` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | 9,265 | `82342b38c85c` | `ABSORB-C11-3` | 3 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01866` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 22,011 | `d37a02671994` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01867` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,804 | `0dbbe36bc5d0` | `ABSORB-C11-4` | 2 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01868` | `docs/development/AGENT_CONTROL_PLANE.md` | 47,017 | `db12210f929c` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01869` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 338,181 | `36a4776a9ed5` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01870` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 337,821 | `cbd72ad8bae4` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01871` | `docs/reconstruction/handoff/NEXT.md` | 4,503 | `462d3ff40389` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01872` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 17,764 | `3cbfe593fda0` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01873` | `docs/reconstruction/handoff/PROGRAMME-STATUS.md` | 1,844 | `66bfdd322e4a` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01874` | `docs/reconstruction/handoff/ROADMAP.md` | 11,916 | `125f62b32877` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01875` | `docs/reconstruction/handoff/V1-STATUS.md` | 8,176 | `80fe399aeff2` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01876` | `docs/reconstruction/rnd/RND-F-PIPELINE.md` | 76,448 | `04d9b6de6d50` | `ABSORB-C11-6` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01877` | `docs/reconstruction/handoff/MASTER-TIMELINE.md` | 405,382 | `abbcaa642750` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01878` | `docs/reconstruction/handoff/PACKET-MAP.md` | 410,471 | `b6726e3a474d` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01879` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 21,518 | `4ba17aa9d377` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01880` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,804 | `841f32dc9047` | `ABSORB-C11-4` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01881` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 7,307 | `72a6849fcaa7` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01882` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 140,979 | `20c962d7579b` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01883` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 139,442 | `1d74c9dc9f7b` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01884` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 137,786 | `995aef1b4e52` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01885` | `docs/DEPLOY_RUNBOOK.md` | 33,506 | `2f803fd483d9` | `ABSORB-C11-10` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01886` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 138,186 | `bcd54598d355` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01887` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 328,296 | `31f41c831a26` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01888` | `docs/reconstruction/REST-READ-SCOPE-CENSUS.md` | 140,561 | `137954eaba69` | `ABSORB-C11-5` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01889` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 37,618 | `b96222f87ec8` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01890` | `docs/reconstruction/handoff/V1-STATUS.md` | 9,280 | `ec6e7d8cd4b1` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01891` | `docs/reconstruction/BUILD-MAP-001.md` | 236,838 | `a4ac20df3e71` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01892` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 16,519 | `91e30fd985a0` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01893` | `docs/reconstruction/handoff/V1-STATUS.md` | 4,795 | `c08f34a1ab50` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01894` | `docs/development/agent-memory/README.md` | 20,694 | `0fa856981a02` | `ABSORB-C11-7` | 3 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01895` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 328,945 | `5ac0181e148c` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01896` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 351,235 | `c51168db69a0` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01897` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 345,243 | `869269958366` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01898` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 38,230 | `f9ef51c113b4` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01899` | `docs/reconstruction/handoff/V1-STATUS.md` | 9,272 | `4e9056a417be` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01900` | `docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md` | 355,148 | `bfd08fbd7378` | `ABSORB-C11-5` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01901` | `docs/development/agent-memory/CHECKLISTS.md` | 6,382 | `f976edb733e0` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01902` | `docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md` | 7,719 | `5d084c7e3226` | `ABSORB-C11-7` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01903` | `docs/reconstruction/BUILD-MAP-001.md` | 254,270 | `412588fbed54` | `ABSORB-C11-6` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01904` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 21,403 | `8876c4de296d` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01905` | `CLAUDE.md` | 806 | `4012a022e60a` | `ABSORB-C11-11` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01906` | `docs/intelligence/00-START-HERE.md` | 9,332 | `5a0e16c1f38c` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01907` | `docs/intelligence/04A-CANONICAL-TAXONOMY-AND-NAMING-REGISTRY.md` | 14,910 | `76a05d11b59e` | `ABSORB-C11-3` | 1 | BRANCH-ONLY PRESERVE | `C11.9`, `C11.11` |
+| `LIB-01908` | `docs/intelligence/07-CURRENT-STATE.md` | 9,111 | `11f87585c953` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01909` | `docs/intelligence/10H-RECOMMENDATION-REGISTER-BUSINESS-KNOWLEDGE-CONTINUATION.md` | 7,775 | `3ea88f1b1149` | `ABSORB-C11-3` | 1 | LINEAGE (read) | `C11.9`, `C11.11` |
+| `LIB-01910` | `docs/intelligence/execution/KF-EXEC-EXTFX-001-OUTBOUND-DELIVERY-RESEND-EFFECT-CERTAINTY.md` | 34,754 | `3669ea407723` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01911` | `docs/intelligence/handoff/CURRENT-HANDOFF.md` | 8,391 | `4c188502baef` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01912` | `docs/intelligence/handoff/NEXT-CHAT-ROLLOVER.md` | 5,237 | `48d2e291df97` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01913` | `docs/intelligence/kernels/KF-KERNEL-007-TEMPORAL-EVENT-WORKFLOW.md` | 17,064 | `8c665afe80ba` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01914` | `docs/intelligence/kernels/KF-KERNEL-009-INTEGRATION-EXTERNAL-REALITY.md` | 17,034 | `2f0a64a53554` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01915` | `docs/intelligence/kernels/KF-KERNEL-011-RECOVERY-RELIABILITY.md` | 6,514 | `44f1a7dec3d7` | `ABSORB-C11-8` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01916` | `docs/reconstruction/handoff/NEXT.md` | 4,504 | `c9dfcb2666d3` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01917` | `docs/reconstruction/handoff/ORCHESTRATOR-STATE.md` | 44,651 | `7a17c1f64755` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
+| `LIB-01918` | `docs/reconstruction/handoff/V1-STATUS.md` | 12,627 | `63f4248b212f` | `ABSORB-C11-4` | 1 | LINEAGE | `C11.10`, `C11.11` |
