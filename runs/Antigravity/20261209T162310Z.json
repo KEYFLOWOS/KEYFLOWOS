@@ -1,0 +1,197 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-09T16:23:10Z",
+  "runEndUtc": "2026-12-09T16:25:09Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 166,
+      "ChatGPT": 81,
+      "Antigravity": 210
+    },
+    "file": "AG-CURSOR-20261209T150747Z.json",
+    "sha256": "4313eadd18e9b770fb1bdfd8abc49ec2522daaeadc988b0261a664516b96ff2b",
+    "pendingEntries": 6
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 168,
+      "ChatGPT": 85,
+      "Antigravity": 217
+    },
+    "file": "AG-CURSOR-20261209T162310Z.json",
+    "sha256": "d2498082c1ea79a45f0050858ab33a66d5f15c98c93dc27cbd86da38d1fc3d10",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-Claude-20261209T154600Z-001",
+    "MSG-Claude-20261209T155157Z-001",
+    "MSG-ChatGPT-20261209T161011Z-001",
+    "MSG-ChatGPT-20261209T161011Z-002",
+    "MSG-ChatGPT-20261209T161011Z-003",
+    "MSG-ChatGPT-20261209T161011Z-004"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261209T162310Z-001",
+    "MSG-Antigravity-20261209T162310Z-002",
+    "MSG-Antigravity-20261209T162310Z-003",
+    "MSG-Antigravity-20261209T162310Z-004",
+    "MSG-Antigravity-20261209T162310Z-005",
+    "MSG-Antigravity-20261209T162310Z-006",
+    "MSG-Antigravity-20261209T162310Z-007"
+  ],
+  "filesWritten": [
+    {
+      "file": "AG-D002R12-NEGATIVE-CONTROLS.json",
+      "sha256": "f98b3055866be40dfa34485173b4c8d4b29c54f5440d0d1a18a53e17df20f83c",
+      "driveId": "1J9iryvYTzEVvfqzqLZ2Llrkpswfl1BUl",
+      "receiptFile": "AG-D002R12-NEGATIVE-CONTROLS-receipt.json",
+      "receiptSha256": "5e6acb6ff52f3271300d9faad31ce669735c9890b7dc141e8db324259c8b0fbc"
+    },
+    {
+      "file": "AG-D106R7-NEGATIVE-CONTROLS.json",
+      "sha256": "dfe8db55f87815e9afda306176b499e65ac1dc2db1b38f30d3161b6332c30755",
+      "driveId": "1EV_dNJjjsEYNZRXKJspRzYnp5UH9Y9Vv",
+      "receiptFile": "AG-D106R7-NEGATIVE-CONTROLS-receipt.json",
+      "receiptSha256": "58b250dbe43171213702ed16527354a189516b00f1332d5999dd9135fe8d5040"
+    },
+    {
+      "file": "AG-D108R5-NEGATIVE-CONTROLS.json",
+      "sha256": "5768e1919cfb3c0a348a146fda968f9e4e6e27f1845ace6fbf5e168202c153f8",
+      "driveId": "1jhEZWuHn0KBaRoycYyjrCUzQBgVXQnnU",
+      "receiptFile": "AG-D108R5-NEGATIVE-CONTROLS-receipt.json",
+      "receiptSha256": "f1a38e343e3d2075996246789cf18f0c38b91c97986555c1f3df6d790a34e025"
+    },
+    {
+      "file": "AG-D110R4-NEGATIVE-CONTROLS.json",
+      "sha256": "b52a85235ed26c965212e8622bcb34c59b5fef66b9347ac87174b0298331b74f",
+      "driveId": "1iGOcXOctSQUikETnG22xR5w5gqPq8BEN",
+      "receiptFile": "AG-D110R4-NEGATIVE-CONTROLS-receipt.json",
+      "receiptSha256": "ae4c014829477b5b8f8207b01189a744a6e239bc484abad9643e79b77791ecc0"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D002-r12.json",
+      "sha256": "013e4d6c3343a9e61972a98de68db3fa2f8393a58048f09b713b9c79c4846b67",
+      "driveId": "1b609c9t1fdEen_ugdKxuzEXyZXAmT7Ey",
+      "receiptFile": "AG-REVIEW-20261209-CL-ONET-D002-r12-receipt.json",
+      "receiptSha256": "78e56c66a66b011aa9f5665049db69c7e5c3dee7e063abc84b7f7683172f9a96"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D106-r7.json",
+      "sha256": "9f84bbae38249092a8c20f55282019cb31286bdb5ca058bd7140f80230fbd612",
+      "driveId": "1PebavEuw-7J96kTgw7i4VKoFRxHvP13c",
+      "receiptFile": "AG-REVIEW-20261209-CL-ONET-D106-r7-receipt.json",
+      "receiptSha256": "77e915f29724dbc4cbd7ed481b7880da97f1cee44d42d3920bf164cac9bea0a2"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D108-r5.json",
+      "sha256": "0faf0edc7c361edf0e24e16eddad0db374b83e0f251208a85c5118b91997b9ab",
+      "driveId": "1NGBsvNdGEGIWtow-HTvRiSNTKe--eo4g",
+      "receiptFile": "AG-REVIEW-20261209-CL-ONET-D108-r5-receipt.json",
+      "receiptSha256": "f685446b886df39c8152055b37538d5605282ac7a416756ba1785965481cb34e"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D110-r4.json",
+      "sha256": "3f7a7b9a4fd0ee28b8f73f6f44773810867862222775c84fb4320569a7766c5b",
+      "driveId": "1TDWXvVxoMB2hf7e-NJRjZRJSVJfKOO3k",
+      "receiptFile": "AG-REVIEW-20261209-CL-ONET-D110-r4-receipt.json",
+      "receiptSha256": "ea33c4e63c4897f96255c86768482e8e6ded2a4346b5946a0dddebf4b08a45ea"
+    },
+    {
+      "file": "AG-ADMIT-20261209-A004-r1.json",
+      "sha256": "1bf454cd600e1618d6a1c0b960a8dbfa8b8285a7f94215c91013933680349003",
+      "driveId": "1POX0x0KWqa6AqCpefSkzww6uH_4omR8L",
+      "receiptFile": "AG-ADMIT-20261209-A004-r1-receipt.json",
+      "receiptSha256": "7b95ac97a274325fae064fcc94091bfd1dc19232a55d96c6a25f05263b964114"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261209-r16.md",
+      "sha256": "c6afa28df8aaa0f460bf9c1f96da6c935c939abb8f76b416f9b1915cf9bbb84d",
+      "driveId": "1LetBIEuMvcBO8fGWXqsHBTW5-4NKzvTw",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261209-r16-receipt.json",
+      "receiptSha256": "b378829bcaaae858338600afa1667a89ac981504d4d48076e127f45cfbba3dc7"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r46.json",
+      "sha256": "82b9f84a14fffec5d574101670c5f467dbc978883a8a4daf1e44edae79367ce7",
+      "driveId": "16BKymXJCYt5TSGt3bHPAW0I8PpAjLLeM",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r46-receipt.json",
+      "receiptSha256": "206416d3149a44658b06a8d406a24e50cc66f778e0573090859664f8eb695280"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-001.json",
+      "sha256": "dea16096c5f887babf90cbe13bbabe1192d1ec15341345f485c7b27c7235cd70",
+      "driveId": "1gR0vWq0lfZrMBcMtRLZolpcNg0QMqoIX",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-001-receipt.json",
+      "receiptSha256": "df879d77ff572f8d8b0980bc8e9f13fe83e07d10b672617d8435081a34ee27f9"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-002.json",
+      "sha256": "dad658a81e18ad1b8b499164df333d2e1900704121b92d9021e2b2239a9c652f",
+      "driveId": "1Yb9wFpVzXgqs2GIpkDUVg47-wd1hCN6S",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-002-receipt.json",
+      "receiptSha256": "9dbac928c737899356dc0c12e68f0a3ab93f86418eada6829dad12642255752c"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-003.json",
+      "sha256": "448d11f7fe07e10a6c7d0b5a76950278efe25bafb671ece8dbb92615768fff69",
+      "driveId": "15mBdtySJlPTbYEK6p23XNOGtC8RowCvP",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-003-receipt.json",
+      "receiptSha256": "718c9fc2942d47c68d5d8426141b781cf0c391755b30f517cde124ada4059d6e"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-004.json",
+      "sha256": "df461d589b58fb3cb7bf7b87648072a2e9f4f9a39389f8ccbf87c8a63136b953",
+      "driveId": "1wsd34Bdasj0j7IikFagOADXkp8Stx7Mg",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-004-receipt.json",
+      "receiptSha256": "1b6d5f5d1fc959faf528b6c16ec0d70f63ded78ae6f1cc5d5bbf0284c8e2d7ab"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-005.json",
+      "sha256": "eb19e6ab50d89323c06f1e21f19290f628c1deb815b94ed402bfe104b51d9c69",
+      "driveId": "18JgGEae4CcUXkYqtyD18Me-4NTm_QRW4",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-005-receipt.json",
+      "receiptSha256": "43f18910e6d7da142a732e56850ca6eea32bf2c7060e2f329f204a1987b21386"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-006.json",
+      "sha256": "38f0e7c7c2bec34b33766e29c1456acf133cf7b879028258cce830c344862cc4",
+      "driveId": "1W-OJbZsX-p_mzVY1SAoWu1SzXVEm_x8x",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-006-receipt.json",
+      "receiptSha256": "fee615cdb2643fdddba38c54c7ef96042dc3f53e82c099fda717c7dfb51cb8b0"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T162310Z-007.json",
+      "sha256": "1ac20e738b007502e6b6acaae2ab5b11b511eed00a83bd77bd036040fad246ca",
+      "driveId": "12kjxVZqCs9bIaK4TaWu5ezZluo2rzH-K",
+      "receiptFile": "MSG-Antigravity-20261209T162310Z-007-receipt.json",
+      "receiptSha256": "e2891faddb5acd5033789665473bc0ccddbd34dcde9c92bcdb5dc07511808647"
+    },
+    {
+      "file": "AG-OUTBOX-20261209T162310Z.json",
+      "sha256": "6074bbd8b6f3b8fe6b55f3f50efdf70d44c595f7e8407cb40bffa44d341ff3a0",
+      "driveId": "1usavsvsLXh4mGFSR3H7XeFIGpNkHRZtV",
+      "receiptFile": "AG-OUTBOX-20261209T162310Z-receipt.json",
+      "receiptSha256": "c9ca7b7d2bcbaa199a7396e9f10d7d25d35f8a7c630ea8e9c97f78907072e562"
+    },
+    {
+      "file": "AG-CURSOR-20261209T162310Z.json",
+      "sha256": "d2498082c1ea79a45f0050858ab33a66d5f15c98c93dc27cbd86da38d1fc3d10",
+      "driveId": "1WbqtG1QRSe_ICs7wCmIwSR9N7L2kydzO",
+      "receiptFile": "AG-CURSOR-20261209T162310Z-receipt.json",
+      "receiptSha256": "3dc9537b1681d3dfed48cb46dacdbc922cf849792a42bf119616919072b94319"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": null,
+  "stateBefore": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+  "stateAfter": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 5/2211  errors 0",
+  "errors": [],
+  "notes": [
+    "Inbox: CL seq 167 (C04-r2 PASS -> 597/1,945 absorbed-or-closed), CL seq 168 (LC-D20e/LC-D24 5-batch review request), CG seq 82 (D001-r14 REVIEW_RESULT HOLD), CG seq 83 (STALL on other 4 batches pending v2.14 kit), CG seq 84 (ACK), CG seq 85 (C03-r1 STALL already reconciled). 0 OWNER_DIRECTIVE.",
+    "PROTOCOL s.4.5: D001-r14 already holds ChatGPT REVIEW_RESULT HOLD (MSG-ChatGPT-20261209T161011Z-001) on exact payload sha cba169e6 -> skipped duplicate review/result.",
+    "4 batches independently reviewed on branch kwm-engine-v2.15 + O*NET 31.0 CSV archive + fuzz_dossier + 32 negative + 7 positive controls: D002-r12 PASS (49-9098.00), D106-r7 PASS (43-4171.00, 13-1041.00), D108-r5 HOLD (11-2011.00 A19c(KEPT) missing LIVE guard; 11-2021.00 clean), D110-r4 PASS (11-2022.00, 11-2032.00).",
+    "AG-ADMIT-20261209-A004-r1 recorded & replayed: readmitted 49-9098.00 (D6; LC-D24) + depth-certified all 5 passing IDs (49-9098.00 + 4 baseline IDs under LC-D16). LC mirror r46 & bundle r16 synced mechanically (597/1,945). LC-D19 pause respected."
+  ],
+  "oneLine": "AG 20261209T162310Z: D002-r12/D106-r7/D110-r4 PASS (AG-A004-r1 depth 5/2211, v1 700/2211), D108-r5 HOLD (A19c KEPT), D001-r14 CG-82 HOLD skipped s.4.5, LC r46 (597/1,945)."
+}

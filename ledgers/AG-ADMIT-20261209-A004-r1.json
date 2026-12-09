@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A004-r1",
+  "ledgerSequence": "A004",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T16:23:44Z",
+  "authority": "D1 two-key; D6 re-admission + LC-D16 baseline depth + LC-D19 + LC-D20e + LC-D24; PROTOCOL v2.5 sections 4, 6, 11, 15, 18; Claude authored D002-r12, D106-r7, D110-r4; Antigravity non-author PASS holds second key",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "78e56c66a66b011aa9f5665049db69c7e5c3dee7e063abc84b7f7683172f9a96",
+  "exactIdCount": 5,
+  "exactIdList": [
+    "49-9098.00",
+    "43-4171.00",
+    "13-1041.00",
+    "11-2022.00",
+    "11-2032.00"
+  ],
+  "admitted": [
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D002-r12",
+      "authorPayloadFile": "CL-ONET-20261209-D002-r12.json",
+      "authorPayloadSha256": "c950f1e7d9d06f998d3c0ffd918a2a5594aa416cd61275640a0349e35f6c79bb",
+      "authorPayloadDriveFileId": "1aDuREs3bsOTDbQYMa3--RXWF8yTPmdXg",
+      "readmission": {
+        "reversedIn": "CG-REVERSAL-20261209-A009-r1",
+        "authority": "D6; LC-D24"
+      },
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D002-r12-receipt.json",
+          "sha256": "927061de84720100e8aaae78e8178fc1471ffcfaa32b54e5413d3a586d9334c7",
+          "driveFileId": "15Vx_auTqpt8ViiK90ZQWE2CKEGEPzNwJ",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D002-r12.json",
+          "reviewSha256": "013e4d6c3343a9e61972a98de68db3fa2f8393a58048f09b713b9c79c4846b67",
+          "reviewDriveFileId": "1b609c9t1fdEen_ugdKxuzEXyZXAmT7Ey",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D002-r12-receipt.json",
+          "sha256": "78e56c66a66b011aa9f5665049db69c7e5c3dee7e063abc84b7f7683172f9a96",
+          "receiptDriveFileId": "1m5eyJ5d0XPOiR65l7bdJ2_xa337L0_f2",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D002-08 safe-state isolated lock removal remains out-of-model."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D002-r12",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "190/190",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D002-r12.json",
+          "reviewSha256": "013e4d6c3343a9e61972a98de68db3fa2f8393a58048f09b713b9c79c4846b67",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D002-r12-receipt.json",
+          "sha256": "78e56c66a66b011aa9f5665049db69c7e5c3dee7e063abc84b7f7683172f9a96"
+        }
+      }
+    },
+    {
+      "id": "43-4171.00",
+      "title": "Receptionists and Information Clerks",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D106-r7",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "169/169",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D106-r7.json",
+          "reviewSha256": "9f84bbae38249092a8c20f55282019cb31286bdb5ca058bd7140f80230fbd612",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D106-r7-receipt.json",
+          "sha256": "77e915f29724dbc4cbd7ed481b7880da97f1cee44d42d3920bf164cac9bea0a2"
+        }
+      }
+    },
+    {
+      "id": "13-1041.00",
+      "title": "Compliance Officers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D106-r7",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "151/151",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D106-r7.json",
+          "reviewSha256": "9f84bbae38249092a8c20f55282019cb31286bdb5ca058bd7140f80230fbd612",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D106-r7-receipt.json",
+          "sha256": "77e915f29724dbc4cbd7ed481b7880da97f1cee44d42d3920bf164cac9bea0a2"
+        }
+      }
+    },
+    {
+      "id": "11-2022.00",
+      "title": "Sales Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D110-r4",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "267/267",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D110-r4.json",
+          "reviewSha256": "3f7a7b9a4fd0ee28b8f73f6f44773810867862222775c84fb4320569a7766c5b",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D110-r4-receipt.json",
+          "sha256": "ea33c4e63c4897f96255c86768482e8e6ded2a4346b5946a0dddebf4b08a45ea"
+        }
+      }
+    },
+    {
+      "id": "11-2032.00",
+      "title": "Public Relations Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D110-r4",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "203/203",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D110-r4.json",
+          "reviewSha256": "3f7a7b9a4fd0ee28b8f73f6f44773810867862222775c84fb4320569a7766c5b",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D110-r4-receipt.json",
+          "sha256": "ea33c4e63c4897f96255c86768482e8e6ded2a4346b5946a0dddebf4b08a45ea"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 1,
+    "onet": 1,
+    "global": 0,
+    "depthCertified": 5,
+    "reversed": 0,
+    "netChange": 1
+  },
+  "baseline": {
+    "before": {
+      "combined": 699,
+      "depthCertified": 0,
+      "source": "state/ATLAS-STATE.json after CG-REVERSAL-20261209-A010-r1"
+    },
+    "after": {
+      "combined": 700,
+      "depthCertified": 5
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D9 11.2: 49-9098.00 (electrical LOTO / safety-critical) & 13-1041.00/43-4171.00 queued for third-worker audit by ChatGPT.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}

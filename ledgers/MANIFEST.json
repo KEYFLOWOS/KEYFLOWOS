@@ -1,298 +1,303 @@
 {
- "schema": "peopleworks.atlas.ledger-manifest.v1",
- "rule": "Append-only. A new ledger is appended only after its readback receipt verifies. Never reorder or edit entries.",
- "baseline": {
-  "canonical": 131,
-  "globalResolution": 3,
-  "combined": 134,
-  "source": "CG-ONET-20261206-B022-r1 (master seq 139), as recorded in CL-ADMIT-20261207-A001-r1",
-  "idsAvailable": true,
-  "ids": {
-   "canonical": [
-    "11-1011.00",
-    "11-1011.03",
-    "11-1021.00",
-    "11-1031.00",
-    "11-2011.00",
-    "11-2021.00",
-    "11-2022.00",
-    "11-2032.00",
-    "11-2033.00",
-    "11-3012.00",
-    "11-3013.00",
-    "11-3013.01",
-    "11-3021.00",
-    "11-3031.00",
-    "11-3031.01",
-    "11-3031.03",
-    "11-3051.00",
-    "11-3051.01",
-    "11-3051.02",
-    "11-3051.03",
-    "11-3051.04",
-    "11-3051.06",
-    "11-3061.00",
-    "11-3071.00",
-    "11-3071.04",
-    "11-3111.00",
-    "11-3121.00",
-    "11-3131.00",
-    "11-9013.00",
-    "11-9021.00",
-    "11-9031.00",
-    "11-9032.00",
-    "11-9033.00",
-    "11-9041.00",
-    "11-9041.01",
-    "11-9051.00",
-    "11-9071.00",
-    "11-9072.00",
-    "11-9081.00",
-    "11-9111.00",
-    "11-9121.00",
-    "11-9121.01",
-    "11-9121.02",
-    "11-9131.00",
-    "11-9141.00",
-    "11-9151.00",
-    "11-9161.00",
-    "11-9171.00",
-    "11-9179.01",
-    "11-9179.02",
-    "11-9199.01",
-    "11-9199.02",
-    "11-9199.08",
-    "11-9199.09",
-    "11-9199.10",
-    "11-9199.11",
-    "13-1011.00",
-    "13-1021.00",
-    "13-1022.00",
-    "13-1023.00",
-    "13-1031.00",
-    "13-1032.00",
-    "13-1041.00",
-    "13-1041.01",
-    "13-1041.03",
-    "13-1041.04",
-    "13-1041.06",
-    "13-1041.07",
-    "13-1041.08",
-    "13-1051.00",
-    "13-1071.00",
-    "13-1074.00",
-    "13-1075.00",
-    "13-1081.00",
-    "13-1081.01",
-    "13-1081.02",
-    "13-1082.00",
-    "13-1111.00",
-    "13-1121.00",
-    "13-1131.00",
-    "13-1141.00",
-    "13-1151.00",
-    "13-1161.00",
-    "13-1161.01",
-    "13-1199.04",
-    "13-1199.05",
-    "13-1199.06",
-    "13-1199.07",
-    "13-2011.00",
-    "13-2022.00",
-    "13-2023.00",
-    "13-2031.00",
-    "13-2041.00",
-    "13-2051.00",
-    "13-2052.00",
-    "13-2053.00",
-    "13-2054.00",
-    "13-2061.00",
-    "13-2071.00",
-    "13-2072.00",
-    "13-2081.00",
-    "13-2082.00",
-    "13-2099.01",
-    "13-2099.04",
-    "15-1211.00",
-    "15-1211.01",
-    "15-1212.00",
-    "15-1221.00",
-    "15-1231.00",
-    "15-1232.00",
-    "15-1241.00",
-    "15-1241.01",
-    "15-1242.00",
-    "15-1243.00",
-    "15-1243.01",
-    "15-1244.00",
-    "15-1251.00",
-    "15-1252.00",
-    "15-1253.00",
-    "15-1254.00",
-    "15-1255.00",
-    "15-1255.01",
-    "37-2011.00",
-    "39-5012.00",
-    "41-1011.00",
-    "41-2011.00",
-    "43-3031.00",
-    "43-4171.00",
-    "43-6013.00",
-    "49-9021.00",
-    "53-7065.00"
-   ],
-   "globalResolution": [
-    "PW-DISC-0018e164fb238cd5",
-    "PW-DISC-0572dc662d73ebf2",
-    "PW-DISC-1b70fa4645fc963c"
-   ]
+  "schema": "peopleworks.atlas.ledger-manifest.v1",
+  "rule": "Append-only. A new ledger is appended only after its readback receipt verifies. Never reorder or edit entries.",
+  "baseline": {
+    "canonical": 131,
+    "globalResolution": 3,
+    "combined": 134,
+    "source": "CG-ONET-20261206-B022-r1 (master seq 139), as recorded in CL-ADMIT-20261207-A001-r1",
+    "idsAvailable": true,
+    "ids": {
+      "canonical": [
+        "11-1011.00",
+        "11-1011.03",
+        "11-1021.00",
+        "11-1031.00",
+        "11-2011.00",
+        "11-2021.00",
+        "11-2022.00",
+        "11-2032.00",
+        "11-2033.00",
+        "11-3012.00",
+        "11-3013.00",
+        "11-3013.01",
+        "11-3021.00",
+        "11-3031.00",
+        "11-3031.01",
+        "11-3031.03",
+        "11-3051.00",
+        "11-3051.01",
+        "11-3051.02",
+        "11-3051.03",
+        "11-3051.04",
+        "11-3051.06",
+        "11-3061.00",
+        "11-3071.00",
+        "11-3071.04",
+        "11-3111.00",
+        "11-3121.00",
+        "11-3131.00",
+        "11-9013.00",
+        "11-9021.00",
+        "11-9031.00",
+        "11-9032.00",
+        "11-9033.00",
+        "11-9041.00",
+        "11-9041.01",
+        "11-9051.00",
+        "11-9071.00",
+        "11-9072.00",
+        "11-9081.00",
+        "11-9111.00",
+        "11-9121.00",
+        "11-9121.01",
+        "11-9121.02",
+        "11-9131.00",
+        "11-9141.00",
+        "11-9151.00",
+        "11-9161.00",
+        "11-9171.00",
+        "11-9179.01",
+        "11-9179.02",
+        "11-9199.01",
+        "11-9199.02",
+        "11-9199.08",
+        "11-9199.09",
+        "11-9199.10",
+        "11-9199.11",
+        "13-1011.00",
+        "13-1021.00",
+        "13-1022.00",
+        "13-1023.00",
+        "13-1031.00",
+        "13-1032.00",
+        "13-1041.00",
+        "13-1041.01",
+        "13-1041.03",
+        "13-1041.04",
+        "13-1041.06",
+        "13-1041.07",
+        "13-1041.08",
+        "13-1051.00",
+        "13-1071.00",
+        "13-1074.00",
+        "13-1075.00",
+        "13-1081.00",
+        "13-1081.01",
+        "13-1081.02",
+        "13-1082.00",
+        "13-1111.00",
+        "13-1121.00",
+        "13-1131.00",
+        "13-1141.00",
+        "13-1151.00",
+        "13-1161.00",
+        "13-1161.01",
+        "13-1199.04",
+        "13-1199.05",
+        "13-1199.06",
+        "13-1199.07",
+        "13-2011.00",
+        "13-2022.00",
+        "13-2023.00",
+        "13-2031.00",
+        "13-2041.00",
+        "13-2051.00",
+        "13-2052.00",
+        "13-2053.00",
+        "13-2054.00",
+        "13-2061.00",
+        "13-2071.00",
+        "13-2072.00",
+        "13-2081.00",
+        "13-2082.00",
+        "13-2099.01",
+        "13-2099.04",
+        "15-1211.00",
+        "15-1211.01",
+        "15-1212.00",
+        "15-1221.00",
+        "15-1231.00",
+        "15-1232.00",
+        "15-1241.00",
+        "15-1241.01",
+        "15-1242.00",
+        "15-1243.00",
+        "15-1243.01",
+        "15-1244.00",
+        "15-1251.00",
+        "15-1252.00",
+        "15-1253.00",
+        "15-1254.00",
+        "15-1255.00",
+        "15-1255.01",
+        "37-2011.00",
+        "39-5012.00",
+        "41-1011.00",
+        "41-2011.00",
+        "43-3031.00",
+        "43-4171.00",
+        "43-6013.00",
+        "49-9021.00",
+        "53-7065.00"
+      ],
+      "globalResolution": [
+        "PW-DISC-0018e164fb238cd5",
+        "PW-DISC-0572dc662d73ebf2",
+        "PW-DISC-1b70fa4645fc963c"
+      ]
+    },
+    "idsSource": {
+      "file": "CG-ONET-20261206-B022-r1-receipt.json",
+      "driveId": "1Au7rD5pTbPdLjHg1HKHlDS9ahAmoy-ql",
+      "sha256": "21967a80a5f4f4c5399dd52e1a5515c59f81033fd89ea1c64e1b22df4faebfd9",
+      "fields": [
+        "uniqueIds",
+        "globalResolutionCompletedDraftIds"
+      ],
+      "addedBy": "LC-D16a (owner, live 2026-12-08 20:02 AST)"
+    }
   },
-  "idsSource": {
-   "file": "CG-ONET-20261206-B022-r1-receipt.json",
-   "driveId": "1Au7rD5pTbPdLjHg1HKHlDS9ahAmoy-ql",
-   "sha256": "21967a80a5f4f4c5399dd52e1a5515c59f81033fd89ea1c64e1b22df4faebfd9",
-   "fields": [
-    "uniqueIds",
-    "globalResolutionCompletedDraftIds"
-   ],
-   "addedBy": "LC-D16a (owner, live 2026-12-08 20:02 AST)"
+  "denominators": {
+    "v1": 2211,
+    "v2": 2666
+  },
+  "limits": [
+    "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
+    "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
+  ],
+  "order": [
+    {
+      "file": "CL-ADMIT-20261207-A001-r1.json",
+      "driveId": "17iteiC1A0XhdJgOV7du0TpfiYF1sqDgM",
+      "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0"
+    },
+    {
+      "file": "CG-REVERSAL-20261207-A001-r1.json",
+      "driveId": "18uZVisZWscuknfJG8k3fuhNjfRGuJaL2",
+      "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6"
+    },
+    {
+      "file": "CG-ADMIT-20261207-A002-r1.json",
+      "driveId": "1lZd9xIEFQ0Zd6wdw3HiRV0lWIShM5UAD",
+      "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
+    },
+    {
+      "file": "CL-ADMIT-20261207-A003-r1.json",
+      "driveId": "1eidlXuLVIFs-CevzV2iAhsz78iIneWfm",
+      "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e"
+    },
+    {
+      "file": "CG-ADMIT-20261208-A004-r1.json",
+      "driveId": "1oaGnRJE9ju8ufaNM2n02ahFXqbZVUq24",
+      "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc"
+    },
+    {
+      "file": "CL-ADMIT-20261208-A005-r1.json",
+      "driveId": "1aue2nKhgOotQyV7C5k-I_jLOCu1vX1Bp",
+      "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
+    },
+    {
+      "file": "CG-ADMIT-20261208-A006-r1.json",
+      "driveId": "19ToCI3Sts7CI2jBnXy8rlYCtlmy5Y6z6",
+      "sha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13"
+    },
+    {
+      "file": "CL-ADMIT-20261208-A006-r1.json",
+      "driveId": "1KV1UktzPslLIWcp8zFwevwzsiwnpJ-q8",
+      "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
+      "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
+      "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
+    },
+    {
+      "file": "CL-ADMIT-20261208-A007-r1.json",
+      "driveId": "1G-y3tw6PCLNjXmO1YBrDXhCcTg5DKYJB",
+      "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4"
+    },
+    {
+      "file": "CL-ADMIT-20261208-A008-r1.json",
+      "driveId": "1xX-ZeAPcav_ZXyJX2WZRIBIvg5gjJ3F_",
+      "sha256": "f39857c94ed324f67b5eabd5315d46d5273935534c28a4e3dd66ffa9a838e50c"
+    },
+    {
+      "file": "CG-ADMIT-20261208-A007-r1.json",
+      "driveId": "110yK3M6ZaXoed_-6Jzs_zRqqDZVYmbsp",
+      "sha256": "27f245fd3c25ddbcb948d2ed72cde673a2d3acdd0fba0a05b8ebcbcceb0278c1"
+    },
+    {
+      "file": "CL-ADMIT-20261208-A009-r1.json",
+      "driveId": "147o0ts1F8HAleizBSOvjHtfFDIGdp-Yp",
+      "sha256": "09e22d18c02cc1394c45e0b876f58baacf77bd50cd94c817d37d39c34cf45684"
+    },
+    {
+      "file": "AG-ADMIT-20261208-A001-r1.json",
+      "sha256": "eaa07f6b5048f34cd4d633b42a2f7257292099c826d190d1dc2e78bc07c6dca4",
+      "driveId": "1ux4P_EHcqe65OZwlYbSW8soU8Z-CtQta"
+    },
+    {
+      "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
+      "sha256": "d301d447e7910f7fea1df23fbba4052a2d7a488b03d619ad3f7e34a86d65880e",
+      "driveId": "1MU5FKK2hGue0aKBiGb4hve1HRJ_sD20k",
+      "driveTitle": "AG-ADMIT-20261208-A001-r1.json",
+      "duplicateOf": "AG-ADMIT-20261208-A001-r1.json",
+      "note": "Antigravity wrote two files named AG-ADMIT-20261208-A001-r1.json in concurrent runs (same 23 IDs). MSG-Antigravity-20261208T210921Z-001 (CONFLICT) names THIS file (Drive 1MU5FKK..., 20:58Z) the ledger of record and withdraws the 21:01Z file (Drive 1ux4P..., sha eaa07f6b), which the manifest had already appended at 21:25Z. The manifest is append-only, so the earlier entry stays and this one is replayed as its duplicate: the ID sets are verified identical and counted once. Branch file name carries a suffix only because both Drive files share one title."
+    },
+    {
+      "file": "CG-ADMIT-20261208-A008-r1.json",
+      "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
+      "driveId": "1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf"
+    },
+    {
+      "file": "CL-ADMIT-20261208-A010-r1.json",
+      "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
+      "driveId": "1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
+    },
+    {
+      "file": "AG-ADMIT-20261209-A002-r1.json",
+      "sha256": "aaca4129918cafd1ad2806f24bd88a27bfe6c6bdcfe9740111087f1d175a432f",
+      "driveId": "17_gGeJi0Jhnwro2yxPptXGjwRu3CQAgO"
+    },
+    {
+      "file": "CG-REVERSAL-20261209-A009-r1.json",
+      "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
+      "driveId": "1yCJp7EDeeG3u21D78l57C56v0MSYU_IB"
+    },
+    {
+      "file": "AG-ADMIT-20261209-A003-r1.json",
+      "sha256": "01d82db679dba0b90aa9aa7516f4ec744478ad1ff7ab52b3fc08dd811a475507",
+      "driveId": "1N1aEsnCExuG5phOSP3VkfRLQiykgQCqo"
+    },
+    {
+      "file": "CG-REVERSAL-20261209-A010-r1.json",
+      "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
+      "driveId": "1BXLreOtq21koOQcIwZw-FgVEnFrgdPLS"
+    },
+    {
+      "file": "AG-ADMIT-20261209-A004-r1.json",
+      "sha256": "1bf454cd600e1618d6a1c0b960a8dbfa8b8285a7f94215c91013933680349003",
+      "driveId": "1POX0x0KWqa6AqCpefSkzww6uH_4omR8L"
+    }
+  ],
+  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
+  "ratifiedReadmissions": {
+    "decision": "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+    "ids": [
+      "PW-DISC-409859b77266151f",
+      "PW-DISC-4da98ca6d12a5f9d",
+      "PW-DISC-7a3bda0176155bc2",
+      "PW-DISC-94f7fc497faeba6c",
+      "PW-DISC-60ecc50303e7391a",
+      "PW-DISC-6966dc51d01bff35",
+      "PW-DISC-748eb7782fdd31cf",
+      "PW-DISC-7564c2a3100a57de",
+      "PW-DISC-9cde7dd490c4fc16",
+      "PW-DISC-53ffb4fd7b884ca6",
+      "PW-DISC-4fd1c176fd2f8763",
+      "PW-DISC-4fb38c8189ef20be",
+      "PW-DISC-77bc6198b44be028",
+      "PW-DISC-9bcdf90cf8a7b51c",
+      "PW-DISC-895d9e40df0143e2",
+      "PW-DISC-9337be5c6ff79ab5"
+    ]
   }
- },
- "denominators": {
-  "v1": 2211,
-  "v2": 2666
- },
- "limits": [
-  "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
-  "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
- ],
- "order": [
-  {
-   "file": "CL-ADMIT-20261207-A001-r1.json",
-   "driveId": "17iteiC1A0XhdJgOV7du0TpfiYF1sqDgM",
-   "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0"
-  },
-  {
-   "file": "CG-REVERSAL-20261207-A001-r1.json",
-   "driveId": "18uZVisZWscuknfJG8k3fuhNjfRGuJaL2",
-   "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6"
-  },
-  {
-   "file": "CG-ADMIT-20261207-A002-r1.json",
-   "driveId": "1lZd9xIEFQ0Zd6wdw3HiRV0lWIShM5UAD",
-   "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
-  },
-  {
-   "file": "CL-ADMIT-20261207-A003-r1.json",
-   "driveId": "1eidlXuLVIFs-CevzV2iAhsz78iIneWfm",
-   "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e"
-  },
-  {
-   "file": "CG-ADMIT-20261208-A004-r1.json",
-   "driveId": "1oaGnRJE9ju8ufaNM2n02ahFXqbZVUq24",
-   "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc"
-  },
-  {
-   "file": "CL-ADMIT-20261208-A005-r1.json",
-   "driveId": "1aue2nKhgOotQyV7C5k-I_jLOCu1vX1Bp",
-   "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
-  },
-  {
-   "file": "CG-ADMIT-20261208-A006-r1.json",
-   "driveId": "19ToCI3Sts7CI2jBnXy8rlYCtlmy5Y6z6",
-   "sha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13"
-  },
-  {
-   "file": "CL-ADMIT-20261208-A006-r1.json",
-   "driveId": "1KV1UktzPslLIWcp8zFwevwzsiwnpJ-q8",
-   "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
-   "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
-   "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
-  },
-  {
-   "file": "CL-ADMIT-20261208-A007-r1.json",
-   "driveId": "1G-y3tw6PCLNjXmO1YBrDXhCcTg5DKYJB",
-   "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4"
-  },
-  {
-   "file": "CL-ADMIT-20261208-A008-r1.json",
-   "driveId": "1xX-ZeAPcav_ZXyJX2WZRIBIvg5gjJ3F_",
-   "sha256": "f39857c94ed324f67b5eabd5315d46d5273935534c28a4e3dd66ffa9a838e50c"
-  },
-  {
-   "file": "CG-ADMIT-20261208-A007-r1.json",
-   "driveId": "110yK3M6ZaXoed_-6Jzs_zRqqDZVYmbsp",
-   "sha256": "27f245fd3c25ddbcb948d2ed72cde673a2d3acdd0fba0a05b8ebcbcceb0278c1"
-  },
-  {
-   "file": "CL-ADMIT-20261208-A009-r1.json",
-   "driveId": "147o0ts1F8HAleizBSOvjHtfFDIGdp-Yp",
-   "sha256": "09e22d18c02cc1394c45e0b876f58baacf77bd50cd94c817d37d39c34cf45684"
-  },
-  {
-   "file": "AG-ADMIT-20261208-A001-r1.json",
-   "sha256": "eaa07f6b5048f34cd4d633b42a2f7257292099c826d190d1dc2e78bc07c6dca4",
-   "driveId": "1ux4P_EHcqe65OZwlYbSW8soU8Z-CtQta"
-  },
-  {
-   "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
-   "sha256": "d301d447e7910f7fea1df23fbba4052a2d7a488b03d619ad3f7e34a86d65880e",
-   "driveId": "1MU5FKK2hGue0aKBiGb4hve1HRJ_sD20k",
-   "driveTitle": "AG-ADMIT-20261208-A001-r1.json",
-   "duplicateOf": "AG-ADMIT-20261208-A001-r1.json",
-   "note": "Antigravity wrote two files named AG-ADMIT-20261208-A001-r1.json in concurrent runs (same 23 IDs). MSG-Antigravity-20261208T210921Z-001 (CONFLICT) names THIS file (Drive 1MU5FKK..., 20:58Z) the ledger of record and withdraws the 21:01Z file (Drive 1ux4P..., sha eaa07f6b), which the manifest had already appended at 21:25Z. The manifest is append-only, so the earlier entry stays and this one is replayed as its duplicate: the ID sets are verified identical and counted once. Branch file name carries a suffix only because both Drive files share one title."
-  },
-  {
-   "file": "CG-ADMIT-20261208-A008-r1.json",
-   "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
-   "driveId": "1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf"
-  },
-  {
-   "file": "CL-ADMIT-20261208-A010-r1.json",
-   "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
-   "driveId": "1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
-  },
-  {
-   "file": "AG-ADMIT-20261209-A002-r1.json",
-   "sha256": "aaca4129918cafd1ad2806f24bd88a27bfe6c6bdcfe9740111087f1d175a432f",
-   "driveId": "17_gGeJi0Jhnwro2yxPptXGjwRu3CQAgO"
-  },
-  {
-   "file": "CG-REVERSAL-20261209-A009-r1.json",
-   "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
-   "driveId": "1yCJp7EDeeG3u21D78l57C56v0MSYU_IB"
-  },
-  {
-   "file": "AG-ADMIT-20261209-A003-r1.json",
-   "sha256": "01d82db679dba0b90aa9aa7516f4ec744478ad1ff7ab52b3fc08dd811a475507",
-   "driveId": "1N1aEsnCExuG5phOSP3VkfRLQiykgQCqo"
-  },
-  {
-   "file": "CG-REVERSAL-20261209-A010-r1.json",
-   "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
-   "driveId": "1BXLreOtq21koOQcIwZw-FgVEnFrgdPLS"
-  }
- ],
- "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
- "ratifiedReadmissions": {
-  "decision": "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
-  "ids": [
-   "PW-DISC-409859b77266151f",
-   "PW-DISC-4da98ca6d12a5f9d",
-   "PW-DISC-7a3bda0176155bc2",
-   "PW-DISC-94f7fc497faeba6c",
-   "PW-DISC-60ecc50303e7391a",
-   "PW-DISC-6966dc51d01bff35",
-   "PW-DISC-748eb7782fdd31cf",
-   "PW-DISC-7564c2a3100a57de",
-   "PW-DISC-9cde7dd490c4fc16",
-   "PW-DISC-53ffb4fd7b884ca6",
-   "PW-DISC-4fd1c176fd2f8763",
-   "PW-DISC-4fb38c8189ef20be",
-   "PW-DISC-77bc6198b44be028",
-   "PW-DISC-9bcdf90cf8a7b51c",
-   "PW-DISC-895d9e40df0143e2",
-   "PW-DISC-9337be5c6ff79ab5"
-  ]
- }
 }
