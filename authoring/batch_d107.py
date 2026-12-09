@@ -1279,4 +1279,5 @@ def write(D, specs, out, ts):
 UNPLACED = {"11-1011.00": CE["_unplaced"], "11-1031.00": LEG["_unplaced"]}
 
 if __name__ == "__main__":
-    print(write(sys.argv[1], [CE, LEG], sys.argv[2], __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))  # the real build time (D11/D12 gate), "unplaced:", UNPLACED)
+    _ts = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # the real build time (D11/D12 gate)
+    print(write(sys.argv[1], [CE, LEG], sys.argv[2], _ts), "unplaced:", UNPLACED)
