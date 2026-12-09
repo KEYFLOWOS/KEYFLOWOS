@@ -40,8 +40,16 @@ def check(path, files_dir=None):
     # LC-D19: a depth dossier goes to peer review only after an independent attack round judged it FIT (<= 3 rounds)
     if t == "REVIEW_REQUEST" and m["timestampUtc"] >= "2026-12-09T03:45:00Z" and any(
             r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
-        if not m.get("auditEvidence"):
+        ae = m.get("auditEvidence")
+        if not ae:
             errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
+        elif ae["verdict"] == "FIT" and ae["round"] > 3:
+            errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
+        elif ae["verdict"] == "OWNER_EXCEPTION":
+            older = {"D002", "D003", "D101", "D102", "D103", "D104", "D105"}
+            batches = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if ae.get("exception") != "LC-D19c" or not batches or not batches <= older:
+                errs.append("OWNER_EXCEPTION_SCOPE: only LC-D19c covers this, and only for the older batches D002, D003, D101-D105")
     if m.get("outcome") and t != "ACK":
         errs.append("OUTCOME_ONLY_ON_ACK")
     if m.get("outcome") == "REFUSED" and not m.get("reasonCodes"):

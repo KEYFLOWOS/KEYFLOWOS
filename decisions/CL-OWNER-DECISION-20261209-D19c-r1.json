@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19c-r1",
+ "alias": "LC-D19c",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:10:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-08 23:55 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "olderBatches": "Fix these, then send to review (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D19c_older_batches": "The seven older batches (D002, D003, D101, D102, D103, D104, D105), which predate LC-D19 and went through more than 3 audit rounds with no critical or major gap left, get one targeted repair pass on their listed moderate gaps, verified by Claude, and then go to non-author depth review with auditEvidence verdict OWNER_EXCEPTION (exception LC-D19c), every remaining gap listed in depth.knownLimitations, and the full audit trail attached. Reviewers decide; the exception covers no other batch."
+ }
+}

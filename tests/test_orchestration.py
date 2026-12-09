@@ -461,6 +461,19 @@ def t_d19_msg(d):
     return rc != 0 and "AUDIT_EVIDENCE_REQUIRED" in out and rc2 == 0, "evidence required, FIT accepted"
 
 
+@case("LC-D19c: the owner exception covers only the older batches, and FIT is not allowed after round 3")
+def t_d19c(d):
+    def msg(batch, ae):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T050000Z-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+             "timestampUtc": "2026-12-09T05:00:00Z", "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r9.json", "sha256": "0" * 64, "driveId": "x"}],
+             "summary": "depth batch", "needsAck": True, "auditEvidence": ae}
+        p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+        return run(d, "tools/check_message.py", p)
+    ex = {"verdict": "OWNER_EXCEPTION", "round": 6, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D19c"}
+    a = msg("D104", ex); b = msg("D106", ex); c = msg("D106", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64})
+    return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "scope and round enforced"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))
