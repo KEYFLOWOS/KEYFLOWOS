@@ -97,6 +97,10 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
 - Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.
 
+## LC-D19d: D001 (owner, 2026-12-09, live session)
+
+D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (AUDIT-N fixture) found the aide's emergency call blockable. D001-r7 gets exactly one more independent, non-author attack round (round 4). Send D001 only with auditEvidence {verdict FIT, round 4, exception LC-D19d}; `check_message.py` refuses anything else (D001_NEEDS_LC_D19D_ROUND4). If round 4 is not FIT, raise DECISION_NEEDED to the owner. Unattended runs: do not re-audit or re-send D001 on your own.
+
 ## LC-D19: dossier pipeline (owner, 2026-12-09)
 1. Author batches in parallel lanes from the safety pattern library (authoring/patterns, when present) and authoring/kwm_build.py.
 2. Gate 1: depth_check DEPTH_OK including the D10 pre-audit lint.

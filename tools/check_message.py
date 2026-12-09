@@ -41,6 +41,9 @@ def check(path, files_dir=None):
     if t == "REVIEW_REQUEST" and m["timestampUtc"] >= "2026-12-09T03:45:00Z" and any(
             r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
         ae = m.get("auditEvidence")
+        d001 = any(r["file"].startswith("CL-ONET-") and r["file"].split("-")[3:4] == ["D001"] for r in m["refs"])
+        if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ae.get("round") == 4 and ae.get("exception") == "LC-D19d"):
+            errs.append("D001_NEEDS_LC_D19D_ROUND4: after the owner's LC-D19d decision, D001 goes to review only with a FIT 4th independent attack round (exception LC-D19d)")
         if not ae:
             errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
         elif ae["verdict"] == "FIT" and ae["round"] == 4 and ae.get("exception") == "LC-D19d":
