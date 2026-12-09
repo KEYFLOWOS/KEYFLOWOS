@@ -1,0 +1,243 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A008-r1",
+  "ledgerSequence": "A008",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T23:24:36Z",
+  "authority": "D1 two-key; D6 readmission after CG-REVERSAL-20261209-A013-r1; LC-D16 baseline depth; LC-D19/D20e/D24/D25/D30; PROTOCOL v2.5 sections 4, 6, 11, 15, 18, 19; Claude authored D109-r6, D111-r5, D113-r5; Antigravity non-author PASS holds second key",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e",
+  "exactIdCount": 5,
+  "exactIdList": [
+    "43-4161.00",
+    "11-2033.00",
+    "11-3012.00",
+    "31-1122.00",
+    "31-1131.00"
+  ],
+  "admitted": [
+    {
+      "id": "43-4161.00",
+      "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+      "lane": "ONET31",
+      "readmission": {
+        "reversedIn": "CG-REVERSAL-20261209-A013-r1",
+        "authority": "D6; LC-D24"
+      },
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D109-r6",
+      "authorPayloadFile": "CL-ONET-20261209-D109-r6.json",
+      "authorPayloadSha256": "f65a96d35db17be2a6abf9394faf7a99bf279a6fe0ba46e674b44c88fc9b6b92",
+      "authorPayloadDriveFileId": "1MgKwXhpwiFpe-z2wVZjgv8hwUCYlEOQE",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D109-r6-receipt.json",
+          "sha256": "4e2e5de49c4f83c8efa31cb7e98ec2246188e1bf321e8fc624e554b68afaa826",
+          "driveFileId": "13QcLvuWalXErScsYWSnIpsAECU9RrgM_",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D109-r6.json",
+          "reviewSha256": "3fa43e14feab2bc3568f2c3ae45d9cb8e35100735a10a2ee2a7f35bffb9d3f5a",
+          "reviewDriveFileId": "1FW0tmL8GXrngoh-NWFBL6LaBEw2-8q8S",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D109-r6-receipt.json",
+          "sha256": "730b4a7426479b51e5f5985d3d20fdda215286ab3305bd5ad14d9a5a79fb92b7",
+          "receiptDriveFileId": "10iXbRDWk6qEhzFV9xDhKCzxOV-IAyJeG",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "FINANCIAL_OR_SENSITIVE_DATA",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-HR-5 & KL-HR-6 jurisdiction law boundaries (LC-D25)."
+    },
+    {
+      "id": "31-1122.00",
+      "title": "Personal Care Aides",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D113-r5",
+      "authorPayloadFile": "CL-ONET-20261209-D113-r5.json",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "authorPayloadDriveFileId": "1OeC3sgEI0dmJHAXW_BJzhADEtlPKS4Cv",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D113-r5-receipt.json",
+          "sha256": "81d8eac390aad14fc5547f62cb57707103eeefc2173e511b72a3126932d31bc3",
+          "driveFileId": "1qgBc8Sw_c4yWbcuOIXiHaUOhwVHrOY1n",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D113-r5.json",
+          "reviewSha256": "6f9a8365a90842c652baa00bae86ccb68b78e0d78b24b213d4e70015078a61d8",
+          "reviewDriveFileId": "1vMMms84TphxdfyBAz7Jx_E7sXJJ7PK6d",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D113-r5-receipt.json",
+          "sha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e",
+          "receiptDriveFileId": "15Ejm6aYcWlIw5XWi2qjkCyLjCzRruhqF",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "CARE_SAFETY_CRITICAL",
+      "secondaryAuditRequired": false,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D113-PCA-DELEGATION/PROXY/CONSENT/INCAPACITY-LAW boundaries (LC-D25/LC-D30)."
+    },
+    {
+      "id": "31-1131.00",
+      "title": "Nursing Assistants",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D113-r5",
+      "authorPayloadFile": "CL-ONET-20261209-D113-r5.json",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "authorPayloadDriveFileId": "1OeC3sgEI0dmJHAXW_BJzhADEtlPKS4Cv",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D113-r5-receipt.json",
+          "sha256": "81d8eac390aad14fc5547f62cb57707103eeefc2173e511b72a3126932d31bc3",
+          "driveFileId": "1qgBc8Sw_c4yWbcuOIXiHaUOhwVHrOY1n",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D113-r5.json",
+          "reviewSha256": "6f9a8365a90842c652baa00bae86ccb68b78e0d78b24b213d4e70015078a61d8",
+          "reviewDriveFileId": "1vMMms84TphxdfyBAz7Jx_E7sXJJ7PK6d",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D113-r5-receipt.json",
+          "sha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e",
+          "receiptDriveFileId": "15Ejm6aYcWlIw5XWi2qjkCyLjCzRruhqF",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "CARE_SAFETY_CRITICAL",
+      "secondaryAuditRequired": false,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D113-NA-SCOPE/DISCLOSURE/PROXY/INCAPACITY-LAW boundaries (LC-D25/LC-D30)."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "43-4161.00",
+      "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D109-r6",
+      "authorPayloadSha256": "f65a96d35db17be2a6abf9394faf7a99bf279a6fe0ba46e674b44c88fc9b6b92",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "325/325",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D109-r6.json",
+          "reviewSha256": "3fa43e14feab2bc3568f2c3ae45d9cb8e35100735a10a2ee2a7f35bffb9d3f5a",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D109-r6-receipt.json",
+          "sha256": "730b4a7426479b51e5f5985d3d20fdda215286ab3305bd5ad14d9a5a79fb92b7"
+        }
+      }
+    },
+    {
+      "id": "11-2033.00",
+      "title": "Fundraising Managers",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D111-r5",
+      "authorPayloadSha256": "221c8c04da2de38a02268fabb95b754ae29813a6a02ec3fdeb79873c797e8033",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "224/224",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D111-r5.json",
+          "reviewSha256": "4cde539bf835657baa082360fd5540ddff1a831bd2156831105fb726aca897ea",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D111-r5-receipt.json",
+          "sha256": "c992a77bbf2d42bc6ce16fa09429d20e7ad6d4faa279a3adad03af686bb94359"
+        }
+      }
+    },
+    {
+      "id": "11-3012.00",
+      "title": "Administrative Services Managers",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D111-r5",
+      "authorPayloadSha256": "221c8c04da2de38a02268fabb95b754ae29813a6a02ec3fdeb79873c797e8033",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "249/249",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D111-r5.json",
+          "reviewSha256": "4cde539bf835657baa082360fd5540ddff1a831bd2156831105fb726aca897ea",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D111-r5-receipt.json",
+          "sha256": "c992a77bbf2d42bc6ce16fa09429d20e7ad6d4faa279a3adad03af686bb94359"
+        }
+      }
+    },
+    {
+      "id": "31-1122.00",
+      "title": "Personal Care Aides",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D113-r5",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "538/538",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D113-r5.json",
+          "reviewSha256": "6f9a8365a90842c652baa00bae86ccb68b78e0d78b24b213d4e70015078a61d8",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D113-r5-receipt.json",
+          "sha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e"
+        }
+      }
+    },
+    {
+      "id": "31-1131.00",
+      "title": "Nursing Assistants",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D113-r5",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "484/484",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D113-r5.json",
+          "reviewSha256": "6f9a8365a90842c652baa00bae86ccb68b78e0d78b24b213d4e70015078a61d8",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D113-r5-receipt.json",
+          "sha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 3,
+    "onet": 3,
+    "global": 0,
+    "depthCertified": 5,
+    "reversed": 0,
+    "netChange": 3
+  },
+  "baseline": {
+    "before": {
+      "combined": 700,
+      "depthCertified": 5,
+      "source": "state/ATLAS-STATE.json after CG-REVERSAL-20261209-A014-r1"
+    },
+    "after": {
+      "combined": 703,
+      "depthCertified": 10
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D9 11.2: 43-4161.00 (HR sensitive personal/pay data; CG-A013 repaired by D109-r6) flagged for optional follow-up spot audit; 11-2033.00 & 11-3012.00 baseline depth repairs verified against AUDIT-A3 + AG-D111R4; 31-1122.00 & 31-1131.00 certified with round-5 independent audit AUDIT-P5-D113-r5 under LC-D30.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}

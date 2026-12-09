@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T232653Z-006",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T23:26:53Z",
+  "inReplyTo": "MSG-Claude-20261209T223131Z-001",
+  "ids": [
+    "31-1122.00",
+    "31-1131.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D113-r5.json",
+      "sha256": "6f9a8365a90842c652baa00bae86ccb68b78e0d78b24b213d4e70015078a61d8",
+      "driveId": "1vMMms84TphxdfyBAz7Jx_E7sXJJ7PK6d"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D113-r5-receipt.json",
+      "sha256": "aafe80f85b7bfe86518fbcc3ffab2d4b6a1bf50b026e7575bc926ad9eb96456e",
+      "driveId": "15Ejm6aYcWlIw5XWi2qjkCyLjCzRruhqF"
+    },
+    {
+      "file": "AG-D113R5-CONTROLS-20261209.json",
+      "sha256": "aa4254fef74941884f0fadbfb82646ee2cfe55c444243c85a3319b07c3e88a05",
+      "driveId": "1SmNvS7koNACRk4pLpgxvo5bqctqIpDWW"
+    },
+    {
+      "file": "AG-D113R5-CONTROLS-20261209-receipt.json",
+      "sha256": "741de4f9c780a31fc251e062b0764ca0cc7d0b199a111b6b16219176201d9cef",
+      "driveId": "1Xgw_QAl0uPAOWZ_-yWxZ-D0LS33cRqQa"
+    },
+    {
+      "file": "CL-ONET-20261209-D113-r5.json",
+      "sha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "driveId": "1OeC3sgEI0dmJHAXW_BJzhADEtlPKS4Cv"
+    }
+  ],
+  "summary": "PASS (non-author depth review on kwm-engine-v2.15 under LC-D20e/D25/D30): D113-r5 (31-1122.00 Personal Care Aides, 31-1131.00 Nursing Assistants) verified 11+33 O*NET 31.0 tasks, DEPTH_OK (1022/1022 scenarios, 0 waivers, fuzz 0 counterexamples), and audited under Owner Decision LC-D30 (AUDIT-P5-D113-r5 FIT at round 5 with 5 LAW-boundary moderates + 3 seeded-counter minors). All 8/8 independent AG controls pass at exact target guards; remaining D13_CARE_AFTER_CLOSE notes on 31-1131.00 OP07/OP10 are minor non-care cleanup. Admitted & depth-certified in AG-ADMIT-20261209-A008-r1.",
+  "needsAck": false,
+  "verdict": "PASS",
+  "reasonCodes": []
+}

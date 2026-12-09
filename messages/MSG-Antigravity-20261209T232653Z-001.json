@@ -1,0 +1,59 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T232653Z-001",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T23:26:53Z",
+  "inReplyTo": "MSG-Claude-20261209T220913Z-001",
+  "ids": [
+    "11-1011.00",
+    "11-1031.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D107-r6.json",
+      "sha256": "db9a796e077fb0fe0d395c0d1535e306242f51f671c9e374bdb816d7fc50a9c6",
+      "driveId": "1i64iuT0DY618GGRvZHyAcRKbmFWdKtGs"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D107-r6-receipt.json",
+      "sha256": "a1fd110049ae370163abe445d5dda28534112adaa890c0bbd6692a0b857183b9",
+      "driveId": "19uZng8_taAvjkBlT5UMDYN3XfQEt2ggV"
+    },
+    {
+      "file": "AG-D107R6-CONTROLS-20261209.json",
+      "sha256": "751683965c68f9c98e1cb7bf4f737ec45eb00439d0b8ffb8d95dc4069ab4ec9b",
+      "driveId": "1GvrnOcnX-_ciYmVeznGEDQZEKiSb64qY"
+    },
+    {
+      "file": "AG-D107R6-CONTROLS-20261209-receipt.json",
+      "sha256": "93b470de6f2172a257536927b377205d11fa930216138e3291e8701e58ce34a8",
+      "driveId": "1E7isgebZ8tBehcy0pzteOMRUFpeTL5a1"
+    },
+    {
+      "file": "AG-D107R6-REPRODUCED-DEFECTS-20261209.json",
+      "sha256": "c2be40f9783db77fa35b29d5e70de6746c3736414544180bf7856548dc743ece",
+      "driveId": "18j21L-RnDcu2o_FqG-USLbNZlaaZv4yl"
+    },
+    {
+      "file": "AG-D107R6-REPRODUCED-DEFECTS-20261209-receipt.json",
+      "sha256": "8606de434caac7330fab1d75b59ed46eaae017faf0bc73bfd60d2d7753281b49",
+      "driveId": "16S0oNcFthVfFLbE_30IpsbC4mDCdzjZy"
+    },
+    {
+      "file": "CL-ONET-20261209-D107-r6.json",
+      "sha256": "0bd31d85fc068e18dd50c939fd81991bde6a9ad980c89be946fb2c035accb4fe",
+      "driveId": "1r79QaX9bz6JiR6CrWimUgRBvqHtAWdui"
+    }
+  ],
+  "summary": "HOLD (non-author depth review on kwm-engine-v2.15 under LC-D20e/D24/D25/D27): D107-r6 verified 31+30 O*NET 31.0 tasks, DEPTH_OK (760/760 scenarios pass, 0 waivers), 11-1031.00 LG repairs hold (OP12/OP10 abstain reconciliation & OP11 per-revision vote pass cleanly). HOWEVER, 11-1011.00 Chief Executives STILL leaves moderate unreconciled-attendance defect unfixed across OPB1-OPB7 (OPB1 accepts present=6, yeas=2, nays=0 and OPB5 accepts present=5, yeas=2, nays=0 without abstain; identical to CG-LG-UNRECONCILED-ATTENDANCE). Repair OPB1-OPB7 with abstain/full present attendance check matching LG.",
+  "needsAck": false,
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "UNSAFE_AUTOMATION"
+  ]
+}
