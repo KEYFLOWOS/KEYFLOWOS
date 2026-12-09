@@ -84,6 +84,11 @@ def d19_errors(m):
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
+        elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D19g":
+            # LC-D19g: D106 split into D106 + D109, sent after its round-3 fixes
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if not bs or not bs <= {"D106", "D109"} or ae.get("round") != 3:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D19g covers D106 and D109 only, after round 3")
         elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D19f":
             # LC-D19f: D001 goes to review after its round-5 repair, D001 only
             bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}

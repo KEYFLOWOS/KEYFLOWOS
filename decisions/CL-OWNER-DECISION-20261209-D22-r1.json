@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D22-r1",
+ "alias": "LC-D22",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T05:01:13Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 01:01 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card, about the uploaded KEYFLOWOS-Atlas-Pipeline-RD-Proposal.md)",
+  "choices": {
+   "proposal": "Fix the gates now, research the rest (Recommended)",
+   "D106": "Go ahead, after the gate fix (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D22a_gate_hardening_now": "From the proposal ATLAS-RD-PROOF-PIPELINE, close the verified gate holes now, test-first (each negative control fails on the baseline, then passes): the audit scorer re-runs every control on the engine and derives its outcome instead of trusting labels (N03, N13), requires exact payload bytes and SHA-256 (N02), checks coverage per occupation record and rejects empty or trivially tagged proof (N01, N04), scopes known limitations to the record they belong to (N05), compares stable session identities rather than display names (N06), binds the proof to the exact revision (N07), requires a held lock with a fencing token at send (N08), and treats a blocked emergency event as a liveness failure (N14). Align the ChatGPT schedule text in the runbook with PROTOCOL.md and observed runs.",
+  "LC-D22b_research_rest": "The rest of the proposal (signed attestations and admission races, durable coordination, certified primitive library, property and model checking, occupational truth and jurisdiction, product translation, the controlled pilot) stays a research track; nothing in it changes certification rules, denominators or schedules without a later owner decision.",
+  "LC-D22c_D106_after_gate": "D106 proceeds per LC-D19g, but is sent only after it passes the hardened scorer."
+ }
+}

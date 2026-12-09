@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19g-r1",
+ "alias": "LC-D19g",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:59:17Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:59 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "D106AfterRound3": "Fix, split, then send (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D19g_D106_fix_split_send": "D106-r3 was NOT FIT in round 3 (AUDIT-R: 1 major, 18 moderate, mostly cases that can never close). Every AUDIT-R finding is fixed or honestly declared; Claude verifies that all 169 AUDIT-R controls give the safe result and no earlier fixture regresses; the batch is split per LC-D20d into D106-r4 (43-4171.00 Receptionists, 13-1041.00 Compliance Officers) and D109-r1 (43-4161.00 HR Assistants); both go to reviewers in the next hourly package with auditEvidence verdict OWNER_EXCEPTION, round 3, exception LC-D19g, all remaining gaps declared."
+ }
+}

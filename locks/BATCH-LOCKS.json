@@ -25,6 +25,12 @@
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
    "sinceUtc": "2026-12-09T04:47:21Z",
    "expiresUtc": "2026-12-09T10:47:21Z"
+  },
+  "D109": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T04:59:17Z",
+   "expiresUtc": "2026-12-09T10:59:17Z"
   }
  }
 }

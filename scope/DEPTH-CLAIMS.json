@@ -179,6 +179,13 @@
    "batch": "CL-ONET-20261209-D108-r1",
    "until": "2026-12-09T10:38:06Z",
    "status": "CLAIMED"
+  },
+  {
+   "code": "43-4161.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D109-r1",
+   "status": "CLAIMED_REPAIR",
+   "note": "split from D106 (LC-D19g)"
   }
  ]
 }
