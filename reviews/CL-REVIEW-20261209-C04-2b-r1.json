@@ -1,0 +1,103 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-2b-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "batch": [
+  "ABSORB-C04-2"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "request": "MSG-Antigravity-20261209T013625Z-002",
+ "verdict": "HOLD",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count (LIB-00977 2a32b3c4..., 3,597 B, 88 lines; LIB-00983 91ca0bb6..., 7,581 B, 132 lines). The main session read every line of both, with no sub-agent, against the chapter at the branch head (sha c08579d3...): lines 195, 217, 221, 298 and 319 for LIB-00977; lines 195, 208, 216, 221, 298 and 325 for LIB-00983. Because the chapter states these blockers in the present tense and lists them as [OPEN], two present-state facts were checked against the repository: the state of pull requests #158, #160 and #161 (GitHub REST, 2026-12-09) and the BusinessGoal writes in apps/server/src/modules/ai/goal-tracker.service.ts at the library commit.",
+ "notVerified": [
+  "What lines 216 and 217 take from LIB-00997 to LIB-01000 (the service and method names, the 14-tool classification). Those rows are outside ABSORB-C04-2.",
+  "How and when the tenant scoping reached main (which pull request carried it). Only the file content at 7e14a152 was read.",
+  "Whether blockers B3 to B6 still hold today. Only B1, B2 and B7 (the three pull requests) and the goal-tracker defect were checked.",
+  "The other 16 DRAFTED rows of ABSORB-C04-2."
+ ],
+ "counts": {
+  "rows": 2,
+  "PASS": 0,
+  "HOLD": 2
+ },
+ "notes": [
+  "Against their own sources both rows are faithful: every figure, blocker label and list item cited to LIB-00977 or LIB-00983 agrees with the source. The hold is only about the truth class: the chapter presents a 2026-10-06 snapshot as the current state.",
+  "Repository facts found: pull requests #158, #160 and #161 were closed without merge on 2026-11-13 (13:42Z; all three still marked draft, merged=false). At 7e14a152 every BusinessGoal write in goal-tracker.service.ts is scoped by businessId (updateMany where {id: goalId, businessId} at lines 116-117, 198-199, 213-214 and 298-299; updateProgress and suggestActions both take businessId).",
+  "ABSORB-C04-2 stays at 2 of 20 rows ABSORBED; these two stay DRAFTED until the five lines are repaired."
+ ],
+ "rows": [
+  {
+   "libId": "LIB-00977",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 88,
+   "supported": "Line 195: B1 Vercel build-rate limit and B7 missing visible independent CI (src L8-23, L62-66); mitigation 'do not merge/admit R1 PRs until an independent exact-head test path is available' (L79). Line 217: KeyToolRegistryService cannot yet be deleted (L31-35); #160 message intake and #161 safe-to-spend, cashflow forecast and money moves (L37-39). Line 221: B1 to B7 each match their source heading (L8, L27, L31, L49, L54, L58, L62), including 'not evidence of source-code failure' (L18) and the rule against reading a quota failure as success or failure (L23).",
+   "fidelityNote": "A faithful summary of the blocker ledger as it stood on 2026-10-06. Omitted, not blocking: the non-blockers (L68-74), the six mitigations (L76-83) and the overall assessment that the main blocker is proof and infrastructure, not an architecture dead end (L85-88).",
+   "boundariesNote": "The source is a dated control snapshot (Status ACTIVE_CONTROL, Date 2026-10-06). The chapter restates it in the present tense and under [OPEN] without saying that it is a snapshot or what happened since.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": true,
+    "essentialContentOmitted": false
+   },
+   "findings": [
+    {
+     "blocking": true,
+     "code": "TRUTH_CLASS_STALE",
+     "chapterLine": [
+      195,
+      217,
+      221,
+      298
+     ],
+     "chapterText": "draft R1 PRs `#158`, `#160`, `#161` remain unadmitted and unproven due to active blockers `B1` ... and `B7` / `[OPEN]` ... Draft PRs `#158/#160/#161` lack independent exact-head CI proof",
+     "sourceText": "L27-29: 'PR #158, #160, #161 are open drafts.' (Date: 2026-10-06)",
+     "repoEvidence": "GitHub REST pulls/158, /160, /161 on 2026-12-09: state closed, merged false, closed_at 2026-11-13T13:42Z.",
+     "fix": "State B1, B2 and B7 as the position on 2026-10-06 ([HISTORICAL]) and add that the three pull requests were closed without merge on 2026-11-13. Remove them from the [OPEN] item at line 298, or restate that item with what is still open."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-00983",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 132,
+   "supported": "Line 208: the nine avoided architectures match the source list item for item (L77-85). Line 216: initial read tenant-scoped, later singular updates by goalId only (L64); branch impl/kf-goal-tenant-safety-r1a-001 and PR #158 (L67-68); unproven until CI or runtime evidence (L70). Line 221: all four recording gaps (L118-121).",
+   "fidelityNote": "The lines that cite this source agree with it. Not carried into the chapter, not blocking: the six terminal dispositions (L10-16), the contribution chain (L22-30), the 15-row direct contribution ledger (L44-60) and the high, medium and low confidence tiers (L89-114). Line 221 says runtime proof fields are empty where the source says 'for most candidates' (L120). Line 216 calls the defect a 'security' defect; the source calls it a tenant-write or tenant mutation defect.",
+   "boundariesNote": "Line 216 calls the defect 'live' and the fix an open draft; line 298 lists the matter as [OPEN]. Both were true of the source date (Recorded 2026-10-06) and are not true of the repository at the library commit.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": true,
+    "essentialContentOmitted": false
+   },
+   "findings": [
+    {
+     "blocking": true,
+     "code": "TRUTH_CLASS_STALE",
+     "chapterLine": [
+      216
+     ],
+     "chapterText": "Audit uncovered a **live multi-tenant security defect** ... subsequent singular updates and `suggestActions()` update using only `goalId`. Bounded fix opened as draft `PR #158` (... unproven pending independent CI)",
+     "sourceText": "L64: 'BusinessGoal mutation paths whose initial read was tenant-scoped but whose subsequent singular updates used only goalId.' L70: 'PR remains unproven until CI/runtime evidence is available.'",
+     "repoEvidence": "apps/server/src/modules/ai/goal-tracker.service.ts at 7e14a152: every businessGoal.updateMany uses where {id: goalId, businessId} (lines 116-117, 198-199, 213-214, 298-299). PR #158 closed without merge 2026-11-13.",
+     "fix": "Say the defect was found on 2026-10-06 and that at main 7e14a152 the BusinessGoal writes are scoped by businessId; PR #158 was closed without merge. Mark the defect [HISTORICAL], or cite the change that fixed it."
+    },
+    {
+     "blocking": false,
+     "code": "WORDING",
+     "chapterLine": [
+      221
+     ],
+     "chapterText": "runtime proof fields empty",
+     "sourceText": "L120: 'Runtime proof fields remain empty for most candidates because implementation has not happened yet.'",
+     "fix": "runtime proof fields empty for most candidates"
+    }
+   ]
+  }
+ ]
+}
