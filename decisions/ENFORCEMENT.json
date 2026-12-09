@@ -190,6 +190,28 @@
     "runbooks/RUNBOOK-Claude.md"
    ],
    "principleOnly": "draft-only implementation packet; merge requires a later owner decision"
+  },
+  "CL-OWNER-DECISION-20261209-D24-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "schemas/message.schema.json",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D24 OWNER_EXCEPTION scope D001/D002/D106/D108/D110 with openFindings required; LC-D24b FIT round 4 for D107/D109 only"
+  },
+  "CL-OWNER-DECISION-20261209-D25-r1": {
+   "enforcedBy": [
+    "tools/check_audit.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "moderate findings on a KL marked boundary LAW are listed as LAW_BOUNDARY, not blocking; major/critical still block"
+  },
+  "CL-OWNER-DECISION-20261209-D26-r1": {
+   "enforcedBy": [
+    "tools/depth_check.py",
+    "runbooks/RUNBOOK-Claude.md"
+   ],
+   "note": "new batches hold at most 2 occupations (D12_BATCH_TOO_LARGE); split plan in the runbook"
   }
  }
 }

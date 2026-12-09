@@ -73,7 +73,8 @@ def d19_errors(m):
         ae = m.get("auditEvidence")
         d001 = any(r["file"].startswith("CL-ONET-") and r["file"].split("-")[3:4] == ["D001"] for r in m["refs"])
         if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ((ae.get("round") == 4 and ae.get("exception") == "LC-D19d") or (ae.get("round") == 5 and ae.get("exception") == "LC-D19e"))) \
-                and not (ae and ae.get("verdict") == "OWNER_EXCEPTION" and ae.get("round") == 5 and ae.get("exception") == "LC-D19f"):
+                and not (ae and ae.get("verdict") == "OWNER_EXCEPTION" and ae.get("round") == 5 and ae.get("exception") == "LC-D19f") \
+                and not (ae and ae.get("verdict") == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D24"):
             errs.append("D001_NEEDS_LC_D19D_ROUND4: after the owner's LC-D19d decision, D001 goes to review only with a FIT 4th independent attack round (exception LC-D19d)")
         if not ae:
             errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
@@ -82,8 +83,21 @@ def d19_errors(m):
             bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
             if bs != {"D001"}:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
+        elif ae["verdict"] == "FIT" and ae["round"] == 4 and ae.get("exception") == "LC-D24b":
+            # LC-D24b (owner 2026-12-09): one last repair and attack round for D107 and D109 only
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if not bs or not bs <= {"D107", "D109"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D24b allows a 4th attack round for D107 and D109 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
+        elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D24":
+            # LC-D24 (owner 2026-12-09): D001, D002, D106, D108, D110 go to review after their last repair, every remaining
+            # gap listed; the evidence must name the final audit and list the open findings
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if not bs or not bs <= {"D001", "D002", "D106", "D108", "D110"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D24 covers D001, D002, D106, D108 and D110 only")
+            if not ae.get("openFindings"):
+                errs.append("LC_D24_GAPS_NOT_LISTED: an LC-D24 send lists every remaining gap in auditEvidence.openFindings")
         elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D19g":
             # LC-D19g: D106 split into D106 + D109, sent after its round-3 fixes
             bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T15:45:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D26-r1",
+ "alias": "LC-D26",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 11:43 America/Port_of_Spain",
+  "verbatim": "1 1 1",
+  "choices": {
+   "olderBatchesD101toD105": "1 - Repair and split (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D26_repair_and_split": "D101-D105 (17 occupations held by Antigravity at 05:24) are repaired against Antigravity's HOLD findings and split into new batches of at most 2 occupations (LC-D20d), each going through the normal LC-D19 pipeline (up to 3 independent attack rounds) on the current engine and lints. The old D101-D105 revisions are retired from review."
+ }
+}

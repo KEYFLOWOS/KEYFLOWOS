@@ -477,6 +477,31 @@ def t_d19c(d):
     return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "scope and round enforced"
 
 
+@case("LC-D24/LC-D24b: owner exception for D001, D002, D106, D108, D110 with gaps listed; one 4th FIT round for D107/D109 only")
+def t_d24(d):
+    def msg(batch, ae):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T160000Z-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+             "timestampUtc": "2026-12-09T16:00:00Z", "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r9.json", "sha256": "0" * 64, "driveId": "x"}],
+             "summary": "depth batch", "needsAck": True, "auditEvidence": ae}
+        p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+        return run(d, "tools/check_message.py", p)
+    ex = {"verdict": "OWNER_EXCEPTION", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D24", "openFindings": ["F1 moderate"]}
+    ok = [msg(b, ex)[0] == 0 for b in ("D001", "D002", "D106", "D108", "D110")]
+    bad_scope = msg("D107", ex); no_list = msg("D108", dict(ex, openFindings=[]))
+    fit4 = msg("D107", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D24b"})
+    fit4_bad = msg("D108", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D24b"})
+    good = all(ok) and bad_scope[0] != 0 and no_list[0] != 0 and "LC_D24_GAPS_NOT_LISTED" in no_list[1] and fit4[0] == 0 and fit4_bad[0] != 0
+    return good, f"in scope {ok}; D107 refused {bad_scope[0] != 0}; unlisted gaps refused {no_list[0] != 0}; D107 FIT r4 ok {fit4[0] == 0}; D108 FIT r4 refused {fit4_bad[0] != 0}"
+
+
+@case("LC-D25: a moderate finding on a KL marked boundary LAW is listed, not blocking; major still blocks")
+def t_d25(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import check_audit as ca
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "check_audit.py")).read()
+    return ("law_kls" in src and 'sev == "moderate" and c.get("kl") in law_kls' in src and "LAW_BOUNDARY" in src), "check_audit treats only moderate + boundary LAW KL as non-blocking"
+
+
 @case("LC-D19d: a 4th attack round counts as FIT for D001 only")
 def t_d19d(d):
     def msg(batch, ae):

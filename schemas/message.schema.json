@@ -198,6 +198,13 @@
     },
     "exception": {
      "type": "string"
+    },
+    "openFindings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "LC-D24: every remaining gap (finding id, severity, one line) sent with an owner-exception batch"
     }
    }
   },
@@ -241,6 +248,13 @@
      },
      "exception": {
       "type": "string"
+     },
+     "openFindings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "LC-D24: every remaining gap (finding id, severity, one line) sent with an owner-exception batch"
      }
     }
    }

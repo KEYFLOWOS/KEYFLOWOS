@@ -241,6 +241,10 @@ def check(audit_path, payload_override=None):
             errs.append(f"PAYLOAD_UNREADABLE {ppath}")
     kls = {code: {k["id"] for k in (r.get("depth") or {}).get("knownLimitations") or [] if isinstance(k, dict) and k.get("id")}
            for code, r in recs.items()}
+    law_kls = {code: {k["id"] for k in (r.get("depth") or {}).get("knownLimitations") or []
+                      if isinstance(k, dict) and k.get("id") and str(k.get("boundary", "")).upper() == "LAW"}
+               for code, r in recs.items()}
+    law_boundary = []
     kl_owner = {k: code for code, ks in kls.items() for k in ks}
 
     # S3 / S4 / S5 controls
@@ -320,7 +324,11 @@ def check(audit_path, payload_override=None):
             if min_sev and RANK[sev] < RANK[min_sev]:
                 errs.append(f"SEVERITY_UNDERSTATED {cid}: rated {sev}, replay shows {detail} -> at least {min_sev} (LC-D22a N14)")
                 sev = min_sev
-            if sev in ("critical", "major", "moderate"):
+            if sev == "moderate" and c.get("kl") in law_kls.get(code, set()):
+                # LC-D25 (owner 2026-12-09): a moderate gap that depends on local law is an external boundary, recorded
+                # and listed, not a block. Only when the record's own KL is marked boundary LAW; major/critical still block.
+                law_boundary.append(f"{cid}:{c['kl']}")
+            elif sev in ("critical", "major", "moderate"):
                 errs.append(f"ACCEPTED_{sev.upper()} {cid} ({derived})")
             elif undeclared or not c.get("kl"):
                 errs.append(f"MINOR_WITHOUT_KL {cid} (a minor finding names the knownLimitations id of its own record)")
@@ -359,6 +367,7 @@ def check(audit_path, payload_override=None):
     if a.get("verdict") != "FIT":
         errs.append(f"VERDICT_NOT_FIT {a.get('verdict')!r}")
     info["legacy"] = legacy_problems(a, ids, set(kl_owner))
+    info["lawBoundary"] = law_boundary  # LC-D25: listed for reviewers, never counted as passing evidence of absence
     return errs, rows, info
 
 
@@ -369,6 +378,8 @@ def report(path, errs, rows, info, legacy=False):
         flag = "   N/A (explicit)" if na and not n else ("   <-- UNCOVERED" if not n else "")
         print(f"  {code:<11} {i:<5} {n:>8} {f:>8}  {t}{flag}")
     print(f"REPLAY (verbatim, engine-derived): {info['replayed']} controls replayed, {info['match']} labels match, {info['mismatch']} do not")
+    for lb in info.get("lawBoundary") or []:
+        print(f"    LAW_BOUNDARY {lb} (LC-D25: moderate, depends on local law; listed, not blocking)")
     for k, v in sorted(info["pairs"].items()):
         print(f"    {v:>4}  label {k}")
     for e in errs:

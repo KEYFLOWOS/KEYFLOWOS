@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T15:45:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D25-r1",
+ "alias": "LC-D25",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 11:43 America/Port_of_Spain",
+  "verbatim": "1 1 1",
+  "choices": {
+   "lawDependentGaps": "1 - External boundary, not a block (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D25_law_boundary": "A gap that depends on local law (advertising claims, privacy and e-marketing, employment, campaign finance, health and device vigilance duties and similar) is an external boundary of the model: it is recorded as a known limitation marked boundary LAW, rated at its real severity and listed to reviewers, and a MODERATE one does not block an audit verdict. A MAJOR or CRITICAL law-dependent gap still blocks. Marking a KL boundary LAW is a claim reviewers check: only gaps whose fix is a rule of law, not a model rule, qualify."
+ }
+}

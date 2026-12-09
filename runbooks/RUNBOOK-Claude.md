@@ -128,3 +128,10 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
 2. Gate 1: depth_check DEPTH_OK including the D10 pre-audit lint.
 3. Gate 2: an independent attack round by an agent that did not write the batch (complete typed fixtures, verbatim replay). FIT = no critical, major or moderate gap; minors go in depth.knownLimitations. Repair and re-attack at most 3 rounds; still not FIT after 3: DECISION_NEEDED to the owner.
 4. Gate 3: REVIEW_REQUEST with auditEvidence {verdict: FIT, round, file, sha256} (check_message rejects it otherwise), upload the attack fixtures with the kit, and keep every attack as a regression fixture in tests/fixtures.
+
+## LC-D24, LC-D25, LC-D26 (owner, 2026-12-09 11:43 AST, answered "1 1 1")
+
+- **LC-D24:** D001 r14, D002 r12, D106 r7, D108 r5, D110 r4 go to review as OWNER_EXCEPTION (exception "LC-D24"), each REVIEW_REQUEST listing every remaining gap in auditEvidence.openFindings and naming the final audit. check_message refuses an LC-D24 send outside those batches or without openFindings. An owner exception sends a batch to review; it never admits it.
+- **LC-D24b:** D107 and D109 get one last repair and a 4th independent attack round; only FIT on it (exception "LC-D24b") sends them; otherwise back to the owner.
+- **LC-D25:** law-dependent gaps are an external boundary. Mark the KL `"boundary": "LAW"`; check_audit then lists a MODERATE finding on it as LAW_BOUNDARY instead of blocking. MAJOR/CRITICAL still block. Only a gap whose fix is a rule of law (not a model rule) may be marked LAW.
+- **LC-D26:** D101-D105 are repaired against Antigravity's HOLDs and split into batches of at most 2 occupations, each through the normal pipeline (up to 3 rounds); the old revisions are retired.

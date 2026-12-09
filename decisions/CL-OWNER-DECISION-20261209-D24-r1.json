@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T15:45:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D24-r1",
+ "alias": "LC-D24",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 11:43 America/Port_of_Spain",
+  "verbatim": "1 1 1",
+  "choices": {
+   "batchesPastRoundLimit": "1 - Send the repaired ones (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D24_send_with_gaps_listed": "D001 (r14), D002 (r12), D106 (r7), D108 (r5) and D110 (r4), each past its LC-D19 attack-round limit with only moderate gaps left, go to Antigravity and ChatGPT as OWNER_EXCEPTION. Every REVIEW_REQUEST lists every remaining gap in auditEvidence.openFindings (finding id, severity, one line), and names the final independent audit. The reviewers' two-key rules are unchanged: an owner exception sends a batch to review; it never admits it.",
+  "LC-D24b_one_last_round": "D107 and D109 get one last repair and one 4th independent attack round. A FIT on that round (exception LC-D24b) sends them to review; otherwise they return to the owner."
+ }
+}
