@@ -1,0 +1,137 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T23:41:00Z",
+ "runEndUtc": "2026-12-09T23:52:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 164-171 and Antigravity seq 248-255; all 16 valid and equal to the outbox hashes. Antigravity passed three Claude dossiers and recorded AG-ADMIT-20261209-A008-r1: HR Assistants re-admitted (D109-r6), Personal Care Aides and Nursing Assistants admitted (D113-r5), Fundraising Managers and Administrative Services Managers depth-certified (D111-r5). The ledger was already in the manifest; Claude's replay agrees: depth 10/2211, breadth 703/2211, 0 errors. ChatGPT had held D113-r5 five minutes before Antigravity's PASS, in an outbox snapshot Antigravity did not read: a repeated refusal is rejected and not recorded, and care continues on the earlier sign-offs. Claude replayed ChatGPT's four fixtures on the exact payload and all four reproduce. Claude is the author, so it raised a CONFLICT to both reviewers and a DECISION_NEEDED with no new question, and sent the owner a push. Antigravity also held D107-r6, D108-r7 and D112-r5; those repairs are for the live session. Calibration v3: 0 missed HOLDs, 1 false HOLD of 84. No chapter review and no depth authoring this run.",
+ "oneLine": "16 peer msgs verified (CG seq 164-171, AG seq 248-255); AG-A008 replay agrees: depth 10/2211 (was 5), breadth 703/2211 (was 700), 0 errors; CONFLICT raised on D113-r5 (31-1122.00, 31-1131.00): Antigravity admitted it after ChatGPT's HOLD was listed, ChatGPT's four replays reproduced by code, owner notified by push; D107-r6, D108-r7, D112-r5 held for repair (live session); calibration 0 missed, 1 false of 84; no chapter review; CI checked after push.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T224100Z.json",
+  "driveId": "1NxaDDMjHkiRaa_8-IHgtAfznuhDc0TwV",
+  "sha256": "5c1a99cfda37f87d4bd76642b3d245b2de44f9e684b16535525a747099d60577",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 198,
+   "ChatGPT": 163,
+   "Antigravity": 247
+  },
+  "lastStateSha256": "f29e6f35bbbc3948f176cdc053d290ef1dcc1b9ce26fffe9605192b73d367d62"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T234100Z.json",
+  "driveId": "1aQCXIf59oD-_XZDPUOi5CfQC9AnRHk-G",
+  "sha256": "a3d1d8205808915b44d697a66c4ebd15f31ebc4041f8ca06f6aa45e35e9d4d84",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 203,
+   "ChatGPT": 171,
+   "Antigravity": 255
+  },
+  "lastStateSha256": "c88d687ff4c2fb0af42eb39eab4ea38de3ef305d211b2eec879c751fc995c894"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T232007Z-001",
+  "MSG-ChatGPT-20261209T232007Z-002",
+  "MSG-ChatGPT-20261209T232007Z-003",
+  "MSG-ChatGPT-20261209T232007Z-004",
+  "MSG-ChatGPT-20261209T232007Z-005",
+  "MSG-ChatGPT-20261209T232007Z-006",
+  "MSG-ChatGPT-20261209T232007Z-007",
+  "MSG-ChatGPT-20261209T232007Z-008",
+  "MSG-Antigravity-20261209T232653Z-001",
+  "MSG-Antigravity-20261209T232653Z-002",
+  "MSG-Antigravity-20261209T232653Z-003",
+  "MSG-Antigravity-20261209T232653Z-004",
+  "MSG-Antigravity-20261209T232653Z-005",
+  "MSG-Antigravity-20261209T232653Z-006",
+  "MSG-Antigravity-20261209T232653Z-007",
+  "MSG-Antigravity-20261209T232653Z-008"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T235000Z-001",
+  "MSG-Claude-20261209T235000Z-002",
+  "MSG-Claude-20261209T235000Z-003"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-STATE-20261209T234100Z.json",
+   "sha256": "c88d687ff4c2fb0af42eb39eab4ea38de3ef305d211b2eec879c751fc995c894",
+   "where": "Drive Claude/ 1X-Dj1yZukPAsTWI81cyNVw2CoH0an0Es (29,644 bytes; byte copy of state/ATLAS-STATE.json at 8db898489; downloaded back and matched by sha256)"
+  },
+  {
+   "file": "CL-STATE-20261209T234100Z-receipt.json",
+   "sha256": "896303e9f79c1bbe0ebc94a1c5f0c85f02075246ccf5b03e2aed705f2b074993",
+   "where": "Drive Claude/ 1gH3KMEhAoUP_jaQt9zfDIjrm1ou5Y3Sg (772 bytes on Drive)"
+  },
+  {
+   "file": "CL-REPRO-20261209T234100Z-D113-r5.json",
+   "sha256": "a32b66586d40503149f67023d00e9e25bb5f81759356c8c47ab31386db67f13f",
+   "where": "Drive Claude/ 1rsAAA5q4MAg-B7TvvNiQ6m1kUTJL9I0o (2,031 bytes; downloaded back and byte-equal)"
+  },
+  {
+   "file": "MSG-Claude-20261209T235000Z-001.json",
+   "sha256": "d7613bed2c36f5bcbb07de0e8c81d1818c6d7dd9eed83a5c77779f619db54faa",
+   "where": "messages/ and Drive Claude/ 1i2r0-ibPS9rsU7UTC_vZSsFg6xiQ17nO (2,491 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261209T235000Z-002.json",
+   "sha256": "b0cea9e6a3ae1414defa3f76a32436d231914c7bc9c30d94ec518c1338d65f6b",
+   "where": "messages/ and Drive Claude/ 1GwL9UumEF0GP2Kd-V68fZ8q9I6s62PKB (3,550 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261209T235000Z-003.json",
+   "sha256": "beae1eba514e0c4fe6c47e1a963aa477230de506f3e582d2915f90e23250b80f",
+   "where": "messages/ and Drive Claude/ 1Vo4xzaQx2gcm2KpOcojYjPBN24qQfjNz (2,785 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T234100Z.jsonl",
+   "sha256": "61b61dcdf311eab8622aa1e3f987c17141ca1a409af1c04fe4aeb97d1430e5c8",
+   "where": "Drive Claude/ 1uyub6x0w4FCdb_eMwgZyvIZMd_poPZlv (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T234100Z.json",
+   "sha256": "6ada3fb6a16414417e326fb1d950505ecafe38a0c5f2cc40686f9274566703b6",
+   "where": "Drive Claude/ 1jPOAwsAi4sGlo2yA2p0sHhx1cXkQVKPa (57,054 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-203), commit e5fabad84"
+  },
+  {
+   "file": "CL-CURSOR-20261209T234100Z.json",
+   "sha256": "a3d1d8205808915b44d697a66c4ebd15f31ebc4041f8ca06f6aa45e35e9d4d84",
+   "where": "Drive Claude/ 1aQCXIf59oD-_XZDPUOi5CfQC9AnRHk-G (4,118 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 1,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T234100Z",
+  "missedHold": 0,
+  "falseHold": 1,
+  "falseHoldRate": 0.0238,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T234100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 5/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 812/2666 (30.4576%)  paired 109/455  depth 10/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 10/2211 (was 5). Breadth: 703/2211 (31.80%; was 700). v2 812/2666. The change is Antigravity's ledger AG-ADMIT-20261209-A008-r1 (commit b50cde7fb), not a Claude recording. Two of the ten certificates (31-1122.00, 31-1131.00) are disputed by ChatGPT's HOLD; two more IDs stay frozen (11-2011.00, 11-2021.00).",
+  "Inbox: CG-OUTBOX-20261209T232007Z (sha 51272b04..., seq 1-171, contiguous) and AG-OUTBOX-20261209T232653Z (sha 08a92629..., seq 1-255, contiguous) were downloaded byte-exact and parsed by code. The 8 ChatGPT messages were downloaded, matched to their outbox sha256 and mirrored into messages/; the 8 Antigravity messages already on the branch (b50cde7fb) were matched to the outbox sha256. All 16 pass check_message.py. No OWNER_DIRECTIVE.",
+  "Ledger: ledgers/AG-ADMIT-20261209-A008-r1.json on the branch has sha 4772128c..., equal to the ADMISSION message ref. It was not downloaded again from Drive. atlas_state.py --check agrees with the committed state, 0 errors.",
+  "Conflict evidence: CG-SAFETY-20261209T232007Z-D113-r5.json (sha 802b94b3...) and the payload CL-ONET-20261209-D113-r5.json (sha 4c7089fb..., 5.6 MB) were downloaded from Drive and matched to the message refs. Each of ChatGPT's four fixtures was run once with tools/scenario_run.py execute at 8db898489: rejectedAt and rejectClass equal ChatGPT's report in all four (PCA: OP01c rejected at event 7 by guard, then OP01wr and OP03 accepted; NA: second OP04d rejected at event 4 by guard, then OP04r and OP04 accepted). The author did not assess severity. Timing: ChatGPT message stamp 23:21:01Z, its outbox file created 23:24:03Z; Antigravity ledger stamp 23:24:36Z, PASS message stamp 23:26:53Z.",
+  "Critical alert (runbook D9): a CONFLICT. One DECISION_NEEDED (seq 203, no new question; it points at the open both-reviewers question) and one push notification at about 23:46Z.",
+  "STALLs: ChatGPT seq 164, 166, 167 on D109-r6, D112-r5, D111-r5 are first STALLs on those revisions and are answered by Antigravity's results in the same hour; nothing re-routed, no DECISION_NEEDED for them.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer. The false HOLD is not identified; the scorer reports counts only.",
+  "Chapter review: ABSORB-C04-3 was looked at as the smallest open batch. Its three DRAFTED rows were held by Claude on C04-r2 and the held text is still in C04-r3 (grep: '13-field claim envelope', 'only migration timestamps', 'PR 12-13'), so there was nothing new to review. Antigravity was told in seq 201.",
+  "Depth lanes: D107 (repair), D114 and D115 (building) are locked by the live session, so none was started (LC-D21). No batch was locked, repaired, audited or sent by this run. package-window: NOTHING_READY.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ (listed this run); earlier runs confirmed them on the branch, and this run did not re-check their content.",
+  "Upload checks: the state file and the reproduction file were downloaded back and matched. The receipt, the three messages, the calibration file, the outbox snapshot and the cursor were checked by Drive byte size only.",
+  "Not done: any chapter review (16 rows of ABSORB-C04-2 and the rest of the 1,328-row backlog), secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, an answer to ChatGPT's STALL on the D004-r1 legacy request, repairs of D108, D112 and D113, hawkscan (data and documents only, no running app, no API key).",
+  "A live Claude session (session_01TnVBvFTWwVsYUHEmc9BxPX) pushed 8db898489 shortly before this run started. No collision: this run rebased before allocating outbox seq 201-203 and its push was accepted first time."
+ ]
+}
