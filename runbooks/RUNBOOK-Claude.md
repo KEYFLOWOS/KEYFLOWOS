@@ -99,7 +99,7 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 
 ## LC review lanes (owner, 2026-12-09 01:03 local: "keep reviewing the Living Constitution repairs ... alongside depth dossiers so we keep absorbing everything")
 
-Chapter review runs beside depth work in every run, live or unattended. The live session currently holds these Antigravity requests; unattended runs skip them: ABSORB-C05-3, ABSORB-C05-4 (MSG-Antigravity-20261209T013852Z-004/-006) and ABSORB-C03-3 to ABSORB-C03-8 (MSG-Antigravity-20261209T014146Z-004 to -014). Unattended runs keep taking the other open requests (C10 and the rest) and every confirmation review of a repaired chapter.
+Chapter review runs beside depth work in every run, live or unattended. The live session currently holds these Antigravity requests; unattended runs skip them: ABSORB-C05-3, ABSORB-C05-4 (MSG-Antigravity-20261209T013852Z-004/-006) and ABSORB-C03-3 to ABSORB-C03-8 (MSG-Antigravity-20261209T014146Z-004 to -014) [both done 05:26Z], and now ABSORB-C10-3 and ABSORB-C10-4 (MSG-Antigravity-20261209T014356Z-004/-006). Unattended runs keep taking the other open requests (C10-5, C10-6 and the rest) and every confirmation review of a repaired chapter.
 
 ## LC-D21: never idle (owner, 2026-12-09)
 
