@@ -19,6 +19,7 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
               re-entry, e.g. a re-test only after rework); results are never silently overwritten.
               (v2.3) a human act (act MANUAL or APPROVE_THEN_EXECUTE, actor not KEY/software) must name its person.
   COMM        only communication-verb ops may emit a message; (v2.6) a communication op must actually send its message unless op.messageOptional; (v2.4) op.recipients (list or {"$path"}) limits to whom.
+  (v2.7) evidence for the op's own role must be signed by the person who did the act; other roles use "signer".
   (v2.5) event.at (minutes, non-decreasing) gives "$now" for timeouts ("$now>=@alert.sentAt+20" via $add);
   an evidence item may name "signer" (a value or {"$path"}) so only this case's own person can sign.
   (v2.4) "$approver" is the approving person, so guards can require the approver to be assigned or on duty.
@@ -39,7 +40,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.6"
+ENGINE = "kwm-engine-v2.7"
 
 
 class Reject(Exception):
@@ -193,6 +194,8 @@ def check_event(op, ev, state, actors, done=None):
             lackq = [q for q in need_q if q not in (who.get("qualifications") or [])]
             if lackq:
                 raise Reject("ATTEST", f"{op['id']} attestation {key} signer {x.get('by')} lacks qualifications {lackq}")
+            if role == op.get("actor") and by is not None and x.get("by") != by and not (isinstance(item, dict) and item.get("signer") is not None):
+                raise Reject("ATTEST", f"{op['id']} attestation {key} must be signed by the person who did the act ({by}), got {x.get('by')!r}")
             if isinstance(item, dict) and item.get("signer") is not None:
                 must = resolve(item["signer"], state, params)
                 if x.get("by") != must:

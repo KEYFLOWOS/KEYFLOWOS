@@ -144,6 +144,9 @@ def check_record(r, journeys):
             e.append(f"{oid} D4_ATTESTATION {oi}")
         if not o.get("guards"):
             e.append(f"{oid} D4_GUARD_NOT_EXECUTABLE {oi}")
+        for rl in [o.get("actor") or ""] + list(o.get("approverRoles") or []):
+            if _re.search(r"\bwith KEY\b", rl, _re.I):
+                e.append(f"{oid} D4_ROLE_ALIAS {oi}:{rl!r} ('X with KEY' is the same person as X; name the human role and describe KEY's help in the automation profile)")
         if "APPROVE_THEN_EXECUTE" in (a.get("decide"), a.get("act")) and not o.get("approverRoles"):
             e.append(f"{oid} D4_APPROVER_UNDEFINED {oi}")
         if a.get("act") in ("AUTONOMOUS", "EXECUTE_THEN_INFORM") and (o.get("verb") in CONSEQUENTIAL or o.get("consequential")):

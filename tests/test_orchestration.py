@@ -429,6 +429,16 @@ def t_v26(d):
     return rc != 0 and "must actually send" in out and rc2 != 0 and "D4_REPEATABLE_UNGUARDED OP-4" in out2, "both rejected"
 
 
+@case("Engine v2.7: an own-role sign-off by someone other than the doer, and an 'X with KEY' alias role, are rejected")
+def t_v27(d):
+    def f(r):
+        r["depth"]["scenarios"][0]["actors"]["t3"] = {"role": "technician", "qualifications": ["gas-safe"]}
+        r["depth"]["scenarios"][0]["events"][1]["attestation"]["photo"]["by"] = "t3"
+    rc, out = mutate_run(d, f)
+    rc2, out2 = mutate_run(d, lambda r: r["depth"]["operations"][0].update(actor="dispatcher with KEY"))
+    return rc != 0 and "must be signed by the person who did the act" in out and rc2 != 0 and "D4_ROLE_ALIAS OP-1" in out2, "both rejected"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))
