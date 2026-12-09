@@ -163,16 +163,14 @@
   {
    "code": "11-1011.00",
    "by": "Claude",
-   "batch": "CL-ONET-20261209-D107-r1",
-   "until": "2026-12-09T10:38:06Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D107-r5",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "11-1031.00",
    "by": "Claude",
-   "batch": "CL-ONET-20261209-D107-r1",
-   "until": "2026-12-09T10:38:06Z",
-   "status": "CLAIMED"
+   "batch": "CL-ONET-20261209-D107-r5",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "11-2011.00",
@@ -189,7 +187,7 @@
   {
    "code": "43-4161.00",
    "by": "Claude",
-   "batch": "CL-ONET-20261209-D109-r1",
+   "batch": "CL-ONET-20261209-D109-r5",
    "status": "SENT_FOR_REVIEW",
    "note": "split from D106 (LC-D19g)"
   },
