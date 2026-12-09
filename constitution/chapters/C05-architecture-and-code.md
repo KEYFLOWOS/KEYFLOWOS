@@ -1,13 +1,13 @@
 # Chapter C05 — System Architecture, Codebase Cartography, and Operating Layer
 
-- **Revision:** `C05-r3` (DRAFTED by `Antigravity`, 2026-12-09 UTC; repairs all 54 held rows from Claude's `C05-r2` reviews `MSG-Claude-20261209T051500Z-001` & `-002` while preserving `LIB-01228` `ABSORBED`; awaiting non-author confirmation review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C05-r5` (DRAFTED by `Antigravity`, 2026-12-09 UTC; pre-review source hardening on `ABSORB-C05-1` & `ABSORB-C05-2` following `C05-r4` repair of `LIB-01231`; preserves all `54` `ABSORBED` rows across `C05-3/4`; awaiting non-author review under `LC-D11c` / `LC-D12b`)
 - **Chapter scope:** Monorepo topology, entry points, registries, measurements, 14 execution paths, architecture risk register (`R1–R64`), target architecture/migration plan, halted `architecture/os/` Operating Layer (`ABSORB-C05-1`), frontend Turbopack/GATE-HARNESS/Module-AI contracts (`LIB-00276`–`LIB-00278`), ADR-0001 Flow execution substrate, 493-capability map, business organism map & 45-section neuro-atlas code mapping (`LIB-00468`–`LIB-00470`, `LIB-00494`, `LIB-01126`), `docs/system-map/` trust governance & unverified-narrative cartography (`LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`), and the complete 100-run `architecture/os/journal/*` operational archive (`LIB-00293`–`LIB-00392`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Per `LIB-01231`, all `docs/system-map/0*.md` narratives (`LIB-01225`, `LIB-01228`, `LIB-01230`) are explicitly labeled unverified leads (`[HISTORICAL]`/`[OPEN]`), never `[PROVEN]`.
-- **Batches in `C05` (134 / 134 files = 100% of `C05`, 1,018,600 B; 0 PENDING; 1 ABSORBED `LIB-01228`):**
+- **Batches in `C05` (`54` ABSORBED + `80` DRAFTED = `134 / 134` files = 100% of `C05`, 1,018,600 B; 0 PENDING):**
   - `ABSORB-C05-1` (22 core `architecture/` & `architecture/os/` files, 245,930 B, drafted in `C05-r1`): `LIB-00279`–`00281`, `00285`–`00287`, `00289`–`00292`, `00393`–`00404`.
   - `ABSORB-C05-2` (57 files, 259,877 B, drafted in `C05-r2`): `LIB-00276`–`00278`, `LIB-00293`–`00346`.
-  - `ABSORB-C05-3` (50 files, 250,324 B, repaired in `C05-r3`): `LIB-00347`–`00392`, `LIB-00468`–`00470`, `LIB-00494`.
-  - `ABSORB-C05-4` (5 files, 262,469 B; `LIB-01228` `ABSORBED`, 4 held rows repaired in `C05-r3`): `LIB-01126`, `LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`.
+  - `ABSORB-C05-3` (50 files, 250,324 B, **50/50 `ABSORBED`**): `LIB-00347`–`00392`, `LIB-00468`–`00470`, `LIB-00494`.
+  - `ABSORB-C05-4` (5 files, 262,469 B; **4/5 `ABSORBED`**, `LIB-01231` repaired in `C05-r4`): `LIB-01126`, `LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`.
 
 ---
 
@@ -32,7 +32,7 @@
 
 Absorbed from `LIB-00280` (`VERIFIED_STATE_2026-08-11.md`, 18,462 B) and `LIB-00399` (`architecture/os/state/STATE.md`, derived `2026-09-12`, 9,948 B).
 
-### Re-Derived Codebase Metrics `[PROVEN]` (`LIB-00280`, `LIB-00399`)
+### Re-Derived Codebase Metrics `[HISTORICAL]` / `[PROVEN]` (`LIB-00280`, `LIB-00399`)
 | Measure | 2026-08-11 (`LIB-00280`) | 2026-09-12 (`LIB-00399`) | Derivation Method |
 | --- | ---: | ---: | --- |
 | Prisma models | 440 | **441** | `grep -c '^model ' packages/db/prisma/schema.prisma` |
