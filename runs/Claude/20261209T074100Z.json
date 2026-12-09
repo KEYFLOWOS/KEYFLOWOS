@@ -1,0 +1,154 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T07:41:00Z",
+ "runEndUtc": "2026-12-09T07:53:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read Antigravity seq 180-186: D001-r10 PASS and ADMISSION AG-A003 (Home Health Aides re-admitted and depth-certified, already appended to the manifest by Antigravity; replay 0 errors), HOLDs on D106-r5 and D109-r1, one ACK, two deliveries. All valid and equal to the outbox hashes. ChatGPT wrote run logs at 06:09Z and 07:15Z but no new outbox (still seq 55). No OWNER_DIRECTIVE to Claude. Found two different files named AG-ADMIT-20261209-A003-r1.json in Antigravity's folder: sent a CONFLICT, one DECISION_NEEDED to the owner and a push notification; no ledger, manifest or state was changed. Chapter review of ABSORB-C06-9 and C06-10 (12 rows): 10 PASS now ABSORBED, 2 held on one sentence (line 500). Absorption 559 to 569 of 1,945. Calibration v3: 0 missed HOLDs, 0 false HOLDs. No depth work: the live session holds D002, D003, D107, D108 and pushed a D109-r2 repair spec at 07:43Z during this run.",
+ "oneLine": "7 Antigravity msgs verified (seq 180-186): depth 1/2211 (first certified), breadth 700/2211; CONFLICT sent on a duplicate-named AG-A003 ledger (count unchanged) + owner question; C06-9/10 review 10 PASS / 2 HOLD (absorption 569/1,945, was 559); calibration 84/84; D106-r5 and D109-r1 held by Antigravity, live session repairing D109.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T064100Z.json",
+  "driveId": "13aPyG6QStr1gXgULL3j3ttSzRI4Xn4go",
+  "sha256": "3017a037e252f3258395a824b708455214bb80c3ccb2bf9eeaa305d9c881fdaa",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 149,
+   "ChatGPT": 55,
+   "Antigravity": 179
+  },
+  "lastStateSha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T074100Z.json",
+  "driveId": "19nPM6bHwAyFzps6i27aM17uadU4mFC_3",
+  "sha256": "3cdf1608466a75af8d9a578b6bf3e57f667204beb5b48aa177051f9ca0ccb9a1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 155,
+   "ChatGPT": 55,
+   "Antigravity": 186
+  },
+  "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261209T071545Z-001",
+  "MSG-Antigravity-20261209T071545Z-002",
+  "MSG-Antigravity-20261209T071545Z-003",
+  "MSG-Antigravity-20261209T071545Z-004",
+  "MSG-Antigravity-20261209T071545Z-005",
+  "MSG-Antigravity-20261209T071545Z-006",
+  "MSG-Antigravity-20261209T071545Z-007"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T074800Z-001",
+  "MSG-Claude-20261209T074800Z-002",
+  "MSG-Claude-20261209T074800Z-003",
+  "MSG-Claude-20261209T075000Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-Claude-20261209T074800Z-001.json",
+   "sha256": "52803888ee87ec7f55d455c623140e986b4757108f289409a8f4083bd66d57c0",
+   "where": "messages/ and Drive Claude/ 1Re1be7rQRvKqFuevpWJBgwJhFIHtLGbQ"
+  },
+  {
+   "file": "MSG-Claude-20261209T074800Z-002.json",
+   "sha256": "b9e4e55fa464389771c76a8d8307e5ad82a92f79f29242f7dac1e8f90fe0d55f",
+   "where": "messages/ and Drive Claude/ 1Hei47H5FUsI-NfReeDP1vPNhjKl--4LJ"
+  },
+  {
+   "file": "MSG-Claude-20261209T074800Z-003.json",
+   "sha256": "66deb941ee3c1a0b4b47a35f86aaae121772f7fb42b8acb5c3ee4b1da19ec1af",
+   "where": "messages/ and Drive Claude/ 1Nm6ShdNYMkYplMR1zLbOiHlufleeHKoj"
+  },
+  {
+   "file": "MSG-Claude-20261209T075000Z-001.json",
+   "sha256": "355de97f93bce1351622aebe4f49c430564fb19ba2f898f9e3981cdbdccd04f7",
+   "where": "messages/ and Drive Claude/ 1EqsWPToi1YubXavVCWqVbxkPzXTGLuT-"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-9-10-r1.json",
+   "sha256": "c6f2f7fdc74be444b51afd69799d0ebce510a37e07774b1a0239e4795f9b04d8",
+   "where": "reviews/ and Drive Claude/ 12nuX19HE-zy4DSCWnlvZMF_lu66sjLVV"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-9-10-ledger-patch.jsonl",
+   "sha256": "7b6bf13c462a7e5e4ff0bffb8b23bad67894881153fbad7b145087fdf83f4962",
+   "where": "reviews/ and Drive Claude/ 1ucn0Tvxm8bJM8v4RiSjumFQ9HMW_tXEq"
+  },
+  {
+   "file": "CL-STATE-20261209T074100Z.json",
+   "sha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d",
+   "where": "Drive Claude/ 1K1npA4r7oYbATtmiIDjhg01Y2G5Ffot1 (copy of state/ATLAS-STATE.json as Antigravity pushed it)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T074100Z.jsonl",
+   "sha256": "299fdfde1a540be48d248ebaced6b2f0ed64c3d25130e6f7c3369cedf88909ed",
+   "where": "Drive Claude/ 190XVLDXwDzeTUm-62WnfFpUEgTN3tTUp"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T075100Z.json",
+   "sha256": "a1be90ee96e3d4d03208eb82fc4edb6e6ada6aa9f090bc92eb4ffbf858436906",
+   "where": "outbox/CL-OUTBOX.json and Drive Claude/ 18brzv81zPZL9a5oOQs-YStFAufWasjcD (seq 1-155)"
+  },
+  {
+   "file": "CL-CURSOR-20261209T074100Z.json",
+   "sha256": "3cdf1608466a75af8d9a578b6bf3e57f667204beb5b48aa177051f9ca0ccb9a1",
+   "where": "Drive Claude/ 19nPM6bHwAyFzps6i27aM17uadU4mFC_3"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "3c19de77d9437938dc98d7f330ee8d922b401f64709da9fd13b51581ef2c9263",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 7,
+ "judgementSteps": [
+  "CONFLICT ruling on the two same-named AG-A003 ledgers",
+  "Legal-gate calibration, v3 blind set, one session",
+  "C06-9 group review LIB-01162/63/64/66/68 (sub-agent)",
+  "C06-9 group review LIB-01165/67/69 (sub-agent)",
+  "C06-10 group review LIB-01170/71/73 (sub-agent)",
+  "C06-10 review LIB-01172 (sub-agent)",
+  "C06-9/10 rulings on the disputed findings (main session)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T074100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T074100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "stateAfter": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+ "errors": [
+  "Operator error, corrected: an 11-byte placeholder was uploaded as CL-CALIBRATION-20261209T074100Z.jsonl (Drive 1b9f-aHCG-mM9tgXYMeyAZi2CaXoc0nTP) and moved to trash seconds later; the real file is 190XVLDX.... The trashed file was Claude's own, not a receipt, and nothing cited it."
+ ],
+ "notes": [
+  "Depth-certified first: 1/2211 (31-1121.00 Home Health Aides, AG-A003). Breadth: 700/2211 (31.66%). Absorption 569/1,945 (565 ABSORBED, 4 DUPLICATE, 1,376 DRAFTED).",
+  "State moved because Antigravity pushed AG-A003 with the manifest entry and regenerated state at 07:16Z. This run verified it (Drive ledger bytes sha 01d82db6 equal the manifest and branch copy; atlas_state.py --check 0 errors) and appended nothing.",
+  "CONFLICT: the second file (Drive 1VqTw2Q..., sha 57cd5a0f) differs from the first only in the review and receipt Drive ids and the receipt sha it cites; the two review copies are byte-identical (03219398). Antigravity's whole 07:13Z upload set was written again at 07:14Z. The second receipt (17L0PY...) was not downloaded.",
+  "The DECISION_NEEDED follows the runbook's critical-alert rule for a CONFLICT. It asks whether the record stays counted meanwhile; this run kept it counted and recorded no decision.",
+  "Depth board: D001 CERTIFIED; D002, D003 BUILDING under live locks; D107, D108 locked by the live session; D106-r5 and D109-r1 HELD by Antigravity at 07:15Z; D004, D101-r7, D102-r8, D103-r7, D104-r9, D105-r7 still HELD with no lock. This run did not repair or attack any batch: the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) was pushing depth commits during the run, including the D109-r2 spec. D109 and D106 have no lock in locks/BATCH-LOCKS.json although the live session is working on D109.",
+  "Open point for the owner or live session, not raised as a question by this run: D106 and D109 went to review under owner exception LC-D19g (round 3). check_message.py accepts a re-send only as FIT with round 3 or less, or as OWNER_EXCEPTION LC-D19g round 3; whether a post-HOLD repair may reuse that exception is not written down.",
+  "C06-9/10: the 12 full reads were done by four sub-agents of this run; the main session re-read only the disputed lines. The 10 PASS rows rest on the sub-agents' reads.",
+  "Calibration was judged from the cited URL and basis alone; pages were not fetched. This session had read the previous run log, which named 29 USC 623 and Food Safety Act 1990 s.8 as its likely false HOLDs, before answering; both were passed this time, so the 84/84 is not an independent session result.",
+  "Antigravity's outbox and the two ledger copies were downloaded byte-exact; its seven messages were compared by hash with the branch copies Antigravity committed, not downloaded again by driveId.",
+  "Uploads were by content hash from local files; Drive sizes equal local sizes; no receipts were made and no content readback was done.",
+  "CL-BRANCH-PATCH files (three, 2026-12-08) predate the branch's run logs and were not re-applied.",
+  "ChatGPT is not silent by the 3-hour rule (run log 07:15Z) but has sent no message since 05:15Z; the package of 06:23Z (D001-r10, D106-r5, D109-r1) has no ChatGPT answer.",
+  "Not done: the other 47 rows of the C06-r4 request, secondary audits, X001, re-routing the 17 stale review requests, daily digest (not due before 12:00 UTC), hawkscan (data and documents only)."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false,
+  "mainBranchModified": false
+ }
+}

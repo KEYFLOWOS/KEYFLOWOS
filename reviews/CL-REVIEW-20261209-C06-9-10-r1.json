@@ -1,0 +1,693 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-9-10-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-9",
+  "ABSORB-C06-10"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "chapterSha256InRequest": "94003ec931435609f625debf46be7b2a8d24c6fc2c5a7eb9e7a12ba1cf22ad5b",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 12,
+  "PASS": 10,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-01162",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 222,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      489
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Unifies E3 field dispatch and bookings onto one appointment record under `D-241`/`D-403` (draft for two reviews). `[TARGET]`",
+     "sourceText": "L211-219: '## 5. Owner questions' lists OQ-E3-01..OQ-E3-05; L196: 'provisional to **firm once OQ-E3-01 and OQ-E3-02 are answered** (stays provisional until then)'; L4-5: 'Not a ruling. Releases no build packet.'",
+     "fix": "Unifies E3 field dispatch and bookings onto one appointment record under `D-241`/`D-403` (draft for two reviews, not a ruling; five owner questions `OQ-E3-01`..`OQ-E3-05` open, schema packet provisional until `OQ-E3-01`/`OQ-E3-02` are answered). `[TARGET]` / `[OPEN]` (`LIB-01162`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      488
+     ],
+     "code": "WORDING",
+     "chapterText": "all `[TARGET]` / `[HISTORICAL]`, none releasing build packets",
+     "sourceText": "(internal to chapter) lines 491 and 497 tag their rows `[TARGET]` / `[OPEN]`, so 'all [TARGET] / [HISTORICAL]' is not literally what the rows below carry. For this source L4-5: 'Not a ruling. Releases no build packet.' supports 'none releasing build packets'.",
+     "fix": "all `[TARGET]` / `[HISTORICAL]` / `[OPEN]`, none releasing build packets"
+    }
+   ],
+   "checked": [
+    "Ch. L53 'LIB-01162 docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md' -> src L1 '# E3 field dispatch and bookings: one appointment record'. OK (title matches file; path itself is register metadata, not in source).",
+    "Ch. L52 'ABSORB-C06-9 (8 files, 277,574 bytes)' -> recounted from byte sizes of src LIB-01162..01169: 20182+20397+24844+29262+18140+114165+21127+29457 = 277,574; 8 files. OK.",
+    "Ch. L488 'Nine ... LIB-01162-01170' -> 01162..01170 inclusive = 9 ids. OK (count only; 01165/01167/01169/01170 content not mine).",
+    "Ch. L489 'H1-E3-DISPATCH-BOOKING-DESIGN' -> src L3 'Packet: `H1-E3-DISPATCH-BOOKING-DESIGN`'. OK.",
+    "Ch. L489 'Phase 6 P0' -> src L3 '(PROGRAMME-PLAN-001, phase 6, P0, size S)'. OK.",
+    "Ch. L489 'd4e188f' -> src L5 'Read from `origin/main` at `d4e188f`'. OK.",
+    "Ch. L489 '2026-12-04' -> src L3-4 'Status: **DRAFT for two reviews**, 2026-12-04'. OK.",
+    "Ch. L489 'Unifies E3 field dispatch and bookings onto one appointment record' -> src L1 title; L94-96 '### 3.1 One appointment record: `Booking` owns the time, `DispatchJob` owns the field work. Every dispatch job **is** a booking plus field detail.' OK (as a design, qualified by 'draft').",
+    "Ch. L489 'under D-241/D-403' -> src L4 'Written by a Claude lane child session under D-241 and the owner directive D-403'. OK.",
+    "Ch. L489 '(draft for two reviews)' -> src L3 'Status: **DRAFT for two reviews**'. OK.",
+    "Ch. L489 truth class [TARGET] with draft status kept; L488 'none releasing build packets' -> src L4-5 'Not a ruling. Releases no build packet.' OK, not overstated."
+   ],
+   "group": "groupA",
+   "path": "docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md",
+   "sha256": "01997c20a33982fa2d7d2a3a016f58541e0d0c62daa7a858502ed51e2af497d6",
+   "bytes": 20182,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01163",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 218,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      490
+     ],
+     "code": "WORDING",
+     "chapterText": "Maps E4 authority-matrix enforcement seams and per-business starter tables across `apps/server/src/`",
+     "sourceText": "L5-6: 'Paths below are under `apps/server/src/` unless they start with `packages/` or `apps/web/`.' L126: '## 4. Starter tables (placeholders until the owner confirms)'. The starter tables are policy values per business, not something located 'across apps/server/src/'; only the enforcement sites (section 3, 24 numbered rows) are code locations.",
+     "fix": "Maps where the E4 authority matrix must be enforced (24 numbered sites, mostly under `apps/server/src/`) and drafts a placeholder starter table per business"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      490
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "per-business starter tables ... (draft for two reviews and owner). `[TARGET]`",
+     "sourceText": "L128: 'D-383 (A): drafted by the Claude lane; the owner corrects every number; never enforced until confirmed.' L130-132: 'Values below in brackets are placeholders. The Med Domain numbers are those D-396 (7) records as **proposed**, still pending the founders' agreement.' L210-218: owner questions OQ-E4-01..OQ-E4-05; L166 'Open with the owner: `OQ-SPEND-BATCH4`'.",
+     "fix": "... and placeholder per-business starter tables (never enforced until the owner confirms, D-383 A; Med Domain numbers proposed under D-396 (7); owner questions `OQ-E4-01`..`OQ-E4-05` open) (draft for two reviews and owner). `[TARGET]` / `[OPEN]` (`LIB-01163`)"
+    }
+   ],
+   "checked": [
+    "Ch. L54 'LIB-01163 .../E4-ENFORCEMENT-DESIGN.md' -> src L1 '# E4 authority matrix: where it must be enforced, and each business's starter table'. OK.",
+    "Ch. L490 'H1-E4-ENFORCEMENT-DESIGN' -> src L3 'Packet: `H1-E4-ENFORCEMENT-DESIGN`'. OK.",
+    "Ch. L490 'Phase 6 P0' -> src L3 '(PROGRAMME-PLAN-001, phase 6, P0, size S)'. OK.",
+    "Ch. L490 'd4e188f' -> src L5 'Read from `origin/main` at `d4e188f`'. OK.",
+    "Ch. L490 '2026-12-04' -> src L3-4 'Status: **DRAFT for two reviews and the owner**, 2026-12-04'. OK.",
+    "Ch. L490 'Maps E4 authority-matrix enforcement seams' -> src L68 '## 3. Enforcement points', table L81-107 (rows 1-24 recounted: 24 numbered sites plus one unnumbered n/a row). OK.",
+    "Ch. L490 'per-business starter tables' -> src L126-172 sections 4.1 Med Domain, 4.2 Continental, 4.3 Product defaults. OK.",
+    "Ch. L490 'apps/server/src/' -> src L5 'Paths below are under `apps/server/src/` unless they start with `packages/` or `apps/web/`'. OK (loose, see WORDING finding).",
+    "Ch. L490 '(draft for two reviews and owner)' -> src L3-4 'Status: **DRAFT for two reviews and the owner**'. OK.",
+    "Ch. L488 'none releasing build packets' -> src L4-5 'Not a ruling. Releases no build packet.' OK.",
+    "Truth class [TARGET] with draft status stated: not overstated."
+   ],
+   "group": "groupA",
+   "path": "docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md",
+   "sha256": "0590c9569db90cb884c17f055260476e4a7b5f3d0e97dc71dbfeef9e464f25e1",
+   "bytes": 20397,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01164",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 253,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      491
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Defines healthcare-beta requirements for Med Domain and CHS; identifies `3` plan gaps including missing legal data-class sign-off packet `HB-LEGAL-DATA-CLASS-SIGNOFF` required by `D-381`. `[TARGET]` / `[OPEN]`",
+     "sourceText": "L3: 'Research draft, 2026-12-02. Read-only. ... Not a directive; nothing here is released.' L9: '**Today neither business can go live, and no workflow is live-proven.** ... the live journeys job **fails at main `dd6fdb05a`**'. L229: '## 5. Owner questions that block it' (OQ-HB-01..OQ-HB-13, 13 rows recounted).",
+     "fix": "Research draft (2026-12-02, `dd6fdb05a`; not a directive, nothing released) of what must be true for Med Domain and CHS to go live: finds neither business can go live today (journeys job red at `dd6fdb05a`), identifies `3` things the plan misses (no per-business AI-off switch; no packet for the legal data-class sign-off `D-381` requires, proposed as `HB-LEGAL-DATA-CLASS-SIGNOFF`; CHS go-live coupled to the all-business Stage 2 gate), and lists `13` blocking owner questions `OQ-HB-01`..`OQ-HB-13`. `[TARGET]` / `[OPEN]` (`LIB-01164`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      488,
+      491
+     ],
+     "code": "WORDING",
+     "chapterText": "all `[TARGET]` / `[HISTORICAL]`, none releasing build packets",
+     "sourceText": "Chapter L491 itself tags this row `[TARGET]` / `[OPEN]`, which contradicts the lead-in's 'all [TARGET] / [HISTORICAL]'. Source L3 'Not a directive; nothing here is released.' supports 'none releasing build packets'.",
+     "fix": "all `[TARGET]` / `[HISTORICAL]` / `[OPEN]`, none releasing build packets"
+    }
+   ],
+   "checked": [
+    "Ch. L55 'LIB-01164 .../HEALTH-BETA-V1.md' -> src L1 '# HEALTH-BETA-V1: what must be true for Med Domain and CHS to run on KEYFLOWOS'. OK.",
+    "Ch. L491 'Defines healthcare-beta requirements for Med Domain and CHS' -> src L1 title; L116 '## 4. HEALTH-BETA-V1 packet set (MUST, in dependency order)'; L16 'The minimal MUST set is 71 packets and 120 points'. OK.",
+    "Ch. L491 'identifies 3 plan gaps' -> src L12 '4. **Three things the plan misses:**' with (a) L13, (b) L14, (c) L15; recounted = 3. OK.",
+    "Ch. L491 'missing legal data-class sign-off packet HB-LEGAL-DATA-CLASS-SIGNOFF required by D-381' -> src L14 '(b) **The legal sign-off on data classes that D-381 requires has no packet.** New packet: `HB-LEGAL-DATA-CLASS-SIGNOFF`.'; also L101 'D-381 / H1-Q1 a ... **legal sign-off on data classes** | Ruled; **no packet, no record**'. OK (it is the sign-off, not the packet, that D-381 requires; chapter wording is acceptable).",
+    "Ch. L491 truth class [TARGET] / [OPEN] -> src L3 'Research draft ... Not a directive; nothing here is released'; L229 owner questions that block it. Not overstated; [OPEN] is correct.",
+    "Ch. L488 'none releasing build packets' -> src L3 'nothing here is released'. OK.",
+    "Not cited by chapter but recounted for consistency: Track A table L124-162 = 39 rows (matches L120 '39 packets'); Track C L182-188 = 7 (matches L179)."
+   ],
+   "group": "groupA",
+   "path": "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
+   "sha256": "5828e9975096937c7e7964d013aaaeaea3d73a8a74d165bf2cdea761291d50f4",
+   "bytes": 24844,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01165",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 287,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      492
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Drafts KEY Maturity Stages `1–7` feeding Phase 8 packet `H2-MATURITY-STAGES-CRITERIA` (depends on `H2-KERNEL-MAP-CANON`). `[TARGET]`",
+     "sourceText": "L9: '**The owner's seven stage names are not in the repository. The names in section 3 are a proposal.**' L52: '**Today KEY is below Stage 1: Stage 1 is in progress and not signed.**' L275: '**Ruled 2026-12-02 (D-387): all as proposed below.** J8 is resolved by moving `S3-F-BETA-TENANT-FIXTURES` to phase 6. ... five items entered the plan as `KMS-*`.'",
+     "fix": "Drafts KEY Maturity Stages `1–7` (stage names are the drafter's proposal, the owner's seven names are not in the repository; KEY placed today below Stage 1, not signed) feeding Phase 8 packet `H2-MATURITY-STAGES-CRITERIA` (depends on `H2-KERNEL-MAP-CANON`); its judgement calls J1–J11 were ruled as proposed on 2026-12-02 (D-387). Not a ruling, releases no packet. `[TARGET]`"
+    }
+   ],
+   "checked": [
+    "Ch. L492 '`5547810c5` / `2d0f01cb8`' -> src L4 'Read from `origin/main` at `5547810c5` and `origin/wave/v1-docs-p19` at `2d0f01cb8`.' OK.",
+    "Ch. L492 '2026-12-01' -> src L3 'Status: DRAFT, 2026-12-01.' OK.",
+    "Ch. L492 'D-383 E' -> src L3 'Drafted by the Claude lane under D-383 (E).'; L18 'D-383 (E): \"The seven maturity stages: the Claude lane drafts, the owner edits.\"' OK.",
+    "Ch. L492 'Drafts KEY Maturity Stages `1–7`' -> src L1 '# KEY maturity stages: draft for the owner to edit'; stage headings L73, L97, L121, L146, L171, L196, L220 (Stage 1 Contained .. Stage 7 Governed self-improvement) and mapping table L249-255: recounted, seven stages. OK.",
+    "Ch. L492 'feeding Phase 8 packet `H2-MATURITY-STAGES-CRITERIA` (depends on `H2-KERNEL-MAP-CANON`)' -> src L5 'Feeds packet `H2-MATURITY-STAGES-CRITERIA` (PROGRAMME-PLAN-001.json, phase 8, depends on `H2-KERNEL-MAP-CANON`).' OK.",
+    "Ch. L488 'none releasing build packets' -> src L3 'Not a ruling, not a directive, releases no packet.' OK.",
+    "Ch. L492 truth class `[TARGET]` with verb 'Drafts' -> src L3 'Status: DRAFT'. Draft status kept. OK.",
+    "Ch. L56 register filename `KEY-MATURITY-STAGES-DRAFT.md` -> src L1 title 'KEY maturity stages: draft for the owner to edit'. Consistent.",
+    "Ch. L279-284 stage labels cited to LIB-01147 ('KEY Stage 1 Contained/Off', 'Stage 2 Bounded', 'Stages 3–4', 'Stages 5–7' incl. Personal KEY, governed self-improvement) -> src L249-255 names Contained, Bounded, Grounded assistant, Persistent operator, Converged KEY, Personal KEY, Governed self-improvement; execution phases 3-4 / 6 / 7 / 8. Consistent with this source."
+   ],
+   "group": "groupB",
+   "path": "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+   "sha256": "9bade166aede13b457520482abc62d06fefd103d824d59edd9e38d185bf2d847",
+   "bytes": 29262,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01166",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 166,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      493
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Re-audits `docs/KEYPORTAL_IMPLEMENTATION_PLAN.md` (v1.0) and `KP-1..KP-35` against `main`, producing `KEYPORTAL-PACKETS.json` (`46` packets, prefix `KP2-`). `[TARGET]` / `[HISTORICAL]`",
+     "sourceText": "L13: '**The KP plan's address cannot be built as written.**' L17: '**D-383 names \"KP-1 to KP-36\". Only KP-1 to KP-35 exist.**' L50: 'KP-20 | `PortalTransaction` ledger | conflict'. L21-22: '**A beta business cannot take product orders online today.** ... This needs an owner ruling (section 7).' L157-163: '## 7. Owner questions' (2).",
+     "fix": "Re-audits `docs/KEYPORTAL_IMPLEMENTATION_PLAN.md` (v1.0) and `KP-1..KP-35` against `main` (done 5, partly 18, not done 5, superseded 6, conflict 1; `/book/<slug>` stays the portal home because `/portal/<slug>` cannot be built as written), producing `KEYPORTAL-PACKETS.json` (`46` packets, `66.5` points, prefix `KP2-`); two owner questions open (online product orders in the beta, `KP2-STORE-ENTITLEMENT-DECISION`; the missing \"KP-36\"). `[TARGET]` / `[HISTORICAL]` / `[OPEN]` (`LIB-01166`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      488
+     ],
+     "code": "WORDING",
+     "chapterText": "none releasing build packets",
+     "sourceText": "The source has no explicit 'releases no build packet' sentence; the nearest are L5 'Nothing in the repository was changed.' and L138-139 'Plan edits this implies (not made here) ... H2-S4-SCOPE-KEYPORTAL-R2R3 closes when these packets are admitted.' The claim is consistent with the source (packets are proposed, not admitted) but is an inference for this row.",
+     "fix": "(no change required; optionally) none releasing build packets (`LIB-01166`/`LIB-01168` change nothing in the repository and leave their packets to be admitted)"
+    }
+   ],
+   "checked": [
+    "Ch. L57 'LIB-01166 .../KEYPORTAL-REAUDIT.md' -> src L1 '# KeyPortal re-audit against main (D-383 B)'. OK.",
+    "Ch. L493 '5547810c / 2d0f01cb' -> src L3 'Read at `origin/main` `5547810c` (2026-12-01) and `origin/wave/v1-docs-p19` `2d0f01cb`'. OK.",
+    "Ch. L493 '2026-12-01' -> src L3 '`5547810c` (2026-12-01)'. OK (date of the main commit read).",
+    "Ch. L493 'D-383 B' -> src L1 '(D-383 B)'. OK.",
+    "Ch. L493 'Re-audits docs/KEYPORTAL_IMPLEMENTATION_PLAN.md (v1.0) and KP-1..KP-35 against main' -> src L4 'Sources: `docs/KEYPORTAL_IMPLEMENTATION_PLAN.md` (v1.0, 2026-06-18) and `docs/keyportal-issues/KP-1..KP-35`'; L1 'against main'. OK. Per-issue table L31-65 recounted = 35 KP rows plus the 'KP-36' row; state counts on L68-69 recounted 5+18+5+6+1 = 35.",
+    "Ch. L493 'producing KEYPORTAL-PACKETS.json (46 packets, prefix KP2-)' -> src L5 'Packets: `KEYPORTAL-PACKETS.json` (46 packets, prefix `KP2-`)'; L110 '46 packets, 66.5 points'; phase table L115-117 recounted 19+16+11 = 46 and 23.5+29.5+13.5 = 66.5. OK.",
+    "Ch. L493 truth class [TARGET] / [HISTORICAL] -> src L92 '## 4. Target: one portal per business' (target) and section 2 audit of the 2026-06-18 plan (historical). Not presented as decided or released. OK."
+   ],
+   "group": "groupA",
+   "path": "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
+   "sha256": "7347b3390f9a657eda26f4dcc616d7dd4022b6341f4621ee6f02cd7a02142395",
+   "bytes": 18140,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01167",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 523,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      494,
+      287
+     ],
+     "code": "WORDING",
+     "chapterText": "defining **`72` new packet stubs (`134.5` points, prefix `MD-`)** extending existing engines/packets (feed into Overlay MD in `C06.7`)",
+     "sourceText": "L13: '**The re-cut plan.** First real operating day (dry run, then live on operational records, then the first month): **82 packets, 130.5 points, 17 waves** ... 27 (42 points) are new ... Full enterprise scope afterwards: **72 packets, 140.5 points, 16 waves** (45 new, 92.5 points).' L315: '### First operating day: 27 packets, 42 points' L347: '### Enterprise scope: 45 packets, 92.5 points' L422: '**82 packets, 130.5 points, 17 waves.**'",
+     "fix": "defining **`72` new packet stubs (`134.5` points, prefix `MD-`)**, each extending an existing engine or packet where one exists; `27` of them (`42` points) sit in its `82`-packet first-operating-day re-cut (the scope of Overlay MD in `C06.7`), the other `45` (`92.5` points) in the later full-enterprise scope (`72` packets, `140.5` points)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      494
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Enterprise healthcare profile readiness specification ... `[TARGET]` (`LIB-01167`)",
+     "sourceText": "L3: 'Research draft, 2026-12-02. Read-only. Code state: `origin/main` at `dd6fdb05a`. ... Not a directive; nothing here is released.' L9: 'Of 133 in-scope requirement lines: 34 independently tested, 55 implemented, 15 designed, 29 absent, 0 production verified, 0 operationally accepted.' L497-512: '## 7. Owner questions' OQ-MD-01..OQ-MD-10 (ten open owner questions); L514: 'Still open elsewhere and not repeated: OQ-SPEND-BATCH4 ...; OQ-HB-03 ...; OQ-HB-11'",
+     "fix": "**`MED-DOMAIN-ENTERPRISE.md` (`LIB-01167`, research draft, `dd6fdb05a`, 2026-12-02; nothing released):** Readiness of a healthcare enterprise profile (`133` in-scope requirement lines: `0` production verified, `0` operationally accepted) ... ; raises `10` owner questions `OQ-MD-01`..`OQ-MD-10`. `[TARGET]` / `[OPEN]` (`LIB-01167`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      494
+     ],
+     "code": "WORDING",
+     "chapterText": "Enterprise healthcare profile readiness specification",
+     "sourceText": "L1: '# MED-DOMAIN-ENTERPRISE: readiness of a healthcare enterprise profile on KEYFLOWOS' L3: 'Research draft, 2026-12-02.'",
+     "fix": "Research draft on the readiness of a healthcare enterprise profile"
+    }
+   ],
+   "checked": [
+    "Ch. L494 '`72` new packet stubs' -> src L12 '**72 new packet stubs (134.5 points)**, prefix `MD-`'; L313 '72 stubs, 134.5 points.' Recounted section 4 table rows: first operating day L319-345 = 27 rows, enterprise scope L351-395 = 45 rows, total 72, all distinct ids. OK.",
+    "Ch. L494 '`134.5` points' -> src L399 'Points: XS 0.5, S 1, M 2, L 3.' Recomputed from the Size column: first day 42.0 + enterprise 92.5 = 134.5 (matches headings L315 '27 packets, 42 points', L347 '45 packets, 92.5 points'). OK.",
+    "Ch. L494 'prefix `MD-`' -> all 72 stub ids start MD- (L319-345, L351-395); src L12 'prefix `MD-`'. OK.",
+    "Cross-check: the 72 ids marked '(X, new)' in the wave tables (L426-442, L452-467) are exactly the 72 section-4 stub ids (27 in Part 1, 45 in Part 2). OK.",
+    "Ch. L494 'extending existing engines/packets' -> src L12 'each extending an existing engine or packet where one exists'; L313 '\"Extends\" names the existing engine, model or packet it builds on.' OK (qualifier 'where one exists' dropped; many web rows have Extends '-').",
+    "Ch. L494 '(feed into Overlay MD in `C06.7`)' vs Ch. L287 'Overlay MD (`MED-DOMAIN-ENTERPRISE`, D-397) ... `82` packets' -> src L13/L422 '82 packets, 130.5 points, 17 waves' (Part 1 first real operating day). Recounted wave tables: Part 1 = 17 waves, 82 packets, 130.5 pts (27 new / 42 pts); Part 2 = 16 waves, 72 packets, 140.5 pts (45 new / 92.5 pts). Packet count 82 consistent; only 27 of the 72 stubs are inside the 82. Consistent, wording imprecise (finding 1).",
+    "Ch. L287 overlay unlock list (co-founder spend/reserved-matter approvals, credential-gated dispatch, client/payer/beneficiary/caregiver separation, local payments, isolation from marketing/AI/shared-owner businesses, KEY off) -> src L444 'What day one can do when MD-W13 is green: both founders approve spend ... an expired indemnity blocks dispatch ... different booking contact and an organisation payer ... recorded mobile wallet ... AI is off for the business ... nothing crosses to a business with shared owners'. Consistent with this source (line is cited to LIB-01147).",
+    "Ch. L488 'none releasing build packets' -> src L3 'Not a directive; nothing here is released.' OK.",
+    "Ch. L494 truth class `[TARGET]` -> src L3 'Research draft'; not presented as decided or released. OK.",
+    "Ch. L58 register filename `MED-DOMAIN-ENTERPRISE.md` -> src L1 '# MED-DOMAIN-ENTERPRISE: ...'; L3 'Machine-readable twin: `med-domain-enterprise.json` in this folder'. Consistent."
+   ],
+   "group": "groupB",
+   "path": "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+   "sha256": "008f84aef9194ff6d7efed590ed772027c6de87eb45fc9ae974fdb9f7527dce9",
+   "bytes": 114165,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01168",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 190,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      495
+     ],
+     "code": "WORDING",
+     "chapterText": "Reconstructs historical `R2`/`R3` terminology and candidate backlog against `BUILD-MAP-001` and `V2-BETA-CONVERGENCE-PLAN` so no requirement is dropped.",
+     "sourceText": "L49-51: 'Coverage keys: **v1** (packet id and its status in `docs/reconstruction/handoff/V1-STATUS.json`), **PP** (programme packet), **board** (row), **KP2** (`KEYPORTAL-PACKETS.json`), **ruled** ..., **NOT COVERED**.' L16-19: the term appears in `V2:280` and `V2:489`; L78: section C is drawn from 'BUILD-MAP \"Wave V1+: later, preserved backlog\" (`BM:370-395`)'. BM and V2 are sources of the term and of candidate items; coverage is checked against the v1 plan, the programme plan, the board and the KP2 packets, not against BM/V2.",
+     "fix": "Reconstructs what `R2`/`R3` meant (no repository document defines them; the term comes from control-room issue #273 and two lines of `V2-BETA-CONVERGENCE-PLAN.json`) and builds a 66-row candidate list from `BUILD-MAP-001` V1+, the plans and older roadmaps, checked for coverage against the v1 plan, `PROGRAMME-PLAN-001`, the board and `KEYPORTAL-PACKETS.json`, so nothing is lost."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      495
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "so no requirement is dropped. `[HISTORICAL]` / `[TARGET]`",
+     "sourceText": "L12: '**No document in the repository defines \"R2\" or \"R3\" as a release or a backlog.**' L150: '30 of the 66 candidate rows are marked NOT COVERED.' L179: '24 stubs, 30 points (8 M, 12 S, 4 XS).' L186-190: '## 4. What to confirm with the owner' (2 items: the R1/R2/R3 reading; hidden domains C23 to C28 return or retire).",
+     "fix": "append: Finds `30` of `66` candidate rows NOT COVERED and proposes `24` stubs (`30` points, prefix `R23-`); two points await owner confirmation (the R1/R2/R3 reading; return-or-retire for the hidden domains C23–C28). `[HISTORICAL]` / `[TARGET]` / `[OPEN]` (`LIB-01168`)"
+    }
+   ],
+   "checked": [
+    "Ch. L59 'LIB-01168 .../R2R3-RECONSTRUCTION.md' -> src L1 '# R2/R3 reconstruction (D-383 B): what the terms meant, and a candidate list so nothing is lost'. OK.",
+    "Ch. L495 '5547810c / 2d0f01cb' -> src L3 'Read at `origin/wave/v1-docs-p19` `2d0f01cb` (plan files, BUILD-MAP rulings to D-383) and `origin/main` `5547810c` (code)'. OK.",
+    "Ch. L495 'D-383 B' -> src L1 '(D-383 B)'. OK.",
+    "Ch. L495 'Reconstructs historical R2/R3 terminology' -> src L1 'what the terms meant'; L10-45 section 1 Finding. OK.",
+    "Ch. L495 'candidate backlog ... so no requirement is dropped' -> src L1 'a candidate list so nothing is lost'; L47 '## 2. Candidate list and where each item is covered now'. OK ('requirement' is loose for 'item').",
+    "Ch. L495 'BUILD-MAP-001 and V2-BETA-CONVERGENCE-PLAN' -> src L6 '**BM** = `docs/reconstruction/BUILD-MAP-001.md`; **V2** = `docs/reconstruction/V2-BETA-CONVERGENCE-PLAN.json`'. Both are named sources; 'against' is loose (see WORDING finding).",
+    "Ch. L495 truth class [HISTORICAL] / [TARGET] -> src section 1 (historical reconstruction) and L148 '## 3. The not-covered list: proposed stubs' (proposed). Not presented as decided. OK.",
+    "Not cited by chapter but recounted: candidate rows A6+B9+C34+D6+E11 = 66 (src L150 '66'); NOT COVERED rows A5,A6,B4,C1,C6,C7,C8,C9,C11,C12,C16,C17,C18,C19,C23-C28,C32,D1-D5,E1,E3,E4,E7 = 30 (src L150 '30'); stub table L154-177 = 24 rows (src L179 '24 stubs')."
+   ],
+   "group": "groupA",
+   "path": "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+   "sha256": "e08e686166a1e7d5c3aab5c0a08b48d8e2e00cbb42a4b3ff297b176477dc0bf5",
+   "bytes": 21127,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01169",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 217,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      496
+     ],
+     "code": "WORDING",
+     "chapterText": "anchored in standard compliance practice",
+     "sourceText": "L13: '## 2. Standard practice researched' L15: 'Limit of this research: the session could search the web but could not open the primary texts ... Paragraph-level details marked **[recalled]** are from the drafter's knowledge of the text and must be checked against the source before anything relies on them.' L3: 'Not legal advice.'",
+     "fix": "drawing on researched standard practice (HIPAA accounting of disclosures, GDPR, the Trinidad and Tobago Data Protection Act 2011, hospital release-of-information logs; primary texts not opened, recalled details unverified; not legal advice)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      496
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Drafts the 15-field Release Register for record disclosure governance anchored in standard compliance practice. `[TARGET]`",
+     "sourceText": "L3: 'Status: DRAFT, 2026-12-01. Drafted by the Claude lane under D-383 (C) ... may stay hidden in the beta, low priority.\" Not a ruling, releases no packet.' L5: 'Feeds `S3-E6-RELEASE-REGISTER-SERVER` (PROGRAMME-PLAN-001.json, phase 7, P3, size M, proof level L4)' L206: '**Ruled 2026-12-02 (D-394), as recommended, pending counsel's confirmation:** (L1) build the log; counsel confirms which sections of the Data Protection Act are in force. ...' L204: '## 8. Open points for legal review' (L1..L10)",
+     "fix": "**`RECORD-DISCLOSURE-REGISTER-DRAFT.md` (`LIB-01169`, `5547810c5` / `2d0f01cb8`, 2026-12-01, D-383 C):** Drafts the 15-field Release Register (register of record disclosures) feeding Phase 7 P3 packet `S3-E6-RELEASE-REGISTER-SERVER`; hidden in the beta; legal points L1–L10 ruled as recommended 2026-12-02 (D-394) pending counsel's confirmation. `[TARGET]` / `[OPEN]`"
+    }
+   ],
+   "checked": [
+    "Ch. L496 '`5547810c5` / `2d0f01cb8`' -> src L4 'Read from `origin/main` at `5547810c5` and `origin/wave/v1-docs-p19` at `2d0f01cb8`.' OK.",
+    "Ch. L496 'Drafts the 15-field Release Register' -> src L1 '# Record disclosure register (the \"15-field Release Register\"): draft'; L3 'Status: DRAFT'; L84 '## 3. The 15 fields'. Recounted field table rows L92-106: #1 subjectRef .. #15 deliveryMethod = 15. OK.",
+    "Ch. L496 'for record disclosure governance' -> src L3 'the register of record disclosures'; L9 'One entry per request for a person's records ... It is a log about disclosures.'; section 4 'Rules' (who may do what, append-only, retention). OK.",
+    "Ch. L496 'anchored in standard compliance practice' -> src L13 '## 2. Standard practice researched' (2.1 HIPAA 45 CFR 164.528, 2.2 GDPR, 2.3 T&T Data Protection Act 2011, 2.4 hospital release-of-information logs); 'Comes from' column L92-106. Supported, loosely worded (finding 1).",
+    "Ch. L488 'none releasing build packets' -> src L3 'Not a ruling, releases no packet.' OK.",
+    "Ch. L496 truth class `[TARGET]` with verb 'Drafts' -> src L3 'Status: DRAFT'. Draft status kept. OK.",
+    "Ch. L60 register filename `RECORD-DISCLOSURE-REGISTER-DRAFT.md` -> src L1 title. Consistent."
+   ],
+   "group": "groupB",
+   "path": "docs/reconstruction/programme-designs/RECORD-DISCLOSURE-REGISTER-DRAFT.md",
+   "sha256": "f806d812cf41d8fabbf06003284cb4916ace65391badb759d914c45d0bf332e3",
+   "bytes": 29457,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-9"
+  },
+  {
+   "libId": "LIB-01170",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 186,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      497
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "its `@Controller([new, old])`/308/`Deprecation: true` mechanics",
+     "sourceText": "L128-130: 'add permanent redirects in `apps/web/next.config.ts` `redirects()` ... `{ source: '/app/continental-ops/:path*', destination: '/app/trade-ops/:path*', permanent: true }`'. The number 308 appears nowhere in LIB-01170 (grep count 0); it is an inference from Next.js `permanent: true`. It also applies to the web pages (S4), not to the REST prefix that `@Controller([...])` and `Deprecation: true` belong to.",
+     "fix": "its dual-prefix `@Controller([new, old])` with a `Deprecation: true` header on the REST side and a `permanent: true` web redirect",
+     "ruling": "Not an error: Next.js 'permanent: true' is a 308, and LIB-01194 L70-71 says 'not the 308 the design proposed'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      497
+     ],
+     "code": "WORDING",
+     "chapterText": "Proposal listing surfaces named after test businesses (`continental-ops`, etc.)",
+     "sourceText": "L32: '**Named surfaces: one module, `continental-ops`.**' L30: '**Branches on a named business in product code: none.**' Section 2 lists seven surfaces S1-S7, all of that one module. 'etc.' suggests other tenant-named modules; the source finds exactly one.",
+     "fix": "Proposal listing the seven surfaces (S1-S7) of the one module named after a test business (`continental-ops`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      497
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "and a rename plan (awaiting owner decision;",
+     "sourceText": "L103: '**Recommendation: A, `trade-ops` / `trade_ops`, now**'; L176-186: '## 6. Owner decisions requested' lists 3 decisions (name A/B/C, alias approach and removal rule, optional rewording of 16 comment mentions); L173-174: 'About 50 files ... plan two packets'. The chapter keeps the awaiting-owner status but does not name the recommended option or that three owner decisions are open. Not misleading; summary brevity.",
+     "fix": "and a rename plan (recommended option A `trade-ops`/`trade_ops`; three owner decisions requested, nothing renamed;"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      488,
+      497
+     ],
+     "code": "WORDING",
+     "chapterText": "all `[TARGET]` / `[HISTORICAL]`, none releasing build packets",
+     "sourceText": "L3-4: 'Status: **proposal, awaiting the owner's decision. Nothing is renamed by this packet.**' The lead-in says all nine are [TARGET]/[HISTORICAL] while line 497 tags this one `[TARGET]` / `[OPEN]`. The line-497 tag fits the source; the lead-in is a slight internal inconsistency only.",
+     "fix": "all `[TARGET]` / `[HISTORICAL]` / `[OPEN]`, none releasing build packets"
+    }
+   ],
+   "checked": [
+    "Ch. L497 'GEN-NO-TENANT-HARDCODE' -> src L3 'Packet: GEN-NO-TENANT-HARDCODE.' OK.",
+    "Ch. L497 'D-388, 2026-12-02' -> src L3 'Ruling: D-388 (2026-12-02).' OK (the date is the ruling's date; the source gives no separate document date).",
+    "Ch. L497 'Proposal ... surfaces named after test businesses ... and a rename plan' -> src L1 '# Surfaces named after a test business: list and rename plan'; L6 'Continental HVAC, Med Domain and Caribbean Hearing Solutions are test businesses'. OK.",
+    "Ch. L497 '`continental-ops`' -> src L32 'Named surfaces: one module, `continental-ops`.' OK.",
+    "Ch. L497 'awaiting owner decision' -> src L3-4 'Status: **proposal, awaiting the owner's decision. Nothing is renamed by this packet.**'; L176 '## 6. Owner decisions requested'. OK.",
+    "Ch. L497 '`@Controller([new, old])`' -> src L113-114 'Each controller takes both prefixes. Nest accepts an array: `@Controller(['trade-ops/businesses/:businessId/receipts', 'continental-ops/businesses/:businessId/receipts'])`'. OK.",
+    "Ch. L497 '`Deprecation: true`' -> src L116-117 'A small interceptor adds `Deprecation: true` and `Link: </trade-ops/...>; rel=\"successor-version\"` to responses served on the old prefix'. OK.",
+    "Ch. L497 truth class '[TARGET] / [OPEN]' -> src L3-4 proposal awaiting owner, nothing renamed. OK, not overstated.",
+    "Ch. L488 'none releasing build packets' -> src L4 'Nothing is renamed by this packet.'; L173-174 'plan two packets' (future, on approval). OK for this source.",
+    "Ch. L488 'Nine ... `LIB-01162`-`01170`' -> nine consecutive ids; register lines 53-60 (8 files) + line 62. Arithmetic OK; the other eight sources are not mine.",
+    "Ch. L62 register path 'docs/reconstruction/programme-designs/TENANT-NAMED-SURFACES.md' -> title and content consistent; the source text does not state its own path (see notVerified).",
+    "Ch. L61 'ABSORB-C06-10 (4 files, 252,100 bytes)' -> src file sizes 17,904 + 43,809 + 168,851 + 21,536 = 252,100. OK."
+   ],
+   "group": "groupC",
+   "path": "docs/reconstruction/programme-designs/TENANT-NAMED-SURFACES.md",
+   "sha256": "77434202559c2c7c90beb14230b208b337b2b0b9abc92cae7116f5d960b4eb84",
+   "bytes": 17904,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-10"
+  },
+  {
+   "libId": "LIB-01171",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 336,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      500
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "consolidate **`136` deduplicated recommendations** into **`97` `RR-*` packets** and **`41` owner questions**, including a `200,000`-case money-arithmetic fuzz suite with `0` counterexamples",
+     "sourceText": "LIB-01171 L241: 'A 200,000-case seeded fuzz found no counterexample, so there is no packet.' LIB-01172 L762-763: 'For this index I also ran a 200,000-case seeded fuzz of ten further money.ts invariants ... no counterexample' / 'Packets: none'. The fuzz is a one-off check and the reason no packet exists; it is not a suite and not among the 97 packets or 41 questions.",
+     "fix": "consolidate `136` deduplicated recommendations (plus `3` principles) into `97` proposed `RR-*` packets (83 recommendations carry a packet, 53 carry none) and `41` open owner questions. A one-off `200,000`-case seeded fuzz of `money.ts` invariants at `2c4e4bf2` found no counterexample, so no money property-test packet was written (`REC-PROPERTY-TESTS`: \"Packets: none\"; `OQ-37` asks whether to open a first slice elsewhere).",
+     "ruling": "Blocking (main session, checked against both source lines): the chapter turns 'no packet' into a deliverable. Group D had rated it non-blocking wording; group C blocking. The numbers are right."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      499
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "baseline `origin/main@2c4e4bf2` vs `plan-3e.json` 234 packets",
+     "sourceText": "L9: 'Base: code at **origin/main 2c4e4bf2**; plan at **pkt/V1-RULINGS-3E f6f6e01e** (234 packets).' The string 'plan-3e' occurs in none of LIB-01171, LIB-01173 (or LIB-01172 by grep). This source names the plan by branch and commit, and elsewhere as `V1-PLAN-RECUT.json` (L3), not as `plan-3e.json`. Line 499 cites the range LIB-01171-01177, so the file name may come from the worker notes LIB-01174-01177 (not mine); see notVerified.",
+     "fix": "baseline `origin/main@2c4e4bf2` vs the plan at `pkt/V1-RULINGS-3E` `f6f6e01e` (234 packets)",
+     "ruling": "Non-blocking: 'plan-3e' is the name used in worker notes LIB-01174..01177 (1-3 hits each at main 7e14a152), which line 499 also cites; README and index call the plan pkt/V1-RULINGS-3E f6f6e01e."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      500
+     ],
+     "code": "WORDING",
+     "chapterText": "consolidate **`136` deduplicated recommendations** into **`97` `RR-*` packets**",
+     "sourceText": "L51: '| **Total** | **136** | **83** | **53** |'; L54-55: '96 packets belong to an index row. RR-OWNER-RULINGS-RECORD is an admission helper'; L3: 'It proposes packets. The orchestrator admits them: nothing here edits `V1-PLAN-RECUT.json` or `BUILD-MAP-001.md`.' Only 83 of the 136 rows have a packet (53 have none); the 97 are proposals not yet admitted. The chapter's [TARGET] tag covers the status, but 'proposed' should be said in the sentence.",
+     "fix": "**`136` deduplicated recommendations** (83 with a packet, 53 without) and **`97` proposed `RR-*` packets** (96 owned by an index row plus the helper `RR-OWNER-RULINGS-RECORD`; not admitted to the plan by this directory)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      500
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "`[HISTORICAL]` / `[TARGET]`",
+     "sourceText": "L65: '**Not-done rows without a packet (19).** D-261 asks for a packet unless a recommendation is done or planned. Each of these is therefore an owner question or confirmation'; L200-204 owner-gated packets (OQ-30, OQ-5, OQ-13, two migration approvals under D-167); L334-336 '**Left open after the reviews:**'. The 41 owner questions are open, so an `[OPEN]` tag would be more exact. Non-blocking: the questions are counted in the line.",
+     "fix": "`[HISTORICAL]` / `[TARGET]` / `[OPEN]`"
+    }
+   ],
+   "checked": [
+    "Ch. L499 'D-261/D-262' -> src L1 '# Research recommendations re-derived for v1 (D-261, D-262)'; L3 'Owner rulings D-261 (...) and D-262 (...) are recorded in `docs/reconstruction/BUILD-MAP-001.md` on `pkt/V1-RULINGS-3E`'. OK. Stated by LIB-01171 only (LIB-01173: none; it cites D-257 only).",
+    "Ch. L499 'baseline `origin/main@2c4e4bf2`' -> src L9 'Base: code at **origin/main 2c4e4bf2**'; also L29, L198. OK. Stated by LIB-01171 only (LIB-01173: 0 hits).",
+    "Ch. L499 '234 packets' -> src L9 'plan at **pkt/V1-RULINGS-3E f6f6e01e** (234 packets)'; L29 'the 234 plan packets'. OK. Stated by LIB-01171 only (LIB-01173: 0 hits).",
+    "Ch. L499 '`plan-3e.json`' -> NOT in LIB-01171 or LIB-01173. See non-blocking finding.",
+    "Ch. L500 '136 deduplicated recommendations' -> src L40 'There are 136 recommendations (index rows), plus 3 principles that name no concrete change'; table L44-51 recounted: 19+7+3+3+5+51+48 = 136 (with packet 44+39 = 83; without 19+7+3+3+5+7+9 = 53). Dedup: L23-24 'About 180 raw items from the four workers were merged into one master list.' OK. Stated by LIB-01171 only (LIB-01173: 0 hits for 136).",
+    "Ch. L500 '97 `RR-*` packets' -> src L6 '`RR-PACKETS.json`: 97 proposed packets'; L36 'has 97 ids'; L53 'New packets: 97. By priority: P1 14, P2 36, P3 47'. Recounted the section-3 lists: L94-107 = 14, L110-145 = 36, L148-194 = 47, total 97 bullet lines; 97 distinct RR ids in the file (98 regex hits less the file name RR-PACKETS.json). Sizes XS 10 + S 72 + M 15 = 97. OK. Stated by LIB-01171 only.",
+    "Ch. L500 '41 owner questions' -> src section 6 table L254-294: rows OQ-1 .. OQ-41, recounted 41. OK. Stated by LIB-01171 only (LIB-01173 has no OQ- labels).",
+    "Ch. L500 '200,000-case ... 0 counterexamples' -> src L241 'A 200,000-case seeded fuzz found no counterexample, so there is no packet.' Numbers OK; framing wrong (blocking finding). Stated by LIB-01171 only.",
+    "Ch. L500 '`README.md` (`LIB-01171`)' -> src L7 'This README covers method, counts, what could not be verified, owner questions and review results.' OK.",
+    "Ch. L500 '`RECOMMENDATIONS-INDEX.md`' and '`worker-notes/`' as sibling documents -> src L5 '`RECOMMENDATIONS-INDEX.md`: every recommendation with its sources, how duplicates were merged, its verified status, and its packet ids'; L6 '`worker-notes/`: the extraction notes and merge table that the index cites'. OK.",
+    "Ch. L501 'Four parallel read-only worker audit dossiers' -> src L13 'Four extraction workers each covered one area.'; L29 'Every status was checked against code at 2c4e4bf2'. Consistent (the dossiers themselves are not mine).",
+    "Ch. L500 truth class '[HISTORICAL] / [TARGET]' -> src L3 'It proposes packets. The orchestrator admits them'. Not presented as admitted or implemented. OK.",
+    "Ch. L63 register path 'docs/reconstruction/research-recommendations/README.md' -> the content is a README for a research-recommendations directory (L3, L7); the path is not stated in the text."
+   ],
+   "group": "groupC",
+   "path": "docs/reconstruction/research-recommendations/README.md",
+   "sha256": "214c6f172af8a1fbf6abc1d243507e3c8873a3cdda891e048c21142b3358424c",
+   "bytes": 43809,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-10"
+  },
+  {
+   "libId": "LIB-01172",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 1076,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      500
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "consolidate **`136` deduplicated recommendations** into **`97` `RR-*` packets** and **`41` owner questions**, including a `200,000`-case money-arithmetic fuzz suite with `0` counterexamples",
+     "sourceText": "LIB-01171 L241: 'A 200,000-case seeded fuzz found no counterexample, so there is no packet.' LIB-01172 L762-763: 'For this index I also ran a 200,000-case seeded fuzz of ten further money.ts invariants ... no counterexample' / 'Packets: none'. The fuzz is a one-off check and the reason no packet exists; it is not a suite and not among the 97 packets or 41 questions.",
+     "fix": "consolidate `136` deduplicated recommendations (plus `3` principles) into `97` proposed `RR-*` packets (83 recommendations carry a packet, 53 carry none) and `41` open owner questions. A one-off `200,000`-case seeded fuzz of `money.ts` invariants at `2c4e4bf2` found no counterexample, so no money property-test packet was written (`REC-PROPERTY-TESTS`: \"Packets: none\"; `OQ-37` asks whether to open a first slice elsewhere).",
+     "ruling": "Blocking (main session, checked against both source lines): the chapter turns 'no packet' into a deliverable. Group D had rated it non-blocking wording; group C blocking. The numbers are right."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      500
+     ],
+     "code": "WORDING",
+     "chapterText": "consolidate **`136` deduplicated recommendations** into **`97` `RR-*` packets**",
+     "sourceText": "The index never prints 136 or 97. Recount: summary table L11-L149 has 139 '| REC-' rows (139 distinct ids, matching 139 '### REC-' blocks); 3 of them are status 'principle' (L147-L149; L5: 'principle a law with no concrete change (no packet)'), leaving 136. Only 83 rows name a packet (56 rows show a dash), and those 83 rows name 96 distinct RR-* ids; the 97th is L3: 'RR-OWNER-RULINGS-RECORD is an admission helper (it records owner answers) and belongs to no row.'",
+     "fix": "index **`136` deduplicated recommendations** (plus `3` principles with no concrete change; `139` index rows), of which `83` carry **`97` proposed `RR-*` packets** (`96` tied to index rows plus the admission helper `RR-OWNER-RULINGS-RECORD`) and `53` get no new packet"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      500
+     ],
+     "code": "WORDING",
+     "chapterText": "including a `200,000`-case money-arithmetic fuzz suite with `0` counterexamples",
+     "sourceText": "L762: 'For this index I also ran a 200,000-case seeded fuzz of ten further money.ts invariants (...) against money.ts at 2c4e4bf2: no counterexample.' L763: 'Packets: none (no RED on main for money; ...'. It is a one-off verification run recorded under REC-PROPERTY-TESTS, not a suite added to the repository and not a packet.",
+     "fix": "; for REC-PROPERTY-TESTS the worker ran a one-off `200,000`-case seeded fuzz of ten `money.ts` invariants at `2c4e4bf2` with no counterexample (no packet results)",
+     "supersededBy": "main-session blocking finding"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      499
+     ],
+     "code": "WORDING",
+     "chapterText": "baseline `origin/main@2c4e4bf2` vs `plan-3e.json` 234 packets",
+     "sourceText": "L3: 'verified against code at **origin/main 2c4e4bf2** and the plan at **pkt/V1-RULINGS-3E f6f6e01e** (`docs/reconstruction/V1-PLAN-RECUT.json`, 234 packets)'. The string 'plan-3e' occurs nowhere in LIB-01172 (0 hits); the base commit and the 234 count are supported, the file name is not.",
+     "fix": "baseline `origin/main@2c4e4bf2` vs the plan at `pkt/V1-RULINGS-3E` `f6f6e01e` (`docs/reconstruction/V1-PLAN-RECUT.json`, 234 packets)",
+     "ruling": "Non-blocking: 'plan-3e' is the name used in worker notes LIB-01174..01177 (1-3 hits each at main 7e14a152), which line 499 also cites; README and index call the plan pkt/V1-RULINGS-3E f6f6e01e."
+    }
+   ],
+   "checked": [
+    "Ch. L64 'LIB-01172 docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md' -> src L1 '# Research recommendations index (D-261, D-262)'; L3 names siblings 'README.md', 'RR-PACKETS.json', 'worker-notes/MASTER.md'. Title and siblings consistent with the path; the path itself is not printed in the file body. OK.",
+    "Ch. L499 'D-261/D-262' -> src L1 '# Research recommendations index (D-261, D-262)'; L738 'D-261/D-262 give every recommendation a disposition (this index)'. OK.",
+    "Ch. L499 'baseline origin/main@2c4e4bf2' -> src L3 'verified against code at **origin/main 2c4e4bf2**'; L5 'Line numbers are at 2c4e4bf2.' OK.",
+    "Ch. L499 '234 packets' -> src L3 '(`docs/reconstruction/V1-PLAN-RECUT.json`, 234 packets)'. OK (file name 'plan-3e.json' not in this source: non-blocking finding and notVerified).",
+    "Ch. L500 'RECOMMENDATIONS-INDEX.md (LIB-01172) ... consolidate ... deduplicated recommendations' -> src L3 'Every architectural recommendation re-derived from the repository and its GitHub record'; every block has a 'Dedup:' line (e.g. L155, L167); L3 'worker-notes/MASTER.md is the dedup merge table'. OK.",
+    "Ch. L500 '136 deduplicated recommendations' -> not printed in src; recount by script out/count_groupD.py: 139 summary-table rows (L11-L149), 139 distinct REC ids, 139 '### REC-' blocks, table and blocks identical sets; statuses d 48, c 51, a 19, b 7, MEM 3, MEM-deferred 3, ruled 5, principle 3 (sum 139); 139 - 3 principle = 136. OK by derivation (wording finding).",
+    "Ch. L500 '97 RR-* packets' -> not printed in src; recount: 96 distinct RR-* ids in the summary table's Packets column (P1 14, P2 35, P3 47), plus src L3 'RR-OWNER-RULINGS-RECORD ... belongs to no row' = 97. Whole-file distinct RR-* tokens = 103; the other 6 are the file name RR-PACKETS (L3) and five superseded MASTER ids named as merged/renamed (L157 RR-KEY-SAFETY-FAIL-CLOSED, RR-KEY-SAFETY-PII-ORDER; L457 RR-SPECIALIZATION-CENSUS; L641 RR-RETENTION-ACTIVITY-LOGS; L768 RR-TWO-PERSON-BULK-DELETE). OK by derivation.",
+    "Ch. L500 '200,000-case money-arithmetic fuzz ... 0 counterexamples' -> src L762 'a 200,000-case seeded fuzz of ten further money.ts invariants ... against money.ts at 2c4e4bf2: no counterexample'. Numbers OK ('suite' is loose: wording finding).",
+    "Ch. L500 truth class '[HISTORICAL] / [TARGET]' -> src is a dated disposition record (L3, L5 status key) whose packets are proposals ('Packets: ... drafted; depends on OQ-30, nothing built before the answer' L769; owner questions throughout). Nothing presented as decided or implemented beyond what the source marks 'a done on main'. OK."
+   ],
+   "group": "groupD",
+   "path": "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+   "sha256": "795ddce14a9771006b9026389c58a2b7e812754237d56fc6de762b7329e3f4aa",
+   "bytes": 168851,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-10"
+  },
+  {
+   "libId": "LIB-01173",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 102,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      500
+     ],
+     "code": "WORDING",
+     "chapterText": "`README.md` (`LIB-01171`), `RECOMMENDATIONS-INDEX.md` (`LIB-01172`), and `worker-notes/MASTER.md` (`LIB-01173`) consolidate **`136` deduplicated recommendations** into **`97` `RR-*` packets** and **`41` owner questions**",
+     "sourceText": "L1: '# Master deduplicated recommendation list (orchestrating worker's merge)'; L5: 'Planned packet ids are suggestions; the writer may split/merge but must keep ids RR-*.' LIB-01173 states none of 136, 97, 41, 200,000, 2c4e4bf2, 234, D-261 or D-262. It is the earlier merge table: 89 numbered rows (L9-97) plus 5 group rows (done, planned, MEM, ruled, principle; L98-102), with 99 distinct suggested RR ids, 22 of which are not among the README's final 97 (for example RR-KEY-SAFETY-FAIL-CLOSED, RR-PROPERTY-TESTS-MONEY, RR-SLO-DEFINITIONS). The joint sentence is true of the set (the numbers are in LIB-01171) but not of this file alone.",
+     "fix": "`README.md` (`LIB-01171`) and `RECOMMENDATIONS-INDEX.md` (`LIB-01172`) consolidate ...; `worker-notes/MASTER.md` (`LIB-01173`) is the earlier merge table behind them (89 numbered rows plus 5 group rows, with suggested `RR-*` ids the packet writers later changed)."
+    }
+   ],
+   "checked": [
+    "Ch. L500 '`worker-notes/MASTER.md` ... consolidate ... deduplicated recommendations' -> src L1 '# Master deduplicated recommendation list (orchestrating worker's merge)'; L4 '\"from\" lists the worker blocks merged into the recommendation'. OK.",
+    "Ch. L500 '`RR-*` packets' -> src L5 'Planned packet ids are suggestions; the writer may split/merge but must keep ids RR-*.' OK (suggested ids only).",
+    "Ch. L500 '136' -> not stated in LIB-01173 (grep 0). Recount of this file: 89 numbered rows + 5 group rows. Supplied by LIB-01171 L40.",
+    "Ch. L500 '97' -> not stated in LIB-01173 (grep 0); 99 distinct suggested RR ids here. Supplied by LIB-01171 L53.",
+    "Ch. L500 '41 owner questions' -> not stated in LIB-01173 (no OQ- labels; it only says 'owner Q' / 'owner question' in rows 27, 62, 67, 88). Supplied by LIB-01171 L254-294.",
+    "Ch. L500 '200,000-case ... fuzz' -> not in LIB-01173. Row 87 (L95) reads '| 87 | REC-PROPERTY-TESTS | property/fuzz tests for money/parsers/tenancy | ... | c | P3 | RR-PROPERTY-TESTS-MONEY (G4) |', a planned packet that LIB-01171 L241 later dropped.",
+    "Ch. L499 'D-261/D-262', '2c4e4bf2', '234 packets', 'plan-3e.json' -> none stated in LIB-01173 (it cites D-257, D-208, D-22, D-149, D-141 only).",
+    "Ch. L501 'Four ... worker ... dossiers' -> src L3 'Notes files (same dir): A = notes-A-genai.md, B = notes-B-books-genome.md, C = notes-C-neuro-arch.md, D = notes-D-github.md.' OK, and consistent with register lines 67-70.",
+    "Ch. L65 register path '.../worker-notes/MASTER.md' -> src L3 'Notes files (same dir)' naming the four notes-*.md files of worker-notes. Consistent.",
+    "Ch. L500 truth class '[HISTORICAL] / [TARGET]' -> a working merge table with suggested packet ids; nothing presented as decided. OK."
+   ],
+   "group": "groupC",
+   "path": "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+   "sha256": "889bfabccd06689336813cf6d0005e915f6ce68a372aa1def6d006e6f80812f5",
+   "bytes": 21536,
+   "sections": [
+    "C06.18"
+   ],
+   "batch": "ABSORB-C06-10"
+  }
+ ],
+ "nonBlocking": [
+  "L488 says all nine designs are [TARGET]/[HISTORICAL] while L491 and L497 tag theirs [TARGET]/[OPEN].",
+  "L494 (LIB-01167): 'feed into Overlay MD' fits only the 27 first-operating-day stubs (the source's 82-packet re-cut); the other 45 stubs belong to the later enterprise scope. The source calls itself a research draft with ten open owner questions OQ-MD-01..10; [OPEN] would be more exact than 'specification'.",
+  "L489-L496: each line leaves out the open owner questions its source lists (OQ-E3-01..05, OQ-E4-01..05, OQ-HB-01..13, and others); L491 leaves out 'Today neither business can go live'. L495 leaves out that no repository document defines R2/R3 and 30 of 66 rows are NOT COVERED.",
+  "L496 (LIB-01169): 'anchored in standard compliance practice' is looser than the source, which says primary texts could not be opened and details marked [recalled] are unverified.",
+  "L500: 'consolidate 136 into 97' reads as if every recommendation became a packet; 83 carry one, 53 carry none, and the 97 are proposed, not admitted."
+ ],
+ "notVerified": [
+  "Ch. L488 'Nine programme design proposals ... LIB-01162-01170 ... none releasing build packets': verified only for LIB-01162, 01163, 01164, 01166, 01168. The same claim for LIB-01165, 01167, 01169, 01170 depends on sources not assigned to me.",
+  "Ch. L53-59 register file paths (`docs/reconstruction/programme-designs/<name>.md`): the source files carry no path header; I confirmed only that each file's title/content matches the named document. Path-to-LIB-id mapping depends on the library index.",
+  "Ch. L52 byte total 277,574 was recomputed from the on-disk sizes of all eight src files (including 01165, 01167, 01169, which I did not read for content).",
+  "Ch. L4 revision header counts ('28 ABSORBED rows', '59 C06-r4 rows', '90/90') are chapter bookkeeping, not claims about these sources; not checked.",
+  "No other citation of LIB-01162/01163/01164/01166/01168 exists in C06.md outside lines 53-59 and 488-495 (grep by LIB id and by file name / packet-file name: E3-DISPATCH-BOOKING, E4-ENFORCEMENT, HEALTH-BETA, KEYPORTAL-REAUDIT, KEYPORTAL-PACKETS, R2R3, HB-LEGAL).",
+  "Ch. L287 Overlay MD '`82` packets (`132.5` pts), `2.2%` done, projected window `2026-12-31` to `2027-01-30`', 'D-397', 'starts after M1', 'Shares MH/M3 packets' are cited to LIB-01147 (ROADMAP.md), not in my assigned sources. LIB-01167 gives the same 82 packets but 130.5 points (L13, L422; recomputed from the wave table = 130.5), a 2.0-point difference from the chapter's 132.5; LIB-01167 has no percent-done, no date window and does not mention D-397 at all. Check 132.5 against LIB-01147 (a later re-cut may explain it: src L416-418 notes 'E4 re-cut 2026-12-04', 'E3 re-cut 2026-12-04').",
+  "Ch. L287 LC-D7 pilot priority cross-reference (CL-OWNER-DECISION-20261208-D7-r1): outside my sources.",
+  "Ch. L56, L58, L60 repository paths 'docs/reconstruction/programme-designs/<file>.md': the source files do not state their own path (LIB-01167 L3 says only 'in this folder'; L520 names 'programme-designs/health-beta-v1.json' for a sibling). Filenames are consistent with the titles; directory not verifiable from the sources.",
+  "Ch. L488 'Nine programme design proposals (LIB-01162–01170)' and the `[HISTORICAL]` half of 'all [TARGET] / [HISTORICAL]': depends on the six other LIB ids in the range; only the three assigned were read (all three are drafts that release nothing).",
+  "Ch. L476 'KEY Maturity Stages `1–7`' in PACKET-MAP.md (LIB-01145) and Ch. L279-284 milestone/stage pairings (LIB-01147): other sources; only consistency with LIB-01165 stage names was checked.",
+  "D-387 and D-394 ruling contents quoted inside LIB-01165 L275 and LIB-01169 L206 were not checked against BUILD-MAP-001.",
+  "Ch. L497 and L533: that LIB-01170's mechanics 'were subsequently corrected by `RND-H-HYGIENE` `LIB-01194`' (Express rewrite middleware, 307 redirect, RFC 9745 `@epoch` Deprecation header, D-394, 42 handlers / 4 web pages). LIB-01194 was not assigned to me. From LIB-01170 only: it proposes 4 web pages (S4, L82) and 6 controllers (L72); it does not mention D-394, a handler count, 307 or 308.",
+  "Ch. L497 '308': not in LIB-01170. It may be how LIB-01194 describes the proposal; check against LIB-01194.",
+  "Ch. L499 '`plan-3e.json`': not in LIB-01171 or LIB-01173, and a grep (not a full read) of LIB-01172 finds no hit either. It may come from the worker notes LIB-01174-01177 in the cited range; check there. LIB-01171 L9 names the plan as 'pkt/V1-RULINGS-3E f6f6e01e (234 packets)'.",
+  "Ch. L500 as it concerns LIB-01172 (RECOMMENDATIONS-INDEX.md): assigned to another reviewer. A grep only shows that 136, 97, 41, 2c4e4bf2, 234, D-261/D-262 and one '200,000' hit occur in it; not read.",
+  "Ch. L499 range '`LIB-01171`-`01177`' and L501-505 on LIB-01174-01177: not my sources.",
+  "Ch. L488 'Nine programme design proposals ... all `[TARGET]` / `[HISTORICAL]`' for LIB-01162-01169: not my sources; checked for LIB-01170 only.",
+  "Register lines 62, 63, 65: the repository paths cannot be proven from the source text alone (the sources do not state their own paths); titles and cross-references are consistent with them. The byte total on line 61 (252,100) matches the four src files.",
+  "Ch. L247 naming `RR-INDEX-COVERAGE-REPORT` and `RR-OWNER-RULINGS-RECORD` as delivered packets: both ids exist in LIB-01171 (L192, L110) as proposals; delivery status comes from another source.",
+  "Ch. L500 '41 owner questions': LIB-01172 does not state a total. L3 defers: 'Method, counts and owner questions: `README.md`'. Recount inside the index: 28 distinct OQ-n ids are referenced (OQ-1,2,3,5,6,8,9,12,13,14,21-30,32,33,34,35,37,38,39,40; highest OQ-40), plus unnumbered pointers ('owner question below' L466, L487; 'see owner questions' L445; 'an owner question (2)' L507). No conflict with 41, but the total belongs to LIB-01171.",
+  "Ch. L500 the literal totals '136' and '97': not printed in LIB-01172 (they reconcile with my recount, see checked). The stated totals belong to LIB-01171 / LIB-01173.",
+  "Ch. L499 'plan-3e.json': not in LIB-01172, which names the plan as pkt/V1-RULINGS-3E f6f6e01e, docs/reconstruction/V1-PLAN-RECUT.json. Whether a worker note (LIB-01174..01177) uses 'plan-3e.json' is for those rows.",
+  "Ch. L500 claims about README.md (LIB-01171) and worker-notes/MASTER.md (LIB-01173) themselves, and Ch. L501-505 (LIB-01174..01177).",
+  "Ch. L247 lists RR-INDEX-COVERAGE-REPORT as a delivered packet; that line does not cite LIB-01172. The index only shows it as a proposed P3 packet at 2c4e4bf2 (L110, L775).",
+  "Chapter L287 gives Overlay MD 132.5 points (cited to LIB-01147); LIB-01167's wave table gives 130.5 for the same 82 packets. LIB-01147 is outside this batch and was not re-read."
+ ],
+ "method": "First review by an unattended scheduled run (20261209T074100Z). The 12 sources were taken from the repository at libraryCommit with git show (every sha256 and byte count equals the ledger) and read in full by four sub-agents of this run (A: LIB-01162/63/64/66/68; B: LIB-01165/67/69; C: LIB-01170/71/73; D: LIB-01172), each against the chapter at the branch head. The main session then read the disputed source lines itself (LIB-01171 L9 and L241, LIB-01172 L760-763, LIB-01170 L128-130, LIB-01194 L70-71, and a count of 'plan-3e' in LIB-01173..01177) and ruled.",
+ "notes": [
+  "The 10 PASS rows rest on the sub-agents' full reads; the main session did not re-read those sources.",
+  "The two HOLDs are one sentence on line 500; one edit clears both.",
+  "ABSORB-C06-3..8 and C06-11..16 (47 rows of the same request) were not reviewed in this run."
+ ]
+}
