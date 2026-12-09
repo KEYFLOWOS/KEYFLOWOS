@@ -1,6 +1,6 @@
 # Chapter C00 — KEYFLOW OS & KEY Living Constitution Index
 
-- **Revision:** `C00-r1` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C00-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; synced with Claude `R009`–`R011` absorptions and Antigravity repairs `C06-r3` & `C10-r2`; awaiting non-author review after chapter drafts settle)
 - **Authority:** Single-master entry point established under owner decision **`LC-D11`** (`constitution/README.md`). Every repository and Google Drive markdown file (`1,945` files in `LC-LIBRARY-v1`, plus `32` pointer-archived monolithic master revisions) is source material absorbed into chapters **`C01`–`C11`** without deleting originals.
 - **Branch & Ledger Authority:** Maintained on orphan branch `atlas-coordination` of `KEYFLOWOS/KEYFLOWOS`; per-file absorption state is tracked in `constitution/ABSORPTION-LEDGER.jsonl` and verified in CI by `python3 tools/absorption.py`.
 
@@ -8,24 +8,24 @@
 
 ## C00.1 Chapter Revision & Coverage Table
 
-Status as of `2026-12-09` UTC (post-Wave 3 drafting; all `DRAFTED` chapters await non-author two-key review by Claude or ChatGPT before promotion to `ABSORBED`):
+Status as of `2026-12-09` UTC (post-`R009`–`R011` + `C06-r3` & `C10-r2` repairs; `DRAFTED` rows await non-author two-key review before promotion to `ABSORBED`):
 
 | Chapter | File | Current Rev | Review State | Library Coverage (`ABSORPTION-LEDGER.jsonl`) | What This Chapter Holds |
 | --- | --- | --- | --- | --- | --- |
-| **C00** | `C00-index.md` | `C00-r1` | `DRAFTED` | Index (`—`) | Master navigation, role reading paths, truth-class rules, revision & coverage table |
+| **C00** | `C00-index.md` | `C00-r2` | `DRAFTED` | Index (`—`) | Master navigation, role reading paths, truth-class rules, revision & coverage table |
 | **C01** | `C01-mission-doctrine-and-claims.md` | `C01-r1` | **`ABSORBED`** | **7 / 7 `ABSORBED` (100%)** | Mission, product & KEY doctrine, `C01.6` claim truth classes & source precedence |
-| **C02** | `C02-governance-and-decisions.md` | `C02-r1` | `DRAFTED` | **7 / 7 `DRAFTED` (100%)** | Authority model, `LC-D1..LC-D16`, `R001`, all 381 `D-02..D-411` rulings, `KF-DEC-001..020`, `KF-CONCEPT-001..042`, `BUILD-MAP-001`, `KF-Q-001..024` |
+| **C02** | `C02-governance-and-decisions.md` | `C02-r1` | `MIXED` (`3` `ABSORBED`, `4` held) | `3` `ABSORBED`, `4` `DRAFTED` (7) | Authority model, `LC-D1..LC-D16`, `R001`, all 381 `D-02..D-411` rulings, `KF-DEC-001..020`, `KF-CONCEPT-001..042`, `BUILD-MAP-001`, `KF-Q-001..024` (`R010` repairs queued) |
 | **C03** | `C03-product-and-domains.md` | `C03-r1` | `DRAFTED` | 4 `DRAFTED`, 2 `DUPLICATE`, 90 `PENDING` (96) | Code-verified app spec, Money/Finance OS (FIN1–FIN8), CRM/Bookings/Calendar/Projects/Comms/Storefront/Contracts, 22 connectors, web shell, founding blueprint delta |
 | **C04** | `C04-key-cognition-and-genome.md` | `C04-r1` | `DRAFTED` | 5 `DRAFTED`, 88 `PENDING` (93) | KEY audit baseline, 12 laws, 16 executable Mission Acceptance Criteria (`MT-01..16`), Portable Context Genome, `key-cortex` & `ai` system maps + wiring reality |
 | **C05** | `C05-architecture-and-code.md` | `C05-r1` | `DRAFTED` | 22 `DRAFTED`, 112 `PENDING` (134) | Monorepo topology, verified measurements & tenant partition (`326/349`), 14 execution paths (incl. `#80` reducer, KEY action boundary, payroll ledger), `R1–R64` risk register, target architecture, halted `architecture/os/` layer |
-| **C06** | `C06-delivery-and-current-state.md` | `C06-r2` | `DRAFTED` | 2 `ABSORBED`, 29 `DRAFTED`, 59 `PENDING` (90) | Reconstruction plan of record (`V1-PLAN-RECUT`, `V2-BETA-CONVERGENCE-PLAN`), waves, handoffs, V1 status, programme designs & verification gates |
+| **C06** | `C06-delivery-and-current-state.md` | `C06-r3` | `MIXED` (`22` `ABSORBED`, `9` repaired) | `22` `ABSORBED`, `9` `DRAFTED`, `59` `PENDING` (90) | Reconstruction plan of record (`V1-PLAN-RECUT`, `V2-BETA-CONVERGENCE-PLAN`), waves, handoffs, V1 status, R0 module contracts & verification gates (`R011` holds repaired in `C06-r3`) |
 | **C07** | `C07-workforce-atlas-and-peopleworks.md` | `C07-r1` | `DRAFTED` | **20 / 20 `DRAFTED` (100%)** | Workforce Atlas & PeopleWorks scope (`v1 2,211` / `v2 2,666`), live `ATLAS-STATE.json` (`v1 702/2211`, `depth 3/2211` as of `86c2ebdeb`), O*NET/ISCO/KWM depth standards, all 17 Drive Atlas docs |
 | **C08** | `C08-research-and-intelligence.md` | `C08-r1` | `DRAFTED` | 16 `DRAFTED`, 458 `PENDING` (474) | Recursive Assurance Programme, 25/26 journeys & 12 architectural kernels (`KF-KERNEL-001..012`), base Findings (`F003–F084`), Contradictions (`C005–C047`), Recommendations (`KF-REC-001–034`), Digital Twin spec, Architect Agent contract, Continuous Intelligence Loop |
 | **C09** | `C09-operations-security-and-audits.md` | `C09-r1` | `DRAFTED` | 8 `DRAFTED`, 37 `PENDING` (45) | Hetzner VPS Docker Compose + Caddy production topology, `V1-FU-DEPLOY-ON-APPROVAL` bastion, scheduler kill-switch ban, `prisma db push` ban, security posture, proposed 99.5% SLO, testing/proof admission, frontend & product audits |
-| **C10** | `C10-coordination-and-agents.md` | `C10-r1` | `DRAFTED` | 23 `DRAFTED`, 2 `DUPLICATE`, 260 `PENDING` (285) | `atlas-coordination` v2.5 protocol, `AGENTS.md`/`CLAUDE.md` runtime gotchas, GitHub Agent Control Plane & Autopilot, Multi-AI Review Architecture, 6-layer agent-memory system, Copilot/PR contracts |
+| **C10** | `C10-coordination-and-agents.md` | `C10-r2` | `MIXED` (`19` `ABSORBED`, `4` repaired) | `19` `ABSORBED`, `4` `DRAFTED`, `2` `DUPLICATE`, `260` `PENDING` (285) | `atlas-coordination` v2.5 protocol, `AGENTS.md`/`CLAUDE.md` runtime & operating contract, GitHub Agent Control Plane & Autopilot, Multi-AI Review Architecture, 6-layer agent-memory system, Copilot/PR contracts (`R009` holds repaired in `C10-r2`) |
 | **C11** | `C11-history-and-lineage.md` | `C11-r1` | `DRAFTED` | **10/10 Drive `DRAFTED`**, 684 `repo-branch` `PENDING` (694) | Oct 2026 `SaCH-PRO` / Gemini AI Studio handover, Dec 2026 Supabase staging hub & FAB-05 experiments (retired by `LC-D10c`), Dec 7 Git+Drive pivot, 32 pointer-archived monolithic masters, 684 branch blobs queue |
 
-**Aggregate totals (post-Wave 3):** **`157` of `1,945`** library files closed or drafted (`9` `ABSORBED`, `144` `DRAFTED`, `4` `DUPLICATE`; `1,788` `PENDING`), including **100% of all `27` Google Drive `.md` files** (`17` in `C07` + `10` in `C11`), **100% of `C01`, `C02`, and `C07`**, and the **complete core truth spine across every chapter `C00`–`C11`**.
+**Aggregate totals (post-`R009`–`R011` + `C06-r3`/`C10-r2`):** **`157` of `1,945`** library files closed or drafted (**`55` absorbed-or-closed**: `51` `ABSORBED`, `4` `DUPLICATE`; `102` `DRAFTED`; `1,788` `PENDING`), including **100% of all `27` Google Drive `.md` files** (`17` in `C07` + `10` in `C11`), **100% of `C01` and `C07`** (and `C02` 3 `ABSORBED` / 4 `DRAFTED`), and the **complete core truth spine across every chapter `C00`–`C11`**.
 
 ---
 
