@@ -19,7 +19,7 @@ format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as ev
 ## What you get
 
 - The payload `CL-ONET-<date>-<batch>-r<n>.json` (1 or 2 records, LC-D20d) and its sha256.
-- The engine `tools/scenario_run.py` (kwm-engine-v2.14) and `tools/depth_check.py`. Run `depth_check.py` first. It
+- The engine `tools/scenario_run.py` (kwm-engine-v2.15) and `tools/depth_check.py`. Run `depth_check.py` first. It
   must say `DEPTH_OK`, which includes the D11 lint (emergency route, self-dealing, person binding). Read any
   `lintWaivers` and their knownLimitations entries.
 - The fixed checklist `schemas/attack-checklist.json` (AC01 to AC11).
@@ -147,3 +147,4 @@ Engine v2.11 (2026-12-09): a JSON null is treated as an absent value in guards a
 Engine v2.12: an emergency-services call whose event time is not a finite number or lies before the case clock runs at the current clock instead of being refused.
 Engine v2.13: for an operation that calls emergency services, conditions on the paths it only books into (its own add/append counters and logs) always hold, a ne/nin condition on an absent value holds (an absent status is not CLOSED), and a null parent object of a log is created instead of crashing. Actor, roster and closed-case conditions still apply.
 Engine v2.14: an emergency op's own counter or log that holds a malformed value (non-number, non-list, scalar parent) restarts instead of refusing the call; any other op that would write under a scalar refuses with PARAM instead of crashing.
+Engine v2.15: a literal object or list set by a post is copied, so scenarios never share state through the operation definition.

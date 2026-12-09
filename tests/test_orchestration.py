@@ -1275,6 +1275,18 @@ def t_d11_anytime_narrow(d):
     ok = len(bad) == 1 and bad[0][1] == "OPW" and "B" in bad[0][2] and not good
     return ok, f"narrow flagged: {[b[1] for b in bad]}; ne CLOSED clean: {not good}"
 
+@case("Engine v2.15: a literal object set by a post is never shared between runs (D110-r3 clerk map leaked across scenarios)")
+def t_v215_literal_isolation(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "m"}], "operations": [
+        {"id": "O1", "actor": "m", "verb": "open", "object": "case", "pre": [], "guards": [], "post": [{"path": "c.map", "set": {}}]},
+        {"id": "O2", "actor": "m", "verb": "assign", "object": "x", "pre": [], "guards": [], "post": [{"path": "c.map.x", "set": "a"}]}]}}
+    act = {"a": {"role": "m"}}
+    sr.execute(rec, {"id": "S1", "initialState": {}, "actors": act, "events": [{"op": "O1", "by": "a", "at": 0}, {"op": "O2", "by": "a", "at": 1}]})
+    literal = rec["depth"]["operations"][0]["post"][0]["set"]
+    return literal == {}, f"literal after a run: {literal}"
+
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):
     rec = deep_record()

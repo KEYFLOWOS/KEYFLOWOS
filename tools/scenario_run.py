@@ -35,12 +35,12 @@ rejectAt (with rejectClass if given). forbiddenEffects items: a path (must still
 Coverage is derived from what ran: tasks = taskIds of executed ops; branches = op.branch ("<step>:<label>") or
 op.decides {step, param, map} of executed ops. Declared tasksCovered/branches are checked against it by depth_check.
 usage: python3 tools/scenario_run.py DOSSIER.json [--occupation CODE]"""
-import math, json, os, sys
+import math, json, os, sys, copy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.14"
+ENGINE = "kwm-engine-v2.15"
 
 
 class Reject(Exception):
@@ -284,7 +284,7 @@ def apply_post(op, state, params):
         val = resolve(c["set"], state, params)
         if val is MISSING:
             raise Reject("PARAM", f"{op['id']} post needs {c['set']}")
-        new.append((c["path"], val))
+        new.append((c["path"], copy.deepcopy(val)))  # v2.15: a literal object or list is never shared between runs
     for path, val in new:  # v2.14: a scalar where an object is needed refuses the event (an emergency op replaces it)
         ks = path.split(".")
         for i in range(1, len(ks)):
