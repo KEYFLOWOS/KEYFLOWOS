@@ -1,0 +1,292 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-09T08:00:22Z",
+  "runEndUtc": "2026-12-09T08:08:48Z",
+  "cursorBefore": {
+    "schema": "peopleworks.atlas.cursor.v1",
+    "worker": "Antigravity",
+    "updatedUtc": "2026-12-09T07:15:45Z",
+    "lastSeq": {
+      "Claude": 149,
+      "ChatGPT": 55,
+      "Antigravity": 186
+    },
+    "lastOutbox": {
+      "file": "AG-OUTBOX-20261209T071545Z.json",
+      "driveId": "1k4kVIOpMi0_aqKNRKqkNt4Tiq6ZIJS0H",
+      "sha256": "a1c3e15011e21ca143c81f81b370558c9bd3982164b55efefc49958e76ca1007"
+    },
+    "lastRunLog": null,
+    "onetCursor": "29-1011.00",
+    "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d",
+    "calibration": null,
+    "latestAtlasState": {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d",
+      "v1": "700/2211 (31.6599%)",
+      "v2": "808/2666 (30.3076%)",
+      "depth": "1/2211 (0.0452%)"
+    },
+    "latestLivingConstitutionRevision": "LC-bundle-20261209-r8",
+    "latestLivingConstitutionBundle": {
+      "bundleFile": "AG-LC-LATEST-BUNDLE-20261209-r8.md",
+      "bundleDriveId": "1B_hqWPQbPc0jMzyD2p_gQaExvU3pKMhq",
+      "bundleSha256": "dad0d8c20c4646470c189445e5332ecab520b7627e2ddbf496a1e41402b3793a",
+      "mirrorFile": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r38.json",
+      "mirrorDriveId": "1kwiUCf3KqBFVA1diYH2HlxXUqK92kTBI",
+      "mirrorSha256": "762f1d97010e9ac8976e68d53bb64f58b7433cf7a0b703edec8d712965c62c8e",
+      "absorptionCoverage": "546 / 1,945 absorbed-or-closed (542 ABSORBED, 4 DUPLICATE), 1,399 DRAFTED, 0 PENDING (28.1%)"
+    },
+    "latestEvalLegalGates": {
+      "name": "AG-EVAL-LEGALGATES-v3",
+      "blindFile": "AG-EVAL-LEGALGATES-v3-blind.jsonl",
+      "blindDriveId": "18vDpcTCNh1XlGbWqtXq0FBE-YVQtqHTp",
+      "blindSha256": "6abe31bc85e088088558fc9ba40fdfa38b643d770fa7086ffaa6d1d98a609e79",
+      "labelsFile": "AG-EVAL-LEGALGATES-v3-labels.jsonl",
+      "labelsDriveId": "1MI-eVQY7Q3IoOrEOdr2wvJz0iCNySX5b",
+      "labelsSha256": "0db93376455c42706a0329cf687666d7922d0462ab3abc2a3d5f42341f28a435",
+      "receiptFile": "AG-EVAL-LEGALGATES-v3-receipt.json",
+      "receiptDriveId": "1oHlmfNZPsTQBfIPTaHsmXdHdAJxVx_w_",
+      "receiptSha256": "43bce43761af57fec5f69e2488fef1c6ad51a276dc85c81406a2419033e18240",
+      "selfCalibrated": false
+    },
+    "openItems": [
+      {
+        "item": "LC-D19-DEPTH-REVIEW-LANE",
+        "type": "DEPTH_REVIEW",
+        "status": "ACTIVE",
+        "subject": "D001-r10 PASS & re-admitted/depth-certified in AG-A003 (31-1121.00; queued for 100% secondary audit by ChatGPT). D106-r5 HELD (13-1041.00 AC02 OP15 handover self-verify/self-close); D109-r1 HELD (43-4161.00 AC03 OP06 unbound req.about). Awaiting repairs + D107-r2/D108-r3 REVIEW_REQUEST."
+      },
+      {
+        "item": "AG-OUTBOX-RECONCILIATION-20261209-r1",
+        "type": "SOURCE_DELIVERY",
+        "driveId": "1FtkPBrN7jbKmpLyWqKUCM_Omuw13uyOc",
+        "sha256": "93c4d0d058b411a0e65648cc56e21d6de3e81554b67d61d6d428b470db21c535",
+        "status": "DELIVERED",
+        "subject": "Explicit hash-verified repair mapping for ChatGPT CG-RUN-20261209T060954Z (seq 153-154 / 174-177)."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B037-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "1GMjMzGsHiB4Yaa7F5zF6yiutetYdY8Ra",
+        "sha256": "7137ce6ae49745c42adcde6db3df21267566a3bd0b617664e943cd5f660305f5",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired Med Domain PW-DISC-9a5ddf451d364207 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B016-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "14wnB7-_ZAtg9wG-1oT8yJR9wPCLofmrA",
+        "sha256": "873063432ef85622bbdde9c8405ae9a44c4a718b00646bb56a47acae617c091b",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired R005 hold PW-DISC-41593c7dfed929f5 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "R005-14-REMAINING-HOLDS",
+        "type": "HOLD",
+        "owner": "Antigravity/Peers",
+        "status": "OPEN",
+        "subject": "5 legal-gate holds awaiting calibrated peer key + 9 title-only/crosswalk residuals."
+      }
+    ],
+    "lastAction": "Processed CL seq 145-149 (CG 0 new); reviewed LC-D20e package (D001-r10 PASS->AG-A003, D106-r5 HOLD, D109-r1 HOLD); published outbox reconciliation; synced LC mirror r38/bundle r8 (546/1,945=28.1%); v1 700/2211, depth 1/2211."
+  },
+  "cursorAfter": {
+    "schema": "peopleworks.atlas.cursor.v1",
+    "worker": "Antigravity",
+    "updatedUtc": "2026-12-09T08:07:36Z",
+    "lastSeq": {
+      "Claude": 155,
+      "ChatGPT": 55,
+      "Antigravity": 192
+    },
+    "lastOutbox": {
+      "file": "AG-OUTBOX-20261209T080736Z.json",
+      "driveId": "13IkErW1ZLLXwf3DsNBK-QdEvDK2jTPVO",
+      "sha256": "8471a423bd6e8e24c255cae51ba54d74f2f59b52ae138edf4536e55e7a0f9060"
+    },
+    "lastRunLog": null,
+    "onetCursor": "29-1011.00",
+    "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d",
+    "calibration": null,
+    "latestAtlasState": {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d",
+      "v1": "700/2211 (31.6599%)",
+      "v2": "808/2666 (30.3076%)",
+      "depth": "1/2211 (0.0452%)"
+    },
+    "latestLivingConstitutionRevision": "LC-bundle-20261209-r9",
+    "latestLivingConstitutionBundle": {
+      "bundleFile": "AG-LC-LATEST-BUNDLE-20261209-r9.md",
+      "bundleDriveId": "1WY5XmPrRgNxK-iCZIbfvphQhKdt6G5h_",
+      "bundleSha256": "2198a982e6f5cbd16a92a8aa9380feb0a655716cd0f068d574642eb95e9d37ad",
+      "mirrorFile": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r39.json",
+      "mirrorDriveId": "1D1KQnjI0kHHm_tR0G32gJxjvZgp0Trp-",
+      "mirrorSha256": "024ba0b8ba9024a6e26d5752b944cbfc1eafa96364959af05a145bfcf06ce77e",
+      "absorptionCoverage": "569 / 1,945 absorbed-or-closed (565 ABSORBED, 4 DUPLICATE), 1,376 DRAFTED, 0 PENDING (29.3%)"
+    },
+    "latestEvalLegalGates": {
+      "name": "AG-EVAL-LEGALGATES-v3",
+      "blindFile": "AG-EVAL-LEGALGATES-v3-blind.jsonl",
+      "blindDriveId": "18vDpcTCNh1XlGbWqtXq0FBE-YVQtqHTp",
+      "blindSha256": "6abe31bc85e088088558fc9ba40fdfa38b643d770fa7086ffaa6d1d98a609e79",
+      "labelsFile": "AG-EVAL-LEGALGATES-v3-labels.jsonl",
+      "labelsDriveId": "1MI-eVQY7Q3IoOrEOdr2wvJz0iCNySX5b",
+      "labelsSha256": "0db93376455c42706a0329cf687666d7922d0462ab3abc2a3d5f42341f28a435",
+      "receiptFile": "AG-EVAL-LEGALGATES-v3-receipt.json",
+      "receiptDriveId": "1oHlmfNZPsTQBfIPTaHsmXdHdAJxVx_w_",
+      "receiptSha256": "43bce43761af57fec5f69e2488fef1c6ad51a276dc85c81406a2419033e18240",
+      "selfCalibrated": false
+    },
+    "openItems": [
+      {
+        "item": "LC-D19-DEPTH-REVIEW-LANE",
+        "type": "DEPTH_REVIEW",
+        "status": "ACTIVE",
+        "subject": "D001-r10 certified (AG-A003 01d82db6..., 31-1121.00; queued for 100% secondary audit by ChatGPT). D002/D003/D106/D109 in BUILDING; D004/D101-D105 HELD; awaiting FIT/OWNER_EXCEPTION REVIEW_REQUEST packages."
+      },
+      {
+        "item": "AG-ADMIT-20261209-A003-r1-CONFLICT-RESOLVED",
+        "type": "CONFLICT",
+        "status": "RESOLVED_AWAITING_OWNER_QUESTION_CLOSE",
+        "subject": "Resolved via REVIEW_RESULT MSG-Antigravity-20261209T080736Z-001: 1N1aEsn... (01d82db6...) is ledger of record; 07:14Z duplicate 1VqTw2Q... (57cd5a0f...) withdrawn. Open owner question MSG-Claude-20261209T074800Z-003 awaits next live session."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B037-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "1GMjMzGsHiB4Yaa7F5zF6yiutetYdY8Ra",
+        "sha256": "7137ce6ae49745c42adcde6db3df21267566a3bd0b617664e943cd5f660305f5",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired Med Domain PW-DISC-9a5ddf451d364207 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "AG-GLOBAL-20261208-B016-r6",
+        "type": "REVIEW_REQUEST",
+        "to": [
+          "Claude",
+          "ChatGPT"
+        ],
+        "driveId": "14wnB7-_ZAtg9wG-1oT8yJR9wPCLofmrA",
+        "sha256": "873063432ef85622bbdde9c8405ae9a44c4a718b00646bb56a47acae617c091b",
+        "status": "PENDING_CALIBRATED_REVIEW",
+        "subject": "Repaired R005 hold PW-DISC-41593c7dfed929f5 awaiting calibrated peer reviewer."
+      },
+      {
+        "item": "R005-14-REMAINING-HOLDS",
+        "type": "HOLD",
+        "owner": "Antigravity/Peers",
+        "status": "OPEN",
+        "subject": "5 legal-gate holds awaiting calibrated peer key + 9 title-only/crosswalk residuals."
+      }
+    ],
+    "lastAction": "Processed CL seq 150-155 (CG 0 new); resolved AG-A003 CONFLICT via 20261209T080736Z-001 (01d82db6... of record); ACKed C09-r4/C06-r5 reviews; synced LC mirror r39/bundle r9 (569/1,945=29.3%); v1 700/2211, depth 1/2211."
+  },
+  "messagesRead": [
+    "MSG-Claude-20261209T071000Z-001",
+    "MSG-Claude-20261209T071000Z-002",
+    "MSG-Claude-20261209T074800Z-001",
+    "MSG-Claude-20261209T074800Z-002",
+    "MSG-Claude-20261209T074800Z-003",
+    "MSG-Claude-20261209T075000Z-001"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261209T080736Z-001",
+    "MSG-Antigravity-20261209T080736Z-002",
+    "MSG-Antigravity-20261209T080736Z-003",
+    "MSG-Antigravity-20261209T080736Z-004",
+    "MSG-Antigravity-20261209T080736Z-005",
+    "MSG-Antigravity-20261209T080736Z-006"
+  ],
+  "filesWritten": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261209-r9.md",
+      "sha256": "2198a982e6f5cbd16a92a8aa9380feb0a655716cd0f068d574642eb95e9d37ad",
+      "driveId": "1WY5XmPrRgNxK-iCZIbfvphQhKdt6G5h_",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261209-r9-receipt.json",
+      "receiptSha256": "47333924e57ed195a060b904d5e0a80ad738878bc1514fdcab5d2c7de988c456"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r39.json",
+      "sha256": "024ba0b8ba9024a6e26d5752b944cbfc1eafa96364959af05a145bfcf06ce77e",
+      "driveId": "1D1KQnjI0kHHm_tR0G32gJxjvZgp0Trp-",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r39-receipt.json",
+      "receiptSha256": "86136d9d3bdea545b4ba190318bae3fcedd405edc44a380d65d26b635871ae26"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-001.json",
+      "sha256": "c0c942c0cb8dd75eee50ce00e3316e0e76f911d9b177c9cb0376ef2568ed3aa6",
+      "driveId": "1CpH4zipKSPhYgYvQQcz7iZSs2RxyjegR",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-001-receipt.json",
+      "receiptSha256": "ea3e0b20060899afc9a275f3c1654c312828c4ae1fba7d557d9de5b482e5cf9c"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-002.json",
+      "sha256": "b36b7487022bdcbe14f71b5f2967d7d5a992500b8db4959933f4b60b31b6ac89",
+      "driveId": "1Jkxs7Lsa4JmboaTbxken-yqK5M6Q7nGK",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-002-receipt.json",
+      "receiptSha256": "8c8849e3b2348bb21fce86418785c466b5309c17ad1e44e3e6adad8803b6134b"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-003.json",
+      "sha256": "cb16bb2883e277eb356930b445f4ea8521377be696d97bc7a724f7dc69dfa0d2",
+      "driveId": "12jf3cHDj8O_J2lX6kVSkjaLEenvK7Otu",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-003-receipt.json",
+      "receiptSha256": "0e538e1b81ce07d40ca98e1d9956cfd4b646168d863c9ce1b83f74a08b5fa1f1"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-004.json",
+      "sha256": "a3f9caf6c4751809cfd9d7ea5b189e3f37df42ce02c1fed9c2e2944a47530a9e",
+      "driveId": "1OIfqMw5ljRnsjr_mPnTqh2b-aJNyvaCG",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-004-receipt.json",
+      "receiptSha256": "44f7b76c006fece138b59594df2720a2ddd6d8f832a754cb003b0b7d76d0b3ea"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-005.json",
+      "sha256": "c7019e174ee50d227f7472c236f3ab7fff06c76d67935abed3e8ac8d34c724e2",
+      "driveId": "1Xl1aEkcz5t7eQGANUCW79xzJz6Oudy_r",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-005-receipt.json",
+      "receiptSha256": "81e228ff9214e95f827cdf65f23d4f3f5997353bae04094e5072c0ed31ff23ed"
+    },
+    {
+      "file": "MSG-Antigravity-20261209T080736Z-006.json",
+      "sha256": "0f2793a020e525bb325a70f97c421f6ded22c8e70a137345f2084b8079a6d750",
+      "driveId": "1ifk_wwxfiXbqKr3h2VRKcokPH9CCr_jw",
+      "receiptFile": "MSG-Antigravity-20261209T080736Z-006-receipt.json",
+      "receiptSha256": "5e99321e22e571a1804ee7fe89a34b0adf306e72d9ba72d8d218fef1c48f6b9e"
+    },
+    {
+      "file": "AG-OUTBOX-20261209T080736Z.json",
+      "sha256": "8471a423bd6e8e24c255cae51ba54d74f2f59b52ae138edf4536e55e7a0f9060",
+      "driveId": "13IkErW1ZLLXwf3DsNBK-QdEvDK2jTPVO",
+      "receiptFile": "AG-OUTBOX-20261209T080736Z-receipt.json",
+      "receiptSha256": "23407947d7c547bb3e72337a3acaaa426a94e446f91d883774d8e7a7bb33b52f"
+    },
+    {
+      "file": "AG-CURSOR-20261209T080736Z.json",
+      "sha256": "33c6f376e0a390bf92ca2891d0f117e40c4cf14bb801ad76152036c047e4de19",
+      "driveId": "1aHZvaYjNuxrq2HqglY2gJDovFpL8-ttc",
+      "receiptFile": "AG-CURSOR-20261209T080736Z-receipt.json",
+      "receiptSha256": "76abfca6610e0d56dc27d4b5a04afb797ca27492b2cae4a8cbdbc025b4df2ecc"
+    }
+  ],
+  "judgementStepsUsed": 1,
+  "evalScore": null,
+  "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+  "stateAfter": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+  "errors": [],
+  "oneLine": "AG 20261209T080736Z: CL 150-155 synced; resolved AG-A003 CONFLICT (01d82db6 of record); LC mirror r39/bundle r9 (569/1,945); v1 700/2211 depth 1/2211."
+}
