@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.9"
+ENGINE = "kwm-engine-v2.10"
 
 
 class Reject(Exception):
@@ -108,6 +108,17 @@ def holds(state, cond, params=None):
             except TypeError:
                 return False
     return False
+
+
+# v2.10 (AUDIT-Q Q-AC01-15/16, LC-D22a N14): KEY stamps every event's time, so an emergency-services call that
+# arrives without one happens at the current clock instead of being refused for missing data.
+import re as _re_emerg
+_EMERG_RECIP = _re_emerg.compile(r"(emergency services|emergency number|\b(911|990|999|112)\b|ambulance|\bEMS\b|fire (service|brigade|department)|police)", _re_emerg.I)
+
+
+def _calls_emergency_services(o):
+    rc = o.get("recipients")
+    return bool(o.get("emergencyRoute")) or (isinstance(rc, list) and any(isinstance(x, str) and _EMERG_RECIP.search(x) for x in rc))
 
 
 def typed(v, spec):
@@ -282,6 +293,8 @@ def execute(record, sc):
     for i, ev in enumerate(sc.get("events") or []):
         op = ops.get(ev.get("op"))
         try:
+            if "at" not in ev and op and _calls_emergency_services(op):
+                ev = dict(ev, at=out.get("_clock", 0))
             if "at" in ev:
                 if not isinstance(ev["at"], (int, float)) or isinstance(ev["at"], bool) or not math.isfinite(ev["at"]) or ev["at"] < out.get("_clock", 0):
                     raise Reject("PARAM", f"event time {ev.get('at')!r} is not a number moving forward")

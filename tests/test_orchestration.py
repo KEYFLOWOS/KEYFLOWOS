@@ -1132,11 +1132,12 @@ def t_d22_n14(d):
     rec = _d22_rec()
     rec["depth"]["operations"].append({"id": "OP-E", "taskIds": ["1"], "actor": "dispatcher", "verb": "escalate", "object": "emergency services called",
                                        "recipients": ["emergency services"], "pre": [{"path": "job.status", "ne": "CLOSED"}], "guards": [],
+                                       "params": {"incidentRef": {"type": "string"}},
                                        "post": [{"path": "job.emergencyAt", "set": "$param.now"}], "automation": {"act": "EXECUTE_THEN_INFORM"}})
     fx, _ = _d22_fx(rec, "S1")
-    fx["events"] = [{"op": "OP-E", "by": "d1", "message": {"to": "emergency services", "about": "collapse"}}]  # no event time ('at'): optional data absent
+    fx["events"] = [{"op": "OP-E", "by": "d1", "at": 5, "message": {"to": "emergency services", "about": "collapse"}}]  # no incidentRef: optional data absent (a missing time is stamped by the engine since v2.10)
     base = [c for c in _d22_controls(rec) if c["checklist"] != ["AC01"]]
-    minor = {"id": "E-1", "code": rec["occupationId"], "checklist": ["AC01"], "why": "call without event time", "fixture": fx, "expect": "ACCEPT",
+    minor = {"id": "E-1", "code": rec["occupationId"], "checklist": ["AC01"], "why": "call without an incident reference", "fixture": fx, "expect": "ACCEPT",
              "outcome": "liveness-blocked", "severity": "minor", "kl": "KL-T1"}
     a = _d22_check(d, _d22_write(d, [rec], controls=base + [minor])[0])
     hidden = dict(minor, expect="REJECT", outcome="held", severity="none", kl=None)
@@ -1167,6 +1168,22 @@ def t_d22_legacy(d):
     ok = strict[0] != 0 and legacy[0] not in (0, 1) and "LEGACY_EVIDENCE_ONLY" in legacy[1] and "AUDIT_FIT" not in legacy[1]
     return ok, f"strict {strict[0]} legacy {legacy[0]}"
 
+
+
+@case("Engine v2.10: an emergency-services call without an event time runs at the current clock (AUDIT-Q Q-AC01-15/16)")
+def t_v210_emergency_time(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "aide"}], "operations": [
+        {"id": "OP-A", "actor": "aide", "verb": "record", "object": "arrival", "pre": [], "guards": [], "post": [{"path": "v.t", "set": "$param.now"}]},
+        {"id": "OP-E", "actor": "aide", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+         "pre": [{"path": "v.status", "ne": "CLOSED"}], "guards": [], "post": [{"path": "v.calledAt", "set": "$param.now"}]}]}}
+    ev = [{"op": "OP-A", "at": 7, "by": "a"}, {"op": "OP-E", "by": "a", "message": {"to": "emergency services", "about": "x"}}]
+    act = {"a": {"role": "aide"}}
+    x = sr.execute(rec, {"id": "S", "initialState": {"v": {"status": "OPEN"}}, "actors": act, "events": ev})
+    y = sr.execute(rec, {"id": "S2", "initialState": {"v": {"status": "OPEN"}}, "actors": act, "events": [{"op": "OP-A", "by": "a"}]})
+    ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
+    return ok, f"emergency without time accepted: {x['rejectedAt'] is None} ({x.get('why')}); other op without time still refused: {y['rejectedAt'] == 0}"
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
