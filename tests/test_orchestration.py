@@ -495,7 +495,9 @@ def t_d24(d):
     d29 = [msg(b, ex, "2026-12-09T20:30:00Z")[0] == 0 for b in ("D111", "D112")]
     d29_fit = msg("D113", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D29"}, "2026-12-09T20:30:00Z")
     d29_bad = msg("D112", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D29"}, "2026-12-09T20:30:00Z")
-    d29_ok = all(d29) and d29_fit[0] == 0 and d29_bad[0] != 0
+    d30_fit = msg("D113", {"verdict": "FIT", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D30"}, "2026-12-09T22:30:00Z")
+    d30_bad = msg("D112", {"verdict": "FIT", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D30"}, "2026-12-09T22:30:00Z")
+    d29_ok = all(d29) and d29_fit[0] == 0 and d29_bad[0] != 0 and d30_fit[0] == 0 and d30_bad[0] != 0
     good = d29_ok and all(d27) and d27_bad[0] != 0 and all(ok) and bad_scope[0] != 0 and no_list[0] != 0 and "LC_D24_GAPS_NOT_LISTED" in no_list[1] and fit4[0] == 0 and fit4_bad[0] != 0
     return good, f"in scope {ok}; D107 refused {bad_scope[0] != 0}; unlisted gaps refused {no_list[0] != 0}; D107 FIT r4 ok {fit4[0] == 0}; D108 FIT r4 refused {fit4_bad[0] != 0}"
 

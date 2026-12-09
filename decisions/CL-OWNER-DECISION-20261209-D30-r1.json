@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T21:00:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D30-r1",
+ "alias": "LC-D30",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 ~17:00 America/Port_of_Spain",
+  "verbatim": "Open 990 to all + 5th round (Recommended)",
+  "choices": {
+   "D113": "Open 990 to all + 5th round - remove the roster check from the emergency call entirely, make the capacity record upgradable, then one last independent attack round"
+  }
+ },
+ "decision": {
+  "LC-D30": "D113 (AUDIT-P4 NOT_FIT at round 4: critical 990 blocked by malformed roster entries, major/moderate write-once sign route) is repaired so that the emergency call (OP18) is open to any person of the aide/assistant role at any time the case is open, with no roster check, and the capacity record can be upgraded from CANNOT_SIGN to LACKS_CAPACITY. Then one 5th independent attack round; a FIT (exception LC-D30) sends it to review, otherwise it returns to the owner."
+ }
+}

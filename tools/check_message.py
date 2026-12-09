@@ -93,6 +93,11 @@ def d19_errors(m):
             bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
             if bs != {"D113"}:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D29 allows a 4th attack round for D113 only")
+        elif ae["verdict"] == "FIT" and ae["round"] == 5 and ae.get("exception") == "LC-D30":
+            # LC-D30 (owner 2026-12-09): D113 repair (990 open to any aide/assistant while open) + one 5th attack round
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if bs != {"D113"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D30 allows a 5th attack round for D113 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
         elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D24":

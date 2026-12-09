@@ -237,6 +237,13 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D24 scope widened to D111, D112 for messages from 2026-12-09T20:10:00Z; FIT round 4 with exception LC-D29 for D113 only"
+  },
+  "CL-OWNER-DECISION-20261209-D30-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "FIT round 5 with exception LC-D30 for D113 only"
   }
  }
 }
