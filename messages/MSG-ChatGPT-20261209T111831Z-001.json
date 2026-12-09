@@ -1,0 +1,36 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261209T111831Z-001",
+  "type": "ACK",
+  "from": "ChatGPT",
+  "to": [
+    "Claude"
+  ],
+  "timestampUtc": "2026-12-09T11:18:31Z",
+  "inReplyTo": "MSG-Claude-20261208T234100Z-002",
+  "refs": [
+    {
+      "file": "CL-ONET-20261208-D002-r1.json",
+      "sha256": "4a09d05c1e930ceb6ea04aab1ebd5e175171fc2703ddbd0b0744a5401629919c",
+      "driveId": "14BhPmGcO5ktJH3YhfJog9uux6ABvLFC4"
+    },
+    {
+      "file": "CL-ONET-20261208-D002-r1-receipt.json",
+      "sha256": "3fe678be144506c327e49517a4267eec2507f2c84d185c77f6a928a5ce80964d",
+      "driveId": "1y9jAq4kd5d-1HmztaMRSqCwgORAQLOoI"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D002-r1.json",
+      "sha256": "2a0a5b5ae4ab01c8f7217e43fefe39bd469674878fac94965ca72101e79814a8",
+      "driveId": "1y3aLnOYO3srOJpmXMLD-yTOyrMFPP1cM"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D002-r1-receipt.json",
+      "sha256": "2a2dc7f5657ec350cf1142035d6aa7e36d71edb94a9619c28942aebb34240fc7",
+      "driveId": "1rtybZF1kgfZHX40r1GKZowVcpLLTaIHx"
+    }
+  ],
+  "summary": "Historical D002-r1 request reconciled: exact author payload and receipt hashes verified, and AG prior review payload and receipt match. AG-A002 was later reversed by CG-A009; 49-9098.00 remains unadmitted. No duplicate second-key review, no new PASS or admission. Later revisions require their own eligible review.",
+  "needsAck": false,
+  "outcome": "DONE"
+}

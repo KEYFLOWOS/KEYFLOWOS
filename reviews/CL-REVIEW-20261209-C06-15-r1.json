@@ -1,0 +1,333 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-15-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-15"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count. Three sub-agents of this run read the ten files in full against chapter lines 537-539, 550 and 552-558. The main session re-read only the disputed passages of the five held rows (by search and by the lines quoted) and ruled on them; the five PASS rows rest on the sub-agents' reads. One sub-agent finding (LIB-01210, the LIB-01212 cross-reference) was lowered from blocking to non-blocking, and two blocking findings on LIB-01210 were merged into one. Findings are trimmed to the most material. Whether PRs #521, #522 and #524 merged on main was not checked: the holds say the cited source does not record it, not that it did not happen.",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 10,
+  "PASS": 5,
+  "HOLD": 5
+ },
+ "rows": [
+  {
+   "libId": "LIB-01201",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 289,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      537
+     ],
+     "code": "WORDING",
+     "chapterText": "false `0%` on `4` indicators",
+     "sourceText": "L23-24: 'The genome orb and the KEY chat chip show `0%` (section 1.3).'",
+     "fix": "The source gives no count of 4; say 'a false `0%` on the genome orb and the KEY chat chip'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      537
+     ],
+     "code": "WORDING",
+     "chapterText": "causing TypeError crashes on `5` panels",
+     "sourceText": "L277: 'Nothing was executed: no test, no `tsc`, no lint. Every \"throws\", \"shows 0%\" and \"satisfied\" above is a trace.'",
+     "fix": "Add '(traced, not run)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      537
+     ],
+     "code": "WORDING",
+     "chapterText": "Dissects abandoned 35-commit branch",
+     "sourceText": "L28-31: 'Keep the old branch as reference until both merge. Do not merge it.'",
+     "fix": "The source says 'old branch', kept as reference, not 'abandoned'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01202",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 301,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      552
+     ],
+     "code": "WORDING",
+     "chapterText": "proved `CATALOG-1` (`46/48` byte-identical on `main`) was stuck `in-progress`",
+     "sourceText": "L8: '**Everything here is traced, not run** (no node_modules in the reading environment). Nothing here is decided.'",
+     "fix": "'traced (not run) that ...'; 46 of 48 files are byte-identical to the compacted commit `442da7151`."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      552
+     ],
+     "code": "WORDING",
+     "chapterText": "Tracked `62` failed tests",
+     "sourceText": "L12: '62 failed tests (33 ai-disabled, 29 key-disabled) are 18 steps.'",
+     "fix": "Probably 'Traced'. Optional: name the one new packet `BOOKING-DEPOSIT-ISSUED` and that `OQ-N-01..04` each block a step."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01203",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 252,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      538
+     ],
+     "code": "WORDING",
+     "chapterText": "Proves `4` `KeyCortexAuditController` GETs allow any STAFF member",
+     "sourceText": "L5-6: 'Nothing was run (no `node_modules`): every behavioural claim below is **traced, not run**.'",
+     "fix": "'Traces (not run) that ...'. Optional: name packet `FU-AUDIT-DECISIONS-ADMIN-SCOPE`, built after `FU-GENOME-EVOLUTION-SURFACES`."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01204",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 179,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      539
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "Site-level security detail held in private brief per `D-24`.",
+     "sourceText": "L8-9: 'This is the public record. The site-level detail is in the private brief `RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md`, held by the owner. A security review moved it there.' / L145: '**Rulings respected:** D-398, D-400, D-402 (1) and (2), D-388, D-378, D-17, D-265.'",
+     "fix": "'Site-level detail is in a private brief held by the owner (a security review moved it there).' The main session searched the source: `D-24` does not occur in it."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      539
+     ],
+     "code": "ESSENTIAL_OMITTED",
+     "chapterText": "**blocked on spend-permitting `OQ-RND-P-01` & `OQ-RND-P-02`**",
+     "sourceText": "L114-115: '**Blocked** on OQ-RND-P-01 and OQ-RND-P-02, and on bound (b).' / L102: 'All wait for P443 R3 to merge. C2 also needs P441 on main.'",
+     "fix": "Add 'and on bound (b) (P444 run budget or its own cap); all packets wait for P443 R3, C2 also for P441'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      539
+     ],
+     "code": "WORDING",
+     "chapterText": "C: delete dead sites & reconcile spend tables",
+     "sourceText": "L132: '**C1 does not delete everything dead.**' / L137: 'Only sites that no test reaches are deleted.'",
+     "fix": "'C: delete only the dead sites no test reaches & reconcile the two spend tables'. Also: the source says 'call sites', not 'callers', and D-402 (1) is 'applied by analogy' (L64-65)."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01205",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 545,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      554
+     ],
+     "code": "WORDING",
+     "chapterText": "adds centralized `lib/api.ts` in-flight write hold (`beforeunload`)",
+     "sourceText": "L28: '- **Recommendation (section 5).** Hold the page at the **transport**: `lib/api.ts` counts its own write requests in flight'",
+     "fix": "'recommends'; nothing is built (the `[TARGET]` tag is right). L6: 'Nothing was reproduced for this record'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      554
+     ],
+     "code": "WORDING",
+     "chapterText": "round 6 both lenses CONFIRMED",
+     "sourceText": "L534: '### Round 6 (2026-12-06, reviews of `6cfc84a8c`: both CONFIRMED with minors)'",
+     "fix": "'both CONFIRMED with minors'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      554
+     ],
+     "code": "WORDING",
+     "chapterText": "member-scoped UUID-only `localStorage` pending-write record",
+     "sourceText": "L390: 'is scoped by the signed-in member id and the business id'",
+     "fix": "'member- and business-scoped'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01206",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 300,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      550
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]` (`LIB-01187`, `LIB-01188`, `LIB-01189`, `LIB-01206`)",
+     "sourceText": "L171: '## 5. Recommendation (spec, CI list and guard only)' / L173: 'Packet **FU-QES-JOURNEY-D1-PHONE-RACE**, lane gate, XS. No app file changes.' / L175: '1. `apps/web/e2e/journeys/journey-helpers.ts`: add `expectQuotesTabLoaded(page)`'",
+     "fix": "Tag LIB-01206 `[HISTORICAL]` / `[TARGET]` and write 'recommends `expectQuotesTabLoaded` + shared `openNewQuoteSheet` + ...'. The main session re-read L171-176 and searched the source: it records no merge of this packet (the only merged PR it names is #511, the e2e lint rules). If it did land, cite the record that says so."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      550
+     ],
+     "code": "WORDING",
+     "chapterText": "**correcting `LIB-01190`'s SAFE classification**",
+     "sourceText": "L100-102: 'RND-E2E-SETTLE-READINESS's census classed both `openNewQuote` copies as \"either branch is accepted\" ... so the class was not pinned.'",
+     "fix": "The correction is supported; the word 'SAFE' is not in this source. Use 'the \"either branch is accepted\" classification'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01207",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 189,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      555
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "round 8 hardened",
+     "sourceText": "L170: '## 8. Hardening round (after the two lane reviews of the first head)'",
+     "fix": "'hardening round after the two lane reviews (section 8)'. The main session listed every 'round' in the source: 8 is a section number; there is no round 8."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      555
+     ],
+     "code": "ESSENTIAL_OMITTED",
+     "chapterText": "`[HISTORICAL]` / `[TARGET]` / `[OPEN]` (`LIB-01207`)",
+     "sourceText": "L185: '- Two owner questions are open (OQ-QUOTE-SEND-REMOVED-CUSTOMER, OQ-QUOTE-EDIT-AFTER-SEND); nothing here decides them.'",
+     "fix": "Name the two open owner questions."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      555
+     ],
+     "code": "WORDING",
+     "chapterText": "silent `$0` no-op/line deletion",
+     "sourceText": "L17: '- **C.** Update does nothing, silently, when no line has a price above 0.' / L18: '- **D.** A 0.00 line (for example \"Free delivery\") is silently deleted by any edit.'",
+     "fix": "No currency symbol in the source; 'specifies fixes for' is safer than 'fixes'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01208",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 120,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      556
+     ],
+     "code": "ESSENTIAL_OMITTED",
+     "chapterText": "flags same-class `FU-REPORTS-ASOF-ZONED` & `FU-EXPENSE-DATE-UTC-MIDNIGHT`",
+     "sourceText": "L4: 'FU-REPORTS-ZONED-RANGE-SERVER and FU-E2E-H1-F1-REGRESSION (built), FU-REPORTS-ASOF-ZONED and FU-EXPENSE-DATE-UTC-MIDNIGHT'",
+     "fix": "Add the cluster's own two packets, built on packet branches (`FU-REPORTS-ZONED-RANGE-SERVER`, `FU-E2E-H1-F1-REGRESSION`)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      556
+     ],
+     "code": "WORDING",
+     "chapterText": "proves H1 is a **server UTC date-only parse bug**",
+     "sourceText": "L5-6: '**Traced, not run** in this record: the root cause and fix come from the Claude lane's investigation posted on #273 comment 7436175930'",
+     "fix": "'traces (not run in this record)'. Run `47450606132` was at main `4fb162609`, not `004acce85` (L7-8)."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01209",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 406,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      557
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "specifies `FU-S3-02` (`useCommerceStatsRead` + `FAILURE-KIT`, `16` unit cases `KST-01..16`, landed in `#521`) & `FU-S3-03` (landed in `#524`)",
+     "sourceText": "L33: '- **Recommendation.** One web packet, **FU-S3-02** (S)' / L6: 'Read on 2026-12-06 at `origin/main` `16d4a9927` (PR #519)' / L8: 'Local probes only: two throwaway jsdom tests in this worktree (deleted, not committed)'",
+     "fix": "Drop 'landed in `#521`' / 'landed in `#524`' and `[IMPLEMENTED]`, or cite the record that shows those merges. The main session searched the source for '#52', 'landed' and 'merged': none occurs."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      557
+     ],
+     "code": "WORDING",
+     "chapterText": "opens `FU-COMMERCE-STATS-CACHE-WRITERS` (`8` outside services not invalidating 60s stats cache)",
+     "sourceText": "L363-369: 'The residual risk is real but narrower: services outside `CommerceService` that write invoice ... unless a given path routes through `CommerceService` ... Proposed server follow-up'",
+     "fix": "'proposes ... (`8` writer files outside `CommerceService` may leave the cache stale unless they route through it; census needed)'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01210",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 446,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      558
+     ],
+     "code": "CLAIM_UNSUPPORTED",
+     "chapterText": "round 3 both lenses CONFIRMED, landed in `#522` ... fixed with `relative` + `overflow-clip` + accordion height/opacity poll",
+     "sourceText": "L19: '(section 5.2). No product or spec file was changed.' / L259: 'Packet **V1-FU-WEB-SHELL-ROOT-SCROLL** (lane web, size **S**). It folds in FU-S2-03 and has three parts' / L134: '**8/8**, 0 of 56 saves moving down after centring'",
+     "fix": "'round 3 both CONFIRMED with minors; recommends packet `V1-FU-WEB-SHELL-ROOT-SCROLL`: `relative` on the scroll root + `overflow-clip` on the shell root + an accordion wait in the spec (candidates injected and measured only: `8/8`, `0/56`)'. Drop 'landed in `#522`' and `[IMPLEMENTED]`, or cite the record of the merge. The main session re-read L19 and L247-261 and searched for '#52', 'landed', 'merged': the only hit is L19."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      558
+     ],
+     "code": "WORDING",
+     "chapterText": "(and **correcting `LIB-01212`**: `focus()` does NOT scroll root)",
+     "sourceText": "L77: 'The checkpoint's \"keyboard Tab\" claim did **not** reproduce: `focus()` scrolls only the' / L409-410: 'Only `focus()` was measured, and it did not scroll the root.'",
+     "fix": "The cross-reference is right by the register (LIB-01212 is sweep-checkpoints/step-2.md) though the source does not carry the id. Add that keyboard Tab itself was not measured. A sub-agent rated this blocking; the main session lowered it."
+    }
+   ]
+  }
+ ]
+}

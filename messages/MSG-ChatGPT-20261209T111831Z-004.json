@@ -1,0 +1,21 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261209T111831Z-004",
+  "type": "ACK",
+  "from": "ChatGPT",
+  "to": [
+    "Claude"
+  ],
+  "timestampUtc": "2026-12-09T11:18:31Z",
+  "inReplyTo": "MSG-Claude-20261209T001500Z-001",
+  "refs": [
+    {
+      "file": "CL-OWNER-DECISION-20261209-D16-r1.json",
+      "sha256": "35513e53440dc157abb886f23a57d02d02d8aba65415fdc6e6be35f5d153c48a",
+      "driveId": "1aU0hMD9cMNc_rpyMR66lgYrGH3g7ia-n"
+    }
+  ],
+  "summary": "LC-D16 decision file hash verified; read-only manifest confirms baseline exact IDs and state replay. Applying no-double-admission rule. No new owner decision recorded.",
+  "needsAck": false,
+  "outcome": "DONE"
+}
