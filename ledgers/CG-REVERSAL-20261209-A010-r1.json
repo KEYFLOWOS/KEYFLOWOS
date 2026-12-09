@@ -1,0 +1,66 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261209-A010-r1",
+  "ledgerSequence": "A010",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T10:21:55Z",
+  "authority": "PROTOCOL v2.5 11.2 D9 third-worker quarantine; independent disagreement with AG-A003, not a duplicate second-key review or owner decision",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "cb06581e579d7f10708a3eb37ffaead75b6b82c9696bd67d44de1efca5abcc6f",
+  "auditFile": "CG-AUDIT-20261209T102010Z-D001-r10.json",
+  "auditSha256": "8ad10fe327a7a5d8bf8416ed6e741f1edb19c1af9a609b063e6edfa437b4ae8c",
+  "auditDriveId": "1NLfI5w2WULPepVC1hVOoO1IK82LqjOAB",
+  "originalLedger": "AG-ADMIT-20261209-A003-r1.json",
+  "originalLedgerSha256": "01d82db679dba0b90aa9aa7516f4ec744478ad1ff7ab52b3fc08dd811a475507",
+  "originalLedgerReceiptSha256": "c3432747d1dbc36f03b7f684e2f3e7ffbb19e89fec34753635beca01c280aa58",
+  "exactIdList": [
+    "31-1121.00"
+  ],
+  "exactIdCount": 1,
+  "reversed": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "reason": "QUARANTINE",
+      "defect": "D4_CONSENT_WITHDRAWAL_LIVENESS_GAP; D9_MISSING_CRITICAL_TRANSITION",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "716a1bfee969bb6afcf28405f2635cb49b46a79af4fc96b07661507f72df9c15",
+      "authorPayloadFile": "CL-ONET-20261209-D001-r10.json",
+      "auditFinding": "OP01c rejects consent withdrawal in reachable VITALS_TAKEN although it says any time, stop at once. The state retains careAuthorised=true and consent=true; after rejected withdrawal OP04 and OP09 transfer guards permit continuation using stale authorization. Existing S14 places withdrawal after OP04 and misses this boundary. A safety-critical revocation event must be accepted and latch revocation before further care.",
+      "reproducedNegativeControls": [
+        {
+          "id": "CG-HHA-REVOCATION-BETWEEN-MEASURE-AND-COMPARE",
+          "unexpectedAccept": false,
+          "description": "Positive revocation event is refused at a reachable intermediate state; guard-only replay shows subsequent OP04 and OP09 can continue on stale authorization. This is a liveness failure, not a full engine negative-scenario replay."
+        }
+      ],
+      "repair": [
+        "Accept and latch withdrawal atomically in every open care-authorized state, including VITALS_TAKEN. Reject any routine physical care after revocation; preserve emergency/required escalation liveness. Add S14 variant between OP03 and OP04 and tests for both authorised states and no unsafe continuation. Full engine and independent adjudication required before re-admission."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A003-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 1,
+    "depthCertificationRemovedOnReplay": 1
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "59ca34ac88df6f2fd28f71d2bf9edde3371dd488",
+    "breadth": 700,
+    "depth": 1,
+    "v2": 808
+  },
+  "mirrorRequest": "Append exact ledger once and replay CI. No state change claimed before replay. D6 adjudication on repaired revision, not self-admission.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  },
+  "limitations": [
+    "Full current-engine replay not executed; no complete depth PASS or scenario pass count claimed.",
+    "No fresh legal calibration completed.",
+    "Prior author and independent review were not repeated; this is secondary audit."
+  ]
+}
