@@ -5,6 +5,7 @@ import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/modu
 import { NON_MONEY_APPROVAL_REQUEST_TYPES } from '../key-autonomy/proposal-money-tag';
 import { KeyCortexApprovalOrchestratorService } from '../key-cortex/key-cortex-approval-orchestrator.service';
 import { AuthorityMatrixService } from '../governance/authority-matrix.service';
+import { isHumanApprovedRequest, isNonHumanPrincipalId, requestTypeRequiresNamedApprover } from './approval-principal';
 
 /**
  * P206 (FU-TODAY-APPROVALS-STAFF, D-298 / D-71 / D-96): lowercase allowlist
@@ -36,8 +37,11 @@ export interface CreateApprovalRequestInput {
   /**
    * P206 security guard: callers without `operations:write` may submit a
    * pending approval request for their own module, never self-auto-approve
-   * it by supplying a high client `threshold`. Defaults to `true` for
-   * trusted internal service callers; HTTP `POST /approvals` passes `canDecide`.
+   * it by supplying a high client `threshold`. HTTP `POST /approvals` passes `canDecide`.
+   *
+   * LC-D23 (WP8 U1): opt-in. Omitted means false. Even when true, a request
+   * raised by an agent or system principal (KEY) or of a type that needs a
+   * named approver (`requestTypeRequiresNamedApprover`) is never auto-approved.
    */
   allowAutoApprove?: boolean;
 }
@@ -137,6 +141,10 @@ export class ApprovalRequestService {
         if (!approverId) {
           throw new BadRequestException('Every approval step must specify a non-empty approverId');
         }
+        if (isNonHumanPrincipalId(approverId)) {
+          // LC-D23 (WP8 U1): KEY or a system principal may raise a request, never be its approver.
+          throw new BadRequestException('Every approval step must name a human approver, not KEY or a system principal');
+        }
         return { ...s, approverId };
       })
       .sort((a, b) => a.stepOrder - b.stepOrder);
@@ -150,7 +158,12 @@ export class ApprovalRequestService {
 
     const persistRequest = async (dbClient: any) => {
       let amount = this.extractAmount(input.payload);
-      let canAutoApprove = input.allowAutoApprove !== false;
+      // LC-D23 (WP8 U1): auto-approve is opt-in, and never applies to a request an
+      // agent or system principal raised or to a type that needs a named approver.
+      let canAutoApprove =
+        input.allowAutoApprove === true &&
+        !isNonHumanPrincipalId(normalizedRequesterId) &&
+        !requestTypeRequiresNamedApprover(input.requestType);
       let effectivePayload: Record<string, unknown> | null = input.payload ? { ...input.payload } : null;
 
       if (this.authorityMatrix) {
@@ -291,6 +304,14 @@ export class ApprovalRequestService {
     }
 
     const actorId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
+    // LC-D23 (WP8 U1): only a human principal who is not the requester decides an
+    // approval, whatever the step names and whether or not the Authority Matrix is on.
+    if (isNonHumanPrincipalId(actorId)) {
+      throw new ForbiddenException('An approval decision requires a human approver; KEY or a system principal cannot decide it');
+    }
+    if (actorId === String(request.requesterId ?? '').trim()) {
+      throw new ForbiddenException('The requester cannot decide their own approval request');
+    }
     const isAuthorizedForStep =
       currentStep.status === 'delegated'
         ? currentStep.delegatedTo?.trim() === actorId
@@ -378,6 +399,9 @@ export class ApprovalRequestService {
     const normalizedDelegatedTo = typeof input.delegatedTo === 'string' ? input.delegatedTo.trim() : '';
     if (!normalizedDelegatedTo) {
       throw new BadRequestException('delegatedTo must be a non-empty user ID');
+    }
+    if (isNonHumanPrincipalId(normalizedDelegatedTo)) {
+      throw new BadRequestException('A step can be delegated only to a human approver, not KEY or a system principal');
     }
 
     if (this.authorityMatrix) {
@@ -523,13 +547,19 @@ export class ApprovalRequestService {
         requestType,
         payload: { path: [subjectKey], equals: subjectValue },
       },
-      select: { id: true, status: true },
+      select: {
+        id: true,
+        status: true,
+        requesterId: true,
+        steps: { select: { approverId: true, delegatedTo: true, status: true, decision: true } },
+      },
       orderBy: { createdAt: 'desc' },
       take: 5,
     });
 
     const pending = requests.find((r) => r.status === 'pending');
-    const approved = requests.find((r) => r.status === 'approved');
+    // LC-D23 (WP8 U1): an effect that depends on this approval needs one a human approved, not an auto-approval.
+    const approved = requests.find((r) => isHumanApprovedRequest(r));
 
     return {
       required: false,

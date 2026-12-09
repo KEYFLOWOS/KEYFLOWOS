@@ -3759,7 +3759,7 @@ export const FLOW_TOOLS: FlowTool[] = [
         title: { type: 'string', description: 'Approval title' },
         description: { type: 'string', description: 'Detailed description' },
         payload: { type: 'object', description: 'Structured data (e.g. { amount: 500, quoteId: "..." })' },
-        threshold: { type: 'number', description: 'Auto-approve if amount <= threshold' },
+        threshold: { type: 'number', description: 'Recorded on the request for the human approver; a request KEY raises is never auto-approved' },
         steps: { type: 'array', description: 'Approver chain [{ stepOrder, approverId }]', items: { type: 'object' } },
       },
       required: ['requestType', 'title', 'steps'],
@@ -3768,7 +3768,7 @@ export const FLOW_TOOLS: FlowTool[] = [
   },
   {
     name: 'approval_decide_step',
-    description: 'Approve or reject the current step of an approval request. Advances to next step or finalizes the request.',
+    description: 'Approve or reject the current step of an approval request. Only a human approver who is not the requester can decide; when KEY calls this it is refused.',
     family: 'execute',
     effectClass: 'INTERNAL_WRITE',
     idempotency: 'NONE',

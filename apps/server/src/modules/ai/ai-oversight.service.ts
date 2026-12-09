@@ -826,34 +826,16 @@ export class AiOversightService {
 
     let escalated = 0;
     for (const item of stale) {
-      // For tier 1-2 items, auto-resolve as approved if autonomy level >= 3
-      if (item.riskTier <= 2 && settings.autonomyLevel >= 3) {
-        await this.prisma.client.aiApprovalItem.update({
-          where: { id: item.id },
-          data: {
-            status: 'approved',
-            resolvedAt: new Date(),
-            resolution: 'Auto-approved after timeout by autonomy level 3+',
-          },
-        });
-        if (item.planStepId) {
-          await this.prisma.client.aiPlanStep.update({
-            where: { id: item.planStepId },
-            data: { status: 'pending' },
-          });
-        }
-        escalated++;
-      } else {
-        // Otherwise mark as escalated
-        await this.prisma.client.aiApprovalItem.update({
-          where: { id: item.id },
-          data: {
-            status: 'escalated',
-            resolution: `Auto-escalated after ${settings.approvalTimeoutHours} hours without resolution`,
-          },
-        });
-        escalated++;
-      }
+      // LC-D23 (WP8 U1): a timeout never approves. Every stale item, at every tier
+      // and autonomy level, is escalated for a human; its plan step stays blocked.
+      await this.prisma.client.aiApprovalItem.update({
+        where: { id: item.id },
+        data: {
+          status: 'escalated',
+          resolution: `Auto-escalated after ${settings.approvalTimeoutHours} hours without resolution`,
+        },
+      });
+      escalated++;
     }
 
     return escalated;

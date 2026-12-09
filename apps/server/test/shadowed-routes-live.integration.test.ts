@@ -943,9 +943,16 @@ describe('R0-13f: the approval siblings of pending-for-me are bound to the path 
       const read = await own.getById();
       expect(read.status, read.text).toBe(200);
       expect(read.body).toMatchObject({ id: foreign, businessId: ID.bizA, status: 'pending' });
-      const approved = await own.approve();
+      // LC-D23 (WP8 U1): the approver requested `foreign` too, so deciding it is self-approval, refused.
+      const selfApproved = await own.approve();
+      expect(selfApproved.status, selfApproved.text).toBe(403);
+      expect((await approvalState(foreign)).status).toBe('pending');
+      // A request someone else raised, waiting on the approver, is approved through its own business.
+      const ownApproveId = `${P}ar_x_own_approve`;
+      await seedApproval({ id: ownApproveId, businessId: ID.bizA, steps: [{ approverId: ID.approver }] });
+      const approved = await perRequest(ownApproveId, ID.bizA, ID.approver).approve();
       expect(approved.status, approved.text).toBe(201);
-      expect(approved.body).toMatchObject({ id: foreign, status: 'approved' });
+      expect(approved.body).toMatchObject({ id: ownApproveId, status: 'approved' });
 
       const verbsOwn: Array<[keyof ReturnType<typeof perRequest>, number, Record<string, unknown>]> = [
         ['reject', 201, { status: 'rejected' }],
@@ -955,7 +962,9 @@ describe('R0-13f: the approval siblings of pending-for-me are bound to the path 
       ];
       for (const [verb, status, shape] of verbsOwn) {
         const id = `${P}ar_x_own_${verb}`;
-        await seedApproval({ id, businessId: ID.bizA, requesterId: ID.approver, steps: [{ approverId: ID.approver }] });
+        // Only the requester cancels; a decision (reject) needs an approver who is not the requester (LC-D23).
+        const requesterId = verb === 'cancel' ? ID.approver : ID.owner;
+        await seedApproval({ id, businessId: ID.bizA, requesterId, steps: [{ approverId: ID.approver }] });
         const res = await perRequest(id, ID.bizA, ID.approver)[verb]();
         expect(res.status, `${verb} ${res.text}`).toBe(status);
         expect(res.body, verb).toMatchObject({ id, ...shape });

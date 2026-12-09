@@ -7381,6 +7381,8 @@ ${triage.standingContext}`;
           payload: args.payload ?? {},
           threshold: args.threshold ?? undefined,
           steps: args.steps,
+          // LC-D23 (WP8 U1): KEY may request an approval, never have it auto-approved.
+          allowAutoApprove: false,
         });
         return { id: approval.id, status: approval.status };
       }

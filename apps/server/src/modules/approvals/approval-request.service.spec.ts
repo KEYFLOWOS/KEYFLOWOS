@@ -201,18 +201,33 @@ describe('ApprovalRequestService', () => {
     expect(result.migratedToProposalId).toBeUndefined();
   });
 
-  it('auto-approves when under threshold', async () => {
+  // LC-D23 (WP8 U1): this test used to pin an expense auto-approved under threshold with no
+  // opt-in. Auto-approve is now opt-in and limited to types that need no named approver.
+  it('auto-approves under threshold only when opted in and the type needs no named approver', async () => {
     const prisma = createMockPrisma();
     const emitter = createMockEmitter();
     const svc = new ApprovalRequestService(prisma as any, emitter as any);
 
-    const result = await svc.createRequest({
+    const expense = await svc.createRequest({
       businessId: 'biz_1',
       requesterId: 'user_1',
       requestType: 'expense',
       title: 'Coffee',
       threshold: 50,
       payload: { amount: 25 },
+      allowAutoApprove: true,
+      steps: [{ stepOrder: 0, approverId: 'manager_1' }],
+    });
+    expect(expense.status).toBe('pending');
+
+    const result = await svc.createRequest({
+      businessId: 'biz_1',
+      requesterId: 'user_1',
+      requestType: 'content_delivery',
+      title: 'Deliver post',
+      threshold: 50,
+      payload: { amount: 25 },
+      allowAutoApprove: true,
       steps: [{ stepOrder: 0, approverId: 'manager_1' }],
     });
 

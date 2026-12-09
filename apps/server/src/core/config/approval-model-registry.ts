@@ -125,16 +125,12 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'escalateStaleApprovals',
     kind: 'KEY approval queue',
     gatedEffect:
-      'Marks overdue pending AiApprovalItems escalated — or auto-approves tier 1–2 items when autonomyLevel >= 3 and resets linked AiPlanStep.status to pending.',
-    executionSite:
-      'apps/server/src/modules/ai/graph-actions.controller.ts#executeAction and apps/server/src/modules/ai/plan-executor.service.ts (can execute auto-approved plan step).',
-    clearerScope:
-      'Automated timeout sweep (no human clearer recorded for tier <= 2 auto-approvals when autonomyLevel >= 3; tier 3–4 marked escalated only).',
+      'Marks overdue pending AiApprovalItems escalated, at every tier and autonomy level (LC-D23 / WP8 U1: a timeout never approves).',
+    executionSite: 'none (terminal escalation state only; the linked AiPlanStep is not re-opened)',
+    clearerScope: 'Automated timeout sweep; it records no approval, so no clearer is needed.',
     manualPath:
-      'Human resolution before timeout via POST /ai-approvals/businesses/:businessId/items/:itemId/resolve or POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve, or lowering autonomyLevel < 3.',
-    effectRunsWithoutApproval: true,
-    bypassNote:
-      'When settings.autonomyLevel >= 3 and item.riskTier <= 2, escalateStaleApprovals auto-marks the AiApprovalItem approved with no human clearer and re-opens linked AiPlanStep to pending after approvalTimeoutHours.',
+      'Human resolution before timeout via POST /ai-approvals/businesses/:businessId/items/:itemId/resolve or POST /ai/businesses/:businessId/ai/approvals/:approvalId/resolve.',
+    effectRunsWithoutApproval: false,
   },
   {
     model: 'AiApprovalItem',
@@ -278,11 +274,11 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'createRequest',
     kind: 'human workflow approval',
     gatedEffect:
-      'Creates a multi-step human workflow ApprovalRequest (auto-approved if allowAutoApprove && amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and emits approval.created / approval.auto_approved.',
+      'Creates a multi-step human workflow ApprovalRequest (auto-approved only if the caller opts in with allowAutoApprove, the requester is human, the type is auto-approve eligible and amount <= threshold, else pending + shadow-migrated to KeyActionProposal) and emits approval.created / approval.auto_approved. Steps must name human approvers (LC-D23 / WP8 U1).',
     executionSite:
       'none (event-only: emits approval.created / approval.auto_approved; no server listener executes a gated effect on approval, and ContentRequestService.transitionStatus commits status="approved" before calling createRequest).',
     clearerScope:
-      'Created via ApprovalController (operations:write or requestType module write; auto-approve only if operations:write), ContentRequestService, or Flow tool; cleared by assigned step approverId/delegatedTo with operations:write.',
+      'Created via ApprovalController (operations:write or requestType module write; auto-approve only if operations:write), ContentRequestService, or Flow tool (never auto-approved); cleared by assigned human step approverId/delegatedTo, not the requester, with operations:write.',
     manualPath:
       'POST /businesses/:businessId/approvals to create; POST /businesses/:businessId/approvals/:approvalId/approve|reject|delegate to decide.',
     effectRunsWithoutApproval: true,
@@ -295,7 +291,7 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
     method: 'createRequest',
     kind: 'human workflow approval',
     gatedEffect:
-      'Creates ordered ApprovalStep rows nested inside ApprovalRequestService.createRequest (auto-approved when under threshold with allowAutoApprove, else pending).',
+      'Creates ordered ApprovalStep rows nested inside ApprovalRequestService.createRequest (auto-approved only under the createRequest auto-approve rule, else pending); every step names a human approver.',
     executionSite:
       'none (event-only step chain; no server listener executes a downstream effect upon step completion).',
     clearerScope:
@@ -315,9 +311,9 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
       'Advances ApprovalRequest.currentStep or resolves the request as approved/rejected in the same transaction as deciding the current ApprovalStep, emitting approval.step_approved / approval.step_rejected.',
     executionSite: 'none (emits EventEmitter2 event only; no downstream executor subscribes to approval.step_approved)',
     clearerScope:
-      'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match (requestInBusiness) + currentStep.approverId or delegatedTo === principal.',
+      'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match (requestInBusiness) + currentStep.approverId or delegatedTo === principal; the principal must be human and not the requester (LC-D23 / WP8 U1).',
     manualPath:
-      'POST /businesses/:businessId/approvals/:approvalId/approve or /reject (also exposed via Flow tool approval_decide_step, which passes hardcoded approverId="key_ai").',
+      'POST /businesses/:businessId/approvals/:approvalId/approve or /reject (the Flow tool approval_decide_step passes approverId="key_ai" and is refused).',
     effectRunsWithoutApproval: false,
   },
   {
@@ -329,9 +325,9 @@ export const APPROVAL_MODEL_WRITERS: readonly ApprovalModelWriterEntry[] = [
       'Records approve/reject decision, decidedAt, and comment on the active ApprovalStep inside the decideStep transaction.',
     executionSite: 'none (updates ApprovalStep and parent ApprovalRequest state only)',
     clearerScope:
-      'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match + currentStep.approverId or delegatedTo === principal.',
+      'AuthGuard + BusinessGuard + ModuleScopeGuard(operations:write) + tenant match + currentStep.approverId or delegatedTo === principal; the principal must be human and not the requester.',
     manualPath:
-      'POST /businesses/:businessId/approvals/:approvalId/approve or /reject (also Flow tool approval_decide_step).',
+      'POST /businesses/:businessId/approvals/:approvalId/approve or /reject (the Flow tool approval_decide_step is refused).',
     effectRunsWithoutApproval: false,
   },
   {
