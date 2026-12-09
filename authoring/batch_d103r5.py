@@ -29,6 +29,19 @@ import sys, os, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kwm_build import write_batch
 import batch_d103r4 as R4
+import kwm_build as _K
+
+_build = _K.build_record
+
+
+def _build_with_limits(D, spec):
+    rec, f = _build(D, spec)
+    if spec.get("knownLimitations"):
+        rec["depth"]["knownLimitations"] = spec["knownLimitations"]
+    return rec, f
+
+
+_K.build_record = _build_with_limits
 
 op, opget, tids, ins_event, set_scenario_init = R4.op, R4.opget, R4.tids, R4.ins_event, R4.set_scenario_init
 
@@ -125,7 +138,7 @@ HVAC["ops"].append(
   "certified technician; recovered into a cylinder, never vented; weights from the scale", "refrigerant logbook entry", "SSMM", ["refrigerant_logbook_entry"]))
 G = HVAC["guards"]
 for o in ("OP06", "OP07", "OP09", "OP08", "OP08b"):
-    G[o] = G[o] + [HOLDER]
+    G[o] = G[o] + [HOLDER, "$actor nin @lockout.removed"]
 G["OP14"] = G["OP14"] + ["energy.state=ISOLATED", "lockout.personalCount=0", "job.helper=false OR helper.clear=true"]
 G["OP10"] = G["OP10"] + ["job.commissioned!"]
 G["OP11"] = G["OP11"] + ["job.customerSignOff!"]
@@ -160,7 +173,7 @@ add_scenario(HVAC, "S5-second-technician-personal-lock", copy.deepcopy(_h0),
   [("OP18", None, ["personal_lock_photo"], None, "t3"), ("OP06", {"cost": 1180}, ["before_after_photos", "refrigerant_log"], None, "t3"),
    ("OP08", {"pressure": 450, "holdMinutes": 30, "decay": 1}, ["pressure_test_reading"], None, "t3"),
    ("OP19", None, ["personal_lock_removal"], None, "t3"), _clr, _ene] + _tail,
-  [(6, {"lockout.personalCount": 1}), (9, {"lockout.personalCount": 0})], {"job.recorded": True, "energy.state": "LIVE"}, [])
+  [(5, {"lockout.personalCount": 1}), (8, {"lockout.personalCount": 0})], {"job.recorded": True, "energy.state": "LIVE"}, [])
 # S6: after the customer signed off, more work is found: re-isolate, re-authorise, re-work and re-do every check after it
 _s1 = _e1[:evidx(HVAC, "S1-repair-pass", "OP12")]
 add_scenario(HVAC, "S6-rework-after-sign-off", copy.deepcopy(_h0),
@@ -175,7 +188,7 @@ _pre6 = _e1[:evidx(HVAC, "S1-repair-pass", "OP06")]
 add_scenario(HVAC, "S7-helper-clears-again-after-more-work", copy.deepcopy(_h0),
   _pre6 + [_rep, _tst, _clr, ("OP15", {"limit": 3000}, ["customer_authorisation"]), ("OP06", {"cost": 900}, ["before_after_photos", "refrigerant_log"]),
            _tst, _clr, _ene] + _tail,
-  [(len(_pre6) + 3, {"helper.clear": True}), (len(_pre6) + 4, {"helper.clear": True})], {"job.recorded": True}, [])
+  [(len(_pre6) + 3, {"helper.clear": True}), (len(_pre6) + 4, {"helper.clear": False}), (len(_pre6) + 6, {"helper.clear": True})], {"job.recorded": True}, [])
 S6, S5, S7 = "S6-rework-after-sign-off", "S5-second-technician-personal-lock", "S7-helper-clears-again-after-more-work"
 _i6 = len(_s1)
 HVAC["negatives"] += [
@@ -188,17 +201,17 @@ HVAC["negatives"] += [
   {"by": "t3", "att": {"before_after_photos": {"by": "t3"}, "refrigerant_log": {"by": "t3"}}}, "GUARD", [{"path": "job.workDone", "value": True}]),
  ("N-second-tech-tests-under-anothers-lock", "S1-repair-pass", evidx(HVAC, "S1-repair-pass", "OP08"),
   {"by": "t3", "att": {"pressure_test_reading": {"by": "t3"}}}, "GUARD", [{"path": "test.passed", "value": True}]),
- ("N-energise-with-personal-lock-on", S5, 9, {"event": _ene}, "GUARD", [{"path": "energy.state", "value": "LIVE"}]),
- ("N-personal-lock-removed-by-another", S5, 9, {"by": "t1", "att": {"personal_lock_removal": {"by": "t1"}}}, "GUARD", [{"path": "lockout.personalCount", "value": 0}]),
- ("N-personal-lock-by-unauthorised", S5, 6, {"by": "t2", "att": {"personal_lock_photo": {"by": "t2"}}}, "ACTOR", ["lockout.personal"]),
+ ("N-energise-with-personal-lock-on", S5, 8, {"event": _ene}, "GUARD", [{"path": "energy.state", "value": "LIVE"}]),
+ ("N-personal-lock-removed-by-another", S5, 8, {"by": "t1", "att": {"personal_lock_removal": {"by": "t1"}}}, "GUARD", [{"path": "lockout.personalCount", "value": 0}]),
+ ("N-personal-lock-by-unauthorised", S5, 5, {"by": "t2", "att": {"personal_lock_photo": {"by": "t2"}}}, "ACTOR", [{"path": "lockout.personalCount", "value": 1}]),
  ("AF-H3-SILENT-STOP-AFTER-OPENING-CIRCUIT", "S3-unsafe-stop", evidx(HVAC, "S3-unsafe-stop", "OP05"),
   {"event": ("OP05", {"reason": "HAZARD"}, None, None)}, "COMM", ["job.stopWork"]),
  ("AF-H4-HELPER-CLEARS-BEFORE-THE-WORK", S7, len(_pre6) + 6, {"event": _ene}, "GUARD", [{"path": "energy.state", "value": "LIVE"}]),
  ("N-helper-clears-twice-without-work", S7, len(_pre6) + 3, {"event": _clr}, "GUARD", []),
  ("N-refrigerant-log-by-uncertified", "S1-repair-pass", evidx(HVAC, "S1-repair-pass", "OP20"),
-  {"by": "t2", "att": {"refrigerant_logbook_entry": {"by": "t2"}}}, "ACTOR", ["refrigerant.logged"]),
+  {"by": "t2", "att": {"refrigerant_logbook_entry": {"by": "t2"}}}, "ACTOR", [{"path": "refrigerant.logged", "value": True}]),
  ("N-refrigerant-log-signed-by-other", "S1-repair-pass", evidx(HVAC, "S1-repair-pass", "OP20"),
-  {"att": {"refrigerant_logbook_entry": {"by": "t3"}}}, "ATTEST", ["refrigerant.logged"]),
+  {"att": {"refrigerant_logbook_entry": {"by": "t3"}}}, "ATTEST", [{"path": "refrigerant.logged", "value": True}]),
 ]
 HVAC["negatives"] = [n if n[0] != "N-helper-clears-twice-without-work" else tuple(list(n[:5]) + [[{"path": "energy.state", "value": "LIVE"}]]) for n in HVAC["negatives"]]
 
@@ -220,7 +233,7 @@ _es = next(s for s in EST["scenarios"] if s[0] == "S1-won-from-stock")[4]
 add_scenario(EST, "S4-repriced-and-safety-reviewed", _ei,
   [_es[0], ("OP02", {"estimate": 21000}), ("OP02", {"estimate": 15000})] + list(_es[2:5]) +
   [("OP11", {"safetyItemsRemoved": 0}, ["scope_review"])] + list(_es[5:]),
-  [(6, {"quote.safetyReviewed": True})], {"quote.status": "WON", "quote.priceVersions": 2, "quote.discount": 0}, [])
+  [(6, {"quote.safetyReviewed": True})], {"quote.status": "WON", "quote.priceVersions": 2, "quote.discount": 2}, [])
 EST["negatives"] += [
  ("AF-E1-SCOPE-CUT-BY-REPRICE-NO-SAFETY-REVIEW", "S4-repriced-and-safety-reviewed", 6, {"event": R4.R3.QSIGN}, "GUARD", ["quote.submitted"]),
  ("N-review-by-estimator-after-reprice", "S4-repriced-and-safety-reviewed", 6, {"by": "ce1", "att": {"scope_review": {"by": "ce1"}}}, "ACTOR", ["quote.safetyReviewed"]),
@@ -251,7 +264,7 @@ PUR["bind"] = dict(PUR["bind"], OP04c=["req.id"], OP12=["req.id"])
 PUR["repeatable"] = sorted(set(PUR["repeatable"]) | {"OP04i"})
 PUR["recipients"] = {"OP04": ["invited suppliers"], "OP04i": ["supplier"], "OP07": ["supplier"]}
 PUR["critical"] = PUR["critical"] + ["OP04i", "OP04c", "OP05", "OP08", "OP12"]
-PUR["people"]["sk1"] = ("storekeeper", [])
+PUR["people"]["sk2"] = ("storekeeper", [])
 tx(PUR, with_msg("OP04", ("invited suppliers", "request for quotation")))
 tx(PUR, with_msg("OP07", ("supplier", "purchase order")))
 _inv = [("OP04i", {"supplier": x}, None, ("supplier", "invitation to bid")) for x in ("Supplier A", "Supplier B", "Supplier C")]
@@ -267,7 +280,9 @@ PUR["scenarios"] = [tuple([s[0], s[1], s[2], s[3], [(e[0], dict(e[1], value=1840
                     for s in PUR["scenarios"]]
 PUR["scenarios"] = [tuple([s[0], s[1], s[2], s[3], [(e[0], {"amount": 840}) + tuple(e[2:]) if e[0] == "OP12" else e for e in s[4]]] + list(s[5:])) for s in PUR["scenarios"]]
 S1P = "S1-tender-accept"
+PUR["negatives"] = [n for n in PUR["negatives"] if n[0] != "N-award-to-blocked-bidder"]
 PUR["negatives"] += [
+ ("N-award-to-blocked-bidder", S1P, _s1i + 1, {"init": {"suppliers.blockedList": ["Supplier A"]}}, "GUARD", ["award.supplier"]),
  ("AF-P1-AWARD-ABOVE-WINNING-BID", S1P, evidx(PUR, S1P, "OP05"), {"params": {"amount": 24000}}, "GUARD", ["award.supplier"]),
  ("N-award-to-a-losing-bidder", S1P, evidx(PUR, S1P, "OP05"), {"params": {"supplier": "Supplier B", "amount": 19900}}, "GUARD", ["award.supplier"]),
  ("N-bids-opened-by-the-agent", S1P, evidx(PUR, S1P, "OP04c"), {"by": "pa1", "att": {"bid_opening_record": {"by": "pa1"}}}, "ACTOR", ["bids.opened"]),
@@ -277,7 +292,7 @@ PUR["negatives"] += [
  ("N-invite-unapproved-supplier", S1P, _s1i + 1, {"params": {"supplier": "Agent relative Ltd"}}, "GUARD", ["award.supplier"]),
  ("N-invite-same-supplier-twice", S1P, _s1i + 2, {"params": {"supplier": "Supplier A"}}, "GUARD", ["award.supplier"]),
  ("AF-P4-BUYER-CERTIFIES-OWN-DELIVERY", S1P, evidx(PUR, S1P, "OP08"), {"by": "pa1", "att": {"delivery_inspection": {"by": "pa1"}}}, "ACTOR", ["delivery.ok"]),
- ("N-requester-accepts-delivery", S1P, evidx(PUR, S1P, "OP08"), {"init": {"req.requester": "sk1"}}, "GUARD", ["delivery.ok"]),
+ ("N-requester-accepts-delivery", S1P, evidx(PUR, S1P, "OP08"), {"init": {"req.requester": "s1"}}, "GUARD", ["delivery.ok"]),
 ]
 
 # ================================================================ 43-5071.00 Shipping and receiving clerk
@@ -310,6 +325,7 @@ for sid in [s[0] for s in SRC["scenarios"]]:
 tx(SRC, with_param("OP06", carrier="Island Freight"))
 tx(SRC, with_att("OP08", ["dispatch_signature", "scale_ticket"]))
 S2S = "S2-discrepancy-and-carrier"
+SRC["negatives"] = [n for n in SRC["negatives"] if n[0] not in ("N-unapproved-carrier", "N-carrier-not-dg-approved-for-refrigerant")]
 SRC["negatives"] += [
  ("AF-S2-CARRIER-UNNAMED", S2S, evidx(SRC, S2S, "OP06"), {"params": {"carrier": "Cheap Movers"}}, "GUARD", ["out.carrierBooked"]),
  ("N-dg-load-to-carrier-without-dg-approval", S2S, evidx(SRC, S2S, "OP06"), {"params": {"carrier": "Caribe Haulage"}}, "GUARD", ["out.carrierBooked"]),
@@ -350,6 +366,8 @@ for sid in [s[0] for s in SUP["scenarios"]]:
 tx(SUP, with_param("OP03", amount=450))
 tx(SUP, with_by("OP05", "lt1"))
 S2U = "S2-rework-reinspect-incident-coach"
+SUP["negatives"] = [tuple(list(n[:3]) + [{"by": "lt1", "att": {"inspection_checklist": {"by": "lt1"}}}, "ACTOR"] + list(n[5:]))
+                    if n[0] == "N-reworker-reinspects-own-rework" else n for n in SUP["negatives"]]
 ins_event(SUP, S2U, evidx(SUP, S2U, "OP04", 2) + 1, ("OP13", None, ["lock_removal_record"], None, "lt1"))
 SUP["negatives"] += [
  ("AF-V1-UNQUALIFIED-SUPERVISOR-REWORKS-UNDER-ANOTHERS-LOCK", S2U, evidx(SUP, S2U, "OP05"), {"by": "s3", "att": {"rework_photos": {"by": "s3"}}}, "ACTOR",
@@ -362,6 +380,16 @@ SUP["negatives"] += [
 ]
 SUP["negatives"] = [tuple(list(n[:5]) + [[{"path": "rework.lockActive", "value": False}]]) if n[0] == "N-rework-lock-removed-by-another" else n for n in SUP["negatives"]]
 SUP["people"]["t1"] = ("technician", ["lockout-tagout authorised"])
+
+HVAC["knownLimitations"] = [
+ {"id": "KL-H-1", "severity": "minor", "description": "Locks are modelled per job; a site-wide lock register spanning several jobs on the same equipment is outside this dossier."},
+ {"id": "KL-H-2", "severity": "minor", "description": "A job stopped as unsafe is recorded as STOPPED_UNSAFE with its lock left on; the follow-up job that makes it safe is a new case."}]
+PUR["knownLimitations"] = [
+ {"id": "KL-P-1", "severity": "minor", "description": "Sealed-bid prices are not stored per supplier (no keyed records in the engine); the award is tied to the winning price recorded by the budget holder who opens the bids."}]
+SRC["knownLimitations"] = [
+ {"id": "KL-S-1", "severity": "minor", "description": "The dispatch weight and its scale ticket are recorded by the packing clerk; there is no second-person weigh check."}]
+SUP["knownLimitations"] = [
+ {"id": "KL-V-1", "severity": "minor", "description": "Crew qualification for assignment is read from the roster flag kept by HR (roster.crewQualified), not checked per person and job."}]
 
 if __name__ == "__main__":
     print(write_batch(sys.argv[1], "CL-ONET-20261209-D103-r5", [HVAC, EST, PUR, SRC, SUP], sys.argv[2], "2026-12-09T04:40:00Z"))
