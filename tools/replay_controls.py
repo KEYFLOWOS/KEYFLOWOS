@@ -67,6 +67,8 @@ for c in ctl:
                     if form == "upgraded" and k not in (ev.get("attestation") or {}):
                         ev.setdefault("attestation", {})[k] = "ok"  # the fixture predates this sign-off: supply a valid one
                 for k, v in list((ev.get("attestation") or {}).items()):
+                    if isinstance(v, dict):
+                        continue  # already typed by the fixture (attacker's signer and value): keep it exactly
                     who = next((p for p, a in actors.items() if a.get("role") == roles.get(k, role)), pid)
                     ev["attestation"][k] = {"by": who, "value": v == "ok" or v is True, "bind": bind}
         x = execute(r, {"initialState": st, "events": evs, "actors": actors})

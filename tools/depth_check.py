@@ -60,11 +60,32 @@ _D = _V["domains"]
 CONSEQUENTIAL = set(_D["finance"]) | set(_D["authority"]) | set(_D["physical"]) | {"perform", "transfer", "acquire", "allocate"}
 
 
+import re as _re
+AUTHORITY_WORDS = _re.compile(r"(approv|authori[sz]|owner|signed|sign_?off|verified|independent|cleared|permit|licen[cs]|certif)", _re.I)
+
+
+def standing_authority(ops):
+    """Guard paths that look like an approval, authorisation, licence or verification but that no operation ever
+    writes: a standing flag in the initial state then acts as an approval for every event (round-2 audit)."""
+    written = {c["path"] for o in ops for c in o.get("post") or [] if "path" in c}
+    out = []
+    for o in ops:
+        stack = list(o.get("guards") or [])
+        while stack:
+            c = stack.pop()
+            if "any" in c or "all" in c:
+                stack += c.get("any") or c.get("all"); continue
+            p = c.get("path")
+            if p and AUTHORITY_WORDS.search(p) and p not in written and not any(p.startswith(w + ".") or w.startswith(p + ".") for w in written):
+                out.append((o.get("id"), p))
+    return out
+
+
 def critical(o):
     """Operations whose guard must be proven by a rejected negative scenario: human-attested or qualified acts, ops whose
     guards limit an event value (amounts, ranges), and any op the author marks critical."""
     auto = o.get("automation") or {}
-    return bool(o.get("humanAttestation") or o.get("qualifications") or o.get("critical") or o.get("approverRoles")
+    return bool(o.get("humanAttestation") or o.get("qualifications") or o.get("critical") or o.get("approverRoles") or o.get("repeatable")
                 or "APPROVE_THEN_EXECUTE" in (auto.get("decide"), auto.get("act"))
                 or "$param" in json.dumps(o.get("guards") or []) or '"param"' in json.dumps(o.get("guards") or []))
 
@@ -151,6 +172,12 @@ def check_record(r, journeys):
         for k, sp in spec.items():
             if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):
                 e.append(f"{oid} D4_PARAM_UNTYPED {oi}:{k}")
+    for oi, p in standing_authority(ops):
+        if p not in (d.get("externalAuthorities") or {}):
+            e.append(f"{oid} D4_STANDING_AUTHORITY {oi}:{p} (an approval/licence/verification no operation produces; make an op produce it with approval or attestation, or declare it in depth.externalAuthorities with its source)")
+    for o in ops:
+        if o.get("repeatable") and not o.get("guards"):
+            e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')}")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
     scs = d.get("scenarios") or []
     pos = [s for s in scs if s.get("expect", "ACCEPT") == "ACCEPT"]

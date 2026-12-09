@@ -15,6 +15,9 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
   APPROVAL    (v2.2) an op whose decide or act stage is APPROVE_THEN_EXECUTE needs event.approval {by, value: true}
               by a person whose role is in op.approverRoles (with op.approverQualifications), never the actor.
               Attesters for the op's own role must also hold op.qualifications.
+  REPEAT      (v2.3) an op runs at most once per case unless op.repeatable (a repeatable op must guard its own
+              re-entry, e.g. a re-test only after rework); results are never silently overwritten.
+              (v2.3) a human act (act MANUAL or APPROVE_THEN_EXECUTE, actor not KEY/software) must name its person.
   COMM        only communication-verb ops may emit a message.
 Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
 {"$param": n} or {"$sub": [x, y]} / {"$add": [x, y]} (headroom: amount <= limit - spent); the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
@@ -33,7 +36,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.2"
+ENGINE = "kwm-engine-v2.3"
 
 
 class Reject(Exception):
@@ -125,8 +128,17 @@ def typed(v, spec):
     return ok
 
 
-def check_event(op, ev, state, actors):
+def software(op):
+    return str(op.get("actor", "")).startswith("KEY") or bool(op.get("software"))
+
+
+def check_event(op, ev, state, actors, done=None):
     by = ev.get("by")
+    if done is not None and op["id"] in done and not op.get("repeatable"):
+        raise Reject("REPEAT", f"{op['id']} already ran in this case and is not repeatable (a re-run would overwrite its result)")
+    act = (op.get("automation") or {}).get("act")
+    if by is None and not software(op) and act in ("MANUAL", "APPROVE_THEN_EXECUTE"):
+        raise Reject("ACTOR", f"{op['id']} is a human act ({act}): the event must name the person (event.by)")
     ha = op.get("humanAttestation")
     if ha or op.get("qualifications") or by is not None:
         a = actors.get(by) if by is not None else None
@@ -243,6 +255,7 @@ def execute(record, sc):
     out = {"rejectedAt": None, "rejectClass": None, "why": "", "sent": [], "score": 0,
            "total": len(sc.get("checkpoints") or []), "tasks": set(), "branches": set()}
     cps = {}
+    done = set()
     for c in sc.get("checkpoints") or []:
         cps.setdefault(c["afterEvent"], []).append(c)
     for i, ev in enumerate(sc.get("events") or []):
@@ -250,8 +263,9 @@ def execute(record, sc):
         try:
             if not op:
                 raise Reject("UNKNOWN_OP", f"unknown operation {ev.get('op')}")
-            params = check_event(op, ev, state, actors)
+            params = check_event(op, ev, state, actors, done)
             apply_post(op, state, params)
+            done.add(op["id"])
         except Reject as r:
             out.update(rejectedAt=i, rejectClass=r.cls, why=f"event {i}: {r}")
             break

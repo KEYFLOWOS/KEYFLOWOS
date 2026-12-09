@@ -26,6 +26,9 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
   Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Engine v2.3: every human act names its person (the kit fills it); an op runs once per case unless listed in
+  repeatable (and then must guard its own re-entry); a guard on an approval/licence/verification path that no op
+  writes fails D4_STANDING_AUTHORITY unless declared in externalAuthorities {path: "source of that authority"}.
   Headroom: "$amount<=@limit-@spent" (subtraction/addition between two operands).
   Engine v2.1: "$actor" is the acting person (segregation: "$actor!=@work.doneBy"); post "path+=$amount" keeps a
   running total, "path<<$key" appends to a list; "$key nin @paid.keys" blocks duplicates.
@@ -151,7 +154,8 @@ def v2_scenarios(rec, spec):
             op, params, att, msg, by = (list(e) + [None] * 5)[:5]
             o = ops[op]
             ev = {"op": op}
-            who = by or ((o.get("humanAttestation") or o.get("qualifications")) and by_role.get(o["actor"]))
+            human = not str(o["actor"]).startswith("KEY") and (o.get("automation") or {}).get("act") in ("MANUAL", "APPROVE_THEN_EXECUTE")
+            who = by or ((o.get("humanAttestation") or o.get("qualifications") or human) and by_role.get(o["actor"]))
             if who:
                 ev["by"] = who
             if params:
@@ -263,6 +267,8 @@ def build_record(D, spec):
             x["branch"] = spec["branch"][oid]
         if oid in (spec.get("critical") or []):
             x["critical"] = True
+        if oid in (spec.get("repeatable") or []):
+            x["repeatable"] = True
         if oid in (spec.get("approvers") or {}):
             x["approverRoles"] = spec["approvers"][oid]
         if oid in (spec.get("approverQuals") or {}):
@@ -308,6 +314,8 @@ def build_record(D, spec):
             "dutyGroups": G, "endToEndJourney": [s["step"] for s in journey], "humanPhysicalRegulatoryBoundaries": spec["boundaries"],
             "openLocalQuestions": spec.get("open", []), "depth": depth,
             "reviewed": False, "employerValidated": False, "codeReady": False, "implemented": False}
+    if spec.get("externalAuthorities"):
+        rec["depth"]["externalAuthorities"] = spec["externalAuthorities"]
     rec["depth"]["scenarios"] = v2_scenarios(rec, spec)
     return rec, f
 

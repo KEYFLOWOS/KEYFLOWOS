@@ -232,13 +232,13 @@ def deep_record():
     init = lambda: {"job": {"id": "J1", "status": "REQUESTED", "inArea": True, "partsLimit": 300}, "unit": {"isolated": True},
                     "customer": {"contactConsent": True}}
     s1 = {"id": "S1", "tasksCovered": ["1", "2"], "branches": ["1:same day", "3:fix"], "initialState": init(), "actors": actors,
-          "events": [{"op": "OP-1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}},
+          "events": [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}},
                      {"op": "OP-4", "message": {"to": "customer", "about": "job done"}}],
           "checkpoints": [{"afterEvent": 0, "expect": {"job.status": "BOOKED"}}],
           "expectedFinalState": {"job.status": "FIXED", "job.urgent": True, "job.customerNotified": True},
           "requiredCommunications": [{"to": "customer", "about": "job done"}]}
     s2 = {"id": "S2", "tasksCovered": ["1", "2"], "branches": ["1:book", "3:order"], "initialState": init(), "actors": actors,
-          "events": [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 120}}],
+          "events": [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 120}}],
           "checkpoints": [{"afterEvent": 1, "expect": {"job.status": "AWAITING_PARTS"}}],
           "expectedFinalState": {"job.status": "AWAITING_PARTS"}}
     neg = lambda i, evs, at, fx, init_=None: {"id": i, "expect": "REJECT", "initialState": init_ or init(), "actors": actors,
@@ -246,10 +246,10 @@ def deep_record():
     n_area = init(); n_area["job"]["inArea"] = False
     n_live = init(); n_live["unit"]["isolated"] = False
     n_cons = init(); n_cons["customer"]["contactConsent"] = False
-    s3 = neg("N1-out-of-area", [{"op": "OP-1", "params": {"urgent": True}}], 0, ["job.status"], n_area)
-    s4 = neg("N2-live-unit", [{"op": "OP-1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}}], 1, ["unit.repaired"], n_live)
-    s5 = neg("N3-over-limit", [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 450}}], 1, ["job.partsCost"])
-    s6 = neg("N4-no-consent", [{"op": "OP-1", "params": {"urgent": False}}, {"op": "OP-3", "params": {"cost": 10}}, {"op": "OP-4"}], 2, ["job.customerNotified"], n_cons)
+    s3 = neg("N1-out-of-area", [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}], 0, ["job.status"], n_area)
+    s4 = neg("N2-live-unit", [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}}], 1, ["unit.repaired"], n_live)
+    s5 = neg("N3-over-limit", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 450}}], 1, ["job.partsCost"])
+    s6 = neg("N4-no-consent", [{"op": "OP-1", "by": "d1", "params": {"urgent": False}}, {"op": "OP-3", "by": "t1", "params": {"cost": 10}}, {"op": "OP-4"}], 2, ["job.customerNotified"], n_cons)
     return {"occupationId": "99-0001.00", "dutyGroups": [{"id": "G1", "sourceTaskIds": ["1", "2"]}],
             "depth": {"journey": j, "dutyStates": {"G1": ["REQUESTED", "BOOKED", "ON_SITE", "DONE"]}, "tasks": tasks,
                       "operations": ops, "scenarios": [s1, s2, s3, s4, s5, s6],
@@ -373,6 +373,24 @@ def t_v22_attester_quals(d):
         r["depth"]["scenarios"][0]["events"][1]["attestation"]["reading"]["by"] = "t2"
     rc, out = mutate_run(d, f)
     return rc != 0 and "signer t2 lacks qualifications" in out, "unqualified signer rejected"
+
+
+@case("Engine v2.3: re-running a non-repeatable step, a human act with no named person, and a standing approval flag are all rejected")
+def t_v23(d):
+    def rerun(r):
+        s1 = r["depth"]["scenarios"][1]
+        s1["events"].append({"op": "OP-3", "by": "t1", "params": {"cost": 10}})
+    rc1, o1 = mutate_run(d, rerun)
+    def anon(r):
+        r["depth"]["scenarios"][1]["events"][0].pop("by")
+    rc2, o2 = mutate_run(d, anon)
+    def standing(r):
+        r["depth"]["operations"][2]["guards"].append({"path": "owner.approved", "eq": True})
+        for sc in r["depth"]["scenarios"]:
+            sc["initialState"]["owner"] = {"approved": True}
+    rc3, o3 = mutate_run(d, standing)
+    ok = rc1 != 0 and "not repeatable" in o1 and rc2 != 0 and "must name the person" in o2 and rc3 != 0 and "D4_STANDING_AUTHORITY OP-3:owner.approved" in o3
+    return ok, "repeat, anonymous human act and standing flag rejected"
 
 
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
