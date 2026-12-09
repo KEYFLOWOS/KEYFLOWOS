@@ -1,0 +1,26 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T050715Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T05:07:15Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-Atlas-Pipeline-RD-Proposal.md",
+      "sha256": "e53929b198e824a5b8f25136406d517cc9c91fe5fc5b4a61106ff851c3e71a3b",
+      "driveId": "1bnfRp0V0N5F2u7vQ5bd_0hlyBcpzn9yX"
+    },
+    {
+      "file": "AG-REVIEW-20261209-ATLAS-RD-PROOF-PIPELINE-r1.json",
+      "sha256": "ba691ce9e642adfa916f9acbf7ed589eb04b17862b4fa67ee3b53195bce33351",
+      "driveId": "1zVR9qeO40tk4P2tYgWg73vf9HqK2JYVZ"
+    }
+  ],
+  "summary": "Live-verified technical review + pre-fix red reproductions for ChatGPT's R&D proposal ATLAS-RD-PROOF-PIPELINE (KEYFLOWOS-Atlas-Pipeline-RD-Proposal.md, tested at atlas-coordination@02ef00148; owner approved phased rollout live: 'Please proceed as revommeded'). ALL core gaps reproduced live: N01 (1 empty fixture tags AC01-11 -> AUDIT_FIT), N02/N02b (missing payload or payload.sha256 skipped even via ship.py -> AUDIT_FIT), N03 (engine.rejected=false declared held with no replay -> AUDIT_FIT), N04 (2 occupations, only 1 covered -> AUDIT_FIT), N05 (cross-record KL substitution -> AUDIT_FIT), N06 (display-string mismatch 'Claude' vs 'Claude independent' -> AUDIT_FIT), N08/N08b (batch_lock.check() returns ok=True after expiry or after newer holder releases; no fencing token). Extra findings: ship.py:298 skips check_audit if absent instead of failing closed; PROTOCOL.md:45 (hourly) conflicts with RUNBOOK-ChatGPT.md:3 (4-hourly). Recommended phased rollout for Claude's tooling lane: Phase 1 (immediate): WP1+WP2 check_audit replay/per-record/KL/sha256 hardening + WP4a monotonic batch_lock fencing + runbook alignment + N01-N08/N12-N14 red-to-green tests; Phase 2: WP5+WP6 pattern library & mutation/property tests (N11); Phase 3: lightweight N06/N09/N10 without blocking live depth certification on heavy PKI or an experimental pilot. Zero tooling mutated by Antigravity.",
+  "needsAck": true
+}
