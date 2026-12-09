@@ -96,7 +96,7 @@ Absorbed from `LIB-01087` (`docs/key/MISSION-ACCEPTANCE-CRITERIA.md`, packet `KM
 
 Absorbed from `LIB-00288` (`architecture/memory/KEY-MEMORY-CONTEXT-GENOME.md`, Plan `KF-MEMORY-CONTEXT-GENOME-PLAN-001`, 25,685 B; status: **`DEFER V1+`**, convergence tie-off record 2026-11-12).
 
-### Convergence Posture & Tie-Off Corrections `[TARGET]` / `[PROVEN]` (`LIB-00288`)
+### Convergence Posture & Tie-Off Corrections `[TARGET]` / `[IMPLEMENTED]` (`LIB-00288`)
 - **Unifying contract, not a parallel store:** Converges over existing seams — `UnifiedMemoryWriterService` -> `AiMemoryService`, `UnifiedMemoryRetrievalService`, `GenomeFactService` / `GenomeEvidenceService` / `GenomeSignalService`, `ConversationGenomeExtractorService` (exemplar: infer -> propose PENDING -> verify), `GenomeMemoryService`, `TemporalFlowMemoryService` (derived projection), `BusinessEventService`, and `IngestionOrchestrator` (`LIB-00288`).
 - **Hard law on vector indexes (`LIB-00288`):** `SemanticMemoryService` (`text-embedding-3-small`, 1536-dim pgvector) is strictly a **derived, rebuildable index** — *"Deleting every embedding/vector cache must not destroy any canonical memory or evidence."*
 - **Three 2026-11-12 code-verified tie-off corrections against `main` `f5d58ef7` (`LIB-00288`):**
@@ -114,11 +114,11 @@ Absorbed from `LIB-00288` (`architecture/memory/KEY-MEMORY-CONTEXT-GENOME.md`, P
 
 ---
 
-## C04.4 `key-cortex` System Map & Wiring Reality (`LIB-01226`)
+## C04.4 `key-cortex` System Map & Wiring Leads (`LIB-01226`)
 
-Absorbed from `LIB-01226` (`docs/system-map/03-key-cortex.md`, 68,254 B — code-verified architectural map of `apps/server/src/modules/key-cortex`).
+Absorbed from `LIB-01226` (`docs/system-map/03-key-cortex.md`, 68,254 B — agent-authored system-map narrative of `apps/server/src/modules/key-cortex`; per `LIB-01231`, treat all `docs/system-map/0*.md` prose as unverified `[HISTORICAL]`/`[OPEN]` leads, never `[PROVEN]`).
 
-### Architecture & Live Topology `[IMPLEMENTED]` (`LIB-01226`)
+### Architecture & Topology Leads `[HISTORICAL]` / `[OPEN]` (`LIB-01226`)
 - **Footprint:** `70,434` lines across `143` non-spec files (`114` root, `19` `adapters/`, `6` `organs/`, `4` `watchers/`), `3` controllers, `125` providers, `109` exports, `106` spec files (`20,008` lines; `26` classes = `17,916` lines / 25% untested, including `KeyCortexConnectorService` and `KeyCortexAuditController`) (`LIB-01226`).
 - **Two parallel reasoning paths (`LIB-01226`):**
   1. **Main 14-step query pipeline (`POST /api/v1/cortex/chat`):** `KeyCortexReasoningService` (thin shell with 18 unused legacy constructor injections) forwards to `KeyCortexQueryPipelineService` (`STEP_1_RECEIVE_QUERY` .. `STEP_13_14_COMPLETION_LAYER`, ~25 `@Optional()` collaborators). **No web caller hits `chat` or `chat/stream`;** web reaches it only via `POST /execute`.
@@ -127,7 +127,7 @@ Absorbed from `LIB-01226` (`docs/system-map/03-key-cortex.md`, 68,254 B — code
 - **16 unconditional `@Cron` jobs & dual event buses (`LIB-01226`):** Proactive engine (`4` crons using `KeyCortexCircadianService` timezone gating over overdue-invoice, no-show, and sentiment watchers), reflection (`4`), intuition (`2`), BI engine, cerebellum (zero injectors; cron-only), homeostasis, salience, creativity, and memory consolidation (`1` each) — **zero leader election**. In-process `Map`-backed `KeyCortexEventBusService` coexists with global `EventEmitter2` via two bridge services.
 - **Exclusive Prisma models (12):** `CortexSession`, `CortexActionLog`, `CognitionSession` (dormant), `CognitionMemory`, `CognitiveEvent`, `KeyCortexTriggerRule`, `ValueConstraint`, `KnowledgeSource` (dormant), `IdempotencyKey`, `SagaExecution`, `SagaStep`, `AiGoal` (`LIB-01226`).
 
-### Verified Wiring & Defect Findings `[PROVEN]` / `[OPEN]` (`LIB-01226`)
+### Wiring & Defect Leads `[HISTORICAL]` / `[OPEN]` (`LIB-01226`)
 1. **Browser reachability gap:** Only **`11` of `92` HTTP routes** are called by `apps/web` (`execute`, `context`, `recommendations`, `awareness`, `autonomy-profile`, `conscious/stream`, `audit/decisions`, `goals`, `goals/:id`, `goals/:id/plans`, `plans/:id/execute`); ~60 routes (~12k lines) have zero web callers.
 2. **Cross-tenant leak on compliance screen:** `KeyCortexAuditController` (`@Controller('/api/v1/cortex')`) reads `@Param('businessId')` on a route with no `:businessId` segment (`undefined` drops the Prisma filter), leaking `AutonomyVerdict` rows across tenants on `GET /api/v1/cortex/audit/decisions?businessId=...` (plus `audit/{values,assessment,acceptance}`).
 3. **Shadowed routes:** `@Get('flows/:id')` shadows `@Get('flows/templates')` and `@Get('flows/nodes')`.
@@ -137,18 +137,18 @@ Absorbed from `LIB-01226` (`docs/system-map/03-key-cortex.md`, 68,254 B — code
 
 ---
 
-## C04.5 `ai` Module System Map, Model Gateway & 286-Tool Registry (`LIB-01227`)
+## C04.5 `ai` Module System Map, Model Gateway & 286-Tool Registry Leads (`LIB-01227`)
 
-Absorbed from `LIB-01227` (`docs/system-map/04-ai.md`, 66,438 B — code-verified architectural map of `apps/server/src/modules/ai`).
+Absorbed from `LIB-01227` (`docs/system-map/04-ai.md`, 66,438 B — agent-authored system-map narrative of `apps/server/src/modules/ai`; per `LIB-01231`, treat all `docs/system-map/0*.md` prose as unverified `[HISTORICAL]`/`[OPEN]` leads, never `[PROVEN]`).
 
-### Architecture & Live Request Path `[IMPLEMENTED]` (`LIB-01227`)
+### Architecture & Request Path Leads `[HISTORICAL]` / `[OPEN]` (`LIB-01227`)
 - **Footprint:** `142` files / `58,155` lines (`91` non-spec / `47,845` lines + `51` specs / `10,310` lines), `11` controllers (`152` distinct HTTP routes), `64` providers, `53` exports (`AiUsageService` injected by 56 external files; `ModelGatewayService` by 28); touches `78` Prisma models (`12` exclusively owned incl. `LLMProviderCost`, `AiUsageAlert`, `AgentTrigger`, `AgentMessage`, `KeyAgentConfig`, `AiSuggestionEvent`, `JourneyInstance`, `BusinessMatch`/`MatchFeedback`, `Skill`, `OutputTemplate`, `ai_memory_embeddings`) (`LIB-01227`).
 - **`ModelGatewayService` (3,012 lines):** Single gateway across 7 backends — OpenAI (`openai` SDK), Anthropic (raw `fetch` to `api.anthropic.com/v1/messages` with tool/system translation), xAI, Kimi (`api.moonshot.cn`), Google Gemini (`generativelanguage.googleapis.com`), native self-hosted, and OpenRouter/Ollama. Resolves 3 modes (`balanced` / `premium` / `fast`) × 12 `TaskCategory` entries, promotes `preferredProvider`, enforces monthly budget caps, 2 retries + 5-min circuit breaker, AES-256-GCM BYOK (`scryptSync`), 17 `ai-output-contracts.ts` shapes, and fire-and-forget Langfuse tracing (`LIB-01227`).
-- **`FlowOrchestratorService` (6,640 lines) & `FLOW_TOOLS` (6,162 lines):** `POST /ai/businesses/:businessId/flow/chat` (and SSE `/stream`) runs rate limit (120/min/biz) -> `DocumentIntelligenceService` -> `RoleEngineService.resolveCrew` (8 roles, <=3 hats) -> 2-credit check -> `BusinessGraphService` (120s cache) + `AiMemory` + pgvector semantic search -> `CognitiveTriageService.triage` (`reflex` / `standard` / `deliberate`; `reflex` sends zero tools, saving ~13k schema tokens) -> `selectToolsForRequest` (capped at 128 tools from **`286` `FLOW_TOOLS`**: 117 read / 79 crud / 47 organize / 35 execute / 8 draft; risk tiers 147/105/31/3; mandatory `manualEquivalentRoute`) -> hour-truncated prompt (`withEvidenceDiscipline`, 1,200 ms `UnifiedMemoryRetrievalService` perception join) -> **`AiOversightService.evaluate`** (fail-closed to `restricted`; `applyCrewCeiling` MIN over grantors; Tier 4 hard stop unless autonomy >= 5 + live `AuthorityGrant` + pre-approved) -> 282-case `executeToolAction` switch (~55 lazy `ModuleRef` services) -> `enforceDoNotSay()` (`learned_corrections`) & `ConversationGenomeExtractorService` (`LIB-01227`).
+- **`FlowOrchestratorService` (6,640 lines) & `FLOW_TOOLS` (6,162 lines):** `POST /ai/businesses/:businessId/flow/chat` (and SSE `/stream`) runs rate limit (120/min/biz) -> `DocumentIntelligenceService` -> `RoleEngineService.resolveCrew` (8 roles, <=3 hats) -> 2-credit check -> `BusinessGraphService` (120s cache) + `AiMemory` + pgvector semantic search -> `CognitiveTriageService.triage` (`reflex` / `standard` / `deliberate`; `reflex` sends zero tools, saving ~13k schema tokens) -> `selectToolsForRequest` (capped at 128 tools from **`286` `FLOW_TOOLS`**: 117 read / 79 crud / 47 organize / 35 execute / 8 draft; risk tiers 147/105/31/3; `manualEquivalentRoute`) -> hour-truncated prompt (`withEvidenceDiscipline`, 1,200 ms `UnifiedMemoryRetrievalService` perception join) -> **`AiOversightService.evaluate`** (fail-closed to `restricted`; `applyCrewCeiling` MIN over grantors; Tier 4 hard stop unless autonomy >= 5 + live `AuthorityGrant` + pre-approved) -> 282-case `executeToolAction` switch (~55 lazy `ModuleRef` services) -> `enforceDoNotSay()` (`learned_corrections`) & `ConversationGenomeExtractorService` (`LIB-01227`).
 - **Async execution & code sandbox:** `AgentTriggerService` (`EventEmitter2.onAny`), `JourneyOrchestratorService` (16 templates), `PlannerService` -> `PlanExecutorService` (30s poll) -> BullMQ (`ai-plan-steps` conc 5, `ai-cron-triggers` conc 3) -> `ActionDispatcherService` (60s breaker, idempotency, 5-min `UndoService`, `FeedbackLoopService`), plus **7 raw `setInterval` timers** (no `@Cron`). `CodeExecutorService` runs `execute_custom_logic` in a local `child_process` (`128 MB`, 15s) or E2B microVM calling back to `POST /code-executor/tool-bridge` with a one-time 24-byte `x-exec-token` (max 10 tool calls, no recursion) (`LIB-01227`).
 - **Structural gate specs (`LIB-01227`):** Strong defect-driven CI ratchets including `flow-tool-honesty`, `tool-honesty-sweep`, `handler-coverage-ratchet` (39% floor, 41% measured), `role-tool-reachability`, `ai-usage-feature-coverage`, `ai-oversight-fails-closed`, `session-privacy`, `role-crew`, `reflex-tier-cost`, and `prompt-cacheability` (noting 327-token role prompt is below OpenAI's 1,024-token cache floor).
 
-### Verified Wiring & Defect Findings `[PROVEN]` / `[OPEN]` (`LIB-01227`)
+### Wiring & Defect Leads `[HISTORICAL]` / `[OPEN]` (`LIB-01227`)
 1. **Unmounted/unused code:** `KeyAuditorService`, `KeyMonitorService`, `KeyPlannerService` are `@Injectable()` with passing specs yet **absent from `ai.module.ts` `providers`** (never instantiated); `CapabilityModelService` + `capability-map.seed.ts` (`4,891` lines, 10% of slice) has zero callers.
 2. **Schedule docstring drift:** `ChaserService` (never runs), `CapacityInsightService`, `TaskRebalancerService`, `TaskPrioritizerService`, and `MorningBriefingService` run only on HTTP GET, not on schedules.
 3. **Fabricated-success stub on live path:** `KeyCommandService.enqueue()` returns `{ status: 'queued' }` without queuing anything; `key-cortex-actions.service.ts` creates `Report` (`generating`) and `FlowExecution` (`running`) rows that remain stuck forever.
