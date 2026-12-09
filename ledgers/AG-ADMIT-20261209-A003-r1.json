@@ -1,0 +1,100 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A003-r1",
+  "ledgerSequence": "A003",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T07:13:10Z",
+  "authority": "D1 two-key; D6 re-admission + LC-D19f + LC-D22a; PROTOCOL v2.5 sections 4, 6, 11, 15, 18; Claude is author of D001-r10; Antigravity non-author PASS holds second key for breadth readmission and depthCertified",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "8280e50f977a210be0c03736eb0b82d8ee845d2ee8c1694483deefd13b30f5b8",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "31-1121.00"
+  ],
+  "admitted": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D001-r10",
+      "authorPayloadFile": "CL-ONET-20261209-D001-r10.json",
+      "authorPayloadSha256": "716a1bfee969bb6afcf28405f2635cb49b46a79af4fc96b07661507f72df9c15",
+      "authorPayloadDriveFileId": "14mS4Ip39xk2HfTGrnoMJk7V9O0OpUz3F",
+      "readmission": {
+        "reversedIn": "CG-REVERSAL-20261209-A009-r1",
+        "authority": "D6; LC-D19f"
+      },
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D001-r10-receipt.json",
+          "sha256": "78a7433421b03f8f835492c33a07c3459ed50c6eceacc3fbbc991318b0bc0947",
+          "driveFileId": "1VOcD8-D1EUNJ1w0CBZqeQjyIQW75Whzh",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r10.json",
+          "reviewSha256": "03219398b42031fdcdc80d763ccf5e3e68105a684458349c7b5bd3fe46ad77e3",
+          "reviewDriveFileId": "1WNCOiy-MrA42ky3rCha9Qm9GM_U3fAVt",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r10-receipt.json",
+          "sha256": "8280e50f977a210be0c03736eb0b82d8ee845d2ee8c1694483deefd13b30f5b8",
+          "receiptDriveFileId": "1TT2eSaRFOURI9ZZNo5ywd7m_JTnf0Uqo",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "HEALTHCARE_LEGAL_OR_SAFETY_CRITICAL",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.10 model not employer-validated."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D001-r10",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "192/192",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r10.json",
+          "reviewSha256": "03219398b42031fdcdc80d763ccf5e3e68105a684458349c7b5bd3fe46ad77e3",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r10-receipt.json",
+          "sha256": "8280e50f977a210be0c03736eb0b82d8ee845d2ee8c1694483deefd13b30f5b8"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 1,
+    "onet": 1,
+    "global": 0,
+    "depthCertified": 1,
+    "reversed": 0,
+    "netChange": 1
+  },
+  "baseline": {
+    "before": {
+      "combined": 699,
+      "depthCertified": 0,
+      "source": "state/ATLAS-STATE.json after CG-REVERSAL-20261209-A009-r1"
+    },
+    "after": {
+      "combined": 700,
+      "depthCertified": 1
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D9 11.2: 31-1121.00 (100% healthcare/safety-critical) queued for third-worker audit by ChatGPT.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}

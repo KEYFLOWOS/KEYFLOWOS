@@ -19,7 +19,8 @@
   "CG-ADMIT-20261208-A008-r1.json",
   "CL-ADMIT-20261208-A010-r1.json",
   "AG-ADMIT-20261209-A002-r1.json",
-  "CG-REVERSAL-20261209-A009-r1.json"
+  "CG-REVERSAL-20261209-A009-r1.json",
+  "AG-ADMIT-20261209-A003-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -179,27 +180,27 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 565,
-  "onet": 106,
+  "total": 566,
+  "onet": 107,
   "global": 459
  },
  "v1": {
-  "covered": 699,
+  "covered": 700,
   "denominator": 2211,
-  "percent": 31.6147
+  "percent": 31.6599
  },
  "v2_withPairedNames": {
-  "covered": 807,
+  "covered": 808,
   "denominator": 2666,
-  "percent": 30.2701,
+  "percent": 30.3076,
   "pairedNamesCovered": 108,
   "pairedNamesPending": 347
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 0,
+  "covered": 1,
   "denominator": 2211,
-  "percent": 0.0,
+  "percent": 0.0452,
   "admittedDepthPending": 699,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
@@ -345,6 +346,14 @@
    "admitted": 0,
    "reversed": 3,
    "declaredAfter": null
+  },
+  {
+   "file": "AG-ADMIT-20261209-A003-r1.json",
+   "before": 699,
+   "after": 700,
+   "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 700
   }
  ],
  "admittedIds": [
@@ -365,6 +374,7 @@
   "15-2051.00",
   "15-2051.01",
   "29-2072.00",
+  "31-1121.00",
   "31-9092.00",
   "51-8091.00",
   "51-8092.00",
@@ -1024,7 +1034,9 @@
   "PW-DISC-fae5100be105159c",
   "PW-DISC-fd98440677c27180"
  ],
- "depthCertifiedIds": [],
+ "depthCertifiedIds": [
+  "31-1121.00"
+ ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
   "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
