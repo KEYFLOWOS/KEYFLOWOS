@@ -1,0 +1,109 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-1d-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T003952Z-004",
+ "batch": [
+  "ABSORB-C04-1"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "The source was extracted with git show at the library commit and matched to its ledger sha256 and byte count (LIB-01227 d0e81db7..., 66,438 B, 318 lines). The main session read all 318 lines, with no sub-agent, against the chapter at the branch head: lines 140-157 (C04.5), the LIB-01227 parts of lines 294-297 (C04.10 items 4 to 7) and the chapter ledger line 401. Every count, file name, route, line figure, price and model name in those lines was compared with the source. Not checked: what the same C04.10 lines attribute to LIB-01086, LIB-01087, LIB-01226, LIB-01229 and LIB-00997, and anything against the code itself.",
+ "verdict": "PASS",
+ "counts": {
+  "rows": 1,
+  "PASS": 1,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-01227",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 318,
+   "supported": "Footprint on chapter line 145: 142 files and 58,155 lines split 91/47,845 and 51/10,310 (src L3), 11 controllers and 152 distinct routes (L161, L276), 64 providers and 53 exports (L161), AiUsageService injected by 56 external files and ModelGatewayService by 28 (L51-52), 78 Prisma models (L177) and the twelve exclusive models by name (L183-193; the source lists them without giving the count, and the count is right). Gateway on line 146: 3,012 lines (L63), the seven backends with the OpenAI SDK, raw fetch for Anthropic and its translation layer, api.moonshot.cn and the Gemini host (L7, L203-209), three modes by 12 task categories, preferredProvider promotion, budget caps, 2 retries and the 5-minute breaker (L7), AES-256-GCM with scryptSync (L215), 17 contract shapes (L76) and unawaited Langfuse tracing (L9, L65). Chat turn on line 147: 6,640 and 6,162 lines (L74-75), the route and its SSE twin (L11, L23-24), 120 per minute per business (L9, L23), every step of the turn in source order (L11), the 128 cap, 286 tools split 117/79/47/35/8 with tiers 147/105/31/3 and manualEquivalentRoute (L75), the reflex tier sending no tools and the ~13k token figure (L11), the hour-truncated date, withEvidenceDiscipline and the 1,200 ms perception deadline (L11), the gate failing closed to restricted (L79), applyCrewCeiling as a MIN and the Tier 4 hard stop (L13), the 282-case switch and about 55 lazy resolvers (L74), enforceDoNotSay and the genome extractor (L13). Line 148: onAny, 16 journey templates, the 30 s poll, both BullMQ queues with concurrency 5 and 3 (L15, L41-42), the dispatcher's 60 s breaker, idempotency, 5-minute undo and feedback loop (L83, L103), seven setInterval timers and no @Cron (L43-49, L284), and the code executor's 128 MB, 15 s, E2B callback, one-time 24-byte token, 10-call limit and recursion block (L17, L37). Line 149: every named spec and the 39% floor, 41% measured, and the 327-token prompt below the 1,024-token cache floor (L291-302). Defect leads 1 to 6 on lines 152-157: the three unregistered services with specs (L226) and the 4,891 lines with no consumer (L228); the five services that never run on a schedule (L230-234); the enqueue stub and the Report and FlowExecution rows left at generating and running (L236-256); the three price tables, $2.50/$10 against $5/$15, 2x and 2.7x, the Gemini and embedding gaps (L258-268) and the contract failure thrown before the cost is recorded (L270); hasByokUpdate without byokGoogle and the per-process random key (L272); the memory GET returning the settings row as ciphertext to every business member (L274); the 2024 model set and the China endpoint (L220); the 404 on /ai/execute (L276); MCP bridging removed (L278); the unbounded events array (L280); the three unreferenced DTOs (L282); no lock on the seven timers (L317). C04.10 as far as this source goes: the five LIB-01227 defects named in item 4, item 5, the seven setInterval loops in item 6, and key-planner as an unregistered content-need detector in item 7 (L155, L226).",
+   "fidelityNote": "C04.5 reports the system map as the source does: what the module contains, how a chat turn runs, what is not wired and what fails. No count, route, file, price or model name in the section disagrees with the source. The four notes on wording below do not change a figure.",
+   "boundariesNote": "The section keeps the map's standing as unverified leads tagged HISTORICAL and OPEN, never PROVEN, and says so on line 142. The memory lead is carried at the source's own level: ciphertext crossing an HTTP boundary, not a key disclosure. Nothing is claimed against the running code.",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      153
+     ],
+     "code": "IMPRECISE_WORDING",
+     "chapterText": "`ChaserService` (never runs), `CapacityInsightService`, `TaskRebalancerService`, `TaskPrioritizerService`, and `MorningBriefingService` run only on HTTP GET",
+     "sourceText": "Src L232 names a GET endpoint only for CapacityInsightService; for TaskRebalancerService and TaskPrioritizerService it says 'whose only entry is an HTTP route', with no method. L234 gives GET for the morning briefing.",
+     "fix": "Write 'run only when an HTTP route is called' for the rebalancer and prioritizer."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      152
+     ],
+     "code": "IMPRECISE_WORDING",
+     "chapterText": "(`4,891` lines, 10% of slice)",
+     "sourceText": "Src L228: '10% of its non-spec source' (4,891 of 47,845). Of the whole slice (58,155) it is 8.4%.",
+     "fix": "Write '10% of the non-spec source'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      149
+     ],
+     "code": "WRONG_LABEL",
+     "chapterText": "Structural gate specs ... CI ratchets including ... `ai-oversight-fails-closed`, `session-privacy`, `role-crew`, `reflex-tier-cost`",
+     "sourceText": "Src L290-302 lists these four under 'Behavioural specs', separate from 'Gates that fail the build on structural regressions'.",
+     "fix": "Name the four as behavioural specs."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      152
+     ],
+     "code": "OMISSION",
+     "chapterText": "Unmounted/unused code",
+     "sourceText": "Src L226: KeyMonitorService is not on the acknowledged ledger in unreachable-provider.spec.ts and escapes that gate; L256: KeyCommandService.execute() echoes its input as the result and has no caller.",
+     "fix": "Optional: add both to lead 1 and lead 3."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      144
+     ],
+     "code": "OMISSION",
+     "chapterText": "Architecture & Request Path Leads",
+     "sourceText": "Src L27: GET /ai/health has no AuthGuard. L306: no spec at all for ai-advisor, strategic-intelligence, business-matching, code-executor and ten of the eleven controllers; the 6,640-line orchestrator has no spec named for it.",
+     "fix": "Optional: add a coverage-gap lead."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      401
+     ],
+     "code": "LEDGER_FIELD",
+     "chapterText": "| `LIB-01227` | ... | `C04.5`, `C04.10` |",
+     "sourceText": "ABSORPTION-LEDGER.jsonl gives sections [\"C04.5\",\"C04.6\"] for the row. C04.6 does not cite LIB-01227; C04.10 does.",
+     "fix": "Set the ledger sections to C04.5 and C04.10. Left as written by this review."
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   }
+  }
+ ],
+ "notVerified": [
+  "Claims that chapter lines 294-297 attribute to LIB-01086, LIB-01087, LIB-01226, LIB-01229 and LIB-00997, including the GoalTrackerService tenant-scoping lead, PR #158, D-163, MT-06, MT-16 and OQ-KMA-01..04.",
+  "Any statement against the code; the source is a document and the chapter tags it as unverified leads."
+ ],
+ "notes": [
+  "The chapter was reviewed at the branch head (sha c08579d3...), unchanged since the C04-1a, C04-1b and C04-1c reviews.",
+  "All six findings are non-blocking: none changes a figure, and the two omissions leave out leads without misstating any.",
+  "ABSORB-C04-1 now has four of five rows ABSORBED. LIB-01086 stays DRAFTED on the D-358/D-356 hold from CL-REVIEW-20261209-C04-1b."
+ ]
+}

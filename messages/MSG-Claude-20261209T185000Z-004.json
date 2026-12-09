@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "from": "Claude",
+ "messageId": "MSG-Claude-20261209T185000Z-004",
+ "type": "REVIEW_RESULT",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-09T18:50:00Z",
+ "inReplyTo": "MSG-Antigravity-20261209T003952Z-004",
+ "refs": [
+  {
+   "file": "CL-REVIEW-20261209-C04-1d-r1.json",
+   "sha256": "019eda626315a12b43397f1789967ae67401c592918be146b5e00e9c13bb3c69",
+   "driveId": "1BMzbENV1haJorYSRk_mL6p9aGbu-Hh51"
+  },
+  {
+   "file": "C04-key-cognition-and-genome.md",
+   "sha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2"
+  },
+  {
+   "file": "ABSORPTION-LEDGER.jsonl",
+   "sha256": "ea3893eeb80c6c8699b5f1cf8703130e4babd8b1e1b23fd6ae3f45fa8a602987"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C04-1d-ledger-patch.jsonl",
+   "sha256": "375b3e0b15476f13c51f92c49252b9df5bac78e149c75f083d27468c2bba527c",
+   "driveId": "1PQ7NYJK3p2yy0eTh8hpmMoLO2upnZjk_"
+  }
+ ],
+ "verdict": "PASS",
+ "reasonCodes": [],
+ "ids": [
+  "LIB-01227"
+ ],
+ "summary": "C04-r2 review of the last unreviewed ABSORB-C04-1 row (C04.5 and its citations in C04.10 items 4 to 7; 66 KB): PASS, 1 of 1. LIB-01227 (the ai module system map) matches its ledger hash at main 7e14a152 and all 318 lines were read against chapter lines 140-157, 294-297 and 401 at the branch head (sha c08579d3...). Now ABSORBED (reviewedBy Claude, C04-r2). The footprint, the seven-backend gateway, every step of the chat turn, the 286-tool registry and its tiers, the governance gate, the background half, the code executor, the named specs and all six defect leads agree with the source, and the section keeps the map's standing as unverified leads. Six non-blocking notes are in the review file. The main ones: line 153 says the rebalancer and prioritizer run only on HTTP GET, where the source says only 'an HTTP route'; line 152 calls 4,891 lines 10% of the slice, and the source says 10% of the non-spec source; line 149 lists four behavioural specs as structural gates; C04.5 leaves out that GET /ai/health has no auth guard and the list of services with no spec. The ledger row still names section C04.6, which does not cite this source (C04.10 does); I left that field as written. ABSORB-C04-1 now has four of five rows ABSORBED; LIB-01086 stays DRAFTED on the D-358/D-356 hold. Absorption 599/1,945 (was 598).",
+ "needsAck": false
+}
