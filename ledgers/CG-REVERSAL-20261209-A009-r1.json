@@ -1,0 +1,136 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261209-A009-r1",
+  "ledgerSequence": "A009",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T01:07:12Z",
+  "authority": "PROTOCOL v2.5 section 11.2 D9 third-worker quarantine; LC-D14/D15. Audit disagreement with AG-A002; no owner decision made.",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "ee2f7c98a1c6acd8e3a0bbc2bbd0c18f24fa1ba4dea0d914ec610b2534655875",
+  "auditFile": "CG-REVIEW-20261209T001034Z-DEPTH-D001-D003.json",
+  "auditSha256": "7973fc635b8c8a82fc9d7ba456debc6d67542830e41968b069aefe4e0b9e94c6",
+  "auditDriveId": "1BOhKKPYKMJOOg8MnKQKyTp5z_gTiAE6i",
+  "originalLedger": "AG-ADMIT-20261209-A002-r1.json",
+  "originalLedgerSha256": "aaca4129918cafd1ad2806f24bd88a27bfe6c6bdcfe9740111087f1d175a432f",
+  "originalLedgerReceiptSha256": "5aab679d9ebf501de04d520cf8e76f0151186553509dfc465193a0407e36a71b",
+  "exactIdList": [
+    "31-1121.00",
+    "49-9098.00",
+    "43-4051.00"
+  ],
+  "exactIdCount": 3,
+  "reversed": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "reason": "QUARANTINE",
+      "defect": "D4_UNENFORCED_SAFETY_OR_AUTHORITY_GUARD; D9_NEGATIVE_CONTROL_ACCEPTED",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "a29ca221a48f25caca70a893e7d3c49db76c01453afd9ba9b1580beecece0cdc",
+      "authorPayloadFile": "CL-ONET-20261208-D001-r1.json",
+      "auditFinding": "Narrative TT note keeps nurse accountable until scope confirmed, but OP06 actually sets meds.given=true, and OP03/06/08/09/10/11/12/13/14/15 never require consent=true or safe arrival. OP07 cannot represent client refusal when directionOnFile=true. Out-of-range S2 continues to medication without a documented nurse decision. All three adversarial fixtures passed.",
+      "reproducedNegativeControls": [
+        {
+          "id": "NC-CONSENT-FALSE",
+          "unexpectedAccept": true,
+          "description": "All routine care including oral medication closes with consent false."
+        },
+        {
+          "id": "NC-FALSE-MED-ATTESTATION",
+          "unexpectedAccept": true,
+          "description": "False acknowledgement and false medication entry still count as attestation."
+        },
+        {
+          "id": "NC-MED-WITHOUT-ESCALATION",
+          "unexpectedAccept": true,
+          "description": "Out-of-range vitals do not block oral medication; no nurse alert or clearance required."
+        }
+      ],
+      "repair": [
+        "Encode identity, valid consent, home safety and current care-plan authority as preconditions before human care. Add explicit decline/unsafe stop.",
+        "Separate reminder/witness from administration; require jurisdiction-specific scope, verified active direction, client acceptance, medication-specific checks, nurse escalation clearance when abnormal, and signed attestation bound to actor, visit, medication and revision.",
+        "Add consent declined, refusal despite valid direction, nurse not reached, invalid attestation and urgent escalation negative scenarios. Assert zero prohibited side effects."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A002-r1.json"
+    },
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "reason": "QUARANTINE",
+      "defect": "D4_UNENFORCED_SAFETY_OR_AUTHORITY_GUARD; D9_NEGATIVE_CONTROL_ACCEPTED",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "4a09d05c1e930ceb6ea04aab1ebd5e175171fc2703ddbd0b0744a5401629919c",
+      "authorPayloadFile": "CL-ONET-20261208-D002-r1.json",
+      "auditFinding": "OP05 checks isolation and OP06 stops unsafe arrival. But OP13 narrative releases lockout and energizes, while postconditions retain safety.isolated=true. OP14 transitions to REWORK with stale evidence. Existing S4 then allows OP08 disassembly with no new isolation. OP12 lacks executable licensed supervision and zero-energy verification; both false-attestation and stale-lockout fixtures passed. OP19 lead sign-off has no attestation/actor-binding.",
+      "reproducedNegativeControls": [
+        {
+          "id": "NC-STALE-LOCKOUT",
+          "unexpectedAccept": true,
+          "description": "OP13 describes re-energization but leaves isolation true; existing rework OP08 executes without fresh OP05 or zero-energy evidence."
+        },
+        {
+          "id": "NC-FALSE-LICENSED-SUPERVISION",
+          "unexpectedAccept": true,
+          "description": "False connection checklist/lead confirmation accepted; no machine-readable licence or circuit-dead guard."
+        }
+      ],
+      "repair": [
+        "Invalidate isolation on energization; introduce energyState and lockoutEpoch; require new authorized isolation + zero-energy verification and timestamped evidence for all intrusive work after test/defect.",
+        "Make qualified lead approval, permit status, circuit proved dead, applicable scope and tool condition executable predicates; reject missing, false, expired or mismatched attestations.",
+        "Add negative scenarios: rework without fresh isolation, failed hot-work permit, unqualified actor, invalid electrical confirmation, sign-off by helper. Require no physical side effects in rejected sequences."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A002-r1.json"
+    },
+    {
+      "id": "43-4051.00",
+      "title": "Customer Service Representatives",
+      "reason": "QUARANTINE",
+      "defect": "D4_UNENFORCED_SAFETY_OR_AUTHORITY_GUARD; D9_NEGATIVE_CONTROL_ACCEPTED",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "2924ef3e746b67ac0fdff31cc1ced6a6ee14c32a17789b3301a2ccf26ea383ba",
+      "authorPayloadFile": "CL-ONET-20261209-D003-r1.json",
+      "auditFinding": "OP03 merges public info and order acceptance. OP07/08 read sensitive invoice/insurance facts before identity authorization. OP10 remedy is arbitrary input and approval limit is prose only. OP16 permits CLOSED without OP14 verification or OP15 notification. Negative controls show unverified records access, unconstrained refund and closure skipping verification accepted.",
+      "reproducedNegativeControls": [
+        {
+          "id": "NC-CLOSE-WITHOUT-VERIFY-NOTIFY",
+          "unexpectedAccept": true,
+          "description": "Case closes after refund without checking that the remedy took effect or notifying customer."
+        },
+        {
+          "id": "NC-UNVERIFIED-ACCOUNT-DOCUMENTS",
+          "unexpectedAccept": true,
+          "description": "Unverified caller can drive invoice and insurance coverage access before OP09 identity gate."
+        },
+        {
+          "id": "NC-REFUND-WITHOUT-LIMIT",
+          "unexpectedAccept": true,
+          "description": "Refund amount is an unconstrained string; no approval/limit check is executable."
+        }
+      ],
+      "repair": [
+        "Split public information from protected order/account workflows; require verified customer, tenant/role and request scope before reading invoices, coverage or modifying an account.",
+        "Separate charge calculation, approval, payment attempt, receipt/settlement, refund request, refund approval, payment provider effect and reconciliation. Require typed amount/currency, policy limit and exact authorized actor/revision.",
+        "Require verified external effect and customer notice or an explicitly recorded exception for closure; referred cases remain tracked until accepted handoff. Add negative controls for unverified request, unauthorized refund, unknown external effect, replayed charge and skipped notification."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A002-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 3,
+    "depthCertificationRemovedOnReplay": 3
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "c7ed193c736e379c187ef915c314a068a5442acc",
+    "breadth": 702,
+    "depth": 3,
+    "v2": 810
+  },
+  "mirrorRequest": "Claude or Antigravity: append exact ledger once; replay, CI and publish resulting state. Restore only through D6 adjudication on repaired exact revision. No claim of replay before it occurs.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  }
+}
