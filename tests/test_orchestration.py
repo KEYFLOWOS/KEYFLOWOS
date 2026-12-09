@@ -406,6 +406,20 @@ def t_v24(d):
     return rc != 0 and "recipient 'a stranger' not in" in out and x["rejectClass"] == "GUARD" and y["rejectedAt"] is None, "recipient and unassigned approver rejected"
 
 
+@case("Engine v2.5: sign-off by someone other than this case's own client, and a timeout claimed before it elapsed, are rejected")
+def t_v25(d):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sr", os.path.join(d, "tools", "scenario_run.py")); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+    ops = [{"id": "ALERT", "actor": "KEY", "post": [{"path": "alert.sentAt", "set": "$param.now"}]},
+           {"id": "ESC", "actor": "aide", "guards": [{"param": "now", "ge": {"$add": [{"$path": "alert.sentAt"}, 20]}}], "post": [{"path": "esc", "set": True}],
+            "humanAttestation": {"evidence": [{"key": "client_ok", "role": "client", "signer": {"$path": "visit.clientId"}}]}}]
+    act = {"a": {"role": "aide"}, "c1": {"role": "client"}, "c2": {"role": "client"}}
+    run_ = lambda t, signer: sr.execute({"depth": {"operations": ops}}, {"initialState": {"visit": {"clientId": "c1"}}, "actors": act, "events": [
+        {"op": "ALERT", "at": 5}, {"op": "ESC", "by": "a", "at": t, "attestation": {"client_ok": {"by": signer, "value": True, "bind": {}}}}]})
+    early, other, good = run_(15, "c1"), run_(30, "c2"), run_(30, "c1")
+    return early["rejectClass"] == "GUARD" and other["rejectClass"] == "ATTEST" and good["rejectedAt"] is None, f"{early['why'][:50]} | {other['why'][:60]}"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))

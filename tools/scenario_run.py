@@ -19,6 +19,8 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
               re-entry, e.g. a re-test only after rework); results are never silently overwritten.
               (v2.3) a human act (act MANUAL or APPROVE_THEN_EXECUTE, actor not KEY/software) must name its person.
   COMM        only communication-verb ops may emit a message; (v2.4) op.recipients (list or {"$path"}) limits to whom.
+  (v2.5) event.at (minutes, non-decreasing) gives "$now" for timeouts ("$now>=@alert.sentAt+20" via $add);
+  an evidence item may name "signer" (a value or {"$path"}) so only this case's own person can sign.
   (v2.4) "$approver" is the approving person, so guards can require the approver to be assigned or on duty.
 Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
 {"$param": n} or {"$sub": [x, y]} / {"$add": [x, y]} (headroom: amount <= limit - spent); the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
@@ -37,7 +39,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.4"
+ENGINE = "kwm-engine-v2.5"
 
 
 class Reject(Exception):
@@ -152,8 +154,8 @@ def check_event(op, ev, state, actors, done=None):
             raise Reject("ACTOR", f"{op['id']} actor {by} lacks qualifications {lack}")
     spec = op.get("params") or {}
     params = ev.get("params") or {}
-    if "actor" in spec or "approver" in spec:
-        raise Reject("PARAM", f"{op['id']} 'actor' and 'approver' are reserved")
+    if {"actor", "approver", "now"} & set(spec):
+        raise Reject("PARAM", f"{op['id']} 'actor', 'approver' and 'now' are reserved")
     for k, v in params.items():
         if k not in spec:
             raise Reject("PARAM", f"{op['id']} undeclared param {k}")
@@ -163,6 +165,8 @@ def check_event(op, ev, state, actors, done=None):
         if k not in params and not s.get("optional"):
             raise Reject("PARAM", f"{op['id']} missing param {k}")
     params = dict(params)
+    if "at" in ev:
+        params["now"] = ev["at"]  # $now: event time in minutes from the case start (v2.5 clock)
     if isinstance(ev.get("approval"), dict) and ev["approval"].get("by") is not None:
         params["approver"] = ev["approval"]["by"]  # $approver: guards can require the approver to be assigned (e.g. the job's own lead)
     if by is not None:
@@ -189,6 +193,10 @@ def check_event(op, ev, state, actors, done=None):
             lackq = [q for q in need_q if q not in (who.get("qualifications") or [])]
             if lackq:
                 raise Reject("ATTEST", f"{op['id']} attestation {key} signer {x.get('by')} lacks qualifications {lackq}")
+            if isinstance(item, dict) and item.get("signer") is not None:
+                must = resolve(item["signer"], state, params)
+                if x.get("by") != must:
+                    raise Reject("ATTEST", f"{op['id']} attestation {key} must be signed by {must!r} (this case's own person), got {x.get('by')!r}")
             if x.get("value") is not True:
                 raise Reject("ATTEST", f"{op['id']} attestation {key} value is {x.get('value')!r}, not true")
             for p in ha.get("bind") or []:
@@ -269,6 +277,10 @@ def execute(record, sc):
     for i, ev in enumerate(sc.get("events") or []):
         op = ops.get(ev.get("op"))
         try:
+            if "at" in ev:
+                if not isinstance(ev["at"], (int, float)) or isinstance(ev["at"], bool) or ev["at"] < out.get("_clock", 0):
+                    raise Reject("PARAM", f"event time {ev.get('at')!r} is not a number moving forward")
+                out["_clock"] = ev["at"]
             if not op:
                 raise Reject("UNKNOWN_OP", f"unknown operation {ev.get('op')}")
             params = check_event(op, ev, state, actors, done)

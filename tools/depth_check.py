@@ -167,7 +167,7 @@ def check_record(r, journeys):
             v = c.get("set", c.get("add", c.get("append")))
             if isinstance(v, str) and v.startswith("$param."):
                 used.add(v[7:])
-        for u in sorted(used - set(spec) - {"actor", "approver"}):
+        for u in sorted(used - set(spec) - {"actor", "approver", "now"}):
             e.append(f"{oid} D4_PARAM_UNDECLARED {oi}:{u}")
         for k, sp in spec.items():
             if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):

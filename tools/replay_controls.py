@@ -51,7 +51,8 @@ for c in ctl:
                         ev["params"].pop(k)
                 role = o["actor"]
                 pid = next((p for p, a in actors.items() if a.get("role") == role and set(o.get("qualifications") or []) <= set(a.get("qualifications") or [])), None)
-                if pid and (o.get("humanAttestation") or o.get("qualifications")):
+                human = not str(o.get("actor", "")).startswith("KEY") and (o.get("automation") or {}).get("act") in ("MANUAL", "APPROVE_THEN_EXECUTE")
+                if pid and (o.get("humanAttestation") or o.get("qualifications") or human):
                     if not ev.get("by"):  # keep an attacker-chosen person; fill only when the fixture names none
                         ev["by"] = pid
                     pid = ev["by"]

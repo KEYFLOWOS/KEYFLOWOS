@@ -26,6 +26,8 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
   Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Engine v2.5: attestSigner {evidenceKey: "@case.clientId"} so only this case's own person signs; attestQuals
+  {evidenceKey: [quals]}; event tuples may set "at" via the 6th item (minutes) and guards use "$now".
   Engine v2.4: "$approver" in guards ("$approver=@job.lead"); recipients {op: [names] | "@state.path"} bounds whom an
   automatic message may reach (D4_RECIPIENTS_UNBOUNDED otherwise).
   Engine v2.3: every human act names its person (the kit fills it); an op runs once per case unless listed in
@@ -153,9 +155,11 @@ def v2_scenarios(rec, spec):
     def build(sc_id, init, evs, mut=None, k=None):
         events = []
         for i, e in enumerate(evs):
-            op, params, att, msg, by = (list(e) + [None] * 5)[:5]
+            op, params, att, msg, by, at = (list(e) + [None] * 6)[:6]
             o = ops[op]
             ev = {"op": op}
+            if at is not None:
+                ev["at"] = at
             human = not str(o["actor"]).startswith("KEY") and (o.get("automation") or {}).get("act") in ("MANUAL", "APPROVE_THEN_EXECUTE")
             who = by or ((o.get("humanAttestation") or o.get("qualifications") or human) and by_role.get(o["actor"]))
             if who:
@@ -257,7 +261,18 @@ def build_record(D, spec):
         if att:
             b = spec.get("bind") or []
             b = b.get(oid, []) if isinstance(b, dict) else b
-            x["humanAttestation"] = {"evidence": [a if a not in (spec.get("attestRoles") or {}) else {"key": a, "role": spec["attestRoles"][a]} for a in att]}
+            def ev_item(a):
+                it = {"key": a}
+                if a in (spec.get("attestRoles") or {}):
+                    it["role"] = spec["attestRoles"][a]
+                sg = (spec.get("attestSigner") or {}).get(a)
+                if sg is not None:
+                    it["signer"] = {"$path": sg[1:]} if isinstance(sg, str) and sg.startswith("@") else sg
+                aq = (spec.get("attestQuals") or {}).get(a)
+                if aq is not None:
+                    it["qualifications"] = aq
+                return a if list(it) == ["key"] else it
+            x["humanAttestation"] = {"evidence": [ev_item(a) for a in att]}
             if b:
                 x["humanAttestation"]["bind"] = b
         if oid in (spec.get("quals") or {}):
@@ -278,7 +293,7 @@ def build_record(D, spec):
             x["approverRoles"] = spec["approvers"][oid]
         if oid in (spec.get("approverQuals") or {}):
             x["approverQualifications"] = spec["approverQuals"][oid]
-        used = {c[7:] for c in [p_.get("set", p_.get("add", p_.get("append"))) for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")} - {"actor", "approver"}
+        used = {c[7:] for c in [p_.get("set", p_.get("add", p_.get("append"))) for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")} - {"actor", "approver", "now"}
         def walk(cs):
             for c in cs:
                 if "any" in c or "all" in c:
@@ -287,7 +302,7 @@ def build_record(D, spec):
         flat = list(walk(x["pre"] + x["guards"]))
         used |= {c["param"] for c in flat if "param" in c}
         used |= {v["$param"] for c in flat for v in c.values() if isinstance(v, dict) and "$param" in v}
-        used -= {"actor", "approver"}
+        used -= {"actor", "approver", "now"}
         decl = {k: ptype(t) for k, t in ((spec.get("params") or {}).get(oid) or {}).items()}
         for u in used - set(decl):
             vals = [e[1].get(u) for sc_ in spec["scenarios"] for e in sc_[4] if e[0] == oid and len(e) > 1 and e[1] and u in e[1]]

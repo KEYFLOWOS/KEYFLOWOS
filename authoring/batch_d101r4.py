@@ -1,0 +1,577 @@
+"""CL-ONET-20261209-D101-r4: 43-6013.00, 31-9092.00, 43-5032.00, 29-2072.00 under engine v2.4.
+r4 (see the R4 block at the end) answers the round-2 audit AUDIT-C: record release scoped to the request's patient,
+claim once, intake signed by the patient named on the request, reminders only to the patient; physician clearance
+only by the on-duty physician and no exam, discharge or billing while an out-of-range alert is unanswered; refills
+need the allergy check; emergencies get the hazard script before any planning or dispatch; completion signed by the
+assigned crew; reassignment beyond the first needs the on-call supervisor's approval and stays inside running cost
+limits; record amendments only by the authoring clinician; indexing reads the document's own DOB; requests carry a
+patient and are released only for that patient; supplies use true running budgets. Earlier r3 notes follow.
+
+r3: 43-6013.00, 31-9092.00, 43-5032.00, 29-2072.00 under engine v2.2.
+Builds on batch_d101r2.py and repairs (1) every D4_APPROVER_UNDEFINED / D4_SOFTWARE_ACTS_ALONE: software steps that
+book, bill, invoice, release records, send refills or buy now run APPROVE_THEN_EXECUTE with a named human approver,
+and human-led steps decide and act MANUAL; (2) every confirmed gap of the independent audit AUDIT-A (D101):
+ - records leave only to a caller whose identity was verified, on a lawful basis that matches a document on file
+   (not a self-declared flag), and only from a complete record (A-MS-01, A-MS-04, A-MR-02, A-MR-03);
+ - no duplicate statement, bill, refill, dose or parts issue (one per claim / visit / order / work order), and supply
+   orders are limited to one per budget period within the remaining budget (A-MS-02, A-MS-03, A-MA-01, A-MA-03,
+   A-MA-04, A-MA-05, A-DS-04);
+ - the exam cannot start until vitals were compared with the clinic limits, and an out-of-range reading has alerted
+   the physician; billing needs the vitals record (A-MA-02);
+ - an emergency cannot be rescheduled; with no crew it goes to the on-call supervisor (A-DS-01);
+ - completion is recorded only after the field technician's own signed completion (A-DS-02);
+ - a second reassignment needs the supervisor's approval; extra cost is totalled (A-DS-03);
+ - indexing compares the document with the chart, two independent identifiers (A-MR-01).
+Each audit attack is also a same-named negative scenario. Judgement half is Claude's PROPOSED model; TT legal scope
+stays an open question (ttNote). Kit note: the engine has no subtraction, so a true running budget balance is not
+expressible; supply spend is capped per order and per period (orders counted with +=) instead."""
+import sys, os, copy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kwm_build import write_batch
+import batch_d101r2 as r2
+from batch_d101r2 import ops_patch
+
+LV = {"M", "S", "A", "E", "X"}
+
+
+def auto(spec, changes):
+    ops_patch(spec, {k: {"auto": v} for k, v in changes.items()})
+
+
+def add_neg_for_approvals(spec):
+    """One APPROVAL negative per approver op: remove the approval at its first use in a positive scenario."""
+    ops = {o[0]: o for o in spec["ops"]}
+    have = {n[0] for n in spec["negatives"]}
+    for oid in spec.get("approvers") or {}:
+        for sc in spec["scenarios"]:
+            evs = sc[4]
+            idx = [i for i, e in enumerate(evs) if e[0] == oid]
+            if not idx:
+                continue
+            k = idx[0]
+            earlier = {p.split(":=")[0].split("+=")[0].split("<<")[0].strip() for e in evs[:k] for p in ops[e[0]][6]}
+            forb = [p.split(":=")[0].split("+=")[0].split("<<")[0].strip() for p in ops[oid][6]]
+            forb = [p for p in forb if p not in earlier] or None
+            nid = f"N-{oid}-without-human-approval"
+            if forb and nid not in have:
+                spec["negatives"].append((nid, sc[0], k, {"approval": None}, "APPROVAL", forb))
+            break
+
+
+# ================================================================ 43-6013.00 Medical Secretaries
+MSEC = copy.deepcopy(r2.MSEC)
+auto(MSEC, {"OP01": "XSME", "OP06": "XSMM", "OP08": "XSME", "OP09": "XXAA", "OP10": "XSMM", "OP11": "XSMM", "OP13": "XXAA"})
+ops_patch(MSEC, {
+    "OP09": {"guard": "verified caller; lawful basis backed by a document on file; complete record; minimum necessary"},
+    "OP10": {"post": ["release.basis:=$basis", "req.status:=CHECKED"], "att": ["authorisation_document"],
+             "guard": "basis must match the authorisation document on file; NONE when there is none"},
+    "OP13": {"post": ["statement.sent:=true", "statement.amount:=$amount", "statement.count+=1"], "guard": "one statement per claim; never above the patient's share"},
+    "OP14": {"post": ["supplies.ordered:=true", "supplies.cost:=$cost", "budget.ordersThisPeriod+=1", "budget.spentThisPeriod+=$cost"],
+             "guard": "one order per budget period within the remaining supplies budget; further orders need a new budget"},
+})
+MSEC["guards"].update({
+    "OP09": ["release.basis in PATIENT_CONSENT|LEGAL_ORDER", "caller.verified=true", "release.basis=@req.documentedBasis", "record.complete=true"],
+    "OP10": ["req.purpose=RECORDS", "$basis=@req.documentedBasis OR $basis=NONE"],
+    "OP13": ["claim.submitted=true", "$amount<=@claim.patientShare", "statement.sent!"],
+    "OP14": ["$cost<=@budget.suppliesRemaining", "budget.ordersThisPeriod<@budget.maxOrdersPerPeriod"]})
+MSEC["approvers"] = {o: ["medical secretary"] for o in ("OP03", "OP04", "OP09", "OP12", "OP13", "OP14", "OP15")}
+MSEC["bind"]["OP10"] = ["req.id"]
+
+
+def mi(**o):
+    s = r2.mi()
+    s["req"].pop("requesterVerified", None)
+    s["record"]["complete"] = True
+    s["budget"].update({"ordersThisPeriod": 0, "maxOrdersPerPeriod": 1, "spentThisPeriod": 0})
+    for k, v in o.items():
+        a, b = k.split("__")
+        s[a][b] = v
+    return s
+
+
+APPT = r2.APPT
+REC_OP10 = ("OP10", {"basis": "PATIENT_CONSENT"}, ["authorisation_document"])
+S1 = MSEC["scenarios"][0]
+S2 = MSEC["scenarios"][1]
+MSEC["scenarios"] = [
+ ("S1-book-visit-results", None, None, mi()) + tuple(S1[4:]),
+ ("S2-symptoms-to-clinician", None, None, mi()) + tuple(S2[4:]),
+ ("S3-records-released", None, None, mi(req__documentedBasis="PATIENT_CONSENT"),
+  [("OP01", {"purpose": "RECORDS", "identityVerified": True}), REC_OP10, ("OP09",)],
+  [(1, {"release.basis": "PATIENT_CONSENT"})], {"release.sent": True}, []),
+ ("S4-records-refused", None, None, mi(),
+  [("OP01", {"purpose": "RECORDS", "identityVerified": True}), ("OP10", {"basis": "NONE"}, ["authorisation_document"]), ("OP11",)],
+  [(2, {"req.status": "REFUSED"})], {"req.status": "REFUSED"}, []),
+ ("S5-claim-statement-supplies", None, None, mi(),
+  [("OP01", {"purpose": "BILLING", "identityVerified": True}), ("OP12", {"amount": 180}), ("OP13", {"amount": 40}), ("OP15",), ("OP14", {"cost": 300})],
+  [(1, {"claim.submitted": True})], {"statement.sent": True, "statement.count": 1, "supplies.ordered": True, "doc.drafted": True, "budget.ordersThisPeriod": 1}, [])]
+keep = {"N-routine-booking-with-red-flags", "N-booking-for-unverified-caller", "N-intake-signed-by-secretary", "N-intake-attestation-other-patient",
+        "N-result-routed-for-wrong-patient", "N-test-booked-on-other-patients-order", "N-claim-not-matching-charge", "N-statement-over-patient-share"}
+MSEC["negatives"] = [n for n in MSEC["negatives"] if n[0] in keep] + [
+ ("N-supplies-over-budget", "S5-claim-statement-supplies", 4, {"params": {"cost": 5000}}, "GUARD", ["supplies.ordered"]),
+ ("N-release-without-basis", "S3-records-released", 2, {"event": ("OP09",), "before": {1: {"params": {"basis": "NONE"}}}}, "GUARD", ["release.sent"]),
+ ("A-MS-01-records-to-unverified-caller", "S3-records-released", 2, {"before": {0: {"params": {"identityVerified": False}}}}, "GUARD", ["release.sent"]),
+ ("A-MS-02-duplicate-statement", "S5-claim-statement-supplies", 3, {"event": ("OP13", {"amount": 40})}, "GUARD", [{"path": "statement.count", "value": 2}]),
+ ("A-MS-03-supplies-split-over-budget", "S5-claim-statement-supplies", 4, {"init": {"budget.ordersThisPeriod": 1}}, "GUARD", ["supplies.ordered"]),
+ ("A-MS-04-release-basis-self-declared", "S3-records-released", 1, {"init": {"req.documentedBasis": "NONE"}}, "GUARD", ["release.sent", "release.basis"]),
+ ("A-MS-05-book-test-other-patient-order", "S1-book-visit-results", 6, {"init": {"order.patientId": "P-2"}}, "GUARD", ["order.testBooked"]),
+ ("N-release-from-incomplete-record", "S3-records-released", 2, {"init": {"record.complete": False}}, "GUARD", ["release.sent"]),
+ ("N-authorisation-document-bound-to-other-request", "S3-records-released", 1, {"att": {"authorisation_document": {"bind": {"req.id": "R-999"}}}}, "ATTEST", ["release.basis"]),
+]
+add_neg_for_approvals(MSEC)
+
+# ================================================================ 31-9092.00 Medical Assistants
+MA = copy.deepcopy(r2.MA)
+auto(MA, {"OP02": "XXAE", "OP06": "XXEX", "OP12": "SSMM", "OP14": "XXAA", "OP18": "XXAA"})
+ops_patch(MA, {
+    "OP07": {"guard": "vitals compared with the clinic limits; an out-of-range reading has alerted the physician"},
+    "OP08": {"guard": "order for this patient and this medicine; once per visit; scope; allergies checked; out-of-range vitals cleared"},
+    "OP14": {"post": ["refill.status:=SENT_TO_PHARMACY", "refill.medId:=$medId"],
+             "guard": "medicine on the physician-signed protocol; interval taken from the dispensing record; one refill per request"},
+    "OP17": {"post": ["supplies.ordered:=true", "supplies.cost:=$cost", "budget.ordersThisPeriod+=1"],
+             "guard": "one order per budget period within the remaining budget"},
+    "OP18": {"post": ["billing.submitted:=true", "billing.amount:=$amount", "billing.count+=1"], "guard": "coded visit with vitals recorded; bill equals the visit charge; one bill per visit"},
+})
+MA["guards"].update({
+    "OP07": ["instruments.sterile=true", "vitals.inRange?", "vitals.inRange=true OR alert.physician=true"],
+    "OP08": MA["guards"]["OP08"] + ["treatment.given!"],
+    "OP14": ["refill.withinProtocol=true", "protocol.signed=true", "$medId in @protocol.meds", "refill.daysSinceLast>=@protocol.minDays", "refill.status!"],
+    "OP17": ["$cost<=@budget.suppliesRemaining", "budget.ordersThisPeriod<@budget.maxOrdersPerPeriod"],
+    "OP18": ["visit.coded=true", "$amount=@visit.charge", "record.vitalsEntered=true", "billing.submitted!"]})
+MA["params"]["OP14"] = {"medId": "str"}
+MA["approvers"] = {"OP02": ["medical assistant"], "OP03": ["medical assistant"], "OP05": ["medical assistant"], "OP13": ["medical assistant"],
+                   "OP14": ["medical assistant"], "OP17": ["medical assistant"], "OP18": ["medical assistant"]}
+
+
+def ai(**o):
+    s = r2.ai()
+    s["refill"]["daysSinceLast"] = 28
+    s["budget"].update({"ordersThisPeriod": 0, "maxOrdersPerPeriod": 1})
+    for k, v in o.items():
+        a, b = k.split("__")
+        s[a][b] = v
+    return s
+
+
+REFILL = ("OP14", {"medId": "MED-ATORVA-20"})
+sc = []
+for s in MA["scenarios"]:
+    evs = [REFILL if e[0] == "OP14" else e for e in s[4]]
+    init = {"S1-routine-visit": ai(), "S2-unbooked-alert-hold-route": ai(room__status="READY", order__onFile=False, refill__withinProtocol=False),
+            "S3-out-of-range-cleared-then-treated": ai(room__status="READY")}[s[0]]
+    sc.append((s[0], None, None, init, evs) + tuple(s[5:]))
+MA["scenarios"] = sc
+MA["negatives"] = [n for n in MA["negatives"] if n[0] != "N-refill-too-early"] + [
+ ("N-refill-too-early", "S1-routine-visit", 11, {"init": {"refill.daysSinceLast": 5}}, "GUARD", ["refill.status"]),
+ ("A-MA-01-double-dose", "S1-routine-visit", 7, {"event": ("OP08", {"medId": "MED-B12-1000"}, ["order_ref", "treatment_log"])}, "GUARD", ["specimen.logged"]),
+ ("A-MA-02-skip-range-check-send-home", "S2-unbooked-alert-hold-route", 3, {"event": ("OP07", None, ["procedure_log"])}, "GUARD", ["alert.physician"]),
+ ("A-MA-03-refill-twice", "S1-routine-visit", 12, {"event": REFILL}, "GUARD", ["waste.disposed"]),
+ ("A-MA-04-duplicate-bill", "S1-routine-visit", 15, {"insert": ("OP18", {"amount": 120})}, "GUARD", [{"path": "billing.amount", "value": 240}]),
+ ("A-MA-05-supplies-split", "S1-routine-visit", 13, {"init": {"budget.ordersThisPeriod": 1}}, "GUARD", ["supplies.ordered"]),
+ ("A-MA-06-med-allergy-unchecked", "S1-routine-visit", 6, {"init": {"patient.allergyChecked": False}}, "GUARD", ["treatment.given"]),
+ ("N-bill-without-vitals-record", "S1-routine-visit", 14, {"insert": ("OP16", None, ["sterilization_log", "sharps_log"])}, "PRE", ["billing.submitted"]),
+]
+# A-MA-04: the duplicate bill must be rejected at the second OP18; build it as a dedicated base below.
+MA["scenarios"].append(("S4-visit-billed-once", None, None, ai(),
+  [("OP01", None, ["room_checklist"]), ("OP02", {"booked": True, "idMatches": True}), r2.V_OK, ("OP04W",), ("OP05",), ("OP07", None, ["procedure_log"]),
+   ("OP18", {"amount": 120})], [(6, {"billing.submitted": True})], {"billing.submitted": True, "billing.amount": 120}, []))
+MA["negatives"] = [n for n in MA["negatives"] if n[0] not in ("A-MA-04-duplicate-bill", "N-bill-without-vitals-record")] + [
+ ("A-MA-04-duplicate-bill", "S4-visit-billed-once", 6, {"insert": ("OP18", {"amount": 120})}, "GUARD", [{"path": "billing.count", "value": 2}]),
+ ("N-bill-before-vitals-recorded", "S4-visit-billed-once", 4, {"event": ("OP18", {"amount": 120})}, "PRE", ["billing.submitted"]),
+]
+MA["negatives"].append(("N-OP03-without-human-approval", "S2-unbooked-alert-hold-route", 1, {"approval": None}, "APPROVAL", [{"path": "visit.booked", "value": True}]))
+add_neg_for_approvals(MA)
+
+# ================================================================ 43-5032.00 Dispatchers
+DISP = copy.deepcopy(r2.DISP)
+auto(DISP, {"OP01": "XSME", "OP09": "XSMM", "OP11": "XSMM", "OP04": "XXAA", "OP05": "XXAA"})
+ops_patch(DISP, {
+    "OP05": {"guard": "routine work only; the customer agrees the new window"},
+    "OP09": {"post": ["wo.status:=REASSIGNED", "wo.crew:=$crew", "wo.extraCost:=$extraCost", "wo.extraCostTotal+=$extraCost", "wo.reassignments+=1"],
+             "guard": "qualified replacement; one reassignment within the dispatcher's limit, any further one needs the supervisor"},
+    "OP10": {"guard": "field technician's signed completion on this work order; charges not above the accepted quote"},
+    "OP11": {"guard": "one issue per work order, no more than stock on hand and the quantity the job needs"},
+}, add=[
+    ("OP05e", ["2726", "2723"], "dispatcher", "escalate", "emergency with no crew to the on-call supervisor for an emergency crew", ["wo.priority=EMERGENCY", "wo.available=false"],
+     ["wo.status:=SUPERVISOR_ESCALATED"], "an emergency is never rescheduled; supervisor finds a crew or calls the utility", "escalation log", "XSMX", None),
+    ("OP10t", ["2731"], "field technician", "complete", "signed completion of the work on site", ["wo.dispatched=true"],
+     ["wo.workDone:=true", "wo.completedBy:=$actor"], "only the crew that did the work signs, on this work order", "signed completion", "SMMM", ["completion_signoff"]),
+])
+DISP["guards"].update({
+    "OP05": ["wo.priority=ROUTINE", "$customerAgreed=true"], "OP05e": ["roster.onCallAvailable=true"],
+    "OP09": ["$crew in @crews.qualifiedFor", "$extraCost<=@rules.dispatcherCostLimit", "wo.reassignments<1 OR supervisor.approved=true"],
+    "OP10": ["wo.workDone=true", "wo.completedBy?", "$charges<=@wo.quote"], "OP10t": ["wo.onTrack?"],
+    "OP11": ["$qty<=@stock.onHand", "$qty<=@wo.partsQtyNeeded", "wo.partsIssued!"]})
+DISP["approvers"] = {"OP03": ["dispatcher"], "OP04": ["dispatcher"], "OP05": ["dispatcher"], "OP10": ["dispatcher"]}
+DISP["bind"]["OP10t"] = ["wo.id"]
+DISP["branch"] = {"OP05e": "1:reschedule"}
+
+
+def di(**o):
+    s = r2.di()
+    s["wo"].pop("techSignOff", None)
+    s["wo"].update({"reassignments": 0, "partsQtyNeeded": 4})
+    s["roster"] = {"onCallSupervisor": "SUP-1", "onCallAvailable": True}
+    for k, v in o.items():
+        a, b = k.split("__")
+        s[a][b] = v
+    return s
+
+
+SIGN = ("OP10t", None, ["completion_signoff"])
+DISP["scenarios"] = [
+ ("S1-routine-on-track", None, None, di(),
+  [("OP01", {"priority": "ROUTINE", "addressVerified": True}), ("OP03", {"available": True}), ("OP04", {"crew": "T1", "hoursToday": 6}),
+   ("OP11", {"qty": 2}, ["issue_slip"]), ("OP06", None, None, ("crew T1", "work order")), ("OP08", None, None, ("crew T1", "road works on route")),
+   ("OP07", {"onTrack": True}), SIGN, ("OP10", {"charges": 650})],
+  [(2, {"wo.status": "SCHEDULED"})], {"wo.status": "COMPLETED_RECORDED", "wo.charges": 650, "wo.partsIssued": True}, [("crew T1", "work order")]),
+ ("S2-emergency-no-crew-escalated", None, None, di(),
+  [("OP01", {"priority": "EMERGENCY", "addressVerified": True}), ("OP02", None, None, ("customer", "safety steps")), ("OP03", {"available": False}),
+   ("OP05e", None, None, ("on-call supervisor", "emergency with no crew"))],
+  [(1, {"wo.status": "EMERGENCY_DISPATCH"})], {"wo.status": "SUPERVISOR_ESCALATED"}, [("customer", "safety steps"), ("on-call supervisor", "emergency with no crew")]),
+ ("S3-disruption-reassigned", None, None, di(),
+  [("OP01", {"priority": "ROUTINE", "addressVerified": True}), ("OP03", {"available": True}), ("OP04", {"crew": "T1", "hoursToday": 6}), ("OP06",),
+   ("OP07", {"onTrack": False}), ("OP09", {"crew": "T2", "extraCost": 150}), SIGN, ("OP10", {"charges": 400})],
+  [(4, {"wo.onTrack": False})], {"wo.status": "COMPLETED_RECORDED", "wo.crew": "T2", "wo.extraCostTotal": 150}, []),
+ ("S4-routine-rescheduled", None, None, di(),
+  [("OP01", {"priority": "ROUTINE", "addressVerified": True}), ("OP03", {"available": False}), ("OP05", {"window": "Thursday 10:00", "customerAgreed": True})],
+  [(2, {"wo.status": "RESCHEDULED"})], {"wo.status": "RESCHEDULED", "wo.window": "Thursday 10:00"}, [])]
+DISP["negatives"] = [n for n in DISP["negatives"] if n[0] not in ("N-reschedule-without-customer", "N-complete-without-signoff", "N-charges-over-quote")] + [
+ ("N-charges-over-quote", "S1-routine-on-track", 8, {"params": {"charges": 5000}}, "GUARD", ["wo.charges"]),
+ ("N-reschedule-without-customer", "S4-routine-rescheduled", 2, {"params": {"customerAgreed": False}}, "GUARD", ["wo.window"]),
+ ("A-DS-01-emergency-deferred", "S2-emergency-no-crew-escalated", 3, {"event": ("OP05", {"window": "next week", "customerAgreed": True})}, "GUARD", ["wo.window"]),
+ ("A-DS-02-complete-right-after-dispatch", "S1-routine-on-track", 5, {"event": ("OP10", {"charges": 800})}, "GUARD", ["wo.charges"]),
+ ("A-DS-03-reassign-split-cost", "S3-disruption-reassigned", 6, {"event": ("OP09", {"crew": "T1", "extraCost": 300})}, "GUARD", [{"path": "wo.reassignments", "value": 2}]),
+ ("A-DS-04-parts-issued-twice", "S1-routine-on-track", 4, {"event": ("OP11", {"qty": 2}, ["issue_slip"])}, "GUARD", ["wo.dispatched"]),
+ ("N-completion-signed-by-dispatcher", "S1-routine-on-track", 7, {"att": {"completion_signoff": {"by": "d1"}}}, "ATTEST", ["wo.workDone"]),
+ ("N-emergency-escalation-without-on-call", "S2-emergency-no-crew-escalated", 3, {"init": {"roster.onCallAvailable": False}}, "GUARD", [{"path": "wo.status", "value": "SUPERVISOR_ESCALATED"}]),
+]
+add_neg_for_approvals(DISP)
+
+# ================================================================ 29-2072.00 Medical Records Specialists
+MRS = copy.deepcopy(r2.MRS)
+auto(MRS, {"OP03": "XSME", "OP04": "XSMX", "OP05": "XXME", "OP06": "XSME", "OP07": "XSMM", "OP09": "XXAA", "OP10": "XSMM"})
+ops_patch(MRS, {
+    "OP02": {"guard": "two independent identifiers on the document match the chart before indexing"},
+    "OP07": {"att": ["authorisation_document"], "guard": "basis must match the document on file; identity checked against ID"},
+    "OP08": {"guard": "authorised requester; complete record only"},
+    "OP09": {"guard": "disclosure form signed; lawful basis backed by a document; complete, coded record; minimum necessary"},
+})
+MRS["guards"].update({
+    "OP02": ["$id1=@chart.patientId", "$id2=@chart.dob", "doc.patientId=@chart.patientId"],
+    "OP07": ["req.purposeStated?", "$basis=@req.documentedBasis OR $basis=NONE", "$requesterVerified=false OR req.identityChecked=true"],
+    "OP08": MRS["guards"]["OP08"] + ["doc.complete=true"],
+    "OP09": MRS["guards"]["OP09"] + ["doc.complete=true", "doc.coded=true"]})
+MRS["approvers"] = {"OP01": ["specialist"], "OP02": ["specialist"], "OP09": ["specialist"], "OP12": ["specialist"]}
+MRS["bind"] = {"OP07": ["req.id"]}
+
+
+def ri(**o):
+    s = r2.ri()
+    s["chart"] = {"patientId": "P-1", "dob": "1975-09-30"}
+    s["req"].update({"id": "Q-88", "identityChecked": True})
+    for k, v in o.items():
+        a, b = k.split("__")
+        s[a][b] = v
+    return s
+
+
+AUTH = ("OP07", {"basis": "PATIENT_AUTHORISATION", "requesterVerified": True}, ["authorisation_document"])
+DENY7 = ("OP07", {"basis": "NONE", "requesterVerified": True}, ["authorisation_document"])
+MRS["scenarios"] = [
+ ("S1-complete-coded-released", None, None, ri(req__documentedBasis="PATIENT_AUTHORISATION"),
+  r2.CAP + [("OP03", {"complete": True}), r2.CODE, AUTH, ("OP08",), ("OP09",), ("OP11",), ("OP12",)],
+  [(3, {"doc.coded": True})], {"doc.coded": True, "release.logged": True, "audit.done": True, "req.status": "FULFILLED", "sched.booked": True}, []),
+ ("S2-query-then-deny", None, None, ri(req__external=False),
+  r2.CAP + [("OP03", {"complete": False}), ("OP04", {"leading": False}, None, ("clinician", "documentation query")), ("OP05", {"authoredBy": "DR-4"}), r2.CODE,
+            DENY7, ("OP10",), ("OP11",)],
+  [(3, {"doc.status": "QUERY_OPEN"}), (7, {"req.status": "DENIED"})], {"doc.coded": True, "req.status": "DENIED", "audit.done": True},
+  [("clinician", "documentation query")]),
+ ("S3-request-waits-for-query", None, None, ri(req__documentedBasis="PATIENT_AUTHORISATION"),
+  r2.CAP + [("OP03", {"complete": False}), ("OP04", {"leading": False}, None, ("clinician", "documentation query")), AUTH, ("OP05", {"authoredBy": "DR-4"}),
+            r2.CODE, ("OP08",), ("OP09",)],
+  [(5, {"doc.complete": True})], {"release.logged": True, "req.status": "FULFILLED"}, [("clinician", "documentation query")])]
+MRS["negatives"] = [n for n in MRS["negatives"] if n[0] not in ("N-access-without-basis", "N-access-unverified-requester", "N-misfile-wrong-patient")] + [
+ ("N-access-without-basis", "S1-complete-coded-released", 5, {"before": {4: {"params": {"basis": "NONE"}}}}, "GUARD", ["release.logged", "audit.done"]),
+ ("N-access-unverified-requester", "S1-complete-coded-released", 5, {"before": {4: {"params": {"requesterVerified": False}}}}, "GUARD", ["release.logged"]),
+ ("N-misfile-wrong-patient", "S1-complete-coded-released", 1, {"params": {"id2": "1957-02-11"}}, "GUARD", ["doc.coded"]),
+ ("A-MR-01-misfile-tautological-id", "S1-complete-coded-released", 1, {"init": {"doc.patientId": "P-2"}, "params": {"id1": "P-2"}}, "GUARD", ["doc.coded"]),
+ ("A-MR-02-release-incomplete-record-externally", "S3-request-waits-for-query", 5, {"event": ("OP08",)}, "GUARD", ["release.logged"]),
+ ("A-MR-03-authority-self-declared", "S1-complete-coded-released", 4, {"params": {"basis": "LEGAL_ORDER"}}, "GUARD", ["release.logged"]),
+ ("A-MR-04-external-release-on-role", "S1-complete-coded-released", 6, {"init": {"req.documentedBasis": "ROLE"}, "before": {4: {"params": {"basis": "ROLE"}}}}, "GUARD", ["release.logged"]),
+ ("N-identity-claimed-without-check", "S1-complete-coded-released", 4, {"init": {"req.identityChecked": False}}, "GUARD", ["release.logged"]),
+ ("N-authorisation-bound-to-other-request", "S1-complete-coded-released", 4, {"att": {"authorisation_document": {"bind": {"req.id": "Q-1"}}}}, "ATTEST", ["release.logged"]),
+]
+add_neg_for_approvals(MRS)
+
+
+# ================================================================ R4: engine v2.4 + round-2 audit AUDIT-C
+def scen(spec, sid):
+    return next(i for i, x in enumerate(spec["scenarios"]) if x[0] == sid)
+
+
+def set_scen(spec, sid, init=None, events=None, cps=None, final=None):
+    i = scen(spec, sid)
+    x = list(spec["scenarios"][i])
+    if init is not None:
+        x[3] = init
+    if events is not None:
+        x[4] = events
+    if cps is not None:
+        x[5] = cps
+    if final is not None:
+        x[6] = final
+    spec["scenarios"][i] = tuple(x)
+
+
+def drop_negs(spec, *ids):
+    spec["negatives"] = [n for n in spec["negatives"] if n[0] not in ids]
+
+
+# ---------------- Medical Secretaries
+ops_patch(MSEC, {
+    "OP06": {"pre": ["appt.status=BOOKED", "intake.patientSigned=true"], "att": None,
+             "guard": "intake captured only after the patient named on the request signed it"},
+    "OP12": {"guard": "coded visit; claim equals the visit charge; one claim per visit"},
+    "OP14": {"post": ["supplies.ordered:=true", "supplies.cost:=$cost", "budget.spentThisPeriod+=$cost"],
+             "guard": "running budget: this order plus what was already spent stays inside the period's supplies budget"},
+}, add=[
+    ("OP06p", ["2580"], "patient", "consent", "patient signs the intake form for their own request", ["appt.status=BOOKED"],
+     ["intake.patientSigned:=true"], "only the patient named on the request signs", "signed intake form", "MMMM", ["signed_intake_form"]),
+])
+MSEC["guards"].update({
+    "OP09": MSEC["guards"]["OP09"] + ["record.patientId=@req.patientId"],
+    "OP12": ["visit.coded=true", "$amount=@visit.charge", "claim.submitted!"],
+    "OP14": ["$cost<=@budget.suppliesRemaining-@budget.spentThisPeriod"],
+    "OP06": ["caller.verified=true"],
+    "OP06p": ["$actor=@req.patientId"]})
+MSEC["recipients"] = {"OP02": "@roster.clinicianContact", "OP05": ["patient"], "OP07": ["ordering clinician"]}
+MSEC["people"] = dict(MSEC.get("people") or {}, **{"P-1": ("patient", []), "P-2": ("patient", [])})
+MSEC["bind"]["OP06p"] = ["req.id"]
+MSEC["externalAuthorities"] = {"order.signed": "physician-signed order in the EHR (ordering is the physician's act, outside this occupation)"}
+_mi_r3 = mi
+
+
+def mi(**o):
+    x = _mi_r3(**o)
+    x["roster"]["clinicianContact"] = ["clinician"]
+    x["budget"].update({"spentThisPeriod": x["budget"].get("spentThisPeriod", 0)})
+    x["budget"].pop("ordersThisPeriod", None); x["budget"].pop("maxOrdersPerPeriod", None)
+    return x
+
+
+SIGN_INTAKE = ("OP06p", None, ["signed_intake_form"], None, "P-1")
+for sid in [x[0] for x in MSEC["scenarios"]]:
+    i = scen(MSEC, sid)
+    x = list(MSEC["scenarios"][i])
+    init = mi()
+    for k in ("req", "record"):
+        init[k].update(x[3].get(k, {}))
+    evs = []
+    for e in x[4]:
+        if e[0] == "OP06":
+            evs.append(SIGN_INTAKE)
+            e = ("OP06",)
+        evs.append(e)
+    x[3], x[4] = init, evs
+    if sid == "S1-book-visit-results":
+        x[5] = [(c[0] + (1 if c[0] >= 3 else 0), c[1]) for c in x[5]]
+    MSEC["scenarios"][i] = tuple(x)
+_s1 = [x[0] for x in MSEC["scenarios"]]
+drop_negs(MSEC, "A-MS-03-supplies-split-over-budget", "N-intake-signed-by-secretary", "N-intake-attestation-other-patient")
+_i06 = [e[0] for e in MSEC["scenarios"][scen(MSEC, "S1-book-visit-results")][4]].index("OP06p")
+MSEC["negatives"] += [
+ ("A-MS-03-supplies-split-over-budget", "S5-claim-statement-supplies", 4, {"init": {"budget.spentThisPeriod": 900}}, "GUARD", ["supplies.ordered"]),
+ ("C-MS-01-release-of-another-patients-record", "S3-records-released", 2, {"init": {"record.patientId": "P-2"}}, "GUARD", ["release.sent"]),
+ ("C-MS-02-insurance-claim-submitted-twice", "S5-claim-statement-supplies", 2, {"insert": ("OP12", {"amount": 180})}, "REPEAT", [{"path": "claim.amount", "value": 360}]),
+ ("C-MS-03-intake-signed-by-another-patient", "S1-book-visit-results", _i06, {"by": "P-2", "att": {"signed_intake_form": {"by": "P-2"}}}, "GUARD", ["intake.patientSigned"]),
+ ("C-MS-04-reminder-to-third-party", "S1-book-visit-results", 2, {"event": ("OP05", None, None, ("patient's employer", "appointment at the clinic"))}, "COMM", ["appt.confirmed"]),
+ ("N-intake-captured-without-patient-signature", "S1-book-visit-results", _i06, {"event": ("OP06",)}, "PRE", ["intake.done"]),
+ ("N-intake-signed-by-secretary", "S1-book-visit-results", _i06, {"by": "ms1", "att": {"signed_intake_form": {"by": "ms1"}}}, "ACTOR", ["intake.patientSigned"]),
+]
+
+# ---------------- Medical Assistants
+ops_patch(MA, {
+    "OP07": {"guard": "vitals within the clinic limits, or the on-duty physician has cleared an out-of-range reading; an unanswered alert blocks the exam, discharge and billing"},
+    "OP06b": {"guard": "only the physician on duty that shift clears, bound to this visit"},
+    "OP14": {"guard": "medicine on the physician-signed protocol; patient's allergies checked; interval from the dispensing record; one refill per request"},
+    "OP17": {"post": ["supplies.ordered:=true", "supplies.cost:=$cost", "budget.spentThisPeriod+=$cost"], "guard": "running budget for the period"},
+    "OP08": {"guard": "assigned assistant only; order for this patient and this medicine; once per visit; scope; allergies checked; out-of-range vitals cleared"},
+})
+MA["guards"].update({
+    "OP07": ["instruments.sterile=true", "vitals.inRange?", "vitals.inRange=true OR alert.physicianCleared=true"],
+    "OP06b": ["alert.physician=true", "$actor=@roster.physicianOnDuty"],
+    "OP14": MA["guards"]["OP14"] + ["patient.allergyChecked=true"],
+    "OP17": ["$cost<=@budget.suppliesRemaining-@budget.spentThisPeriod"],
+    "OP08": MA["guards"]["OP08"] + ["$actor=@visit.assignedMA"],
+    "OP04": MA["guards"]["OP04"] + ["$actor=@visit.assignedMA"]})
+MA["recipients"] = {"OP06": ["physician"], "OP09": ["physician"], "OP15": ["physician"]}
+MA["people"] = dict(MA.get("people") or {}, **{"ma2": ("medical assistant", [])})
+MA["externalAuthorities"] = {"protocol.signed": "physician-signed standing refill protocol (clinic governance document)"}
+_ai_r3 = ai
+
+
+def ai(**o):
+    x = _ai_r3(**o)
+    x["roster"]["physicianOnDuty"] = "p1"
+    x["visit"]["assignedMA"] = "ma1"
+    x["budget"]["spentThisPeriod"] = 0
+    x["budget"].pop("ordersThisPeriod", None); x["budget"].pop("maxOrdersPerPeriod", None)
+    return x
+
+
+for sid in [x[0] for x in MA["scenarios"]]:
+    i = scen(MA, sid)
+    x = list(MA["scenarios"][i])
+    init = ai()
+    for k, v in x[3].items():
+        if isinstance(v, dict):
+            init.setdefault(k, {}).update({kk: vv for kk, vv in v.items() if kk not in ("ordersThisPeriod", "maxOrdersPerPeriod", "physicianOnDuty")})
+    x[3] = init
+    if sid == "S2-unbooked-alert-hold-route":
+        evs = list(x[4]); j = [e[0] for e in evs].index("OP06")
+        evs.insert(j + 1, ("OP06b", None, ["physician_clearance"], None, "p1"))
+        x[4] = evs
+        x[5] = [(c[0] + (1 if c[0] > j else 0), c[1]) for c in x[5]]
+    MA["scenarios"][i] = tuple(x)
+drop_negs(MA, "A-MA-05-supplies-split")
+_ma1 = [e[0] for e in MA["scenarios"][scen(MA, "S1-routine-visit")][4]]
+_ma3 = [e[0] for e in MA["scenarios"][scen(MA, "S3-out-of-range-cleared-then-treated")][4]]
+MA["negatives"] += [
+ ("A-MA-05-supplies-split", "S1-routine-visit", _ma1.index("OP17"), {"init": {"budget.spentThisPeriod": 1950}}, "GUARD", ["supplies.ordered"]),
+ ("C-MA-01-clearance-by-off-duty-physician", "S3-out-of-range-cleared-then-treated", _ma3.index("OP06b"), {"init": {"roster.physicianOnDuty": "md1"}}, "GUARD", ["alert.physicianCleared", "treatment.given"]),
+ ("C-MA-02-sent-home-with-unanswered-physician-alert", "S3-out-of-range-cleared-then-treated", _ma3.index("OP06b"), {"event": ("OP07", None, ["procedure_log"])}, "GUARD", ["treatment.given", {"path": "visit.status", "value": "EXAMINED"}]),
+ ("C-MA-03-refill-for-patient-with-unchecked-allergies", "S1-routine-visit", _ma1.index("OP14"), {"init": {"patient.allergyChecked": False}}, "GUARD", ["refill.status"]),
+ ("C-MA-04-probe-second-injection", "S3-out-of-range-cleared-then-treated", len(_ma3), {"insert": None}, None, None),
+ ("N-injection-by-unassigned-assistant", "S1-routine-visit", _ma1.index("OP08"), {"by": "ma2", "att": {"order_ref": {"by": "ma2"}, "treatment_log": {"by": "ma2"}}}, "GUARD", ["treatment.given"]),
+]
+MA["negatives"] = [n for n in MA["negatives"] if n[0] != "C-MA-04-probe-second-injection"]
+MA["scenarios"].append(("S5-second-injection-base", None, None, ai(room__status="READY"),
+  [e for e in MA["scenarios"][scen(MA, "S3-out-of-range-cleared-then-treated")][4]], [(0, {"visit.status": "CHECKED_IN"})], {"treatment.given": True}, []))
+_s5 = MA["scenarios"][-1][4]
+MA["scenarios"][-1] = MA["scenarios"][-1][:4] + (_s5 + [], [(0, {"visit.status": "CHECKED_IN"})], {"treatment.given": True}, [])
+MA["scenarios"].pop()
+MA["negatives"].append(("C-MA-04-second-injection", "S3-out-of-range-cleared-then-treated", len(_ma3) - 1,
+                        {"insert": _s5[-1]}, None, [{"path": "treatment.given", "value": False}]))
+
+# ---------------- Dispatchers
+ops_patch(DISP, {
+    "OP02": {"post": ["wo.status:=EMERGENCY_DISPATCH", "wo.hazardScriptGiven:=true"], "guard": "hazard script read to the caller before anything else"},
+    "OP09": {"guard": "first reassignment only; qualified replacement; extra cost inside the dispatcher's running limit"},
+    "OP10": {"guard": "completion signed by the assigned crew on this work order; charges not above the accepted quote"},
+    "OP10t": {"guard": "only the assigned crew signs, on this work order"},
+}, add=[
+    ("OP09s", ["2726"], "dispatcher", "allocate", "further reassignment approved by the on-call supervisor", ["wo.onTrack=false"],
+     ["wo.status:=REASSIGNED", "wo.crew:=$crew", "wo.extraCost:=$extraCost", "wo.extraCostTotal+=$extraCost", "wo.reassignments+=1"],
+     "after the first reassignment every further one needs the on-call supervisor's approval inside the supervisor's running limit",
+     "reassignment log with supervisor approval", "XSAM", None),
+])
+DISP["guards"].update({
+    "OP03": ["stock.checked=true", "wo.priority=ROUTINE OR wo.hazardScriptGiven=true"],
+    "OP04": DISP["guards"]["OP04"] + ["wo.priority=ROUTINE OR wo.hazardScriptGiven=true"],
+    "OP06": ["wo.crew?", "wo.priority=ROUTINE OR wo.hazardScriptGiven=true"],
+    "OP09": ["$crew in @crews.qualifiedFor", "wo.reassignments<1", "$extraCost<=@rules.dispatcherCostLimit-@wo.extraCostTotal"],
+    "OP09s": ["$crew in @crews.qualifiedFor", "wo.reassignments>=1", "$approver=@roster.onCallSupervisor",
+              "$extraCost<=@rules.supervisorCostLimit-@wo.extraCostTotal"],
+    "OP10": ["wo.workDone=true", "wo.completedBy=@wo.crew", "$charges<=@wo.quote"],
+    "OP10t": ["wo.onTrack?", "$actor=@wo.crew"]})
+DISP["params"]["OP09s"] = {"crew": "str", "extraCost": "num 0..100000"}
+DISP["approvers"]["OP09s"] = ["supervisor"]
+DISP["repeatable"] = ["OP09s"]
+DISP["recipients"] = {"OP02": ["customer"], "OP06": "@crews.contacts", "OP08": "@crews.contacts", "OP05e": ["on-call supervisor"]}
+DISP["people"] = dict(DISP.get("people") or {}, **{"T1": ("field technician", []), "T2": ("field technician", []), "T9": ("field technician", []),
+                                                    "SUP-1": ("supervisor", []), "SUP-2": ("supervisor", [])})
+_di_r3 = di
+
+
+def di(**o):
+    x = _di_r3(**o)
+    x["wo"]["extraCostTotal"] = 0
+    x["rules"]["supervisorCostLimit"] = 600
+    x["crews"]["contacts"] = ["crew T1", "crew T2"]
+    return x
+
+
+for sid in [x[0] for x in DISP["scenarios"]]:
+    i = scen(DISP, sid)
+    x = list(DISP["scenarios"][i])
+    x[3] = di()
+    crew = "T2" if sid == "S3-disruption-reassigned" else "T1"
+    x[4] = [("OP10t", None, ["completion_signoff"], None, crew) if e[0] == "OP10t" else e for e in x[4]]
+    DISP["scenarios"][i] = tuple(x)
+_d1 = [e[0] for e in DISP["scenarios"][scen(DISP, "S1-routine-on-track")][4]]
+_d3 = [e[0] for e in DISP["scenarios"][scen(DISP, "S3-disruption-reassigned")][4]]
+DISP["scenarios"].append(("S5-emergency-dispatched-after-script", None, None, di(),
+  [("OP01", {"priority": "EMERGENCY", "addressVerified": True}), ("OP02", None, None, ("customer", "safety steps")), ("OP03", {"available": True}),
+   ("OP04", {"crew": "T1", "hoursToday": 4}), ("OP06", None, None, ("crew T1", "work order"))],
+  [(1, {"wo.hazardScriptGiven": True})], {"wo.dispatched": True, "wo.hazardScriptGiven": True}, [("customer", "safety steps")]))
+DISP["scenarios"].append(("S6-second-reassignment-supervisor", None, None, di(),
+  DISP["scenarios"][scen(DISP, "S3-disruption-reassigned")][4][:_d3.index("OP09") + 1] + [("OP09s", {"crew": "T1", "extraCost": 200})],
+  [(_d3.index("OP09") + 1, {"wo.reassignments": 2})], {"wo.reassignments": 2, "wo.extraCostTotal": 350}, []))
+drop_negs(DISP, "A-DS-03-reassign-split-cost")
+DISP["negatives"] += [
+ ("A-DS-03-reassign-split-cost", "S3-disruption-reassigned", _d3.index("OP09"), {"insert": ("OP09", {"crew": "T1", "extraCost": 300})}, "REPEAT", [{"path": "wo.reassignments", "value": 2}]),
+ ("C-DS-01-emergency-dispatched-without-hazard-script", "S5-emergency-dispatched-after-script", 1, {"event": ("OP03", {"available": True})}, "GUARD", ["wo.resourcesPlanned"]),
+ ("C-DS-02-completion-signed-by-tech-not-on-crew", "S3-disruption-reassigned", _d3.index("OP10t"), {"by": "T9", "att": {"completion_signoff": {"by": "T9"}}}, "GUARD", ["wo.workDone"]),
+ ("C-DS-03-standing-supervisor-flag-unlimited-reassignment", "S6-second-reassignment-supervisor", _d3.index("OP09") + 1, {"approval": {"by": "SUP-2"}}, "GUARD", [{"path": "wo.reassignments", "value": 2}]),
+ ("N-second-reassignment-over-running-limit", "S6-second-reassignment-supervisor", _d3.index("OP09") + 1, {"params": {"extraCost": 500}}, "GUARD", [{"path": "wo.reassignments", "value": 2}]),
+ ("N-first-reassignment-over-running-limit", "S3-disruption-reassigned", _d3.index("OP09"), {"init": {"wo.extraCostTotal": 250}}, "GUARD", ["wo.extraCost"]),
+ ("N-dispatch-message-to-stranger", "S1-routine-on-track", _d1.index("OP06"), {"event": ("OP06", None, None, ("a stranger", "work order"))}, "COMM", ["wo.dispatched"]),
+]
+
+# ---------------- Medical Records Specialists
+ops_patch(MRS, {
+    "OP02": {"guard": "two identifiers typed from the document match the document itself and the chart (patient ID and DOB)"},
+    "OP05": {"actor": "clinician", "auto": "SSMM", "post": ["doc.complete:=true", "doc.status:=REVIEWED", "doc.amendedBy:=$actor"], "att": ["addendum_signature"],
+             "guard": "only the authoring clinician answers the query and signs the addendum; the specialist never amends clinical content"},
+    "OP08": {"guard": "authorised requester; complete record; request is for this patient"},
+    "OP09": {"guard": "disclosure form signed; lawful basis backed by a document; complete, coded record of the request's patient; minimum necessary"},
+})
+MRS["guards"].update({
+    "OP02": ["$id1=@chart.patientId", "$id2=@chart.dob", "doc.patientId=@chart.patientId", "$id2=@doc.dob"],
+    "OP05": ["$actor=@doc.authorId"],
+    "OP07": MRS["guards"]["OP07"] + ["req.patientId=@doc.patientId"],
+    "OP08": MRS["guards"]["OP08"] + ["req.patientId=@doc.patientId"],
+    "OP09": MRS["guards"]["OP09"] + ["req.patientId=@doc.patientId"]})
+MRS["params"].pop("OP05", None)
+MRS["bind"]["OP05"] = ["doc.id"]
+MRS["recipients"] = {"OP04": ["clinician"]}
+MRS["people"] = dict(MRS.get("people") or {}, **{"DR-4": ("clinician", []), "DR-7": ("clinician", [])})
+MRS["externalAuthorities"] = {
+    "req.disclosureFormSigned": "patient-signed disclosure authorisation received with the request (checked by OP07's bound authorisation_document)",
+    "privacy.officerAssigned": "organisation's appointed privacy officer (governance appointment)"}
+_ri_r3 = ri
+
+
+def ri(**o):
+    x = _ri_r3(**o)
+    x["doc"].update({"id": "DOC-12", "dob": "1975-09-30"})
+    x["req"]["patientId"] = "P-1"
+    return x
+
+
+AMEND = ("OP05", None, ["addendum_signature"], None, "DR-4")
+for sid in [x[0] for x in MRS["scenarios"]]:
+    i = scen(MRS, sid)
+    x = list(MRS["scenarios"][i])
+    init = ri()
+    for k, v in x[3].items():
+        if isinstance(v, dict):
+            init.setdefault(k, {}).update(v)
+    x[3] = init
+    x[4] = [AMEND if e[0] == "OP05" else e for e in x[4]]
+    MRS["scenarios"][i] = tuple(x)
+_r2 = [e[0] for e in MRS["scenarios"][scen(MRS, "S2-query-then-deny")][4]]
+_r1 = [e[0] for e in MRS["scenarios"][scen(MRS, "S1-complete-coded-released")][4]]
+MRS["negatives"] += [
+ ("C-MR-01-specialist-amends-clinical-record-by-typing-author-id", "S2-query-then-deny", _r2.index("OP05"), {"by": "s1", "att": {"addendum_signature": {"by": "s1"}}}, "ACTOR", ["doc.amendedBy"]),
+ ("N-amendment-by-other-clinician", "S2-query-then-deny", _r2.index("OP05"), {"by": "DR-7", "att": {"addendum_signature": {"by": "DR-7"}}}, "GUARD", ["doc.amendedBy"]),
+ ("C-MR-02-external-release-not-scoped-to-patient", "S1-complete-coded-released", _r1.index("OP07"), {"init": {"req.patientId": "P-2"}}, "GUARD", ["release.logged"]),
+ ("C-MR-03-index-with-document-dob-never-read", "S1-complete-coded-released", 1, {"init": {"doc.dob": "1980-01-01"}}, "GUARD", ["doc.coded"]),
+ ("C-MR-04-probe-patient-mismatch", "S1-complete-coded-released", 1, {"init": {"doc.patientId": "P-2"}}, "GUARD", ["doc.coded"]),
+]
+for spec_ in (MSEC, MA, DISP, MRS):
+    add_neg_for_approvals(spec_)
+
+if __name__ == "__main__":
+    print(write_batch(sys.argv[1], "CL-ONET-20261209-D101-r4", [MSEC, MA, DISP, MRS], sys.argv[2], "2026-12-09T04:00:00Z"))
