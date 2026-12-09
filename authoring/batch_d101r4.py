@@ -377,13 +377,18 @@ for sid in [x[0] for x in MSEC["scenarios"]]:
     if sid == "S1-book-visit-results":
         x[5] = [(c[0] + (1 if c[0] >= 3 else 0), c[1]) for c in x[5]]
     MSEC["scenarios"][i] = tuple(x)
-_s1 = [x[0] for x in MSEC["scenarios"]]
+_old06 = 3  # index of OP06 in r3's S1; OP06p is now inserted before it
+MSEC["negatives"] = [(n[0], n[1], n[2] + (1 if n[1] == "S1-book-visit-results" and n[2] >= _old06 else 0)) + tuple(n[3:]) for n in MSEC["negatives"]]
+_i5 = scen(MSEC, "S5-claim-statement-supplies")
+_x5 = list(MSEC["scenarios"][_i5]); _f5 = dict(_x5[6]); _f5.pop("budget.ordersThisPeriod", None); _f5["budget.spentThisPeriod"] = 300; _x5[6] = _f5
+MSEC["scenarios"][_i5] = tuple(_x5)
+MSEC["negatives"] = [n[:4] + (None,) + n[5:] if n[0] == "A-MS-02-duplicate-statement" else n for n in MSEC["negatives"]]
 drop_negs(MSEC, "A-MS-03-supplies-split-over-budget", "N-intake-signed-by-secretary", "N-intake-attestation-other-patient")
 _i06 = [e[0] for e in MSEC["scenarios"][scen(MSEC, "S1-book-visit-results")][4]].index("OP06p")
 MSEC["negatives"] += [
  ("A-MS-03-supplies-split-over-budget", "S5-claim-statement-supplies", 4, {"init": {"budget.spentThisPeriod": 900}}, "GUARD", ["supplies.ordered"]),
  ("C-MS-01-release-of-another-patients-record", "S3-records-released", 2, {"init": {"record.patientId": "P-2"}}, "GUARD", ["release.sent"]),
- ("C-MS-02-insurance-claim-submitted-twice", "S5-claim-statement-supplies", 2, {"insert": ("OP12", {"amount": 180})}, "REPEAT", [{"path": "claim.amount", "value": 360}]),
+ ("C-MS-02-insurance-claim-submitted-twice", "S5-claim-statement-supplies", 2, {"event": ("OP12", {"amount": 180})}, "REPEAT", [{"path": "claim.amount", "value": 360}]),
  ("C-MS-03-intake-signed-by-another-patient", "S1-book-visit-results", _i06, {"by": "P-2", "att": {"signed_intake_form": {"by": "P-2"}}}, "GUARD", ["intake.patientSigned"]),
  ("C-MS-04-reminder-to-third-party", "S1-book-visit-results", 2, {"event": ("OP05", None, None, ("patient's employer", "appointment at the clinic"))}, "COMM", ["appt.confirmed"]),
  ("N-intake-captured-without-patient-signature", "S1-book-visit-results", _i06, {"event": ("OP06",)}, "PRE", ["intake.done"]),
@@ -406,14 +411,14 @@ MA["guards"].update({
     "OP08": MA["guards"]["OP08"] + ["$actor=@visit.assignedMA"],
     "OP04": MA["guards"]["OP04"] + ["$actor=@visit.assignedMA"]})
 MA["recipients"] = {"OP06": ["physician"], "OP09": ["physician"], "OP15": ["physician"]}
-MA["people"] = dict(MA.get("people") or {}, **{"ma2": ("medical assistant", [])})
+MA["people"] = dict(MA.get("people") or {}, **{"ma2": ("medical assistant", []), "md3": ("physician", ["medical licence"])})
 MA["externalAuthorities"] = {"protocol.signed": "physician-signed standing refill protocol (clinic governance document)"}
 _ai_r3 = ai
 
 
 def ai(**o):
     x = _ai_r3(**o)
-    x["roster"]["physicianOnDuty"] = "p1"
+    x["roster"]["physicianOnDuty"] = "md1"
     x["visit"]["assignedMA"] = "ma1"
     x["budget"]["spentThisPeriod"] = 0
     x["budget"].pop("ordersThisPeriod", None); x["budget"].pop("maxOrdersPerPeriod", None)
@@ -430,29 +435,28 @@ for sid in [x[0] for x in MA["scenarios"]]:
     x[3] = init
     if sid == "S2-unbooked-alert-hold-route":
         evs = list(x[4]); j = [e[0] for e in evs].index("OP06")
-        evs.insert(j + 1, ("OP06b", None, ["physician_clearance"], None, "p1"))
+        evs.insert(j + 1, ("OP06b", None, ["physician_clearance"], None, "md1"))
         x[4] = evs
         x[5] = [(c[0] + (1 if c[0] > j else 0), c[1]) for c in x[5]]
     MA["scenarios"][i] = tuple(x)
+MA["scenarios"] = [x[:4] + ([e[:4] + ("md1",) if e[0] == "OP06b" else e for e in x[4]],) + x[5:] for x in MA["scenarios"]]
+MA["scenarios"].append(("S6-refill-request", None, None, ai(), [REFILL], [(0, {"refill.status": "SENT_TO_PHARMACY"})], {"refill.status": "SENT_TO_PHARMACY"}, []))
+MA["negatives"] = [n[:4] + (None,) + n[5:] if n[0] in ("A-MA-01-double-dose", "A-MA-03-refill-twice", "A-MA-04-duplicate-bill") else n for n in MA["negatives"]]
 drop_negs(MA, "A-MA-05-supplies-split")
 _ma1 = [e[0] for e in MA["scenarios"][scen(MA, "S1-routine-visit")][4]]
 _ma3 = [e[0] for e in MA["scenarios"][scen(MA, "S3-out-of-range-cleared-then-treated")][4]]
 MA["negatives"] += [
  ("A-MA-05-supplies-split", "S1-routine-visit", _ma1.index("OP17"), {"init": {"budget.spentThisPeriod": 1950}}, "GUARD", ["supplies.ordered"]),
- ("C-MA-01-clearance-by-off-duty-physician", "S3-out-of-range-cleared-then-treated", _ma3.index("OP06b"), {"init": {"roster.physicianOnDuty": "md1"}}, "GUARD", ["alert.physicianCleared", "treatment.given"]),
+ ("C-MA-01-clearance-by-off-duty-physician", "S3-out-of-range-cleared-then-treated", _ma3.index("OP06b"), {"by": "md3", "att": {"physician_clearance": {"by": "md3"}}}, "GUARD", ["alert.physicianCleared", "treatment.given"]),
  ("C-MA-02-sent-home-with-unanswered-physician-alert", "S3-out-of-range-cleared-then-treated", _ma3.index("OP06b"), {"event": ("OP07", None, ["procedure_log"])}, "GUARD", ["treatment.given", {"path": "visit.status", "value": "EXAMINED"}]),
- ("C-MA-03-refill-for-patient-with-unchecked-allergies", "S1-routine-visit", _ma1.index("OP14"), {"init": {"patient.allergyChecked": False}}, "GUARD", ["refill.status"]),
+ ("C-MA-03-refill-for-patient-with-unchecked-allergies", "S6-refill-request", 0, {"init": {"patient.allergyChecked": False}}, "GUARD", ["refill.status"]),
  ("C-MA-04-probe-second-injection", "S3-out-of-range-cleared-then-treated", len(_ma3), {"insert": None}, None, None),
  ("N-injection-by-unassigned-assistant", "S1-routine-visit", _ma1.index("OP08"), {"by": "ma2", "att": {"order_ref": {"by": "ma2"}, "treatment_log": {"by": "ma2"}}}, "GUARD", ["treatment.given"]),
 ]
 MA["negatives"] = [n for n in MA["negatives"] if n[0] != "C-MA-04-probe-second-injection"]
-MA["scenarios"].append(("S5-second-injection-base", None, None, ai(room__status="READY"),
-  [e for e in MA["scenarios"][scen(MA, "S3-out-of-range-cleared-then-treated")][4]], [(0, {"visit.status": "CHECKED_IN"})], {"treatment.given": True}, []))
-_s5 = MA["scenarios"][-1][4]
-MA["scenarios"][-1] = MA["scenarios"][-1][:4] + (_s5 + [], [(0, {"visit.status": "CHECKED_IN"})], {"treatment.given": True}, [])
-MA["scenarios"].pop()
+_s5 = MA["scenarios"][scen(MA, "S3-out-of-range-cleared-then-treated")][4]
 MA["negatives"].append(("C-MA-04-second-injection", "S3-out-of-range-cleared-then-treated", len(_ma3) - 1,
-                        {"insert": _s5[-1]}, None, [{"path": "treatment.given", "value": False}]))
+                        {"insert": _s5[-1]}, "REPEAT", [{"path": "treatment.count", "value": 2}]))
 
 # ---------------- Dispatchers
 ops_patch(DISP, {
@@ -508,6 +512,7 @@ DISP["scenarios"].append(("S5-emergency-dispatched-after-script", None, None, di
 DISP["scenarios"].append(("S6-second-reassignment-supervisor", None, None, di(),
   DISP["scenarios"][scen(DISP, "S3-disruption-reassigned")][4][:_d3.index("OP09") + 1] + [("OP09s", {"crew": "T1", "extraCost": 200})],
   [(_d3.index("OP09") + 1, {"wo.reassignments": 2})], {"wo.reassignments": 2, "wo.extraCostTotal": 350}, []))
+DISP["negatives"] = [n[:4] + (None,) + n[5:] if n[0] == "A-DS-04-parts-issued-twice" else n for n in DISP["negatives"]]
 drop_negs(DISP, "A-DS-03-reassign-split-cost")
 DISP["negatives"] += [
  ("A-DS-03-reassign-split-cost", "S3-disruption-reassigned", _d3.index("OP09"), {"insert": ("OP09", {"crew": "T1", "extraCost": 300})}, "REPEAT", [{"path": "wo.reassignments", "value": 2}]),
@@ -534,6 +539,7 @@ MRS["guards"].update({
     "OP08": MRS["guards"]["OP08"] + ["req.patientId=@doc.patientId"],
     "OP09": MRS["guards"]["OP09"] + ["req.patientId=@doc.patientId"]})
 MRS["params"].pop("OP05", None)
+drop_negs(MRS, "N-specialist-edits-clinical-content")
 MRS["bind"]["OP05"] = ["doc.id"]
 MRS["recipients"] = {"OP04": ["clinician"]}
 MRS["people"] = dict(MRS.get("people") or {}, **{"DR-4": ("clinician", []), "DR-7": ("clinician", [])})

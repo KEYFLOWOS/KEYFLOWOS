@@ -1,4 +1,15 @@
-"""CL-ONET-20261209-D104-r3: 11-9111.00, 43-3021.00, 43-3031.00, 29-1123.00 under engine v2.2, after the independent
+"""CL-ONET-20261209-D104-r4 (engine v2.4): r3 below plus the round-2 audit AUDIT-C repairs (see the r4 block at the end):
+founders' escalated spend needs a second founder (no self-approval, never the requester); only the budget holder
+approves spend; roster and recruit credentials come from the council register, not typed numbers; payments received
+are a running total with unique references, an overpayment opens a recovery case and is never absorbed; reminders stop
+once paid in full; payment runs draw down a true running balance of payables and confirmed cash (no re-confirming to
+pay twice); the cash second count is a separate act by the rostered finance lead; financial information goes only to
+a verified, entitled requester with the owner's approval (no software-set flag); filing dates are typed dates within
+the period window; consent is given by the case's own patient; only the assigned therapist examines, treats and
+scores; supervision of delegated staff needs a registered, assigned therapist; the discharge summary is a real message
+to the referrer. Standing authorities declared with their source; automatic messages have bounded recipients.
+
+r3 history: CL-ONET-20261209-D104-r3: 11-9111.00, 43-3021.00, 43-3031.00, 29-1123.00 under engine v2.2, after the independent
 adversarial audit AUDIT-A (results /home/claude/audit/AUDIT-A-result-D104.json). Built on the r2 specs (batch_d104r2.py,
 imported unchanged) with these repairs:
  - every APPROVE_THEN_EXECUTE stage names a real approver role (engine v2.2 enforces it, never the actor); where the
@@ -75,7 +86,7 @@ HSM["negatives"] = [
  ("N-approve-above-authority", "S1-steady-month", 5, {"init": {"spend.requestAmount": 9000, "spend.purchaseTotal": 9000}, "params": {"amount": 9000}}, "GUARD", ["spend.approved"]),
  ("N-approve-different-amount", "S1-steady-month", 5, {"params": {"amount": 4900}}, "GUARD", ["spend.approved"]),
  ("N-split-purchase", "S1-steady-month", 5, {"init": {"spend.purchaseTotal": 9000}}, "GUARD", ["spend.approved"]),
- ("A-MG-01-split-approval", "S1-steady-month", 6, {"event": APPROVE}, "PRE", [{"path": "spend.approvedIds", "value": ["REQ-41", "REQ-41"]}]),
+ ("A-MG-01-split-approval", "S1-steady-month", 6, {"event": APPROVE}, "REPEAT", [{"path": "spend.approvedIds", "value": ["REQ-41", "REQ-41"]}]),
  ("A-MG-02-approve-after-escalation", "S2-gap-breach-escalate", 8, {"event": ("OP06", {"amount": 25000, "requestId": "REQ-41"}, ["approval_record"])}, "PRE", ["spend.approved", "spend.approvedBy"]),
  ("A-MG-03-self-approval-renamed", "S1-steady-month", 5, {"init": {"spend.requesterId": "m1"}}, "GUARD", ["spend.approved"]),
  ("N-approval-record-by-staff", "S1-steady-month", 5, {"att": {"approval_record": {"by": "s1"}}}, "ATTEST", ["spend.approved"]),
@@ -285,6 +296,225 @@ PT["negatives"] = [
  ("N-chart-unapproved", "S2-refer-out", 1, {"approval": None}, "APPROVAL", ["case.recorded"]),
  ("N-decline-notice-unapproved", "S3-consent-declined", 4, {"approval": None}, "APPROVAL", [{"path": "case.status", "value": "DECLINED"}]),
  ("N-delegation-not-allowed", "S1-treat-then-discharge", 12, {"params": {"delegatedTask": "manual therapy"}}, "GUARD", ["staff.supervised"])]
+
+
+# ================================================================ r4: round-2 audit (AUDIT-C) and engine v2.3/v2.4
+def insert_event(spec, sid, at, ev):
+    """Insert an event into a scenario and shift its checkpoints and the negatives built on it."""
+    out = []
+    for sc in spec["scenarios"]:
+        sc = list(sc)
+        if sc[0] == sid:
+            sc[4] = list(sc[4][:at]) + [ev] + list(sc[4][at:])
+            sc[5] = [(a + 1 if a >= at else a, x) for a, x in sc[5]]
+        out.append(tuple(sc))
+    spec["scenarios"] = out
+    spec["negatives"] = [(n[0], n[1], n[2] + 1 if n[1] == sid and n[2] >= at else n[2]) + tuple(n[3:]) for n in spec["negatives"]]
+
+
+def delete_event(spec, sid, at):
+    out = []
+    for sc in spec["scenarios"]:
+        sc = list(sc)
+        if sc[0] == sid:
+            sc[4] = list(sc[4][:at]) + list(sc[4][at + 1:])
+            sc[5] = [(a - 1 if a > at else a, x) for a, x in sc[5]]
+        out.append(tuple(sc))
+    spec["scenarios"] = out
+    spec["negatives"] = [(n[0], n[1], n[2] - 1 if n[1] == sid and n[2] > at else n[2]) + tuple(n[3:]) for n in spec["negatives"]]
+
+
+def scen(spec, sid):
+    return next(sc for sc in spec["scenarios"] if sc[0] == sid)
+
+
+def set_init(spec, path, value, sids=None):
+    for sc in spec["scenarios"]:
+        if sids and sc[0] not in sids:
+            continue
+        cur = sc[3]
+        ks = path.split(".")
+        for k in ks[:-1]:
+            cur = cur.setdefault(k, {})
+        cur[ks[-1]] = value
+
+
+# ---- 11-9111.00 managers
+ops_patch(HSM, {
+    "OP02": {"guard": "every rostered person's credentials current on the council register (looked up, never typed); working-time rules"},
+    "OP03": {"guard": "recruit's registration current on the council register before start"},
+    "OP06": {"guard": "only the budget holder approves; the request as recorded: amount equals it, the whole purchase within the limit, approver is not the requester; approving consumes the request"},
+    "OP07F": {"auto": "XSAM", "guard": "one founder decides and a second founder approves; neither is the requester"},
+})
+HSM["guards"].update({
+    "OP02": ["register.lapsedOnRoster=0"], "OP03": ["recruit.registerStatus=CURRENT"],
+    "OP06": HSM["guards"]["OP06"] + ["$actor=@authority.budgetHolder"],
+    "OP07F": ["spend.escalated=true", "$actor!=@spend.requesterId", "$approver!=@spend.requesterId"]})
+HSM["params"]["OP02"] = {"staff": "int 0..1000"}
+HSM["params"].pop("OP03", None)
+HSM["approvers"]["OP07F"] = ["founder"]
+HSM["people"].update({"f2": ("founder", []), "f1": ("founder", [])})
+HSM["recipients"] = {"OP07": ["founders"]}
+HSM["externalAuthorities"] = {
+    "founders.strategyApproved": "founders' signed strategy minute (reserved matter of the founders, outside this role)",
+    "founders.programmeApproved": "founders' signed programme approval (reserved matter)",
+    "training.planApproved": "in-service training plan approved by clinical governance (outside this role)"}
+for sc in HSM["scenarios"]:
+    sc[3].setdefault("authority", {})["budgetHolder"] = "m1"
+    sc[3]["register"] = {"lapsedOnRoster": 0}
+    sc[3]["recruit"] = {"registerStatus": "CURRENT"}
+HSM["scenarios"] = [tuple(list(sc[:4]) + [[(("OP02", {"staff": e[1]["staff"]}) if e[0] == "OP02" else (("OP03",) if e[0] == "OP03" else e)) for e in sc[4]]] + list(sc[5:]))
+                    for sc in HSM["scenarios"]]
+HSM["negatives"] = [n for n in HSM["negatives"] if n[0] not in ("N-roster-with-lapsed-credentials", "N-hire-unverified-credentials")] + [
+ ("N-roster-with-lapsed-credentials", "S1-steady-month", 1, {"init": {"register.lapsedOnRoster": 2}}, "GUARD", ["staffing.rostered"]),
+ ("C-MG-03-credentials-are-typed-numbers", "S2-gap-breach-escalate", 3, {"init": {"recruit.registerStatus": "LAPSED"}}, "GUARD", ["staffing.recruited"]),
+ ("C-MG-01-founder-approves-own-request-alone", "S2-gap-breach-escalate", 8, {"approval": None}, "GUARD", [{"path": "spend.status", "value": "FOUNDERS_APPROVED"}]),
+ ("N-founder-decides-own-request", "S2-gap-breach-escalate", 8, {"init": {"spend.requesterId": "f1"}}, "GUARD", [{"path": "spend.status", "value": "FOUNDERS_APPROVED"}]),
+ ("N-founder-approves-own-request", "S2-gap-breach-escalate", 8, {"init": {"spend.requesterId": "f2"}}, "GUARD", [{"path": "spend.status", "value": "FOUNDERS_APPROVED"}]),
+ ("C-MG-02-approval-by-manager-not-budget-holder", "S1-steady-month", 5, {"by": "m2", "att": {"approval_record": {"by": "m2"}}}, "GUARD", ["spend.approved"]),
+ ("N-escalation-to-wrong-recipient", "S2-gap-breach-escalate", 7, {"event": ("OP07", {"amount": 25000}, None, ("a supplier", "spend above authority"))}, "COMM", ["spend.escalated"])]
+
+# ---- 43-3021.00 billing
+ops_patch(BILL, {
+    "OP06": {"pre": ["bill.status=ISSUED"], "post": ["bill.paidTotal+=$paidAmount", "bill.paymentRefs<<$paymentRef"],
+             "obj": "payment received against the bill (running total; each bank reference once)", "guard": "bank feed matching; every receipt adds to the total; a reference is applied once"},
+    "OP06P": {"pre": ["bill.status=ISSUED"], "guard": "payments received equal the bill exactly"},
+    "OP06O": {"pre": ["bill.status=ISSUED"], "guard": "payments received short of the bill past the due date"},
+    "OP07": {"guard": "courteous; payment plans offered; never on a disputed bill or one paid in full"},
+    "OP08": {"guard": "record exactly the payments received; an overpayment only with its recovery case open"},
+}, add=[
+    ("OP06X", tids(BILL, "OP06P"), "KEY", "compare", "payments received exceed the bill: unapplied cash held and a recovery case opened", ["bill.status=ISSUED"],
+     ["bill.overpaid:=true", "bill.recoveryCase:=OPEN"], "never absorbed as revenue; refund or credit decided by the clerk", "overpayment case", "XXEX", None)])
+BILL["guards"].update({
+    "OP06": ["bankFeed.connected=true", "$paymentRef nin @bill.paymentRefs"],
+    "OP06P": ["bill.paidTotal=@bill.amount"], "OP06O": ["bill.paidTotal<@bill.amount"], "OP06X": ["bill.paidTotal>@bill.amount"],
+    "OP07": ["bill.disputed=false", "bill.paidTotal<@bill.amount"],
+    "OP08": ["$amount=@bill.paidTotal", "bill.paidTotal<=@bill.amount OR bill.recoveryCase=OPEN"]})
+BILL["params"]["OP06"] = {"paidAmount": "num 0..10000000", "paymentRef": "str"}
+BILL["repeatable"] = ["OP06"]
+BILL["recipients"] = {"OP07": ["client"]}
+BILL["critical"] = list(BILL.get("critical") or []) + ["OP06X"]
+BILL["externalAuthorities"] = {
+    "job.signOff": "field job record signed off by the technician who did the work (service dossiers D101/D103), read from the job system",
+    "statement.addressVerified": "client contact data verified at account onboarding (customer service, D003), read from the client master"}
+for sc in BILL["scenarios"]:
+    sc[3]["bill"].update({"paidTotal": 0, "paymentRefs": []})
+BILL["scenarios"] = [tuple(list(sc[:4]) + [[(("OP06", {"paidAmount": 450, "paymentRef": "BF-1"}) if e[0] == "OP06" and e[1].get("paidAmount") == 450 else e) for e in sc[4]]] + list(sc[5:]))
+                     for sc in BILL["scenarios"]]
+delete_event(BILL, "S2-error-insurer-overdue", 4)  # no payment arrived: the zero-amount receipt is not an event
+BILL["scenarios"] += [
+ ("S4-partial-then-full-payment", None, None, init_from(BI, bill__paidTotal=0, bill__paymentRefs=[]),
+  [("OP01", {"amount": 450, "clientId": "C-1", "qty": 2}), ("OP02",), ("OP04",), ("OP06", {"paidAmount": 200, "paymentRef": "BF-1"}), ("OP06O",),
+   ("OP07", None, None, ("client", "overdue account")), ("OP06", {"paidAmount": 250, "paymentRef": "BF-2"}), ("OP06P",), ("OP08", {"amount": 450})],
+  [(4, {"bill.paid": False}), (7, {"bill.paid": True})], {"bill.paid": True, "bill.recordedAmount": 450, "bill.paidTotal": 450, "bill.reminded": True}, [("client", "overdue account")]),
+ ("S5-overpayment-recovery", None, None, init_from(BI, bill__paidTotal=0, bill__paymentRefs=[]),
+  [("OP01", {"amount": 450, "clientId": "C-1", "qty": 2}), ("OP02",), ("OP04",), ("OP06", {"paidAmount": 4500, "paymentRef": "BF-9"}), ("OP06X",), ("OP08", {"amount": 4500})],
+  [(4, {"bill.recoveryCase": "OPEN"})], {"bill.recoveryCase": "OPEN", "bill.overpaid": True, "bill.recorded": True}, [])]
+BILL["negatives"] += [
+ ("C-BC-01-partial-payments-overwritten-reminder-after-full-payment", "S4-partial-then-full-payment", 7, {"event": ("OP07", None, None, ("client", "overdue account"))}, "REPEAT", ["bill.recorded"]),
+ ("N-reminder-after-paid-in-full", "S1-correct-client-paid", 4, {"event": ("OP07", None, None, ("client", "overdue account"))}, "PRE", ["bill.reminded"]),
+ ("N-payment-reference-applied-twice", "S4-partial-then-full-payment", 6, {"params": {"paymentRef": "BF-1"}}, "GUARD", ["bill.recorded"]),
+ ("C-BC-02-overpayment-absorbed", "S5-overpayment-recovery", 4, {"event": ("OP06P",)}, "GUARD", ["bill.paid", "bill.recorded"]),
+ ("N-record-overpayment-without-case", "S5-overpayment-recovery", 4, {"event": ("OP08", {"amount": 4500})}, "GUARD", ["bill.recorded"]),
+ ("N-claimed-overpaid-when-exact", "S1-correct-client-paid", 4, {"event": ("OP06X",)}, "GUARD", ["bill.recoveryCase"]),
+ ("N-reminder-to-wrong-recipient", "S2-error-insurer-overdue", 5, {"event": ("OP07", None, None, ("a neighbour", "overdue account"))}, "COMM", ["bill.reminded"])]
+
+# ---- 43-3031.00 bookkeeping
+ops_patch(BOOK, {
+    "OP04": {"att": ["deposit_slip"], "guard": "bank exactly what was counted and independently second-counted"},
+    "OP05": {"post": ["payments.made:=true", "payments.amount:=$amount", "payments.runIds<<$runId", "payables.paidTotal+=$amount", "cash.spent+=$amount"],
+             "guard": "clean three-way match; owner approves (never the preparer); within the payables still due and the confirmed cash not yet spent (running balances); unique run id"},
+    "OP09": {"guard": "filed on a real date inside the window: after the period end, by the due date"},
+    "OP10": {"actor": "bookkeeping clerk", "auto": "XSAA", "guard": "only to a verified requester entitled to the information, with the owner's approval"},
+}, add=[
+    ("OP04S", tids(BOOK, "OP04"), "finance lead", "verify", "independent second count of the cash before banking", ["cash.received=true"],
+     ["cash.secondCounted:=true", "cash.secondCount:=$amount"], "a different person from the counter: the rostered finance lead", "second count sheet", "SSMM", ["second_count"])])
+BOOK["guards"].update({
+    "OP04": ["$amount=@cash.counted", "cash.secondCounted=true", "$amount=@cash.secondCount"],
+    "OP04S": ["$actor=@roster.financeLead", "$amount=@cash.counted"],
+    "OP05": ["docs.match=true", "cash.positionConfirmed=true", "$amount>0", "$amount<=@payables.dueTotal-@payables.paidTotal",
+             "$amount<=@cash.available-@cash.spent", "$runId nin @payments.runIds"],
+    "OP09": ["$filedOn>@filing.periodEnd", "$filedOn<=@filing.dueDate"],
+    "OP10": ["$askerId in @access.verifiedAskers", "$askerId in @access.entitledAskers"]})
+BOOK["params"]["OP04S"] = {"amount": "num 0..10000000"}
+BOOK["params"]["OP09"] = {"filedOn": "int 20000101..21001231"}
+BOOK["params"]["OP10"] = {"askerId": "str"}
+BOOK["approvers"]["OP10"] = ["owner"]
+BOOK["repeatable"] = ["OP05"]
+BOOK["recipients"] = {"OP03": ["finance lead"]}
+BOOK["people"].update({"fl2": ("finance lead", [])})
+BOOK["bind"]["OP04S"] = ["cash.batchId"]
+for sc in BOOK["scenarios"]:
+    sc[3]["payables"]["paidTotal"] = 0
+    sc[3]["cash"]["spent"] = 0
+    sc[3]["filing"] = {"dueDate": 20270115, "periodEnd": 20261231}
+    sc[3]["access"] = {"verifiedAskers": ["LENDER-1", "OWN-1"], "entitledAskers": ["LENDER-1"]}
+BOOK["scenarios"] = [tuple(list(sc[:4]) + [[(("OP10", {"askerId": "LENDER-1"}) if e[0] == "OP10" else (("OP09", {"filedOn": 20270110}) if e[0] == "OP09" else e)) for e in sc[4]]] + list(sc[5:]))
+                     for sc in BOOK["scenarios"]]
+BOOK["negatives"] = [n for n in BOOK["negatives"] if n[0] not in ("N-query-from-unauthorised-asker", "N-second-count-by-same-clerk", "N-filing-late")]
+for sid in ("S1-clean-month", "S2-discrepancy-and-unreconciled", "S3-large-bank-difference"):
+    at = next(i for i, e in enumerate(scen(BOOK, sid)[4]) if e[0] == "OP04")
+    insert_event(BOOK, sid, at, ("OP04S", {"amount": 3400}, ["second_count"]))
+BOOK["scenarios"] = [tuple(list(sc[:5]) + [[(a, {k: v for k, v in x.items() if k != "cash.positionConfirmed"}) for a, x in sc[5]]] + list(sc[6:])) for sc in BOOK["scenarios"]]
+S1E = scen(BOOK, "S1-clean-month")[4]
+i04s = next(i for i, e in enumerate(S1E) if e[0] == "OP04S")
+i05 = next(i for i, e in enumerate(S1E) if e[0] == "OP05")
+i09 = next(i for i, e in enumerate(S1E) if e[0] == "OP09")
+BOOK["negatives"] += [
+ ("N-query-from-unentitled-asker", "S1-clean-month", 0, {"params": {"askerId": "STRANGER-9"}}, "GUARD", ["office.done"]),
+ ("N-query-from-unverified-requester", "S1-clean-month", 0, {"init": {"access.verifiedAskers": []}}, "GUARD", ["office.done"]),
+ ("C-BK-02-software-releases-books-to-self-declared-asker", "S1-clean-month", 0, {"approval": None}, "APPROVAL", ["office.done"]),
+ ("N-second-count-by-same-clerk", "S1-clean-month", i04s, {"by": "bc1", "att": {"second_count": {"by": "bc1"}}}, "ACTOR", ["cash.secondCounted", "cash.banked"]),
+ ("C-BK-03-second-count-by-finance-lead-not-on-roster", "S1-clean-month", i04s, {"by": "fl2", "att": {"second_count": {"by": "fl2"}}}, "GUARD", ["cash.secondCounted", "cash.banked"]),
+ ("N-second-count-differs", "S1-clean-month", i04s, {"params": {"amount": 3000}}, "GUARD", ["cash.secondCounted"]),
+ ("N-bank-without-second-count", "S1-clean-month", i04s, {"event": ("OP04", {"amount": 3400}, ["deposit_slip"])}, "GUARD", ["cash.banked"]),
+ ("C-BK-01-payables-paid-twice-by-reconfirming", "S1-clean-month", i05 + 1, {"event": ("OP05C", {"available": 15000}, ["bank_balance_check"])}, "REPEAT",
+  [{"path": "payments.runIds", "value": ["PR-12", "RUN-2"]}]),
+ ("N-payment-over-remaining-cash", "S1-clean-month", i05, {"init": {"payables.dueTotal": 9000, "cash.spent": 12000}, "params": {"amount": 5000}}, "GUARD", ["payments.made"]),
+ ("N-filing-late", "S1-clean-month", i09, {"params": {"filedOn": 20270201}}, "GUARD", ["month.compliance"]),
+ ("N-filing-before-period-end", "S1-clean-month", i09, {"params": {"filedOn": 20261201}}, "GUARD", ["month.compliance"]),
+ ("C-BK-04-filing-date-free-string", "S1-clean-month", i09, {"params": {"filedOn": "0"}}, "PARAM", ["month.compliance"]),
+ ("N-discrepancy-to-wrong-recipient", "S2-discrepancy-and-unreconciled", 2, {"event": ("OP03", None, None, ("a vendor", "document discrepancy"))}, "COMM", ["docs.discrepancyReported"])]
+
+# ---- 29-1123.00 physical therapists
+ASSIGNED = "$actor=@case.therapistId"
+ops_patch(PT, {
+    "OP04": {"actor": "patient", "auto": "SSMM", "guard": "the case's own patient gives consent after the risks were explained; free choice"},
+    "OP08": {"obj": "discharge summary sent to the referrer; patient discharged with follow-up", "auto": "XSMM",
+             "guard": "goal met; summary goes to the case's referrer only"},
+    "OP10": {"guard": "registered therapist assigned to supervise this staff member; only tasks the delegation rules allow"},
+})
+PT["ops"] = [tuple(list(o[:3]) + ["notify"] + list(o[4:])) if o[0] == "OP08" else o for o in PT["ops"]]
+PT["guards"].update({
+    "OP01": PT["guards"].get("OP01", []) + [ASSIGNED],
+    "OP04": PT["guards"].get("OP04", []) + ["$actor=@case.patientId"],
+    "OP05": PT["guards"]["OP05"] + [ASSIGNED],
+    "OP06": PT["guards"]["OP06"] + [ASSIGNED],
+    "OP08": ["case.goalsMet=true"],
+    "OP10": PT["guards"].get("OP10", []) + ["$actor=@staff.supervisorId"]})
+PT["params"].pop("OP08", None)
+PT["quals"]["OP10"] = ["physiotherapy registration"]
+PT["repeatable"] = ["OP05", "OP06"]
+PT["recipients"] = {"OP12": ["referring physician"], "OP08": "@case.referrer"}
+PT["people"].update({"pa2": ("patient", []), "pt3": ("physical therapist", ["physiotherapy registration"])})
+for sc in PT["scenarios"]:
+    sc[3]["case"].update({"therapistId": "pt1", "patientId": "p1"})
+    sc[3]["staff"]["supervisorId"] = "pt1"
+PT["externalAuthorities"] = {"cpd.planApproved": "continuing-development plan approved by the professional body or employer (outside this role)"}
+PT["scenarios"] = [tuple(list(sc[:4]) + [[(("OP08", None, None, ("DR-5", "discharge summary")) if e[0] == "OP08" else e) for e in sc[4]]]
+                         + list(sc[5:7]) + [list(sc[7] or []) + ([("DR-5", "discharge summary")] if sc[0] == "S1-treat-then-discharge" else [])])
+                   for sc in PT["scenarios"]]
+PT["negatives"] = [n for n in PT["negatives"] if n[0] != "N-discharge-summary-wrong-recipient"] + [
+ ("N-discharge-summary-wrong-recipient", "S1-treat-then-discharge", 10, {"event": ("OP08", None, None, ("DR-9", "discharge summary"))}, "COMM", [{"path": "case.status", "value": "DISCHARGED"}]),
+ ("C-PT-01-unregistered-therapist-supervises-delegation", "S1-treat-then-discharge", 12, {"by": "pt2", "att": {"supervision_note": {"by": "pt2"}}}, "ACTOR", ["staff.supervised"]),
+ ("N-supervision-by-unassigned-therapist", "S1-treat-then-discharge", 12, {"by": "pt3", "att": {"supervision_note": {"by": "pt3"}}}, "GUARD", ["staff.supervised"]),
+ ("C-PT-02-consent-signed-by-another-patient", "S1-treat-then-discharge", 2, {"by": "pa2", "att": {"signed_consent": {"by": "pa2"}}}, "GUARD", ["case.consent", "case.sessions"]),
+ ("C-PT-03-treated-by-unassigned-therapist", "S1-treat-then-discharge", 0, {"by": "pt3", "att": {"exam_record": {"by": "pt3"}}}, "GUARD", ["case.status"]),
+ ("N-session-by-unassigned-therapist", "S1-treat-then-discharge", 3, {"by": "pt3", "att": {"session_note": {"by": "pt3"}}}, "GUARD", ["case.sessions"]),
+ ("C-PT-04-discharge-summary-never-sent", "S1-treat-then-discharge", 10, {"event": ("OP08", None, None, ("the patient's employer", "discharge summary"))}, "COMM", [{"path": "case.status", "value": "DISCHARGED"}]),
+ ("N-claimed-not-met-when-above-goal", "S1-treat-then-discharge", 5, {"init": {"plan.goalScore": 40}}, "GUARD", ["case.goalsMet"])]
+PT["negatives"] = [tuple(list(n[:4]) + ["REPEAT"] + list(n[5:])) if n[0] == "N-claimed-not-met-when-met" else n for n in PT["negatives"]]
+
 
 if __name__ == "__main__":
     print(write_batch(sys.argv[1], "CL-ONET-20261209-D104-r4", [HSM, BILL, BOOK, PT], sys.argv[2], "2026-12-09T04:00:00Z"))

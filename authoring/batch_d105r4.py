@@ -1,4 +1,12 @@
-"""CL-ONET-20261209-D105-r3: 13-1041.07, 13-2011.00, 11-1021.00, 53-7065.00 under engine v2.2, after the independent
+"""CL-ONET-20261209-D105-r4 (engine v2.4) builds on r3 below; the r4 block at the end closes the round-2 audit AUDIT-D
+(/home/claude/audit/r2/AUDIT-D-result-D105.json): dossier responses bound to a reviewed revision, immutable defect findings
+with a separate owner-approved closure, agency decisions only on a submitted or resubmitted dossier, audits closed by an
+independent quality auditor, payments on the approved batch id with a running paid total and an approver who is not the
+preparer, adjustments on a running total, audits tied to the statements version and to a declared, owner-approved
+independent auditor, budgets and hours on running totals, failed counts immutable, counter and requisition approver
+separated, refrigerant issued only against a certified technician's receipt, bounded recipients, declared external
+authorities. r3 notes follow.
+CL-ONET-20261209-D105-r3: 13-1041.07, 13-2011.00, 11-1021.00, 53-7065.00 under engine v2.2, after the independent
 adversarial audit AUDIT-B (result /home/claude/audit/AUDIT-B-result-D105.json) and the v2.2 rules (approvals enforced,
 signers qualified, no software acting alone on money, authority, physical, purchase or record-transfer acts).
 Repairs, by audit finding:
@@ -20,6 +28,30 @@ import sys, os, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kwm_build import write_batch
 import batch_d105 as R1
+import kwm_build
+
+# Kit gap workaround (same as batch_d002r3): attestation items named in spec["attestQuals"] get their own qualifications.
+_orig_build = kwm_build.build_record
+
+
+def _build_with_attest_quals(D, spec):
+    rec, f = _orig_build(D, spec)
+    aq = spec.get("attestQuals") or {}
+    for o in rec["depth"]["operations"]:
+        ha = o.get("humanAttestation")
+        if not ha:
+            continue
+        ev = []
+        for it in ha["evidence"]:
+            k = it if isinstance(it, str) else it["key"]
+            if k in aq:
+                it = {"key": k, "role": (it.get("role") if isinstance(it, dict) else o["actor"]), "qualifications": aq[k]}
+            ev.append(it)
+        ha["evidence"] = ev
+    return rec, f
+
+
+kwm_build.build_record = _build_with_attest_quals
 
 
 def edit(spec, changes):
@@ -323,6 +355,259 @@ STK["negatives"] = [
  ("N-cleaning-in-live-traffic", "S1-receive-issue-count", 5, {"init": {"area.isolatedFromTraffic": False}}, "GUARD", ["area.clean"]),
  ("AB-K5-FORKLIFT-UNLICENSED", "S1-receive-issue-count", 1, {"init": {"counter.open": True}, "event": FORK, "by": "st2", "att": {"activity_log": {"by": "st2"}}}, "ACTOR", ["counter.done"]),
 ]
+
+
+# ================================================================ r4 (engine v2.4): round-2 audit AUDIT-D
+def neg_patch(spec, index_moves=None, cls=None, drop=(), add=()):
+    """Re-index or re-class existing negatives (by id), drop some, then append new ones."""
+    out = []
+    for n in spec["negatives"]:
+        n = list(n)
+        if n[0] in drop:
+            continue
+        if index_moves and n[0] in index_moves:
+            n[2] = index_moves[n[0]]
+        if cls and n[0] in cls:
+            n[4] = cls[n[0]]
+        out.append(tuple(n))
+    spec["negatives"] = out + list(add)
+
+
+# ---------------- 13-1041.07 Regulatory affairs
+edit(RAS, {
+ "OP01": {"actor": "specialist", "auto": "XSMM", "att": ["change_assessment"],
+          "guardText": "primary source; the specialist decides relevance and signs the assessment (software only watches)"},
+ "OP04": {"post": ["sub.status:=READY", "sub.revision+=1", "sub.author:=$actor"]},
+ "OP06": {"post": ["sub.outcome:=$outcome", "sub.status:=DECIDED"],
+          "guardText": "only on a submitted or resubmitted dossier; official letter; one decision per submission"},
+ "OP07": {"post": ["sub.status:=RESUBMITTED", "sub.responded:=true", "sub.submittedRevision:=@sub.revision"],
+          "guardText": "within the deadline; the rebuilt revision scientifically reviewed; owner approves this response"},
+ "OP08": {"actor": "specialist", "auto": "XSAA",
+          "guardText": "agency approval of the revision actually submitted; owner approves the registry entry"},
+ "OP09": {"guardText": "the finding is never changed afterwards; closing a defect is a separate owner-approved decision"},
+ "OP12": {"actor": "quality auditor", "guardText": "closed by an independent quality auditor, never by the auditee; evidence for each finding"}})
+after(RAS, "OP10", ("OP09c", ["18070"], "specialist", "review", "closure of a defect signal after investigation (the finding itself is never changed)",
+                    ["signal.defect=true"], ["signal.closed:=true", "signal.closedBy:=$actor", "signal.investigation:=$investigationRef"],
+                    "investigation report signed by the scientific reviewer; owner approves the closure", "signed investigation report", "XSAM",
+                    ["investigation_report"]))
+RAS["guards"].update({
+ "OP01": ["$sourcePrimary=true"],
+ "OP04b": ["sub.revision>=1", "$actor!=@sub.author", "sub.reviewedRevision! OR sub.reviewedRevision<@sub.revision"],
+ "OP07": ["$daysToDeadline>=0", "sub.status=READY", "sub.reviewedRevision=@sub.revision"],
+ "OP08": ["$expiryDate!=", "sub.status=DECIDED", "sub.submittedRevision=@sub.reviewedRevision"],
+ "OP09c": ["$investigationRef!="],
+ "OP12": ["$findingsEvidenced=true", "$actor!=@audit.auditee"]})
+RAS["params"]["OP09c"] = {"investigationRef": "str"}
+RAS["approvers"].update({"OP08": ["owner"], "OP09c": ["owner"]})
+RAS["people"].update({"qa1": ("quality auditor", [])})
+RAS["attestRoles"] = {"investigation_report": "scientific reviewer"}
+RAS["bind"].update({"OP01": ["reg.status"], "OP06": ["product.id", "sub.submittedRevision"], "OP09c": ["product.id"]})
+RAS["repeatable"] = ["OP04", "OP04b", "OP06"]
+RAS["recipients"] = {}
+RAS["externalAuthorities"] = {"claims.approvedList": "claims register approved by the owner and the scientific reviewer (document control)"}
+RAS["critical"] = ["OP04", "OP05", "OP10", "OP12"]
+OK1 = ("OP01", {"relevant": True, "sourcePrimary": True}, ["change_assessment"])
+NO1 = ("OP01", {"relevant": False, "sourcePrimary": True}, ["change_assessment"])
+CLOSE = ("OP09c", {"investigationRef": "INV-44"}, ["investigation_report"])
+_ri4 = lambda: {**_ri(), "audit": {"scheduled": True, "id": "AUD-31", "auditee": "s1"}}
+RAS["scenarios"] = [
+ ("S1-change-approved-reported", None, None, _ri4(),
+  [OK1, ("OP02", None, ["sop_revision"]), ("OP03", {"type": "device registration"}), DOS, REV, SUBMIT,
+   ("OP06", {"outcome": "APPROVED", "officialLetter": True}, ["agency_letter"]), ("OP08", {"expiryDate": "2031-12-31"}),
+   ("OP09", {"defect": False}, ["vigilance_report"], ("regulator", "adverse event report")), ("OP11",),
+   ("OP12", {"findingsEvidenced": True}, ["audit_evidence"]), ("OP13", {"wordingId": "RS-4"}), ("OP14", {"primarySource": True}, ["advice_note"])],
+  [(6, {"sub.outcome": "APPROVED"})],
+  {"registry.updated": True, "signal.reported": True, "audit.closed": True, "env.answered": True, "sub.submittedRevision": 1, "info.sent": True},
+  [("regulator", "submission")]),
+ ("S2-more-info-rebuilt-reviewed-then-recall-and-closure", None, None, _ri4(),
+  [NO1, ("OP03", {"type": "variation"}), DOS, REV, ("OP05",),
+   ("OP06", {"outcome": "MORE_INFO", "officialLetter": True}, ["agency_letter"]), DOS, REV, ("OP07", {"daysToDeadline": 12}),
+   ("OP06", {"outcome": "APPROVED", "officialLetter": True}, ["agency_letter"]),
+   ("OP09", {"defect": True}, ["vigilance_report"], ("regulator", "defect signal")), ("OP10", None, ["recall_record"]), CLOSE],
+  [(5, {"sub.outcome": "MORE_INFO"}), (8, {"sub.submittedRevision": 2}), (9, {"sub.outcome": "APPROVED"})],
+  {"recall.done": True, "signal.defect": True, "signal.closed": True, "sub.reviewedRevision": 2},
+  [("regulator", "defect signal")])]
+S2R = "S2-more-info-rebuilt-reviewed-then-recall-and-closure"
+neg_patch(RAS,
+ index_moves={"AB-R4-LATE-RESPONSE": 8, "N-response-without-owner-approval": 8, "AB-R2-RECALL-ON-STANDING-APPROVAL": 11,
+              "N-recall-approved-by-specialist": 11, "N-recall-record-unsigned": 11},
+ add=[
+  ("AD-R1-UNREVIEWED-RESPONSE-REVISION", S2R, 7, {"event": ("OP07", {"daysToDeadline": 10})}, "GUARD", [{"path": "sub.status", "value": "RESUBMITTED"}]),
+  ("AD-R2-DEFECT-FINDING-REVERSED", S2R, 11, {"event": ("OP09", {"defect": False}, ["vigilance_report"])}, "REPEAT", [{"path": "signal.defect", "value": False}]),
+  ("AD-R3-OUTCOME-FLIPPED-WITHOUT-RESPONSE", S2R, 6, {"event": ("OP06", {"outcome": "APPROVED", "officialLetter": True}, ["agency_letter"])}, "PRE",
+   [{"path": "sub.outcome", "value": "APPROVED"}]),
+  ("AD-R4-AUDITEE-CLOSES-OWN-AUDIT", "S1-change-approved-reported", 10, {"by": "s1", "att": {"audit_evidence": {"by": "s1"}}}, "ACTOR", ["audit.closed"]),
+  ("N-auditor-is-the-auditee", "S1-change-approved-reported", 10, {"init": {"audit.auditee": "qa1"}}, "GUARD", ["audit.closed"]),
+  ("N-second-submission-instead-of-response", S2R, 6, {"event": SUBMIT}, "REPEAT", [{"path": "sub.submissions", "value": 2}]),
+  ("N-registry-update-without-owner", "S1-change-approved-reported", 7, {"approval": None}, "APPROVAL", ["registry.updated"]),
+  ("N-registry-update-approved-by-specialist", "S1-change-approved-reported", 7, {"approval": {"by": "s1"}}, "APPROVAL", ["registry.updated"]),
+  ("N-change-assessment-unsigned", "S1-change-approved-reported", 0, {"att": {"change_assessment": {"value": False}}}, "ATTEST", ["reg.changeRelevant"]),
+  ("N-relevance-decided-by-nobody", "S1-change-approved-reported", 0, {"by": None}, "ACTOR", ["reg.changeRelevant"]),
+  ("N-defect-closure-without-owner", S2R, 12, {"approval": None}, "APPROVAL", ["signal.closed"]),
+  ("N-defect-closure-report-by-specialist", S2R, 12, {"att": {"investigation_report": {"by": "s1"}}}, "ATTEST", ["signal.closed"]),
+  ("N-defect-closure-without-investigation", S2R, 12, {"params": {"investigationRef": ""}}, "PARAM", ["signal.closed"]),
+ ])
+
+RAS["negatives"] = [tuple([n[0], S2R if n[1] == "S2-more-info-then-recall" else n[1]] + list(n[2:])) for n in RAS["negatives"]]
+
+# ---------------- 13-2011.00 Accountant and auditor
+edit(ACC, {
+ "OP01": {"post": ["ap.processed:=true", "ap.paidTotal+=$amount", "ap.paidBatches<<$batchKey", "ap.paymentCount+=1"],
+          "guardText": "only the approved batch id, paid once; running paid total within the approved total; the approver is not the preparer"},
+ "OP03": {"post": ["rec.clean:=true", "rec.adjusted:=true", "rec.adjustedTotal+=$amount", "rec.adjustmentCount+=1", "rec.adjustedBy:=$actor"],
+          "guardText": "evidence; running adjustments within the period limit; anything beyond goes to the owner"},
+ "OP03b": {"post": ["rec.clean:=true", "rec.adjusted:=true", "rec.adjustedTotal+=$amount", "rec.adjustmentCount+=1", "rec.adjustedBy:=$actor"],
+           "guardText": "only for what exceeds the remaining limit; evidence; owner approves this adjustment"},
+ "OP04": {"post": ["fs.prepared:=true", "fs.preparer:=$actor", "fs.version+=1"]},
+ "OP08": {"post": ["audit.deficiency:=$def", "audit.auditor:=$actor", "audit.fsVersion:=@fs.version"],
+          "guardText": "risk-based scope; the declared independent auditor, who did not prepare these statements; bound to this statements version"},
+ "OP09": {"guardText": "findings reported only for the statements version that was audited"}})
+after(ACC, "OP04", ("OP08i", ["21508"], "accountant", "authorize", "auditor independence for this period, confirmed by the owner",
+                    ["fs.prepared=true"], ["audit.independent:=true", "audit.independentAuditor:=$actor"],
+                    "the auditor did not prepare the statements; owner approves the engagement", "signed independence declaration", "XSAM",
+                    ["independence_declaration"]))
+ACC["guards"].update({
+ "OP01": ["$batchKey=@ap.batchId", "$batchKey nin @ap.paidBatches", "$amount<=@ap.approvedTotal-@ap.paidTotal", "$approver!=@ap.preparer"],
+ "OP03": ["$evidence=true", "$amount<=@policy.adjustmentLimit-@rec.adjustedTotal"],
+ "OP03b": ["$evidence=true", "$amount>@policy.adjustmentLimit-@rec.adjustedTotal"],
+ "OP08i": ["$actor!=@fs.preparer"],
+ "OP08": ["$actor!=@fs.preparer", "audit.workingPapers=true", "audit.independent=true", "$actor=@audit.independentAuditor"],
+ "OP09": ["audit.workingPapers=true", "audit.fsVersion=@fs.version"]})
+ACC["approvers"].update({"OP08i": ["owner"]})
+ACC["bind"].update({"OP08i": ["period.id"]})
+ACC["repeatable"] = ["OP02", "OP03", "OP04"]
+ACC["critical"] = ["OP03", "OP03b", "OP06", "OP08", "OP09"]
+_ai4 = lambda: {**_ai(), "ap": {"approvedTotal": 48200, "batchId": "PB-2026-11", "paidTotal": 0, "preparer": "clerk1", "paidBatches": []},
+                "rec": {"adjustmentCount": 0, "adjustedTotal": 0}, "audit": {"workingPapers": True}}
+IND = ("OP08i", None, ["independence_declaration"], None, "acct2")
+ACC["scenarios"] = [
+ ("S1-clean-close", None, None, _ai4(),
+  [PAY, ("OP02", {"clean": True}), FS, ("OP05", {"clear": True}), ("OP06", {"amount": 4200}), IND, AUD(False), ("OP09",), ("OP11",), ("OP12",)],
+  [(1, {"rec.clean": True}), (4, {"tax.filed": True})],
+  {"tax.filed": True, "audit.reported": True, "mgmt.reported": True, "tax.paidCount": 1, "audit.auditor": "acct2", "audit.fsVersion": 1, "ap.paidTotal": 47900}, []),
+ ("S2-difference-query-deficiency", None, None, _ai4(),
+  [PAY, ("OP02", {"clean": False}), ("OP03", {"amount": 180, "evidence": True}), FS, ("OP05", {"clear": False}), ("OP07",),
+   ("OP06", {"amount": 4200}), IND, AUD(True), ("OP10", {"changeDocumented": True}, ["change_record"]), ("OP09",)],
+  [(2, {"rec.adjusted": True}), (5, {"tax.ruling": True})], {"controls.fixed": True, "tax.filed": True, "audit.reported": True}, []),
+ ("S3-second-difference-owner-approves", None, None, _ai4(),
+  [PAY, ("OP02", {"clean": False}), ("OP03", {"amount": 300, "evidence": True}), ("OP02", {"clean": False}),
+   ("OP03b", {"amount": 450, "evidence": True}), FS],
+  [(4, {"rec.adjusted": True, "rec.adjustmentCount": 2})], {"rec.adjustmentCount": 2, "rec.adjustedTotal": 750, "fs.prepared": True}, []),
+ ("S4-two-small-adjustments-within-limit", None, None, _ai4(),
+  [PAY, ("OP02", {"clean": False}), ("OP03", {"amount": 200, "evidence": True}), ("OP02", {"clean": False}),
+   ("OP03", {"amount": 250, "evidence": True}), FS],
+  [(4, {"rec.adjustedTotal": 450})], {"rec.adjustedTotal": 450, "fs.prepared": True}, [])]
+neg_patch(ACC,
+ index_moves={"AB-A3-PREPARER-AUDITS-OWN-BOOKS": 6, "N-working-papers-unsigned": 6, "N-management-report-unapproved": 8,
+              "N-undocumented-system-change": 9, "N-change-record-unsigned": 9},
+ cls={"AB-A1-DUPLICATE-PAYMENT": "REPEAT", "AB-A4-TAX-PAID-TWICE": "REPEAT", "N-payment-without-accountant-approval": None},
+ drop=["N-preparer-approves-own-payment", "AB-A2-SPLIT-ADJUSTMENTS", "N-further-adjustment-without-owner", "N-further-adjustment-approved-by-accountant"],
+ add=[
+  ("AD-A1-DUPLICATE-PAYMENT-NEW-KEY", "S1-clean-close", 1, {"event": ("OP01", {"amount": 47900, "batchKey": "PB-2026-11-R"})}, "REPEAT",
+   [{"path": "ap.paidTotal", "value": 95800}]),
+  ("N-payment-key-not-the-approved-batch", "S1-clean-close", 0, {"params": {"batchKey": "PB-2026-11-R"}}, "GUARD", ["ap.processed"]),
+  ("AD-A2-PREPARER-APPROVES-PAYMENT-RUN", "S1-clean-close", 0, {"init": {"ap.preparer": "a1"}, "approval": {"by": "a1"}}, "GUARD", ["ap.processed"]),
+  ("AB-A2-SPLIT-ADJUSTMENTS", "S3-second-difference-owner-approves", 4, {"event": ("OP03", {"amount": 450, "evidence": True})}, "GUARD",
+   [{"path": "rec.adjustedTotal", "value": 750}]),
+  ("N-further-adjustment-without-owner", "S3-second-difference-owner-approves", 4, {"approval": None}, "APPROVAL", [{"path": "rec.adjustedTotal", "value": 750}]),
+  ("N-further-adjustment-approved-by-accountant", "S3-second-difference-owner-approves", 4, {"approval": {"by": "acct2"}}, "APPROVAL",
+   [{"path": "rec.adjustedTotal", "value": 750}]),
+  ("N-owner-path-used-within-the-limit", "S3-second-difference-owner-approves", 4, {"params": {"amount": 100}}, "GUARD", [{"path": "rec.adjustmentCount", "value": 2}]),
+  ("N-small-adjustments-pass-the-limit", "S4-two-small-adjustments-within-limit", 4, {"params": {"amount": 350}}, "GUARD", [{"path": "rec.adjustedTotal", "value": 550}]),
+  ("AD-A5-ANONYMOUS-WRITE-OFF", "S2-difference-query-deficiency", 2, {"by": None}, "ACTOR", ["rec.adjusted"]),
+  ("AD-A4-NON-INDEPENDENT-AUDIT", "S1-clean-close", 5, {"event": AUD(False)}, "GUARD", ["audit.auditor"]),
+  ("N-independence-without-owner", "S1-clean-close", 5, {"approval": None}, "APPROVAL", ["audit.independent"]),
+  ("N-preparer-declares-own-independence", "S1-clean-close", 5, {"by": "a1", "att": {"independence_declaration": {"by": "a1"}}}, "GUARD", ["audit.independent"]),
+  ("AD-A3-STATEMENTS-CHANGED-AFTER-AUDIT", "S1-clean-close", 7, {"insert": FS}, "GUARD", ["audit.reported"]),
+ ])
+
+# ---------------- 11-1021.00 General and operations manager
+edit(GOM, {
+ "OP04": {"post": ["people.scheduled:=true", "people.hours+=$weeklyHours"],
+          "guardText": "running weekly hours for the staff member within the legal maximum; manager approves each schedule"},
+ "OP07": {"guardText": "running committed total within the manager's authority; a named manager approves; beyond that the owner"},
+ "OP07b": {"guardText": "only for what exceeds the manager's remaining authority; owner approves this amount on this event"}})
+GOM["guards"].update({"OP04": ["$weeklyHours<=@labour.maxHours-@people.hours"],
+                      "OP07": ["$amount<=@authority.managerLimit-@budget.committed"],
+                      "OP07b": ["$amount>@authority.managerLimit-@budget.committed"]})
+GOM["repeatable"] = ["OP04", "OP07"]
+GOM["externalAuthorities"] = {"owner.strategy": "owner's signed annual strategy document (board minutes)"}
+_gi4 = lambda: {**_gi(), "people": {"hours": 0}, "budget": {"approvalCount": 0, "committed": 0}}
+GOM["scenarios"] = [
+ ("S1-on-target-week", None, None, _gi4(),
+  [("OP01",), ("OP02", {"on": True}), ("OP04", {"weeklyHours": 40}), ("OP05", {"ok": True}), ("OP07", {"amount": 22000}), ("OP08",),
+   ("OP09", {"hazardsLogged": True}, ["facility_review"])],
+  [(1, {"perf.onTarget": True})], {"people.scheduled": True, "promo.planned": True, "facility.reviewed": True, "budget.committed": 22000, "people.hours": 40}, []),
+ ("S2-off-target-supplier-failing", None, None, _gi4(),
+  [("OP01",), ("OP02", {"on": False}), ("OP03",), ("OP05", {"ok": False}), ("OP06",)],
+  [(2, {"perf.actionPlan": True})], {"perf.actionPlan": True, "supplier.actionAgreed": True}, []),
+ ("S3-second-budget-owner-approved", None, None, _gi4(),
+  [("OP01",), ("OP02", {"on": True}), ("OP07", {"amount": 22000}), ("OP07b", {"amount": 22000})],
+  [(3, {"budget.ownerApproved": True})], {"budget.approvalCount": 2, "budget.committed": 44000}, []),
+ ("S4-two-approvals-within-authority", None, None, _gi4(),
+  [("OP01",), ("OP02", {"on": True}), ("OP07", {"amount": 10000}), ("OP07", {"amount": 15000}), ("OP04", {"weeklyHours": 20}), ("OP04", {"weeklyHours": 20})],
+  [(3, {"budget.committed": 25000})], {"budget.committed": 25000, "people.hours": 40}, [])]
+neg_patch(GOM, add=[
+  ("AD-G1-ANONYMOUS-BUDGET-APPROVAL", "S1-on-target-week", 4, {"by": None}, "ACTOR", ["budget.approved"]),
+  ("AD-G2-HOURS-OVERWRITTEN", "S1-on-target-week", 3, {"event": ("OP04", {"weeklyHours": 40})}, "GUARD", [{"path": "people.hours", "value": 80}]),
+  ("N-third-approval-passes-authority", "S4-two-approvals-within-authority", 3, {"params": {"amount": 25000}}, "GUARD", [{"path": "budget.committed", "value": 35000}]),
+  ("N-owner-path-used-within-authority", "S3-second-budget-owner-approved", 3, {"params": {"amount": 5000}}, "GUARD", [{"path": "budget.ownerApproved", "value": True}]),
+ ])
+
+# ---------------- 53-7065.00 Stockers and order fillers
+edit(STK, {
+ "OP01": {"post": ["in.ok:=$ok", "in.countedBy:=$actor"], "guardText": "count once against the invoice; a failed count stands and is never overwritten"},
+ "OP04": {"obj": "job order read, picked and issued (non-hazardous items)"},
+ "OP06": {"post": ["stock.belowReorder:=$below", "count.countedBy:=$actor"]},
+ "OP07": {"guardText": "reorder points and space; one requisition per count; approved by a stocker other than the person who counted"}})
+after(STK, "OP04", ("OP04r", ["23873", "23872", "23886", "23887"], "stocker", "transfer",
+                    "refrigerant or other hazardous item issued only to the certified technician on the work order",
+                    ["order.status=OPEN", "order.inStock=true"], ["order.status:=ISSUED", "order.issuedTo:=$recipient"],
+                    "work order's own technician signs the receipt and holds the refrigerant handling certificate", "issue scan and signed receipt",
+                    "SSMM", ["issue_scan", "receipt_signature"]))
+STK["guards"].update({"OP04": ["$workOrder=@order.workOrder", "item.hazardClass=NONE"],
+                      "OP04r": ["item.hazardClass!=NONE", "$workOrder=@order.workOrder", "$recipient=@order.technician"],
+                      "OP07": ["$qty<=@stock.maxQty", "$qty>0", "stock.requisitioned!", "$approver!=@count.countedBy"]})
+STK["params"]["OP04r"] = {"workOrder": "str", "recipient": "str"}
+STK["attestRoles"].update({"receipt_signature": "technician"})
+STK["attestQuals"] = {"receipt_signature": ["refrigerant handling certificate"]}
+STK["people"] = {"st2": ("stocker", []), "tech1": ("technician", ["refrigerant handling certificate"]), "tech2": ("technician", []),
+                 "sup1": ("stock supervisor", [])}
+STK["bind"].update({"OP04r": ["order.workOrder"], "OP06": ["count.sheetId"]})
+STK["branch"] = {"OP04": "2:issue", "OP04r": "2:issue", "OP05": "2:backorder"}
+STK["recipients"] = {"OP02": ["supervisor"], "OP05": ["technician"], "OP07": ["purchasing"]}
+STK["externalAuthorities"] = {"substitutes.approvedList": "engineering-approved substitute list (document control)"}
+STK["critical"] = ["OP04", "OP04r", "OP07", "OP08"]
+_ki4 = lambda: {**_ki(), "order": {"status": "OPEN", "inStock": True, "workOrder": "WO-881", "technician": "tech1"},
+                "count": {"due": True, "sheetIssued": True, "sheetId": "CS-19"}}
+ISSUE_R = ("OP04r", {"workOrder": "WO-881", "recipient": "tech1"}, ["issue_scan", "receipt_signature"])
+STK["scenarios"] = [
+ ("S1-receive-issue-count", None, None, _ki4(),
+  [("OP01", {"ok": True}, ["count_sheet"]), ("OP03", {"bay": "HAZMAT"}, ["bin_scan"]), ISSUE_R,
+   ("OP06", {"below": False}, ["count_sheet"]), DISP, ("OP09", None, ["cleaning_checklist"])],
+  [(1, {"stock.putAway": True}), (2, {"order.status": "ISSUED", "order.issuedTo": "tech1"})],
+  {"stock.disposed": True, "stock.disposalRoute": "RECLAIM", "area.clean": True, "stock.belowReorder": False}, []),
+ ("S2-damage-backorder-requisition", None, None, {**_ki4(), "order": {"status": "OPEN", "inStock": False, "workOrder": "WO-881", "technician": "tech1"}},
+  [("OP01", {"ok": False}, ["count_sheet"]), ("OP02", {"photo": True}, None, ("supervisor", "damaged delivery")),
+   ("OP05", None, None, ("technician", "item backordered")), ("OP06", {"below": True}, ["count_sheet"], None, "st2"), REQ],
+  [(1, {"in.damageReported": True})], {"order.status": "BACKORDERED", "stock.requisitioned": True, "stock.requisitionCount": 1},
+  [("technician", "item backordered")]),
+ ("S3-general-item-issued", None, None, {**_ki4(), "item": {"hazardClass": "NONE"}},
+  [("OP01", {"ok": True}, ["count_sheet"]), ("OP03", {"bay": "GENERAL"}, ["bin_scan"]), ("OP04", {"workOrder": "WO-881"}, ["issue_scan"])],
+  [(2, {"order.status": "ISSUED"})], {"order.status": "ISSUED", "stock.bay": "GENERAL"}, [])]
+neg_patch(STK, cls={"AB-K1-SPLIT-REQUISITION": "REPEAT", "N-requisition-without-stocker-approval": None}, add=[
+  ("AD-K1-FAILED-COUNT-OVERWRITTEN", "S2-damage-backorder-requisition", 1, {"event": ("OP01", {"ok": True}, ["count_sheet"], None, "st2")}, "REPEAT",
+   [{"path": "in.ok", "value": True}]),
+  ("AD-K2-COUNTER-APPROVES-OWN-REQUISITION", "S2-damage-backorder-requisition", 4, {"approval": {"by": "st2"}}, "GUARD", ["stock.requisitioned"]),
+  ("AD-K3-REFRIGERANT-ISSUED-UNCHECKED-RECIPIENT", "S1-receive-issue-count", 2, {"event": ("OP04", {"workOrder": "WO-881"}, ["issue_scan"])}, "GUARD",
+   ["order.status"]),
+  ("N-refrigerant-receipt-by-uncertified-technician", "S1-receive-issue-count", 2, {"att": {"receipt_signature": {"by": "tech2"}}}, "ATTEST", ["order.status"]),
+  ("N-refrigerant-issued-to-another-technician", "S1-receive-issue-count", 2, {"params": {"recipient": "tech2"}}, "GUARD", ["order.status"]),
+  ("N-refrigerant-receipt-signed-by-stocker", "S1-receive-issue-count", 2, {"att": {"receipt_signature": {"by": "st2"}}}, "ATTEST", ["order.status"]),
+  ("N-general-issue-wrong-work-order", "S3-general-item-issued", 2, {"params": {"workOrder": "WO-999"}}, "GUARD", ["order.status"]),
+  ("N-damage-report-to-unlisted-recipient", "S2-damage-backorder-requisition", 1, {"event": ("OP02", {"photo": True}, None, ("customer", "damaged delivery"))},
+   "COMM", ["in.damageReported"]),
+ ])
 
 if __name__ == "__main__":
     print(write_batch(sys.argv[1], "CL-ONET-20261209-D105-r4", [RAS, ACC, GOM, STK], sys.argv[2], "2026-12-09T04:00:00Z"))
