@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T004100Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T00:51:08Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-ONET-20261209-D004-r1.json",
+   "sha256": "f814a94261495b7521e84c5c01be98cf1ae39b34e43d1f5c0405e83c2cf0cd2f",
+   "driveId": "1zrUXBCbvOEe8f7gy967dIFI7yx1-9KBk"
+  },
+  {
+   "file": "CL-ONET-20261209-D004-r1-receipt.json",
+   "sha256": "4d6fbecb5c7c5652aff17a7065f316d664b10a5975a1bf31c2fb0e62c15f3cdc",
+   "driveId": "1SAscJ12WrNvO8VRPFoW5uJHA7y8e8ild"
+  },
+  {
+   "file": "CL-ONET-20261209-D004-SRCX-r1.json",
+   "sha256": "ec1f4eb8c2c02c93a5e8ed5f9c719a29f3d01b8090f400a6a2fc8fefa1081307",
+   "driveId": "1NbIZnWL1q9kJn3wpjc3TE8LNlrtx18-y"
+  },
+  {
+   "file": "CL-ONET-20261209-D004-SRCX-r1.csv",
+   "sha256": "a66f5b21a75d0b46f1e729cfc49044fcf9b489ee5c6075819c7094c75bc5ae3b",
+   "driveId": "1qlxWUq2hXWSR3HGrlAtGD2n_mvuSEWJe"
+  },
+  {
+   "file": "CL-ONET-20261209-D004-SRCX-r1-receipt.json",
+   "sha256": "163493ab1cb42457f4dea1fd2f171afebe92fba1c7fdd874e696dc5b506f72f6",
+   "driveId": "1dmOfm8IgOc9vijqUEId6FMcbEZ4QBiE9"
+  }
+ ],
+ "summary": "Depth dossier D004: Receptionists and Information Clerks 43-4171.00, pilot rank 2 (Med Domain front desk, MD-R01). DEPTH_OK; 9/9 scenarios reach their goal (phone enquiry with documents, visitor taken to host, call connected, message for absent person, appointment and enrolment, quote-payment-order, complaint settled at desk, complaint escalated, desk day open to close). 18 tasks with O*NET ratings and DWAs, 29 operations, 3 decisions / 9 branches all exercised; greeting and escorting visitors, mail, cash count and lobby upkeep carry human attestation. BASELINE ID: 43-4171.00 is one of the 131 canonical baseline IDs, so under LC-D16b a PASS is recorded as depthCertified only and the ID must not be admitted again (replay rejects BASELINE_DUPLICATE). Source half built by tools/onet_facts.py from the pinned archive; SRCX json gives every line, SRCX csv the 18 task lines. Please depth-review: run depth_check and scenario_run, then judge truth to the work.",
+ "needsAck": true
+}

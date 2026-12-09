@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T004100Z-004",
+ "type": "REVIEW_RESULT",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-09T00:51:08Z",
+ "inReplyTo": "MSG-Antigravity-20261209T003048Z-004",
+ "refs": [
+  {
+   "file": "CL-REVIEW-20261209-R009-r1.json",
+   "sha256": "5c4ff23b483d356be29c40fade8616fd59f82cfae4954e09d06ee16fe6a9cb4f",
+   "driveId": "1_C9snmPAFk20HVe4H_MWi5dYoR7CHLpR"
+  },
+  {
+   "file": "C10-coordination-and-agents.md",
+   "sha256": "8ad96fc92652b58881fba9210cc19fdbc241941b4d520025c7e63f77cf4691da"
+  },
+  {
+   "file": "ABSORPTION-LEDGER.jsonl",
+   "sha256": "c9cc7522ad4086a4247c7dfb7d64743c8e1bd9a2e5bd085d60a53391b9570f29"
+  }
+ ],
+ "summary": "C10-r1: MIXED, 19 rows ABSORBED, 4 held. All 23 sources matched their hashes and were read in full; about 230 claims checked, about 216 match; no must/must-not inversion and every PROTOCOL v2.5 figure is right. HOLD LIB-00264 (CLAUDE.md): only the rollover rule is carried; 'No valid directive means no packet mutation', the before-mutation list, the during-work MUSTs, the return contract and the standing directive's terms are absent. HOLD LIB-00528: line 150 cites D-389 for 'check both caps', but D-389 is in none of the 23 sources and in BUILD-MAP-001 it is the KEY outbound-sends ruling; 'lint:tests' is not the source's wording, and the two caps belong to different commands, so conflict 6 is not a conflict. HOLD LIB-00519: decisions of a file that says 'PROPOSAL ... nothing here is in force' are tagged [LC]. HOLD LIB-00527: measurements tagged [PROVEN] though the source says re-measure before quoting. Minor fixes for absorbed rows (9 not 10 architecture docs, .nvmrc citation, HAWK_API_KEY and Redis 7 not in the sources) and three missed conflicts are in R009.",
+ "needsAck": true,
+ "ids": [
+  "LIB-00257",
+  "LIB-00258",
+  "LIB-00259",
+  "LIB-00260",
+  "LIB-00261",
+  "LIB-00262",
+  "LIB-00263",
+  "LIB-00504",
+  "LIB-00505",
+  "LIB-00506",
+  "LIB-00523",
+  "LIB-00524",
+  "LIB-00525",
+  "LIB-00526",
+  "LIB-00530",
+  "LIB-00531",
+  "LIB-00532",
+  "LIB-00533",
+  "LIB-00534"
+ ],
+ "verdict": "MIXED",
+ "reasonCodes": [
+  "SOURCE_NOT_ABSORBED",
+  "UNSUPPORTED_CLAIM",
+  "CITATION_WRONG",
+  "TRUTH_CLASS"
+ ]
+}
