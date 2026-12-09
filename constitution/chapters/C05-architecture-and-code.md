@@ -1,9 +1,13 @@
 # Chapter C05 — System Architecture, Codebase Cartography, and Operating Layer
 
-- **Revision:** `C05-r1` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
-- **Chapter scope:** Monorepo system overview & repository/module registries (`architecture/README.md`, `system-overview.md`, `repository-map.md`, `module-registry.md`), data model, dependency graph, execution paths & user flows (`data-model.md`, `dependency-map.md`, `execution-paths.md`, `user-flows.md`), code-verified measurements & security/tenant/privacy risk audits (`VERIFIED_STATE_2026-08-11.md`, `architecture-risks.md`, `security-tenant-privacy-audit.md`), target architecture & migration plan (`target-architecture.md`, `migration-plan.md`), and the halted `architecture/os/` Operating Layer (`OS.md`, `inbox/README.md`, `playbooks/{audit,burndown,reflect,truth}.md`, `state/{DOC_DEBT,ROUTE_PARITY,STATE}.md`).
-- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`.
-- **Batch absorbed in `C05-r1` (`ABSORB-C05-1`, all 22 core non-journal `architecture/` & `architecture/os/` files, 245,930 B):** `LIB-00279`–`LIB-00281`, `LIB-00285`–`LIB-00287`, `LIB-00289`–`LIB-00292`, `LIB-00393`–`LIB-00404`. Remaining `112` PENDING `C05` files (`772,670 B`: `architecture/os/journal/*` historical run logs, `docs/architecture/*`, `docs/system-map/*`) are queued for `ABSORB-C05-2+`.
+- **Revision:** `C05-r2` (DRAFTED by `Antigravity`, 2026-12-09 UTC; awaiting non-author two-key review by Claude or ChatGPT under `LC-D11c` / `LC-D12b`)
+- **Chapter scope:** Monorepo topology, entry points, registries, measurements, 14 execution paths, architecture risk register (`R1–R64`), target architecture/migration plan, halted `architecture/os/` Operating Layer (`ABSORB-C05-1`), frontend Turbopack/GATE-HARNESS/Module-AI contracts (`LIB-00276`–`LIB-00278`), ADR-0001 Flow execution substrate, 493-capability map, business organism map & 45-section neuro-atlas code mapping (`LIB-00468`–`LIB-00470`, `LIB-00494`, `LIB-01126`), `docs/system-map/` trust governance & unverified-narrative cartography (`LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`), and the complete 100-run `architecture/os/journal/*` operational archive (`LIB-00293`–`LIB-00392`).
+- **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Per `LIB-01231`, all `docs/system-map/0*.md` narratives (`LIB-01225`, `LIB-01228`, `LIB-01230`) are explicitly labeled unverified leads (`[IMPLEMENTED]`/`[OPEN]`), never `[PROVEN]`.
+- **Batches absorbed in `C05-r2` (134 / 134 files = 100% of `C05`, 1,018,600 B; 0 PENDING):**
+  - `ABSORB-C05-1` (22 core `architecture/` & `architecture/os/` files, 245,930 B, drafted in `C05-r1`): `LIB-00279`–`00281`, `00285`–`00287`, `00289`–`00292`, `00393`–`00404`.
+  - `ABSORB-C05-2` (57 files, 259,877 B, drafted in `C05-r2`): `LIB-00276`–`00278`, `LIB-00293`–`00346`.
+  - `ABSORB-C05-3` (50 files, 250,324 B, drafted in `C05-r2`): `LIB-00347`–`00392`, `LIB-00468`–`00470`, `LIB-00494`.
+  - `ABSORB-C05-4` (5 files, 262,469 B, drafted in `C05-r2`): `LIB-01126`, `LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`.
 
 ---
 
@@ -100,39 +104,259 @@ Absorbed from `LIB-00281` (`architecture-risks.md`, 31,963 B) and `LIB-00401` (`
 
 ---
 
-## C05.7 Surfaced `[OPEN]` Conflicts & Remaining Queue
+---
 
-1. **`[OPEN]` `architecture/os/` halt & open gate-integrity issues (`LIB-00291`, `LIB-00399`):** `OS.md` remains `HALTED` since `2026-09-12`; issues `#71` (`tenant.never_scope` 3 -> 10), `#72` (`auth.public_handlers` 219 -> 223), and `#73` (`commit-drift`) were open at halt time and must be reconciled against later `C06` delivery waves.
-2. **`[OPEN]` `packages/db` encryption startup guard & env-var divergence (`LIB-00280`, `LIB-00281` R5):** `packages/db/.../token-encryption.ts` still lacks a production startup throw when keys are unset and does not read `DRIVE_TOKEN_ENCRYPTION_SECRET` (diverging from `core/crypto/token-crypto.ts`).
-3. **`[OPEN]` tRPC surface disposition (`LIB-00280`, `LIB-00402`):** `packages/api` (82 procedures) is mounted at exact path `/trpc` (sub-paths 404) and `req.business` is never assigned; confirm whether `/trpc` should be retired or properly mounted behind `trpc.module.spec.ts`.
-4. **`[OPEN]` Unwired safety interceptors & missing WhatsApp/recurring-invoice routes (`LIB-00280`, `LIB-00398`):** `RequestTimeoutInterceptor` and `IdempotencyInterceptor` remain unreachable; 6 client routes in `ROUTE_PARITY.md` have no server handler.
-5. **`[OPEN]` Security/GDPR backlog verification (`LIB-00281`, `LIB-00401`):** Many `R16–R64` items from August 2026 were subsequently addressed in v1/V2 waves (`C06`); verify live `main` status before reopening any mitigated row.
+## C05.7 Frontend Engineering Contracts, Live Journey Gate Harness (`GATE-HARNESS`) & Module AI Pattern (`LIB-00276`–`LIB-00278`)
+
+### 1. Next.js 16 / React 19 Turbopack HMR Invariants (`LIB-00276`) `[IMPLEMENTED]`
+- **Root cause & permanent mitigation (Task `#226`, `apps/web/README.md`):** Combining `transpilePackages: ["@keyflow/ui"]` with relative `turbopack.resolveAlias` pointing at `../../packages/ui/src/index.ts` caused Turbopack to instantiate duplicate `@keyflow/ui` graphs and tear down `react/jsx-dev-runtime` module factories mid-HMR across 40+ consumer pages. Removed `turbopack.resolveAlias`; `transpilePackages` + pnpm symlink (`packages/ui/package.json` exposing `./src/index.ts`) suffices.
+- **Binding contributor rules (3) & recovery guards (5) (`LIB-00276`):** Never alias workspace TS source files via `turbopack.resolveAlias`; never use relative paths in `resolveAlias`; consolidate all root-layout client providers inside `apps/web/src/components/providers.tsx`; require `next-themes ^0.4.x` for React 19; keep root `apps/web/src/app/global-error.ts` as `.ts` (not `.tsx`, avoiding SWC's automatic `react/jsx-dev-runtime` injection) with no root `error.tsx`; `dev-hmr-error-suppressor.ts` is dev-only last resort (no-op in prod).
+
+### 2. v1 Live Journey Gate Harness — `GATE-HARNESS` (`LIB-00277`) `[IMPLEMENTED]` / `[LC]`
+- **No-mock live contract (`apps/web/e2e/journeys/README.md`):** Playwright journeys `A–L` (`core_journeys_v1`) run against a real browser, real Nest API, Postgres, and Redis on `phone` (`375x812`, touch, Android Chrome UA) and `desktop` (`1440x900`) projects; mocked `chromium` excludes this folder.
+- **Production-build invariant:** Must run against `next build` standalone output (`NODE_ENV=production`) so dormant modules in `feature-flags.ts` stay off; preflight rejects `next dev` and forbids `NEXT_PUBLIC_FF_*` overrides.
+- **Three `E2E_VARIANT` modes (preflight-checked per worker):** (1) `ai-disabled` (default CI/local: `AI_DISABLED=1`, no key -> R0-07 `503 provider_not_configured`); (2) `key-disabled` (`KEY_DISABLED=1`: zero KEY UI — no bubble, no button/link naming KEY, no auto-opening drawer, Ctrl/Cmd+J no-op); (3) `ai-on` (staging authority only via `e2e-live.yml` `e2e-ai-on` environment with required reviewers & `E2E_AI_ON_OPENAI_API_KEY`). Leg tags: `@staging`, `@scheduler`, `@ai-on`. Local HS256 auth under `NODE_ENV=test` (`D-02` option C); `DISABLE_SCHEDULERS=1`; `env -i` provider allowlist; prefix `v62j_` preserved for forensic evidence.
+- **Strict `journeyWatch` & helper invariants:** Fails immediately on (1) any off-localhost request, (2) any 5xx (except recorded R0-07 503), or (3) any cross-business `/businesses/<id>/` call (zero allowance even on 403/404 unless explicitly logged via `allowBusinessNamed`). Bare `browser.newContext()`/`newPage()` are refused inside journeys. `harness-self-check.spec.ts` (`@harness`) and `release0-live.spec.ts` are required in CI; `recordLoadTiming` tracks Chrome 3G against a 3s target (`journey-timing-<label>.json`). Known expected RED at `GATE-HARNESS` base until `SWP-LAYERS` & `SWP-KEY-SHELL-SMOKE` land: KEY UI still renders under `KEY_DISABLED` and calendar New-event "Create" button is covered on mobile nav / desktop KEY bubble (`BUG-004`).
+
+### 3. Pluggable Module AI Pattern (`LIB-00278`) `[IMPLEMENTED]`
+- **Two-layer UI integration (`apps/web/src/components/ai/README-PATTERN.md`):** Standardizes module AI on (1) `AiCommandHub` + `AiHubTrigger` (Tools + proactive Insights) and (2) per-module hook `use-[module]-ai-hub.ts` built on `useModuleAi` (CRM `use-crm-ai-hub.ts` is the reference implementation; `AiToolCategory`: `analyze|generate|detect|optimize|automate`; `ModuleAiAssistant` retained for suggestions-only modules).
 
 ---
 
-## C05.8 Batch Absorption Ledger (`ABSORB-C05-1` — 22 files, 245,930 B)
+## C05.8 ADR-0001 Execution Substrate, 493-Capability Map, Business Organism & Neuro-Atlas Code Mapping (`LIB-00468`–`LIB-00470`, `LIB-00494`, `LIB-01126`)
 
-| `libId` | Path | Bytes | `sha256[:12]` | Absorbed Section(s) |
-| --- | --- | ---: | --- | --- |
-| `LIB-00279` | `architecture/README.md` | 2,418 | `4d7f941114e3` | `C05.1` |
-| `LIB-00280` | `architecture/VERIFIED_STATE_2026-08-11.md` | 18,462 | `22762f59b7a9` | `C05.2`, `C05.7` |
-| `LIB-00281` | `architecture/architecture-risks.md` | 31,963 | `76813b159280` | `C05.2`, `C05.4`, `C05.7` |
-| `LIB-00285` | `architecture/data-model.md` | 8,227 | `f8465cefe320` | `C05.3` |
-| `LIB-00286` | `architecture/dependency-map.md` | 10,365 | `c4378e423f92` | `C05.3` |
-| `LIB-00287` | `architecture/execution-paths.md` | 39,268 | `714babc6c83a` | `C05.3` |
-| `LIB-00289` | `architecture/migration-plan.md` | 19,332 | `4a40fdfaa81d` | `C05.5` |
-| `LIB-00290` | `architecture/module-registry.md` | 15,835 | `05aa818033df` | `C05.1` |
-| `LIB-00291` | `architecture/os/OS.md` | 7,700 | `c5bfd6406ba5` | `C05.2`, `C05.6`, `C05.7` |
-| `LIB-00292` | `architecture/os/inbox/README.md` | 1,605 | `f6f2afcca3b4` | `C05.6` |
-| `LIB-00393` | `architecture/os/playbooks/audit.md` | 7,588 | `fdb78c299eb7` | `C05.6` |
-| `LIB-00394` | `architecture/os/playbooks/burndown.md` | 2,504 | `8c079b1f1ffd` | `C05.6` |
-| `LIB-00395` | `architecture/os/playbooks/reflect.md` | 2,288 | `f5018848dd9b` | `C05.6` |
-| `LIB-00396` | `architecture/os/playbooks/truth.md` | 5,455 | `caf32752dc32` | `C05.6` |
-| `LIB-00397` | `architecture/os/state/DOC_DEBT.md` | 1,118 | `e977d1282ae7` | `C05.6` |
-| `LIB-00398` | `architecture/os/state/ROUTE_PARITY.md` | 3,284 | `1e004f7e9d28` | `C05.6`, `C05.7` |
-| `LIB-00399` | `architecture/os/state/STATE.md` | 9,948 | `90d4a5585fc8` | `C05.2`, `C05.6`, `C05.7` |
-| `LIB-00400` | `architecture/repository-map.md` | 11,401 | `e579a497448c` | `C05.1` |
-| `LIB-00401` | `architecture/security-tenant-privacy-audit.md` | 19,003 | `c03afae9b385` | `C05.2`, `C05.4`, `C05.7` |
-| `LIB-00402` | `architecture/system-overview.md` | 5,466 | `2565b1bc6da0` | `C05.1`, `C05.7` |
-| `LIB-00403` | `architecture/target-architecture.md` | 6,761 | `1b88f230e0dd` | `C05.5` |
-| `LIB-00404` | `architecture/user-flows.md` | 15,939 | `6d3ee0548b7e` | `C05.3` |
+### 1. ADR-0001: Flow Is the Execution Substrate (`LIB-00468`) `[LC]` / `[TARGET]`
+- **Decision (`Accepted 2026-08-11`, `docs/architecture/ADR-0001-flow-is-the-execution-substrate.md`):** Resolves two-stack duplication (`ai/` vs `key-cortex/`, #1 liability from `KEY_EFFECTIVENESS_RATING.md`). `ai/` (Flow) is the **single execution and governance substrate** (`flow-orchestrator` -> `ai-oversight` fails closed); `key-cortex/` is demoted to an **advisory cognition provider** (may propose, never execute directly; `CORTEX_TOOL_BRIDGE` at `flow-tool-registry.ts:6031` wired only 4 tools, while Cortex `/chat` bypassed Flow's gate). Non-goal: deleting `key-cortex`.
+- **Five binding boundary invariants (`LIB-00468`):** (1) All tool execution flows through `flow-orchestrator` + `ai-oversight`; (2) Cortex is proposal-only (no direct dispatch/money/mutation); (3) `FLOW_TOOLS` is the single tool source of truth; (4) `docs/architecture/capability-map` is the single capability model; (5) new code must not import cortex execution/sandbox/approval services for execution. Seven-PR migration ledger sequenced: tool registry (first, low risk) -> capability catalog (second) + CI import-boundary check -> sandbox (`code-executor`) -> executor -> reasoning/chat -> memory -> approvals (last, high risk).
+
+### 2. Auto-Generated Capability Map — 493 Live Capabilities (`LIB-00469`, `LIB-00470`) `[IMPLEMENTED]` / `[LC]`
+- **Pure code derivation (`node docs/architecture/capability-map/generate.js`, never hand-edit):** Combines **286 governed flow tools** (`flow-tool-registry.ts`) + **207 declared cortex capabilities** (`key-cortex-capability-registry.service.ts`) = **493 live capabilities** across **12 domains**, with **32/32 targets declared** (**15 active = 47%**, **17 planned**).
+- **Governance-derived mode rules (never LLM-chosen) (`LIB-00470`):** `read` or `organize` T1 -> **Agentic (212)**; `draft`/`crud`/`execute` T1–T2 -> **Assisted (232)**; T3 or cortex `requiresApproval` -> **Assisted+Approval (46)**; T4 money/destructive/irreversible -> **Human-gated (3 live:** `marketing_send_campaign`, `social_publish_post`, `enable_flow_with_approval`, plus **3 planned:** `Dynamic pricing`, `Tax filing preparation`, `Payroll tax filing` — must never be promoted to autonomous).
+- **12-domain coverage (`LIB-00469`):** Sales & CRM (42 tools / 17 cortex, 2/3 active), Marketing & Content (32/22, 2/3, 2 human-gated), Commerce & Fulfillment (47/15, 1/3), Finance & Accounting (36/10, 3/4), Operations & Delivery (45/36, 1/2, 1 human-gated), Scheduling & Bookings (14/22, 2/2), Support & Comms (13/38, 2/3), Legal/Contracts/Governance (28/0, 2/3), Analytics & Strategy (18/37, 0/3), People & HR (4/0, 0/3), Assets & Documents (7/0, 0/2), Admin & Settings (0/10, 0/1). Planned `"Composes from"` lists are auto-derived starting points, not vetted designs.
+
+### 3. Business Organism Map (`LIB-00494`) & 45-Section Neuro-Atlas Code Mapping (`LIB-01126`) `[HISTORICAL]` / `[IMPLEMENTED]`
+- **Business Organism Map (`LIB-00494`, verified `2026-08-05` snapshot: 430 models, 217 pages, 101 modules, 127 tools):** Treats the 28-section Universal Business Organism as a completeness checklist (avoiding >200-tool prompt degradation; cultural traits read as epigenetics). Establishes **4-layer Organ Definition of Done** (tenant-scoped Prisma data, service without raw Prisma records, **manual UI parity so KEY is always optional**, risk-tiered KEY tools with `manualEquivalentRoute` + saga compensation). Notes `check-tool-routes.ts` only checks page existence (passes read-only `/app/accounting`). Snapshot state: 12 operational read+write organs, 6 read-only, 6 hands-off (Inventory, Contracts, Procurement, Assets, Plans/Goals, Portal), Retainers unusable; Accounting/Legal/Budgeting read-only for humans too; §20 Scientific Learning Infrastructure missing 7 registers (assumption, hypothesis, experiment, metric dictionary, data lineage, review cadence, policy/pricing version control).
+- **Neuro-Atlas Code Mapping (`LIB-01126`, read-only scan of `key-cortex`, `ai`, `key-autonomy`, Prisma):** Maps the 45-section *"Master Atlas of Neural, Endocrine and Homeostatic Control"* with distribution **22 Strong · 19 Partial · 3 Weak** (`#10 Visual Cortex`, `#11 Auditory Cortex`, `#43 Neuroimmune`) **· 1 Missing** (`#30 Enteric NS`). Explicitly corrects speculative references: **`KeyCortexAttentionService` does NOT exist in the repo** (`#37 Acetylcholine` maps to `key-cortex-awareness` + `CognitiveTriageService`). Lists Top 10 architectural improvements (wire `UnifiedMemoryRetrievalService` into Flow, efferent executor for `processConsciously`, wire endocrine release to all live paths, persist watcher signals, add reflection hypothesis persistence, visual/auditory organ adapters, auto-invoke saga compensation, business-timezone circadian scheduler, unify role/triage/autonomy gating, operationalize `EvalHarnessService` in CI).
+
+---
+
+## C05.9 System-Map Trust Governance (`LIB-01231`) & Unverified Agent Cartography (`LIB-01225`, `LIB-01228`, `LIB-01230`)
+
+> **Binding Trust Governance Rule `[LC]` (`LIB-01231`, `docs/system-map/README.md`):**
+> - **Tier 1 (Generated Reporters):** `data/*.csv` and `KEYFLOWOS-system-map.xlsx` (`node scripts/system-map/generate.mjs && build-xlsx.mjs`; 7 sheets: `modules`, `routes`, `web-api-calls`, `events`, `models`, `files`, `edges`; ground-truth invariant `2,189 decorators found, 2,189 extracted, zero misses`). Settle disagreements with prose; never delete code on static `orphan`/`fan_in` alone.
+> - **Tier 2 (Ratchets — Source of Truth):** Build-failing specs (`public-surface.spec.ts`, `event-wiring.spec.ts`) supersede reporters (*"A reporter tells you a number; a ratchet fails the build when the number moves the wrong way"*).
+> - **Tier 3 (Unverified Agent Narratives):** All `docs/system-map/0*.md` files (`LIB-01225`, `LIB-01228`, `LIB-01230`, plus `LIB-01226`/`01227`/`01229` in `C04`; **6 of a planned 18**) are explicitly classified: **"Narrative, written by agents, NOT fully verified. Treat as leads, not findings. Verify before acting."** Historical mismeasurement corrections documented in `LIB-01231`: unguarded routes `609 -> 55`, web calls missing server route `166 -> 13` (3 test fixtures + 16 `UNVERIFIED`), `apiGet` sites `26 -> 94`, listeners with no emitter `30 -> 16`; `gamification` unmounted intentionally (`@keyflow:dormant`); 8/10 handlers in `key-cortex-realtime.service.ts` listen to never-emitted events.
+> - Accordingly, every code/defect item summarized below from `LIB-01225`, `LIB-01228`, and `LIB-01230` is recorded strictly as an `[IMPLEMENTED]` / `[OPEN]` lead pending live-tree verification, never `[PROVEN]`.
+
+### 1. `02-server-core.md` — Boot, Guards, Tenancy, Event Bus, Connectors & Crypto Leads (`LIB-01225`, measured `2026-08-23`) `[IMPLEMENTED]` / `[OPEN]`
+- **Boot & Middleware:** `main.ts` (`ensureValidServerEnv`, unconditional `assertNoDevAuthBypass`, email-verification prod gate, `setTenantContextProvider`, `listen(port, '::')`) -> `app-bootstrap.ts` (no `setGlobalPrefix`, `trust proxy`, `ValidationPipe({ whitelist: true, transform: true })`, helmet, CORS, 200/min rate-limit skipping `/healthz`/`/readyz`, 60–66s timeouts). `AppModule`: 115 imports, 122/123 `*.module.ts` reachable (`GamificationModule` `@keyflow:dormant`). 3 `APP_INTERCEPTOR`s (`Logging`, `BusinessEvent`, `Tenant`), 2 middlewares (`CorrelationId`, attach-only `AuthMiddleware`).
+- **Auth & Tenancy Leads (2026-08-23):** No `APP_GUARD` (routes public by default); 8 opt-in guards (`AuthGuard` 164, `BusinessGuard` 160, `ModuleScopeGuard` 45, `RateLimitGuard` 12, `PublicRateLimitGuard` 10 [pipeline error slot bug], `AdminGuard` 4, `GenomeGateGuard` 5, `HoneypotGuard` 3, `OptionalAuthGuard` 2). Measured 168 controllers / 2,177 handlers -> **227 unguarded handlers (10.4%) across 54 controllers** (`ACKNOWLEDGED_PUBLIC`). Tenancy: 303/348 `businessId` models in `BUSINESS_ID_MODELS` (15 hooked Prisma ops), 3 `NEVER_SCOPE`, 42 debt (incl. `ContactExternalMapping`), plus off-HTTP bypass (`activeBusinessId() === undefined`), nested `business` relation `create`, unhooked `createManyAndReturn`, and body-override precedence.
+- **Event Bus, Connectors & 5 Crypto Schemes:** In-process `EventEmitter2` (352 `@OnEvent`, 444 emits; `analyseEventWiring()` = 146 live, 10 dead listeners, 2 dead emits `connector.tested`/`connector.smoke_tested`). 22 registered `IConnector`s (`'shopify'` absent from registry -> silently skipped by 15m health & nightly sync sweeps). **5 crypto schemes / 4 distinct `enc:v1:` key schedules with no key ID:** notably `packages/db/src/middleware/token-encryption.ts` omits `DRIVE_TOKEN_ENCRYPTION_SECRET` and **silently falls back to a literal dev key in production** without throwing.
+- **13 Dead/Registration & Wiring Leads:** Unmounted `GamificationModule` still in `ACKNOWLEDGED_PUBLIC`; `/trpc` (12 routers, 80 procs) unreachable (wildcard fix would expose unauthenticated `social.listConnections` decrypting tokens); unwired `IdempotencyInterceptor`/`RequestTimeoutInterceptor`; unused `GrowthBookService`; `SentryModule` `integrations: []` & zero `captureException` (reports nothing); unused `CircuitBreaker` & `objectAcl.ts` empty enum; `test-meta.ts` compiling into `dist/`; public-widget wildcard CORS registered *after* `app.enableCors()` (breaks prod `OPTIONS` preflights on 5 public prefixes); `GET /healthz/events` unguarded and not excluded from rate limit.
+
+### 2. `05-crm-commerce.md` — CRM, Commerce, Catalog & Subscriptions Leads (`LIB-01228`) `[IMPLEMENTED]` / `[OPEN]`
+- **Slice Footprint:** 8 registered modules (`crm` 82, `commerce` 70, `supplier` 9 dormant, `marketplace` 7 dormant, `procurement` 5, `subscriptions` 5, `catalog` 4 `@Global`, `retainers` 3): **185 non-spec files, 52,199 LOC, 463 routes (28 controllers), 66 `@OnEvent`, 15 `setInterval`s (0 `@Cron`), 98 Prisma models** (14 spec files = ~3% LOC). `CatalogService` is sole `Product`/`Service` writer (`catalog.boundary.spec.ts`); `InvoiceWorkflowService` enforces 8-state transitions; `invoice.paid` has 21 handlers across 19 files.
+- **Ten Defect Categories Surfaced (`[OPEN]` leads):**
+  1. **CRITICAL:** `POST /commerce/businesses/:businessId/invoices` (`commerce.controller.ts:456-471`) has **zero guards** (unauthenticated write for any `businessId`, bypassing `invoices` plan limit).
+  2. **CRITICAL:** `GET /commerce/quotes/:quoteId` (`commerce.controller.ts:632-635`) is an **unauthenticated cross-tenant read** (`quote.findUnique` without `businessId`, exposing PII/items/business).
+  3. No automatic `Contact.status` promotion past `'LEAD'` on payment/won-deal; incompatible `'CUSTOMER'` vs CRM DTO (`LEAD|PROSPECT|CLIENT|LOST`) vocabulary across 4 readers & 2 writers (`shopify`, `key-command`).
+  4. 3 live recurring-invoice web buttons (`toggle`, `cancel`, `history`) hit 404 against server (`pause`, `resume`, `DELETE`, no history).
+  5. Dual document-template systems (`DocumentTemplateController` zero web callers & double-registered); entire `/supplier/**` (22 routes) has zero web callers; dead `MarkInvoicePaidDto`.
+  6. **19 of 25 sold plan limits enforce nothing** (`plan-limit-enforcement.spec.ts`); 4 schedulers lack kill switches (`crm-sequence` ticks every 60s even in `NODE_ENV=test`); `FeatureFlagGuard` fails open in 4 cases (38 routes); **84 handlers use inline `@Body() body: { ... }`** bypassing `ValidationPipe` whitelist; `RetainerAgreement` has no billing generator; 76 dormant `marketplace`/`supplier` server routes remain mounted.
+
+### 3. `07-finance.md` — Ledger, Payments, Expenses, Payroll & Approvals Leads (`LIB-01230`) `[IMPLEMENTED]` / `[OPEN]`
+- **Slice Footprint:** 9 modules (`finance`, `payments`, `expenses`, `reports`, `payroll` transitive via `ai`, `time-tracking`, `contracts`, `change-orders`, `approvals`), **81 non-spec files**. `PostingService` (328 L) is the single sanctioned `LedgerEntry` door (balanced `Decimal(18,4)`, cross-tenant check, idempotent `externalRef`, reconciliation lock), while all upstream source models (`Invoice`, `Payment`, `Expense`, `ChangeOrder`, `Contract`, `TimeEntry`, `MarketplaceOrder`) use IEEE-754 **`Float`**. Stripe/PayPal/WiPay gateways use 2-layer webhook idempotency (`WebhookEvent` + `Payment.providerPaymentId`).
+- **Fourteen Integrity & Wiring Defects Surfaced (`[OPEN]` leads):**
+  1. `FinancialAccount.currentBalance` written ONLY at creation, yet 8 cockpit/intelligence services read it as live cash (usually `0`), diverging from Reports.
+  2. `CreditNoteService.apply()` always throws 400 (queries uppercase `sourceType: 'INVOICE'` vs `'Invoice'`); `void()` never reverses postings.
+  3. `capturePaypalOrder` & `PaymentsOpsService.refundCharge` call bare `payment.create` (skipping ledger postings) and then provider webhooks dedupe on `providerPaymentId`, permanently poisoning ledger parity.
+  4. Storefront Stripe checkout (`payments.service.ts:1373`) writes `MarketplaceOrder.id` into `Payment.invoiceId` FK -> P2003 500 after creating an orphaned Stripe session.
+  5. `GET .../approvals/pending-for-me` shadowed by `:approvalId`; 3 Approvals DTO/path mismatches fail 400/404 under `ValidationPipe` (missed by unit specs bypassing pipe).
+  6. `ExchangeRate` is write-only and `LedgerBalanceService` sums currencies blindly; PayPal ternary `invoice.currency === 'USD' ? 'USD' : 'USD'` charges non-USD invoices at face value in USD.
+  7. `ChangeOrder.additionalAmount` has zero consumers; `PayrollService.markRunPaid` (at this snapshot) updates status only without ledger posting *(later superseded by `PR195-PORT` in `C05.3` `LIB-00287` §14!)*; `GET /payments/invoice/:invoiceId/status` & `/payments/paypal/setup` lack auth and `@PublicRateLimit` (unmetered payment-history enumeration); `RecurringJournalEntryService` & `CurrencyRatesScheduler` ignore `DISABLE_SCHEDULERS=1`/`NODE_ENV=test` with zero leader election.
+
+---
+
+## C05.10 Operating-Layer Journal Archive (`architecture/os/journal/*` — All 100 Files `LIB-00293`–`LIB-00392`, `2026-08-23` to `2026-09-12`) `[HISTORICAL]`
+
+All 100 operational journals written during the 21-day autonomous run of the `architecture/os/` Operating Layer (prior to the owner's `2026-09-12` halt in `LIB-00291`) were read in full (`LIB-00293`–`LIB-00342` = 50 files, `218,560 B`; `LIB-00343`–`LIB-00392` = 50 files, `246,796 B`; **0 raw IPs, 0 personal emails, 0 secrets**): **1 bootstrap** (`LIB-00293`), **1 hand maintenance** (`LIB-00298`), **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair).
+
+### 1. Recurring Operational Patterns, Ledger Evolution & Issues (`#64`–`#73`) `[HISTORICAL]`
+- **Unbroken 100% direct-egress block (`#64`, `#65`):** Every single cloud audit cycle (78/78 from `2026-08-24T01:02Z` `LIB-00294` through `2026-09-12T07:02Z` `LIB-00391`) received `HTTP 403 Forbidden` on `CONNECT keyflowos.com:443`. Hand maintenance (`LIB-00298`) added CI fallback (`uptime-monitor.yml` + daily `deploy-drift.yml`) and fixed `truth.md` (`db:generate` + `pnpm test:unit` closing `#66` in `LIB-00304`), but direct route parity (`probe-routes.mjs`), `/api/healthz/events`, and `/api/diagnostics/infrastructure` (`ADMIN_BEARER` unset) remained blind for all 78 runs.
+- **Intermittent overnight `uptime-monitor.yml` scheduler stalls (`#70`):** Fired `warn uptime-monitor.stale` (>30m gap on `*/5` cron) across 8 episodes (`LIB-00310`–`00311` opening `#70`; worsening 5-cycle streak `LIB-00313`–`00318` peaking at **3h40m / ~44 missed fires**; `LIB-00330`, `00340`, `00360`, `00365`, `00370`, `00390` — almost all in the `01:0X UTC` overnight slot), leaving zero positive prod-health confirmation during stalls and exposing an escalation-policy blind spot (single-cycle self-resolving stalls never tripped 2-consecutive escalation).
+- **Two production `commit-drift` episodes (`#69`, `#73`):** Episode 1 (`LIB-00298`, `00302`–`00316`, `#69`) tracked prod `ea9a21fc6dca` peaking at **75 commits / ~15 days behind `main`** before redeploy to `0ac8e5392867` on `2026-08-28` (`LIB-00317`). Episode 2 (`LIB-00387`–`00391`, `#73`) caught prod `2c3da5d4569e` **44 commits / ~8 days behind `main`** (oldest missing `2026-09-03T06:32:39Z`), still unresolved across 4 consecutive audits at halt time.
+- **Codebase Shape & 14-Ledger Trajectory (`LIB-00293` -> `LIB-00392`):**
+  - Models `440 -> 441` (`ProjectDeliverable`, `LIB-00334`), services `722 -> 724`, migrations `19 -> 21`, server specs `405 -> 428`, server unit tests `3,388/353 -> 3,520/361 -> 3,658/373` (**0 skipped** across all 19 green truth cycles), web tests `190/18 -> 210/22`, packages `10/2 -> 12/2`, `@Cron` `27 -> 28`, `setInterval` `52 -> 36`, `inventory.json` `4,218 -> 4,328 files / 1,043,769 lines`.
+  - **Allowed ledger improvements:** `auth.public_handlers` `220 -> 219` (`LIB-00304`, `commerce.controller.ts`), `tenant.acknowledged_unscoped` `42 -> 13`, `tenant.business_id_models` `303 -> 326`, `web.known_fabricated` `1 -> 0` (`LIB-00334`).
+  - **Frozen wrong-direction ledgers & gate-integrity trips:** `#68` (`LIB-00304`, agent-trailer commits touching `public-surface.spec.ts` / `doc-debt-ledger.spec.ts`); `#71` (`tenant.never_scope` `3 -> 10`, frozen at `3`, `LIB-00334`–`00392`) and `#72` (`auth.public_handlers` `219 -> 223`, frozen at `219`, `LIB-00334`–`00392`) — both unresolved at halt time. `DOC_DEBT` remained fixed at 2 unresolved rows (`architecture-risks.md` R3/R21 & `CAPABILITY_MAP_2026-08-09.md`).
+- **Environment & Tooling Defects Caught:** Stale container-baked `main` / detached `HEAD` (20+ runs, risking silent reversion caught in `LIB-00347` & shallow `--depth 50` false forced-update alarm in `LIB-00329`); container default Node 22 vs pinned Node `20.18.1` (`LIB-00389`, `LIB-00392`, mitigated via `/opt/node20/bin`); missing `gh` CLI across 8 audits (`LIB-00378`, `00380`–`00387`, bridged via GitHub MCP); `inventory.py` `/tmp` redirect self-counting quirk (`LIB-00329`, `00359`); `sw.js` 62-site cache leak fixed at Cache Storage layer (`98fdb231`, `LIB-00293`); `STATE.md` duplicate partition `Prev` drift fixed (`LIB-00344`).
+- **Internal Journal Contradictions Caught (`[OPEN]` historical audit notes):**
+  1. **Audit close-authority contradiction:** `LIB-00302` closed `#67` directly, whereas `LIB-00312`, `00317`, `00320`, `00331`, `00340`–`00342` assert audit has zero close authority, leaving resolved `#69` and `#70` rotting open.
+  2. **`deploy-drift.yml` `head_sha` misinterpretation:** `LIB-00372`, `00377`, `00382` falsely read workflow checkout `head_sha == origin/main` + exit 0 as "zero commit drift", disproved 24h later by `LIB-00387` showing prod had been 8 days behind (`2c3da5d4569e`) the whole time.
+  3. **Factual prose errors inside journals:** `LIB-00298` claiming egress allowlist is the "ONLY path" for commit-drift right after adding `deploy-drift.yml`; `LIB-00328` & `LIB-00366`–`00368` mis-citing `#69` as egress rather than `commit-drift`; `LIB-00333` falsely claiming `#64`/`#65` were resolved; `LIB-00340` & `LIB-00373` falsely claiming every prior audit found `uptime-monitor` healthy despite documented stale streaks.
+
+### 2. Complete 100-File Chronological Journal Index (`LIB-00293`–`LIB-00392`) `[HISTORICAL]`
+| Window (`LIB` Range) | Cycles Included | Headline Trajectory & Issues Opened/Closed |
+| --- | --- | --- |
+| `LIB-00293`–`LIB-00299` (2026-08-23..24) | Bootstrap, Maintenance, 4 Audits, 1 Truth (red) | Bootstrapped `OS.md`/`STATE.md`/5 registries; fixed `sw.js` leak (`98fdb231`). Egress 403 opened `#64`/`#65`; bare `vitest` opened `#66`; `LIB-00298` added CI fallback (`uptime-monitor` + `deploy-drift`) & `pnpm test:unit` fix. |
+| `LIB-00300`–`LIB-00309` (2026-08-25..26) | 6 Audits, 2 Truths (green) | `deploy-drift` 0-runs opened `#67` (`00300`), then fired showing 64 commits / ~13d drift (`00302`, closed `#67`, opened `#69` in `00303`, widened to 70/~14d in `00307`). Truth `00304` green (3,520 tests, closed `#66`, opened gate-integrity `#68`, `public_handlers` 220->219); `00309` zero-drift. |
+| `LIB-00310`–`LIB-00319` (2026-08-27..28) | 8 Audits, 2 Truths (green) | `uptime-monitor.stale` opened `#70` (`00311`), recurred in 5-cycle worsening streak peaking 3h40m dark (`00313`–`00318`). `commit-drift` peaked 75/~15d (`00312`), resolved 08-28 on `0ac8e5392867` (`00317`). Truths `00314`, `00319` zero-drift (3,520 tests). |
+| `LIB-00320`–`LIB-00329` (2026-08-29..30) | 8 Audits, 2 Truths (green) | `uptime-monitor` recovered (`00320`); 8 consecutive all-`info` audits; caught shallow `--depth 50` false forced-update (`00329`). Truths `00324`, `00329` zero-drift (4th & 5th consecutive). |
+| `LIB-00330`–`LIB-00342` (2026-08-31..09-02) | 11 Audits, 2 Truths (green) | Overnight `uptime-monitor.stale` blips (`00330`, `00340`). Truth `00334` captured 49 commits: 441 models, 3,658 unit tests, 3 allowed moves (`acknowledged_unscoped` 42->13, `business_id_models` 303->326, `known_fabricated` 1->0) and **2 frozen regressions (`#71` `never_scope` 3->10, `#72` `public_handlers` 219->223)**. `00339` zero-drift, `#71`/`#72` still frozen. |
+| `LIB-00343`–`LIB-00359` (2026-09-02..05) | 13 Audits, 4 Truths (green) | Truth `00344` fixed stale `STATE.md` partition `Prev` & retired `generate.mjs` (`-1 node/-2 edges`). `00346`/`00349` pulled `deploy-prod.ps1` & `KEYFLOWOS_APP_SPEC.md`; `00347` caught stale-`main` checkout reversion; `00350` 38.5m near-miss; `00359` caught `/tmp` `inventory.py` self-count quirk. Zero §Shape/ledger drift across `00344`, `00349`, `00354`, `00359`. |
+| `LIB-00360`–`LIB-00379` (2026-09-06..09) | 16 Audits, 4 Truths (green) | 3 overnight `01:0X UTC` `uptime-monitor.stale` recurrences (`00360` 50m, `00365` 45m, `00370` 43m -> `#70`). `gh` CLI vanished starting `00378` (MCP fallback). Misleading `head_sha` "zero drift" prose in `00372`/`00377` and `#69`/`#70` prose errors in `00366`–`00368`, `00373`. Truths `00364`, `00369`, `00374`, `00379` zero-drift (3,658 tests). |
+| `LIB-00380`–`LIB-00392` (2026-09-10..12) | 10 Audits, 3 Truths (green) | `gh` CLI absent `00380`–`00387`, returned `00388`. Active **`commit-drift` regression (`#73`)**: `deploy-drift` `34578300288` failed (`prod=2c3da5d4569e`, 44 commits / ~8d behind, `00387`–`00391`); dual active warns (`#70` + `#73`) in `00390`. Truths `00389`, `00392` caught container Node 22 vs pinned Node 20 (`PATH=/opt/node20/bin`), confirmed `inventory.json` 4,328 files / 1,043,769 lines, 3,658 tests, 7 open issues (`#64, #65, #69, #70, #71, #72, #73`) at owner halt. |
+
+---
+
+## C05.11 Surfaced `[OPEN]` Conflicts & Remaining Queue
+
+1. **`[OPEN]` `architecture/os/` halt & 7 open issues (`LIB-00291`, `LIB-00392`, `LIB-00399`):** `OS.md` remains `HALTED` since `2026-09-12`; issues `#64`, `#65`, `#69`, `#70`, `#71` (`tenant.never_scope` 3 -> 10), `#72` (`auth.public_handlers` 219 -> 223), and `#73` (`commit-drift` 44 commits / ~8d) were open at halt and must be reconciled against later `C06` delivery waves.
+2. **`[OPEN]` `packages/db` encryption startup guard & 4-schedule `enc:v1:` fragmentation (`LIB-00280`, `LIB-00281` R5, `LIB-01225`):** `packages/db/.../token-encryption.ts` omits `DRIVE_TOKEN_ENCRYPTION_SECRET` and silently falls back to a literal dev key in production.
+3. **`[OPEN]` tRPC surface disposition & unwired interceptors (`LIB-00280`, `LIB-00402`, `LIB-01225`):** `/trpc` (80–82 procedures) 404s on sub-paths (wildcard fix would expose unauthenticated `social.listConnections`); `RequestTimeoutInterceptor`, `IdempotencyInterceptor`, `GrowthBookService`, and `SentryModule` (`integrations: []`) are unwired/inert; public-widget wildcard CORS ordering breaks prod `OPTIONS` preflights.
+4. **`[OPEN]` Critical CRM/Commerce/Finance wiring leads from unverified `05-crm-commerce` & `07-finance` narratives (`LIB-01228`, `LIB-01230`, subject to `LIB-01231`):** Verify live `main` status of unguarded `POST /commerce/businesses/:businessId/invoices`, unauthenticated `GET /commerce/quotes/:quoteId`, 3 recurring-invoice 404s, 19/25 unenforced plan limits, 84 inline `@Body()` handlers, static `FinancialAccount.currentBalance`, broken `CreditNoteService.apply()` (`'INVOICE'` vs `'Invoice'`), `capturePaypalOrder`/`refundCharge` ledger bypass, storefront Stripe checkout FK bug, Approvals shadowed route & 3 DTO mismatches, currency-blind ledger & PayPal USD ternary bug, and unauthenticated payment-history enumeration.
+5. **`[OPEN]` `PayrollService.markRunPaid` timeline divergence (`LIB-01230` vs `LIB-00287` §14):** `07-finance.md` (`LIB-01230`, undated lead) reports `markRunPaid` does not post to the ledger, whereas `execution-paths.md` (`LIB-00287` §14, `PR195-PORT`) traces `PayrollService.markRunPaid()` posting `Dr EXPENSE_PAYROLL (6400) / Cr CASH|BANK|PAYMENT_PROCESSOR` via `PostingService.post`; verify `PR195-PORT` supersedes `LIB-01230` on live `main`.
+6. **`[OPEN]` ADR-0001 execution consolidation & `GATE-HARNESS` RED base (`LIB-00468`, `LIB-00277`, `LIB-01126`):** Reconcile `LIB-01126` improvement #2 ("give `processConsciously` an efferent executor") against `ADR-0001` (`LIB-00468`) & `D-208` (`C04.1`) ruling that Cortex/Deep Think is strictly proposal-only behind Flow's `ai-oversight` gate; track `SWP-LAYERS` / `SWP-KEY-SHELL-SMOKE` / `BUG-004` closures in `C06`.
+
+- **Remaining `C05` queue:** `0` PENDING files (`134 / 134` = 100% drafted in `C05-r2`, awaiting non-author two-key review).
+
+---
+
+## C05.12 Complete Chapter Absorption Ledger (`ABSORB-C05-1`..`ABSORB-C05-4` — 134 files, 1,018,600 B)
+
+| `libId` | Batch | Path | Bytes | `sha256[:12]` | Absorbed Section(s) |
+| --- | --- | --- | ---: | --- | --- |
+| `LIB-00276` | `ABSORB-C05-2` | `apps/web/README.md` | 7,803 | `87304d8c9a1f` | `C05.7` |
+| `LIB-00277` | `ABSORB-C05-2` | `apps/web/e2e/journeys/README.md` | 14,028 | `3babc9de4a0a` | `C05.7` |
+| `LIB-00278` | `ABSORB-C05-2` | `apps/web/src/components/ai/README-PATTERN.md` | 4,148 | `42f9db005f92` | `C05.7` |
+| `LIB-00279` | `ABSORB-C05-1` | `architecture/README.md` | 2,418 | `4d7f941114e3` | `C05.1` |
+| `LIB-00280` | `ABSORB-C05-1` | `architecture/VERIFIED_STATE_2026-08-11.md` | 18,462 | `22762f59b7a9` | `C05.2`, `C05.11` |
+| `LIB-00281` | `ABSORB-C05-1` | `architecture/architecture-risks.md` | 31,963 | `76813b159280` | `C05.2`, `C05.4`, `C05.11` |
+| `LIB-00285` | `ABSORB-C05-1` | `architecture/data-model.md` | 8,227 | `f8465cefe320` | `C05.3` |
+| `LIB-00286` | `ABSORB-C05-1` | `architecture/dependency-map.md` | 10,365 | `c4378e423f92` | `C05.3` |
+| `LIB-00287` | `ABSORB-C05-1` | `architecture/execution-paths.md` | 39,268 | `714babc6c83a` | `C05.3` |
+| `LIB-00289` | `ABSORB-C05-1` | `architecture/migration-plan.md` | 19,332 | `4a40fdfaa81d` | `C05.5` |
+| `LIB-00290` | `ABSORB-C05-1` | `architecture/module-registry.md` | 15,835 | `05aa818033df` | `C05.1` |
+| `LIB-00291` | `ABSORB-C05-1` | `architecture/os/OS.md` | 7,700 | `c5bfd6406ba5` | `C05.2`, `C05.6`, `C05.11` |
+| `LIB-00292` | `ABSORB-C05-1` | `architecture/os/inbox/README.md` | 1,605 | `f6f2afcca3b4` | `C05.6` |
+| `LIB-00293` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-23-bootstrap.md` | 5,429 | `38d1b020699c` | `C05.10` |
+| `LIB-00294` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-audit-01.md` | 4,737 | `919b5cc24884` | `C05.10` |
+| `LIB-00295` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-audit-07.md` | 4,765 | `900cf85e6598` | `C05.10` |
+| `LIB-00296` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-audit-13.md` | 6,919 | `fca61cc3bf59` | `C05.10` |
+| `LIB-00297` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-audit-19.md` | 6,599 | `8bd664ef960f` | `C05.10` |
+| `LIB-00298` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-cycle-env-fixes.md` | 6,123 | `f5a91d9b726a` | `C05.10` |
+| `LIB-00299` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-24-truth.md` | 5,197 | `567a4ee03910` | `C05.10` |
+| `LIB-00300` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-25-audit-01.md` | 7,386 | `14d07bdca5c6` | `C05.10` |
+| `LIB-00301` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-25-audit-07.md` | 6,275 | `31be4205b4ea` | `C05.10` |
+| `LIB-00302` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-25-audit-13.md` | 6,437 | `042c01518f5b` | `C05.10` |
+| `LIB-00303` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-25-audit-19.md` | 5,419 | `58f465f30c7d` | `C05.10` |
+| `LIB-00304` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-25-truth.md` | 10,038 | `23d888fdb304` | `C05.10` |
+| `LIB-00305` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-26-audit-01.md` | 5,900 | `e4b73e75e71e` | `C05.10` |
+| `LIB-00306` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-26-audit-07.md` | 2,762 | `8ef01ed2074d` | `C05.10` |
+| `LIB-00307` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-26-audit-13.md` | 2,571 | `3010627d1ae3` | `C05.10` |
+| `LIB-00308` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-26-audit-19.md` | 2,554 | `8e0be12be271` | `C05.10` |
+| `LIB-00309` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-26-truth.md` | 3,822 | `00d7282d2751` | `C05.10` |
+| `LIB-00310` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-27-audit-01.md` | 4,000 | `b6642853a601` | `C05.10` |
+| `LIB-00311` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-27-audit-07.md` | 3,657 | `9c6e6c1a47fb` | `C05.10` |
+| `LIB-00312` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-27-audit-13.md` | 3,417 | `57dece036d5a` | `C05.10` |
+| `LIB-00313` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-27-audit-19.md` | 3,450 | `c2d752fd52df` | `C05.10` |
+| `LIB-00314` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-27-truth.md` | 4,624 | `d0b10f717ff6` | `C05.10` |
+| `LIB-00315` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-28-audit-01.md` | 3,317 | `065d6c379858` | `C05.10` |
+| `LIB-00316` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-28-audit-07.md` | 2,787 | `f17ae3e5e18f` | `C05.10` |
+| `LIB-00317` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-28-audit-13.md` | 3,411 | `a376a9396a15` | `C05.10` |
+| `LIB-00318` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-28-audit-19.md` | 3,530 | `50a1c5c86952` | `C05.10` |
+| `LIB-00319` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-28-truth.md` | 4,774 | `c3a8d216c963` | `C05.10` |
+| `LIB-00320` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-29-audit-01.md` | 3,374 | `ff6453aeddd9` | `C05.10` |
+| `LIB-00321` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-29-audit-07.md` | 4,141 | `e6a094a705b6` | `C05.10` |
+| `LIB-00322` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-29-audit-13.md` | 3,785 | `a92f35ff535c` | `C05.10` |
+| `LIB-00323` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-29-audit-19.md` | 2,361 | `b7d3b2398382` | `C05.10` |
+| `LIB-00324` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-29-truth.md` | 4,923 | `176a83579100` | `C05.10` |
+| `LIB-00325` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-30-audit-01.md` | 2,576 | `b9fda63c6106` | `C05.10` |
+| `LIB-00326` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-30-audit-07.md` | 2,671 | `8f74440dfec1` | `C05.10` |
+| `LIB-00327` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-30-audit-13.md` | 3,320 | `5176b5ca153c` | `C05.10` |
+| `LIB-00328` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-30-audit-19.md` | 2,490 | `fb76c94f5d21` | `C05.10` |
+| `LIB-00329` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-30-truth.md` | 6,745 | `57867bf25c0c` | `C05.10` |
+| `LIB-00330` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-31-audit-01.md` | 4,251 | `7fffdbfb635b` | `C05.10` |
+| `LIB-00331` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-31-audit-07.md` | 2,503 | `f313c434977f` | `C05.10` |
+| `LIB-00332` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-31-audit-13.md` | 3,027 | `20fce1dc4534` | `C05.10` |
+| `LIB-00333` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-31-audit-19.md` | 4,232 | `1d2656366845` | `C05.10` |
+| `LIB-00334` | `ABSORB-C05-2` | `architecture/os/journal/2026-08-31-truth.md` | 9,421 | `8c22751175b2` | `C05.10` |
+| `LIB-00335` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-01-audit-01.md` | 2,311 | `275bbd4ed385` | `C05.10` |
+| `LIB-00336` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-01-audit-07.md` | 2,815 | `e17c991e137f` | `C05.10` |
+| `LIB-00337` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-01-audit-13.md` | 3,560 | `256a6403552d` | `C05.10` |
+| `LIB-00338` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-01-audit-19.md` | 3,951 | `92569db0d746` | `C05.10` |
+| `LIB-00339` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-01-truth.md` | 5,982 | `138b91d3f57b` | `C05.10` |
+| `LIB-00340` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-02-audit-01.md` | 4,644 | `9a48aebfcef4` | `C05.10` |
+| `LIB-00341` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-02-audit-07.md` | 2,983 | `f5740b120554` | `C05.10` |
+| `LIB-00342` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-02-audit-13.md` | 2,594 | `f45a6c48c07f` | `C05.10` |
+| `LIB-00343` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-02-audit-19.md` | 2,716 | `403f2415bd56` | `C05.10` |
+| `LIB-00344` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-02-truth.md` | 6,453 | `761d7edae76e` | `C05.10` |
+| `LIB-00345` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-03-audit-01.md` | 2,967 | `f7a5bb15c80a` | `C05.10` |
+| `LIB-00346` | `ABSORB-C05-2` | `architecture/os/journal/2026-09-03-audit-07.md` | 3,202 | `65e2e53874ef` | `C05.10` |
+| `LIB-00347` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-03-audit-13.md` | 3,437 | `2ea77d1af6c4` | `C05.10` |
+| `LIB-00348` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-03-audit-19.md` | 2,929 | `1a3452da6650` | `C05.10` |
+| `LIB-00349` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-03-truth.md` | 6,162 | `d061fd670400` | `C05.10` |
+| `LIB-00350` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-04-audit-01.md` | 3,667 | `051e1243b30b` | `C05.10` |
+| `LIB-00351` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-04-audit-07.md` | 2,145 | `0dc2c3366fe4` | `C05.10` |
+| `LIB-00352` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-04-audit-13.md` | 2,314 | `669430a634f2` | `C05.10` |
+| `LIB-00353` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-04-audit-19.md` | 2,449 | `563c94d6706d` | `C05.10` |
+| `LIB-00354` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-04-truth.md` | 6,296 | `8cf788807365` | `C05.10` |
+| `LIB-00355` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-05-audit-01.md` | 2,512 | `fdd2043a6bfb` | `C05.10` |
+| `LIB-00356` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-05-audit-07.md` | 2,795 | `5510f4f9c245` | `C05.10` |
+| `LIB-00357` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-05-audit-13.md` | 2,900 | `e57dd6573645` | `C05.10` |
+| `LIB-00358` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-05-audit-19.md` | 3,109 | `7e50bb3a16f7` | `C05.10` |
+| `LIB-00359` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-05-truth.md` | 9,113 | `23ab6127dd89` | `C05.10` |
+| `LIB-00360` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-06-audit-01.md` | 4,866 | `3f8ae1d49736` | `C05.10` |
+| `LIB-00361` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-06-audit-07.md` | 4,367 | `d7e538667efd` | `C05.10` |
+| `LIB-00362` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-06-audit-13.md` | 3,418 | `448a604b2331` | `C05.10` |
+| `LIB-00363` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-06-audit-19.md` | 3,721 | `3472a7a98ef2` | `C05.10` |
+| `LIB-00364` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-06-truth.md` | 6,505 | `3e3cb98788c1` | `C05.10` |
+| `LIB-00365` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-07-audit-01.md` | 4,342 | `1faadba84317` | `C05.10` |
+| `LIB-00366` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-07-audit-07.md` | 3,387 | `2e782d304608` | `C05.10` |
+| `LIB-00367` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-07-audit-13.md` | 3,247 | `4d4127b1b9e5` | `C05.10` |
+| `LIB-00368` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-07-audit-19.md` | 3,205 | `08d0e8ddec65` | `C05.10` |
+| `LIB-00369` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-07-truth.md` | 6,071 | `16026e47b929` | `C05.10` |
+| `LIB-00370` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-08-audit-01.md` | 4,435 | `cd63650e82f5` | `C05.10` |
+| `LIB-00371` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-08-audit-07.md` | 3,715 | `a23a44b67c13` | `C05.10` |
+| `LIB-00372` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-08-audit-13.md` | 3,280 | `04b7b91fcd3c` | `C05.10` |
+| `LIB-00373` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-08-audit-19.md` | 3,486 | `4fd815b0fa27` | `C05.10` |
+| `LIB-00374` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-08-truth.md` | 6,008 | `8a2af9f903bb` | `C05.10` |
+| `LIB-00375` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-09-audit-01.md` | 3,278 | `bf375bae2f4b` | `C05.10` |
+| `LIB-00376` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-09-audit-07.md` | 3,310 | `f9906ccecbc0` | `C05.10` |
+| `LIB-00377` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-09-audit-13.md` | 3,035 | `70b08abb53f6` | `C05.10` |
+| `LIB-00378` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-09-audit-19.md` | 3,783 | `992e506699da` | `C05.10` |
+| `LIB-00379` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-09-truth.md` | 6,009 | `4965d5380ab8` | `C05.10` |
+| `LIB-00380` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-10-audit-01.md` | 3,593 | `2f82a4257c06` | `C05.10` |
+| `LIB-00381` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-10-audit-07.md` | 3,708 | `6e00dc663fc7` | `C05.10` |
+| `LIB-00382` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-10-audit-13.md` | 3,487 | `2fe42342ecdc` | `C05.10` |
+| `LIB-00383` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-10-audit-19.md` | 3,701 | `179abf983571` | `C05.10` |
+| `LIB-00384` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-10-truth.md` | 5,816 | `980c33d803f5` | `C05.10` |
+| `LIB-00385` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-11-audit-01.md` | 3,464 | `b7a9a57244f2` | `C05.10` |
+| `LIB-00386` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-11-audit-07.md` | 3,433 | `07917e116bb2` | `C05.10` |
+| `LIB-00387` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-11-audit-13.md` | 6,721 | `8b31be1e5138` | `C05.10` |
+| `LIB-00388` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-11-audit-19.md` | 3,563 | `67c2a48ca177` | `C05.10` |
+| `LIB-00389` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-11-truth.md` | 6,941 | `7baf6b5a285e` | `C05.10` |
+| `LIB-00390` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-12-audit-01.md` | 4,585 | `136a430700ff` | `C05.10` |
+| `LIB-00391` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-12-audit-07.md` | 3,950 | `1f8ba41a99d5` | `C05.10` |
+| `LIB-00392` | `ABSORB-C05-3` | `architecture/os/journal/2026-09-12-truth.md` | 6,281 | `c7cadd56811a` | `C05.10` |
+| `LIB-00393` | `ABSORB-C05-1` | `architecture/os/playbooks/audit.md` | 7,588 | `fdb78c299eb7` | `C05.6` |
+| `LIB-00394` | `ABSORB-C05-1` | `architecture/os/playbooks/burndown.md` | 2,504 | `8c079b1f1ffd` | `C05.6` |
+| `LIB-00395` | `ABSORB-C05-1` | `architecture/os/playbooks/reflect.md` | 2,288 | `f5018848dd9b` | `C05.6` |
+| `LIB-00396` | `ABSORB-C05-1` | `architecture/os/playbooks/truth.md` | 5,455 | `caf32752dc32` | `C05.6` |
+| `LIB-00397` | `ABSORB-C05-1` | `architecture/os/state/DOC_DEBT.md` | 1,118 | `e977d1282ae7` | `C05.6` |
+| `LIB-00398` | `ABSORB-C05-1` | `architecture/os/state/ROUTE_PARITY.md` | 3,284 | `1e004f7e9d28` | `C05.6`, `C05.11` |
+| `LIB-00399` | `ABSORB-C05-1` | `architecture/os/state/STATE.md` | 9,948 | `90d4a5585fc8` | `C05.2`, `C05.6`, `C05.11` |
+| `LIB-00400` | `ABSORB-C05-1` | `architecture/repository-map.md` | 11,401 | `e579a497448c` | `C05.1` |
+| `LIB-00401` | `ABSORB-C05-1` | `architecture/security-tenant-privacy-audit.md` | 19,003 | `c03afae9b385` | `C05.2`, `C05.4`, `C05.11` |
+| `LIB-00402` | `ABSORB-C05-1` | `architecture/system-overview.md` | 5,466 | `2565b1bc6da0` | `C05.1`, `C05.11` |
+| `LIB-00403` | `ABSORB-C05-1` | `architecture/target-architecture.md` | 6,761 | `1b88f230e0dd` | `C05.5` |
+| `LIB-00404` | `ABSORB-C05-1` | `architecture/user-flows.md` | 15,939 | `6d3ee0548b7e` | `C05.3` |
+| `LIB-00468` | `ABSORB-C05-3` | `docs/architecture/ADR-0001-flow-is-the-execution-substrate.md` | 6,984 | `2f62c4b65d8b` | `C05.8`, `C05.11` |
+| `LIB-00469` | `ABSORB-C05-3` | `docs/architecture/capability-map/KEY_CAPABILITY_MAP.md` | 38,764 | `ec25854288f6` | `C05.8`, `C05.11` |
+| `LIB-00470` | `ABSORB-C05-3` | `docs/architecture/capability-map/README.md` | 3,666 | `5eacda5a9e05` | `C05.8`, `C05.11` |
+| `LIB-00494` | `ABSORB-C05-3` | `docs/business-organism-map.md` | 8,371 | `959b01a5b89a` | `C05.8`, `C05.11` |
+| `LIB-01126` | `ABSORB-C05-4` | `docs/neuro-atlas-code-mapping.md` | 28,856 | `4d6b92d5c9ed` | `C05.8`, `C05.11` |
+| `LIB-01225` | `ABSORB-C05-4` | `docs/system-map/02-server-core.md` | 75,296 | `256fb483f3ba` | `C05.9`, `C05.11` |
+| `LIB-01228` | `ABSORB-C05-4` | `docs/system-map/05-crm-commerce.md` | 90,673 | `a9a49667c44c` | `C05.9`, `C05.11` |
+| `LIB-01230` | `ABSORB-C05-4` | `docs/system-map/07-finance.md` | 63,105 | `59794e9004dd` | `C05.9`, `C05.11` |
+| `LIB-01231` | `ABSORB-C05-4` | `docs/system-map/README.md` | 4,539 | `37cea627f2f5` | `C05.9`, `C05.11` |
