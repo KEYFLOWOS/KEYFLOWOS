@@ -12,8 +12,9 @@
   "D107": {
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
-   "sinceUtc": "2026-12-09T04:47:21Z",
-   "expiresUtc": "2026-12-09T10:47:21Z"
+   "sinceUtc": "2026-12-09T18:37:51Z",
+   "expiresUtc": "2026-12-10T00:37:51Z",
+   "token": 1
   },
   "D109": {
    "holder": "live",
@@ -49,6 +50,7 @@
   "D002": 2,
   "D003": 1,
   "D106": 2,
+  "D107": 1,
   "D108": 2,
   "D109": 2,
   "D110": 1,
