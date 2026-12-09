@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19e-r1",
+ "alias": "LC-D19e",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:33:55Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:33 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "D001AfterRound4": "Fix, then a 5th round (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D19e_D001_fifth_round": "D001-r7 was NOT FIT in round 4 (AUDIT-P: emergency call lets the visit close without supervisor acknowledgement; NaN event time, now fixed in engine v2.9). D001 is repaired to r8 with the attacker's fixes and gets exactly one more independent non-author attack round (round 5). It goes to review only if round 5 is FIT (auditEvidence verdict FIT, round 5, exception LC-D19e). Otherwise it returns to the owner."
+ }
+}

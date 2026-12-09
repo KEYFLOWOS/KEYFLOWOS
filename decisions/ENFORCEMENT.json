@@ -124,6 +124,19 @@
     "tests/test_orchestration.py"
    ],
    "note": "FIT_AFTER_ROUND_3 lifted to round 4 for D001 only with exception LC-D19d"
+  },
+  "CL-OWNER-DECISION-20261209-D19e-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "D001 round 5 only with LC-D19e"
+  },
+  "CL-OWNER-DECISION-20261209-D20-r1": {
+   "enforcedBy": [
+    "PENDING: tools/batch_lock.py, tools/depth_check.py D11, tools/check_audit.py, tools/ship.py, tools/pipeline_board.py, tools/check_message.py"
+   ],
+   "note": "being built 2026-12-09"
   }
  }
 }

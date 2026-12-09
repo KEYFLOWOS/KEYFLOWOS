@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D20-r1",
+ "alias": "LC-D20",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:33:55Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:33 America/Port_of_Spain",
+  "verbatim": "I feel we have to switch how we do revies since these checks are hrly. We should culmindate enough work within an hr so that when its being reviewed the time it takes to get bk to us is justified.",
+  "choices": {
+   "coreFixes": "A+B+C+D, all four (Recommended)",
+   "tooling": "Both (Recommended)",
+   "reviewCadence": "Yes: one hourly package (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D20a_one_writer": "One writer per batch: a batch lock (owner session, holder, since) is taken before changing or sending a batch; unattended runs skip any batch the live session holds.",
+  "LC-D20b_shift_left": "Automatic checks catch the recurring bugs before any attack: emergency call reachable in every open status, no self-dealing on approve/verify/issue/score/resolve ops, acts on a person's record bound to that person.",
+  "LC-D20c_attack_checklist": "Every attack round covers one fixed checklist and its report shows coverage per item; a round that does not cover the list cannot count as FIT.",
+  "LC-D20d_small_batches": "New depth batches hold 1 or 2 occupations and run in parallel lanes.",
+  "LC-D20e_hourly_review_package": "Owner: 'we have to switch how we do reviews since these checks are hourly. We should culminate enough work within an hr so that when it's being reviewed the time it takes to get back to us is justified.' Confirmed: everything that passed its attack rounds in the hour goes to reviewers as one review package, timed just before their hourly run; no trickled single sends.",
+  "LC-D20f_tooling": "A one-command send script and a live pipeline board (every dossier, its stage and time in stage)."
+ }
+}
