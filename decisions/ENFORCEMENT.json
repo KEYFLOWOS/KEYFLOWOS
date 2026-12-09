@@ -99,6 +99,16 @@
     "tests/test_orchestration.py"
    ],
    "note": "D9_TOO_FEW_NEGATIVE_SCENARIOS / D9_GUARD_NOT_PROVEN; DRAFT_CAP_EXCEEDED"
+  },
+  "CL-OWNER-DECISION-20261209-D19-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "schemas/message.schema.json",
+    "tools/depth_check.py",
+    "tests/test_orchestration.py",
+    "runbooks/RUNBOOK-Antigravity.md"
+   ],
+   "note": "AUDIT_EVIDENCE_REQUIRED; D10 pre-audit lint; Antigravity depth-review runbook"
   }
  }
 }

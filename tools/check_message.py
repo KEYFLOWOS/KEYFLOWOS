@@ -37,6 +37,11 @@ def check(path, files_dir=None):
             errs.append("DIRECTIVE_NEEDS_DEADLINE")
         if "Owner" in m["to"] or not m["to"]:
             errs.append("DIRECTIVE_TO_WORKERS_ONLY")
+    # LC-D19: a depth dossier goes to peer review only after an independent attack round judged it FIT (<= 3 rounds)
+    if t == "REVIEW_REQUEST" and m["timestampUtc"] >= "2026-12-09T03:45:00Z" and any(
+            r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
+        if not m.get("auditEvidence"):
+            errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
     if m.get("outcome") and t != "ACK":
         errs.append("OUTCOME_ONLY_ON_ACK")
     if m.get("outcome") == "REFUSED" and not m.get("reasonCodes"):

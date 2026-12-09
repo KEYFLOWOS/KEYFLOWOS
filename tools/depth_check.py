@@ -199,6 +199,42 @@ def check_record(r, journeys):
                         vals += list(v.get("$sub") or v.get("$add"))
             if not (gp & own) and not o.get("reentryGuard"):
                 e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')} (a repeatable step must guard re-entry on a field it changes, so a re-run cannot silently reverse its own result)")
+    # D10 pre-audit lint (LC-D19): classes the independent audits kept finding
+    read_paths = set()
+    def _reads(conds):
+        st = list(conds)
+        while st:
+            c = st.pop()
+            if "any" in c or "all" in c:
+                st += c.get("any") or c.get("all"); continue
+            if c.get("path"):
+                read_paths.add(c["path"])
+            vals = list(c.values())
+            while vals:
+                v = vals.pop()
+                if isinstance(v, dict) and "$path" in v:
+                    read_paths.add(v["$path"])
+                elif isinstance(v, dict) and ("$sub" in v or "$add" in v):
+                    vals += list(v.get("$sub") or v.get("$add"))
+    for o in ops:
+        _reads((o.get("pre") or []) + (o.get("guards") or []))
+        if isinstance(o.get("recipients"), dict) and "$path" in o["recipients"]:
+            read_paths.add(o["recipients"]["$path"])
+        for it in (o.get("humanAttestation") or {}).get("evidence") or []:
+            if isinstance(it, dict) and isinstance(it.get("signer"), dict) and "$path" in it["signer"]:
+                read_paths.add(it["signer"]["$path"])
+    PRESENCE = _re.compile(r"(approv|authori[sz]|signed|verified|present|onSite|reported|cleared|acknowledg|reviewed|witness|consent)", _re.I)
+    for o in ops:
+        for c in o.get("post") or []:
+            pth = c.get("path") or ""
+            if PRESENCE.search(pth.split(".")[-1]) and pth not in read_paths and not any(rp.startswith(pth + ".") for rp in read_paths):
+                e.append(f"{oid} D10_RECORDED_NEVER_CHECKED {o.get('id')}:{pth} (a sign-off, approval, presence or report is written but no step ever checks it)")
+    for o in ops:
+        human = not str(o.get("actor", "")).startswith("KEY")
+        risky = o.get("verb") in CONSEQUENTIAL or o.get("humanAttestation")
+        refs_actor = '"actor"' in json.dumps(o.get("guards") or []) or '"approver"' in json.dumps(o.get("guards") or []) or bool(o.get("approverRoles"))
+        if human and risky and not refs_actor and not o.get("unassigned"):
+            e.append(f"{oid} D10_RISKY_OP_UNASSIGNED {o.get('id')} (a physical, money, authority or signed act must check WHO acts ($actor) or need an approval; mark unassigned with a reason if anyone qualified may act)")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
     scs = d.get("scenarios") or []
     pos = [s for s in scs if s.get("expect", "ACCEPT") == "ACCEPT"]

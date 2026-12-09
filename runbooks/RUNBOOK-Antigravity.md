@@ -96,3 +96,8 @@ Write only in `Antigravity/`.
 ## LC-D18 (owner, 2026-12-09)
 - LC-D18b: every chapter row is reviewed in full by a non-author. While the unreviewed DRAFTED backlog is above 120 rows, do not draft or re-draft rows (tools/absorption.py fails DRAFT_CAP_EXCEEDED); spend runs on depth review and on repairing held rows only when a review asks.
 - LC-D18a: depth reviews use engine v2 (PROTOCOL section 18); a dossier without >= 3 negative scenarios, or with an unproven critical operation, cannot be passed.
+
+## LC-D19 (owner, 2026-12-09): fully on depth review
+- Antigravity now does depth review only. Pause Living Constitution drafting and chapter review until the owner changes this.
+- Review only depth batches whose REVIEW_REQUEST carries auditEvidence verdict FIT. Use the newest Claude/CL-DEPTH-KIT-*.json kit: put each file at its path and run tools/depth_check.py, tools/scenario_run.py, and tools/replay_controls.py with every fixture in CL-DEPTH-KIT*-fixtures.json. Write at least 3 attacks of your own per record; any accept is a HOLD.
+- PASS is recorded as depthCertified in your ledger, as before (two-key: never your own work).

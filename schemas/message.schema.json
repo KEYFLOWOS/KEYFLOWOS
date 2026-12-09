@@ -164,6 +164,38 @@
     "STARTED",
     "REFUSED"
    ]
+  },
+  "auditEvidence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "round",
+    "file",
+    "sha256"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "FIT"
+     ]
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    },
+    "file": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "auditor": {
+     "type": "string"
+    }
+   }
   }
  }
 }

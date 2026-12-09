@@ -215,7 +215,7 @@ def deep_record():
          "decides": {"step": 1, "param": "urgent", "map": {"true": "same day", "false": "book"}},
          "post": [{"path": "job.status", "set": "BOOKED"}, {"path": "job.urgent", "set": "$param.urgent"}], "automation": auto()},
         {"id": "OP-2", "taskIds": ["2"], "actor": "technician", "verb": "repair", "object": "unit", "guardNote": "isolated and qualified",
-         "evidence": "job card", "pre": [{"path": "job.status", "eq": "BOOKED"}], "guards": [{"path": "unit.isolated", "eq": True}],
+         "evidence": "job card", "pre": [{"path": "job.status", "eq": "BOOKED"}], "guards": [{"path": "unit.isolated", "eq": True}, {"param": "actor", "eq": {"$path": "job.technician"}}],
          "qualifications": ["gas-safe"], "branch": "3:fix", "post": [{"path": "job.status", "set": "FIXED"}, {"path": "unit.repaired", "set": True}],
          "automation": auto("MANUAL"), "humanAttestation": {"evidence": ["photo", {"key": "reading", "role": "technician"}], "bind": ["job.id"]}},
         {"id": "OP-3", "taskIds": ["2"], "actor": "technician", "verb": "request", "object": "parts", "guardNote": "within budget",
@@ -229,7 +229,7 @@ def deep_record():
     actors = {"d1": {"role": "dispatcher"}, "t1": {"role": "technician", "qualifications": ["gas-safe"]},
               "t2": {"role": "technician"}, "h1": {"role": "helper"}}
     att = lambda by="t1", v=True, jid="J1": {"by": by, "value": v, "bind": {"job.id": jid}}
-    init = lambda: {"job": {"id": "J1", "status": "REQUESTED", "inArea": True, "partsLimit": 300}, "unit": {"isolated": True},
+    init = lambda: {"job": {"id": "J1", "status": "REQUESTED", "inArea": True, "partsLimit": 300, "technician": "t1"}, "unit": {"isolated": True},
                     "customer": {"contactConsent": True}}
     s1 = {"id": "S1", "tasksCovered": ["1", "2"], "branches": ["1:same day", "3:fix"], "initialState": init(), "actors": actors,
           "events": [{"op": "OP-1", "by": "d1", "params": {"urgent": True}}, {"op": "OP-2", "by": "t1", "attestation": {"photo": att(), "reading": att()}},
@@ -439,6 +439,28 @@ def t_v27(d):
     return rc != 0 and "must be signed by the person who did the act" in out and rc2 != 0 and "D4_ROLE_ALIAS OP-1" in out2, "both rejected"
 
 
+@case("LC-D19 lint: a sign-off recorded but never checked, and a risky act that never checks who acts, are rejected")
+def t_d10(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["operations"][1]["post"].append({"path": "job.supervisorApproved", "set": True}))
+    def un(r):
+        r["depth"]["operations"][1]["guards"] = [{"path": "unit.isolated", "eq": True}]
+    rc2, out2 = mutate_run(d, un)
+    return rc != 0 and "D10_RECORDED_NEVER_CHECKED OP-2:job.supervisorApproved" in out and rc2 != 0 and "D10_RISKY_OP_UNASSIGNED OP-2" in out2, "both caught"
+
+
+@case("LC-D19: a depth REVIEW_REQUEST without FIT audit evidence is rejected")
+def t_d19_msg(d):
+    m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T040000Z-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+         "timestampUtc": "2026-12-09T04:00:00Z", "inReplyTo": None, "refs": [{"file": "CL-ONET-20261209-D201-r1.json", "sha256": "0" * 64, "driveId": "x"}],
+         "summary": "depth batch", "needsAck": True}
+    p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+    rc, out = run(d, "tools/check_message.py", p)
+    m["auditEvidence"] = {"verdict": "FIT", "round": 2, "file": "AUDIT-X.json", "sha256": "1" * 64}
+    open(p, "w").write(json.dumps(m))
+    rc2, out2 = run(d, "tools/check_message.py", p)
+    return rc != 0 and "AUDIT_EVIDENCE_REQUIRED" in out and rc2 == 0, "evidence required, FIT accepted"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))
@@ -530,7 +552,7 @@ def t_v2_unproven(d):
 @case("CG-A009 class: a negative control that the dossier ACCEPTS fails D9 (unsafe accept)")
 def t_v2_neg_accepted(d):
     def f(r):
-        r["depth"]["operations"][1]["guards"] = [{"path": "job.id", "exists": True}]
+        r["depth"]["operations"][1]["guards"] = [{"path": "job.id", "exists": True}, {"param": "actor", "eq": {"$path": "job.technician"}}]
     rc, out = mutate_run(d, f)
     return rc != 0 and "negative scenario was ACCEPTED" in out, "unsafe accept caught"
 

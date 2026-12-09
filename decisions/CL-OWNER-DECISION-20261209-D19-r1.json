@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19-r1",
+ "alias": "LC-D19",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T03:45:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-08 23:32-23:40 America/Port_of_Spain",
+  "verbatim": "We need to devise a smoorh sustem that delivers dossiers faster",
+  "choices": {
+   "pipeline": "Yes, but keep up to 3 attack rounds",
+   "reviewers": "Antigravity fully on depth review"
+  }
+ },
+ "decision": {
+  "LC-D19a_pipeline": "Every depth dossier goes through the pipeline: author from the safety pattern library with the kit, pass depth_check including the D10 pre-audit lint, then an independent adversarial attack round by an agent that did not write it, with up to 3 attack-and-repair rounds to reach FIT (no critical, major or moderate gap; minors listed in depth.knownLimitations), then a non-author peer review. Batches move in parallel lanes. A depth REVIEW_REQUEST must carry auditEvidence {verdict: FIT, round <= 3, file, sha256}; a batch not FIT after 3 rounds goes back to the owner.",
+  "LC-D19b_reviewers": "Antigravity moves fully to depth review: it reviews dossiers that carry FIT audit evidence, with the current kit, and pauses Living Constitution drafting and chapter review until the owner changes this. ChatGPT continues depth review."
+ }
+}

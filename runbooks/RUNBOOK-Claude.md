@@ -96,3 +96,9 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - A batch ships only when depth_check is DEPTH_OK under v2: >= 3 negatives per record, every critical op proven.
 - Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
 - Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.
+
+## LC-D19: dossier pipeline (owner, 2026-12-09)
+1. Author batches in parallel lanes from the safety pattern library (authoring/patterns, when present) and authoring/kwm_build.py.
+2. Gate 1: depth_check DEPTH_OK including the D10 pre-audit lint.
+3. Gate 2: an independent attack round by an agent that did not write the batch (complete typed fixtures, verbatim replay). FIT = no critical, major or moderate gap; minors go in depth.knownLimitations. Repair and re-attack at most 3 rounds; still not FIT after 3: DECISION_NEEDED to the owner.
+4. Gate 3: REVIEW_REQUEST with auditEvidence {verdict: FIT, round, file, sha256} (check_message rejects it otherwise), upload the attack fixtures with the kit, and keep every attack as a regression fixture in tests/fixtures.
