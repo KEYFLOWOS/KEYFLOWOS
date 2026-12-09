@@ -226,24 +226,89 @@ def qualified_choice(op, param, allowed_path, bad="NOT-ALLOWED"):
             "negs": [neg(op, f"{param}-not-in-{allowed_path.split('.')[-1]}", {"params": {param: bad}})]}
 
 
-# ---------------------------------------------------------------- 12. emergency_call (AUDIT-O: no route to emergency services)
+# ---------------------------------------------------------------- 12. emergency_call (AUDIT-O: no route to emergency services;
+# LC-D20b / D106-r5, D001-r10: a further call is never refused while the case is open)
+def _emergency_recipients(recipients):
+    """True when the engine stamps the event time of a call to these recipients (scenario_run v2.10), so $now is always
+    present and the call log can carry the time without ever refusing a call for a missing time."""
+    try:
+        import scenario_run as _sr
+        return _sr._calls_emergency_services({"recipients": list(recipients)})
+    except Exception:
+        return False
+
+
 def emergency_call(op, roster, other, recipients=("emergency services",), status="contact.status", closed="CLOSED",
-                   flag=None, stamp=None, close_op=None, about="emergency"):
+                   flag=None, stamp=None, close_op=None, about="emergency", counter=None, log=None, repeat=None):
     """A call to emergency services is allowed in every open status (only `closed` excluded): the op's pre is replaced
     by "<status>!=<closed>", so no triage, GPS, prior-message or check-in precondition can block it. Anyone on the
-    shift roster in the op's role may place it (not only the case owner). It sends to the bound emergency recipients
-    and runs once per case (one record). flag/stamp: optional state paths set true / to $now (stamp needs event times).
+    shift roster in the op's role may place it (not only the case owner). It sends to the bound emergency recipients.
+    Every call is recorded (LC-D20b: a further call - an update, a second ambulance - is never refused while the case
+    is open): the op is repeatable; each call adds 1 to `counter` (default <root>.emergencyCalls, shared by every
+    emergency op on the same root) and appends the caller to <log>.callers and, when the engine stamps the call's time
+    (emergency recipients), the time to <log>.times (default log <root>.emergencyCallLog). The re-entry guard required by
+    D4_REPEATABLE_UNGUARDED is "<counter>! OR <counter>>=0": it reads the counter the op changes and holds for every
+    count the op itself can produce, so it never blocks a further call.
+    flag/stamp: optional state paths set true / to $now (stamp needs event times). The engine has no conditional post,
+    so `stamp` holds the LATEST call; the first call is the first entry of <log>.times (the clock never runs backwards).
+    A guard that needs the first call must cite a logged time: "$t in @<log>.times AND $t<=LIMIT" holds exactly when the
+    first call was within LIMIT (see first_call_within).
     Negatives: off-roster person, after the case is closed (close_op), silent, wrong recipient. Liveness positives
-    (added by finalize): callable from the case's earliest status and from a mid status of a positive scenario."""
+    (added by finalize): callable from the case's earliest status and from a mid status of a positive scenario; a second
+    and a third call right after the first (counter and run count 2 and 3).
+    repeat: default True when the recipients are emergency services (the engine's detector); an op of this pattern used
+    for another any-time route (e.g. a withdrawal that itself closes the case) keeps the run-once rule unless repeat=True."""
+    root = (flag or stamp or status).rsplit(".", 1)[0]
+    counter = counter or f"{root}.emergencyCalls"
+    log = log or f"{root}.emergencyCallLog"
+    emerg = _emergency_recipients(recipients)
+    repeat = emerg if repeat is None else repeat
+    timed = bool(stamp) or emerg
     posts = ([f"{flag}:=true"] if flag else []) + ([f"{stamp}:=$now"] if stamp else [])
+    guards = [f"$actor in @{roster}"]
+    if repeat:
+        posts += [f"{counter}+=1", f"{log}.callers<<$actor"] + ([f"{log}.times<<$now"] if timed else [])
+        guards.append(f"{counter}! OR {counter}>=0")
     f = merge(notification(op, list(recipients)),
-              {"guards": {op: [f"$actor in @{roster}"]}, "pre": {op: [f"{status}!={closed}"]}, "posts": {op: posts},
+              {"guards": {op: guards}, "pre": {op: [f"{status}!={closed}"]},
+               "posts": {op: posts}, "repeatable": [op] if repeat else [],
                "negs": [neg(op, "off-roster-person", {"by": other})]})
     if close_op:
         f["negs"].append(neg(op, f"after-{close_op}-closed", after_of=close_op))
     f["live"] = [{"op": op, "kind": k, "to": list(recipients)[0], "about": about, "stamp": bool(stamp), "close_op": close_op}
                  for k in ("earliest", "mid")]
+    if repeat:
+        f["live"].append({"build": _live_repeat(op, counter, list(recipients)[0], about, timed)})
     return f
+
+
+def first_call_within(log_times, limit, param="firstCallAt"):
+    """Guard clause: the FIRST emergency call was within `limit` (an "@path" or "@a+@b" expression). Cites a logged call
+    time `$<param>`; any logged call within the limit proves the first one was (the clock never runs backwards), and a
+    time that is not in the log never passes. Use as an extra OR alternative beside the stamp clause."""
+    return f"${param} in @{log_times} AND ${param}<={limit}"
+
+
+def _live_repeat(op, counter, to, about, timed):
+    """Liveness: after the first call, a second and a third call by the same op are accepted (LC-D20b)."""
+    def build(pos, spec):
+        b = next((s for s in pos if _find(s[4], op) is not None), None)
+        if not b:
+            return None
+        k = _find(b[4], op)
+        evs = [tuple(e) for e in b[4][:k + 1]]
+        first = _pad(evs[k])
+        n0 = sum(1 for e in evs if e[0] == op)
+        cps = []
+        for i in (2, 3):
+            e = list(first)
+            e[3] = (to, f"{about} (liveness: call {i})")
+            e = tuple(e)
+            evs.append(_trim(_clocked(e, evs, timed)))
+            cps.append((len(evs) - 1, {f"runs.{op}": n0 + i - 1}))
+        return (f"L-{op}-second-and-third-call-accepted", None, None, copy.deepcopy(b[3]), evs, cps, {f"runs.{op}": n0 + 2},
+                [(to, f"{about} (liveness: call 2)"), (to, f"{about} (liveness: call 3)")])
+    return build
 
 
 # ---------------------------------------------------------------- 13. subject_binding (AUDIT-O: acts on another person's record)

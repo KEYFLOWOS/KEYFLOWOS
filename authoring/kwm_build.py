@@ -15,7 +15,8 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
            "path<V" "path<=V" "path>V" "path>=V", "a OR b OR c", "a OR b AND c" (AND binds tighter: any[a, all[b, c]]);
            V "@other.path" compares with state; LHS "$name" tests an event param.
            The op tuple's guard text becomes guardNote (prose, never counts).
-  params:  {op: {name: "bool" | "int A..B" | "num A..B" | "str" | "enum A|B|C"}}   (bool params are inferred)
+  params:  {op: {name: "bool" | "int A..B" | "num A..B" | "str" | "enum A|B|C"}}   (bool params are inferred; a trailing
+           " opt" makes the param optional, e.g. "num 0..100000 opt")
   quals:   {op: [qualification]}       people: {id: (role, [qualifications])}  (default: one person per op role)
   attestRoles: {evidenceKey: role}     bind: [state paths every attestation is bound to] or {op: [paths]}
   decides: {op: (step, param, {value: label})}    branch: {op: "step:label"}    critical: [op]
@@ -102,6 +103,8 @@ def cond(s):
 
 
 def ptype(t):
+    if t.endswith(" opt"):  # optional param (engine: spec.optional): may be left out of the event
+        return dict(ptype(t[:-4]), optional=True)
     if t == "bool":
         return {"type": "boolean"}
     if t == "str":

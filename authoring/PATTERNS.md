@@ -1,6 +1,6 @@
 # Safety pattern library (LC-D19)
 
-`authoring/patterns.py` turns the gap classes found by ChatGPT's review (CG-A009) and the independent audit rounds 1–5 into reusable building blocks for `authoring/kwm_build.py` specs (engine v2.7).
+`authoring/patterns.py` turns the gap classes found by ChatGPT's review (CG-A009) and the independent audit rounds 1–5 into reusable building blocks for `authoring/kwm_build.py` specs (engine v2.7; the emergency call revised for v2.10).
 
 To use it, write your operations as usual, then:
 
@@ -10,7 +10,7 @@ To use it, write your operations as usual, then:
 
 `apply` merges guards, params, post lines, quals, approvers, signers and recipients into the spec. `finalize` turns each pattern's negative templates into kit negatives: it finds the base scenario and event index itself, and forbids the op's run counter (`runs.<op>`). Any template whose op never runs in a positive scenario is listed in `spec["_unplaced"]`; add a scenario for it.
 
-Proof: 43-5032.00 Dispatchers, rebuilt from patterns (`authoring/example_dispatcher_patterns.py`), is DEPTH_OK with the D10 lint and has 35 generated negatives, 2 generated liveness positives and 0 hand-written negatives. It uses `emergency_call`, `subject_binding` and `no_self_dealing` as well as the older patterns. The AUDIT-R patterns (`handover`, `refusal_close`, `partial_payments`, `required_setup`, `alternate_decider`) are used in `authoring/batch_d106r4.py` (D106-r4) and `authoring/batch_d109.py` (D109-r1), both DEPTH_OK with no lint waivers.
+Proof: 43-5032.00 Dispatchers, rebuilt from patterns (`authoring/example_dispatcher_patterns.py`), is DEPTH_OK with the D10 lint and has 35 generated negatives, 3 generated liveness positives and 0 hand-written negatives. It uses `emergency_call`, `subject_binding` and `no_self_dealing` as well as the older patterns. The AUDIT-R patterns (`handover`, `refusal_close`, `partial_payments`, `required_setup`, `alternate_decider`) are used in `authoring/batch_d106r4.py` (D106-r4) and `authoring/batch_d109.py` (D109-r1), both DEPTH_OK with no lint waivers. The repeatable emergency call (LC-D20b) is used in `authoring/batch_d106r5.py` (D106-r5); D001-r10 (`authoring/batch_d001r10.py`) applies the same rule by hand to its emergency calls OP18 and OP18b.
 
 ---
 
@@ -92,18 +92,23 @@ Found by CG-A009 and rounds 3–4 (AUDIT-F H1/H2).
 ## qualified_choice(op, param, allowed_path)
 **Prevents:** a crew, supplier or recipient chosen from outside the qualified, on-shift or invited list. Found in round 3 (AUDIT-F P3) and round 4.
 
-## emergency_call(op, roster, other, recipients, status, closed, flag, stamp, close_op, about)
-**Prevents:** no route to emergency services. Examples: a patient triaged routine who collapses later; an urgent patient who deteriorates before a clinician timeout; a second receptionist on shift who cannot place the call because only the case owner may; no clinician on the roster. Found in AUDIT-O (O-RC-01 to O-RC-04).
+## emergency_call(op, roster, other, recipients, status, closed, flag, stamp, close_op, about, counter, log, repeat)
+**Prevents:** no route to emergency services, and a further call refused. Examples: a patient triaged routine who collapses later; an urgent patient who deteriorates before a clinician timeout; a second receptionist on shift who cannot place the call because only the case owner may; no clinician on the roster; a second call (an update, a second ambulance, deterioration after the first call) refused because the step had already run. Found in AUDIT-O (O-RC-01 to O-RC-04) and AUDIT-R (R-RC-AC11-06, a third call refused by the run-once rule); LC-D20b: an emergency call is never refused while the case is open.
 
 **Adds:**
 - The op's `pre` is replaced by `<status>!=<closed>`, so the call is allowed in every open status, with no triage, GPS, prior-message or check-in precondition.
 - Anyone on the shift roster in the op's role may place it (`$actor in @roster`), not only the case owner.
-- It must send, and only to the bound emergency recipients. It runs once per case (one record).
+- It must send, and only to the bound emergency recipients.
+- Every call is recorded: the op is `repeatable`. Each call adds 1 to `counter` (default `<root>.emergencyCalls`, shared by every emergency op on the same root) and appends the caller to `<log>.callers` and the call time to `<log>.times` (default log `<root>.emergencyCallLog`; the time only when the engine stamps it, i.e. emergency recipients or a `stamp`).
+- The re-entry guard that D4_REPEATABLE_UNGUARDED requires is `<counter>! OR <counter>>=0`: it reads the counter the op changes and holds for every count the op can produce, so it never blocks a further call.
 - Optionally it sets `flag` to true and stamps `stamp:=$now`. A stamped call needs event times.
+- `repeat` defaults to true when the recipients are emergency services (the engine's detector). An op of this pattern used for another any-time route (for example a withdrawal that itself closes the case) keeps the run-once rule unless `repeat=True`.
 
-**Negatives:** off-roster-person, after-`<close_op>`-closed (the call placed right after the close, in a positive scenario that never made the call), silent, wrong-recipient.
+**First call.** The engine (v2.10) has no conditional or set-once post, so a repeatable op cannot leave a field untouched on a later run: `stamp` holds the LATEST call. The first call is the first entry of `<log>.times` (the clock never runs backwards). A guard that must judge the first call (on time, or a timer that runs from the call) adds the alternative `first_call_within(<log>.times, LIMIT)`, i.e. `$firstCallAt in @<log>.times AND $firstCallAt<=LIMIT`, with `firstCallAt` an optional number param (`"num 0..1000000 opt"`) that KEY fills from the log: a logged call within the limit proves the first call was within it, and a time not in the log never passes. Keep the stamp clause beside it, so a case with one call (or only on-time calls) needs no citation. A guard in the other direction ("the call was late") cannot be proven from one citation; it reads the latest call, which can only allow an extra report, never skip one.
 
-**Liveness positives (generated by `finalize`):** `L-<op>-callable-from-earliest-status` (the call as the case's first event) and `L-<op>-callable-from-mid-status` (the call halfway through a positive scenario that never made it).
+**Negatives:** off-roster-person, after-`<close_op>`-closed (the call placed right after the close, in a positive scenario that never made the call), silent, wrong-recipient. No negative refuses a further call.
+
+**Liveness positives (generated by `finalize`):** `L-<op>-callable-from-earliest-status` (the call as the case's first event), `L-<op>-callable-from-mid-status` (the call halfway through a positive scenario that never made it) and `L-<op>-second-and-third-call-accepted` (two more calls right after the first; run count 2 and 3).
 
 ## subject_binding(ops, record_subject, case_subject, other, allow_new, or_cond)
 **Prevents:** an act on another person's record, such as a balance statement for another patient's bill, a booking that overwrites another patient's appointment, a programme place for someone who never asked, or a salary answer about a colleague. Found in AUDIT-O (O-RC-05, O-RC-06, O-RC-10, O-HR-05).
