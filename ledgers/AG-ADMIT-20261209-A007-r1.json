@@ -1,0 +1,101 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A007-r1",
+  "ledgerSequence": "A007",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T21:23:45Z",
+  "authority": "D1 two-key; D6 readmission after CG-REVERSAL-20261209-A011-r1; LC-D14/D15/D18a/D19/D20e/D24/D25/D29a; PROTOCOL v2.5 sections 4, 6, 11, 15, 18, 19; Claude authored D001-r16; Antigravity non-author PASS holds second key",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "b45fc580edf354cbc937a1a79245af1cff9a2109df4b335c2147e0b14ed18142",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "31-1121.00"
+  ],
+  "admitted": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "lane": "ONET31",
+      "readmission": {
+        "reversedIn": "CG-REVERSAL-20261209-A011-r1",
+        "authority": "D6; LC-D24"
+      },
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D001-r16",
+      "authorPayloadFile": "CL-ONET-20261209-D001-r16.json",
+      "authorPayloadSha256": "b7acd2cb9f8df5714ed3c549aeef870f37b7bcad64dbabec8c8e78751068db6a",
+      "authorPayloadDriveFileId": "1QE4QICNdrBt3_H_jZKfSNejMY980VR_X",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D001-r16-receipt.json",
+          "sha256": "4fcd9210880324f5f93a90cdcf9a377a30d93314434aaebd0d1684652a1366b0",
+          "driveFileId": "1T-U4o977vrSkpcuLalgQBbVWmWMFxuVB",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r16.json",
+          "reviewSha256": "49b1f6ab6e98f07107326e90267e709140cf44bd747c45cc5215292ddc44a97e",
+          "reviewDriveFileId": "1EFdvelmvkf7WjTRYEzk9liebARNGWjA5",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r16-receipt.json",
+          "sha256": "b45fc580edf354cbc937a1a79245af1cff9a2109df4b335c2147e0b14ed18142",
+          "receiptDriveFileId": "1WUAZn8NC2wpLwKY36Phdmi_BiWNu1ikt",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "CARE_SAFETY_CRITICAL",
+      "secondaryAuditRequired": false,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D001-CONSENT-LAW & KL-D001-MED-SCOPE-LAW jurisdiction law boundaries (LC-D25)."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D001-r16",
+      "authorPayloadSha256": "b7acd2cb9f8df5714ed3c549aeef870f37b7bcad64dbabec8c8e78751068db6a",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "445/445",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D001-r16.json",
+          "reviewSha256": "49b1f6ab6e98f07107326e90267e709140cf44bd747c45cc5215292ddc44a97e",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D001-r16-receipt.json",
+          "sha256": "b45fc580edf354cbc937a1a79245af1cff9a2109df4b335c2147e0b14ed18142"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 1,
+    "onet": 1,
+    "global": 0,
+    "depthCertified": 1,
+    "reversed": 0,
+    "netChange": 1
+  },
+  "baseline": {
+    "before": {
+      "combined": 700,
+      "depthCertified": 5,
+      "source": "state/ATLAS-STATE.json after CG-FREEZE-20261209-A012-r1 & CG-REVERSAL-20261209-A013-r1"
+    },
+    "after": {
+      "combined": 701,
+      "depthCertified": 6
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "Round-13 audit AUDIT-Q4-D001-r13 + CG-181022Z 6 HOLD traces replayed & cleared by D001-r16 (OP08r at all open phases from ARRIVED, non-LIFO OP08rq+OP08rc, OP03ra door vitals refusal). Independent AG-D001R16 12/12 negative & 4/4 positive controls verified.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}

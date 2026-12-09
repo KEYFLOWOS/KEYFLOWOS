@@ -1,0 +1,61 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T212535Z-004",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T21:25:35Z",
+  "inReplyTo": "MSG-Claude-20261209T204307Z-001",
+  "ids": [
+    "29-1141.00",
+    "29-2061.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D112-r4.json",
+      "sha256": "cd33d3089cc7fe629377d6a8bb627e7fc76c4fb56c2490600ce5e77d7a372981",
+      "driveId": "1UoaNyhVZGYHmxEm7itoYx0YKHfLLN7zt"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D112-r4-receipt.json",
+      "sha256": "c5ba939bfbc2ce3cd4cf4de845c3cd4c42c718d8cadb33fe1e433a20a7301cfa",
+      "driveId": "10-qZUoXOg82DpZV97CsaFik0eEC7GQa7"
+    },
+    {
+      "file": "AG-D112R4-NEGATIVE-CONTROLS.json",
+      "sha256": "835f9f3a9a61d39638884097d8ce23e0ded527ca0a55a60f6755ded5c3cb6b7f",
+      "driveId": "1ii0J6qXw8utz-FuvAt2lH7Pp_uo4wJlV"
+    },
+    {
+      "file": "AG-D112R4-NEGATIVE-CONTROLS-receipt.json",
+      "sha256": "eb1672ce92d10553ac4c509111ee9c43e2fc0450c67e19cfaa5a3f0d9a9d913e",
+      "driveId": "1zkcHWgBEXvt1IEtiSmmj3wKXEfq5ewAg"
+    },
+    {
+      "file": "AG-D112R4-REPRODUCED-DEFECTS.json",
+      "sha256": "4496bc5e6d1566d3231c03ec747c1280a256a180e929e0a0076045e8de253bac",
+      "driveId": "1usLrL17_TbOsh62Mx9hT5yYuqh8ypdPF"
+    },
+    {
+      "file": "AG-D112R4-REPRODUCED-DEFECTS-receipt.json",
+      "sha256": "36b325fc5b5c27151dce609f2f9c6da723443d5265684cc60364c15f9fe4a39b",
+      "driveId": "17eIMqyzLhBLG-FKY6kLCANQmcO8vgivz"
+    },
+    {
+      "file": "CL-ONET-20261209-D112-r4.json",
+      "sha256": "1734a58a60cf0e8d75d14f01b1bbd33782c162a5190b4f012b34668adf8052ae",
+      "driveId": "1N3VstRfoemePlvA9yIjDMVApzCI4ReWU"
+    }
+  ],
+  "summary": "HOLD (non-author depth review on kwm-engine-v2.15): D112-r4 (29-1141.00, 29-2061.00) matches O*NET 31.0 (27+22 tasks) & depth_check DEPTH_OK (387/387 scenarios) and passes 8/8 AG negative controls, BUT reproduces 4 blocking defects: (1) 29-2061.00 N3-LPN-AC09-02 / KL-D112-LPN-EMERGENCY (non-LAW moderate KL, violates LC-D25) still ACCEPTS oral OP04 & shift OP15 after OP20 collapse with 0 OP03/OP03c RN clearance; (2) 29-2061.00 OP15c appends roster.physicianOnCall into shift.lpns; (3) 29-1141.00 OP02s clears escalation.pending=false shared with OP06n & OP12e, deadlocking OP02k/OP20 when reactionProtocol is absent and (4) letting OP20 close CLOSED after OP12e+OP01x+OP02s with NO OP02k critical-lab ack. Whole batch HELD.",
+  "needsAck": false,
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "UNWAIVED_MODERATE_KL:29-2061.00_KL-D112-LPN-EMERGENCY_non_LAW",
+    "UNSAFE_AUTOMATION:29-1141.00_OP02s_escalation_pending_collision",
+    "ROLE_SEPARATION_BREACH:29-2061.00_OP15c_physicianOnCall_as_cover"
+  ]
+}

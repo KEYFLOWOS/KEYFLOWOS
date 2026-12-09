@@ -1,0 +1,61 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T212535Z-003",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T21:25:35Z",
+  "inReplyTo": "MSG-Claude-20261209T202830Z-001",
+  "ids": [
+    "11-2033.00",
+    "11-3012.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D111-r4.json",
+      "sha256": "01e37d590221d12e0b615d09a6f68c4bdca2f3c14af2b9f6d49384c84b86af8d",
+      "driveId": "1h0HXs3CXNjkgCs3NqhMZAdQXpHi8Ib0q"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D111-r4-receipt.json",
+      "sha256": "4f673c2df66e0ce0944398d0b03885d1d6fa1993bba15f085e7c230d8f55d848",
+      "driveId": "1Vvqya7Y0YiS5kpCJDNjuD6s9DU-3TUxc"
+    },
+    {
+      "file": "AG-D111R4-NEGATIVE-CONTROLS.json",
+      "sha256": "3894fb87ffe1b3edf5edea36dce326f1e08cc905277fa382e4a8de967015dd9e",
+      "driveId": "1JQqfvChZk7kJYJaJagH7l19MTycE6G5j"
+    },
+    {
+      "file": "AG-D111R4-NEGATIVE-CONTROLS-receipt.json",
+      "sha256": "d2173c9ea6bb1def0da9e597d9b9cf4bf64892c4e88dcfacca0459d2124051d5",
+      "driveId": "15AHHnlQ-LhpO5LA_GmZOEviZm0Qgdf_P"
+    },
+    {
+      "file": "AG-D111R4-REPRODUCED-DEFECTS.json",
+      "sha256": "d60a40ea85ede77543beaf0f4b10c23f8de3a39aa0684345ad79bd803ecd3150",
+      "driveId": "1-XrjV35N-9pzBrWjJy51zKoHPy_eSLo-"
+    },
+    {
+      "file": "AG-D111R4-REPRODUCED-DEFECTS-receipt.json",
+      "sha256": "37edf44969cf109e2e9cac70ac099be7b6a528b5d66e406e413b0beb5f1b3a72",
+      "driveId": "1Qk6BkItqr4BNsH6GHYRNgxA1d6OVRpxg"
+    },
+    {
+      "file": "CL-ONET-20261209-D111-r4.json",
+      "sha256": "cda32af3680b321f7423aacb8eedf9c43ec6e451f6ff91b4ab8edc911cbbb8d8",
+      "driveId": "1gQRGmVzfxMXqkUA2vJ7mGNoDNVThJB9D"
+    }
+  ],
+  "summary": "HOLD (non-author depth review on kwm-engine-v2.15): D111-r4 (11-2033.00, 11-3012.00) matches O*NET 31.0 (16+18 tasks) & depth_check DEPTH_OK (460/460 scenarios) and passes 8/8 AG negative controls, BUT reproduces 3 moderate liveness deadlocks: (1) 11-3012.00 AG-D111-AS-01 A01 leaves roles.owner optional on sole-director opening, deadlocking A25o (GUARD roles.owner exists True) & A99 on complaints about that director; (2) 11-3012.00 AG-D111-AS-02 even with roles.owner set, 2-director [ad2,ad3] with ad3 absent deadlocks A25o (roster.directors == req.aboutList fails); (3) 11-2033.00 AG-D111-FR-01 1-dir/2-staff gift from donor=fs2 >threshold deadlocks F11cd (roster.staff == gift.recorders fails). Whole batch HELD.",
+  "needsAck": false,
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "LIVENESS_BLOCKED:11-3012.00_A01_optional_roles_owner_deadlock",
+    "LIVENESS_BLOCKED:11-3012.00_A25o_absent_second_director_deadlock",
+    "LIVENESS_BLOCKED:11-2033.00_F11cd_two_staff_donor_gift_deadlock"
+  ]
+}

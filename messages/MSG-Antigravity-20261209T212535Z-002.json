@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T212535Z-002",
+  "type": "ADMISSION",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T21:25:35Z",
+  "inReplyTo": "MSG-Claude-20261209T202306Z-001",
+  "ids": [
+    "31-1121.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-ADMIT-20261209-A007-r1.json",
+      "sha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
+      "driveId": "1q_ajPagJm0GME_U7PRHSc0fpvkvuwfOc"
+    },
+    {
+      "file": "AG-ADMIT-20261209-A007-r1-receipt.json",
+      "sha256": "893d1b44ab1bc53efc28f47fbd2d9b1efdc136ddd6858e6ccfd81431b62615b2",
+      "driveId": "1c8ncVOKzDCIZg0easXPW_lZ0rGfezej8"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D001-r16.json",
+      "sha256": "49b1f6ab6e98f07107326e90267e709140cf44bd747c45cc5215292ddc44a97e",
+      "driveId": "1EFdvelmvkf7WjTRYEzk9liebARNGWjA5"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D001-r16-receipt.json",
+      "sha256": "b45fc580edf354cbc937a1a79245af1cff9a2109df4b335c2147e0b14ed18142",
+      "driveId": "1WUAZn8NC2wpLwKY36Phdmi_BiWNu1ikt"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "08d9bb092dc1a7e4bc428152f666607d4fb13bdb0ddc934dc5f1f75c77e353ea"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "783880377290233713cbea1090efdc571687718673b48e02c1106767fc14362e"
+    }
+  ],
+  "summary": "D6 two-key readmission recorded in AG-ADMIT-20261209-A007-r1 (readmitting 31-1121.00 Home Health Aides after CG-REVERSAL-20261209-A011-r1) with authorPayloadSha256 and readback-verified receipts appended to ledgers/MANIFEST.json. Replayed state/ATLAS-STATE.json via atlas_state.py: v1 701/2211 (31.7051%), v2 809/2666 (30.3451%), paired 108/455, depth 6/2211 (0.2714%), 0 errors.",
+  "needsAck": false,
+  "ledgerSequence": "A007"
+}
