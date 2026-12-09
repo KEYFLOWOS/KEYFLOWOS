@@ -1,0 +1,957 @@
+"""CL-ONET-20261209-D115-r1: 43-6013.00 Medical Secretaries and Administrative Assistants and 29-2072.00 Medical Records
+Specialists. LC-D26 split of the retired CL-ONET-20261209-D101-r7 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-006),
+LC-D31c core first version (at most 40 ops per record, every O*NET 31.0 task covered, safety / privacy / consent rules
+included). Engine kwm-engine-v2.15, single writer LC-D20 (lock D115). Written from scratch: no op of D101 is reused.
+
+Antigravity findings on D101-r7 fixed by design (split plan /home/claude/out/lcd26/split-plan.json):
+ 43-6013.00 D11_SELF_DEALING  (OP09 requester approves and transfers a release to herself): release is approved by the
+            privacy officer (never the patient, requester, proxy or a staff member on the patient's conflict list) and
+            sent by the case owner, who is never any of those people nor the approver; a conflicted secretary can neither
+            open the contact nor be handed it.
+ 43-6013.00 D11_NO_EMERGENCY_OP: MS05, a 990 call by any secretary in every status but CLOSED, repeatable, logged,
+            gated by nothing else (no roster, assignment, attestation, approval or timer).
+ 43-6013.00 AG-D101R7:OP02 (symptom escalation dead in RECORDS): MS04 escalates to the clinician on duty in every status
+            but CLOSED, any secretary, repeatable.
+ 29-2072.00 AG-D101R7:OP08 (internal access on a REVOKED or expired authorisation): MR19 needs a care-team relationship or
+            an authorisation that is ACTIVE, not past its end time, names that clinician and covers the scope.
+ 29-2072.00 D11_SELF_DEALING OP07 (verify requester authority): MR11 refuses the proxy, patient, requester and conflicted
+            staff as checker.
+
+The ten design rules of the request and where each is met are listed in RULES at the bottom of this file and in the
+report. usage: python3 authoring/batch_d115.py /tmp/onet31/db_31_0_csv /home/claude/out/CL-ONET-20261209-D115-r1.json"""
+import copy, hashlib, json, os, re, sys
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import kwm_build
+from kwm_build import DROP
+import patterns as P
+
+BATCH = "CL-ONET-20261209-D115-r1"
+
+
+def E(op, params=None, att=None, msg=None, by=None, at=None, approval=None):
+    e = P._trim((op, params, att, msg, by, at))
+    if approval:
+        e = tuple(list(P._pad(e)) + [{"approval": approval}])
+    return e
+
+
+def find(events, op, nth=0):
+    return [i for i, e in enumerate(events) if e[0] == op][nth]
+
+
+def nested(base, kw):
+    out = copy.deepcopy(base)
+    for k, v in kw.items():
+        P._set(out, k.replace("__", "."), v)
+    return out
+
+
+# =====================================================================================================================
+# Shared privacy and case-control block (both records): identity, proxy authority, release request, authorisation,
+# revocation, privacy-officer decision with a deputy fallback, release, release closed with a notice, owner absence,
+# reassignment, withdrawal, closure with a notice.
+# =====================================================================================================================
+def shared(C, px, staff, roster, T, obj):
+    """C case root, px op prefix, staff role, roster path, T {key: [taskIds]}, obj wording {key: text}."""
+    OPEN, LIVE = f"{C}.status=OPEN", f"{C}.status!=CLOSED"
+    NOT_SUBJ = [f"$actor!=@{C}.patientId", f"$actor!=@{C}.requesterId", f"$actor!=@{C}.proxyId", "$actor nin @patient.conflictedStaff"]
+    OWNER = [f"$actor=@{C}.assignedTo", f"$actor nin @{C}.absentStaff"]
+    CLOSE_WHO = [f"$actor=@{C}.assignedTo OR {C}.assignedTo in @{C}.absentStaff", f"$actor nin @{C}.absentStaff", f"$actor in @{roster}"]
+    SIDE = f"$actor=@{C}.patientId AND $actor=@patient.id OR $actor=@{C}.requesterId AND $actor=@{C}.proxyId AND {C}.proxyVerified=true"
+    REQ_OK = f"{C}.requesterId=@{C}.patientId OR {C}.proxyVerified=true"
+    PB = f"patient.id=@{C}.patientId"
+    RB = f"record.patientId=@{C}.patientId"
+    CONSENT_OK = ["consent.status=ACTIVE", f"consent.patientId=@{C}.patientId", "consent.recipient=@release.recipient",
+                  "consent.scope=@release.scope", "$now<=@consent.expiresAt", f"consent.signedBy=@{C}.patientId OR consent.signedBy=@{C}.proxyId"]
+    DECIDER = lambda t: f"$actor=@office.privacyOfficer OR $actor=@office.deputyPrivacyOfficer AND $now>=@{t}+@office.decisionWindowMinutes"
+    MEM = "record.declinedRecipients! OR release.recipient nin @record.declinedRecipients"
+    SCOPES = "enum SUMMARY|LABS|IMAGING|VISIT_NOTES|FULL"
+    ops = [
+     (f"{px}02", T["verify"], staff, "verify",
+      "identity of the patient concerned checked against two identifiers on the patient's record (date of birth and record number) before anything is booked, filed or released",
+      [OPEN], [f"{C}.identityVerified:=true"],
+      "case owner only; never the patient, the requester, the named proxy or a staff member on the patient's conflict list; both identifiers must match", "identity check note", "MSMM", None),
+     (f"{px}03", T["proxy"], staff, "verify",
+      "proxy (personal representative) authority checked from the document that names them (power of attorney, guardianship order or the patient's signed designation) before the proxy may sign or ask for anything",
+      [OPEN], [f"{C}.proxyVerified:=true", f"{C}.proxyDocument:=$docType"],
+      "case owner only; never the proxy themselves (or the patient, requester or conflicted staff); only when a proxy is named on the case; the patient's identity first",
+      "authority check note", "MSMM", None),
+     (f"{px}14", T["release"], staff, "capture",
+      "records release request logged: who asks (the patient or the verified personal representative), the recipient and the scope",
+      [OPEN], ["release.status:=REQUESTED", "release.recipient:=$recipient", "release.scope:=$scope", "release.requestedAt:=$now", "release.loggedBy:=$actor"],
+      "case owner, never the patient, requester, proxy or conflicted staff; identity verified; a recipient the patient's record shows as declined before is refused (no resubmission to another decider)",
+      "release request", "MSMM", None),
+     (f"{px}15", T["release"], "patient or personal representative", "consent",
+      "release authorisation signed by the patient (or the verified personal representative who asked) naming this recipient, this scope and an end time",
+      [OPEN, "release.status=REQUESTED"],
+      ["consent.status:=ACTIVE", f"consent.patientId:=@{C}.patientId", "consent.recipient:=$recipient", "consent.scope:=$scope", "consent.expiresAt:=$expiresAt", "consent.signedBy:=$actor"],
+      "the patient, or the requester when the requester is the named and verified proxy; recipient and scope equal the logged request; end time after now and within a year",
+      "signed authorisation", "MMMM", None),
+     (f"{px}16", T["release"], "patient or personal representative", "revoke",
+      "release authorisation revoked by the patient or the verified personal representative; allowed at any time, before the case is opened and after it is closed (a revocation is always recorded and only ever blocks a release)",
+      [f"{C}.status in NEW|OPEN|CLOSED"], ["consent.status:=REVOKED", "consent.revokedBy:=$actor"],
+      "the patient, or the verified proxy who asked; nothing else (no status, timer or approval)", "revocation record", "MMMM", None),
+     (f"{px}17", T["release"], "privacy officer", "approve",
+      "records release approved: authorisation in force (not revoked, not past its end time), signed for this patient, naming this recipient and covering this scope; identity and any representative's authority verified",
+      [OPEN, "release.status=REQUESTED"], ["release.status:=APPROVED", "release.approvedBy:=$actor"],
+      "the privacy officer, or the deputy once the office's decision window has passed with no decision; never the patient, requester, proxy or conflicted staff",
+      "release decision", "SSMM", None),
+     (f"{px}18", T["release"], "privacy officer", "reject",
+      "records release declined on its merits; the declined recipient is remembered on the patient's record so the same release cannot be asked again and taken to another decider",
+      [OPEN, "release.status=REQUESTED"], ["release.status:=DECLINED", "release.declineReason:=$reason", "release.declinedBy:=$actor", "record.declinedRecipients<<@release.recipient"],
+      "the privacy officer, or the deputy after the decision window; never the patient, requester, proxy or conflicted staff", "release decision", "SSMM", None),
+     (f"{px}19", T["send"], staff, "transfer",
+      "approved records sent to the named recipient by a secure channel, only the approved scope (minimum necessary); every release logged",
+      [OPEN, "release.status=APPROVED"], ["release.status:=SENT", "release.sentTo:=$recipient", "release.sentScope:=$scope", "release.log<<$recipient"],
+      "case owner, never the approver, patient, requester, proxy or conflicted staff; recipient and scope equal the approval and the authorisation; authorisation still in force at the moment of sending",
+      "release log", "SSMM", None),
+     (f"{px}20", T["release"], staff, "notify",
+      "release closed without sending, with a notice to the requester giving the reason: authorisation revoked, past its end time, never signed within the decision window, or no decision within the window",
+      [OPEN, "release.status in REQUESTED|APPROVED"], ["release.status:=REFUSED", "release.refusalReason:=$reason"],
+      "case owner, or any present colleague on the roster once the owner is recorded absent; each reason only when it is true", "notice to requester", "SSMM", None),
+     (f"{px}27", T["case"], staff, "notify",
+      f"the {obj['case']}'s owner reported absent to the {obj['boss']}, so a colleague can take it over; the reporter is recorded and may not take it",
+      [OPEN], [f"{C}.absentStaff<<@{C}.assignedTo", f"{C}.absenceReporters<<$actor"],
+      "any present colleague on the roster other than the owner; once per owner", "absence report", "MSMM", None),
+     (f"{px}28", T["case"], staff, "assign",
+      f"{obj['case']} handed over to another colleague on the roster who is present, not conflicted and did not report the owner absent; by the owner, or by a present colleague once the owner is recorded absent",
+      [OPEN], [f"{C}.assignedTo:=$to", f"{C}.handovers<<$to"],
+      "never to someone recorded absent, to a conflicted person, to the patient, requester or proxy, or to a colleague who reported the owner absent",
+      "handover log", "MSMM", None),
+     (f"{px}29", T["case"], "patient or personal representative", "revoke",
+      f"request withdrawn by the requester themselves (or the patient); allowed at any time while the {obj['case']} is not closed; the {obj['case']} closes",
+      [LIVE], [f"{C}.status:=CLOSED", f"{C}.outcome:=WITHDRAWN", f"{C}.withdrawnById:=$actor"],
+      "the requester or the patient only", "withdrawal note", "MMMM", None),
+     (f"{px}30", T["close"], staff, "notify",
+      f"{obj['case']} closed with an outcome notice to the requester once nothing is pending (no release or amendment awaiting a decision or sending)",
+      [OPEN], [f"{C}.status:=CLOSED", f"{C}.outcome:=COMPLETED", f"{C}.closedBy:=$actor"],
+      "case owner, or any present colleague on the roster once the owner is recorded absent", "outcome notice", "SSMM", None),
+    ]
+    guards = {
+     f"{px}02": OWNER + NOT_SUBJ + ["$dob=@patient.dob", "$mrn=@patient.mrn", PB],
+     f"{px}03": OWNER + NOT_SUBJ + [f"{C}.proxyId!=NONE", f"{C}.identityVerified=true", PB],
+     f"{px}14": OWNER + NOT_SUBJ + [f"{C}.identityVerified=true", REQ_OK, "record.declinedRecipients! OR $recipient nin @record.declinedRecipients", PB, RB],
+     f"{px}15": [SIDE, "$actor nin @patient.conflictedStaff", "consent.status!", f"{C}.identityVerified=true", "$recipient=@release.recipient", "$scope=@release.scope",
+                 "$expiresAt>$now", "$expiresAt<=$now+525600", PB],
+     f"{px}16": [f"$actor=@consent.patientId OR {SIDE}", "$actor nin @patient.conflictedStaff", "consent.status! OR consent.status=ACTIVE", PB],
+     f"{px}17": [DECIDER("release.requestedAt")] + NOT_SUBJ + CONSENT_OK + [f"{C}.identityVerified=true", REQ_OK, MEM, PB, RB],
+     f"{px}18": [DECIDER("release.requestedAt")] + NOT_SUBJ + [PB],
+     f"{px}19": OWNER + NOT_SUBJ + ["$actor!=@release.approvedBy", "$recipient=@release.recipient", "$scope=@release.scope"] + CONSENT_OK
+                + [f"{C}.identityVerified=true", PB, RB],
+     f"{px}20": CLOSE_WHO + NOT_SUBJ + [
+         "$reason!=AUTHORISATION_REVOKED OR consent.status=REVOKED",
+         "$reason!=AUTHORISATION_EXPIRED OR consent.status=ACTIVE AND $now>@consent.expiresAt",
+         "$reason!=NO_AUTHORISATION OR consent.status! AND $now>=@release.requestedAt+@office.decisionWindowMinutes",
+         "$reason!=NOT_DECIDED_IN_TIME OR release.status=REQUESTED AND $now>=@release.requestedAt+@office.decisionWindowMinutes", PB],
+     f"{px}27": [f"$actor in @{roster}", f"$actor!=@{C}.assignedTo", f"$actor nin @{C}.absentStaff", f"{C}.assignedTo nin @{C}.absentStaff"],
+     f"{px}28": [f"$actor=@{C}.assignedTo OR {C}.assignedTo in @{C}.absentStaff", f"$actor nin @{C}.absentStaff", f"$actor in @{roster}",
+                 f"$to in @{roster}", f"$to!=@{C}.assignedTo", f"$to nin @{C}.absentStaff", f"$to nin @{C}.absenceReporters",
+                 f"$to!=@{C}.patientId", f"$to!=@{C}.requesterId", f"$to!=@{C}.proxyId", "$to nin @patient.conflictedStaff"],
+     f"{px}29": [f"$actor=@{C}.requesterId OR $actor=@{C}.patientId AND $actor=@patient.id", "$actor nin @patient.conflictedStaff"],
+     f"{px}30": CLOSE_WHO + ["release.status! OR release.status in SENT|DECLINED|REFUSED", PB] + obj.get("close_extra", []),
+    }
+    params = {
+     f"{px}02": {"dob": "str", "mrn": "str"},
+     f"{px}03": {"docType": "enum POWER_OF_ATTORNEY|GUARDIANSHIP_ORDER|SIGNED_DESIGNATION"},
+     f"{px}14": {"recipient": "str", "scope": SCOPES},
+     f"{px}15": {"recipient": "str", "scope": SCOPES, "expiresAt": "num 0..100000000"},
+     f"{px}18": {"reason": "enum NOT_COVERED|NOT_MINIMUM_NECESSARY|NO_VALID_AUTHORISATION"},
+     f"{px}19": {"recipient": "str", "scope": SCOPES, "channel": "enum SECURE_EMAIL|SECURE_FAX|REGISTERED_MAIL"},
+     f"{px}20": {"reason": "enum AUTHORISATION_REVOKED|AUTHORISATION_EXPIRED|NO_AUTHORISATION|NOT_DECIDED_IN_TIME"},
+     f"{px}28": {"to": "str"},
+    }
+    recipients = {f"{px}20": f"@{C}.requesterId", f"{px}27": [obj["boss"]], f"{px}30": f"@{C}.requesterId"}
+    branch = {f"{px}19": "5:release", f"{px}18": "5:decline", f"{px}20": "5:refuse with notice", f"{px}29": "7:withdrawn", f"{px}30": "7:completed"}
+    return ops, guards, params, recipients, branch, dict(OPEN=OPEN, LIVE=LIVE, NOT_SUBJ=NOT_SUBJ, OWNER=OWNER, PB=PB, RB=RB, SIDE=SIDE)
+
+
+def open_guards(C, roster, carried):
+    """Set-up at case open: typed and bounded values, the people on the case, and no workflow state carried in."""
+    return [f"$actor in @{roster}", f"patient.id=@{C}.patientId", f"record.patientId=@{C}.patientId",
+            f"{C}.requesterId=@{C}.patientId OR {C}.requesterId=@{C}.proxyId", f"{C}.proxyId?", f"{C}.proxyId!=@{C}.patientId",
+            f"$actor!=@{C}.patientId", f"$actor!=@{C}.requesterId", f"$actor!=@{C}.proxyId", "$actor nin @patient.conflictedStaff",
+            "office.decisionWindowMinutes>=5", "office.decisionWindowMinutes<=10080",
+            "office.privacyOfficer?", "office.deputyPrivacyOfficer?", "office.privacyOfficer!=@office.deputyPrivacyOfficer",
+            f"office.privacyOfficer nin @{roster}", f"office.deputyPrivacyOfficer nin @{roster}",
+            "office.privacyOfficer nin @patient.conflictedStaff", "office.deputyPrivacyOfficer nin @patient.conflictedStaff",
+            f"{C}.identityVerified!", f"{C}.proxyVerified!", f"{C}.assignedTo!", f"{C}.absentStaff!", f"{C}.absenceReporters!",
+            "consent.status! OR consent.status=REVOKED", "consent.status=REVOKED OR consent.recipient!"] + [f"{r}!" for r in carried] \
+           + [f"{p}>=A" for p in (f"{C}.patientId", f"{C}.requesterId", f"{C}.proxyId", "office.privacyOfficer", "office.deputyPrivacyOfficer")]
+
+
+OPEN_POSTS = lambda C: [f"{C}.status:=OPEN", f"{C}.assignedTo:=$actor", f"{C}.openedBy:=$actor", f"{C}.absentStaff:=[]", f"{C}.absenceReporters:=[]"]
+
+LAW_KLS = lambda px, rec: [
+ {"id": f"KL-{px}-LAW-1", "severity": "minor", "boundary": "LAW", "description": (
+  "What makes a release authorisation valid (form, required statements, signature, end date), when health information may be disclosed without "
+  "one (treatment, payment, operations, disclosures required by law, public health, court orders) and how fast a request must be answered are "
+  "set by HIPAA-like privacy rules and, in Trinidad and Tobago, by the Data Protection Act 2011 (only partly in force) and professional rules. "
+  f"KEY checks the authorisation's presence, status, end time, patient, recipient and scope; it does not judge its legal sufficiency ({rec}).")},
+ {"id": f"KL-{px}-LAW-2", "severity": "minor", "boundary": "LAW", "description": (
+  "Who may act as a patient's personal representative (power of attorney, guardianship, parent of a minor, executor) and what documents prove it "
+  f"are matters of law. KEY records the document type and refuses the proxy as their own checker; the legal adequacy of the document is the "
+  f"checker's judgement under local law ({px}03).")},
+ {"id": f"KL-{px}-LAW-3", "severity": "minor", "boundary": "LAW", "description": (
+  "The minimum-necessary standard and any patient right to request restrictions are legal rules applied by human judgement. KEY enforces only "
+  f"that what is sent equals the scope the patient authorised and the privacy officer approved ({px}17, {px}19); it cannot judge that a "
+  "narrower scope would have served the purpose.")},
+]
+
+
+# =====================================================================================================================
+# 43-6013.00 Medical Secretaries and Administrative Assistants
+# =====================================================================================================================
+C = "contact"
+MS_T = {"verify": ["780", "777"], "proxy": ["780", "781"], "release": ["783", "781"], "send": ["783"], "case": ["777"], "close": ["777", "779"]}
+ms_ops, ms_g, ms_p, ms_r, ms_b, H = shared(C, "MS", "medical secretary", "office.secretaries", MS_T,
+                                           {"case": "contact", "boss": "practice manager"})
+OPEN, LIVE, NOT_SUBJ, OWNER, PB, RB = H["OPEN"], H["LIVE"], H["NOT_SUBJ"], H["OWNER"], H["PB"], H["RB"]
+SIDE = H["SIDE"]
+MS_CARRIED = ["release", "appt", "intake", "bill", "claim", "doc", "supply", "order.testBooked", "result.routed", "contact.optedOut"]
+ms_ops = [
+ ("MS01", ["777", "779"], "medical secretary", "capture",
+  "contact opened for a caller or visitor: the patient concerned, who asks (the patient or the named personal representative) and what is needed",
+  ["contact.status=NEW"], OPEN_POSTS(C) + ["contact.purpose:=$purpose", "supply.spent:=0"],
+  "a secretary on the roster who is not the patient, requester, proxy or on the patient's conflict list; set-up values typed and bounded; no workflow state carried in",
+  "contact log", "MSMM", None),
+ ("MS04", ["777", "778"], "medical secretary", "escalate",
+  "caller's or visitor's symptoms passed at once to the clinician on duty (the secretary never triages); any secretary, at any time while the contact is not closed, as often as needed",
+  [LIVE], ["contact.clinicianAlerts+=1", "contact.clinicianAlertLog<<$actor"],
+  "any secretary; nothing else is checked (no roster, assignment, identity or approval)", "escalation log", "MSME", None),
+ ("MS05", ["777", "779"], "medical secretary", "notify",
+  "emergency services (990) called for a caller or visitor in danger (collapse, chest pain, breathing difficulty); any secretary, at any time while the contact is not closed, every call logged",
+  [LIVE], ["contact.emergencyCalls+=1", "contact.emergencyCallLog.callers<<$actor", "contact.emergencyCallLog.times<<$now"],
+  "any secretary; nothing else is checked (no roster, assignment, identity, approval or timer)", "emergency call log", "MSME", None),
+ ("MS06", ["775"], "medical secretary", "schedule", "appointment, diagnostic visit or consultation booked for the verified patient",
+  [OPEN], ["appt.status:=BOOKED", "appt.slot:=$slot", "appt.patientId:=@contact.patientId"],
+  "case owner; identity verified", "booking", "SSMM", None),
+ ("MS07", ["775"], "KEY", "notify", "appointment confirmation and reminder sent to the patient (never after the patient opted out)",
+  [OPEN, "appt.status=BOOKED"], ["appt.confirmed:=true"], "only to the patient of this contact; not after an opt-out", "message log", "XXXX", None),
+ ("MS08", ["20438"], "medical secretary", "schedule", "laboratory test or imaging booked for the verified patient from the physician's signed order",
+  [OPEN], ["order.testBooked:=true", "order.testSlot:=$slot"], "case owner; identity verified; the order is for this patient and signed",
+  "booking", "SSMM", None),
+ ("MS09", ["775"], "patient or personal representative", "revoke",
+  "appointment reminders and other non-essential messages stopped (opt-out); allowed at any time while the contact is not closed",
+  [LIVE], ["contact.optedOut:=true", "contact.optedOutBy:=$actor"], "the patient, or the verified proxy who asked", "preference record", "MMMM", None),
+ ("MS10", ["780", "779"], "medical secretary", "capture",
+  "arrival recorded and intake interview completed (history, insurance, consents); the patient signs the intake form",
+  [OPEN, "appt.status=BOOKED"], ["appt.status:=ARRIVED", "intake.done:=true"], "case owner; identity verified; signed by this contact's patient",
+  "signed intake form", "MSMM", ["signed_intake_form"]),
+ ("MS11", ["778"], "KEY", "notify", "laboratory result received for this patient routed to the ordering clinician",
+  [OPEN], ["result.routed:=true"], "only a result for this contact's patient, only to its ordering clinician", "routing log", "XXXX", None),
+ ("MS12", ["786", "776", "781", "782"], "medical secretary", "update",
+  "practitioner's dictated diagnosis or recommendation transcribed and filed as a new chart entry (appended, never overwriting); the practitioner signs it",
+  [OPEN], ["record.entryRefs<<$entryRef", "record.revision+=1"],
+  "case owner, never the patient or a conflicted staff member; a new entry reference each time; signed by a physician", "chart entry", "MSMM", ["practitioner_signature"]),
+ ("MS13", ["781"], "medical secretary", "update",
+  "correction to a filed chart entry added as a signed amendment that points to the original, which stays unchanged in the history",
+  [OPEN], ["record.amendments<<$amendRef", "record.amendedEntries<<$entryRef", "record.revision+=1"],
+  "case owner, never the patient or a conflicted staff member; only an existing entry; a new amendment reference each time; signed by a physician",
+  "chart amendment", "MSMM", ["practitioner_signature"]),
+ ("MS21", ["788"], "medical secretary", "notify", "insurance claim form completed from the visit and sent to the patient's own insurer on file",
+  [OPEN], ["claim.status:=SUBMITTED", "claim.amount:=$amount", "claim.payer:=@patient.insurer"],
+  "case owner, never the patient or conflicted staff; after a visit of this patient; amount within the visit fee; only to the insurer on file",
+  "claim record", "SSMM", None),
+ ("MS22", ["787", "782"], "medical secretary", "invoice", "bill for the visit issued to the patient (statement prepared from the fee schedule)",
+  [OPEN], ["bill.status:=ISSUED", "bill.due:=@office.visitFee", "bill.paid:=0"],
+  "case owner, never the patient or conflicted staff; after a visit of this patient", "statement", "SSMM", None),
+ ("MS23", ["787"], "medical secretary", "reconcile",
+  "patient payment received and receipted against the bill (part payments allowed, never more than the balance, each receipt number once)",
+  [OPEN, "bill.status=ISSUED"], ["bill.paid+=$amount", "bill.receipts<<$receipt"],
+  "case owner, never the patient or conflicted staff", "receipt", "SSMM", None),
+ ("MS24", ["784", "782"], "medical secretary", "acquire",
+  "office or clinic supplies ordered within the office's limit for the contact, approved by the budget holder (never the person ordering)",
+  [OPEN], ["supply.spent+=$amount", "supply.poNumbers<<$po"],
+  "a present secretary on the roster; approval by the named budget holder; within the remaining limit; each purchase order number once",
+  "purchase order", "MSAM", None),
+ ("MS25", ["789", "782"], "medical secretary", "transform", "letter, referral or report drafted for the physician from their notes; addressee recorded",
+  [OPEN], ["doc.status:=DRAFTED", "doc.ref:=$docRef", "doc.addressee:=$addressee"], "case owner, never the patient or conflicted staff",
+  "draft", "SSMM", None),
+ ("MS26", ["789", "783"], "medical secretary", "notify", "correspondence sent only after the physician signs the final text and addressee",
+  [OPEN, "doc.status=DRAFTED"], ["doc.status:=SENT"], "case owner; physician-signed; only to the signed addressee", "correspondence log", "MSMM",
+  ["physician_signature"]),
+] + ms_ops
+ms_g.update({
+ "MS01": open_guards(C, "office.secretaries", MS_CARRIED) + ["office.supplyLimit>=10", "office.supplyLimit<=100000",
+                                                              "office.visitFee>=5", "office.visitFee<=10000", "office.budgetHolder>=A"],
+ "MS04": ["contact.clinicianAlerts! OR contact.clinicianAlerts>=0"],
+ "MS05": ["contact.emergencyCalls! OR contact.emergencyCalls>=0"],
+ "MS06": OWNER + ["contact.identityVerified=true", PB],
+ "MS07": ["contact.optedOut! OR contact.optedOut=false", "appt.patientId=@contact.patientId", PB],
+ "MS08": OWNER + NOT_SUBJ + ["contact.identityVerified=true", "order.patientId=@contact.patientId", "order.signedBy?", PB],
+ "MS09": [SIDE, "$actor nin @patient.conflictedStaff", PB],
+ "MS10": OWNER + NOT_SUBJ + ["contact.identityVerified=true", "appt.patientId=@contact.patientId", PB],
+ "MS11": ["result.patientId=@contact.patientId", PB],
+ "MS12": OWNER + NOT_SUBJ + ["record.entryRefs! OR $entryRef nin @record.entryRefs", PB, RB],
+ "MS13": OWNER + NOT_SUBJ + ["$entryRef in @record.entryRefs", "record.amendments! OR $amendRef nin @record.amendments", PB, RB],
+ "MS21": OWNER + NOT_SUBJ + ["appt.status=ARRIVED OR visit.status=ATTENDED AND visit.patientId=@contact.patientId", "$amount<=@office.visitFee", PB],
+ "MS22": OWNER + NOT_SUBJ + ["appt.status=ARRIVED OR visit.status=ATTENDED AND visit.patientId=@contact.patientId", PB],
+ "MS23": OWNER + NOT_SUBJ + ["$amount<=@bill.due-@bill.paid", "bill.receipts! OR $receipt nin @bill.receipts", PB],
+ "MS24": ["$actor in @office.secretaries", "$actor nin @contact.absentStaff", "$approver=@office.budgetHolder",
+          "$amount<=@office.supplyLimit-@supply.spent", "supply.poNumbers! OR $po nin @supply.poNumbers"],
+ "MS25": OWNER + NOT_SUBJ + [PB],
+ "MS26": OWNER + NOT_SUBJ + [PB],
+})
+ms_p.update({
+ "MS01": {"purpose": "enum APPOINTMENT|RECORDS|BILLING|OFFICE"}, "MS06": {"slot": "str"}, "MS08": {"slot": "str"},
+ "MS12": {"entryRef": "str"}, "MS13": {"entryRef": "str", "amendRef": "str"}, "MS21": {"amount": "num 1..100000"},
+ "MS23": {"amount": "num 0.01..100000", "receipt": "str"}, "MS24": {"amount": "num 0.01..100000", "po": "str"},
+ "MS25": {"docRef": "str", "addressee": "str"},
+})
+ms_r.update({"MS04": ["clinician on duty"], "MS05": ["emergency services (990)"], "MS07": "@contact.patientId", "MS11": "@result.orderingClinician",
+             "MS21": "@patient.insurer", "MS26": "@doc.addressee"})
+ms_b.update({"MS04": "2:clinician", "MS05": "2:emergency", "MS06": "2:routine"})
+
+MS_INIT = {
+ "contact": {"status": "NEW", "patientId": "P-100", "requesterId": "P-100", "proxyId": "NONE"},
+ "patient": {"id": "P-100", "dob": "1980-04-02", "mrn": "MRN-100", "insurer": "Payer-A", "conflictedStaff": ["ms9"]},
+ "record": {"patientId": "P-100", "entryRefs": ["E-1"]},
+ "office": {"secretaries": ["ms1", "ms2", "ms3"], "privacyOfficer": "po1", "deputyPrivacyOfficer": "po2", "budgetHolder": "pm1",
+            "decisionWindowMinutes": 60, "supplyLimit": 500, "visitFee": 80},
+ "order": {"patientId": "P-100", "signedBy": "p1", "test": "CBC"},
+ "result": {"patientId": "P-100", "orderingClinician": "p1"},
+ "visit": {"patientId": "P-100", "status": "ATTENDED"},
+}
+msi = lambda **kw: nested(MS_INIT, kw)
+PROXY_INIT = msi(contact__requesterId="R-200", contact__proxyId="R-200")
+
+REC_, SC_ = "Dr-Lee Clinic", "LABS"
+O = lambda purpose, by="ms1": E("MS01", {"purpose": purpose}, by=by)
+VER = lambda by="ms1": E("MS02", {"dob": "1980-04-02", "mrn": "MRN-100"}, by=by)
+PROXV = lambda by="ms1": E("MS03", {"docType": "POWER_OF_ATTORNEY"}, by=by)
+REQ = lambda at, by="ms1", rec=REC_, sc=SC_: E("MS14", {"recipient": rec, "scope": sc}, by=by, at=at)
+CONS = lambda at, by="P-100", rec=REC_, sc=SC_, exp=100000: E("MS15", {"recipient": rec, "scope": sc, "expiresAt": exp}, by=by, at=at)
+REVOKE = lambda by="P-100", at=None: E("MS16", None, by=by, at=at)
+APP = lambda at, by="po1": E("MS17", None, by=by, at=at)
+DECL = lambda at, by="po1": E("MS18", {"reason": "NOT_COVERED"}, by=by, at=at)
+SEND = lambda at, by="ms1", rec=REC_, sc=SC_: E("MS19", {"recipient": rec, "scope": sc, "channel": "SECURE_EMAIL"}, by=by, at=at)
+REFUSE = lambda reason, at, by="ms1", to="P-100": E("MS20", {"reason": reason}, msg=(to, "records release not sent: " + reason), by=by, at=at)
+ABS = lambda by="ms2": E("MS27", msg=("practice manager", "contact owner absent"), by=by)
+HAND = lambda to, by="ms1": E("MS28", {"to": to}, by=by)
+WD = lambda by="P-100": E("MS29", by=by)
+CL = lambda by="ms1", to="P-100": E("MS30", msg=(to, "contact outcome"), by=by)
+ALERT = lambda by="ms1": E("MS04", msg=("clinician on duty", "caller reports chest pain"), by=by)
+EMERG = lambda by="ms1", at=None: E("MS05", msg=("emergency services (990)", "visitor collapsed in the waiting room"), by=by, at=at)
+BOOK = lambda by="ms1": E("MS06", {"slot": "Tue 09:30"}, by=by)
+REMIND = E("MS07", msg=("P-100", "appointment reminder"))
+TEST = E("MS08", {"slot": "Wed 08:00"}, by="ms1")
+OPTOUT = lambda by="P-100": E("MS09", by=by)
+INTAKE = E("MS10", att=["signed_intake_form"], by="ms1")
+ROUTE = E("MS11", msg=("p1", "laboratory result received"))
+ENTRY = lambda ref="E-2": E("MS12", {"entryRef": ref}, att=["practitioner_signature"], by="ms1")
+AMEND = E("MS13", {"entryRef": "E-2", "amendRef": "A-1"}, att=["practitioner_signature"], by="ms1")
+CLAIM = lambda amt=80: E("MS21", {"amount": amt}, msg=("Payer-A", "insurance claim"), by="ms1")
+BILL = E("MS22", by="ms1")
+PAY = lambda amt, r: E("MS23", {"amount": amt, "receipt": r}, by="ms1")
+SUPPLY = lambda amt=120, po="PO-1": E("MS24", {"amount": amt, "po": po}, by="ms1", approval="pm1")
+DRAFT = E("MS25", {"docRef": "L-1", "addressee": "Dr-Shah Cardiology"}, by="ms1")
+SENDDOC = E("MS26", msg=("Dr-Shah Cardiology", "referral letter"), att=["physician_signature"], by="ms1")
+CLOSED = {"contact.status": "CLOSED"}
+
+ms_sc = [
+ ("S1-appointment-visit-results-chart-billing", None, None, msi(),
+  [O("APPOINTMENT"), VER(), BOOK(), REMIND, TEST, INTAKE, ROUTE, ENTRY(), AMEND, CLAIM(), BILL, PAY(50, "R-1"), PAY(30, "R-2"), CL()],
+  [(2, {"appt.status": "BOOKED"}), (5, {"appt.status": "ARRIVED"}), (8, {"record.revision": 2, "record.amendedEntries": ["E-2"]}), (12, {"bill.paid": 80})],
+  dict(CLOSED, **{"record.entryRefs": ["E-1", "E-2"], "record.amendments": ["A-1"], "claim.status": "SUBMITTED", "result.routed": True, "order.testBooked": True}),
+  [("P-100", "appointment reminder"), ("p1", "laboratory result received"), ("Payer-A", "insurance claim"), ("P-100", "contact outcome")]),
+ ("S2-billing-call-for-an-attended-visit", None, None, msi(),
+  [O("BILLING"), VER(), CLAIM(60), BILL, PAY(80, "R-9"), CL()], [(3, {"bill.due": 80, "bill.paid": 0})], dict(CLOSED, **{"bill.paid": 80}),
+  [("Payer-A", "insurance claim")]),
+ ("S3-office-task-supplies-and-signed-referral-letter", None, None, msi(),
+  [O("OFFICE"), SUPPLY(), SUPPLY(200, "PO-2"), DRAFT, SENDDOC, CL()], [(2, {"supply.spent": 320})], dict(CLOSED, **{"doc.status": "SENT"}),
+  [("Dr-Shah Cardiology", "referral letter")]),
+ ("S4-records-release-patient-requester", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), APP(2), SEND(3), CL()], [(4, {"release.status": "APPROVED", "release.approvedBy": "po1"})],
+  dict(CLOSED, **{"release.status": "SENT", "release.log": [REC_]}), [("P-100", "contact outcome")]),
+ ("S5-records-release-asked-by-verified-proxy", None, None, PROXY_INIT,
+  [O("RECORDS"), VER(), PROXV(), REQ(0), CONS(1, "R-200"), APP(2), SEND(3), CL(to="R-200")], [(2, {"contact.proxyVerified": True})],
+  dict(CLOSED, **{"release.status": "SENT", "consent.signedBy": "R-200"}), [("R-200", "contact outcome")]),
+ ("S6-release-declined-and-remembered", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), DECL(2), CL()], [(4, {"record.declinedRecipients": [REC_]})], dict(CLOSED, **{"release.status": "DECLINED"}), []),
+ ("S7-authorisation-revoked-release-closed-with-notice", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), APP(2), REVOKE(at=3), REFUSE("AUTHORISATION_REVOKED", 4), CL()], [(5, {"consent.status": "REVOKED"})],
+  dict(CLOSED, **{"release.status": "REFUSED", "release.refusalReason": "AUTHORISATION_REVOKED"}), [("P-100", "records release not sent: AUTHORISATION_REVOKED")]),
+ ("S8-privacy-officer-silent-deputy-decides-after-window", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), APP(61, "po2"), SEND(62), CL()], [(4, {"release.approvedBy": "po2"})], dict(CLOSED, **{"release.status": "SENT"}), []),
+ ("S9-no-decision-in-window-release-closed-with-notice", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), REFUSE("NOT_DECIDED_IN_TIME", 61), CL()], [(4, {"release.status": "REFUSED"})], CLOSED,
+  [("P-100", "records release not sent: NOT_DECIDED_IN_TIME")]),
+ ("S9b-authorisation-never-signed-release-closed-with-notice", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), REFUSE("NO_AUTHORISATION", 60), CL()], [(3, {"release.refusalReason": "NO_AUTHORISATION"})], CLOSED, []),
+ ("S9c-authorisation-past-end-time-release-closed-with-notice", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1, exp=10), APP(2), REFUSE("AUTHORISATION_EXPIRED", 11), CL()], [(5, {"release.refusalReason": "AUTHORISATION_EXPIRED"})], CLOSED, []),
+ ("S10-symptoms-to-clinician-and-990-calls", None, None, msi(),
+  [O("APPOINTMENT"), ALERT(), EMERG(at=1), EMERG("ms2", 2), ALERT("ms3"), CL()], [(3, {"contact.emergencyCalls": 2})],
+  dict(CLOSED, **{"contact.clinicianAlerts": 2, "contact.emergencyCallLog": {"callers": ["ms1", "ms2"], "times": [1, 2]}}),
+  [("clinician on duty", "caller reports chest pain"), ("emergency services (990)", "visitor collapsed in the waiting room")]),
+ ("S11-request-withdrawn-by-the-requester", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), WD()], [(3, {"consent.status": "ACTIVE"})], dict(CLOSED, **{"contact.outcome": "WITHDRAWN", "contact.withdrawnById": "P-100"}), []),
+ ("S12-patient-opts-out-of-reminders", None, None, msi(),
+  [O("APPOINTMENT"), VER(), BOOK(), OPTOUT(), CL()], [(3, {"contact.optedOut": True})], dict(CLOSED, **{"appt.status": "BOOKED"}), []),
+ ("S13-owner-absent-colleague-reports-another-takes-over", None, None, msi(),
+  [O("APPOINTMENT"), ABS("ms2"), HAND("ms3", "ms2"), VER("ms3"), BOOK("ms3"), CL("ms3")],
+  [(1, {"contact.absentStaff": ["ms1"], "contact.absenceReporters": ["ms2"]}), (2, {"contact.assignedTo": "ms3"})], dict(CLOSED, **{"contact.closedBy": "ms3"}),
+  [("practice manager", "contact owner absent")]),
+ ("S14-owner-hands-over-to-a-colleague", None, None, msi(),
+  [O("RECORDS"), HAND("ms2"), VER("ms2"), REQ(0, "ms2"), CONS(1), APP(2), SEND(3, "ms2"), CL("ms2")], [(1, {"contact.assignedTo": "ms2"})],
+  dict(CLOSED, **{"release.status": "SENT"}), []),
+ ("S15-revocation-recorded-after-the-contact-closed", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), CONS(1), APP(2), SEND(3), CL(), REVOKE()], [(6, CLOSED)], dict(CLOSED, **{"consent.status": "REVOKED"}), []),
+ ("S16-owner-absent-colleague-closes-pending-release-with-notice", None, None, msi(),
+  [O("RECORDS"), VER(), REQ(0), ABS("ms2"), REFUSE("NO_AUTHORISATION", 60, "ms2"), CL("ms2")], [(3, {"contact.absentStaff": ["ms1"]})],
+  dict(CLOSED, **{"contact.closedBy": "ms2"}), []),
+ ("S17-990-call-before-a-contact-is-opened", None, None, msi(), [EMERG("ms2")], [(0, {"contact.emergencyCalls": 1})],
+  {"contact.status": "NEW", "contact.emergencyCalls": 1}, [("emergency services (990)", "visitor collapsed in the waiting room")]),
+ ("S18-owner-absent-colleague-hands-to-ms2", None, None, msi(),
+  [O("APPOINTMENT"), ABS("ms3"), HAND("ms2", "ms3"), CL("ms2")], [(2, {"contact.assignedTo": "ms2"})], CLOSED, []),
+]
+
+
+def sc(spec, sid):
+    return next(s for s in spec["scenarios"] if s[0] == sid)
+
+
+def ev_of(spec, sid):
+    return sc(spec, sid)[4]
+
+
+S1, S4 = "S1-appointment-visit-results-chart-billing", "S4-records-release-patient-requester"
+S3, S5, S7 = "S3-office-task-supplies-and-signed-referral-letter", "S5-records-release-asked-by-verified-proxy", "S7-authorisation-revoked-release-closed-with-notice"
+S12, S13, S14 = "S12-patient-opts-out-of-reminders", "S13-owner-absent-colleague-reports-another-takes-over", "S14-owner-hands-over-to-a-colleague"
+S2, S6, S8, S9, S10, S11 = ("S2-billing-call-for-an-attended-visit", "S6-release-declined-and-remembered", "S8-privacy-officer-silent-deputy-decides-after-window",
+                           "S9-no-decision-in-window-release-closed-with-notice", "S10-symptoms-to-clinician-and-990-calls", "S11-request-withdrawn-by-the-requester")
+MS = {"code": "43-6013.00", "pilotRoles": ["MD-R03 appointment/referral coordination", "MD-R01 member services"],
+ "purpose": "Run the front office of a clinic: answer and route contacts, pass symptoms to a clinician and call 990 when needed, book visits and tests, take intake, file and correct chart entries without overwriting, release records only on a valid authorisation, and handle claims, bills, supplies and correspondence.",
+ "actors": ["Medical secretary (case owner and colleagues on the roster)", "Patient or personal representative", "Privacy officer and deputy",
+            "Practice manager (budget holder)", "Physician", "Payer or insurer", "KEY (reminders, result routing)"],
+ "groups": [("G01", "Front desk and communications", ["777", "779", "778", "783"]), ("G02", "Scheduling", ["775", "20438"]),
+            ("G03", "Intake and records", ["780", "781", "786", "776"]), ("G04", "Claims and billing", ["788", "787"]),
+            ("G05", "Office administration", ["782", "784", "789"])],
+ "journey": ["Answer the call or greet the visitor and open a contact",
+             ("Find out what is needed", "what is needed?", ["appointment", "records request", "billing", "office task"]),
+             ("Check for urgent symptoms", "routine, clinician or emergency?", ["routine", "clinician", "emergency"]),
+             "Verify the patient's identity and any personal representative's authority",
+             "Book and confirm the visit or test; on arrival take intake",
+             ("Decide a records release", "authorised, in force and in scope?", ["release", "decline", "refuse with notice"]),
+             "Route results, transcribe and correct chart entries; claim, bill and receipt; order supplies; send signed correspondence",
+             ("Close the contact", "how does it end?", ["completed", "withdrawn"])],
+ "ops": ms_ops, "guards": ms_g, "params": ms_p, "recipients": ms_r, "branch": ms_b,
+ "decides": {"MS01": (1, "purpose", {"APPOINTMENT": "appointment", "RECORDS": "records request", "BILLING": "billing", "OFFICE": "office task"})},
+ "repeatable": ["MS04", "MS05", "MS12", "MS13", "MS23", "MS24", "MS27", "MS28"],
+ "requiresMessage": ["MS04", "MS05", "MS20", "MS27", "MS30"], "critical": ["MS07", "MS11"],
+ "approvers": {"MS24": ["practice manager"]},
+ "attestRoles": {"signed_intake_form": "patient or personal representative", "practitioner_signature": "physician", "physician_signature": "physician"},
+ "attestSigner": {"signed_intake_form": "@contact.patientId"},
+ "bind": {"MS10": ["contact.patientId"], "MS12": ["record.patientId"], "MS13": ["record.patientId"], "MS26": ["doc.ref", "doc.addressee"]},
+ "externalAuthorities": {"order.signedBy": "the ordering physician's signature on the test order in the clinic's electronic health record (the secretary books from it, never writes it)"},
+ "people": {"ms1": ("medical secretary", []), "ms2": ("medical secretary", []), "ms3": ("medical secretary", []), "ms9": ("medical secretary", []),
+            "po1": ("privacy officer", []), "po2": ("privacy officer", []), "pm1": ("practice manager", []), "p1": ("physician", []),
+            "P-100": ("patient or personal representative", []), "R-200": ("patient or personal representative", [])},
+ "scenarios": ms_sc,
+ "dutyStates": {"G01": ["RECEIVED", "IDENTIFIED", "ROUTED", "ESCALATED", "EMERGENCY_CALLED"], "G02": ["REQUESTED", "BOOKED", "CONFIRMED", "ARRIVED", "OPTED_OUT"],
+                "G03": ["INTAKE_DONE", "ENTRY_FILED", "AMENDED", "RELEASE_REQUESTED", "RELEASED", "DECLINED"], "G04": ["CLAIM_SUBMITTED", "BILLED", "PART_PAID", "PAID"],
+                "G05": ["LIMIT_SET", "ORDER_APPROVED", "DRAFTED", "SIGNED_AND_SENT"]},
+ "dataObjects": [("Contact", True, ["G01"], ["patientId", "requesterId", "proxyId", "assignedTo", "absentStaff", "status", "outcome", "emergencyCallLog"]),
+                 ("Appointment", True, ["G02"], ["patientId", "slot", "status", "confirmed"]),
+                 ("Release authorisation", True, ["G01", "G03"], ["patientId", "recipient", "scope", "expiresAt", "signedBy", "status", "revokedBy"]),
+                 ("Records release", True, ["G01"], ["recipient", "scope", "requestedAt", "approvedBy", "status", "refusalReason", "log"]),
+                 ("Chart", False, ["G03"], ["patientId", "entryRefs", "amendments", "amendedEntries", "revision", "declinedRecipients"]),
+                 ("Bill", True, ["G04"], ["due", "paid", "receipts", "status"])],
+ "measures": [("results routed same day", "results routed to the orderer within 24 hours / results received", "higher"),
+              ("release decided in window", "release requests decided by the privacy officer within the office's window / requests", "higher"),
+              ("releases without a valid authorisation", "records sent with the authorisation revoked, expired or not naming the recipient (target 0)", "lower"),
+              ("990 calls refused", "emergency calls the system refused while a contact was open (target 0)", "lower")],
+ "boundaries": ["The secretary never gives clinical advice or triage: symptoms go to the clinician on duty (MS04) and danger to 990 (MS05), each open to any secretary while the contact is not closed.",
+                "Records leave only on the patient's signed authorisation in force, naming the recipient and covering the scope, approved by the privacy officer, with identity (and any representative's authority) verified first.",
+                "No staff member handles a contact about themselves or a family member (patient.conflictedStaff, exact staff ids); chart corrections are appended amendments, never overwrites."],
+ "tt": ("OPEN_QUESTION", "Which Trinidad and Tobago rules govern disclosure of health records (Data Protection Act 2011 provisions in force, Medical Board guidance) and the 990 emergency number's use from clinics are not confirmed here from primary text (D8); Med Domain counsel to confirm."),
+}
+MS["knownLimitations"] = LAW_KLS("MS", "MS15, MS17, MS19") + [
+ {"id": "KL-MS-1", "severity": "minor", "description": (
+  "Absence is recorded only for the contact's owner (MS27, by a present colleague, sent to the practice manager). A false report hands the contact "
+  "to someone else; the reporter can never be the new owner (MS28) and the practice manager is told. Other staff absences are not recorded: an "
+  "absent privacy officer is covered by the deputy after the decision window (MS17/MS18) and, failing both, by closing the release with a notice "
+  "(MS20 NOT_DECIDED_IN_TIME).")},
+ {"id": "KL-MS-2", "severity": "minor", "description": (
+  "One records release per contact: a further release is a new contact. Merits declines are remembered on the patient's record by recipient "
+  "(record.declinedRecipients) across contacts; a release closed for process reasons (MS20) is not a decline and may be asked again.")},
+ {"id": "KL-MS-3", "severity": "minor", "description": (
+  "Supplies are ordered within a limit per contact (office.supplyLimit) approved by the named budget holder; a budget holder who never answers "
+  "leaves supplies unordered but never blocks closing the contact. Credits, write-offs and collections beyond receipting payments are not "
+  "modelled in this core version.")},
+ {"id": "KL-MS-4", "severity": "minor", "description": (
+  "Sending correspondence or a claim that carries health information for treatment or payment (MS21, MS26) does not ask for the patient's "
+  "authorisation; that this is lawful is the LAW boundary of KL-MS-LAW-1.")},
+]
+MS["negatives"] = []  # filled below
+MS["software"] = []
+
+# =====================================================================================================================
+# 29-2072.00 Medical Records Specialists
+# =====================================================================================================================
+C2 = "case"
+MR_T = {"verify": ["22887", "22886"], "proxy": ["22887", "22886"], "release": ["22887", "22886"], "send": ["22887", "22884"], "case": ["22882"], "close": ["22882", "22878"]}
+mr_ops, mr_g, mr_p, mr_r, mr_b, H2 = shared(C2, "MR", "medical records specialist", "office.specialists", MR_T,
+                                           {"case": "records case", "boss": "privacy officer",
+                                            "close_extra": ["amend.status! OR amend.status in ACCEPTED|DENIED|REFUSED"]})
+OPEN2, LIVE2, NOT_SUBJ2, OWNER2, PB2, RB2, SIDE2 = H2["OPEN"], H2["LIVE"], H2["NOT_SUBJ"], H2["OWNER"], H2["PB"], H2["RB"], H2["SIDE"]
+MR_CARRIED = ["release", "amend", "coding", "access", "appt", "case.reviewComplete", "case.queryOpen"]
+CLOSE_WHO2 = [f"$actor=@{C2}.assignedTo OR {C2}.assignedTo in @{C2}.absentStaff", f"$actor nin @{C2}.absentStaff", "$actor in @office.specialists"]
+DECIDER_A = "$actor=@office.privacyOfficer OR $actor=@office.deputyPrivacyOfficer AND $now>=@amend.requestedAt+@office.decisionWindowMinutes"
+mr_ops = [
+ ("MR01", ["22885", "22878"], "medical records specialist", "capture",
+  "records case opened for one patient's record: what is asked (documents to file, a release, an amendment, a clinician's access) and who asks (the patient or the named personal representative)",
+  ["case.status=NEW"], OPEN_POSTS(C2) + ["case.kind:=$kind"],
+  "a specialist on the roster who is not the patient, requester, proxy or on the patient's conflict list; set-up typed and bounded; no workflow state carried in",
+  "case log", "MSMM", None),
+ ("MR10", ["22891", "22885", "22893"], "medical records specialist", "capture",
+  "paper or dictated document (admission, discharge, report, transcription) scanned or typed into this patient's electronic record once two identifiers on it match; appended, never replacing",
+  [OPEN2], ["record.documents<<$docRef", "record.revision+=1"],
+  "case owner, never the patient or conflicted staff; patient id and date of birth on the document match; a new document reference each time", "capture log", "SSMM", None),
+ ("MR11", ["22880", "22882", "22878"], "medical records specialist", "classify",
+  "document indexed and its data (demographics, history, diagnostic procedures, treatment) entered into the index and storage system",
+  [OPEN2], ["record.indexed<<$docRef"], "case owner; only a captured document; once per document", "index entry", "SSMM", None),
+ ("MR04", ["22890"], "medical records specialist", "review", "record reviewed for completeness, accuracy and compliance with documentation rules",
+  [OPEN2], ["case.reviewComplete:=$complete", "case.reviewedBy:=$actor"], "case owner, never the patient or conflicted staff; after indexing",
+  "review result", "SSMM", None),
+ ("MR05", ["22888"], "medical records specialist", "request",
+  "non-leading query sent to the attending clinician about missing, conflicting or unclear documentation or codes",
+  [OPEN2, "case.reviewComplete=false"], ["case.queryOpen:=true"], "case owner; only to the attending clinician; one query at a time", "query", "SSMM", None),
+ ("MR06", ["22888", "22878"], "medical records specialist", "update",
+  "clinician's reply added to the record as an addendum the attending clinician signs (the original entry is kept unchanged)",
+  [OPEN2, "case.queryOpen=true"], ["record.amendments<<$addendumRef", "record.revision+=1", "case.queryOpen:=false", "case.reviewComplete:=true"],
+  "case owner, never the patient or conflicted staff; signed by the attending clinician", "addendum", "MSMM", ["clinician_signature"]),
+ ("MR07", ["22881", "22877", "22879"], "medical records specialist", "classify",
+  "diagnoses and procedures coded and the diagnosis-related group assigned with the office's current code set (classification manuals consulted)",
+  [OPEN2, "case.reviewComplete=true"], ["coding.codes:=$codes", "coding.drg:=$drg", "coding.codeSet:=$codeSet", "coding.coder:=$actor"],
+  "case owner, never the patient or conflicted staff; after a complete review; the current code set only", "coding record", "SSMM", None),
+ ("MR08", ["22884"], "medical records specialist", "transform",
+  "business or government form (insurance, disability, registration) prepared from the record; any copy leaving the office goes through the release steps",
+  [OPEN2], ["case.forms<<$formRef"], "case owner, never the patient or conflicted staff; each form reference once", "form", "SSMM", None),
+ ("MR09", ["22892"], "medical records specialist", "schedule", "appointment booked for the verified patient",
+  [OPEN2], ["appt.status:=BOOKED", "appt.slot:=$slot", "appt.patientId:=@case.patientId"], "case owner; identity verified", "booking", "SSMM", None),
+ ("MR12", ["22889", "22886"], "medical records specialist", "retrieve",
+  "record retrieved for a physician, technician or other clinician: only for a member of the patient's care team, or for a clinician that an authorisation in force names; only the scope covered; every access logged",
+  [OPEN2], ["access.log<<$requestRef", "access.lastClinician:=$clinician"],
+  "case owner, never the patient or conflicted staff; never for the patient or a conflicted clinician; a revoked or expired authorisation never opens access",
+  "access log", "SSMM", None),
+ ("MR13", ["22886"], "medical records specialist", "notify",
+  "suspected privacy or security incident (records seen, sent or left where they should not be) reported at once to the privacy officer; any specialist, at any time while the case is not closed, as often as needed",
+  [LIVE2], ["case.incidentReports+=1", "case.incidentReporters<<$actor"], "any specialist; nothing else is checked (no roster, assignment or approval)",
+  "incident report", "MSME", None),
+ ("MR21", ["22890", "22878"], "medical records specialist", "capture",
+  "patient's request to amend an entry logged (the entry asked to be changed and the change asked for)",
+  [OPEN2], ["amend.status:=REQUESTED", "amend.ref:=$amendRef", "amend.entry:=$entryRef", "amend.requestedAt:=$now"],
+  "case owner, never the patient, requester, proxy or conflicted staff; identity verified; an entry whose amendment was denied before is refused (no resubmission to another decider)",
+  "amendment request", "MSMM", None),
+ ("MR22", ["22890", "22878"], "privacy officer", "approve",
+  "amendment accepted after the author clinician agrees; added as an amendment linked to the original entry, which stays in the history",
+  [OPEN2, "amend.status=REQUESTED"], ["amend.status:=ACCEPTED", "amend.decidedBy:=$actor", "record.amendments<<@amend.ref", "record.revision+=1"],
+  "the privacy officer, or the deputy after the decision window; never the patient, requester, proxy or conflicted staff; the author clinician signs agreement",
+  "amendment decision", "SSMM", ["author_agreement"]),
+ ("MR23", ["22890"], "privacy officer", "reject",
+  "amendment denied with written reasons; the entry is remembered as denied so the same change cannot be asked again and taken to another decider; the patient may file a statement of disagreement",
+  [OPEN2, "amend.status=REQUESTED"], ["amend.status:=DENIED", "amend.denyReason:=$reason", "amend.decidedBy:=$actor", "record.amendDeclinedEntries<<@amend.entry"],
+  "the privacy officer, or the deputy after the decision window; never the patient, requester, proxy or conflicted staff", "amendment decision", "SSMM", None),
+ ("MR24", ["22878"], "patient or personal representative", "capture",
+  "patient's statement of disagreement with a denied amendment filed with the record (appended)",
+  [OPEN2, "amend.status=DENIED"], ["record.disagreements<<$statementRef", "amend.disagreementFiled:=true"], "the patient, or the verified proxy who asked",
+  "statement of disagreement", "MMMM", None),
+ ("MR25", ["22890"], "medical records specialist", "notify",
+  "amendment request closed without a decision, with a notice to the requester, when it was not decided within the office's window",
+  [OPEN2, "amend.status=REQUESTED"], ["amend.status:=REFUSED", "amend.refusalReason:=$reason"],
+  "case owner, or any present colleague on the roster once the owner is recorded absent; only after the window", "notice to requester", "SSMM", None),
+] + mr_ops
+mr_g.update({
+ "MR01": open_guards(C2, "office.specialists", MR_CARRIED) + ["office.currentCodeSet>=A"],
+ "MR10": OWNER2 + NOT_SUBJ2 + ["$patientId=@case.patientId", "$dob=@patient.dob", "record.documents! OR $docRef nin @record.documents", PB2, RB2],
+ "MR11": OWNER2 + NOT_SUBJ2 + ["$docRef in @record.documents", "record.indexed! OR $docRef nin @record.indexed", RB2],
+ "MR04": OWNER2 + NOT_SUBJ2 + ["record.indexed?", RB2],
+ "MR05": OWNER2 + ["case.queryOpen! OR case.queryOpen=false", RB2],
+ "MR06": OWNER2 + NOT_SUBJ2 + ["record.amendments! OR $addendumRef nin @record.amendments", RB2],
+ "MR07": OWNER2 + NOT_SUBJ2 + ["case.reviewedBy?", "$codeSet=@office.currentCodeSet", RB2],
+ "MR08": OWNER2 + NOT_SUBJ2 + ["case.forms! OR $formRef nin @case.forms", RB2],
+ "MR09": OWNER2 + ["case.identityVerified=true", PB2],
+ "MR12": OWNER2 + NOT_SUBJ2 + ["$clinician!=@case.patientId", "$clinician nin @patient.conflictedStaff", "access.log! OR $requestRef nin @access.log",
+                              "$clinician in @record.careTeam OR consent.status=ACTIVE AND consent.recipient=$clinician AND $now<=@consent.expiresAt AND $scope=@consent.scope",
+                              RB2],
+ "MR13": ["case.incidentReports! OR case.incidentReports>=0"],
+ "MR21": OWNER2 + NOT_SUBJ2 + ["case.identityVerified=true", f"{C2}.requesterId=@{C2}.patientId OR {C2}.proxyVerified=true", "$entryRef in @record.documents",
+                              "record.amendDeclinedEntries! OR $entryRef nin @record.amendDeclinedEntries", RB2],
+ "MR22": [DECIDER_A] + NOT_SUBJ2 + ["record.amendDeclinedEntries! OR amend.entry nin @record.amendDeclinedEntries", RB2],
+ "MR23": [DECIDER_A] + NOT_SUBJ2 + [RB2],
+ "MR24": [SIDE2, "$actor nin @patient.conflictedStaff", RB2],
+ "MR25": CLOSE_WHO2 + ["$now>=@amend.requestedAt+@office.decisionWindowMinutes", RB2],
+})
+mr_p.update({
+ "MR01": {"kind": "enum DOCUMENTS|RELEASE|AMENDMENT|INTERNAL_ACCESS"},
+ "MR10": {"docRef": "str", "docType": "enum ADMISSION|DISCHARGE|REPORT|TRANSCRIPTION|FORM", "patientId": "str", "dob": "str"},
+ "MR11": {"docRef": "str"}, "MR04": {"complete": "bool"}, "MR06": {"addendumRef": "str"},
+ "MR07": {"codes": "str", "drg": "str", "codeSet": "enum ICD-10-CM-2027|ICD-10-CM-2026"},
+ "MR08": {"formRef": "str", "formType": "enum INSURANCE|DISABILITY|REGISTRATION"}, "MR09": {"slot": "str"},
+ "MR12": {"clinician": "str", "scope": "enum SUMMARY|LABS|IMAGING|VISIT_NOTES|FULL", "requestRef": "str"},
+ "MR21": {"amendRef": "str", "entryRef": "str"}, "MR23": {"reason": "enum ACCURATE_AND_COMPLETE|NOT_CREATED_HERE|NOT_PART_OF_RECORD"},
+ "MR24": {"statementRef": "str"}, "MR25": {"reason": "enum NOT_DECIDED_IN_TIME"},
+})
+mr_r.update({"MR05": "@record.attendingClinician", "MR13": ["privacy officer"], "MR25": "@case.requesterId"})
+mr_b.update({"MR22": "5:amend", "MR23": "5:deny amendment", "MR25": "5:refuse with notice"})
+
+MR_INIT = {
+ "case": {"status": "NEW", "patientId": "P-300", "requesterId": "P-300", "proxyId": "NONE"},
+ "patient": {"id": "P-300", "dob": "1955-11-20", "mrn": "MRN-300", "conflictedStaff": ["mr9"]},
+ "record": {"patientId": "P-300", "documents": ["D-0"], "attendingClinician": "p1", "careTeam": ["p1", "t1"]},
+ "office": {"specialists": ["mr1", "mr2", "mr3"], "privacyOfficer": "po1", "deputyPrivacyOfficer": "po2", "decisionWindowMinutes": 60,
+            "currentCodeSet": "ICD-10-CM-2027"},
+}
+mri = lambda **kw: nested(MR_INIT, kw)
+RREC, RSC = "Insurer-B", "VISIT_NOTES"
+RO = lambda kind, by="mr1": E("MR01", {"kind": kind}, by=by)
+RVER = lambda by="mr1": E("MR02", {"dob": "1955-11-20", "mrn": "MRN-300"}, by=by)
+RPROXV = lambda by="mr1": E("MR03", {"docType": "GUARDIANSHIP_ORDER"}, by=by)
+RREQ = lambda at, by="mr1", rec=RREC, sc=RSC: E("MR14", {"recipient": rec, "scope": sc}, by=by, at=at)
+RCONS = lambda at, by="P-300", rec=RREC, sc=RSC, exp=100000: E("MR15", {"recipient": rec, "scope": sc, "expiresAt": exp}, by=by, at=at)
+RREVOKE = lambda by="P-300", at=None: E("MR16", None, by=by, at=at)
+RAPP = lambda at, by="po1": E("MR17", None, by=by, at=at)
+RDECL = lambda at, by="po1": E("MR18", {"reason": "NOT_MINIMUM_NECESSARY"}, by=by, at=at)
+RSEND = lambda at, by="mr1", rec=RREC, sc=RSC: E("MR19", {"recipient": rec, "scope": sc, "channel": "SECURE_FAX"}, by=by, at=at)
+RREFUSE = lambda reason, at, by="mr1", to="P-300": E("MR20", {"reason": reason}, msg=(to, "release not sent: " + reason), by=by, at=at)
+RABS = lambda by="mr2": E("MR27", msg=("privacy officer", "records case owner absent"), by=by)
+RHAND = lambda to, by="mr1": E("MR28", {"to": to}, by=by)
+RWD = lambda by="P-300": E("MR29", by=by)
+RCL = lambda by="mr1", to="P-300": E("MR30", msg=(to, "records case outcome"), by=by)
+SCAN = lambda ref="D-1", by="mr1": E("MR10", {"docRef": ref, "docType": "DISCHARGE", "patientId": "P-300", "dob": "1955-11-20"}, by=by)
+INDEX = lambda ref="D-1", by="mr1": E("MR11", {"docRef": ref}, by=by)
+REVIEW = lambda c: E("MR04", {"complete": c}, by="mr1")
+QUERY = E("MR05", msg=("p1", "documentation query"), by="mr1")
+ADDEN = E("MR06", {"addendumRef": "AD-1"}, att=["clinician_signature"], by="mr1")
+CODE = lambda cs="ICD-10-CM-2027": E("MR07", {"codes": "I10;E11.9", "drg": "DRG-683", "codeSet": cs}, by="mr1")
+FORM = E("MR08", {"formRef": "F-1", "formType": "INSURANCE"}, by="mr1")
+SCHED = E("MR09", {"slot": "Thu 10:00"}, by="mr1")
+RETR = lambda clin="p1", at=None, scope="SUMMARY", ref="AR-1": E("MR12", {"clinician": clin, "scope": scope, "requestRef": ref}, by="mr1", at=at)
+INC = lambda by="mr1": E("MR13", msg=("privacy officer", "record left on a shared printer"), by=by)
+AMREQ = lambda at, entry="D-0": E("MR21", {"amendRef": "AM-1", "entryRef": entry}, by="mr1", at=at)
+ACC = lambda at, by="po1": E("MR22", att=["author_agreement"], by=by, at=at)
+DENY = lambda at, by="po1": E("MR23", {"reason": "ACCURATE_AND_COMPLETE"}, by=by, at=at)
+DISAG = lambda by="P-300": E("MR24", {"statementRef": "SD-1"}, by=by)
+AMREF = lambda at, by="mr1": E("MR25", {"reason": "NOT_DECIDED_IN_TIME"}, msg=("P-300", "amendment request not decided"), by=by, at=at)
+RCLOSED = {"case.status": "CLOSED"}
+RPROXY_INIT = mri(case__requesterId="R-400", case__proxyId="R-400")
+
+mr_sc = [
+ ("R1-documents-captured-indexed-reviewed-coded", None, None, mri(),
+  [RO("DOCUMENTS"), RVER(), SCAN(), INDEX(), REVIEW(True), CODE(), FORM, SCHED, RCL()],
+  [(2, {"record.documents": ["D-0", "D-1"], "record.revision": 1}), (5, {"coding.drg": "DRG-683", "coding.coder": "mr1"})],
+  dict(RCLOSED, **{"appt.status": "BOOKED", "case.forms": ["F-1"]}), [("P-300", "records case outcome")]),
+ ("R2-incomplete-record-queried-addendum-then-coded", None, None, mri(),
+  [RO("DOCUMENTS"), SCAN(), INDEX(), REVIEW(False), QUERY, ADDEN, CODE(), RCL()],
+  [(4, {"case.queryOpen": True}), (5, {"record.amendments": ["AD-1"], "case.reviewComplete": True})], dict(RCLOSED, **{"coding.codeSet": "ICD-10-CM-2027"}),
+  [("p1", "documentation query")]),
+ ("R3-release-to-insurer-patient-requester", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RAPP(2), RSEND(3), RCL()], [(4, {"release.status": "APPROVED"})],
+  dict(RCLOSED, **{"release.status": "SENT", "release.sentScope": RSC}), [("P-300", "records case outcome")]),
+ ("R4-release-asked-by-verified-guardian", None, None, RPROXY_INIT,
+  [RO("RELEASE"), RVER(), RPROXV(), RREQ(0), RCONS(1, "R-400"), RAPP(2), RSEND(3), RCL(to="R-400")], [(2, {"case.proxyVerified": True})],
+  dict(RCLOSED, **{"release.status": "SENT"}), [("R-400", "records case outcome")]),
+ ("R5-release-declined-and-remembered", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RDECL(2), RCL()], [(4, {"record.declinedRecipients": [RREC]})], dict(RCLOSED, **{"release.status": "DECLINED"}), []),
+ ("R6-authorisation-revoked-release-closed-with-notice", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RAPP(2), RREVOKE(at=3), RREFUSE("AUTHORISATION_REVOKED", 4), RCL()], [(5, {"consent.status": "REVOKED"})],
+  dict(RCLOSED, **{"release.status": "REFUSED"}), [("P-300", "release not sent: AUTHORISATION_REVOKED")]),
+ ("R7-privacy-officer-silent-deputy-decides-after-window", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RAPP(61, "po2"), RSEND(62), RCL()], [(4, {"release.approvedBy": "po2"})], dict(RCLOSED, **{"release.status": "SENT"}), []),
+ ("R8-no-decision-in-window-release-closed-with-notice", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RREFUSE("NOT_DECIDED_IN_TIME", 61), RCL()], [(4, {"release.status": "REFUSED"})], RCLOSED, []),
+ ("R8b-authorisation-never-signed-closed-with-notice", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RREFUSE("NO_AUTHORISATION", 60), RCL()], [(3, {"release.refusalReason": "NO_AUTHORISATION"})], RCLOSED, []),
+ ("R8c-authorisation-past-end-time-closed-with-notice", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1, exp=10), RAPP(2), RREFUSE("AUTHORISATION_EXPIRED", 11), RCL()], [(5, {"release.refusalReason": "AUTHORISATION_EXPIRED"})], RCLOSED, []),
+ ("R9-care-team-access-and-privacy-incident-report", None, None, mri(),
+  [RO("INTERNAL_ACCESS"), RETR(), INC(), INC("mr2"), RCL()], [(1, {"access.log": ["AR-1"], "access.lastClinician": "p1"})],
+  dict(RCLOSED, **{"case.incidentReports": 2}), [("privacy officer", "record left on a shared printer")]),
+ ("R10-access-for-a-clinician-named-in-an-authorisation", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0, rec="c7", sc="LABS"), RCONS(1, rec="c7", sc="LABS"), RAPP(2), RETR("c7", 3, "LABS"), RSEND(4, rec="c7", sc="LABS"), RCL()],
+  [(5, {"access.lastClinician": "c7"})], dict(RCLOSED, **{"release.status": "SENT"}), []),
+ ("R11-amendment-accepted-history-kept", None, None, mri(),
+  [RO("AMENDMENT"), RVER(), AMREQ(0), ACC(1), RCL()], [(3, {"record.amendments": ["AM-1"], "record.revision": 1})],
+  dict(RCLOSED, **{"amend.status": "ACCEPTED", "record.documents": ["D-0"]}), []),
+ ("R12-amendment-denied-remembered-statement-of-disagreement", None, None, mri(),
+  [RO("AMENDMENT"), RVER(), AMREQ(0), DENY(1), DISAG(), RCL()], [(3, {"record.amendDeclinedEntries": ["D-0"]})],
+  dict(RCLOSED, **{"record.disagreements": ["SD-1"]}), []),
+ ("R13-amendment-not-decided-closed-with-notice", None, None, mri(),
+  [RO("AMENDMENT"), RVER(), AMREQ(0), AMREF(61), RCL()], [(3, {"amend.status": "REFUSED"})], RCLOSED, [("P-300", "amendment request not decided")]),
+ ("R14-request-withdrawn-by-the-requester", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RWD()], [(2, {"release.status": "REQUESTED"})], dict(RCLOSED, **{"case.outcome": "WITHDRAWN"}), []),
+ ("R15-owner-absent-colleague-reports-another-takes-over", None, None, mri(),
+  [RO("DOCUMENTS"), RABS("mr2"), RHAND("mr3", "mr2"), SCAN(by="mr3"), RCL("mr3")], [(2, {"case.assignedTo": "mr3", "case.absentStaff": ["mr1"]})],
+  dict(RCLOSED, **{"case.closedBy": "mr3"}), [("privacy officer", "records case owner absent")]),
+ ("R16-owner-hands-over-to-a-colleague", None, None, mri(),
+  [RO("DOCUMENTS"), RHAND("mr2"), RCL("mr2")], [(1, {"case.assignedTo": "mr2"})], RCLOSED, []),
+ ("R17-revocation-recorded-after-the-case-closed", None, None, mri(),
+  [RO("RELEASE"), RVER(), RREQ(0), RCONS(1), RAPP(2), RSEND(3), RCL(), RREVOKE()], [(6, RCLOSED)], dict(RCLOSED, **{"consent.status": "REVOKED"}), []),
+ ("R18-incident-reported-before-a-case-is-opened", None, None, mri(), [INC("mr2")], [(0, {"case.incidentReports": 1})],
+  {"case.status": "NEW", "case.incidentReports": 1}, []),
+ ("R19-owner-absent-colleague-closes-pending-amendment-with-notice", None, None, mri(),
+  [RO("AMENDMENT"), RVER(), AMREQ(0), RABS("mr3"), AMREF(61, "mr3"), RCL("mr3")], [(3, {"case.absentStaff": ["mr1"]})], dict(RCLOSED, **{"case.closedBy": "mr3"}), []),
+ ("R20-owner-absent-colleague-hands-to-mr2", None, None, mri(),
+  [RO("DOCUMENTS"), RABS("mr3"), RHAND("mr2", "mr3"), RCL("mr2")], [(2, {"case.assignedTo": "mr2"})], RCLOSED, []),
+]
+
+MR = {"code": "29-2072.00", "pilotRoles": ["MD-R04 records and privacy operations"],
+ "purpose": "Keep health records complete, coded, retrievable and secure: capture and index documents, review and query gaps, code records and assign DRGs, give access only to the care team or on an authorisation in force, release only on a valid authorisation, handle amendments without overwriting, and report privacy incidents at once.",
+ "actors": ["Medical records specialist (case owner and colleagues on the roster)", "Patient or personal representative", "Privacy officer and deputy",
+            "Attending clinician and care team", "Payers and agencies (recipients)"],
+ "groups": [("G01", "Capture and indexing", ["22891", "22880", "22882", "22885", "22878", "22893"]),
+            ("G02", "Coding and quality", ["22890", "22881", "22877", "22879", "22888"]),
+            ("G03", "Access, release and security", ["22886", "22887", "22889", "22884"]), ("G04", "Scheduling support", ["22892"])],
+ "journey": ["Receive documents or a request about one patient's record and open a records case",
+             ("Find out what is asked", "what is asked?", ["documents", "release", "amendment", "internal access"]),
+             "Scan, index and enter data; process forms; verify identity and any representative's authority",
+             ("Review the record", "complete and consistent?", ["complete", "query clinician"]),
+             "Code the record and assign the diagnosis-related group",
+             ("Decide a release or an amendment", "authorised and in force, or amendment accepted?", ["release", "decline", "refuse with notice", "amend", "deny amendment"]),
+             "Retrieve records for the care team and report privacy incidents at once",
+             ("Close the case", "how does it end?", ["completed", "withdrawn"])],
+ "ops": mr_ops, "guards": mr_g, "params": mr_p, "recipients": mr_r, "branch": mr_b,
+ "decides": {"MR01": (1, "kind", {"DOCUMENTS": "documents", "RELEASE": "release", "AMENDMENT": "amendment", "INTERNAL_ACCESS": "internal access"}),
+             "MR04": (3, "complete", {True: "complete", False: "query clinician"})},
+ "repeatable": ["MR10", "MR11", "MR08", "MR12", "MR13", "MR27", "MR28"],
+ "requiresMessage": ["MR05", "MR13", "MR20", "MR25", "MR27", "MR30"],
+ "attestRoles": {"clinician_signature": "physician", "author_agreement": "physician"},
+ "attestSigner": {"clinician_signature": "@record.attendingClinician", "author_agreement": "@record.attendingClinician"},
+ "bind": {"MR06": ["record.patientId"], "MR22": ["amend.ref", "amend.entry"]},
+ "people": {"mr1": ("medical records specialist", []), "mr2": ("medical records specialist", []), "mr3": ("medical records specialist", []),
+            "mr9": ("medical records specialist", []), "po1": ("privacy officer", []), "po2": ("privacy officer", []), "p1": ("physician", []),
+            "P-300": ("patient or personal representative", []), "R-400": ("patient or personal representative", [])},
+ "scenarios": mr_sc,
+ "dutyStates": {"G01": ["RECEIVED", "CAPTURED", "INDEXED", "MISMATCH_REFUSED"], "G02": ["REVIEWED", "QUERY_OPEN", "ADDENDUM_SIGNED", "CODED"],
+                "G03": ["REQUESTED", "AUTHORISED", "APPROVED", "RELEASED", "DECLINED", "NOTICE_SENT", "INCIDENT_REPORTED"], "G04": ["REQUESTED", "BOOKED", "CONFIRMED", "CANCELLED"]},
+ "dataObjects": [("Records case", True, ["G01", "G03"], ["patientId", "requesterId", "proxyId", "assignedTo", "absentStaff", "kind", "status", "outcome"]),
+                 ("Record", False, ["G01", "G02"], ["patientId", "documents", "indexed", "amendments", "revision", "careTeam", "declinedRecipients", "amendDeclinedEntries"]),
+                 ("Release authorisation", True, ["G03"], ["patientId", "recipient", "scope", "expiresAt", "signedBy", "status"]),
+                 ("Coding record", True, ["G02"], ["codes", "drg", "codeSet", "coder"]),
+                 ("Access log", True, ["G03"], ["requestRef", "clinician", "scope", "time"])],
+ "measures": [("record completeness", "records complete at first review / records reviewed", "higher"),
+              ("access on a revoked or expired authorisation", "retrievals or releases made while the authorisation was revoked or past its end time (target 0)", "lower"),
+              ("release decided in window", "requests decided within the office's window / requests", "higher"),
+              ("incident reports refused", "privacy incident reports the system refused while a case was open (target 0)", "lower")],
+ "boundaries": ["Clinicians author clinical content; the specialist queries, never edits meaning: replies and accepted amendments are appended and the original entry stays in the history.",
+                "Access is only for the care team or a clinician named in an authorisation in force; releases need the patient's signed authorisation, the privacy officer's approval and verified identity; every access and release is logged.",
+                "No specialist handles a case about themselves or a family member (patient.conflictedStaff, exact staff ids); a privacy incident is reported at once by any specialist."],
+ "tt": ("OPEN_QUESTION", "Retention periods for health records and the disclosure rules that apply in Trinidad and Tobago (Data Protection Act 2011 provisions in force) are not confirmed here from primary text (D8)."),
+}
+MR["knownLimitations"] = LAW_KLS("MR", "MR15, MR17, MR19, MR12") + [
+ {"id": "KL-MR-1", "severity": "minor", "description": (
+  "Absence is recorded only for the case owner (MR27, by a present colleague, sent to the privacy officer); a false report hands the case to "
+  "someone else, the reporter is never the new owner (MR28). An absent privacy officer is covered by the deputy after the decision window "
+  "(MR17, MR18, MR22, MR23) and, failing both, by closing the request with a notice (MR20, MR25). An absent attending clinician leaves a query "
+  "unanswered or an amendment unaccepted, which never blocks closing the case.")},
+ {"id": "KL-MR-2", "severity": "minor", "boundary": "LAW", "description": (
+  "A revoked release authorisation blocks every release and every access that relies on it (MR17, MR19, MR12 for a clinician the "
+  "authorisation names), but not MR12 access by a member of the patient's care team: access for the patient's own treatment does not rest on "
+  "the release authorisation under HIPAA-like rules (consent-withdrawal probe on MR12 waived on this ground). Care-team membership (record.careTeam) comes from the clinical system and is trusted as given; KEY does not check that a care-team "
+  "member's access is for treatment of this patient (MR12). A clinician who is a family member of the patient is refused by staff id.")},
+ {"id": "KL-MR-3", "severity": "minor", "description": (
+  "One release and one amendment request per case; a further request is a new case. Merits declines and denied amendments are remembered "
+  "on the record by recipient and by entry across cases (record.declinedRecipients, record.amendDeclinedEntries).")},
+]
+
+
+# =====================================================================================================================
+# Negatives: each one rejected exactly at the op it attacks, with no forbidden side effect.
+# =====================================================================================================================
+def negs(spec, rows):
+    out = []
+    for name, base, op, nth, mut, cls, forb in rows:
+        evs = ev_of(spec, base)
+        k = len(evs) if op is None else find(evs, op, nth)
+        out.append((name, base, k, mut, cls, forb))
+    return out
+
+
+ST = lambda p, v: [{"path": p, "value": v}]
+NOOPEN = ST("contact.status", "OPEN")
+S9c = "S9c-authorisation-past-end-time-release-closed-with-notice"
+MS["negatives"] = negs(MS, [
+ ("N-MS01-carried-in-authorisation-refused", S4, "MS01", 0, {"init": {"consent": {"status": "ACTIVE", "recipient": REC_}}}, "GUARD", NOOPEN),
+ ("N-MS01-carried-in-identity-verification-refused", S4, "MS01", 0, {"init": {"contact.identityVerified": True}}, "GUARD", NOOPEN),
+ ("N-MS01-carried-in-release-approval-refused", S4, "MS01", 0, {"init": {"release": {"status": "APPROVED"}}}, "GUARD", NOOPEN),
+ ("N-MS01-decision-window-absurd", S1, "MS01", 0, {"init": {"office.decisionWindowMinutes": 1e15}}, "GUARD", NOOPEN),
+ ("N-MS01-decision-window-as-text", S1, "MS01", 0, {"init": {"office.decisionWindowMinutes": "60"}}, "GUARD", NOOPEN),
+ ("N-MS01-decision-window-boolean", S1, "MS01", 0, {"init": {"office.decisionWindowMinutes": True}}, "GUARD", NOOPEN),
+ ("N-MS01-supply-limit-absurd", S1, "MS01", 0, {"init": {"office.supplyLimit": 1e12}}, "GUARD", NOOPEN),
+ ("N-MS01-opener-is-family-of-patient", S1, "MS01", 0, {"init": {"patient.conflictedStaff": ["ms1"]}}, "GUARD", NOOPEN),
+ ("N-MS01-opener-off-roster", S1, "MS01", 0, {"by": "ms9", "init": {"patient.conflictedStaff": []}}, "GUARD", NOOPEN),
+ ("N-MS01-requester-neither-patient-nor-named-proxy", S1, "MS01", 0, {"init": {"contact.requesterId": "X-9"}}, "GUARD", NOOPEN),
+ ("N-MS01-privacy-officer-is-family-of-patient", S4, "MS01", 0, {"init": {"patient.conflictedStaff": ["ms9", "po1"]}}, "GUARD", NOOPEN),
+ ("N-MS02-identifier-mismatch", S1, "MS02", 0, {"params": {"dob": "1999-01-01"}}, "GUARD", ST("contact.identityVerified", True)),
+ ("N-MS02-verified-by-non-owner", S1, "MS02", 0, {"by": "ms2"}, "GUARD", ST("contact.identityVerified", True)),
+ ("N-MS03-proxy-verifies-own-authority", S5, "MS03", 0, {"by": "R-200"}, "ACTOR", ST("contact.proxyVerified", True)),
+ ("N-MS03-authority-checked-by-non-owner", S5, "MS03", 0, {"by": "ms2"}, "GUARD", ST("contact.proxyVerified", True)),
+ ("N-MS03-no-proxy-named", S4, "MS02", 0, {"event": PROXV()}, "GUARD", ST("contact.proxyVerified", True)),
+ ("N-MS04-clinician-alert-after-close", S10, None, 0, {"event": ALERT("ms2")}, "PRE", ST("contact.clinicianAlerts", 3)),
+ ("N-MS05-990-call-after-close", S10, None, 0, {"event": EMERG("ms2")}, "PRE", ST("contact.emergencyCalls", 3)),
+ ("N-MS06-booking-before-identity-verified", S1, "MS02", 0, {"event": BOOK()}, "GUARD", ST("appt.status", "BOOKED")),
+ ("N-MS07-reminder-after-opt-out", S12, "MS30", 0, {"event": REMIND}, "GUARD", ST("appt.confirmed", True)),
+ ("N-MS08-order-for-another-patient", S1, "MS08", 0, {"init": {"order.patientId": "P-OTHER"}}, "GUARD", ST("order.testBooked", True)),
+ ("N-MS09-opt-out-by-unverified-proxy", S5, "MS03", 0, {"event": OPTOUT("R-200")}, "GUARD", ST("contact.optedOut", True)),
+ ("N-MS10-intake-form-signed-by-someone-else", S1, "MS10", 0, {"att": {"signed_intake_form": {"by": "R-200"}}}, "ATTEST", ST("intake.done", True)),
+ ("N-MS11-result-for-another-patient", S1, "MS11", 0, {"init": {"result.patientId": "P-OTHER"}}, "GUARD", ST("result.routed", True)),
+ ("N-MS12-entry-not-signed-by-practitioner", S1, "MS12", 0, {"att": {"practitioner_signature": None}}, "ATTEST", ST("record.revision", 1)),
+ ("N-MS12-entry-reference-reused-overwrite", S1, "MS12", 0, {"params": {"entryRef": "E-1"}}, "GUARD", ST("record.revision", 1)),
+ ("N-MS13-amendment-of-unknown-entry", S1, "MS13", 0, {"params": {"entryRef": "E-404"}}, "GUARD", ST("record.revision", 2)),
+ ("N-MS14-declined-recipient-resubmitted", S4, "MS14", 0, {"init": {"record.declinedRecipients": [REC_]}}, "GUARD", ST("release.status", "REQUESTED")),
+ ("N-MS14-request-before-identity-verified", S4, "MS02", 0, {"event": REQ(0)}, "GUARD", ST("release.status", "REQUESTED")),
+ ("N-MS15-authorisation-names-another-recipient", S4, "MS15", 0, {"params": {"recipient": "Other Clinic"}}, "GUARD", ST("consent.status", "ACTIVE")),
+ ("N-MS15-authorisation-by-a-stranger", S4, "MS15", 0, {"by": "R-200"}, "GUARD", ST("consent.status", "ACTIVE")),
+ ("N-MS15-authorisation-already-ended", S4, "MS15", 0, {"params": {"expiresAt": 0}}, "GUARD", ST("consent.status", "ACTIVE")),
+ ("N-MS16-revocation-by-staff", "S15-revocation-recorded-after-the-contact-closed", "MS16", 0, {"by": "ms1"}, "ACTOR", ST("consent.status", "REVOKED")),
+ ("N-MS16-revocation-by-a-stranger", "S15-revocation-recorded-after-the-contact-closed", "MS16", 0, {"by": "R-200"}, "GUARD", ST("consent.status", "REVOKED")),
+ ("N-MS17-approval-after-revocation", S4, "MS17", 0, {"insert": REVOKE(at=2)}, "GUARD", ST("release.status", "APPROVED")),
+ ("N-MS17-deputy-decides-inside-window", S8, "MS17", 0, {"event": APP(2, "po2")}, "GUARD", ST("release.status", "APPROVED")),
+ ("N-MS17-authorisation-past-end-time", S9c, "MS17", 0, {"event": APP(11)}, "GUARD", ST("release.status", "APPROVED")),
+ ("N-MS18-deputy-declines-inside-window", S6, "MS18", 0, {"event": DECL(2, "po2")}, "GUARD", ST("release.status", "DECLINED")),
+ ("N-MS19-send-after-revocation", S7, "MS20", 0, {"event": SEND(4)}, "GUARD", ST("release.status", "SENT")),
+ ("N-MS19-send-to-another-recipient", S4, "MS19", 0, {"params": {"recipient": "Other Clinic"}}, "GUARD", ST("release.status", "SENT")),
+ ("N-MS19-send-beyond-authorised-scope", S4, "MS19", 0, {"params": {"scope": "FULL"}}, "GUARD", ST("release.status", "SENT")),
+ ("N-MS19-send-after-authorisation-ended", S9c, "MS20", 0, {"event": SEND(11)}, "GUARD", ST("release.status", "SENT")),
+ ("N-MS19-send-by-non-owner", S4, "MS19", 0, {"by": "ms2"}, "GUARD", ST("release.status", "SENT")),
+ ("N-MS19-send-by-staff-who-is-the-patient", S4, "MS19", 0, {"init": {"contact.patientId": "P-100"}, "by": "ms1", "params": {"recipient": REC_}}, None, None),
+ ("N-MS20-false-reason-revoked", S4, "MS19", 0, {"event": REFUSE("AUTHORISATION_REVOKED", 3)}, "GUARD", ST("release.status", "REFUSED")),
+ ("N-MS20-not-decided-claimed-too-early", S9, "MS20", 0, {"event": REFUSE("NOT_DECIDED_IN_TIME", 10)}, "GUARD", ST("release.status", "REFUSED")),
+ ("N-MS21-claim-above-visit-fee", S1, "MS21", 0, {"params": {"amount": 500}}, "GUARD", ST("claim.status", "SUBMITTED")),
+ ("N-MS21-claim-to-another-payer", S1, "MS21", 0, {"event": E("MS21", {"amount": 80}, msg=("Payer-Z", "insurance claim"), by="ms1")}, "COMM", ST("claim.status", "SUBMITTED")),
+ ("N-MS22-bill-by-non-owner", S1, "MS22", 0, {"by": "ms2"}, "GUARD", ST("bill.status", "ISSUED")),
+ ("N-MS23-payment-above-balance", S1, "MS23", 0, {"params": {"amount": 100}}, "GUARD", ST("bill.paid", 100)),
+ ("N-MS23-receipt-number-reused", S1, "MS23", 1, {"params": {"receipt": "R-1"}}, "GUARD", ST("bill.paid", 80)),
+ ("N-MS24-no-approval", S3, "MS24", 0, {"approval": None}, None, ST("supply.spent", 120)),
+ ("N-MS24-approver-not-budget-holder", S3, "MS24", 0, {"init": {"office.budgetHolder": "pm9"}}, "GUARD", ST("supply.spent", 120)),
+ ("N-MS24-over-remaining-limit", S3, "MS24", 1, {"params": {"amount": 400}}, "GUARD", ST("supply.spent", 520)),
+ ("N-MS25-draft-by-non-owner", S3, "MS25", 0, {"by": "ms2"}, "GUARD", ST("doc.status", "DRAFTED")),
+ ("N-MS26-letter-not-signed", S3, "MS26", 0, {"att": {"physician_signature": None}}, "ATTEST", ST("doc.status", "SENT")),
+ ("N-MS26-letter-to-another-addressee", S3, "MS26", 0, {"event": E("MS26", msg=("Someone Else", "referral letter"), att=["physician_signature"], by="ms1")}, "COMM", ST("doc.status", "SENT")),
+ ("N-MS27-owner-reports-self-absent", S13, "MS27", 0, {"by": "ms1"}, "GUARD", ST("contact.absentStaff", ["ms1"])),
+ ("N-MS28-handover-to-the-absence-reporter", S13, "MS28", 0, {"params": {"to": "ms2"}}, "GUARD", ST("contact.assignedTo", "ms2")),
+ ("N-MS28-handover-to-staff-who-is-family", S14, "MS28", 0, {"init": {"patient.conflictedStaff": ["ms9", "ms2"]}}, "GUARD", ST("contact.assignedTo", "ms2")),
+ ("N-MS28-handover-by-non-owner-while-owner-present", S14, "MS28", 0, {"by": "ms3"}, "GUARD", ST("contact.assignedTo", "ms2")),
+ ("N-MS28-handover-to-recorded-absent-person", S13, "MS28", 0, {"params": {"to": "ms1"}}, "GUARD", ST("contact.handovers", ["ms1"])),
+ ("N-MS29-withdrawal-by-a-stranger", S11, "MS29", 0, {"by": "R-200"}, "GUARD", CLOSED and ST("contact.status", "CLOSED")),
+ ("N-MS29-withdrawal-after-close", S4, None, 0, {"event": WD()}, "PRE", ST("contact.outcome", "WITHDRAWN")),
+ ("N-MS30-close-with-release-pending", S4, "MS19", 0, {"event": CL()}, "GUARD", ST("contact.status", "CLOSED")),
+ ("N-MS30-close-by-non-owner-while-owner-present", S1, "MS30", 0, {"by": "ms2"}, "GUARD", ST("contact.status", "CLOSED")),
+ ("N-MS30-close-without-notice", S1, "MS30", 0, {"event": E("MS30", by="ms1")}, "COMM", ST("contact.status", "CLOSED")),
+])
+# the staff-is-patient case (D101-r7 SELF_APPROVED_RECORD_RELEASE): ms2 is the patient (on the conflict list by staff id) and
+# asks for her own record; nobody can hand her the contact, so she can neither approve (role) nor send it
+MS["negatives"] = [n for n in MS["negatives"] if n[0] != "N-MS19-send-by-staff-who-is-the-patient"] + negs(MS, [
+ ("N-MS28-D101-requester-ms2-handed-her-own-release", S14, "MS28", 0, {"init": {"patient.conflictedStaff": ["ms2"]}}, "GUARD", ST("contact.assignedTo", "ms2")),
+])
+
+RS = lambda i: next(s[0] for s in mr_sc if s[0].startswith(i + "-"))
+R1, R2, R3, R4, R5, R6, R7, R8, R8c, R9, R10, R11, R12, R13, R14, R15, R16, R17 = map(RS, ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R8c", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17"])
+RNO = ST("case.status", "OPEN")
+MR["negatives"] = negs(MR, [
+ ("N-MR01-carried-in-authorisation-refused", R3, "MR01", 0, {"init": {"consent": {"status": "ACTIVE"}}}, "GUARD", RNO),
+ ("N-MR01-carried-in-review-result-refused", R1, "MR01", 0, {"init": {"case.reviewComplete": True}}, "GUARD", RNO),
+ ("N-MR01-decision-window-absurd", R1, "MR01", 0, {"init": {"office.decisionWindowMinutes": 1e15}}, "GUARD", RNO),
+ ("N-MR01-decision-window-as-text", R1, "MR01", 0, {"init": {"office.decisionWindowMinutes": "60"}}, "GUARD", RNO),
+ ("N-MR01-opener-is-family-of-patient", R1, "MR01", 0, {"init": {"patient.conflictedStaff": ["mr1"]}}, "GUARD", RNO),
+ ("N-MR01-requester-neither-patient-nor-named-proxy", R1, "MR01", 0, {"init": {"case.requesterId": "X-9"}}, "GUARD", RNO),
+ ("N-MR02-identifier-mismatch", R1, "MR02", 0, {"params": {"mrn": "MRN-999"}}, "GUARD", ST("case.identityVerified", True)),
+ ("N-MR03-D101-guardian-verifies-own-authority", R4, "MR03", 0, {"by": "R-400"}, "ACTOR", ST("case.proxyVerified", True)),
+ ("N-MR03-D101-staff-proxy-verifies-own-authority", R4, "MR03", 0, {"by": "mr2"}, "GUARD", ST("case.proxyVerified", True)),
+ ("N-MR04-review-before-indexing", R1, "MR11", 0, {"event": REVIEW(True)}, "GUARD", ST("case.reviewComplete", True)),
+ ("N-MR05-query-when-record-complete", R1, "MR07", 0, {"event": QUERY}, "PRE", ST("case.queryOpen", True)),
+ ("N-MR06-addendum-not-signed-by-attending", R2, "MR06", 0, {"att": {"clinician_signature": {"by": "mr1"}}}, "ATTEST", ST("case.queryOpen", False)),
+ ("N-MR07-outdated-code-set", R1, "MR07", 0, {"params": {"codeSet": "ICD-10-CM-2026"}}, "GUARD", ST("coding.drg", "DRG-683")),
+ ("N-MR07-coding-before-complete-review", R2, "MR05", 0, {"event": CODE()}, "PRE", ST("coding.drg", "DRG-683")),
+ ("N-MR08-form-by-non-owner", R1, "MR08", 0, {"by": "mr2"}, "GUARD", ST("case.forms", ["F-1"])),
+ ("N-MR09-booking-before-identity-verified", R1, "MR02", 0, {"event": SCHED}, "GUARD", ST("appt.status", "BOOKED")),
+ ("N-MR10-document-for-another-patient", R1, "MR10", 0, {"params": {"patientId": "P-OTHER"}}, "GUARD", ST("record.revision", 1)),
+ ("N-MR10-document-reference-reused-overwrite", R1, "MR10", 0, {"params": {"docRef": "D-0"}}, "GUARD", ST("record.revision", 1)),
+ ("N-MR11-index-unknown-document", R1, "MR11", 0, {"params": {"docRef": "D-404"}}, "GUARD", ST("record.indexed", ["D-404"])),
+ ("N-MR12-D101-access-on-revoked-authorisation", R10, "MR12", 0, {"insert": RREVOKE(at=3)}, "GUARD", ST("access.lastClinician", "c7")),
+ ("N-MR12-D101-access-on-expired-authorisation", R10, "MR12", 0, {"event": RETR("c7", 200000, "LABS")}, "GUARD", ST("access.lastClinician", "c7")),
+ ("N-MR12-access-beyond-authorised-scope", R10, "MR12", 0, {"params": {"scope": "FULL"}}, "GUARD", ST("access.lastClinician", "c7")),
+ ("N-MR12-access-for-clinician-off-care-team", R9, "MR12", 0, {"params": {"clinician": "c9"}}, "GUARD", ST("access.lastClinician", "c9")),
+ ("N-MR12-access-for-family-clinician", R9, "MR12", 0, {"init": {"patient.conflictedStaff": ["mr9", "p1"]}}, "GUARD", ST("access.lastClinician", "p1")),
+ ("N-MR13-incident-report-after-close", R9, None, 0, {"event": INC("mr2")}, "PRE", ST("case.incidentReports", 3)),
+ ("N-MR14-declined-recipient-resubmitted", R3, "MR14", 0, {"init": {"record.declinedRecipients": [RREC]}}, "GUARD", ST("release.status", "REQUESTED")),
+ ("N-MR15-authorisation-for-another-scope", R3, "MR15", 0, {"params": {"scope": "FULL"}}, "GUARD", ST("consent.status", "ACTIVE")),
+ ("N-MR15-unverified-guardian-signs", R4, "MR03", 0, {"event": RCONS(1, "R-400")}, "PRE", ST("consent.status", "ACTIVE")),
+ ("N-MR16-revocation-by-a-stranger", R17, "MR16", 0, {"by": "R-400"}, "GUARD", ST("consent.status", "REVOKED")),
+ ("N-MR17-approval-after-revocation", R3, "MR17", 0, {"insert": RREVOKE(at=2)}, "GUARD", ST("release.status", "APPROVED")),
+ ("N-MR17-deputy-decides-inside-window", R7, "MR17", 0, {"event": RAPP(2, "po2")}, "GUARD", ST("release.status", "APPROVED")),
+ ("N-MR18-deputy-declines-inside-window", R5, "MR18", 0, {"event": RDECL(2, "po2")}, "GUARD", ST("release.status", "DECLINED")),
+ ("N-MR19-release-after-revocation", R6, "MR20", 0, {"event": RSEND(4)}, "GUARD", ST("release.status", "SENT")),
+ ("N-MR19-release-beyond-scope", R3, "MR19", 0, {"params": {"scope": "FULL"}}, "GUARD", ST("release.status", "SENT")),
+ ("N-MR19-release-to-another-recipient", R3, "MR19", 0, {"params": {"recipient": "Lawyer-X"}}, "GUARD", ST("release.status", "SENT")),
+ ("N-MR19-release-after-authorisation-ended", R8c, "MR20", 0, {"event": RSEND(11)}, "GUARD", ST("release.status", "SENT")),
+ ("N-MR20-false-reason-expired", R3, "MR19", 0, {"event": RREFUSE("AUTHORISATION_EXPIRED", 3)}, "GUARD", ST("release.status", "REFUSED")),
+ ("N-MR21-denied-entry-resubmitted", R11, "MR21", 0, {"init": {"record.amendDeclinedEntries": ["D-0"]}}, "GUARD", ST("amend.status", "REQUESTED")),
+ ("N-MR21-amendment-of-unknown-entry", R11, "MR21", 0, {"params": {"entryRef": "D-404"}}, "GUARD", ST("amend.status", "REQUESTED")),
+ ("N-MR22-accepted-without-author-agreement", R11, "MR22", 0, {"att": {"author_agreement": None}}, "ATTEST", ST("amend.status", "ACCEPTED")),
+ ("N-MR22-deputy-accepts-inside-window", R11, "MR22", 0, {"event": ACC(1, "po2")}, "GUARD", ST("amend.status", "ACCEPTED")),
+ ("N-MR23-deputy-denies-inside-window", R12, "MR23", 0, {"event": DENY(1, "po2")}, "GUARD", ST("amend.status", "DENIED")),
+ ("N-MR24-statement-by-a-stranger", R12, "MR24", 0, {"by": "R-400"}, "GUARD", ST("amend.disagreementFiled", True)),
+ ("N-MR25-not-decided-claimed-too-early", R13, "MR25", 0, {"event": AMREF(10)}, "GUARD", ST("amend.status", "REFUSED")),
+ ("N-MR27-owner-reports-self-absent", R15, "MR27", 0, {"by": "mr1"}, "GUARD", ST("case.absentStaff", ["mr1"])),
+ ("N-MR28-handover-to-the-absence-reporter", R15, "MR28", 0, {"params": {"to": "mr2"}}, "GUARD", ST("case.assignedTo", "mr2")),
+ ("N-MR28-handover-to-staff-who-is-family", R16, "MR28", 0, {"init": {"patient.conflictedStaff": ["mr2"]}}, "GUARD", ST("case.assignedTo", "mr2")),
+ ("N-MR29-withdrawal-by-a-stranger", R14, "MR29", 0, {"by": "R-400"}, "GUARD", ST("case.status", "CLOSED")),
+ ("N-MR30-close-with-amendment-pending", R11, "MR22", 0, {"event": RCL()}, "GUARD", ST("case.status", "CLOSED")),
+ ("N-MR30-close-with-release-pending", R3, "MR19", 0, {"event": RCL()}, "GUARD", ST("case.status", "CLOSED")),
+ ("N-MR30-close-by-non-owner-while-owner-present", R1, "MR30", 0, {"by": "mr2"}, "GUARD", ST("case.status", "CLOSED")),
+])
+
+# =====================================================================================================================
+# Build: postCloseDuty on the revocation ops (rule 5), then write payload and SRCX.
+# =====================================================================================================================
+POST_CLOSE = {"MS16": "A revocation of a release authorisation must be recorded whenever the patient makes it, also after the contact closed, so no later contact or retrieval relies on it.",
+              "MR16": "A revocation of a release authorisation must be recorded whenever the patient makes it, also after the case closed, so no later case or retrieval relies on it."}
+_build = kwm_build.build_record
+
+
+def build_record(D, spec):
+    rec, f = _build(D, spec)
+    for o in rec["depth"]["operations"]:
+        if o["id"] in POST_CLOSE:
+            o["postCloseDuty"] = {"reason": POST_CLOSE[o["id"]]}
+    if spec is MR:
+        rec["depth"]["corpusWaivers"] = [{"class": "consent-withdrawal", "op": "MR12", "kl": "KL-MR-2", "reason": (
+            "care-team access for the patient's own treatment does not rest on the release authorisation; a revoked authorisation still "
+            "blocks MR12 access for any clinician who is not on the care team")}]
+    return rec, f
+
+
+def write(D, out, ts):
+    recs, facts = [], []
+    for s in (MS, MR):
+        r, f = build_record(D, s)
+        recs.append(r); facts.append(f)
+    payload = {"schema": "peopleworks.atlas.dossier-batch.v2-depth", "batchId": BATCH, "workerName": "Claude", "timestampUtc": ts,
+               "stage": "DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW",
+               "authority": "LC-D14, LC-D15, LC-D16; LC-D26 split of retired CL-ONET-20261209-D101-r7; LC-D31c core first version; pilot scope CL-PILOT-DEPTH-PRIORITY-20261208-r1",
+               "parentReceiptSha256": None, "exactIdList": [r["occupationId"] for r in recs],
+               "sourceComponentHashesVerified": {"db_31_0_csv.zip": kwm_build.ARCH},
+               "truthBoundaries": "Source-backed: tasks, ratings, DWAs, skills, knowledge, software. PROPOSED: journey, operations, states, scenarios, records, measures, automation levels.",
+               "records": recs}
+    s = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+    open(out, "w").write(s)
+    sx = {"schema": "peopleworks.atlas.source-extract.v2", "extractOf": BATCH, "occupations": {}}
+    for f in facts:
+        tmp = out + ".tmp"
+        f.srcx(BATCH, tmp)
+        sx["occupations"][f.c] = json.load(open(tmp))
+        os.remove(tmp)
+    so = re.sub(r"-(r\d+)\.json$", r"-SRCX-\1.json", out)
+    assert so != out
+    t = json.dumps(sx, indent=1, ensure_ascii=False) + "\n"
+    open(so, "w").write(t)
+    return so, hashlib.sha256(s.encode()).hexdigest(), hashlib.sha256(t.encode()).hexdigest()
+
+
+if __name__ == "__main__":
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(write(sys.argv[1], sys.argv[2], ts), ts)
