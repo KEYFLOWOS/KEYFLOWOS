@@ -36,7 +36,7 @@ Absorbed from `LIB-00265` (`DEPLOYMENT.md`, 14,805 B) and `LIB-00428` (`docs/DEP
   - Post-deploy smoke: verify `web.healthz` (`"apiReachable":true`) and `api.readyz` (`"ok":true`), confirm container stability (`docker compose ps`), check error logs.
   - Rollback: re-run deploy workflow against the last known-good `<40-hex-sha>` (with explicit caution that destructive DB schema changes are not automatically reversed by code rollback — restore DB backup first if migration was irreversible) (`LIB-00428`).
 
-### Production Scheduler Kill-Switch Hazard `[IMPLEMENTED]` / `[LC]` (`LIB-00428`)
+### Production Scheduler Kill-Switch Hazard `[IMPLEMENTED]` (`LIB-00428`)
 - **Standing ban on global kill switches:** **NEVER** set `DISABLE_SCHEDULERS=1` or `KF_DISABLE_SCHEDULERS=1` in production — those global switches disable revenue- and customer-critical jobs including **invoice overdue processing, booking reminders, recurring invoices, and recurring expenses** (`LIB-00428`).
 - **Approved narrow scheduler kill switches (`LIB-00428`):** When isolating non-critical background load, toggle only the five narrow flags:
   1. `KEY_CRONS_DISABLED=1`
@@ -103,7 +103,7 @@ Absorbed from `LIB-01127` (`docs/ops/SLO.md`, 2,732 B).
 
 Absorbed from `LIB-00465` (`docs/TESTING.md`, 8,281 B).
 
-### Zero-Flake & Zero-Skip Discipline `[IMPLEMENTED]` / `[LC]` (`LIB-00465`)
+### Zero-Flake & Zero-Skip Discipline `[IMPLEMENTED]` (`LIB-00465`)
 - **No flaky test quarantine:** Flaky tests are treated as real defects and fixed or isolated immediately; there is no accepted "flaky quarantine" list (`LIB-00465`).
 - **Randomized execution order:** Test runner enforces `sequence.shuffle: true` to expose hidden cross-test state coupling (`LIB-00465`).
 - **`0 skipped` mandatory gate:** Skipping tests silently in CI or proof suites is prohibited (`0 skipped` required for admission) (`LIB-00465`).

@@ -34,7 +34,7 @@ Absorbed from `LIB-00269` (`KEYFLOW_BLUEPRINT.md`, 130,282 B — the original Ma
 
 ## C03.2 Universal Business Organism, Manual Parity & Interface Grammar (`LIB-00437`)
 
-### Four-Layer Organ Completeness & Non-Negotiable Rules `[LC]` / `[IMPLEMENTED]` (`LIB-00437`)
+### Four-Layer Organ Completeness & Non-Negotiable Rules `[IMPLEMENTED]` (`LIB-00437`)
 - **Universal Business Organism (28-section completeness checklist):** An organ is complete only when four layers exist and agree: (1) tenant-scoped **Data** (`businessId`), (2) tenant-scoped **Service** logic, (3) full **Manual UI**, and (4) governed **KEY tools** with `ToolRisk` + CI-enforced `manualEquivalentRoute` (`check-tool-routes.ts`) (`LIB-00437`).
 - **Manual parity law:** **"KEY is optional, never mandatory."** Users can execute every business verb manually without AI (`LIB-00437`).
 - **Reflex test:** `signal -> classified -> owner assigned -> evidence gathered -> decision -> action -> result measured -> knowledge retained` (`LIB-00437`).
