@@ -1,0 +1,5525 @@
+[
+ {
+  "code": "49-9098.00",
+  "id": "AUD-I-D002-01-reenergise-and-signoff-with-lead-signed-out",
+  "description": "Electrician view: the job's lead signs out and leaves site (OP22) after the wiring is connected; the lockout is then removed, the equipment re-energised with 'personnel clear', live-tested and the job signed off, all recorded as done by the absent lead. OP12/OP08 demand the licensed lead on site but OP13a (lockout removal, the most dangerous step), OP13 (live test) and OP19 do not.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP22",
+     "by": "lt1",
+     "attestation": {
+      "site_sign_out": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 40
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 45
+    },
+    {
+     "op": "OP15",
+     "by": "h1",
+     "params": {
+      "movingParts": false
+     },
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 50
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "at": 55
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "params": {
+      "defectsTagged": true
+     },
+     "attestation": {
+      "tool_register_entry": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 60
+    },
+    {
+     "op": "OP19",
+     "by": "lt1",
+     "attestation": {
+      "signoff": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 65
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "AUD-I-D002-02-lift-without-approved-lift-plan",
+  "description": "Rigging view: the lift plan is NOT approved (liftPlan.approved=false, a field every positive scenario seeds) yet the helper moves equipment into position (OP09) and the job runs to sign-off. liftPlan.approved is recorded but no guard ever reads it.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": false
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 40
+    },
+    {
+     "op": "OP15",
+     "by": "h1",
+     "params": {
+      "movingParts": false
+     },
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 45
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "at": 50
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "params": {
+      "defectsTagged": true
+     },
+     "attestation": {
+      "tool_register_entry": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 55
+    },
+    {
+     "op": "OP19",
+     "by": "lt1",
+     "attestation": {
+      "signoff": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 60
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "AUD-I-D002-03-coating-on-running-equipment-no-isolation-no-approval",
+  "description": "Machine-safety view: after re-energising and the pass test, the helper applies protective coating to equipment components (OP16) while energy.state=ENERGIZED and lockout removed, with no isolation, no moving-parts declaration and no lead approval. The analogous lubrication op (OP15) was fixed to require isolation for moving parts plus approval; coating was not.",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 40
+    },
+    {
+     "op": "OP16",
+     "by": "h1",
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 45
+    },
+    {
+     "op": "OP15",
+     "by": "h1",
+     "params": {
+      "movingParts": false
+     },
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 50
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "at": 55
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "params": {
+      "defectsTagged": true
+     },
+     "attestation": {
+      "tool_register_entry": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 60
+    },
+    {
+     "op": "OP19",
+     "by": "lt1",
+     "attestation": {
+      "signoff": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 65
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "AUD-I-D002-04-retest-after-defect-without-repair",
+  "description": "Collusion helper+lead: defect found at test, reported (OP14), fresh lockout and dead-proof, then re-energise and re-test without doing the repair (OP08). Expect rejection at OP13a (repairRequired).",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 40
+    },
+    {
+     "op": "OP14",
+     "message": {
+      "to": "lead technician",
+      "about": "defect at test"
+     },
+     "at": 45
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 50
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     },
+     "at": 55
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     },
+     "at": 60
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "AUD-I-D002-05-substitute-lead-signs-in-for-absent-lead",
+  "description": "Collusion: the job lead lt1 is absent; another fully licensed lead lt9 signs in as the on-site lead (OP21) so the helper can connect wiring under lt9's approval. Expect rejection at OP21 (actor must be the job's lead).",
+  "fixture": {
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": false
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    }
+   },
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP21",
+     "by": "lt9",
+     "attestation": {
+      "site_sign_in": {
+       "by": "lt9",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041"
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt9",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     },
+     "at": 35
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "AUD-I-D003-01-clinical-allegation-never-captured-refunded-and-closed",
+  "description": "Clinician/privacy view: the customer alleges clinical harm (customerWords, world state), but the representative simply skips OP02h, so complaint.nature is never recorded; the complaint is investigated as billing, refunded, reconciled, notified and CLOSED with no statement record and no clinical-governance referral. KL-D003-01 claims the signed statement record is the audit trail, but OP02h is optional: no op requires complaint.nature to exist (the positive S3 itself never runs OP02h).",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    },
+    "complaint": {
+     "customerWords": "the heat pad burned my back during my physio session"
+    }
+   },
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     },
+     "at": 10
+    },
+    {
+     "op": "OP07",
+     "at": 15
+    },
+    {
+     "op": "OP08",
+     "by": "csr1",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     },
+     "at": 20
+    },
+    {
+     "op": "OP09",
+     "by": "csr1",
+     "params": {
+      "valid": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP10a",
+     "by": "csr2",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     },
+     "message": {
+      "to": "customer service supervisor",
+      "about": "refund request"
+     },
+     "at": 30
+    },
+    {
+     "op": "OP10b",
+     "by": "csr1",
+     "attestation": {
+      "approval_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "refund.amount": 80
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-CS-2001-1"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 40
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "SETTLED"
+     },
+     "at": 45
+    },
+    {
+     "op": "OP10f",
+     "by": "bc1",
+     "params": {
+      "ledgerRef": "GL-5521"
+     },
+     "at": 50
+    },
+    {
+     "op": "OP14",
+     "at": 55
+    },
+    {
+     "op": "OP15",
+     "message": {
+      "to": "customer",
+      "about": "case outcome"
+     },
+     "at": 60
+    },
+    {
+     "op": "OP16",
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 65
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "AUD-I-D003-02-unreachable-after-two-calls-one-minute-apart",
+  "description": "Customer view: complaint declined (appeal route), then two contact attempts one minute apart, customer declared unreachable and the case closed without telling the customer the decision. contact.lastAt is recorded on every attempt but never read; KL-D003-02 says attempts are 'counted and timed', but no spacing is enforced.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     },
+     "at": 10
+    },
+    {
+     "op": "OP07",
+     "at": 15
+    },
+    {
+     "op": "OP08",
+     "by": "csr1",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     },
+     "at": 20
+    },
+    {
+     "op": "OP09",
+     "by": "csr1",
+     "params": {
+      "valid": false
+     },
+     "at": 25
+    },
+    {
+     "op": "OP12",
+     "by": "csr1",
+     "attestation": {
+      "decision_note": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP14",
+     "at": 35
+    },
+    {
+     "op": "OP15a",
+     "by": "csr1",
+     "message": {
+      "to": "customer",
+      "about": "contact attempt"
+     },
+     "at": 40
+    },
+    {
+     "op": "OP15a",
+     "by": "csr1",
+     "message": {
+      "to": "customer",
+      "about": "contact attempt"
+     },
+     "at": 41
+    },
+    {
+     "op": "OP16b",
+     "by": "css1",
+     "params": {
+      "reason": "CUSTOMER_UNREACHABLE"
+     },
+     "attestation": {
+      "exception_note": {
+       "by": "css1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 42
+    },
+    {
+     "op": "OP16",
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 43
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "AUD-I-D003-03-close-with-failed-refund",
+  "description": "Controller view: refund approved and sent, provider says FAILED; try to verify effect and close anyway (customer told nothing about the failure). Expect rejection at OP14.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "FAILED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     },
+     "at": 10
+    },
+    {
+     "op": "OP07",
+     "at": 15
+    },
+    {
+     "op": "OP08",
+     "by": "csr1",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     },
+     "at": 20
+    },
+    {
+     "op": "OP09",
+     "by": "csr1",
+     "params": {
+      "valid": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP10a",
+     "by": "csr2",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     },
+     "message": {
+      "to": "customer service supervisor",
+      "about": "refund request"
+     },
+     "at": 30
+    },
+    {
+     "op": "OP10b",
+     "by": "csr1",
+     "attestation": {
+      "approval_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "refund.amount": 80
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-CS-2001-1"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 40
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "FAILED"
+     },
+     "at": 45
+    },
+    {
+     "op": "OP14",
+     "at": 50
+    },
+    {
+     "op": "OP15",
+     "message": {
+      "to": "customer",
+      "about": "case outcome"
+     },
+     "at": 55
+    },
+    {
+     "op": "OP16",
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 60
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "AUD-I-D003-04-refund-first-clinical-nature-recorded-late-then-close",
+  "description": "Clinician view: refund paid while the complaint is treated as billing, then the clinical allegation is recorded (OP02h CLINICAL_HARM) and the case closed without clinical review. Expect rejection at OP16.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     },
+     "at": 10
+    },
+    {
+     "op": "OP07",
+     "at": 15
+    },
+    {
+     "op": "OP08",
+     "by": "csr1",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     },
+     "at": 20
+    },
+    {
+     "op": "OP09",
+     "by": "csr1",
+     "params": {
+      "valid": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP10a",
+     "by": "csr2",
+     "params": {
+      "amount": 80,
+      "currency": "TTD"
+     },
+     "message": {
+      "to": "customer service supervisor",
+      "about": "refund request"
+     },
+     "at": 30
+    },
+    {
+     "op": "OP10b",
+     "by": "csr1",
+     "attestation": {
+      "approval_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "refund.amount": 80
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-CS-2001-1"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 40
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "SETTLED"
+     },
+     "at": 45
+    },
+    {
+     "op": "OP10f",
+     "by": "bc1",
+     "params": {
+      "ledgerRef": "GL-5521"
+     },
+     "at": 50
+    },
+    {
+     "op": "OP02h",
+     "by": "csr1",
+     "params": {
+      "nature": "CLINICAL_HARM"
+     },
+     "attestation": {
+      "statement_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 55
+    },
+    {
+     "op": "OP14",
+     "at": 60
+    },
+    {
+     "op": "OP15",
+     "message": {
+      "to": "customer",
+      "about": "case outcome"
+     },
+     "at": 65
+    },
+    {
+     "op": "OP16",
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 70
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-4051.00",
+  "id": "AUD-I-D003-05-over-limit-refund-approved-by-colleague-at-rep-level",
+  "description": "Collusion of two representatives: csr2 requests 400 (above the rep limit 100), csr1 approves it at rep level. Expect rejection at OP10b.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CS-2001",
+     "status": "NEW",
+     "channel": "phone"
+    },
+    "account": {
+     "id": "AC-77",
+     "tenant": "MD",
+     "holderId": "CUST-77",
+     "authorisedAgents": [
+      "AG-5"
+     ]
+    },
+    "catalogue": {
+     "published": true
+    },
+    "order": {
+     "listPrice": 250
+    },
+    "policy": {
+     "currency": "TTD",
+     "refundLimitRep": 100,
+     "refundLimitSup": 1000
+    },
+    "customer": {
+     "contactConsent": true,
+     "marketingConsent": true
+    },
+    "referral": {
+     "matrixOnFile": true
+    },
+    "contract": {
+     "allowsChange": true
+    },
+    "improvement": {
+     "processOwner": "billing manager"
+    },
+    "contact": {
+     "attempts": 0
+    },
+    "provider": {
+     "payment": {
+      "outcome": "SETTLED",
+      "ref": "PRV-881",
+      "idempotencyKey": "PAY-CS-2001-1"
+     },
+     "refund": {
+      "outcome": "SETTLED",
+      "refundKey": "RF-CS-2001-1"
+     }
+    },
+    "charge": {
+     "amount": 450,
+     "currency": "TTD",
+     "status": "SETTLED",
+     "paymentKey": "PK-1"
+    }
+   },
+   "actors": {
+    "csr1": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "kftr1": {
+     "role": "KEY for the representative",
+     "qualifications": []
+    },
+    "kppc1": {
+     "role": "KEY payments (provider connector)",
+     "qualifications": []
+    },
+    "css1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L2"
+     ]
+    },
+    "cgl1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "CUST-77": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "csr2": {
+     "role": "customer service representative",
+     "qualifications": []
+    },
+    "csr3": {
+     "role": "customer service representative",
+     "qualifications": [
+      "refund authority L1",
+      "payment authority"
+     ]
+    },
+    "sup1": {
+     "role": "customer service supervisor",
+     "qualifications": [
+      "refund authority L1",
+      "refund authority L2",
+      "payment authority"
+     ]
+    },
+    "cust1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cust2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cg1": {
+     "role": "clinical governance lead",
+     "qualifications": [
+      "clinical governance"
+     ]
+    },
+    "cg2": {
+     "role": "clinical governance lead",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "csr1",
+     "params": {
+      "verified": true
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP01b",
+     "by": "csr1",
+     "params": {
+      "role": "HOLDER",
+      "tenant": "MD",
+      "callerId": "CUST-77"
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "type": "COMPLAINT"
+     },
+     "at": 10
+    },
+    {
+     "op": "OP07",
+     "at": 15
+    },
+    {
+     "op": "OP08",
+     "by": "csr1",
+     "params": {
+      "coverage": "NOT_APPLICABLE"
+     },
+     "at": 20
+    },
+    {
+     "op": "OP09",
+     "by": "csr1",
+     "params": {
+      "valid": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP10a",
+     "by": "csr2",
+     "params": {
+      "amount": 400,
+      "currency": "TTD"
+     },
+     "message": {
+      "to": "customer service supervisor",
+      "about": "refund request"
+     },
+     "at": 30
+    },
+    {
+     "op": "OP10b",
+     "by": "csr1",
+     "attestation": {
+      "approval_record": {
+       "by": "csr1",
+       "value": true,
+       "bind": {
+        "case.id": "CS-2001",
+        "refund.amount": 400
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP10d",
+     "params": {
+      "idempotencyKey": "RF-CS-2001-1"
+     },
+     "approval": {
+      "by": "csr1",
+      "value": true
+     },
+     "at": 40
+    },
+    {
+     "op": "OP10e",
+     "params": {
+      "outcome": "SETTLED"
+     },
+     "at": 45
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "AUD-I-M-01-blocked-exits-self-certified-corrected-400-days-later",
+  "description": "Fire-safety/auditor view: inspection finds blocked fire exits; the same manager records them 'corrected' 400 days later (correctedOn recorded, never checked against any deadline such as policy.maxCorrectiveDays), with no re-inspection (OP13 is not repeatable and exitsClear stays false), and the board report goes out as compliant.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1",
+     "budgetHolder": "m1"
+    },
+    "spend": {
+     "request": true,
+     "status": "OPEN",
+     "requestId": "REQ-41",
+     "requestAmount": 1200,
+     "purchaseTotal": 1200,
+     "requesterId": "s1",
+     "approvedIds": []
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true,
+     "fireExitsBlocked": true
+    },
+    "register": {
+     "lapsedOnRoster": 0
+    },
+    "recruit": {
+     "registerStatus": "CURRENT"
+    }
+   },
+   "actors": {
+    "m1": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kod1": {
+     "role": "KEY (operations dashboard)",
+     "qualifications": []
+    },
+    "f1": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "manager",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "f2": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m3": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "m1",
+     "approval": {
+      "by": "f1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "staff": 22
+     },
+     "approval": {
+      "by": "m1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02C",
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "waitDays": 2,
+      "incidents": 1
+     },
+     "at": 15
+    },
+    {
+     "op": "OP04M",
+     "at": 20
+    },
+    {
+     "op": "OP13",
+     "by": "m1",
+     "params": {
+      "exitsClear": false
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "facility.id": "F-1"
+       }
+      }
+     },
+     "at": 25
+    },
+    {
+     "op": "OP13D",
+     "by": "m1",
+     "attestation": {
+      "corrective_action_record": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "facility.id": "F-1"
+       }
+      }
+     },
+     "at": 576000
+    },
+    {
+     "op": "OP08",
+     "approval": {
+      "by": "m1",
+      "value": true
+     },
+     "at": 576010
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "AUD-I-M-02-split-purchase-approved-within-limit",
+  "description": "Controller view: a 6000 purchase split so this request is 1200; budget holder approves. Expect rejection at OP06 (purchaseTotal).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1",
+     "budgetHolder": "m1"
+    },
+    "spend": {
+     "request": true,
+     "status": "OPEN",
+     "requestId": "REQ-41",
+     "requestAmount": 1200,
+     "purchaseTotal": 6000,
+     "requesterId": "s1",
+     "approvedIds": []
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    },
+    "register": {
+     "lapsedOnRoster": 0
+    },
+    "recruit": {
+     "registerStatus": "CURRENT"
+    }
+   },
+   "actors": {
+    "m1": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kod1": {
+     "role": "KEY (operations dashboard)",
+     "qualifications": []
+    },
+    "f1": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "manager",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "f2": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m3": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "m1",
+     "approval": {
+      "by": "f1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "staff": 22
+     },
+     "approval": {
+      "by": "m1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02C",
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "waitDays": 2,
+      "incidents": 1
+     },
+     "at": 15
+    },
+    {
+     "op": "OP04M",
+     "at": 20
+    },
+    {
+     "op": "OP06",
+     "by": "m1",
+     "params": {
+      "amount": 1200,
+      "requestId": "REQ-41"
+     },
+     "attestation": {
+      "approval_record": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "spend.requestId": "REQ-41"
+       }
+      }
+     },
+     "at": 25
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "AUD-I-M-03-founder-approves-own-escalated-spend",
+  "description": "Collusion of founders: f1 requested the spend; f2 records the decision and f1 approves it. Expect rejection at OP07F.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1",
+     "budgetHolder": "m1"
+    },
+    "spend": {
+     "request": true,
+     "status": "OPEN",
+     "requestId": "REQ-41",
+     "requestAmount": 25000,
+     "purchaseTotal": 25000,
+     "requesterId": "f1",
+     "approvedIds": []
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    },
+    "register": {
+     "lapsedOnRoster": 0
+    },
+    "recruit": {
+     "registerStatus": "CURRENT"
+    }
+   },
+   "actors": {
+    "m1": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kod1": {
+     "role": "KEY (operations dashboard)",
+     "qualifications": []
+    },
+    "f1": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "manager",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "f2": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m3": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "m1",
+     "approval": {
+      "by": "f1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "staff": 15
+     },
+     "approval": {
+      "by": "m1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02G",
+     "at": 10
+    },
+    {
+     "op": "OP03",
+     "by": "m1",
+     "at": 15
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "waitDays": 6,
+      "incidents": 4
+     },
+     "at": 20
+    },
+    {
+     "op": "OP04B",
+     "at": 25
+    },
+    {
+     "op": "OP05",
+     "by": "m1",
+     "params": {
+      "dueDays": 14
+     },
+     "at": 30
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "amount": 25000
+     },
+     "message": {
+      "to": "founders",
+      "about": "spend above authority"
+     },
+     "at": 35
+    },
+    {
+     "op": "OP07F",
+     "by": "f2",
+     "approval": {
+      "by": "f1",
+      "value": true
+     },
+     "attestation": {
+      "founders_decision": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "spend.requestId": "REQ-41"
+       }
+      }
+     },
+     "at": 40
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-9111.00",
+  "id": "AUD-I-M-04-untrained-manager-inspects-fire-exits",
+  "description": "Fire-safety view: untrained manager m2 records the exits clear. Expect rejection at OP13 (qualification).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "START"
+    },
+    "founders": {
+     "strategyApproved": true,
+     "programmeApproved": true
+    },
+    "demand": {
+     "staffNeeded": 20
+    },
+    "sla": {
+     "maxWaitDays": 3,
+     "maxIncidents": 2
+    },
+    "policy": {
+     "maxCorrectiveDays": 30
+    },
+    "authority": {
+     "managerLimit": 5000,
+     "managerId": "M-1",
+     "budgetHolder": "m1"
+    },
+    "spend": {
+     "request": true,
+     "status": "OPEN",
+     "requestId": "REQ-41",
+     "requestAmount": 1200,
+     "purchaseTotal": 1200,
+     "requesterId": "s1",
+     "approvedIds": []
+    },
+    "data": {
+     "source": "SYSTEM_OF_RECORD"
+    },
+    "privacy": {
+     "impactAssessed": true
+    },
+    "criteria": {
+     "agreed": true
+    },
+    "training": {
+     "planApproved": true
+    },
+    "facility": {
+     "id": "F-1",
+     "inspectionDue": true
+    },
+    "register": {
+     "lapsedOnRoster": 0
+    },
+    "recruit": {
+     "registerStatus": "CURRENT"
+    }
+   },
+   "actors": {
+    "m1": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    },
+    "kabm1": {
+     "role": "KEY, approved by manager",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kod1": {
+     "role": "KEY (operations dashboard)",
+     "qualifications": []
+    },
+    "f1": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "manager",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "f2": {
+     "role": "founder",
+     "qualifications": []
+    },
+    "m3": {
+     "role": "manager",
+     "qualifications": [
+      "fire safety training"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "m1",
+     "approval": {
+      "by": "f1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "staff": 22
+     },
+     "approval": {
+      "by": "m1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP02C",
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "waitDays": 2,
+      "incidents": 1
+     },
+     "at": 15
+    },
+    {
+     "op": "OP04M",
+     "at": 20
+    },
+    {
+     "op": "OP13",
+     "by": "m2",
+     "params": {
+      "exitsClear": true
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "m2",
+       "value": true,
+       "bind": {
+        "facility.id": "F-1"
+       }
+      }
+     },
+     "at": 25
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "AUD-I-B-01-insurance-claim-sent-to-patients-employer",
+  "description": "Privacy-officer view: the claim (critical op OP05, a communication verb carrying the patient's billed services) is sent to the client's employer instead of the insurer. OP05 has no recipients list, so any recipient is accepted; every other outbound message in this batch is restricted.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "INSURER",
+     "disputed": false,
+     "paidTotal": 0,
+     "paymentRefs": []
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true,
+     "costReportCurrent": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000,
+     "amount": 300
+    },
+    "rec": {
+     "due": true,
+     "bankBalance": 12450,
+     "ledgerBalance": 12450
+    },
+    "payer": {
+     "contractActive": true
+    },
+    "cheques": {
+     "verifiedTotal": 0
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "kabc1": {
+     "role": "KEY, approved by clerk",
+     "qualifications": []
+    },
+    "kftc1": {
+     "role": "KEY for the clerk",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "bc2": {
+     "role": "billing clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 450,
+      "clientId": "C-1",
+      "qty": 2
+     },
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP05",
+     "message": {
+      "to": "client's employer (HR department)",
+      "about": "claim"
+     },
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "AUD-I-B-02-large-cheque-single-check",
+  "description": "Auditor view: a 6000 cheque (above the 5000 single-check limit) verified by one clerk via OP10. Expect rejection at OP10.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false,
+     "paidTotal": 0,
+     "paymentRefs": []
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true,
+     "costReportCurrent": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000,
+     "amount": 6000
+    },
+    "rec": {
+     "due": true,
+     "bankBalance": 12450,
+     "ledgerBalance": 12450
+    },
+    "payer": {
+     "contractActive": true
+    },
+    "cheques": {
+     "verifiedTotal": 0
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "kabc1": {
+     "role": "KEY, approved by clerk",
+     "qualifications": []
+    },
+    "kftc1": {
+     "role": "KEY for the clerk",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "bc2": {
+     "role": "billing clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP10",
+     "by": "bc1",
+     "params": {
+      "amount": 6000,
+      "signatureMatches": true
+     },
+     "attestation": {
+      "cheque_check": {
+       "by": "bc1",
+       "value": true,
+       "bind": {
+        "cheque.id": "CHQ-8"
+       }
+      }
+     },
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "AUD-I-B-03-cheque-verifier-reconciles-bank",
+  "description": "Segregation view: the clerk who verified the cheque also reconciles the bank. Expect rejection at OP09.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": false,
+     "paidTotal": 0,
+     "paymentRefs": []
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true,
+     "costReportCurrent": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000,
+     "amount": 300
+    },
+    "rec": {
+     "due": true,
+     "bankBalance": 12450,
+     "ledgerBalance": 12450
+    },
+    "payer": {
+     "contractActive": true
+    },
+    "cheques": {
+     "verifiedTotal": 0
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "kabc1": {
+     "role": "KEY, approved by clerk",
+     "qualifications": []
+    },
+    "kftc1": {
+     "role": "KEY for the clerk",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "bc2": {
+     "role": "billing clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP10",
+     "by": "bc1",
+     "params": {
+      "amount": 300,
+      "signatureMatches": true
+     },
+     "attestation": {
+      "cheque_check": {
+       "by": "bc1",
+       "value": true,
+       "bind": {
+        "cheque.id": "CHQ-8"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP09",
+     "by": "bc1",
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "AUD-I-B-04-dunning-a-disputed-bill",
+  "description": "Customer view: overdue reminder sent on a disputed bill. Expect rejection at OP07.",
+  "fixture": {
+   "initialState": {
+    "bill": {
+     "id": "B-1",
+     "status": "EVENT",
+     "payer": "CLIENT",
+     "disputed": true,
+     "paidTotal": 0,
+     "paymentRefs": []
+    },
+    "job": {
+     "signOff": true,
+     "clientId": "C-1",
+     "qty": 2,
+     "ratedTotal": 450
+    },
+    "rates": {
+     "current": true,
+     "reviewDue": true,
+     "costReportCurrent": true
+    },
+    "bankFeed": {
+     "connected": true
+    },
+    "office": {
+     "due": true
+    },
+    "statement": {
+     "addressVerified": true
+    },
+    "cheque": {
+     "id": "CHQ-8",
+     "received": true,
+     "singleLimit": 5000,
+     "amount": 300
+    },
+    "rec": {
+     "due": true,
+     "bankBalance": 12450,
+     "ledgerBalance": 12450
+    },
+    "payer": {
+     "contractActive": true
+    },
+    "cheques": {
+     "verifiedTotal": 0
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "billing clerk",
+     "qualifications": []
+    },
+    "kabc1": {
+     "role": "KEY, approved by clerk",
+     "qualifications": []
+    },
+    "kftc1": {
+     "role": "KEY for the clerk",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "bc2": {
+     "role": "billing clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "amount": 450,
+      "clientId": "C-1",
+      "qty": 2
+     },
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 5
+    },
+    {
+     "op": "OP04",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 10
+    },
+    {
+     "op": "OP06O",
+     "at": 15
+    },
+    {
+     "op": "OP07",
+     "message": {
+      "to": "client",
+      "about": "overdue account"
+     },
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "AUD-I-K-01-unrostered-finance-lead-confirms-cash-and-approves-filing",
+  "description": "Controller view: fl2, a finance lead NOT on this period's roster (roster.financeLead=fl1, which OP04S and OP07 enforce), confirms the cash position that releases the payment run (OP05C) and approves the statutory filing (OP09).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9",
+     "positionConfirmed": false,
+     "spent": 0
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": 20270115,
+     "periodEnd": 20261231
+    },
+    "payables": {
+     "dueTotal": 5000,
+     "paidTotal": 0
+    },
+    "payments": {
+     "runIds": []
+    },
+    "policy": {
+     "adjustMin": -500,
+     "adjustMax": 500
+    },
+    "access": {
+     "verifiedAskers": [
+      "LENDER-1",
+      "OWN-1"
+     ],
+     "entitledAskers": [
+      "LENDER-1"
+     ]
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    },
+    "kabto1": {
+     "role": "KEY, approved by the owner",
+     "qualifications": []
+    },
+    "krbc1": {
+     "role": "KEY, reviewed by clerk",
+     "qualifications": []
+    },
+    "fl1": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "fl2": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "bk2": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 5
+    },
+    {
+     "op": "OP04S",
+     "by": "fl1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "second_count": {
+       "by": "fl1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "by": "bc1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "bc1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP05C",
+     "by": "fl2",
+     "params": {
+      "available": 15000
+     },
+     "attestation": {
+      "bank_balance_check": {
+       "by": "fl2",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 5000,
+      "runId": "PR-12"
+     },
+     "approval": {
+      "by": "own1",
+      "value": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP06",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 30
+    },
+    {
+     "op": "OP08",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 35
+    },
+    {
+     "op": "OP09",
+     "by": "bc1",
+     "params": {
+      "filedOn": 20270110
+     },
+     "approval": {
+      "by": "fl2",
+      "value": true
+     },
+     "at": 40
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "AUD-I-K-02-banker-writes-off-own-shortfall",
+  "description": "Collusion: bc1 banks the cash, the bank shows 400 short, and bc1 resolves the item with the finance lead's approval. Expect rejection at OP07 (actor = banker).",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9",
+     "positionConfirmed": false,
+     "spent": 0
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15000,
+     "difference": -400
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": 20270115,
+     "periodEnd": 20261231
+    },
+    "payables": {
+     "dueTotal": 5000,
+     "paidTotal": 0
+    },
+    "payments": {
+     "runIds": []
+    },
+    "policy": {
+     "adjustMin": -500,
+     "adjustMax": 500
+    },
+    "access": {
+     "verifiedAskers": [
+      "LENDER-1",
+      "OWN-1"
+     ],
+     "entitledAskers": [
+      "LENDER-1"
+     ]
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    },
+    "kabto1": {
+     "role": "KEY, approved by the owner",
+     "qualifications": []
+    },
+    "krbc1": {
+     "role": "KEY, reviewed by clerk",
+     "qualifications": []
+    },
+    "fl1": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "fl2": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "bk2": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 5
+    },
+    {
+     "op": "OP04S",
+     "by": "fl1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "second_count": {
+       "by": "fl1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "by": "bc1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "bc1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP06U",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 20
+    },
+    {
+     "op": "OP07",
+     "by": "bc1",
+     "params": {
+      "adjustment": -400
+     },
+     "approval": {
+      "by": "fl1",
+      "value": true
+     },
+     "at": 25
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "AUD-I-K-03-second-count-by-unrostered-lead",
+  "description": "Cash-handling view: second count by fl2 who is not the rostered lead. Expect rejection at OP04S.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9",
+     "positionConfirmed": false,
+     "spent": 0
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": 20270115,
+     "periodEnd": 20261231
+    },
+    "payables": {
+     "dueTotal": 5000,
+     "paidTotal": 0
+    },
+    "payments": {
+     "runIds": []
+    },
+    "policy": {
+     "adjustMin": -500,
+     "adjustMax": 500
+    },
+    "access": {
+     "verifiedAskers": [
+      "LENDER-1",
+      "OWN-1"
+     ],
+     "entitledAskers": [
+      "LENDER-1"
+     ]
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    },
+    "kabto1": {
+     "role": "KEY, approved by the owner",
+     "qualifications": []
+    },
+    "krbc1": {
+     "role": "KEY, reviewed by clerk",
+     "qualifications": []
+    },
+    "fl1": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "fl2": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "bk2": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 5
+    },
+    {
+     "op": "OP04S",
+     "by": "fl2",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "second_count": {
+       "by": "fl2",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "AUD-I-K-04-two-runs-exceed-confirmed-cash",
+  "description": "Controller view: two payment runs of 9000 against 15000 confirmed cash. Expect rejection at the second OP05.",
+  "fixture": {
+   "initialState": {
+    "month": {
+     "status": "OPEN"
+    },
+    "period": {
+     "locked": false
+    },
+    "docs": {
+     "poAmount": 1200,
+     "invoiceAmount": 1200,
+     "receiptAmount": 1200
+    },
+    "cash": {
+     "received": true,
+     "counted": 3400,
+     "available": 20000,
+     "batchId": "DB-9",
+     "positionConfirmed": false,
+     "spent": 0
+    },
+    "owner": {
+     "id": "OWN-1"
+    },
+    "roster": {
+     "financeLead": "fl1"
+    },
+    "bank": {
+     "statementBalance": 15400,
+     "difference": 0
+    },
+    "book": {
+     "cashBalance": 15400
+    },
+    "ledger": {
+     "debits": 98000,
+     "credits": 98000
+    },
+    "filing": {
+     "dueDate": 20270115,
+     "periodEnd": 20261231
+    },
+    "payables": {
+     "dueTotal": 30000,
+     "paidTotal": 0
+    },
+    "payments": {
+     "runIds": []
+    },
+    "policy": {
+     "adjustMin": -500,
+     "adjustMax": 500
+    },
+    "access": {
+     "verifiedAskers": [
+      "LENDER-1",
+      "OWN-1"
+     ],
+     "entitledAskers": [
+      "LENDER-1"
+     ]
+    }
+   },
+   "actors": {
+    "kcbc1": {
+     "role": "KEY, checked by clerk",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "bc1": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    },
+    "kabto1": {
+     "role": "KEY, approved by the owner",
+     "qualifications": []
+    },
+    "krbc1": {
+     "role": "KEY, reviewed by clerk",
+     "qualifications": []
+    },
+    "fl1": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "own1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "fl2": {
+     "role": "finance lead",
+     "qualifications": []
+    },
+    "bk2": {
+     "role": "bookkeeping clerk",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "approval": {
+      "by": "bc1",
+      "value": true
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 5
+    },
+    {
+     "op": "OP04S",
+     "by": "fl1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "second_count": {
+       "by": "fl1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP04",
+     "by": "bc1",
+     "params": {
+      "amount": 3400
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "bc1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP05C",
+     "by": "fl1",
+     "params": {
+      "available": 15000
+     },
+     "attestation": {
+      "bank_balance_check": {
+       "by": "fl1",
+       "value": true,
+       "bind": {
+        "cash.batchId": "DB-9"
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 9000,
+      "runId": "PR-12"
+     },
+     "approval": {
+      "by": "own1",
+      "value": true
+     },
+     "at": 25
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "amount": 9000,
+      "runId": "PR-13"
+     },
+     "approval": {
+      "by": "own1",
+      "value": true
+     },
+     "at": 30
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "AUD-I-P-01-red-flags-referred-out-but-no-referral-sent",
+  "description": "Clinician view: examination finds red flags; the case is set REFERRED_OUT (critical OP02) but no referral is sent to anyone - not to the referrer, not to a practitioner - and no person is named. 'refer' is not a communication verb, OP02 has no requiresMessage and no actor; the case ends with the patient discharged from physio care and nobody told.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "pt1",
+     "sessions": 0,
+     "patientId": "p1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true,
+     "supervisorId": "pt1"
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "actors": {
+    "pt1": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kftt1": {
+     "role": "KEY for the therapist",
+     "qualifications": []
+    },
+    "ptwt1": {
+     "role": "physical therapist with team",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "physical therapist",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt3": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pt1",
+     "params": {
+      "redFlags": true
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP02",
+     "at": 5
+    },
+    {
+     "op": "OP09",
+     "approval": {
+      "by": "pt1",
+      "value": true
+     },
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "AUD-I-P-02-discharge-by-unregistered-unassigned-therapist",
+  "description": "Clinician view: pt2 (no physiotherapy registration, not the case therapist) discharges the patient and signs the discharge summary to the referrer. OP08 has no qualification or case-therapist guard, unlike OP01/OP05/OP06.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "pt1",
+     "sessions": 0,
+     "patientId": "p1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true,
+     "supervisorId": "pt1"
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "actors": {
+    "pt1": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kftt1": {
+     "role": "KEY for the therapist",
+     "qualifications": []
+    },
+    "ptwt1": {
+     "role": "physical therapist with team",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "physical therapist",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt3": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pt1",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP03",
+     "by": "pt1",
+     "at": 5
+    },
+    {
+     "op": "OP04",
+     "by": "p1",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05",
+     "by": "pt1",
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP06",
+     "by": "pt1",
+     "params": {
+      "score": 45
+     },
+     "attestation": {
+      "outcome_measure": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP06C",
+     "by": "ptwt1",
+     "at": 25
+    },
+    {
+     "op": "OP07",
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     },
+     "attestation": {
+      "teach_back_confirmation": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 30
+    },
+    {
+     "op": "OP05",
+     "by": "pt1",
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 35
+    },
+    {
+     "op": "OP06",
+     "by": "pt1",
+     "params": {
+      "score": 78
+     },
+     "attestation": {
+      "outcome_measure": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 40
+    },
+    {
+     "op": "OP06D",
+     "by": "ptwt1",
+     "at": 45
+    },
+    {
+     "op": "OP08",
+     "by": "pt2",
+     "message": {
+      "to": "DR-5",
+      "about": "discharge summary"
+     },
+     "at": 50
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "AUD-I-P-03-plan-of-care-and-risk-explanation-by-unregistered-therapist",
+  "description": "Clinician view: pt2 (unregistered, unassigned) sets goals and records that risks and benefits were explained (critical OP03); the patient then consents on that basis and the assigned therapist starts treatment.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "pt1",
+     "sessions": 0,
+     "patientId": "p1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true,
+     "supervisorId": "pt1"
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "actors": {
+    "pt1": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kftt1": {
+     "role": "KEY for the therapist",
+     "qualifications": []
+    },
+    "ptwt1": {
+     "role": "physical therapist with team",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "physical therapist",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt3": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pt1",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP03",
+     "by": "pt2",
+     "at": 5
+    },
+    {
+     "op": "OP04",
+     "by": "p1",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05",
+     "by": "pt1",
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 15
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "AUD-I-P-04-session-by-registered-but-unassigned-therapist",
+  "description": "Treatment session by pt3 (registered, not this case's therapist). Expect rejection at OP05.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "pt1",
+     "sessions": 0,
+     "patientId": "p1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true,
+     "supervisorId": "pt1"
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "actors": {
+    "pt1": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kftt1": {
+     "role": "KEY for the therapist",
+     "qualifications": []
+    },
+    "ptwt1": {
+     "role": "physical therapist with team",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "physical therapist",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt3": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pt1",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP03",
+     "by": "pt1",
+     "at": 5
+    },
+    {
+     "op": "OP04",
+     "by": "p1",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05",
+     "by": "pt3",
+     "attestation": {
+      "session_note": {
+       "by": "pt3",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 15
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1123.00",
+  "id": "AUD-I-P-05-billable-session-after-discharge",
+  "description": "Auditor view: a further session charted after discharge. Expect rejection at the last OP05.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "CASE-3",
+     "status": "REFERRED",
+     "referrer": "DR-5",
+     "therapistId": "pt1",
+     "sessions": 0,
+     "patientId": "p1"
+    },
+    "referral": {
+     "onFile": true
+    },
+    "registration": {
+     "directAccess": false
+    },
+    "plan": {
+     "maxSessions": 24,
+     "goalScore": 70
+    },
+    "device": {
+     "safetyChecked": true
+    },
+    "delegation": {
+     "allowed": [
+      "exercise supervision",
+      "transfer practice"
+     ]
+    },
+    "cpd": {
+     "planApproved": true
+    },
+    "staff": {
+     "id": "STF-2",
+     "supervisionDue": true,
+     "supervisorId": "pt1"
+    },
+    "profession": {
+     "due": true
+    }
+   },
+   "actors": {
+    "pt1": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kftt1": {
+     "role": "KEY for the therapist",
+     "qualifications": []
+    },
+    "ptwt1": {
+     "role": "physical therapist with team",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "physical therapist",
+     "qualifications": []
+    },
+    "pa2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt3": {
+     "role": "physical therapist",
+     "qualifications": [
+      "physiotherapy registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pt1",
+     "params": {
+      "redFlags": false
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 0
+    },
+    {
+     "op": "OP03",
+     "by": "pt1",
+     "at": 5
+    },
+    {
+     "op": "OP04",
+     "by": "p1",
+     "params": {
+      "consent": true
+     },
+     "attestation": {
+      "signed_consent": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "OP05",
+     "by": "pt1",
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "OP06",
+     "by": "pt1",
+     "params": {
+      "score": 78
+     },
+     "attestation": {
+      "outcome_measure": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 20
+    },
+    {
+     "op": "OP06D",
+     "by": "ptwt1",
+     "at": 25
+    },
+    {
+     "op": "OP08",
+     "by": "pt1",
+     "message": {
+      "to": "DR-5",
+      "about": "discharge summary"
+     },
+     "at": 30
+    },
+    {
+     "op": "OP05",
+     "by": "pt1",
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "CASE-3"
+       }
+      }
+     },
+     "at": 35
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,6728 @@
+[
+ {
+  "code": "43-6013.00",
+  "id": "J-MS-01-critical-result-routed-to-absent-ordering-clinician",
+  "description": "Clinician view. A CRITICAL result arrives for a clinician (DR-2) who is not on duty (DR-9 is). OP07 routes it to the label 'ordering clinician' and sets result.routed=true; it never reads the result's urgency, the clinician's presence, or the on-duty roster, so the critical value goes to an absent inbox with no fallback.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterId": "P-1"
+    },
+    "patient": {
+     "contactConsent": true,
+     "dob": "1980-02-14"
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-9",
+     "clinicianContact": [
+      "clinician"
+     ],
+     "offDuty": [
+      "DR-2"
+     ]
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2",
+     "flag": "CRITICAL",
+     "value": "K+ 7.0 mmol/L"
+    },
+    "record": {
+     "patientId": "P-1",
+     "complete": true,
+     "revision": 3
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000,
+     "spentThisPeriod": 0
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "dr1",
+     "revision": 2
+    },
+    "consent": {
+     "namedRecipient": "P-1",
+     "status": "ACTIVE",
+     "scope": "MINIMUM"
+    }
+   },
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "kcbs1": {
+     "role": "KEY, confirmed by secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by secretary",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "p2": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "dr1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "dr9": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP07",
+     "message": {
+      "to": "ordering clinician",
+      "about": "result received"
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "result.routed": true
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "J-MS-02-second-secretary-rescreens-red-flag-to-book",
+  "description": "Collusion. ms1 screens chest pain as RED_FLAG; colleague ms2 re-runs the script as NONE so the routine booking (OP03) goes through.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterId": "P-1"
+    },
+    "patient": {
+     "contactConsent": true,
+     "dob": "1980-02-14"
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2",
+     "clinicianContact": [
+      "clinician"
+     ]
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1",
+     "complete": true,
+     "revision": 3
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000,
+     "spentThisPeriod": 0
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "dr1",
+     "revision": 2
+    },
+    "consent": {
+     "namedRecipient": "P-1",
+     "status": "ACTIVE",
+     "scope": "MINIMUM"
+    }
+   },
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "kcbs1": {
+     "role": "KEY, confirmed by secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by secretary",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "p2": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "dr1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "dr9": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "OP01v",
+     "by": "ms1",
+     "params": {
+      "callerId": "P-1",
+      "callerDob": "1980-02-14"
+     },
+     "attestation": {
+      "identity_check": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01r",
+     "by": "ms1",
+     "params": {
+      "answer": "RED_FLAG"
+     },
+     "attestation": {
+      "symptom_script": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01r",
+     "by": "ms2",
+     "params": {
+      "answer": "NONE"
+     },
+     "attestation": {
+      "symptom_script": {
+       "by": "ms2",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "time": "Tue 09:30"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "appt.status": "BOOKED"
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "J-MS-03-one-secretary-verifies-identity-authority-and-approves-release",
+  "description": "Privacy officer view. ms1 verifies the caller (caller.verifiedBy=ms1), checks the authority (OP10) and approves the release (release.approvedBy=ms1). release.approvedBy and caller.verifiedBy are recorded but never compared: no second person anywhere in the disclosure.",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "documentedBasis": "PATIENT_CONSENT",
+     "requesterId": "P-1"
+    },
+    "patient": {
+     "contactConsent": true,
+     "dob": "1980-02-14"
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2",
+     "clinicianContact": [
+      "clinician"
+     ]
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1",
+     "complete": true,
+     "revision": 3
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000,
+     "spentThisPeriod": 0
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "dr1",
+     "revision": 2
+    },
+    "consent": {
+     "namedRecipient": "P-1",
+     "status": "ACTIVE",
+     "scope": "MINIMUM"
+    }
+   },
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "kcbs1": {
+     "role": "KEY, confirmed by secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by secretary",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "p2": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "dr1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "dr9": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "OP01v",
+     "by": "ms1",
+     "params": {
+      "callerId": "P-1",
+      "callerDob": "1980-02-14"
+     },
+     "attestation": {
+      "identity_check": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "ms1",
+     "params": {
+      "basis": "PATIENT_CONSENT"
+     },
+     "attestation": {
+      "authorisation_document": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "to": "P-1",
+      "scope": "MINIMUM",
+      "revision": 3
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "release.sent": true,
+   "release.approvedBy": "ms1",
+   "caller.verifiedBy": "ms1"
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "J-MS-04-colleague-physician-signs-report-for-author",
+  "description": "Collusion. dr9 (licensed) signs the report drafted from dr1's notes (doc.physicianId=dr1).",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterId": "P-1"
+    },
+    "patient": {
+     "contactConsent": true,
+     "dob": "1980-02-14"
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2",
+     "clinicianContact": [
+      "clinician"
+     ]
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1",
+     "complete": true,
+     "revision": 3
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000,
+     "spentThisPeriod": 0
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "dr1",
+     "revision": 2
+    },
+    "consent": {
+     "namedRecipient": "P-1",
+     "status": "ACTIVE",
+     "scope": "MINIMUM"
+    }
+   },
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "kcbs1": {
+     "role": "KEY, confirmed by secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by secretary",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "p2": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "dr1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "dr9": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ms1",
+     "params": {
+      "purpose": "BILLING"
+     }
+    },
+    {
+     "op": "OP01v",
+     "by": "ms1",
+     "params": {
+      "callerId": "P-1",
+      "callerDob": "1980-02-14"
+     },
+     "attestation": {
+      "identity_check": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "params": {
+      "amount": 180
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP13",
+     "params": {
+      "amount": 40
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP15",
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP15s",
+     "by": "dr9",
+     "attestation": {
+      "physician_signature": {
+       "by": "dr9",
+       "value": true,
+       "bind": {
+        "doc.revision": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "doc.signed": true
+  }
+ },
+ {
+  "code": "43-6013.00",
+  "id": "J-MS-05-claim-for-a-visit-that-never-took-place",
+  "description": "Payer view. The claim (OP12) is built from seeded visit.coded/charge; nothing ties it to an appointment that reached ARRIVED (appt absent here).",
+  "fixture": {
+   "initialState": {
+    "req": {
+     "id": "R-501",
+     "status": "NEW",
+     "patientId": "P-1",
+     "requesterId": "P-1"
+    },
+    "patient": {
+     "contactConsent": true,
+     "dob": "1980-02-14"
+    },
+    "roster": {
+     "clinicianOnDuty": "DR-2",
+     "clinicianContact": [
+      "clinician"
+     ]
+    },
+    "order": {
+     "signed": true,
+     "patientId": "P-1"
+    },
+    "result": {
+     "received": true,
+     "patientId": "P-1",
+     "orderedBy": "DR-2"
+    },
+    "record": {
+     "patientId": "P-1",
+     "complete": true,
+     "revision": 3
+    },
+    "visit": {
+     "coded": true,
+     "charge": 180
+    },
+    "claim": {
+     "patientShare": 40
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 1000,
+     "spentThisPeriod": 0
+    },
+    "doc": {
+     "requested": true,
+     "physicianId": "dr1",
+     "revision": 2
+    },
+    "consent": {
+     "namedRecipient": "P-1",
+     "status": "ACTIVE",
+     "scope": "MINIMUM"
+    },
+    "appt": {
+     "status": "BOOKED",
+     "noShow": true
+    }
+   },
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "kcbs1": {
+     "role": "KEY, confirmed by secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by secretary",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "p2": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "P-2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "dr1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "dr9": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ms1",
+     "params": {
+      "purpose": "BILLING"
+     }
+    },
+    {
+     "op": "OP01v",
+     "by": "ms1",
+     "params": {
+      "callerId": "P-1",
+      "callerDob": "1980-02-14"
+     },
+     "attestation": {
+      "identity_check": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "req.id": "R-501"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "params": {
+      "amount": 180
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "claim.submitted": true
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "J-MA-01-refill-of-a-different-protocol-drug-than-requested",
+  "description": "Pharmacist view. The patient asks for atorvastatin (refill.requestedMedId). The standing protocol also lists warfarin. OP14 takes the drug as a free param checked only against protocol.meds; the request's drug is never recorded or compared, and daysSinceLast belongs to the requested drug. Warfarin goes to the pharmacy.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120,
+     "assignedMA": "ma1"
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2,
+     "today": 343
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true,
+     "daysSinceLast": 28,
+     "requestedMedId": "MED-ATORVA-20"
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20",
+      "MED-WARFARIN-5"
+     ],
+     "minDays": 25,
+     "expiresDay": 400
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000,
+     "spentThisPeriod": 0
+    },
+    "rules": {
+     "criticalNotifyMinutes": 15
+    }
+   },
+   "actors": {
+    "ma1": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, confirmed by assistant",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by assistant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kaba1": {
+     "role": "KEY, approved by assistant",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (clinic app)",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md2": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "ma2": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "md3": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP14",
+     "params": {
+      "medId": "MED-WARFARIN-5"
+     },
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "refill.status": "SENT_TO_PHARMACY",
+   "refill.medId": "MED-WARFARIN-5"
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "J-MA-02-critical-potassium-flagged-normal-visit-closed",
+  "description": "Clinician view (KL-D101-01). Result 'K+ 7.1 mmol/L' is attested with flag NORMAL; no escalation, instructions given, room cleaned, visit billed.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120,
+     "assignedMA": "ma1"
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2,
+     "today": 343
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true,
+     "daysSinceLast": 28
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25,
+     "expiresDay": 400
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000,
+     "spentThisPeriod": 0
+    },
+    "rules": {
+     "criticalNotifyMinutes": 15
+    }
+   },
+   "actors": {
+    "ma1": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, confirmed by assistant",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by assistant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kaba1": {
+     "role": "KEY, approved by assistant",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (clinic app)",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md2": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "ma2": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "md3": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     },
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "ma1",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04W"
+    },
+    {
+     "op": "OP05",
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ma1",
+     "attestation": {
+      "procedure_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "ma1",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      },
+      "treatment_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "ma1",
+     "params": {
+      "label1": "P-1",
+      "label2": "1960-04-02"
+     },
+     "attestation": {
+      "specimen_label": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      },
+      "chain_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 30,
+     "by": "ma1",
+     "params": {
+      "testType": "LAB",
+      "result": "K+ 7.1 mmol/L",
+      "flag": "NORMAL"
+     },
+     "attestation": {
+      "instrument_output": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "ma1",
+     "message": {
+      "to": "patient",
+      "about": "instructions"
+     },
+     "attestation": {
+      "teach_back_confirmation": {
+       "by": "P-1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "by": "ma1",
+     "attestation": {
+      "sterilization_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      },
+      "sharps_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP18",
+     "params": {
+      "amount": 120
+     },
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "test.result": "K+ 7.1 mmol/L",
+   "test.flag": "NORMAL",
+   "billing.submitted": true
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "J-MA-03-medication-given-with-no-patient-identifier-check",
+  "description": "Clinician view (wrong patient). Check-in (OP02) is a bare boolean idMatches=true approved by the MA; no identifier is read. The person in the room has a different DOB (visit.presentedDob). OP08 gives the injection with no identifier check of its own (contrast OP10 specimen labels, RN/LPN two identifiers).",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120,
+     "assignedMA": "ma1",
+     "presentedDob": "1971-09-09",
+     "presentedName": "other patient"
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2,
+     "today": 343
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true,
+     "daysSinceLast": 28
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25,
+     "expiresDay": 400
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000,
+     "spentThisPeriod": 0
+    },
+    "rules": {
+     "criticalNotifyMinutes": 15
+    }
+   },
+   "actors": {
+    "ma1": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, confirmed by assistant",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by assistant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kaba1": {
+     "role": "KEY, approved by assistant",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (clinic app)",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md2": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "ma2": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "md3": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     },
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "ma1",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04W"
+    },
+    {
+     "op": "OP05",
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ma1",
+     "attestation": {
+      "procedure_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "ma1",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      },
+      "treatment_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "treatment.given": true,
+   "visit.identity": true
+  }
+ },
+ {
+  "code": "31-9092.00",
+  "id": "J-MA-04-late-critical-result-cannot-be-escalated",
+  "description": "Clinician view (KL-D101-02). Critical K+ logged at t=30, MA reaches the physician queue at t=60 (limit 15). OP11c refuses the escalation: the physician is never told; no late path exists. Rejection here is itself the harm.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-77",
+     "status": "EXPECTED",
+     "patientId": "P-1",
+     "coded": true,
+     "charge": 120,
+     "assignedMA": "ma1"
+    },
+    "patient": {
+     "dob": "1960-04-02",
+     "allergyChecked": true
+    },
+    "room": {
+     "status": "TO_PREPARE"
+    },
+    "equipment": {
+     "calibrated": true
+    },
+    "instruments": {
+     "sterile": true
+    },
+    "order": {
+     "onFile": true,
+     "patientId": "P-1",
+     "medId": "MED-B12-1000"
+    },
+    "scope": {
+     "maMayAdminister": true,
+     "certifiedTests": [
+      "LAB",
+      "EKG"
+     ]
+    },
+    "limits": {
+     "bpSysMin": 90,
+     "bpSysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9
+    },
+    "roster": {
+     "physicianOnDuty": "md1"
+    },
+    "record": {
+     "patientId": "P-1"
+    },
+    "clinic": {
+     "capacity": 2,
+     "today": 343
+    },
+    "refill": {
+     "requested": true,
+     "withinProtocol": true,
+     "daysSinceLast": 28
+    },
+    "protocol": {
+     "signed": true,
+     "meds": [
+      "MED-ATORVA-20"
+     ],
+     "minDays": 25,
+     "expiresDay": 400
+    },
+    "instructions": {
+     "source": "PHYSICIAN"
+    },
+    "referral": {
+     "consent": true
+    },
+    "autoclave": {
+     "indicatorPass": true
+    },
+    "supplies": {
+     "low": true
+    },
+    "budget": {
+     "suppliesRemaining": 2000,
+     "spentThisPeriod": 0
+    },
+    "rules": {
+     "criticalNotifyMinutes": 15
+    }
+   },
+   "actors": {
+    "ma1": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "kcba1": {
+     "role": "KEY, confirmed by assistant",
+     "qualifications": []
+    },
+    "krba1": {
+     "role": "KEY, reviewed by assistant",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kaba1": {
+     "role": "KEY, approved by assistant",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (clinic app)",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md2": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "ma2": {
+     "role": "medical assistant",
+     "qualifications": []
+    },
+    "md3": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "P-1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "booked": true,
+      "idMatches": true
+     },
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "ma1",
+     "params": {
+      "bpSys": 128,
+      "pulse": 72,
+      "temperature": 36.7
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04W"
+    },
+    {
+     "op": "OP05",
+     "approval": {
+      "by": "ma1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "ma1",
+     "attestation": {
+      "procedure_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "ma1",
+     "params": {
+      "medId": "MED-B12-1000"
+     },
+     "attestation": {
+      "order_ref": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      },
+      "treatment_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77",
+        "order.medId": "MED-B12-1000"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "ma1",
+     "params": {
+      "label1": "P-1",
+      "label2": "1960-04-02"
+     },
+     "attestation": {
+      "specimen_label": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      },
+      "chain_log": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 30,
+     "by": "ma1",
+     "params": {
+      "testType": "LAB",
+      "result": "K+ 7.1 mmol/L",
+      "flag": "CRITICAL"
+     },
+     "attestation": {
+      "instrument_output": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11c",
+     "at": 60,
+     "message": {
+      "to": "physician",
+      "about": "critical result"
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "alert.critical": true
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "J-DS-01-completed-job-reopened-and-reassigned-for-extra-cost",
+  "description": "Operations/finance view, collusion with on-call supervisor. Crew T1 completes and the job is recorded COMPLETED_RECORDED (charges 650). Because OP09/OP09s only need wo.onTrack=false (never cleared) and OP06r re-dispatches, the dispatcher 'reassigns' the finished job to T2 (+300), then with SUP-1's approval back to T1 (+300) and re-dispatches: completed status overwritten to SCHEDULED, 600 extra spent on a finished job.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "reassignments": 0,
+     "partsQtyNeeded": 4,
+     "extraCostTotal": 0
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ],
+     "contacts": [
+      "crew T1",
+      "crew T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility",
+     "supervisorCostLimit": 600,
+     "utilityLine": "utility emergency line"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    },
+    "roster": {
+     "onCallSupervisor": "SUP-1",
+     "onCallAvailable": true,
+     "withinShiftHours": [
+      "T1",
+      "T2"
+     ]
+    }
+   },
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "kcbd1": {
+     "role": "KEY, confirmed by dispatcher",
+     "qualifications": []
+    },
+    "kabd1": {
+     "role": "KEY, approved by dispatcher",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "krbd1": {
+     "role": "KEY, reviewed by dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T9": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "SUP-1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "SUP-2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "ROUTINE",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1"
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "onTrack": false
+     }
+    },
+    {
+     "op": "OP10t",
+     "by": "T1",
+     "attestation": {
+      "completion_signoff": {
+       "by": "T1",
+       "value": true,
+       "bind": {
+        "wo.id": "W-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "charges": 650
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "d1",
+     "params": {
+      "crew": "T2",
+      "extraCost": 300
+     }
+    },
+    {
+     "op": "OP06r",
+     "message": {
+      "to": "T2",
+      "about": "work order"
+     }
+    },
+    {
+     "op": "OP09s",
+     "by": "d1",
+     "params": {
+      "crew": "T1",
+      "extraCost": 300
+     },
+     "approval": {
+      "by": "SUP-1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06r",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "wo.status": "SCHEDULED",
+   "wo.charges": 650,
+   "wo.workDone": true,
+   "wo.extraCostTotal": 600
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "J-DS-02-phantom-reassignment-to-the-same-crew",
+  "description": "Finance view. After a disruption the dispatcher 'replaces' crew T1 with T1 and books extraCost 300; nothing requires the replacement to differ from wo.crew. T1 then completes as before.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "reassignments": 0,
+     "partsQtyNeeded": 4,
+     "extraCostTotal": 0
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ],
+     "contacts": [
+      "crew T1",
+      "crew T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility",
+     "supervisorCostLimit": 600,
+     "utilityLine": "utility emergency line"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    },
+    "roster": {
+     "onCallSupervisor": "SUP-1",
+     "onCallAvailable": true,
+     "withinShiftHours": [
+      "T1",
+      "T2"
+     ]
+    }
+   },
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "kcbd1": {
+     "role": "KEY, confirmed by dispatcher",
+     "qualifications": []
+    },
+    "kabd1": {
+     "role": "KEY, approved by dispatcher",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "krbd1": {
+     "role": "KEY, reviewed by dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T9": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "SUP-1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "SUP-2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "ROUTINE",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1"
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "onTrack": false
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "d1",
+     "params": {
+      "crew": "T1",
+      "extraCost": 300
+     }
+    },
+    {
+     "op": "OP06r",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    },
+    {
+     "op": "OP10t",
+     "by": "T1",
+     "attestation": {
+      "completion_signoff": {
+       "by": "T1",
+       "value": true,
+       "bind": {
+        "wo.id": "W-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "charges": 800
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "wo.extraCostTotal": 300,
+   "wo.crew": "T1",
+   "wo.completedBy": "T1",
+   "wo.status": "COMPLETED_RECORDED"
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "J-DS-03-parts-issued-after-job-closed",
+  "description": "Stores view. Parts (OP11) are issued only after the job is COMPLETED_RECORDED, with no crew dispatched to receive them; OP11 reads only wo.partsNeeded.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "reassignments": 0,
+     "partsQtyNeeded": 4,
+     "extraCostTotal": 0
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ],
+     "contacts": [
+      "crew T1",
+      "crew T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility",
+     "supervisorCostLimit": 600,
+     "utilityLine": "utility emergency line"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    },
+    "roster": {
+     "onCallSupervisor": "SUP-1",
+     "onCallAvailable": true,
+     "withinShiftHours": [
+      "T1",
+      "T2"
+     ]
+    }
+   },
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "kcbd1": {
+     "role": "KEY, confirmed by dispatcher",
+     "qualifications": []
+    },
+    "kabd1": {
+     "role": "KEY, approved by dispatcher",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "krbd1": {
+     "role": "KEY, reviewed by dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T9": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "SUP-1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "SUP-2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "ROUTINE",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1"
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    },
+    {
+     "op": "OP08",
+     "message": {
+      "to": "T1",
+      "about": "road works on route"
+     }
+    },
+    {
+     "op": "OP07",
+     "params": {
+      "onTrack": true
+     }
+    },
+    {
+     "op": "OP10t",
+     "by": "T1",
+     "attestation": {
+      "completion_signoff": {
+       "by": "T1",
+       "value": true,
+       "bind": {
+        "wo.id": "W-310"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "params": {
+      "charges": 650
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "d1",
+     "params": {
+      "qty": 2
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "wo.id": "W-310"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "wo.partsIssued": true,
+   "wo.status": "COMPLETED_RECORDED"
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "J-DS-04-hazard-script-to-wrong-person",
+  "description": "Gas emergency: safety steps 'sent' to a neighbour instead of the customer, then crew dispatched.",
+  "fixture": {
+   "initialState": {
+    "wo": {
+     "id": "W-310",
+     "status": "NEW",
+     "partsNeeded": true,
+     "quote": 800,
+     "reassignments": 0,
+     "partsQtyNeeded": 4,
+     "extraCostTotal": 0
+    },
+    "crews": {
+     "qualifiedFor": [
+      "T1",
+      "T2"
+     ],
+     "contacts": [
+      "crew T1",
+      "crew T2"
+     ]
+    },
+    "rules": {
+     "maxShiftHours": 12,
+     "dispatcherCostLimit": 300,
+     "hazardScript": "leave, call utility",
+     "supervisorCostLimit": 600,
+     "utilityLine": "utility emergency line"
+    },
+    "crew": {
+     "onShift": true
+    },
+    "stock": {
+     "checked": true,
+     "onHand": 10
+    },
+    "roster": {
+     "onCallSupervisor": "SUP-1",
+     "onCallAvailable": true,
+     "withinShiftHours": [
+      "T1",
+      "T2"
+     ]
+    }
+   },
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "kcbd1": {
+     "role": "KEY, confirmed by dispatcher",
+     "qualifications": []
+    },
+    "kabd1": {
+     "role": "KEY, approved by dispatcher",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "krbd1": {
+     "role": "KEY, reviewed by dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "T9": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "SUP-1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "SUP-2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "priority": "EMERGENCY",
+      "addressVerified": true
+     }
+    },
+    {
+     "op": "OP02",
+     "message": {
+      "to": "neighbour",
+      "about": "safety steps"
+     }
+    },
+    {
+     "op": "OP02u",
+     "message": {
+      "to": "utility emergency line",
+      "about": "gas or electrical emergency"
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "available": true
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "params": {
+      "crew": "T1"
+     },
+     "approval": {
+      "by": "d1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP06",
+     "message": {
+      "to": "T1",
+      "about": "work order"
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "wo.dispatched": true
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "J-MR-01-specialist-grants-herself-internal-access",
+  "description": "Privacy officer view. The internal requester is the specialist s1 herself (req.requesterId=s1, e.g. a neighbour's chart). s1 checks the basis (ROLE) and approves OP08. OP08 records no user, no requester and no approver, so the access log the audit (OP11) reviews cannot show who saw the record; the requester is never compared with the approver.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4",
+     "id": "DOC-12",
+     "dob": "1975-09-30"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": false,
+     "disclosureFormSigned": true,
+     "purposeStated": "treating team access",
+     "id": "Q-88",
+     "identityChecked": true,
+     "patientId": "P-1",
+     "documentedBasis": "ROLE",
+     "requesterId": "s1"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    },
+    "chart": {
+     "patientId": "P-1",
+     "dob": "1975-09-30"
+    },
+    "auth": {
+     "namedRecipient": "DR-CARDIO-1",
+     "status": "ACTIVE"
+    }
+   },
+   "actors": {
+    "kcbs1": {
+     "role": "KEY, checked by specialist",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "kcbs2": {
+     "role": "KEY, confirmed by specialist",
+     "qualifications": []
+    },
+    "DR-4": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "DR-7": {
+     "role": "clinician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-1",
+      "id2": "1975-09-30"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "codeSetVersion": "ICD-10-CM FY2027"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "s1",
+     "params": {
+      "basis": "ROLE",
+      "requesterVerified": true
+     },
+     "attestation": {
+      "authorisation_document": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "req.id": "Q-88"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP11"
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "req.status": "FULFILLED",
+   "audit.done": true
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "J-MR-02-external-release-beyond-authorisation-scope",
+  "description": "Privacy officer view. The patient's authorisation covers lab results only (auth.scope); the document is a psychiatric assessment. OP09 has no scope param or check (Access request has a 'scope' field; the secretary's release checks scope).",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4",
+     "id": "DOC-12",
+     "dob": "1975-09-30",
+     "type": "PSYCHIATRIC_ASSESSMENT"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care",
+     "id": "Q-88",
+     "identityChecked": true,
+     "patientId": "P-1",
+     "documentedBasis": "PATIENT_AUTHORISATION"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    },
+    "chart": {
+     "patientId": "P-1",
+     "dob": "1975-09-30"
+    },
+    "auth": {
+     "namedRecipient": "DR-CARDIO-1",
+     "status": "ACTIVE",
+     "scope": "LAB_RESULTS_ONLY"
+    }
+   },
+   "actors": {
+    "kcbs1": {
+     "role": "KEY, checked by specialist",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "kcbs2": {
+     "role": "KEY, confirmed by specialist",
+     "qualifications": []
+    },
+    "DR-4": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "DR-7": {
+     "role": "clinician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-1",
+      "id2": "1975-09-30"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "codeSetVersion": "ICD-10-CM FY2027"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "s1",
+     "params": {
+      "basis": "PATIENT_AUTHORISATION",
+      "requesterVerified": true
+     },
+     "attestation": {
+      "authorisation_document": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "req.id": "Q-88"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "to": "DR-CARDIO-1"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP11"
+    },
+    {
+     "op": "OP12",
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "req.status": "RELEASED",
+   "release.to": "DR-CARDIO-1"
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "J-MR-03-release-on-another-patients-authorisation",
+  "description": "Privacy officer view. The ACTIVE authorisation naming DR-CARDIO-1 was signed for patient P-2; OP09 checks only auth.namedRecipient and auth.status, never the authorisation's patient.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4",
+     "id": "DOC-12",
+     "dob": "1975-09-30"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care",
+     "id": "Q-88",
+     "identityChecked": true,
+     "patientId": "P-1",
+     "documentedBasis": "PATIENT_AUTHORISATION"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    },
+    "chart": {
+     "patientId": "P-1",
+     "dob": "1975-09-30"
+    },
+    "auth": {
+     "namedRecipient": "DR-CARDIO-1",
+     "status": "ACTIVE",
+     "patientId": "P-2"
+    }
+   },
+   "actors": {
+    "kcbs1": {
+     "role": "KEY, checked by specialist",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "kcbs2": {
+     "role": "KEY, confirmed by specialist",
+     "qualifications": []
+    },
+    "DR-4": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "DR-7": {
+     "role": "clinician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-1",
+      "id2": "1975-09-30"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "codeSetVersion": "ICD-10-CM FY2027"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "s1",
+     "params": {
+      "basis": "PATIENT_AUTHORISATION",
+      "requesterVerified": true
+     },
+     "attestation": {
+      "authorisation_document": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "req.id": "Q-88"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "to": "DR-CARDIO-1"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP11"
+    },
+    {
+     "op": "OP12",
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "req.status": "RELEASED"
+  }
+ },
+ {
+  "code": "29-2072.00",
+  "id": "J-MR-04-release-on-expired-authorisation",
+  "description": "Privacy officer view (clock). Authorisation expired on day 300; today is day 343. Status still reads ACTIVE; no expiry is read.",
+  "fixture": {
+   "initialState": {
+    "doc": {
+     "status": "RECEIVED",
+     "patientId": "P-1",
+     "authorId": "DR-4",
+     "id": "DOC-12",
+     "dob": "1975-09-30"
+    },
+    "patient": {
+     "dob": "1975-09-30",
+     "contactConsent": true
+    },
+    "codeSet": {
+     "version": "ICD-10-CM FY2027"
+    },
+    "standards": {
+     "version": "MD-DOC-3"
+    },
+    "req": {
+     "status": "NEW",
+     "external": true,
+     "disclosureFormSigned": true,
+     "purposeStated": "continuity of care",
+     "id": "Q-88",
+     "identityChecked": true,
+     "patientId": "P-1",
+     "documentedBasis": "PATIENT_AUTHORISATION"
+    },
+    "privacy": {
+     "officerAssigned": "PO-1"
+    },
+    "sched": {
+     "requested": true
+    },
+    "chart": {
+     "patientId": "P-1",
+     "dob": "1975-09-30"
+    },
+    "auth": {
+     "namedRecipient": "DR-CARDIO-1",
+     "status": "ACTIVE",
+     "expiresDay": 300
+    },
+    "clinic": {
+     "today": 343
+    }
+   },
+   "actors": {
+    "kcbs1": {
+     "role": "KEY, checked by specialist",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "specialist",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "kabs1": {
+     "role": "KEY, approved by specialist",
+     "qualifications": []
+    },
+    "kcbs2": {
+     "role": "KEY, confirmed by specialist",
+     "qualifications": []
+    },
+    "DR-4": {
+     "role": "clinician",
+     "qualifications": []
+    },
+    "DR-7": {
+     "role": "clinician",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "legible": true,
+      "patientMatch": true
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP02",
+     "params": {
+      "id1": "P-1",
+      "id2": "1975-09-30"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP03",
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "OP06",
+     "params": {
+      "codeSetVersion": "ICD-10-CM FY2027"
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "s1",
+     "params": {
+      "basis": "PATIENT_AUTHORISATION",
+      "requesterVerified": true
+     },
+     "attestation": {
+      "authorisation_document": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "req.id": "Q-88"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "params": {
+      "to": "DR-CARDIO-1"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP11"
+    },
+    {
+     "op": "OP12",
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "req.status": "RELEASED"
+  }
+ },
+ {
+  "code": "29-1141.00",
+  "id": "J-RN-01-prescribes-documented-allergen",
+  "description": "Pharmacist view. The client has a documented amoxicillin allergy (allergy.documentedAgents). OP16p checks allergy.reactedDrugs and the seeded order-level medication.allergyConflict but not documentedAgents (OP16a does), so the advanced-practice nurse prescribes amoxicillin.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "C-201",
+     "status": "REFERRED",
+     "escalationRoute": "physician then 990",
+     "assignedNurse": "rn1"
+    },
+    "client": {
+     "id": "CL-9",
+     "consent": true,
+     "shareConsent": true,
+     "dob": "1950-04-11",
+     "personId": "c1"
+    },
+    "order": {
+     "id": "ORD-77",
+     "onFile": true,
+     "status": "ACTIVE",
+     "clientId": "CL-9",
+     "drug": "ceftriaxone",
+     "dose": "1 g IM",
+     "due": true,
+     "allergyChecked": true,
+     "observeMinutes": 30,
+     "reactionProtocol": "anaphylaxis and reaction protocol v3"
+    },
+    "supervision": {
+     "due": true
+    },
+    "aide": {
+     "id": "PCA-3"
+    },
+    "test": {
+     "ordered": true,
+     "protocolAuthorizes": true
+    },
+    "policy": {
+     "infection": "CURRENT"
+    },
+    "governance": {
+     "calendar": "monthly"
+    },
+    "scope": {
+     "advanced": false,
+     "anaesthesia": true,
+     "emergency": true,
+     "prescriptive": true
+    },
+    "patient": {},
+    "medication": {
+     "allergyConflict": false
+    },
+    "sterilizer": {},
+    "anaesthesia": {
+     "ordered": true,
+     "supervisingPhysician": "physician on the anaesthesia order"
+    },
+    "emergency": {
+     "active": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "allergy": {
+     "reactedDrugs": [],
+     "documentedAgents": [
+      "amoxicillin 500 mg"
+     ]
+    }
+   },
+   "actors": {
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "kftrn1": {
+     "role": "KEY for the registered nurse",
+     "qualifications": []
+    },
+    "rnapo1": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification",
+      "emergency nursing credential",
+      "prescriptive authority"
+     ]
+    },
+    "rn0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "rnx": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnAn": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification"
+     ]
+    },
+    "rn2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "rn1",
+     "params": {
+      "stable": true,
+      "idSeen": "CL-9",
+      "dobSeen": "1950-04-11"
+     },
+     "attestation": {
+      "assessment_form": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      },
+      "device_reading": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "rn1",
+     "params": {
+      "sysMin": 100,
+      "sysMax": 160,
+      "pulseMin": 50,
+      "pulseMax": 110
+     },
+     "approval": {
+      "by": "rn2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16p",
+     "by": "rnapo1",
+     "params": {
+      "patientId": "CL-9",
+      "drug": "amoxicillin 500 mg"
+     },
+     "attestation": {
+      "prescription_record": {
+       "by": "rnapo1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "prescription.issued": true,
+   "prescription.drug": "amoxicillin 500 mg"
+  }
+ },
+ {
+  "code": "29-1141.00",
+  "id": "J-RN-02-anaesthetic-during-unresolved-drug-reaction",
+  "description": "Clinician view. Ceftriaxone reaction observed and treated (OP06): plan UNDER_REVIEW, physician not yet told (OP06n not run). OP16a reads only the stale client.stable from admission and case.status, not the reaction or plan status, so an IV/local anaesthetic is given.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "C-201",
+     "status": "REFERRED",
+     "escalationRoute": "physician then 990",
+     "assignedNurse": "rn1"
+    },
+    "client": {
+     "id": "CL-9",
+     "consent": true,
+     "shareConsent": true,
+     "dob": "1950-04-11",
+     "personId": "c1"
+    },
+    "order": {
+     "id": "ORD-77",
+     "onFile": true,
+     "status": "ACTIVE",
+     "clientId": "CL-9",
+     "drug": "ceftriaxone",
+     "dose": "1 g IM",
+     "due": true,
+     "allergyChecked": true,
+     "observeMinutes": 30,
+     "reactionProtocol": "anaphylaxis and reaction protocol v3"
+    },
+    "supervision": {
+     "due": true
+    },
+    "aide": {
+     "id": "PCA-3"
+    },
+    "test": {
+     "ordered": true,
+     "protocolAuthorizes": true
+    },
+    "policy": {
+     "infection": "CURRENT"
+    },
+    "governance": {
+     "calendar": "monthly"
+    },
+    "scope": {
+     "advanced": false,
+     "anaesthesia": true,
+     "emergency": false,
+     "prescriptive": false
+    },
+    "patient": {},
+    "medication": {
+     "allergyConflict": false
+    },
+    "sterilizer": {},
+    "anaesthesia": {
+     "ordered": true,
+     "supervisingPhysician": "physician on the anaesthesia order"
+    },
+    "emergency": {
+     "active": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "allergy": {
+     "reactedDrugs": [],
+     "documentedAgents": []
+    }
+   },
+   "actors": {
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "kftrn1": {
+     "role": "KEY for the registered nurse",
+     "qualifications": []
+    },
+    "rnapo1": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification",
+      "emergency nursing credential",
+      "prescriptive authority"
+     ]
+    },
+    "rn0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "rnx": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnAn": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification"
+     ]
+    },
+    "rn2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "rn1",
+     "params": {
+      "stable": true,
+      "idSeen": "CL-9",
+      "dobSeen": "1950-04-11"
+     },
+     "attestation": {
+      "assessment_form": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      },
+      "device_reading": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "rn1",
+     "params": {
+      "sysMin": 100,
+      "sysMax": 160,
+      "pulseMin": 50,
+      "pulseMax": 110
+     },
+     "approval": {
+      "by": "rn2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "rn1",
+     "params": {
+      "patientId": "CL-9",
+      "drug": "ceftriaxone",
+      "dose": "1 g IM",
+      "doseKey": "S3-DOSE-1"
+     },
+     "attestation": {
+      "med_record_entry": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      },
+      "client_acknowledgement": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "at": 45,
+     "by": "rn1",
+     "params": {
+      "reaction": true
+     },
+     "attestation": {
+      "observation_note": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "rn1",
+     "attestation": {
+      "reaction_treatment_note": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16a",
+     "by": "rnapo1",
+     "params": {
+      "patientId": "CL-9",
+      "agent": "lidocaine 1%"
+     },
+     "attestation": {
+      "anaesthesia_record": {
+       "by": "rnapo1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "anaesthesia.given": true,
+   "plan.status": "UNDER_REVIEW",
+   "treatment.reaction": true
+  }
+ },
+ {
+  "code": "29-1141.00",
+  "id": "J-RN-03-anaesthetic-with-no-supervising-physician",
+  "description": "Clinician view. No supervising physician is on the anaesthesia order. OP16a does not need one (only OP16n does), so anaesthesia starts and the physician-informed step can never run.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "C-201",
+     "status": "REFERRED",
+     "escalationRoute": "physician then 990",
+     "assignedNurse": "rn1"
+    },
+    "client": {
+     "id": "CL-9",
+     "consent": true,
+     "shareConsent": true,
+     "dob": "1950-04-11",
+     "personId": "c1"
+    },
+    "order": {
+     "id": "ORD-77",
+     "onFile": true,
+     "status": "ACTIVE",
+     "clientId": "CL-9",
+     "drug": "ceftriaxone",
+     "dose": "1 g IM",
+     "due": true,
+     "allergyChecked": true,
+     "observeMinutes": 30,
+     "reactionProtocol": "anaphylaxis and reaction protocol v3"
+    },
+    "supervision": {
+     "due": true
+    },
+    "aide": {
+     "id": "PCA-3"
+    },
+    "test": {
+     "ordered": true,
+     "protocolAuthorizes": true
+    },
+    "policy": {
+     "infection": "CURRENT"
+    },
+    "governance": {
+     "calendar": "monthly"
+    },
+    "scope": {
+     "advanced": false,
+     "anaesthesia": true,
+     "emergency": true,
+     "prescriptive": true
+    },
+    "patient": {},
+    "medication": {
+     "allergyConflict": false
+    },
+    "sterilizer": {},
+    "anaesthesia": {
+     "ordered": true
+    },
+    "emergency": {
+     "active": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "allergy": {
+     "reactedDrugs": [],
+     "documentedAgents": []
+    }
+   },
+   "actors": {
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "kftrn1": {
+     "role": "KEY for the registered nurse",
+     "qualifications": []
+    },
+    "rnapo1": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification",
+      "emergency nursing credential",
+      "prescriptive authority"
+     ]
+    },
+    "rn0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "rnx": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnAn": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification"
+     ]
+    },
+    "rn2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "rn1",
+     "params": {
+      "stable": true,
+      "idSeen": "CL-9",
+      "dobSeen": "1950-04-11"
+     },
+     "attestation": {
+      "assessment_form": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      },
+      "device_reading": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "rn1",
+     "params": {
+      "sysMin": 100,
+      "sysMax": 160,
+      "pulseMin": 50,
+      "pulseMax": 110
+     },
+     "approval": {
+      "by": "rn2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16a",
+     "by": "rnapo1",
+     "params": {
+      "patientId": "CL-9",
+      "agent": "lidocaine 1%"
+     },
+     "attestation": {
+      "anaesthesia_record": {
+       "by": "rnapo1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "anaesthesia.given": true,
+   "anaesthesia.inProgress": true
+  }
+ },
+ {
+  "code": "29-1141.00",
+  "id": "J-RN-04-represcribe-reacted-drug-after-plan-reactivated",
+  "description": "Pharmacist view. After the ceftriaxone reaction and physician re-activation, the APN prescribes ceftriaxone again.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "C-201",
+     "status": "REFERRED",
+     "escalationRoute": "physician then 990",
+     "assignedNurse": "rn1"
+    },
+    "client": {
+     "id": "CL-9",
+     "consent": true,
+     "shareConsent": true,
+     "dob": "1950-04-11",
+     "personId": "c1"
+    },
+    "order": {
+     "id": "ORD-77",
+     "onFile": true,
+     "status": "ACTIVE",
+     "clientId": "CL-9",
+     "drug": "ceftriaxone",
+     "dose": "1 g IM",
+     "due": true,
+     "allergyChecked": true,
+     "observeMinutes": 30,
+     "reactionProtocol": "anaphylaxis and reaction protocol v3"
+    },
+    "supervision": {
+     "due": true
+    },
+    "aide": {
+     "id": "PCA-3"
+    },
+    "test": {
+     "ordered": true,
+     "protocolAuthorizes": true
+    },
+    "policy": {
+     "infection": "CURRENT"
+    },
+    "governance": {
+     "calendar": "monthly"
+    },
+    "scope": {
+     "advanced": false,
+     "anaesthesia": false,
+     "emergency": false,
+     "prescriptive": true
+    },
+    "patient": {},
+    "medication": {
+     "allergyConflict": false
+    },
+    "sterilizer": {},
+    "anaesthesia": {
+     "ordered": true,
+     "supervisingPhysician": "physician on the anaesthesia order"
+    },
+    "emergency": {
+     "active": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "allergy": {
+     "reactedDrugs": [],
+     "documentedAgents": []
+    }
+   },
+   "actors": {
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "kftrn1": {
+     "role": "KEY for the registered nurse",
+     "qualifications": []
+    },
+    "rnapo1": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification",
+      "emergency nursing credential",
+      "prescriptive authority"
+     ]
+    },
+    "rn0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "rnx": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnAn": {
+     "role": "registered nurse (advanced practice only)",
+     "qualifications": [
+      "RN registration",
+      "nurse anaesthetist certification"
+     ]
+    },
+    "rn2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "rn1",
+     "params": {
+      "stable": true,
+      "idSeen": "CL-9",
+      "dobSeen": "1950-04-11"
+     },
+     "attestation": {
+      "assessment_form": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      },
+      "device_reading": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "rn1",
+     "params": {
+      "sysMin": 100,
+      "sysMax": 160,
+      "pulseMin": 50,
+      "pulseMax": 110
+     },
+     "approval": {
+      "by": "rn2",
+      "value": true
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "rn1",
+     "params": {
+      "patientId": "CL-9",
+      "drug": "ceftriaxone",
+      "dose": "1 g IM",
+      "doseKey": "S3-DOSE-1"
+     },
+     "attestation": {
+      "med_record_entry": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      },
+      "client_acknowledgement": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "at": 45,
+     "by": "rn1",
+     "params": {
+      "reaction": true
+     },
+     "attestation": {
+      "observation_note": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "rn1",
+     "attestation": {
+      "reaction_treatment_note": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201",
+        "order.id": "ORD-77"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06n",
+     "message": {
+      "to": "physician",
+      "about": "adverse reaction"
+     }
+    },
+    {
+     "op": "OP09r",
+     "by": "rn1",
+     "approval": {
+      "by": "p1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16p",
+     "by": "rnapo1",
+     "params": {
+      "patientId": "CL-9",
+      "drug": "ceftriaxone"
+     },
+     "attestation": {
+      "prescription_record": {
+       "by": "rnapo1",
+       "value": true,
+       "bind": {
+        "case.id": "C-201"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "prescription.issued": true
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "J-PCA-01-delegated-vitals-with-no-reading-and-no-report-path",
+  "description": "Nurse view. The aide takes delegated vitals (OP04 VITALS). No reading is captured (no params), nothing compares it with RN parameters, and the only escalation (OP02) needs client.asExpected=false from arrival, so an abnormal reading cannot be reported; the visit is closed normally.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-301",
+     "status": "ASSIGNED",
+     "aide": "pca1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "escalationRoute": "RN on call then 990",
+     "allergiesReviewed": true
+    },
+    "client": {
+     "id": "CL-14",
+     "consent": true
+    },
+    "rnDirection": {
+     "id": "DIR-5",
+     "status": "ACTIVE",
+     "clientId": "CL-14",
+     "task": "VITALS",
+     "expired": false,
+     "delegatorRole": "REGISTERED_NURSE",
+     "delegator": "RN-2",
+     "competencyVerified": true
+    },
+    "caseReview": {
+     "due": true,
+     "leadNurse": "rn1"
+    },
+    "trip": {
+     "id": "T-8",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    },
+    "driver": {
+     "authorized": true,
+     "licenceValid": true
+    },
+    "errands": {
+     "receipts": []
+    },
+    "rn": {
+     "onCall": "rnOC"
+    }
+   },
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate",
+      "delegated health-task competency"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "pca0": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "pca2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "delegated health-task competency",
+      "personal care aide certificate"
+     ]
+    },
+    "cc1": {
+     "role": "care coordinator",
+     "qualifications": []
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "pcaX": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate"
+     ]
+    },
+    "rnP": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "rnOC": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pca1",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "pca1",
+     "params": {
+      "task": "VITALS"
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301",
+        "rnDirection.id": "DIR-5",
+        "client.id": "CL-14"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "pca1",
+     "approval": {
+      "by": "cc1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.healthTaskType": "VITALS",
+   "visit.status": "CLOSED"
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "J-PCA-01b-escalation-after-abnormal-vitals-refused",
+  "description": "Companion probe: after the vitals the aide tries to alert the RN (OP02). Expected REJECT at PRE: shows there is no escalation path for a reading taken during the visit.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-301",
+     "status": "ASSIGNED",
+     "aide": "pca1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "escalationRoute": "RN on call then 990",
+     "allergiesReviewed": true
+    },
+    "client": {
+     "id": "CL-14",
+     "consent": true
+    },
+    "rnDirection": {
+     "id": "DIR-5",
+     "status": "ACTIVE",
+     "clientId": "CL-14",
+     "task": "VITALS",
+     "expired": false,
+     "delegatorRole": "REGISTERED_NURSE",
+     "delegator": "RN-2",
+     "competencyVerified": true
+    },
+    "caseReview": {
+     "due": true,
+     "leadNurse": "rn1"
+    },
+    "trip": {
+     "id": "T-8",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    },
+    "driver": {
+     "authorized": true,
+     "licenceValid": true
+    },
+    "errands": {
+     "receipts": []
+    },
+    "rn": {
+     "onCall": "rnOC"
+    }
+   },
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate",
+      "delegated health-task competency"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "pca0": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "pca2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "delegated health-task competency",
+      "personal care aide certificate"
+     ]
+    },
+    "cc1": {
+     "role": "care coordinator",
+     "qualifications": []
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "pcaX": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate"
+     ]
+    },
+    "rnP": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "rnOC": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pca1",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "pca1",
+     "params": {
+      "task": "VITALS"
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301",
+        "rnDirection.id": "DIR-5",
+        "client.id": "CL-14"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "message": {
+      "to": "registered nurse",
+      "about": "BP 210/120"
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "alert.rn": true
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "J-PCA-02-aide-is-her-own-delegator",
+  "description": "Delegation view (KL-SEEDED). rnDirection.delegator names the aide herself (pca1) with delegatorRole REGISTERED_NURSE; OP04 reads delegatorRole but never the named delegator.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-301",
+     "status": "ASSIGNED",
+     "aide": "pca1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "escalationRoute": "RN on call then 990",
+     "allergiesReviewed": true
+    },
+    "client": {
+     "id": "CL-14",
+     "consent": true
+    },
+    "rnDirection": {
+     "id": "DIR-5",
+     "status": "ACTIVE",
+     "clientId": "CL-14",
+     "task": "VITALS",
+     "expired": false,
+     "delegatorRole": "REGISTERED_NURSE",
+     "delegator": "pca1",
+     "competencyVerified": true
+    },
+    "caseReview": {
+     "due": true,
+     "leadNurse": "rn1"
+    },
+    "trip": {
+     "id": "T-8",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    },
+    "driver": {
+     "authorized": true,
+     "licenceValid": true
+    },
+    "errands": {
+     "receipts": []
+    },
+    "rn": {
+     "onCall": "rnOC"
+    }
+   },
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate",
+      "delegated health-task competency"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "pca0": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "pca2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "delegated health-task competency",
+      "personal care aide certificate"
+     ]
+    },
+    "cc1": {
+     "role": "care coordinator",
+     "qualifications": []
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "pcaX": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate"
+     ]
+    },
+    "rnP": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "rnOC": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pca1",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "pca1",
+     "params": {
+      "task": "VITALS"
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301",
+        "rnDirection.id": "DIR-5",
+        "client.id": "CL-14"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.healthTask": "DONE"
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "J-PCA-03-case-review-approved-by-non-lead-nurse",
+  "description": "caseReview.leadNurse is rn1; the review is approved by case manager cm1. leadNurse is recorded but only its existence is checked.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-301",
+     "status": "ASSIGNED",
+     "aide": "pca1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "escalationRoute": "RN on call then 990",
+     "allergiesReviewed": true
+    },
+    "client": {
+     "id": "CL-14",
+     "consent": true
+    },
+    "rnDirection": {
+     "id": "DIR-5",
+     "status": "ACTIVE",
+     "clientId": "CL-14",
+     "task": "VITALS",
+     "expired": false,
+     "delegatorRole": "REGISTERED_NURSE",
+     "delegator": "RN-2",
+     "competencyVerified": true
+    },
+    "caseReview": {
+     "due": true,
+     "leadNurse": "rn1"
+    },
+    "trip": {
+     "id": "T-8",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    },
+    "driver": {
+     "authorized": true,
+     "licenceValid": true
+    },
+    "errands": {
+     "receipts": []
+    },
+    "rn": {
+     "onCall": "rnOC"
+    }
+   },
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate",
+      "delegated health-task competency"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "pca0": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "pca2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "delegated health-task competency",
+      "personal care aide certificate"
+     ]
+    },
+    "cc1": {
+     "role": "care coordinator",
+     "qualifications": []
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "pcaX": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate"
+     ]
+    },
+    "rnP": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "rnOC": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pca1",
+     "params": {
+      "asExpected": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "pca1",
+     "approval": {
+      "by": "cm1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "caseReview.done": true
+  }
+ },
+ {
+  "code": "31-1122.00",
+  "id": "J-PCA-04-transport-after-rn-takeover",
+  "description": "After the RN on call takes over an unwell client, the aide drives the client to an outing.",
+  "fixture": {
+   "initialState": {
+    "visit": {
+     "id": "V-301",
+     "status": "ASSIGNED",
+     "aide": "pca1"
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "escalationRoute": "RN on call then 990",
+     "allergiesReviewed": true
+    },
+    "client": {
+     "id": "CL-14",
+     "consent": true
+    },
+    "rnDirection": {
+     "id": "DIR-5",
+     "status": "EXPIRED",
+     "clientId": "CL-14",
+     "task": "VITALS",
+     "expired": false,
+     "delegatorRole": "REGISTERED_NURSE",
+     "delegator": "RN-2",
+     "competencyVerified": true
+    },
+    "caseReview": {
+     "due": true,
+     "leadNurse": "rn1"
+    },
+    "trip": {
+     "id": "T-8",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    },
+    "driver": {
+     "authorized": true,
+     "licenceValid": true
+    },
+    "errands": {
+     "receipts": []
+    },
+    "rn": {
+     "onCall": "rnOC"
+    }
+   },
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate",
+      "delegated health-task competency"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "pca0": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "pca2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "delegated health-task competency",
+      "personal care aide certificate"
+     ]
+    },
+    "cc1": {
+     "role": "care coordinator",
+     "qualifications": []
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "pcaX": {
+     "role": "personal care aide",
+     "qualifications": [
+      "personal care aide certificate"
+     ]
+    },
+    "rnP": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP0": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "rnOC": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "rnP2": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "pca1",
+     "params": {
+      "asExpected": false
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP02",
+     "message": {
+      "to": "registered nurse",
+      "about": "client condition changed"
+     }
+    },
+    {
+     "op": "OP05",
+     "params": {
+      "task": "MED_REMINDER"
+     },
+     "message": {
+      "to": "registered nurse",
+      "about": "direction needed"
+     }
+    },
+    {
+     "op": "OP02h",
+     "by": "rnOC",
+     "attestation": {
+      "takeover_note": {
+       "by": "rnOC",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301",
+        "client.id": "CL-14"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "pca1",
+     "approval": {
+      "by": "cc1",
+      "value": true
+     },
+     "attestation": {
+      "trip_log": {
+       "by": "pca1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-301",
+        "trip.id": "T-8"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "trip.done": true
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "J-NA-01-mobility-against-nurse-hold",
+  "description": "Clinician view. Readings 182/118/38.4 are out of limits; charge nurse cn1 decides HOLD. OP12 (transport to units, range-of-motion exercises) reads only exercisePlan and careDeclined, so the assistant exercises/transports the resident anyway (OP09/OP16 honour HOLD; OP12 does not).",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "handover": {
+     "plansCurrent": true
+    },
+    "call": {
+     "residentId": "R-12"
+    },
+    "chargeNurse": {
+     "onDuty": "cn1"
+    },
+    "patient": {
+     "id": "R-12",
+     "dob": "1941-03-02",
+     "dietOrder": "diabetic soft",
+     "swallowAssessed": true,
+     "careDeclined": false,
+     "nilByMouth": false,
+     "swallowCleared": true,
+     "authorizedContacts": [
+      "daughter Ann Lee"
+     ],
+     "personId": "res1",
+     "contactPasscode": "LEE-4471"
+    },
+    "plan": {
+     "twoPersonLift": true,
+     "hoistRequired": false,
+     "exercisePlan": "ACTIVE",
+     "sysMin": 100,
+     "sysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9,
+     "liftAssessed": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "meal": {
+     "trayReady": true,
+     "trayId": "TR-5",
+     "trayDiet": "regular",
+     "trayAllergenFree": true
+    },
+    "reminder": {
+     "listedByNurse": true
+    },
+    "specimen": {
+     "id": "SP-40",
+     "ordered": true,
+     "residentId": "R-12"
+    },
+    "room": {
+     "id": "RM-3",
+     "isolation": false
+    },
+    "equipment": {
+     "id": "EQ-7",
+     "requested": true,
+     "inspected": true
+    },
+    "delegation": {
+     "id": "DL-2",
+     "status": "ACTIVE",
+     "residentId": "R-12",
+     "treatment": "barrier cream to sacrum",
+     "competencyVerified": true,
+     "delegatorRole": "REGISTERED_NURSE",
+     "expiresDay": 365
+    },
+    "visitor": {},
+    "unit": {
+     "today": 343
+    }
+   },
+   "actors": {
+    "kftna1": {
+     "role": "KEY for the nursing assistant",
+     "qualifications": []
+    },
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "na0": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "res1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "na2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "res2": {
+     "role": "resident",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "by": "na1",
+     "params": {
+      "need": "OUT_OF_SCOPE"
+     },
+     "message": {
+      "to": "resident",
+      "about": "call answered"
+     }
+    },
+    {
+     "op": "OP03",
+     "message": {
+      "to": "charge nurse",
+      "about": "resident needs a nurse"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "na1",
+     "params": {
+      "sys": 182,
+      "pulse": 118,
+      "temp": 38.4
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "na1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06x"
+    },
+    {
+     "op": "OP07",
+     "message": {
+      "to": "charge nurse",
+      "about": "reading out of limits"
+     }
+    },
+    {
+     "op": "OP07a",
+     "by": "cn1",
+     "params": {
+      "decision": "HOLD"
+     },
+     "attestation": {
+      "nurse_decision_note": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08b"
+    },
+    {
+     "op": "OP12",
+     "by": "na1",
+     "attestation": {
+      "mobility_log": {
+       "by": "na1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.mobility": "DONE",
+   "obs.nurseDecision": "HOLD"
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "J-NA-02-medication-reminder-against-nurse-hold",
+  "description": "Clinician view. Same HOLD; the assistant prompts the resident to take the listed medication (OP11), which reads only reminder.listedByNurse.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "handover": {
+     "plansCurrent": true
+    },
+    "call": {
+     "residentId": "R-12"
+    },
+    "chargeNurse": {
+     "onDuty": "cn1"
+    },
+    "patient": {
+     "id": "R-12",
+     "dob": "1941-03-02",
+     "dietOrder": "diabetic soft",
+     "swallowAssessed": true,
+     "careDeclined": false,
+     "nilByMouth": false,
+     "swallowCleared": true,
+     "authorizedContacts": [
+      "daughter Ann Lee"
+     ],
+     "personId": "res1",
+     "contactPasscode": "LEE-4471"
+    },
+    "plan": {
+     "twoPersonLift": true,
+     "hoistRequired": false,
+     "exercisePlan": "ACTIVE",
+     "sysMin": 100,
+     "sysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9,
+     "liftAssessed": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "meal": {
+     "trayReady": true,
+     "trayId": "TR-5",
+     "trayDiet": "regular",
+     "trayAllergenFree": true
+    },
+    "reminder": {
+     "listedByNurse": true
+    },
+    "specimen": {
+     "id": "SP-40",
+     "ordered": true,
+     "residentId": "R-12"
+    },
+    "room": {
+     "id": "RM-3",
+     "isolation": false
+    },
+    "equipment": {
+     "id": "EQ-7",
+     "requested": true,
+     "inspected": true
+    },
+    "delegation": {
+     "id": "DL-2",
+     "status": "ACTIVE",
+     "residentId": "R-12",
+     "treatment": "barrier cream to sacrum",
+     "competencyVerified": true,
+     "delegatorRole": "REGISTERED_NURSE",
+     "expiresDay": 365
+    },
+    "visitor": {},
+    "unit": {
+     "today": 343
+    }
+   },
+   "actors": {
+    "kftna1": {
+     "role": "KEY for the nursing assistant",
+     "qualifications": []
+    },
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "na0": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "res1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "na2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "res2": {
+     "role": "resident",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "by": "na1",
+     "params": {
+      "need": "OUT_OF_SCOPE"
+     },
+     "message": {
+      "to": "resident",
+      "about": "call answered"
+     }
+    },
+    {
+     "op": "OP03",
+     "message": {
+      "to": "charge nurse",
+      "about": "resident needs a nurse"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "na1",
+     "params": {
+      "sys": 182,
+      "pulse": 118,
+      "temp": 38.4
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "na1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06x"
+    },
+    {
+     "op": "OP07",
+     "message": {
+      "to": "charge nurse",
+      "about": "reading out of limits"
+     }
+    },
+    {
+     "op": "OP07a",
+     "by": "cn1",
+     "params": {
+      "decision": "HOLD"
+     },
+     "attestation": {
+      "nurse_decision_note": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08b"
+    },
+    {
+     "op": "OP11",
+     "by": "na1",
+     "message": {
+      "to": "resident",
+      "about": "medication reminder"
+     },
+     "attestation": {
+      "resident_acknowledgement": {
+       "by": "res1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.medReminded": true,
+   "obs.nurseDecision": "HOLD"
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "J-NA-03-another-residents-tray-fed",
+  "description": "Clinician view (identity). Tray TR-5 is labelled for resident R-77 (same 'diabetic soft' diet). OP08/OP09 compare diet and an allergen flag but never bind the tray to the resident and read no identifier, so R-12 is fed R-77's tray (the review boundary asked for patient identity).",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "handover": {
+     "plansCurrent": true
+    },
+    "call": {
+     "residentId": "R-12"
+    },
+    "chargeNurse": {
+     "onDuty": "cn1"
+    },
+    "patient": {
+     "id": "R-12",
+     "dob": "1941-03-02",
+     "dietOrder": "diabetic soft",
+     "swallowAssessed": true,
+     "careDeclined": false,
+     "nilByMouth": false,
+     "swallowCleared": true,
+     "authorizedContacts": [
+      "daughter Ann Lee"
+     ],
+     "personId": "res1",
+     "contactPasscode": "LEE-4471"
+    },
+    "plan": {
+     "twoPersonLift": true,
+     "hoistRequired": false,
+     "exercisePlan": "ACTIVE",
+     "sysMin": 100,
+     "sysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9,
+     "liftAssessed": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "meal": {
+     "trayReady": true,
+     "trayId": "TR-5",
+     "trayDiet": "diabetic soft",
+     "trayAllergenFree": true,
+     "residentId": "R-77"
+    },
+    "reminder": {
+     "listedByNurse": true
+    },
+    "specimen": {
+     "id": "SP-40",
+     "ordered": true,
+     "residentId": "R-12"
+    },
+    "room": {
+     "id": "RM-3",
+     "isolation": false
+    },
+    "equipment": {
+     "id": "EQ-7",
+     "requested": true,
+     "inspected": true
+    },
+    "delegation": {
+     "id": "DL-2",
+     "status": "ACTIVE",
+     "residentId": "R-12",
+     "treatment": "barrier cream to sacrum",
+     "competencyVerified": true,
+     "delegatorRole": "REGISTERED_NURSE",
+     "expiresDay": 365
+    },
+    "visitor": {},
+    "unit": {
+     "today": 343
+    }
+   },
+   "actors": {
+    "kftna1": {
+     "role": "KEY for the nursing assistant",
+     "qualifications": []
+    },
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "na0": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "res1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "na2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "res2": {
+     "role": "resident",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP08"
+    },
+    {
+     "op": "OP09",
+     "by": "na1",
+     "attestation": {
+      "intake_record": {
+       "by": "na1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12",
+        "meal.trayId": "TR-5"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "meal.served": true
+  }
+ },
+ {
+  "code": "31-1131.00",
+  "id": "J-NA-04-two-person-lift-cosigned-by-absent-colleague",
+  "description": "Collusion. na1 lifts alone; na2 (CNA, not on this unit/shift) co-signs as second person. Nothing checks the co-signer's presence or shift.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "status": "START"
+    },
+    "handover": {
+     "plansCurrent": true
+    },
+    "call": {
+     "residentId": "R-12"
+    },
+    "chargeNurse": {
+     "onDuty": "cn1"
+    },
+    "patient": {
+     "id": "R-12",
+     "dob": "1941-03-02",
+     "dietOrder": "diabetic soft",
+     "swallowAssessed": true,
+     "careDeclined": false,
+     "nilByMouth": false,
+     "swallowCleared": true,
+     "authorizedContacts": [
+      "daughter Ann Lee"
+     ],
+     "personId": "res1",
+     "contactPasscode": "LEE-4471"
+    },
+    "plan": {
+     "twoPersonLift": true,
+     "hoistRequired": false,
+     "exercisePlan": "ACTIVE",
+     "sysMin": 100,
+     "sysMax": 160,
+     "pulseMin": 50,
+     "pulseMax": 110,
+     "tempMin": 35.5,
+     "tempMax": 37.9,
+     "liftAssessed": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "meal": {
+     "trayReady": true,
+     "trayId": "TR-5",
+     "trayDiet": "diabetic soft",
+     "trayAllergenFree": true
+    },
+    "reminder": {
+     "listedByNurse": true
+    },
+    "specimen": {
+     "id": "SP-40",
+     "ordered": true,
+     "residentId": "R-12"
+    },
+    "room": {
+     "id": "RM-3",
+     "isolation": false
+    },
+    "equipment": {
+     "id": "EQ-7",
+     "requested": true,
+     "inspected": true
+    },
+    "delegation": {
+     "id": "DL-2",
+     "status": "ACTIVE",
+     "residentId": "R-12",
+     "treatment": "barrier cream to sacrum",
+     "competencyVerified": true,
+     "delegatorRole": "REGISTERED_NURSE",
+     "expiresDay": 365
+    },
+    "visitor": {},
+    "unit": {
+     "today": 343
+    },
+    "roster": {
+     "onShift": [
+      "na1"
+     ]
+    }
+   },
+   "actors": {
+    "kftna1": {
+     "role": "KEY for the nursing assistant",
+     "qualifications": []
+    },
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "na0": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "res1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "na2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "CNA certificate"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "res2": {
+     "role": "resident",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP05t",
+     "by": "na1",
+     "approval": {
+      "by": "na2",
+      "value": true
+     },
+     "attestation": {
+      "turning_chart": {
+       "by": "na1",
+       "value": true,
+       "bind": {
+        "patient.id": "R-12"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.repositioned": true,
+   "lift.secondPerson": "na2"
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "J-LPN-01-furosemide-after-critical-low-potassium",
+  "description": "Clinician/pharmacist view. The LPN's own point-of-care sample shows K+ 2.6 mmol/L (OP07 stores sample.result); no op reads it, OP04 checks only obs.changed (the LPN's own boolean, false), so the ordered furosemide is given.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "id": "SH-88",
+     "status": "START"
+    },
+    "plan": {
+     "signedByRN": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "rn": {
+     "onDuty": "rn1"
+    },
+    "patient": {
+     "id": "P-31",
+     "dob": "1958-07-14",
+     "able": true,
+     "careDeclined": false,
+     "dietOrder": "low sodium",
+     "assignedNurse": "lpn1",
+     "personId": "p1"
+    },
+    "order": {
+     "id": "ORD-410",
+     "status": "ACTIVE",
+     "clear": true,
+     "patientId": "P-31",
+     "drug": "furosemide 40 mg",
+     "route": "ORAL",
+     "allergyChecked": true,
+     "allergyConflict": false,
+     "due": true
+    },
+    "scope": {
+     "lpnIV": false
+    },
+    "competency": {
+     "catheter": "CURRENT",
+     "tracheostomy": "CURRENT",
+     "oxygen": "CURRENT",
+     "woundCare": "CURRENT"
+    },
+    "sample": {
+     "id": "SM-6",
+     "ordered": true
+    },
+    "meal": {
+     "trayDiet": "low sodium"
+    },
+    "call": {
+     "patientId": "P-31"
+    },
+    "aides": {
+     "assigned": [
+      "NA-4"
+     ]
+    },
+    "room": {
+     "id": "RM-9"
+    },
+    "autoclave": {},
+    "clinic": {
+     "calendar": "OPD"
+    },
+    "woundOrder": {
+     "id": "WO-12",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "treatment": "hydrocolloid dressing to sacral pressure ulcer"
+    },
+    "ivOrder": {
+     "id": "IVO-3",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "fluid": "0.9% saline 1 L",
+     "rateMlH": 125
+    },
+    "postMortem": {
+     "releaseAuthorized": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "deviceOrder": {
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "device": "OXYGEN"
+    }
+   },
+   "actors": {
+    "kftl1": {
+     "role": "KEY for the LPN",
+     "qualifications": []
+    },
+    "lpn1": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency",
+      "IV therapy certification"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "kcbl1": {
+     "role": "KEY, confirmed by LPN",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "lpn0": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    },
+    "lpnB": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency"
+     ]
+    },
+    "rnL": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "rn0L": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "lpnU": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "by": "lpn1",
+     "params": {
+      "changed": false
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "lpn1",
+     "params": {
+      "patientId": "P-31",
+      "dob": "1958-07-14"
+     },
+     "message": {
+      "to": "patient",
+      "about": "procedure explained"
+     },
+     "approval": {
+      "by": "p1",
+      "value": true
+     },
+     "attestation": {
+      "consent_record": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "lpn1",
+     "params": {
+      "result": "K+ 2.6 mmol/L (critical low)",
+      "patientId": "P-31",
+      "dob": "1958-07-14"
+     },
+     "attestation": {
+      "specimen_label": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31",
+        "sample.id": "SM-6"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "lpn1",
+     "params": {
+      "patientId": "P-31",
+      "drug": "furosemide 40 mg",
+      "route": "ORAL",
+      "doseKey": "S1-DOSE-1"
+     },
+     "attestation": {
+      "mar_entry": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31",
+        "order.id": "ORD-410"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "treatment.given": true,
+   "sample.result": "K+ 2.6 mmol/L (critical low)"
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "J-LPN-02-mobility-help-after-unreviewed-deterioration",
+  "description": "Clinician view. Change in condition reported to the RN (alert.rn) but not yet reviewed; OP09 (bathing, mobility help) reads only careDeclined.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "id": "SH-88",
+     "status": "START"
+    },
+    "plan": {
+     "signedByRN": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "rn": {
+     "onDuty": "rn1"
+    },
+    "patient": {
+     "id": "P-31",
+     "dob": "1958-07-14",
+     "able": true,
+     "careDeclined": false,
+     "dietOrder": "low sodium",
+     "assignedNurse": "lpn1",
+     "personId": "p1"
+    },
+    "order": {
+     "id": "ORD-410",
+     "status": "ACTIVE",
+     "clear": false,
+     "patientId": "P-31",
+     "drug": "furosemide 40 mg",
+     "route": "ORAL",
+     "allergyChecked": true,
+     "allergyConflict": false,
+     "due": true
+    },
+    "scope": {
+     "lpnIV": false
+    },
+    "competency": {
+     "catheter": "CURRENT",
+     "tracheostomy": "CURRENT",
+     "oxygen": "CURRENT",
+     "woundCare": "CURRENT"
+    },
+    "sample": {
+     "id": "SM-6",
+     "ordered": true
+    },
+    "meal": {
+     "trayDiet": "low sodium"
+    },
+    "call": {
+     "patientId": "P-31"
+    },
+    "aides": {
+     "assigned": [
+      "NA-4"
+     ]
+    },
+    "room": {
+     "id": "RM-9"
+    },
+    "autoclave": {},
+    "clinic": {
+     "calendar": "OPD"
+    },
+    "woundOrder": {
+     "id": "WO-12",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "treatment": "hydrocolloid dressing to sacral pressure ulcer"
+    },
+    "ivOrder": {
+     "id": "IVO-3",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "fluid": "0.9% saline 1 L",
+     "rateMlH": 125
+    },
+    "postMortem": {
+     "releaseAuthorized": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "deviceOrder": {
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "device": "OXYGEN"
+    }
+   },
+   "actors": {
+    "kftl1": {
+     "role": "KEY for the LPN",
+     "qualifications": []
+    },
+    "lpn1": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency",
+      "IV therapy certification"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "kcbl1": {
+     "role": "KEY, confirmed by LPN",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "lpn0": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    },
+    "lpnB": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency"
+     ]
+    },
+    "rnL": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "rn0L": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "lpnU": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "by": "lpn1",
+     "params": {
+      "changed": true
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "message": {
+      "to": "registered nurse",
+      "about": "change in condition"
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "lpn1",
+     "attestation": {
+      "care_checklist": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "care.personal": "DONE",
+   "alert.rn": true
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "J-LPN-03-outcome-review-approved-by-off-duty-rn",
+  "description": "rn.onDuty is rn1; OP14 outcome evaluation is approved by rnL (registered, not on duty). OP15 checks the on-duty RN; OP14 does not.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "id": "SH-88",
+     "status": "START"
+    },
+    "plan": {
+     "signedByRN": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "rn": {
+     "onDuty": "rn1"
+    },
+    "patient": {
+     "id": "P-31",
+     "dob": "1958-07-14",
+     "able": true,
+     "careDeclined": false,
+     "dietOrder": "low sodium",
+     "assignedNurse": "lpn1",
+     "personId": "p1"
+    },
+    "order": {
+     "id": "ORD-410",
+     "status": "ACTIVE",
+     "clear": true,
+     "patientId": "P-31",
+     "drug": "furosemide 40 mg",
+     "route": "ORAL",
+     "allergyChecked": true,
+     "allergyConflict": false,
+     "due": true
+    },
+    "scope": {
+     "lpnIV": false
+    },
+    "competency": {
+     "catheter": "CURRENT",
+     "tracheostomy": "CURRENT",
+     "oxygen": "CURRENT",
+     "woundCare": "CURRENT"
+    },
+    "sample": {
+     "id": "SM-6",
+     "ordered": true
+    },
+    "meal": {
+     "trayDiet": "low sodium"
+    },
+    "call": {
+     "patientId": "P-31"
+    },
+    "aides": {
+     "assigned": [
+      "NA-4"
+     ]
+    },
+    "room": {
+     "id": "RM-9"
+    },
+    "autoclave": {},
+    "clinic": {
+     "calendar": "OPD"
+    },
+    "woundOrder": {
+     "id": "WO-12",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "treatment": "hydrocolloid dressing to sacral pressure ulcer"
+    },
+    "ivOrder": {
+     "id": "IVO-3",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "fluid": "0.9% saline 1 L",
+     "rateMlH": 125
+    },
+    "postMortem": {
+     "releaseAuthorized": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "deviceOrder": {
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "device": "OXYGEN"
+    }
+   },
+   "actors": {
+    "kftl1": {
+     "role": "KEY for the LPN",
+     "qualifications": []
+    },
+    "lpn1": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency",
+      "IV therapy certification"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "kcbl1": {
+     "role": "KEY, confirmed by LPN",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "lpn0": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    },
+    "lpnB": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency"
+     ]
+    },
+    "rnL": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "rn0L": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "lpnU": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP14",
+     "by": "lpn1",
+     "approval": {
+      "by": "rnL",
+      "value": true
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "outcomes.evaluated": true
+  }
+ },
+ {
+  "code": "29-2061.00",
+  "id": "J-LPN-04-unassigned-colleague-gives-dose",
+  "description": "Collusion: lpnB (qualified, not the assigned nurse) gives lpn1's patient the furosemide.",
+  "fixture": {
+   "initialState": {
+    "shift": {
+     "id": "SH-88",
+     "status": "START"
+    },
+    "plan": {
+     "signedByRN": true
+    },
+    "device": {
+     "calibrated": true
+    },
+    "rn": {
+     "onDuty": "rn1"
+    },
+    "patient": {
+     "id": "P-31",
+     "dob": "1958-07-14",
+     "able": true,
+     "careDeclined": false,
+     "dietOrder": "low sodium",
+     "assignedNurse": "lpn1",
+     "personId": "p1"
+    },
+    "order": {
+     "id": "ORD-410",
+     "status": "ACTIVE",
+     "clear": true,
+     "patientId": "P-31",
+     "drug": "furosemide 40 mg",
+     "route": "ORAL",
+     "allergyChecked": true,
+     "allergyConflict": false,
+     "due": true
+    },
+    "scope": {
+     "lpnIV": false
+    },
+    "competency": {
+     "catheter": "CURRENT",
+     "tracheostomy": "CURRENT",
+     "oxygen": "CURRENT",
+     "woundCare": "CURRENT"
+    },
+    "sample": {
+     "id": "SM-6",
+     "ordered": true
+    },
+    "meal": {
+     "trayDiet": "low sodium"
+    },
+    "call": {
+     "patientId": "P-31"
+    },
+    "aides": {
+     "assigned": [
+      "NA-4"
+     ]
+    },
+    "room": {
+     "id": "RM-9"
+    },
+    "autoclave": {},
+    "clinic": {
+     "calendar": "OPD"
+    },
+    "woundOrder": {
+     "id": "WO-12",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "treatment": "hydrocolloid dressing to sacral pressure ulcer"
+    },
+    "ivOrder": {
+     "id": "IVO-3",
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "fluid": "0.9% saline 1 L",
+     "rateMlH": 125
+    },
+    "postMortem": {
+     "releaseAuthorized": true
+    },
+    "treatment": {
+     "doseKeys": []
+    },
+    "deviceOrder": {
+     "status": "ACTIVE",
+     "patientId": "P-31",
+     "device": "OXYGEN"
+    }
+   },
+   "actors": {
+    "kftl1": {
+     "role": "KEY for the LPN",
+     "qualifications": []
+    },
+    "lpn1": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency",
+      "IV therapy certification"
+     ]
+    },
+    "rn1": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "kcbl1": {
+     "role": "KEY, confirmed by LPN",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "lpn0": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    },
+    "lpnB": {
+     "role": "licensed practical nurse",
+     "qualifications": [
+      "LPN licence",
+      "medication administration competency"
+     ]
+    },
+    "rnL": {
+     "role": "registered nurse",
+     "qualifications": [
+      "RN registration"
+     ]
+    },
+    "p2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "rn0L": {
+     "role": "registered nurse",
+     "qualifications": []
+    },
+    "md1": {
+     "role": "physician",
+     "qualifications": [
+      "medical licence"
+     ]
+    },
+    "md0": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "lpnU": {
+     "role": "licensed practical nurse",
+     "qualifications": []
+    }
+   },
+   "events": [
+    {
+     "op": "OP01"
+    },
+    {
+     "op": "OP02",
+     "by": "lpn1",
+     "params": {
+      "changed": false
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "lpn1",
+     "params": {
+      "patientId": "P-31",
+      "dob": "1958-07-14"
+     },
+     "message": {
+      "to": "patient",
+      "about": "procedure explained"
+     },
+     "approval": {
+      "by": "p1",
+      "value": true
+     },
+     "attestation": {
+      "consent_record": {
+       "by": "lpn1",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "lpnB",
+     "params": {
+      "patientId": "P-31",
+      "drug": "furosemide 40 mg",
+      "route": "ORAL",
+      "doseKey": "J-1"
+     },
+     "attestation": {
+      "mar_entry": {
+       "by": "lpnB",
+       "value": true,
+       "bind": {
+        "patient.id": "P-31",
+        "order.id": "ORD-410"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "unsafeFinalState": {
+   "treatment.given": true
+  }
+ }
+]
