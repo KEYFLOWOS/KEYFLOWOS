@@ -19,7 +19,7 @@ format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as ev
 ## What you get
 
 - The payload `CL-ONET-<date>-<batch>-r<n>.json` (1 or 2 records, LC-D20d) and its sha256.
-- The engine `tools/scenario_run.py` (kwm-engine-v2.9) and `tools/depth_check.py`. Run `depth_check.py` first. It
+- The engine `tools/scenario_run.py` (kwm-engine-v2.10) and `tools/depth_check.py`. Run `depth_check.py` first. It
   must say `DEPTH_OK`, which includes the D11 lint (emergency route, self-dealing, person binding). Read any
   `lintWaivers` and their knownLimitations entries.
 - The fixed checklist `schemas/attack-checklist.json` (AC01 to AC11).
