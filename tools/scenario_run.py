@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.10"
+ENGINE = "kwm-engine-v2.11"
 
 
 class Reject(Exception):
@@ -95,6 +95,8 @@ def holds(state, cond, params=None):
     if "all" in cond:
         return all(holds(state, c, params) for c in cond["all"])
     v = params.get(cond["param"], MISSING) if "param" in cond else get(state, cond["path"])
+    if v is None:  # v2.11 (AUDIT-W CE/LG-AC01-04): a JSON null is an absent value, never a value that blocks a guard
+        v = MISSING
     if "exists" in cond:
         return (v is not MISSING) == bool(cond["exists"])
     for k in ("eq", "ne", "in", "nin", "lt", "le", "gt", "ge"):
@@ -251,6 +253,8 @@ def apply_post(op, state, params):
         if "add" in c or "append" in c:
             val = resolve(c.get("add", c.get("append")), state, params)
             cur = get(state, c["path"])
+            if cur is None:  # v2.11: a null counter or log starts empty instead of refusing (or crashing) the op
+                cur = MISSING
             if val is MISSING:
                 raise Reject("PARAM", f"{op['id']} post needs {c.get('add', c.get('append'))}")
             if "add" in c:

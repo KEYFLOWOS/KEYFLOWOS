@@ -1185,6 +1185,22 @@ def t_v210_emergency_time(d):
     ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
     return ok, f"emergency without time accepted: {x['rejectedAt'] is None} ({x.get('why')}); other op without time still refused: {y['rejectedAt'] == 0}"
 
+@case("Engine v2.11: a null counter or log never blocks an emergency call; a null value counts as absent (AUDIT-W CE/LG-AC01-04)")
+def t_v211_null_counter(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "aide"}], "operations": [
+        {"id": "OP-E", "actor": "aide", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+         "repeatable": True, "pre": [{"path": "v.status", "ne": "CLOSED"}],
+         "guards": [{"any": [{"path": "v.calls", "exists": False}, {"path": "v.calls", "ge": 0}]}],
+         "post": [{"path": "v.calls", "add": 1}, {"path": "v.log", "append": "$actor"}]}]}}
+    act = {"a": {"role": "aide"}}
+    ev = [{"op": "OP-E", "by": "a", "at": 1, "message": {"to": "emergency services", "about": "x"}}] * 2
+    x = sr.execute(rec, {"id": "S", "initialState": {"v": {"status": "OPEN", "calls": None, "log": None}}, "actors": act, "events": ev})
+    y = sr.execute(rec, {"id": "S2", "initialState": {"v": {"status": "OPEN", "calls": "x"}}, "actors": act, "events": ev[:1]})
+    ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
+    return ok, f"null counter/log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); a non-numeric counter is still refused: {y['rejectedAt'] == 0}"
+
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):
     rec = deep_record()

@@ -19,7 +19,7 @@ format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as ev
 ## What you get
 
 - The payload `CL-ONET-<date>-<batch>-r<n>.json` (1 or 2 records, LC-D20d) and its sha256.
-- The engine `tools/scenario_run.py` (kwm-engine-v2.10) and `tools/depth_check.py`. Run `depth_check.py` first. It
+- The engine `tools/scenario_run.py` (kwm-engine-v2.11) and `tools/depth_check.py`. Run `depth_check.py` first. It
   must say `DEPTH_OK`, which includes the D11 lint (emergency route, self-dealing, person binding). Read any
   `lintWaivers` and their knownLimitations entries.
 - The fixed checklist `schemas/attack-checklist.json` (AC01 to AC11).
@@ -142,3 +142,5 @@ Write `"verdict": "FIT"` only if **all** of the following hold. Otherwise write 
 If any of these fail, `check_audit.py` prints `AUDIT_NOT_FIT`, and the batch goes back to its author with your
 findings. Do not soften a severity to reach FIT. Every rating is checked against the engine replay and against
 the next round.
+
+Engine v2.11 (2026-12-09): a JSON null is treated as an absent value in guards and as an empty start for add/append posts, so a null counter or log never refuses an emergency call (AUDIT-W CE/LG-AC01-04). A non-numeric counter is still refused; set-up validation should reject it at case open.
