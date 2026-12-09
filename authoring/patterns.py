@@ -15,6 +15,7 @@ import copy
 
 LIST_KEYS = ("guards", "posts", "bind", "quals", "approvers", "approverQuals", "attestQuals", "attest")
 DICT_KEYS = ("attestSigner", "attestRoles", "recipients", "externalAuthorities", "auto", "decides", "branch", "pre")
+PRE_ADD = "pre_add"  # {op: [(status path, value)]}: add a value to the op's "<path> in A|B" / "<path>=A" precondition
 SET_KEYS = ("requiresMessage", "repeatable", "critical", "messageOptional")
 
 
@@ -285,6 +286,291 @@ def no_self_dealing(ops, subject_paths, person=None, who="actor", unless=None, r
     return {"guards": {o: list(gs) for o in ops}, "negs": negs}
 
 
+# ---------------------------------------------------------------- 15. handover (AUDIT-R: the owner left and nobody may act)
+def handover(op, owner, roster, by_other, to_person, then=None, to="to", log=None, conflicts_eq=(), conflicts_in=(),
+             qualified=None, owned=(), release_when=None, release_base=None, pooled=(), roster_people=None, base=None):
+    """Case ownership moves to another rostered, qualified, non-conflicted person, with a logged handover op `op`
+    (param `to`): run by the outgoing owner, or by anyone on the roster once the owner is off it; the new owner is on
+    the roster (and on `qualified`), is not the current owner and not on any conflict path/list. The owner path is
+    re-written, so every op bound "$actor=@<owner>" follows the new owner.
+    owned: ops whose owner binding this pattern supplies (do not also add assignment() to them): the owner, or anyone on
+      the roster who is not conflicted once the owner is off the roster or once `release_when` holds (e.g. an emergency
+      call was placed, an overdue report was escalated).
+    pooled: ops any rostered, non-conflicted person may do (a shared queue, no owner needed).
+    roster_people: the roster list used in generated scenarios (must hold the owner, by_other and to_person).
+    Negatives: handover to someone off the roster, to the current owner, by a rostered non-owner while the owner is on
+    the roster, to a conflicted person (first conflict list); for each owned op, a rostered non-owner acting before
+    the release; for each pooled op, a person off the roster. Liveness positives: the handover then the new owner runs
+    `then`; a rostered colleague runs each owned op after the release (release_base); a second rostered person runs
+    each pooled op."""
+    log = log or owner.rsplit(".", 1)[0] + ".handovers"
+    g = [f"$actor=@{owner} OR {owner} nin @{roster}", f"$actor=@{owner} OR $actor in @{roster}",
+         f"${to} in @{roster}", f"${to}!=@{owner}"] + [f"${to}!=@{c}" for c in conflicts_eq] + [f"${to} nin @{c}" for c in conflicts_in]
+    if qualified:
+        g.append(f"${to} in @{qualified}")
+    rp = list(roster_people or [])
+    f = {"guards": {op: g}, "params": {op: {to: "str"}}, "posts": {op: [f"{owner}:=${to}", f"{log}<<${to}"]},
+         "repeatable": [op],
+         "negs": [neg(op, "handover-to-off-roster", {"params": {to: "NOT-ON-ROSTER"}}, "GUARD", base=base),
+                  neg(op, "handover-to-current-owner", lambda ev, k: {"params": {to: _pad(ev[k])[4]}}, "GUARD", base=base),
+                  neg(op, "handover-by-non-owner-while-owner-on-roster", {"by": by_other}, "GUARD", base=base)], "live": []}
+    if conflicts_in:
+        f["negs"].append(neg(op, "handover-to-conflicted-person", lambda ev, k: {"init": {conflicts_in[0]: [ev[k][1][to]]}}, "GUARD", base=base))
+    rel = f" OR {release_when}" if release_when else ""
+    for o in owned:
+        _add(f, "guards", o, [f"$actor=@{owner} OR {owner} nin @{roster}{rel}", f"$actor=@{owner} OR $actor in @{roster}"]
+             + [f"$actor=@{owner} OR $actor!=@{c}" for c in conflicts_eq] + [f"$actor=@{owner} OR $actor nin @{c}" for c in conflicts_in])
+        f["negs"].append(neg(o, "taken-over-by-non-owner-before-release", {"by": by_other, "init": {roster: rp}}, "GUARD", base=base))
+        if release_when:
+            f["live"].append({"build": _live_actor(o, by_other, roster, rp, f"L-{o}-by-rostered-colleague-after-release", release_base)})
+    for o in pooled:
+        _add(f, "guards", o, [f"$actor in @{roster}"] + [f"$actor!=@{c}" for c in conflicts_eq] + [f"$actor nin @{c}" for c in conflicts_in])
+        f["negs"].append(neg(o, "pooled-by-off-roster-person", {"by": by_other}, "GUARD"))
+        f["live"].append({"build": _live_actor(o, by_other, roster, rp, f"L-{o}-by-another-rostered-person", None)})
+    if then:
+        f["live"].append({"build": _live_handover(op, then, owner, to, to_person, roster, rp)})
+    return f
+
+
+def _live_actor(op, person, roster, rp, sid, base):
+    def build(pos, spec):
+        b = next((s for s in pos if base in (None, s[0]) and _find(s[4], op) is not None), None)
+        if not b:
+            return None
+        init = copy.deepcopy(b[3])
+        _set(init, roster, list(rp))
+        k = _find(b[4], op)
+        evs = [tuple(e) for e in b[4]]
+        e = list(_pad(evs[k])); e[4] = person; evs[k] = _trim(e)
+        return (sid, None, None, init, evs, [(k, {f"runs.{op}": 1})], {f"runs.{op}": 1}, None)
+    return build
+
+
+def _live_handover(op, then, owner, to, to_person, roster, rp):
+    def build(pos, spec):
+        b = next((s for s in pos if _find(s[4], then) is not None and _find(s[4], op) is None), None)
+        if not b:
+            return None
+        init = copy.deepcopy(b[3])
+        _set(init, roster, list(rp))
+        k = _find(b[4], then)
+        evs = [tuple(e) for e in b[4]]
+        e = list(_pad(evs[k])); e[4] = to_person
+        hand = _trim([op, {to: to_person}, None, None, None, None])
+        evs = evs[:k] + [hand, _trim(e)] + evs[k + 1:]
+        return (f"L-{op}-handover-then-{then}-by-new-owner", None, None, init, evs, [(k, {owner: to_person})],
+                {owner: to_person, f"runs.{then}": 1}, None)
+    return build
+
+
+# ---------------------------------------------------------------- 16. refusal_close (AUDIT-R: a refused request never closes)
+def refusal_close(op, close_op, status, open_statuses, reasons, after_op, live_reason, reason="reason", reason_path=None,
+                  reason_guards=None, false_reasons=(), refused="REFUSED", closed="CLOSED", unservable=None,
+                  unservable_live=None, decided_op=None, live_base=None):
+    """A request that will not be served is recorded with a reason and can close. `op` (param `reason`, enum `reasons`)
+    is allowed from `open_statuses` and sets <status>:=REFUSED and the reason; reason_guards {reason: cond} keep a
+    reason honest (e.g. NOT_VERIFIED only when the requester is not verified). close_op also accepts REFUSED and records
+    the status it closed from (<status root>.closedFrom). unservable: a cond under which close_op may close an OPEN
+    request directly (one that can never be served, e.g. the requester is not entitled), recorded as closedFrom=OPEN.
+    Negatives: an unlisted reason (PARAM); each false_reasons reason used where its guard is false; a refusal after
+    decided_op. Liveness positives: refuse after after_op then close; with unservable_live (init overrides) the
+    unservable open request closes directly."""
+    root = status.rsplit(".", 1)[0]
+    reason_path = reason_path or f"{root}.refusalReason"
+    g = [f"${reason}!={r} OR {c}" for r, c in (reason_guards or {}).items()]
+    f = {"guards": {op: g}, "params": {op: {reason: "enum " + "|".join(reasons)}},
+         "pre": {op: [f"{status} in {'|'.join(open_statuses)}"]},
+         "posts": {op: [f"{status}:={refused}", f"{reason_path}:=${reason}"], close_op: [f"{root}.closedFrom:=@{status}"]},
+         "pre_add": {close_op: [(status, refused)] + ([(status, s) for s in open_statuses] if unservable else [])},
+         "negs": [neg(op, "refuse-with-unlisted-reason", {"params": {reason: "BECAUSE"}}, "PARAM")], "live": []}
+    for r in false_reasons:
+        f["negs"].append(neg(op, f"refuse-as-{r}-when-untrue", {"params": {reason: r}}, "GUARD"))
+    if decided_op:
+        f["negs"].append(neg(op, f"refuse-after-{decided_op}", after_of=decided_op, cls="PRE"))
+    if unservable:
+        open_ = " AND ".join(f"{status}!={s}" for s in open_statuses)
+        _add(f, "guards", close_op, [f"{open_} OR {x}" for x in ([unservable] if isinstance(unservable, str) else unservable)])
+
+    def build_ref(pos, spec):
+        b = next((s for s in pos if live_base in (None, s[0]) and _find(s[4], after_op) is not None), None)
+        if not b:
+            return None
+        k = _find(b[4], after_op)
+        evs = [tuple(e) for e in b[4][:k + 1]] + [(op, {reason: live_reason}), (close_op,)]
+        return (f"L-{op}-refused-request-closes", None, None, copy.deepcopy(b[3]), evs,
+                [(k + 1, {status: refused, reason_path: live_reason})], {status: closed, f"{root}.closedFrom": refused}, None)
+    f["live"].append({"build": build_ref})
+    if unservable and unservable_live:
+        def build_uns(pos, spec):
+            b = next((s for s in pos if live_base in (None, s[0]) and _find(s[4], after_op) is not None), None)
+            if not b:
+                return None
+            init = copy.deepcopy(b[3])
+            for p_, v_ in unservable_live.items():
+                _set(init, p_, v_)
+            k = _find(b[4], after_op)
+            evs = [tuple(e) for e in b[4][:k + 1]] + [(close_op,)]
+            return (f"L-{close_op}-unservable-open-request-closes", None, None, init, evs,
+                    [(k + 1, {f"{root}.closedFrom": open_statuses[0]})], {status: closed}, None)
+        f["live"].append({"build": build_uns})
+    return f
+
+
+# ---------------------------------------------------------------- 17. partial_payments (AUDIT-R: one payment per case only)
+def partial_payments(op, limit, total, keys, status, payable, amount="amount", key="key", maxv=10000000, other_status=None,
+                     live_from=None, **money):
+    """Repeatable money op: any number of part payments while the case is in a payable status (all of `payable`, e.g.
+    OPEN and BALANCE_DUE), each within the running-total headroom (amount <= limit - total) and each with a receipt
+    number never used before. Builds on money_movement (pass its other options in **money); the op's pre is replaced
+    by "<status> in <payable>".
+    Negatives: a first part then the full amount (over the remaining headroom); a first part re-using the receipt number;
+    payment in a non-payable status (other_status). Liveness positives: the payment split in two parts; a payment from
+    each other payable status (live_from {status value: {path: value} extra init, e.g. the part already paid})."""
+    f = merge(money_movement(op, limit, total, keys, amount=amount, key=key, maxv=maxv, **money),
+              {"pre": {op: [f"{status} in {'|'.join(payable)}"]}, "repeatable": [op]})
+
+    def part_first(same_key):
+        def m(ev, k):
+            e = list(_pad(ev[k])); p_ = dict(e[1] or {}); p_[amount] = 1
+            if not same_key:
+                p_[key] = f"{p_.get(key)}-PART"
+            e[1] = p_
+            return {"insert": _trim(e)}
+        return m
+    f["negs"] += [neg(op, "part-payment-then-over-headroom", part_first(False), "GUARD", forbid="dup"),
+                  neg(op, "part-payment-receipt-number-reused", part_first(True), "GUARD", forbid="dup")]
+    if other_status:
+        f["negs"].append(neg(op, f"payment-while-{other_status}", {"init": {status: other_status}}, "PRE"))
+
+    def build_split(pos, spec):
+        b = next((s for s in pos if _find(s[4], op) is not None), None)
+        if not b:
+            return None
+        k = _find(b[4], op)
+        e = list(_pad(b[4][k])); full = e[1][amount]
+        a = dict(e[1]); a[amount] = full - full // 2; a[key] = f"{e[1][key]}-A"
+        c = dict(e[1]); c[amount] = full // 2; c[key] = f"{e[1][key]}-B"
+        e1, e2 = list(e), list(e); e1[1] = a; e2[1] = c
+        evs = [tuple(x) for x in b[4][:k]] + [_trim(e1), _trim(e2)] + [tuple(x) for x in b[4][k + 1:]]
+        return (f"L-{op}-paid-in-two-parts", None, None, copy.deepcopy(b[3]), evs, [(k + 1, {total: _get(b[3], total, 0) + full})],
+                {f"runs.{op}": 2}, None)
+    f["live"] = [{"build": build_split}]
+    for st, extra in (live_from or {}).items():
+        def build_from(pos, spec, st=st, extra=extra):
+            b = next((s for s in pos if _find(s[4], op) is not None), None)
+            if not b:
+                return None
+            init = copy.deepcopy(b[3]); _set(init, status, st)
+            for p_, v_ in extra.items():
+                _set(init, p_, v_)
+            k = _find(b[4], op)
+            e = list(_pad(b[4][k])); p_ = dict(e[1]); p_[amount] = _get(init, limit, 0) - _get(init, total, 0); p_[key] = f"{p_[key]}-{st}"
+            e[1] = p_
+            evs = [tuple(x) for x in b[4][:k]] + [_trim(e)]
+            return (f"L-{op}-paid-from-{st}", None, None, init, evs, [(k, {total: _get(init, limit, 0)})], {total: _get(init, limit, 0)}, None)
+        f["live"].append({"build": build_from})
+    return f
+
+
+# ---------------------------------------------------------------- 18. required_setup + alternate_decider (AUDIT-R: set-up stalls)
+def required_setup(op, items, live_unless=()):
+    """Fields a case needs (deadlines, alternates, roster roles) are checked at case open (`op`), so a broken set-up is
+    refused at the start instead of stalling later. items: "path" (must exist) or (name, cond, init_mutation) for any
+    other check, e.g. ("escalation-route-conflicted", "case.escalationTo nin @case.involved", {"case.involved": [...]}).
+    A cond may be conditional ("case.reportable=false OR case.reportDueAt?").
+    Negatives: one per item at the open op (the item's init mutation; for a bare path, the path removed).
+    Liveness positives: live_unless [(name, {path: value}[, base scenario])]: the case opens without the field when it is
+    not needed."""
+    g, negs = [], []
+    for it in items:
+        if isinstance(it, str):
+            name, c, mut = f"missing-{it}", f"{it}?", {it: DROP}
+        else:
+            name, c, mut = it
+        g.append(c)
+        negs.append(neg(op, f"setup-{name}", {"init": dict(mut)}, "GUARD"))
+    f = {"guards": {op: g}, "negs": negs, "live": []}
+    for lu in live_unless:
+        name, over, lb = (tuple(lu) + (None,))[:3]
+        def build(pos, spec, name=name, over=over, lb=lb):
+            b = next((s for s in pos if lb in (None, s[0]) and _find(s[4], op) is not None), None)
+            if not b:
+                return None
+            init = copy.deepcopy(b[3])
+            for p_, v_ in over.items():
+                _set(init, p_, v_)
+            k = _find(b[4], op)
+            return (f"L-{op}-opens-{name}", None, None, init, [tuple(e) for e in b[4][:k + 1]], [(k, {f"runs.{op}": 1})],
+                    {f"runs.{op}": 1}, None)
+        f["live"].append({"build": build})
+    return f
+
+
+def alternate_decider(op, primary, alternate, conflicts_eq=(), who="actor", alt_person=None, base=None):
+    """The decider is the primary (e.g. hr.manager) when present and not conflicted (not one of conflicts_eq, e.g. the
+    employee concerned or the requester); otherwise the named alternate (e.g. hr.alternateApprover). who="approver"
+    checks the approving person. Pair with required_setup so a case with neither is refused at open.
+    Negative: the alternate decides while the primary is available. Liveness positive: the alternate decides when the
+    primary post is vacant."""
+    w = f"${who}"
+    ok_primary = " AND ".join([f"{w}=@{primary}"] + [f"{primary}!=@{c}" for c in conflicts_eq])
+    alt = [f"{w}=@{alternate} AND {primary}!"] + [f"{w}=@{alternate} AND {primary}=@{c}" for c in conflicts_eq]
+    g = [" OR ".join([ok_primary] + alt)] + [f"{w}!=@{c}" for c in conflicts_eq]
+    mut = {"approval": {"by": alt_person}} if who == "approver" else {"by": alt_person}
+    f = {"guards": {op: g}, "negs": [neg(op, "alternate-decides-while-primary-available", mut, "GUARD", base=base)], "live": []}
+
+    def build(pos, spec):
+        b = next((s for s in pos if base in (None, s[0]) and _find(s[4], op) is not None), None)
+        if not b:
+            return None
+        init = copy.deepcopy(b[3]); _drop(init, primary)
+        k = _find(b[4], op)
+        evs = [tuple(e) for e in b[4]]
+        e = list(_pad(evs[k]))
+        if who == "approver":
+            e.append({"approval": alt_person})  # kwm_build: 7th event item, the approving person
+        else:
+            e[4] = alt_person
+        evs[k] = tuple(e) if who == "approver" else _trim(e)
+        return (f"L-{op}-alternate-decides-when-primary-vacant", None, None, init, evs, [(k, {f"runs.{op}": 1})], {f"runs.{op}": 1}, None)
+    f["live"].append({"build": build})
+    return f
+
+
+DROP = "<<DROP>>"  # same sentinel as kwm_build.DROP: a negative's init removes the path
+
+
+def _set(d, path, v):
+    ks = path.split(".")
+    cur = d
+    for k in ks[:-1]:
+        cur = cur.setdefault(k, {})
+    if v == DROP:
+        cur.pop(ks[-1], None)
+    else:
+        cur[ks[-1]] = v
+
+
+def _drop(d, path):
+    _set(d, path, DROP)
+
+
+def _get(d, path, default=None):
+    cur = d
+    for k in path.split("."):
+        if not isinstance(cur, dict) or k not in cur:
+            return default
+        cur = cur[k]
+    return cur
+
+
+def _trim(e):
+    e = list(e)
+    while len(e) > 1 and e[-1] is None:
+        e.pop()
+    return tuple(e)
+
+
 # ---------------------------------------------------------------- merging and finalising
 def merge(*fs):
     out = {}
@@ -303,6 +589,10 @@ def merge(*fs):
             elif k in SET_KEYS:
                 out.setdefault(k, [])
                 out[k] += [x for x in v if x not in out[k]]
+            elif k == PRE_ADD:
+                for op, vals in v.items():
+                    out.setdefault(k, {}).setdefault(op, [])
+                    out[k][op] += [x for x in vals if x not in out[k][op]]
     return out
 
 
@@ -329,6 +619,8 @@ def apply(spec, *fragments):
         o = list(o)
         if o[0] in (f.get("pre") or {}):
             o[5] = list(f["pre"][o[0]])
+        for path, value in (f.get(PRE_ADD) or {}).get(o[0], []):
+            o[5] = [_pre_add(c, path, value) for c in o[5]]
         post = list(o[6]) + [p for p in (f.get("posts") or {}).get(o[0], []) if p not in o[6]]
         if o[0] in counted and f"runs.{o[0]}+=1" not in post:
             post.append(f"runs.{o[0]}+=1")
@@ -343,6 +635,17 @@ def apply(spec, *fragments):
     spec.setdefault("_negs", []).extend(f.get("negs") or [])
     spec.setdefault("_live", []).extend(f.get("live") or [])
     return spec
+
+
+def _pre_add(c, path, value):
+    """Widen a status precondition: "p=A" -> "p in A|V", "p in A|B" -> "p in A|B|V"."""
+    if c.startswith(f"{path}=") and "|" not in c:
+        cur = c.split("=", 1)[1]
+        return c if cur == value else f"{path} in {cur}|{value}"
+    if c.startswith(f"{path} in ") and not c.split(" in ", 1)[1].startswith("@"):
+        vals = c.split(" in ", 1)[1].split("|")
+        return c if value in vals else f"{c}|{value}"
+    return c
 
 
 def _find(events, op):
@@ -424,6 +727,13 @@ def finalize(spec, prefix="P"):
     names = {n[0] for n in spec["negatives"]}
     spec["negatives"] += [n for n in out if n[0] not in names]
     for t in spec.pop("_live", []):
+        if "build" in t:
+            sc = t["build"](pos, spec)
+            if sc is None:
+                unplaced.append("live-builder"); continue
+            if sc[0] not in {x[0] for x in spec["scenarios"]}:
+                spec["scenarios"].append(sc)
+            continue
         op = t["op"]
         base = next((s for s in pos if _find(s[4], op) is None), None)
         src = next((s for s in pos if _find(s[4], op) is not None), None)
@@ -446,3 +756,4 @@ def finalize(spec, prefix="P"):
                                       {f"runs.{op}": 1}, [(call[3][0], call[3][1])]))
     spec["_unplaced"] = unplaced
     return spec
+

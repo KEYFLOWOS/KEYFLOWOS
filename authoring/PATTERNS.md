@@ -10,7 +10,7 @@ To use it, write your operations as usual, then:
 
 `apply` merges guards, params, post lines, quals, approvers, signers and recipients into the spec. `finalize` turns each pattern's negative templates into kit negatives: it finds the base scenario and event index itself, and forbids the op's run counter (`runs.<op>`). Any template whose op never runs in a positive scenario is listed in `spec["_unplaced"]`; add a scenario for it.
 
-Proof: 43-5032.00 Dispatchers, rebuilt from patterns (`authoring/example_dispatcher_patterns.py`), is DEPTH_OK with the D10 lint and has 35 generated negatives, 2 generated liveness positives and 0 hand-written negatives. It uses `emergency_call`, `subject_binding` and `no_self_dealing` as well as the older patterns.
+Proof: 43-5032.00 Dispatchers, rebuilt from patterns (`authoring/example_dispatcher_patterns.py`), is DEPTH_OK with the D10 lint and has 35 generated negatives, 2 generated liveness positives and 0 hand-written negatives. It uses `emergency_call`, `subject_binding` and `no_self_dealing` as well as the older patterns. The AUDIT-R patterns (`handover`, `refusal_close`, `partial_payments`, `required_setup`, `alternate_decider`) are used in `authoring/batch_d106r4.py` (D106-r4) and `authoring/batch_d109.py` (D109-r1), both DEPTH_OK with no lint waivers.
 
 ---
 
@@ -120,6 +120,49 @@ Found by CG-A009 and rounds 3–4 (AUDIT-F H1/H2).
 **Negative per path:** subject-…-is-… The case data names `person` as the subject. Pass the person who acts at that event in the positive scenario, so the only change is that the subject is now the one acting.
 
 With `auto_neg=False` the guard is added without a negative. Use it for defence in depth on a later op, where the same rule is already proven at the op where it first bites; there, changing the subject would fail an earlier op first.
+
+## handover(op, owner, roster, by_other, to_person, then, conflicts_eq, conflicts_in, qualified, owned, release_when, release_base, pooled, roster_people, base)
+**Prevents:** a case that can never move on because its owner left: every later step is bound to the person who opened it and nobody can take it over. Examples: a receptionist goes off shift after triage, an investigator leaves before the mandatory regulator report, an HR assistant leaves with an inquiry half answered. Found in AUDIT-R (R-RC-AC06-08, R-CO-AC06-03, R-HR-AC10-02).
+
+**Adds:**
+- A logged handover op (param `to`, repeatable): run by the outgoing owner, or by anyone on the roster once the owner is off it (or once `release_when` holds). The new owner must be on the roster (and on `qualified`), must not be the current owner and must not be on a conflict path or list. It rewrites the owner path, so every op bound `$actor=@<owner>` follows the new owner, and appends to `<owner root>.handovers`.
+- `owned` ops get their owner binding from the pattern (do not also add `assignment` to them): the owner, or anyone on the roster who is not conflicted once the owner is off the roster or `release_when` holds (for example after an emergency call or an overdue-report escalation).
+- `pooled` ops (a shared queue): anyone on the roster who is not conflicted.
+
+**Negatives:** handover to someone off the roster, to the current owner, by a rostered non-owner while the owner is on the roster, to a person on the first conflict list; each owned op taken over by a rostered non-owner before the release; each pooled op by someone off the roster.
+
+**Liveness positives:** `L-<op>-handover-then-<then>-by-new-owner`; `L-<owned>-by-rostered-colleague-after-release`; `L-<pooled>-by-another-rostered-person`.
+
+## refusal_close(op, close_op, status, open_statuses, reasons, after_op, live_reason, reason_guards, false_reasons, unservable, unservable_live, decided_op, live_base)
+**Prevents:** a request that is rightly refused (not verified, not entitled, consent revoked, withdrawn) staying open forever because no step records the refusal and the close step only accepts served outcomes. Found in AUDIT-R (R-HR-AC06-05, R-HR-AC11-06).
+
+**Adds:** a refusal op (param `reason`, enum) allowed only from the open statuses, setting the status to REFUSED and recording the reason; `reason_guards` keep each reason honest (NOT_VERIFIED only when verification did not pass, and so on). The close op also accepts REFUSED and records the status it closed from (`<root>.closedFrom`). With `unservable`, the close op may also close an OPEN request that can never be served (recorded as closedFrom OPEN); an open request that can be served still cannot close.
+
+**Negatives:** an unlisted reason (PARAM); each `false_reasons` reason used where its guard is false; a refusal after `decided_op`.
+
+**Liveness positives:** `L-<op>-refused-request-closes`; `L-<close_op>-unservable-open-request-closes`.
+
+## partial_payments(op, limit, total, keys, status, payable, amount, key, other_status, live_from, **money_movement options)
+**Prevents:** money steps that run once per case, so a split payment or a payment against a stated balance can never be recorded, and the running-total guard is never used. Found in AUDIT-R (R-RC-AC04-06, R-RC-AC04-07, R-CO-AC04-05).
+
+**Adds:** everything in `money_movement`, plus: the op is repeatable and its precondition becomes `<status> in <payable>` (every payable status, e.g. OPEN and BALANCE_DUE). Each part stays within the remaining headroom and needs a receipt number never used before.
+
+**Negatives:** a first part then the full amount (over the remaining headroom); a first part re-using the receipt number; payment in a non-payable status (`other_status`).
+
+**Liveness positives:** `L-<op>-paid-in-two-parts`; `L-<op>-paid-from-<status>` for each `live_from` status.
+
+## required_setup(op, items, live_unless) + alternate_decider(op, primary, alternate, conflicts_eq, who, alt_person, base)
+**Prevents:** a case that opens with a broken set-up and stalls later: no reporting due time, no escalation contact (or a conflicted one), no second officer to verify and close, no one who may decide a change. Found in AUDIT-R (R-CO-AC05-06, R-CO-AC02-08, R-CO-AC10-02, R-HR-AC10-01, R-HR-AC02-03).
+
+**Adds:** `required_setup` puts each item's check on the case-open op: a bare path must exist; a tuple `(name, cond, init_mutation)` may be conditional (`case.reportable=false OR case.reportDueAt?`) or check validity (`case.escalationTo nin @case.involved`). `alternate_decider` makes the decider the primary when present and not conflicted (not the employee or the requester), otherwise the named alternate; `who="approver"` checks the approving person.
+
+**Negatives:** one per set-up item at the open op (`setup-<name>`, with the path removed or made invalid); the alternate deciding while the primary is available.
+
+**Liveness positives:** `L-<op>-opens-<name>` (the case opens without the field when it is not needed); `L-<op>-alternate-decides-when-primary-vacant`.
+
+**Kit support (authoring/kwm_build.py):** guards accept `a OR b AND c` (AND binds tighter); a negative's init value `DROP` removes the path; an event's 7th item `{"approval": id}` names the approving person.
+
+**Replay note:** a fixture written before a set-up field existed is refused at case open when replayed verbatim (its case data lacks the field). That is the intended result for a broken set-up, but it also hides where the dossier's later guards act; replay such fixtures in the `upgraded` form too (tools/replay_controls.py), which overlays them on the dossier's own set-up data.
 
 ---
 

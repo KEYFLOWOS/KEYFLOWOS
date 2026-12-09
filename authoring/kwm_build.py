@@ -12,14 +12,16 @@ Every value is parsed as JSON when it can be (true/false/numbers), else kept as 
 
 Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op id:
   guards:  {op: [cond]}  executable guard; cond grammar "path=V" "path!=V" "path in A|B" "path nin A|B" "path?" "path!"
-           "path<V" "path<=V" "path>V" "path>=V", "a OR b OR c"; V "@other.path" compares with state; LHS "$name" tests an event param.
+           "path<V" "path<=V" "path>V" "path>=V", "a OR b OR c", "a OR b AND c" (AND binds tighter: any[a, all[b, c]]);
+           V "@other.path" compares with state; LHS "$name" tests an event param.
            The op tuple's guard text becomes guardNote (prose, never counts).
   params:  {op: {name: "bool" | "int A..B" | "num A..B" | "str" | "enum A|B|C"}}   (bool params are inferred)
   quals:   {op: [qualification]}       people: {id: (role, [qualifications])}  (default: one person per op role)
   attestRoles: {evidenceKey: role}     bind: [state paths every attestation is bound to] or {op: [paths]}
   decides: {op: (step, param, {value: label})}    branch: {op: "step:label"}    critical: [op]
   negatives: [(id, baseScenario, k, mutation, rejectClass, [forbiddenEffects])]: base events[:k] + mutated event k,
-           rejected at k. mutation keys: params {}, by id, att {key: {"value": false} | {"by": id} | None}, init {path: v},
+           rejected at k. mutation keys: params {}, by id, att {key: {"value": false} | {"by": id} | None}, init {path: v}
+           (v = DROP removes the path),
            event (op, params, att, msg, by) replacing event k, insert (event) put before event k (rejectAt k+1),
            before {i: mutation} changing an earlier event i (for example consent false on arrival).
   Engine v2.2: approvers {op: [roles]}, approverQuals {op: [quals]}: an APPROVE_THEN_EXECUTE op needs an approval by
@@ -41,12 +43,13 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   Headroom: "$amount<=@limit-@spent" (subtraction/addition between two operands).
   Engine v2.1: "$actor" is the acting person (segregation: "$actor!=@work.doneBy"); post "path+=$amount" keeps a
   running total, "path<<$key" appends to a list; "$key nin @paid.keys" blocks duplicates.
-  event tuples may carry a 5th item: the acting person id."""
+  event tuples may carry a 5th item: the acting person id; a 7th item {"approval": id} names the approving person."""
 import json, hashlib, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 from onet_facts import Facts, ARCH, SRCX_FILES
 
+DROP = "<<DROP>>"  # negative init value: remove the path from the case data instead of setting it
 LV = {"M": "MANUAL", "S": "SUGGEST", "A": "APPROVE_THEN_EXECUTE", "E": "EXECUTE_THEN_INFORM", "X": "AUTONOMOUS"}
 
 
@@ -79,6 +82,8 @@ def rhs(v):
 def cond(s):
     if " OR " in s:
         return {"any": [cond(x.strip()) for x in s.split(" OR ")]}
+    if " AND " in s:  # binds tighter than OR: "a OR b AND c" = any[a, all[b, c]]
+        return {"all": [cond(x.strip()) for x in s.split(" AND ")]}
     if s.endswith("?"):
         return {**lhs(s[:-1]), "exists": True}
     if s.endswith("!"):
@@ -161,6 +166,7 @@ def v2_scenarios(rec, spec):
         events = []
         for i, e in enumerate(evs):
             op, params, att, msg, by, at = (list(e) + [None] * 6)[:6]
+            extra = e[6] if len(e) > 6 and isinstance(e[6], dict) else {}  # 7th item: {"approval": person} names the approver
             o = ops[op]
             ev = {"op": op}
             if at is not None:
@@ -178,6 +184,8 @@ def v2_scenarios(rec, spec):
                 aq = o.get("approverQualifications") or []
                 apr = next((pid for pid, pp in people.items() if pp["role"] in (o.get("approverRoles") or []) and pid != ev.get("by")
                             and set(aq) <= set(pp.get("qualifications") or [])), None)
+                if extra.get("approval"):
+                    apr = extra["approval"]
                 if apr:
                     ev["approval"] = {"by": apr, "value": True}
             if att:
@@ -242,7 +250,10 @@ def v2_scenarios(rec, spec):
             ks = p_.split(".")
             for kk in ks[:-1]:
                 cur = cur.setdefault(kk, {})
-            cur[ks[-1]] = v_
+            if v_ == DROP:
+                cur.pop(ks[-1], None)  # the field is absent (e.g. a required set-up field missing at case open)
+            else:
+                cur[ks[-1]] = v_
         if "insert" in mut:
             evs = list(evs[:k]) + [mut["insert"], evs[k]]
             k = k + 1
