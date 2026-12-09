@@ -4,15 +4,21 @@ A batch (the family CL-ONET-<date>-Dxxx, any revision) is locked before anyone c
 Locks live in locks/BATCH-LOCKS.json on the branch: {batch: {holder: live|autopilot, session, sinceUtc, expiresUtc}}.
 Commit and push the lock file right after `take` so the other session sees it (pull --rebase first, re-check after).
 
-usage: batch_lock.py take BATCH HOLDER SESSION [--ttl-min 120]
+usage: batch_lock.py take BATCH HOLDER SESSION [--ttl-min 120]   prints "... token N"
        batch_lock.py release BATCH SESSION
        batch_lock.py check BATCH SESSION       exit 1 if another session holds an unexpired lock
+       batch_lock.py verify BATCH SESSION TOKEN   exit 1 unless SESSION holds a live lock with exactly fencing TOKEN
        batch_lock.py list
 BATCH may be D106, CL-ONET-20261209-D106 or CL-ONET-20261209-D106-r3(.json). Env KF_BATCH_LOCKS overrides the file.
 
 Precedence: a live hold beats autopilot. Autopilot `take` fails while another session holds the batch (live or autopilot);
 live `take` fails while another live session holds it, and pre-empts an autopilot hold (the autopilot then fails its
-next `check`, and check_message.py refuses its REVIEW_REQUEST with BATCH_LOCKED_BY_OTHER)."""
+next `check`, and check_message.py refuses its REVIEW_REQUEST with BATCH_LOCKED_BY_OTHER).
+
+Fencing (LC-D22a, N08): every new hold of a batch gets a fencing token one higher than any token ever issued for that
+batch (the counter survives release and expiry: top-level "fencing" {batch: last token}). A renewal by the same session
+while its lock is live keeps the token. A writer with a side effect (tools/ship.py send) calls verify() at commit time:
+no live lock, a lock of another session, or a different token (expired and re-acquired) is refused."""
 import datetime, json, os, re, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,13 +54,29 @@ def load(path=None):
     return d.get("locks", d) if isinstance(d, dict) else {}
 
 
-def save(locks, path=None):
+def load_fencing(path=None):
+    """{batch: last fencing token issued}; tokens already on lock entries count too (older files had no counter)."""
+    p = path or lock_path()
+    if not os.path.exists(p):
+        return {}
+    d = json.load(open(p))
+    f = dict(d.get("fencing") or {}) if isinstance(d, dict) else {}
+    for b, lk in (d.get("locks", {}) if isinstance(d, dict) else {}).items():
+        if isinstance(lk, dict) and isinstance(lk.get("token"), int):
+            f[b] = max(f.get(b, 0), lk["token"])
+    return f
+
+
+def save(locks, path=None, fencing=None):
     p = path or lock_path()
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    fencing = load_fencing(p) if fencing is None else fencing
     doc = {"schema": "peopleworks.atlas.batch-locks.v1",
            "rule": "LC-D20a: one writer per batch. Take the lock before changing, auditing, sending or withdrawing a batch; "
-                   "a live hold beats autopilot; unattended runs skip batches held by another session.",
-           "locks": dict(sorted(locks.items()))}
+                   "a live hold beats autopilot; unattended runs skip batches held by another session. "
+                   "LC-D22a: each new hold gets a higher fencing token; a send re-checks its token at commit.",
+           "locks": dict(sorted(locks.items())),
+           "fencing": dict(sorted(fencing.items()))}
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p), prefix=".locks-")
     with os.fdopen(fd, "w") as f:
         f.write(json.dumps(doc, indent=1) + "\n")
@@ -92,12 +114,36 @@ def take(batch, holder, session, ttl_min=120, path=None, at=None):
             return False, f"LOCKED {b} by another live session {cur['session']} until {cur['expiresUtc']}"
         note = f" (pre-empted autopilot session {cur['session']})"
     exp = (_ts(at) + datetime.timedelta(minutes=int(ttl_min))).strftime(FMT)
+    fencing = load_fencing(path)
+    renew = active(cur, at) and cur["session"] == session and isinstance(cur.get("token"), int)
+    token = cur["token"] if renew else fencing.get(b, 0) + 1
+    fencing[b] = max(fencing.get(b, 0), token)
     locks[b] = {"holder": holder, "session": session, "sinceUtc": cur["sinceUtc"] if (active(cur, at) and cur["session"] == session) else at,
-                "expiresUtc": exp}
+                "expiresUtc": exp, "token": token}
     if note:
         locks[b]["preempted"] = {"holder": cur["holder"], "session": cur["session"], "atUtc": at}
-    save(locks, path)
-    return True, f"TAKEN {b} {holder} {session} until {exp}{note}"
+    save(locks, path, fencing)
+    return True, f"TAKEN {b} {holder} {session} until {exp} token {token}{note}"
+
+
+def token_of(batch, session, at=None, path=None):
+    """The fencing token of `session`'s live lock on the batch, or None."""
+    lk = holder_of(batch, at, path)
+    return lk.get("token") if lk and lk.get("session") == session else None
+
+
+def verify(batch, session, token, at=None, path=None):
+    """(ok, msg) for a side effect at commit time: `session` must hold a live lock on the batch with exactly `token`."""
+    b = batch_key(batch)
+    lk = load(path).get(b)
+    if not lk or not active(lk, at):
+        why = "no lock" if not lk else f"lock expired at {lk.get('expiresUtc')}"
+        return False, f"LOCK_NOT_HELD {b}: {why}; session {session} must hold a live lock to send (LC-D22a)"
+    if lk.get("session") != session:
+        return False, f"LOCK_NOT_HELD {b}: held by {lk.get('holder')} session {lk.get('session')}, not {session} (LC-D22a)"
+    if token is None or lk.get("token") != token:
+        return False, f"STALE_FENCING_TOKEN {b}: this send carries token {token}, the live lock has token {lk.get('token')} (lock re-acquired; LC-D22a)"
+    return True, f"LOCK_OK {b} session {session} token {token}"
 
 
 def release(batch, session, path=None):
@@ -130,10 +176,12 @@ def main(argv):
             b = batch_key(args[0])
             msg = (f"FREE {b}" if lk is None else f"HELD {b} by {lk['holder']} session {lk['session']} until {lk['expiresUtc']}"
                    + ("" if ok else " (another session: do not change, audit, send or withdraw this batch)"))
+        elif cmd == "verify" and len(args) == 3:
+            ok, msg = verify(args[0], args[1], int(args[2]) if args[2].lstrip("-").isdigit() else None)
         elif cmd == "list" and not args:
             locks, n = load(), now_utc()
             for b, lk in sorted(locks.items()):
-                print(f"{b}  {lk['holder']:<9} {lk['session']:<32} {lk['sinceUtc']} -> {lk['expiresUtc']}  {'ACTIVE' if active(lk, n) else 'EXPIRED'}")
+                print(f"{b}  {lk['holder']:<9} {lk['session']:<32} {lk['sinceUtc']} -> {lk['expiresUtc']}  token {lk.get('token', '-')}  {'ACTIVE' if active(lk, n) else 'EXPIRED'}")
             if not locks:
                 print("no locks")
             return 0

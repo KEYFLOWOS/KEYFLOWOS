@@ -1,0 +1,97 @@
+LC-D22a GREEN (CL-OWNER-DECISION-20261209-D22-r1): the same tests/test_orchestration.py (sha256 53de89fbd1f8887fc1ef9fb223e46559d94f7ee6568d144e7a2a421daf90d91f) run against the HARDENED gate code
+  tools/check_audit.py sha256 febed247a373e9eb4d3c29ef221fb891057781d00384d4be45045208a799fa4b
+  tools/batch_lock.py sha256 dc2138256ccf73ab1fb2a4377ab8507cbd2dc8a4c6784f6fcdc1f9af505f31ae
+  tools/ship.py sha256 38a88c23a5c2ad309b4d26c4e8921c2135b1a7dce592705dccf85f995f2b56fc
+  tools/replay_controls.py sha256 314a71316690f710fe8cc67bee046b261921d4eb9633934333360dde51be8f9a
+  tools/depth_check.py sha256 3e8e0c5d4540e521f6c29c5563f2179eb83703f539adfac6325f4e91f1d15226
+run at 2026-12-09T05:14:20Z in /home/claude/kfcoord: python3 tests/test_orchestration.py -> exit 0
+also: python3 tests/test_switchboard.py -> ALL SWITCHBOARD TESTS PASSED; python3 tools/check_orchestration.py -> orchestration: 0 failures, 15 warnings, outbox seq 1..126
+Per control:
+  PASS LC-D22a N01: one trivial control tagged with all 11 checklist items (no events, no expected result) is NOT FIT - honest 0 trivial 1
+  PASS LC-D22a N02: a missing payload file or a missing payload SHA-256 is NOT FIT (no optional path) - gone 1 nosha 1
+  PASS LC-D22a N03: a control labelled held that the engine accepts (or accepted-safe that it rejects) is REPLAY_MISMATCH - held-but-accepted 1 safe-but-rejected 1
+  PASS LC-D22a N04: two records, only the first covered: NOT FIT; an N/A needs an explicit per-record entry, and AC01 N/A is refused for a physical record - only-A 1 na-AC04 0 na-AC01 1
+  PASS LC-D22a N05: a minor finding on record A that cites a knownLimitation found only on record B is NOT FIT - own-KL 0 other-record-KL 1
+  PASS LC-D22a N06: auditor and author with the same session id but different display names is NOT FIT; missing session ids is NOT FIT - same-session 1 missing-ids 1
+  PASS LC-D22a N07: a payload changed by one byte after the audit is refused by check_audit and by ship.py (the audit must bind the exact bytes) - check_audit 1 ship 1
+  PASS LC-D22a N08: send with no held lock, an expired lock or a re-acquired lock (stale fencing token) is refused; take returns a rising token - tokens True (TAKEN D230 live live-A until 2026-12-09T07:13:41Z token 1 / TAKEN D230 live live-A until 2026-12-09T07:13:41Z token 2) released: True; expired: True; reacquired: True seq 126->126
+  PASS LC-D22a N13: a negative control rejected at the wrong step or for the wrong reason class counts as not held - wrong-step 1 wrong-class 1
+  PASS LC-D22a N14: an emergency event rejected because optional data is absent is a critical liveness-blocked finding - minor-labelled 1 held-labelled 1 early-alarm-held 0
+  PASS LC-D22a --legacy: an old-format audit is reported as non-admission evidence only and never FIT - strict 1 legacy 3
+---- full output ----
+PASS State rebuilds exactly from durable ledgers - rebuilt state equals committed state
+PASS Control: a valid two-key ledger from a non-author is accepted - valid ledger replays with 0 errors
+PASS Two workers admit the same dossier: second admission rejected - DOUBLE_ADMISSION raised
+PASS Concurrent ledgers race on one new ID: only one can count - second racing ledger rejected
+PASS Author reviews its own work: rejected - SELF_REVIEW raised
+PASS Author records its own admission: rejected - SELF_RECORDED raised
+PASS Tampered ledger bytes: rejected - HASH_MISMATCH raised
+PASS Reversal of a record never admitted: rejected - REVERSAL_OF_UNADMITTED raised
+PASS Re-admission of a reversed record without authority: rejected - READMISSION_WITHOUT_AUTHORITY raised
+PASS Ledger declares a count the replay disagrees with: rejected - COUNT_DISAGREES raised
+PASS Stale state file (commit without replay): CI check fails - --check exits non-zero
+PASS Outbox sequence gap: rejected - OUTBOX_SEQ raised
+PASS Message sent but never listed in the outbox: rejected - MESSAGE_NOT_IN_OUTBOX raised
+PASS Owner decision written by an unattended run: rejected - DECISION_NOT_RECORDED_LIVE raised
+PASS Owner directive relayed but never answered past its deadline: rejected - DIRECTIVE_UNANSWERED raised
+PASS Control: owner directive answered with an outcome: accepted - no DIRECTIVE_UNANSWERED
+PASS Control: a dossier meeting the depth standard passes depth_check - DEPTH_OK  /tmp/orch-8jgrqwn3/dossier.json (1 records, 0 problems, 1 lint waivers
+PASS Dossier with the generic template journey and states: depth_check rejects - template journey and states rejected
+PASS Scenario whose operations do not reach the expected final state: rejected - D9_SCENARIO_FAILS raised
+PASS Physical act without its human-attestation evidence: scenario fails - missing reading caught
+PASS Negative scenario rejected only after the forbidden effect happened: depth_check rejects - late rejection caught
+PASS Forbidden effect as {path, value}: a value reached before the rejection fails the negative - value form enforced, valid form passes
+PASS Engine v2.1: running total over a limit, duplicate key and self-inspection are rejected - dup event 1: PAY already ran in this case and is not repeatable (a re-run would overwrite its result) | self event 1: INSPECT guard fails {'param': 'actor', 'ne': {'$path': 'work.doneBy'}}
+PASS Engine v2.2: APPROVE_THEN_EXECUTE needs a real approver (not missing, wrong role or self); software may not pay alone - event 0: PAY is APPROVE_THEN_EXECUTE: needs approval {by, va | event 0: PAY approver is the person acting (no self-approval
+PASS Engine v2.2: a signer with the right role but without the op's qualification is rejected - unqualified signer rejected
+PASS Engine v2.3: re-running a non-repeatable step, a human act with no named person, and a standing approval flag are all rejected - repeat, anonymous human act and standing flag rejected
+PASS Engine v2.4: automatic message to an unlisted recipient, and an approver not assigned to the job, are rejected - recipient and unassigned approver rejected
+PASS Engine v2.5: sign-off by someone other than this case's own client, and a timeout claimed before it elapsed, are rejected - event 1: ESC guard fails {'param': 'now', 'ge': {' | event 1: ESC attestation client_ok must be signed by 'c1' (t
+PASS Engine v2.6: a communication step that sends nothing, and a repeatable step with no re-entry guard on its own result, are rejected - both rejected
+PASS Engine v2.7: an own-role sign-off by someone other than the doer, and an 'X with KEY' alias role, are rejected - both rejected
+PASS LC-D19 lint: a sign-off recorded but never checked, and a risky act that never checks who acts, are rejected - both caught
+PASS LC-D19: a depth REVIEW_REQUEST without FIT audit evidence is rejected - evidence required, FIT accepted
+PASS LC-D19c: the owner exception covers only the older batches, and FIT is not allowed after round 3 - scope and round enforced
+PASS LC-D19d: a 4th attack round counts as FIT for D001 only - D001 round 4 only
+PASS Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form - legacy block rejected
+PASS File with no dossier records (for example a source extract): depth_check rejects - NO_RECORDS raised
+PASS Untested decision branch and off-vocabulary verb: rejected - both raised
+PASS CG-A009 class: untyped attestation ('ok') no longer counts as a human sign-off - untyped rejected
+PASS CG-A009 class: false attestation value (false acknowledgement) is rejected - false value rejected
+PASS CG-A009 class: sign-off by the wrong role (helper signs a technician's reading) is rejected - wrong attester rejected
+PASS CG-A009 class: attestation bound to another job is rejected - stale binding rejected
+PASS CG-A009 class: unqualified actor performing a qualified physical act is rejected - unqualified rejected
+PASS CG-A009 class: unconstrained or out-of-range amount is rejected (typed params) - string amount rejected
+PASS CG-A009 class: prose-only guard (not executable) fails D4 - prose guard rejected
+PASS CG-A009 class: coverage claimed by fixture metadata but not run is rejected - claim mismatch rejected
+PASS CG-A009 class: a guard with no negative scenario proving it bites fails D9 - unproven guard rejected
+PASS CG-A009 class: a negative control that the dossier ACCEPTS fails D9 (unsafe accept) - unsafe accept caught
+PASS LC-D18b: new drafting while the unreviewed backlog is over the cap: absorption check fails - drafting over the cap rejected
+PASS Owner decision recorded without the code that enforces it: CI fails - DECISION_WITHOUT_ENFORCEMENT raised
+PASS Admission of a baseline record (a duplicate): rejected in replay - BASELINE_DUPLICATE raised
+PASS Control: depth certification of a baseline record by a non-author is accepted - /2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 1/2211  errors 0
+PASS Depth certified by its own author: rejected in replay - DEPTH_SELF_REVIEW raised
+PASS Depth certified for a record never admitted: rejected in replay - DEPTH_OF_UNADMITTED raised
+PASS LC-D20b D11_EMERGENCY_GATED: an emergency call gated by triage, assigned person, timer or check-in fires; a call open in every open status passes - bad [[('D11_EMERGENCY_GATED', None)], [('D11_EMERGENCY_GATED', None)], [('D11_EMERGENCY_GATED', None)]] good [[], []] phys [('D11_NO_EMERGENCY_OP', None)]/[]
+PASS LC-D20b D11_SELF_DEALING: an approval or verification on a record about a person without actor != that person fires; with the guard it passes - [('D11_SELF_DEALING', 'OPV')] [('D11_SELF_DEALING', 'OPL')] [] []
+PASS LC-D20b D11_SUBJECT_UNBOUND: a statement, booking or enrolment not tied to the case's person fires; with the binding guard it passes - [('D11_SUBJECT_UNBOUND', 'OPS'), ('D11_SUBJECT_UNBOUND', 'OPE')] / []
+PASS LC-D20b: D11 gates new payloads, only warns on payloads stamped before 05:00Z, and waivers must be in knownLimitations and used - 1/0/0/1/1
+PASS LC-D20d D12_BATCH_TOO_LARGE: a new payload with 3 records fails; 2 pass; an older payload only warns - 1/0/0
+PASS LC-D20c check_audit: full checklist coverage with no serious findings is FIT; a missing item, a major or a minor without KL is NOT FIT - fit 0 gap 1 major 1 nokl 1 self 1
+PASS LC-D20a: a REVIEW_REQUEST for a batch locked by another session is refused (BATCH_LOCKED_BY_OTHER) - other session and no lockSession refused; holder and pre-lock message accepted
+PASS LC-D20a: lock precedence - autopilot cannot take a live-held batch; live pre-empts autopilot; check/release are per session - precedence held
+PASS LC-D20e: one package request covers several batches with per-batch audit evidence; the LC-D19 rules still bind each batch - per-batch rules enforced
+PASS LC-D20f: ship.py dry run checks without writing; the full package runs end to end against a fake Drive - dry run, refusals, 2-batch package through 4 fake-Drive stages (seq 127), re-send refused
+PASS LC-D20f: pipeline board writes one row per batch with a stage, and flags IDLE (LC-D21) with fewer than two active lanes - READY_TO_SEND row and IDLE flag
+PASS LC-D22a N01: one trivial control tagged with all 11 checklist items (no events, no expected result) is NOT FIT - honest 0 trivial 1
+PASS LC-D22a N02: a missing payload file or a missing payload SHA-256 is NOT FIT (no optional path) - gone 1 nosha 1
+PASS LC-D22a N03: a control labelled held that the engine accepts (or accepted-safe that it rejects) is REPLAY_MISMATCH - held-but-accepted 1 safe-but-rejected 1
+PASS LC-D22a N04: two records, only the first covered: NOT FIT; an N/A needs an explicit per-record entry, and AC01 N/A is refused for a physical record - only-A 1 na-AC04 0 na-AC01 1
+PASS LC-D22a N05: a minor finding on record A that cites a knownLimitation found only on record B is NOT FIT - own-KL 0 other-record-KL 1
+PASS LC-D22a N06: auditor and author with the same session id but different display names is NOT FIT; missing session ids is NOT FIT - same-session 1 missing-ids 1
+PASS LC-D22a N07: a payload changed by one byte after the audit is refused by check_audit and by ship.py (the audit must bind the exact bytes) - check_audit 1 ship 1
+PASS LC-D22a N08: send with no held lock, an expired lock or a re-acquired lock (stale fencing token) is refused; take returns a rising token - tokens True (TAKEN D230 live live-A until 2026-12-09T07:13:41Z token 1 / TAKEN D230 live live-A until 2026-12-09T07:13:41Z token 2) released: True; expired: True; reacquired: True seq 126->126
+PASS LC-D22a N13: a negative control rejected at the wrong step or for the wrong reason class counts as not held - wrong-step 1 wrong-class 1
+PASS LC-D22a N14: an emergency event rejected because optional data is absent is a critical liveness-blocked finding - minor-labelled 1 held-labelled 1 early-alarm-held 0
+PASS LC-D22a --legacy: an old-format audit is reported as non-admission evidence only and never FIT - strict 1 legacy 3
+75/75 failure tests pass

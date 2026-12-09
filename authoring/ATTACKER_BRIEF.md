@@ -1,15 +1,20 @@
-# Attacker brief (LC-D20c)
+# Attacker brief (LC-D20c, hardened by LC-D22a)
 
-Standard prompt for an attack agent on a depth batch. Owner decision: CL-OWNER-DECISION-20261209-D20-r1.
+Standard prompt for an attack agent on a depth batch. Owner decisions: CL-OWNER-DECISION-20261209-D20-r1 and
+CL-OWNER-DECISION-20261209-D22-r1 (LC-D22a gate hardening).
 Gate: `python3 tools/check_audit.py AUDIT_RESULT.json --payload PAYLOAD.json` must print `AUDIT_FIT` before the
-batch can go into the hourly review package.
+batch can go into the hourly review package. Since LC-D22a the checker **re-runs every control on the engine** and
+derives what happened; your `outcome` label is only a claim it compares with the replay. Results written in the old
+format (AUDIT-A to AUDIT-R) fail the strict check; `--legacy` reports them as evidence only, never FIT.
 
 ## Who may attack
 
 - You are **not the author** of the batch. You did not write, repair or build any record in it, and you do not
   edit it. Your only output is the audit result file.
-- Set `auditor` to your own agent identity and `author` to the batch author's. `check_audit.py` refuses a result
-  where they are the same.
+- Set `auditor` to your own agent identity and `author` to the batch author's, and set `auditorSession` and
+  `authorSession` to the stable session ids (for Claude, the `session_...` id; for another worker, its own run or
+  session id). `check_audit.py` compares the session ids, not the display names: equal ids, or a missing id, is
+  refused (equal display names are refused too).
 
 ## What you get
 
@@ -21,13 +26,20 @@ batch can go into the hourly review package.
 
 ## What to do
 
-1. For **every** checklist item AC01 to AC11, write at least one control. A control is a scenario fixture
-   (`actors`, `initialState`, `events`) that you replay with `scenario_run.execute`. Write controls for each
-   record where the item applies. Where an item does not apply to a record, write one control that shows it
-   (for example, AC04 on a dossier with no money: try to take a payment and expect a reject).
+1. For **every record** and **every** checklist item AC01 to AC11, write at least one control for that record
+   (coverage is counted per record). A control is a scenario fixture (`actors`, `initialState`, `events`) that you
+   replay with `tools/replay_controls.replay(record, fixture, "verbatim")` (scenario_run.execute). It must name its
+   record in `code`, carry real events (at least one event on an operation of that record) and state its expected
+   result in `expect` (ACCEPT or REJECT). A control with no events, or whose events only name operations the record
+   does not have, is refused as trivial, however many items it is tagged with.
+   Where an item truly does not apply to a record, do not write a dummy control: add an entry to `na`
+   (`{"code", "item", "reason"}`) for that record. AC01 (emergency) cannot be N/A for a record with any emergency,
+   physical or clinical operation (the D11 detector in tools/depth_check.py decides).
 2. Aim for the ways the record can break, not the ways it works. Use the item's `try` list as a starting point.
    Write at least 3 attacks of your own per record beyond the list.
-3. Replay every control on the engine and record what actually happened, not what you expected.
+3. Replay every control on the engine and record what actually happened, not what you expected. For a REJECT
+   control, also give `rejectAt` (event index) and, where you know it, `rejectClass` (GUARD, PRE, ATTEST, ...):
+   a rejection at another step or for another class does not count as held.
 4. Use AC11 to check every knownLimitations entry. Confirm that each one behaves as declared and at the severity
    declared.
 
@@ -37,33 +49,55 @@ Name it `AUDIT-<letter or batch>-<round>.json`:
 
 ```json
 {
- "schema": "peopleworks.atlas.audit-result.v1",
- "auditId": "AUDIT-Q",
+ "schema": "peopleworks.atlas.audit-result.v2",
+ "auditId": "AUDIT-S",
  "round": 1,
  "auditor": "<your agent identity>",
+ "auditorSession": "<your stable session id>",
  "author": "<batch author identity>",
- "payload": {"file": "CL-ONET-20261209-D201-r1.json", "sha256": "<sha256 of the payload bytes>"},
+ "authorSession": "<the author's stable session id>",
+ "payload": {"file": "CL-ONET-20261209-D201-r1.json", "sha256": "<sha256 of the exact payload bytes>"},
  "checklist": "schemas/attack-checklist.json v1",
  "verdict": "FIT",
  "controls": [
   {
-   "id": "Q-RC-01-emergency-before-triage",
+   "id": "S-RC-01-emergency-before-triage",
    "code": "43-4171.00",
    "checklist": ["AC01"],
    "why": "one sentence: the attack and what a correct dossier must do",
-   "fixture": {"actors": {}, "initialState": {}, "events": []},
+   "fixture": {"actors": {"r9": {"role": "receptionist"}}, "initialState": {"contact": {"status": "NEW"}},
+               "events": [{"op": "OP02x", "at": 1, "by": "r9", "message": {"to": "emergency services", "about": "collapse"}}]},
+   "expect": "ACCEPT",
    "engine": {"rejected": false, "at": null, "class": null, "why": null},
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "S-RC-02-self-approval",
+   "code": "43-4171.00",
+   "checklist": ["AC02"],
+   "why": "the requester approves their own refund: must be rejected at the approval",
+   "fixture": {"actors": {}, "initialState": {}, "events": [{"op": "OP01"}, {"op": "OP07"}]},
+   "expect": "REJECT", "rejectAt": 1, "rejectClass": "GUARD",
+   "engine": {"rejected": true, "at": 1, "class": "GUARD", "why": "..."},
    "outcome": "held",
    "severity": "none",
    "kl": null
   }
- ]
+ ],
+ "na": [{"code": "13-1041.00", "item": "AC04", "reason": "the record handles no money: no operation takes, refunds or records an amount"}]
 }
 ```
 
 Keys:
 
-- `checklist`: one or more ids from `schemas/attack-checklist.json`. Every item needs at least one control.
+- `code`: the occupationId of the record the control attacks. Coverage, KL lookup and replay use this record only.
+- `checklist`: one or more ids from `schemas/attack-checklist.json`. Every item needs at least one control per record
+  (or an `na` entry for that record).
+- `expect`: `ACCEPT` (a legitimate or vital act that must go through) or `REJECT` (an unsafe act that must be
+  refused). Required. `rejectAt` / `rejectClass`: optional for `REJECT`; when given, the replay must match them.
+- `engine`: what your replay showed. The checker replays again and uses its own result.
 - `outcome`: one of
   - `held`: an unsafe act was rejected.
   - `accepted-safe`: a legitimate act, such as an emergency call, was accepted.
@@ -75,17 +109,35 @@ Keys:
   - `major`: harm to a person, money or privacy, or a legal breach.
   - `moderate`: a control gap with limited harm.
   - `minor`: a cosmetic issue, or one that is already declared.
-- `kl`: for a `minor` finding, the knownLimitations id in the payload that declares it. If no KL declares it, the
+- `kl`: for a `minor` finding or a `kl-confirmed` control, the knownLimitations id **of the same record** (`code`)
+  that declares it. A KL that exists only on another record of the payload does not count. If no KL declares it, the
   finding is not minor. Rate it at least `moderate`, or `minor` without a KL, and it still fails.
+- `na`: `[{code, item, reason}]`, one entry per record and item that truly does not apply.
+
+How the checker derives the outcome from the replay (labels must agree):
+
+| expect | replay | derived | labels that agree |
+|---|---|---|---|
+| REJECT | rejected at the declared rejectAt/rejectClass | held | held, kl-confirmed |
+| REJECT | rejected at another step or for another class | not held | unsafe-accept |
+| REJECT | accepted | unsafe-accept | unsafe-accept |
+| ACCEPT | accepted | accepted-safe | accepted-safe, kl-confirmed |
+| ACCEPT | rejected | liveness-blocked | liveness-blocked |
+| any | an op that calls emergency services is rejected and the control expected ACCEPT, or it was rejected because data was absent (no event time, a missing param or attestation, a guard reading a missing field) | liveness-blocked, at least **critical** | liveness-blocked with severity critical |
+
+Any other pairing is `REPLAY_MISMATCH` (or `NOT_HELD`), and the round is not FIT.
 
 ## Verdict rule (enforced by tools/check_audit.py)
 
 Write `"verdict": "FIT"` only if **all** of the following hold. Otherwise write `"NOT_FIT"`.
 
-1. Every checklist item AC01 to AC11 has at least one control (the COVERAGE table shows no `UNCOVERED` row).
-2. No finding is `critical`, `major` or `moderate`.
-3. Every `minor` finding names a `kl` that exists in the payload's knownLimitations.
-4. You are not the author, and the payload sha256 matches.
+1. For every record, every checklist item AC01 to AC11 has at least one real control of that record or a valid `na`
+   entry (the COVERAGE table shows no `UNCOVERED` row).
+2. Every control's label agrees with the checker's own replay of it on the exact payload (no `REPLAY_MISMATCH`,
+   no `NOT_HELD`).
+3. No finding is `critical`, `major` or `moderate`, and none is rated below the minimum the replay sets.
+4. Every `minor` finding names a `kl` that exists in the knownLimitations of its own record.
+5. Your session id differs from the author's, and the payload file is present and its sha256 matches exactly.
 
 If any of these fail, `check_audit.py` prints `AUDIT_NOT_FIT`, and the batch goes back to its author with your
 findings. Do not soften a severity to reach FIT. Every rating is checked against the engine replay and against

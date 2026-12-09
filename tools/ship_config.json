@@ -13,7 +13,7 @@
  "checkAudit": {
   "script": "tools/check_audit.py",
   "args": ["{audit}", "--payload", "{payload}"],
-  "note": "LC-D20c attack-round gate; run when the script exists; exit 0 = AUDIT_FIT (checklist coverage, verdict, no moderate+ finding, minors declared, auditor != author)"
+  "note": "LC-D20c attack-round gate, strict since LC-D22a; exit 0 = AUDIT_FIT (per-record checklist coverage or explicit N/A, every control replayed on the engine and its label matching, verdict, no moderate+ finding, minors declared on their own record, auditorSession != authorSession, exact payload sha256)"
  },
  "reviewWindow": {
   "minutesBeforePeerRun": 10,

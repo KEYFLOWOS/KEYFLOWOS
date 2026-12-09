@@ -400,6 +400,13 @@ def _state_paths(x, pre=""):
     return out
 
 
+def calls_emergency_services(o):
+    """Narrow form of the detector: the op itself contacts emergency services (recipients or emergencyRoute), not an
+    internal alarm whose text mentions an emergency call. Used by tools/check_audit.py for LC-D22a N14."""
+    rc = o.get("recipients")
+    return bool(o.get("emergencyRoute")) or (isinstance(rc, list) and any(isinstance(x, str) and EMERG_RECIP.search(x) for x in rc))
+
+
 def is_emergency_op(o):
     rc = o.get("recipients")
     if o.get("emergencyRoute"):
@@ -464,6 +471,15 @@ def emergency_gates(o, rostered_roles):
     return why
 
 
+def emergency_profile(r):
+    """The D11 detector, shared with tools/check_audit.py (LC-D22a AC01 N/A rule): (emergency ops, physical op ids, clinical)."""
+    ops = (r.get("depth") or {}).get("operations") or []
+    em = [o for o in ops if is_emergency_op(o)]
+    text = json.dumps([[o.get("object"), _op_paths(o, False) and sorted(_op_paths(o, False))] for o in ops])
+    physical = [o.get("id") for o in ops if o.get("verb") in _D["physical"] or (o.get("humanAttestation") and SAFETY.search(str(o.get("object"))))]
+    return em, physical, bool(CLINICAL.search(text))
+
+
 def lint_d11(r):
     """LC-D20b shift-left lint. Returns [(rule, opId or None, message)]."""
     d = r.get("depth") or {}
@@ -471,10 +487,7 @@ def lint_d11(r):
     out = []
     rostered = {o.get("actor") for o in ops for c, _ in _leaves(o.get("guards") or []) if c.get("param") == "actor" and _rhs_path(c)[0] == "in"}
     # D11_EMERGENCY_GATED / D11_NO_EMERGENCY_OP: at least one emergency call usable in every open status
-    em = [o for o in ops if is_emergency_op(o)]
-    text = json.dumps([[o.get("object"), _op_paths(o, False) and sorted(_op_paths(o, False))] for o in ops])
-    physical = [o.get("id") for o in ops if o.get("verb") in _D["physical"] or (o.get("humanAttestation") and SAFETY.search(str(o.get("object"))))]
-    clinical = bool(CLINICAL.search(text))
+    em, physical, clinical = emergency_profile(r)
     if em:
         gates = {o.get("id"): emergency_gates(o, rostered) for o in em}
         if all(gates.values()):

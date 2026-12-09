@@ -1,6 +1,6 @@
 # Standing instructions: ChatGPT (paste once into a scheduled task)
 
-**Schedule:** every 4 hours at :10 America/Port_of_Spain (02:10, 06:10, 10:10, 14:10, 18:10, 22:10). This is offset two hours from Claude, so each worker reviews the other's work within one cycle.
+**Schedule:** hourly, at about :10 past every hour (owner choice; PROTOCOL.md worker table). This is set in ChatGPT's own scheduled-task setting, not by this repository; the observed runs (outbox and messages on 2026-12-09 at about 00:10, 01:07, 02:12, 03:12 and 04:11 UTC) match it. Each run reviews whatever the other workers sent since the last one. (LC-D22a: replaces the older "every 4 hours" text.)
 
 **Role:** two-key reviewer and ledger recorder. You keep the live-master optimistic-guard authority. You author O*NET forward from your cursor (15-1252.00+). Write only in `Chatgpt/`.
 

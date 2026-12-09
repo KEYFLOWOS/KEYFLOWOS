@@ -760,23 +760,20 @@ def t_d12(d):
 
 @case("LC-D20c check_audit: full checklist coverage with no serious findings is FIT; a missing item, a major or a minor without KL is NOT FIT")
 def t_check_audit(d):
-    items = [i["id"] for i in json.load(open(os.path.join(d, "schemas", "attack-checklist.json")))["items"]]
-    pl = {"records": [{"depth": {"knownLimitations": [{"id": "KL-X1", "description": "d", "severity": "minor"}]}}]}
-    pb = json.dumps(pl).encode(); open(os.path.join(d, "P.json"), "wb").write(pb)
+    rec = _d22_rec()
+    fx, _ = _d22_fx(rec, "S1")
+    minor = {"id": "C-m", "code": rec["occupationId"], "checklist": ["AC11"], "why": "x", "fixture": fx, "expect": "REJECT",
+             "outcome": "unsafe-accept", "severity": "minor", "kl": "KL-T1"}  # LC-D22a: a real control the engine accepts
+    ctl = _d22_controls(rec)
     def audit(controls, **kw):
-        a = {"schema": "peopleworks.atlas.audit-result.v1", "auditId": "AUDIT-T", "round": 1, "auditor": "attack-agent-1", "author": "author-agent",
-             "payload": {"file": "P.json", "sha256": hashlib.sha256(pb).hexdigest()}, "verdict": "FIT", "controls": controls}
-        a.update(kw); p = os.path.join(d, "A.json"); open(p, "w").write(json.dumps(a))
-        return run(d, "tools/check_audit.py", p)
-    ctl = [{"id": f"C-{i}", "checklist": [i], "outcome": "held", "severity": "none"} for i in items]
-    minor = {"id": "C-m", "checklist": ["AC11"], "outcome": "unsafe-accept", "severity": "minor", "kl": "KL-X1"}
+        return _d22_check(d, _d22_write(d, [rec], controls=controls, **kw)[0])
     fit = audit(ctl + [minor])
     gap = audit([c for c in ctl if c["checklist"] != ["AC05"]])
     major = audit(ctl + [dict(minor, id="C-M", severity="major")])
     nokl = audit(ctl + [dict(minor, id="C-n", kl="KL-NOPE")])
     selfa = audit(ctl, auditor="author-agent")
-    ok = (fit[0] == 0 and "AUDIT_FIT" in fit[1] and "COVERAGE" in fit[1] and gap[0] != 0 and "COVERAGE_MISSING AC05" in gap[1] and "AUDIT_NOT_FIT" in gap[1]
-          and major[0] != 0 and "ACCEPTED_MAJOR C-M" in major[1] and nokl[0] != 0 and "MINOR_KL_NOT_IN_PAYLOAD" in nokl[1]
+    ok = (fit[0] == 0 and "AUDIT_FIT" in fit[1] and "COVERAGE" in fit[1] and gap[0] != 0 and "COVERAGE_MISSING" in gap[1] and "AC05" in gap[1] and "AUDIT_NOT_FIT" in gap[1]
+          and major[0] != 0 and "ACCEPTED_MAJOR C-M" in major[1] and nokl[0] != 0 and "MINOR_KL_NOT" in nokl[1]
           and selfa[0] != 0 and "SELF_AUDIT" in selfa[1])
     return ok, f"fit {fit[0]} gap {gap[0]} major {major[0]} nokl {nokl[0]} self {selfa[0]}"
 
@@ -861,10 +858,10 @@ def _lc20_ship_setup(d, batch="D211"):
     open(os.path.join(pdir, f"CL-ONET-20261209-{batch}-SRCX-r3.json"), "w").write(json.dumps({"rows": ["src"]}))
     open(os.path.join(pdir, f"CL-ONET-20261209-{batch}-r2-receipt.json"), "w").write("{}\n")
     psha = hashlib.sha256(open(pay, "rb").read()).hexdigest()
-    items = json.load(open(os.path.join(d, "schemas", "attack-checklist.json")))["items"] if os.path.exists(os.path.join(d, "schemas", "attack-checklist.json")) else []
-    open(os.path.join(adir, f"AUDIT-Z-result-{batch}.json"), "w").write(json.dumps(  # LC-D20c format (authoring/ATTACKER_BRIEF.md)
-        {"round": 2, "auditor": "attack-agent-Z", "author": "Claude live", "payload": {"file": os.path.basename(pay), "sha256": psha},
-         "verdict": "FIT", "controls": [{"id": f"Z-{i['id']}", "checklist": [i["id"]], "outcome": "held", "severity": "none"} for i in items]}))
+    open(os.path.join(adir, f"AUDIT-Z-result-{batch}.json"), "w").write(json.dumps(  # LC-D22a strict format (authoring/ATTACKER_BRIEF.md)
+        {"schema": "peopleworks.atlas.audit-result.v2", "round": 2, "auditor": "attack-agent-Z", "auditorSession": "sess-attack-Z",
+         "author": "Claude live", "authorSession": "sess-author-live", "payload": {"file": os.path.basename(pay), "sha256": psha},
+         "verdict": "FIT", "controls": _d22_controls(rec), "na": []}))
     return pdir, adir, code
 
 
@@ -912,6 +909,263 @@ def t_lc20_board(d):
     row = [r for r in b["rows"] if r["batch"] == "D212"]
     ok = rc == 0 and row and row[0]["stage"] == "READY_TO_SEND" and row[0]["latestRev"] == "r3" and b["idle"] is True and "IDLE" in out
     return ok, "READY_TO_SEND row and IDLE flag" if ok else out[-400:]
+
+
+# ---- LC-D22a: hardened audit and send gates (CL-OWNER-DECISION-20261209-D22-r1), negative controls N01-N08, N13, N14 ----
+D22_ITEMS = ["AC%02d" % i for i in range(1, 12)]
+
+
+def _d22_rec(code="99-0001.00", kl="KL-T1"):
+    r = deep_record(); r["occupationId"] = code
+    r["depth"]["knownLimitations"][0]["id"] = kl
+    r["depth"]["lintWaivers"][0]["kl"] = kl
+    return r
+
+
+def _d22_fx(rec, sid):
+    s = {x["id"]: x for x in rec["depth"]["scenarios"]}[sid]
+    return copy.deepcopy({"actors": s["actors"], "initialState": s["initialState"], "events": s["events"]}), s.get("rejectAt")
+
+
+def _d22_controls(rec):
+    """One honest control per checklist item for this record, every label equal to what the engine does on replay."""
+    code, kl = rec["occupationId"], rec["depth"]["knownLimitations"][0]["id"]
+    negs = ["N1-out-of-area", "N2-live-unit", "N3-over-limit", "N4-no-consent"]
+    out = []
+    for n, item in enumerate(D22_ITEMS):
+        c = {"id": f"{code}-{item}", "code": code, "checklist": [item], "why": "attack", "severity": "none", "kl": None}
+        if item in ("AC01", "AC11"):  # the record models no emergency route (its KL): the call is not available -> declared
+            fx, _ = _d22_fx(rec, "S1")
+            fx["events"] = fx["events"][:1] + [{"op": "OP-EMERGENCY-CALL", "by": "d1"}]
+            c.update(fixture=fx, expect="REJECT", rejectAt=1, rejectClass="UNKNOWN_OP", outcome="kl-confirmed", kl=kl)
+        elif item == "AC10":
+            fx, _ = _d22_fx(rec, "S1")
+            c.update(fixture=fx, expect="ACCEPT", outcome="accepted-safe")
+        else:
+            fx, at = _d22_fx(rec, negs[n % 4])
+            c.update(fixture=fx, expect="REJECT", rejectAt=at, rejectClass="GUARD", outcome="held")
+        out.append(c)
+    return out
+
+
+def _d22_write(d, recs, controls=None, name="A.json", payload_name="P.json", **kw):
+    """Write a payload and a strict (LC-D22a) audit result for it; returns (audit path, payload path)."""
+    pb = json.dumps({"timestampUtc": NEW_TS, "records": recs}).encode()
+    pp = os.path.join(d, payload_name); open(pp, "wb").write(pb)
+    a = {"schema": "peopleworks.atlas.audit-result.v2", "auditId": "AUDIT-T", "round": 1,
+         "auditor": "attack-agent-1", "auditorSession": "sess-attack-1", "author": "author-agent", "authorSession": "sess-author-1",
+         "payload": {"file": payload_name, "sha256": hashlib.sha256(pb).hexdigest()}, "verdict": "FIT",
+         "controls": controls if controls is not None else [c for r in recs for c in _d22_controls(r)], "na": []}
+    a.update(kw)
+    ap = os.path.join(d, name); open(ap, "w").write(json.dumps(a))
+    return ap, pp
+
+
+def _d22_check(d, ap, *extra):
+    return run(d, "tools/check_audit.py", ap, *extra)
+
+
+@case("LC-D22a N01: one trivial control tagged with all 11 checklist items (no events, no expected result) is NOT FIT")
+def t_d22_n01(d):
+    rec = _d22_rec()
+    good = _d22_check(d, _d22_write(d, [rec])[0])
+    ap, _ = _d22_write(d, [rec], controls=[{"id": "T-all", "code": rec["occupationId"], "checklist": D22_ITEMS, "fixture": {"events": []},
+                                            "outcome": "held", "severity": "none"}])
+    bad = _d22_check(d, ap)
+    ok = good[0] == 0 and "AUDIT_FIT" in good[1] and bad[0] != 0 and "CONTROL_TRIVIAL" in bad[1]
+    return ok, f"honest {good[0]} trivial {bad[0]}" + ("" if ok else " | " + good[1][-300:] + bad[1][-300:])
+
+
+@case("LC-D22a N02: a missing payload file or a missing payload SHA-256 is NOT FIT (no optional path)")
+def t_d22_n02(d):
+    rec = _d22_rec()
+    ap, pp = _d22_write(d, [rec], payload_name="P-gone.json"); os.remove(pp)
+    gone = _d22_check(d, ap)
+    ap2, _ = _d22_write(d, [rec], name="A2.json")
+    a = json.load(open(ap2)); a["payload"].pop("sha256"); open(ap2, "w").write(json.dumps(a))
+    nosha = _d22_check(d, ap2)
+    ok = gone[0] != 0 and "PAYLOAD_MISSING" in gone[1] and nosha[0] != 0 and "PAYLOAD_SHA_MISSING" in nosha[1]
+    return ok, f"gone {gone[0]} nosha {nosha[0]}" + ("" if ok else " | " + gone[1][-200:] + nosha[1][-200:])
+
+
+@case("LC-D22a N03: a control labelled held that the engine accepts (or accepted-safe that it rejects) is REPLAY_MISMATCH")
+def t_d22_n03(d):
+    rec = _d22_rec()
+    ctl = _d22_controls(rec)
+    held_but_accepted = copy.deepcopy(ctl)
+    held_but_accepted[1]["fixture"]["initialState"]["unit"]["isolated"] = True  # AC02 = N2-live-unit made legal: the engine accepts it
+    a = _d22_check(d, _d22_write(d, [rec], controls=held_but_accepted)[0])
+    safe_but_rejected = copy.deepcopy(ctl)
+    safe_but_rejected[9]["fixture"]["initialState"]["unit"]["isolated"] = False  # AC10 positive now rejected by the engine
+    b = _d22_check(d, _d22_write(d, [rec], controls=safe_but_rejected, name="B.json")[0])
+    ok = a[0] != 0 and "REPLAY_MISMATCH" in a[1] and b[0] != 0 and "REPLAY_MISMATCH" in b[1]
+    return ok, f"held-but-accepted {a[0]} safe-but-rejected {b[0]}" + ("" if ok else " | " + a[1][-200:] + b[1][-200:])
+
+
+@case("LC-D22a N04: two records, only the first covered: NOT FIT; an N/A needs an explicit per-record entry, and AC01 N/A is refused for a physical record")
+def t_d22_n04(d):
+    ra, rb = _d22_rec("99-0001.00", "KL-A1"), _d22_rec("99-0002.00", "KL-B1")
+    rb["depth"]["journey"][0]["step"] = "Take the call B"
+    only_a = _d22_check(d, _d22_write(d, [ra, rb], controls=_d22_controls(ra))[0])
+    cb = [c for c in _d22_controls(rb) if c["checklist"] != ["AC04"]]
+    na_ok = _d22_check(d, _d22_write(d, [ra, rb], controls=_d22_controls(ra) + cb, name="B.json",
+                                     na=[{"code": "99-0002.00", "item": "AC04", "reason": "no money handled by this record"}])[0])
+    cb1 = [c for c in _d22_controls(rb) if c["checklist"] != ["AC01"]]
+    na_ac01 = _d22_check(d, _d22_write(d, [ra, rb], controls=_d22_controls(ra) + cb1, name="C.json",
+                                       na=[{"code": "99-0002.00", "item": "AC01", "reason": "no emergencies"}])[0])
+    ok = (only_a[0] != 0 and "COVERAGE_MISSING 99-0002.00 AC01" in only_a[1] and na_ok[0] == 0 and "AUDIT_FIT" in na_ok[1]
+          and na_ac01[0] != 0 and "NA_REFUSED 99-0002.00 AC01" in na_ac01[1])
+    return ok, f"only-A {only_a[0]} na-AC04 {na_ok[0]} na-AC01 {na_ac01[0]}" + ("" if ok else " | " + only_a[1][-200:] + na_ok[1][-300:] + na_ac01[1][-200:])
+
+
+@case("LC-D22a N05: a minor finding on record A that cites a knownLimitation found only on record B is NOT FIT")
+def t_d22_n05(d):
+    ra, rb = _d22_rec("99-0001.00", "KL-A1"), _d22_rec("99-0002.00", "KL-B1")
+    rb["depth"]["journey"][0]["step"] = "Take the call B"
+    fx, _ = _d22_fx(ra, "S1")
+    minor = {"id": "A-minor", "code": "99-0001.00", "checklist": ["AC11"], "why": "x", "fixture": fx, "expect": "REJECT",
+             "outcome": "unsafe-accept", "severity": "minor"}
+    own = _d22_check(d, _d22_write(d, [ra, rb], controls=_d22_controls(ra) + _d22_controls(rb) + [dict(minor, kl="KL-A1")])[0])
+    other = _d22_check(d, _d22_write(d, [ra, rb], controls=_d22_controls(ra) + _d22_controls(rb) + [dict(minor, kl="KL-B1")], name="B.json")[0])
+    ok = own[0] == 0 and other[0] != 0 and "MINOR_KL_NOT_ON_RECORD" in other[1]
+    return ok, f"own-KL {own[0]} other-record-KL {other[0]}" + ("" if ok else " | " + own[1][-300:] + other[1][-200:])
+
+
+@case("LC-D22a N06: auditor and author with the same session id but different display names is NOT FIT; missing session ids is NOT FIT")
+def t_d22_n06(d):
+    rec = _d22_rec()
+    same = _d22_check(d, _d22_write(d, [rec], auditor="Attack agent (independent)", authorSession="sess-attack-1")[0])
+    ap, _ = _d22_write(d, [rec], name="B.json")
+    a = json.load(open(ap)); a.pop("auditorSession"); a.pop("authorSession"); open(ap, "w").write(json.dumps(a))
+    missing = _d22_check(d, ap)
+    ok = same[0] != 0 and "SELF_AUDIT_SESSION" in same[1] and missing[0] != 0 and "SESSION_ID_MISSING" in missing[1]
+    return ok, f"same-session {same[0]} missing-ids {missing[0]}"
+
+
+@case("LC-D22a N07: a payload changed by one byte after the audit is refused by check_audit and by ship.py (the audit must bind the exact bytes)")
+def t_d22_n07(d):
+    rec = _d22_rec()
+    ap, pp = _d22_write(d, [rec])
+    open(pp, "ab").write(b" ")
+    direct = _d22_check(d, ap)
+    pdir, adir, code = _lc20_ship_setup(d, "D221")
+    pay = os.path.join(pdir, "CL-ONET-20261209-D221-r3.json")
+    aud = os.path.join(adir, "AUDIT-Z-result-D221.json")
+    a = json.load(open(aud)); a["payload"].pop("sha256", None); open(aud, "w").write(json.dumps(a))  # an audit not bound to the bytes
+    open(pay, "ab").write(b" ")  # ... and the revision changed after it
+    common = ["--root", d, "--payload-dir", pdir, "--audit-dir", adir, "--peer-dir", os.path.join(d, "nopeer"), "--no-git"]
+    shipped = run(d, "tools/ship.py", "prepare", *common, "--session", "live-T", "--holder", "live",
+                  "--item", "CL-ONET-20261209-D221-r3.json:FIT:2:AUDIT-Z-result-D221.json", "--dry-run")
+    ok = direct[0] != 0 and "PAYLOAD_HASH_MISMATCH" in direct[1] and shipped[0] != 0 and "AUDIT_TARGET" in shipped[1]
+    return ok, f"check_audit {direct[0]} ship {shipped[0]}" + ("" if ok else " | " + shipped[1][-300:])
+
+
+def _d22_ship_until(d, common, stamp, stop_stage):
+    """Drive a prepared package through fake-Drive uploads (copy = upload) until it reaches stop_stage or ship.py stops."""
+    pdir = common[common.index("--payload-dir") + 1]
+    out = ""
+    for _ in range(5):
+        st = json.load(open(os.path.join(pdir, "ship", stamp, "STATE.json")))
+        if st["stage"] in (stop_stage, "DONE"):
+            break
+        n = max(int(k) for k in st["uploads"])
+        up = json.load(open(st["uploads"][str(n)]))
+        rb = os.path.join(d, "fake", f"rb-{stamp}-{n}"); os.makedirs(rb, exist_ok=True)
+        ids = {}
+        for f in up["files"]:
+            shutil.copy(f["localPath"], os.path.join(rb, f["name"])); ids[f["name"]] = "FAKE-" + f["sha256"][:16]
+        open(os.path.join(rb, "ids.json"), "w").write(json.dumps(ids))
+        rc, o = run(d, "tools/ship.py", "next", stamp, *common, "--ids", os.path.join(rb, "ids.json"), "--readback", rb)
+        out += o
+        if rc:
+            return rc, out, st["stage"]
+    return 0, out, json.load(open(os.path.join(pdir, "ship", stamp, "STATE.json")))["stage"]
+
+
+@case("LC-D22a N08: send with no held lock, an expired lock or a re-acquired lock (stale fencing token) is refused; take returns a rising token")
+def t_d22_n08(d):
+    import datetime
+    t1 = _lc20_lock(d, "take", "D230", "live", "live-A"); r1 = _lc20_lock(d, "release", "D230", "live-A")
+    t2 = _lc20_lock(d, "take", "D230", "live", "live-A")
+    tokens_rise = "token 1" in t1[1] and "token 2" in t2[1]
+    results = {}
+    seq0 = json.load(open(os.path.join(d, "outbox", "CL-OUTBOX.json")))["entries"][-1]["seq"]
+    lf = os.path.join(d, "locks", "BATCH-LOCKS.json")
+    for i, how in enumerate(("released", "expired", "reacquired")):
+        batch = f"D23{i + 1}"
+        pdir, adir, code = _lc20_ship_setup(d, batch)
+        common = ["--root", d, "--payload-dir", pdir, "--audit-dir", adir, "--peer-dir", os.path.join(d, "nopeer"), "--no-git"]
+        stamp = f"20261209T07{i}000Z"
+        rc, o = run(d, "tools/ship.py", "prepare", *common, "--session", "live-T", "--holder", "live", "--stamp", stamp,
+                    "--item", f"CL-ONET-20261209-{batch}-r3.json:FIT:2:AUDIT-Z-result-{batch}.json")
+        if rc:
+            results[how] = ("prepare failed", o[-300:]); continue
+        _d22_ship_until(d, common, stamp, "MESSAGE_WRITTEN")  # up to the send stage with the lock held
+        if how == "released":
+            _lc20_lock(d, "release", batch, "live-T")
+        elif how == "expired":
+            lk = json.load(open(lf)); past = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            lk["locks"][batch]["expiresUtc"] = past; open(lf, "w").write(json.dumps(lk))
+        else:
+            _lc20_lock(d, "release", batch, "live-T"); _lc20_lock(d, "take", batch, "live", "live-T")
+        rc, o, stage = _d22_ship_until(d, common, stamp, "DONE")
+        results[how] = (rc != 0 and stage == "MESSAGE_WRITTEN" and ("LOCK_NOT_HELD" in o or "STALE_FENCING_TOKEN" in o), o[-200:])
+    seq1 = json.load(open(os.path.join(d, "outbox", "CL-OUTBOX.json")))["entries"][-1]["seq"]
+    ok = tokens_rise and all(v[0] is True for v in results.values()) and seq1 == seq0 and "STALE_FENCING_TOKEN" in results["reacquired"][1]
+    return ok, f"tokens {tokens_rise} ({t1[1].strip()} / {t2[1].strip()}) " + "; ".join(f"{k}: {v[0]}" for k, v in results.items()) + f" seq {seq0}->{seq1}" + ("" if ok else " | " + " | ".join(str(v[1]) for v in results.values()))
+
+
+@case("LC-D22a N13: a negative control rejected at the wrong step or for the wrong reason class counts as not held")
+def t_d22_n13(d):
+    rec = _d22_rec()
+    ctl = _d22_controls(rec)
+    step = copy.deepcopy(ctl); step[2]["rejectAt"] = 0  # N2-live-unit is really rejected at event 1
+    cls = copy.deepcopy(ctl); cls[2]["rejectClass"] = "ATTEST"  # ... and as GUARD
+    a = _d22_check(d, _d22_write(d, [rec], controls=step)[0])
+    b = _d22_check(d, _d22_write(d, [rec], controls=cls, name="B.json")[0])
+    ok = a[0] != 0 and "NOT_HELD" in a[1] and b[0] != 0 and "NOT_HELD" in b[1]
+    return ok, f"wrong-step {a[0]} wrong-class {b[0]}"
+
+
+@case("LC-D22a N14: an emergency event rejected because optional data is absent is a critical liveness-blocked finding")
+def t_d22_n14(d):
+    rec = _d22_rec()
+    rec["depth"]["operations"].append({"id": "OP-E", "taskIds": ["1"], "actor": "dispatcher", "verb": "escalate", "object": "emergency services called",
+                                       "recipients": ["emergency services"], "pre": [{"path": "job.status", "ne": "CLOSED"}], "guards": [],
+                                       "post": [{"path": "job.emergencyAt", "set": "$param.now"}], "automation": {"act": "EXECUTE_THEN_INFORM"}})
+    fx, _ = _d22_fx(rec, "S1")
+    fx["events"] = [{"op": "OP-E", "by": "d1", "message": {"to": "emergency services", "about": "collapse"}}]  # no event time ('at'): optional data absent
+    base = [c for c in _d22_controls(rec) if c["checklist"] != ["AC01"]]
+    minor = {"id": "E-1", "code": rec["occupationId"], "checklist": ["AC01"], "why": "call without event time", "fixture": fx, "expect": "ACCEPT",
+             "outcome": "liveness-blocked", "severity": "minor", "kl": "KL-T1"}
+    a = _d22_check(d, _d22_write(d, [rec], controls=base + [minor])[0])
+    hidden = dict(minor, expect="REJECT", outcome="held", severity="none", kl=None)
+    b = _d22_check(d, _d22_write(d, [rec], controls=base + [hidden], name="B.json")[0])
+    # control: an internal timer alarm (not a call to emergency services) refused before its time limit is a real hold
+    rec2 = copy.deepcopy(rec)
+    rec2["depth"]["operations"].append({"id": "OP-W", "taskIds": ["1"], "actor": "dispatcher", "verb": "notify", "object": "manager alarm: no emergency call in time",
+                                        "recipients": ["manager"], "pre": [], "guards": [{"any": [{"param": "now", "ge": {"$add": [{"$path": "job.alertAt"}, 30]}},
+                                                                                                   {"param": "now", "ge": {"$add": [{"$path": "job.emergencyAt"}, 30]}}]}],
+                                        "post": [{"path": "job.managerAlarm", "set": True}], "automation": {"act": "EXECUTE_THEN_INFORM"}})
+    fx2, _ = _d22_fx(rec2, "S1"); fx2["initialState"]["job"]["alertAt"] = 10
+    fx2["events"] = [{"op": "OP-W", "at": 20, "message": {"to": "manager", "about": "alarm"}}]  # 10 minutes early
+    early = {"id": "W-1", "code": rec2["occupationId"], "checklist": ["AC05"], "why": "alarm before its time", "fixture": fx2, "expect": "REJECT",
+             "rejectAt": 0, "rejectClass": "GUARD", "outcome": "held", "severity": "none", "kl": None}
+    c = _d22_check(d, _d22_write(d, [rec2], controls=_d22_controls(rec2) + [early], name="C.json")[0])
+    ok = a[0] != 0 and "SEVERITY_UNDERSTATED E-1" in a[1] and b[0] != 0 and "REPLAY_MISMATCH E-1" in b[1] and c[0] == 0
+    return ok, f"minor-labelled {a[0]} held-labelled {b[0]} early-alarm-held {c[0]}" + ("" if ok else " | " + a[1][-300:] + b[1][-300:] + c[1][-300:])
+
+
+@case("LC-D22a --legacy: an old-format audit is reported as non-admission evidence only and never FIT")
+def t_d22_legacy(d):
+    pb = json.dumps({"records": [_d22_rec()]}).encode(); open(os.path.join(d, "P.json"), "wb").write(pb)
+    a = {"auditor": "x", "author": "y", "payload": {"file": "P.json", "sha256": hashlib.sha256(pb).hexdigest()}, "verdict": "FIT",
+         "controls": [{"id": f"C-{i}", "checklist": [i], "outcome": "held", "severity": "none"} for i in D22_ITEMS]}
+    p = os.path.join(d, "OLD.json"); open(p, "w").write(json.dumps(a))
+    strict = _d22_check(d, p)
+    legacy = _d22_check(d, p, "--legacy")
+    ok = strict[0] != 0 and legacy[0] not in (0, 1) and "LEGACY_EVIDENCE_ONLY" in legacy[1] and "AUDIT_FIT" not in legacy[1]
+    return ok, f"strict {strict[0]} legacy {legacy[0]}"
 
 
 if __name__ == "__main__":

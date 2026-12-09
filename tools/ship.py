@@ -12,6 +12,9 @@ the readback bytes and moves on. Each stage needs the Drive ids of the stage bef
                commit and push (retry on a rejected push: the seq is re-allocated, never reused) -> outbox snapshot
                CL-OUTBOX-<stamp>.json -> UPLOAD-4.json
   5. done      readback of the snapshot; release the batch locks.
+LC-D22a: prepare records each batch lock's fencing token; message and send (inside the commit transaction, after the pull)
+re-verify that this session still holds a live lock with that exact token (LOCK_NOT_HELD / STALE_FENCING_TOKEN otherwise).
+A FIT audit must be a result file whose payload.sha256 equals the shipped payload bytes (AUDIT_TARGET_UNBOUND / _MISMATCH).
 
 usage:
   ship.py prepare --session S --holder live|autopilot --item PAYLOAD:VERDICT:ROUND:AUDIT[:EXCEPTION] [--item ...] [--dry-run] [--note TEXT]
@@ -114,6 +117,8 @@ def find_srcx(payload):
 def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
     kit = {r["file"]: r for r in ctx.cfg["kitRefs"]}
     if spec in kit:
+        if verdict == "FIT":  # LC-D22a N07: a FIT claim must be bound to the exact payload bytes by an audit result file
+            raise ShipError(f"AUDIT_TARGET_UNBOUND: {spec} is a kit reference, not an audit result bound to payload sha {payload_sha[:12]}")
         return {"file": spec, "sha256": kit[spec]["sha256"], "path": None, "upload": False, "auditor": None}
     path = spec if os.path.isfile(spec) else None
     for base in ([ctx.audit_dir] if ctx.audit_dir else []) + [os.path.join(ctx.root, "tests", "fixtures")]:
@@ -127,6 +132,10 @@ def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
         s = pipeline_board.audit_summary(raw)
     except Exception:  # noqa: BLE001
         raw, s = None, None
+    if not s and verdict == "FIT":
+        raise ShipError(f"AUDIT_TARGET_UNBOUND: {os.path.basename(path)} is not a readable audit result with a payload sha256")
+    if s and verdict == "FIT" and not s.get("targetSha256"):  # LC-D22a N07: the audit must name the exact bytes it attacked
+        raise ShipError(f"AUDIT_TARGET_UNBOUND: {os.path.basename(path)} has no payload.sha256; it cannot prove it attacked {payload_sha[:12]}")
     if s:
         v = pipeline_board.norm_verdict(s["verdict"])
         if v != verdict:
@@ -354,6 +363,7 @@ def cmd_prepare(ctx, a):
             ok, msg = batch_lock.take(it["batch"], holder, session, a.ttl_min, path=ctx.lock_file)
             if not ok:
                 raise ShipError(msg)
+            it["lockToken"] = batch_lock.token_of(it["batch"], session, path=ctx.lock_file)  # LC-D22a fencing token
             print(msg)
     git_txn(ctx, [ctx.lock_file], f"LC-D20a: {holder} session {session} locks {', '.join(bs)} for review package {st['stamp']}", take_locks)
     files = []
@@ -398,6 +408,7 @@ def cmd_message(ctx, st, a):
         ok, lk = batch_lock.check(it["batch"], st["session"], path=ctx.lock_file)
         if not ok:
             raise ShipError(f"BATCH_LOCKED_BY_OTHER {it['batch']}: {lk['holder']} {lk['session']} took it; stop (LC-D20a)")
+    verify_locks(ctx, st)
     ts = now_utc()
     m = build_message(ctx, st, ts, st["drive"])
     files_dir = os.path.join(ctx.ship_dir, st["stamp"], "files")
@@ -420,6 +431,17 @@ def cmd_message(ctx, st, a):
     st["stage"] = "MESSAGE_WRITTEN"
 
 
+def verify_locks(ctx, st):
+    """LC-D22a N08: this session holds a live lock on every batch, with the fencing token it got at prepare."""
+    bad = []
+    for it in st["items"]:
+        ok, msg = batch_lock.verify(it["batch"], st["session"], it.get("lockToken"), path=ctx.lock_file)
+        if not ok:
+            bad.append(msg)
+    if bad:
+        raise ShipError("; ".join(bad) + " - nothing sent; take the lock again and re-run prepare")
+
+
 def cmd_send(ctx, st, a):
     verify_stage(ctx, st, 3, a.ids, a.readback)
     mid, msg_name = st["message"]["messageId"], os.path.basename(st["message"]["path"])
@@ -428,6 +450,7 @@ def cmd_send(ctx, st, a):
     by = f"Claude ({st['holder']})"
 
     def allocate():
+        verify_locks(ctx, st)  # LC-D22a: fencing token re-checked at commit time, on the lock file as it is on the branch now
         o = json.load(open(outbox_p))  # re-read after pull --rebase: the seq is decided on the branch as it is now
         prior = [e for e in o["entries"] if e["messageId"] == mid]
         if prior:
