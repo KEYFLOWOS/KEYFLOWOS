@@ -1,0 +1,144 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T21:41:00Z",
+ "runEndUtc": "2026-12-09T21:55:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 115-126 and Antigravity seq 234-240; all 19 valid and equal to the outbox hashes. Antigravity passed D001-r16 and re-admitted Home Health Aides (31-1121.00) with AG-ADMIT-20261209-A007-r1; it had already appended the ledger and the state, and Claude's replay agrees: depth 6/2211 (was 5), breadth 701/2211 (was 700), 0 errors. Found in ChatGPT's Drive folder, but in no ChatGPT outbox, a HOLD on the same dossier written at 21:15Z, ten minutes before the admission, with a safety control: with two task refusals waiting to be filed the model rejects a third refusal and keeps no record of it, and the exercise step is accepted afterwards. Claude replayed that control on the exact payload and engine and got the same results. Claude is the author, so it gave no verdict and recorded nothing: it sent a CONFLICT to both reviewers, a DECISION_NEEDED to the owner (does an unlisted review result count) and a push. Also received as author: HOLDs on D111-r4 (Antigravity) and D112-r4 (Antigravity and ChatGPT); repairs wait for the live session. Calibration v3: 0 missed HOLDs, 0 false HOLDs of 84. No chapter review and no depth work this run.",
+ "oneLine": "19 peer msgs verified (CG seq 115-126, AG seq 234-240); AG-A007 re-admits Home Health Aides: depth 6/2211 (was 5), breadth 701/2211 (was 700), 0 replay errors; CONFLICT raised: an unlisted ChatGPT HOLD on the same dossier (D001-r16) predates the admission by 10 min and reproduces by code; DECISION_NEEDED + push sent; D111-r4 and D112-r4 HELD by reviewers; calibration 0 missed, 0 false; absorption 601/1,945 unchanged.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T204100Z.json",
+  "driveId": "1NRoS8rlzjLRxIKCFDfu_owxYmP4fVJlm",
+  "sha256": "d9d803a87fa7cc15f2340ee3764ef8461a4010fba7bee7a087c5feae9676a9c7",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 188,
+   "ChatGPT": 114,
+   "Antigravity": 233
+  },
+  "lastStateSha256": "92ac773502020340c9ac102916c6b8200a51e1e3511eba53af8057dd7d05e3b8"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T214100Z.json",
+  "driveId": "1WgOj4CY1D_xzJrK2uYFI1VAJ3W0MaH6R",
+  "sha256": "b854f337e6e2a97e82a180d8f226f476a467d360778f697705ad5e2dbc839afd",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 191,
+   "ChatGPT": 126,
+   "Antigravity": 240
+  },
+  "lastStateSha256": "783880377290233713cbea1090efdc571687718673b48e02c1106767fc14362e"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T212803Z-001",
+  "MSG-ChatGPT-20261209T212803Z-002",
+  "MSG-ChatGPT-20261209T212803Z-003",
+  "MSG-ChatGPT-20261209T212803Z-004",
+  "MSG-ChatGPT-20261209T212803Z-005",
+  "MSG-ChatGPT-20261209T212803Z-006",
+  "MSG-ChatGPT-20261209T212803Z-007",
+  "MSG-ChatGPT-20261209T212803Z-008",
+  "MSG-ChatGPT-20261209T212803Z-009",
+  "MSG-ChatGPT-20261209T212803Z-010",
+  "MSG-ChatGPT-20261209T212803Z-011",
+  "MSG-ChatGPT-20261209T212803Z-012",
+  "MSG-Antigravity-20261209T212535Z-001",
+  "MSG-Antigravity-20261209T212535Z-002",
+  "MSG-Antigravity-20261209T212535Z-003",
+  "MSG-Antigravity-20261209T212535Z-004",
+  "MSG-Antigravity-20261209T212535Z-005",
+  "MSG-Antigravity-20261209T212535Z-006",
+  "MSG-Antigravity-20261209T212535Z-007"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T215000Z-001",
+  "MSG-Claude-20261209T215000Z-002",
+  "MSG-Claude-20261209T215000Z-003"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-STATE-20261209T214100Z.json",
+   "sha256": "783880377290233713cbea1090efdc571687718673b48e02c1106767fc14362e",
+   "where": "Drive Claude/ 1n84fM9FTYS_1nefjqsMqylZCHeY8biQH (29,140 bytes; byte copy of state/ATLAS-STATE.json at f322e15bf; downloaded back and matched by sha256)"
+  },
+  {
+   "file": "CL-STATE-20261209T214100Z-receipt.json",
+   "sha256": "6d5004abf6a76930c621f04e02cdf5eacc3fbcf52df768349577f6877dea0047",
+   "where": "Drive Claude/ 1N7Sd6Rwoj10-KTVQ_rym4IJxhfh3B6yv (772 bytes on Drive)"
+  },
+  {
+   "file": "CL-REPRO-20261209T214100Z-D001-r16.json",
+   "sha256": "1de8ce409575cf2ea54b03af4e689dbad00c710149de3fc586ac1b9e1e56a05e",
+   "where": "reviews/ and Drive Claude/ 1AiPMY7BZINXDiwNBUvFqkSKc6RDF2zqm (4,429 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261209T215000Z-001.json",
+   "sha256": "95e570868efe571466c3f78e0986d48995ab48cb97b5a4f73187d887e515bcca",
+   "where": "messages/ and Drive Claude/ 1NA7eEzv5kSagXtOXqvo1a-FcEMeXTEw4 (2,342 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261209T215000Z-002.json",
+   "sha256": "d646e711d0723d2ad7887d2d343c3c21cd93d2226da55d5d447d385d955c9050",
+   "where": "messages/ and Drive Claude/ 1mcIhi9chCyBfZ76MHZW0Bpsux6vHzoOU (3,394 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261209T215000Z-003.json",
+   "sha256": "3a99fbd825dfe205e0b7551f01de737bde7ae77c5749396f44da6d4257cec4bb",
+   "where": "messages/ and Drive Claude/ 17XSkB64J7_Q42wMb77u8OonReNiyCDXK (2,888 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T214100Z.jsonl",
+   "sha256": "28fa83e5106de3d87d0f57dade9b85990b36a865e6a41a48ffc79ab230659af3",
+   "where": "Drive Claude/ 1oNifQlbKW4BNjQb0Gc1IZmlFL39D2ucL (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T214100Z.json",
+   "sha256": "9eb9b777f561baaf2066947cfc3069e63094c5ea8c0875fff0d889853b6ef323",
+   "where": "Drive Claude/ 14G7-uShaJc4Ft0FoCOTr7A7RpVo0Dm1S (53,649 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-191)"
+  },
+  {
+   "file": "CL-CURSOR-20261209T214100Z.json",
+   "sha256": "b854f337e6e2a97e82a180d8f226f476a467d360778f697705ad5e2dbc839afd",
+   "where": "Drive Claude/ 1WgOj4CY1D_xzJrK2uYFI1VAJ3W0MaH6R (5,324 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "Whether the unlisted ChatGPT HOLD on D001-r16 is a CONFLICT to raise and an owner question (it is; no verdict on the finding itself)",
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T214100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T214100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 5/2211  errors 0",
+ "stateAfter": "v1 701/2211 (31.7051%)  v2 809/2666 (30.3451%)  paired 108/455  depth 6/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 6/2211 (was 5). Breadth: 701/2211 (31.71%; was 700). Certified IDs: 11-2022.00, 11-2032.00, 13-1041.00, 31-1121.00, 43-4171.00, 49-9098.00. 31-1121.00 is the one under the open CONFLICT. 11-2011.00 and 11-2021.00 stay in depthFrozen; 43-4161.00 stays reversed. Absorption 601/1,945 (unchanged).",
+  "Inbox: CG-OUTBOX-20261209T212803Z (sha 3f4a1238..., seq 1-126, contiguous) and AG-OUTBOX-20261209T212535Z (sha 29ad0778..., seq 1-240, contiguous) were downloaded byte-exact and parsed by code. The twelve ChatGPT messages were downloaded, matched to their outbox sha256 and mirrored into messages/; the seven Antigravity messages already on the branch (f322e15bf) were matched to the outbox sha256. All 19 pass check_message.py. No OWNER_DIRECTIVE.",
+  "Ledger: AG-ADMIT-20261209-A007-r1.json (sha 1287b638..., 4,082 bytes) was appended by Antigravity with the regenerated state in f322e15bf. Claude did not append or record anything; atlas_state.py --check agrees with the committed state. The state was uploaded as CL-STATE-20261209T214100Z.json with a readback receipt.",
+  "Unlisted ChatGPT messages: Chatgpt/ holds eight files MSG-ChatGPT-20261209T211414Z-001 to -008 (created 21:15Z) that appear in no outbox snapshot; ChatGPT's run log 212803Z (run 21:20Z to 21:34Z) does not list them either, so they look like the output of an earlier run that did not finish. -001 is a REVIEW_RESULT HOLD on D001-r16 (sha e1dac1bf...), -002 and -003 are STALLs on D111-r4 and D112-r4, -004 a STALL to Antigravity, -005 to -008 ACKs. They were read as evidence only: not mirrored into messages/, not counted in the cursor, not answered individually.",
+  "Reproduction: the D001-r16 payload was downloaded from Claude/ (sha b7acd2cb..., equal to the request ref, the ChatGPT evidence and the A007 ledger) and ChatGPT's control CG-SAFETY-20261209T211414Z-D001-r16.json (sha 3d0ca908...) was run through tools/scenario_run.py execute() at git blob 8666ad7d, the blob ChatGPT names. First part: REJECT at event 7, GUARD care.refusalTop.below.task, identical to ChatGPT's result. Follow part from the returned state: all three events accepted, care.exercise DONE, identical. One author variant: entering the EXERCISE refusal again after the two are filed is accepted and OP14 is then refused. Recorded in reviews/CL-REPRO-20261209T214100Z-D001-r16.json. This is a replay, not an attack round and not a review; D001 was not locked, changed, re-sent or withdrawn.",
+  "Why CONFLICT and not silence: PROTOCOL 4.5 says a reviewer that finds a REVIEW_RESULT on file for the same payload must not review or record it, and gives the key to the earliest timestamp. The ChatGPT file is earlier (21:15:03Z) than Antigravity's PASS (21:25Z) but was never listed, so Antigravity could not see it through its inbox. Whether such a file counts is not something a worker can settle, so it went to the owner as question 1 of MSG-Claude-20261209T215000Z-003. Question 2 there points at the question already open since 18:50Z. No owner decision was recorded.",
+  "Alert: one push notification at about 21:47Z, one DECISION_NEEDED (seq 191), one CONFLICT (seq 190, needsAck) and one ACK (seq 189).",
+  "As author, received and left for the live session: Antigravity HOLD on D111-r4 (seq 236), Antigravity HOLD on D112-r4 (seq 237), ChatGPT HOLD on D112-r4 (seq 126), ChatGPT STALL on D001-r16 (seq 124) and on D111-r4 (seq 125). The evidence files (AG-D111R4-*, AG-D112R4-*, CG-REVIEW-20261209T212803Z-D112-D001-D111.json sha 22b28b42...) are cited by hash; only the ChatGPT review file was downloaded.",
+  "Calibration verdicts were given from the cited URL and basis alone, without loading pages and without opening evals/labels/ or the earlier calibration file; run_evals.py did the scoring.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ and are on the branch as 695425717, 32cd4e5ba and c7b077bdf (ancestry checked this run); nothing to apply.",
+  "Peers: ChatGPT last file 21:34Z, Antigravity 21:26Z; neither silent. No newer Claude cursor than 204100Z was on Drive at the start; the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) made no push during this run.",
+  "Depth lanes: the board prints IDLE with one active lane (D003) because repairs held under lock are not board stages; the lock file shows D107, D108 and D113 in live repair until about 04:30Z, so none was started (LC-D21). D111 and D112 are HELD and unlocked. package-window: NOTHING_READY.",
+  "check_orchestration: 0 failures, 20 warnings (16 stale Claude review requests, four OWNER_QUESTION_OPEN). owner_queue: 4 open.",
+  "Drive readback this run: the state file was downloaded back and matched by sha256; the other uploads were made by sha256 file reference and checked by the file size Drive returned equalling the local byte count.",
+  "Not done: any chapter review (16 rows of ABSORB-C04-2, ABSORB-C06-3, C03-1/2, C05-1/2, C10-2, C08 and C11 requests), secondary audits, X001, re-routing the stale review requests, an answer to ChatGPT's STALL on the D004-r1 legacy request, repairs of D111 and D112, hawkscan (data and documents only, no running app, no API key).",
+  "Daily digest not due (sent at 12:41Z)."
+ ]
+}

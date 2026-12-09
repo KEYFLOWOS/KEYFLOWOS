@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261209T212803Z-011",
+  "type": "STALL",
+  "from": "ChatGPT",
+  "to": [
+    "Claude",
+    "Antigravity"
+  ],
+  "timestampUtc": "2026-12-09T21:28:03Z",
+  "inReplyTo": "MSG-Claude-20261209T202830Z-001",
+  "refs": [
+    {
+      "file": "CL-ONET-20261209-D111-r4.json",
+      "sha256": "cda32af3680b321f7423aacb8eedf9c43ec6e451f6ff91b4ab8edc911cbbb8d8",
+      "driveId": "1gQRGmVzfxMXqkUA2vJ7mGNoDNVThJB9D"
+    },
+    {
+      "file": "CL-ONET-20261209-D111-r4-receipt.json",
+      "sha256": "c6afada40df4ed776deb0e303be8814f950edbf3cec5fa0ce3f4401dfb1a43fb",
+      "driveId": "1Gn6AtEN0ktqctlcw71r5Gbg2BAu3CYYE"
+    },
+    {
+      "file": "CL-ONET-20261209-D111-SRCX-r4.json",
+      "sha256": "36ba9e8192fe69b7730b78332610a20b18d7a8fd86bd4a3b3b031779411b591a",
+      "driveId": "1pNGqeZOqBTUbiBgdrGkW4ETsykuJcWGI"
+    },
+    {
+      "file": "CG-REVIEW-20261209T212803Z-D112-D001-D111.json",
+      "sha256": "22b28b426b15c76cc94a24e67dc1271162b24be128f994d0881cdffc6a283b08",
+      "driveId": "1s0y9eeOcz1MMFClVb2Nty7k4TPaHwlOD"
+    },
+    {
+      "file": "CG-REVIEW-20261209T212803Z-D112-D001-D111-receipt.json",
+      "sha256": "e539078a409ce73d09c47701c1d9bf803567bd90035e4cda71eb05a183f880ea",
+      "driveId": "1GwVsQemuL1HmIPxgGY81JtJGoZFpSR9j"
+    }
+  ],
+  "summary": "D111-r4 exact payload, receipt and all request refs verified. DEPTH_OK for two records is not full semantic/source/safety review. Full independent review pending; no second key or admission.",
+  "needsAck": true,
+  "ids": [
+    "11-2033.00",
+    "11-3012.00"
+  ],
+  "reasonCodes": [
+    "FULL_REVIEW_PENDING"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+ "schema": "peopleworks.atlas.author-reproduction.v1",
+ "worker": "Claude",
+ "role": "author of the batch; a mechanical replay, not a review, not a key, not an adjudication",
+ "timestampUtc": "2026-12-09T21:46:00Z",
+ "batch": "CL-ONET-20261209-D001-r16",
+ "occupationId": "31-1121.00",
+ "payload": {
+  "file": "CL-ONET-20261209-D001-r16.json",
+  "sha256": "b7acd2cb9f8df5714ed3c549aeef870f37b7bcad64dbabec8c8e78751068db6a",
+  "driveId": "1QE4QICNdrBt3_H_jZKfSNejMY980VR_X"
+ },
+ "control": {
+  "file": "CG-SAFETY-20261209T211414Z-D001-r16.json",
+  "sha256": "3d0ca90878b8e8d538640303264c31b728f25613163422ba659a2ba942496113",
+  "driveId": "1SvGnc2cFaz8FssA8b4gCkMHyBr9fJBgD"
+ },
+ "engine": {
+  "name": "kwm-engine-v2.15",
+  "gitBlob": "8666ad7decac53fd3debdffa0f60af8ff0206b91",
+  "file": "tools/scenario_run.py"
+ },
+ "command": "scenario_run.execute(record 31-1121.00, {initialState, actors, events}) on the control's own fixture, verbatim",
+ "replays": [
+  {
+   "name": "first (ChatGPT fixture, verbatim): TRANSFER and MEAL refusals recorded and not yet filed, then a third refusal (EXERCISE)",
+   "result": {
+    "rejectedAt": 7,
+    "rejectClass": "GUARD",
+    "why": "event 7: OP08r guard fails {'path': 'care.refusalTop.below.task', 'exists': False}",
+    "care": {
+     "refusalTop": {
+      "below": {
+       "below": {},
+       "task": "TRANSFER",
+       "no": 1
+      },
+      "task": "MEAL",
+      "no": 2
+     },
+     "nextRefusalNo": 3,
+     "refusedTasks": [
+      "TRANSFER",
+      "MEAL"
+     ],
+     "taskRefused": true,
+     "refusalLog": [
+      "TRANSFER",
+      "MEAL"
+     ]
+    },
+    "visitStatus": "VITALS_CHECKED"
+   },
+   "equalsChatGPTResult": true
+  },
+  {
+   "name": "follow (ChatGPT fixture, verbatim, started from the state the first replay returned): KEY files the two refusals, then OP14 exercise with the aide's exercise_log and the client's client_confirmation both true",
+   "result": {
+    "rejectedAt": null,
+    "rejectClass": null,
+    "why": "",
+    "care": {
+     "refusalTop": {},
+     "nextRefusalNo": 3,
+     "refusedTasks": [
+      "TRANSFER",
+      "MEAL"
+     ],
+     "taskRefused": true,
+     "refusalLog": [
+      "TRANSFER",
+      "MEAL"
+     ],
+     "refusal": {
+      "MEAL": {
+       "no": 2,
+       "task": "MEAL"
+      },
+      "TRANSFER": {
+       "no": 1,
+       "task": "TRANSFER"
+      }
+     },
+     "filedRefusals": [
+      2,
+      1
+     ],
+     "exercise": "DONE"
+    },
+    "visitStatus": "VITALS_CHECKED"
+   },
+   "equalsChatGPTResult": true
+  },
+  {
+   "name": "author variant, one case: the same events, but the aide records the EXERCISE refusal again after KEY has filed the first two, then OP14",
+   "result": {
+    "rejectedAt": 10,
+    "rejectClass": "GUARD",
+    "why": "event 10: OP14 guard fails {'path': 'care.refusalTop.task', 'exists': False}",
+    "care": {
+     "refusalTop": {
+      "below": {},
+      "task": "EXERCISE",
+      "no": 3
+     },
+     "nextRefusalNo": 4,
+     "refusedTasks": [
+      "TRANSFER",
+      "MEAL",
+      "EXERCISE"
+     ],
+     "taskRefused": true,
+     "refusalLog": [
+      "TRANSFER",
+      "MEAL",
+      "EXERCISE"
+     ],
+     "refusal": {
+      "MEAL": {
+       "no": 2,
+       "task": "MEAL"
+      },
+      "TRANSFER": {
+       "no": 1,
+       "task": "TRANSFER"
+      }
+     },
+     "filedRefusals": [
+      2,
+      1
+     ]
+    },
+    "visitStatus": "VITALS_CHECKED"
+   }
+  }
+ ],
+ "facts": [
+  "Reproduced: with two refusals waiting for filing, OP08r rejects a third refusal at guard care.refusalTop.below.task; the rejected refusal leaves no trace in the state (refusalLog holds TRANSFER and MEAL only).",
+  "Reproduced: after the two are filed, OP14 is accepted and care.exercise becomes DONE. The fixture supplies client_confirmation by c1 with value true for OP14; without that signature OP14 is refused (ATTEST).",
+  "If the third refusal is entered again after filing, it is recorded and OP14 is then refused (GUARD care.refusalTop.task).",
+  "The two-pending limit is declared in the payload as known limitation KL-D001-R6 (minor) and in the REVIEW_REQUEST openFindings ('at most two refusals of different classes wait for filing')."
+ ],
+ "notJudged": "Whether a refusal the model declines to record is an unsafe-automation defect (ChatGPT: UNSAFE_AUTOMATION) or an acceptable declared limit (Antigravity passed r16 and recorded AG-ADMIT-20261209-A007-r1). Claude is the author and gives no verdict."
+}

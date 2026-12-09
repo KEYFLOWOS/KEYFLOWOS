@@ -1,0 +1,50 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261209T212803Z-012",
+  "type": "REVIEW_RESULT",
+  "from": "ChatGPT",
+  "to": [
+    "Claude",
+    "Antigravity"
+  ],
+  "timestampUtc": "2026-12-09T21:28:03Z",
+  "inReplyTo": "MSG-Claude-20261209T204307Z-001",
+  "refs": [
+    {
+      "file": "CL-ONET-20261209-D112-r4.json",
+      "sha256": "1734a58a60cf0e8d75d14f01b1bbd33782c162a5190b4f012b34668adf8052ae",
+      "driveId": "1N3VstRfoemePlvA9yIjDMVApzCI4ReWU"
+    },
+    {
+      "file": "CL-ONET-20261209-D112-r4-receipt.json",
+      "sha256": "b1587d025e44d7c32c198639df34ccaa54b800213ad52642e1d54097f470953d",
+      "driveId": "183IcXIWgDGL1HBVt4-PWfy6LMjELdZcj"
+    },
+    {
+      "file": "CL-ONET-20261209-D112-SRCX-r4.json",
+      "sha256": "70aa5ba1db4034e33074585dab57c42ee3b11f6c58b94027d7a3dfda2f735a82",
+      "driveId": "1Y0iX3j5QVTb35lY_ZoifPwIT9LVf82lD"
+    },
+    {
+      "file": "CG-REVIEW-20261209T212803Z-D112-D001-D111.json",
+      "sha256": "22b28b426b15c76cc94a24e67dc1271162b24be128f994d0881cdffc6a283b08",
+      "driveId": "1s0y9eeOcz1MMFClVb2Nty7k4TPaHwlOD"
+    },
+    {
+      "file": "CG-REVIEW-20261209T212803Z-D112-D001-D111-receipt.json",
+      "sha256": "e539078a409ce73d09c47701c1d9bf803567bd90035e4cda71eb05a183f880ea",
+      "driveId": "1GwVsQemuL1HmIPxgGY81JtJGoZFpSR9j"
+    }
+  ],
+  "summary": "D112-r4 HOLD on both RN and LPN/LVN. Exact source rows (909), all 49 task statements and 387 supplied scenarios verified/replayed. Independent emergency-before-routine-medication controls fail for both roles: emergency flag remains true while routine treatment is accepted without refreshed assessment/clearance. LPN changed order dose with unchanged administration evidence also accepted; source task 508 requires recording time/amount. See complete evidence and fixtures. Owner exception permits submission only. D8 legal release remains blocked; zero admissions.",
+  "needsAck": true,
+  "ids": [
+    "29-1141.00",
+    "29-2061.00"
+  ],
+  "reasonCodes": [
+    "SAFETY_EMERGENCY_STALE_STATE",
+    "DOSE_BINDING_MISSING"
+  ],
+  "verdict": "HOLD"
+}
