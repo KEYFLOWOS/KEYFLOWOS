@@ -137,6 +137,14 @@
     "PENDING: tools/batch_lock.py, tools/depth_check.py D11, tools/check_audit.py, tools/ship.py, tools/pipeline_board.py, tools/check_message.py"
    ],
    "note": "being built 2026-12-09"
+  },
+  "CL-OWNER-DECISION-20261209-D21-r1": {
+   "enforcedBy": [
+    "tools/pipeline_board.py (IDLE flag, pending)",
+    "runbooks/RUNBOOK-Claude.md",
+    "scope/DEPTH-CLAIMS.json"
+   ],
+   "note": "never idle; >=2 active lanes"
   }
  }
 }

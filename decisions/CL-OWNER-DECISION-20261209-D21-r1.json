@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D21-r1",
+ "alias": "LC-D21",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:38:06Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:38 America/Port_of_Spain",
+  "verbatim": "Okay you also have to establosh while waiting on chat you cannot be idle you have to be progresssing as well / Sonif chat takes and hour to review. You use tht hr preparing the next material.for review",
+  "choices": {}
+ },
+ "decision": {
+  "LC-D21_never_idle": "While peers review, Claude is never idle: each review hour is used to prepare the next hourly review package (LC-D20e). At all times at least two depth lanes are active (BUILDING, ATTACK or REPAIR) unless the owner pauses them; the pipeline board flags IDLE when fewer than two lanes are active, and every live or unattended run that finds IDLE starts new lanes from the next unclaimed O*NET 31.0 codes (1-2 occupations per batch, LC-D20d)."
+ }
+}

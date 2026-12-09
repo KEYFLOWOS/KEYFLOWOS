@@ -97,6 +97,10 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 - Replay every reviewer control fixture you hold (tests/fixtures/*.json) with tools/replay_controls.py and report verbatim and upgraded results in the REVIEW_REQUEST.
 - Do not draft or re-draft Living Constitution rows while the unreviewed backlog is above the cap; review instead.
 
+## LC-D21: never idle (owner, 2026-12-09)
+
+Each hour the reviewers spend on a package, Claude prepares the next package. Keep at least two depth lanes active (building, attack or repair). Any run, live or unattended, that finds fewer than two active lanes starts new ones from the next unclaimed O*NET 31.0 codes, 1-2 occupations per batch, claim first.
+
 ## LC-D20 (owner, 2026-12-09 00:3x local): live-session holds until locks/BATCH-LOCKS.json exists
 
 The live session holds D001 (LC-D19e: r8 repair, then exactly one 5th round) and D106 (r3 repair, then round 3), and the LC-D20 tooling (batch locks, D11 lint, attack checklist, ship.py, pipeline board). Unattended runs: do not audit, repair, send or withdraw D001 or D106, and do not edit tools/depth_check.py, tools/check_message.py, authoring/patterns.py or tests/test_orchestration.py until the lock tool lands. Reviews now go out as one hourly package (LC-D20e), not trickled single sends.
