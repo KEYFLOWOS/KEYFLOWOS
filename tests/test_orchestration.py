@@ -706,8 +706,27 @@ def state(d):
     return json.load(open(os.path.join(d, "state", "ATLAS-STATE.json")))
 
 
+def prefreeze(d):
+    """The LC-D28 cases below need the D108-r6 certificate live. Real depth-freeze ledgers (CG-FREEZE-20261209-A012 on)
+    are in the manifest, so each case first takes them out of its sandbox copy and replays. Only the sandbox changes;
+    the real manifest and the checks themselves are untouched, and `atlas_state.py --check` in CI covers the real ledgers."""
+    m, keep = manifest(d), []
+    for e in m["order"]:
+        p = os.path.join(d, "ledgers", e["file"])
+        if json.load(open(p)).get("schema") == "peopleworks.atlas.depth-freeze-ledger.v1":
+            os.remove(p)
+        else:
+            keep.append(e)
+    m["order"] = keep
+    save_manifest(d, m)
+    rc, out = run(d, "tools/atlas_state.py")
+    assert "errors 0" in out and not state(d)["depthFrozen"] and set(D108_IDS) <= set(state(d)["depthCertifiedIds"]), out[-200:]
+    return d
+
+
 @case("LC-D28: a depth freeze removes depth and keeps breadth (v1/v2 unchanged)")
 def t_freeze_ok(d):
+    prefreeze(d)
     before = state(d)
     add_ledger(d, "CG-FREEZE-TEST-A990-r1.json", freeze())
     out = replay_errors(d)
@@ -723,6 +742,7 @@ def t_freeze_ok(d):
 
 @case("LC-D28: freezing an ID that is not depth-certified is refused")
 def t_freeze_uncertified(d):
+    prefreeze(d)
     b = manifest(d)["baseline"]["ids"]["canonical"][0]
     add_ledger(d, "CG-FREEZE-TEST-A991-r1.json", freeze(ids=[b]))
     out = replay_errors(d)
@@ -731,6 +751,7 @@ def t_freeze_uncertified(d):
 
 @case("LC-D28: freezing the same ID twice is refused and depth is subtracted once")
 def t_freeze_double(d):
+    prefreeze(d)
     before = state(d)["v1_depthCertified"]["covered"]
     add_ledger(d, "CG-FREEZE-TEST-A992-r1.json", freeze(n="A992"))
     add_ledger(d, "CG-FREEZE-TEST-A993-r1.json", freeze(n="A993"))
@@ -743,6 +764,7 @@ def t_freeze_double(d):
 
 @case("LC-D28: a freeze recorded by the batch author is refused")
 def t_freeze_author(d):
+    prefreeze(d)
     add_ledger(d, "CL-FREEZE-TEST-A994-r1.json", freeze(worker="Claude"))
     out = replay_errors(d)
     return "FREEZE_BY_AUTHOR" in out and not state(d)["depthFrozen"], "FREEZE_BY_AUTHOR raised, nothing frozen"
@@ -750,6 +772,7 @@ def t_freeze_author(d):
 
 @case("LC-D28: a freeze recorded by the worker whose admission certified the batch is refused")
 def t_freeze_certifier(d):
+    prefreeze(d)
     add_ledger(d, "AG-FREEZE-TEST-A995-r1.json", freeze(worker="Antigravity"))
     out = replay_errors(d)
     return "FREEZE_BY_CERTIFIER" in out and not state(d)["depthFrozen"], "FREEZE_BY_CERTIFIER raised, nothing frozen"
@@ -757,12 +780,13 @@ def t_freeze_certifier(d):
 
 @case("LC-D28: a freeze with no evidence, no parent receipt or a wrong batch is refused")
 def t_freeze_malformed(d):
+    prefreeze(d)
     got = []
     for mut, code in ((lambda f: f.update(evidence=[]), "FREEZE_MALFORMED"),
                       (lambda f: f.update(parentReceiptSha256=None), "FREEZE_MALFORMED"),
                       (lambda f: f.update(frozenRevision=5), "FREEZE_MALFORMED"),
                       (lambda f: f.update(frozenBatch="CL-ONET-20261209-D108-r5", frozenRevision=5), "FREEZE_BATCH_MISMATCH")):
-        dd = sandbox()
+        dd = prefreeze(sandbox())
         try:
             f = freeze(); mut(f)
             add_ledger(dd, "CG-FREEZE-TEST-A996-r1.json", f)
@@ -774,6 +798,7 @@ def t_freeze_malformed(d):
 
 @case("LC-D28: a newer revision certified by a worker other than the freezer lifts the freeze")
 def t_freeze_lift_ok(d):
+    prefreeze(d)
     before = state(d)
     add_ledger(d, "CG-FREEZE-TEST-A997-r1.json", freeze())
     add_ledger(d, "AG-ADMIT-TEST-A997-r1.json", lift())
@@ -786,12 +811,13 @@ def t_freeze_lift_ok(d):
 
 @case("LC-D28: re-certifying the frozen payload sha (or the same revision) does not lift the freeze")
 def t_freeze_lift_same_sha(d):
+    prefreeze(d)
     add_ledger(d, "CG-FREEZE-TEST-A998-r1.json", freeze())
     add_ledger(d, "AG-ADMIT-TEST-A998-r1.json", lift(sha=D108_SHA))
     out = replay_errors(d)
     s = state(d)
     same_sha = "FREEZE_LIFT_SAME_PAYLOAD" in out and sorted(x["id"] for x in s["depthFrozen"]) == D108_IDS
-    dd = sandbox()
+    dd = prefreeze(sandbox())
     try:
         add_ledger(dd, "CG-FREEZE-TEST-A998-r1.json", freeze())
         add_ledger(dd, "AG-ADMIT-TEST-A998-r1.json", lift(batch=D108_BATCH))
@@ -806,11 +832,12 @@ def t_freeze_lift_same_sha(d):
 
 @case("LC-D28: the freezing worker cannot lift its own freeze (as reviewer or as recorder)")
 def t_freeze_lift_self(d):
+    prefreeze(d)
     add_ledger(d, "CG-FREEZE-TEST-A989-r1.json", freeze())
     add_ledger(d, "AG-ADMIT-TEST-A989-r1.json", lift(reviewer="ChatGPT", recorder="Antigravity"))
     out = replay_errors(d)
     rv = "FREEZE_LIFT_BY_FREEZER" in out and len(state(d)["depthFrozen"]) == 2
-    dd = sandbox()
+    dd = prefreeze(sandbox())
     try:
         add_ledger(dd, "CG-FREEZE-TEST-A989-r1.json", freeze())
         add_ledger(dd, "CG-ADMIT-TEST-A989-r1.json", lift(reviewer="Antigravity", recorder="ChatGPT"))
@@ -822,6 +849,7 @@ def t_freeze_lift_self(d):
 
 @case("LC-D28: state with a freeze rebuilds identically, and the freeze schema accepts the ledger")
 def t_freeze_rebuild(d):
+    prefreeze(d)
     f = freeze()
     add_ledger(d, "CG-FREEZE-TEST-A988-r1.json", f)
     run(d, "tools/atlas_state.py")
