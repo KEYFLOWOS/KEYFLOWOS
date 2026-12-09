@@ -35,12 +35,12 @@ rejectAt (with rejectClass if given). forbiddenEffects items: a path (must still
 Coverage is derived from what ran: tasks = taskIds of executed ops; branches = op.branch ("<step>:<label>") or
 op.decides {step, param, map} of executed ops. Declared tasksCovered/branches are checked against it by depth_check.
 usage: python3 tools/scenario_run.py DOSSIER.json [--occupation CODE]"""
-import json, os, sys
+import math, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.7"
+ENGINE = "kwm-engine-v2.8"
 
 
 class Reject(Exception):
@@ -117,7 +117,7 @@ def typed(v, spec):
     elif t == "integer":
         ok = isinstance(v, int) and not isinstance(v, bool)
     elif t == "number":
-        ok = isinstance(v, (int, float)) and not isinstance(v, bool)
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)  # v2.8: NaN/inf never pass
     elif t == "string":
         ok = isinstance(v, str) and v != ""
     elif t == "enum":
