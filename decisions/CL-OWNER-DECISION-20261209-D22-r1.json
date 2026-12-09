@@ -18,5 +18,12 @@
   "LC-D22a_gate_hardening_now": "From the proposal ATLAS-RD-PROOF-PIPELINE, close the verified gate holes now, test-first (each negative control fails on the baseline, then passes): the audit scorer re-runs every control on the engine and derives its outcome instead of trusting labels (N03, N13), requires exact payload bytes and SHA-256 (N02), checks coverage per occupation record and rejects empty or trivially tagged proof (N01, N04), scopes known limitations to the record they belong to (N05), compares stable session identities rather than display names (N06), binds the proof to the exact revision (N07), requires a held lock with a fencing token at send (N08), and treats a blocked emergency event as a liveness failure (N14). Align the ChatGPT schedule text in the runbook with PROTOCOL.md and observed runs.",
   "LC-D22b_research_rest": "The rest of the proposal (signed attestations and admission races, durable coordination, certified primitive library, property and model checking, occupational truth and jurisdiction, product translation, the controlled pilot) stays a research track; nothing in it changes certification rules, denominators or schedules without a later owner decision.",
   "LC-D22c_D106_after_gate": "D106 proceeds per LC-D19g, but is sent only after it passes the hardened scorer."
- }
+ },
+ "amendments": [
+  {
+   "time": "2026-12-09 01:03 America/Port_of_Spain",
+   "verbatim": "Incorporate eveeything taht will better our code and flow",
+   "decision": "LC-D22b is widened: every work package of ATLAS-RD-PROOF-PIPELINE that improves code or flow is implemented, not only researched: proof-based admission with bound attestations, idempotent admission and no unresolved HOLD (WP3); durable coordination with fencing, idempotent outbox keys and resumable partial sends (WP4); a certified primitive library with typed, versioned patterns and digests, where removing a guard makes its negative fail and dependents go stale (WP5); stateful property testing, mutation testing and bounded exploration of dossiers, counterexamples kept as regressions (WP6); evidence grades per task and source, and validated local variants starting with Trinidad and Tobago, never counting aliases or treating example values as law (WP7); an operation-to-product capability map classified proven, partial, missing, unsafe or unknown, read-only, no production code (WP8); and the controlled pilot measurement. Unchanged without a further owner decision: certification rules and denominators, attack-round caps, schedules, branch protection, production code."
+  }
+ ]
 }
