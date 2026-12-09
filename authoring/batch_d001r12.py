@@ -1,0 +1,759 @@
+"""CL-ONET-20261209-D001-r12: Home Health Aides 31-1121.00, repair of r11 (copied from batch_d001r11.py; the r11 block is
+kept unchanged and the r12 block at the end edits its result). Engine kwm-engine-v2.14. Single writer LC-D20.
+Findings: independent attack AUDIT-Q2-D001-r11 (/home/claude/audit/d001r11/AUDIT-Q2-D001-r11.json, 197 controls, NOT_FIT).
+ F7 critical (R11-MUT-13/-14): check-in (OP01) now refuses a plan without plan.escalationRoute (r11 only OP01n did, although
+    KL-D001-M1 said both). OP02 (recipients supervisor and emergency services) no longer reads the route at all, so a visit not
+    opened by check-in (emergency call or withdrawal at ASSIGNED) cannot have its safety escalation refused for absent data.
+ F1 (R11-AC06-05, AC10-01/02/03): a withdrawal is an escalation with an acknowledgement loop. OP19/OP19t/OP19f accept
+    visit.consentWithdrawn; OP16 needs the supervisor's acknowledgement, the second on-call alert or the office alert after a
+    withdrawal. KEY stamps alert.consentWithdrawnAt on its clock in its own step OP01ct (not inside OP01c: the engine gives a
+    non-emergency event without a time no $now, and OP01c must keep accepting ChatGPT's untimed withdrawal exactly as in r11);
+    OP19t/OP19f time from that stamp. A supervisor who recorded a withdrawal (OP01w) does not acknowledge it.
+ F2 (R11-AC07-23, AC08-03, AC10-04): OP01w, sibling of OP01c with the same latch (KEY step approved by the client, the on-call
+    supervisor or an aide on roster.aidesOnShift; records withdrawnBy, onBehalfOf, recordedBy; message to the supervisor) and
+    OP01wn (KEY tells the assigned aide by id; required before closure). The engine binds one role per op, so the sibling is a
+    KEY step with an approval by any of the three roles, as OP17 is for the aide.
+ F3 (R11-AC07-17/-18): client_confirmation (signer visit.clientId) on OP09 and OP14; OP08r records a refused or stopped task,
+    tells the nurse, and forces concern=true at closure.
+ F4 (R11-AC05-07): plan.nurseResponseMinutes must be a number 1..60 at OP01 and OP01n; KL-D001-M1 extended.
+ F5 (R11-AC06-08/-09): OP19h, the on-call supervisor hands the visit over to an aide on shift (reason, signed log; care stops,
+    visit escalated; the new aide withholds, reports and closes).
+ F6 (R11-FUZZ-01): visit.aide ne visit.clientId at OP01/OP01n; OP01c, OP16, OP17 refuse such a visit (lenient when the client id
+    is missing); OP01w and OP19h too.
+ r11 withdrawal behaviour kept: OP01c's pre, posts, actor, recipients unchanged (guards gain only the F6 check and run-once with
+ OP01w); r11 scenarios that closed after a withdrawal without any acknowledgement now include the supervisor's OP19 (F1).
+ KL: M1, L1, P1, R1 corrected; R2 (who records a withdrawal), R3 (task refusal), R4 (hand-over), R5 (aide is the client) new.
+usage: python3 authoring/batch_d001r12.py /tmp/onet31/db_31_0_csv /home/claude/out/CL-ONET-20261209-D001-r12.json
+r11 header follows.
+CL-ONET-20261209-D001-r11: Home Health Aides 31-1121.00, repair of r10 (built on batch_d001r10.py). Engine
+kwm-engine-v2.14.
+Defect (ChatGPT 100% healthcare secondary audit CG-AUDIT-20261209T102010Z-D001-r10, HOLD; reversal A010, D4_CONSENT_
+WITHDRAWAL_LIVENESS_GAP, D9_MISSING_CRITICAL_TRANSITION): OP01c (consent withdrawal, "any time, stop at once") had the
+precondition visit.status in CARE_STARTED|VITALS_CHECKED (r6, M-G1), so a withdrawal between the reading (OP03,
+VITALS_TAKEN) and KEY's range check was refused; careAuthorised and consent stayed true and the range check (OP04) and
+a transfer (OP09) could continue on stale authorisation. Replayed on the real engine (S1 prefix OP01, OP01b, OP03 +
+OP01c): refused PRE at event 3.
+Fix:
+ OP01c  accepted in every open visit status (visit.status!=CLOSED: ASSIGNED, ARRIVED, CARE_STARTED, VITALS_TAKEN,
+        VITALS_CHECKED, ESCALATED); the careAuthorised=true precondition is dropped (in ESCALATED and before care it is
+        already false; the withdrawal must still be recorded). The step latches revocation atomically, as before:
+        careAuthorised:=false, consent:=false, consentWithdrawn:=true, status:=ESCALATED. Every routine care, transfer,
+        medicine, meal, errand, exercise and outing op needs VITALS_CHECKED and careAuthorised=true, check-in (OP01)
+        needs ASSIGNED, start of care (OP01b) needs ARRIVED and consent=true, the reading (OP03) needs CARE_STARTED and
+        the range checks (OP04, OP04b) need VITALS_TAKEN, and no op leaves ESCALATED except OP01r, which refuses a
+        visit with consentWithdrawn: nothing routine can run after a withdrawal.
+ OP05   (KEY reports vitals to the nurse) also accepted in ESCALATED when a reading is on record without a range
+        verdict (consent withdrawn or a safety escalation between the reading and the range check). Without it a
+        withdrawal at VITALS_TAKEN could never close (OP16 needs a range verdict or the nurse told about the reading);
+        this keeps the r6 M-HHA-05 rule (a reading never leaves the visit unreported) without refusing the withdrawal.
+ OP18   (urgent call after the nurse's URGENT decision) accepted in VITALS_CHECKED or ESCALATED (was VITALS_CHECKED, or
+        ESCALATED only after a call): after a withdrawal or a safety escalation the nurse can still decide URGENT and
+        the urgent call is not refused. OP18b (any-time call) was already open in every status before closure.
+ OP02   (unsafe home, refused consent or unwell client to the supervisor) was open only in ARRIVED|CARE_STARTED: an
+        unsafe home or an unwell client noticed after the reading or the range check could not be escalated to the
+        supervisor. Now open in every status from arrival to closure (ARRIVED, CARE_STARTED, VITALS_TAKEN,
+        VITALS_CHECKED, and ESCALATED when no escalation reason is on record yet, e.g. after a withdrawal or an
+        emergency call; a no-answer escalation keeps its own reason and its resume rule).
+ OP05c  (nurse not reached: supervisor takes over, medicines held, "care stops") now also latches careAuthorised:=false.
+ Audited and unchanged: OP18b (open in every status before closure), OP01n (the door, ASSIGNED only by nature), OP05,
+ OP05b, OP05d, OP07, OP16, OP19, OP19t, OP19f (open in VITALS_CHECKED|ESCALATED, the statuses where their subject can
+ exist), OP17 (after a concern). No op records client complaints.
+Scenarios: CG-HHA-REVOCATION-BETWEEN-MEASURE-AND-COMPARE (ChatGPT's fixture, accepted and closed) with negatives OP04,
+ OP09 and closure without the nurse report after it; a positive and a negative per open status; liveness: emergency
+ call and urgent call after withdrawal, close; OP02 mid-visit. M-HHA-05-withdrawal-before-range-check (a PRE negative
+ since r6) becomes a same-named liveness positive."""
+import sys, os, copy
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kwm_build import write_batch
+import batch_d001r5 as r5
+import batch_d001r9 as r9
+import batch_d001r10 as r10
+
+HHA = copy.deepcopy(r10.HHA)
+OPEN = "visit.status!=CLOSED"
+
+# ---------------- ops ----------------
+ops = []
+for o in HHA["ops"]:
+    o = list(o)
+    if o[0] == "OP01c":
+        assert o[5] == ["visit.careAuthorised=true", "visit.status in CARE_STARTED|VITALS_CHECKED"], o[5]
+        assert o[6] == ["visit.careAuthorised:=false", "visit.consent:=false", "visit.status:=ESCALATED", "visit.consentWithdrawn:=true"], o[6]
+        o[5] = [OPEN]
+        o[4] = "consent withdrawal to the supervisor: care stops at once, in any open visit status"
+        o[7] = ("client may withdraw at any time: accepted in every open visit status (before check-in, at the door, after care starts, "
+                "between the reading and KEY's range check, after the range check, and once escalated) and latched at once in the same step: "
+                "care authorisation and consent set false, the withdrawal stamped, the visit escalated, so no routine care, transfer, "
+                "medicine, meal, errand, exercise or outing step can run afterwards; emergency calls (OP18b, and OP18 after the nurse's "
+                "URGENT decision), the report of a taken reading to the nurse (OP05), the nurse's decision, withholding a due medicine "
+                "(OP07), the supervisor's acknowledgement and closure stay open")
+    if o[0] == "OP05":
+        old = "vitals.inRange=false OR emergency.called=true"
+        assert o[5].count(old) == 1, o[5]
+        o[5] = [c if c != old else old + " OR visit.status=ESCALATED" for c in o[5]]
+        o[4] = "home care nurse of out-of-range vitals, or of a reading left without KEY's range check because the visit was escalated (consent withdrawn, unsafe home, emergency call)"
+        o[7] = o[7] + "; a reading taken before a withdrawal or an escalation is always reported, so the nurse decides on it"
+    if o[0] == "OP18":
+        old = "visit.status=VITALS_CHECKED OR emergency.called=true AND visit.status=ESCALATED"
+        assert o[5].count(old) == 1, o[5]
+        o[5] = [c if c != old else "visit.status in VITALS_CHECKED|ESCALATED" for c in o[5]]
+        o[7] = o[7] + "; also after the visit is escalated (consent withdrawn, safety escalation): an URGENT decision is never left without its call"
+    if o[0] == "OP02":
+        assert o[5] == ["visit.status in ARRIVED|CARE_STARTED"], o[5]
+        o[5] = ["visit.status in ARRIVED|CARE_STARTED|VITALS_TAKEN|VITALS_CHECKED|ESCALATED", "visit.status!=ESCALATED OR alert.reason!"]
+        o[4] = "unsafe home, refused consent or unwell client to the supervisor, at arrival or at any later point of the visit"
+        o[7] = (o[7] + "; open from arrival until closure (after the reading, after the range check, and in an escalated visit that has no "
+                "escalation reason yet, e.g. after a consent withdrawal or an emergency call); care stops (care authorisation set false); "
+                "a no-answer escalation keeps its own reason; a consent withdrawal itself is recorded by OP01c, which also latches consent")
+    if o[0] == "OP05c":
+        o[6] = o[6] + ["visit.careAuthorised:=false"]
+        o[7] = o[7] + "; care stops: care authorisation is set false in the same step"
+    ops.append(tuple(o))
+HHA["ops"] = ops
+
+# OP05c's latch is visible in the nurse-not-reached scenario
+scs = []
+for s in HHA["scenarios"]:
+    if s[0] == "S7-nurse-not-reached":
+        s = s[:6] + (dict(s[6], **{"visit.careAuthorised": False}),) + s[7:]
+    scs.append(s)
+HHA["scenarios"] = scs
+
+# ---------------- events ----------------
+BASE = r9.BASE
+ARR = r9.ARR(0)
+GO = ("OP01b",)
+V_OK, V_BAD = r5.V_OK, r5.V_BAD
+CRIT = ("OP03", {"pulse": 170, "temperature": 40.6, "respiration": 34}, ["device_reading"])
+CHECK_OK, CHECK_BAD = ("OP04",), ("OP04b",)
+WD = lambda at: ("OP01c", {"withdrawn": True}, None, ("supervisor", "consent withdrawn"), None, at)
+REPORT = lambda at, about="vitals not range-checked": ("OP05", None, None, ("home care nurse", about), None, at)
+DECIDE = lambda d, at: ("OP05b", {"decision": d}, ["nurse_decision"], None, "rn1", at)
+URGENT_CALL = lambda at: ("OP18", None, None, ("emergency services", "urgent client"), None, at)
+CALL = r9.CALL_ANY
+REFUSED = ("OP07", {"reason": "CLIENT_REFUSED"}, None, ("home care nurse", "medication withheld"))
+HELD = ("OP07", {"reason": "NURSE_HOLD"}, None, ("home care nurse", "medication withheld"))
+WITHHOLD_ESC, ACK, CLOSE_REP, TELL = r9.WITHHOLD_ESC, r9.ACK, r9.CLOSE_REP, r9.TELL_CM
+UNSAFE = lambda reason, at: ("OP02", {"reason": reason}, None, ("supervisor", "safety concern mid-visit"), None, at)
+MED = ("OP06", {"medId": "MED-METFORMIN-500", "clientAccepts": True}, ["client_acknowledgement", "med_record_entry"], None, None, 20)
+TRANSFER = ("OP09", None, ["transfer_checklist"])
+PERSONAL = ("OP08", None, ["task_checklist", "client_confirmation"])
+LATCH = {"visit.careAuthorised": False, "visit.consent": False, "visit.consentWithdrawn": True, "visit.status": "ESCALATED"}
+WD_DONE = {"visit.status": "CLOSED", "visit.consent": False, "visit.careAuthorised": False, "visit.consentWithdrawn": True, "visit.concern": True}
+WD_MSGS = [("supervisor", "consent withdrawn")]
+CLOSED = r9.CLOSED
+
+CG = "CG-HHA-REVOCATION-BETWEEN-MEASURE-AND-COMPARE"
+P_ASSIGNED = "CG-HHA-REVOCATION-AT-ASSIGNED-before-check-in"
+P_ARRIVED = "CG-HHA-REVOCATION-AT-ARRIVED-before-care-starts"
+P_CARE = "CG-HHA-REVOCATION-AT-CARE_STARTED-before-the-reading"
+P_CHECKED = "S14-consent-withdrawn-mid-care"            # VITALS_CHECKED (existing positive)
+P_ESC_NA = "CG-HHA-REVOCATION-AT-ESCALATED-after-no-answer"
+P_ESC_EM = "CG-HHA-REVOCATION-AT-ESCALATED-after-emergency-call-then-second-call"
+M05 = "M-HHA-05-withdrawal-before-range-check"
+L_EM = "CG-HHA-REVOCATION-LIVENESS-emergency-call-after-withdrawal-at-VITALS_TAKEN-then-close"
+L_URG = "CG-HHA-REVOCATION-LIVENESS-urgent-call-after-withdrawal-then-close"
+O2_TAKEN = "R11-OP02-LIVENESS-unsafe-home-after-the-reading"
+O2_CHECKED = "R11-OP02-LIVENESS-client-unwell-after-the-range-check"
+O2_AFTER_WD = "R11-OP02-LIVENESS-unsafe-home-after-withdrawal"
+
+HHA["negatives"] = [n for n in HHA["negatives"] if n[0] != M05]
+HHA["scenarios"] += [
+ # ChatGPT's fixture: S1 prefix, withdrawal at VITALS_TAKEN accepted and latched; the reading is reported, the nurse decides, the visit closes
+ (CG, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_OK, WD(5), REFUSED, REPORT(6), DECIDE("CLEAR", 8), CLOSE_REP, TELL],
+  [(3, LATCH), (5, {"alert.vitalsReported": True})],
+  dict(WD_DONE, **{"meds.withheld": True, "meds.clearance": "CLEAR"}),
+  WD_MSGS + [("home care nurse", "vitals not range-checked")]),
+ # one positive per open status
+ (P_ASSIGNED, None, None, copy.deepcopy(BASE),
+  [WD(0), REFUSED, CLOSE_REP, TELL],
+  [(0, LATCH)], dict(WD_DONE, **{"meds.withheld": True}), WD_MSGS),
+ (P_ARRIVED, None, None, copy.deepcopy(BASE),
+  [ARR, WD(1), REFUSED, CLOSE_REP, TELL],
+  [(1, LATCH)], dict(WD_DONE, **{"meds.withheld": True}), WD_MSGS),
+ (P_CARE, None, None, copy.deepcopy(BASE),
+  [ARR, GO, WD(2), REFUSED, CLOSE_REP, TELL],
+  [(2, LATCH)], dict(WD_DONE, **{"meds.withheld": True}), WD_MSGS),
+ (P_ESC_NA, None, None, copy.deepcopy(BASE),
+  [r9.NO_ANSWER, WD(3), ACK, WITHHOLD_ESC, CLOSE_REP, TELL],
+  [(1, LATCH)], dict(WD_DONE, **{"alert.reason": "NO_RESPONSE", "alert.supervisorAck": True}), WD_MSGS),
+ (P_ESC_EM, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_OK, CHECK_OK, CALL("COLLAPSE", 5), WD(6), CALL("COLLAPSE", 9), WITHHOLD_ESC, ACK, CLOSE_REP, TELL],
+  [(5, LATCH), (6, {"emergency.calls": 2})],
+  dict(WD_DONE, **{"emergency.calls": 2, "alert.supervisorAck": True}), WD_MSGS),
+ # r6 negative M-HHA-05 (withdrawal before the range check) is now accepted; the out-of-range reading still reaches the nurse
+ (M05, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_BAD, WD(5), REPORT(10), DECIDE("HOLD", 12), HELD, CLOSE_REP, TELL],
+  [(3, LATCH), (5, {"meds.clearance": "HOLD"})],
+  dict(WD_DONE, **{"meds.withheld": True, "meds.clearance": "HOLD", "alert.vitalsReported": True}), WD_MSGS),
+ # liveness: emergency services after a withdrawal, then closure
+ (L_EM, None, None, copy.deepcopy(BASE),
+  [ARR, GO, CRIT, WD(3), CALL("CRITICAL_VITALS", 4), REPORT(5, "vitals out of range"), WITHHOLD_ESC, ACK, CLOSE_REP, TELL],
+  [(3, LATCH), (4, {"emergency.called": True, "emergency.calls": 1})],
+  dict(WD_DONE, **{"emergency.called": True, "alert.vitalsReported": True, "alert.supervisorAck": True}),
+  WD_MSGS + [("emergency services", "client in immediate danger")]),
+ (L_URG, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_BAD, CHECK_BAD, REPORT(10, "vitals out of range"), WD(11), DECIDE("URGENT", 12), URGENT_CALL(14), HELD, ACK, CLOSE_REP, TELL],
+  [(5, LATCH), (7, {"emergency.called": True, "emergency.calledAt": 14})],
+  dict(WD_DONE, **{"emergency.called": True, "meds.clearance": "URGENT", "alert.supervisorAck": True}),
+  WD_MSGS + [("emergency services", "urgent client")]),
+ # OP02 after the reading, after the range check, and after a withdrawal
+ (O2_TAKEN, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_OK, UNSAFE("HOME_UNSAFE", 5), REPORT(6), DECIDE("CLEAR", 8), WITHHOLD_ESC, ACK, CLOSE_REP, TELL],
+  [(3, {"visit.status": "ESCALATED", "visit.careAuthorised": False, "alert.reason": "HOME_UNSAFE"})],
+  {"visit.status": "CLOSED", "alert.reason": "HOME_UNSAFE", "alert.supervisorAck": True, "visit.concern": True},
+  [("supervisor", "safety concern mid-visit")]),
+ (O2_CHECKED, None, None, copy.deepcopy(BASE),
+  [ARR, GO, V_OK, CHECK_OK, UNSAFE("CLIENT_UNWELL", 5), WITHHOLD_ESC, ACK, CLOSE_REP, TELL],
+  [(4, {"visit.status": "ESCALATED", "visit.careAuthorised": False, "alert.reason": "CLIENT_UNWELL"})],
+  {"visit.status": "CLOSED", "alert.reason": "CLIENT_UNWELL", "alert.supervisorAck": True, "visit.concern": True},
+  [("supervisor", "safety concern mid-visit")]),
+ (O2_AFTER_WD, None, None, copy.deepcopy(BASE),
+  [ARR, GO, WD(2), UNSAFE("HOME_UNSAFE", 3), REFUSED, ACK, CLOSE_REP, TELL],
+  [(3, {"alert.reason": "HOME_UNSAFE", "visit.consentWithdrawn": True})],
+  dict(WD_DONE, **{"alert.reason": "HOME_UNSAFE", "alert.supervisorAck": True}),
+  WD_MSGS + [("supervisor", "safety concern mid-visit")]),
+]
+
+CARE_ON = {"path": "visit.careAuthorised", "value": True}
+HHA["negatives"] += [
+ # ChatGPT's continuation: after the withdrawal at VITALS_TAKEN, KEY's range check and a transfer are refused
+ (CG + "-then-OP04-refused", CG, 4, {"event": CHECK_OK}, "PRE", ["vitals.inRange", {"path": "visit.status", "value": "VITALS_CHECKED"}, CARE_ON]),
+ (CG + "-then-OP09-refused", CG, 4, {"event": TRANSFER}, "PRE", ["care.transfers", CARE_ON]),
+ (CG + "-then-out-of-range-check-refused", M05, 4, {"event": CHECK_BAD}, "PRE", ["vitals.inRange", {"path": "visit.status", "value": "VITALS_CHECKED"}]),
+ (CG + "-then-close-without-reporting-the-reading", CG, 5, {"event": CLOSE_REP}, "GUARD", CLOSED),
+ # one negative per open status: the next routine step after the withdrawal is refused
+ ("CG-HHA-REVOCATION-AT-ASSIGNED-then-check-in-refused", P_ASSIGNED, 1, {"event": ARR}, "PRE", ["visit.checkedInBy", "visit.identity", CARE_ON]),
+ ("CG-HHA-REVOCATION-AT-ARRIVED-then-start-of-care-refused", P_ARRIVED, 2, {"event": GO}, "PRE", [CARE_ON, {"path": "visit.status", "value": "CARE_STARTED"}]),
+ ("CG-HHA-REVOCATION-AT-CARE_STARTED-then-reading-refused", P_CARE, 3, {"event": V_OK}, "PRE", ["vitals.pulse", {"path": "visit.status", "value": "VITALS_TAKEN"}]),
+ ("CG-HHA-REVOCATION-AT-VITALS_CHECKED-then-medicine-refused", P_CHECKED, 5, {"event": MED}, "PRE", ["meds.taken", "meds.witnessed"]),
+ ("CG-HHA-REVOCATION-AT-VITALS_CHECKED-then-transfer-refused", P_CHECKED, 5, {"event": TRANSFER}, "PRE", ["care.transfers"]),
+ ("CG-HHA-REVOCATION-AT-ESCALATED-then-resume-refused", P_ESC_NA, 3, {"event": r9.RESUME}, "GUARD",
+  [{"path": "visit.status", "value": "ASSIGNED"}, "visit.resumedAfterNoAnswer"]),
+ ("CG-HHA-REVOCATION-AT-ESCALATED-after-call-then-personal-care-refused", P_ESC_EM, 7, {"event": PERSONAL}, "PRE", ["care.personal"]),
+ # S1 with the withdrawal inserted before each remaining routine op (OP08, OP10, OP13 already covered)
+ ("N-medicine-after-withdrawal", "S1-routine-visit", 4, {"insert": WD(19)}, "PRE", ["meds.taken"]),
+ ("N-transfer-after-withdrawal", "S1-routine-visit", 6, {"insert": WD(None)}, "PRE", ["care.transfers"]),
+ ("N-meal-after-withdrawal", "S1-routine-visit", 8, {"insert": WD(None)}, "PRE", ["care.meal"]),
+ ("N-errand-approval-after-withdrawal", "S1-routine-visit", 9, {"insert": WD(None)}, "PRE", ["errand.approvedAmount"]),
+ ("N-errand-after-withdrawal", "S1-routine-visit", 10, {"insert": WD(None)}, "PRE", ["care.errands", "money.spent"]),
+ ("N-exercise-after-withdrawal", "S1-routine-visit", 12, {"insert": WD(None)}, "PRE", ["care.exercise"]),
+ ("N-outing-after-withdrawal", "S5-accompanied-appointment", None, None, "PRE", ["trip.status"]),
+ # OP02 stays bounded: not after closure, not over a no-answer escalation's own reason; care stops after it
+ ("R11-OP02-after-no-answer-escalation", P_ESC_NA, 2, {"event": UNSAFE("HOME_UNSAFE", 4)}, "PRE", [{"path": "alert.reason", "value": "HOME_UNSAFE"}]),
+ ("R11-OP02-then-personal-care-refused", O2_CHECKED, 5, {"event": PERSONAL}, "PRE", ["care.personal"]),
+ ("R11-OP02-after-closure", "S1-routine-visit", 14, {"event": UNSAFE("HOME_UNSAFE", 30)}, "PRE", ["alert.reason"]),
+]
+# the outing negative: withdrawal inserted right before OP15 in S5
+_S5 = next(s for s in HHA["scenarios"] if s[0] == "S5-accompanied-appointment")
+_k15 = next(i for i, e in enumerate(_S5[4]) if e[0] == "OP15")
+HHA["negatives"] = [(n[0], n[1], _k15, {"insert": WD(None)}, n[4], n[5]) if n[0] == "N-outing-after-withdrawal" else n for n in HHA["negatives"]]
+
+# ---------------- known limitations ----------------
+KL = []
+for k in HHA["knownLimitations"]:
+    k = dict(k)
+    d = k["description"]
+    if k["id"] == "KL-D001-AG2":
+        d = ("OP02's reason list still offers NURSE_UNREACHED and the consent reasons (CONSENT_REFUSED, CONSENT_WITHDRAWN); the nurse-not-reached "
+             "path runs through OP05c, and a withdrawal of consent is recorded by OP01c, which also latches consent false. OP02 with a consent reason "
+             "still stops care (care authorisation false, visit escalated) but leaves visit.consent as recorded at check-in (Antigravity minor note b; r11).")
+    if k["id"] == "KL-D001-AG3":
+        old = "a visit is escalated on arrival or for no answer at the door (OP02, OP01n)"
+        assert old in d, d
+        d = d.replace(old, "a visit is escalated for safety at arrival or later in the visit, or for no answer at the door (OP02, OP01n)")
+    if k["id"] == "KL-D001-M1":
+        old = "A visit with an emergency call, arrival or no-answer escalation cannot close"
+        assert old in d, d
+        d = d.replace(old, "A visit with an emergency call, a safety escalation (OP02, at arrival or later) or a no-answer escalation cannot close")
+    if k["id"] == "KL-D001-P2":
+        old = "the no-answer and arrival escalations (OP01n, OP02)"
+        assert old in d, d
+        d = d.replace(old, "the no-answer and safety escalations (OP01n, OP02)")
+    if k["id"] == "KL-D001-N1":
+        old = "OP18 (after the nurse's URGENT decision; repeatable once the visit is escalated by a call)"
+        assert old in d, d
+        d = d.replace(old, "OP18 (after the nurse's URGENT decision, at the range check or once the visit is escalated by a call, a consent withdrawal or a safety escalation; repeatable)")
+    if k["id"] == "KL-D001-L1":
+        old = "Withdrawal of consent (OP01c) and a withheld medicine (OP07) rest on the aide's own entry without a client signature."
+        assert old in d, d
+        d = d.replace(old, old + " A withdrawal is accepted in every open visit status (KL-D001-R1).")
+    k["description"] = d
+    KL.append(k)
+KL.append({"id": "KL-D001-R1", "severity": "minor", "description": (
+    "Consent withdrawal (OP01c) is accepted in every open visit status (ASSIGNED, ARRIVED, CARE_STARTED, VITALS_TAKEN, VITALS_CHECKED, ESCALATED; "
+    "only a closed visit refuses it) and latches revocation in the same step: careAuthorised false, consent false, consentWithdrawn true, visit "
+    "ESCALATED. No op returns an escalated visit to care except the no-answer resume (OP01r), which refuses a withdrawn visit, so no routine care, "
+    "transfer, medicine, meal, errand, exercise or outing can follow (ChatGPT CG-AUDIT-20261209T102010Z-D001-r10, reversal A010; r6 had narrowed it "
+    "to CARE_STARTED|VITALS_CHECKED under AUDIT-M M-G1). A reading taken before the withdrawal and not yet range-checked is reported by KEY to the "
+    "nurse (OP05, also open in an escalated visit for this), and closure waits for the nurse's decision or the supervisor's nurse-not-reached "
+    "escalation (OP05c), so the reading is never dropped (M-HHA-05, now a liveness positive). After a withdrawal the emergency calls stay open "
+    "(OP18b any time; OP18 after the nurse's URGENT decision), as do withholding a due medicine (OP07), the supervisor's acknowledgement and "
+    "closure with a concern report. The withdrawal itself is run-once: a second withdrawal has nothing left to latch. A withdrawal before check-in "
+    "(ASSIGNED; e.g. the client phones) is recorded by the assigned aide and escalates the visit, which then closes with a concern report. "
+    "The withdrawal rests on the aide's entry (KL-D001-L1).")})
+HHA["knownLimitations"] = KL
+
+# =====================================================================================================================
+# r12: repair of r11 after the independent attack AUDIT-Q2-D001-r11 (/home/claude/audit/d001r11/AUDIT-Q2-D001-r11.json,
+# NOT_FIT: F7 critical, F1-F6 moderate). Everything above (r11) is kept; the withdrawal latch of OP01c is unchanged.
+# =====================================================================================================================
+from kwm_build import DROP
+_I = {"tids": 1, "actor": 2, "verb": 3, "object": 4, "pre": 5, "post": 6, "note": 7, "evidence": 8, "auto": 9, "attest": 10}
+
+
+def _ix(oid):
+    return next(i for i, o in enumerate(HHA["ops"]) if o[0] == oid)
+
+
+def _op(oid):
+    return HHA["ops"][_ix(oid)]
+
+
+def _edit(oid, **kw):
+    i = _ix(oid)
+    o = list(HHA["ops"][i])
+    for k, v in kw.items():
+        o[_I[k]] = v
+    HHA["ops"][i] = tuple(o)
+
+
+def _add_after(after, op):
+    HHA["ops"].insert(_ix(after) + 1, op)
+
+
+G = HHA["guards"]
+NOT_SELF = "visit.clientId! OR visit.aide!=@visit.clientId"   # F6, lenient form: never refuses for a missing client id
+ACKED = "alert.supervisorAck=true OR alert.backupAlerted=true OR alert.officeAlerted=true"
+
+# ---- F7 (critical; R11-MUT-13/-14) and F4 (R11-AC05-07): set-up validation at visit open ----
+assert "plan.escalationRoute?" not in G["OP01"] and "plan.escalationRoute?" in G["OP01n"]
+G["OP01"] = G["OP01"] + ["plan.escalationRoute?", "plan.nurseResponseMinutes>=1", "plan.nurseResponseMinutes<=60", "visit.aide!=@visit.clientId"]
+G["OP01n"] = G["OP01n"] + ["plan.nurseResponseMinutes>=1", "plan.nurseResponseMinutes<=60", "visit.aide!=@visit.clientId"]
+_SETUP = ("refused at visit open unless the plan's urgent-call, supervisor-acknowledgement and nurse-response minutes are set (1 to 60), "
+          "the care plan names an escalation route, the visit's client is not its aide, and the roster names an on-call supervisor and a "
+          "different second on-call person who is not the aide")
+for _o in ("OP01", "OP01n"):
+    _n = _op(_o)[7]
+    _old = ("refused at visit open unless the plan's urgent-call and supervisor-acknowledgement minutes are set (1 to 60) and the roster "
+            "names an on-call supervisor and a different second on-call person who is not the aide")
+    assert _old in _n, _n
+    _edit(_o, note=_n.replace(_old, _SETUP))
+# OP02 (an emergency-recipient op) no longer reads the route: a visit not opened by check-in (emergency call or withdrawal before
+# check-in) could otherwise still have its safety escalation refused for absent data. The route is validated at OP01/OP01n.
+assert G["OP02"] == ["$actor=@visit.aide", "plan.escalationRoute?"], G["OP02"]
+G["OP02"] = ["$actor=@visit.aide"]
+_edit("OP02", note=_op("OP02")[7].replace("escalation route in the care plan;", "escalation route in the care plan (validated at check-in and at the no-answer escalation, never read here, so absent set-up data cannot refuse it);"))
+
+# ---- F6 (R11-FUZZ-01): a visit whose client is the aide ----
+G["OP01c"] = G["OP01c"] + [NOT_SELF, "visit.consentWithdrawn!"]
+G["OP16"] = G["OP16"] + [NOT_SELF]
+G["OP17"] = G["OP17"] + [NOT_SELF]
+
+# ---- F1 (R11-AC06-05, AC10-01/02/03): the withdrawal acknowledgement loop ----
+for _o in ("OP19", "OP19t", "OP19f"):
+    _p = _op(_o)[5]
+    assert _p == ["visit.status=ESCALATED", "alert.reason? OR emergency.called=true"], (_o, _p)
+    _edit(_o, pre=["visit.status=ESCALATED", "alert.reason? OR emergency.called=true OR visit.consentWithdrawn=true"])
+_t = "$now>=@alert.escalatedAt+@plan.supervisorAckMinutes OR $now>=@emergency.calledAt+@plan.supervisorAckMinutes OR $firstCallAt in @emergency.callLog.times AND $now>=$firstCallAt+@plan.supervisorAckMinutes"
+assert G["OP19t"].count(_t) == 1
+G["OP19t"] = [g if g != _t else _t + " OR $now>=@alert.consentWithdrawnAt+@plan.supervisorAckMinutes" for g in G["OP19t"]]
+_t = "$now>=@alert.escalatedAt+60 OR $now>=@emergency.calledAt+60 OR $firstCallAt in @emergency.callLog.times AND $now>=$firstCallAt+60"
+assert G["OP19f"].count(_t) == 1
+G["OP19f"] = [g if g != _t else _t + " OR $now>=@alert.consentWithdrawnAt+60" for g in G["OP19f"]]
+G["OP19"] = G["OP19"] + ["visit.withdrawalRecordedBy! OR $actor!=@visit.withdrawalRecordedBy"]
+G["OP16"] = G["OP16"] + ["visit.consentWithdrawn! OR " + ACKED, "visit.withdrawalRecordedBy! OR alert.aideToldOfWithdrawal=true",
+                         "$concern=true OR care.taskRefused!"]
+_edit("OP19", object="arrival, no-answer or consent-withdrawal escalation or emergency call: the on-call supervisor takes it over, confirms the "
+                     "withdrawal with the client or the person who gave it, confirms the handover to emergency services where called, and "
+                     "informs the home care nurse",
+      note=_op("OP19")[7] + "; a consent withdrawal (OP01c, OP01w) is an escalation too and needs the same acknowledgement or KEY's alerts "
+                            "before closure; the supervisor who recorded a withdrawal (OP01w) does not acknowledge it: the second on-call "
+                            "alert (OP19t) or the office (OP19f) does")
+for _o in ("OP19t", "OP19f"):
+    _edit(_o, note=_op(_o)[7] + "; after a consent withdrawal the clock runs from KEY's stamp of the withdrawal (alert.consentWithdrawnAt, OP01ct)")
+# KEY stamps the withdrawal on its clock. OP01c keeps its r11 posts exactly (a withdrawal with no event time is still accepted,
+# ChatGPT's CG fixture has none); the engine has no clock for a non-emergency event without a time, so the stamp is KEY's own step.
+_add_after("OP01c", ("OP01ct", ["4240"], "KEY (care app)", "capture",
+                     "time the consent withdrawal reached the on-call supervisor, on KEY's clock",
+                     ["visit.consentWithdrawn=true", "visit.status!=CLOSED"], ["alert.consentWithdrawnAt:=$now"],
+                     "KEY logs the time of the withdrawal message to the supervisor (OP01c, OP01w), once; the supervisor-acknowledgement "
+                     "timers after a withdrawal (OP19t, OP19f) run from it", "message log", "XXXX", None))
+G["OP01ct"] = ["$now?", "alert.consentWithdrawnAt!"]
+
+# ---- F2 (R11-AC07-23, AC08-03, AC10-04): a withdrawal recorded by the client, the on-call supervisor or an aide on shift ----
+_add_after("OP01ct", ("OP01w", ["18694", "4240"], "KEY (care app)", "escalate",
+                      "consent withdrawal given by the client, or by a proxy on the client's behalf, to the client's own app, the on-call "
+                      "supervisor or an aide on shift: care stops at once, in any open visit status",
+                      ["visit.status!=CLOSED"],
+                      ["visit.careAuthorised:=false", "visit.consent:=false", "visit.status:=ESCALATED", "visit.consentWithdrawn:=true",
+                       "visit.withdrawnBy:=$withdrawnBy", "visit.withdrawalOnBehalfOf:=$onBehalfOf", "visit.withdrawalRecordedBy:=$approver"],
+                      "the same latch as OP01c (care authorisation and consent false, withdrawal stamped, visit escalated) for a withdrawal "
+                      "that does not come through the assigned aide: entered and signed by the client in KEY, by the on-call supervisor (for "
+                      "a call from the client or from a proxy such as an attorney, guardian or family member, recording who withdrew and on "
+                      "whose behalf) or by an aide on the shift roster; the supervisor is messaged and KEY tells the assigned aide (OP01wn) "
+                      "before the visit can close; run once per visit with OP01c (a second withdrawal has nothing left to latch)",
+                      "withdrawal log (who withdrew, on whose behalf, who recorded it)", "XSAX", None))
+G["OP01w"] = ["$approver=@visit.clientId OR $approver=@roster.supervisorOnCall OR $approver in @roster.aidesOnShift",
+              "$approver!=@visit.clientId OR $withdrawnBy=CLIENT", "$onBehalfOf=@visit.clientId", "visit.aide!=@visit.clientId",
+              "visit.consentWithdrawn!"]
+HHA["params"]["OP01w"] = {"withdrawnBy": "enum CLIENT|ATTORNEY|GUARDIAN|FAMILY_MEMBER|OTHER_PROXY", "onBehalfOf": "str"}
+HHA["recipients"]["OP01w"] = ["supervisor"]
+HHA["approvers"]["OP01w"] = ["client", "case manager", "home health aide"]
+_add_after("OP01w", ("OP01wn", ["4240"], "KEY (care app)", "notify",
+                     "the assigned aide that the client's consent was withdrawn through someone else: stop care",
+                     ["visit.consentWithdrawn=true", "visit.status!=CLOSED"], ["alert.aideToldOfWithdrawal:=true"],
+                     "only after a withdrawal recorded by someone other than the assigned aide (OP01w); to the visit's assigned aide by id; "
+                     "the visit cannot close before it", "message log", "XXEX", None))
+G["OP01wn"] = ["visit.withdrawalRecordedBy?", "alert.aideToldOfWithdrawal!"]
+HHA["recipients"]["OP01wn"] = "@visit.aide"
+_edit("OP01c", note=_op("OP01c")[7] + "; the supervisor must acknowledge the withdrawal (OP19), or KEY alerts the second on-call person (OP19t) or the "
+                                       "office (OP19f) from its stamp of the withdrawal (OP01ct), before the visit can close; a withdrawal that does "
+                                       "not come through the assigned aide is OP01w; refused on a visit whose client is its aide")
+
+# ---- F3 (R11-AC07-17/-18): per-task refusal ----
+for _o, _a in (("OP09", ["transfer_checklist", "client_confirmation"]), ("OP14", ["exercise_log", "client_confirmation"])):
+    _edit(_o, attest=_a, note=_op(_o)[7] + "; the client confirms the task (signed, may say no), as for personal care and the outing")
+_add_after("OP15", ("OP08r", ["4240"], "home health aide", "escalate",
+                    "client's refusal or stop of a single care task (personal care, transfer, household, meal, errand, wellbeing, exercise or "
+                    "outing) to the home care nurse",
+                    ["visit.status=VITALS_CHECKED"],
+                    ["care.refusedTasks<<$task", "care.taskRefused:=true"],
+                    "while care is authorised; the client may refuse or stop one task without withdrawing all consent (OP01c); the nurse is "
+                    "told; each task once; the visit then closes only with a concern report; a refused medicine is OP07 (CLIENT_REFUSED)",
+                    "visit record entry", "XSMM", None))
+G["OP08r"] = ["visit.careAuthorised=true", "$actor=@visit.aide", "care.refusedTasks! OR $task nin @care.refusedTasks"]
+HHA["params"]["OP08r"] = {"task": "enum PERSONAL_CARE|TRANSFER|HOUSEHOLD|MEAL|ERRAND|WELLBEING|EXERCISE|OUTING"}
+HHA["recipients"]["OP08r"] = ["home care nurse"]
+HHA["repeatable"] = HHA["repeatable"] + ["OP08r"]
+_edit("OP16", note=_op("OP16")[7] + "; after a consent withdrawal the supervisor's acknowledgement or KEY's alerts are needed, and the assigned aide must "
+                                     "have been told of a withdrawal recorded by someone else; a refused task forces a concern report; refused on a "
+                                     "visit whose client is its aide")
+_edit("OP17", note=_op("OP17")[7] + "; refused on a visit whose client is its aide")
+
+# ---- F5 (R11-AC06-08/-09): the assigned aide is unwell: the on-call supervisor hands the visit over ----
+_add_after("OP19f", ("OP19h", ["4240"], "case manager", "assign",
+                     "visit to another aide on the shift roster when the assigned aide is unwell, injured or cannot continue (hand-over by "
+                     "the on-call supervisor)",
+                     ["visit.status in ARRIVED|CARE_STARTED|VITALS_TAKEN|VITALS_CHECKED|ESCALATED"],
+                     ["visit.aide:=$newAide", "visit.handoverFrom:=@visit.aide", "visit.handoverReason:=$reason", "visit.handoverBy:=$actor",
+                      "visit.careAuthorised:=false", "visit.status:=ESCALATED"],
+                     "only the on-call supervisor, to an aide on roster.aidesOnShift who is not the current aide and not the client, with a "
+                     "reason and a signed hand-over log; routine care stops (care authorisation false, visit escalated): the new aide "
+                     "reports a due medicine withheld (OP07), sees the reading reported (OP05) and closes with a concern report; once per "
+                     "visit; before arrival a reassignment is a scheduling change outside the visit record",
+                     "signed supervisor hand-over log", "XSMM", ["escalation_log"]))
+G["OP19h"] = ["$actor=@roster.supervisorOnCall", "$newAide in @roster.aidesOnShift", "$newAide!=@visit.aide", NOT_SELF.replace("visit.aide", "$newAide"),
+              "$newAide!=@roster.supervisorOnCall"]
+HHA["params"]["OP19h"] = {"newAide": "str", "reason": "enum AIDE_UNWELL|AIDE_INJURED|AIDE_UNREACHABLE|AIDE_CANNOT_CONTINUE"}
+HHA["bind"]["OP19h"] = ["visit.id"]
+
+# ---- people for the new negatives ----
+HHA["people"] = dict(HHA["people"], **{"hha3": ("home health aide", []), "fam1": ("family member", [])})
+
+# ---- events: OP09/OP14 now carry the client's confirmation in every scenario and negative ----
+
+
+def _cc(e):
+    if isinstance(e, tuple) and e and e[0] in ("OP09", "OP14"):
+        e = list(e) + [None] * max(0, 3 - len(e))
+        a = list(e[2] or [])
+        if "client_confirmation" not in a:
+            a.append("client_confirmation")
+        e[2] = a
+        return tuple(e)
+    return e
+
+
+HHA["scenarios"] = [s[:4] + ([_cc(e) for e in s[4]],) + s[5:] for s in HHA["scenarios"]]
+_negs = []
+for n in HHA["negatives"]:
+    m = dict(n[3] or {})
+    for k in ("event", "insert"):
+        if k in m:
+            m[k] = _cc(m[k])
+    _negs.append(n[:3] + (m if n[3] is not None else n[3],) + n[4:])
+HHA["negatives"] = _negs
+TRANSFER = _cc(TRANSFER)
+
+# ---- r11 withdrawal scenarios that closed without any acknowledgement: the supervisor now acknowledges first (F1) ----
+
+
+def _insert(sid, idx, ev):
+    out = []
+    for s in HHA["scenarios"]:
+        if s[0] == sid:
+            evs = list(s[4])
+            evs.insert(idx, ev)
+            s = s[:4] + (evs, [(a + 1 if a >= idx else a, x) for a, x in s[5]]) + s[6:]
+        out.append(s)
+    HHA["scenarios"] = out
+    negs = []
+    for n in HHA["negatives"]:
+        if n[1] == sid and n[2] is not None and n[2] >= idx:
+            n = n[:2] + (n[2] + 1,) + n[3:]
+        negs.append(n)
+    HHA["negatives"] = negs
+
+
+ACK_FIXED = []
+for s in list(HHA["scenarios"]):
+    ops_ = [e[0] for e in s[4]]
+    if "OP01c" in ops_ and "OP16" in ops_ and "OP19" not in ops_:
+        _insert(s[0], ops_.index("OP16"), ACK)
+        ACK_FIXED.append(s[0])
+HHA["scenarios"] = [s[:6] + (dict(s[6], **{"alert.supervisorAck": True}),) + s[7:] if s[0] in ACK_FIXED else s for s in HHA["scenarios"]]
+assert sorted(ACK_FIXED) == sorted(["S14-consent-withdrawn-mid-care", CG, P_ASSIGNED, P_ARRIVED, P_CARE, M05]), ACK_FIXED
+
+# ---- r12 named scenarios, one or more per finding ----
+SHIFT = copy.deepcopy(BASE)
+SHIFT["roster"]["aidesOnShift"] = ["hha1", "hha2"]
+CHECKED = [ARR, GO, V_OK, CHECK_OK]
+STAMP = lambda at: ("OP01ct", None, None, None, None, at)
+WDX = lambda approver, who, at, behalf="c1": ("OP01w", {"withdrawnBy": who, "onBehalfOf": behalf}, None, ("supervisor", "consent withdrawn"), None, at,
+                                              {"approval": approver})
+TELL_AIDE = lambda at=None, aide="hha1": ("OP01wn", None, None, (aide, "consent withdrawn: stop care"), None, at)
+BACKUP = lambda at: ("OP19t", None, None, ("cm2", "escalation not acknowledged"), None, at)
+OFFICE = lambda at: ("OP19f", None, None, ("agency office", "escalation not acknowledged"), None, at)
+REFUSE = lambda task: ("OP08r", {"task": task}, None, ("home care nurse", "task refused"))
+HANDOVER = lambda new, reason="AIDE_UNWELL", by="cm1": ("OP19h", {"newAide": new, "reason": reason}, ["escalation_log"], None, by)
+CALL2 = lambda reason, at: ("OP18b", {"reason": reason}, None, ("emergency services", "client in immediate danger"), "hha2", at)
+WH2 = ("OP07", {"reason": "VISIT_ESCALATED"}, None, ("home care nurse", "medication withheld"), "hha2")
+CLOSE2 = ("OP16", {"concern": True}, None, None, "hha2")
+TELL2 = ("OP17", None, None, ("case manager", "visit concern"), None, None, {"approval": "hha2"})
+CLOSE_NO = ("OP16", {"concern": False})
+EXERCISE = ("OP14", None, ["exercise_log", "client_confirmation"])
+ACKED_DONE = dict(WD_DONE, **{"meds.withheld": True})
+
+F1_ACK = "R12-F1-withdrawal-acknowledged-by-supervisor-then-close"
+F1_BACKUP = "R12-F1-withdrawal-silent-supervisor-second-on-call-alert-then-close"
+F1_OFFICE = "R12-F1-withdrawal-silent-supervisors-office-alert-then-close"
+F1_UNTIMED = "R12-F1-withdrawal-without-event-time-KEY-stamps-then-second-on-call-alert"
+F2_CLIENT = "R12-F2-client-records-own-withdrawal-in-KEY"
+F2_PROXY = "R12-F2-supervisor-records-attorney-withdrawal-second-on-call-alerted"
+F2_SHIFT = "R12-F2-aide-on-shift-records-withdrawal-while-assigned-aide-out-of-room"
+F3_REFUSE = "R12-F3-client-refuses-transfer-other-care-continues-close-with-concern"
+F5_EMERG = "R12-F5-assigned-aide-collapses-second-aide-calls-supervisor-hands-over-then-close"
+F5_UNWELL = "R12-F5-assigned-aide-unwell-supervisor-hands-over-new-aide-closes"
+F7_NO_ROUTE = "R12-F7-mid-visit-escalation-not-blocked-by-route-after-call-before-check-in"
+
+R12_SCEN = [
+ # F1: a withdrawal is an escalation with its own acknowledgement loop
+ (F1_ACK, None, None, copy.deepcopy(BASE),
+  CHECKED + [WD(5), WITHHOLD_ESC, ACK, CLOSE_REP, TELL],
+  [(4, LATCH), (6, {"alert.supervisorAck": True})],
+  dict(ACKED_DONE, **{"alert.supervisorAck": True}), WD_MSGS + [("home care nurse", "escalation acknowledged")]),
+ (F1_BACKUP, None, None, copy.deepcopy(BASE),
+  CHECKED + [WD(5), STAMP(5), WITHHOLD_ESC, BACKUP(15), CLOSE_REP, TELL],
+  [(5, {"alert.consentWithdrawnAt": 5}), (7, {"alert.backupAlerted": True})],
+  dict(ACKED_DONE, **{"alert.backupAlerted": True}), WD_MSGS + [("cm2", "escalation not acknowledged")]),
+ (F1_OFFICE, None, None, copy.deepcopy(BASE),
+  CHECKED + [WD(5), STAMP(5), WITHHOLD_ESC, OFFICE(65), CLOSE_REP, TELL],
+  [(7, {"alert.officeAlerted": True})],
+  dict(ACKED_DONE, **{"alert.officeAlerted": True}), WD_MSGS + [("agency office", "escalation not acknowledged")]),
+ (F1_UNTIMED, None, None, copy.deepcopy(BASE),
+  CHECKED + [WD(None), STAMP(7), WITHHOLD_ESC, BACKUP(17), CLOSE_REP, TELL],
+  [(4, LATCH), (5, {"alert.consentWithdrawnAt": 7})],
+  dict(ACKED_DONE, **{"alert.backupAlerted": True}), WD_MSGS),
+ # F2: the client, the on-call supervisor (for an attorney) and an aide on shift can record a withdrawal
+ (F2_CLIENT, None, None, copy.deepcopy(BASE),
+  CHECKED + [WDX("c1", "CLIENT", 5), WITHHOLD_ESC, ACK, TELL_AIDE(6), CLOSE_REP, TELL],
+  [(4, dict(LATCH, **{"visit.withdrawnBy": "CLIENT", "visit.withdrawalRecordedBy": "c1"})), (7, {"alert.aideToldOfWithdrawal": True})],
+  dict(ACKED_DONE, **{"alert.supervisorAck": True, "visit.withdrawalRecordedBy": "c1"}),
+  WD_MSGS + [("hha1", "consent withdrawn: stop care")]),
+ (F2_PROXY, None, None, copy.deepcopy(BASE),
+  CHECKED + [WDX("cm1", "ATTORNEY", 5), STAMP(5), TELL_AIDE(5), WITHHOLD_ESC, BACKUP(15), CLOSE_REP, TELL],
+  [(4, dict(LATCH, **{"visit.withdrawnBy": "ATTORNEY", "visit.withdrawalOnBehalfOf": "c1", "visit.withdrawalRecordedBy": "cm1"}))],
+  dict(ACKED_DONE, **{"alert.backupAlerted": True, "visit.withdrawnBy": "ATTORNEY"}),
+  WD_MSGS + [("hha1", "consent withdrawn: stop care"), ("cm2", "escalation not acknowledged")]),
+ (F2_SHIFT, None, None, copy.deepcopy(SHIFT),
+  [ARR, GO, WDX("hha2", "CLIENT", 2), TELL_AIDE(2), REFUSED, ACK, CLOSE_REP, TELL],
+  [(2, dict(LATCH, **{"visit.withdrawalRecordedBy": "hha2"}))],
+  dict(ACKED_DONE, **{"alert.supervisorAck": True}), WD_MSGS + [("hha1", "consent withdrawn: stop care")]),
+ # F3: a single task refused; the rest of the care continues; the nurse is told; closure needs a concern
+ (F3_REFUSE, None, None, copy.deepcopy(BASE),
+  CHECKED + [MED, PERSONAL, REFUSE("TRANSFER"), EXERCISE, CLOSE_REP, TELL],
+  [(6, {"care.refusedTasks": ["TRANSFER"], "care.taskRefused": True})],
+  {"visit.status": "CLOSED", "visit.concern": True, "care.refusedTasks": ["TRANSFER"], "care.exercise": "DONE", "care.personal": "DONE"},
+  [("home care nurse", "task refused")]),
+ # F5: hand-over by the on-call supervisor to an aide on shift
+ (F5_EMERG, None, None, copy.deepcopy(SHIFT),
+  CHECKED + [CALL2("OTHER_DANGER", 10), ACK, HANDOVER("hha2"), WH2, CLOSE2, TELL2],
+  [(6, {"visit.aide": "hha2", "visit.handoverFrom": "hha1", "visit.handoverReason": "AIDE_UNWELL"})],
+  {"visit.status": "CLOSED", "visit.aide": "hha2", "visit.concern": True, "meds.withheld": True, "emergency.called": True},
+  [("emergency services", "client in immediate danger")]),
+ (F5_UNWELL, None, None, copy.deepcopy(SHIFT),
+  CHECKED + [HANDOVER("hha2", "AIDE_CANNOT_CONTINUE"), WH2, CLOSE2, TELL2],
+  [(4, {"visit.aide": "hha2", "visit.status": "ESCALATED", "visit.careAuthorised": False})],
+  {"visit.status": "CLOSED", "visit.aide": "hha2", "visit.handoverBy": "cm1", "visit.concern": True},
+  [("home care nurse", "medication withheld")]),
+]
+_nr = copy.deepcopy(BASE)
+_nr["plan"].pop("escalationRoute")
+R12_SCEN.append(
+ # F7: the route is validated at check-in; OP02 itself never reads it (a visit opened by an emergency call before check-in)
+ (F7_NO_ROUTE, None, None, _nr,
+  [CALL("OTHER_DANGER", 0), UNSAFE("CLIENT_UNWELL", 1), ACK, WITHHOLD_ESC, CLOSE_REP, TELL],
+  [(1, {"alert.reason": "CLIENT_UNWELL"})],
+  {"visit.status": "CLOSED", "alert.reason": "CLIENT_UNWELL", "alert.supervisorAck": True}, [("supervisor", "safety concern mid-visit")]))
+HHA["scenarios"] += R12_SCEN
+
+TRANSFER_NO = ("OP09", None, ["transfer_checklist", "client_confirmation"])
+HHA["negatives"] += [
+ # F1
+ ("R12-F1-close-after-withdrawal-without-acknowledgement", F1_ACK, 6, {"event": CLOSE_REP}, "GUARD", CLOSED),
+ ("R12-F1-second-on-call-alert-before-the-minutes", F1_BACKUP, 7, {"event": BACKUP(14)}, "GUARD", ["alert.backupAlerted"]),
+ ("R12-F1-second-on-call-alert-without-KEY-stamp", F1_BACKUP, 5, {"event": BACKUP(15)}, "GUARD", ["alert.backupAlerted"]),
+ ("R12-F1-office-alert-before-60-minutes", F1_OFFICE, 7, {"event": OFFICE(64)}, "GUARD", ["alert.officeAlerted"]),
+ ("R12-F1-KEY-stamp-twice", F1_BACKUP, 6, {"event": STAMP(9)}, "REPEAT", [{"path": "alert.consentWithdrawnAt", "value": 9}]),
+ ("R12-F1-KEY-stamp-without-time", F1_BACKUP, 5, {"event": ("OP01ct",)}, "GUARD", ["alert.consentWithdrawnAt"]),
+ # F2
+ ("R12-F2-close-before-assigned-aide-told", F2_CLIENT, 7, {"event": CLOSE_REP}, "GUARD", CLOSED),
+ ("R12-F2-supervisor-acknowledges-own-recorded-withdrawal", F2_PROXY, 7, {"event": ACK}, "GUARD", ["alert.supervisorAck"]),
+ ("R12-F2-family-member-not-in-KEY-records-withdrawal", F2_CLIENT, 4, {"event": WDX("fam1", "FAMILY_MEMBER", 5)}, "GUARD",
+  ["visit.consentWithdrawn"]),
+ ("R12-F2-off-call-case-manager-records-withdrawal", F2_CLIENT, 4, {"event": WDX("cm2", "CLIENT", 5)}, "GUARD", ["visit.consentWithdrawn"]),
+ ("R12-F2-aide-not-on-shift-records-withdrawal", F2_SHIFT, 2, {"event": WDX("hha3", "CLIENT", 2)}, "GUARD", ["visit.consentWithdrawn"]),
+ ("R12-F2-client-records-withdrawal-as-a-proxy", F2_CLIENT, 4, {"event": WDX("c1", "ATTORNEY", 5)}, "GUARD", ["visit.consentWithdrawn"]),
+ ("R12-F2-withdrawal-for-another-client", F2_CLIENT, 4, {"event": WDX("cm1", "ATTORNEY", 5, "c2")}, "GUARD", ["visit.consentWithdrawn"]),
+ ("R12-F2-withdrawal-without-telling-supervisor", F2_CLIENT, 4, {"event": ("OP01w", {"withdrawnBy": "CLIENT", "onBehalfOf": "c1"}, None,
+  ("case manager", "consent withdrawn"), None, 5, {"approval": "c1"})}, "COMM", ["visit.consentWithdrawn"]),
+ ("R12-F2-transfer-after-client-withdrawal", F2_CLIENT, 5, {"event": TRANSFER}, "PRE", ["care.transfers"]),
+ ("R12-F2-second-withdrawal-by-aide-after-client", F2_CLIENT, 5, {"event": WD(6)}, "GUARD", ["alert.aideToldOfWithdrawal"]),
+ ("R12-F2-tell-aide-without-third-party-withdrawal", F1_ACK, 5, {"event": TELL_AIDE(6)}, "GUARD", ["alert.aideToldOfWithdrawal"]),
+ # F3
+ ("R12-F3-transfer-client-says-no", "S1-routine-visit", 6, {"att": {"client_confirmation": {"value": False}}}, "ATTEST", ["care.transfers"]),
+ ("R12-F3-transfer-without-client-confirmation", "S1-routine-visit", 6, {"att": {"client_confirmation": None}}, "ATTEST", ["care.transfers"]),
+ ("R12-F3-transfer-confirmed-by-other-client", "S1-routine-visit", 6, {"att": {"client_confirmation": {"by": "c2"}}}, "ATTEST", ["care.transfers"]),
+ ("R12-F3-exercise-client-says-no", "S1-routine-visit", 12, {"att": {"client_confirmation": {"value": False}}}, "ATTEST", ["care.exercise"]),
+ ("R12-F3-close-after-refused-task-without-concern", F3_REFUSE, 8, {"event": CLOSE_NO}, "GUARD", CLOSED),
+ ("R12-F3-same-task-refused-twice", F3_REFUSE, 7, {"event": REFUSE("TRANSFER")}, "GUARD", [{"path": "care.refusedTasks", "value": ["TRANSFER", "TRANSFER"]}]),
+ ("R12-F3-task-refusal-after-withdrawal", "S14-consent-withdrawn-mid-care", 5, {"event": REFUSE("MEAL")}, "PRE", ["care.refusedTasks"]),
+ ("R12-F3-task-refusal-not-to-the-nurse", F3_REFUSE, 6, {"event": ("OP08r", {"task": "TRANSFER"}, None, ("case manager", "task refused"))}, "COMM",
+  ["care.refusedTasks"]),
+ # F4
+ ("R12-F4-check-in-refused-nurse-window-missing", "S1-routine-visit", 0, {"init": {"plan.nurseResponseMinutes": DROP}}, "GUARD", ["visit.checkedInBy"]),
+ ("R12-F4-check-in-refused-nurse-window-zero", "S1-routine-visit", 0, {"init": {"plan.nurseResponseMinutes": 0}}, "GUARD", ["visit.checkedInBy"]),
+ ("R12-F4-check-in-refused-nurse-window-61", "S1-routine-visit", 0, {"init": {"plan.nurseResponseMinutes": 61}}, "GUARD", ["visit.checkedInBy"]),
+ ("R12-F4-check-in-refused-nurse-window-text", "S1-routine-visit", 0, {"init": {"plan.nurseResponseMinutes": "20"}}, "GUARD", ["visit.checkedInBy"]),
+ ("R12-F4-no-answer-escalation-refused-nurse-window-missing", P_ESC_NA, 0, {"init": {"plan.nurseResponseMinutes": DROP}}, "GUARD", ["alert.reason"]),
+ # F5
+ ("R12-F5-hand-over-to-aide-not-on-shift", F5_UNWELL, 4, {"event": HANDOVER("hha3")}, "GUARD", [{"path": "visit.aide", "value": "hha3"}]),
+ ("R12-F5-hand-over-by-off-call-case-manager", F5_UNWELL, 4, {"event": HANDOVER("hha2", by="cm2")}, "GUARD", [{"path": "visit.aide", "value": "hha2"}]),
+ ("R12-F5-hand-over-to-the-same-aide", F5_UNWELL, 4, {"event": HANDOVER("hha1")}, "GUARD", ["visit.handoverFrom"]),
+ ("R12-F5-hand-over-without-log", F5_UNWELL, 4, {"att": {"escalation_log": None}}, "ATTEST", ["visit.handoverFrom"]),
+ ("R12-F5-previous-aide-closes-after-hand-over", F5_UNWELL, 6, {"event": CLOSE_REP}, "GUARD", CLOSED),
+ ("R12-F5-care-after-hand-over", F5_UNWELL, 5, {"event": ("OP10", None, ["task_checklist"], None, "hha2")}, "PRE", ["care.household"]),
+ ("R12-F5-hand-over-before-arrival", "S1-routine-visit", 0, {"event": HANDOVER("hha2")}, "PRE", ["visit.handoverFrom"]),
+ # F6
+ ("R12-F6-check-in-refused-client-is-the-aide", "S1-routine-visit", 0, {"init": {"visit.clientId": "hha1"}}, "GUARD", ["visit.checkedInBy"]),
+ ("R12-F6-withdrawal-refused-client-is-the-aide", P_ASSIGNED, 0, {"init": {"visit.clientId": "hha1"}}, "GUARD", ["visit.consentWithdrawn"]),
+ ("R12-F6-no-answer-refused-client-is-the-aide", P_ESC_NA, 0, {"init": {"visit.clientId": "hha1"}}, "GUARD", ["alert.reason"]),
+ ("R12-F6-hand-over-to-the-client", F5_UNWELL, 4, {"init": {"roster.aidesOnShift": ["hha1", "hha2", "c1"]}, "event": HANDOVER("c1")}, "GUARD",
+  ["visit.handoverFrom"]),
+ # F7
+ ("R12-F7-check-in-refused-without-escalation-route", "S1-routine-visit", 0, {"init": {"plan.escalationRoute": DROP}}, "GUARD", ["visit.checkedInBy"]),
+]
+
+# ---------------- r12 known limitations ----------------
+KL = []
+for k in HHA["knownLimitations"]:
+    k = dict(k)
+    d = k["description"]
+    if k["id"] == "KL-D001-M1":
+        old = ("A care plan with a zero nurse response window or no nurse on call is a set-up fault this dossier does not catch (the nurse steps "
+               "are refused).")
+        assert old in d
+        d = d.replace(old, "A care plan with no nurse on call is a set-up fault this dossier does not catch (the nurse steps are refused).")
+        old = ("check-in (OP01) and the no-answer escalation (OP01n) are refused unless plan.urgentCallMinutes and plan.supervisorAckMinutes are "
+               "numbers from 1 to 60 and the roster names an on-call supervisor (roster.supervisorOnCall) and a different second on-call person "
+               "(roster.secondOnCall) who is not the aide; a missing escalation route is also refused there.")
+        assert old in d
+        d = d.replace(old, (
+            "check-in (OP01) and the no-answer escalation (OP01n) are refused unless plan.urgentCallMinutes, plan.supervisorAckMinutes and "
+            "plan.nurseResponseMinutes are numbers from 1 to 60, the care plan names an escalation route (plan.escalationRoute), the visit's "
+            "client is not its aide (visit.aide ne visit.clientId), and the roster names an on-call supervisor (roster.supervisorOnCall) and a "
+            "different second on-call person (roster.secondOnCall) who is not the aide. r11 checked the route only at OP01n although this text "
+            "said both, and a missing nurse response window then left the supervisor's nurse-not-reached takeover (OP05c) never possible; both "
+            "are now refused at visit open (AUDIT-Q2 F7, F4). The safety escalation (OP02) no longer reads the route, so a visit not opened by "
+            "check-in (an emergency call or a consent withdrawal before check-in) can still be escalated to the supervisor."))
+        old = "A visit with an emergency call, a safety escalation (OP02, at arrival or later) or a no-answer escalation cannot close"
+        assert old in d
+        d = d.replace(old, "A visit with an emergency call, a safety escalation (OP02, at arrival or later), a no-answer escalation or a consent "
+                           "withdrawal (OP01c, OP01w) cannot close")
+    if k["id"] == "KL-D001-L1":
+        old = "Withdrawal of consent (OP01c) and a withheld medicine (OP07) rest on the aide's own entry without a client signature."
+        assert old in d
+        d = d.replace(old, ("A withdrawal entered by the assigned aide (OP01c) and a withheld medicine (OP07) rest on the aide's own entry without "
+                            "a client signature; a withdrawal is then confirmed by the on-call supervisor's acknowledgement, or chased by KEY's "
+                            "second on-call and office alerts, before the visit closes (KL-D001-R1)."))
+    if k["id"] == "KL-D001-P1":
+        old = "One supervisor acknowledgement per visit:"
+        assert old in d
+        d = d.replace(old, "One supervisor acknowledgement per visit (also when a consent withdrawal follows an acknowledged escalation):")
+    if k["id"] == "KL-D001-R1":
+        d = (
+            "Consent withdrawal is accepted in every open visit status (ASSIGNED, ARRIVED, CARE_STARTED, VITALS_TAKEN, VITALS_CHECKED, ESCALATED; "
+            "only a closed visit refuses it) and latches revocation in the same step: careAuthorised false, consent false, consentWithdrawn "
+            "true, visit ESCALATED. The assigned aide records it (OP01c, also without an event time, as in ChatGPT's CG fixture); a withdrawal "
+            "that does not come through the assigned aide is OP01w (KL-D001-R2). No op returns an escalated visit to care except the no-answer "
+            "resume (OP01r), which refuses a withdrawn visit, so no routine care, transfer, medicine, meal, errand, exercise or outing can follow "
+            "(ChatGPT CG-AUDIT-20261209T102010Z-D001-r10, reversal A010). A reading taken before the withdrawal and not yet range-checked is "
+            "reported by KEY to the nurse (OP05), and closure waits for the nurse's decision or the supervisor's nurse-not-reached escalation "
+            "(OP05c) (M-HHA-05). After a withdrawal the emergency calls stay open (OP18b any time; OP18 after the nurse's URGENT decision), as do "
+            "a safety escalation without a reason yet (OP02), withholding a due medicine (OP07) and closure with a concern report. r12 (AUDIT-Q2 "
+            "F1): a withdrawal is an escalation with an acknowledgement loop. The on-call supervisor acknowledges it (OP19, which r11's text "
+            "promised but refused); if the supervisor is silent, KEY alerts the second on-call person after plan.supervisorAckMinutes (OP19t) and "
+            "the agency office after 60 minutes (OP19f), timed from KEY's stamp of the withdrawal (alert.consentWithdrawnAt, OP01ct); the visit "
+            "cannot close (OP16) until one of the three has happened. The stamp is KEY's own step rather than part of OP01c, because the engine "
+            "gives a non-emergency event without a time no clock and OP01c must still accept such a withdrawal; a feed that never logs OP01ct "
+            "leaves only the supervisor's acknowledgement to close the visit (as KL-D001-Q2 for the other alerts). The withdrawal itself is "
+            "run-once across OP01c and OP01w: a second withdrawal has nothing left to latch and is refused. A withdrawal before check-in "
+            "(ASSIGNED; e.g. the client phones) escalates the visit, which then closes after the acknowledgement or the alerts with a concern "
+            "report. Refused on a visit whose client is its aide (KL-D001-R5).")
+    k["description"] = d
+    KL.append(k)
+KL += [
+    {"id": "KL-D001-R2", "severity": "minor", "description": (
+        "Who may record a withdrawal (AUDIT-Q2 F2): the assigned aide (OP01c); the client in their own KEY app, the on-call supervisor (for "
+        "a call from the client or from a proxy: attorney, guardian, family member or other proxy, recorded in visit.withdrawnBy with the "
+        "client on whose behalf, visit.withdrawalOnBehalfOf, which must be this visit's client) or an aide on roster.aidesOnShift (OP01w, "
+        "KEY's step approved by that person). OP01w latches exactly as OP01c, messages the supervisor and, before the visit can close, KEY "
+        "tells the assigned aide by id to stop care (OP01wn). A supervisor who recorded the withdrawal does not acknowledge it: the second "
+        "on-call alert or the office alert does (OP19t, OP19f). KEY does not verify a proxy's authority (power of attorney, guardianship); "
+        "the record names who withdrew and who entered it, and the supervisor's or the second on-call person's follow-up is the check. A "
+        "person who is neither the client, the on-call supervisor nor a rostered aide (a family member, another case manager) is refused "
+        "and goes through the supervisor. A withdrawal stops care, so a wrongly recorded one is the safe-side error; care resumes only "
+        "in a new visit.")},
+    {"id": "KL-D001-R3", "severity": "minor", "description": (
+        "Refusal of a single task (AUDIT-Q2 F3): transfers (OP09) and prescribed exercises (OP14) now need the client's signed confirmation, "
+        "as personal care (OP08) and the outing (OP15) do; a client who says no is refused (ATTEST). The aide records a refused or stopped task "
+        "(OP08r: personal care, transfer, household, meal, errand, wellbeing, exercise or outing), the home care nurse is told, and the visit "
+        "then closes only with a concern report; a refused medicine is OP07 (CLIENT_REFUSED). Household tasks (OP10), meals (OP11) and "
+        "wellbeing (OP13) carry no client signature, and KEY does not block the op of a task recorded as refused (the engine cannot test a "
+        "fixed value against the refused-task list); the refusal is in the record and the nurse's report. The errand needs the client's own "
+        "approval (OP12a, OP12).")},
+    {"id": "KL-D001-R4", "severity": "minor", "description": (
+        "Aide unwell or unable to continue (AUDIT-Q2 F5): the on-call supervisor hands the visit over (OP19h) to another aide on "
+        "roster.aidesOnShift (not the current aide, not the client, not the supervisor), with a reason and a signed hand-over log; the "
+        "previous aide, the supervisor and the reason stay on the visit. Routine care stops (care authorisation false, visit escalated): the "
+        "new aide reports the due medicine withheld, the reading is reported to the nurse where needed, and the new aide closes with a concern "
+        "report; the previous aide can no longer close. A hand-over is preferred over letting the supervisor close the visit, so the closing "
+        "record stays with an aide who saw the client. It needs a shift roster that lists the new aide; without one, or with no other aide on "
+        "shift, the visit stays open until an aide is rostered (the emergency call stays open to every rostered aide). KEY does not confirm "
+        "that the new aide is at the home; before arrival a reassignment is a scheduling change outside the visit record. One hand-over per "
+        "visit.")},
+    {"id": "KL-D001-R5", "severity": "minor", "description": (
+        "A visit whose client is its own aide (AUDIT-Q2 F6, fuzz SELF_DEALING-01) is refused at check-in (OP01) and at the no-answer "
+        "escalation (OP01n), and the aide's withdrawal (OP01c), closure (OP16) and the case-manager notice (OP17) are refused on it; the "
+        "third-party withdrawal (OP01w) and the hand-over (OP19h) refuse it too. Such a visit opened only by an emergency call (OP18b, never "
+        "refused) then cannot close and stays for the agency to correct. Where the client id is missing, OP01c, OP16 and OP17 do not refuse "
+        "on that account (check-in needs the client's own signature).")},
+]
+HHA["knownLimitations"] = KL
+
+if __name__ == "__main__":
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(ts, write_batch(sys.argv[1], "CL-ONET-20261209-D001-r12", [HHA], sys.argv[2], ts))
