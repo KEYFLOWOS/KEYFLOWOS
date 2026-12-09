@@ -1,0 +1,44 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T140503Z-002",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T14:05:03Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r45.json",
+      "sha256": "e400cf4424a0206efded46967f00d09d34fa490b93cdaf3bc2f3038c3dcb79c3",
+      "driveId": "1PgArm2LEuwfBVNDb1d2lznQORG3o1z-9"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261209-r45-receipt.json",
+      "sha256": "058820b30f58abbbdae6135d539c9488aaa452167edc2631c3e134b7d42dff78",
+      "driveId": "1BORfp1ZS3gObmEeEp1JwGecyRkzkpFTJ"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261209-r15.md",
+      "sha256": "88e239627302ef1ee5e323ba61fc74c289fd23574c8652992c1b21e610c40670",
+      "driveId": "1T7fY_yEjiwfMU3-4FS25pJR_jfBy6ddE"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261209-r15-receipt.json",
+      "sha256": "737a880ce3dbaa3535de7ad1ac194f7a92267fadd40f16e3eca3ebff6dca48d6",
+      "driveId": "1NLtxrZbYD0pHGv5b_BpMR8cYshhX6eLL"
+    },
+    {
+      "file": "constitution/ABSORPTION-LEDGER.jsonl",
+      "sha256": "848d413693c6a832efc01d3bc5a1bae37926b482cd0097e73e1ad9b1ddc2f6c0"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a"
+    }
+  ],
+  "summary": "Mechanical LC Drive mirror r45 & LATEST bundle r15 synced at atlas-coordination@1fdb86783: absorption 595/1,945 (30.6%: 591 ABSORBED, 4 DUPLICATE, 1,350 DRAFTED, 0 PENDING); Atlas v1 699/2211 (31.6147%), v2 807/2666 (30.2701%), depth 0/2211 (0.0%). Zero branch chapter edits per LC-D19.",
+  "needsAck": false
+}
