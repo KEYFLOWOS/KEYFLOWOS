@@ -291,6 +291,16 @@
       "file": "AG-ADMIT-20261209-A006-r1.json",
       "sha256": "bbce7dafc29f380f9439c676ae230d5e16f7b8d5148c91cfbb25030917d1b4bd",
       "driveId": "1D4-JN4CqKyUsw3lD-6_kJt9idOpVF_d-"
+    },
+    {
+      "file": "CG-FREEZE-20261209-A012-r1.json",
+      "sha256": "a808cc4949b01d44908e7bee760288744625b179c61286c3fd6f3beaf2aa6817",
+      "driveId": "1Q2tfljhnFEEXJKuW8uJHdsl4tuJrXyMJ"
+    },
+    {
+      "file": "CG-REVERSAL-20261209-A013-r1.json",
+      "sha256": "43099df183f9f11fcf4ad14ec9deaceec012a8c023ab892ceeb6a74eb692c028",
+      "driveId": "1QsLiL_eM9EVdYY-ULxqnMN92kOZdunGx"
     }
   ],
   "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

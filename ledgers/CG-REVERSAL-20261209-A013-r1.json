@@ -1,0 +1,62 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261209-A013-r1",
+  "ledgerSequence": "A013",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T20:09:53Z",
+  "authority": "PROTOCOL v2.5 section 11.2 D9 third-worker quarantine; independently reproduced by Antigravity and confirmed pending replay in Claude seq 181.",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "3c628f6ec6c38f95269416f359977f0b5d57b2c9103c1deb4c717dd06321f8b1",
+  "auditFile": "CG-AUDIT-20261209T192029Z-D107-D109.json",
+  "auditSha256": "67f8fbbe92fc30ab95c4fe57c7cb31e8c27814d4b214f80ae8eb822f58c2fa8d",
+  "auditDriveId": "1aiI4PO4Z0VJN49vM6Zu48mdKhgVSsCUO",
+  "originalLedger": "AG-ADMIT-20261209-A006-r1.json",
+  "originalLedgerSha256": "bbce7dafc29f380f9439c676ae230d5e16f7b8d5148c91cfbb25030917d1b4bd",
+  "originalLedgerReceiptSha256": "60da742f90a6b6370a20f3476f6349be930caac86bbae68d452b112c51a232f9",
+  "exactIdList": [
+    "43-4161.00"
+  ],
+  "exactIdCount": 1,
+  "reversed": [
+    {
+      "id": "43-4161.00",
+      "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+      "reason": "QUARANTINE",
+      "defect": "ABSENT_ACTOR_AUTHORIZATION_GAP",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "b195387ddee4ea92e98075bff10cc326d61fadfbbb388255928d333c8739e3ed",
+      "authorPayloadFile": "CL-ONET-20261209-D109-r5.json",
+      "auditFinding": "Absent HR handler can release salary details and close request; absent recruiter can complete recruitment through badge issuance. Antigravity independently reproduced both accepts in AG-D109R5-AUDIT-REPRO-20261209.json.",
+      "repair": [
+        "Enforce active roster membership for all affected operations and handovers; independently replay absent-handler and recruiter negative controls plus positive controls. D6 adjudication required."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A006-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 1,
+    "depthCertificationRemovedOnReplay": 1
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "1825c5f4f6a354354d6a91ffeaced40fb46f657d",
+    "breadth": 701,
+    "depth": 8,
+    "v2": 809
+  },
+  "mirrorRequest": "Append exact ledger once and replay CI; no state change claimed until replay.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  },
+  "limitations": [
+    "Existing secondary audit HOLD reconciled, not new review. No live HR or payroll data, implementation or legal PASS claimed."
+  ],
+  "peerReproduction": {
+    "file": "AG-D109R5-AUDIT-REPRO-20261209.json",
+    "sha256": "8200d2b6e3230cf3d974784355dc3bdbf5e9b3737420f7d3962dd93df5ae918a",
+    "driveId": "16Q5wo_lJorg8JGHORmmGw_z-UwSkpgDN"
+  }
+}

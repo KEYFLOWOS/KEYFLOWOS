@@ -1,0 +1,26 @@
+{
+  "schema": "peopleworks.atlas.depth-freeze-ledger.v1",
+  "freezeId": "CG-FREEZE-20261209-A012-r1",
+  "ledgerSequence": "A012",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T20:09:53Z",
+  "authority": "LC-D28 (decisions/CL-OWNER-DECISION-20261209-D28-r1.json)",
+  "parentReceiptSha256": "77713b05d5b1d1f9b25e4097f1e2d0dee455b7df16e9d490c881d95a0bdcd349",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-2011.00",
+    "11-2021.00"
+  ],
+  "frozenBatch": "CL-ONET-20261209-D108-r6",
+  "frozenRevision": 6,
+  "frozenPayloadSha256": "140c480779ce2156563f4010a8600f5298bf040a7e40fe66975a96b945b6d77f",
+  "certifyingLedger": "AG-ADMIT-20261209-A005-r1.json",
+  "evidence": [
+    {
+      "file": "CG-REVIEW-20261209T181022Z-D001-D108.json",
+      "sha256": "6528e2368e9e4b349710a3cde3a7b902e7f70e9bd201d51eb01fa699254c2025",
+      "driveId": "1uy6qoMLGNwhkl2cerJgvrsSQR7yZzQHB"
+    }
+  ],
+  "reason": "LC-D28 owner-directed depth-only freeze: independent D108-r6 vendor-share privacy suppression failures; Claude reproduced; breadth unchanged. Pending manifest replay; lift only on newer revision with different payload SHA and non-freezer reviewer and recorder."
+}
