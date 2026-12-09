@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.11"
+ENGINE = "kwm-engine-v2.12"
 
 
 class Reject(Exception):
@@ -297,8 +297,13 @@ def execute(record, sc):
     for i, ev in enumerate(sc.get("events") or []):
         op = ops.get(ev.get("op"))
         try:
-            if "at" not in ev and op and _calls_emergency_services(op):
-                ev = dict(ev, at=out.get("_clock", 0))
+            if op and _calls_emergency_services(op):
+                # v2.10: a call with no time runs at the current clock. v2.12 (AUDIT-U/Y engine notes): a call whose time
+                # is not a finite number, or lies before the case clock, also runs at the current clock; an emergency
+                # call is never refused over its timestamp.
+                t = ev.get("at")
+                if not isinstance(t, (int, float)) or isinstance(t, bool) or not math.isfinite(t) or t < out.get("_clock", 0):
+                    ev = dict(ev, at=out.get("_clock", 0))
             if "at" in ev:
                 if not isinstance(ev["at"], (int, float)) or isinstance(ev["at"], bool) or not math.isfinite(ev["at"]) or ev["at"] < out.get("_clock", 0):
                     raise Reject("PARAM", f"event time {ev.get('at')!r} is not a number moving forward")

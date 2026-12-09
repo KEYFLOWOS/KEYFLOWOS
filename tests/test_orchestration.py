@@ -1201,6 +1201,23 @@ def t_v211_null_counter(d):
     ok = x["rejectedAt"] is None and y["rejectedAt"] == 0
     return ok, f"null counter/log accepted twice: {x['rejectedAt'] is None} ({x.get('why')}); a non-numeric counter is still refused: {y['rejectedAt'] == 0}"
 
+@case("Engine v2.12: an emergency call with a NaN or backwards time runs at the current clock; other ops are still refused")
+def t_v212_emergency_bad_time(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "aide"}], "operations": [
+        {"id": "OP-A", "actor": "aide", "verb": "record", "object": "arrival", "repeatable": True, "pre": [], "guards": [], "post": [{"path": "v.t", "set": "$param.now"}]},
+        {"id": "OP-E", "actor": "aide", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+         "repeatable": True, "pre": [{"path": "v.status", "ne": "CLOSED"}], "guards": [], "post": [{"path": "v.calledAt", "set": "$param.now"}]}]}}
+    act = {"a": {"role": "aide"}}
+    m = {"to": "emergency services", "about": "x"}
+    x = sr.execute(rec, {"id": "S", "initialState": {"v": {"status": "OPEN"}}, "actors": act, "events": [
+        {"op": "OP-A", "at": 10, "by": "a"}, {"op": "OP-E", "at": 3, "by": "a", "message": m}, {"op": "OP-E", "at": float("nan"), "by": "a", "message": m}]})
+    y = sr.execute(rec, {"id": "S2", "initialState": {"v": {"status": "OPEN"}}, "actors": act, "events": [
+        {"op": "OP-A", "at": 10, "by": "a"}, {"op": "OP-A", "at": 3, "by": "a"}]})
+    ok = x["rejectedAt"] is None and y["rejectedAt"] == 1
+    return ok, f"emergency with backwards/NaN time accepted: {x['rejectedAt'] is None} ({x.get('why')}); other op going back in time refused: {y['rejectedAt'] == 1}"
+
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):
     rec = deep_record()
