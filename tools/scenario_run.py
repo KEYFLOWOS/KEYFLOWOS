@@ -40,7 +40,7 @@ import math, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.12"
+ENGINE = "kwm-engine-v2.13"
 
 
 class Reject(Exception):
@@ -62,7 +62,9 @@ def put(state, path, value):
     ks = path.split(".")
     cur = state
     for k in ks[:-1]:
-        cur = cur.setdefault(k, {})
+        if cur.get(k) is None:  # v2.13: a missing or null parent becomes an object instead of crashing
+            cur[k] = {}
+        cur = cur[k]
     cur[ks[-1]] = value
 
 
@@ -88,15 +90,22 @@ def resolve(v, state, params):
     return v
 
 
-def holds(state, cond, params=None):
+def holds(state, cond, params=None, emerg=None):
+    """emerg (v2.13): for an operation that calls emergency services, the set of paths it only books into (its own
+    add/append posts). A condition on those paths always holds, and a ne/nin condition on an absent value holds
+    (an absent status is not CLOSED): an emergency call is never refused over its own bookkeeping or missing data."""
     params = params or {}
     if "any" in cond:
-        return any(holds(state, c, params) for c in cond["any"])
+        return any(holds(state, c, params, emerg) for c in cond["any"])
     if "all" in cond:
-        return all(holds(state, c, params) for c in cond["all"])
+        return all(holds(state, c, params, emerg) for c in cond["all"])
+    if emerg is not None and "path" in cond and cond["path"] in emerg:
+        return True
     v = params.get(cond["param"], MISSING) if "param" in cond else get(state, cond["path"])
     if v is None:  # v2.11 (AUDIT-W CE/LG-AC01-04): a JSON null is an absent value, never a value that blocks a guard
         v = MISSING
+    if emerg is not None and v is MISSING and ("ne" in cond or "nin" in cond):
+        return True
     if "exists" in cond:
         return (v is not MISSING) == bool(cond["exists"])
     for k in ("eq", "ne", "in", "nin", "lt", "le", "gt", "ge"):
@@ -185,11 +194,13 @@ def check_event(op, ev, state, actors, done=None):
         params["approver"] = ev["approval"]["by"]  # $approver: guards can require the approver to be assigned (e.g. the job's own lead)
     if by is not None:
         params["actor"] = by  # $actor / {"$param": "actor"}: the person doing this event (segregation of duties)
+    emerg = ({c["path"] for c in op.get("post") or [] if ("add" in c or "append" in c) and "path" in c}
+             if _calls_emergency_services(op) else None)
     for c in op.get("pre") or []:
-        if not holds(state, c, params):
+        if not holds(state, c, params, emerg):
             raise Reject("PRE", f"{op['id']} precondition fails {c}")
     for c in op.get("guards") or []:
-        if not holds(state, c, params):
+        if not holds(state, c, params, emerg):
             raise Reject("GUARD", f"{op['id']} guard fails {c}")
     if ha:
         att = ev.get("attestation") or {}

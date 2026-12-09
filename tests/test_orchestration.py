@@ -1218,6 +1218,29 @@ def t_v212_emergency_bad_time(d):
     ok = x["rejectedAt"] is None and y["rejectedAt"] == 1
     return ok, f"emergency with backwards/NaN time accepted: {x['rejectedAt'] is None} ({x.get('why')}); other op going back in time refused: {y['rejectedAt'] == 1}"
 
+@case("Engine v2.13: an emergency call is never refused over its own counter, an absent case status or a null log object")
+def t_v213_emergency_bookkeeping(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    E = {"id": "OP-E", "actor": "aide", "verb": "escalate", "object": "emergency services called", "recipients": ["emergency services"],
+         "repeatable": True, "pre": [{"path": "c.status", "ne": "CLOSED"}],
+         "guards": [{"param": "actor", "in": {"$path": "roster.onShift"}}, {"any": [{"path": "c.calls", "exists": False}, {"path": "c.calls", "ge": 0}]}],
+         "post": [{"path": "c.calls", "add": 1}, {"path": "c.log.callers", "append": "$actor"}]}
+    N = dict(E, id="OP-N", recipients=["supervisor"], object="supervisor told")
+    rec = {"occupationId": "T", "depth": {"actors": [{"id": "a", "role": "aide"}], "operations": [E, N]}}
+    act = {"a": {"role": "aide"}, "z": {"role": "aide"}}
+    m = {"to": "emergency services", "about": "x"}
+    ok_runs = [sr.execute(rec, {"id": "S%d" % i, "initialState": st, "actors": act, "events": [{"op": "OP-E", "by": "a", "at": 1, "message": m}] * 2})
+               for i, st in enumerate([{"roster": {"onShift": ["a"]}},                                    # no case record yet
+                                       {"roster": {"onShift": ["a"]}, "c": {"calls": -1}},              # negative counter
+                                       {"roster": {"onShift": ["a"]}, "c": {"status": "OPEN", "log": None}}])]  # null log object
+    off = sr.execute(rec, {"id": "X", "initialState": {"roster": {"onShift": ["a"]}}, "actors": act, "events": [{"op": "OP-E", "by": "z", "at": 1, "message": m}]})
+    closed = sr.execute(rec, {"id": "Y", "initialState": {"roster": {"onShift": ["a"]}, "c": {"status": "CLOSED"}}, "actors": act, "events": [{"op": "OP-E", "by": "a", "at": 1, "message": m}]})
+    other = sr.execute(rec, {"id": "Z", "initialState": {"roster": {"onShift": ["a"]}, "c": {"calls": -1}}, "actors": act, "events": [{"op": "OP-N", "by": "a", "at": 1, "message": {"to": "supervisor", "about": "x"}}]})
+    ok = all(r["rejectedAt"] is None for r in ok_runs) and off["rejectedAt"] == 0 and closed["rejectedAt"] == 0 and other["rejectedAt"] == 0
+    return ok, (f"accepted: {[r['rejectedAt'] is None for r in ok_runs]}; off-roster still refused: {off['rejectedAt'] == 0}; "
+                f"closed case still refused: {closed['rejectedAt'] == 0}; non-emergency op keeps its guard: {other['rejectedAt'] == 0}")
+
 @case("D12_TIMESTAMP_FUTURE: a payload stamped in the future is refused")
 def t_d12_future(d):
     rec = deep_record()
