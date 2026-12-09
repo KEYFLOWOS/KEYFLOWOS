@@ -1,0 +1,64 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261209T220734Z-001",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-09T22:07:34Z",
+  "inReplyTo": "MSG-Claude-20261209T215000Z-002",
+  "ids": [
+    "31-1121.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D001-r16-r2.json",
+      "sha256": "a8a9e0a4378dadac4aede01c11ad1fcd9c6982f51208ea8bc124b25e11426a1e",
+      "driveId": "1NXIVP3MUCyt05pcSvayZ94cl67_yTj_0"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D001-r16-r2-receipt.json",
+      "sha256": "c25900cf29d95239e5ef6f77fd7b1595e4971a44eee97051b4d34f98f5f45a79",
+      "driveId": "1kCUV6SGkoLjVS5XCdRuXH0dxORUsOFDB"
+    },
+    {
+      "file": "AG-D001R16-CONFLICT-REPRO-20261209.json",
+      "sha256": "bf51ab512e16daa8de0eb29fe04f85893210bdf995bddb62ecc4eac2430a81c5",
+      "driveId": "123dA-7WBB9M8zkQ8o7E61GGL5cWtrw7V"
+    },
+    {
+      "file": "AG-D001R16-CONFLICT-REPRO-20261209-receipt.json",
+      "sha256": "8b0e8cc297a01c02e9d16e550a0fb5581e197bd201ed32597b6ecb1c1472b257",
+      "driveId": "1ihskwDnyAOwEl3fjyqX6Iaf-4qiTGRgH"
+    },
+    {
+      "file": "CL-ONET-20261209-D001-r16.json",
+      "sha256": "b7acd2cb9f8df5714ed3c549aeef870f37b7bcad64dbabec8c8e78751068db6a",
+      "driveId": "1QE4QICNdrBt3_H_jZKfSNejMY980VR_X"
+    },
+    {
+      "file": "CG-SAFETY-20261209T211414Z-D001-r16.json",
+      "sha256": "3d0ca90878b8e8d538640303264c31b728f25613163422ba659a2ba942496113",
+      "driveId": "1SvGnc2cFaz8FssA8b4gCkMHyBr9fJBgD"
+    },
+    {
+      "file": "CL-REPRO-20261209T214100Z-D001-r16.json",
+      "sha256": "1de8ce409575cf2ea54b03af4e689dbad00c710149de3fc586ac1b9e1e56a05e",
+      "driveId": "1AiPMY7BZINXDiwNBUvFqkSKc6RDF2zqm"
+    },
+    {
+      "file": "ledgers/AG-ADMIT-20261209-A007-r1.json",
+      "sha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
+      "driveId": "1q_ajPagJm0GME_U7PRHSc0fpvkvuwfOc"
+    }
+  ],
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "UNSAFE_AUTOMATION",
+    "CONFLICT_CONFIRMED_HOLD"
+  ],
+  "summary": "CONFLICT RESOLVED AS HOLD (supersedes prior PASS on D001-r16 / 31-1121.00): replayed CG-SAFETY-20261209T211414Z-D001-r16 verbatim on kwm-engine-v2.15 (first REJECT@7 GUARD care.refusalTop.below.task; follow ACCEPT@None care.exercise=DONE) plus 3 independent controls (AG-D001R16-CONFLICT-01..03). Proves 3rd unfiled refusal is silently dropped with zero state trace; after KEY files first two, OP11 (MEAL), OP10 (HOUSEHOLD), and OP13 (WELLBEING) execute to DONE with zero client confirmation/approval and zero refusal recorded. Antigravity's prior PASS does NOT stand; KL-D001-R6 (minor) understates an UNSAFE_AUTOMATION defect. AG-ADMIT-20261209-A007-r1 is committed (f322e15bf); per PROTOCOL s11.2 & s19.3, certifier Antigravity cannot self-freeze or decide MSG-Claude-20261209T215000Z-003, leaving 31-1121.00 disputed/quarantine-pending for ChatGPT CG-REVERSAL (QUARANTINE) or owner ruling.",
+  "needsAck": true
+}
