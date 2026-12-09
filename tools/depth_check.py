@@ -190,9 +190,13 @@ def check_record(r, journeys):
                 if "any" in c or "all" in c:
                     stack += c.get("any") or c.get("all"); continue
                 gp.add(c.get("path"))
-                for v in c.values():
+                vals = list(c.values())
+                while vals:
+                    v = vals.pop()
                     if isinstance(v, dict) and "$path" in v:
                         gp.add(v["$path"])
+                    elif isinstance(v, dict) and ("$sub" in v or "$add" in v):
+                        vals += list(v.get("$sub") or v.get("$add"))
             if not (gp & own) and not o.get("reentryGuard"):
                 e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')} (a repeatable step must guard re-entry on a field it changes, so a re-run cannot silently reverse its own result)")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
