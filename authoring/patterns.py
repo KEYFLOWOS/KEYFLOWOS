@@ -231,11 +231,14 @@ def qualified_choice(op, param, allowed_path, bad="NOT-ALLOWED"):
 def _emergency_recipients(recipients):
     """True when the engine stamps the event time of a call to these recipients (scenario_run v2.10), so $now is always
     present and the call log can carry the time without ever refusing a call for a missing time."""
-    try:
-        import scenario_run as _sr
-        return _sr._calls_emergency_services({"recipients": list(recipients)})
-    except Exception:
-        return False
+    # The engine's own detector decides. Never degrade silently: a missing import used to return False, which turned
+    # off repeatable calls and the engine-stamped time for any spec that did not put tools/ on sys.path (D002-r9).
+    import os, sys
+    tools = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import scenario_run as _sr
+    return _sr._calls_emergency_services({"recipients": list(recipients)})
 
 
 def emergency_call(op, roster, other, recipients=("emergency services",), status="contact.status", closed="CLOSED",
