@@ -2,22 +2,42 @@
  "schema": "peopleworks.atlas.ship-config.v1",
  "note": "LC-D20e/f: constants for tools/ship.py. Update kitRefs when a new depth kit is uploaded (sha256 of the exact Drive bytes).",
  "driveFolderId": "1PN8M9XGotmBYFZY3EPdU6QAoKcJ0RbDs",
- "to": ["ChatGPT", "Antigravity"],
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
  "receiptStage": "DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW",
  "receiptParentRevision": 2,
  "kitRefs": [
-  {"file": "CL-DEPTH-KIT-20261209-r4.json", "sha256": "23d3407ee49241348f16c64544e1c71fafa1acae29e5a102414a9af09dee5182", "driveId": "1QJckSzD2Dt3FCF5-AiBRgaBlY5c1s0KL", "localPath": "/home/claude/out/kit4/CL-DEPTH-KIT-20261209-r4.json"},
-  {"file": "CL-DEPTH-KIT4-fixtures.json", "sha256": "f25aa672a841c5cea0a0476cffe95067bc475fdaf7fd21bba2b251e9df9c8a45", "driveId": "1niPb3j0oxp8A9zqQKTZqJp8BWQkDVU32", "localPath": "/home/claude/out/kit4/CL-DEPTH-KIT4-fixtures.json"}
+  {
+   "file": "CL-DEPTH-KIT-20261209-r5.json",
+   "sha256": "10b289c6cce9d9010306ed7fd53d3190a493d1fd499fa81b0a42e7b34d3c7244",
+   "driveId": "1sUa_LMyLfegsoY2xwZdTVa8PMmqSsKEd",
+   "localPath": "/home/claude/out/kit5/CL-DEPTH-KIT-20261209-r5.json"
+  },
+  {
+   "file": "CL-DEPTH-KIT5-fixtures.json",
+   "sha256": "071b157621278a10c14ffe5bbe572de2eb598c48cb9a64d8b50b8fcba903a65a",
+   "driveId": "1eRyaV9YymwZoLTClLxRGCbU_9IxZx-v-",
+   "localPath": "/home/claude/out/kit5/CL-DEPTH-KIT5-fixtures.json"
+  }
  ],
  "defaultAuditor": "Claude independent attack subagents (non-author)",
  "checkAudit": {
   "script": "tools/check_audit.py",
-  "args": ["{audit}", "--payload", "{payload}"],
+  "args": [
+   "{audit}",
+   "--payload",
+   "{payload}"
+  ],
   "note": "LC-D20c attack-round gate, strict since LC-D22a; exit 0 = AUDIT_FIT (per-record checklist coverage or explicit N/A, every control replayed on the engine and its label matching, verdict, no moderate+ finding, minors declared on their own record, auditorSession != authorSession, exact payload sha256)"
  },
  "reviewWindow": {
   "minutesBeforePeerRun": 10,
   "defaultPeerRunMinute": 5,
-  "peers": ["ChatGPT", "Antigravity"]
+  "peers": [
+   "ChatGPT",
+   "Antigravity"
+  ]
  }
 }

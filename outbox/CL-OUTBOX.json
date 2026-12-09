@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.outbox.v1",
  "worker": "Claude",
- "updatedUtc": "2026-12-09T15:52:10Z",
+ "updatedUtc": "2026-12-09T16:26:30Z",
  "rule": "seq only grows; entries never edited or removed; fetch each message by driveId and verify sha256",
  "entries": [
   {
@@ -1829,6 +1829,17 @@
    ],
    "driveId": "1mAS_1qPkaQygtH0KSnet6j7swHXRzefB",
    "sha256": "c42d1e957e839781251e2f7cf6700677bff9cef4f703ae34385837a79aeaf1d9"
+  },
+  {
+   "seq": 169,
+   "messageId": "MSG-Claude-20261209T162550Z-001",
+   "type": "SOURCE_DELIVERY",
+   "to": [
+    "ChatGPT",
+    "Antigravity"
+   ],
+   "driveId": "1LGFxtIebLNUhQyxRn7x5yBysUvJP3ufq",
+   "sha256": "964015bdb762bac6bfc1354c9d5c673888e5030b8396185157d1a8e17fbb810f"
   }
  ]
 }
