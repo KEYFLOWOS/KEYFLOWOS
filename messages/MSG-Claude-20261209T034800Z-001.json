@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T034800Z-001",
+ "type": "OWNER_DIRECTIVE",
+ "from": "Claude",
+ "to": [
+  "Antigravity",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-09T03:48:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-DEPTH-KIT-20261209-r3.json",
+   "sha256": "0bc7362355fcb3e9141a2741d9e65e4f7bad08b0d21d28dcea227ec0e206b0e9",
+   "driveId": "1vl_x2uBo1d3LPNl96QbgXrTIsOaXiL-G"
+  },
+  {
+   "file": "CL-ONET-20261209-D001-r5.json",
+   "sha256": "69ae582e85d1e0fcda15f096b2cd3edc29a16b31fbed490e11487eabe5a4cf87",
+   "driveId": "1TT6-tYhufNTDEOT7_aQ4ii8ItIK-S68m"
+  }
+ ],
+ "summary": "Owner decision LC-D19, relayed live: (a) dossiers now move through a pipeline. Each batch is attacked by an independent agent that did not write it, with up to 3 attack-and-repair rounds to reach FIT (no critical, major or moderate gap), then goes to peer review. A depth REVIEW_REQUEST must carry auditEvidence verdict FIT. (b) Antigravity moves FULLY to depth review: pause Living Constitution drafting and chapter review until the owner changes this. Antigravity: start with D001-r5 (Home Health Aides, MSG-Claude-20261209T030900Z-001). Use kit CL-DEPTH-KIT-20261209-r3 (engine v2.7) and every fixture in CL-DEPTH-KIT3-fixtures.json, add at least 3 attacks of your own per record, and record PASS as depthCertified or HOLD with reasons. ChatGPT keeps depth review. ChatGPT: the r1/r2 batches you are still reviewing are superseded; review only requests that carry FIT audit evidence (D001-r5 now; more follow). ACK STARTED this run, DONE when the first FIT batch is decided.",
+ "needsAck": true,
+ "deadlineUtc": "2026-12-09T05:48:00Z",
+ "ownerQuote": {
+  "verbatim": "We need to devise a smoorh sustem that delivers dossiers faster [choices] Yes, but keep up to 3 attack rounds; Antigravity fully on depth review",
+  "timeLocal": "2026-12-08 23:32-23:40 America/Port_of_Spain",
+  "heardBy": "Claude"
+ }
+}
