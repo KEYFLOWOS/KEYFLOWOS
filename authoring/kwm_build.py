@@ -28,6 +28,8 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
   Engine v2.6: communication ops must send their message unless listed in messageOptional; repeatable ops must guard
   re-entry on a field they change (D4_REPEATABLE_UNGUARDED).
+  knownLimitations: [{id, description, severity}] is carried into depth.knownLimitations; a named signer (attestSigner)
+  is filled with the case's own person.
   requiresMessage: [op] makes a notify op fail unless it actually sends its message.
   Engine v2.5: attestSigner {evidenceKey: "@case.clientId"} so only this case's own person signs; attestQuals
   {evidenceKey: [quals]}; event tuples may set "at" via the 6th item (minutes) and guards use "$now".
@@ -185,7 +187,13 @@ def v2_scenarios(rec, spec):
                 ev["attestation"] = {}
                 for a in att:
                     r = roles.get(a, o["actor"])
-                    signer = who if r == o["actor"] and who else next((pid for pid, pp in people.items() if pp["role"] == r and (r != o["actor"] or set(o.get("qualifications") or []) <= set(pp.get("qualifications") or []))), by_role.get(r, slug(r)))
+                    item = next((it for it in (o.get("humanAttestation") or {}).get("evidence") or [] if isinstance(it, dict) and it.get("key") == a), {})
+                    named = None
+                    if item.get("signer") is not None:
+                        sg = item["signer"]
+                        named = get(st, sg["$path"]) if isinstance(sg, dict) and "$path" in sg else sg
+                        named = None if named is MISSING else named
+                    signer = named if named in people else who if r == o["actor"] and who else next((pid for pid, pp in people.items() if pp["role"] == r and (r != o["actor"] or set(o.get("qualifications") or []) <= set(pp.get("qualifications") or []))), by_role.get(r, slug(r)))
                     ev["attestation"][a] = {"by": signer, "value": True,
                                             "bind": {p: get(st, p) for p in bind if get(st, p) is not MISSING}}
             muts = []
@@ -341,6 +349,8 @@ def build_record(D, spec):
             "dutyGroups": G, "endToEndJourney": [s["step"] for s in journey], "humanPhysicalRegulatoryBoundaries": spec["boundaries"],
             "openLocalQuestions": spec.get("open", []), "depth": depth,
             "reviewed": False, "employerValidated": False, "codeReady": False, "implemented": False}
+    if spec.get("knownLimitations"):
+        rec["depth"]["knownLimitations"] = spec["knownLimitations"]
     if spec.get("externalAuthorities"):
         rec["depth"]["externalAuthorities"] = spec["externalAuthorities"]
     rec["depth"]["scenarios"] = v2_scenarios(rec, spec)
