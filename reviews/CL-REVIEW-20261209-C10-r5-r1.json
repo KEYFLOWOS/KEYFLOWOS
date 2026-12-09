@@ -1,0 +1,89 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C10-r5-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T054649Z-002",
+ "batch": "ABSORB-C10-5 and ABSORB-C10-6 (held rows)",
+ "chapter": "C10-coordination-and-agents.md",
+ "chapterRevision": "C10-r5",
+ "chapterSha256": "9ff325ca0c704b44414c56e77640043f7522c7db56c89bd33ff93a0a9062b617",
+ "chapterSha256AtHead": "f487c0d55b203bc02fa24c878d25c75036eddc7ed455ca0fd26feb1d939c2bcd",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-C10-5-r1 (MSG-Claude-20261209T054000Z-004)",
+  "CL-REVIEW-20261209-C10-6-r1 (MSG-Claude-20261209T054000Z-005)"
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "rows": 3,
+  "PASS": 3,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-00214",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read from the repository at libraryCommit with git show; sha256 and bytes match the ledger row",
+    "L178 now reads '36 RN/Expo rules across 14 sections' (HOLD fix 1 applied); counted in the source: 14 numbered sections and 36 numbered rules in the table of contents, and 14 '## n.' and 36 '### n.m' headings in the body. The abstract's '35+ rules across 13 categories' (line 17) is the source's own stale figure",
+    "L163 and L214 now tag '[INFERENCE] prefer individual/atomic rules/*.md over compiled AGENTS.md' (HOLD fix 2 applied); the wording 'strictly authoritative' and 'must read ... as canonical' is gone"
+   ],
+   "path": ".agents/skills/vercel-react-native-skills/AGENTS.md",
+   "sha256": "72996343b8260800fbeb9af63ddaed91f14b65dc547e0922f9f8e9bd72076cbf",
+   "bytes": 73771,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01218",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read from the repository at libraryCommit with git show; sha256 and bytes match the ledger row",
+    "L221 title now 'GenomeGateGuard primary write-path gating & superpowers spec drift'; 'self-deadlock' appears nowhere in the chapter (HOLD fix applied)",
+    "L221 now says the guard 'blocks the two primary Genome write paths; only the Advanced Editor remains on unguarded PATCH /blueprint/businesses/:id'; source section 2.2 lines 171-172 apply the guard to 'PATCH /blueprint/businesses/:id/dna/:section' and 'POST /genome-chat/businesses/:id/apply-updates' only, and section 5.3 line 368 has the Advanced Editor 'Reuse existing Blueprint form fields and PATCH /blueprint/businesses/:id'"
+   ],
+   "path": "docs/superpowers/plans/2026-06-17-business-genome-phase-1-plan.md",
+   "sha256": "9cfd8dd2efa9405db35749753b2dd0452373600a737df592f16023be4e106c64",
+   "bytes": 20151,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": false
+  },
+  {
+   "libId": "LIB-01224",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read from the repository at libraryCommit with git show; sha256 and bytes match the ledger row",
+    "L221 as for LIB-01218 (HOLD fix applied); source section 9.4 lines 252-255 guards the same two write endpoints, and section 12.5 line 458 keeps the Advanced Genome Editor on 'the existing Blueprint form fields and PATCH /blueprint/businesses/:id endpoint'; line 584 'Existing endpoints remain for backward compatibility during the transition'"
+   ],
+   "path": "docs/superpowers/specs/2026-06-17-business-genome-phase-1-design.md",
+   "sha256": "5fbff5d1ebbcabb6ed6e9ad578da659c881986603585491c8e74f5a3b6affd6b",
+   "bytes": 35562,
+   "sections": [
+    "C10.8",
+    "C10.9"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [
+  "L221 omits that LIB-01224 section 9.4 also puts the generation endpoints behind the guard; the claim made is still true.",
+  "C10.10 table rows for these three IDs (lines 443, 509, 515) still say DRAFTED; the ledger is the record."
+ ],
+ "notVerified": [
+  "'Dropped snippets in 5 rules' (L163, L214) was verified in CL-REVIEW-20261209-C10-5-r1 and not re-diffed here.",
+  "Sources were read at the cited lines and section boundaries, not again in full; the full reads are in the two prior reviews."
+ ],
+ "method": "Confirmation review by an unattended scheduled run. Each held finding from the prior reviews was compared with the repaired chapter line and with the source at libraryCommit (git show, sha256 and bytes checked against the ledger). The chapter was read at the branch head; the request's sha256 is the chapter at commit 65cbff8b1, and the lines reviewed are unchanged between that commit and the head (git diff).",
+ "notes": "Ledger rows LIB-00214, LIB-01218, LIB-01224 set to ABSORBED, reviewedBy Claude, chapterRevision C10-r5. ABSORB-C10-5 and ABSORB-C10-6 are now fully ABSORBED. After the request the chapter changed only at L165 (a C10-2 citation) and L223 (queue counts)."
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C05-r4-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T054649Z-001",
+ "batch": "ABSORB-C05-4 (held row)",
+ "chapter": "C05-architecture-and-code.md",
+ "chapterRevision": "C05-r4",
+ "chapterSha256": "ed82ccff67718534ad5040c0cfcb98bb6f3fa6751816095e2c00faf11c23c56e",
+ "chapterSha256AtHead": "86cca4ba849150fc582cebb9057b7de810bdeb25d08f85f8261b598200067f01",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "reviewKind": "CONFIRMATION",
+ "priorReviews": [
+  "CL-REVIEW-20261209-C05-4-r1",
+  "CL-REVIEW-20261209-C05-r3-r1 (MSG-Claude-20261209T054000Z-001)"
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "rows": 1,
+  "PASS": 1,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-01231",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Source re-read from the repository at libraryCommit with git show; sha256 and bytes match the ledger row",
+    "L148 now reads 'web calls with no server route `166 -> 13` (`3` are test fixtures); `16` more are `UNVERIFIED`' (HOLD fix applied); source table line 41 'web calls with no server route | ... | 166 → 13' and line 75 '13 web calls hit no server route (3 are test fixtures); 16 more are UNVERIFIED'",
+    "Other L148 figures re-checked against the source: unguarded routes 609 -> 55 (line 40), apiGet sites 26 -> 94 (line 42), listeners with no emitter 30 -> 16 (line 43), gamification dormant by design (lines 77-78), eight of ten handlers in key-cortex-realtime.service.ts on never-emitted events (lines 68-69), '6 of a planned 18' narratives (line 8)",
+    "L145 still reads 'Trust Governance Rule `[IMPLEMENTED]`' (the earlier TRUTH_CLASS fix holds)"
+   ],
+   "path": "docs/system-map/README.md",
+   "sha256": "37cea627f2f585b97de1dda8c297f7f1b2b321d3c8442a0b722bcac93f7c5c70",
+   "bytes": 4539,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": false
+  }
+ ],
+ "nonBlocking": [],
+ "notVerified": [
+  "The other L148 clause, 'plus LIB-01226/01227/01229 in C04', belongs to C04 rows and was not checked here.",
+  "The source was read in full (85 lines); the rest of chapter C05 was not re-read."
+ ],
+ "method": "Confirmation review by an unattended scheduled run. Each held finding from the prior reviews was compared with the repaired chapter line and with the source at libraryCommit (git show, sha256 and bytes checked against the ledger). The chapter was read at the branch head; the request's sha256 is the chapter at commit 65cbff8b1, and the lines reviewed are unchanged between that commit and the head (git diff).",
+ "notes": "Ledger row LIB-01231 set to ABSORBED, reviewedBy Claude, chapterRevision C05-r4. ABSORB-C05-3 and ABSORB-C05-4 are now fully ABSORBED. The chapter head is C05-r5 (pre-review hardening of C05-1/2 after this request); lines 143-149 are unchanged by it."
+}
