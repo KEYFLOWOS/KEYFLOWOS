@@ -1,0 +1,588 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-11-12-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-11",
+  "ABSORB-C06-12"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "chapterSha256InRequest": "94003ec931435609f625debf46be7b2a8d24c6fc2c5a7eb9e7a12ba1cf22ad5b",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 12,
+  "PASS": 8,
+  "HOLD": 4
+ },
+ "rows": [
+  {
+   "libId": "LIB-01174",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 231,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      502
+     ],
+     "code": "WORDING",
+     "chapterText": "GenAI global convergence, validation, RD-03, OTel/Langfuse, and Book×GenAI kernels.",
+     "sourceText": "L1: '# Worker A (GenAI / Book x GenAI / RD-03 / kernels): research recommendations vs origin/main 2c4e4bf2'; L9: 'SFS = kernels/STRUCTURE-FUNCTION-STORAGE-OPTIMIZATION-KERNEL-RND.md; KNG = kernels/KNOWING-GRAVITY-NEGATIVE-SPACE-KERNEL-RND.md.'",
+     "fix": "GenAI global convergence, validation, RD-03, OTel/Langfuse, Book×GenAI, and kernels. (Book x GenAI and kernels are two separate source groups; the kernels are not Book×GenAI kernels.)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      501
+     ],
+     "code": "WORDING",
+     "chapterText": "Four parallel read-only worker audit dossiers (`LIB-01174`–`01177`) verify each source against `origin/main@2c4e4bf2`",
+     "sourceText": "L1: 'research recommendations vs origin/main 2c4e4bf2'; L229: 'Read in part (headings + recommendation/gap sections): GENAI-RD-MASTER-CONTINUATION.md (151-500, 632-704)'; L230: 'Headings only / not read: MASTER-CONTINUATION Layers 1-3 (17-150) and method (273-299)' ... 'Issue #153 comments not read (cited by id from MC).'",
+     "fix": "Four worker notes files check each research recommendation's status against `origin/main@2c4e4bf2` (some sources read in part or by heading only, per each file's read log). Note: this file does not itself say 'four', 'parallel' or 'read-only'; it only identifies itself as 'Worker A'."
+    }
+   ],
+   "checked": [
+    "Ch. L67 register '`LIB-01174` `.../worker-notes/notes-A-genai.md`' -> src L1 '# Worker A (GenAI / Book x GenAI / RD-03 / kernels): research recommendations vs origin/main 2c4e4bf2'. OK (file identity consistent; the source does not state its own path or byte size, so path/bytes not verifiable from the source text).",
+    "Ch. L499 'baseline `origin/main@2c4e4bf2`' -> src L1 'research recommendations vs origin/main 2c4e4bf2'. OK",
+    "Ch. L499 '`plan-3e.json` 234 packets' -> src L10 'Plan = scratchpad plan-3e.json.' and L12 'almost none of the GenAI architecture recommendations are in the 234-packet plan'. OK",
+    "Ch. L499 'D-261/D-262' -> not mentioned anywhere in this source (decision ids present are only L199 'Not re-derived here (D-257)', L72 'D-103', L78 'D-27', L140 'D-222/D-241', L73 'D-15'). Not contradicted; unsupported by this file (supported by LIB-01175 L145).",
+    "Ch. L501 'worker audit dossiers ... against `origin/main@2c4e4bf2`' -> src L1 '# Worker A ... research recommendations vs origin/main 2c4e4bf2' and e.g. L19 'status: a — apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts:1884'. OK (see WORDING finding on 'verify each source').",
+    "Ch. L501 'read-only' -> no words 'read only' in this source; consistent with L231 'Code read: langfuse.service.ts; ...' (reads/greps only). Not contradicted.",
+    "Ch. L502 'GenAI global convergence' -> src L4 'GC = GENAI-RD-GLOBAL-CONVERGENCE.md'. OK",
+    "Ch. L502 'validation' -> src L4 'CV = GENAI-RD-CONVERGENCE-VALIDATION-AND-PACKET-DERIVATION.md'. OK",
+    "Ch. L502 'RD-03' -> src L8 'BP = RD-03-LAYER-3-BACKWARD-PRESSURE-TEST.md; PD = RD-03-LAYER-3-IMPLEMENTATION-PROOF-DESIGN.md; OA = RD-03-LAYER-3-ORCHESTRATION-CONVERGENCE-AUDIT.md;'. OK",
+    "Ch. L502 'OTel/Langfuse' -> src L5 'OT = GENAI-RD-OTEL-LANGFUSE-PACKET-DERIVATION.md;'. OK",
+    "Ch. L502 'Book×GenAI kernels' -> src L6 'BR = BOOK-GENAI-IMPLEMENTATION-READINESS.md; BS = BOOK-GENAI-CURRENT-STATE.md' and L9 'SFS = kernels/STRUCTURE-FUNCTION-STORAGE-OPTIMIZATION-KERNEL-RND.md'. OK in substance (wording nit recorded).",
+    "Ch. L505 '[HISTORICAL] (LIB-01174–01177)' -> src L1 'vs origin/main 2c4e4bf2' and L36 'has PASSED as of 2026-11-22' (a dated snapshot of findings, no decisions recorded). OK",
+    "Ch. L505 'GitHub Issue `#153`' (said of LIB-01177) -> src L10 'Issue #153 is the durable ledger for these (comment ids listed in MC:632-666' and L230 'Issue #153 comments not read (cited by id from MC).'. Consistent; the '94 comments, 2026-10-05..17' figures are not stated in this source and are not verifiable here."
+   ]
+  },
+  {
+   "libId": "LIB-01175",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 202,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      501
+     ],
+     "code": "WORDING",
+     "chapterText": "Four parallel read-only worker audit dossiers (`LIB-01174`–`01177`) verify each source against `origin/main@2c4e4bf2`",
+     "sourceText": "L3: 'Worker B. Repo /home/user/KEYFLOWOS at origin/main 2c4e4bf2, read only. Plan: scratchpad plan-3e.json.'; L8-9: 'The recommendations below are the concrete changes they *propose*.'; L199: 'Read in part (headings + recommendation/candidate/status sections): FIG/CURRENT-STATE.md (95-260, 436-483)'; L200: 'Headings only: TR/DEVELOPMENT-SPEED-TRACE-004B, -004C, -004D'",
+     "fix": "Four read-only worker notes files check each proposed recommendation's status against `origin/main@2c4e4bf2` (several sources read in part or by heading only, per the read log). 'Four' and 'parallel' are not stated in this file; it only says 'Worker B'."
+    }
+   ],
+   "checked": [
+    "Ch. L68 register '`LIB-01175` `.../worker-notes/notes-B-books-genome.md`' -> src L1 '# Notes B: books (dossiers), syntheses, fictional-intelligence genome, traces, mined sources'. OK (path/bytes not stated in the source).",
+    "Ch. L499 'D-261/D-262' -> src L145 'D-261/D-262 (this exercise) is itself the disposition step.'. OK",
+    "Ch. L499 'baseline `origin/main@2c4e4bf2`' -> src L3 'Repo /home/user/KEYFLOWOS at origin/main 2c4e4bf2, read only.' and L202 'Code checked at 2c4e4bf2 with git grep (citations inline).'. OK",
+    "Ch. L499 '`plan-3e.json`' -> src L3 'Plan: scratchpad plan-3e.json.' and L202 'Plan checked by keyword search over plan-3e.json'. OK. The count '234 packets' is not stated in this source (not contradicted; supported by LIB-01174 L12).",
+    "Ch. L501 'read-only worker' -> src L3 'Worker B. Repo /home/user/KEYFLOWOS at origin/main 2c4e4bf2, read only.'. OK",
+    "Ch. L501 'against `origin/main@2c4e4bf2`' -> src L202 'Code checked at 2c4e4bf2 with git grep (citations inline).'. OK",
+    "Ch. L503 'Book dossiers, syntheses, fictional-intelligence genome, traces, and mined sources.' -> src L1 '# Notes B: books (dossiers), syntheses, fictional-intelligence genome, traces, mined sources'. OK",
+    "Ch. L505 '[HISTORICAL] (LIB-01174–01177)' -> src L8 'Every dossier ends \"No production change is authorized by this dossier\"; every genome file is RESEARCH_ONLY.' and L3 'at origin/main 2c4e4bf2, read only' (dated read-only snapshot; nothing presented as decided). OK"
+   ]
+  },
+  {
+   "libId": "LIB-01176",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 410,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      501
+     ],
+     "code": "WORDING",
+     "chapterText": "verify each source against `origin/main@2c4e4bf2`",
+     "sourceText": "L3: 'Base: origin/main 2c4e4bf2. All statuses verified with git grep at that head; plan = plan-3e.json.' ; L362: '(R26 Google/Microsoft PKCE, R35, R40, R50, R51, R53, R54 not re-verified in this pass.)'",
+     "fix": "verify the code status of each extracted recommendation against `origin/main@2c4e4bf2` (a few items are marked not re-verified)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      499,
+      501
+     ],
+     "code": "WORDING",
+     "chapterText": "D-261/D-262 ... `plan-3e.json` 234 packets ... Four parallel read-only worker audit dossiers",
+     "sourceText": "L3: 'Base: origin/main 2c4e4bf2. All statuses verified with git grep at that head; plan = plan-3e.json.' (this file does not contain 'D-261', 'D-262', '234', 'four', 'parallel' or 'read-only'; L1 only says 'Worker C notes')",
+     "fix": "No change required on this source's account; these group attributes must be supported by LIB-01171..01173/01177 (234 and READ ONLY are in LIB-01177 L4)."
+    }
+   ],
+   "checked": [
+    "Ch. L69 register '`LIB-01176` ... worker-notes/notes-C-neuro-arch.md' -> src L1 '# Worker C notes — neuro atlas, architecture/*, KEY research docs, kernels'. OK (title matches; repo path itself is not stated inside the file)",
+    "Ch. L499 'baseline `origin/main@2c4e4bf2`' -> src L3 'Base: origin/main 2c4e4bf2.'. OK",
+    "Ch. L499 '`plan-3e.json`' -> src L3 'plan = plan-3e.json.'. OK (the count 234 is not in this file)",
+    "Ch. L501 'verify ... against `origin/main@2c4e4bf2`' -> src L3 'All statuses verified with git grep at that head'. OK (wording nit recorded)",
+    "Ch. L504 'Neuro-Atlas' -> src L7 '## A. Neuroscience atlas (docs/neuro-atlas-code-mapping.md)'. OK",
+    "Ch. L504 '`architecture/*`' -> src L236 '## D. architecture/target-architecture.md, migration-plan.md, architecture-risks.md (R1-R13 structural)'. OK",
+    "Ch. L504 'KEY research docs' -> src L125 '## B. KEY cognitive convergence research (docs/intelligence KEY-COGNITIVE-*)'. OK",
+    "Ch. L504 'kernel dossiers' -> src L408 'kernels 001-003, 005-012 section U (target-state)' and L400 'Kernel dossier schema, finding lifecycle, recommendation discipline — 12-KERNEL-PROGRAMME.md:585-700'. OK",
+    "Ch. L505 tag '[HISTORICAL]' (LIB-01174–01177) -> src L3 'Base: origin/main 2c4e4bf2. All statuses verified with git grep at that head' (a dated point-in-time note). OK"
+   ]
+  },
+  {
+   "libId": "LIB-01177",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 396,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      505
+     ],
+     "code": "WORDING",
+     "chapterText": "GitHub Issue `#153` (`94` comments, 2026-10-05..17) and research issues/PRs across Layers 1–10.",
+     "sourceText": "L3: 'Worker area: GitHub issue #153 (94 comments, all from SaCH-PRO, 2026-10-05 to 2026-10-17) and research-related issues/PRs.' ; L10: 'L4 conv = 6008318382; L5 conv = 6008343664; L6 conv = 6008383152; L7 conv = 6008603830; L8 conv = 6009218421; L9 conv = 6009649322;'",
+     "fix": "GitHub Issue `#153` (`94` comments, 2026-10-05..17, Layer 1–10 convergence comments) and other research-related issues/PRs. (Layers 1–10 are the structure of the #153 comments, not of the other issues/PRs.)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      501
+     ],
+     "code": "WORDING",
+     "chapterText": "verify each source against `origin/main@2c4e4bf2`",
+     "sourceText": "L396: '- Code: verified each status with git grep / sed at 2c4e4bf2 as cited above.' ; L189: '- status: c (not fully verified) — webhook verification is per provider'",
+     "fix": "verify the code status of each extracted recommendation against `origin/main@2c4e4bf2` (some items flagged not fully verified)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      499
+     ],
+     "code": "WORDING",
+     "chapterText": "D-261/D-262",
+     "sourceText": "L4: 'Code checked at origin/main 2c4e4bf2. Plan = scratchpad plan-3e.json (234 packets). READ ONLY; nothing posted.' (file contains no 'D-261' or 'D-262'; its decision ids are D-22, D-141, D-149, D-222, D-257)",
+     "fix": "No change required on this source's account; D-261/D-262 must be supported by LIB-01171..01173."
+    }
+   ],
+   "checked": [
+    "Ch. L70 register '`LIB-01177` ... worker-notes/notes-D-github.md' -> src L1 '# Notes D: research recommendations from GitHub (issue #153 + other research issues/PRs)'. OK (repo path itself is not stated inside the file)",
+    "Ch. L499 'baseline `origin/main@2c4e4bf2`' -> src L4 'Code checked at origin/main 2c4e4bf2.'. OK",
+    "Ch. L499 '`plan-3e.json` 234 packets' -> src L4 'Plan = scratchpad plan-3e.json (234 packets).'. OK",
+    "Ch. L501 'read-only worker audit dossiers' -> src L4 'READ ONLY; nothing posted.'. OK",
+    "Ch. L501 'verify ... against `origin/main@2c4e4bf2`' -> src L396 '- Code: verified each status with git grep / sed at 2c4e4bf2 as cited above.'. OK (wording nit recorded)",
+    "Ch. L505 'GitHub Issue `#153` (`94` comments' -> src L3 'GitHub issue #153 (94 comments, all from SaCH-PRO, 2026-10-05 to 2026-10-17)'; also L356 '(body + all 94 comments)'. OK",
+    "Ch. L505 '2026-10-05..17' -> src L3 '2026-10-05 to 2026-10-17'. OK",
+    "Ch. L505 'research issues/PRs' -> src L3 'and research-related issues/PRs.' and L354 '## Research issues / PRs examined (number, title, state)'. OK",
+    "Ch. L505 'Layers 1–10' -> src L9 'L1 conv pt2 = issue#153 comment 6006031473 2026-10-06; L2 conv pt2 = 6006549000', L13 'Pydantic AI/Layer-3 holding 6007335935', L10 'L4 conv = 6008318382; L5 conv = 6008343664; L6 conv = 6008383152; L7 conv = 6008603830; L8 conv = 6009218421; L9 conv = 6009649322;', L11 'L10 conv = 6010007429 (all 2026-10-06)'. OK (all ten layers present; recounted by listing L1..L10)",
+    "Ch. L505 tag '[HISTORICAL]' -> src L4 'Code checked at origin/main 2c4e4bf2.' (dated point-in-time note; L217 'today 2026-11-22'). OK"
+   ]
+  },
+  {
+   "libId": "LIB-01178",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 187,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      508
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "Audit B established the common workforce counting method (`40–46%` replacement ceiling; `0/72` proposed packets ready as written before D-398 R&D), Arena 1 (social media baseline, first), and Arena 2 (verticals without patient health data, second).",
+     "sourceText": "L3-4: 'under three owner directives: D-405 (master timeline), D-406 (workforce census) and D-407 (priority arenas)' ; L102: '## 6. Arena 1: social media baseline (D-407, first)' ; L104-105: 'It conflicts with D-263 and D-403 until the owner rules (`OQ-A1-R0` and the five questions with it).' ; L146: '## 7. Arena 2: verticals without patient health data (D-407, second)' ; L29: '| 11 | Arena 1 and Arena 2 plans | Two ordered packet chains with test-first definitions of done | private |'",
+     "fix": "Audit B recomputed the five census slices on one common counting method (full-plan headline about `40–46%`, an estimate; `0/72` audit-B packets ready to enter the plan as written). Separately, under owner directive D-407 the index lists two proposed, unadmitted arena plans: Arena 1 (social media baseline, first) and Arena 2 (verticals without patient health data, second)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      508
+     ],
+     "code": "WORDING",
+     "chapterText": "`40–46%` replacement ceiling",
+     "sourceText": "L70: 'On one method the full-plan headline is about 40 to 46 percent, not the 49 to 53 percent the slices first reported.' ; L13: '- **The percentages are estimates by a stated method, not measurements.**' ; L60: 'Corrected figures with the full plan built (not today's product):' (table L64-68 ranges 39.1% to 47.6%)",
+     "fix": "about `40–46%` estimated share of work replaced with the full plan built (an estimate, not a measurement)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      508
+     ],
+     "code": "WORDING",
+     "chapterText": "`0/72` proposed packets ready as written before D-398 R&D",
+     "sourceText": "L80-81: 'None of the 72 packets of / audit B is ready to enter the plan as written.' ; L9: 'A proposed packet enters the plan only through a reviewed docs wave, after R&D (D-398), and is released'",
+     "fix": "`0/72` audit-B packets ready to enter the plan as written (the source does not tie this verdict to D-398 R&D; D-398 is the general admission precondition at L9)"
+    }
+   ],
+   "checked": [
+    "Ch. L71 register / L507 '`docs/reconstruction/research/RESEARCH-2026-12-04.md`' -> src L1 '# Research of 2026-12-04: index'. OK (repo path itself is not stated inside the file)",
+    "Ch. L507 'D-405/D-406/D-407' -> src L4 'D-405 (master timeline), D-406 (workforce census) and D-407 (priority arenas), in `BUILD-MAP-001.md` section (g).'. OK",
+    "Ch. L508 'Public index of Claude-lane research' -> src L3 'This file is the public index of the research the Claude lane did on 2026-12-04 under three owner directives:'. OK",
+    "Ch. L508 '`11` proposed, unadmitted packet sets' -> src L87-97 rows MKT, OPS, CLIN, FS, RHW, PS, KFO, XF, ALB, A1, A2, each 'proposed, not admitted' (recounted: 11 table rows; grep count of 'proposed, not admitted' in file = 12 = 11 rows + L8-9 prose). OK",
+    "Ch. L508 quote 'Nothing here is admitted to the plan or released for building' -> src L8 '- **Nothing here is admitted to the plan or released for building.** Every packet set below is \"proposed, not'. OK (verbatim)",
+    "Ch. L508 'Audit B established the common workforce counting method' -> src L45 '## 3. The common counting method (audit B)' and L47 'The five census slices counted replacement in four different ways. Audit B recomputed them on one method:'. OK",
+    "Ch. L508 '`40–46%`' -> src L70 'On one method the full-plan headline is about 40 to 46 percent, not the 49 to 53 percent the slices first reported.'. OK (numbers right; 'ceiling' and dropped 'about' recorded as wording)",
+    "Ch. L508 '`0/72` proposed packets ready as written' -> src L77 '| B: medical, field services, retail and hospitality (packets) | 72 | 0 | 13 | 46 | 7 | 6 | 0 |' and L80-81 'None of the 72 packets of / audit B is ready to enter the plan as written.'. OK (recount 0+13+46+7+6+0=72)",
+    "Ch. L508 'D-398 R&D' -> src L9 'A proposed packet enters the plan only through a reviewed docs wave, after R&D (D-398)'. OK as an id; linkage to the 0/72 verdict recorded as wording",
+    "Ch. L508 'Arena 1 (social media baseline, first)' -> src L102 '## 6. Arena 1: social media baseline (D-407, first)'. OK as description; attribution to Audit B is the blocking finding",
+    "Ch. L508 'Arena 2 (verticals without patient health data, second)' -> src L146 '## 7. Arena 2: verticals without patient health data (D-407, second)'. OK as description; attribution to Audit B is the blocking finding",
+    "Ch. L508 tags '[HISTORICAL] / [OPEN]' -> src L184-185 'Each is in the owner queue, restrictive until ruled (no / change, nothing admitted or released)'. OK",
+    "Ch. L509-511 (blank, '---', blank up to heading L512) carry no claims about LIB-01178. OK"
+   ]
+  },
+  {
+   "libId": "LIB-01179",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 31,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      514
+     ],
+     "code": "WORDING",
+     "chapterText": "repo owner ruling D-398",
+     "sourceText": "L1: '# The gap R&D loop (D-398)'",
+     "fix": "`LIB-01179`, D-398 (the source gives the id only; it does not say who ruled it)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      515
+     ],
+     "code": "WORDING",
+     "chapterText": "passes a clustered read-only R&D loop (... second reader verification) before `next.mjs` exposes a build packet",
+     "sourceText": "L29-31: '`scripts/agent-memory/next.mjs` does not offer a follow-up for building until its R&D is done, and lists the clusters that still need R&D. Each record is reviewed like a packet: a second reader checks the evidence and the recommendation before the packets it proposes enter the plan.'",
+     "fix": "...passes a clustered R&D loop before anyone builds a fix; `next.mjs` does not offer a follow-up for building until its R&D is `done`, and a second reader checks each record before its packets enter the plan. (The word 'read-only' is not in this source; the second-reader check gates plan entry, the `done` state gates next.mjs.)"
+    }
+   ],
+   "checked": [
+    "Ch. L72 '`LIB-01179` `docs/reconstruction/rnd/README.md`' -> src L1 '# The gap R&D loop (D-398)' and L9 'One record per cluster: `RND-<cluster>.md` in this folder.' OK (path itself is not stated inside the file)",
+    "Ch. L515 'every review finding, Phase 1 partial, journey failure, or follow-up row' -> src L3 'Every issue or gap found (a review finding, a phase 1 partial, a journey failure, a follow-up row) passes this loop'. OK",
+    "Ch. L515 'clustered' -> src L8 'Gaps are worked in clusters (the `rnd.cluster` field of each follow-up in `WORK-LEDGER.json`)'. OK",
+    "Ch. L515 'evidence against `origin/main`' -> src L13 '**Evidence.** What is wrong, reproduced or traced on main (file:line, test, request), and who it affects.' OK",
+    "Ch. L515 'root cause' -> src L14 '**Root cause.** Why the code is this way, and which process let it through'. OK",
+    "Ch. L515 'prior art' -> src L16 '**Prior art inside the repo.**' and L18 '**Prior art outside the repo.**'. OK",
+    "Ch. L515 'options, recommendation' -> src L20 '**Options.** Two or three ways forward with their costs and risks.' and L21 '**Recommendation.** One option, as a packet'. OK",
+    "Ch. L515 'failing RED test + class-level prevention guard' -> src L21 'the RED test that fails on main, the GREEN condition' and L23 '**Guard.** The check (census, lint rule, spec, ledger) that stops this class of gap coming back.' OK",
+    "Ch. L515 'second reader verification' -> src L30-31 'a second reader checks the evidence and the recommendation before the packets it proposes enter the plan'. OK",
+    "Ch. L515 'before `next.mjs` exposes a build packet' -> src L29-30 '`scripts/agent-memory/next.mjs` does not offer a follow-up for building until its R&D is done'. OK",
+    "Ch. L515 'Mandates ... before' -> src L3-4 'passes this loop before anyone builds a fix'. OK",
+    "Ch. L514 'D-398' -> src L1 '# The gap R&D loop (D-398)'. OK"
+   ]
+  },
+  {
+   "libId": "LIB-01180",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 505,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      518
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "(including `SEC-GJ-2` and `37` open `revenue:read` census rows)",
+     "sourceText": "The id 'SEC-GJ-2' appears nowhere in the 505 lines (searched for 'SEC-GJ': 0 matches). The review ids the source does name are L48 'The web review SOM-1 shows two screens still read these routes', L76 'The web review SOM-2 saw the Profit panel fetch the margin read for a withheld member' and L119 '(review IWR-D1)'.",
+     "fix": "(including three P0 leaks - marketplace order routes `FU-L-068`, money reads with no money scope `FU-L-069`, purchase-order routes `FU-L-042` - and `37` open `revenue:read` read-census rows)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      518
+     ],
+     "code": "WORDING",
+     "chapterText": "recommending a deterministic money-sight census guard rather than ad-hoc data-layer patches",
+     "sourceText": "L421: '1. **Status quo plus census (recommended).** Projections stay explicit and close to the data that needs them; the census makes every money-bearing route accountable.' L427-429: '3. **Data-layer filter.** A Prisma client extension that nulls money fields for the request's reader ... would silently corrupt those computations. Rejected.'",
+     "fix": "recommending a money-sight census guard (`GUARD-MONEY-SIGHT-CENSUS`) with explicit per-route projections, and rejecting a general data-layer filter. ('deterministic' is not in the source; the rejected option is one general Prisma filter, not ad-hoc patches.)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      518
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "`[HISTORICAL]` / `[OPEN]`",
+     "sourceText": "L469: 'Reviewer verdict: REVISE (small), 2026-12-02. Corrections made in place:' and L405: '130 is a first, unreproduced estimate, not a count of confirmed leaks and not a bound'",
+     "fix": "Optional: note the second reader verdict REVISE (small), corrections made in place, and that the record proposes 13 packets (3 P0)."
+    }
+   ],
+   "checked": [
+    "Ch. L73 '`LIB-01180` `docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md`' -> src L1 '# RND-A-ACCESS-SIGHT: who may see money, and what each route answers (gap R&D record, D-398)'. OK",
+    "Ch. L518 '15 follow-ups' -> src L3-4 'Cluster: `RND-A-ACCESS-SIGHT`, 15 follow-ups (three P0): FU-L-008, -020, -031, -041, -042, -043, -054, -055, -057, -060, -066, -068, -069, -070, -072.' Recounted the listed ids by hand: 15. OK",
+    "Ch. L518 '3 P0' -> src L3 '(three P0)'; recounted from headings L36 '### FU-L-068 (P0)', L70 '### FU-L-069 (P0)', L111 '### FU-L-042 (P0)' and packet table rows 1-3 (L304-306) marked 'P0': 3. OK",
+    "Ch. L518 '`dd6fdb05a`' -> src L5 'Evidence base: origin/main `dd6fdb05a`.' OK",
+    "Ch. L518 '`37` open `revenue:read` census rows' -> src L29-30 '37 rows on main already say \"follow-up: `revenue:read`\" and have no packet' and L77-78 'lists **37 membership-only GET rows whose own reason says \"follow-up: `revenue:read`\"**'. Recounted L78-82: 10+9+3+2+5+1+1+2+4 = 37. OK",
+    "Ch. L518 'Audits money-sight leaks across REST and projections' -> src L19-20 'Route-level scope and field-level sight are two different questions, and the repository only has a systematic answer to the first.' and L26 'Those projections exist ... the sibling route on another controller that serves the same rows was missed every time'. OK",
+    "Ch. L518 'recommending a ... money-sight census guard' -> src L31-32 'One general guard, a money-sight census that knows which fields are money from the schema, stops the class.' and L310 '| 7 | `GUARD-MONEY-SIGHT-CENSUS` | P1'. OK",
+    "Ch. L518 'rather than ... data-layer' -> src L419 '## 4. Options for the general mechanism (why a census and not a data-layer filter)' and L429 'Rejected.' OK in substance (wording finding above)",
+    "Ch. L517 'read-only' -> src L15 '- Nothing in product code was changed for this record.' OK",
+    "Ch. L517 '2026-12-02..04' -> src L469 'Reviewer verdict: REVISE (small), 2026-12-02.' and L489 '### Cross-record reconciliation (2026-12-02)'. OK",
+    "Ch. L518 '[OPEN]' -> src L431 '## 5. Owner questions' and L438 '**OQ-RND-A-02 (census triage, not blocking a P0).**'; packets are proposed, not built. OK"
+   ]
+  },
+  {
+   "libId": "LIB-01181",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 656,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      519
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "proves Wave M202 edited dead components while live screens stayed unpatched",
+     "sourceText": "L68-70: 'so half of FU-L-048's stated scope is not a user-facing fix. M202 also edits the dead `invoices-panel.tsx` (through DECIMALS-WEB). The live half of FU-L-048, the AR queue in `financial-flow/page.tsx`, is real.' L122 (O3, live): 'Fixed in M202 (FU-REMINDER-HONESTY-WEB, `:250-261`)'. L213: 'FU-L-048 (in M202) fixes money-action-cards and the AR queue. Only the AR queue is a user-facing fix'",
+     "fix": "finds that Wave M202 (PR #409) also edited two dead components (`money-action-cards.tsx`, `invoices-panel.tsx`), so half of FU-L-048's scope is not a user-facing fix (its live half, the AR queue, is real), while other live gaps (composer \"Reminder sent\", Action Queue \"Reminder queued\", \"Quote deleted\", \"Invoice created and sent!\") remain open"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      519
+     ],
+     "code": "WORDING",
+     "chapterText": "`~297` dead files out of `1,463` web files",
+     "sourceText": "L41-43: 'reaches 1,168 of the 1,463 non-test web files. About 297 are reached by no route.' L596-597: 'It scanned 1,463 non-test files out of 2,032 (569 are tests, which no route reaches).'",
+     "fix": "`~297` files reached by no route out of `1,463` non-test web files (`apps/web/src`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      519
+     ],
+     "code": "WORDING",
+     "chapterText": "`~297` dead files out of `1,463`",
+     "sourceText": "L600: 'a binding-aware walk (1,168 reached, 297 not)' (recount: 1,463 - 1,168 = 295, so the source's own figures differ by 2; the chapter's '~297' reproduces the source's stated 'About 297' and is not a chapter error)",
+     "fix": "none needed in the chapter; keep '~297' (source says 'About 297'); the 295/297 gap is internal to the source"
+    }
+   ],
+   "checked": [
+    "Ch. L75 register 'LIB-01181 docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md' -> src L1 '# RND-B-TRUTHFUL-UI: the UI says only what is true'; L3 'Cluster `RND-B-TRUTHFUL-UI`'. OK",
+    "Ch. L517 'read-only R&D cluster records' -> src L3 'Gap R&D record under D-398 (`rnd/README.md`)'; L6 'Read-only: no code was changed.' OK",
+    "Ch. L517 'baseline dd6fdb05a ... 2026-12-02..04' / L519 '`dd6fdb05a`' -> src L3-4 'Read from `origin/main` at `dd6fdb05a` on 2026-12-02'. OK",
+    "Ch. L519 'M202 `6d04a0751`' -> src L5-6 'wave M202 (`wave/v1-wave-m202` at `6d04a0751`, PR #409), which the second reader also read'. OK",
+    "Ch. L519 '~297 dead files' -> src L42-43 'About 297 are reached by no route.'; L354 'About 297 of the 1,463 non-test web files are reached by no route'; L632-633 'about 297 of 1,463 non-test files are unreachable (not 830 of 2,032)'. OK (see non-blocking notes: 'non-test' dropped; 1,463-1,168=295 inside source)",
+    "Ch. L519 '1,463 web files' -> src L30-31 'the 1,463 non-test `.ts`/`.tsx` files of `apps/web/src`'. OK as a number; 'non-test' omitted (non-blocking)",
+    "Ch. L519 'Wave M202 edited dead components' -> src L65-67 'Wave M202 (PR #409) edits a component nothing renders. `money-action-cards.tsx` is imported by nothing on main and nothing at the M202 head (`6d04a0751`). M202's FU-REMINDER-HONESTY-WEB part edits it (18 lines)'; L69 'M202 also edits the dead `invoices-panel.tsx` (through DECIMALS-WEB)'. OK (two dead files, plural correct)",
+    "Ch. L519 'while live screens stayed unpatched' -> src L69-70 'The live half of FU-L-048, the AR queue in `financial-flow/page.tsx`, is real.'; L122 'Fixed in M202'. NOT OK as worded: M202 did patch a live screen (BLOCKING finding). Other live gaps do remain open: src L71 'The live outcome gaps are wider than the follow-ups name.'",
+    "Ch. L519 '78 T1 false-success UI sites' -> src L32 'T1, answer thrown away, then success said:** 78 sites in 31 files: 67 in 25 files a route reaches, 11 in 6 dead files.'; L175 '**78** in 31 files'; L588 '**78** in 31 files (67 in 25 live files, 11 in 6 dead files)'; L635 'T1 is 78 in 31 files'. Recount: 67+11=78, 25+6=31. OK",
+    "Ch. L519 'driving `TRUTHFUL-UI-CENSUS`' -> src L483 '| 1 | `TRUTHFUL-UI-CENSUS` | gate | S | guard for the class |'. OK (a recommended packet, section 8 'Recommendation', chapter tags it [OPEN])",
+    "Ch. L519 'dead-file deletion packets' -> src L486 '| 4 | `DEAD-FAKE-SUCCESS-DELETE` | web | M |' and '**The one dead-code deletion packet for RND-A, RND-B, RND-C and RND-E.**'. OK (source has one deletion packet; chapter plural reads as census + deletion packets)",
+    "Ch. L519 tags '[HISTORICAL] / [OPEN]' -> src L628 'Reviewer verdict: REVISE, 2026-12-02. The diagnosis and option B stand. Corrections made in place'; L476 '**Option B.** Ordered packets' (recommendation, not built). OK"
+   ]
+  },
+  {
+   "libId": "LIB-01182",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 710,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      520
+     ],
+     "code": "WORDING",
+     "chapterText": "Classifies features built on only server or web",
+     "sourceText": "L9-12: 'The record also covers the wider class: a capability counted done while one of its halves is missing. The halves are a screen and its backend, a route and its door, a packet and the test, browser spec or registry entry its definition of done names, and a guard and the data that arms it.'",
+     "fix": "Classifies capabilities counted done while one half is missing (a screen and its backend, a route and its door, a packet and the test/browser spec/registry entry its definition of done names, a guard and the data that arms it)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      520
+     ],
+     "code": "WORDING",
+     "chapterText": "specifies prototype cross-stack parity scanners",
+     "sourceText": "L5-6: 'Counts marked \"prototype\" come from throwaway scanners run over an export of `origin/main` (section 9 gives their rules); the guard packets re-create them with pinned rules.' L57: 'Fix each gap with the existing helpers. Add a two-tier guard:' L645-646: 'The prototypes behind these numbers were regex walkers over an export of `origin/main`. Their rules are as stated above. They are not committed, and the packets re-create them from the rules with an AST and a real module graph.'",
+     "fix": "and recommends a two-tier guard (hard zero rules plus shrink-only ratchets, rules A1-F) whose counts were measured with throwaway, uncommitted prototype scanners; 17 ordered packets are proposed"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      520
+     ],
+     "code": "WORDING",
+     "chapterText": "(missed by commit-subject status tracking)",
+     "sourceText": "L54-55: '\"Done\" is counted from commits, and nothing checks that every half the definition of done names exists on main and runs.' L454: '`status.mjs` counts a packet done when a fix commit names it, either in the compacted form or by subject.'",
+     "fix": "(missed because \"done\" is counted from commits, not from the artifacts the definition of done names)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      520
+     ],
+     "code": "WORDING",
+     "chapterText": "`[HISTORICAL]` / `[OPEN]`",
+     "sourceText": "L70: '**One owner question:** whether D-394 covers the research index's OQ-3, 6, 7, 8 and 9 as recommended (section 10).' L679-680: 'Reviewer verdict: REVISE, 2026-12-02. The record's evidence, root cause and two-tier guard stand. Corrections made in place:'",
+     "fix": "No change needed; tags are consistent with an open owner question and a recommendation (not a decision). Optional: mention the one open owner question and the second-reader verdict REVISE with corrections made in place."
+    }
+   ],
+   "checked": [
+    "Ch. L76 register 'LIB-01182 docs/reconstruction/rnd/RND-C-HALF-BUILT.md' -> src L1 '# RND-C-HALF-BUILT: features built on one side only' and L3 'Gap R&D record under D-398 (`rnd/README.md`). Cluster `RND-C-HALF-BUILT`.' OK (file name/cluster match; the source does not state its own full path, so the directory prefix is not verifiable from the source alone).",
+    "Ch. L512 heading 'Gap R&D Loop (D-398)' -> src L3 'Gap R&D record under D-398 (`rnd/README.md`).' OK",
+    "Ch. L517 'read-only R&D cluster records' -> src L4 'Read-only: no code was changed, no test suite was run.' and L3 'Cluster `RND-C-HALF-BUILT`.' OK",
+    "Ch. L517 'baseline dd6fdb05a' / L520 '`dd6fdb05a`' -> src L3-4 'Read from `origin/main` at `dd6fdb05a` on 2026-12-02, with the plan and records on the docs branch.' OK",
+    "Ch. L517 '2026-12-02..04' (range across the six records; this record's date) -> src L3-4 'on 2026-12-02' and L679 'Reviewer verdict: REVISE, 2026-12-02.' OK (within range)",
+    "Ch. L520 '14 follow-ups' -> src L8-9 'Follow-ups in the cluster (14): FU-L-014, FU-L-027, FU-L-030, FU-L-033, FU-L-034, FU-L-037, FU-L-038, FU-L-039, FU-L-040, FU-L-051, FU-L-052, FU-L-053, FU-L-058, FU-L-078.' Recounted by hand: 14 ids in that list; the inventory table L79-L92 has 14 rows, one per id (014, 027, 030, 033, 034, 037, 038, 039, 040, 051, 052, 053, 058, 078); L15 '**All 14 follow-ups are confirmed on main, two with corrections.**' OK",
+    "Ch. L520 'RND-C-HALF-BUILT.md' title/subject 'features built on only server or web' -> src L1 '# RND-C-HALF-BUILT: features built on one side only'; L463-464 'The halves of one capability are built by different lanes under different ids. The server lane ships a half under a board P-number, the web half waits in another packet'. OK (narrower than source L9-12; wording finding, non-blocking)",
+    "Ch. L520 'missed by commit-subject status tracking' -> src L453 '**Done is counted from commits, not from the artifacts the definition of done names.**' and L454 '`status.mjs` counts a packet done when a fix commit names it, either in the compacted form or by subject.' OK (loose paraphrase)",
+    "Ch. L520 'specifies prototype cross-stack parity scanners' -> src L5-6 'Counts marked \"prototype\" come from throwaway scanners run over an export of `origin/main` (section 9 gives their rules); the guard packets re-create them with pinned rules.'; L616 '## 9. Guard, as measured on main'; L631 rule B 'Server routes with no web caller'; L634 rule E 'Web client paths that no server route serves'. OK in substance (section 9 does give the scanner rules and they compare web against server); 'cross-stack parity' is the chapter's own label and the prototypes are throwaway/uncommitted - wording finding, non-blocking",
+    "Ch. L520 tags '[HISTORICAL] / [OPEN]' -> src L70 '**One owner question:**'; L562 '**Option C.** Ordered packets:' (a recommendation, nothing presented as built); L4 'Read-only: no code was changed'. OK - chapter does not present anything as decided, done or proven",
+    "Ch. L524-526 -> blank line, '---', blank line; no claim about LIB-01182. OK"
+   ]
+  },
+  {
+   "libId": "LIB-01183",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 279,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      521
+     ],
+     "code": "WORDING",
+     "chapterText": "Diagnoses unbounded silent hangs in the Windows `\"Agent Control Worker Proof\"` CI job",
+     "sourceText": "L6: '(run lists, job timings and job logs of the \"Agent Control Worker Proof\" workflow)'; L26: 'Only the suites leg hung.'; L31: 'So this is one hang in about 100 runs, not a slow suite.'; L33: '### 1.2 Which file: `windows/worker-lock.spec.mjs`, certain; which test: not established'; L143: 'Why that `exit` would not arrive on Windows is not established'",
+     "fix": "Investigates one unbounded, silent 86-minute hang of the Windows suites job of the \"Agent Control Worker Proof\" workflow (plus two earlier 300 s hangs of the same file); locates it in `windows/worker-lock.spec.mjs`, with the exact test and the Windows mechanism not established"
+    }
+   ],
+   "checked": [
+    "Ch. L77 '`LIB-01183` `docs/reconstruction/rnd/RND-CI-WINDOWS-HANG.md`' -> src L1 '# RND-CI-WINDOWS-HANG: the Windows proof suites job hangs with no output and no bound'. OK",
+    "Ch. L521 '`FU-CI-WINDOWS-PROOF-HANG`' -> src L3 'Follow-up **FU-CI-WINDOWS-PROOF-HANG**'. OK",
+    "Ch. L521 '`4209ec285`, 2026-12-04' -> src L5 'Read from `origin/main` at `4209ec285` (the merge of PR #461) on 2026-12-04'. OK",
+    "Ch. L521 'unbounded silent hangs' -> src L1 'hangs with no output and no bound' and L22 'nothing for 86 minutes'; plural supported by L61 '### 1.3 Two earlier hangs, same file, same shape'. OK",
+    "Ch. L521 'Windows `\"Agent Control Worker Proof\"` CI job' -> src L6 'the \"Agent Control Worker Proof\" workflow'. OK (source calls it a workflow; the hung job is its suites leg - wording finding)",
+    "Ch. L521 'from GitHub REST API timing/log evidence' -> src L5-6 'plus the GitHub REST API (run lists, job timings and job logs of the \"Agent Control Worker Proof\" workflow) read from this container' and L10 'every Windows statement is read from logs or code (\"read, not run\")'. OK",
+    "Ch. L521 'recommends bounded Option B as one packet' -> src L204 '## 6. Recommendation: option B, as one packet' and L199 'B. A, plus every wait in the Windows proofs bounded and self-naming, plus a census'. OK",
+    "Ch. L517 'read-only' -> src L7 'No production system was touched; no product code changed.' OK",
+    "Ch. L517 'R&D cluster records' -> src L3 'Gap R&D record under D-398' and L273-274 'only `rnd` changed (`cluster`, `state: done`, `record`, `recommendation`)'. OK",
+    "Ch. L521 '[OPEN]' -> src L206 '**Packet V1-FU-CI-WINDOWS-PROOF-HANG.** Lane: gate (Claude), size S, priority P1.' (proposed, not built) and L264-266 '## 8. Owner question / None.' OK"
+   ]
+  },
+  {
+   "libId": "LIB-01184",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 322,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      522
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "Reproduces `\"Not able to edit a contact\"` on the full local stack (1440×900 & 375×812), tracing the `ContactForm` `opacity:0` mobile hydration bug and recommending web-only Option C with a guard",
+     "sourceText": "L12-21: 'The owner reported \"Not able to edit a contact\". The server's update route works. The web has three defects: 1. **No Edit on the customer's page.** ... 2. **A refused save says \"Contact updated\".** ... 3. **The page's status dropdown saves, and the header keeps the old status**'; L41: 'Who it affects: every member, on both widths.'; L200-204: '## 9. Found while proving it: the form was invisible on a phone ... so it predates this packet and affects Add contact's full form too.'",
+     "fix": "Reproduces `\"Not able to edit a contact\"` on the full stack (1440×900 & 375×812) and traces it to three web defects (no Edit control on the customer's page, a refused save toasting \"Contact updated\", a status change the header does not show) plus five edit-payload faults; recommends web-only Option C (one edit module, two doors) with regression-test guards. A separate phone-width defect (the `ContactForm` sheet left at `opacity: 0`) was found while proving the fix. The chapter's wording makes the incidental section-9 defect the traced cause and omits the three defects the record actually names."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      517,
+      522
+     ],
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Six foundational read-only R&D cluster records ... `[HISTORICAL]` / `[OPEN]`",
+     "sourceText": "L207-208: 'Fixed in this packet by naming `y`, `scale` and `opacity` in the target; after: `opacity: 1`, `transform: none`, the sheet inside the viewport.'; L259: '## 12. Hardening round: what changed'; L294: '## 14. Repair round'",
+     "fix": "Note that this record is not purely read-only/proposal: it also documents the packet as built (section 9 fix, hardening round, repair round), with follow-ups logged. 'read-only' and a bare `[OPEN]` understate that."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      522
+     ],
+     "code": "WORDING",
+     "chapterText": "on the full local stack",
+     "sourceText": "L4-7: 'The evidence in section 1 was reproduced on the full stack (production `next build`, the built API, Postgres, Redis, a fresh tenant made the way the journey harness makes one, Playwright Chromium at 1440x900 and 375x812) by the investigation that preceded this record'",
+     "fix": "on the full stack (reproduced by the investigation that preceded the record); 'local' is not the source's word."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      522
+     ],
+     "code": "WORDING",
+     "chapterText": "mobile hydration bug",
+     "sourceText": "L205-207: 'Cause: `useIsMobile` answers false on the first render and true after its effect; the sheet mounts from the desktop `initial` (`scale 0.95, opacity 0`) and its phone `animate` was only `{ y: 0 }`'",
+     "fix": "phone-width animation defect (`useIsMobile` false on first render; the sheet's phone target never raised opacity); the source does not use the word 'hydration'."
+    }
+   ],
+   "checked": [
+    "Ch. L78 '`LIB-01184` `docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md`' -> src L1 '# RND-CONTACT-EDIT-DOOR: \"Not able to edit a contact\"'. OK",
+    "Ch. L522 '`FU-CONTACT-EDIT-DOOR`' -> src L3 'Follow-up **FU-CONTACT-EDIT-DOOR**.' OK",
+    "Ch. L522 '`08a9dfc23`, 2026-12-04' -> src L4 'Read on 2026-12-04 against `origin/main` `08a9dfc23` (PR #472).' OK",
+    "Ch. L522 quote '\"Not able to edit a contact\"' -> src L12 'The owner reported \"Not able to edit a contact\".' OK",
+    "Ch. L522 'Reproduces ... on the full ... stack (1440×900 & 375×812)' -> src L4-6 'reproduced on the full stack (production `next build`, the built API, Postgres, Redis, ... Playwright Chromium at 1440x900 and 375x812)'. OK (wording finding on 'local')",
+    "Ch. L522 '`ContactForm` `opacity:0`' -> src L202-203 'the contact form open (focus trapped, fields fillable by automation) and not visible: its sheet stayed at `opacity: 0`'. Exists in source, but as an incidental finding (L200 'Found while proving it'), not the traced cause: BLOCKING finding above",
+    "Ch. L522 'recommending web-only Option C' -> src L133 '## 6. Recommendation: option C, web only' and L28-29 'No server change.' OK",
+    "Ch. L522 'with a guard' -> src L172-175 '## 7. Guard - The two RED files of parts 1 and 2 stay as regression tests: an edit door on the page, and a refusal on every full-form edit path.' OK",
+    "Ch. L517 'baseline ... `08a9dfc23`, 2026-12-02..04' -> src L4 'Read on 2026-12-04 against `origin/main` `08a9dfc23`'. OK",
+    "Ch. L522 '[OPEN]' -> src L213-216 '## 10. Owner question / None blocking. For the record: should the internal note be clearable ... and should rows holding a legacy status be migrated?' and L291 'None blocking. Should a customer's birthday be a proper field of the form?'. OK as open owner questions (non-blocking omission finding on built status above)",
+    "Ch. L524-526 -> only a '---' rule and blank lines before the heading at L527; no claims to check."
+   ]
+  },
+  {
+   "libId": "LIB-01185",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 817,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      523
+     ],
+     "code": "WORDING",
+     "chapterText": "Audits all `72` CI `ai-disabled` journey failures",
+     "sourceText": "L14-16: 'The last three already have a cluster: FU-L-064 is in RND-E-MONEY-MATHS, and FU-L-060 and FU-L-066 are in RND-A-ACCESS-SIGHT. They are listed here only so that the census in section 2 adds up to 72. Their records belong to those clusters.'",
+     "fix": "Takes a census of all `72` CI `ai-disabled` journey failures (owner and track per cluster; C4, C5 and C15 are recorded in RND-E / RND-A)"
+    }
+   ],
+   "checked": [
+    "Ch. L79 register 'LIB-01185 docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md' -> src L1 '# RND-D-V1-JOURNEYS: the red live journeys, their packets, and the launch/follow-on split'; L3 'Cluster `RND-D-V1-JOURNEYS`'. OK",
+    "Ch. L517 'R&D cluster records ... baseline dd6fdb05a ... 2026-12-02..04' / L523 '`dd6fdb05a`' -> src L3 'R&D record under D-398'; L5-6 'All code citations were re-read on `origin/main` `dd6fdb05a`'; L799 'Reviewer verdict: REVISE, 2026-12-02'. OK",
+    "Ch. L523 '72 CI ai-disabled journey failures from LIB-01149 (clusters C1-C15 + C-RACE)' -> src L4-5 'Evidence base: `docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md` (72 failures in CI's ai-disabled journeys step at main `dd6fdb05a`, clusters C1 to C15 and C-RACE'. Chapter register L38 maps LIB-01149 to that file. OK",
+    "Ch. L523 '72' recount -> src L183-198 table rows C1 (13), C2 (12), C3 (6), C4 (6), C5 (4), C6 (4), C7 (4), C8 (4), C9 (4), C10 (2), C11 (2), C12 (2), C13 (2), C14 (2), C15 (2), C-RACE 'I3 (2), H9 (1)'; summed by script = 72; L199 '| **Total** | **72** |'; L735 'Sum: 3 + 12 + 4 + 4 + 6 + 2 + 4 + 4 + 2 + 13 from the table, plus 6 + 4 + 2 + 2 + 2 + 2 from other owners, = 72.' (recount 54+18=72). OK",
+    "Ch. L523 'clusters C1-C15 + C-RACE' recount -> src L183-198: 15 rows C1..C15 plus one 'C-RACE' row = 16 rows. OK",
+    "Ch. L523 'recommending a class guard first' -> src L70 '## 1. The guard for the class (recommended first)'; L705 'Order: guards first, then launch money and booking truth by failures fixed'. OK",
+    "Ch. L523 'ordered remediation packets' -> src L703 '## 4. Ordered packet list'; L710-725 packets 1 to 15 (with 4b). OK",
+    "Ch. L523 'owner decisions on launch vs follow-on track splits' -> src L741 '**OQ-JRN-01. Are journey G and L steps launch-blocking?**'; L759 'Confirm the two track moves (SWP-STORE-PUBLIC-POLISH and SWP-STORE-FRAME to launch).'; L737 '## 5. Owner questions'. OK",
+    "Ch. L523 'noting nothing in the record is decided without owner approval' -> src L6-7 'Nothing here is decided: every track change and every journey change is a recommendation for the owner.' OK",
+    "Ch. L523 tags '[HISTORICAL] / [OPEN]' -> src L799 'Reviewer verdict: REVISE, 2026-12-02. Corrections made in place'; L51 'One real contradiction needs a ruling.' OK",
+    "Ch. L524-526 -> blank line, '---', blank line; no claims about either source."
+   ]
+  }
+ ],
+ "nonBlocking": [
+  "L501 'verify each source against origin/main@2c4e4bf2' is looser than the four worker notes, which check the code status of each research recommendation against main and say some sources were read in part or by heading only (LIB-01174 L229-230, LIB-01176 L362).",
+  "L502 'Book×GenAI kernels' merges two groups (LIB-01174 L1: 'GenAI / Book x GenAI / RD-03 / kernels').",
+  "L505: Layers 1-10 belong to the Issue #153 comments, not to the other research issues and PRs.",
+  "L515 (LIB-01179): 'repo owner ruling' is not in the source, which says only D-398; the line merges two gates (L29-31).",
+  "L519 (LIB-01181): '1,463 web files' drops 'non-test' (1,463 non-test files of 2,032).",
+  "L520 (LIB-01182): 'built on only server or web' is narrower than the source's four kinds of missing half (L9-12); the open owner question and the second reader's REVISE verdict are left out.",
+  "L521 (LIB-01183): 'Diagnoses' is slightly strong; the source says which test hangs and the Windows mechanism are 'not established' (L33, L143).",
+  "L523 (LIB-01185): 'Audits all 72' is slightly broad; C4, C5 and C15 are listed only so the census adds up (L14-16)."
+ ],
+ "notVerified": [
+  "D-261/D-262 on L499 is supported for this batch only by LIB-01175 L145; 'four' and 'parallel' on L501 are not stated in any single worker note.",
+  "Register paths (L66-79) and the per-batch byte totals: the sources carry titles, not their own paths; sha256 and byte counts were checked against the ledger by code.",
+  "The 2c4e4bf2 / dd6fdb05a / 4209ec285 / 08a9dfc23 commits were checked as text in the sources, not against the repository history."
+ ],
+ "method": "First review by an unattended scheduled run (20261209T084100Z). The 12 sources were taken from the repository at libraryCommit with git show (every sha256 and byte count equals the ledger) and read in full by five sub-agents of this run (A: LIB-01174/75; B: LIB-01176/77/78; C: LIB-01179/80/83/84; D: LIB-01181/85; E: LIB-01182), each against the chapter at the branch head (sha a3250035, unchanged since the C06-9/10 review). The main session then read the disputed source lines itself (LIB-01178 L3-9, L102-105, L146; LIB-01180 grep for 'SEC-GJ' = 0 matches, the id occurs only in LIB-01185; LIB-01181 L66-70, L122, L213; LIB-01184 L12-21, L41, L200-207) and confirmed all four HOLDs.",
+ "notes": [
+  "The 8 PASS rows rest on the sub-agents' full reads; the main session did not re-read those sources.",
+  "Each HOLD is one sentence: L508 (arenas come from owner directive D-407 and are proposed, with Arena 1 in conflict with D-263/D-403 until the owner rules; Audit B did not establish them), L518 (SEC-GJ-2 is not in RND-A; it belongs to RND-D, LIB-01185), L519 (M202 did fix the live AR queue; it also edited two dead files), L522 (the report is traced to three web defects; the opacity:0 defect was found while proving the fix). Replacement wording is in each row's finding.",
+  "ABSORB-C06-3..8 and C06-13..16 (35 rows of the same request) were not reviewed in this run; LIB-01171 and LIB-01172 stay held on line 500."
+ ]
+}

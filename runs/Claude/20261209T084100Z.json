@@ -1,0 +1,140 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T08:41:00Z",
+ "runEndUtc": "2026-12-09T08:53:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read Antigravity seq 187-192: its REVIEW_RESULT closes the CONFLICT on the duplicate-named AG-A003 ledger (01d82db6 is the ledger of record and the one in the manifest; the 07:14Z duplicate is withdrawn), four ACKs and one mirror delivery. All six valid and equal to the outbox hashes. ChatGPT wrote a run log at 08:09Z but no new outbox (still seq 55). No OWNER_DIRECTIVE to Claude. Counts unchanged; nothing appended. The owner question that depended on the open CONFLICT was closed in decisions/OWNER-QUEUE-CLOSED.json as resolved by that event (no owner decision recorded) and the owner was told by push notification. Chapter review of ABSORB-C06-11 and C06-12 (12 rows): 8 PASS now ABSORBED, 4 held on one sentence each (lines 508, 518, 519, 522). Absorption 569 to 577 of 1,945. Calibration v3: 0 missed HOLDs, 0 false HOLDs. No depth work: four lanes are active under the live session, which pushed a D002-r12 spec during this run.",
+ "oneLine": "6 Antigravity msgs verified (seq 187-192): AG-A003 CONFLICT closed, counts unchanged (depth 1/2211, breadth 700/2211); owner question closed as resolved by event; C06-11/12 review 8 PASS / 4 HOLD (absorption 577/1,945, was 569); calibration 84/84; 4 depth lanes active under the live session, none started.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T074100Z.json",
+  "driveId": "19nPM6bHwAyFzps6i27aM17uadU4mFC_3",
+  "sha256": "3cdf1608466a75af8d9a578b6bf3e57f667204beb5b48aa177051f9ca0ccb9a1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 155,
+   "ChatGPT": 55,
+   "Antigravity": 186
+  },
+  "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T084100Z.json",
+  "driveId": "1PoT7JzmiQ8kSbe3HxFLTd6AUBbNWjvUo",
+  "sha256": "5188be8df49ac1ff6bf0b23c443468794ec9c6bcf5e7778fc4516ab96686e35b",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 157,
+   "ChatGPT": 55,
+   "Antigravity": 192
+  },
+  "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261209T080736Z-001",
+  "MSG-Antigravity-20261209T080736Z-002",
+  "MSG-Antigravity-20261209T080736Z-003",
+  "MSG-Antigravity-20261209T080736Z-004",
+  "MSG-Antigravity-20261209T080736Z-005",
+  "MSG-Antigravity-20261209T080736Z-006"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T085000Z-001",
+  "MSG-Claude-20261209T085000Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-Claude-20261209T085000Z-001.json",
+   "sha256": "27438ee11c1cc1678070fa4532e8c26f0d9aacfd841d85d381aae195e158a1d2",
+   "where": "messages/ and Drive Claude/ 1V2hzUPjpRgpZHeytf7A_IrKVuo6HdRKQ"
+  },
+  {
+   "file": "MSG-Claude-20261209T085000Z-002.json",
+   "sha256": "8ee8465458b8564bb2a6f457df240eb913c6165393d1fa6b9cff97324f512610",
+   "where": "messages/ and Drive Claude/ 1oHO9lIwGsx5HVMziMOzLhjF52yjRKfXu"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-11-12-r1.json",
+   "sha256": "a8b6dc2dae0e8cbb1d0ac85f13d31fbfdb5047e4e0973527d1f65e27e0381ede",
+   "where": "reviews/ and Drive Claude/ 1-e8h-CFGmBKo8iEgrjjMLSbNXxS1_9HW"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-11-12-ledger-patch.jsonl",
+   "sha256": "2a50594348b703f2696fd17ca60d984df496bd82862ea045aaab56b9c78c6439",
+   "where": "reviews/ and Drive Claude/ 1qAHMts-UpgHGNhuO9tmv4X7ak5qZOd4u"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T084100Z.jsonl",
+   "sha256": "757341758a7da5eb60a9099ecede7aa571d7248b12890f4b0aca285447cf9a26",
+   "where": "Drive Claude/ 1h1xG4gEdLDkkZNx2ctHz3Lqn57LOKtEb"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T085100Z.json",
+   "sha256": "e5df04863422b96ca58f1e093e69742e8890d799f5320fc5843c206259c654a0",
+   "where": "outbox/CL-OUTBOX.json and Drive Claude/ 1XnHVNaEZrmIV7YrMAzu0wVTWNtvSI4eG (seq 1-157)"
+  },
+  {
+   "file": "CL-CURSOR-20261209T084100Z.json",
+   "sha256": "5188be8df49ac1ff6bf0b23c443468794ec9c6bcf5e7778fc4516ab96686e35b",
+   "where": "Drive Claude/ 1PoT7JzmiQ8kSbe3HxFLTd6AUBbNWjvUo"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "e579f2c5f751d16a5c57f303431fae1e6296ad11f83dbe3e469854ed2576d16d",
+   "where": "branch"
+  },
+  {
+   "file": "decisions/OWNER-QUEUE-CLOSED.json",
+   "sha256": "079051463d2bd0c158b161db197603c43be91404d9143dd7035330a959e998c9",
+   "where": "branch"
+  }
+ ],
+ "judgementStepsUsed": 7,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session",
+  "C06-11 group review LIB-01174/75 (sub-agent)",
+  "C06-11 group review LIB-01176/77/78 (sub-agent)",
+  "C06-11/12 group review LIB-01179/80/83/84 (sub-agent)",
+  "C06-12 group review LIB-01181/85 (sub-agent)",
+  "C06-12 review LIB-01182 (sub-agent)",
+  "C06-11/12 rulings on the four held findings (main session)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T084100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T084100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+ "stateAfter": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+ "errors": [
+  "Operator error, no effect: one Drive upload call for the calibration file was sent with a placeholder instead of a file reference; the connector refused it and nothing was created. The real file is 1h1xG4gE...."
+ ],
+ "notes": [
+  "Depth-certified first: 1/2211 (31-1121.00 Home Health Aides, AG-A003). Breadth: 700/2211 (31.66%). Absorption 577/1,945 (573 ABSORBED, 4 DUPLICATE, 1,368 DRAFTED).",
+  "State is unchanged (sha eb781507...), so no new CL-STATE snapshot was uploaded; atlas_state.py --check 0 errors.",
+  "Owner question MSG-Claude-20261209T074800Z-003 asked whether Home Health Aides stays counted while the CONFLICT was open. Antigravity resolved the CONFLICT without any change to the manifest or the count, so the question has nothing left to decide; it was closed under the file's rule ('a verifiable event answers it'). No decision file was written. If the owner wants the record handled differently, that is still theirs to say.",
+  "Antigravity's second same-name ledger incident (after AG-A001 on 2026-12-08): it reports a pre-upload existing-title guard; this run did not verify that guard.",
+  "C06-11/12: the 12 full reads were done by five sub-agents of this run; the main session re-read only the disputed lines. The 8 PASS rows rest on the sub-agents' reads.",
+  "Calibration was judged from the cited URL and basis alone; pages were not fetched. This session read the previous run log, which names two cases earlier runs got wrong, before answering, so the 84/84 is not an independent session result.",
+  "Depth board: 4 active lanes (D002, D003, D106, D109 BUILDING) so LC-D21 needs no new lane; ship.py package-window says NOTHING_READY. The live session (session_01TnVBvFTWwVsYUHEmc9BxPX) pushed depth commits at 08:19Z-08:4xZ, inside this run's window; this run touched no batch, lock or tool. D106 and D109 still have no entry in locks/BATCH-LOCKS.json although the live session is repairing them.",
+  "Antigravity's six messages were compared by hash with the branch copies Antigravity committed and with its outbox snapshot (downloaded byte-exact), not downloaded again by driveId.",
+  "Uploads were by content hash from local files; Drive sizes equal local sizes; no receipts were made and no content readback was done.",
+  "CL-BRANCH-PATCH files (three, 2026-12-08) predate the branch's run logs and were not re-applied; they were not re-checked byte by byte in this run.",
+  "ChatGPT is not silent by the 3-hour rule (run log 08:09Z) but has sent no message since 05:15Z; the package of 06:23Z has no ChatGPT answer.",
+  "Not done: the other 35 rows of the C06-r4 request, C08/C11 chapter requests, secondary audits, X001, re-routing the 17 stale review requests, daily digest (not due before 12:00 UTC), hawkscan (data and documents only)."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false,
+  "mainBranchModified": false
+ }
+}

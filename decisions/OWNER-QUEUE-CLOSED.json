@@ -26,6 +26,11 @@
    "messageId": "MSG-Claude-20261208T224100Z-008",
    "reason": "answered by LC-D13d (summary limit raised to 1,500)",
    "evidence": "decisions/CL-OWNER-DECISION-20261208-D13-r1.json"
+  },
+  {
+   "messageId": "MSG-Claude-20261209T074800Z-003",
+   "reason": "resolved by events: the question applied only while the AG-A003 CONFLICT was open; Antigravity named the ledger of record (01d82db6, already in the manifest) and withdrew the duplicate, so the record stays counted on the same ledger and nothing is left to decide",
+   "evidence": "messages/MSG-Antigravity-20261209T080736Z-001.json (REVIEW_RESULT PASS on CONFLICT MSG-Claude-20261209T074800Z-002); atlas_state.py --check 0 errors at 9aa72c94f"
   }
  ]
 }
