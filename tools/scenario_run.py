@@ -18,7 +18,8 @@ An operation (op) runs only when everything below holds, else the run is REJECTE
   REPEAT      (v2.3) an op runs at most once per case unless op.repeatable (a repeatable op must guard its own
               re-entry, e.g. a re-test only after rework); results are never silently overwritten.
               (v2.3) a human act (act MANUAL or APPROVE_THEN_EXECUTE, actor not KEY/software) must name its person.
-  COMM        only communication-verb ops may emit a message.
+  COMM        only communication-verb ops may emit a message; (v2.4) op.recipients (list or {"$path"}) limits to whom.
+  (v2.4) "$approver" is the approving person, so guards can require the approver to be assigned or on duty.
 Conditions: {any: [cond]} | {all: [cond]} | {path | param, eq | ne | in | nin | exists | lt | le | gt | ge: value}; a value may be {"$path": p} or
 {"$param": n} or {"$sub": [x, y]} / {"$add": [x, y]} (headroom: amount <= limit - spent); the reserved param "actor" is the acting person (event.by), for segregation-of-duties guards.
 Post: {path, set: value | "$param.n" | {"$path": p}}, {path, unset: true}, {path, add: number} (running totals) or
@@ -36,7 +37,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.3"
+ENGINE = "kwm-engine-v2.4"
 
 
 class Reject(Exception):
@@ -151,8 +152,8 @@ def check_event(op, ev, state, actors, done=None):
             raise Reject("ACTOR", f"{op['id']} actor {by} lacks qualifications {lack}")
     spec = op.get("params") or {}
     params = ev.get("params") or {}
-    if "actor" in spec:
-        raise Reject("PARAM", f"{op['id']} 'actor' is reserved for the acting person")
+    if "actor" in spec or "approver" in spec:
+        raise Reject("PARAM", f"{op['id']} 'actor' and 'approver' are reserved")
     for k, v in params.items():
         if k not in spec:
             raise Reject("PARAM", f"{op['id']} undeclared param {k}")
@@ -162,6 +163,8 @@ def check_event(op, ev, state, actors, done=None):
         if k not in params and not s.get("optional"):
             raise Reject("PARAM", f"{op['id']} missing param {k}")
     params = dict(params)
+    if isinstance(ev.get("approval"), dict) and ev["approval"].get("by") is not None:
+        params["approver"] = ev["approval"]["by"]  # $approver: guards can require the approver to be assigned (e.g. the job's own lead)
     if by is not None:
         params["actor"] = by  # $actor / {"$param": "actor"}: the person doing this event (segregation of duties)
     for c in op.get("pre") or []:
@@ -207,6 +210,11 @@ def check_event(op, ev, state, actors, done=None):
             raise Reject("APPROVAL", f"{op['id']} approver is the person acting (no self-approval)")
     if ev.get("message") and op.get("verb") not in COMM:
         raise Reject("COMM", f"{op['id']} message from a non-communication operation")
+    if ev.get("message") and op.get("recipients") is not None:
+        allowed = resolve(op["recipients"], state, params)
+        allowed = allowed if isinstance(allowed, list) else [allowed]
+        if ev["message"].get("to") not in allowed:
+            raise Reject("COMM", f"{op['id']} recipient {ev['message'].get('to')!r} not in {allowed}")
     return params
 
 

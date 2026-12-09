@@ -224,7 +224,7 @@ def deep_record():
          "post": [{"path": "job.status", "set": "AWAITING_PARTS"}, {"path": "job.partsCost", "set": "$param.cost"}], "automation": auto()},
         {"id": "OP-4", "taskIds": ["1"], "actor": "dispatcher", "verb": "notify", "object": "customer", "guardNote": "consent",
          "evidence": "message log", "pre": [{"path": "job.status", "in": ["FIXED", "AWAITING_PARTS"]}],
-         "guards": [{"any": [{"path": "customer.contactConsent", "eq": True}, {"path": "customer.legalNotice", "eq": True}]}],
+         "guards": [{"any": [{"path": "customer.contactConsent", "eq": True}, {"path": "customer.legalNotice", "eq": True}]}], "recipients": ["customer"],
          "post": [{"path": "job.customerNotified", "set": True}], "automation": auto("EXECUTE_THEN_INFORM")}]
     actors = {"d1": {"role": "dispatcher"}, "t1": {"role": "technician", "qualifications": ["gas-safe"]},
               "t2": {"role": "technician"}, "h1": {"role": "helper"}}
@@ -391,6 +391,19 @@ def t_v23(d):
     rc3, o3 = mutate_run(d, standing)
     ok = rc1 != 0 and "not repeatable" in o1 and rc2 != 0 and "must name the person" in o2 and rc3 != 0 and "D4_STANDING_AUTHORITY OP-3:owner.approved" in o3
     return ok, "repeat, anonymous human act and standing flag rejected"
+
+
+@case("Engine v2.4: automatic message to an unlisted recipient, and an approver not assigned to the job, are rejected")
+def t_v24(d):
+    rc, out = mutate_run(d, lambda r: r["depth"]["scenarios"][0]["events"][2].update(message={"to": "a stranger", "about": "job done"}))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sr", os.path.join(d, "tools", "scenario_run.py")); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+    op = {"id": "BUY", "actor": "helper", "approverRoles": ["lead"], "guards": [{"param": "approver", "eq": {"$path": "job.lead"}}],
+          "automation": {"decide": "APPROVE_THEN_EXECUTE", "act": "APPROVE_THEN_EXECUTE"}, "post": [{"path": "po", "set": True}]}
+    act = {"h": {"role": "helper"}, "L1": {"role": "lead"}, "L2": {"role": "lead"}}
+    x = sr.execute({"depth": {"operations": [op]}}, {"initialState": {"job": {"lead": "L1"}}, "actors": act, "events": [{"op": "BUY", "by": "h", "approval": {"by": "L2", "value": True}}]})
+    y = sr.execute({"depth": {"operations": [op]}}, {"initialState": {"job": {"lead": "L1"}}, "actors": act, "events": [{"op": "BUY", "by": "h", "approval": {"by": "L1", "value": True}}]})
+    return rc != 0 and "recipient 'a stranger' not in" in out and x["rejectClass"] == "GUARD" and y["rejectedAt"] is None, "recipient and unassigned approver rejected"
 
 
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")

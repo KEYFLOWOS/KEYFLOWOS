@@ -26,6 +26,8 @@ Engine v2 additions (tools/scenario_run.py), all optional spec keys keyed by op 
   another person in an approver role (the kit fills it; mutation "approval": {"by": id} | None to attack it).
   Ops whose act is AUTONOMOUS/EXECUTE_THEN_INFORM may not use finance, authority, physical, perform, transfer, acquire
   or allocate verbs (D4_SOFTWARE_ACTS_ALONE).
+  Engine v2.4: "$approver" in guards ("$approver=@job.lead"); recipients {op: [names] | "@state.path"} bounds whom an
+  automatic message may reach (D4_RECIPIENTS_UNBOUNDED otherwise).
   Engine v2.3: every human act names its person (the kit fills it); an op runs once per case unless listed in
   repeatable (and then must guard its own re-entry); a guard on an approval/licence/verification path that no op
   writes fails D4_STANDING_AUTHORITY unless declared in externalAuthorities {path: "source of that authority"}.
@@ -267,13 +269,16 @@ def build_record(D, spec):
             x["branch"] = spec["branch"][oid]
         if oid in (spec.get("critical") or []):
             x["critical"] = True
+        if oid in (spec.get("recipients") or {}):
+            rr = spec["recipients"][oid]
+            x["recipients"] = {"$path": rr[1:]} if isinstance(rr, str) and rr.startswith("@") else rr
         if oid in (spec.get("repeatable") or []):
             x["repeatable"] = True
         if oid in (spec.get("approvers") or {}):
             x["approverRoles"] = spec["approvers"][oid]
         if oid in (spec.get("approverQuals") or {}):
             x["approverQualifications"] = spec["approverQuals"][oid]
-        used = {c[7:] for c in [p_.get("set", p_.get("add", p_.get("append"))) for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")} - {"actor"}
+        used = {c[7:] for c in [p_.get("set", p_.get("add", p_.get("append"))) for p_ in x["post"]] if isinstance(c, str) and c.startswith("$param.")} - {"actor", "approver"}
         def walk(cs):
             for c in cs:
                 if "any" in c or "all" in c:
@@ -282,7 +287,7 @@ def build_record(D, spec):
         flat = list(walk(x["pre"] + x["guards"]))
         used |= {c["param"] for c in flat if "param" in c}
         used |= {v["$param"] for c in flat for v in c.values() if isinstance(v, dict) and "$param" in v}
-        used -= {"actor"}
+        used -= {"actor", "approver"}
         decl = {k: ptype(t) for k, t in ((spec.get("params") or {}).get(oid) or {}).items()}
         for u in used - set(decl):
             vals = [e[1].get(u) for sc_ in spec["scenarios"] for e in sc_[4] if e[0] == oid and len(e) > 1 and e[1] and u in e[1]]

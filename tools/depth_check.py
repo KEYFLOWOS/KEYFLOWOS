@@ -167,7 +167,7 @@ def check_record(r, journeys):
             v = c.get("set", c.get("add", c.get("append")))
             if isinstance(v, str) and v.startswith("$param."):
                 used.add(v[7:])
-        for u in sorted(used - set(spec) - {"actor"}):
+        for u in sorted(used - set(spec) - {"actor", "approver"}):
             e.append(f"{oid} D4_PARAM_UNDECLARED {oi}:{u}")
         for k, sp in spec.items():
             if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):
@@ -176,6 +176,8 @@ def check_record(r, journeys):
         if p not in (d.get("externalAuthorities") or {}):
             e.append(f"{oid} D4_STANDING_AUTHORITY {oi}:{p} (an approval/licence/verification no operation produces; make an op produce it with approval or attestation, or declare it in depth.externalAuthorities with its source)")
     for o in ops:
+        if (o.get("verb") in _D["communication"]) and o.get("recipients") is None and (o.get("automation") or {}).get("act") in ("AUTONOMOUS", "EXECUTE_THEN_INFORM"):
+            e.append(f"{oid} D4_RECIPIENTS_UNBOUNDED {o.get('id')} (automatic messages must name who may receive them)")
         if o.get("repeatable") and not o.get("guards"):
             e.append(f"{oid} D4_REPEATABLE_UNGUARDED {o.get('id')}")
     core = {t["id"] for t in (r.get("provenance") or {}).get("taskRows") or [] if t.get("type") == "Core"} or tasks
