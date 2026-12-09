@@ -88,6 +88,11 @@ def d19_errors(m):
             bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
             if not bs or not bs <= {"D107", "D109"}:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D24b allows a 4th attack round for D107 and D109 only")
+        elif ae["verdict"] == "FIT" and ae["round"] == 4 and ae.get("exception") == "LC-D29":
+            # LC-D29 (owner 2026-12-09 16:10 AST): one repair and one 4th attack round for D113 only
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if bs != {"D113"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D29 allows a 4th attack round for D113 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
         elif ae["verdict"] == "OWNER_EXCEPTION" and ae.get("exception") == "LC-D24":
@@ -97,6 +102,8 @@ def d19_errors(m):
             scope = {"D001", "D002", "D106", "D108", "D110"}
             if m["timestampUtc"] >= "2026-12-09T18:34:00Z":
                 scope |= {"D107", "D109"}  # LC-D27 (owner 2026-12-09 14:34 AST): D107, D109 sent with gaps listed after round 4
+            if m["timestampUtc"] >= "2026-12-09T20:10:00Z":
+                scope |= {"D111", "D112"}  # LC-D29 (owner 2026-12-09 16:10 AST): D111, D112 sent with gaps listed after round 3
             if not bs or not bs <= scope:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D24 covers D001, D002, D106, D108 and D110 (and D107, D109 from LC-D27) only")
             if not ae.get("openFindings"):

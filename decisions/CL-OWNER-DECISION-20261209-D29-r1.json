@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T20:10:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D29-r1",
+ "alias": "LC-D29",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 ~16:05-16:10 America/Port_of_Spain",
+  "verbatim": "D111: Send with gaps listed (Recommended); D112: Send with gaps listed (Recommended); D113: Repair + one 4th round (Recommended)",
+  "choices": {
+   "D111": "Send with gaps listed - one repair of the 5 round-3 moderates, then send with every remaining gap listed",
+   "D112": "Send with gaps listed - one repair of the 12 round-3 moderates, then send with every remaining gap listed",
+   "D113": "Repair + one 4th round - fix the critical, major and moderate, then one more independent attack round; FIT goes to review, otherwise back to the owner"
+  }
+ },
+ "decision": {
+  "LC-D29a": "D111 (AUDIT-A3 NOT_FIT, 5 moderate) and D112 (AUDIT-N3 NOT_FIT, 12 moderate) get one repair, then go to review as OWNER_EXCEPTION under the LC-D24 rules (openFindings required, round-3 audit named, no further attack round).",
+  "LC-D29b": "D113 (AUDIT-P3 NOT_FIT: critical 990 roster-shape gate, major capacity-signature gap, moderate post-close care) gets one repair and one 4th independent attack round; a FIT (exception LC-D29) sends it to review, otherwise it returns to the owner. Two-key rules unchanged."
+ }
+}
