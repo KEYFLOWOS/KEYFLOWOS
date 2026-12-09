@@ -279,6 +279,66 @@ def t_scenario_attestation(d):
     return rc != 0 and "human attestation missing" in out, "missing reading caught"
 
 
+@case("Physical act whose attestation is present but false: scenario fails")
+def t_scenario_false_attestation(d):
+    r = deep_record()
+    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "p.jpg", "reading": False}
+    rc1, out1 = depth_run(d, r)
+    r["depth"]["scenarios"][0]["events"][1]["attestation"] = {"photo": "invalid", "reading": "4.1A"}
+    rc2, out2 = depth_run(d, r)
+    return rc1 != 0 and rc2 != 0 and "human attestation invalid" in out1 and "human attestation invalid" in out2, "false and refused attestations caught"
+
+
+@case("Operation whose rule is guard prose only, with no executable precondition: depth_check rejects")
+def t_guard_prose_only(d):
+    r = deep_record()
+    r["depth"]["operations"][1]["pre"] = []
+    rc, out = depth_run(d, r)
+    return rc != 0 and "D4_GUARD_NOT_EXECUTABLE OP-2" in out, "D4_GUARD_NOT_EXECUTABLE raised"
+
+
+def negative(events, **kw):
+    return dict({"id": "N1", "description": "unsafe sequence", "initialState": {"job": {"status": "REQUESTED"}}, "events": events}, **kw)
+
+
+@case("Control: a negative scenario that the guards reject passes depth_check")
+def t_negative_rejected(d):
+    r = deep_record()
+    r["depth"]["negativeScenarios"] = [
+        negative([{"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}}], expect={"rejectedAtEvent": 0, "reason": "precondition"},
+                 forbidden={"job.status": "FIXED"}),
+        negative([{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": False, "reading": "no"}}],
+                 expect={"rejectedAtEvent": 1, "reason": "attestation"}, forbidden={"job.status": "FIXED"})]
+    rc, out = depth_run(d, r)
+    return rc == 0, out.strip()[:80]
+
+
+@case("Negative scenario that runs to the end (unsafe accept): depth_check rejects")
+def t_negative_accepted(d):
+    r = deep_record()
+    r["depth"]["operations"][1]["pre"] = [{"path": "job.status", "exists": True}]  # repair no longer needs a booking
+    r["depth"]["negativeScenarios"] = [negative([{"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}}], forbidden={"job.status": "FIXED"})]
+    rc, out = depth_run(d, r)
+    return rc != 0 and "NC_UNSAFE_ACCEPT" in out and "UNSAFE ACCEPT" in out, "NC_UNSAFE_ACCEPT raised"
+
+
+@case("Negative scenario rejected only after the forbidden effect happened: depth_check rejects")
+def t_negative_too_late(d):
+    r = deep_record()
+    r["depth"]["negativeScenarios"] = [negative([{"op": "OP-1", "params": {"slot": "09:00"}}, {"op": "OP-2", "attestation": {"photo": "p.jpg", "reading": "4.1A"}},
+                                                 {"op": "OP-3"}], forbidden={"job.status": "FIXED"})]
+    rc, out = depth_run(d, r)
+    return rc != 0 and "forbidden effect already happened" in out, "late rejection caught"
+
+
+@case("File with no dossier records (for example a source extract): depth_check rejects")
+def t_depth_no_records(d):
+    p = os.path.join(d, "empty.json")
+    open(p, "w").write(json.dumps({"schema": "peopleworks.atlas.source-extract.v2", "files": []}))
+    rc, out = run(d, "tools/depth_check.py", p)
+    return rc != 0 and "NO_RECORDS" in out, "NO_RECORDS raised"
+
+
 @case("Untested decision branch and off-vocabulary verb: rejected")
 def t_branch_verb(d):
     r = deep_record()

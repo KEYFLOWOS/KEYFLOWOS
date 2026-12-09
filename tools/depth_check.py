@@ -19,10 +19,17 @@ Code checks per record (judgement on quality is the reviewer's job):
  D6 records      depth.dataObjects >= 2, each with name, createdBy/usedBy duty IDs and >= 3 fields.
  D7 measures     depth.measures >= 2, each with name, definition and direction (higher/lower is better).
  D8 local        depth.ttNote: text plus status in {SOURCE_BACKED, FIELD_OBSERVED, OPEN_QUESTION} and sources if backed.
+ D4 (enforced 2026-12-09, after CG-REVERSAL-20261209-A009): `pre` must hold >= 1 executable condition. scenario_run
+                 never reads guard prose, so an operation whose rule lives only in `guard` is unguarded
+                 (D4_GUARD_NOT_EXECUTABLE). A human-attested operation's evidence must be affirmed, not just present.
  D9 scenarios    (LC-D15) depth.scenarios: every Core task covered by >= 1 scenario; every journey decision branch
                  exercised (scenario.branches lists "<step index>:<branch>"); each scenario has initialState, events
                  (operation ids), expectedFinalState and >= 1 checkpoint; and tools/scenario_run.py must replay every
                  scenario to its expected final state.
+ NC negatives    depth.negativeScenarios (see scenario_run.py): every one present must be REJECTED by the record's own
+                 executable guards with no forbidden effect (NC_UNSAFE_ACCEPT otherwise). A record that has
+                 human-attested operations but no negative control prints a WARN line; whether that becomes a
+                 blocking check is an owner decision (DECISION_NEEDED sent 2026-12-09), so it does not fail yet.
 """
 import json, os, sys
 
@@ -48,6 +55,7 @@ GENERIC_STATES = ["INPUT_RECEIVED", "EVIDENCE_VALIDATED", "DRAFT_READY", "REVIEW
                   "APPROVED_FOR_AUTHORIZED_HANDOFF", "BLOCKED_OR_RECONCILE"]
 TEMPLATE_FIRST_STEP = "Receive scoped work order or case and named accountable owner"
 LOCAL = {"SOURCE_BACKED", "FIELD_OBSERVED", "OPEN_QUESTION"}
+WARNINGS = []
 
 
 def check_record(r, journeys):
@@ -96,6 +104,8 @@ def check_record(r, journeys):
             e.append(f"{oid} D4_VERB_NOT_IN_VOCABULARY {oi}:{o['verb']}")
         if not o.get("post"):
             e.append(f"{oid} D4_OP_NO_STATE_CHANGE {oi}")
+        if not [c for c in o.get("pre") or [] if isinstance(c, dict) and c.get("path") and ("eq" in c or "in" in c or "exists" in c)]:
+            e.append(f"{oid} D4_GUARD_NOT_EXECUTABLE {oi}")
         a = o.get("automation") or {}
         if any(a.get(s) not in LEVELS for s in STAGES):
             e.append(f"{oid} D4_AUTOMATION_PROFILE {oi}")
@@ -129,6 +139,23 @@ def check_record(r, journeys):
             ok, why = run_scenario(r, s)
             if not ok:
                 e.append(f"{oid} D9_SCENARIO_FAILS {s.get('id')}: {why}")
+    negs = d.get("negativeScenarios") or []
+    if negs:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from scenario_run import run_negative
+        for s in negs:
+            if not (s.get("id") and s.get("description") and s.get("events")):
+                e.append(f"{oid} NC_FIELD {s.get('id')}")
+                continue
+            bad = [ev.get("op") for ev in s.get("events") or [] if ev.get("op") not in opids]
+            if bad:
+                e.append(f"{oid} NC_UNKNOWN_OPERATION {s.get('id')}:{bad[:3]}")
+                continue
+            ok, why = run_negative(r, s)
+            if not ok:
+                e.append(f"{oid} NC_UNSAFE_ACCEPT {s.get('id')}: {why}")
+    elif any(o.get("humanAttestation") for o in ops):
+        WARNINGS.append(f"{oid} NC_NO_NEGATIVE_CONTROLS ({sum(1 for o in ops if o.get('humanAttestation'))} human-attested operations, 0 negative scenarios)")
     for k in ("toolsTechnology", "skills", "knowledge"):
         items = d.get(k) or []
         if not items:
@@ -156,6 +183,8 @@ def check(path):
     journeys, errs = {}, []
     for r in p.get("records") or []:
         errs += check_record(r, journeys)
+    if not p.get("records"):
+        errs.append("NO_RECORDS (a file with no dossier records cannot be DEPTH_OK)")
     return errs, len(p.get("records") or [])
 
 
@@ -166,5 +195,8 @@ if __name__ == "__main__":
         print(("DEPTH_OK  " if not errs else "DEPTH_FAIL ") + f + f" ({n} records, {len(errs)} problems)")
         for x in errs[:40]:
             print("   ", x)
+        for x in WARNINGS:
+            print("    WARN", x)
+        del WARNINGS[:]
         bad += bool(errs)
     sys.exit(1 if bad else 0)
