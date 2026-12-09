@@ -773,6 +773,139 @@ def t_check_audit(d):
     return ok, f"fit {fit[0]} gap {gap[0]} major {major[0]} nokl {nokl[0]} self {selfa[0]}"
 
 
+
+# ---- LC-D20a/e/f: batch locks, hourly review package, ship.py (appended by the LC-D20 tooling lane) ----
+def _lc20_msg(d, batch, session, ts=None, mid=None):
+    import datetime
+    ts = ts or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    mid = mid or "MSG-Claude-" + ts.replace("-", "").replace(":", "") + "-001"
+    m = {"schema": "peopleworks.atlas.message.v1", "messageId": mid, "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+         "timestampUtc": ts, "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r3.json", "sha256": "0" * 64, "driveId": "x"}],
+         "summary": "depth batch", "needsAck": True, "auditEvidence": {"verdict": "FIT", "round": 3, "file": "A.json", "sha256": "1" * 64}}
+    if session:
+        m["lockSession"] = session
+    p = os.path.join(d, "messages", mid + ".json"); open(p, "w").write(json.dumps(m))
+    return run(d, "tools/check_message.py", p)
+
+
+def _lc20_lock(d, *args):
+    return run(d, "tools/batch_lock.py", *args)
+
+
+@case("LC-D20a: a REVIEW_REQUEST for a batch locked by another session is refused (BATCH_LOCKED_BY_OTHER)")
+def t_lc20_locked_by_other(d):
+    rc0, out0 = _lc20_lock(d, "take", "D206", "live", "live-A")
+    other = _lc20_msg(d, "D206", "autopilot-B")
+    none = _lc20_msg(d, "D206", None)
+    mine = _lc20_msg(d, "D206", "live-A")
+    before = _lc20_msg(d, "D206", "autopilot-B", ts="2026-12-01T00:00:00Z", mid="MSG-Claude-20261201T000000Z-001")
+    ok = (rc0 == 0 and other[0] != 0 and "BATCH_LOCKED_BY_OTHER" in other[1] and none[0] != 0 and "BATCH_LOCKED_BY_OTHER" in none[1]
+          and mine[0] == 0 and before[0] == 0)
+    return ok, "other session and no lockSession refused; holder and pre-lock message accepted"
+
+
+@case("LC-D20a: lock precedence - autopilot cannot take a live-held batch; live pre-empts autopilot; check/release are per session")
+def t_lc20_lock_precedence(d):
+    a = _lc20_lock(d, "take", "CL-ONET-20261209-D207-r1.json", "live", "live-A")
+    b = _lc20_lock(d, "take", "D207", "autopilot", "auto-1")
+    c = _lc20_lock(d, "check", "D207", "auto-1")
+    e = _lc20_lock(d, "release", "D207", "auto-1")
+    f = _lc20_lock(d, "take", "D208", "autopilot", "auto-1")
+    g = _lc20_lock(d, "take", "D208", "live", "live-A")
+    h = _lc20_lock(d, "check", "D208", "auto-1")
+    i = _lc20_lock(d, "take", "D207", "live", "live-B")
+    j = _lc20_lock(d, "release", "D207", "live-A")
+    k = _lc20_lock(d, "take", "D207", "autopilot", "auto-1")
+    locks = json.load(open(os.path.join(d, "locks", "BATCH-LOCKS.json")))["locks"]
+    ok = (a[0] == 0 and b[0] != 0 and c[0] != 0 and e[0] != 0 and f[0] == 0 and g[0] == 0 and "pre-empted" in g[1]
+          and h[0] != 0 and i[0] != 0 and j[0] == 0 and k[0] == 0 and locks["D207"]["holder"] == "autopilot" and locks["D208"]["holder"] == "live")
+    return ok, "precedence held" if ok else " | ".join(x[1].strip() for x in (a, b, c, e, f, g, h, i, j, k))
+
+
+@case("LC-D20e: one package request covers several batches with per-batch audit evidence; the LC-D19 rules still bind each batch")
+def t_lc20_package_rules(d):
+    def msg(byb, refs=("D209", "D210")):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T060500Z-001", "type": "REVIEW_REQUEST", "from": "Claude",
+             "to": ["ChatGPT"], "timestampUtc": "2026-12-09T06:05:00Z", "inReplyTo": None,
+             "refs": [{"file": f"CL-ONET-20261209-{b}-r2.json", "sha256": "0" * 64, "driveId": "x"} for b in refs],
+             "summary": "package", "needsAck": True, "auditEvidenceByBatch": byb}
+        p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+        return run(d, "tools/check_message.py", p)
+    fit = {"verdict": "FIT", "round": 2, "file": "A.json", "sha256": "1" * 64}
+    good = msg({"D209": fit, "D210": dict(fit, round=3)})
+    missing = msg({"D209": fit})
+    late = msg({"D209": fit, "D210": dict(fit, round=4)})
+    d001 = msg({"D001": dict(fit, round=5, exception="LC-D19e"), "D210": fit}, refs=("D001", "D210"))
+    d001bad = msg({"D001": fit, "D210": fit}, refs=("D001", "D210"))
+    ok = (good[0] == 0 and missing[0] != 0 and "D210: AUDIT_EVIDENCE_REQUIRED" in missing[1] and late[0] != 0 and "D210: FIT_AFTER_ROUND_3" in late[1]
+          and d001[0] == 0 and d001bad[0] != 0 and "D001: D001_NEEDS_LC_D19D_ROUND4" in d001bad[1])
+    return ok, "per-batch rules enforced" if ok else " | ".join(x[1].strip()[-120:] for x in (good, missing, late, d001, d001bad))
+
+
+def _lc20_ship_setup(d, batch="D211"):
+    """A temp payload dir with one depth payload (deep_record), its SRCX, an r2 receipt and a FIT round-2 audit result."""
+    pdir, adir = os.path.join(d, "out"), os.path.join(d, "audit")
+    os.makedirs(pdir, exist_ok=True); os.makedirs(adir, exist_ok=True)
+    rec = deep_record()
+    code = rec.get("occupationId") or "99-0000.00"
+    pay = os.path.join(pdir, f"CL-ONET-20261209-{batch}-r3.json")
+    open(pay, "w").write(json.dumps({"batchId": f"CL-ONET-20261209-{batch}-r3", "exactIdList": [code], "records": [rec]}))
+    open(os.path.join(pdir, f"CL-ONET-20261209-{batch}-SRCX-r3.json"), "w").write(json.dumps({"rows": ["src"]}))
+    open(os.path.join(pdir, f"CL-ONET-20261209-{batch}-r2-receipt.json"), "w").write("{}\n")
+    psha = hashlib.sha256(open(pay, "rb").read()).hexdigest()
+    items = json.load(open(os.path.join(d, "schemas", "attack-checklist.json")))["items"] if os.path.exists(os.path.join(d, "schemas", "attack-checklist.json")) else []
+    open(os.path.join(adir, f"AUDIT-Z-result-{batch}.json"), "w").write(json.dumps(  # LC-D20c format (authoring/ATTACKER_BRIEF.md)
+        {"round": 2, "auditor": "attack-agent-Z", "author": "Claude live", "payload": {"file": os.path.basename(pay), "sha256": psha},
+         "verdict": "FIT", "controls": [{"id": f"Z-{i['id']}", "checklist": [i["id"]], "outcome": "held", "severity": "none"} for i in items]}))
+    return pdir, adir, code
+
+
+@case("LC-D20f: ship.py dry run checks without writing; the full package runs end to end against a fake Drive")
+def t_lc20_ship_e2e(d):
+    pdir, adir, code = _lc20_ship_setup(d)
+    _lc20_ship_setup(d, "D213")
+    item2 = "CL-ONET-20261209-D213-r3.json:FIT:2:AUDIT-Z-result-D213.json"
+    common = ["--root", d, "--payload-dir", pdir, "--audit-dir", adir, "--peer-dir", os.path.join(d, "nopeer"), "--no-git"]
+    item = f"CL-ONET-20261209-D211-r3.json:FIT:2:AUDIT-Z-result-D211.json"
+    out0 = open(os.path.join(d, "outbox", "CL-OUTBOX.json")).read()
+    dry = run(d, "tools/ship.py", "prepare", *common, "--session", "live-T", "--holder", "live", "--item", item, "--dry-run")
+    wrote = os.path.exists(os.path.join(pdir, "ship")) or os.path.exists(os.path.join(d, "locks", "BATCH-LOCKS.json"))
+    wrong = run(d, "tools/ship.py", "prepare", *common, "--session", "live-T", "--holder", "live", "--item", item.replace(":2:", ":3:"), "--dry-run")
+    _lc20_lock(d, "take", "D211", "live", "live-OTHER")
+    blocked = run(d, "tools/ship.py", "prepare", *common, "--session", "auto-T", "--holder", "autopilot", "--item", item, "--dry-run")
+    _lc20_lock(d, "release", "D211", "live-OTHER")
+    sim = run(d, "tools/ship.py", "simulate", *common, "--session", "live-T", "--holder", "live", "--item", item, "--item", item2,
+              "--fake-drive", os.path.join(d, "fake"))
+    o = json.load(open(os.path.join(d, "outbox", "CL-OUTBOX.json")))
+    last, before = o["entries"][-1], json.loads(out0)["entries"][-1]["seq"]
+    m = json.load(open(os.path.join(d, "messages", last["messageId"] + ".json")))
+    claims = {c["code"]: c for c in json.load(open(os.path.join(d, "scope", "DEPTH-CLAIMS.json")))["claims"]}
+    locks = json.load(open(os.path.join(d, "locks", "BATCH-LOCKS.json")))["locks"]
+    again = run(d, "tools/ship.py", "prepare", *common, "--session", "live-T", "--holder", "live", "--item", item, "--dry-run")
+    rcpt = json.load(open(os.path.join(pdir, "CL-ONET-20261209-D211-r3-receipt.json")))
+    ok = (dry[0] == 0 and "DRY RUN OK" in dry[1] and not wrote and wrong[0] != 0 and "AUDIT_ROUND_MISMATCH" in wrong[1]
+          and blocked[0] != 0 and "BATCH_LOCKED_BY_OTHER" in blocked[1] and sim[0] == 0 and "SIMULATED" in sim[1] and "DONE" in sim[1]
+          and last["seq"] == before + 1 and m["lockSession"] == "live-T" and sorted(m["auditEvidenceByBatch"]) == ["D211", "D213"]
+          and {r["file"] for r in m["refs"]} >= {"CL-DEPTH-KIT-20261209-r4.json", "CL-ONET-20261209-D211-r3.json", "CL-ONET-20261209-D211-r3-receipt.json",
+                                                   "CL-ONET-20261209-D211-SRCX-r3.json", "AUDIT-Z-result-D211.json",
+                                                   "CL-ONET-20261209-D213-r3.json", "CL-ONET-20261209-D213-r3-receipt.json"}
+          and claims[code]["status"] == "SENT_FOR_REVIEW" and "D211" not in locks and "D213" not in locks
+          and rcpt["parentReceiptSha256"] == hashlib.sha256(b"{}\n").hexdigest()
+          and again[0] != 0 and "ALREADY_SENT" in again[1])
+    return ok, f"dry run, refusals, 2-batch package through 4 fake-Drive stages (seq {last['seq']}), re-send refused" if ok else (dry[1] + wrong[1] + blocked[1] + sim[1] + again[1])[-900:]
+
+
+@case("LC-D20f: pipeline board writes one row per batch with a stage, and flags IDLE (LC-D21) with fewer than two active lanes")
+def t_lc20_board(d):
+    pdir, adir, code = _lc20_ship_setup(d, "D212")
+    bo = os.path.join(d, "board.json")
+    rc, out = run(d, "tools/pipeline_board.py", "--root", d, "--out-dir", pdir, "--audit-dir", adir, "--peer-dir", os.path.join(d, "nopeer"), "--board-out", bo)
+    b = json.load(open(bo))
+    row = [r for r in b["rows"] if r["batch"] == "D212"]
+    ok = rc == 0 and row and row[0]["stage"] == "READY_TO_SEND" and row[0]["latestRev"] == "r3" and b["idle"] is True and "IDLE" in out
+    return ok, "READY_TO_SEND row and IDLE flag" if ok else out[-400:]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):

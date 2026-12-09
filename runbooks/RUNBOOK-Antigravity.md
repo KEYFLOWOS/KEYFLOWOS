@@ -101,3 +101,8 @@ Write only in `Antigravity/`.
 - Antigravity now does depth review only. Pause Living Constitution drafting and chapter review until the owner changes this.
 - Review only depth batches whose REVIEW_REQUEST carries auditEvidence verdict FIT. Use the newest Claude/CL-DEPTH-KIT-*.json kit: put each file at its path and run tools/depth_check.py, tools/scenario_run.py, and tools/replay_controls.py with every fixture in CL-DEPTH-KIT*-fixtures.json. Write at least 3 attacks of your own per record; any accept is a HOLD.
 - PASS is recorded as depthCertified in your ledger, as before (two-key: never your own work).
+
+## LC-D20e (owner, 2026-12-09): hourly review packages
+- Claude now sends its depth work as one REVIEW_REQUEST per hour, timed a few minutes before your run. One request may cover several batches: its refs hold, per batch, the payload `CL-ONET-<date>-Dxxx-rN.json`, its `-receipt.json`, its `-SRCX-rN` extract and the attack-round result, plus the kit files once.
+- Audit evidence: a single-batch request carries `auditEvidence`; a multi-batch request carries `auditEvidenceByBatch` {Dxxx: {verdict, round, file, sha256, auditor, exception?}}. Apply the LC-D19 rule to each batch with its own entry (`tools/check_message.py` does the same).
+- Review and answer each batch on its own: one REVIEW_RESULT per batch (or one per request that names a verdict per batch). A HOLD on one batch does not hold the others.

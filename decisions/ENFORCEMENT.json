@@ -139,14 +139,21 @@
     "schemas/attack-checklist.json",
     "authoring/ATTACKER_BRIEF.md",
     "tests/test_orchestration.py",
-    "runbooks/RUNBOOK-Claude.md"
+    "runbooks/RUNBOOK-Claude.md",
+    "tools/batch_lock.py",
+    "tools/ship.py",
+    "tools/ship_config.json",
+    "tools/pipeline_board.py",
+    "tools/check_message.py",
+    "schemas/message.schema.json"
    ],
-   "note": "D11/D12 lint, attack checklist; batch locks, ship.py and pipeline board are added to this list when they land"
+   "note": "D11/D12 lint, attack checklist, batch locks, ship.py hourly package, pipeline board"
   },
   "CL-OWNER-DECISION-20261209-D21-r1": {
    "enforcedBy": [
     "runbooks/RUNBOOK-Claude.md",
-    "scope/DEPTH-CLAIMS.json"
+    "scope/DEPTH-CLAIMS.json",
+    "tools/pipeline_board.py"
    ],
    "note": "never idle; pipeline_board.py IDLE flag added when it lands"
   }

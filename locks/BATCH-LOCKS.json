@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.batch-locks.v1",
+ "rule": "LC-D20a: one writer per batch. Take the lock before changing, auditing, sending or withdrawing a batch; a live hold beats autopilot; unattended runs skip batches held by another session.",
+ "locks": {
+  "D001": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T04:47:21Z",
+   "expiresUtc": "2026-12-09T10:47:21Z"
+  },
+  "D106": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T04:47:21Z",
+   "expiresUtc": "2026-12-09T10:47:21Z"
+  },
+  "D107": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T04:47:21Z",
+   "expiresUtc": "2026-12-09T10:47:21Z"
+  },
+  "D108": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T04:47:21Z",
+   "expiresUtc": "2026-12-09T10:47:21Z"
+  }
+ }
+}

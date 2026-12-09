@@ -200,6 +200,55 @@
      "type": "string"
     }
    }
+  },
+  "auditEvidenceByBatch": {
+   "type": "object",
+   "description": "LC-D20e hourly review package: audit evidence per depth batch (key Dxxx) when one REVIEW_REQUEST covers several batches; each entry is checked like auditEvidence for that batch's refs",
+   "propertyNames": {
+    "pattern": "^D[0-9]{3}$"
+   },
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "verdict",
+     "round",
+     "file",
+     "sha256"
+    ],
+    "properties": {
+     "verdict": {
+      "enum": [
+       "FIT",
+       "OWNER_EXCEPTION"
+      ]
+     },
+     "round": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+     },
+     "file": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "auditor": {
+      "type": "string"
+     },
+     "exception": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "lockSession": {
+   "type": "string",
+   "minLength": 1,
+   "description": "LC-D20a: the session that holds the batch lock (locks/BATCH-LOCKS.json) for every depth batch in this REVIEW_REQUEST"
   }
  }
 }

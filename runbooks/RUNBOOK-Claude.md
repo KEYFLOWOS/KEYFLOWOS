@@ -101,7 +101,17 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 
 Each hour the reviewers spend on a package, Claude prepares the next package. Keep at least two depth lanes active (building, attack or repair). Any run, live or unattended, that finds fewer than two active lanes starts new ones from the next unclaimed O*NET 31.0 codes, 1-2 occupations per batch, claim first.
 
+## LC-D20a/e/f: lock first, ship with ship.py, one hourly package, read the board
+
+1. **Lock first.** Before you change, audit, send or withdraw a batch: `python3 tools/batch_lock.py take Dxxx live|autopilot <session> [--ttl-min 120]`, then commit and push `locks/BATCH-LOCKS.json` (pull --rebase first; re-run `check` after the pull). Autopilot `take` fails on any batch another session holds; a live take pre-empts autopilot. Skip a batch whose `check` exits 1. `release` when done. `check_message.py` refuses a REVIEW_REQUEST whose batch is locked by a session other than the message's `lockSession` (BATCH_LOCKED_BY_OTHER).
+2. **Ship with one command.** `python3 tools/ship.py prepare --session S --holder live|autopilot --item PAYLOAD:FIT:ROUND:AUDIT_FILE[:EXCEPTION] [--item ...]` (add `--dry-run` to check only). It runs depth_check, check_audit.py, the audit-file/payload/round agreement, the locks, already-sent and in-flight checks, and check_message on the draft, then takes the locks and writes `/home/claude/out/ship/<stamp>/UPLOAD-1.json`. After each upload + readback: `ship.py next <stamp> --ids ids.json --readback DIR` (receipts -> the one REVIEW_REQUEST -> outbox -> snapshot; each stage prints the next UPLOAD-n.json, because refs and the outbox need the Drive ids of the stage before). `ship.py simulate --fake-drive DIR ...` rehearses all stages locally.
+3. **Outbox seq.** Never hand-pick a seq. `ship.py send` does `git pull --rebase`, re-reads `outbox/CL-OUTBOX.json`, allocates max+1 and commits/pushes only the outbox, claims, message and lock file; a rejected push undoes the commit and re-allocates on the new upstream. Two sessions can no longer take the same seq.
+4. **Hourly package (LC-D20e).** Everything that passed its attack round (FIT, or an owner exception) goes out together as one REVIEW_REQUEST (`auditEvidenceByBatch` when it holds several batches). `python3 tools/ship.py package-window` lists what is ready and says SEND_NOW only in the 10 minutes before the reviewers' next run (from the peers' last message times, default :05). No trickled single sends.
+5. **Board (LC-D20f, LC-D21).** `python3 tools/pipeline_board.py` writes `/home/claude/out/board/pipeline.json` and prints one row per batch: stage, time in stage, next action, lock, owner exception. UNKNOWN rows give the missing evidence. IDLE (fewer than two lanes BUILDING, ATTACK or REPAIR) means start new lanes now.
+
 ## LC-D20 (owner, 2026-12-09 00:3x local): live-session holds until locks/BATCH-LOCKS.json exists
+
+(The lock tool has landed; the live session records these holds in `locks/BATCH-LOCKS.json`. Until a hold is in the file, this section still applies.)
 
 The live session holds D001 (LC-D19e: r8 repair, then exactly one 5th round) and D106 (r3 repair, then round 3), and the LC-D20 tooling (batch locks, D11 lint, attack checklist, ship.py, pipeline board). Unattended runs: do not audit, repair, send or withdraw D001 or D106, and do not edit tools/depth_check.py, tools/check_message.py, authoring/patterns.py or tests/test_orchestration.py until the lock tool lands. Reviews now go out as one hourly package (LC-D20e), not trickled single sends.
 

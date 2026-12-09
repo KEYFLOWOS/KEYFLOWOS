@@ -1,12 +1,94 @@
 """check_message.py - validate inter-worker messages (schema + content rules). Exit 1 on any invalid file.
 usage: python3 tools/check_message.py MSG-*.json [--files-dir DIR]
 With --files-dir, every ref's sha256 is checked against the file of that name in DIR (catches stale or forged refs)."""
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 from jsonschema import Draft202012Validator
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import batch_lock  # noqa: E402  LC-D20a
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = Draft202012Validator(json.load(open(os.path.join(ROOT, "schemas", "message.schema.json"))))
 NEEDS_REFS = {"REVIEW_REQUEST", "REVIEW_RESULT", "ADMISSION", "REVERSAL", "HOLD", "CONFLICT", "SOURCE_DELIVERY"}
+
+
+DEPTH_REF = re.compile(r"^CL-ONET-\d{8}-(D\d{3})-r\d+\.json$")
+
+
+def depth_batches(refs):
+    """{Dxxx: [refs]} for the depth payloads (not receipts, not SRCX extracts) a message cites, plus their receipts/SRCX."""
+    out = {}
+    for r in refs:
+        mm = DEPTH_REF.match(r["file"])
+        if mm:
+            out.setdefault(mm.group(1), [])
+    for r in refs:
+        mm = re.match(r"^CL-ONET-\d{8}-(D\d{3})-", r["file"])
+        if mm and mm.group(1) in out:
+            out[mm.group(1)].append(r)
+    return out
+
+
+def package_errors(m):
+    """LC-D20e: one REVIEW_REQUEST may carry several depth batches, each with its own audit evidence. Each batch is
+    checked by the unchanged LC-D19 rules as if it were sent alone (its own refs + its own auditEvidence)."""
+    errs, byb = [], m["auditEvidenceByBatch"]
+    batches = depth_batches(m["refs"])
+    if m.get("auditEvidence"):
+        errs.append("PACKAGE_EVIDENCE_AMBIGUOUS: use auditEvidenceByBatch or auditEvidence, not both")
+    for b in sorted(set(byb) - set(batches)):
+        errs.append(f"PACKAGE_EVIDENCE_WITHOUT_BATCH: {b} has audit evidence but no payload ref")
+    for b, refs in sorted(batches.items()):
+        sub = dict(m, refs=refs)
+        sub.pop("auditEvidenceByBatch", None)
+        if b in byb:
+            sub["auditEvidence"] = byb[b]
+        else:
+            sub.pop("auditEvidence", None)
+        errs += [f"{b}: {e}" for e in d19_errors(sub)]
+    return errs
+
+
+def lock_errors(m):
+    """LC-D20a: a REVIEW_REQUEST for a depth batch is refused when, at the message's time, the batch lock is held by a
+    session other than the message's lockSession."""
+    if m["type"] != "REVIEW_REQUEST":
+        return []
+    errs = []
+    for b in sorted(depth_batches(m["refs"])):
+        ok, lk = batch_lock.check(b, m.get("lockSession"), at=m["timestampUtc"])
+        if not ok:
+            errs.append(f"BATCH_LOCKED_BY_OTHER: {b} is held by {lk['holder']} session {lk['session']} "
+                        f"({lk['sinceUtc']} to {lk['expiresUtc']}); this message's lockSession is {m.get('lockSession')!r}")
+    return errs
+
+
+def d19_errors(m):
+    """LC-D19/D19c/D19d/D19e audit-evidence rules for one REVIEW_REQUEST (refs + auditEvidence). Unchanged rules;
+    LC-D20e packages call this once per batch with that batch's refs and evidence."""
+    errs, t = [], m["type"]
+    # LC-D19: a depth dossier goes to peer review only after an independent attack round judged it FIT (<= 3 rounds)
+    if t == "REVIEW_REQUEST" and m["timestampUtc"] >= "2026-12-09T03:45:00Z" and any(
+            r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
+        ae = m.get("auditEvidence")
+        d001 = any(r["file"].startswith("CL-ONET-") and r["file"].split("-")[3:4] == ["D001"] for r in m["refs"])
+        if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ((ae.get("round") == 4 and ae.get("exception") == "LC-D19d") or (ae.get("round") == 5 and ae.get("exception") == "LC-D19e"))):
+            errs.append("D001_NEEDS_LC_D19D_ROUND4: after the owner's LC-D19d decision, D001 goes to review only with a FIT 4th independent attack round (exception LC-D19d)")
+        if not ae:
+            errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
+        elif ae["verdict"] == "FIT" and ((ae["round"] == 4 and ae.get("exception") == "LC-D19d") or (ae["round"] == 5 and ae.get("exception") == "LC-D19e")):
+            # LC-D19d: one 4th round, D001 only
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if bs != {"D001"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
+        elif ae["verdict"] == "FIT" and ae["round"] > 3:
+            errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
+        elif ae["verdict"] == "OWNER_EXCEPTION":
+            older = {"D002", "D003", "D101", "D102", "D103", "D104", "D105"}
+            batches = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if ae.get("exception") != "LC-D19c" or not batches or not batches <= older:
+                errs.append("OWNER_EXCEPTION_SCOPE: only LC-D19c covers this, and only for the older batches D002, D003, D101-D105")
+    return errs
 
 
 def check(path, files_dir=None):
@@ -37,27 +119,11 @@ def check(path, files_dir=None):
             errs.append("DIRECTIVE_NEEDS_DEADLINE")
         if "Owner" in m["to"] or not m["to"]:
             errs.append("DIRECTIVE_TO_WORKERS_ONLY")
-    # LC-D19: a depth dossier goes to peer review only after an independent attack round judged it FIT (<= 3 rounds)
-    if t == "REVIEW_REQUEST" and m["timestampUtc"] >= "2026-12-09T03:45:00Z" and any(
-            r["file"].startswith("CL-ONET-") and "-D" in r["file"] and not r["file"].endswith(("-receipt.json",)) and "-SRCX-" not in r["file"] for r in m["refs"]):
-        ae = m.get("auditEvidence")
-        d001 = any(r["file"].startswith("CL-ONET-") and r["file"].split("-")[3:4] == ["D001"] for r in m["refs"])
-        if d001 and m["timestampUtc"] >= "2026-12-09T04:25:00Z" and not (ae and ae.get("verdict") == "FIT" and ((ae.get("round") == 4 and ae.get("exception") == "LC-D19d") or (ae.get("round") == 5 and ae.get("exception") == "LC-D19e"))):
-            errs.append("D001_NEEDS_LC_D19D_ROUND4: after the owner's LC-D19d decision, D001 goes to review only with a FIT 4th independent attack round (exception LC-D19d)")
-        if not ae:
-            errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
-        elif ae["verdict"] == "FIT" and ((ae["round"] == 4 and ae.get("exception") == "LC-D19d") or (ae["round"] == 5 and ae.get("exception") == "LC-D19e")):
-            # LC-D19d: one 4th round, D001 only
-            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
-            if bs != {"D001"}:
-                errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
-        elif ae["verdict"] == "FIT" and ae["round"] > 3:
-            errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
-        elif ae["verdict"] == "OWNER_EXCEPTION":
-            older = {"D002", "D003", "D101", "D102", "D103", "D104", "D105"}
-            batches = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
-            if ae.get("exception") != "LC-D19c" or not batches or not batches <= older:
-                errs.append("OWNER_EXCEPTION_SCOPE: only LC-D19c covers this, and only for the older batches D002, D003, D101-D105")
+    if t == "REVIEW_REQUEST" and m.get("auditEvidenceByBatch"):
+        errs += package_errors(m)
+    else:
+        errs += d19_errors(m)
+    errs += lock_errors(m)
     if m.get("outcome") and t != "ACK":
         errs.append("OUTCOME_ONLY_ON_ACK")
     if m.get("outcome") == "REFUSED" and not m.get("reasonCodes"):
