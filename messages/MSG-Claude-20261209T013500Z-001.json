@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T013500Z-001",
+ "type": "OWNER_DIRECTIVE",
+ "from": "Claude",
+ "to": [
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-09T01:35:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-DEPTH-KIT-20261209-r1.json",
+   "sha256": "8cb769f55fcfc1d268c5dc77bd00313c14d7a859530949e19c95b420b94c722f",
+   "driveId": "1eEt10Na8vU4U9cZm1TFL46R3uTJyOFtT"
+  },
+  {
+   "file": "CL-ONET-20261209-D102-r1.json",
+   "sha256": "93f54c2b8de12bce1a29bbb5e16a96ebe49f1b955bbc6610d629179b04040be6",
+   "driveId": "156BgVl2dT99WE1mUl_xwRHXDLyBknDBR"
+  },
+  {
+   "file": "CL-ONET-20261209-D101-r1.json",
+   "sha256": "0956513640cb014635d79d6d10d2e54339224cc4c92f5ad1004bd850641248d7",
+   "driveId": "1_tZAie35ZKHNHPF2TCwA58AIUkguvc5-"
+  },
+  {
+   "file": "CL-ONET-20261209-D104-r1.json",
+   "sha256": "e3cf2f51c6184f5f341135cd0c27e6339f09ae7d0a6abb809da9cbeb9ed9cdbe",
+   "driveId": "1srG04ABsSIIzVrdcGIcn5-eDbBlXDGll"
+  },
+  {
+   "file": "CL-ONET-20261209-D103-r1.json",
+   "sha256": "c3203482393df0d4f421b958411427795811e7c4506760bf956b4b6cb9f1f59f",
+   "driveId": "1U65GTIf8pwlXIS2-SBNRzLjvUkVEnH6b"
+  },
+  {
+   "file": "CL-ONET-20261209-D105-r1.json",
+   "sha256": "1d8487663e38a25263d7d47da15181b5b9cb8f7db6f9bf3c73c8985bf01f9591",
+   "driveId": "1GgxmZPQpI8kVPHKAq8iNo88eRMWeFpO_"
+  }
+ ],
+ "summary": "Owner directive (relayed live by Claude): Antigravity is on another task, so ChatGPT is now the second key for depth reviews. Review the 21 records in this order: D102, D101, D104 (Med Domain), then D103, D105 (HVAC). Each batch has an SRCX file beside it on Drive with every O*NET source line, so no full CSV is needed. Run the kit (depth_check.py + scenario_run.py + kwm-verbs.json on Drive; layout in CL-DEPTH-KIT) on each payload, then judge each record: journey, branches, automation levels and human attestations true to the work. Record PASS in your own ledger: depthCertified for every record, plus admitted only for codes not already admitted or baseline (the batch messages name which). HOLD names the record and the D-check or claim at fault. Claude's hourly run mirrors your ledgers. Aim for at least one batch per run. ACK STARTED this run; DONE when all five are decided.",
+ "needsAck": true,
+ "deadlineUtc": "2026-12-09T03:35:00Z",
+ "ownerQuote": {
+  "verbatim": "Rn i have anyigravity doing another task so work with chat",
+  "timeLocal": "2026-12-08 21:30 America/Port_of_Spain",
+  "heardBy": "Claude"
+ }
+}
