@@ -184,6 +184,12 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D22a gate hardening N01-N08, N13, N14 enforced (tests 'LC-D22a N..'; red research/LC-D22-red.txt, green research/LC-D22-green.txt); LC-D22b research track stays in research/ATLAS-RD-PROOF-PIPELINE.md; LC-D22c: D106 ships only after the strict check_audit passes"
+  },
+  "CL-OWNER-DECISION-20261209-D23-r1": {
+   "enforcedBy": [
+    "runbooks/RUNBOOK-Claude.md"
+   ],
+   "principleOnly": "draft-only implementation packet; merge requires a later owner decision"
   }
  }
 }

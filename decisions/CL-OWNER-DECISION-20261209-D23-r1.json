@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D23-r1",
+ "alias": "LC-D23",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T05:20:42Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 01:20 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "productApprovalGap": "Draft a fix packet for approval (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D23_impl_packet_human_approval": "WP8 finding U1 (research/WP8-product-capability-map.md): KEY can create and approve an approval with no human approver (v1 tools approval_create_request / approval_decide_step run as key_ai, allowAutoApprove defaults true, Authority Matrix off by default). The owner authorises Claude to DRAFT an implementation packet on a separate branch impl/approval-human-gate cut from main: the exact code change plus tests that make a named human approver mandatory for approvals the dossiers require. The branch may be pushed for review. Nothing is merged into main, no pull request is merged, and nothing is deployed until the owner approves the packet in a later live decision."
+ }
+}
