@@ -1501,6 +1501,11 @@ class RecordProbe:
                 stale = True  # the old finding was a block at another event; this fixture now stops elsewhere
             if derived == "not-held" or (derived == "liveness-blocked" and stale and not (min_sev and rej_op in self.em_ids)):
                 derived = "stale"
+            elif derived == "held" and stale:
+                # D114-R1 attacker note: a REJECT control that now stops on a missing/undeclared param, an unknown op or
+                # a role mismatch is refused for a shape reason, not by the guard it was written against: it proves
+                # nothing about the current guards, so it is stale, not held
+                derived, detail = "stale", f"refused for a shape reason ({obs['class']}: {(obs['why'] or '')[:80]}), not by a guard: {detail}"
             elif derived == "liveness-blocked" and obs["at"] is not None:
                 # the old fixture used an op another op now serves (a new route added by the repair): if an op with the
                 # same verb (an emergency op, for a call) accepts the same person in that state, the step is reachable
