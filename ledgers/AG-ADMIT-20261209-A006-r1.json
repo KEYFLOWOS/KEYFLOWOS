@@ -1,0 +1,96 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261209-A006-r1",
+  "ledgerSequence": "A006",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-09T19:15:54Z",
+  "authority": "D1 two-key; LC-D14/D15/D18a/D19/D20e/D24/D25/D27; PROTOCOL v2.5 sections 4, 6, 11, 15, 18; Claude authored D109-r5; Antigravity non-author PASS holds second key",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "44bb7aaf986eb7e7a4e654113a0c0da300bea534ba6009b3f3c9dbfc8b805bd7",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "43-4161.00"
+  ],
+  "admitted": [
+    {
+      "id": "43-4161.00",
+      "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D109-r5",
+      "authorPayloadFile": "CL-ONET-20261209-D109-r5.json",
+      "authorPayloadSha256": "b195387ddee4ea92e98075bff10cc326d61fadfbbb388255928d333c8739e3ed",
+      "authorPayloadDriveFileId": "1RVOg4n6ohRVwyg-U24xdPrOBPt-PEyky",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D109-r5-receipt.json",
+          "sha256": "d2792c08461066f96e13f9b97082580a63c8f20dba25f8ae6709fb9449c5bb21",
+          "driveFileId": "1SIGNroSo9SeQRjktrlp1wd7xq2ONMlz0",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261209-CL-ONET-D109-r5.json",
+          "reviewSha256": "37d93005b07b0b6f9d3ce9c10eb16dbb2dfce5d360b1604c00b4eede8cc91353",
+          "reviewDriveFileId": "1UUSWqfBXfsJwrB9CeXMc1YHiDgZBJuBu",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D109-r5-receipt.json",
+          "sha256": "44bb7aaf986eb7e7a4e654113a0c0da300bea534ba6009b3f3c9dbfc8b805bd7",
+          "receiptDriveFileId": "1z0dzIq_QYJNl_N6Hqyg1yuvdKa7Uey4n",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "FINANCIAL_OR_SENSITIVE_DATA",
+      "secondaryAuditRequired": true,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-HR-5 & KL-HR-6 jurisdiction law boundaries (LC-D25)."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "43-4161.00",
+      "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D109-r5",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "272/272",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261209-CL-ONET-D109-r5.json",
+          "reviewSha256": "37d93005b07b0b6f9d3ce9c10eb16dbb2dfce5d360b1604c00b4eede8cc91353",
+          "receipt": "AG-REVIEW-20261209-CL-ONET-D109-r5-receipt.json",
+          "sha256": "44bb7aaf986eb7e7a4e654113a0c0da300bea534ba6009b3f3c9dbfc8b805bd7"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 1,
+    "onet": 1,
+    "global": 0,
+    "depthCertified": 1,
+    "reversed": 0,
+    "netChange": 1
+  },
+  "baseline": {
+    "before": {
+      "combined": 700,
+      "depthCertified": 7,
+      "source": "state/ATLAS-STATE.json after CG-REVERSAL-20261209-A011-r1"
+    },
+    "after": {
+      "combined": 701,
+      "depthCertified": 8
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D9 11.2: 43-4161.00 (HR sensitive personal/pay data; previously held in AUDIT-S4) queued for third-worker audit by ChatGPT.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}
