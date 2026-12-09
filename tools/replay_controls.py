@@ -4,6 +4,8 @@ Fixtures are the reviewer's exact events; engine v2 rejects untyped attestations
 also replayed in an `upgraded` form where every "ok" becomes a valid typed attestation by a qualified person of the
 right role, bound to the current state (false stays false), params the op no longer takes are dropped and new required
 params are copied from the dossier's own positive scenarios, sign-offs and approvals the op now requires are supplied valid: that form tests the dossier's own guards.
+A fixture may carry `actors` {id: {role, qualifications}} and name them in event.by / approval.by; the upgraded form
+keeps every person the fixture names and fills only the ones it leaves out.
 usage: replay_controls.py CONTROLS.json PAYLOAD.json [--out RESULT.json]   (CONTROLS: [{code, id, fixture}])
 Exit 1 if any control (verbatim or upgraded) is accepted."""
 import json, os, sys
@@ -20,7 +22,8 @@ for c in ctl:
     f = c["fixture"]
     ops = {o["id"]: o for o in r["depth"]["operations"]}
     sc0 = next((s for s in r["depth"]["scenarios"] if s.get("expect", "ACCEPT") == "ACCEPT"), {})
-    actors = sc0.get("actors") or {}
+    actors = dict(sc0.get("actors") or {})
+    actors.update(f.get("actors") or {})  # a fixture may add its own people, e.g. an unqualified manager, and name them in event.by
     init = json.loads(json.dumps(sc0.get("initialState") or {}))
 
     def deep(a, b):
@@ -49,7 +52,9 @@ for c in ctl:
                 role = o["actor"]
                 pid = next((p for p, a in actors.items() if a.get("role") == role and set(o.get("qualifications") or []) <= set(a.get("qualifications") or [])), None)
                 if pid and (o.get("humanAttestation") or o.get("qualifications")):
-                    ev["by"] = pid
+                    if not ev.get("by"):  # keep an attacker-chosen person; fill only when the fixture names none
+                        ev["by"] = pid
+                    pid = ev["by"]
                 cur = execute(r, {"initialState": st, "events": evs[:i], "actors": actors})["state"]
                 bind = {p: get(cur, p) for p in (o.get("humanAttestation") or {}).get("bind") or [] if get(cur, p) is not MISSING}
                 roles = {(x if isinstance(x, str) else x["key"]): (role if isinstance(x, str) else x.get("role", role)) for x in (o.get("humanAttestation") or {}).get("evidence") or []}

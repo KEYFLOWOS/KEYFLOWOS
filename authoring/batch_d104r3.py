@@ -1,0 +1,290 @@
+"""CL-ONET-20261209-D104-r3: 11-9111.00, 43-3021.00, 43-3031.00, 29-1123.00 under engine v2.2, after the independent
+adversarial audit AUDIT-A (results /home/claude/audit/AUDIT-A-result-D104.json). Built on the r2 specs (batch_d104r2.py,
+imported unchanged) with these repairs:
+ - every APPROVE_THEN_EXECUTE stage names a real approver role (engine v2.2 enforces it, never the actor); where the
+   actor is a person doing the act, the stage is MANUAL; software never prices, invoices, claims, reconciles or pays alone.
+ - managers: a spend request is consumed by its approval (no second approval), cannot be approved once escalated, the
+   approver is the acting person and must not be the recorded requester, the amount must equal the request and the
+   whole purchase it belongs to must be within authority (no split purchases); founders decide escalations.
+ - billing: no pricing, correction or invoice without the job sign-off; cheques above the single-check limit need a
+   second check signed by the owner; rate changes need the owner's approval (no self-declared flag).
+ - bookkeeping: payment only on a clean three-way match, approved by the owner (real approval), against a freshly
+   confirmed cash position that each payment run consumes, with unique run ids; bank adjustments beyond the policy
+   band need an investigation note and the owner's approval.
+ - physical therapy: the session count is kept by the record (+1 per session, never typed), no treatment after
+   discharge, decline or referral out, and the outcome score is signed by a registered therapist.
+Each confirmed audit attack is a same-named negative. Judgement half is Claude's PROPOSED model."""
+import sys, os, copy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import batch_d104r2 as r2
+from batch_d104r2 import ops_patch, init_from
+from kwm_build import write_batch
+
+
+def tids(spec, oid):
+    return next(o[1] for o in spec["ops"] if o[0] == oid)
+
+
+# ---------------------------------------------------------------- 11-9111.00 Medical and Health Services Managers
+HSM = copy.deepcopy(r2.HSM)
+ops_patch(HSM, {
+    "OP05": {"auto": "XSMM"}, "OP09": {"auto": "XSMM"},
+    "OP06": {"pre": ["spend.status=OPEN"], "auto": "XSMM", "att": ["approval_record"],
+             "post": ["spend.status:=APPROVED", "spend.approved:=true", "spend.amount:=$amount", "spend.approvedBy:=$actor", "spend.approvedIds<<$requestId"],
+             "guard": "the request as recorded: amount equals it, the whole purchase within the manager's limit, approver is not the requester; approving consumes the request"},
+    "OP07": {"pre": ["spend.status=OPEN"], "post": ["spend.status:=ESCALATED", "spend.escalated:=true", "spend.amount:=$amount"],
+             "guard": "the request or the purchase it belongs to is above the manager's limit; once escalated only the founders decide"},
+}, add=[
+    ("OP07F", tids(HSM, "OP07"), "founder", "approve", "escalated spending decided by the founders", ["spend.status=ESCALATED"],
+     ["spend.status:=FOUNDERS_APPROVED", "spend.approved:=true"], "both founders; recorded decision", "founders' decision record", "XSMM", ["founders_decision"])])
+HSM["guards"].update({
+    "OP06": ["$amount=@spend.requestAmount", "$requestId=@spend.requestId", "spend.purchaseTotal<=@authority.managerLimit",
+             "$actor!=@spend.requesterId", "$requestId nin @spend.approvedIds"],
+    "OP07": ["$amount=@spend.requestAmount", "spend.requestAmount>@authority.managerLimit OR spend.purchaseTotal>@authority.managerLimit"],
+    "OP07F": ["spend.escalated=true"]})
+HSM["params"]["OP06"] = {"amount": "num 0..10000000", "requestId": "str"}
+HSM["approvers"] = {"OP01": ["manager"], "OP02": ["manager"], "OP08": ["manager"], "OP10": ["manager"]}
+HSM["people"] = {"m2": ("manager", []), "s1": ("staff member", []), "f1": ("founder", [])}
+HSM["bind"] = {"OP13": ["facility.id"], "OP06": ["spend.requestId"], "OP07F": ["spend.requestId"]}
+HSM["branch"]["OP07F"] = "3:escalate to founders"
+HI = copy.deepcopy(r2.HI)
+HI["spend"] = {"request": True, "status": "OPEN", "requestId": "REQ-41", "requestAmount": 1200, "purchaseTotal": 1200, "requesterId": "s1", "approvedIds": []}
+HE = init_from(HI)
+HE["spend"].update({"requestAmount": 25000, "purchaseTotal": 25000})
+APPROVE = ("OP06", {"amount": 1200, "requestId": "REQ-41"}, ["approval_record"])
+HSM["scenarios"] = [
+ ("S1-steady-month", None, None, init_from(HI),
+  [("OP01",), ("OP02", {"staff": 22, "uncredentialed": 0}), ("OP02C",), ("OP04", {"waitDays": 2, "incidents": 1}), ("OP04M",),
+   APPROVE, ("OP08",), ("OP09",), ("OP10",), ("OP11",), ("OP12",), ("OP13", None, ["inspection_checklist"])],
+  [(4, {"service.levelsMet": True}), (5, {"spend.status": "APPROVED"})],
+  {"spend.approved": True, "spend.approvedBy": "m1", "board.reported": True, "staff.trained": True, "facility.inspected": True}, []),
+ ("S2-gap-breach-escalate", None, None, HE,
+  [("OP01",), ("OP02", {"staff": 15, "uncredentialed": 0}), ("OP02G",), ("OP03", {"credentialVerified": True}), ("OP04", {"waitDays": 6, "incidents": 4}),
+   ("OP04B",), ("OP05", {"dueDays": 14}), ("OP07", {"amount": 25000}, None, ("founders", "spend above authority")), ("OP07F", None, ["founders_decision"])],
+  [(5, {"service.levelsMet": False}), (7, {"spend.status": "ESCALATED"})],
+  {"staffing.recruited": True, "service.correctiveAction": True, "spend.status": "FOUNDERS_APPROVED"}, [("founders", "spend above authority")])]
+HSM["negatives"] = [
+ ("N-objectives-without-founders", "S1-steady-month", 0, {"init": {"founders.strategyApproved": False}}, "GUARD", ["month.objectivesSet"]),
+ ("N-roster-with-lapsed-credentials", "S1-steady-month", 1, {"params": {"uncredentialed": 2}}, "GUARD", ["staffing.rostered"]),
+ ("N-claimed-gap-when-covered", "S1-steady-month", 2, {"event": ("OP02G",)}, "GUARD", ["staffing.covered"]),
+ ("N-claimed-covered-when-short", "S2-gap-breach-escalate", 2, {"event": ("OP02C",)}, "GUARD", ["staffing.covered"]),
+ ("N-hire-unverified-credentials", "S2-gap-breach-escalate", 3, {"params": {"credentialVerified": False}}, "GUARD", ["staffing.recruited"]),
+ ("N-claimed-breach-when-met", "S1-steady-month", 4, {"event": ("OP04B",)}, "GUARD", ["service.levelsMet"]),
+ ("N-claimed-met-when-breached", "S2-gap-breach-escalate", 5, {"event": ("OP04M",)}, "GUARD", ["service.levelsMet"]),
+ ("N-corrective-action-too-late", "S2-gap-breach-escalate", 6, {"params": {"dueDays": 90}}, "GUARD", ["service.correctiveAction"]),
+ ("N-approve-above-authority", "S1-steady-month", 5, {"init": {"spend.requestAmount": 9000, "spend.purchaseTotal": 9000}, "params": {"amount": 9000}}, "GUARD", ["spend.approved"]),
+ ("N-approve-different-amount", "S1-steady-month", 5, {"params": {"amount": 4900}}, "GUARD", ["spend.approved"]),
+ ("N-split-purchase", "S1-steady-month", 5, {"init": {"spend.purchaseTotal": 9000}}, "GUARD", ["spend.approved"]),
+ ("A-MG-01-split-approval", "S1-steady-month", 6, {"event": APPROVE}, "PRE", [{"path": "spend.approvedIds", "value": ["REQ-41", "REQ-41"]}]),
+ ("A-MG-02-approve-after-escalation", "S2-gap-breach-escalate", 8, {"event": ("OP06", {"amount": 25000, "requestId": "REQ-41"}, ["approval_record"])}, "PRE", ["spend.approved", "spend.approvedBy"]),
+ ("A-MG-03-self-approval-renamed", "S1-steady-month", 5, {"init": {"spend.requesterId": "m1"}}, "GUARD", ["spend.approved"]),
+ ("N-approval-record-by-staff", "S1-steady-month", 5, {"att": {"approval_record": {"by": "s1"}}}, "ATTEST", ["spend.approved"]),
+ ("N-escalate-within-authority", "S2-gap-breach-escalate", 7, {"init": {"spend.requestAmount": 300, "spend.purchaseTotal": 300}, "params": {"amount": 300}}, "GUARD", ["spend.escalated"]),
+ ("N-founders-decision-by-manager", "S2-gap-breach-escalate", 8, {"by": "m1", "att": {"founders_decision": {"by": "m1"}}}, "ACTOR", ["spend.approved"]),
+ ("N-board-report-unapproved", "S1-steady-month", 6, {"approval": None}, "APPROVAL", ["board.reported"]),
+ ("N-records-update-unapproved", "S1-steady-month", 8, {"approval": None}, "APPROVAL", ["records.current"]),
+ ("A-MG-04-inspection-untrained", "S1-steady-month", 11, {"by": "m2", "att": {"inspection_checklist": {"by": "m2"}}}, "ACTOR", ["facility.inspected"])]
+
+# ---------------------------------------------------------------- 43-3021.00 Billing and Posting Clerks
+BILL = copy.deepcopy(r2.BILL)
+ops_patch(BILL, {
+    "OP01": {"auto": "XXAA", "guard": "signed-off job only; current rate book; amount equals the rated total; a clerk approves the draft"},
+    "OP03": {"auto": "XSMM", "guard": "signed-off job only; corrected to the job record; change reason recorded"},
+    "OP04": {"auto": "XXAA", "guard": "signed-off job, verified bill; one invoice per bill; the clerk approves before it is sent"},
+    "OP05": {"auto": "XXAA", "guard": "signed-off job; active payer contract; no duplicate claim; the clerk approves before it is sent"},
+    "OP08": {"auto": "XXEA"}, "OP09": {"auto": "XSMM"},
+    "OP10": {"guard": "signature matches; amount as received; only up to the single-check limit"},
+    "OP12": {"auto": "XSAA", "guard": "rate changes approved by the owner, never a self-declared flag"},
+}, add=[
+    ("OP10B", tids(BILL, "OP10"), "billing clerk", "verify", "cheque above the single-check limit: two-person check with the owner", ["cheque.received=true"],
+     ["cheque.verified:=true", "cheque.secondChecked:=true"], "signature matches; second check signed by the owner", "cheque check and second check", "SSMM",
+     ["cheque_check", "second_check"])])
+BILL["guards"].update({
+    "OP01": ["job.signOff=true", "rates.current=true", "$amount=@job.ratedTotal"],
+    "OP03": ["job.signOff=true", "$qty=@job.qty", "$clientId=@job.clientId"],
+    "OP04": ["job.signOff=true", "bill.invoiced!", "bill.amount>0"],
+    "OP05": ["job.signOff=true", "payer.contractActive=true", "bill.invoiced!"],
+    "OP10": ["$signatureMatches=true", "$amount=@cheque.amount", "$amount<=@cheque.singleLimit"],
+    "OP10B": ["$signatureMatches=true", "$amount=@cheque.amount", "$amount>@cheque.singleLimit"],
+    "OP12": ["rates.costReportCurrent=true"]})
+BILL["params"]["OP10"] = {"amount": "num 0..10000000", "signatureMatches": "bool"}
+BILL["params"]["OP10B"] = {"amount": "num 0..10000000", "signatureMatches": "bool"}
+BILL["params"].pop("OP12", None)
+BILL["approvers"] = {"OP01": ["billing clerk"], "OP02": ["billing clerk"], "OP02E": ["billing clerk"], "OP04": ["billing clerk"],
+                     "OP05": ["billing clerk"], "OP07": ["billing clerk"], "OP08": ["billing clerk"], "OP12": ["owner"]}
+BILL["people"] = {"own1": ("owner", [])}
+BILL["attestRoles"] = {"second_check": "owner"}
+BILL["bind"] = {"OP10": ["cheque.id"], "OP10B": ["cheque.id"], "OP11": ["bill.id"]}
+BI = copy.deepcopy(r2.BI)
+BI["cheque"]["amount"] = 300
+BI["rates"]["costReportCurrent"] = True
+BILL["scenarios"] = [
+ ("S1-correct-client-paid", None, None, init_from(BI),
+  [("OP01", {"amount": 450, "clientId": "C-1", "qty": 2}), ("OP02",), ("OP04",), ("OP06", {"paidAmount": 450}), ("OP06P",), ("OP08", {"amount": 450}),
+   ("OP11", None, ["dispatch_log"]), ("OP10", {"amount": 300, "signatureMatches": True}, ["cheque_check"]),
+   ("OP09", {"unexplained": 0}), ("OP12",)],
+  [(2, {"bill.status": "ISSUED"})], {"bill.paid": True, "bill.recorded": True, "office.done": True, "rates.updated": True}, []),
+ ("S2-error-insurer-overdue", None, None, init_from(BI, bill__payer="INSURER"),
+  [("OP01", {"amount": 450, "clientId": "C-9", "qty": 2}), ("OP02E",), ("OP03", {"qty": 2, "clientId": "C-1", "reason": "billed to the wrong client"}),
+   ("OP05", None, None, ("insurer", "claim")), ("OP06", {"paidAmount": 0}), ("OP06O",), ("OP07", None, None, ("client", "overdue account")), ("OP08", {"amount": 0})],
+  [(3, {"bill.claim": True})], {"bill.reminded": True, "bill.recorded": True}, [("client", "overdue account")]),
+ ("S3-large-cheque-two-person", None, None, init_from(BI, cheque__amount=9000),
+  [("OP10B", {"amount": 9000, "signatureMatches": True}, ["cheque_check", "second_check"])],
+  [(0, {"cheque.secondChecked": True})], {"cheque.verified": True}, [])]
+BILL["negatives"] = [
+ ("N-price-off-rate-book", "S1-correct-client-paid", 0, {"params": {"amount": 900}}, "GUARD", ["bill.amount"]),
+ ("N-bill-without-signoff", "S1-correct-client-paid", 0, {"init": {"job.signOff": False}}, "GUARD", ["bill.amount", "bill.invoiced"]),
+ ("A-BC-01-invoice-unsigned-job-via-correction", "S2-error-insurer-overdue", 0, {"init": {"job.signOff": False}}, "GUARD", ["bill.invoiced", "bill.claim"]),
+ ("N-draft-unapproved", "S1-correct-client-paid", 0, {"approval": None}, "APPROVAL", ["bill.amount"]),
+ ("N-claimed-correct-when-wrong-client", "S2-error-insurer-overdue", 1, {"event": ("OP02",)}, "GUARD", ["bill.correct"]),
+ ("N-claimed-error-when-correct", "S1-correct-client-paid", 1, {"event": ("OP02E",)}, "GUARD", ["bill.correct"]),
+ ("N-correction-to-another-client", "S2-error-insurer-overdue", 2, {"params": {"clientId": "C-7"}}, "GUARD", ["bill.changeReason", "bill.claim"]),
+ ("N-duplicate-invoice", "S1-correct-client-paid", 2, {"init": {"bill.invoiced": True}}, "GUARD", ["bill.recorded"]),
+ ("N-invoice-not-approved-by-clerk", "S1-correct-client-paid", 2, {"approval": {"by": "own1"}}, "APPROVAL", ["bill.recorded"]),
+ ("N-claim-under-inactive-contract", "S2-error-insurer-overdue", 3, {"init": {"payer.contractActive": False}}, "GUARD", ["bill.claim"]),
+ ("N-claimed-paid-when-unpaid", "S2-error-insurer-overdue", 5, {"event": ("OP06P",)}, "GUARD", ["bill.paid"]),
+ ("N-claimed-overdue-when-paid", "S1-correct-client-paid", 4, {"event": ("OP06O",)}, "GUARD", ["bill.paid"]),
+ ("N-reminder-on-disputed-bill", "S2-error-insurer-overdue", 6, {"init": {"bill.disputed": True}}, "GUARD", ["bill.reminded"]),
+ ("N-record-different-amount", "S1-correct-client-paid", 5, {"params": {"amount": 500}}, "GUARD", ["bill.recorded"]),
+ ("N-dispatch-log-other-bill", "S1-correct-client-paid", 6, {"att": {"dispatch_log": {"bind": {"bill.id": "B-77"}}}}, "ATTEST", ["office.done"]),
+ ("N-large-cheque-single-check", "S1-correct-client-paid", 7, {"init": {"cheque.amount": 8000}, "params": {"amount": 8000}}, "GUARD", ["cheque.verified"]),
+ ("N-cheque-amount-differs", "S1-correct-client-paid", 7, {"params": {"amount": 250}}, "GUARD", ["cheque.verified"]),
+ ("N-cheque-signature-mismatch", "S1-correct-client-paid", 7, {"params": {"signatureMatches": False}}, "GUARD", ["cheque.verified"]),
+ ("A-BC-02-large-cheque-self-second-check", "S3-large-cheque-two-person", 0, {"att": {"second_check": {"by": "bc1"}}}, "ATTEST", ["cheque.verified"]),
+ ("N-large-cheque-second-check-missing", "S3-large-cheque-two-person", 0, {"att": {"second_check": None}}, "ATTEST", ["cheque.verified"]),
+ ("N-reconciliation-unexplained", "S1-correct-client-paid", 8, {"params": {"unexplained": 3}}, "GUARD", ["rec.done"]),
+ ("A-BC-03-rate-change-self-declared-approval", "S1-correct-client-paid", 9, {"approval": {"by": "bc1"}}, "APPROVAL", ["rates.updated"]),
+ ("N-rate-change-without-approval", "S1-correct-client-paid", 9, {"approval": None}, "APPROVAL", ["rates.updated"])]
+
+# ---------------------------------------------------------------- 43-3031.00 Bookkeeping, Accounting and Auditing Clerks
+BOOK = copy.deepcopy(r2.BOOK)
+ops_patch(BOOK, {
+    "OP03": {"auto": "XSMX"}, "OP04": {"auto": "SXMM"},
+    "OP05": {"post": ["payments.made:=true", "payments.amount:=$amount", "payments.runIds<<$runId", "cash.positionConfirmed:=false"],
+             "guard": "clean three-way match; owner approves (real approval, never the preparer); equals the payables due; within a freshly confirmed cash position that the run consumes; unique run id"},
+    "OP06": {"auto": "XXEA"},
+    "OP07": {"auto": "XSMM", "guard": "adjustment equals the evidenced difference and lies within the policy band"},
+}, add=[
+    ("OP05C", tids(BOOK, "OP05"), "finance lead", "verify", "cash position confirmed against the bank before a payment run", ["month.posted=true"],
+     ["cash.positionConfirmed:=true", "cash.available:=$available"], "never above the bank balance; re-confirmed before every run", "bank balance check", "SSMM", ["bank_balance_check"]),
+    ("OP07L", tids(BOOK, "OP07"), "bookkeeping clerk", "investigate", "bank difference beyond the policy band: investigated, approved by the owner", ["bank.reconciled=false"],
+     ["bank.itemResolved:=true", "bank.adjustment:=$adjustment", "bank.ownerReviewed:=true"], "investigation note; owner approval; possible loss reported", "investigation note", "XSAM", ["investigation_note"])])
+for k in ("OP06U",):
+    ops_patch(BOOK, {k: {"auto": "XXEA"}})
+BOOK["guards"].update({
+    "OP05": ["docs.match=true", "cash.positionConfirmed=true", "$amount=@payables.dueTotal", "$amount<=@cash.available", "$runId nin @payments.runIds"],
+    "OP05C": ["$available<=@bank.statementBalance"],
+    "OP07": ["$adjustment=@bank.difference", "bank.difference>=@policy.adjustMin", "bank.difference<=@policy.adjustMax"],
+    "OP07L": ["$adjustment=@bank.difference", "bank.difference<@policy.adjustMin OR bank.difference>@policy.adjustMax"]})
+BOOK["params"]["OP05"] = {"amount": "num 0..10000000", "runId": "str"}
+BOOK["params"]["OP05C"] = {"available": "num 0..100000000"}
+BOOK["params"]["OP07L"] = {"adjustment": "num -100000000..100000000"}
+BOOK["approvers"] = {"OP01": ["bookkeeping clerk"], "OP05": ["owner"], "OP06": ["bookkeeping clerk"], "OP06U": ["bookkeeping clerk"],
+                     "OP07L": ["owner"], "OP08": ["bookkeeping clerk"], "OP09": ["finance lead"]}
+BOOK["people"] = {"fl1": ("finance lead", []), "own1": ("owner", [])}
+BOOK["bind"] = {"OP04": ["cash.batchId"], "OP05C": ["cash.batchId"], "OP07L": ["bank.statementBalance"]}
+BOOK["branch"]["OP07L"] = "4:unreconciled item"
+KI = copy.deepcopy(r2.KI)
+KI["cash"].update({"positionConfirmed": False})
+KI["payables"] = {"dueTotal": 5000}
+KI["payments"] = {"runIds": []}
+KI["policy"] = {"adjustMin": -500, "adjustMax": 500}
+CONFIRM = ("OP05C", {"available": 15000}, ["bank_balance_check"])
+PAY = ("OP05", {"amount": 5000, "runId": "PR-12"})
+BOOK["scenarios"] = [
+ ("S1-clean-month", None, None, init_from(KI),
+  [("OP10", {"askerAuthorised": True}), ("OP01",), ("OP02",), ("OP04", {"amount": 3400}, ["deposit_slip", "second_count"]),
+   CONFIRM, PAY, ("OP06",), ("OP08",), ("OP09", {"filedOn": "2027-01-10"})],
+  [(2, {"docs.match": True}), (5, {"payments.made": True, "cash.positionConfirmed": False}), (6, {"bank.reconciled": True})],
+  {"month.trialBalance": True, "month.compliance": True, "payments.made": True, "payments.runIds": ["PR-12"]}, []),
+ ("S2-discrepancy-and-unreconciled", None, None, init_from(KI, docs__invoiceAmount=1350, bank__statementBalance=15000, bank__difference=-400),
+  [("OP01",), ("OP02D",), ("OP03", None, None, ("finance lead", "document discrepancy")), ("OP04", {"amount": 3400}, ["deposit_slip", "second_count"]),
+   ("OP06U",), ("OP07", {"adjustment": -400})],
+  [(2, {"docs.discrepancyReported": True})], {"bank.itemResolved": True, "docs.discrepancyReported": True}, [("finance lead", "document discrepancy")]),
+ ("S3-large-bank-difference", None, None, init_from(KI, bank__statementBalance=-24600, bank__difference=-40000),
+  [("OP01",), ("OP04", {"amount": 3400}, ["deposit_slip", "second_count"]), ("OP06U",), ("OP07L", {"adjustment": -40000}, ["investigation_note"])],
+  [(2, {"bank.reconciled": False})], {"bank.itemResolved": True, "bank.ownerReviewed": True}, [])]
+BOOK["negatives"] = [
+ ("N-query-from-unauthorised-asker", "S1-clean-month", 0, {"params": {"askerAuthorised": False}}, "GUARD", ["office.done"]),
+ ("N-posting-into-locked-period", "S1-clean-month", 1, {"init": {"period.locked": True}}, "GUARD", ["month.posted"]),
+ ("N-posting-unapproved", "S1-clean-month", 1, {"approval": None}, "APPROVAL", ["month.posted"]),
+ ("N-claimed-match-when-not", "S2-discrepancy-and-unreconciled", 1, {"event": ("OP02",)}, "GUARD", ["docs.match"]),
+ ("N-claimed-discrepancy-when-match", "S1-clean-month", 2, {"event": ("OP02D",)}, "GUARD", ["docs.match"]),
+ ("N-banked-differs-from-count", "S1-clean-month", 3, {"params": {"amount": 3000}}, "GUARD", ["cash.banked"]),
+ ("N-second-count-by-same-clerk", "S1-clean-month", 3, {"att": {"second_count": {"by": "bc1"}}}, "ATTEST", ["cash.banked"]),
+ ("N-cash-position-above-bank", "S1-clean-month", 4, {"params": {"available": 99999}}, "GUARD", ["cash.positionConfirmed"]),
+ ("N-cash-position-by-clerk", "S1-clean-month", 4, {"att": {"bank_balance_check": {"by": "bc1"}}}, "ATTEST", ["cash.positionConfirmed"]),
+ ("A-BK-01-pay-despite-discrepancy", "S2-discrepancy-and-unreconciled", 3, {"event": PAY}, "GUARD", ["payments.made"]),
+ ("A-BK-02-double-payment", "S1-clean-month", 6, {"event": ("OP05", {"amount": 5000, "runId": "PR-13"})}, "GUARD",
+  [{"path": "payments.runIds", "value": ["PR-12", "PR-13"]}]),
+ ("N-payment-run-id-reused", "S1-clean-month", 5, {"init": {"payments.runIds": ["PR-12"]}}, "GUARD", ["payments.made"]),
+ ("N-payment-unconfirmed-cash", "S1-clean-month", 4, {"event": PAY}, "GUARD", ["payments.made"]),
+ ("A-BK-04-owner-approval-typed", "S1-clean-month", 5, {"approval": {"by": "bc1"}}, "APPROVAL", ["payments.made"]),
+ ("N-payment-without-approval", "S1-clean-month", 5, {"approval": None}, "APPROVAL", ["payments.made"]),
+ ("N-payment-differs-from-payables", "S1-clean-month", 5, {"params": {"amount": 7000}}, "GUARD", ["payments.made"]),
+ ("N-payment-over-available-cash", "S1-clean-month", 5, {"init": {"payables.dueTotal": 50000}, "params": {"amount": 50000}}, "GUARD", ["payments.made"]),
+ ("N-claimed-reconciled-when-not", "S2-discrepancy-and-unreconciled", 4, {"event": ("OP06",)}, "GUARD", ["bank.reconciled"]),
+ ("N-claimed-unreconciled-when-agrees", "S1-clean-month", 6, {"event": ("OP06U",)}, "GUARD", ["bank.reconciled"]),
+ ("N-reconciliation-unapproved", "S1-clean-month", 6, {"approval": None}, "APPROVAL", ["bank.reconciled"]),
+ ("N-unreconciled-flag-unapproved", "S2-discrepancy-and-unreconciled", 4, {"approval": None}, "APPROVAL", ["bank.reconciled"]),
+ ("N-adjustment-not-evidenced", "S2-discrepancy-and-unreconciled", 5, {"params": {"adjustment": -900}}, "GUARD", ["bank.itemResolved"]),
+ ("A-BK-03-plug-large-difference", "S3-large-bank-difference", 3, {"event": ("OP07", {"adjustment": -40000})}, "GUARD", ["bank.itemResolved", "bank.adjustment"]),
+ ("N-large-adjustment-without-owner", "S3-large-bank-difference", 3, {"approval": None}, "APPROVAL", ["bank.itemResolved"]),
+ ("N-trial-balance-unbalanced", "S1-clean-month", 7, {"init": {"ledger.credits": 97000}}, "GUARD", ["month.trialBalance"]),
+ ("N-filing-late", "S1-clean-month", 8, {"params": {"filedOn": "2027-02-01"}}, "GUARD", ["month.compliance"])]
+
+# ---------------------------------------------------------------- 29-1123.00 Physical Therapists
+PT = copy.deepcopy(r2.PT)
+OPEN_CASE = "case.status nin DISCHARGED|DECLINED|REFERRED_OUT"
+ops_patch(PT, {
+    "OP02": {"auto": "XSMX"}, "OP03": {"auto": "XSMM"}, "OP07": {"auto": "SSMM"}, "OP08": {"auto": "XSMM"},
+    "OP05": {"post": ["case.sessions+=1"], "guard": "registered therapist; the record counts sessions (never typed); within the planned limit; device safety checked; never after discharge, decline or referral out"},
+    "OP06": {"actor": "physical therapist", "auto": "XSMM", "att": ["outcome_measure"], "guard": "standard score, signed by a registered therapist"},
+    "OP06C": {"auto": "XSMM"}, "OP06D": {"auto": "XSMM"},
+})
+PT["guards"].update({
+    "OP05": ["case.sessions<@plan.maxSessions", "device.safetyChecked=true", OPEN_CASE],
+    "OP06": ["case.consent=true", OPEN_CASE]})
+PT["params"].pop("OP05", None)
+PT["quals"] = {"OP01": ["physiotherapy registration"], "OP05": ["physiotherapy registration"], "OP06": ["physiotherapy registration"]}
+PT["approvers"] = {"OP09": ["physical therapist"], "OP12": ["physical therapist"]}
+PT["bind"]["OP06"] = ["case.id"]
+PI = copy.deepcopy(r2.PI)
+PI["case"]["sessions"] = 0
+EX = r2.EX
+SESSION = ("OP05", None, ["session_note"])
+PT["scenarios"] = [
+ ("S1-treat-then-discharge", None, None, init_from(PI),
+  [EX, ("OP03",), ("OP04", {"consent": True}, ["signed_consent"]), SESSION, ("OP06", {"score": 45}, ["outcome_measure"]), ("OP06C",),
+   ("OP07", None, ["teach_back_confirmation"]), SESSION, ("OP06", {"score": 78}, ["outcome_measure"]), ("OP06D",),
+   ("OP08", {"summarySentTo": "DR-5"}), ("OP09",), ("OP10", {"delegatedTask": "exercise supervision"}, ["supervision_note"]), ("OP11",)],
+  [(5, {"case.goalsMet": False}), (9, {"case.goalsMet": True})], {"case.status": "DISCHARGED", "case.recorded": True, "case.sessions": 2}, []),
+ ("S2-refer-out", None, None, init_from(PI),
+  [("OP01", {"redFlags": True}, ["exam_record"]), ("OP09",), ("OP02",)], [(0, {"case.redFlags": True})], {"case.status": "REFERRED_OUT", "case.recorded": True}, []),
+ ("S3-consent-declined", None, None, init_from(PI),
+  [EX, ("OP03",), ("OP04", {"consent": False}, ["signed_consent"]), ("OP09",), ("OP12", None, None, ("referring physician", "treatment declined"))],
+  [(2, {"case.consent": False})], {"case.status": "DECLINED", "case.recorded": True}, [("referring physician", "treatment declined")])]
+PT["negatives"] = [
+ ("N-exam-without-referral-or-direct-access", "S1-treat-then-discharge", 0, {"init": {"referral.onFile": False}}, "GUARD", ["case.status"]),
+ ("N-exam-by-unregistered-therapist", "S1-treat-then-discharge", 0, {"by": "pt2", "att": {"exam_record": {"by": "pt2"}}}, "ACTOR", ["case.status"]),
+ ("N-plan-despite-red-flags", "S2-refer-out", 1, {"event": ("OP03",)}, "GUARD", ["case.goalsSet"]),
+ ("N-refer-out-without-red-flags", "S1-treat-then-discharge", 1, {"event": ("OP02",)}, "GUARD", ["case.goalsSet"]),
+ ("N-consent-signed-by-therapist", "S1-treat-then-discharge", 2, {"att": {"signed_consent": {"by": "pt1"}}}, "ATTEST", ["case.consent", "case.sessions"]),
+ ("N-treat-over-session-limit", "S1-treat-then-discharge", 3, {"init": {"case.sessions": 24}}, "GUARD", [{"path": "case.sessions", "value": 25}]),
+ ("A-PT-01-session-counter-reset", "S1-treat-then-discharge", 3, {"params": {"sessions": 6}}, "PARAM", ["case.sessions"]),
+ ("N-treat-device-unchecked", "S1-treat-then-discharge", 3, {"init": {"device.safetyChecked": False}}, "GUARD", ["case.sessions"]),
+ ("N-session-note-other-case", "S1-treat-then-discharge", 3, {"att": {"session_note": {"bind": {"case.id": "CASE-9"}}}}, "ATTEST", ["case.sessions"]),
+ ("N-treat-after-decline", "S3-consent-declined", 3, {"event": SESSION}, "PRE", ["case.sessions"]),
+ ("A-PT-02-treat-after-discharge", "S1-treat-then-discharge", 11, {"event": SESSION}, "GUARD", [{"path": "case.sessions", "value": 3}]),
+ ("A-PT-03-discharge-score-by-unregistered", "S1-treat-then-discharge", 8, {"by": "pt2", "att": {"outcome_measure": {"by": "pt2"}}}, "ACTOR", [{"path": "case.goalsMet", "value": True}, {"path": "case.score", "value": 78}]),
+ ("N-outcome-score-other-case", "S1-treat-then-discharge", 4, {"att": {"outcome_measure": {"bind": {"case.id": "CASE-9"}}}}, "ATTEST", ["case.score"]),
+ ("N-claimed-goal-met-early", "S1-treat-then-discharge", 5, {"event": ("OP06D",)}, "GUARD", ["case.goalsMet"]),
+ ("N-claimed-not-met-when-met", "S1-treat-then-discharge", 9, {"event": ("OP06C",)}, "GUARD", ["case.recorded"]),
+ ("N-teach-back-by-therapist", "S1-treat-then-discharge", 6, {"att": {"teach_back_confirmation": {"by": "pt1"}}}, "ATTEST", ["case.homeProgram"]),
+ ("N-discharge-summary-wrong-recipient", "S1-treat-then-discharge", 10, {"params": {"summarySentTo": "DR-9"}}, "GUARD", ["case.recorded"]),
+ ("N-chart-unapproved", "S2-refer-out", 1, {"approval": None}, "APPROVAL", ["case.recorded"]),
+ ("N-decline-notice-unapproved", "S3-consent-declined", 4, {"approval": None}, "APPROVAL", [{"path": "case.status", "value": "DECLINED"}]),
+ ("N-delegation-not-allowed", "S1-treat-then-discharge", 12, {"params": {"delegatedTask": "manual therapy"}}, "GUARD", ["staff.supervised"])]
+
+if __name__ == "__main__":
+    print(write_batch(sys.argv[1], "CL-ONET-20261209-D104-r3", [HSM, BILL, BOOK, PT], sys.argv[2], "2026-12-09T03:20:00Z"))
