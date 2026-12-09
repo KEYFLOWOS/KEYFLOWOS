@@ -138,7 +138,9 @@ def resolve_audit(ctx, spec, payload_sha, verdict, rnd):
         raise ShipError(f"AUDIT_TARGET_UNBOUND: {os.path.basename(path)} has no payload.sha256; it cannot prove it attacked {payload_sha[:12]}")
     if s:
         v = pipeline_board.norm_verdict(s["verdict"])
-        if v != verdict:
+        # an OWNER_EXCEPTION claim may carry evidence that scores FIT (a re-score of the earlier round against the repaired
+        # revision is not a new independent round, so the weaker exception is the honest claim); the reverse is refused
+        if v != verdict and not (verdict == "OWNER_EXCEPTION" and v == "FIT"):
             raise ShipError(f"AUDIT_FILE_DISAGREES: {os.path.basename(path)} says {v}, the package claims {verdict}")
         if s.get("targetSha256") and s["targetSha256"] != payload_sha:
             raise ShipError(f"AUDIT_TARGET_MISMATCH: {os.path.basename(path)} attacked sha {s['targetSha256'][:12]}, payload is {payload_sha[:12]}")
