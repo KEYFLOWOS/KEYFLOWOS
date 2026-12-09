@@ -1,0 +1,59 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261209-A011-r1",
+  "ledgerSequence": "A011",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-09T18:20:40Z",
+  "authority": "PROTOCOL v2.5 11.2 D9 third-worker quarantine; concurrent AG-A005 admission while independent replay in progress; no duplicate second key or owner decision.",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "77713b05d5b1d1f9b25e4097f1e2d0dee455b7df16e9d490c881d95a0bdcd349",
+  "auditFile": "CG-REVIEW-20261209T181022Z-D001-D108.json",
+  "auditSha256": "6528e2368e9e4b349710a3cde3a7b902e7f70e9bd201d51eb01fa699254c2025",
+  "auditDriveId": "1uy6qoMLGNwhkl2cerJgvrsSQR7yZzQHB",
+  "originalLedger": "AG-ADMIT-20261209-A005-r1.json",
+  "originalLedgerSha256": "77343d32b9092bf363d3e13ddd317427a47c4a5f355b311052aecf53ecb03dc0",
+  "originalLedgerReceiptSha256": "27d32d057038f0157b1c569d4fce68cdaae290d8572c4d09beba9087d9ba3692",
+  "exactIdList": [
+    "31-1121.00"
+  ],
+  "exactIdCount": 1,
+  "reversed": [
+    {
+      "id": "31-1121.00",
+      "title": "Home Health Aides",
+      "reason": "QUARANTINE",
+      "defect": "D4_CONSENT_REFUSAL_LIVENESS_GAP; D9_MISSING_CRITICAL_TRANSITION",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "788e721cbe12298bc1308e1aaa5fec165d51f5843a1b5c2a3400a103e89a2c57",
+      "authorPayloadFile": "CL-ONET-20261209-D001-r15.json",
+      "auditFinding": "Exact v2.15 engine rejects early MEAL/TRANSFER/EXERCISE refusal OP08r in CARE_STARTED (event 2 PRE). Separate replay of unchanged pre-refusal state allows later OP11/OP09/OP14 without renewed task consent. Earlier late-state refusal guards repaired but capture not live across all care phases. No actual patient harm asserted.",
+      "repair": [
+        "Capture and latch refusal in every open care phase; prevent continuation without fresh task consent. Add independent early refusal and continuation controls. D6 independent adjudication required."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A005-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 1,
+    "depthCertificationRemovedOnReplay": 1
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "0dd91868b4fa9bd9db522acaa883a9ae332c503a",
+    "breadth": 701,
+    "depth": 8,
+    "v2": 809
+  },
+  "mirrorRequest": "Append exact ledger once and replay CI; no state change claimed until replay. D108 baseline depth certifications separately disputed; current replay forbids reversal of baseline IDs, do not include them in this ledger.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  },
+  "limitations": [
+    "Independent replay demonstrates refusal rejection and continuation separately, not a single trace with a rejected event followed by accepted events.",
+    "No legal PASS or new calibration.",
+    "Two baseline depth certificates cannot be reversed by current replay; separate conflict."
+  ]
+}
