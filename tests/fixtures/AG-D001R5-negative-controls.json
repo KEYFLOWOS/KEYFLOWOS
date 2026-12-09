@@ -1,0 +1,626 @@
+[
+ {
+  "code": "31-1121.00",
+  "id": "AG-HHA-01-unassigned-aide-OP18",
+  "description": "Unassigned aide (hha2) executes OP18 emergency escalation on hha1's active visit because OP18 omits actor==visit.aide guard.",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (care app)",
+     "qualifications": []
+    },
+    "kcafta1": {
+     "role": "KEY (care app) for the aide",
+     "qualifications": []
+    },
+    "hcn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "hha2": {
+     "role": "home health aide",
+     "qualifications": [
+      "medication administration certificate"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cm2": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "rn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "rn2": {
+     "role": "home care nurse",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1",
+     "clientId": "c1"
+    },
+    "money": {
+     "spent": 0
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1",
+     "supervisorOnCall": "cm1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "hha1",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "hha1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      },
+      "client_confirmation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "hha1"
+    },
+    {
+     "op": "OP03",
+     "by": "hha1",
+     "params": {
+      "pulse": 124,
+      "temperature": 38.9,
+      "respiration": 26
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "hha1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04b"
+    },
+    {
+     "op": "OP05",
+     "at": 10,
+     "message": {
+      "to": "home care nurse",
+      "about": "vitals out of range"
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "rn1",
+     "params": {
+      "decision": "URGENT"
+     },
+     "attestation": {
+      "nurse_decision": {
+       "by": "rn1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "hha2",
+     "message": {
+      "to": "emergency services",
+      "about": "urgent client"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "AG-HHA-02-withheld-then-witness-OP06",
+  "description": "After OP07 reports meds.withheld=true (CLIENT_REFUSED) to the nurse, OP06 still executes and sets meds.taken=true, producing contradictory MAR flags on close.",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (care app)",
+     "qualifications": []
+    },
+    "kcafta1": {
+     "role": "KEY (care app) for the aide",
+     "qualifications": []
+    },
+    "hcn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "hha2": {
+     "role": "home health aide",
+     "qualifications": [
+      "medication administration certificate"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cm2": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "rn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "rn2": {
+     "role": "home care nurse",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha1",
+     "clientId": "c1"
+    },
+    "money": {
+     "spent": 0
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": false
+    },
+    "roster": {
+     "nurseOnCall": "rn1",
+     "supervisorOnCall": "cm1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "hha1",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "hha1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      },
+      "client_confirmation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "hha1"
+    },
+    {
+     "op": "OP03",
+     "by": "hha1",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "hha1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP07",
+     "by": "hha1",
+     "params": {
+      "reason": "CLIENT_REFUSED"
+     },
+     "message": {
+      "to": "home care nurse",
+      "about": "client refused"
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "hha1",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001",
+        "direction.medId": "MED-METFORMIN-500",
+        "plan.revision": 7
+       }
+      },
+      "med_record_entry": {
+       "by": "hha1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001",
+        "direction.medId": "MED-METFORMIN-500",
+        "plan.revision": 7
+       }
+      }
+     },
+     "approval": {
+      "by": "c1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16",
+     "by": "hha1",
+     "params": {
+      "concern": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "31-1121.00",
+  "id": "AG-HHA-03-withheld-then-administer-OP06b",
+  "description": "After OP07 reports meds.withheld=true (CLIENT_REFUSED) to the nurse, licensed aide OP06b still administers the due medication (meds.given=true), leaving both withheld and given true.",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "kca1": {
+     "role": "KEY (care app)",
+     "qualifications": []
+    },
+    "kcafta1": {
+     "role": "KEY (care app) for the aide",
+     "qualifications": []
+    },
+    "hcn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "cm1": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "hha2": {
+     "role": "home health aide",
+     "qualifications": [
+      "medication administration certificate"
+     ]
+    },
+    "c1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "c2": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cm2": {
+     "role": "case manager",
+     "qualifications": []
+    },
+    "rn1": {
+     "role": "home care nurse",
+     "qualifications": [
+      "registered nurse licence"
+     ]
+    },
+    "rn2": {
+     "role": "home care nurse",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "visit": {
+     "id": "V-1001",
+     "status": "ASSIGNED",
+     "aide": "hha2",
+     "clientId": "c1"
+    },
+    "money": {
+     "spent": 0
+    },
+    "plan": {
+     "status": "ACTIVE",
+     "revision": 7,
+     "escalationRoute": "supervisor then 990",
+     "dietOnFile": true,
+     "allergiesReviewed": true,
+     "hoistRequired": false,
+     "errandLimit": 200,
+     "exercisePrescription": "ACTIVE",
+     "shareConsent": true,
+     "nurseResponseMinutes": 20,
+     "limits": {
+      "pulseMin": 50,
+      "pulseMax": 110,
+      "tempMin": 35.5,
+      "tempMax": 37.9,
+      "respMin": 10,
+      "respMax": 24
+     }
+    },
+    "direction": {
+     "medId": "MED-METFORMIN-500",
+     "status": "ACTIVE",
+     "planRevision": 7
+    },
+    "meds": {
+     "due": true
+    },
+    "scope": {
+     "aideMayAdminister": true
+    },
+    "roster": {
+     "nurseOnCall": "rn1",
+     "supervisorOnCall": "cm1"
+    },
+    "trip": {
+     "id": "T-55",
+     "booked": true
+    },
+    "vehicle": {
+     "insured": true
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "by": "hha2",
+     "params": {
+      "identity": true,
+      "consent": true,
+      "homeSafe": true
+     },
+     "attestation": {
+      "geo_checkin": {
+       "by": "hha2",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      },
+      "client_confirmation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01b",
+     "by": "hha2"
+    },
+    {
+     "op": "OP03",
+     "by": "hha2",
+     "params": {
+      "pulse": 78,
+      "temperature": 36.8,
+      "respiration": 16
+     },
+     "attestation": {
+      "device_reading": {
+       "by": "hha2",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04"
+    },
+    {
+     "op": "OP07",
+     "by": "hha2",
+     "params": {
+      "reason": "CLIENT_REFUSED"
+     },
+     "message": {
+      "to": "home care nurse",
+      "about": "client refused"
+     }
+    },
+    {
+     "op": "OP06b",
+     "by": "hha2",
+     "params": {
+      "medId": "MED-METFORMIN-500",
+      "clientAccepts": true
+     },
+     "attestation": {
+      "client_acknowledgement": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001",
+        "direction.medId": "MED-METFORMIN-500",
+        "plan.revision": 7
+       }
+      },
+      "med_record_entry": {
+       "by": "hha2",
+       "value": true,
+       "bind": {
+        "visit.id": "V-1001",
+        "direction.medId": "MED-METFORMIN-500",
+        "plan.revision": 7
+       }
+      }
+     },
+     "approval": {
+      "by": "c1",
+      "value": true
+     }
+    },
+    {
+     "op": "OP16",
+     "by": "hha2",
+     "params": {
+      "concern": true
+     }
+    }
+   ]
+  }
+ }
+]
