@@ -1,0 +1,321 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-4-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-006",
+ "batch": "ABSORB-C03-4",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 13,
+  "PASS": 10,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00425",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Measured 2026-08-03",
+    "101 server modules",
+    "430 Prisma models",
+    "2,125 HTTP routes",
+    "118 FLOW_TOOLS mirrored by the efferent bridge",
+    "259 page.tsx",
+    "All within line 159's joint ranges (428-430 models, 118->137 tools, 202-259 pages); the test count on that line comes from the other sources"
+   ],
+   "path": "docs/CODEBASE_MAP.md",
+   "sha256": "ddda37d6231ad16abe60ef95a18499274a7480e1b5530a566e863347c92e6872",
+   "bytes": 21060,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00426",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "One Google Suite OAuth flow (Drive, Gmail, Forms, Calendar, Contacts)",
+    "Meta app for Facebook Page, Instagram, Messenger and WhatsApp",
+    "Webhooks verify X-Hub-Signature-256 and fail closed when secrets are missing (section 6); wrong secret returns 401/403 (section 5)"
+   ],
+   "path": "docs/CONNECTORS_SETUP.md",
+   "sha256": "16d795bb01fbb0fae691853c71c83acd1d0d9ff6edf93ec7a3c10616b68edd97",
+   "bytes": 4703,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00427",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-08-07, baseline 400e74f8, Revision 3",
+    "Overall 5.3/10",
+    "722,196 TypeScript LOC",
+    "428 models",
+    "77 / 340 in the tenant extension after 250cb43b",
+    "No ENABLE ROW LEVEL SECURITY anywhere",
+    "154 tools",
+    "76 / 203 routes unreachable",
+    "3,177 tests gated after c5dd8bc4",
+    "TTD 0 / 99 / 249 (~USD 0 / 15 / 39), WiPay, 'don't handle TTD/VAT'",
+    "'Unlimited' AI credits; PlanLimitGuard on 4 controllers, 'not to the chat path' (C03.12 item 3)"
+   ],
+   "path": "docs/CRITICAL_ANALYSIS_2026-08.md",
+   "sha256": "8d214078fc17069b2b10f765e93b0fa18c2ec34839047f4c65a0fd02de257454",
+   "bytes": 33666,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00429",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "apps/server/src/core/config/env.ts defines a Zod schema; ensureValidServerEnv() runs before the Nest app (line 184 'Zod env spec')"
+   ],
+   "path": "docs/ENVIRONMENT.md",
+   "sha256": "20fcc8aabf244c982f018de183689f3c0b5f58f0073409fc264c27df6d17f56e",
+   "bytes": 6650,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00432",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Six phases: time tracking, Kanban/Gantt, retainer and milestone billing, client portal /portal/:token, project budgets, change orders",
+    "Every checkbox unchecked",
+    "Placed in C03.11 target roadmaps and in C03.12 item 4 against LIB-00424's refusals"
+   ],
+   "path": "docs/FREELANCER_HARDENING_ROADMAP.md",
+   "sha256": "4d459dfc3f3db3cc5707500738910e88574a0695c139d1c42c188524608f1989",
+   "bytes": 7701,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00434",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-05-12",
+    "Four surfaces Cockpit / Workspaces / Studio / Public",
+    "Cockpit '4 sections only': URGENT, TODAY, PULSE, KEY COMMAND",
+    "Workspaces MONEY / TIME / PEOPLE",
+    "Studio drawer lists 10 items",
+    "Desktop rail 52px, drawer 208px",
+    "'No URL changes'",
+    "One global KEY command bar; five removed AI entry points",
+    "[TARGET] in C03.8 section 3 and C03.12 item 1"
+   ],
+   "path": "docs/INFORMATION_ARCHITECTURE.md",
+   "sha256": "f4d6cab8aab241ffaf6b2d154da5c903f39420118ae9b40dd6c85b3049e13912",
+   "bytes": 11183,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00435",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-05-17",
+    "Total $46,500, 14-18 weeks",
+    "Tiers $0 / $29 / $79 / $149",
+    "C03.12 item 3 'May roadmaps propose USD $0/$29/$79/$149'"
+   ],
+   "path": "docs/KEYFLOWOS_100_PERCENT_ROADMAP.md",
+   "sha256": "1d14f02954bcde84c21beda0f367f485617e8c8f299b3a0eb1dffeac35cc9de0",
+   "bytes": 16716,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00436",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 197,
+     "chapterText": "`LIB-00436` (10/10 Construction Manual: no internal tier terms, 20 universal components, 7 semantic colors, 17 models)",
+     "sourceText": "The manual defines 20 Prisma models (CommandItem, ChannelAccount, ConversationThread, CommunicationMessage, ResponseDraft, MediaAsset, VisualIntake, VoiceSession, KeyVoicePreference, AutomationFlow, FlowVersion, FlowRun, FlowRunStep, FlowTemplate, IntegrationProvider, IntegrationConnection, IntegrationSyncRun, ProductEvent, UserFeedback, AiQualitySignal) and names a 21st (ConsentRecord) without defining it.",
+     "fix": "Write '20 models'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": 197,
+     "chapterText": "Listed under '**Target / Unexecuted Product Roadmaps `[TARGET]` / `[HISTORICAL]`**'.",
+     "sourceText": "Section 26.1 'Construction Progress Log' marks Phases 1-10 '✅' and Phase 11 '🔄' (635/635 server tests, builds passing). LIB-00443 section 3 then says 'These are the gaps that make the manual's \"✅\" inaccurate'. Neither side is recorded.",
+     "fix": "Mark it 'self-reported Phases 1-10 done (§26.1), disputed by LIB-00443 §3' instead of unexecuted."
+    }
+   ],
+   "checked": [
+    "'Do not expose terms like ... Tier 1 / Tier 2 / Tier 3' (section 2)",
+    "20 universal components (section 5.3)",
+    "7 semantic colours (section 5.4)"
+   ],
+   "path": "docs/KEYFLOWOS_10_OUT_OF_10_CONSTRUCTION_MANUAL.md",
+   "sha256": "fdc757295f5392ecb964a20b93e2503544d330603671bea21acd19d46466d876",
+   "bytes": 50519,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00438",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 197,
+     "chapterText": "`LIB-00438` (Automation/Bot/Flow Master Plan: 5 engines, 11 agent types, 46 playbooks, 36 templates)",
+     "sourceText": "Section 10 lists 8 + 8 + 6 + 8 + 8 + 7 = 45 playbooks (lead, sales, finance, customer success, marketing, operations). Section 18 lists 36 templates.",
+     "fix": "Write '45 playbooks'."
+    }
+   ],
+   "checked": [
+    "Five system engines (section 4.2)",
+    "11 KEY agent types (section 11.1)",
+    "36 seed templates (section 18)",
+    "Branch develop; a target plan, rightly [TARGET]"
+   ],
+   "path": "docs/KEYFLOWOS_AUTOMATION_BOT_FLOW_AGENT_MASTER_PLAN.md",
+   "sha256": "2f82072f0b908d10850b83d4c9fadc44e01d3e52a5212527b75bf2acefd2fc70",
+   "bytes": 27894,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00440",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-05-16 (inside the 2026-05-13..19 row)",
+    "180+ Prisma models",
+    "60+ AI tools",
+    "Seven gaps: event log, evidence, general approvals, content requests, task assignment, call tasks, KEY content/Drive jobs"
+   ],
+   "path": "docs/KEYFLOWOS_GAP_ANALYSIS.md",
+   "sha256": "8ad116fd28a133040bb9ac5b7b4581b238d6c8235ed3df903f240c6bcfa77fba",
+   "bytes": 16043,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00441",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-05-16",
+    "Nine tables in the migration order (eight defined plus ContentDeliveryPackage)",
+    "38 endpoints (3 + 5 + 4 + 11 + 5 + 5 + 5)",
+    "Eight tool-registry additions (section 7.4)"
+   ],
+   "path": "docs/KEYFLOWOS_IMPLEMENTATION_PLAN.md",
+   "sha256": "588a0ca692c27cba5bea5ffb9aae8bfef46019690691ee4168ba71dc12511ead",
+   "bytes": 20768,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00442",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 213,
+     "chapterText": "whereas Phases 11–17 (`LIB-00442`, `00458`) prohibit inline mutation outside `/app/key-autonomy`.",
+     "sourceText": "LIB-00442 lists it under 'Known limitations': 'The Command Center does not execute actions inline; execution routes through Key Autonomy.' That is a limitation, not a prohibition. LIB-00458 17.21 does make it a Phase 17 acceptance criterion ('No approve/execute mutation directly inside Command Center v1. All execution routes through /app/key-autonomy.'), so the word fits LIB-00458 only.",
+     "fix": "Write 'Phase 17 (LIB-00458) makes no inline mutation an acceptance criterion; LIB-00442 records it as a known limitation'."
+    }
+   ],
+   "checked": [
+    "Phases 11-16: Executive Brief, Living Constitution v2, Document Pack, 8 KEY Executive Modes, Permission-Based Autonomous KEY, Business Command Center",
+    "Command Center 'intentionally an aggregator'",
+    "Placed in C03.11 completed milestones, consistent with 'implemented from Phase 11 through Phase 16'"
+   ],
+   "path": "docs/KEYFLOWOS_PHASE_11_16_SUMMARY.md",
+   "sha256": "3b96d382bd8f82bdb437b21d84ec5330671d64207c45b48c82f193edf38810bf",
+   "bytes": 3462,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00443",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Branch feat/key-phase-d-proactive; statuses dated 2026-06-28 and 2026-06-29",
+    "216 files / 1,753 tests",
+    "SNOOZED + action-enabled CommandQueue/CommandCard on /app/command-center with Approve and Execute buttons (C03.12 item 5, its half)",
+    "Pulse / briefing / governance snapshot",
+    "Meta X-Hub-Signature-256 and Twilio signature checks",
+    "Capture publicUrl",
+    "JarvisVoice VoiceSession lifecycle",
+    "Flow test mode",
+    "Eight redirects in next.config.ts"
+   ],
+   "path": "docs/KEYFLOWOS_PHASE_D_REMAINING_WORK_PLAN.md",
+   "sha256": "766267826518cfb719ff1f2a5c17c377b219e5588c684a49ed4791e53c82a4db",
+   "bytes": 22549,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 184 '(`00426`) Google Suite & Meta/WhatsApp fail-closed HMAC setup': HMAC and fail-closed apply to the Meta webhooks only; Google Suite is an OAuth flow.",
+  "Line 197 files LIB-00432 and LIB-00441 under 'Unexecuted'. That matches their own unchecked boxes, but LIB-00423 and LIB-00424 show time tracking, retainers, portal and change orders in code, and LIB-00437 lists BusinessEvent and evidence; consider 'partly built later'.",
+  "Line 157 heading '(Archived/Superseded)' does not fit LIB-00440, which is neither.",
+  "Line 157 lists six of LIB-00440's seven gaps; the seventh (KEY cannot create content requests or Drive upload jobs) is missing.",
+  "LIB-00427 says 'jsPDF generates customer-facing invoice PDFs'; LIB-00424 finding 89 calls that 'simply wrong'. The chapter states neither, but C03.12 could note it.",
+  "Line 171 (LIB-00491/00421, batch ABSORB-C03-6) says email verification is 'forced on in prod'; LIB-00429 says 'Defaults to `true` in production'. Check when C03-6 is reviewed."
+ ],
+ "notVerified": [],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}

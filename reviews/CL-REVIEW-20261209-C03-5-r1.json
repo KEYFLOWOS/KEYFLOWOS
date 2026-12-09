@@ -1,0 +1,348 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-5-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-008",
+ "batch": "ABSORB-C03-5",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 16,
+  "PASS": 14,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-00445",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-05-13",
+    "46 NestJS modules",
+    "'Category B+ platform with Category D user experience'",
+    "Appendix B 'Free → $29 → $79 → $149/mo' (C03.12 item 3)"
+   ],
+   "path": "docs/KEYFLOWOS_STRATEGIC_CROSS_REFERENCE.md",
+   "sha256": "5063e41488e80878412346cb0ffd7fe080dbd1cae86a2dc87b298da8a328cdfc",
+   "bytes": 36482,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00446",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 197,
+     "chapterText": "`LIB-00446` (World-Plugged OS Master Plan: 9 blueprints, 7 KEY modes, 10-tab `BusinessObjectDrawer`, 20 integrations), listed under '**Target / Unexecuted Product Roadmaps**'.",
+     "sourceText": "Section 21 status table: Phase 0 '✅ Done', Phase 1 Command Spine '✅ Done', Phase 2 '🔄 In Progress', Phases 3, 7 and 9 '✅ Backend Done', Phases 4, 5, 6, 8 and 10 '⏳ Pending'.",
+     "fix": "Replace 'Unexecuted' for this row with 'Phases 0-1 done, 3/7/9 backend done, 2 in progress, rest pending (§21)'."
+    }
+   ],
+   "checked": [
+    "9 Blueprint templates (section 8)",
+    "7 KEY modes: Ask, Plan, Draft, Do, Auto, Capture, Voice (section 9)",
+    "10 BusinessObjectDrawer tabs (section 6)",
+    "20 first-class providers (section 14)",
+    "Branch develop"
+   ],
+   "path": "docs/KEYFLOWOS_WORLD_PLUGGED_OS_MASTER_PLAN.md",
+   "sha256": "c19feb1f00a7c39a58156967bc4d19a31ffc34a74150a0429c97a55db0f36807",
+   "bytes": 18172,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00447",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Document version 1.0, last updated 2026-06-18",
+    "7 new models: PortalConfig, PortalEvent, TicketTier, EventRegistration, EventAttendee, PortalPromo, PortalTransaction",
+    "/portal/[slug]",
+    "/app/keyportal with 12 tabs",
+    "6 open questions; question 1 is the /site/[slug] vs /portal/[slug] issue in C03.12 item 7",
+    "C04.9 holds the KeyPortal issue plan (cross-reference resolves)"
+   ],
+   "path": "docs/KEYPORTAL_IMPLEMENTATION_PLAN.md",
+   "sha256": "8bf02ef625e103fedfcd2c2da922c7914ed35c7c34e7f3dc610d2715d69de86d",
+   "bytes": 26702,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00448",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Assembled 2026-07-20 against commit 2840eb2",
+    "77 covered / 13 partial / 7 missing of 97 tasks, '~79%'",
+    "Four Phase-0 autonomy-critical security holes closed (2026-07-21 log)",
+    "StaffChatBridgeService, 12 procurement_* tools, 9 structure_* tools"
+   ],
+   "path": "docs/KEY_CAPACITY_MAP.md",
+   "sha256": "06c2be2bd235da867b4197a0349a485474cc2fbd501d8a78109a64a847ab3cd7",
+   "bytes": 22199,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00449",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-07-23",
+    "~95 app pages",
+    "196 KEY tools",
+    "28 of 175 roles replaceable, ~4-8 FTEs",
+    "Geist typography in the delivered programme"
+   ],
+   "path": "docs/KEY_COMPLETION_STATUS_2026-07-23.md",
+   "sha256": "5ccca94a649c79df7c970f856ddf8c2ca313cc147f1b8807ec21f2dec2e91049",
+   "bytes": 8366,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00450",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "12 refined scoring domains (section 10)",
+    "Build plan Phases 1-10 (section 11)",
+    "A target roadmap, rightly [TARGET]"
+   ],
+   "path": "docs/KEY_GENOME_ROADMAP.md",
+   "sha256": "7c87822b23a85048dfe2985c910947897a0ef4f6afb1c998998e08b331cd9f89",
+   "bytes": 34350,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00451",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-06-26",
+    "Phases span Weeks 1-72",
+    "Ten critical blockers",
+    "processQuery autonomy bypass in the live path",
+    "Five overlapping approval/autonomy services",
+    "SemanticMemoryService.search uses $queryRawUnsafe",
+    "Three autonomy-level settings sources"
+   ],
+   "path": "docs/KEY_MIND_SOUL_EVOLUTION_MASTER_PLAN.md",
+   "sha256": "d580ebd27e52275a62e1efadb217ec6203cb053770e62be1b2c353598f39ada0",
+   "bytes": 32412,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00452",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Single VPS, Ubuntu 24.04, docker-compose.production.yml, private-beta posture, auto-HTTPS"
+   ],
+   "path": "docs/LAUNCH_CHECKLIST.md",
+   "sha256": "26edd04367f8ba0c04c9f44f5b7873a085f8e9c20763ab4e2f61ae666d9289c6",
+   "bytes": 3420,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00453",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 184,
+     "chapterText": "`00453` (`2026-06-03` `\"PRODUCTION READY\"`) is explicitly stale/disproven.",
+     "sourceText": "LIB-00453 states 'Status: **PRODUCTION READY**' and 'KEYFLOWOS is validated and ready for launch.' No source in C03 names LAUNCH_GUIDE.md or calls it stale (searched all 72 rows in these batches). The contradiction is an inference from LIB-00461 (2026-08-03: production 'frozen' at 29 of 433 tables since 2025-11-30) and LIB-00454 ('nothing has touched production').",
+     "fix": "Write '`00453` (2026-06-03, \"PRODUCTION READY\") is contradicted by `00461` and `00454` [INFERENCE]'."
+    }
+   ],
+   "checked": [
+    "Generated 2026-06-03; status PRODUCTION READY; 20 unit tests passing"
+   ],
+   "path": "docs/LAUNCH_GUIDE.md",
+   "sha256": "56cce192c9455da0123a9534c4696187199fff364e62d79761ede0dffffbb1d8",
+   "bytes": 4146,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00454",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Baseline verified 2026-08-06: 126 tools, 430 models, 217 screens, 3,107 server + 110 web tests green (inside line 159's ranges)",
+    "Phase 0 (done): 17 settings screens that were 404 behind a prefix redirect",
+    "10 standing gates",
+    "'nothing has touched production'; production frozen since 2025-11-30",
+    "'The Supabase password shared earlier must be rotated' (C03.12 item 6)"
+   ],
+   "path": "docs/MASTER_ROLLOUT_PLAN.md",
+   "sha256": "a7cdd3e9936dd88ddf0b68c443bb53c1078bf2610289362f6b55811dfd3d5568",
+   "bytes": 9340,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00455",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Plan authored 2026-05-25",
+    "Rail Cockpit / Operate / Build / Me",
+    "Operate '6 sections, 29 sub-items' as the source states",
+    "Build: 4 sections plus a collapsible More with 5 dormant items",
+    "39 redirect rows, all 301, into /app/{money,people,work,schedule,communicate,intelligence,build}/*"
+   ],
+   "path": "docs/NAVIGATION_OVERHAUL_PLAN.md",
+   "sha256": "432c9ed5c9ed541ba463b3a9f54dd7e572fa6aa86a770f408c614cfe35a97166",
+   "bytes": 24772,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00456",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Off-Replit checklist; API reached via the /__api/* proxy; the Replit dev-domain UUID is redacted in the chapter as stated"
+   ],
+   "path": "docs/OFF_REPLIT_MIGRATION.md",
+   "sha256": "3ba11c06b4a64ea9f73b972b435502c9263e000d4cc57dcd1397d46a10b927d5",
+   "bytes": 8527,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00457",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-08-09",
+    "production on main, /healthz reports the commit, 2,174 routes, sign-in works",
+    "Top three: sw.js caches kf-shell/static/api-v3 versioned by hand; .env.production only on the box; one app instance (28 crons, no leader election)",
+    "/app/document-intelligence fabricated screen"
+   ],
+   "path": "docs/OPEN_GAPS_2026-08-09.md",
+   "sha256": "8e2b95805e9f9846bd3abd4777f8d2196df7a3248ce748bacf366764c2effef6",
+   "bytes": 6736,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00458",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Seven workstreams, items 17.1-17.24",
+    "Backend operating-system and route smoke tests",
+    "Empty-state copy",
+    "17.21 acceptance: 'No approve/execute mutation directly inside Command Center v1'"
+   ],
+   "path": "docs/PHASE_17_STABILIZATION.md",
+   "sha256": "c4d97e4df9e6152ba1f33dd627b9a1e9f27a8319e25b26a9d941220344a87f85",
+   "bytes": 16860,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00459",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "'All four phases shipped'",
+    "Langfuse shim with no SDK dependency, wired into the gateway's cost recorders",
+    "GrowthBookModule, named apart from FeatureFlagsService",
+    "DAST (Native) native-dast.yml (V1-13) is the required gate; HawkScan manual-only since V1-30 / D-22; Vanta MCP",
+    "Apollo enrichment endpoint, fill-blanks-only, 7-day guard"
+   ],
+   "path": "docs/PLUGIN_INTEGRATION_ROADMAP.md",
+   "sha256": "13263139ebfafe532441403cc77b9b55a01ae31809e22cce2b382e357dd12b06",
+   "bytes": 10321,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00460",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Seventeen-section checklist, every box unchecked, sign-off table empty"
+   ],
+   "path": "docs/PRODUCTION_READINESS.md",
+   "sha256": "b55fd1b4204c4e7e5e02c2a0d26ad5dc4c620cb21c4acc2969897ae887b82c11",
+   "bytes": 4206,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 184 attributes 'Caddy' to LIB-00452, which says only 'auto-HTTPS'; Caddy is in LIB-00424 and LIB-00425.",
+  "Line 161 says LIB-00457 'logged first live main deploy'; the source says the week 'deployed' and production runs main, but not that it was the first (LIB-00454's 'nothing has touched production' three days earlier supports it as [INFERENCE]).",
+  "Line 183 'Langfuse zero-SDK HTTP shim in model-gateway.service.ts': the shim is langfuse.service.ts, wired into the gateway's two cost recorders. 'native-dast.yml, V1-13/V1-30': V1-13 is the Native gate; V1-30 made HawkScan manual-only.",
+  "Line 192 files LIB-00458 under 'Completed Product/KEY Milestones'. The source is a plan with no status; some deliverables exist (ENVIRONMENT.md = LIB-00429, the Phase 11-16 summary = LIB-00442, PRODUCTION_READINESS.md = LIB-00460). Consider 'plan; deliverables 17.16/17.22/17.24 exist'.",
+  "LIB-00455 states '6 sections, 29 sub-items', but its own lists sum to 25 (5+5+4+3+4+4). The chapter repeats the source's figure faithfully.",
+  "LIB-00448's per-department tables still show many PARTIAL/MISSING rows that its 77/13/7 summary (after the 2026-07-21 blitz) has closed; LIB-00449 reports the same 77/13/7 as '~85%' where LIB-00448 says '~79%'.",
+  "Line 157 heading '(Archived/Superseded)' does not fit LIB-00445, which is neither."
+ ],
+ "notVerified": [],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}

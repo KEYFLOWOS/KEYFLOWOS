@@ -1,0 +1,134 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-004",
+ "batch": "ABSORB-C03-3",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 3,
+  "PASS": 1,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-00422",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 157,
+     "chapterText": "Overstated PDF invoicing & connector sync (`00422`).",
+     "sourceText": "LIB-00422 line 30: 'Full invoicing with templates, line items, tax, PDF generation, bulk operations'; line 184: 'Integrations (22 connectors)'. The source makes no judgement that these are overstated. The contradiction is in LIB-00424: 'the invoicing product cannot produce an invoice PDF' (finding 89) and '22 connectors ... 2 perform a real provider pull' (section 1.1).",
+     "fix": "Replace with: '`00422` (2026-05-17) claimed invoice PDF generation and 22 connectors, later contradicted by `00424` [INFERENCE]'."
+    }
+   ],
+   "checked": [
+    "Date 2026-05-17 fits the 2026-05-13..19 row",
+    "C03.12 item 4 (early freelancer roadmap vs LIB-00424 refusals) is fair: LIB-00422 sets Kanban/Gantt, retainer billing and client-portal P0 items"
+   ],
+   "path": "docs/BUSINESS_CAPABILITIES_ASSESSMENT.md",
+   "sha256": "7e2ce34b0b24caa3ada8d8751a07df45428502ce706f3f8b438d9946c8f9f52d",
+   "bytes": 12291,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00423",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Baseline 2026-08-06",
+    "101 server modules",
+    "428 Prisma models",
+    "137 KEY tools",
+    "202 page.tsx",
+    "3,126 server + 117 web tests all green",
+    "19 standing gate specs",
+    "KeyCortexEthicsService: 0 of 78 write tools denied; 'Decision: not wired'",
+    "Seven misreporting handlers (S1-S7) fixed 2026-08-06 ('fixed lying tools')",
+    "Row placed in C03.9 [HISTORICAL]/[IMPLEMENTED], consistent with a dated code-verified capability map"
+   ],
+   "path": "docs/CAPABILITY_MAP.md",
+   "sha256": "1f4d77409518ea14b0562e20e98123d7939b799f08725807507474ab411bb7d7",
+   "bytes": 32782,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00424",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 161,
+     "chapterText": "Established **AGPL network-sidecar license rule** and **11 explicit refusals** (...)",
+     "sourceText": "Both sit in 'PART 3 - WHAT WE NEED' (recommendations): '**Write this rule down, once, and every future decision becomes mechanical:** > AGPL software is fine as a network sidecar...' and section 3.4 'A plan that only adds is a wish list. These are refusals.' The row is tagged [HISTORICAL]/[IMPLEMENTED].",
+     "fix": "Write 'Proposed `[TARGET]`' instead of 'Established'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      56,
+      64,
+      68,
+      73
+     ],
+     "chapterText": "Line 68 'two-way Google Calendar sync (90d push / 60d pull ...)'; line 73 Key Inbox 'idempotent threads across email, WhatsApp, SMS, Google Forms, IG/FB DM & comments, lead forms, website chat'; line 64 Contacts '(`tsvector` search ...)'; line 56 safe-to-spend '(`cash - tax reserved - 30d bills - payroll - debt - buffer`)' - all [IMPLEMENTED] from LIB-00437, whose live counts are dated 2026-08-06.",
+     "sourceText": "LIB-00424 (measured 2026-08-09): finding 60 'Nothing comes back in' (google_calendar PUSH_OR_PUBLISH + STATUS_ONLY, in the PULL_SYNC_NOT_IMPLEMENTED list); finding 53 'Seven declared channels have no inbound producer anywhere: SMS, WEBSITE_FORM, WEBSITE_CHAT, META_LEAD_FORM, FACEBOOK_PAGE_COMMENT, INSTAGRAM_COMMENT, MANUAL'; finding 85 'the column is permanently NULL, the query matches zero rows, and crm.service.ts:244 ... silently falls back to ILIKE'; section 1.5 'safe-to-spend.service.ts:68-69 - // Placeholder: payroll and debt not yet modeled / const payrollReserved = 0;'. C03.12 records none of the four.",
+     "fix": "Add one C03.12 [OPEN] item citing both sides (LIB-00437 vs LIB-00424) for calendar inbound sync, the seven unfed Key Inbox channels, tsvector search and payroll in safe-to-spend."
+    }
+   ],
+   "checked": [
+    "Basis main @ f502aee4, 2026-08-09; 96 findings",
+    "722,000 lines",
+    "110 modules",
+    "439 models",
+    "209 /app page.tsx; 132 writable / 77 read-only (finding 18)",
+    "100 nav entries, 95 distinct hrefs",
+    "86 of 176 static routes with no nav entry",
+    "5 nav hrefs that resolve to nothing (finding 14)",
+    "245 tools naming 40 distinct routes; manualEquivalentRoute in 0 web files",
+    "0 @radix-ui/shadcn deps; dialog.tsx has no focus trap; react-hook-form in 1 file vs 2,169 useState",
+    "19 of 25 SMART actions unimplemented while playbooks log outcome 'success'",
+    "2 of 22 connectors pull (gmail, google_forms)",
+    "5 of 18 money modules post to the ledger (13 do not)",
+    "three disconnected role systems",
+    "23% weighted / 27% unweighted",
+    "the 11 refusals in section 3.4, listed correctly in line 161 and C03.12 item 4",
+    "llm-cost.service.ts prices unlisted models at $0 (C03.12 item 3)",
+    "86 doorless routes (C03.12 item 6)",
+    "LIB-00415 row: conflicts with section 3.4 'Do not build project-management depth'"
+   ],
+   "path": "docs/CAPABILITY_MAP_2026-08-09.md",
+   "sha256": "41ade5fedbc8acf9930f9800bd506f0a902b3ad676ea4e629a0f43797f286d54",
+   "bytes": 210867,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 161 'Highest-authority Aug capability baseline' is the chapter's ranking; the source calls itself the successor to CRITICAL_ANALYSIS_2026-08. Drop it or mark [INFERENCE].",
+  "Line 157 heading '(Archived/Superseded)' does not fit LIB-00422, which is neither archived nor marked superseded.",
+  "Line 159 'added 10-19 standing gates': 10 (LIB-00454) and 19 (LIB-00423) are totals, not additions.",
+  "The chapter holds none of LIB-00422's 12-pillar ratings (8 STRONG, 3 MODERATE, 1 BASIC) or its P0 freelancer matrix.",
+  "'PlanLimitGuard absent on chat' (C03.12 item 3) is not in LIB-00424; it is LIB-00427's half, verified in the ABSORB-C03-4 review.",
+  "LIB-00423 section 3.2 corrects the rollout plan (LIB-00454 section 2.7: finance manual UI 'read-only for humans'; LIB-00423: '46 distinct mutations exist'). The chapter states neither side, so nothing is wrong, but C03.12 could note it."
+ ],
+ "notVerified": [],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}

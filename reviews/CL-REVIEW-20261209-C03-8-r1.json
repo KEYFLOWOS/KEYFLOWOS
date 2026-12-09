@@ -1,0 +1,240 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-8-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-014",
+ "batch": "ABSORB-C03-8",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 10,
+  "PASS": 7,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00538",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 177,
+     "chapterText": "`cleanup:memory-copies` excluding BYOK `settings`",
+     "sourceText": "Section 4: 'A settings row (category `settings`: the owner's AI preferences, which hold the BYOK provider keys as ciphertext ...) is configuration, not memory ... so every copy of one is deleted whatever it holds'; reason `settings_row`. The SQL's `m.category NOT IN ('settings')` makes settings copies stale, so they are deleted, not excluded.",
+     "fix": "Write '`cleanup:memory-copies` (also deletes every copy of a BYOK-bearing `settings` row)'."
+    }
+   ],
+   "checked": [
+    "Section 3: 'v1 hides about 45 screens (owner ruling D-152, from the product audit)'",
+    "One list packages/shared/src/v1-modules.ts read by NAV-B-LEGACY-SERVER, NAV-B-HIDE and the KEY tool allowlist",
+    "NAV-B-HIDE shows a module with existing records read-only; WhatsApp auto-confirm listener kept for a business with a WhatsApp setup (D-153)",
+    "Module filters: automations, presence_pages (/site/<slug>), connectors minus Gmail / payment keys / WhatsApp, accounting_sync, whatsapp, goals, performance, legal (genesis docs stay in Settings > Business profile), evidence, payroll facet (D-144 safe-to-spend), api_keys, webhooks; projects and contracts in the proof; hubs measured:false",
+    "Never post the --per-business report",
+    "Seven scripts: cleanup:custom-field-values, backfill:timeline-contacts, usage:v1-modules (read-only), cleanup:memory-copies, backfill:phone-keys (unset country = Trinidad and Tobago, +1 868), cleanup:storefront-reservations, cleanup:planted-stock-rows; dry run by default"
+   ],
+   "path": "docs/development/operator-data-cleanup-scripts.md",
+   "sha256": "e7df918625cc7587173f5cefbfc6d7afaa51aa412dd520a3d25b48e66e7cd806",
+   "bytes": 40233,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00539",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Owner ruling D-104: a Membership row is the single rule for business access",
+    "ownerId-only owner refused everywhere",
+    "POST /identity/bootstrap no longer heals (SEC-W10OM-3); 403 OWNER_MEMBERSHIP_REQUIRED to an ownerId caller who is a member of no live business",
+    "pnpm backfill:owner-memberships, dry run by default"
+   ],
+   "path": "docs/development/owner-membership-backfill.md",
+   "sha256": "30be46ba1ba427e54816fc123df2c298ab5510a145d235795e257cc5c067a1b5",
+   "bytes": 7594,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00540",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Baseline reset to a single 0_baseline migration; earlier migrations archived",
+    "vector extension in the baseline, public.vector(1536); PostgreSQL 15+ with pgvector"
+   ],
+   "path": "docs/development/prisma-migration-repair.md",
+   "sha256": "0843cea2bb9e02ccdb95b49f419e21eae865b232ff3e7f45ddf5a349f06982af",
+   "bytes": 3548,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00541",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "kind DOCUMENT_ONLY_PROPOSAL; revision 3; implementation_authorized false; merge_authority false",
+    "2026-10-30 incident: two Claude workers executed KF-PRODUCT-CONTACTS-PILOT-001 with the same ACK message_id",
+    "Section 8: 31 numbered test cases",
+    "Section 9: 5 contradictions; item 1 NO_STATE_CHANGE as a release channel, Decision A (parallel packets in the reducer) vs Decision B (NO_STATE_CHANGE never releases work)"
+   ],
+   "path": "docs/development/proposals/WORKER-OWNERSHIP-HARDENING-PROPOSAL-001.md",
+   "sha256": "49c4d0af1fc7320d908c83d832bc05c09635a57dc08466055261b90ff2ce0ba6",
+   "bytes": 49447,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00542",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 173,
+     "chapterText": "`POST /webhooks/risc` ... handles 8 event types",
+     "sourceText": "The 'Supported event types' table has 8 rows but 7 event types: sessions-revoked, tokens-revoked, token-revoked, account-disabled (two rows: reason=hijacking; bulk-account or no reason), account-enabled, account-credential-change-required, verification. LIB-00491 and LIB-00421 give no count.",
+     "fix": "Write 'handles 7 event types (`account-disabled` split by reason)'."
+    }
+   ],
+   "checked": [
+    "Google sub stored in UserIdentity; sessions terminated / googleSignInDisabled per the table",
+    "risc_events deduplicated by jti; every event audited to auth_audit_logs",
+    "RiscEvent rows purged after RISC_EVENT_RETENTION_DAYS (default 90 days), nightly cron 03:00",
+    "RiscService.eraseForUser(userId)",
+    "pnpm backfill:google-identities, dry run then --apply"
+   ],
+   "path": "docs/development/risc-setup.md",
+   "sha256": "54a4ccc216a14898e259dd18ce6c7401385e2c0edc9dabb10abbc573b67cefc8",
+   "bytes": 10963,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01124",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-06-17: shadow-DB P3006 on marketplace_orders in 20260405000000_add_business_guidance_engine; cited only as the issue the 0_baseline reset (LIB-00540) resolves"
+   ],
+   "path": "docs/migrations/2026-06-17-shadow-db-marketplace-orders-debt.md",
+   "sha256": "b7dad8f77c7011ae2b3db5ba18c9fb78bc790990a3f1eb157ac5786a8578e041",
+   "bytes": 3078,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01125",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "CatalogService sole owner of Product + Service CRUD; catalog.boundary.spec.ts fails the build on outside Prisma writes",
+    "/catalog/businesses/:businessId/{products,services}; /catalog/public/businesses/:id/products",
+    "catalog.{product,service}.{created,updated,deleted} events",
+    "11 deprecated routes (6 /commerce, 5 /bookings), removal planned after S5"
+   ],
+   "path": "docs/migrations/shared-catalog.md",
+   "sha256": "3ae24c8e5b7bf48aebe5cc5bda893e89e5c737f5d613b12f4fe34dd8b6a22dc1",
+   "bytes": 4290,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01215",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "develop as integration branch; cursor/* branches; separate Vercel projects for apps/server and apps/web",
+    "Superseded by LIB-00492's main-only rule"
+   ],
+   "path": "docs/repo-consolidation-runbook.md",
+   "sha256": "c3590aeaa4ec779da0695472f392be5ea55c485375f8d749b1754f25029ca162",
+   "bytes": 2142,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01216",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 179,
+     "chapterText": "1:1 non-mocked mapping of 11 KPIs from `CommerceStatsService` to `commerce-kpi-strip.tsx`",
+     "sourceText": "The KPI table has 11 rows: 10 come from `CommerceStatsService` (13 fields) and one, margin / source-risk / inventory-risk insights, from `CommerceInsightsController.getInsightsOverview`. 'The web `commerce-kpi-strip.tsx` and `insights/commerce-insights-tab.tsx` map 1:1 to the fields above.'",
+     "fix": "Write '11 KPI rows (10 from `CommerceStatsService`, insights from `CommerceInsightsController`) mapped 1:1 to `commerce-kpi-strip.tsx` and `commerce-insights-tab.tsx`'."
+    }
+   ],
+   "checked": [
+    "InvoiceWorkflowService: 8 states (DRAFT, SENT, PENDING, PARTIALLY_PAID, OVERDUE, FAILED, PAID, VOID); illegal transitions throw 409",
+    "computeBalance pure, 2dp (TTD/USD/JMD), half-cent tolerance",
+    "Two-layer webhook dedup: WebhookEvent (provider, providerEventId) + Payment.providerPaymentId",
+    "Signature verification mandatory: Stripe HMAC-SHA256, PayPal verify API, WiPay MD5 (mismatches rejected)"
+   ],
+   "path": "docs/revenue-audit.md",
+   "sha256": "c0bb2e68bcbb413fb70af4104ee48ab8253c1366b4801a15576cde00e8750ffa",
+   "bytes": 6365,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01232",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Undated",
+    "Rail: Cockpit/KEYFLOW logo, Store, Workspaces, Studio, Public",
+    "Workspaces 16 items, Studio 7, Public 4",
+    "10 routes in the canonical table",
+    "next/dynamic with ssr:false for lazy below-the-fold components"
+   ],
+   "path": "docs/ui-surfaces.md",
+   "sha256": "7607e34e8c702304edf8081b8e35d921ecd2080f0dad298f4722e6e0336bee67",
+   "bytes": 3769,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 148 says LIB-01232 is 'superseded by LIB-00538'. Neither source says so; it is an inference from D-152's hidden modules and could be marked [INFERENCE].",
+  "Line 184 says LIB-00540 supersedes LIB-01124. LIB-00540 does not name LIB-01124; the baseline reset does remove the broken migration from the active chain, so the relationship holds as an inference.",
+  "Line 172: LIB-00539 answers 403 OWNER_MEMBERSHIP_REQUIRED only to an ownerId caller who is a member of no live business; otherwise bootstrap answers a business the caller is a member of.",
+  "Line 173: the 90-day retention is a default (RISC_EVENT_RETENTION_DAYS).",
+  "LIB-00538 says scripts 1 and 2 have never been run against a real database and phone keys were not run against production; the [IMPLEMENTED] tag on C03.10 section 2 should not be read as executed."
+ ],
+ "notVerified": [],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}

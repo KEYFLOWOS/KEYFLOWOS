@@ -1,0 +1,350 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-6-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-010",
+ "batch": "ABSORB-C03-6",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 15,
+  "PASS": 12,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00461",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Measured 2026-08-03 against the live database",
+    "/readyz answers ready, db ok",
+    "public schema 29 tables vs 433 in schema.prisma, last changed 2025-11-30",
+    "auth holds 19 real accounts",
+    "password in a chat transcript 'should be rotated' (C03.12 item 6)"
+   ],
+   "path": "docs/PRODUCTION_STATE.md",
+   "sha256": "828bd2a125eeb259303d79409b14949a591b92e4a744f46d4357c38b4b117d15",
+   "bytes": 4796,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00464",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Last updated 2026-08-10 with a section 9 correction log",
+    "282 tools ('not the 245 quoted in CAPABILITY_MAP_2026-08-09.md')",
+    "RoleEngineService has 8 personas; three disconnected role systems",
+    "At-rest token encryption closed in 798a651f",
+    "Three open gaps: booking waitlist / staff reassignment, staff availability / capacity, paid social / ads",
+    "Twilio calling exists in code but nothing reaches it",
+    "Five bounded autonomy domains: AR, scheduling, L1 support, expenses, lead routing"
+   ],
+   "path": "docs/STRATEGIC_AUTOMATION_MAP.md",
+   "sha256": "1c43baf86156d9e4dbb7727082b533cac5771716cf85f7d7aad7cafc60066c3c",
+   "bytes": 30120,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00467",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Date 2026-07-23",
+    "Fredoka/Nunito replaced by Geist and Geist Mono in layout.tsx, tailwind.config.js, globals.css",
+    "next build && next start instead of ~27s cold compiles",
+    "~95 page routes, ~40 orphans",
+    "5-item rail; Operate 47 links, Build 16 links",
+    "Deals -> contacts, Tasks -> approvals, fetch_seo_* -> /app/marketing/seo 404, middleware 308 drift",
+    "Utility/frequency regroup and command-K proposed"
+   ],
+   "path": "docs/UI_MODULE_MAP_AND_IA_REVIEW.md",
+   "sha256": "7b4272d4111114b4624efc23dcb44000598bfdd5353e13f46a15721d91c34334",
+   "bytes": 11477,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00472",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Archived 2026-07-20, Task #240",
+    "115 subrepl-* branches, replit-agent (1,029 unique commits), develop"
+   ],
+   "path": "docs/archive/BRANCH_CLEANUP_REPORT.md",
+   "sha256": "a7bfa177de0958feca1f63d620e680f5aeb034e3845d1daa41016db6a047e68d",
+   "bytes": 23233,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00473",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Archived; snapshot dated 2026-05-02",
+    "0 critical CVEs after patches",
+    "xlsx -> exceljs on the server",
+    "web lint 1,497 problems (841 errors, 656 warnings)"
+   ],
+   "path": "docs/archive/HEALTH_REPORT.md",
+   "sha256": "b22cd9136da06297748beebbf63ff9cb6bd2f6d0a2c3f147c51b84d43d2bf994",
+   "bytes": 9898,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00474",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Archived; dated 2026-05-19",
+    "96 registered tools",
+    "Overall 7.0/10"
+   ],
+   "path": "docs/archive/KEY_AI_CAPABILITY_ASSESSMENT.md",
+   "sha256": "887e75f977add4d875242749d8831e0012149987a598581d1fa18119ab4da1a1",
+   "bytes": 18008,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00475",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Archived 2026-07-20 as factually stale (audit-plan.md)"
+   ],
+   "path": "docs/archive/audit-plan.md",
+   "sha256": "a299b5c71f4df0ff9b5b5d53b3111a5bd26250a7a5472ddbe19c9405996e0bb7",
+   "bytes": 3897,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00491",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 171,
+     "chapterText": "`AUTH_REQUIRE_EMAIL_VERIFICATION` forced on in prod (requires `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS`)",
+     "sourceText": "'Unset means on only when NODE_ENV=production' and 'In production the flag must be set to `false` explicitly, because unset means on.' 'Choosing for Release 0 is an operator decision ... `.env.example` keeps `false`.' Variables table: 'Defaults to ON in production.' Nothing forces it on.",
+     "fix": "Write 'on by default in production unless set `false` (then requires `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS`)'."
+    }
+   ],
+   "checked": [
+    "D-02 option C: Release 0 on hosted Supabase Free, no identity code change",
+    "SUPABASE_JWT_SECRET left empty for Release 0; R0-SEC-01 and R0-SEC-02 fixed",
+    "Frontend /auth/{start,signup,login,callback,reset-password}, RequireAuth, handleLogout()",
+    "HIBP_DISABLED=true for Release 0",
+    "KEYFLOW_DEV_AUTH_BYPASS: main.ts hard-fails at boot",
+    "Postgres sliding-window limits LOGIN 10/8 per 15 min, SIGNUP 5/3 per 60 min, RESEND 10/5; 120 refreshes per hour; 429 rate_limited",
+    "RISC: POST /webhooks/risc, Google JWKS, jti dedupe in risc_events, 24h cutoffs, durable users.meta_data.signInCutoffAt never lowered, 503 on failed durable write, Session rows deleted, 401 codes password_reset_required / google_or_email_link_required / signed_in_before_cutoff, D-97/D-101/D-113, pnpm backfill:google-identities",
+    "Residuals: shared per-IP Supabase token bucket (capacity 30) is defect 3; callback has no mapping for account_email_in_use / invite_email_unverified; signin_unavailable copy written for sign-up; recovery links fall back to http://localhost:5000 silently"
+   ],
+   "path": "docs/auth-pathway.md",
+   "sha256": "75e7234f1c7dcc3f194a56bb4e7de807dc2289fa9c1713ccfa650ac9152a92df",
+   "bytes": 85021,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00492",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 199,
+     "chapterText": "`LIB-00492` (`2026-05-02` Branch Hygiene Policy `[LC]`)",
+     "sourceText": "C01 defines [LC] as 'a statement this constitution now governs by owner decision'. LIB-00492 is a repository policy effective 2026-05-02 ('Owner: Repo maintainer'); no source in these batches and no LC-D decision adopts it. Its content is otherwise stated correctly.",
+     "fix": "Tag it `[HISTORICAL]` (policy effective 2026-05-02) instead of `[LC]`."
+    }
+   ],
+   "checked": [
+    "Effective 2026-05-02",
+    "main the only integration branch, develop retired",
+    "Stale PRs closed after 14 days",
+    "archive/<branch>-<YYYY-MM-DD> tags before any deletion",
+    "branch-divergence.yml: 25 commits / 50 files, nightly 06:00 UTC",
+    "Replaces the develop rule from repo-consolidation-runbook (LIB-01215)"
+   ],
+   "path": "docs/branch-hygiene-policy.md",
+   "sha256": "77e7d23e6c902f855dd50ea1f6993bec7a869b734d96fcf7e497c7541cfb648b",
+   "bytes": 9026,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00498",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Cursor Cloud bootstrap: scripts/start-cloud-app.sh, tmux sessions, tunnelmole tunnels"
+   ],
+   "path": "docs/cloud-app-usage.md",
+   "sha256": "52a55eedfd48c76d37059c54819ce15e11f9cbfd024a11fdd7a959d7048418df",
+   "bytes": 1295,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00499",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Task #239 consolidation onto main",
+    "/auth/start page, robots.ts, themeColor #F97316, TRACKING_HMAC_SECRET required, same-origin state.next on OAuth callbacks",
+    "Prisma schema and client.ts kept from main"
+   ],
+   "path": "docs/consolidation-pr-summary.md",
+   "sha256": "c0d8fe651c7d95e55fe82ad1f168cc477a02b59a60b80084bee491d017fc2230",
+   "bytes": 10326,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00500",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Task #412",
+    "10+ cards to 4 sections; 6 components/contacts files inventoried",
+    "MomentumPrimaryCTA + NextBestActionCard",
+    "Revenue/Outstanding/Invoices/Bookings drill-downs",
+    "Marketing Opt-In / Do Not Contact confirm dialogs; one 'More details' expander",
+    "Last 3 events + Timeline link"
+   ],
+   "path": "docs/contact-view-audit.md",
+   "sha256": "e7295b06585b9b3d31d3c4b376e4b9447b31789968cab667d877ad7e411c13ff",
+   "bytes": 7952,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00501",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 122,
+     "chapterText": "WCAG `>=4.5:1` contrast",
+     "sourceText": "Accessibility: 'Minimum contrast 4.5:1 for body text.' The source never names WCAG.",
+     "fix": "Write 'minimum 4.5:1 contrast for body text'."
+    }
+   ],
+   "checked": [
+    "Primary #F97316 (hsl 24 95% 53%), secondary #14B8A6 (hsl 173 58% 39%), orange->teal gradient",
+    "Five accents violet/gold/rose/mint/sky with the stated hexes and uses",
+    "Light/dark surfaces as listed",
+    "Type scale 12-40px (8 steps)",
+    "Radii 16/24/12/9999px",
+    "Motion 120/200/350ms, spring and flow eases",
+    "'No emojis anywhere; use Lucide icons'",
+    "2px violet focus ring, >=44x44px targets, prefers-reduced-motion",
+    "11 ui-v2 component entries"
+   ],
+   "path": "docs/design-system-v2.md",
+   "sha256": "1d2db61a29fdc3dd2c130d45acfd6c0202bd45b5406017bf918cd7e80ead9d9e",
+   "bytes": 4816,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00502",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "2026-11-12 banner: implemented by PR #51 in key-cortex-expertise-lens.service.ts; deterministic; lens labels from JobRole names; generalist fallback",
+    "Four axes: persona, expertise lens, reasoning mode (7), module",
+    "Five output formats",
+    "'Not a permissions mechanism'",
+    "Open question 4 (lens visibility) behind C03.12 item 7"
+   ],
+   "path": "docs/design/key-cortex-role-aware-cognition.md",
+   "sha256": "90fce7560e952011a7a86f8a1eebc96874eb1fe8f3b31804bc759a624f7f0b1c",
+   "bytes": 4500,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00503",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Task #238, 2026-05-02",
+    "main canonical; develop folded in selectively",
+    "Pick-first list: PWA themeColor #F97316, security patch (JWT bypass, HMAC, open redirect, robots.ts), auth start splash"
+   ],
+   "path": "docs/develop-vs-main-triage.md",
+   "sha256": "5b8f2143d24bf9c62f7587ae8c7cee826a984e5c4e1042a97180567b8fecddc0",
+   "bytes": 38694,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 171 'Release 0 leaves `SUPABASE_JWT_SECRET` empty so `getUserFromToken` calls `supabase.auth.getUser(token)`': per LIB-00491 (CR-1), getUser is called whenever a Supabase URL and anon key are set, whatever the secret holds; the empty secret is a separate Release 0 rule.",
+  "Line 123 lists '-0.02em' tracking and 'tnum' under the [IMPLEMENTED] typography change; LIB-00467 gives them as 'Guidance going forward'.",
+  "LIB-00464 calls LIB-00424's 245 tools wrong ('The tool total is 282'). C03.9 shows both counts by date but does not record the correction.",
+  "LIB-00498's bootstrap 'Push[es] Prisma schema', while C03.7 records `prisma db push` as banned; worth a note in C03.12.",
+  "LIB-00472's banner says the cleanup was 'already executed'; its body records the run as BLOCKED on 2026-05-02. The chapter's neutral wording is fine."
+ ],
+ "notVerified": [
+  "C03.10 section 1 items that LIB-00491 does not hold and that come from LIB-00421 (ABSORB-C03-2) or LIB-00542 (ABSORB-C03-8): passwords >= 12 characters with HIBP k-anonymity, the forgot/reset/change-password limits, the four build-failing gates, logout and change-password endpoints, no MFA/lockout, '8 event types', the 90-day retention cron and eraseForUser. LIB-00542's half is checked in the ABSORB-C03-8 review if completed."
+ ],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}

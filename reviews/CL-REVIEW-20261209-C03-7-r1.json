@@ -1,0 +1,298 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C03-7-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T014146Z-012",
+ "batch": "ABSORB-C03-7",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r2",
+ "chapterSha256": "88a35cf2121d6f1b26b8e660f025590e051a2800b46b73bc373d2e56eaa99636",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "PASS",
+ "counts": {
+  "rows": 15,
+  "PASS": 15,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-00507",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-11-06",
+    "#80 at 1,830 comments",
+    "5/35 checkpoints",
+    "three malformed Oct 30 REVIEWs",
+    "merge_authority false"
+   ],
+   "path": "docs/development/CONTROL-PLANE-RECOVERY-EVIDENCE-2026-11-06.md",
+   "sha256": "098a2c3542d0ab5ce1b0792a2700321911f6a3b0d81b7b0f53671fb452f5fcfa",
+   "bytes": 10672,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00508",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "DRAFT-DIRECTIVES-UNSTICK-001 drafts are inert: 'None ... posted as written'"
+   ],
+   "path": "docs/development/DRAFT-DIRECTIVES-UNSTICK-001.md",
+   "sha256": "80e6a878355f8d3ad94c9cf14c4ed1e0595c9be37a4c3255ef5880f9a455e32c",
+   "bytes": 6127,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00511",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Operating-rule quote 'Claude writes. Copilot reviews. CI proves. ChatGPT admits. GitHub records.' is exact"
+   ],
+   "path": "docs/development/KEYFLOWOS_AUTONOMOUS_AGENT_ROLES.md",
+   "sha256": "e134dde6d8b96d63c201a18d0640f09da88bc15c1e09837f2274f77f9b1ec7d8",
+   "bytes": 4030,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00512",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Status PROPOSED/INACTIVE, never activated",
+    "Superseded by BUILD-MAP-001",
+    "IRP-01..08"
+   ],
+   "path": "docs/development/KEYFLOWOS_INTEGRATED_EXECUTION_RECOVERY_PROGRAMME.md",
+   "sha256": "ace9f5536cb060028d7d64796bf0e3202c2b26d9d6bd9e6298419ec48c278e75",
+   "bytes": 39112,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00514",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-06-28",
+    "10 brackets",
+    "13 departments",
+    "Phases 0-6 (7 phases)",
+    "12-18 months"
+   ],
+   "path": "docs/development/KEY_10_10_ROADMAP.md",
+   "sha256": "eee9e5bffb306ad99116e5fc8b2d1d4bb78e7dbbce4b834d4bc1b5d60510e7f6",
+   "bytes": 16268,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00515",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Header 'Completed' vs Phase D 'In progress' vs section 8 'Land Phase 0 first': the internal contradiction recorded in C03.11 and C03.12 item 6"
+   ],
+   "path": "docs/development/KEY_10_ROADMAP_v2.md",
+   "sha256": "ff9469161b3e8acea8e986c00eeba68fd5a7e8308ba37a6c4518fad1a00fced7",
+   "bytes": 12530,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00516",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "15 R plans",
+    "20 P Tier-1 plans",
+    "7 cross-cutting UI principles"
+   ],
+   "path": "docs/development/KEY_ROLE_IMPLEMENTATION_PLANS.md",
+   "sha256": "482525425cb5fdc396eba8d971aec98bdb79a976b6065c783640ed00d8dd99fd",
+   "bytes": 34699,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00517",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Never adopted; status PLANNING"
+   ],
+   "path": "docs/development/KF-AGENT-PARALLEL-ORCHESTRATION-PLAN-001.md",
+   "sha256": "401cda08552fb33e92484fc4988f2a0ab285f99cdc51aadc8db28e9d740f1c3f",
+   "bytes": 14797,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00518",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "DEFER V1+",
+    "Three code-verified tie-off corrections at f5d58ef7",
+    "Matches C04.3 line 102"
+   ],
+   "path": "docs/development/KF-MEMORY-CONTEXT-GENOME-PLAN-001.md",
+   "sha256": "d9d075f872bd28e7f9fac7395b0c68b82ff72f559d0c5845347bbbd673fc0f60",
+   "bytes": 13807,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00520",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-06-26",
+    "9/9 Phase 0 checks green",
+    "45 files / 330 tests"
+   ],
+   "path": "docs/development/PHASE_0_BASELINE.md",
+   "sha256": "f2ccbe7a71ae6a5ea8c4062884974b7cf91a5a4cb4c224d3958c773f135fd8db",
+   "bytes": 4658,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00521",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-10-21 at main 98ee0202; 2026-11-12 banner 'read it as history'",
+    "~790k LOC, 110 modules, ~2,190 routes, 441 models, 251 pages (~37% unreachable)",
+    "286 tools",
+    "Dependency advisories 260 (12 critical, 107 high)",
+    "Section 5 scores: Product maturity 4.5/10, Engineering craft 7/10, Control plane safety 8/10, Control plane throughput 2/10",
+    "KEY 7/10 copilot / 3/10 autonomous employee",
+    "5/35 packets checkpointed; platform DAG 63 packets, inactive by construction"
+   ],
+   "path": "docs/development/PROGRAMME-APPRAISAL-2026-10-21.md",
+   "sha256": "e7b75af7619e9d3849673a1dfcdb7a9d811fe1cb6fb90ded71efc9d4c4586796",
+   "bytes": 31072,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00522",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Third-party fixed cost ~$45-$110/mo"
+   ],
+   "path": "docs/development/THIRD_PARTY_ACCOUNTS.md",
+   "sha256": "794fa2bbb88a9e572464a3f76de536497b09096d73087ba0243d69c3dd3e5f34",
+   "bytes": 10243,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00535",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Commit 06e8652a",
+    "Gmail/Resend and WhatsApp dispatch live; SMS not wired"
+   ],
+   "path": "docs/development/deploy-notes/2026-08-30-crm-sequence-dispatch.md",
+   "sha256": "211deb7df06ad2b89d0b8f69d59914bea807a112fe1320c382f3eed2afe8c499",
+   "bytes": 1963,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00536",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-08-30",
+    "Section 0 lists 20 fixes applied that day",
+    "Section 8 recommended E2E smoke suite has 6 journeys",
+    "Section 9 has 7 open questions",
+    "Open question 2 (full-duplex voice: finish and wire, or remove) behind C03.12 item 7"
+   ],
+   "path": "docs/development/e2e-hardening-plan.md",
+   "sha256": "bbf7c65ffd37192c7b7844bed181403365c68572defa87e2c2b9147ef1af289c",
+   "bytes": 23644,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00537",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Dated 2026-08-30; 15 domain sections",
+    "Summary Counts: Working 202, Partial 43, Broken 5, Stub 16, Orphaned 19; tier rows sum to 285; printed Total 284",
+    "Server unit tests 350 files / 3,366 tests; web 17 files / 180 tests",
+    "Native DAST: 'Required admission gate on every PR (V1-13, V1-30)'",
+    "FX contradiction: lines 189 and 211 'TTD rate now available' vs line 361 'TTD rate missing'"
+   ],
+   "path": "docs/development/feature-inventory.md",
+   "sha256": "3655149501c6a73dd130c1fdfcec87a50888411d2fca640e32d25c363003b3da",
+   "bytes": 32873,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 163 puts '157 `/app/**` routes unlinked' inside the feature-inventory.md (LIB-00537) parenthetical. The figure is in LIB-00536 section 6.1 ('157 `/app/**` routes are not in nav'); LIB-00537 has no route count. Suggested: move it to the LIB-00536 parenthetical.",
+  "LIB-00537 has two more internal inconsistencies the chapter does not record: its status rows (excluding the legend) tally 203/43/5/16/19 = 286, not the summary's 285; and 'How to use' says 'the 4 broken + 8 partial P0 items' while the summary shows P0 Broken 0, Partial 9.",
+  "C03.11 line 202 files LIB-00511 under 'Active repo controls' without status evidence; LIB-00511 itself carries no activation record."
+ ],
+ "notVerified": [],
+ "method": "Each source extracted from the repository at libraryCommit with git show, hash-checked against the ledger row and read in full; every chapter statement citing it checked for figures, modal verbs, truth class, section placement and recorded conflicts."
+}
