@@ -52,27 +52,35 @@
   },
   {
    "code": "29-1141.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D102-r8",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D112-r1",
+   "until": "2026-12-09T21:52:13Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D102-r8 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-007); plan research/LC-D26-split-plan.md"
   },
   {
    "code": "31-1122.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D102-r8",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D113-r1",
+   "until": "2026-12-09T21:52:13Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D102-r8 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-007); plan research/LC-D26-split-plan.md"
   },
   {
    "code": "31-1131.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D102-r8",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D113-r1",
+   "until": "2026-12-09T21:52:13Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D102-r8 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-007); plan research/LC-D26-split-plan.md"
   },
   {
    "code": "29-2061.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D102-r8",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D112-r1",
+   "until": "2026-12-09T21:52:13Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D102-r8 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-007); plan research/LC-D26-split-plan.md"
   },
   {
    "code": "49-9021.00",
