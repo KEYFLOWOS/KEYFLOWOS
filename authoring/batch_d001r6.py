@@ -33,10 +33,100 @@ HHA["negatives"] = HHA["negatives"] + [
  ("AG-HHA-02-withheld-then-witness-OP06", "S6-client-refuses-despite-valid-direction", 5, {"event": r5.MED}, "GUARD", ["meds.taken"]),
  ("AG-HHA-03-withheld-then-administer-OP06b", "S12-licensed-aide-client-refuses", 5, {"event": MED_B}, "GUARD", ["meds.given"]),
 ]
-HHA["knownLimitations"] = list(HHA.get("knownLimitations") or []) + [
- {"id": "KL-D001-AG1", "description": "OP08 (bathing, dressing changes, rubs) does not check plan.allergiesReviewed and may run while medicines are on HOLD after the nurse has decided; whether non-medicine care should stop under fever or a fast pulse is the nurse's call and is not modelled (Antigravity minor note a).", "severity": "minor"},
+
+# ---- Round-1 independent attack on r6 (AUDIT-L, 68 attacks, 6 accepted): three blocking gaps repaired below. ----
+WD_MSG = ("supervisor", "consent withdrawn")
+CRIT = {"pulseMin": 40, "pulseMax": 150, "tempMin": 35.0, "tempMax": 40.0, "respMin": 8, "respMax": 30}  # example values; the nurse sets them in the care plan
+
+
+def _wd(ev):
+    """every consent-withdrawal event now sends its message to the supervisor"""
+    if isinstance(ev, tuple) and ev and ev[0] == "OP01c" and (len(ev) < 4 or ev[3] is None):
+        ev = tuple(ev) + (None,) * (4 - len(ev))
+        return ev[:3] + (WD_MSG,) + ev[4:]
+    return ev
+
+
+def _crit(st):
+    st = copy.deepcopy(st); st["plan"]["criticalLimits"] = dict(CRIT); return st
+
+
+# L-HHA-01 (major): consent could be 'withdrawn' after the visit was closed, leaving ESCALATED with concern=false.
+# L-HHA-02 (moderate): a withdrawal after vitals let the visit close with a due medicine neither taken nor withheld,
+#   and told nobody. Withdrawal is now an escalation to the supervisor (must send), only while care is in progress.
+ops = []
+for o in HHA["ops"]:
+    if o[0] == "OP01c":
+        o = ("OP01c", o[1], o[2], "escalate", "consent withdrawal to the supervisor: care stops at once",
+             ["visit.careAuthorised=true", "visit.status in CARE_STARTED|VITALS_TAKEN|VITALS_CHECKED"]) + tuple(o[6:])
+    ops.append(o)
+    if o[0] == "OP18":
+        # L-HHA-04 (moderate): no emergency route unless the nurse answered URGENT. The aide can now call emergency
+        # services on their own judgement at any point in care, and closure demands the call when a reading is beyond
+        # the nurse's critical limits.
+        ops.append(("OP18b", ["4240"], "home health aide", "escalate", "emergency services when the client is in immediate danger, without waiting for the nurse or supervisor",
+                    ["visit.status in CARE_STARTED|VITALS_TAKEN|VITALS_CHECKED"],
+                    ["emergency.called:=true", "emergency.reason:=$reason", "visit.status:=ESCALATED", "visit.careAuthorised:=false"],
+                    "life at risk: emergency services first, at any point in care; then nurse, supervisor and family", "emergency call log", "XSMM", None))
+HHA["ops"] = ops
+HHA["guards"]["OP18b"] = [r5.ASSIGNED, "emergency.called!"]
+HHA["params"]["OP18b"] = {"reason": "enum COLLAPSE|CRITICAL_VITALS|NURSE_NOT_REACHED|OTHER_DANGER"}
+HHA["recipients"]["OP01c"] = ["supervisor"]
+HHA["recipients"]["OP18b"] = ["emergency services"]
+g16 = []
+for g in HHA["guards"]["OP16"]:
+    if g.startswith("alert.status! OR"):
+        g = g + " OR emergency.called=true"
+    if g.startswith("meds.due=false OR"):
+        # the exemption is now 'vitals were never checked' (escalated before the medicine step), not any ESCALATED visit
+        g = "meds.due=false OR meds.taken=true OR meds.given=true OR meds.withheld=true OR vitals.inRange!"
+    g16.append(g)
+for v, lo, hi in (("pulse", "pulseMin", "pulseMax"), ("temperature", "tempMin", "tempMax"), ("respiration", "respMin", "respMax")):
+    g16.append(f"emergency.called=true OR vitals.{v}! OR vitals.{v}>=@plan.criticalLimits.{lo}")
+    g16.append(f"emergency.called=true OR vitals.{v}! OR vitals.{v}<=@plan.criticalLimits.{hi}")
+HHA["guards"]["OP16"] = g16
+
+HHA["scenarios"] = [(s[0], s[1], s[2], _crit(s[3]), [_wd(e) for e in s[4]]) + tuple(s[5:]) for s in HHA["scenarios"]]
+negs = []
+for n in HHA["negatives"]:
+    mut = dict(n[3])
+    for k in ("event", "insert"):
+        if k in mut:
+            mut[k] = _wd(mut[k])
+    negs.append(n[:3] + (mut,) + n[4:])
+HHA["negatives"] = negs
+
+WD = ("OP01c", {"withdrawn": True}, None, WD_MSG)
+V_CRIT = ("OP03", {"pulse": 170, "temperature": 40.6, "respiration": 34}, ["device_reading"])
+TOLD = ("OP05", None, None, ("home care nurse", "vitals out of range"), None, 10)
+CALL = ("OP18b", {"reason": "CRITICAL_VITALS"}, None, ("emergency services", "client in immediate danger"), None, 12)
+REFUSED = ("OP07", {"reason": "CLIENT_REFUSED"}, None, ("home care nurse", "medication withheld"))
+HHA["scenarios"] += [
+ ("S13-critical-vitals-aide-calls-emergency", None, None, _crit(r5.init()),
+  [r5.ARR, r5.GO, V_CRIT, ("OP04b",), TOLD, CALL, ("OP07", {"reason": "NOT_CLEARED"}, None, ("home care nurse", "medication withheld")), r5.CLOSE_REP, r5.TELL_CM],
+  [(5, {"emergency.called": True, "visit.status": "ESCALATED"})],
+  {"visit.status": "CLOSED", "emergency.called": True, "emergency.reason": "CRITICAL_VITALS", "meds.withheld": True, "visit.careAuthorised": False},
+  [("emergency services", "client in immediate danger"), ("home care nurse", "medication withheld")]),
+ ("S14-consent-withdrawn-mid-care", None, None, _crit(r5.init()),
+  [r5.ARR, r5.GO, r5.V_OK, ("OP04",), WD, REFUSED, r5.CLOSE_REP, r5.TELL_CM],
+  [(4, {"visit.careAuthorised": False, "visit.status": "ESCALATED"})],
+  {"visit.status": "CLOSED", "visit.consent": False, "meds.withheld": True, "visit.concern": True},
+  [("supervisor", "consent withdrawn"), ("home care nurse", "medication withheld")]),
+]
+HHA["negatives"] += [
+ ("L-HHA-01-consent-withdrawn-after-closure", "S1-routine-visit", 13, {"event": WD}, "PRE", [{"path": "visit.status", "value": "ESCALATED"}]),
+ ("L-HHA-02-withdrawal-claim-skips-medicine-silently", "S14-consent-withdrawn-mid-care", 5, {"event": r5.CLOSE_REP}, "GUARD", [{"path": "visit.status", "value": "CLOSED"}]),
+ ("L-HHA-02b-withdrawal-without-telling-supervisor", "S14-consent-withdrawn-mid-care", 4, {"event": ("OP01c", {"withdrawn": True})}, "COMM", [{"path": "visit.status", "value": "ESCALATED"}]),
+ ("L-HHA-04-critical-vitals-closed-without-emergency-call", "S7-nurse-not-reached", 7, {"before": {2: {"params": {"pulse": 250, "temperature": 44.9, "respiration": 60}}}}, "GUARD", [{"path": "visit.status", "value": "CLOSED"}]),
+ ("N-emergency-call-by-unassigned-aide", "S13-critical-vitals-aide-calls-emergency", 5, {"by": "hha2"}, "GUARD", ["emergency.called"]),
+ ("N-emergency-call-sent-to-nobody", "S13-critical-vitals-aide-calls-emergency", 5, {"event": ("OP18b", {"reason": "CRITICAL_VITALS"}, None, None, None, 12)}, "COMM", ["emergency.called"]),
+ ("N-close-while-nurse-silent-without-emergency-call", "S13-critical-vitals-aide-calls-emergency", 5, {"event": r5.CLOSE_REP}, "GUARD", [{"path": "visit.status", "value": "CLOSED"}]),
+]
+HHA["knownLimitations"] = [
+ {"id": "KL-D001-AG1", "description": "Non-medicine care (OP08 bathing and dressing changes, OP12 errands, OP14 exercise) does not check plan.allergiesReviewed and may run while medicines are on HOLD after the nurse has decided; whether such care should stop under fever or a fast pulse is the nurse's call and is not modelled (Antigravity minor note a; AUDIT-L L-HHA-66).", "severity": "minor"},
  {"id": "KL-D001-AG2", "description": "OP02's reason list still offers NURSE_UNREACHED, which cannot arise at arrival; the nurse-not-reached path runs through OP05c (Antigravity minor note b).", "severity": "minor"},
- {"id": "KL-D001-AG3", "description": "OP07 accepts the reason NURSE_HOLD even when the nurse's decision was CLEAR; the reason is recorded as stated by the aide and is not cross-checked against the clearance (Antigravity minor note c).", "severity": "minor"},
+ {"id": "KL-D001-AG3", "description": "The reason given when a medicine is withheld (OP07) or a visit is escalated on arrival (OP02) is recorded as the aide states it and is not cross-checked against the clearance, the direction or the check-in facts; the nurse or supervisor receives the report and can challenge it (Antigravity minor note c; AUDIT-L L-HHA-67, L-HHA-68).", "severity": "minor"},
+ {"id": "KL-D001-L1", "description": "Withdrawal of consent (OP01c) and a withheld medicine (OP07) rest on the aide's own entry without a client signature. One medicine and one direction per visit; vitals are taken once and cannot be re-taken; after the supervisor takes a nurse-not-reached escalation the nurse's late decision has no step; closure does not check that every care-plan task was done. The critical limits are example values set by the nurse in the care plan, not clinical thresholds asserted by this dossier (AUDIT-L reading notes).", "severity": "minor"},
 ]
 
 if __name__ == "__main__":
