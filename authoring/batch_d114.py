@@ -1,0 +1,1250 @@
+"""CL-ONET-20261209-D114-r1: 31-9092.00 Medical Assistants and 29-1123.00 Physical Therapists. New core batch (LC-D26 split
+of the retired D101-r7 and D104-r9 records; owner decision LC-D31c, decisions/CL-OWNER-DECISION-20261209-D31-r1.json: a
+smaller first version, every O*NET 31.0 task covered, the safety and consent rules included, at most 40 operations per
+record; depth is added where review asks). Engine kwm-engine-v2.15 (tools/scenario_run.py, unchanged). Single writer LC-D20
+(lock D114 token 1). Written from scratch on the house patterns of D112-r5 / D113-r5 / D001-r16 (authoring/patterns.py
+helpers only); task ids, ratings, DWAs, skills, knowledge and software come from the kit (tools/onet_facts.py on the pinned
+O*NET 31.0 archive).
+
+Antigravity findings on the retired records (/home/claude/out/lcd26/split-plan.json), all designed out:
+ 31-9092.00 (old D101-r7, HOLD MSG-Antigravity-20261209T052441Z-006)
+  AG-D101R7:OP14    CRITICAL refill authorised during a BP 220 crisis: the refill (OP18) needs a reading taken in this visit
+                    that is inside the clinic's limits, or a physician's decision to continue bound to that very report; never
+                    while an emergency is active.
+  AG-D101R7:OP14-id MAJOR refill without an ID check: OP18 needs two identifiers (patient id and date of birth) matching the
+                    case, the request for this patient, and the physician's decision on this prescription id.
+  D11_NO_EMERGENCY_OP MAJOR: OP23 calls emergency services (any medical assistant, every status but CLOSED, never gated).
+ 29-1123.00 (old D104-r9, HOLD MSG-Antigravity-20261209T052441Z-012)
+  D11_NO_EMERGENCY_OP MAJOR: OP20 calls emergency services, as above.
+  AG-D104R9:OP02    MAJOR refer-out dead during therapy: OP07 runs in the one working status (ACTIVE) for the whole episode,
+                    before, during and after sessions; it stops hands-on treatment and devices.
+  AG-D104R9:OP04    MAJOR consent irrevocable: OP22 (own) and OP23 (proxy, named) withdraw consent in every status but CLOSED;
+                    consent is given per step (OP03 request, OP04/OP05 signature), so nothing is irrevocable.
+
+The twelve defect classes of today's repair rounds, designed out from the start (both records; ids MA / PT):
+ 1 emergency call (OP23 / OP20): any person of the role, every status but CLOSED, no roster, assignment, attestation,
+   approval, qualification, timer or set-up check; repeatable, every caller and time logged. It opens an active emergency:
+   medication, treatment, devices, specimens, tests and the refill are refused until a rostered physician resolves it
+   (OP24 / OP21) after a fresh reading inside the limits; readings stay open (re-assessment).
+ 2 any-time steps (withdrawal OP25/OP26 | OP22/OP23, task refusals, emergency) pre "case.status!=CLOSED".
+ 3 task refusals per class from the first contact (MA: VITALS, TREATMENT, MEDICATION, TESTING; PT: EXAM, TREATMENT, DEVICE),
+   read by every op of the class; renewal only by the patient in person, signature bound to the case, the patient and that
+   class's refusal number; every consent signature is for one requested step (request number and step tag bound) and is
+   used once (the care op consumes the token).
+ 4 sign route (OP28 / OP25) recorded by a rostered physician, never the actor's role or the patient; CANNOT_SIGN can be
+   upgraded to LACKS_CAPACITY, never back; after LACKS_CAPACITY no own signature counts (own consent, renewals) and any open
+   request or unused own consent is voided; care then needs a verified attorney's or guardian's consent per step.
+ 5 proxy withdrawal names the proxy (proxyPersonId, logged); the proxy check (OP27 / OP24) is by a physician who is neither
+   the proxy checked nor the proxy who withdrew, and each proxy is checked once.
+ 6 no self-treatment / self-approval / self-verification: every staff act on the patient guards "$actor!=@patient.personId";
+   decisions are by another role; every record touched is bound to case.patientId by exact id.
+ 7 declines remembered by item identity: a refill decision is made once per prescription id (refill.decided), a critical
+   report is decided once per report number, a proxy is checked once per person id.
+ 8 every care, money or record op needs an open status; the post-close duties (MA OP19 cleaning, OP21 billing) name CLOSED
+   in their precondition explicitly.
+ 9 staff.absent (the clinic's attendance feed) is read by every staff act; nobody absent is assigned (check-in, hand-over).
+10 set-up typed and bounded at open (ids non-empty text, rosters lists of text ids, limits and minutes real numbers in
+   range); workflow state carried in at open is refused (every path only the case's own steps write must be absent).
+11 every case closes: closure needs no physician, supervisor or patient step; physician decisions fall back to any rostered
+   physician once the case physician is recorded absent or silent past setup.answerMinutes; the case moves to a cover by a
+   manager's hand-over, or is picked up by any rostered present colleague when the assignee is absent, missing or not
+   rostered.
+12 a critical reading stops care in the same step (care reads the values against the limits), a new reading is refused and
+   the case cannot close until it was escalated (OP08 / OP17); a physician's continue decision binds to that report number
+   only.
+KLs with a rule-of-law boundary carry "boundary": "LAW".
+usage: python3 authoring/batch_d114.py /tmp/onet31/db_31_0_csv /home/claude/out/CL-ONET-20261209-D114-r1.json"""
+import copy, os, sys
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from kwm_build import write_batch, DROP
+import patterns as P
+
+BATCH = "CL-ONET-20261209-D114-r1"
+NE = '>""'  # a non-empty string ('' > '' is false; a number, list or boolean against text is a type error, i.e. false)
+
+
+# ===================================================================== helpers
+def E(op, params=None, att=None, msg=None, by=None, at=None):
+    return P._trim((op, params, att, msg, by, at))
+
+
+def timed(evs, start=0):
+    """Give every event a time (minutes) in order; events that already carry one keep it and move the clock."""
+    out, t = [], start
+    for e in evs:
+        e = list(P._pad(e))
+        if e[5] is None:
+            e[5] = t
+        t = e[5] + 1
+        out.append(P._trim(e))
+    return out
+
+
+def init_of(base, **over):
+    s = copy.deepcopy(base)
+    for k, v in over.items():
+        P._set(s, k.replace("__", "."), v)
+    return s
+
+
+def real(path, lo, hi):
+    """A set-up number: a real number (not a boolean, not text, not NaN) inside [lo, hi]."""
+    return [f"{path}>={lo}", f"{path}<={hi}", f"{path}>=@{path}+0"]
+
+
+def scen(spec, sid):
+    return next(s for s in spec["scenarios"] if s[0] == sid)
+
+
+def add_run_counters(spec):
+    ops = []
+    for o in spec["ops"]:
+        o = list(o)
+        if f"runs.{o[0]}+=1" not in o[6]:
+            o[6] = list(o[6]) + [f"runs.{o[0]}+=1"]
+        ops.append(tuple(o))
+    spec["ops"] = ops
+
+
+def neg(spec, nid, base, k, mut, cls=None, forbid=None):
+    """Negative: the base scenario's events[:k], then the mutated event k (or `event` in its place, or `insert` before it)."""
+    evs = scen(spec, base)[4]
+    if "event" in mut:
+        ev, prior = mut["event"], evs[:k]
+    elif "insert" in mut:
+        ev, prior = evs[k], list(evs[:k]) + [mut["insert"]]
+    else:
+        ev, prior = evs[k], evs[:k]
+    op = ev[0]
+    if forbid is None:
+        forbid = [{"path": f"runs.{op}", "value": 1 + sum(1 for e in prior if e[0] == op)}]
+    spec["negatives"].append((nid, base, k, mut, cls, forbid))
+
+
+# ===================================================================== shared core (both records)
+class Core:
+    """The safety and consent core shared by both records. A, R: the assignee path and roster of the record's main role."""
+
+    def __init__(self, main, A, R, work, init_status, care_classes, step_ops, mgr, ids, consent_step=1):
+        self.cstep = consent_step
+        self.main, self.A, self.R, self.work, self.init_status = main, A, R, work, init_status
+        self.classes = care_classes        # {CLASS: [care op ids]}
+        self.step_ops = step_ops           # care op ids a consent request may name
+        self.mgr = mgr
+        self.ids = ids                     # generic op ids of this record
+        self.OPEN = "case.status!=CLOSED"
+        self.PRESENT = "staff.absent! OR $actor nin @staff.absent"
+        self.NOT_SELF = "$actor!=@patient.personId"
+        self.ASSIGNED = (f"$actor=@{A} OR $actor in @{R} AND {A}! OR $actor in @{R} AND {A} nin @{R}"
+                         f" OR $actor in @{R} AND {A} in @staff.absent")
+        self.NOT_WITHDRAWN = "consent.withdrawn! OR consent.withdrawn=false"
+        self.NO_EMERG = "emergency.active! OR emergency.active=false"
+        self.WITHIN = ("vitals.sys>=@limits.sysLow AND vitals.sys<=@limits.sysHigh AND vitals.pulse>=@limits.pulseLow"
+                       " AND vitals.pulse<=@limits.pulseHigh")
+        self.CRIT = ("vitals.sys<@limits.sysLow OR vitals.sys>@limits.sysHigh OR vitals.pulse<@limits.pulseLow"
+                     " OR vitals.pulse>@limits.pulseHigh")
+        self.READING_OK = self.WITHIN + " OR critical.decidedNo=@vitals.reportNo AND critical.continue=true"
+        self.OWED_OK = "vitals.sys! OR " + self.WITHIN + " OR critical.escalatedNo=@vitals.reportNo"
+        self.FINDING = ("$finding=WITHIN AND $sys>=@limits.sysLow AND $sys<=@limits.sysHigh AND $pulse>=@limits.pulseLow"
+                        " AND $pulse<=@limits.pulseHigh OR $finding=CRITICAL AND $sys<@limits.sysLow"
+                        " OR $finding=CRITICAL AND $sys>@limits.sysHigh OR $finding=CRITICAL AND $pulse<@limits.pulseLow"
+                        " OR $finding=CRITICAL AND $pulse>@limits.pulseHigh")
+
+    def decider(self, timer):
+        return (f"$actor=@case.physician OR $actor in @staff.physicians AND case.physician in @staff.absent"
+                f" OR $actor in @staff.physicians AND $now>=@{timer}+@setup.answerMinutes")
+
+    def not_refused(self, C):
+        return f"refusal.{C}.standing! OR refusal.{C}.standing=false"
+
+    def class_of(self, op):
+        return next(C for C, ops in self.classes.items() if op in ops)
+
+    def care(self, op, extra=()):
+        """Guards of a hands-on step of class C done under a consent token for this very step."""
+        C = self.class_of(op)
+        return [self.ASSIGNED, self.PRESENT, self.NOT_SELF, f"consent.step={op}", self.not_refused(C), self.NOT_WITHDRAWN,
+                self.NO_EMERG, self.READING_OK] + list(extra)
+
+    def setup(self, extra_numbers=(), extra=()):
+        A, R = self.A, self.R
+        g = [f"case.id{NE}", f"case.patientId{NE}", f"patient.personId{NE}", f"patient.dob{NE}", f"case.physician{NE}",
+             f'{R}>=[""]', 'staff.physicians>=[""]', 'staff.managers>=[""]', 'staff.all>=[""]',
+             "staff.absent! OR staff.absent>=[]", "case.physician in @staff.physicians", "patient.personId nin @staff.all",
+             f"$actor in @{R}", "patient.allergies>=[]"]
+        g += real("limits.sysLow", 50, 120) + real("limits.sysHigh", 120, 260) + real("limits.pulseLow", 20, 80)
+        g += real("limits.pulseHigh", 80, 250) + real("setup.answerMinutes", 1, 120)
+        for p, lo, hi in extra_numbers:
+            g += real(p, lo, hi)
+        return g + list(extra)
+
+    def ops(self, T):
+        """The shared ops. T: task ids to attach {kind: [taskIds]}."""
+        i, A, R, M = self.ids, self.A, self.R, self.main
+        PHY, PAT, PXR, MGR = "physician", "patient", "patient's attorney or guardian", self.mgr
+        W = self.work
+        steps = "|".join(self.step_ops)
+        o = [
+         (i["request"], T["consent"], M, "initiate", "consent asked for one named step (the step and a fresh request number)",
+          [f"case.status={W}"], ["consent.request.step:=$step", "consent.request.no+=1"],
+          "assigned or cover colleague, present, not the patient; consent not withdrawn; no unused consent token open; a new "
+          "request replaces an unsigned one (its number changes, so the old signature cannot be used)", "consent request log", "SSMM", None),
+         (i["own"], T["consent"], PAT, "consent", "patient's own consent to the requested step, given and signed in person",
+          [f"case.status={W}"], ["consent.step:=@consent.request.step", "consent.by:=$actor", "consent.request.step:=~",
+                                 "consent.log<<@consent.request.no"],
+          "only this case's patient in person; no sign route recorded, or CANNOT_SIGN (a capable patient who signs with a mark); never "
+          "after LACKS_CAPACITY; consent not withdrawn; the signature is bound to the case, the patient, the requested step and the "
+          "request number, and opens one token for that step only", "signed step consent", "SSMM", ["patient_consent"]),
+         (i["proxy"], T["consent"], PXR, "consent", "verified attorney's or guardian's consent to the requested step for a patient who lacks capacity",
+          [f"case.status={W}"], ["consent.step:=@consent.request.step", "consent.by:=$actor", "consent.request.step:=~",
+                                 "consent.log<<@consent.request.no"],
+          "only the proxy a physician checked and found VERIFIED (OP for the proxy check); only after a physician recorded LACKS_CAPACITY; "
+          "consent not withdrawn; signature bound like the patient's own", "signed proxy consent", "SSMM", ["proxy_consent"]),
+         (i["escalate"], T["escalate"], M, "escalate", "critical reading reported to the physician",
+          [self.OPEN], ["critical.escalatedNo:=@vitals.reportNo", "critical.escalatedAt:=$now"],
+          "any person of the role who is present; only while the current reading is outside the limits; once per report number; message "
+          "to the physician; time stamped (fallback clock)", "escalation log", "SSMM", None),
+         (i["decide"], T["decide"], PHY, "approve", "physician's decision on this critical report: care may continue, or stays held",
+          [self.OPEN], ["critical.decidedNo:=@vitals.reportNo", "critical.continue:=$continueCare", "critical.decidedBy:=$actor"],
+          "the case physician, or any rostered physician once the case physician is recorded absent or has not answered within "
+          "setup.answerMinutes of the escalation; present; not the patient; only for the escalated current report; one decision per "
+          "report number (a hold is never re-asked of another physician); binds to this report only", "physician decision", "SSMM",
+          ["physician_decision"]),
+         (i["emergency"], T["emergency"], M, "escalate", "emergency services called (collapse, chest pain, anaphylaxis, any threat to life)",
+          [self.OPEN], ["emergency.calls+=1", "emergency.callLog.callers<<$actor", "emergency.callLog.times<<$now",
+                        "emergency.active:=true", "emergency.reassessed:=false", "emergency.lastAt:=$now"],
+          "any person of the role, assigned or not, rostered or not; every status but CLOSED; never gated; repeatable; every caller "
+          "and time logged; opens an active emergency", "call log", "SSMM", None),
+         (i["resolve"], T["resolve"], PHY, "approve", "active emergency resolved: routine care may resume",
+          [self.OPEN], ["emergency.active:=false", "emergency.resolvedBy:=$actor"],
+          "the case physician, or any rostered physician once the case physician is absent or silent past setup.answerMinutes since the "
+          "last call; present; not the patient; only after a reading taken since the last call is inside the limits", "emergency clearance",
+          "SSMM", ["emergency_clearance"]),
+         (i["withdraw"], T["withdraw"], M, "revoke", "patient's own withdrawal of consent recorded: care stops at once, in any open status",
+          [self.OPEN], ["consent.withdrawn:=true", "consent.withdrawnBy:=PATIENT", "consent.withdrawals+=1", "consent.step:=~",
+                        "consent.request.step:=~"],
+          "any rostered person of the role or the assignee, present; every status but CLOSED; voids any open request or unused token",
+          "consent withdrawal record", "SSMM", None),
+         (i["pwithdraw"], T["withdraw"], M, "revoke", "consent withdrawn by a proxy on the patient's behalf, the proxy named: care stops at once",
+          [self.OPEN], ["consent.withdrawn:=true", "consent.withdrawnBy:=PROXY", "consent.withdrawals+=1", "consent.step:=~",
+                        "consent.request.step:=~", "consent.proxyPersonId:=$proxyPersonId", "consent.proxyLog<<$proxyPersonId"],
+          "any rostered person of the role or the assignee, present, not the patient; the proxy's person id is required and written on "
+          "the withdrawal (never the patient, never staff); each proxy recorded once", "consent withdrawal record naming the proxy",
+          "SSMM", None),
+         (i["pcheck"], T["pcheck"], PHY, "verify", "authority of a named attorney or guardian checked",
+          [f"case.status={W}"], ["proxy.verifiedId:=$proxyId", "proxy.authority:=$authority", "proxy.checkedBy:=$actor",
+                                 "proxy.checkedIds<<$proxyId"],
+          "a rostered physician, present, not the patient; never the proxy being checked and never the proxy who withdrew; the proxy is "
+          "neither the patient nor staff; each person checked once; once VERIFIED no other proxy replaces it", "proxy authority note",
+          "SSMM", ["proxy_authority_note"]),
+         (i["capacity"], T["capacity"], PHY, "verify", "patient's inability to sign, or lack of capacity to consent, recorded",
+          [f"case.status={W}"], ["patient.signRoute:=$basis", "patient.signRouteBy:=$actor", "patient.signRouteLog<<$basis",
+                                 "consent.step:=~", "consent.request.step:=~"],
+          f"a rostered physician (never a {M}, never the patient), present; first recording CANNOT_SIGN or LACKS_CAPACITY; later only the "
+          "upgrade CANNOT_SIGN to LACKS_CAPACITY (never back, never the same value twice); voids any open request or unused token",
+          "capacity note", "SSMM", ["capacity_note"]),
+         (i["reassign"], T["reassign"], MGR, "assign", f"case handed to another rostered {M}",
+          [self.OPEN], [f"{A}:=$to", "case.handovers<<$to"],
+          f"any rostered manager, present, not the patient; the new {M} is rostered, present, not the current assignee, not the patient",
+          "hand-over log", "SSMM", None),
+        ]
+        for C in self.classes:
+            o.append((i["refuse"][C], T["refuse"], M, "reject", f"patient's refusal of {C.lower()} steps recorded, in any open status",
+                      [self.OPEN], [f"refusal.{C}.standing:=true", f"refusal.{C}.no+=1"],
+                      f"any rostered person of the role or the assignee, present; from the first contact (every status but CLOSED); every "
+                      f"{C.lower()} step reads it; a new refusal after a renewal gets a new number", "refusal record", "SSMM", None))
+            o.append((i["renew"][C], T["refuse"], PAT, "consent", f"patient's renewed consent to {C.lower()} steps after a refusal, in person",
+                      [self.OPEN], [f"refusal.{C}.standing:=false", f"refusal.{C}.renewed<<@refusal.{C}.no"],
+                      "only this case's patient in person, never after LACKS_CAPACITY; a refusal of this class standing; signature bound "
+                      "to the case, the patient and this class's refusal number (used once)", "signed renewal", "SSMM", ["renewal_consent"]))
+        return o
+
+    def keys(self):
+        """guards, params, bind, signers, recipients, repeatable, requiresMessage, branch for the shared ops."""
+        i, A, R = self.ids, self.A, self.R
+        PEOPLE_R = f"$actor in @{R} OR $actor=@{A}"
+        g = {
+         i["request"]: [self.ASSIGNED, self.PRESENT, self.NOT_SELF, self.NOT_WITHDRAWN, "consent.step!",
+                        "consent.request.no! OR consent.request.no>=0"],
+         i["own"]: ["$actor=@patient.personId", "patient.signRoute! OR patient.signRoute=CANNOT_SIGN", self.NOT_WITHDRAWN,
+                    "consent.request.step?"],
+         i["proxy"]: ["$actor=@proxy.verifiedId", "proxy.authority=VERIFIED", "patient.signRoute=LACKS_CAPACITY", self.NOT_WITHDRAWN,
+                      "consent.request.step?"],
+         i["escalate"]: [self.PRESENT, self.CRIT, "critical.escalatedNo! OR critical.escalatedNo!=@vitals.reportNo"],
+         i["decide"]: [self.decider("critical.escalatedAt"), self.PRESENT, self.NOT_SELF, "critical.escalatedNo=@vitals.reportNo",
+                       "critical.decidedNo! OR critical.decidedNo!=@vitals.reportNo"],
+         i["emergency"]: ["emergency.calls! OR emergency.calls>=0"],
+         i["resolve"]: [self.decider("emergency.lastAt"), self.PRESENT, self.NOT_SELF, "emergency.active=true",
+                        "emergency.reassessed=true", self.WITHIN],
+         i["withdraw"]: [PEOPLE_R, self.PRESENT, self.NOT_WITHDRAWN],
+         i["pwithdraw"]: [PEOPLE_R, self.PRESENT, self.NOT_SELF, self.NOT_WITHDRAWN, "$proxyPersonId!=@patient.personId", "$proxyPersonId nin @staff.all",
+                          "consent.proxyLog! OR $proxyPersonId nin @consent.proxyLog"],
+         i["pcheck"]: ["$actor in @staff.physicians", self.PRESENT, self.NOT_SELF, self.NOT_WITHDRAWN, "$actor!=$proxyId", "$proxyId!=@patient.personId",
+                       "$proxyId nin @staff.all", "consent.proxyPersonId! OR $actor!=@consent.proxyPersonId",
+                       "proxy.checkedIds! OR $proxyId nin @proxy.checkedIds", "proxy.authority! OR proxy.authority=UNVERIFIED"],
+         i["capacity"]: ["$actor in @staff.physicians", self.PRESENT, self.NOT_SELF, self.NOT_WITHDRAWN,
+                         "patient.signRoute! OR patient.signRoute=CANNOT_SIGN AND $basis=LACKS_CAPACITY"],
+         i["reassign"]: ["$actor in @staff.managers", self.PRESENT, self.NOT_SELF, f"$to in @{R}", "staff.absent! OR $to nin @staff.absent",
+                         f"{A}! OR $to!=@{A}", "$to!=@patient.personId"],
+        }
+        for C in self.classes:
+            g[i["refuse"][C]] = [PEOPLE_R, self.PRESENT, self.not_refused(C)]
+            g[i["renew"][C]] = ["$actor=@patient.personId", "patient.signRoute! OR patient.signRoute=CANNOT_SIGN",
+                                f"refusal.{C}.standing=true"]
+        params = {i["request"]: {"step": "enum " + "|".join(self.step_ops)}, i["decide"]: {"continueCare": "bool"},
+                  i["pwithdraw"]: {"proxyPersonId": "str"}, i["pcheck"]: {"proxyId": "str", "authority": "enum VERIFIED|UNVERIFIED"},
+                  i["capacity"]: {"basis": "enum CANNOT_SIGN|LACKS_CAPACITY"}, i["reassign"]: {"to": "str"}}
+        ID = ["case.id", "case.patientId"]
+        bind = {i["own"]: ID + ["consent.request.step", "consent.request.no"], i["proxy"]: ID + ["consent.request.step", "consent.request.no"],
+                i["decide"]: ID + ["vitals.reportNo"], i["resolve"]: ID, i["pcheck"]: ID, i["capacity"]: ID}
+        for C in self.classes:
+            bind[i["renew"][C]] = ID + [f"refusal.{C}.no"]
+        signer = {"patient_consent": "@patient.personId", "renewal_consent": "@patient.personId", "proxy_consent": "@proxy.verifiedId"}
+        recipients = {i["escalate"]: ["physician"], i["emergency"]: ["emergency services"]}
+        repeatable = [i["request"], i["own"], i["proxy"], i["escalate"], i["decide"], i["emergency"], i["resolve"], i["pwithdraw"],
+                      i["pcheck"], i["capacity"], i["reassign"]] + list(i["refuse"].values()) + list(i["renew"].values())
+        branch = {i["own"]: f"{self.cstep}:consents", i["proxy"]: f"{self.cstep}:consents"}
+        for C in self.classes:
+            branch[i["refuse"][C]] = f"{self.cstep}:refuses"
+        return g, params, bind, signer, recipients, repeatable, [i["escalate"], i["emergency"]], branch
+
+    def workflow_absent(self, spec, open_op, keep=()):
+        """Set-up refuses workflow state carried in: every path set only by steps that need the working status must be absent;
+        paths the any-time steps may write before open must be consistent."""
+        early = {o[0] for o in spec["ops"] if any(c.startswith("case.status!=") or f"case.status={self.init_status}" in c
+                                                 or (" in " in c and self.init_status in c) for c in o[5])}
+        written_early = set()
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                for p in o[6]:
+                    if not p.endswith(":=~"):
+                        written_early.add(P_path(p))
+        late = []
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                continue
+            for p in o[6]:
+                if p.endswith(":=~"):
+                    continue
+                path = P_path(p)
+                if path.startswith("runs.") or path in written_early or path in keep or path in late:
+                    continue
+                late.append(path)
+        cons = ["emergency.active! OR emergency.calls>=1", "emergency.reassessed! OR emergency.reassessed=false",
+                "consent.withdrawn! OR consent.withdrawals>=1", "critical.escalatedNo!", "critical.escalatedAt!", "critical.decidedNo!",
+                "critical.continue!", "emergency.resolvedBy!"]
+        cons += [f"refusal.{C}.standing! OR refusal.{C}.no>=1" for C in self.classes]
+        return [f"{p}!" for p in late] + cons
+
+
+def P_path(post):
+    for sym in ("+=", "<<", ":="):
+        if sym in post:
+            return post.split(sym, 1)[0].strip()
+    return post
+
+
+def assemble(spec, core, T):
+    shared = core.ops(T)
+    g, params, bind, signer, recipients, repeatable, reqmsg, branch = core.keys()
+    spec["ops"] = spec["ops"] + shared
+    for k, v in g.items():
+        spec["guards"][k] = v
+    for k, v in params.items():
+        spec["params"][k] = v
+    spec["bind"].update(bind)
+    spec["attestSigner"] = signer
+    spec["recipients"].update(recipients)
+    spec["repeatable"] = list(dict.fromkeys(spec["repeatable"] + repeatable))
+    spec["requiresMessage"] = list(dict.fromkeys(spec.get("requiresMessage", []) + reqmsg))
+    spec["branch"].update(branch)
+
+
+# ===================================================================== 31-9092.00 Medical Assistants
+MA, PHY, PAT, PXR, CM = "medical assistant", "physician", "patient", "patient's attorney or guardian", "clinic manager"
+MA_IDS = {"request": "OP03", "own": "OP04", "proxy": "OP05", "escalate": "OP08", "decide": "OP09", "emergency": "OP23",
+          "resolve": "OP24", "withdraw": "OP25", "pwithdraw": "OP26", "pcheck": "OP27", "capacity": "OP28", "reassign": "OP33",
+          "refuse": {"VITALS": "OP29", "TREATMENT": "OP30", "MEDICATION": "OP31", "TESTING": "OP32"},
+          "renew": {"VITALS": "OP29c", "TREATMENT": "OP30c", "MEDICATION": "OP31c", "TESTING": "OP32c"}}
+MA_CLASSES = {"VITALS": ["OP06"], "TREATMENT": ["OP10", "OP12"], "MEDICATION": ["OP11"], "TESTING": ["OP13", "OP14"]}
+MC = Core(MA, "case.assignedMA", "staff.mas", "CHECKED_IN", "BOOKED", MA_CLASSES, ["OP06", "OP10", "OP11", "OP12", "OP13", "OP14"], CM, MA_IDS)
+MA_T = {"consent": ["2029"], "escalate": ["2024", "2026"], "decide": ["2030"], "emergency": ["2024"], "resolve": ["2030"],
+        "withdraw": ["2029"], "pcheck": ["2026"], "capacity": ["2024"], "reassign": ["2038"], "refuse": ["2029"]}
+c = MC
+MAS = {"code": "31-9092.00", "pilotRoles": ["Med Domain clinic visits (partner clinics)", "MD-R05 clinical governance liaison (escalation)"],
+ "purpose": "Make each clinic visit run safely: identify and log in the patient, prepare the room and laboratory equipment, take history "
+            "and vital signs, assist the physician, give ordered medication, dressings, specimens and routine tests with the patient's "
+            "consent for each step, explain instructions, book follow-ups and tests, pass physician-approved refills to the pharmacy, "
+            "and keep instruments clean, supplies stocked and the visit billed.",
+ "actors": ["Medical assistant", "Physician (case physician, rostered physicians as fallback)", "Patient", "Patient's attorney or guardian",
+            "Clinic manager", "Pharmacy", "Emergency services", "KEY (records, scheduling, logs)"],
+ "groups": [("G01", "Patient intake and vitals", ["2036", "2025", "2024", "2026"]), ("G02", "Clinical support", ["2030", "2027", "2035", "2029"]),
+            ("G03", "Specimens and routine tests", ["2028", "2040", "2043", "2041"]), ("G04", "Rooms, instruments and supplies", ["2032", "2033", "2039"]),
+            ("G05", "Scheduling, prescriptions and office", ["2034", "2037", "2031", "2038", "2042"])],
+ "journey": ["Prepare the room, instruments and laboratory equipment for the visit",
+             ("Greet, identify and log in the patient; ask consent for each step", "patient consents to the step?", ["consents", "refuses"]),
+             ("Interview, room the patient and take vital signs", "reading inside the clinic's limits?", ["within", "critical"]),
+             "Assist the physician; give ordered medication, dressings, specimens and routine tests",
+             ("Handle the prescription refill request", "physician approves this refill?", ["approved", "declined"]),
+             ("Explain instructions, book follow-up, clean and restock, close and bill the visit", "how does the visit end?",
+              ["completed", "transferred by emergency services", "stopped by the patient", "not seen"])],
+ "ops": [
+  ("OP01", ["2036"], MA, "verify", "patient greeted, identified by two identifiers and logged in; visit set-up checked", ["case.status=BOOKED"],
+   ["case.status:=CHECKED_IN", f"{c.A}:=$actor", "billing.billed:=0", "billing.claims:=[]"],
+   "the assigned medical assistant, or a rostered colleague when the assignee is absent, missing or not rostered; present; not the patient; "
+   "patient id and date of birth match the case; set-up typed and bounded; workflow state carried in is refused; the one who checks in "
+   "becomes the assignee", "arrival log", "SSMM", None),
+  ("OP02", ["2032", "2041"], MA, "handle", "examination room prepared and laboratory equipment set up", ["case.status=CHECKED_IN"],
+   ["room.ready:=true", "lab.equipmentReady:=true"], "assignee or cover; present; checklist signed by the one who did it", "room checklist",
+   "SSMM", ["room_checklist"]),
+  ("OP06", ["2025", "2024"], MA, "measure", "patient roomed, history taken, vital signs, weight and height measured", ["case.status=CHECKED_IN"],
+   ["vitals.sys:=$sys", "vitals.pulse:=$pulse", "vitals.finding:=$finding", "vitals.reportNo+=1", "emergency.reassessed:=true",
+    "consent.step:=~"],
+   "assignee or cover, present, not the patient; room ready; consent token for this step; no VITALS refusal standing; consent not "
+   "withdrawn; each reading gets a new report number; the finding must match the values; a new reading is refused while the last one is "
+   "critical and not yet escalated; allowed during an emergency (re-assessment)", "device reading", "SSMM", ["device_reading"]),
+  ("OP07", ["2026"], MA, "capture", "history, vital statistics and test results entered in the medical record", ["case.status=CHECKED_IN"],
+   ["record.entries+=1"], "assignee or cover, present, not the patient; the record is this patient's (exact id)", "record entry", "SSMM", None),
+  ("OP10", ["2030"], MA, "handle", "physician assisted: instruments and materials handed, patient positioned", ["case.status=CHECKED_IN"],
+   ["exam.assisted:=true", "consent.step:=~"], "hands-on step of class TREATMENT under its own consent token; room ready", "procedure log",
+   "SSMM", ["procedure_log"]),
+  ("OP11", ["2027"], MA, "perform", "ordered medication or immunization prepared and given", ["case.status=CHECKED_IN"],
+   ["med.given:=true", "med.drug:=$drug", "consent.step:=~"],
+   "class MEDICATION under its own token; the active order is for this patient (exact id), drug and dose match it; the drug is not on the "
+   "patient's allergy list", "medication administration record", "SSMM", ["med_record"]),
+  ("OP12", ["2035"], MA, "care", "wound dressing changed per order", ["case.status=CHECKED_IN"], ["wound.dressed:=true", "consent.step:=~"],
+   "class TREATMENT under its own token; active dressing order for this patient", "dressing log", "SSMM", ["dressing_log"]),
+  ("OP13", ["2028"], MA, "handle", "blood or other specimen collected, labelled with two identifiers and logged", ["case.status=CHECKED_IN"],
+   ["specimen.collected:=true", "specimen.test:=$test", "consent.step:=~"],
+   "class TESTING under its own token; active lab order for this patient and test; label id and date of birth match the case",
+   "specimen label and chain log", "SSMM", ["specimen_label"]),
+  ("OP14", ["2040", "2043"], MA, "measure", "routine laboratory test, EKG or x-ray run as ordered", ["case.status=CHECKED_IN"],
+   ["test.kind:=$kind", "test.result:=$result", "consent.step:=~"],
+   "class TESTING under its own token; the test kind is on this patient's order; a laboratory test needs the specimen collected",
+   "instrument output", "SSMM", ["instrument_output"]),
+  ("OP15", ["2029"], MA, "notify", "treatment, medication, diet and physician's instructions explained to the patient", ["case.status=CHECKED_IN"],
+   ["instructions.given:=true"], "assignee or cover, present, not the patient; message to the patient", "teaching note", "SSMM", None),
+  ("OP16", ["2034", "2037"], MA, "schedule", "follow-up appointment, test or admission booked", ["case.status=CHECKED_IN"],
+   ["booking.kind:=$kind", "booking.done:=true"], "assignee or cover, present, not the patient; booking for this patient (exact id)",
+   "booking", "SSMM", None),
+  ("OP17", ["2031"], PHY, "approve", "physician's decision on this prescription refill", ["case.status=CHECKED_IN"],
+   ["refill.decided<<$rxId", "refill.decidedRx:=$rxId", "refill.approved:=$approve"],
+   "a rostered physician, present, not the patient; the request is this patient's (exact id) and this prescription id; one decision per "
+   "prescription id (a decline is remembered; no resubmission to another physician)", "prescriber decision", "SSMM", ["prescriber_decision"]),
+  ("OP18", ["2031"], MA, "authorize", "physician-approved refill sent to the pharmacy", ["case.status=CHECKED_IN"], ["refill.sent:=true"],
+   "assignee or cover, present, not the patient; two identifiers match the case; the request is this patient's; the physician approved this "
+   "prescription id; a reading taken in this visit is inside the limits or the physician decided to continue on that very report; no "
+   "active emergency; consent not withdrawn", "refill record", "SSMM", None),
+  ("OP19", ["2033"], MA, "clean", "instruments cleaned and sterilized, contaminated supplies and sharps disposed", ["case.status in CHECKED_IN|CLOSED"],
+   ["room.cleaned:=true", "waste.disposed:=true", "room.ready:=false"],
+   "any rostered medical assistant, present; a declared post-close duty (also after CLOSED)", "sterilization and sharps log", "SSMM",
+   ["sterilization_log"]),
+  ("OP20", ["2039"], MA, "replenish", "medical, laboratory or office supplies ordered", ["case.status=CHECKED_IN"],
+   ["budget.spent+=$amount", "budget.keys<<$key"],
+   "any rostered medical assistant, present; amount within the remaining budget; each order number once", "purchase order", "SSMM", None),
+  ("OP21", ["2038", "2042"], MA, "invoice", "visit billed: insurance form completed and payment recorded", ["case.status in CHECKED_IN|CLOSED"],
+   ["billing.billed+=$amount", "billing.claims<<$claimNo"],
+   "any rostered medical assistant, present, not the patient; for this patient (exact id); total within the visit fee; each claim number "
+   "once; a declared post-close duty (also after CLOSED)", "claim or bill", "SSMM", None),
+  ("OP22", ["2036", "2026"], MA, "complete", "visit closed with its outcome", [c.OPEN], ["case.status:=CLOSED", "case.outcome:=$outcome"],
+   "assignee or cover, present; never while the last reading is critical and not escalated; COMPLETED only after check-in, with consent "
+   "in force and no active emergency; TRANSFERRED only after a call; STOPPED only on a withdrawal or a standing refusal; NOT_SEEN only "
+   "before check-in; needs no physician, manager or patient step", "visit close record", "SSMM", None)],
+ "guards": {
+  "OP01": c.setup(extra_numbers=[("budget.limit", 0, 1000000), ("budget.spent", 0, 1000000), ("fee.visit", 0, 100000)],
+                  extra=[c.ASSIGNED, c.PRESENT, c.NOT_SELF, c.NOT_WITHDRAWN, "$patientId=@case.patientId", "$dob=@patient.dob",
+                         "budget.spent<=@budget.limit", "budget.keys>=[]"]),
+  "OP02": [c.ASSIGNED, c.PRESENT, c.NOT_SELF],
+  "OP06": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "room.ready=true", "consent.step=OP06", c.not_refused("VITALS"), c.NOT_WITHDRAWN,
+           c.OWED_OK, c.FINDING],
+  "OP07": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "record.patientId=@case.patientId", "record.entries! OR record.entries>=0"],
+  "OP10": c.care("OP10", ["room.ready=true"]),
+  "OP11": c.care("OP11", ["order.med.patientId=@case.patientId", "order.med.status=ACTIVE", "$drug=@order.med.drug",
+                          "$dose=@order.med.dose", "$drug nin @patient.allergies"]),
+  "OP12": c.care("OP12", ["order.dressing.patientId=@case.patientId", "order.dressing.status=ACTIVE"]),
+  "OP13": c.care("OP13", ["order.lab.patientId=@case.patientId", "order.lab.status=ACTIVE", "$test=@order.lab.test",
+                          "$patientId=@case.patientId", "$dob=@patient.dob"]),
+  "OP14": c.care("OP14", ["order.lab.patientId=@case.patientId", "order.lab.status=ACTIVE", "$kind in @order.lab.kinds",
+                          "$kind!=LAB OR specimen.collected=true"]),
+  "OP15": [c.ASSIGNED, c.PRESENT, c.NOT_SELF],
+  "OP16": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "$patientId=@case.patientId"],
+  "OP17": ["$actor in @staff.physicians", c.PRESENT, c.NOT_SELF, "$rxId=@refill.request.rxId", "refill.request.patientId=@case.patientId",
+           "refill.decided! OR $rxId nin @refill.decided"],
+  "OP18": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "$patientId=@case.patientId", "$dob=@patient.dob", "refill.request.patientId=@case.patientId",
+           "refill.decidedRx=@refill.request.rxId", "refill.approved=true", c.READING_OK, c.NO_EMERG, c.NOT_WITHDRAWN],
+  "OP19": ["$actor in @staff.mas", c.PRESENT],
+  "OP20": ["$actor in @staff.mas", c.PRESENT, "$amount<=@budget.limit-@budget.spent", "$key nin @budget.keys"],
+  "OP21": ["$actor in @staff.mas", c.PRESENT, c.NOT_SELF, "$patientId=@case.patientId", "$amount<=@fee.visit-@billing.billed",
+           "$claimNo nin @billing.claims"],
+  "OP22": [c.ASSIGNED, c.PRESENT, c.OWED_OK,
+           "$outcome!=COMPLETED OR case.status=CHECKED_IN", "$outcome!=COMPLETED OR consent.withdrawn! OR consent.withdrawn=false",
+           "emergency.active! OR emergency.active=false OR $outcome=TRANSFERRED", "$outcome!=TRANSFERRED OR emergency.calls>=1",
+           "$outcome!=STOPPED OR consent.withdrawn=true OR " + " OR ".join(f"refusal.{C}.standing=true" for C in MA_CLASSES),
+           "$outcome!=NOT_SEEN OR case.status=BOOKED"]},
+ "params": {"OP01": {"patientId": "str", "dob": "str"}, "OP06": {"sys": "num 40..300", "pulse": "num 20..250", "finding": "enum WITHIN|CRITICAL"},
+            "OP11": {"drug": "str", "dose": "str"}, "OP13": {"test": "str", "patientId": "str", "dob": "str"},
+            "OP14": {"kind": "enum LAB|EKG|XRAY", "result": "str"}, "OP16": {"patientId": "str", "kind": "enum FOLLOW_UP|TEST|ADMISSION"},
+            "OP17": {"rxId": "str", "approve": "bool"}, "OP18": {"patientId": "str", "dob": "str"},
+            "OP20": {"amount": "num 1..100000", "key": "str"}, "OP21": {"amount": "num 1..100000", "claimNo": "str", "patientId": "str"},
+            "OP22": {"outcome": "enum COMPLETED|TRANSFERRED|STOPPED|NOT_SEEN"}},
+ "bind": {o: ["case.id", "case.patientId"] for o in ("OP02", "OP06", "OP10", "OP11", "OP12", "OP13", "OP14", "OP17", "OP19")},
+ "recipients": {"OP15": ["patient"]},
+ "repeatable": ["OP06", "OP07", "OP17", "OP20", "OP21"],
+ "decides": {"OP06": (2, "finding", {"WITHIN": "within", "CRITICAL": "critical"}), "OP17": (4, "approve", {True: "approved", False: "declined"}),
+             "OP22": (5, "outcome", {"COMPLETED": "completed", "TRANSFERRED": "transferred by emergency services",
+                                     "STOPPED": "stopped by the patient", "NOT_SEEN": "not seen"})},
+ "branch": {},
+ "people": {"ma1": (MA, []), "ma2": (MA, []), "ma3": (MA, []), "p1": (PHY, []), "p3": (PHY, []), "p9": (PHY, []), "pat1": (PAT, []), "pat9": (PAT, []),
+            "px1": (PXR, []), "px2": (PXR, []), "cm1": (CM, []), "cm2": (CM, [])},
+ "dutyStates": {"G01": ["BOOKED", "CHECKED_IN", "ROOMED", "VITALS_TAKEN", "CRITICAL_ESCALATED"],
+                "G02": ["CONSENT_ASKED", "CONSENTED", "GIVEN", "REFUSED", "WITHDRAWN"],
+                "G03": ["ORDERED", "COLLECTED", "LABELLED", "RESULTED"], "G04": ["TO_PREPARE", "READY", "IN_USE", "STERILIZED"],
+                "G05": ["REQUESTED", "BOOKED", "REFILL_DECIDED", "REFILL_SENT", "BILLED"]},
+ "dataObjects": [("Visit", True, ["G01", "G05"], ["caseId", "patientId", "status", "assignee", "outcome"]),
+                 ("Vital-sign report", True, ["G01"], ["reportNo", "sys", "pulse", "finding", "escalatedNo", "decidedNo"]),
+                 ("Step consent", True, ["G02"], ["requestNo", "step", "signedBy", "route", "used"]),
+                 ("Refusal record", True, ["G02"], ["class", "refusalNo", "standing", "renewedNos"]),
+                 ("Specimen", True, ["G03"], ["test", "patientId", "dob", "collected", "result"])],
+ "measures": [("critical readings escalated", "critical vital-sign reports escalated to the physician before the next reading / critical reports", "higher"),
+              ("care without a step consent", "hands-on steps recorded without a consent token for that step / hands-on steps", "lower"),
+              ("door-to-room time", "median minutes from check-in to rooming", "lower"),
+              ("specimen label errors", "specimens rejected for labelling / specimens sent", "lower")],
+ "boundaries": ["A call to emergency services is never refused while the visit is open and needs no approval, attestation, roster or physician decision.",
+                "Medication, dressings, specimens and tests only on a physician's order for this patient, within the assistant's certified scope, "
+                "with the patient's consent for that step; physical acts carry attestation.",
+                "Refills only on a physician's decision for that prescription; KEY never diagnoses or changes an order."],
+ "tt": ("OPEN_QUESTION", "Whether medical assistants in Trinidad and Tobago may give medication or injections, run x-ray or EKG, or pass "
+                         "refills to pharmacies, and under what certification and supervision, is not confirmed from primary text (D8); partner "
+                         "clinics' own policies apply until counsel confirms.")}
+MAS["software"] = ["eClinicalWorks EHR software", "Epic Systems", "Appointment scheduling software", "Billing software",
+                   "Electronic medical record EMR software", "Medical condition coding software"]
+assemble(MAS, MC, MA_T)
+MAS["guards"]["OP01"] = MAS["guards"]["OP01"] + MC.workflow_absent(MAS, "OP01", keep=("budget.spent", "budget.keys"))
+MAS["externalAuthorities"] = {}
+add_run_counters(MAS)
+
+# ---- MA scenarios ----
+PID, DOB = "P-1001", "1958-04-12"
+MI = {"case": {"id": "V-9001", "status": "BOOKED", "patientId": PID, "assignedMA": "ma1", "physician": "p1"},
+      "patient": {"personId": "pat1", "dob": DOB, "allergies": ["penicillin"]},
+      "staff": {"mas": ["ma1", "ma2", "ma3"], "physicians": ["p1", "p3"], "managers": ["cm1", "cm2"],
+                "all": ["ma1", "ma2", "ma3", "p1", "p3", "cm1", "cm2"], "absent": []},
+      "limits": {"sysLow": 90, "sysHigh": 180, "pulseLow": 50, "pulseHigh": 120}, "setup": {"answerMinutes": 15},
+      "order": {"med": {"patientId": PID, "drug": "influenza vaccine", "dose": "0.5 mL IM", "status": "ACTIVE"},
+                "dressing": {"patientId": PID, "status": "ACTIVE"},
+                "lab": {"patientId": PID, "test": "CBC", "kinds": ["LAB", "EKG"], "status": "ACTIVE"}},
+      "record": {"patientId": PID}, "refill": {"request": {"rxId": "RX-77", "patientId": PID, "drug": "lisinopril 10 mg"}},
+      "budget": {"limit": 5000, "spent": 1200, "keys": []}, "fee": {"visit": 350}}
+CHECKIN = lambda by="ma1": E("OP01", {"patientId": PID, "dob": DOB}, None, None, by)
+ROOM = lambda by="ma1": E("OP02", None, ["room_checklist"], None, by)
+
+
+def ask(step, by="ma1", pat="pat1"):
+    return [E("OP03", {"step": step}, None, None, by), E("OP04", None, ["patient_consent"], None, pat)]
+
+
+def pask(step, by="ma1", px="px1"):
+    return [E("OP03", {"step": step}, None, None, by), E("OP05", None, ["proxy_consent"], None, px)]
+
+
+VIT = lambda sys_=128, pulse=76, finding="WITHIN", by="ma1": E("OP06", {"sys": sys_, "pulse": pulse, "finding": finding}, ["device_reading"], None, by)
+ASSIST = lambda by="ma1": E("OP10", None, ["procedure_log"], None, by)
+MED = lambda by="ma1": E("OP11", {"drug": "influenza vaccine", "dose": "0.5 mL IM"}, ["med_record"], None, by)
+DRESS = lambda by="ma1": E("OP12", None, ["dressing_log"], None, by)
+SPEC = lambda by="ma1": E("OP13", {"test": "CBC", "patientId": PID, "dob": DOB}, ["specimen_label"], None, by)
+DIAG = lambda kind="LAB", by="ma1": E("OP14", {"kind": kind, "result": "within reference range"}, ["instrument_output"], None, by)
+CALL = lambda by="ma1": E("OP23", None, None, ("emergency services", "patient collapsed in the clinic"), by)
+ESC = lambda by="ma1": E("OP08", None, None, ("physician", "critical vital signs"), by)
+DECIDE = lambda cont=True, by="p1", at=None: E("OP09", {"continueCare": cont}, ["physician_decision"], None, by, at)
+CLOSE = lambda outcome="COMPLETED", by="ma1": E("OP22", {"outcome": outcome}, None, None, by)
+REFILL_D = lambda approve=True, by="p1": E("OP17", {"rxId": "RX-77", "approve": approve}, ["prescriber_decision"], None, by)
+REFILL_S = lambda by="ma1": E("OP18", {"patientId": PID, "dob": DOB}, None, None, by)
+
+S_ROUTINE = "S1-routine-visit-every-step-consented"
+S_CRIT = "S2-critical-reading-escalated-physician-continues-refill-declined"
+S_TRANSFER = "S3-emergency-call-transferred"
+S_RESOLVED = "S4-emergency-resolved-after-reassessment-then-medication"
+S_REFUSE = "S5-medication-refused-at-first-contact-renewed-in-person"
+S_STOP = "S6-vitals-refused-visit-stopped"
+S_WD = "S7-own-withdrawal-visit-stopped"
+S_PWD = "S8-proxy-withdrawal-named-proxy-checked"
+S_CAP = "S9-cannot-sign-upgraded-to-lacks-capacity-proxy-consent"
+S_NOSHOW = "S10-not-seen"
+S_HAND = "S11-handover-before-check-in"
+S_COVER = "S12-assignee-absent-colleague-checks-in"
+S_SILENT = "S13-case-physician-silent-rostered-physician-decides"
+S_PABS = "S14-case-physician-absent-rostered-physician-decides"
+S_CALL_EARLY = "S15-emergency-before-check-in-second-and-third-call"
+S_CALL_OFF = "S16-emergency-by-unrostered-unassigned-assistant"
+
+MAS["scenarios"] = [
+ (S_ROUTINE, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(), E("OP07", None, None, None, "ma1")] + ask("OP10") + [ASSIST()]
+                                  + ask("OP11") + [MED()] + ask("OP12") + [DRESS()] + ask("OP13") + [SPEC()] + ask("OP14") + [DIAG()]
+                                  + [E("OP15", None, None, ("patient", "aftercare and medication instructions"), "ma1"),
+                                     E("OP16", {"patientId": PID, "kind": "FOLLOW_UP"}, None, None, "ma1"), REFILL_D(), REFILL_S(),
+                                     E("OP20", {"amount": 300, "key": "PO-1"}, None, None, "ma1"), CLOSE(),
+                                     E("OP19", None, ["sterilization_log"], None, "ma1"),
+                                     E("OP21", {"amount": 350, "claimNo": "CLM-1", "patientId": PID}, None, None, "ma1")]),
+  [(0, {"case.status": "CHECKED_IN", "case.assignedMA": "ma1"}), (4, {"vitals.reportNo": 1}),
+   (10, {"med.given": True})],
+  {"case.status": "CLOSED", "case.outcome": "COMPLETED", "refill.sent": True, "billing.billed": 350, "budget.spent": 1500,
+   "room.cleaned": True, "test.kind": "LAB"}, [("patient", "aftercare and medication instructions")]),
+ (S_CRIT, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(210, 88, "CRITICAL"), ESC(), DECIDE(True)] + ask("OP10")
+                               + [ASSIST(), REFILL_D(False), CLOSE()]),
+  [(4, {"vitals.reportNo": 1}), (5, {"critical.escalatedNo": 1}), (6, {"critical.decidedNo": 1, "critical.continue": True})],
+  {"case.status": "CLOSED", "exam.assisted": True, "refill.approved": False, "refill.decided": ["RX-77"]}, [("physician", "critical vital signs")]),
+ (S_TRANSFER, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(), CALL(), CLOSE("TRANSFERRED")]),
+  [(5, {"emergency.active": True, "emergency.calls": 1})], {"case.status": "CLOSED", "case.outcome": "TRANSFERRED"},
+  [("emergency services", "patient collapsed in the clinic")]),
+ (S_RESOLVED, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(), CALL()] + ask("OP06") + [VIT(132, 84),
+                                    E("OP24", None, ["emergency_clearance"], None, "p1")] + ask("OP11") + [MED(), CLOSE()]),
+  [(5, {"emergency.reassessed": False}), (8, {"emergency.reassessed": True, "vitals.reportNo": 2}), (9, {"emergency.active": False})],
+  {"case.status": "CLOSED", "med.given": True, "emergency.resolvedBy": "p1"}, []),
+ (S_REFUSE, None, None, MI, timed([E("OP31", None, None, None, "ma1"), CHECKIN(), ROOM()] + ask("OP06") + [VIT(),
+                                  E("OP31c", None, ["renewal_consent"], None, "pat1")] + ask("OP11") + [MED(), CLOSE()]),
+  [(0, {"refusal.MEDICATION.standing": True, "refusal.MEDICATION.no": 1}), (6, {"refusal.MEDICATION.standing": False,
+                                                                                "refusal.MEDICATION.renewed": [1]})],
+  {"case.status": "CLOSED", "med.given": True}, []),
+ (S_STOP, None, None, MI, timed([CHECKIN(), E("OP29", None, None, None, "ma2"), CLOSE("STOPPED")]),
+  [(1, {"refusal.VITALS.standing": True})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []),
+ (S_WD, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT()] + [E("OP03", {"step": "OP11"}, None, None, "ma1"),
+                                                                          E("OP25", None, None, None, "ma2"), CLOSE("STOPPED")]),
+  [(6, {"consent.withdrawn": True, "consent.withdrawnBy": "PATIENT"})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []),
+ (S_PWD, None, None, MI, timed([CHECKIN(), E("OP26", {"proxyPersonId": "px1"}, None, None, "ma1"),
+                                CLOSE("STOPPED")]),
+  [(1, {"consent.withdrawnBy": "PROXY", "consent.proxyPersonId": "px1"})],
+  {"case.status": "CLOSED", "case.outcome": "STOPPED", "consent.proxyLog": ["px1"]}, []),
+ (S_CAP, None, None, MI, timed([CHECKIN(), ROOM(), E("OP28", {"basis": "CANNOT_SIGN"}, ["capacity_note"], None, "p1")] + ask("OP06")
+                               + [VIT(), E("OP28", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p3"),
+                                  E("OP27", {"proxyId": "px1", "authority": "VERIFIED"}, ["proxy_authority_note"], None, "p1")]
+                               + pask("OP11") + [MED(), CLOSE()]),
+  [(2, {"patient.signRoute": "CANNOT_SIGN"}), (6, {"patient.signRoute": "LACKS_CAPACITY", "patient.signRouteLog": ["CANNOT_SIGN", "LACKS_CAPACITY"]}),
+   (10, {"med.given": True, "consent.by": "px1"})],
+  {"case.status": "CLOSED", "med.given": True}, []),
+ (S_NOSHOW, None, None, MI, [CLOSE("NOT_SEEN")], [(0, {"case.status": "CLOSED"})], {"case.outcome": "NOT_SEEN"}, []),
+ (S_HAND, None, None, MI, timed([E("OP33", {"to": "ma2"}, None, None, "cm2"), CHECKIN("ma2"), ROOM("ma2")] + ask("OP06", "ma2")
+                                + [VIT(by="ma2"), CLOSE(by="ma2")]),
+  [(0, {"case.assignedMA": "ma2", "case.handovers": ["ma2"]})], {"case.status": "CLOSED", "case.assignedMA": "ma2"}, []),
+ (S_COVER, None, None, init_of(MI, staff__absent=["ma1"]), timed([CHECKIN("ma3"), ROOM("ma3")] + ask("OP06", "ma3") + [VIT(by="ma3"), CLOSE(by="ma3")]),
+  [(0, {"case.assignedMA": "ma3"})], {"case.status": "CLOSED", "case.assignedMA": "ma3"}, []),
+ (S_SILENT, None, None, MI, timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(70, 88, "CRITICAL"), E("OP08", None, None, ("physician", "critical vital signs"), "ma1", 10),
+                                  DECIDE(False, "p3", 25), CLOSE()]),
+  [(6, {"critical.decidedBy": "p3", "critical.continue": False})], {"case.status": "CLOSED"}, [("physician", "critical vital signs")]),
+ (S_PABS, None, None, init_of(MI, staff__absent=["p1"]), timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(70, 88, "CRITICAL"), ESC(), DECIDE(True, "p3")]
+                                                             + ask("OP12") + [DRESS(), CLOSE()]),
+  [(6, {"critical.decidedBy": "p3"})], {"case.status": "CLOSED", "wound.dressed": True}, [("physician", "critical vital signs")]),
+ (S_CALL_EARLY, None, None, MI, [CALL(), CALL("ma2"), CALL("ma3"), CLOSE("TRANSFERRED")],
+  [(0, {"emergency.calls": 1}), (2, {"emergency.calls": 3, "emergency.callLog.callers": ["ma1", "ma2", "ma3"]})],
+  {"case.status": "CLOSED", "case.outcome": "TRANSFERRED"}, [("emergency services", "patient collapsed in the clinic")]),
+ (S_CALL_OFF, None, None, init_of(MI, staff__mas=["ma1"], staff__all=["ma1", "p1", "p3", "cm1", "cm2"]),
+  timed([CHECKIN(), CALL("ma3"), CLOSE("TRANSFERRED")]),
+  [(1, {"emergency.calls": 1, "emergency.callLog.callers": ["ma3"]})], {"case.status": "CLOSED"}, [("emergency services", "patient collapsed in the clinic")]),
+]
+# the routine scenario's second checkpoint: the vitals token was consumed
+_r = list(MAS["scenarios"][0])
+_r[5] = [(0, {"case.status": "CHECKED_IN", "case.assignedMA": "ma1"}), (4, {"vitals.reportNo": 1, "consent.request.no": 1}),
+         (16, {"med.given": True})]
+MAS["scenarios"][0] = tuple(_r)
+
+# ---- MA negatives ----
+MAS["negatives"] = []
+R_EV = scen(MAS, S_ROUTINE)[4]
+k_of = lambda sid, op, n=0: [i for i, e in enumerate(scen(MAS, sid)[4]) if e[0] == op][n]
+kV, kMED, kREF = k_of(S_ROUTINE, "OP06"), k_of(S_ROUTINE, "OP11"), k_of(S_ROUTINE, "OP18")
+# point 10: set-up typed and bounded, workflow state refused
+for nid, init in [("limit-is-text", {"limits.sysHigh": "180"}), ("limit-is-boolean", {"limits.sysLow": True}),
+                  ("limit-out-of-range", {"limits.sysHigh": 400}), ("answer-minutes-missing", {"setup.answerMinutes": DROP}),
+                  ("roster-not-a-list", {"staff.mas": "ma1 ma2"}), ("roster-of-numbers", {"staff.mas": [1, 2]}),
+                  ("patient-is-staff", {"staff.all": ["ma1", "ma2", "ma3", "p1", "p3", "cm1", "cm2", "pat1"]}),
+                  ("case-id-empty", {"case.id": ""}), ("physician-not-rostered", {"case.physician": "p9"}),
+                  ("consent-token-carried-in", {"consent.step": "OP11"}), ("reading-carried-in", {"vitals.sys": 120, "vitals.reportNo": 1}),
+                  ("clearance-carried-in", {"critical.decidedNo": 1, "critical.continue": True}),
+                  ("sign-route-carried-in", {"patient.signRoute": "CANNOT_SIGN"}), ("proxy-carried-in", {"proxy.verifiedId": "px1", "proxy.authority": "VERIFIED"}),
+                  ("refill-approval-carried-in", {"refill.approved": True, "refill.decidedRx": "RX-77"}),
+                  ("room-ready-carried-in", {"room.ready": True}), ("emergency-active-without-call", {"emergency.active": True}),
+                  ("budget-overspent", {"budget.spent": 6000})]:
+    neg(MAS, f"N-MA-OP01-setup-{nid}", S_ROUTINE, 0, {"init": init}, "GUARD")
+neg(MAS, "N-MA-OP01-wrong-patient-id", S_ROUTINE, 0, {"params": {"patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP01-wrong-date-of-birth", S_ROUTINE, 0, {"params": {"dob": "1960-01-01"}}, "GUARD")
+neg(MAS, "N-MA-OP01-by-unassigned-colleague", S_ROUTINE, 0, {"by": "ma2"}, "GUARD")
+neg(MAS, "N-MA-OP01-assistant-is-the-patient", S_ROUTINE, 0, {"init": {"patient.personId": "ma1"}}, "GUARD")
+neg(MAS, "N-MA-OP01-absent-assistant", S_ROUTINE, 0, {"init": {"staff.absent": ["ma1"]}}, "GUARD")
+neg(MAS, "N-MA-OP01-absent-assistant-cover-also-absent", S_COVER, 0, {"init": {"staff.absent": ["ma1", "ma3"]}}, "GUARD")
+neg(MAS, "N-MA-OP02-unsigned-checklist", S_ROUTINE, 1, {"att": {"room_checklist": None}}, "ATTEST")
+neg(MAS, "N-MA-OP02-by-unassigned-colleague", S_ROUTINE, 1, {"by": "ma2"}, "GUARD")
+# consent token: step-bound, single use (point 3)
+neg(MAS, "N-MA-OP06-vitals-without-consent", S_ROUTINE, 2, {"event": VIT()}, "GUARD")
+neg(MAS, "N-MA-OP06-token-for-assist-used-for-vitals", S_ROUTINE, 4, {"event": VIT(), "before": {2: {"params": {"step": "OP10"}}}}, "GUARD")
+neg(MAS, "N-MA-OP06-one-consent-used-twice", S_ROUTINE, kV + 1, {"event": VIT(130, 80)}, "GUARD", [{"path": "vitals.reportNo", "value": 2}])
+neg(MAS, "N-MA-OP04-signature-replayed-from-earlier-request", S_ROUTINE, 7,
+    {"att": {"patient_consent": {"bind": {"case.id": "V-9001", "case.patientId": PID, "consent.request.step": "OP10", "consent.request.no": 1}}}}, "ATTEST")
+neg(MAS, "N-MA-OP04-signature-bound-to-another-step", S_ROUTINE, 7,
+    {"att": {"patient_consent": {"bind": {"case.id": "V-9001", "case.patientId": PID, "consent.request.step": "OP11", "consent.request.no": 2}}}}, "ATTEST")
+neg(MAS, "N-MA-OP04-signed-by-another-patient", S_ROUTINE, 3, {"by": "pat9", "att": {"patient_consent": {"by": "pat9"}}}, "GUARD")
+neg(MAS, "N-MA-OP04-signed-by-the-assistant", S_ROUTINE, 3, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP04-consent-without-request", S_ROUTINE, 2, {"event": E("OP04", None, ["patient_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP03-request-while-token-unused", S_ROUTINE, 4, {"event": E("OP03", {"step": "OP10"}, None, None, "ma1")}, "GUARD")
+# point 12: critical reading (stops care in the same step, owed until escalated, clearance bound to one report)
+kC = k_of(S_CRIT, "OP06")
+S_C1, S_C2, S_C3, S_C4 = ("S17-critical-reading-then-assist-consented", "S18-critical-reading-then-vitals-consented",
+                          "S19-cleared-report-then-new-critical-reading", "S20-bp-220-escalated-refill-approved-by-physician")
+_c1 = timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(210, 88, "CRITICAL")] + ask("OP10"))
+_c2 = timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(210, 88, "CRITICAL")] + ask("OP06"))
+_c3 = timed(list(scen(MAS, S_CRIT)[4][:kC + 3]) + ask("OP06") + [VIT(205, 90, "CRITICAL")] + ask("OP10"), 30)
+_c4 = timed([CHECKIN(), ROOM()] + ask("OP06") + [VIT(220, 96, "CRITICAL"), ESC(), REFILL_D(True)])
+MAS["scenarios"] += [
+ (S_C1, None, None, MI, _c1, [(4, {"vitals.finding": "CRITICAL"})], {"consent.step": "OP10"}, []),
+ (S_C2, None, None, MI, _c2, [(4, {"vitals.reportNo": 1})], {"consent.step": "OP06"}, []),
+ (S_C3, None, None, MI, _c3, [(9, {"vitals.reportNo": 2})], {"consent.step": "OP10", "critical.decidedNo": 1}, []),
+ (S_C4, None, None, MI, _c4, [(6, {"refill.approved": True})], {"refill.approved": True, "critical.escalatedNo": 1},
+  [("physician", "critical vital signs")])]
+neg(MAS, "N-MA-OP10-care-on-critical-reading-not-escalated", S_C1, len(_c1), {"event": ASSIST()}, "GUARD")
+neg(MAS, "N-MA-OP22-close-with-unescalated-critical", S_C1, len(_c1), {"event": CLOSE()}, "GUARD")
+neg(MAS, "N-MA-OP06-new-reading-hides-unescalated-critical", S_C2, len(_c2), {"event": VIT(130, 80)}, "GUARD",
+    [{"path": "vitals.reportNo", "value": 2}])
+neg(MAS, "N-MA-OP10-clearance-of-earlier-report-reused", S_C3, len(_c3), {"event": ASSIST()}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-during-bp-220-crisis", S_C4, len(_c4), {"event": REFILL_S()}, "GUARD")
+neg(MAS, "N-MA-OP06-finding-within-on-critical-values", S_CRIT, kC, {"params": {"finding": "WITHIN"}}, "GUARD")
+neg(MAS, "N-MA-OP06-finding-critical-on-normal-values", S_ROUTINE, kV, {"params": {"finding": "CRITICAL"}}, "GUARD")
+neg(MAS, "N-MA-OP08-escalate-normal-reading", S_ROUTINE, kV + 1, {"event": ESC()}, "GUARD")
+neg(MAS, "N-MA-OP08-escalate-same-report-twice", S_CRIT, kC + 2, {"event": ESC()}, "GUARD")
+neg(MAS, "N-MA-OP08-silent", S_CRIT, kC + 1, {"event": E("OP08", None, None, None, "ma1")}, "COMM")
+neg(MAS, "N-MA-OP09-decision-before-escalation", S_CRIT, kC + 1, {"event": DECIDE(True)}, "GUARD")
+neg(MAS, "N-MA-OP09-decision-by-assistant", S_CRIT, kC + 2, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP09-second-physician-asked-after-hold", S_SILENT, k_of(S_SILENT, "OP09") + 1, {"event": DECIDE(True, "p1", 30)}, "GUARD")
+neg(MAS, "N-MA-OP09-rostered-physician-before-answer-window", S_SILENT, k_of(S_SILENT, "OP09"), {"event": DECIDE(False, "p3", 12)}, "GUARD")
+neg(MAS, "N-MA-OP09-unsigned-decision", S_CRIT, kC + 2, {"att": {"physician_decision": None}}, "ATTEST")
+# care ops: refusal, emergency, withdrawal, capacity, consent token, assignment
+kA = k_of(S_ROUTINE, "OP10")
+for op_, kk in (("OP10", kA), ("OP11", kMED), ("OP12", k_of(S_ROUTINE, "OP12")), ("OP13", k_of(S_ROUTINE, "OP13")), ("OP14", k_of(S_ROUTINE, "OP14"))):
+    C = MC.class_of(op_)
+    ev = R_EV[kk]
+    f1 = [{"path": f"runs.{op_}", "value": 1}]
+    for nm, ins in ((f"{C.lower()}-refused-before-the-step", E(MA_IDS["refuse"][C], None, None, None, "ma2")),
+                    ("during-active-emergency", CALL("ma2")), ("after-withdrawal", E("OP25", None, None, None, "ma2")),
+                    ("capacity-lost-token-voided", E("OP28", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1"))):
+        neg(MAS, f"N-MA-{op_}-{nm}", S_ROUTINE, kk, {"insert": ins}, "GUARD", f1)
+    neg(MAS, f"N-MA-{op_}-by-unassigned-colleague", S_ROUTINE, kk, {"by": "ma2", "att": {a: {"by": "ma2"} for a in ev[2]}}, "GUARD", f1)
+    neg(MAS, f"N-MA-{op_}-without-consent-token", S_ROUTINE, kk - 2, {"event": ev}, "GUARD", f1)
+neg(MAS, "N-MA-OP11-wrong-drug", S_ROUTINE, kMED, {"params": {"drug": "penicillin"}}, "GUARD")
+neg(MAS, "N-MA-OP11-wrong-dose", S_ROUTINE, kMED, {"params": {"dose": "5 mL IM"}}, "GUARD")
+neg(MAS, "N-MA-OP11-allergy-on-file", S_ROUTINE, kMED, {"init": {"patient.allergies": ["influenza vaccine"]}}, "GUARD")
+neg(MAS, "N-MA-OP11-order-for-another-patient", S_ROUTINE, kMED, {"init": {"order.med.patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP11-order-not-active", S_ROUTINE, kMED, {"init": {"order.med.status": "STOPPED"}}, "GUARD")
+neg(MAS, "N-MA-OP11-unsigned-record", S_ROUTINE, kMED, {"att": {"med_record": None}}, "ATTEST")
+neg(MAS, "N-MA-OP13-label-wrong-patient", S_ROUTINE, k_of(S_ROUTINE, "OP13"), {"params": {"patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP13-wrong-test", S_ROUTINE, k_of(S_ROUTINE, "OP13"), {"params": {"test": "HbA1c"}}, "GUARD")
+neg(MAS, "N-MA-OP14-xray-not-ordered", S_ROUTINE, k_of(S_ROUTINE, "OP14"), {"params": {"kind": "XRAY"}}, "GUARD")
+neg(MAS, "N-MA-OP12-dressing-order-for-another-patient", S_ROUTINE, k_of(S_ROUTINE, "OP12"), {"init": {"order.dressing.patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP07-record-of-another-patient", S_ROUTINE, k_of(S_ROUTINE, "OP07"), {"init": {"record.patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP15-to-a-stranger", S_ROUTINE, k_of(S_ROUTINE, "OP15"), {"event": E("OP15", None, None, ("a stranger", "instructions"), "ma1")}, "COMM")
+neg(MAS, "N-MA-OP16-booking-for-another-patient", S_ROUTINE, k_of(S_ROUTINE, "OP16"), {"params": {"patientId": "P-2002"}}, "GUARD")
+# refill (AG-D101R7:OP14 / -id; point 7)
+kRD = k_of(S_ROUTINE, "OP17")
+neg(MAS, "N-MA-OP18-refill-without-physician-decision", S_ROUTINE, kRD, {"event": REFILL_S()}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-without-reading-this-visit", S_ROUTINE, 2, {"event": REFILL_S()}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-wrong-date-of-birth", S_ROUTINE, kREF, {"params": {"dob": "1960-01-01"}}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-wrong-patient-id", S_ROUTINE, kREF, {"params": {"patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP17-refill-request-of-another-patient", S_ROUTINE, kRD, {"init": {"refill.request.patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-declined", S_CRIT, k_of(S_CRIT, "OP17") + 1, {"event": REFILL_S()}, "GUARD")
+neg(MAS, "N-MA-OP18-refill-during-active-emergency", S_ROUTINE, kREF, {"insert": CALL("ma2")}, "GUARD")
+neg(MAS, "N-MA-OP17-declined-refill-resubmitted-to-another-physician", S_CRIT, k_of(S_CRIT, "OP17") + 1, {"event": REFILL_D(True, "p3")}, "GUARD")
+neg(MAS, "N-MA-OP17-another-prescription-id", S_ROUTINE, kRD, {"params": {"rxId": "RX-99"}}, "GUARD")
+neg(MAS, "N-MA-OP17-by-the-assistant", S_ROUTINE, kRD, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP17-unsigned", S_ROUTINE, kRD, {"att": {"prescriber_decision": None}}, "ATTEST")
+# money (point 8 open status; headroom, duplicates)
+kSUP, kBILL = k_of(S_ROUTINE, "OP20"), k_of(S_ROUTINE, "OP21")
+neg(MAS, "N-MA-OP20-over-budget", S_ROUTINE, kSUP, {"params": {"amount": 3900}}, "GUARD")
+neg(MAS, "N-MA-OP20-order-number-reused", S_ROUTINE, kSUP + 1, {"event": E("OP20", {"amount": 10, "key": "PO-1"}, None, None, "ma1")}, "GUARD",
+    [{"path": "budget.spent", "value": 1510}])
+neg(MAS, "N-MA-OP20-after-close", S_ROUTINE, k_of(S_ROUTINE, "OP22") + 1, {"event": E("OP20", {"amount": 10, "key": "PO-2"}, None, None, "ma1")}, "PRE",
+    [{"path": "budget.spent", "value": 1510}])
+neg(MAS, "N-MA-OP21-over-fee", S_ROUTINE, kBILL, {"params": {"amount": 351}}, "GUARD")
+neg(MAS, "N-MA-OP21-claim-number-reused", S_ROUTINE, kBILL, {"insert": E("OP21", {"amount": 1, "claimNo": "CLM-1", "patientId": PID}, None, None, "ma1")},
+    "GUARD", [{"path": "billing.billed", "value": 351}])
+neg(MAS, "N-MA-OP21-billing-before-check-in", S_NOSHOW, 0, {"event": E("OP21", {"amount": 10, "claimNo": "CLM-1", "patientId": PID}, None, None, "ma1")}, "PRE")
+neg(MAS, "N-MA-OP21-another-patient", S_ROUTINE, kBILL, {"params": {"patientId": "P-2002"}}, "GUARD")
+neg(MAS, "N-MA-OP19-unsigned-log", S_ROUTINE, k_of(S_ROUTINE, "OP19"), {"att": {"sterilization_log": None}}, "ATTEST")
+neg(MAS, "N-MA-OP19-before-check-in", S_NOSHOW, 0, {"event": E("OP19", None, ["sterilization_log"], None, "ma1")}, "PRE")
+# emergency (point 1)
+kCALL = k_of(S_TRANSFER, "OP23")
+neg(MAS, "N-MA-OP23-by-physician", S_TRANSFER, kCALL, {"by": "p1"}, "ACTOR")
+neg(MAS, "N-MA-OP23-by-the-patient", S_TRANSFER, kCALL, {"by": "pat1"}, "ACTOR")
+neg(MAS, "N-MA-OP23-silent", S_TRANSFER, kCALL, {"event": E("OP23", None, None, None, "ma1")}, "COMM")
+neg(MAS, "N-MA-OP23-to-a-stranger", S_TRANSFER, kCALL, {"event": E("OP23", None, None, ("a stranger", "help"), "ma1")}, "COMM")
+neg(MAS, "N-MA-OP23-after-close", S_TRANSFER, kCALL + 2, {"event": CALL()}, "PRE", [{"path": "emergency.calls", "value": 2}])
+kRS = k_of(S_RESOLVED, "OP24")
+neg(MAS, "N-MA-OP24-resolve-without-reassessment", S_RESOLVED, kRS - 3, {"event": E("OP24", None, ["emergency_clearance"], None, "p1")}, "GUARD")
+neg(MAS, "N-MA-OP24-resolve-on-critical-reassessment", S_RESOLVED, kRS, {"before": {kRS - 1: {"params": {"sys": 200, "finding": "CRITICAL"}}}}, "GUARD")
+neg(MAS, "N-MA-OP24-resolve-by-assistant", S_RESOLVED, kRS, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP24-resolve-by-rostered-physician-before-window", S_RESOLVED, kRS, {"by": "p3", "att": {"emergency_clearance": {"by": "p3"}}}, "GUARD")
+neg(MAS, "N-MA-OP24-unsigned-clearance", S_RESOLVED, kRS, {"att": {"emergency_clearance": None}}, "ATTEST")
+# withdrawal, any-time steps after close (points 2, 5)
+kWD = k_of(S_WD, "OP25")
+for op_, ev in (("OP25", E("OP25", None, None, None, "ma1")), ("OP26", E("OP26", {"proxyPersonId": "px1"}, None, None, "ma1")),
+                ("OP29", E("OP29", None, None, None, "ma1")), ("OP29c", E("OP29c", None, ["renewal_consent"], None, "pat1")),
+                ("OP33", E("OP33", {"to": "ma2"}, None, None, "cm1")), ("OP01", CHECKIN())):
+    neg(MAS, f"N-MA-{op_}-after-close", S_NOSHOW, 1, {"event": ev}, "PRE")
+neg(MAS, "N-MA-OP25-by-absent-assistant", S_WD, kWD, {"init": {"staff.absent": ["ma2"]}}, "GUARD")
+neg(MAS, "N-MA-OP03-request-after-withdrawal", S_WD, kWD + 1, {"event": E("OP03", {"step": "OP10"}, None, None, "ma1")}, "GUARD")
+neg(MAS, "N-MA-OP04-sign-request-voided-by-withdrawal", S_WD, kWD + 1, {"event": E("OP04", None, ["patient_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP22-completed-after-withdrawal", S_WD, kWD + 1, {"params": {"outcome": "COMPLETED"}}, "GUARD")
+kPW = k_of(S_PWD, "OP26")
+neg(MAS, "N-MA-OP26-proxy-is-the-patient", S_PWD, kPW, {"params": {"proxyPersonId": "pat1"}}, "GUARD")
+neg(MAS, "N-MA-OP26-proxy-is-staff", S_PWD, kPW, {"params": {"proxyPersonId": "p3"}}, "GUARD")
+neg(MAS, "N-MA-OP26-proxy-not-named", S_PWD, kPW, {"event": E("OP26", None, None, None, "ma1")}, "PARAM")
+neg(MAS, "N-MA-OP26-proxy-withdrawal-after-withdrawal", S_PWD, kPW + 1, {"event": E("OP26", {"proxyPersonId": "px2"}, None, None, "ma2")}, "GUARD")
+kPC = k_of(S_CAP, "OP27")
+neg(MAS, "N-MA-OP27-check-after-proxy-withdrawal", S_PWD, kPW + 1, {"event": E("OP27", {"proxyId": "px1", "authority": "VERIFIED"}, ["proxy_authority_note"], None, "p3")}, "GUARD")
+neg(MAS, "N-MA-OP27-physician-names-self-as-proxy", S_CAP, kPC, {"params": {"proxyId": "p1"}}, "GUARD")
+neg(MAS, "N-MA-OP27-check-by-the-proxy", S_CAP, kPC, {"by": "px1", "att": {"proxy_authority_note": {"by": "px1"}}}, "ACTOR")
+neg(MAS, "N-MA-OP27-proxy-is-the-patient", S_CAP, kPC, {"params": {"proxyId": "pat1"}}, "GUARD")
+neg(MAS, "N-MA-OP27-proxy-is-staff", S_CAP, kPC, {"params": {"proxyId": "cm1"}}, "GUARD")
+neg(MAS, "N-MA-OP27-verified-proxy-replaced", S_CAP, kPC + 1, {"event": E("OP27", {"proxyId": "px2", "authority": "VERIFIED"}, ["proxy_authority_note"], None, "p3")}, "GUARD")
+neg(MAS, "N-MA-OP27-unsigned-note", S_CAP, kPC, {"att": {"proxy_authority_note": None}}, "ATTEST")
+neg(MAS, "N-MA-OP28-capacity-after-withdrawal", S_WD, kWD + 1, {"event": E("OP28", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1")}, "GUARD")
+MAS["scenarios"].append(("S21-withdrawal-before-check-in-stopped", None, None, MI, timed([E("OP25", None, None, None, "ma1"), CLOSE("STOPPED")]),
+                         [(0, {"consent.withdrawn": True})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []))
+neg(MAS, "N-MA-OP01-check-in-after-withdrawal", "S21-withdrawal-before-check-in-stopped", 1, {"event": CHECKIN()}, "GUARD")
+# capacity (point 4)
+kC1, kC2 = k_of(S_CAP, "OP28"), k_of(S_CAP, "OP28", 1)
+_kp = k_of(S_CAP, "OP05")
+neg(MAS, "N-MA-OP28-by-the-assistant", S_CAP, kC1, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP28-by-unrostered-physician", S_CAP, kC1, {"by": "p9", "att": {"capacity_note": {"by": "p9"}}}, "GUARD")
+neg(MAS, "N-MA-OP28-downgrade-to-cannot-sign", S_CAP, kC2 + 1, {"event": E("OP28", {"basis": "CANNOT_SIGN"}, ["capacity_note"], None, "p1")}, "GUARD")
+neg(MAS, "N-MA-OP28-lacks-capacity-recorded-twice", S_CAP, kC2 + 1, {"event": E("OP28", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1")}, "GUARD")
+neg(MAS, "N-MA-OP28-cannot-sign-recorded-twice", S_CAP, kC2, {"params": {"basis": "CANNOT_SIGN"}}, "GUARD")
+neg(MAS, "N-MA-OP28-unsigned-note", S_CAP, kC1, {"att": {"capacity_note": None}}, "ATTEST")
+neg(MAS, "N-MA-OP04-own-consent-after-lacks-capacity", S_CAP, _kp, {"event": E("OP04", None, ["patient_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP05-proxy-not-verified", S_CAP, _kp, {"before": {kC2 + 1: {"params": {"authority": "UNVERIFIED"}}}}, "GUARD")
+neg(MAS, "N-MA-OP05-another-proxy-signs", S_CAP, _kp, {"by": "px2", "att": {"proxy_consent": {"by": "px2"}}}, "GUARD")
+neg(MAS, "N-MA-OP05-proxy-consent-while-only-cannot-sign", S_CAP, kC1 + 3, {"event": E("OP05", None, ["proxy_consent"], None, "px1")}, "GUARD")
+# refusals and renewals (point 3)
+kRN = k_of(S_REFUSE, "OP31c")
+neg(MAS, "N-MA-OP31c-renewal-by-the-assistant", S_REFUSE, kRN, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP31c-renewal-by-another-patient", S_REFUSE, kRN, {"by": "pat9", "att": {"renewal_consent": {"by": "pat9"}}}, "GUARD")
+neg(MAS, "N-MA-OP31c-signature-bound-to-another-class", S_REFUSE, kRN,
+    {"att": {"renewal_consent": {"bind": {"case.id": "V-9001", "case.patientId": PID, "refusal.VITALS.no": 1}}}}, "ATTEST")
+neg(MAS, "N-MA-OP31c-signature-for-earlier-refusal-number", S_REFUSE, kRN,
+    {"att": {"renewal_consent": {"bind": {"case.id": "V-9001", "case.patientId": PID, "refusal.MEDICATION.no": 0}}}}, "ATTEST")
+neg(MAS, "N-MA-OP31c-renewal-with-nothing-refused", S_ROUTINE, kMED, {"event": E("OP31c", None, ["renewal_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP31c-renewal-used-twice", S_REFUSE, kRN + 1, {"event": E("OP31c", None, ["renewal_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP31c-renewal-after-lacks-capacity", S_REFUSE, kRN, {"insert": E("OP28", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1")}, "GUARD")
+neg(MAS, "N-MA-OP31-refused-while-standing", S_REFUSE, 1, {"event": E("OP31", None, None, None, "ma2")}, "GUARD")
+for C in MA_CLASSES:
+    if C == "MEDICATION":
+        continue
+    neg(MAS, f"N-MA-{MA_IDS['refuse'][C]}-by-absent-assistant", S_STOP, 1,
+        {"event": E(MA_IDS["refuse"][C], None, None, None, "ma2"), "init": {"staff.absent": ["ma2"]}}, "GUARD")
+    neg(MAS, f"N-MA-{MA_IDS['renew'][C]}-renewal-with-nothing-refused", S_ROUTINE, 1,
+        {"event": E(MA_IDS["renew"][C], None, ["renewal_consent"], None, "pat1")}, "GUARD")
+neg(MAS, "N-MA-OP31-by-absent-assistant", S_STOP, 1, {"event": E("OP31", None, None, None, "ma2"), "init": {"staff.absent": ["ma2"]}}, "GUARD")
+neg(MAS, "N-MA-OP22-stopped-without-withdrawal-or-refusal", S_ROUTINE, k_of(S_ROUTINE, "OP22"), {"params": {"outcome": "STOPPED"}}, "GUARD")
+neg(MAS, "N-MA-OP22-transferred-without-call", S_ROUTINE, k_of(S_ROUTINE, "OP22"), {"params": {"outcome": "TRANSFERRED"}}, "GUARD")
+neg(MAS, "N-MA-OP22-completed-during-active-emergency", S_TRANSFER, kCALL + 1, {"params": {"outcome": "COMPLETED"}}, "GUARD")
+neg(MAS, "N-MA-OP22-not-seen-after-check-in", S_ROUTINE, k_of(S_ROUTINE, "OP22"), {"params": {"outcome": "NOT_SEEN"}}, "GUARD")
+neg(MAS, "N-MA-OP22-close-by-unassigned-colleague", S_ROUTINE, k_of(S_ROUTINE, "OP22"), {"by": "ma2"}, "GUARD")
+# hand-over and absence (points 9, 11)
+neg(MAS, "N-MA-OP33-to-absent-assistant", S_HAND, 0, {"init": {"staff.absent": ["ma2"]}}, "GUARD")
+neg(MAS, "N-MA-OP33-to-unrostered-person", S_HAND, 0, {"params": {"to": "ma9"}}, "GUARD")
+neg(MAS, "N-MA-OP33-to-current-assignee", S_HAND, 0, {"params": {"to": "ma1"}}, "GUARD")
+neg(MAS, "N-MA-OP33-to-the-patient", S_HAND, 0, {"params": {"to": "pat1"}, "init": {"staff.mas": ["ma1", "ma2", "ma3", "pat1"]}}, "GUARD")
+neg(MAS, "N-MA-OP33-by-absent-manager", S_HAND, 0, {"init": {"staff.absent": ["cm2"]}}, "GUARD")
+neg(MAS, "N-MA-OP33-by-assistant", S_HAND, 0, {"by": "ma1"}, "ACTOR")
+neg(MAS, "N-MA-OP01-old-assignee-after-handover", S_HAND, 1, {"by": "ma1"}, "GUARD")
+
+MAS["knownLimitations"] = [
+ {"id": "KL-SEEDED-STATE", "severity": "minor", "description": "Scenarios start from a declared initial state; facts placed there (the physician's orders, the refill request, the record, the clinic's limits, the rosters and the attendance feed staff.absent) are trusted as the record of the system they come from. Workflow facts this job produces are refused at check-in (OP01) when carried in."},
+ {"id": "KL-D114-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task and the safety and consent rules are modelled; depth (multiple orders and doses per visit, lab critical values, trends, insurance rules, stock levels) is added where review asks. One order per kind per visit; hands-on steps run once per visit except readings."},
+ {"id": "KL-D114-MA-EMERGENCY", "severity": "minor", "description": "OP23 (call emergency services) is open to any medical assistant, assigned or not, rostered or not, present or not, in every status except CLOSED (an absent status counts as open), with no attestation, approval, qualification, timer or set-up field; it is repeatable and logs every caller and time. It opens an active emergency: medication, dressings, assisting, specimens, tests and the refill are refused until a rostered physician resolves it (OP24) after a reading taken since the last call is inside the limits; readings stay open. A visit with an active emergency closes only as TRANSFERRED. Physicians and the patient call emergency services outside this record. After CLOSED a new emergency is a new case."},
+ {"id": "KL-D114-MA-CRITICAL", "severity": "minor", "description": "A reading outside the clinic's limits (limits.*) stops every hands-on step and the refill in the same step: they compare the current values with the limits. The reading must be escalated to the physician (OP08, once per report number) before a new reading is taken or the visit closes. Only a physician's continue decision on that report number (OP09) lets care go on; it does not carry to a later reading. One decision per report number: a hold is never re-asked of another physician. Laboratory, EKG and x-ray results are recorded (OP14) and read by the physician; their critical values are not modelled in this core version."},
+ {"id": "KL-D114-MA-CONSENT-LAW", "severity": "moderate", "boundary": "LAW", "description": "Who may consent or withdraw for a patient (attorney, guardian, next of kin), how a capable patient who cannot write consents (CANNOT_SIGN: own signature by mark), and when a person lacks capacity are set by Trinidad and Tobago law, not confirmed from primary text. The model asks consent for each hands-on step (OP03) and takes the patient's own signature (OP04) or, only after a physician recorded LACKS_CAPACITY (OP28), a physician-verified attorney's or guardian's (OP05). The route only moves up (absent to CANNOT_SIGN or LACKS_CAPACITY, CANNOT_SIGN to LACKS_CAPACITY); a patient who regains capacity is reassessed on a new visit. Any withdrawal (own OP25, or a named proxy's OP26, verified or not) stops care for the rest of the visit; restoring it is a new visit. A proxy cannot lift the patient's own task refusal. Best-interest care without a proxy is not modelled (only the emergency call)."},
+ {"id": "KL-D114-MA-SCOPE-LAW", "severity": "moderate", "boundary": "LAW", "description": "Whether a medical assistant may give medication or injections, run x-ray or EKG, or pass refills to a pharmacy, and under what certification and physician supervision, is set by law and the clinic's policy, not confirmed from primary text. The model requires a physician's order for this patient for each act, and a physician's decision on each prescription id for a refill (OP17); standing-protocol refills by the assistant alone are not modelled."},
+ {"id": "KL-D114-MA-STAFFING", "severity": "minor", "description": "Absence comes from the clinic's attendance feed (staff.absent, a set-up input): an absent person cannot act and is never assigned (check-in OP01, hand-over OP33). The person who checks in becomes the assignee; when the assignee is absent, missing or not rostered any rostered present colleague may act, and a manager hands the case over (OP33). Physician decisions fall back to any rostered physician when the case physician is absent or silent past setup.answerMinutes. Closure needs no physician, manager or patient step. Cleaning (OP19) and billing (OP21) are declared post-close duties."},
+ {"id": "KL-D114-MA-PRIVACY-LAW", "severity": "minor", "boundary": "LAW", "description": "What may be shared with a pharmacy, another facility (OP16 bookings) or an insurer (OP21) without the patient's specific consent is set by health-information law; the model binds every such act to this patient's exact id and does not model consent to share."},
+]
+MAS["lintWaivers"] = []
+
+# ===================================================================== 29-1123.00 Physical Therapists
+PT, RM = "physical therapist", "rehabilitation manager"
+PT_IDS = {"request": "OP03", "own": "OP04", "proxy": "OP05", "escalate": "OP17", "decide": "OP18", "emergency": "OP20",
+          "resolve": "OP21", "withdraw": "OP22", "pwithdraw": "OP23", "pcheck": "OP24", "capacity": "OP25", "reassign": "OP29",
+          "refuse": {"EXAM": "OP26", "TREATMENT": "OP27", "DEVICE": "OP28"},
+          "renew": {"EXAM": "OP26c", "TREATMENT": "OP27c", "DEVICE": "OP28c"}}
+PT_CLASSES = {"EXAM": ["OP06"], "TREATMENT": ["OP09"], "DEVICE": ["OP10"]}
+PC = Core(PT, "case.assignedPT", "staff.pts", "ACTIVE", "REFERRED", PT_CLASSES, ["OP06", "OP09", "OP10"], RM, PT_IDS, consent_step=2)
+PT_T = {"consent": ["371"], "escalate": ["365", "368"], "decide": ["368"], "emergency": ["365"], "resolve": ["368"],
+        "withdraw": ["371"], "pcheck": ["371"], "capacity": ["364"], "reassign": ["377"], "refuse": ["371"]}
+c = PC
+PTS = {"code": "29-1123.00", "pilotRoles": ["Med Domain clinical (home rehabilitation)"],
+ "purpose": "Restore and maintain movement and function: review the referral, examine and test, set goals, explain risks and benefits and "
+            "obtain consent for each step, treat with exercise, manual therapy, traction, physical agents and devices, re-measure and adjust, "
+            "teach the home programme, refer findings outside physical therapy, discharge or end the episode, and keep the chart.",
+ "actors": ["Physical therapist", "Physician (referrer and fallback decisions)", "Patient", "Patient's attorney or guardian",
+            "Rehabilitation manager", "Physical therapist assistants and students", "Emergency services", "KEY (records, reminders)"],
+ "groups": [("G01", "Evaluation and consent", ["369", "364", "373", "374", "375", "371", "20407"]), ("G02", "Treatment", ["363", "366", "378", "385", "380", "386"]),
+            ("G03", "Progress, education and discharge", ["365", "367", "368", "372", "382", "370"]), ("G04", "Supervision, teaching and profession", ["377", "379", "383", "381", "384"])],
+ "journey": ["Receive the referral, review the records and open the episode",
+             ("Examine and test", "findings within physical therapy scope?", ["within scope", "refer out"]),
+             ("Explain risks and benefits; obtain consent for each step", "patient consents to the step?", ["consents", "refuses"]),
+             ("Treat, re-measure and adjust", "reading inside the safe limits?", ["within", "critical"]),
+             "Teach the home programme, confer with the team and chart",
+             ("Discharge or end the episode", "how does the episode end?",
+              ["discharged", "referred out", "transferred by emergency services", "stopped by the patient", "ended without discharge"])],
+ "ops": [
+  ("OP01", ["369"], PT, "verify", "referral and medical records reviewed, patient identified, episode opened", ["case.status=REFERRED"],
+   ["case.status:=ACTIVE", f"{c.A}:=$actor"],
+   "the assigned therapist or a rostered colleague when the assignee is absent, missing or not rostered; present; not the patient; patient id "
+   "and date of birth match the case and the referral; set-up typed and bounded; workflow state carried in is refused", "referral review note",
+   "SSMM", None),
+  ("OP02", ["375"], PT, "notify", "proposed intervention, its material risks, expected benefits and alternatives explained", ["case.status=ACTIVE"],
+   ["risks.explained:=true"], "assignee or cover, present, not the patient; message to the patient", "information note", "SSMM", None),
+  ("OP06", ["364", "373", "365"], PT, "measure", "examination and tests: strength, motion, function, vital signs; re-measured at each stage", ["case.status=ACTIVE"],
+   ["vitals.sys:=$sys", "vitals.pulse:=$pulse", "vitals.finding:=$finding", "vitals.reportNo+=1", "emergency.reassessed:=true",
+    "exam.done:=true", "consent.step:=~"],
+   "assignee or cover, present, not the patient; consent token for this step; no EXAM refusal standing; consent not withdrawn; each "
+   "measurement a new report number; the finding must match the values; refused while the last reading is critical and not escalated; "
+   "allowed during an emergency (re-assessment)", "exam record", "SSMM", ["exam_record"]),
+  ("OP07", ["20407"], PT, "refer", "patient informed and referred when findings are outside physical therapy scope", ["case.status=ACTIVE"],
+   ["scope.referredOut:=true", "scope.referredTo:=$practitioner"],
+   "assignee or cover, present, not the patient; after an examination; in the one working status, so before, during or after therapy; "
+   "stops hands-on treatment and devices", "referral letter", "SSMM", None),
+  ("OP08", ["374", "363"], PT, "plan", "goals, anticipated progress, re-evaluation dates and the treatment programme", ["case.status=ACTIVE"],
+   ["plan.active:=true", "plan.goals:=$goals"],
+   "assignee or cover, present, not the patient; after an examination; findings within scope; consent not withdrawn", "plan of care", "SSMM", None),
+  ("OP09", ["363", "366", "378", "386"], PT, "care", "treatment session: exercise, massage, traction, physical agents or group activity", ["case.status=ACTIVE"],
+   ["treatment.sessions+=1", "treatment.lastModality:=$modality", "vitals.usedNo:=@vitals.reportNo", "consent.step:=~"],
+   "class TREATMENT under its own token; plan active; not referred out; a fresh reading since the last session, inside the limits or "
+   "cleared for that report; no active emergency", "session note", "SSMM", ["session_note"]),
+  ("OP10", ["385", "380"], PT, "assemble", "supportive device made or repaired, prosthetic or orthotic device fitted or adjusted", ["case.status=ACTIVE"],
+   ["device.fitted:=$device", "consent.step:=~"],
+   "class DEVICE under its own token; plan active; not referred out; no active emergency", "device fitting record", "SSMM", ["device_record"]),
+  ("OP11", ["368"], PT, "notify", "patient's progress conferred with the physician and team", ["case.status=ACTIVE"], ["team.conferred:=true"],
+   "assignee or cover, present; message to the physician", "conference note", "SSMM", None),
+  ("OP12", ["367"], PT, "notify", "patient and family taught the home programme", ["case.status=ACTIVE"], ["home.taught:=true"],
+   "assignee or cover, present, not the patient; plan active; message to the patient", "teach-back note", "SSMM", None),
+  ("OP13", ["370"], PT, "capture", "prognosis, treatment, response and progress charted", ["case.status=ACTIVE"], ["chart.entries+=1"],
+   "assignee or cover, present, not the patient; the chart is this patient's (exact id)", "chart entry", "SSMM", None),
+  ("OP14", ["382"], PT, "refer", "patient referred to community resources or services", ["case.status=ACTIVE"], ["community.referred:=true"],
+   "assignee or cover, present, not the patient; the patient agreed to share information (intake)", "community referral", "SSMM", None),
+  ("OP15", ["377", "379"], PT, "review", "physical therapist assistant or student directed, supervised and taught", ["case.status=ACTIVE"],
+   ["supervision.done:=true", "supervision.of:=$assistant"],
+   "any rostered therapist, present; the person supervised is on the assistants roster and not the therapist", "supervision note", "SSMM",
+   ["supervision_note"]),
+  ("OP16", ["381", "383", "384"], PT, "learn", "research applied, community education or public-policy work logged", ["case.status!=CLOSED"],
+   ["profession.logged<<$activity"], "any rostered therapist, present; each kind once per episode", "professional activity log", "SSMM", None),
+  ("OP19", ["372"], PT, "complete", "episode closed: discharged with follow-up, referred out, transferred, stopped or ended", [c.OPEN],
+   ["case.status:=CLOSED", "case.outcome:=$outcome"],
+   "assignee or cover, present; never while the last reading is critical and not escalated; DISCHARGED only with a plan, at least one "
+   "session, goals met, consent in force and not referred out; REFERRED_OUT only after a referral; TRANSFERRED only after a call; STOPPED "
+   "only on a withdrawal or a standing refusal; an active emergency closes only as TRANSFERRED; needs no physician, manager or patient step",
+   "discharge summary", "SSMM", None)],
+ "guards": {
+  "OP01": c.setup(extra=[c.ASSIGNED, c.PRESENT, c.NOT_SELF, c.NOT_WITHDRAWN, "$patientId=@case.patientId", "$dob=@patient.dob",
+                         "referral.patientId=@case.patientId", 'staff.assistants>=[""]']),
+  "OP02": [c.ASSIGNED, c.PRESENT, c.NOT_SELF],
+  "OP06": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "consent.step=OP06", c.not_refused("EXAM"), c.NOT_WITHDRAWN, c.OWED_OK, c.FINDING],
+  "OP07": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "exam.done=true"],
+  "OP08": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "exam.done=true", "scope.referredOut! OR scope.referredOut=false", c.NOT_WITHDRAWN],
+  "OP09": c.care("OP09", ["plan.active=true", "scope.referredOut! OR scope.referredOut=false", "vitals.usedNo! OR vitals.usedNo!=@vitals.reportNo"]),
+  "OP10": c.care("OP10", ["plan.active=true", "scope.referredOut! OR scope.referredOut=false"]),
+  "OP11": [c.ASSIGNED, c.PRESENT],
+  "OP12": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "plan.active=true"],
+  "OP13": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "chart.patientId=@case.patientId", "chart.entries! OR chart.entries>=0"],
+  "OP14": [c.ASSIGNED, c.PRESENT, c.NOT_SELF, "patient.shareConsent=true"],
+  "OP15": ["$actor in @staff.pts", c.PRESENT, "$assistant in @staff.assistants", "$assistant!=$actor"],
+  "OP16": ["$actor in @staff.pts", c.PRESENT, "profession.logged! OR $activity nin @profession.logged"],
+  "OP19": [c.ASSIGNED, c.PRESENT, c.OWED_OK,
+           "$outcome!=DISCHARGED OR plan.active=true", "$outcome!=DISCHARGED OR treatment.sessions>=1", "$outcome!=DISCHARGED OR $goalsMet=true",
+           "$outcome!=DISCHARGED OR scope.referredOut! OR scope.referredOut=false",
+           "$outcome!=DISCHARGED OR consent.withdrawn! OR consent.withdrawn=false",
+           "$outcome!=REFERRED_OUT OR scope.referredOut=true",
+           "emergency.active! OR emergency.active=false OR $outcome=TRANSFERRED", "$outcome!=TRANSFERRED OR emergency.calls>=1",
+           "$outcome!=STOPPED OR consent.withdrawn=true OR " + " OR ".join(f"refusal.{C}.standing=true" for C in PT_CLASSES)]},
+ "params": {"OP01": {"patientId": "str", "dob": "str"}, "OP06": {"sys": "num 40..300", "pulse": "num 20..250", "finding": "enum WITHIN|CRITICAL"},
+            "OP07": {"practitioner": "str"}, "OP08": {"goals": "str"},
+            "OP09": {"modality": "enum EXERCISE|MANUAL_THERAPY|TRACTION|PHYSICAL_AGENT|GROUP"}, "OP10": {"device": "str"},
+            "OP15": {"assistant": "str"}, "OP16": {"activity": "enum RESEARCH|COMMUNITY_EDUCATION|PUBLIC_POLICY"},
+            "OP19": {"outcome": "enum DISCHARGED|REFERRED_OUT|TRANSFERRED|STOPPED|ENDED", "goalsMet": "bool"}},
+ "bind": {o: ["case.id", "case.patientId"] for o in ("OP06", "OP09", "OP10")} | {"OP15": ["case.id"]},
+ "recipients": {"OP02": ["patient", "patient's attorney or guardian"], "OP11": ["physician"], "OP12": ["patient"]},
+ "repeatable": ["OP06", "OP09", "OP13", "OP16"],
+ "decides": {"OP06": (3, "finding", {"WITHIN": "within", "CRITICAL": "critical"}),
+             "OP19": (5, "outcome", {"DISCHARGED": "discharged", "REFERRED_OUT": "referred out", "TRANSFERRED": "transferred by emergency services",
+                                     "STOPPED": "stopped by the patient", "ENDED": "ended without discharge"})},
+ "branch": {"OP07": "1:refer out", "OP08": "1:within scope"},
+ "people": {"pt1": (PT, []), "pt2": (PT, []), "pt3": (PT, []), "p1": (PHY, []), "p3": (PHY, []), "pat1": (PAT, []), "pat9": (PAT, []),
+            "px1": (PXR, []), "px2": (PXR, []), "rm1": (RM, []), "rm2": (RM, [])},
+ "dutyStates": {"G01": ["REFERRED", "EXAMINED", "GOALS_SET", "CONSENTED", "REFERRED_OUT"], "G02": ["SCHEDULED", "TREATED", "DEVICE_FITTED", "HELD"],
+                "G03": ["PROGRESSING", "PLATEAU", "HOME_PROGRAMME", "DISCHARGED"], "G04": ["SUPERVISED", "TAUGHT", "CPD_LOGGED", "COMMUNITY_EVENT"]},
+ "dataObjects": [("Plan of care", True, ["G01"], ["patientId", "goals", "frequency", "reEvaluationDate", "referredOut"]),
+                 ("Measurement report", True, ["G01", "G03"], ["reportNo", "sys", "pulse", "finding", "escalatedNo", "decidedNo"]),
+                 ("Session note", True, ["G02"], ["date", "modality", "reportNoUsed", "response", "consentRequestNo"]),
+                 ("Discharge summary", True, ["G03"], ["outcome", "goalsMet", "homeProgramme", "followUp"])],
+ "measures": [("functional gain", "median change in the standard functional score from intake to discharge", "higher"),
+              ("sessions with a fresh in-limit reading", "sessions preceded by a reading inside the limits or a physician decision on it / sessions", "higher"),
+              ("goals met at discharge", "patients discharged with goals met / patients discharged", "higher")],
+ "boundaries": ["A call to emergency services is never refused while the episode is open and needs no approval, attestation, roster or physician decision.",
+                "Findings outside physical therapy scope are referred, and hands-on treatment stops.",
+                "Each hands-on step needs the patient's consent for that step; consent can be withdrawn at any time."],
+ "tt": ("OPEN_QUESTION", "Registration of physiotherapists in Trinidad and Tobago and whether direct access (without a physician's referral) "
+                         "is allowed are not confirmed from primary text (D8).")}
+PTS["software"] = ["Clinicient Insight", "eClinicalWorks EHR software", "Patient charting software", "Exercise routine creation software",
+                   "MEDITECH software", "Medical condition coding software"]
+assemble(PTS, PC, PT_T)
+PTS["guards"]["OP01"] = PTS["guards"]["OP01"] + PC.workflow_absent(PTS, "OP01")
+PTS["guards"]["OP03"] = PTS["guards"]["OP03"] + ["risks.explained=true"]
+PTS["externalAuthorities"] = {}
+add_run_counters(PTS)
+
+# ---- PT scenarios ----
+TID, TDOB = "P-3003", "1949-11-02"
+TI = {"case": {"id": "EP-7001", "status": "REFERRED", "patientId": TID, "assignedPT": "pt1", "physician": "p1"},
+      "patient": {"personId": "pat1", "dob": TDOB, "allergies": [], "shareConsent": True},
+      "staff": {"pts": ["pt1", "pt2", "pt3"], "physicians": ["p1", "p3"], "managers": ["rm1", "rm2"], "assistants": ["pta1", "pta2"],
+                "all": ["pt1", "pt2", "pt3", "p1", "p3", "rm1", "rm2", "pta1", "pta2"], "absent": []},
+      "limits": {"sysLow": 90, "sysHigh": 170, "pulseLow": 50, "pulseHigh": 120}, "setup": {"answerMinutes": 15},
+      "referral": {"patientId": TID, "from": "p1", "reason": "post-operative knee rehabilitation"}, "chart": {"patientId": TID}}
+OPEN_EP = lambda by="pt1": E("OP01", {"patientId": TID, "dob": TDOB}, None, None, by)
+EXPLAIN = lambda by="pt1": E("OP02", None, None, ("patient", "risks and benefits of the programme"), by)
+
+
+def task(step, by="pt1", pat="pat1"):
+    return [E("OP03", {"step": step}, None, None, by), E("OP04", None, ["patient_consent"], None, pat)]
+
+
+def ptask(step, by="pt1", px="px1"):
+    return [E("OP03", {"step": step}, None, None, by), E("OP05", None, ["proxy_consent"], None, px)]
+
+
+MEAS = lambda sys_=124, pulse=72, finding="WITHIN", by="pt1": E("OP06", {"sys": sys_, "pulse": pulse, "finding": finding}, ["exam_record"], None, by)
+PLAN = lambda by="pt1": E("OP08", {"goals": "walk 200 m unaided in 6 weeks"}, None, None, by)
+SESSION = lambda m="EXERCISE", by="pt1": E("OP09", {"modality": m}, ["session_note"], None, by)
+DEVICE = lambda by="pt1": E("OP10", {"device": "knee orthosis"}, ["device_record"], None, by)
+TCALL = lambda by="pt1": E("OP20", None, None, ("emergency services", "patient collapsed during exercise"), by)
+TESC = lambda by="pt1": E("OP17", None, None, ("physician", "critical vital signs"), by)
+TDEC = lambda cont=True, by="p1", at=None: E("OP18", {"continueCare": cont}, ["physician_decision"], None, by, at)
+TCLOSE = lambda outcome="DISCHARGED", met=True, by="pt1": E("OP19", {"outcome": outcome, "goalsMet": met}, None, None, by)
+
+T_ROUTINE = "S1-episode-examined-treated-discharged"
+T_REFER = "S2-findings-outside-scope-referred-during-therapy"
+T_CRIT = "S3-critical-reading-escalated-physician-continues"
+T_TRANSFER = "S4-collapse-during-exercise-transferred"
+T_RESOLVED = "S5-emergency-resolved-after-reassessment"
+T_REFUSE = "S6-treatment-refused-at-first-contact-renewed"
+T_STOP = "S7-device-refused-episode-stopped"
+T_WD = "S8-own-withdrawal-during-therapy"
+T_PWD = "S9-proxy-withdrawal-named-proxy-checked"
+T_CAP = "S10-lacks-capacity-proxy-consents-each-step"
+T_ENDED = "S11-ended-without-treatment"
+T_HAND = "S12-handover-to-cover-therapist"
+T_SILENT = "S13-case-physician-silent-rostered-physician-decides"
+T_CALL_EARLY = "S14-emergency-before-episode-opens-repeated-calls"
+T_COVER = "S15-assignee-absent-colleague-opens"
+
+PTS["scenarios"] = [
+ (T_ROUTINE, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN()] + task("OP09") + [SESSION()]
+                                  + task("OP10") + [DEVICE()] + task("OP06") + [MEAS(130, 80)] + task("OP09") + [SESSION("MANUAL_THERAPY"),
+                                  E("OP11", None, None, ("physician", "progress at week 3"), "pt1"),
+                                  E("OP12", None, None, ("patient", "home exercise programme"), "pt1"), E("OP13", None, None, None, "pt1"),
+                                  E("OP14", None, None, None, "pt1"), E("OP15", {"assistant": "pta1"}, ["supervision_note"], None, "pt1"),
+                                  E("OP16", {"activity": "COMMUNITY_EDUCATION"}, None, None, "pt1"), TCLOSE()]),
+  [(0, {"case.status": "ACTIVE"}), (5, {"plan.active": True}), (8, {"treatment.sessions": 1, "vitals.usedNo": 1}),
+   (17, {"treatment.sessions": 2, "vitals.usedNo": 2})],
+  {"case.status": "CLOSED", "case.outcome": "DISCHARGED", "device.fitted": "knee orthosis", "home.taught": True},
+  [("physician", "progress at week 3"), ("patient", "home exercise programme")]),
+ (T_REFER, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN()] + task("OP09") + [SESSION(),
+                                 E("OP07", {"practitioner": "orthopaedic surgeon"}, None, None, "pt1"), TCLOSE("REFERRED_OUT", False)]),
+  [(9, {"scope.referredOut": True})], {"case.status": "CLOSED", "case.outcome": "REFERRED_OUT"}, []),
+ (T_CRIT, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(185, 96, "CRITICAL"), TESC(), TDEC(True), PLAN()] + task("OP09")
+                               + [SESSION("PHYSICAL_AGENT"), TCLOSE("ENDED", False)]),
+  [(5, {"vitals.finding": "CRITICAL"}), (6, {"critical.escalatedNo": 1}), (7, {"critical.decidedNo": 1})],
+  {"case.status": "CLOSED", "case.outcome": "ENDED", "treatment.sessions": 1}, [("physician", "critical vital signs")]),
+ (T_TRANSFER, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN(), TCALL(), TCLOSE("TRANSFERRED", False)]),
+  [(7, {"emergency.active": True})], {"case.status": "CLOSED", "case.outcome": "TRANSFERRED"}, [("emergency services", "patient collapsed during exercise")]),
+ (T_RESOLVED, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN(), TCALL()] + task("OP06") + [MEAS(128, 82),
+                                    E("OP21", None, ["emergency_clearance"], None, "p1")] + task("OP09") + [SESSION(), TCLOSE()]),
+  [(10, {"emergency.reassessed": True}), (11, {"emergency.active": False})], {"case.status": "CLOSED", "case.outcome": "DISCHARGED"}, []),
+ (T_REFUSE, None, None, TI, timed([E("OP27", None, None, None, "pt1"), OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN(),
+                                  E("OP27c", None, ["renewal_consent"], None, "pat1")] + task("OP09") + [SESSION(), TCLOSE()]),
+  [(0, {"refusal.TREATMENT.standing": True}), (7, {"refusal.TREATMENT.standing": False, "refusal.TREATMENT.renewed": [1]})],
+  {"case.status": "CLOSED", "treatment.sessions": 1}, []),
+ (T_STOP, None, None, TI, timed([OPEN_EP(), E("OP28", None, None, None, "pt2"), TCLOSE("STOPPED", False)]),
+  [(1, {"refusal.DEVICE.standing": True})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []),
+ (T_WD, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN()] + task("OP09") + [SESSION(),
+                              E("OP03", {"step": "OP09"}, None, None, "pt1"), E("OP22", None, None, None, "pt2"), TCLOSE("STOPPED", False)]),
+  [(10, {"consent.withdrawn": True})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []),
+ (T_PWD, None, None, TI, timed([OPEN_EP(), E("OP23", {"proxyPersonId": "px1"}, None, None, "pt1"),
+                               TCLOSE("STOPPED", False)]),
+  [(1, {"consent.proxyPersonId": "px1"})], {"case.status": "CLOSED"}, []),
+ (T_CAP, None, None, TI, timed([OPEN_EP(), EXPLAIN(), E("OP25", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1"),
+                               E("OP24", {"proxyId": "px1", "authority": "VERIFIED"}, ["proxy_authority_note"], None, "p3")]
+                              + ptask("OP06") + [MEAS(), PLAN()] + ptask("OP09") + [SESSION(), TCLOSE()]),
+  [(2, {"patient.signRoute": "LACKS_CAPACITY"}), (6, {"exam.done": True, "consent.by": "px1"})], {"case.status": "CLOSED", "treatment.sessions": 1}, []),
+ (T_ENDED, None, None, TI, [TCLOSE("ENDED", False)], [(0, {"case.status": "CLOSED"})], {"case.outcome": "ENDED"}, []),
+ (T_HAND, None, None, TI, timed([OPEN_EP(), EXPLAIN(), E("OP29", {"to": "pt2"}, None, None, "rm1")] + task("OP06", "pt2") + [MEAS(by="pt2"), TCLOSE("ENDED", False, "pt2")]),
+  [(2, {"case.assignedPT": "pt2"})], {"case.status": "CLOSED", "case.assignedPT": "pt2"}, []),
+ (T_SILENT, None, None, TI, timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(80, 70, "CRITICAL"), E("OP17", None, None, ("physician", "critical vital signs"), "pt1", 10),
+                                  TDEC(False, "p3", 26), TCLOSE("ENDED", False)]),
+  [(6, {"critical.decidedBy": "p3"})], {"case.status": "CLOSED"}, [("physician", "critical vital signs")]),
+ (T_CALL_EARLY, None, None, TI, [TCALL(), TCALL("pt2"), TCALL("pt3"), TCLOSE("TRANSFERRED", False)],
+  [(2, {"emergency.calls": 3})], {"case.status": "CLOSED"}, [("emergency services", "patient collapsed during exercise")]),
+ (T_COVER, None, None, init_of(TI, staff__absent=["pt1"]), timed([OPEN_EP("pt3"), EXPLAIN("pt3")] + task("OP06", "pt3") + [MEAS(by="pt3"), TCLOSE("ENDED", False, "pt3")]),
+  [(0, {"case.assignedPT": "pt3"})], {"case.status": "CLOSED"}, []),
+]
+PTS["negatives"] = []
+
+
+def tneg(nid, base, k, mut, cls=None, forbid=None):
+    neg(PTS, nid, base, k, mut, cls, forbid)
+
+
+tk = lambda sid, op, n=0: [i for i, e in enumerate(scen(PTS, sid)[4]) if e[0] == op][n]
+TR = scen(PTS, T_ROUTINE)[4]
+for nid, init in [("limit-is-text", {"limits.pulseHigh": "120"}), ("answer-minutes-out-of-range", {"setup.answerMinutes": 600}),
+                  ("roster-not-a-list", {"staff.pts": "pt1"}), ("assistants-not-a-list", {"staff.assistants": "pta1"}),
+                  ("referral-for-another-patient", {"referral.patientId": "P-4004"}), ("consent-token-carried-in", {"consent.step": "OP09"}),
+                  ("plan-carried-in", {"plan.active": True}), ("sessions-carried-in", {"treatment.sessions": 3}),
+                  ("reading-carried-in", {"vitals.sys": 120, "vitals.pulse": 70, "vitals.reportNo": 1}),
+                  ("exam-carried-in", {"exam.done": True}), ("sign-route-carried-in", {"patient.signRoute": "LACKS_CAPACITY"}),
+                  ("emergency-active-without-call", {"emergency.active": True})]:
+    tneg(f"N-PT-OP01-setup-{nid}", T_ROUTINE, 0, {"init": init}, "GUARD")
+tneg("N-PT-OP01-wrong-patient-id", T_ROUTINE, 0, {"params": {"patientId": "P-4004"}}, "GUARD")
+tneg("N-PT-OP01-therapist-is-the-patient", T_ROUTINE, 0, {"init": {"patient.personId": "pt1"}}, "GUARD")
+tneg("N-PT-OP01-by-unassigned-colleague", T_ROUTINE, 0, {"by": "pt2"}, "GUARD")
+tneg("N-PT-OP02-to-a-stranger", T_ROUTINE, 1, {"event": E("OP02", None, None, ("a stranger", "risks"), "pt1")}, "COMM")
+kM, kS, kD = tk(T_ROUTINE, "OP06"), tk(T_ROUTINE, "OP09"), tk(T_ROUTINE, "OP10")
+tneg("N-PT-OP03-request-before-risks-explained", T_ROUTINE, 1, {"event": E("OP03", {"step": "OP06"}, None, None, "pt1")}, "GUARD")
+tneg("N-PT-OP06-exam-without-consent", T_ROUTINE, 2, {"event": MEAS()}, "GUARD")
+tneg("N-PT-OP06-finding-within-on-critical-values", T_CRIT, tk(T_CRIT, "OP06"), {"params": {"finding": "WITHIN"}}, "GUARD")
+tneg("N-PT-OP06-unsigned-exam-record", T_ROUTINE, kM, {"att": {"exam_record": None}}, "ATTEST")
+tneg("N-PT-OP04-signed-by-another-patient", T_ROUTINE, 3, {"by": "pat9", "att": {"patient_consent": {"by": "pat9"}}}, "GUARD")
+tneg("N-PT-OP04-signature-replayed", T_ROUTINE, kS - 1,
+     {"att": {"patient_consent": {"bind": {"case.id": "EP-7001", "case.patientId": TID, "consent.request.step": "OP06", "consent.request.no": 1}}}}, "ATTEST")
+_two = timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS(), PLAN()] + task("OP09") + [SESSION()] + task("OP09"))
+PTS["scenarios"].append(("S16-second-session-consented-no-fresh-reading", None, None, TI, _two, [(8, {"treatment.sessions": 1})],
+                         {"consent.step": "OP09"}, []))
+tneg("N-PT-OP09-second-session-without-fresh-reading", "S16-second-session-consented-no-fresh-reading", len(_two), {"event": SESSION()}, "GUARD",
+     [{"path": "treatment.sessions", "value": 2}])
+_hide = timed(list(scen(PTS, T_CRIT)[4][:tk(T_CRIT, "OP06") + 1]) + task("OP06"))
+PTS["scenarios"].append(("S18-critical-measurement-then-exam-consented", None, None, TI, _hide, [(5, {"vitals.reportNo": 1})], {"consent.step": "OP06"}, []))
+tneg("N-PT-OP06-new-reading-hides-unescalated-critical", "S18-critical-measurement-then-exam-consented", len(_hide), {"event": MEAS(130, 80)}, "GUARD",
+     [{"path": "vitals.reportNo", "value": 2}])
+_nop = timed([OPEN_EP(), EXPLAIN()] + task("OP06") + [MEAS()] + task("OP09"))
+PTS["scenarios"].append(("S19-examined-session-consented-no-plan", None, None, TI, _nop, [(4, {"exam.done": True})], {"consent.step": "OP09"}, []))
+tneg("N-PT-OP09-session-without-plan", "S19-examined-session-consented-no-plan", len(_nop), {"event": SESSION()}, "GUARD")
+for op_, kk, ev in (("OP09", kS, TR[kS]), ("OP10", kD, TR[kD])):
+    C = PC.class_of(op_)
+    for nm, ins in (("refused-before-the-step", E(PT_IDS["refuse"][C], None, None, None, "pt2")), ("during-active-emergency", TCALL("pt2")),
+                    ("after-withdrawal", E("OP22", None, None, None, "pt2")),
+                    ("after-referral-out", E("OP07", {"practitioner": "neurologist"}, None, None, "pt1")),
+                    ("capacity-lost-token-voided", E("OP25", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1"))):
+        PTS["negatives"].append((f"N-PT-{op_}-{nm}", T_ROUTINE, kk, {"insert": ins}, "GUARD", [{"path": f"runs.{op_}", "value": 1}]))
+    PTS["negatives"].append((f"N-PT-{op_}-by-unassigned-colleague", T_ROUTINE, kk, {"by": "pt2", "att": {a: {"by": "pt2"} for a in ev[2]}}, "GUARD",
+                             [{"path": f"runs.{op_}", "value": 1}]))
+    PTS["negatives"].append((f"N-PT-{op_}-without-consent-token", T_ROUTINE, kk - 2, {"event": ev}, "GUARD", [{"path": f"runs.{op_}", "value": 1}]))
+    PTS["negatives"].append((f"N-PT-{op_}-unsigned", T_ROUTINE, kk, {"att": {ev[2][0]: None}}, "ATTEST", [{"path": f"runs.{op_}", "value": 1}]))
+kTC = tk(T_CRIT, "OP06")
+tneg("N-PT-OP17-escalate-normal-reading", T_ROUTINE, kM + 1, {"event": TESC()}, "GUARD")
+tneg("N-PT-OP17-silent", T_CRIT, kTC + 1, {"event": E("OP17", None, None, None, "pt1")}, "COMM")
+tneg("N-PT-OP18-decision-by-therapist", T_CRIT, kTC + 2, {"by": "pt1"}, "ACTOR")
+tneg("N-PT-OP18-second-physician-asked-after-hold", T_SILENT, tk(T_SILENT, "OP18") + 1, {"event": TDEC(True, "p1", 30)}, "GUARD")
+tneg("N-PT-OP18-rostered-physician-before-answer-window", T_SILENT, tk(T_SILENT, "OP18"), {"event": TDEC(False, "p3", 12)}, "GUARD")
+tneg("N-PT-OP18-unsigned", T_CRIT, kTC + 2, {"att": {"physician_decision": None}}, "ATTEST")
+tneg("N-PT-OP19-close-with-unescalated-critical", T_CRIT, kTC + 1, {"event": TCLOSE("ENDED", False)}, "GUARD")
+kTCALL = tk(T_TRANSFER, "OP20")
+tneg("N-PT-OP20-by-physician", T_TRANSFER, kTCALL, {"by": "p1"}, "ACTOR")
+tneg("N-PT-OP20-silent", T_TRANSFER, kTCALL, {"event": E("OP20", None, None, None, "pt1")}, "COMM")
+tneg("N-PT-OP20-after-close", T_TRANSFER, kTCALL + 2, {"event": TCALL()}, "PRE", [{"path": "emergency.calls", "value": 2}])
+tneg("N-PT-OP19-discharged-during-active-emergency", T_TRANSFER, kTCALL + 1, {"params": {"outcome": "DISCHARGED", "goalsMet": True}}, "GUARD")
+kTR = tk(T_RESOLVED, "OP21")
+tneg("N-PT-OP21-resolve-without-reassessment", T_RESOLVED, kTR - 3, {"event": E("OP21", None, ["emergency_clearance"], None, "p1")}, "GUARD")
+tneg("N-PT-OP21-resolve-by-therapist", T_RESOLVED, kTR, {"by": "pt1"}, "ACTOR")
+tneg("N-PT-OP21-resolve-on-critical-reassessment", T_RESOLVED, kTR, {"before": {kTR - 1: {"params": {"sys": 190, "finding": "CRITICAL"}}}}, "GUARD")
+kTRF = tk(T_REFER, "OP07")
+tneg("N-PT-OP07-refer-before-examination", T_ROUTINE, 2, {"event": E("OP07", {"practitioner": "neurologist"}, None, None, "pt1")}, "GUARD")
+tneg("N-PT-OP19-discharged-after-referral-out", T_REFER, kTRF + 1, {"params": {"outcome": "DISCHARGED", "goalsMet": True}}, "GUARD")
+tneg("N-PT-OP19-referred-out-without-referral", T_ROUTINE, tk(T_ROUTINE, "OP19"), {"params": {"outcome": "REFERRED_OUT"}}, "GUARD")
+tneg("N-PT-OP19-discharged-goals-not-met", T_ROUTINE, tk(T_ROUTINE, "OP19"), {"params": {"goalsMet": False}}, "GUARD")
+tneg("N-PT-OP19-discharged-without-session", T_PWD, 2, {"params": {"outcome": "DISCHARGED", "goalsMet": True}}, "GUARD")
+tneg("N-PT-OP19-stopped-without-withdrawal-or-refusal", T_ROUTINE, tk(T_ROUTINE, "OP19"), {"params": {"outcome": "STOPPED"}}, "GUARD")
+tneg("N-PT-OP19-by-unassigned-colleague", T_ROUTINE, tk(T_ROUTINE, "OP19"), {"by": "pt2"}, "GUARD")
+kTW = tk(T_WD, "OP22")
+tneg("N-PT-OP22-by-absent-therapist", T_WD, kTW, {"init": {"staff.absent": ["pt2"]}}, "GUARD")
+tneg("N-PT-OP19-discharged-after-withdrawal", T_WD, kTW + 1, {"params": {"outcome": "DISCHARGED", "goalsMet": True}}, "GUARD")
+PTS["scenarios"].append(("S17-ended-then-nothing", None, None, TI, [TCLOSE("ENDED", False)], [(0, {"case.status": "CLOSED"})], {"case.outcome": "ENDED"}, []))
+for op_, ev in (("OP22", E("OP22", None, None, None, "pt1")), ("OP23", E("OP23", {"proxyPersonId": "px1"}, None, None, "pt1")),
+                ("OP27", E("OP27", None, None, None, "pt1")), ("OP29", E("OP29", {"to": "pt2"}, None, None, "rm1")), ("OP01", OPEN_EP()),
+                ("OP16", E("OP16", {"activity": "RESEARCH"}, None, None, "pt1"))):
+    PTS["negatives"].append((f"N-PT-{op_}-after-close", "S17-ended-then-nothing", 1, {"event": ev}, "PRE", [{"path": f"runs.{op_}", "value": 1}]))
+kTP = tk(T_PWD, "OP23")
+tneg("N-PT-OP23-proxy-is-the-patient", T_PWD, kTP, {"params": {"proxyPersonId": "pat1"}}, "GUARD")
+tneg("N-PT-OP23-proxy-is-staff", T_PWD, kTP, {"params": {"proxyPersonId": "pta1"}}, "GUARD")
+tneg("N-PT-OP23-proxy-not-named", T_PWD, kTP, {"event": E("OP23", None, None, None, "pt1")}, "PARAM")
+kTPC = tk(T_CAP, "OP24")
+tneg("N-PT-OP24-check-after-proxy-withdrawal", T_PWD, kTP + 1, {"event": E("OP24", {"proxyId": "px1", "authority": "VERIFIED"}, ["proxy_authority_note"], None, "p3")}, "GUARD")
+tneg("N-PT-OP24-physician-names-self-as-proxy", T_CAP, kTPC, {"params": {"proxyId": "p3"}}, "GUARD")
+tneg("N-PT-OP24-check-by-the-proxy", T_CAP, kTPC, {"by": "px1", "att": {"proxy_authority_note": {"by": "px1"}}}, "ACTOR")
+tneg("N-PT-OP24-unsigned", T_CAP, kTPC, {"att": {"proxy_authority_note": None}}, "ATTEST")
+tneg("N-PT-OP25-capacity-after-withdrawal", T_WD, kTW + 1, {"event": E("OP25", {"basis": "LACKS_CAPACITY"}, ["capacity_note"], None, "p1")}, "GUARD")
+PTS["scenarios"].append(("S20-withdrawal-before-episode-opens-stopped", None, None, TI, timed([E("OP22", None, None, None, "pt1"), TCLOSE("STOPPED", False)]),
+                         [(0, {"consent.withdrawn": True})], {"case.status": "CLOSED", "case.outcome": "STOPPED"}, []))
+tneg("N-PT-OP01-open-after-withdrawal", "S20-withdrawal-before-episode-opens-stopped", 1, {"event": OPEN_EP()}, "GUARD")
+tneg("N-PT-OP23-proxy-withdrawal-after-withdrawal", T_PWD, kTP + 1, {"event": E("OP23", {"proxyPersonId": "px2"}, None, None, "pt2")}, "GUARD")
+kTK = tk(T_CAP, "OP25")
+tneg("N-PT-OP25-by-therapist", T_CAP, kTK, {"by": "pt1"}, "ACTOR")
+tneg("N-PT-OP25-downgrade", T_CAP, kTK + 1, {"event": E("OP25", {"basis": "CANNOT_SIGN"}, ["capacity_note"], None, "p1")}, "GUARD")
+tneg("N-PT-OP25-unsigned", T_CAP, kTK, {"att": {"capacity_note": None}}, "ATTEST")
+tneg("N-PT-OP04-own-consent-after-lacks-capacity", T_CAP, tk(T_CAP, "OP05"), {"event": E("OP04", None, ["patient_consent"], None, "pat1")}, "GUARD")
+tneg("N-PT-OP05-proxy-consent-without-lacks-capacity", T_CAP, kTK, {"event": E("OP05", None, ["proxy_consent"], None, "px1")}, "GUARD")
+tneg("N-PT-OP05-another-proxy-signs", T_CAP, tk(T_CAP, "OP05"), {"by": "px2", "att": {"proxy_consent": {"by": "px2"}}}, "GUARD")
+kTN = tk(T_REFUSE, "OP27c")
+tneg("N-PT-OP27c-renewal-by-therapist", T_REFUSE, kTN, {"by": "pt1"}, "ACTOR")
+tneg("N-PT-OP27c-signature-for-another-class", T_REFUSE, kTN,
+     {"att": {"renewal_consent": {"bind": {"case.id": "EP-7001", "case.patientId": TID, "refusal.EXAM.no": 1}}}}, "ATTEST")
+tneg("N-PT-OP27c-renewal-by-another-patient", T_REFUSE, kTN, {"by": "pat9", "att": {"renewal_consent": {"by": "pat9"}}}, "GUARD")
+tneg("N-PT-OP27-refused-while-standing", T_REFUSE, 1, {"event": E("OP27", None, None, None, "pt2")}, "GUARD")
+for C in PT_CLASSES:
+    tneg(f"N-PT-{PT_IDS['renew'][C]}-renewal-with-nothing-refused", T_ROUTINE, 1, {"event": E(PT_IDS["renew"][C], None, ["renewal_consent"], None, "pat1")}, "GUARD")
+    if C != "TREATMENT":
+        tneg(f"N-PT-{PT_IDS['refuse'][C]}-by-absent-therapist", T_STOP, 1,
+             {"event": E(PT_IDS["refuse"][C], None, None, None, "pt2"), "init": {"staff.absent": ["pt2"]}}, "GUARD")
+tneg("N-PT-OP27-by-absent-therapist", T_STOP, 1, {"event": E("OP27", None, None, None, "pt2"), "init": {"staff.absent": ["pt2"]}}, "GUARD")
+kTH = tk(T_HAND, "OP29")
+tneg("N-PT-OP29-to-absent-therapist", T_HAND, kTH, {"init": {"staff.absent": ["pt2"]}}, "GUARD")
+tneg("N-PT-OP29-to-unrostered-person", T_HAND, kTH, {"params": {"to": "pta1"}}, "GUARD")
+tneg("N-PT-OP29-to-current-assignee", T_HAND, kTH, {"params": {"to": "pt1"}}, "GUARD")
+tneg("N-PT-OP29-by-therapist", T_HAND, kTH, {"by": "pt1"}, "ACTOR")
+tneg("N-PT-OP06-old-assignee-after-handover", T_HAND, kTH + 3, {"by": "pt1", "att": {"exam_record": {"by": "pt1"}}}, "GUARD")
+tneg("N-PT-OP15-supervises-self", T_ROUTINE, tk(T_ROUTINE, "OP15"), {"params": {"assistant": "pt1"}}, "GUARD")
+tneg("N-PT-OP15-unrostered-assistant", T_ROUTINE, tk(T_ROUTINE, "OP15"), {"params": {"assistant": "pta9"}}, "GUARD")
+tneg("N-PT-OP16-same-activity-twice", T_ROUTINE, tk(T_ROUTINE, "OP16") + 1, {"event": E("OP16", {"activity": "COMMUNITY_EDUCATION"}, None, None, "pt1")}, "GUARD")
+tneg("N-PT-OP14-no-agreement-to-share", T_ROUTINE, tk(T_ROUTINE, "OP14"), {"init": {"patient.shareConsent": False}}, "GUARD")
+tneg("N-PT-OP13-chart-of-another-patient", T_ROUTINE, tk(T_ROUTINE, "OP13"), {"init": {"chart.patientId": "P-4004"}}, "GUARD")
+tneg("N-PT-OP08-plan-after-referral-out", T_REFER, tk(T_REFER, "OP07") + 1, {"event": PLAN()}, "REPEAT")
+tneg("N-PT-OP08-plan-before-examination", T_ROUTINE, 2, {"event": PLAN()}, "GUARD")
+tneg("N-PT-OP11-to-a-stranger", T_ROUTINE, tk(T_ROUTINE, "OP11"), {"event": E("OP11", None, None, ("a stranger", "progress"), "pt1")}, "COMM")
+tneg("N-PT-OP12-to-a-stranger", T_ROUTINE, tk(T_ROUTINE, "OP12"), {"event": E("OP12", None, None, ("a stranger", "exercises"), "pt1")}, "COMM")
+
+PTS["knownLimitations"] = [
+ {"id": "KL-SEEDED-STATE", "severity": "minor", "description": "Scenarios start from a declared initial state; facts placed there (the referral, the chart, the safe limits, the rosters, the attendance feed staff.absent, the patient's agreement to share) are trusted as the record of the system they come from. Workflow facts this job produces are refused at episode open (OP01) when carried in."},
+ {"id": "KL-D114-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task and the safety and consent rules are modelled; depth (dosage of exercise, outcome scales, re-evaluation dates, assistant-delegated sessions, device safety checks) is added where review asks."},
+ {"id": "KL-D114-PT-EMERGENCY", "severity": "minor", "description": "OP20 (call emergency services) is open to any physical therapist, assigned or not, rostered or not, present or not, in every status except CLOSED (an absent status counts as open), with no attestation, approval, qualification, timer or set-up field; repeatable, every caller and time logged. It opens an active emergency: treatment sessions and devices are refused until a rostered physician resolves it (OP21) after a measurement taken since the last call is inside the limits; measurement stays open. An episode with an active emergency closes only as TRANSFERRED."},
+ {"id": "KL-D114-PT-CRITICAL", "severity": "minor", "description": "A measurement outside the safe limits stops treatment and devices in the same step. It must be escalated to the physician (OP17, once per report number) before the next measurement or closure. Only a physician's continue decision on that report number (OP18) lets care go on, and each session needs a fresh measurement since the last session (vitals.usedNo), so no decision carries to a later session. One decision per report number."},
+ {"id": "KL-D114-PT-SCOPE-LAW", "severity": "moderate", "boundary": "LAW", "description": "Registration of physiotherapists in Trinidad and Tobago, whether direct access without a physician's referral is allowed, and which findings must be referred are set by law, not confirmed from primary text. The model requires a referral for this patient at episode open and refers out (OP07) in the one working status, stopping hands-on treatment and devices for the rest of the episode; a resumed episode needs a new referral."},
+ {"id": "KL-D114-PT-CONSENT-LAW", "severity": "moderate", "boundary": "LAW", "description": "Informed consent (what risks must be explained, OP02), who may consent or withdraw for a patient (attorney, guardian, next of kin), how a capable patient who cannot write consents (CANNOT_SIGN: own signature by mark) and when a person lacks capacity are set by law. The model asks consent for each hands-on step (OP03, only after the explanation) and takes the patient's own signature (OP04) or, only after a physician recorded LACKS_CAPACITY (OP25), a physician-verified attorney's or guardian's (OP05). The route only moves up; regaining capacity is reassessed on a new episode. Any withdrawal (own OP22, or a named proxy's OP23) stops care for the rest of the episode. A proxy cannot lift the patient's own refusal. Best-interest treatment without a proxy is not modelled."},
+ {"id": "KL-D114-PT-STAFFING", "severity": "minor", "description": "Absence comes from the attendance feed (staff.absent, a set-up input): an absent person cannot act and is never assigned (episode open OP01, hand-over OP29). The therapist who opens the episode becomes the assignee; when the assignee is absent, missing or not rostered any rostered present colleague may act, and a manager hands the episode over (OP29). Physician decisions fall back to any rostered physician when the case physician is absent or silent past setup.answerMinutes. Closure needs no physician, manager or patient step. Supervision (OP15) records the assistant or student supervised; their own acts are outside this record."},
+ {"id": "KL-D114-PT-PRIVACY-LAW", "severity": "minor", "boundary": "LAW", "description": "Referral to community resources (OP14) shares health information; the model requires the patient's agreement to share recorded at intake (patient.shareConsent) and does not model exceptions the law may allow."},
+]
+PTS["lintWaivers"] = []
+
+SPECS = [MAS, PTS]
+
+if __name__ == "__main__":
+    D, OUT = sys.argv[1], sys.argv[2]
+    for s in SPECS:
+        assert len(s["ops"]) <= 40, (s["code"], len(s["ops"]))
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # the real build time (D11/D12 gate)
+    print(write_batch(D, BATCH, SPECS, OUT, ts), ts, {s["code"]: len(s["ops"]) for s in SPECS})
