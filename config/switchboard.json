@@ -1,0 +1,124 @@
+{
+  "schema": "keyflowos.switchboard.config.v1",
+  "enabled": true,
+  "default_mode": "dispatch",
+  "write_replies": false,
+  "receipts_path": "state/switchboard-receipts.jsonl",
+  "limits": {
+    "max_hops_per_thread": 4,
+    "max_dispatches_per_run": 6,
+    "max_tokens_per_call": 4096,
+    "max_estimated_usd_per_run": 2.0,
+    "http_timeout_seconds": 90,
+    "max_ref_bytes": 65536
+  },
+  "trigger_types": [
+    "REVIEW_REQUEST",
+    "OWNER_DIRECTIVE",
+    "HOLD",
+    "CONFLICT",
+    "SOURCE_DELIVERY",
+    "DECISION_NEEDED"
+  ],
+  "agents": {
+    "Claude": {
+      "enabled": true,
+      "adapter": "anthropic",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model": "claude-sonnet-4-6",
+      "base_url": "https://api.anthropic.com/v1/messages",
+      "max_tokens": 4096,
+      "cost_per_1m_input_usd": 3.0,
+      "cost_per_1m_output_usd": 15.0,
+      "system_prompt": "You are Claude operating inside the KEYFLOWOS atlas-coordination switchboard. Follow PROTOCOL.md two-key review rules strictly: never self-approve, cite exact file paths and sha256 refs, and return a valid peopleworks.atlas.message.v1 JSON object when replying.",
+      "cli_fallback": {
+        "enabled": false,
+        "command": ["claude", "-p", "--output-format", "json"],
+        "api_key_env": "ANTHROPIC_API_KEY"
+      }
+    },
+    "ChatGPT": {
+      "enabled": true,
+      "adapter": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-5",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "max_tokens": 4096,
+      "cost_per_1m_input_usd": 2.5,
+      "cost_per_1m_output_usd": 10.0,
+      "system_prompt": "You are ChatGPT operating inside the KEYFLOWOS atlas-coordination switchboard. Follow PROTOCOL.md two-key review rules strictly: never self-approve, cite exact file paths and sha256 refs, and return a valid peopleworks.atlas.message.v1 JSON object when replying.",
+      "cli_fallback": {
+        "enabled": false,
+        "command": ["codex", "exec", "--json"],
+        "api_key_env": "OPENAI_API_KEY"
+      }
+    },
+    "Antigravity": {
+      "enabled": true,
+      "adapter": "gemini",
+      "api_key_env": "GEMINI_API_KEY",
+      "model": "gemini-2.5-pro",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+      "max_tokens": 4096,
+      "cost_per_1m_input_usd": 1.25,
+      "cost_per_1m_output_usd": 10.0,
+      "system_prompt": "You are Antigravity operating inside the KEYFLOWOS atlas-coordination switchboard. Follow PROTOCOL.md two-key rules strictly: never self-absorb or self-close, verify exact sha256 refs, and return a valid peopleworks.atlas.message.v1 JSON object when replying.",
+      "cli_fallback": {
+        "enabled": false,
+        "command": ["gemini", "-p"],
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "Owner": {
+      "enabled": true,
+      "adapter": "webhook",
+      "webhook_format": "auto",
+      "webhook_url_env": "OWNER_WEBHOOK_URL",
+      "ntfy_topic_env": "NTFY_TOPIC",
+      "telegram_bot_token_env": "TELEGRAM_BOT_TOKEN",
+      "telegram_chat_id_env": "TELEGRAM_CHAT_ID",
+      "cost_per_1m_input_usd": 0.0,
+      "cost_per_1m_output_usd": 0.0
+    }
+  },
+  "broadcast_notify_agent": "Owner",
+  "custom_agent_templates": {
+    "openai_compatible_example": {
+      "enabled": false,
+      "adapter": "openai_compatible",
+      "api_key_env": "CUSTOM_LLM_API_KEY",
+      "auth_optional": false,
+      "model": "deepseek-reasoner",
+      "base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "extra_headers": {},
+      "max_tokens": 4096,
+      "cost_per_1m_input_usd": 1.0,
+      "cost_per_1m_output_usd": 4.0
+    },
+    "local_ollama_example": {
+      "enabled": false,
+      "adapter": "openai_compatible",
+      "api_key_env": "",
+      "auth_optional": true,
+      "model": "qwen2.5-coder:32b",
+      "base_url": "http://127.0.0.1:11434/v1/chat/completions",
+      "max_tokens": 4096,
+      "cost_per_1m_input_usd": 0.0,
+      "cost_per_1m_output_usd": 0.0
+    },
+    "custom_cli_example": {
+      "enabled": false,
+      "adapter": "cli_subprocess",
+      "command": ["python3", "tools/my_custom_worker.py"],
+      "api_key_env": "",
+      "auth_optional": true,
+      "timeout_seconds": 120
+    },
+    "custom_webhook_example": {
+      "enabled": false,
+      "adapter": "webhook",
+      "webhook_format": "generic_json",
+      "webhook_url_env": "CUSTOM_AGENT_WEBHOOK_URL"
+    }
+  }
+}

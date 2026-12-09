@@ -1,0 +1,130 @@
+name: agent-switchboard
+
+on:
+  push:
+    branches: [atlas-coordination]
+    paths:
+      - "messages/MSG-*.json"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Switchboard mode (dispatch | notify | plan)"
+        required: true
+        default: "dispatch"
+        type: choice
+        options:
+          - dispatch
+          - notify
+          - plan
+      target_agent:
+        description: "Optional single agent to ping (e.g. Claude, ChatGPT, Antigravity, Owner)"
+        required: false
+        default: ""
+      message_id:
+        description: "Optional existing messageId from messages/ (e.g. MSG-Antigravity-...)"
+        required: false
+        default: ""
+      ping_text:
+        description: "Optional direct ping prompt when target_agent is set without message_id"
+        required: false
+        default: ""
+      write_reply:
+        description: "Commit schema-validated agent replies back to messages/ (requires API keys)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-switchboard
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    # Skip bot-authored switchboard receipt commits to prevent self-triggering loops
+    if: "!startsWith(github.event.head_commit.message, 'switchboard(reply):')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install jsonschema==4.26.0
+
+      - name: Check switchboard config & adapter readiness
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_LLM_API_KEY: ${{ secrets.CUSTOM_LLM_API_KEY }}
+          OWNER_WEBHOOK_URL: ${{ secrets.OWNER_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CUSTOM_AGENT_WEBHOOK_URL: ${{ secrets.CUSTOM_AGENT_WEBHOOK_URL }}
+          SWITCHBOARD_DISABLED: ${{ vars.SWITCHBOARD_DISABLED }}
+        run: python3 tools/switchboard.py --check-config
+
+      - name: Route messages / instant ping
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_LLM_API_KEY: ${{ secrets.CUSTOM_LLM_API_KEY }}
+          OWNER_WEBHOOK_URL: ${{ secrets.OWNER_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CUSTOM_AGENT_WEBHOOK_URL: ${{ secrets.CUSTOM_AGENT_WEBHOOK_URL }}
+          SWITCHBOARD_DISABLED: ${{ vars.SWITCHBOARD_DISABLED }}
+        run: |
+          ARGS=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ARGS+=(--mode "${{ inputs.mode }}")
+            if [ -n "${{ inputs.message_id }}" ]; then
+              ARGS+=(--message-id "${{ inputs.message_id }}")
+              if [ -n "${{ inputs.target_agent }}" ]; then
+                ARGS+=(--target "${{ inputs.target_agent }}")
+              fi
+            elif [ -n "${{ inputs.target_agent }}" ]; then
+              ARGS+=(--ping "${{ inputs.target_agent }}" --text "${{ inputs.ping_text }}")
+            fi
+            if [ "${{ inputs.write_reply }}" = "true" ]; then
+              ARGS+=(--write-reply)
+            fi
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              BEFORE="HEAD~1"
+            fi
+            ARGS+=(--since-commit "$BEFORE" --mode dispatch)
+            if [ "${{ vars.SWITCHBOARD_WRITE_REPLIES }}" = "true" ]; then
+              ARGS+=(--write-reply)
+            fi
+          fi
+          python3 tools/switchboard.py "${ARGS[@]}"
+
+      - name: Commit validated replies & dispatch receipts (if any)
+        run: |
+          if [ -n "$(git status --porcelain messages/ state/switchboard-receipts.jsonl 2>/dev/null)" ]; then
+            # Validate all message JSONs before committing
+            shopt -s nullglob
+            files=(messages/*.json)
+            if [ ${#files[@]} -gt 0 ]; then python3 tools/check_message.py "${files[@]}"; fi
+            git config user.name "keyflowos-switchboard[bot]"
+            git config user.email "switchboard@users.noreply.github.com"
+            git add messages/ state/switchboard-receipts.jsonl 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -m "switchboard(reply): record dispatched replies & receipts"
+              git pull --rebase origin atlas-coordination
+              git push origin atlas-coordination
+            fi
+          else
+            echo "No replies or receipts to commit (agents deferred or dry-run)."
+          fi

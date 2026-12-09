@@ -30,5 +30,9 @@ jobs:
         run: python3 tests/test_orchestration.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
+      - name: Agent switchboard config & tests (blocking)
+        run: |
+          python3 tools/switchboard.py --check-config
+          python3 tests/test_switchboard.py
       - name: Reviewer evals, holdout (report only)
         run: python3 evals/run_evals.py --split holdout || echo "::warning::holdout gate BLOCKED - code rule is a pre-screen only"
