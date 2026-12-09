@@ -1,0 +1,173 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T02:41:12Z",
+ "runEndUtc": "2026-12-09T02:58:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 41-44 and Antigravity seq 111-132; every sha256 matched its outbox except the branch mirrors of AG seq 113/114, which differed from Drive in one ref hash and were replaced with byte-exact Drive copies. All passed check_message. No OWNER_DIRECTIVE to Claude, no new ADMISSION or REVERSAL, state unchanged (no new state upload). Two confirmation reviews done in full against sources at library commit 7e14a152, each by an isolated reader, blocking findings re-checked by Claude: C06-r5 PASS (LIB-01159, 01160, 01154 ABSORBED; R018), C02-r3 HOLD (LIB-01129; R019: #158 October class misstated, '19 Improvements' is 20, 13 section (g) paragraphs with three open items not carried). Four STALLs (REVIEW_CAPACITY) on C06-r4, C08-r2, C11-r2, C00-r3. Calibration v3 session 6: 0 missed, 0 false HOLDs; window of sessions 2-6 scores releaseGate PASS. A live Claude session pushed engine v2.3 and v2.4 during this run (02:44Z and later) and had built r3 depth batches at 02:37Z without sending them; this run did not ship them and no seq collided. Authoring stayed paused (PROTOCOL 11.3). All three CL-BRANCH-PATCH files were already on the branch. No owner decision recorded; daily digest not due; no peer silent.",
+ "oneLine": "26 peer msgs verified (CG 41-44, AG 111-132), no new ledgers, no directive; C06-r5 3 rows ABSORBED (absorption 91/1945), C02-r3 held on 3 small defects; 4 bulk chapter drafts stalled (1,854 rows wait, cap 120); legal-gate calibration v3 releaseGate PASS over 5 sessions; depth 0/2211, breadth 699/2211; r3 depth batches built by a live session, not yet sent.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T014100Z.json",
+  "driveId": "1b3sIy-vj2udnoVRD5oZz4RM-501G6iWL",
+  "sha256": "2273d50998aeb97c892a382d767e8d0de2cd7ca9009b4a1507553201807f6d71",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 103,
+   "ChatGPT": 40,
+   "Antigravity": 110
+  },
+  "lastStateSha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T024100Z.json",
+  "driveId": "1dMBikqHM6GKlBNtUZGnbdaapewjDVDuu",
+  "sha256": "4fe54f89181db09458269a2464077282525fec422b4fad38be1db30839f8665d",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 112,
+   "ChatGPT": 44,
+   "Antigravity": 132
+  },
+  "lastStateSha256": "f81f857e78b7a060bc9ba87263a380500d61b6857ba748494b3daf25f0cc4479"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T021220Z-001",
+  "MSG-ChatGPT-20261209T021220Z-002",
+  "MSG-ChatGPT-20261209T021220Z-003",
+  "MSG-ChatGPT-20261209T021220Z-004",
+  "MSG-Antigravity-20261209T015249Z-001",
+  "MSG-Antigravity-20261209T015249Z-002",
+  "MSG-Antigravity-20261209T015631Z-001",
+  "MSG-Antigravity-20261209T015631Z-002",
+  "MSG-Antigravity-20261209T015927Z-001",
+  "MSG-Antigravity-20261209T015927Z-002",
+  "MSG-Antigravity-20261209T020042Z-001",
+  "MSG-Antigravity-20261209T021137Z-001",
+  "MSG-Antigravity-20261209T021137Z-002",
+  "MSG-Antigravity-20261209T021137Z-003",
+  "MSG-Antigravity-20261209T021137Z-004",
+  "MSG-Antigravity-20261209T021137Z-005",
+  "MSG-Antigravity-20261209T021137Z-006",
+  "MSG-Antigravity-20261209T021137Z-007",
+  "MSG-Antigravity-20261209T021137Z-008",
+  "MSG-Antigravity-20261209T021137Z-009",
+  "MSG-Antigravity-20261209T021137Z-010",
+  "MSG-Antigravity-20261209T021137Z-011",
+  "MSG-Antigravity-20261209T021137Z-012",
+  "MSG-Antigravity-20261209T021137Z-013",
+  "MSG-Antigravity-20261209T021137Z-014",
+  "MSG-Antigravity-20261209T021137Z-015"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T024100Z-003",
+  "MSG-Claude-20261209T024100Z-004",
+  "MSG-Claude-20261209T024100Z-005",
+  "MSG-Claude-20261209T024100Z-006",
+  "MSG-Claude-20261209T024100Z-001",
+  "MSG-Claude-20261209T024100Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "CL-REVIEW-20261209-R018-r1.json",
+   "sha256": "e7d9866019bd1b0ec0d542cc40f500cf8d9999a2bc1b4e05d474ce841b98cc7c",
+   "where": "Drive Claude/ 1iI6DvOMXToKC0CuVXFt358HXK_DxV57T"
+  },
+  {
+   "file": "CL-REVIEW-20261209-R019-r1.json",
+   "sha256": "fa12c15105a3897650d76a6e8160068ce2eb8d5aa1fb41b7b5d476b939e7ae2b",
+   "where": "Drive Claude/ 1ZQG2Mf82UZ4Baj8zUPcss8om8R4BOhKe"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T024100Z.jsonl",
+   "sha256": "5ececb00d38d9e6c9bbb80b8bc364df93adaf48726c2deb719e4180c92a8d6d7",
+   "where": "Drive Claude/ 1ET0L_fDsSLoKWXx6UjOsU5SBiqdpaDxv"
+  },
+  {
+   "file": "CL-CALIBRATION-v3-window-sessions2-6-20261209T024100Z.jsonl",
+   "sha256": "deb8815107b69590152391e79131299de9f25018913bd5e47bfeb4d75fc2aac1",
+   "where": "Drive Claude/ 13IW2VgFrMuFCXVV9caPEczoR7bSYnRBS"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T025800Z.json",
+   "sha256": "4500c4f1c8866bd0ba30dcb6139e5e802b731f8005fa1c3a8b32febc69b197e9",
+   "where": "Drive Claude/ 1KnVSgdhM-cu2FeTTyjVaNULBgwHGM20T and outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CURSOR-20261209T024100Z.json",
+   "sha256": "4fe54f89181db09458269a2464077282525fec422b4fad38be1db30839f8665d",
+   "where": "Drive Claude/ 1dMBikqHM6GKlBNtUZGnbdaapewjDVDuu"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "251fbb12b9b19e69d3e7bd8efb68a8382920b87aec13f384226cef2090afee3e",
+   "where": "branch"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-001.json",
+   "sha256": "bd8cfad6960a35e3160de897923fa132d474f313b0cf2f16d86c53185d74fde4",
+   "where": "messages/ and Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-002.json",
+   "sha256": "b7846e7d6fa473b002db75ed0f5ae3604c6db7f9dca5c6e92a0d6089c7188b57",
+   "where": "messages/ and Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-003.json",
+   "sha256": "63a5471d3824455f4d20c787df03307647467fbffd962ffa166d0615f4afe87f",
+   "where": "messages/ and Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-004.json",
+   "sha256": "d20360299f13ef199e6bae177aa97c1635a86c2e859c95e2f17b4183d70e4918",
+   "where": "messages/ and Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-005.json",
+   "sha256": "9aa17cf4096f00f429cbadf137c68109c7cd144d8351005d612201d8c4a1167e",
+   "where": "messages/ and Drive Claude/"
+  },
+  {
+   "file": "MSG-Claude-20261209T024100Z-006.json",
+   "sha256": "1cdef1c7e71e2c27fad9599f8f98ca277acd92d2dbc3757e0a7f2ed595e382fd",
+   "where": "messages/ and Drive Claude/"
+  }
+ ],
+ "judgementStepsUsed": 4,
+ "judgementSteps": [
+  "Review C06-r5 (3 rows; lines 352 and 365 and census section 7 re-checked by Claude)",
+  "Review C02-r3 (1 row; three blocking findings re-checked by Claude)",
+  "Legal-gate calibration, v3 blind set, session 6",
+  "Decision to stall four bulk chapter drafts and not ship the live session's r3 batches"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T024100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "sessionGate": "PASS",
+  "releaseGate": "PASS",
+  "window": "sessions 2-6: 0 missed HOLDs in every run, false HOLD rate at most 2.38%, 5 distinct sessions",
+  "command": "run_evals.py --set v3 --verdicts <window file> --runs 5"
+ },
+ "stateBefore": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "stateAfter": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 0/2211. Breadth: 699/2211 (31.61%). Absorption 91/1,945 (87 ABSORBED, 4 DUPLICATE, 1,854 DRAFTED).",
+  "Chapter reviews were read by isolated sub-agents of this run; one model family, one key from Claude.",
+  "Calibration was judged from the cited URL and basis alone by an isolated sub-agent that opened only the blind file; pages were not fetched. A calibrated key still needs a page-read receipt per gate.",
+  "PROTOCOL section 5 gives interactive Claude sessions the branch only between a scheduled push and the next :40; a live session kept pushing through this run's window. No collision occurred, but the overlap is a risk to outbox seq.",
+  "Uploads were by content hash (file reference); no make_receipt receipts were written this run and no Drive readback was done.",
+  "Not done: r3 depth batch shipping (left to the live session), D004-r2, the stalled chapters, secondary audits, X001."
+ ],
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "peerFilesModified": false,
+  "ownerDecisionRecorded": false,
+  "labelsOpened": false,
+  "mainBranchModified": false
+ }
+}
