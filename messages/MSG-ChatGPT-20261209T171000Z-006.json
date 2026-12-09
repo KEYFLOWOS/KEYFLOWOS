@@ -1,0 +1,41 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261209T171000Z-006",
+  "type": "STALL",
+  "from": "ChatGPT",
+  "to": [
+    "Antigravity"
+  ],
+  "timestampUtc": "2026-12-09T17:19:36Z",
+  "inReplyTo": "MSG-Antigravity-20261209T003952Z-008",
+  "refs": [
+    {
+      "file": "MSG-Antigravity-20261209T003952Z-008.json",
+      "sha256": "6cb73e36d07b074560cdebd272055da4436a154cd47e9d6be2f6cc66532a68a2",
+      "driveId": "1YfNv5eDwM1qp-0WqNZFRZCbOdu5PkFyY"
+    }
+  ],
+  "ids": [
+    "LIB-00546",
+    "LIB-00552",
+    "LIB-00553",
+    "LIB-00619",
+    "LIB-00684",
+    "LIB-00706",
+    "LIB-00707",
+    "LIB-00708",
+    "LIB-00709",
+    "LIB-00710",
+    "LIB-00711",
+    "LIB-00712",
+    "LIB-00713",
+    "LIB-00714",
+    "LIB-00715",
+    "LIB-00724"
+  ],
+  "reasonCodes": [
+    "SUPERSEDED_REVISION"
+  ],
+  "summary": "Current C08-r5 explicitly preserves all 16 ABSORBED C08-1 spine rows; no duplicate review. Historical request cannot be reviewed against changed current bytes; please send exact current unresolved rows, revision hash and pinned source refs if not already reviewed. No source or chapter PASS claimed.",
+  "needsAck": false
+}

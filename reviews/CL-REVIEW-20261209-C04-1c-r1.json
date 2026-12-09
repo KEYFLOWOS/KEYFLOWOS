@@ -1,0 +1,121 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-1c-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T003952Z-004",
+ "batch": [
+  "ABSORB-C04-1"
+ ],
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "The source was extracted with git show at the library commit and matched to its ledger sha256 and byte count (LIB-01226 cc098cf3..., 68,254 B, 400 lines). The main session read all 400 lines, with no sub-agent, against the chapter at the branch head: lines 117-135 (C04.4), 293, 294 and 296 (C04.10 items 3, 4 and 6) and the chapter ledger line 400. Every count, file name, route, line figure and model name in those lines was compared with the source. D-163 on line 296 is not in the source and was checked by search in docs/reconstruction/BUILD-MAP-001.md at the same commit (L1170). Not checked: what the same lines attribute to LIB-00716, LIB-00718, LIB-00997, LIB-01227 and LIB-01229, and anything against the code itself.",
+ "verdict": "PASS",
+ "counts": {
+  "rows": 1,
+  "PASS": 1,
+  "HOLD": 0
+ },
+ "rows": [
+  {
+   "libId": "LIB-01226",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 400,
+   "supported": "Footprint on chapter line 122: 70,434 lines, 143 non-spec files split 114/19/6/4 (src L3, L75), 3 controllers, 125 providers, 109 exports (L228), 106 spec files of 20,008 lines and 26 unnamed classes of 17,916 lines, 25%, including the connector and the audit controller (L378, L388-390). Path 1 on line 124: the 14-step pipeline behind POST /api/v1/cortex/chat, the forwarding shell with 18 unused injections, STEP_1 to STEP_13_14, about 25 optional collaborators, no web caller for chat or chat/stream and reach only through execute (L9, L15, L28-31, L82-83, L350). Path 2 on line 125: the 11-step pipeline over eight layers of about 11,000 lines, each layer named as in L84 and L109-117, and conscious/stream as the path the web calls (L15, L36). Line 126: 18 adapters behind the connector, the 2,458-line capability registry without a spec, five organ adapters by name plus the two safe-database wrappers, risk tiers and ToolOutcomeScore, and the six governance services (L11, L13, L144-154, L163-172, L260-266). Line 127: 16 crons as 4+4+2 and six singles, the cerebellum with no injector, no leader election, and the two buses with two bridges (L17, L19, L56-64, L370). Line 128: the twelve exclusive models in source order with the two dormant ones (L281-283). Defect leads 1 to 6 on lines 131-136: 11 of 92 routes with the same eleven paths and about 60 routes over about 12,000 lines without a caller (L374); the audit controller that reads a path parameter its route never defines, on four handlers, reached from the compliance page (L309-325); flows/:id shadowing flows/templates and flows/nodes (L329); the unused KeyActivityFeed that polls a missing route and renders mock data (L333-342); no socket.io-client in the repository (L346); the vm sandbox with host intrinsics, the 17-entry denylist and the python3 spawn, with no web caller (L297, L360); reflection and intuition results kept only in process memory (L364); the two TODO rollbacks at compensation lines 275 and 287 (L366); keystore: undefined (L356); 41 unused injections (L350). C04.10 item 3 as far as this source goes (conscious/stream called, chat not; L15, L394), the two LIB-01226 defects named in item 4, and the 16 crons without leader election in item 6 (L370, L399).",
+   "fidelityNote": "C04.4 reports the system map as the source does: what is built, what a browser can reach, and what fails. No count, route, file or model name in the section disagrees with the source except the line figure in finding 1, which is a correct sum carrying the wrong label.",
+   "boundariesNote": "The section keeps the map's standing as unverified leads tagged HISTORICAL and OPEN, never PROVEN, and says so on line 119. The two security leads are carried at the source's own level; the chapter does not add an exploit string, and it leaves out the source's escape example. Nothing is claimed against the running code.",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      134
+     ],
+     "code": "WRONG_LABEL",
+     "chapterText": "`/key-cortex` Socket.IO gateway (955 lines) has zero client",
+     "sourceText": "Src L346: key-cortex.gateway.ts is 526 lines; 955 is the sum of the gateway (526), key-cortex-realtime.service.ts (293) and key-cortex-ws-auth.service.ts (136), which the source calls 'the entire v5 WebSocket layer'.",
+     "fix": "Write 'WebSocket layer (955 lines: gateway 526, realtime 293, ws-auth 136)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      296
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "(mitigated in v1 only by `D-163` / narrow kill switches in `C09.1`)",
+     "sourceText": "Neither LIB-01226 nor LIB-01227 mentions D-163; LIB-01226 L370 says only that there is 'no DISABLE_SCHEDULERS guard in this slice'. The ruling is real (BUILD-MAP-001.md L1170: background jobs that call the model for every business are turned off with narrow switches).",
+     "fix": "Cite the BUILD-MAP library id beside D-163."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      135,
+      50
+     ],
+     "code": "UNRECONCILED",
+     "chapterText": "Unsecured JS/Python sandbox: `KeyCortexSandboxService` (`POST /api/v1/cortex/sandbox/execute`, no web caller)",
+     "sourceText": "Src L44 and L360: the sandbox routes are live behind member auth. C04.1 line 50 (from LIB-01086) lists KEY-SEC-3 as 'Unreachable dead sandbox code in tree (delete)'. The two leads describe the sandbox differently and the chapter does not say whether they are the same code.",
+     "fix": "Add one line under C04.10 item 4 naming the two descriptions as an open question for the code check."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      124
+     ],
+     "code": "SOURCE_TENSION",
+     "chapterText": "web reaches it only via `POST /execute`",
+     "sourceText": "Src L15 says the main pipeline 'is reached only via execute'; src L31 describes execute as 'NL command -> connector execution'. The chapter follows L15; the source does not show execute entering the 14-step pipeline.",
+     "fix": "None needed for fidelity; mark it for the code check."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      127
+     ],
+     "code": "IMPRECISE",
+     "chapterText": "Proactive engine (`4` crons using `KeyCortexCircadianService` timezone gating ...)",
+     "sourceText": "Src L17 and L56: three of the four crons are hourly and use the circadian service; the fourth is the 15-minute signal monitor.",
+     "fix": "'4 crons, 3 of them timezone-gated'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      117,
+      136
+     ],
+     "code": "OMISSION",
+     "chapterText": "C04.4 as a whole",
+     "sourceText": "Not carried: voice and document services call the OpenAI SDK directly, outside ModelGatewayService (L293-295); the 19 @OnEvent handlers and the 10 realtime forwarders that emit into a room with no members (L66, L346); stub-detection.guard.spec.ts does not scan adapters/ (L384); TrustExplanationService is fixed in the query pipeline and still dead in the reasoning service (L352); two open questions, which bus is canonical and whether the sandbox should be role-gated or replaced (L397-398).",
+     "fix": "Add the direct OpenAI SDK use as a lead, since C04.5 treats the gateway as the single model door; the rest is optional."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      400
+     ],
+     "code": "LEDGER_FIELD",
+     "chapterText": "| `LIB-01226` | ... | `C04.4`, `C04.10` |",
+     "sourceText": "ABSORPTION-LEDGER.jsonl gives sections [\"C04.4\",\"C04.6\"] for the row. C04.6 does not cite LIB-01226; C04.10 does.",
+     "fix": "Set the ledger sections to C04.4 and C04.10. Left as written by this review."
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "claimContradictsSource": false,
+    "truthClassOverstated": false,
+    "essentialContentOmitted": false
+   }
+  }
+ ],
+ "notVerified": [
+  "Claims attributed to LIB-00716, LIB-00718, LIB-00997, LIB-01227 and LIB-01229 on chapter lines 293, 294 and 296, including the Flow chat route, 'Deep Think', 'proposals only' and COG-001.",
+  "Any statement against the code; the source is a document and the chapter tags it as unverified leads."
+ ],
+ "notes": [
+  "The chapter was reviewed at the branch head (sha c08579d3...), unchanged since the C04-1a and C04-1b reviews.",
+  "All seven findings are non-blocking by the main session's ruling. Finding 1 is a correct total under an imprecise label (the layer, not the gateway file); no other figure in the section differs from the source.",
+  "Still unreviewed in ABSORB-C04-1: LIB-01227 (66,438 B). LIB-01086 stays DRAFTED on the WRONG_ID hold of CL-REVIEW-20261209-C04-1b-r1."
+ ]
+}
