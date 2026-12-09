@@ -1,0 +1,114 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-5-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-5"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "The source was extracted with git show at the library commit and matched to its ledger sha256 (9af6984d...) and byte count (328,672). One sub-agent of this run read all 2,205 lines against chapter lines 453-465 (C06.16 item 2 and the LIB-01136 parts of item 3), checked 78 claims and recounted every table by script. The main session independently recounted the tables with its own script (852 route rows = 93 + 15 + 744 across 96 controllers; dispositions 586/59/43/23/17/14/2; summary lines 48 and 67-73) and re-read source lines 117-123, 222-226, 1281-1288 and 1743-1758 behind the two blocking findings before ruling. Not checked: the LIB-01135 half of line 463 (reviewed in CL-REVIEW-20261209-C06-4-6-r1), and anything against the code itself.",
+ "verdict": "HOLD",
+ "counts": {
+  "rows": 1,
+  "PASS": 0,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-01136",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 2205,
+   "supported": "Every table total and per-disposition count on lines 460 and 464 reproduces exactly on two independent recounts (852 = 93 + 15 + 744; 96 controllers; 586 applied, 679 combined, 59 exempt-check, 43 deferred = 40 Finance + 3 Marketplace, 23 exempt-guard, 17 exempt-ruled = 6 + 11, 14 exempt-own, 2 open; summary 437 / 167 / 158 / 53 / 13 / 683). The five commits, the review-repair IDs, the round 1-3 figures (17 listeners, 77 sender files, 59 routes), V1-71 / D-205 / D-221, SWP-CENSUS-HIDDEN (42 controllers, 346 = 341 + 5), the later sweeps, the generateInvoice defect, the four blind spots, the 14 SeoController exempt-guard rows, and owner questions Q1, Q6, Q7, Q8, Q10, Q11 and Q17 are all in the source as stated.",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      465
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "**Q2** (`CatalogController` `revenue:write` answered but unapplied due to `6` R0 cases in `job-role-tool-families.spec.ts`)",
+     "sourceText": "L121-123 does say 'Answered by default (SWEEP-P0-FOLLOWUP): revenue write. Not applied: gating the four product writes changes six required Release 0 cases ...', but the same source's controller census shows the four product writes applied: L1282 bulkUpdateProducts, L1283 createProduct, L1285 deleteProduct, L1287 updateProduct, each 'applied | revenue:write (P87 SWP-CENSUS-V1-A)'. CatalogController has 8 applied rows and none open.",
+     "fix": "Do not list Q2 as unapplied. Suggested: 'Q2 answered revenue:write; the question note still reads not applied, but the census rows show the four product writes applied at revenue:write by P87 SWP-CENSUS-V1-A (stale note inside LIB-01136)'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      465
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "**Q18** (Drive file routes open to all members per D-99 allowing `revenue:none` read/trash of invoice PDFs)",
+     "sourceText": "L222-226 says the Drive file routes 'stay open to members by the W8 note on D-99 ... and may trash it', but the same source's census gates every Drive write: L1755 GoogleDriveController.trash 'applied | operations:write (SWP-CENSUS-HIDDEN, D-152 ...)', likewise deleteFile L1746, move L1751, rename L1752, untrash L1756, updateFileContent L1757. L868: 'GETs are untouched'.",
+     "fix": "Narrow it: the Drive file GETs (list, get, content) stay membership-only, so a revenue:none member can still read an invoice PDF's metadata and HTML; rename, move, trash and delete now need operations:write under SWP-CENSUS-HIDDEN. The owner question itself is still unanswered in the source."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      463
+     ],
+     "code": "WORDING",
+     "chapterText": "(except `connectGsc`'s `assertConnectorOwner`)",
+     "sourceText": "L507, L559-560 and L733 put both GA4 and Search Console credential writes behind assertConnectorOwner (D-94); only the connectGsc row (L2043) names the check in its reason.",
+     "fix": "The exception is probably wider than connectGsc alone (at least connectGa4). Not verified against code."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      456
+     ],
+     "code": "WORDING",
+     "chapterText": "Rounds 1-3 ... CLASS B (... BYOK owner-only, `mergeConnectorMetadata` row locks, 13-shape ... `CW3-3`, bank connections `settings:admin` ...)",
+     "sourceText": "L744 '## SWEEP-P0-FOLLOWUP (round 3 rechecks; ...)' holds CW3-2 and CW3-3 (L780-801), the BYOK ruling (L203, L819) and the bank connections (L179). L783: the row lock is in ConnectorFormMappingService.updateFormMappings; L786: mergeConnectorMetadata 'merge only their own keys'.",
+     "fix": "Attribute these four to SWEEP-P0-FOLLOWUP, and say 'form mappings written under the row lock; mergeConnectorMetadata merges own keys only'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      455
+     ],
+     "code": "WORDING",
+     "chapterText": "gated `93` write routes (`## Applied`)",
+     "sourceText": "L73: '101 write routes and one credential-binding GET'; ## Applied holds 92 write-verb rows and 1 GET (L363 MicrosoftOAuthController.buildAuthUrl).",
+     "fix": "'gated 93 routes (92 writes and the Outlook consent-start GET)'."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      453
+     ],
+     "code": "WORDING",
+     "chapterText": "`CEN-01..12e`",
+     "sourceText": "The source names only CEN-09 to CEN-12e (no CEN-01..08, no CEN-12c); L658 'all 18 CEN cases green'.",
+     "fix": "'CEN-09..CEN-12e named', or note that the lower bound is not in LIB-01136."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      464
+     ],
+     "code": "WORDING",
+     "chapterText": "stale by `10` after `V1-AR-ACCESS-1`",
+     "sourceText": "Ten FinanceController rows read 'applied | revenue:write (V1-AR-ACCESS-1, D-373 ...): ... was membership only'; the source does not say they were counted as deferred.",
+     "fix": "Mark the causal link as the chapter's inference ('consistent with the 10 V1-AR-ACCESS-1 rows')."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      456
+     ],
+     "code": "WORDING",
+     "chapterText": "across `17` `@OnEvent` webhook listeners",
+     "sourceText": "L565-568 and L641 say 17 but list 16 event names.",
+     "fix": "No change needed; the chapter repeats the source's figure."
+    }
+   ]
+  }
+ ],
+ "ruling": "Both blocking findings were raised by the sub-agent and upheld by the main session after re-reading the cited lines. In each, line 465 repeats an owner-question note that the same source's later census rows supersede, so the chapter reports as open something the source records as gated. All six other findings are wording and do not block.",
+ "ledgerEffect": "None. LIB-01136 stays DRAFTED. Absorption unchanged at 595/1,945."
+}
