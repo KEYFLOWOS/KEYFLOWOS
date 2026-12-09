@@ -1,0 +1,286 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C06-14-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T015249Z-002",
+ "batch": [
+  "ABSORB-C06-14"
+ ],
+ "chapter": "C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r5",
+ "chapterSha256": "a3250035cbf306054daf084dde1f10431a29d6a4f67ab2b0e7048dc0bd70cebc",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "method": "Each source was extracted with git show at the library commit and matched to its ledger sha256 and byte count. Three sub-agents of this run read the eight files in full against chapter lines 89-96, 532, 533, 536, 542, 545, 546, 547. The main session re-read only the two disputed passages (LIB-01193 L373 and L594-600; LIB-01195 L24-26) and ruled on them; PASS rows rest on the sub-agents' reads. Findings are trimmed to the most material; merge status on main was not checked.",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 8,
+  "PASS": 6,
+  "HOLD": 2
+ },
+ "rows": [
+  {
+   "libId": "LIB-01193",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 824,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      532
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "`3` under-budget `30s < 60s` race tests (`raceBudget`)",
+     "sourceText": "L373: 'Two race cases have 30 s while their waits can take 60 s. ... A second instance, in a suite not bound by Release 0, is a loop of five trials' / L594-600: 'sets `testTimeout: 30_000` ... Worst case: 20 + 20 + 20 = 60 s against 30 s. - A second instance: `blueprint-concurrent-seed.integration.test.ts` BCS-01 runs five trials in one case (`TRIALS = 5`, `:73`). Each trial has a 15 s barrier and a 15 s `maxWait` (`:74-75`), under `testTimeout: 60_000`'",
+     "fix": "`3` under-budget race cases (`2` R0 `onboarding-manual-complete` cases at `30s < 60s`, plus BCS-01: `5` trials under a `60s` timeout) (`raceBudget`). Main session re-read L373 and L594-600: only two cases are 30s against 60s."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      532
+     ],
+     "code": "WORDING",
+     "chapterText": "Raises blocking `OQ-R0-RACE-BARRIER-MECHANICS` (`33`-case bound R0 suite)",
+     "sourceText": "L373: 'The Release 0 part needs owner question `OQ-R0-RACE-BARRIER-MECHANICS`' / L792-793: '**Default until ruled: restrictive.** The file stays untouched'",
+     "fix": "Raises owner question `OQ-R0-RACE-BARRIER-MECHANICS`, which gates only the edit to the `33`-case bound R0 suite; the source does not call it blocking."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      532
+     ],
+     "code": "WORDING",
+     "chapterText": "Pass 1 `dd6fdb05a` & Pass 2 `2d7cfa95`, both 2nd reader ACCEPT",
+     "sourceText": "L336: 'Verdict: **REVISE** (small), 2026-12-02.' / L352: 'Final verdict: ACCEPT.' / L804: 'Verdict: **REVISE**, 2026-12-04.' / L821: 'Second delta (reader ACCEPT)'",
+     "fix": "both 2nd reader REVISE, applied, then ACCEPT on delta check"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      532
+     ],
+     "code": "WORDING",
+     "chapterText": "`4+1` caught transaction errors (`25P02`/silent commit -> `withSavepoint`)",
+     "sourceText": "L753: 'on main: 4 sites by AST, 1 more by reading' / L519-522: 'applies (2) through one helper, `withSavepoint(tx, name, fn)`, to `awardSetupMilestone` and to auto-configure's `inferFromOnboarding` call'",
+     "fix": "Optional: `withSavepoint` covers 2 of the 5 sites; write '-> `withSavepoint` / rethrow'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01194",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 493,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      533
+     ],
+     "code": "WORDING",
+     "chapterText": "but `tmp: ^0.2.6` (`1` high) and `undici@>=7.0.0 <7.16.0` (`9` highs) override floors remain vulnerable",
+     "sourceText": "L359-360: 'two override floors sit inside live high advisories. On main the fix for two lines is held only by the lockfile.' / L370-371: 'The live audit would then turn the next CI run red, so this is not an open advisory.'",
+     "fix": "the override floors still admit vulnerable versions (resolved versions 0.2.7 / 7.30.2 are fixed, held only by the lockfile; not an open advisory)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      533
+     ],
+     "code": "WORDING",
+     "chapterText": "corrects `TENANT-NAMED-SURFACES` (`LIB-01170`)",
+     "sourceText": "(LIB-01170 does not appear in this source)",
+     "fix": "No fact wrong; the cross-reference rests on the library register, not on this file."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      533
+     ],
+     "code": "WORDING",
+     "chapterText": "`~110` open `coord/board` rows unimported",
+     "sourceText": "L267: 'About 110 open board rows ... by a text match, P323 and P378 among them; not checked one by one'",
+     "fix": "Optional: add 'by text match, not checked one by one'."
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01195",
+   "verdict": "HOLD",
+   "readInFull": true,
+   "sourceLinesRead": 378,
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      536
+     ],
+     "code": "WRONG_ID",
+     "chapterText": "`v1-modules.ts` classifies `295` FLOW tools (`114` core, `181` hidden in `28` modules)",
+     "sourceText": "L24-26: '`packages/shared/src/v1-modules.ts` names 56 hidden modules, their tables, their web routes and their KEY tools, and `v1-tool-allowlist.ts` classifies every one of the 295 FLOW tools as either v1 core (114) or a tool of exactly one hidden module (181, in 28 modules).'",
+     "fix": "`v1-tool-allowlist.ts` (over the hidden-module list in `v1-modules.ts`) classifies `295` FLOW tools (`114` core, `181` hidden in `28` modules). The sub-agent rated this non-blocking; the main session re-read L24-26 and holds it, as a wrong file name is treated like the wrong PR number in C06-13."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      536
+     ],
+     "code": "WORDING",
+     "chapterText": "`dd6fdb05a`, 2nd reader ACCEPT",
+     "sourceText": "L343: 'Verdict: **REVISE**, applied in place on 2026-12-02.' / L378: 'Final verdict: ACCEPT.'",
+     "fix": "2nd reader REVISE (13 corrections applied), final verdict ACCEPT after delta check"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      536
+     ],
+     "code": "WORDING",
+     "chapterText": "(blocking `OQ-RND-I-02` vs R0 `D-392` titles; also `OQ-RND-I-01`)",
+     "sourceText": "L301: '**OQ-RND-I-02 (owner question): the KEY action boundary under D-329.**' / L294: '**OQ-RND-I-01 (record only; decided by D-329).**'",
+     "fix": "open owner question `OQ-RND-I-02`; `OQ-RND-I-01` is record-only, decided by `D-329`"
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01196",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 182,
+   "findings": []
+  },
+  {
+   "libId": "LIB-01197",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 196,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      545
+     ],
+     "code": "WORDING",
+     "chapterText": "Deterministically reproduced CI shard 2/4 race",
+     "sourceText": "L42-43: 'Reproduced deterministically in a scratch worktree. With the probe file present, the census case fails with the CI message above.'",
+     "fix": "Reproduced deterministically in a scratch worktree with the probe file present"
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01198",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 325,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      536
+     ],
+     "code": "WORDING",
+     "chapterText": "(`10` writers, `9` must read sight)",
+     "sourceText": "L251-252: 'The census lists 10 writers today: 9 read the sight, and the quote-stale listener is exempt with its reason.'",
+     "fix": "(`10` writers: `9` read the sight, `1` quote-stale listener exempt with a reason)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      536
+     ],
+     "code": "WORDING",
+     "chapterText": "`LIB-01198` further uncovered `2` nested `aiPlan.create({ steps: { create } })` writers",
+     "sourceText": "L15-17: 'Two writers store plan steps through a **nested** relation write ... and read no sight' / L55: '`ai/planner.service.ts:187` | nested `aiPlan.create({ steps: { create } })` | `createPlan` | yes'",
+     "fix": "records `2` nested writers that read no sight (a third nested writer, `planner.service.ts:187`, already reads it)"
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01199",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 323,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      546
+     ],
+     "code": "WORDING",
+     "chapterText": "binds all `8` JS tools to archived `#80`",
+     "sourceText": "L59-61: 'The routing spec keeps R1 and R9 as the only allowed numeric #80 bindings (`LEDGER_80`, ...). R2 to R8 bind through R1, which is why the spec lists one line for eight readers.'",
+     "fix": "binds all eight JS readers and writers (R1-R8) to archived `#80`"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      546
+     ],
+     "code": "WORDING",
+     "chapterText": "while `#273` (`1,067` owner comments, `0` envelopes) has `10` edited comments (`+4` on `#80` = `14` edited total) causing `collectAuthority` to fail closed (`AUTHORITY_EDITED`)",
+     "sourceText": "L23-25: 'The fold is already fail-closed on #80 alone: four comments from the allowlisted account on #80 were edited (and ten on #273)'; L81-82: '#80 alone, #273 alone and both together all return `verified: false, code AUTHORITY_EDITED`'",
+     "fix": "4 edited allowlisted comments on `#80` and 10 on `#273` (14 total) each make `collectAuthority` fail closed (`AUTHORITY_EDITED`), on `#80` alone as well as on both together; `#273` (1,067 owner comments) holds 0 envelopes"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      546
+     ],
+     "code": "WORDING",
+     "chapterText": "(`LIB-01199`, `7ecbb2f6f`)",
+     "sourceText": "L5: 'Read from `origin/main` at `7ecbb2f6f` (the merge of PR #425) on 2026-12-03'",
+     "fix": "(`LIB-01199`, read from main at `7ecbb2f6f`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      546
+     ],
+     "code": "WORDING",
+     "chapterText": "v1 `wave/*` merges bypass machine HOLD checks",
+     "sourceText": "L315: 'Not an owner question, a follow-up candidate: v1 `wave/*` merges (D-239, D-278) check no machine HOLD.'",
+     "fix": "v1 `wave/*` merges check no machine HOLD (they never pass through these readers; follow-up candidate `FU-WAVE-MERGE-HOLD-CHECK`)"
+    }
+   ]
+  },
+  {
+   "libId": "LIB-01200",
+   "verdict": "PASS",
+   "readInFull": true,
+   "sourceLinesRead": 231,
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      547
+     ],
+     "code": "WORDING",
+     "chapterText": "(`LIB-01200`, `1e7df3915`, wave #421)",
+     "sourceText": "L4: 'Read from `origin/main` at `1e7df3915` (the merge of PR #419)'; L178: 'On `windows-latest` (wave #421, job 143984073415, at `6a131a7b3`)'",
+     "fix": "(`LIB-01200`, read from main at `1e7df3915`; implemented on wave #421)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      547
+     ],
+     "code": "WORDING",
+     "chapterText": "built `proof-supervisor.mjs` (`taskkill /T /F` / POSIX process-group kill, distinct `HARNESS` verdict, `5`-retry `removeDir`, `PMC-00..09`)",
+     "sourceText": "L121-122: '`scripts/agent-control/proof-supervisor.mjs` runs the proof shell. On Windows it ends the tree with `taskkill /T /F`'; L140-141: '`removeDir` retries `EBUSY`, `EPERM`, `ENOTEMPTY`, `EACCES`, `EMFILE` and `ENFILE` five times with doubling waits'; L152: 'new file `scripts/agent-control/tests/proof-mutation-cleanup.spec.mjs`'",
+     "fix": "built `proof-supervisor.mjs` (`taskkill /T /F` / POSIX process-group kill) and, in the runner, a distinct `HARNESS` verdict and a 5-retry `removeDir`, with tests `PMC-00..09` in `proof-mutation-cleanup.spec.mjs`"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      547
+     ],
+     "code": "WORDING",
+     "chapterText": "`[HISTORICAL]` / `[IMPLEMENTED]` / `[OPEN]`",
+     "sourceText": "L178-179: 'PMC-01, 02, 03, 06 and 08 passed and PMC-04 and 05 failed'; L197-198: 'The real proof of the Windows behaviour ... is the `windows-latest` run of these specs and of the shards.'",
+     "fix": "Keep `[IMPLEMENTED]`, but do not read it as merged or Windows-green: the source reports no final green `windows-latest` run and no merge."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-09T10:41:00Z",
+ "runEndUtc": "2026-12-09T10:53:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 57-60 and Antigravity seq 195-196; all six valid and equal to the outbox hashes. ChatGPT's third-worker audit quarantined Home Health Aides (31-1121.00, D001-r10): reversal ledger CG-REVERSAL-20261209-A010-r1 was hash-checked, appended to the manifest and replayed, so depth is 0/2211 (was 1) and breadth 699/2211 (was 700). The owner got a push notification and a DECISION_NEEDED on how the repaired D001-r11 may be sent. Chapter review of ABSORB-C06-14 (8 rows): 6 PASS now ABSORBED, 2 held on one item each. Absorption 582 to 588 of 1,945. Calibration v3: 0 missed HOLDs, 0 false HOLDs of 84. No depth work: four lanes are active and D001 is the live session's.",
+ "oneLine": "QUARANTINE: CG-A010 reversed 31-1121.00 (depth 0/2211, was 1; breadth 699/2211, was 700), owner notified + DECISION_NEEDED; 6 peer msgs verified (CG seq 57-60, AG seq 195-196); C06-14 review 6 PASS / 2 HOLD (absorption 588/1,945, was 582); calibration 0 missed, 0 false; Drive patches already on branch; 4 depth lanes active, none started.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T094100Z.json",
+  "driveId": "1WcfwaZk5ys2i7n7zHhy-tLTET1rusw9g",
+  "sha256": "73cbb4bdc4bfa5857f2d05d5690665db2676de4d2bc1bbe5a02d1438009b29c1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 158,
+   "ChatGPT": 56,
+   "Antigravity": 194
+  },
+  "lastStateSha256": "eb781507a1c77a7fa1a21c0a7685740667f9379202d58ccdca421b397ae1992d"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261209T104100Z.json",
+  "driveId": "1y8cDjb4EZSRfAIFglhi17Yni6IV37Rj-",
+  "sha256": "36a04930507242bc4650862604b4991c6270c19e7690e621efc4871a697a52c0",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 162,
+   "ChatGPT": 60,
+   "Antigravity": 196
+  },
+  "lastStateSha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261209T102010Z-001",
+  "MSG-ChatGPT-20261209T102010Z-002",
+  "MSG-ChatGPT-20261209T102010Z-003",
+  "MSG-ChatGPT-20261209T102010Z-004",
+  "MSG-Antigravity-20261209T100613Z-001",
+  "MSG-Antigravity-20261209T100613Z-002"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261209T104800Z-001",
+  "MSG-Claude-20261209T104800Z-002",
+  "MSG-Claude-20261209T104800Z-003",
+  "MSG-Claude-20261209T104800Z-004"
+ ],
+ "filesWritten": [
+  {
+   "file": "ledgers/CG-REVERSAL-20261209-A010-r1.json",
+   "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
+   "where": "branch (commit 22646b7a6), manifest entry appended"
+  },
+  {
+   "file": "state/ATLAS-STATE.json",
+   "sha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a",
+   "where": "branch (commit 22646b7a6) and Drive Claude/ 1r4XcU_JiIiNDfOQ6n0sVQq04RdJ8UQCk as CL-STATE-20261209T104800Z.json"
+  },
+  {
+   "file": "MSG-Claude-20261209T104800Z-001.json",
+   "sha256": "963ef45f6590358380f893ffe50b086689e7228d63a7ef2bf819f597d4193f88",
+   "where": "messages/ and Drive Claude/ 1eXabcJwXI0Elu-c3FbTbhtQBiC_uUT0x"
+  },
+  {
+   "file": "MSG-Claude-20261209T104800Z-002.json",
+   "sha256": "76f31c254425a90713cae86d1ab98f0e09d3e0fd392a97064325702fa01f5f4a",
+   "where": "messages/ and Drive Claude/ 1bJQP2-soHbbrCmTbgYNZz5jEI3UVTeyS"
+  },
+  {
+   "file": "MSG-Claude-20261209T104800Z-003.json",
+   "sha256": "1b32ca92027649ad80e995020663790d156c37e1655f75a33d8bdea9a82efece",
+   "where": "messages/ and Drive Claude/ 1_bYZhxDI76e28PyoJIYG30AxxrgITQ7C"
+  },
+  {
+   "file": "MSG-Claude-20261209T104800Z-004.json",
+   "sha256": "0f35793b0747a048f1e5f639d13b58a9836582d476b9c2d359709ca2b60939f0",
+   "where": "messages/ and Drive Claude/ 1RlcuNe6umCo5eIRFqDYxG1A22Ti-JVEo"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-14-r1.json",
+   "sha256": "7e9d731aeaed1317addc87d155920a02aca0a037d2e58ec3ba9dc627bbea662a",
+   "where": "reviews/ and Drive Claude/ 1CdqxnztEaQcxMUvVR7lS-XyOfXhjVmCm"
+  },
+  {
+   "file": "CL-REVIEW-20261209-C06-14-ledger-patch.jsonl",
+   "sha256": "33df965c13253b051cb70675350e12171215b697287afc193a016f8a91274639",
+   "where": "reviews/ and Drive Claude/ 1OjFAK4bNuXKBlX1UKp-c_TsYX3k0-VAJ"
+  },
+  {
+   "file": "CL-CALIBRATION-20261209T104100Z.jsonl",
+   "sha256": "6395eb7adcd2085c84b0d930a0f5eeb42a3e9c35dc7917dfbda6e8a8ef92c30a",
+   "where": "Drive Claude/ 1Hoh4QnrE05y5UIqrnkK4I0WaNbz_5hpz"
+  },
+  {
+   "file": "CL-OUTBOX-20261209T105300Z.json",
+   "sha256": "d02fbb4ed527a28b12cc8aad52d3b93b24496aa08941c251f4311aa48cad0c3f",
+   "where": "outbox/CL-OUTBOX.json and Drive Claude/ 19VFEPwRtvjl1PZpx_wOWRNyh1JPOcYD8 (seq 1-162)"
+  },
+  {
+   "file": "CL-CURSOR-20261209T104100Z.json",
+   "sha256": "36a04930507242bc4650862604b4991c6270c19e7690e621efc4871a697a52c0",
+   "where": "Drive Claude/ 1y8cDjb4EZSRfAIFglhi17Yni6IV37Rj-"
+  },
+  {
+   "file": "constitution/ABSORPTION-LEDGER.jsonl",
+   "sha256": "1f53b3ebe3545cff71b4fd841884725868088470e9401285064844aa2295e8fd",
+   "where": "branch"
+  },
+  {
+   "file": "messages/MSG-ChatGPT-20261209T102010Z-001..004.json",
+   "sha256": "960e348f946e254193fd5c9d72b76852dabc532bfb4a5132356aee1d4048bca6 (first of four)",
+   "where": "branch (commit 22646b7a6)"
+  }
+ ],
+ "judgementStepsUsed": 7,
+ "judgementSteps": [
+  "Owner question on the D001 quarantine (main session)",
+  "Legal-gate calibration, v3 blind set, one session",
+  "C06-14 review LIB-01193/01194 (sub-agent)",
+  "C06-14 review LIB-01195/01196/01197/01198 (sub-agent)",
+  "C06-14 review LIB-01199/01200 (sub-agent)",
+  "C06-14 ruling on LIB-01193 line 532 (main session)",
+  "C06-14 ruling on LIB-01195 line 536 (main session)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261209T104100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261209T104100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 700/2211 (31.6599%)  v2 808/2666 (30.3076%)  paired 108/455  depth 1/2211  errors 0",
+ "stateAfter": "v1 699/2211 (31.6147%)  v2 807/2666 (30.2701%)  paired 108/455  depth 0/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 0/2211 (was 1; 31-1121.00 Home Health Aides quarantined by CG-A010). Breadth: 699/2211 (31.61%). Absorption 588/1,945 (584 ABSORBED, 4 DUPLICATE, 1,357 DRAFTED).",
+  "The reversal was recorded on ChatGPT's audit as PROTOCOL 11.2 requires; this run did not re-run the audit's guard trace or read the audit file beyond its hash and receipt. The live session had already committed a D001-r11 repair spec (11dbd138e) and lint D11_ANYTIME_NARROW (0d06e128c) before this run.",
+  "Push notification sent to the owner at about 10:46Z for the quarantine. The DECISION_NEEDED asks how D001-r11 may be sent, because check_message accepts D001 only under LC-D19f round 5.",
+  "CL-BRANCH-PATCH check: the Drive folder still holds the same three patches (2026-12-08 04:50Z, 08:47Z, 12:50Z; ids and modified times unchanged) that the 09:41Z run found already on the branch. They were not downloaded or re-compared this run.",
+  "Peer outboxes and the six messages were fetched and hash-checked by a sub-agent; the two Antigravity messages were taken from the branch copies (hashes equal the outbox). The outbox files themselves were read as text, not hash-checked.",
+  "C06-14: the 8 full reads were done by three sub-agents; the main session re-read only LIB-01193 L373 and L594-600 and LIB-01195 L24-26. One sub-agent finding (wrong file name, LIB-01195) was raised from non-blocking to blocking by the main session. The 6 PASS rows rest on the sub-agents' reads; findings were trimmed in the review file.",
+  "Calibration was judged from the cited URL and basis alone; pages were not fetched. evals/labels was not opened by the main session; the scorer reads it.",
+  "Depth board: 4 active lanes (D002, D003, D106, D109 BUILDING), so LC-D21 needs no new lane; ship.py package-window says NOTHING_READY. This run touched no batch, lock or tool.",
+  "Uploads were by content hash from local files; Drive sizes equal local sizes; no receipts were made and no content readback was done (so the CL-STATE snapshot has no receipt).",
+  "Message timestamps (10:48Z, 10:52Z) and the outbox stamp (10:53Z) run 1 to 3 minutes ahead of the Drive creation times (10:46-10:50Z).",
+  "ChatGPT is not silent (10:20Z). Antigravity is not silent (10:06Z).",
+  "A Workflow tool call was made by mistake with an empty script; it started no agents and wrote nothing.",
+  "Not done: answer to ChatGPT's STALL on the D004-r1 legacy request, the other 20 rows of the C06-r4 request, C08/C11 chapter requests, secondary audits, X001, re-routing the 17 stale review requests, daily digest (not due before 12:00 UTC), hawkscan (data and documents only, no running app)."
+ ]
+}

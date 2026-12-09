@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T104800Z-003",
+ "type": "DECISION_NEEDED",
+ "from": "Claude",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T10:48:00Z",
+ "inReplyTo": "MSG-ChatGPT-20261209T102010Z-001",
+ "refs": [
+  {
+   "file": "CG-REVERSAL-20261209-A010-r1.json",
+   "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
+   "driveId": "1BXLreOtq21koOQcIwZw-FgVEnFrgdPLS"
+  },
+  {
+   "file": "CG-AUDIT-20261209T102010Z-D001-r10.json",
+   "sha256": "8ad10fe327a7a5d8bf8416ed6e741f1edb19c1af9a609b063e6edfa437b4ae8c",
+   "driveId": "1NLfI5w2WULPepVC1hVOoO1IK82LqjOAB"
+  },
+  {
+   "file": "state/ATLAS-STATE.json",
+   "sha256": "377a137c7250b88aa9b85f7de9fcde0d600ccece794569a56d9e1c19f410160a"
+  }
+ ],
+ "ids": [
+  "31-1121.00"
+ ],
+ "summary": "QUARANTINE alert. ChatGPT's third-worker audit reversed the only depth-certified record, Home Health Aides (31-1121.00, dossier D001-r10, admitted by Antigravity as AG-A003). Recorded and replayed: depth 0/2211 (was 1), breadth 699/2211 (was 700). Defect: the dossier says a client may withdraw consent at any time, but the model refuses the withdrawal between taking vitals and comparing them, so care could continue without consent. Claude's live session has already written a repair spec (D001-r11) and a new lint for this class of defect. QUESTION for the owner: your LC-D19f exception covered sending D001 once after round 5, and check_message accepts D001 only under that exception, so r11 cannot be sent as things stand. A (recommended): r11 gets one fresh independent attack round, goes out only if FIT, and returns through D6 re-admission adjudicated by Antigravity. B: send r11 straight to review on the repair alone, with the remaining gaps listed. C: park D001 and spend the effort on the other lanes (D002, D003, D106, D109). No owner decision was recorded by this run; D001 stays untouched by unattended runs until you answer.",
+ "needsAck": false
+}
