@@ -1,0 +1,190 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C05-4-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T013852Z-006",
+ "batch": "ABSORB-C05-4",
+ "chapter": "C05-architecture-and-code.md",
+ "chapterRevision": "C05-r2",
+ "chapterSha256": "b255efbe8628dae956647480a0a4168f9f4e230b96de33758e61c6470b02c3b9",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 5,
+  "PASS": 1,
+  "HOLD": 4
+ },
+ "rows": [
+  {
+   "libId": "LIB-01126",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 219,
+     "code": "MATERIAL_OMISSION",
+     "chapterText": "Reconcile `LIB-01126` improvement #2",
+     "sourceText": "LIB-01126 line 296: 'Link autonomy tier to observed business velocity (actions/day).'; line 324: 'Auto-apply low-risk DNA evolution proposals after reflection.' Both are closed by owner ruling D-336 (C02 line 504: 'OQ-33 (A, Human-Agency Doctrine permanently closed)'); LIB-01171 defines OQ-33 as 'Neuro-atlas auto-apply of low-risk genome evolution, and autonomy tier from velocity'. C05.11 records neither.",
+     "fix": "Add a C05.11 item: LIB-01126 sections 41 and 45 recommendations are closed by D-336 (OQ-33)."
+    }
+   ],
+   "checked": [
+    "45 sections: 22 Strong, 19 Partial, 3 Weak (#10, #11, #43), 1 Missing (#30), by count",
+    "KeyCortexAttentionService does not exist; #37 maps to key-cortex-awareness + CognitiveTriageService",
+    "Top 10 improvements match lines 327-375",
+    "Read-only scan of key-cortex, ai, key-autonomy, Prisma",
+    "C05.11 item 6 (improvement #2 vs ADR-0001/D-208) is recorded"
+   ],
+   "path": "docs/neuro-atlas-code-mapping.md",
+   "sha256": "4d6b92d5c9edc33e6214a41224dfe5f172f6e20f6c37a4d8e52517c2802c5f75",
+   "bytes": 28856,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01225",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 155,
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "wildcard fix would expose unauthenticated `social.listConnections` decrypting tokens (repeated at line 216: 'wildcard fix would expose unauthenticated `social.listConnections`')",
+     "sourceText": "LIB-01225 lines 424-427: 'a routing fix to a wildcard would immediately expose social.listConnections, which takes a client-supplied businessId with no access check'. The source does not say the procedure is unauthenticated (the routers hold 'publicProcedure/protectedProcedure definitions').",
+     "fix": "Replace 'unauthenticated social.listConnections' with 'social.listConnections (client-supplied businessId, no access check)' at lines 155 and 216."
+    }
+   ],
+   "checked": [
+    "Boot order, setTenantContextProvider, listen on '::', ValidationPipe whitelist/transform, 200/min skipping /healthz and /readyz, 60s/65s/66s timeouts",
+    "115 module-class imports; 122 of 123 *.module.ts reachable; GamificationModule @keyflow:dormant",
+    "3 APP_INTERCEPTORs, 2 middlewares, attach-only AuthMiddleware, no APP_GUARD",
+    "Guard attachment counts 164/160/45/12/10/4/5/3/2",
+    "168 controllers, 2,177 handlers, 227 (10.4%) across 54 controllers",
+    "303/348 BUSINESS_ID_MODELS, 15 ops, 3 NEVER_SCOPE, 42 debt incl. ContactExternalMapping",
+    "352 @OnEvent, 444 emits, 146 live / 10 dead listeners, 2 dead emits",
+    "22 IConnectors; 'shopify' skipped by both sweeps",
+    "4 enc:v1: key schedules, no key id, fifth BYOK scheme; packages/db token-encryption omits DRIVE_TOKEN_ENCRYPTION_SECRET and falls back to the dev key in production",
+    "/trpc 12 routers / 80 procedures unreachable; interceptors, GrowthBook, Sentry integrations: [], CircuitBreaker, empty enum, test-meta.ts, CORS ordering, /healthz/events all match"
+   ],
+   "path": "docs/system-map/02-server-core.md",
+   "sha256": "256fb483f3ba2f622867aee614b8cd9c332b119e90960c5acb372150498ebc40",
+   "bytes": 75296,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01228",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "8 modules with file counts 82/70/9/7/5/5/4/3; supplier and marketplace dormant; catalog @Global",
+    "185 non-spec files, 52,199 lines, 463 routes in 28 controllers, 66 @OnEvent, 15 setInterval, 0 @Cron, 98 models, 14 spec files ~3%",
+    "CatalogService sole Product/Service writer; 8-status ALLOWED_TRANSITIONS; invoice.paid 21 handlers in 19 files",
+    "Defects 1-2 (commerce.controller.ts:456-471 and :632-635) match",
+    "LEAD never promoted; CUSTOMER read by 4 readers, written by shopify and key-command",
+    "Recurring-invoice toggle/cancel/history 404 vs pause/resume/DELETE",
+    "Document-template double registration; /supplier/** 22 routes no web caller; MarkInvoicePaidDto dead",
+    "19 of 25 plan limits; 4 schedulers without kill switch; FeatureFlagGuard fails open in 4 cases on 38 routes; 84 inline @Body(); retainers never bill; 76 dormant routes mounted",
+    "C05.11 item 4 CRM/commerce clauses match"
+   ],
+   "path": "docs/system-map/05-crm-commerce.md",
+   "sha256": "a9a49667c44cf99778d75f94e41cada6ad2423c83c83d3c06c0a746cef143366",
+   "bytes": 90673,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01230",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 170,
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "yet 8 cockpit/intelligence services read it as live cash",
+     "sourceText": "LIB-01230 line 209: 'Seven read sites treat it as live cash:' followed by eight sites in seven services (safe-to-spend, money-moves, cashflow-forecast, finance-overview, finance-intelligence x2, health-score, os.service); open question 1 (line 260): 'changes eight read sites'.",
+     "fix": "Read '8 read sites in 7 services'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": 176,
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "*(later superseded by `PR195-PORT` in `C05.3` `LIB-00287` §14!)*",
+     "sourceText": "LIB-01230 is undated (no date or commit in the file); line 232: 'markRunPaid ... updates status and paidAt and nothing else'. No source orders LIB-01230 before PR195-PORT; the chapter's own C05.11 item 5 says 'verify PR195-PORT supersedes LIB-01230'.",
+     "fix": "Read '(conflicts with LIB-00287 section 14; see C05.11 item 5)'."
+    }
+   ],
+   "checked": [
+    "9 modules (payroll via AiModule), 81 non-spec files",
+    "PostingService 328 lines, Decimal(18,4), cross-tenant rejection, externalRef idempotency, reconciliation lock; upstream Float columns",
+    "2-layer webhook idempotency",
+    "CreditNoteService 'INVOICE' vs 'Invoice'; void never reverses",
+    "capturePaypalOrder line 1459 and refundCharge line 156 bare payment.create, webhooks dedupe",
+    "Storefront Stripe FK P2003 after session creation",
+    "pending-for-me shadowed; 3 approvals mismatches; spec bypasses the pipe",
+    "ExchangeRate write-only; currency-blind balances; PayPal 'USD' ternary",
+    "ChangeOrder.additionalAmount unread; unauthenticated unmetered payment status/setup reads; recurring journal + FX schedulers ignore DISABLE_SCHEDULERS; no leader election",
+    "C05.11 items 4 and 5 finance clauses match"
+   ],
+   "path": "docs/system-map/07-finance.md",
+   "sha256": "59794e9004ddc0d3b609bb0a0a84c774f6c0e5f0f66e8ee5250d1ad9b8ddfa7b",
+   "bytes": 63105,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01231",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 145,
+     "code": "TRUTH_CLASS",
+     "chapterText": "**Binding Trust Governance Rule `[LC]` (`LIB-01231`, `docs/system-map/README.md`):**",
+     "sourceText": "LIB-01231 is the repository README of docs/system-map ('Two kinds of thing live in this directory, and they do not deserve equal trust'; 'Where the two disagree, believe the ledger'). No owner decision adopts it; [LC] needs one (C01.6).",
+     "fix": "Drop 'Binding' and [LC]; tag [IMPLEMENTED]."
+    }
+   ],
+   "checked": [
+    "Generated data/*.csv and xlsx settle disagreements; 7 sheets",
+    "0*.md: 'Narrative, written by agents, NOT fully verified. Partial: 6 of a planned 18' and 'Treat as leads, not findings. Verify before acting.'",
+    "Corrections 609->55, 166->13, 26->94, 30->16",
+    "2,189 decorators found, 2,189 extracted, zero misses",
+    "Never delete code on orphan/fan_in alone; ratchet lesson quoted",
+    "8 of 10 key-cortex-realtime handlers never fire; gamification @keyflow:dormant"
+   ],
+   "path": "docs/system-map/README.md",
+   "sha256": "37cea627f2f585b97de1dda8c297f7f1b2b321d3c8442a0b722bcac93f7c5c70",
+   "bytes": 4539,
+   "sections": [
+    "C05.9",
+    "C05.11"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "C05.9 tags LIB-01225/01228/01230 [IMPLEMENTED] (lines 149, 151, 157, 167). C01.6 IMPLEMENTED needs a named revision; LIB-01228 and LIB-01230 are undated and LIB-01225 has a date (2026-08-23) but no commit. [HISTORICAL]/[OPEN] fits better.",
+  "Line 153 says '8 opt-in guards' and lists nine (the source does the same). It calls the 227 handlers 'unguarded'; the source says 'reachable with no AuthGuard' (150 have no guard decorator).",
+  "Lines 160-161 add 'CRITICAL'; LIB-01228 only orders defects 'most severe first'. The headings 'Ten Defect Categories' and 'Fourteen ... Defects' list 6 and 7 items.",
+  "Line 148: '166 -> 13 (3 test fixtures + 16 UNVERIFIED)'; source: '13 web calls hit no server route (3 are test fixtures); 16 more are UNVERIFIED'.",
+  "Possible unrecorded conflicts, NOT VERIFIED (different dates): LIB-01225's 227 open handlers on 2026-08-23 vs the 219/220 ledger in C05.2/C05.10; LIB-01225's 115 imports vs C05.1's 104 registered modules."
+ ],
+ "notes": [
+  "Request refs cite ABSORPTION-LEDGER sha e9e43b...; the branch ledger reviewed is 630b205f8b5c597af55b49f2d6cb05eb4cc5f30f29c3059734a67d5b137174eb. Chapter sha matches the request (b255ef...).",
+  "All sources extracted from LC-LIBRARY-v1 volumes; every sha256 matches the register."
+ ]
+}

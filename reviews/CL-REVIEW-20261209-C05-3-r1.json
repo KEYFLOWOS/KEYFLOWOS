@@ -1,0 +1,1333 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C05-3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T013852Z-004",
+ "batch": "ABSORB-C05-3",
+ "chapter": "C05-architecture-and-code.md",
+ "chapterRevision": "C05-r2",
+ "chapterSha256": "b255efbe8628dae956647480a0a4168f9f4e230b96de33758e61c6470b02c3b9",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "HOLD",
+ "counts": {
+  "rows": 50,
+  "PASS": 0,
+  "HOLD": 50
+ },
+ "rows": [
+  {
+   "libId": "LIB-00347",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 192/206: stale local main 22 commits behind silently reverted STATE.md in the working tree, caught before commit"
+   ],
+   "path": "architecture/os/journal/2026-09-03-audit-13.md",
+   "sha256": "2ea77d1af6c4ce239d0cb6f4c2309f16b5d47ca0831e5531d0b5d6c2d7f59674",
+   "bytes": 3437,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00348",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-03-audit-19.md",
+   "sha256": "1a3452da6650329f9f2bc8638bcf4a3998bbe02b013fc90c75f147d9dc7f0651",
+   "bytes": 2929,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00349",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191",
+    "Line 206: pull brought in deploy-prod.ps1 and docs/KEYFLOWOS_APP_SPEC.md"
+   ],
+   "path": "architecture/os/journal/2026-09-03-truth.md",
+   "sha256": "d061fd670400917c79cb50da796ec24425136254ac1324b977e99b4e3a520453",
+   "bytes": 6162,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00350",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 206: 38.5-minute uptime-monitor near-miss rescued by a queued run"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-01.md",
+   "sha256": "051e1243b30b3cc7ba24761ce88dc2cea19ed3941d8ecb359d6df7f7af11840e",
+   "bytes": 3667,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00351",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-07.md",
+   "sha256": "0dc2c3366fe4dd889e8b68572cf1aa536f0371b81d529ed737d880bae72b8518",
+   "bytes": 2145,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00352",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-13.md",
+   "sha256": "669430a634f2e67060652f41e7dbe8f0215d23240eee038b79119fbb4be76633",
+   "bytes": 2314,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00353",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-04-audit-19.md",
+   "sha256": "563c94d6706d58f54e839eda177533b419281a5695d6013c6030f0738b8adc44",
+   "bytes": 2449,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00354",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-04-truth.md",
+   "sha256": "8cf7888073651bbef40d85dd9fa5c35b6c17d392201573b0d1ac8a7e9b2ccc3c",
+   "bytes": 6296,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00355",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-01.md",
+   "sha256": "fdd2043a6bfb4598fbf4268492e76d918f5880f1dd9a0cd0d3cdb164a240f0d8",
+   "bytes": 2512,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00356",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-07.md",
+   "sha256": "5510f4f9c245d5a681f57f8d960119d5892e45ec505737a4b368c654cabdf62b",
+   "bytes": 2795,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00357",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-13.md",
+   "sha256": "e57dd657364582d15f977c403c2c1876ae11e2bd008583c53d6189b0d04cc12f",
+   "bytes": 2900,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00358",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-05-audit-19.md",
+   "sha256": "7e50bb3a16f7c65a1b573d47bc07d06c5f0827f21947fc0d970fafe6aeb7ac7a",
+   "bytes": 3109,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00359",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191",
+    "Lines 192/206: /tmp redirect made inventory.py see its own 61,511-line file"
+   ],
+   "path": "architecture/os/journal/2026-09-05-truth.md",
+   "sha256": "23ab6127dd890eb01a5e295e2e31e0a13e25364f1e536683cb673b2709e9d804",
+   "bytes": 9113,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00360",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Lines 186/207: 50-minute uptime-monitor.stale at 01:01Z, comment on #70"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-01.md",
+   "sha256": "3f8ae1d497361eff837531f1b84813b57917404010b668fa790a8622c9953e89",
+   "bytes": 4866,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00361",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-07.md",
+   "sha256": "d7e538667efd95655c78f2ca01469ce4f9655b795682a206839d6dea9da2d098",
+   "bytes": 4367,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00362",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-13.md",
+   "sha256": "448a604b2331dbce4e05a4c2e1d7df186440d406d9fd17aa71514886e23582b4",
+   "bytes": 3418,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00363",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-06-audit-19.md",
+   "sha256": "3472a7a98ef200523df9f2d24468268c20725984bb7c035a0f8c99c265b0dcea",
+   "bytes": 3721,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00364",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-06-truth.md",
+   "sha256": "3e3cb98788c1fbe3e4231a40039bf7203374db2f38bbc6c72d784d6ee063c7a5",
+   "bytes": 6505,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00365",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Lines 186/207: ~45m28s stale at 01:01Z, #70 comment"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-01.md",
+   "sha256": "1faadba84317df5d6c6d23fb5f623adc29e7cbd08161dd2515759bf1ebfec34d",
+   "bytes": 4342,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00366",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 196: 'Issue #69 (historical, tracking the original direct-egress gap)'"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-07.md",
+   "sha256": "2e782d304608296a43d517209b94fd579a879bdb10b7cf42a531589ba67a0ac9",
+   "bytes": 3387,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00367",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 196: same #69 mis-citation"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-13.md",
+   "sha256": "4d4127b1b9e5ff6b6e9b5ab404f9e494b439c96279eddf8f6dcc14513f8ca286",
+   "bytes": 3247,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00368",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 196: same #69 mis-citation"
+   ],
+   "path": "architecture/os/journal/2026-09-07-audit-19.md",
+   "sha256": "08d0e8ddec65fcd97651fb528456293b2af8ca81349cded7190a747357e1e34e",
+   "bytes": 3205,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00369",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-07-truth.md",
+   "sha256": "16026e47b929f03ccf790fdff2efbc953a57ae120245a07a0d4dc0f0639fb985",
+   "bytes": 6071,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00370",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Lines 186/207: ~43-minute stale at 01:02Z, #70 comment"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-01.md",
+   "sha256": "cd63650e82f5be77e217a85ae055ba25651a98ef0494639e81d2bd9e70a5cbba",
+   "bytes": 4435,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00371",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-07.md",
+   "sha256": "a23a44b67c13c8415f03731d985a642c2f20ccfced351fd9b90c80a28b4e0e2e",
+   "bytes": 3715,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00372",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 195: deploy-drift head_sha 11fc6691 == ls-remote read as 'zero commit drift'"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-13.md",
+   "sha256": "04b7b91fcd3c7694337271964529f1cf9a5a1ebfd6f15c965fa1121a6e246c58",
+   "bytes": 3280,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00373",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 196: '#70 ... every audit since has found the uptime monitor healthy'"
+   ],
+   "path": "architecture/os/journal/2026-09-08-audit-19.md",
+   "sha256": "4fd815b0fa27cfd077497fa0569cc50662be0ccac2306450893ae6ed02c3afa1",
+   "bytes": 3486,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00374",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-08-truth.md",
+   "sha256": "8a2af9f903bbe4fe6259615d75319d9c1b407c04a8c2ef083c175020b38708ec",
+   "bytes": 6008,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00375",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-01.md",
+   "sha256": "bf375bae2f4b4ca6bcb9db92f8bad6c575a6979ce32f41cac0d9dacd83d908cf",
+   "bytes": 3278,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00376",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-07.md",
+   "sha256": "f9906ccecbc0c077b93d428815c72da6c5132e69f48b7a456210971198449c01",
+   "bytes": 3310,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00377",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 195: head_sha 96e05439 'matches origin/main HEAD exactly, zero drift'"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-13.md",
+   "sha256": "70b08abb53f6c3e5719781fafa69047e7e1a4321d27b9906a076ef48f796e4a2",
+   "bytes": 3035,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00378",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Lines 192/207: 'gh CLI is not present in this sandbox'; GitHub MCP used"
+   ],
+   "path": "architecture/os/journal/2026-09-09-audit-19.md",
+   "sha256": "992e506699da2f438e8df5c3128fbcf61f6c572718c3aecf6feebcc83a7a268c",
+   "bytes": 3783,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00379",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-09-truth.md",
+   "sha256": "4965d5380ab8e4f82072905ad5d26b5afe95a7c6baa288fb99916014223accee",
+   "bytes": 6009,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00380",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-01.md",
+   "sha256": "2f82a4257c0608ba6ff2637f82f9329b7f15959de5ae373d5172a046a5499584",
+   "bytes": 3593,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00381",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-07.md",
+   "sha256": "6e00dc663fc7ea9af165128fa4e0fc9e42f4bc7c05c2ea5a85ac2f471f151c9a",
+   "bytes": 3708,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00382",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 195: deploy-drift head_sha d3185b04 exact match read as zero drift"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-13.md",
+   "sha256": "2fe42342ecdc470a4acf559266d66c2323480937b819951176eceaf9a648a4b6",
+   "bytes": 3487,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00383",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-10-audit-19.md",
+   "sha256": "179abf9835712a21c3e54e236e0b9e7d84e2a78847fd46f890fa41352c343e65",
+   "bytes": 3701,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00384",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191"
+   ],
+   "path": "architecture/os/journal/2026-09-10-truth.md",
+   "sha256": "980c33d803f51372997a0533dd18263125317c6e4d53a2e691435bca1f41f720",
+   "bytes": 5816,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00385",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-01.md",
+   "sha256": "b7a9a57244f2cff66b55bb719b96e2f3416604e014942d51597194c8903fae14",
+   "bytes": 3464,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00386",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-07.md",
+   "sha256": "07917e116bb24092be7ef833aa8b0b7297b801f97090643170f2cf47d496da43",
+   "bytes": 3433,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00387",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": 195,
+     "chapterText": "disproved 24h later by `LIB-00387` showing prod had been 8 days behind (`2c3da5d4569e`) the whole time",
+     "sourceText": "LIB-00387: 'prod is ~8d behind main (44 commits, oldest 2026-09-03T06:32:39Z)'; the same journal says 'prod was current as recently as ~29h ago'. No source says prod was 8 days behind at LIB-00372/00377/00382 (2026-09-08..10).",
+     "fix": "Read 'showing prod 2c3da5d4569e missing commits back to 2026-09-03 [INFERENCE: already behind at 00372/00377/00382]'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Lines 187/208: deploy-drift 34578300288 failure, prod=2c3da5d4569e ahead_by=44, first_missing 2026-09-03T06:32:39Z"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-13.md",
+   "sha256": "8b31be1e51389a38b5f192466e76fb255ba758cc8abe1b57bd4c840f12e1096d",
+   "bytes": 6721,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00388",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 208: gh used again; #73 opened on 2nd consecutive commit-drift warn"
+   ],
+   "path": "architecture/os/journal/2026-09-11-audit-19.md",
+   "sha256": "67c2a48ca1775890e8e2edaaaed375f78b850ffef1a40228232a6024e37cab85",
+   "bytes": 3563,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00389",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191",
+    "Lines 192/208: Node 22 default, /opt/node20/bin on PATH"
+   ],
+   "path": "architecture/os/journal/2026-09-11-truth.md",
+   "sha256": "7baf6b5a285e4bff551f307990472d6b20854a63ce474c8344ed92166176c380",
+   "bytes": 6941,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00390",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 208: dual warns uptime-monitor.stale (#70) and commit-drift (#73)"
+   ],
+   "path": "architecture/os/journal/2026-09-12-audit-01.md",
+   "sha256": "136a430700fff289093c29a40bda1b5d8740cc1bc937f605d4c9fafed8c40168",
+   "bytes": 4585,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00391",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "audit journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "Direct probe 403 on CONNECT keyflowos.com:443 and CI fallback, consistent with line 185",
+    "Line 187: 4th consecutive commit-drift reading (#73)"
+   ],
+   "path": "architecture/os/journal/2026-09-12-audit-07.md",
+   "sha256": "1f8ba41a99d5d709bdbccde784b0ff7bd521cf84a67e9c41d025c2be8762e602",
+   "bytes": 3950,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00392",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 182,
+     "chapterText": "`LIB-00343`–`LIB-00392` = 50 files, `246,796 B` ... **19 nightly `truth` cycles**, and **79 6-hourly `audit` cycles** (78 consecutive CI-fallback runs after the initial blocked pair)",
+     "sourceText": "Register bytes for LIB-00343..LIB-00392 sum to 207,877 B. Of the 100 journals, 20 carry 'cycle: truth' (10 in this batch: LIB-00349, 00354, 00359, 00364, 00369, 00374, 00379, 00384, 00389, 00392) and 78 carry 'cycle: audit'. LIB-00391: '78th consecutive audit run with direct egress blocked'.",
+     "fix": "Read '207,877 B' and '20 nightly truth cycles and 78 6-hourly audit cycles (all 78 with direct egress blocked)'."
+    }
+   ],
+   "checked": [
+    "Read in full; sha256 matches register",
+    "truth journal placed in C05.10 [HISTORICAL]; C05.10 table window row and C05.12 row (path, bytes, sha12, batch, section) match",
+    "373 files / 3,658 tests, 0 skipped; 14 ledgers no wrong-direction movement; #71/#72 frozen 3/10 and 219/223, consistent with lines 189-191",
+    "Lines 189/208: inventory 4,328 files / 1,043,769 lines; 3,658 tests; #71/#72 open at halt"
+   ],
+   "path": "architecture/os/journal/2026-09-12-truth.md",
+   "sha256": "c7cadd56811af11ba4ac85d43413033928d9e719ec692956812679e68cea0bec",
+   "bytes": 6281,
+   "sections": [
+    "C05.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00468",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 128,
+     "code": "TRUTH_CLASS",
+     "chapterText": "### 1. ADR-0001: Flow Is the Execution Substrate (`LIB-00468`) `[LC]` / `[TARGET]`",
+     "sourceText": "LIB-00468 lines 3-5: 'Status: Accepted (2026-08-11)'; 'Decision owner: product/architecture'. C01.6: [LC] = 'Governed by this constitution by owner decision'; no LC-D or D-nnn ruling in C02 adopts ADR-0001.",
+     "fix": "Drop [LC]; keep [TARGET] (accepted architecture decision)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": 130,
+     "chapterText": "capability catalog (second) + CI import-boundary check -> sandbox",
+     "sourceText": "Line 53: 'Then item 3, then a CI import-boundary guard'; line 64: 'added once item 1 lands so the allowlist is minimal'. The ADR contradicts itself on when the guard lands.",
+     "fix": "Note both placements."
+    }
+   ],
+   "checked": [
+    "Accepted 2026-08-11; KEY_EFFECTIVENESS_RATING #1 liability",
+    "CORTEX_TOOL_BRIDGE flow-tool-registry.ts:6031 wires 4 tools; cortex /chat bypasses the Flow gate",
+    "Five invariants match lines 31-35 (must not dispatch/move money/mutate)",
+    "Non-goal: deleting cortex",
+    "Seven items, approvals last (High risk), item 2 recommended first",
+    "C05.11 item 6 records the processConsciously vs ADR-0001 conflict"
+   ],
+   "path": "docs/architecture/ADR-0001-flow-is-the-execution-substrate.md",
+   "sha256": "2f62c4b65d8b9987bf1a6266694726a3d910c9f0a707068fcfb0b5f9cc0ccbf9",
+   "bytes": 6984,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00469",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 132,
+     "code": "TRUTH_CLASS",
+     "chapterText": "### 2. Auto-Generated Capability Map — 493 Live Capabilities (`LIB-00469`, `LIB-00470`) `[IMPLEMENTED]` / `[LC]`",
+     "sourceText": "LIB-00469 line 3: 'Auto-generated by generate.js ... Do not hand-edit'; LIB-00470: 'derived, evidence-grounded map ... seed artifact for the M0 capability model'. No owner decision adopts it; [LC] needs one (C01.6).",
+     "fix": "Drop [LC]; keep [IMPLEMENTED]."
+    }
+   ],
+   "checked": [
+    "286 flow tools + 207 cortex = 493, 12 domains, 32/32 declared, 15 active (47%), 17 planned",
+    "All 12 domain rows (tools/cortex/active) match the coverage table",
+    "3 live human-gated tools at lines 194, 195, 386; 3 planned human-gated",
+    "Mode totals 212/232/46/3",
+    "'Composes from' is a starting point, not a vetted design"
+   ],
+   "path": "docs/architecture/capability-map/KEY_CAPABILITY_MAP.md",
+   "sha256": "ec25854288f6e9ef9a8623272d8655d0b8222c0a5ab1bf2fa03914381a3ae4f2",
+   "bytes": 38764,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00470",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 132,
+     "code": "TRUTH_CLASS",
+     "chapterText": "### 2. Auto-Generated Capability Map — 493 Live Capabilities (`LIB-00469`, `LIB-00470`) `[IMPLEMENTED]` / `[LC]`",
+     "sourceText": "LIB-00469 line 3: 'Auto-generated by generate.js ... Do not hand-edit'; LIB-00470: 'derived, evidence-grounded map ... seed artifact for the M0 capability model'. No owner decision adopts it; [LC] needs one (C01.6).",
+     "fix": "Drop [LC]; keep [IMPLEMENTED]."
+    }
+   ],
+   "checked": [
+    "Mode rules match the 'How the mode is derived' table",
+    "'derived, never chosen' and 'must never be promoted to autonomous execution' are the source's words",
+    "Regenerate with node docs/architecture/capability-map/generate.js; never hand-edit"
+   ],
+   "path": "docs/architecture/capability-map/README.md",
+   "sha256": "5eacda5a9e0583780f812c291bc67a080f1caa945a10424a6cd99def61a14d65",
+   "bytes": 3666,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00494",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": 138,
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "risk-tiered KEY tools with `manualEquivalentRoute` + saga compensation",
+     "sourceText": "LIB-00494 lines 43-47: 'KEY tools | Read and write, correct risk tier, in at least one role, manualEquivalentRoute ...' then 'Plus, for anything that touches the outside world: a compensating action registered in KeyCortexCompensationService, or the saga honestly records compensation_unavailable.'",
+     "fix": "Replace '+ saga compensation' with '; outside-world actions also need a compensating action or an honest compensation_unavailable'."
+    }
+   ],
+   "checked": [
+    "Verified 2026-08-05: 430 models, 217 pages, 101 modules, 127 tools",
+    "28-section framework as checklist; tool-selection degrades past a couple of hundred",
+    "check-tool-routes.ts proves a page exists; /app/accounting passes",
+    "12 operational organs, 6 read-only, 6 hands-off, Retainers unusable",
+    "Accounting, Legal, Budgeting read-only for humans",
+    "7 absent section-20 registers"
+   ],
+   "path": "docs/business-organism-map.md",
+   "sha256": "959b01a5b89a6a089ea80e47ee2b0bd165c244654fc19a7af3816240a5e6afc0",
+   "bytes": 8371,
+   "sections": [
+    "C05.8",
+    "C05.11"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 182's wrong figures also cover ABSORB-C05-2 rows LIB-00293..00346 (not reviewed here).",
+  "Line 195 lists 00372/00377/00382; LIB-00373, 00375 and 00376 also read the deploy-drift head_sha as 'zero drift'.",
+  "Ledger and C05.12 give LIB-00469, 00470 and 00494 section C05.11, but C05.11 cites none of them.",
+  "Possible unrecorded source conflict: LIB-00469 'The manual UI already exists for every tool via its CI-enforced manualEquivalentRoute' vs LIB-00494 'the route check proves a page exists, not that it can perform the write'.",
+  "Possible conflict, NOT VERIFIED as one: ADR-0001 'Cortex may propose; it may not execute' vs D-17 'Keep both KEY pipelines (Flow for member chat, Cortex for plans)'.",
+  "NOT VERIFIED: line 208's 'open at halt' list; LIB-00347..00392 never state the status of #68."
+ ],
+ "notes": [
+  "Request refs cite ABSORPTION-LEDGER sha e9e43b...; the branch ledger reviewed is 630b205f8b5c597af55b49f2d6cb05eb4cc5f30f29c3059734a67d5b137174eb. Chapter sha matches the request (b255ef...).",
+  "All sources extracted from LC-LIBRARY-v1 volumes; every sha256 matches the register."
+ ]
+}
