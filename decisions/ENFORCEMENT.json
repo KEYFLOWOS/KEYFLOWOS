@@ -117,6 +117,13 @@
     "tests/test_orchestration.py"
    ],
    "note": "OWNER_EXCEPTION_SCOPE, FIT_AFTER_ROUND_3"
+  },
+  "CL-OWNER-DECISION-20261209-D19d-r1": {
+   "enforcedBy": [
+    "tools/check_message.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "FIT_AFTER_ROUND_3 lifted to round 4 for D001 only with exception LC-D19d"
   }
  }
 }

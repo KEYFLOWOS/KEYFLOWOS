@@ -474,6 +474,19 @@ def t_d19c(d):
     return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "scope and round enforced"
 
 
+@case("LC-D19d: a 4th attack round counts as FIT for D001 only")
+def t_d19d(d):
+    def msg(batch, ae):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T050100Z-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+             "timestampUtc": "2026-12-09T05:01:00Z", "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r7.json", "sha256": "0" * 64, "driveId": "x"}],
+             "summary": "depth batch", "needsAck": True, "auditEvidence": ae}
+        p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+        return run(d, "tools/check_message.py", p)
+    ae = {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D19d"}
+    a = msg("D001", ae); b = msg("D106", ae); c = msg("D001", dict(ae, round=5))
+    return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "D001 round 4 only"
+
+
 @case("Negative scenarios in the retired depth.negativeScenarios block: depth_check asks for the v2 form")
 def t_negative_legacy_block(d):
     rc, out = mutate_run(d, lambda r: r["depth"].update(negativeScenarios=[{"id": "N1", "events": []}]))

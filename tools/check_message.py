@@ -43,6 +43,11 @@ def check(path, files_dir=None):
         ae = m.get("auditEvidence")
         if not ae:
             errs.append("AUDIT_EVIDENCE_REQUIRED: LC-D19 depth batches need auditEvidence {verdict: FIT, round <= 3, file, sha256} from an independent attack round")
+        elif ae["verdict"] == "FIT" and ae["round"] == 4 and ae.get("exception") == "LC-D19d":
+            # LC-D19d: one 4th round, D001 only
+            bs = {r["file"].split("-")[3] for r in m["refs"] if r["file"].startswith("CL-ONET-") and len(r["file"].split("-")) > 3}
+            if bs != {"D001"}:
+                errs.append("OWNER_EXCEPTION_SCOPE: LC-D19d allows a 4th attack round for D001 only")
         elif ae["verdict"] == "FIT" and ae["round"] > 3:
             errs.append("FIT_AFTER_ROUND_3: LC-D19 allows at most 3 attack rounds; beyond that only an owner exception applies")
         elif ae["verdict"] == "OWNER_EXCEPTION":

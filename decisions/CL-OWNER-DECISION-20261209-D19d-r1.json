@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "decisionId": "CL-OWNER-DECISION-20261209-D19d-r1",
+ "alias": "LC-D19d",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T04:18:42Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 00:18 America/Port_of_Spain",
+  "verbatim": "(answered on the live question card)",
+  "choices": {
+   "D001AfterRound3": "One more attack round (Recommended)"
+  }
+ },
+ "decision": {
+  "LC-D19d_D001_fourth_round": "D001 (not FIT after its third LC-D19 attack round, AUDIT-N: the aide's emergency call could be blocked) is repaired to r7 and gets exactly one more independent non-author attack round (round 4). It goes to peer review only if that round finds it FIT (auditEvidence verdict FIT, round 4, exception LC-D19d). If not FIT, it returns to the owner. The allowance covers D001 only."
+ }
+}
