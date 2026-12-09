@@ -5,8 +5,8 @@
   {
    "code": "31-1121.00",
    "by": "Claude (autopilot)",
-   "batch": "CL-ONET-20261209-D001-r7",
-   "status": "CLAIMED_REPAIR"
+   "batch": "CL-ONET-20261209-D001-r10",
+   "status": "SENT_FOR_REVIEW"
   },
   {
    "code": "49-9098.00",
@@ -23,7 +23,7 @@
   {
    "code": "43-4171.00",
    "by": "Claude (autopilot)",
-   "batch": "CL-ONET-20261209-D004-r1",
+   "batch": "CL-ONET-20261209-D106-r5",
    "status": "SENT_FOR_REVIEW"
   },
   {
@@ -184,8 +184,14 @@
    "code": "43-4161.00",
    "by": "Claude",
    "batch": "CL-ONET-20261209-D109-r1",
-   "status": "CLAIMED_REPAIR",
+   "status": "SENT_FOR_REVIEW",
    "note": "split from D106 (LC-D19g)"
+  },
+  {
+   "code": "13-1041.00",
+   "by": "Claude (live)",
+   "batch": "CL-ONET-20261209-D106-r5",
+   "status": "SENT_FOR_REVIEW"
   }
  ]
 }
