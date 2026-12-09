@@ -477,11 +477,11 @@ def t_d19c(d):
     return a[0] == 0 and b[0] != 0 and "OWNER_EXCEPTION_SCOPE" in b[1] and c[0] != 0 and "FIT_AFTER_ROUND_3" in c[1], "scope and round enforced"
 
 
-@case("LC-D24/LC-D24b: owner exception for D001, D002, D106, D108, D110 with gaps listed; one 4th FIT round for D107/D109 only")
+@case("LC-D24/LC-D24b/LC-D27: owner exception for D001, D002, D106, D108, D110 (D107, D109 from LC-D27) with gaps listed; one 4th FIT round for D107/D109 only")
 def t_d24(d):
-    def msg(batch, ae):
-        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-20261209T160000Z-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
-             "timestampUtc": "2026-12-09T16:00:00Z", "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r9.json", "sha256": "0" * 64, "driveId": "x"}],
+    def msg(batch, ae, ts="2026-12-09T16:00:00Z"):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-" + ts.replace("-", "").replace(":", "") + "-001", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+             "timestampUtc": ts, "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261209-{batch}-r9.json", "sha256": "0" * 64, "driveId": "x"}],
              "summary": "depth batch", "needsAck": True, "auditEvidence": ae}
         p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
         return run(d, "tools/check_message.py", p)
@@ -490,7 +490,9 @@ def t_d24(d):
     bad_scope = msg("D107", ex); no_list = msg("D108", dict(ex, openFindings=[]))
     fit4 = msg("D107", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D24b"})
     fit4_bad = msg("D108", {"verdict": "FIT", "round": 4, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D24b"})
-    good = all(ok) and bad_scope[0] != 0 and no_list[0] != 0 and "LC_D24_GAPS_NOT_LISTED" in no_list[1] and fit4[0] == 0 and fit4_bad[0] != 0
+    d27 = [msg(b, ex, "2026-12-09T19:00:00Z")[0] == 0 for b in ("D107", "D109")]
+    d27_bad = msg("D111", ex, "2026-12-09T19:00:00Z")
+    good = all(d27) and d27_bad[0] != 0 and all(ok) and bad_scope[0] != 0 and no_list[0] != 0 and "LC_D24_GAPS_NOT_LISTED" in no_list[1] and fit4[0] == 0 and fit4_bad[0] != 0
     return good, f"in scope {ok}; D107 refused {bad_scope[0] != 0}; unlisted gaps refused {no_list[0] != 0}; D107 FIT r4 ok {fit4[0] == 0}; D108 FIT r4 refused {fit4_bad[0] != 0}"
 
 

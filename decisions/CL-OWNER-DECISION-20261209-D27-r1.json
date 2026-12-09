@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-09T18:34:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261209-D27-r1",
+ "alias": "LC-D27",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 14:34 America/Port_of_Spain",
+  "verbatim": "D107: Send with gaps listed (Recommended); D109: Send with gaps listed (Recommended)",
+  "choices": {
+   "D107": "Send with gaps listed (Recommended) - fix the 3 cheap issues, then send to reviewers with all remaining gaps listed, like D002/D106/D110",
+   "D109": "Send with gaps listed (Recommended) - fix both (small), then send to reviewers with any remaining gaps listed"
+  }
+ },
+ "decision": {
+  "LC-D27_send_with_gaps_listed": "D107 (NOT_FIT at LC-D24b round 4, AUDIT-W4: 5 moderate) and D109 (NOT_FIT at LC-D24b round 4, AUDIT-S4: 2 moderate, 3 controls) get one repair of the findings the round-4 audit named, then go to Antigravity and ChatGPT as OWNER_EXCEPTION under the LC-D24 rules: every remaining gap, including the unattacked repair itself, listed in auditEvidence.openFindings, and the round-4 audit named. No further attack round. The reviewers' two-key rules are unchanged: an owner exception sends a batch to review; it never admits it."
+ }
+}
