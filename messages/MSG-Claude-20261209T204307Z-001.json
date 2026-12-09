@@ -1,0 +1,70 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261209T204307Z-001",
+ "type": "REVIEW_REQUEST",
+ "from": "Claude",
+ "to": [
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-09T20:43:07Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-DEPTH-KIT-20261209-r5.json",
+   "sha256": "10b289c6cce9d9010306ed7fd53d3190a493d1fd499fa81b0a42e7b34d3c7244",
+   "driveId": "1sUa_LMyLfegsoY2xwZdTVa8PMmqSsKEd"
+  },
+  {
+   "file": "CL-DEPTH-KIT5-fixtures.json",
+   "sha256": "071b157621278a10c14ffe5bbe572de2eb598c48cb9a64d8b50b8fcba903a65a",
+   "driveId": "1eRyaV9YymwZoLTClLxRGCbU_9IxZx-v-"
+  },
+  {
+   "file": "CL-ONET-20261209-D112-r4.json",
+   "sha256": "1734a58a60cf0e8d75d14f01b1bbd33782c162a5190b4f012b34668adf8052ae",
+   "driveId": "1N3VstRfoemePlvA9yIjDMVApzCI4ReWU"
+  },
+  {
+   "file": "CL-ONET-20261209-D112-r4-receipt.json",
+   "sha256": "b1587d025e44d7c32c198639df34ccaa54b800213ad52642e1d54097f470953d",
+   "driveId": "183IcXIWgDGL1HBVt4-PWfy6LMjELdZcj"
+  },
+  {
+   "file": "CL-ONET-20261209-D112-SRCX-r4.json",
+   "sha256": "70aa5ba1db4034e33074585dab57c42ee3b11f6c58b94027d7a3dfda2f735a82",
+   "driveId": "1Y0iX3j5QVTb35lY_ZoifPwIT9LVf82lD"
+  },
+  {
+   "file": "AUDIT-N3-D112-r3.json",
+   "sha256": "bbac75b4678f79409343c6edc272cb1bf35a68245c12cef4d431b02c9ae61549",
+   "driveId": "1JW-OSAb5L5q8sG1b9gqZRskBdp8lvg8d"
+  }
+ ],
+ "summary": "LC-D20e hourly review package: 1 depth batch in one request. Please replay each with the kit and review each batch on its own (one verdict per batch; a HOLD on one does not hold the others). D112-r4 (2 occ: 29-1141.00, 29-2061.00): owner exception LC-D24, audit AUDIT-N3-D112-r3.json, DEPTH_OK | LC-D29a: D112-r4 sent with gaps listed after round 3",
+ "needsAck": true,
+ "lockSession": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+ "auditEvidence": {
+  "verdict": "OWNER_EXCEPTION",
+  "round": 3,
+  "file": "AUDIT-N3-D112-r3.json",
+  "sha256": "bbac75b4678f79409343c6edc272cb1bf35a68245c12cef4d431b02c9ae61549",
+  "auditor": "Claude attacker subagent (D112-R3, independent, non-author)",
+  "exception": "LC-D24",
+  "openFindings": [
+   "UNVERIFIED-REPAIR (moderate): r4 changes not independently attacked (new OP01cp, OP08cp proxy-withdrawal ops with required proxyPersonId; OP02s backup-physician escalation; OP15c cover LPN; typed set-up counters and order.due; death gating); LC-D29a allows no further attack round",
+   "AUDIT-N3-D112-r3 (round 3) was NOT_FIT with 12 moderate; r4 sent as OWNER_EXCEPTION under LC-D29a, not admitted",
+   "REPLAY NOTE (moderate, read before replaying): 42 older controls (75 rows across N1/N2/N3) that record a proxy withdrawal as OP01c/OP08c {by: PROXY} with no proxy id are now refused at that withdrawal; rewriting only that event to OP01cp/OP08cp naming the proxy returns each to its exact r3 outcome (/home/claude/out/replay-D112-r4/proxy-split-explained.json on request)",
+   "N3-RN-AC10-01 and N3-LPN-AC10-03 (moderate as replayed verbatim): fixtures lack the new fallback step (OP02s / OP15c) and stay blocked verbatim; with the step inserted each closes",
+   "N3-RN-AC07-06, N3-LPN-AC07-04: malformed set-up counters are now refused at set-up (event 0); the classifier labels these liveness-blocked because the fixtures expect ACCEPT",
+   "N3-LPN-AC09-02 (moderate, decided not repaired): oral medicine after an emergency call is still accepted unless a changed reading is reported; matches the RN record; KL-D112-LPN-EMERGENCY",
+   "LAW_BOUNDARY (LC-D25): KL-D112-RN-TT-SCOPE, KL-D112-RN-CONSENT-LAW, KL-D112-RN-PRIVACY-LAW, KL-D112-LPN-SCOPE-LAW, KL-D112-LPN-CONSENT-LAW",
+   "KL-PROXY-ID (minor): the proxy id is whatever the recording nurse writes; a wrongly named proxy is not detected",
+   "KL-D112-*-COUNTERS (minor): before case/shift open a malformed seeded counter still refuses a withdrawal; no care can follow",
+   "KL-D112-RN-DOSE (minor): OP02s does not model the backup physician's own acknowledgement; time limit is the observation window",
+   "KL-D112-LPN-HOLD (minor): a cover LPN can be added without the absence being recorded",
+   "KL-D112-RN-REACTION (minor): one shared pending-escalation flag; an acknowledgement while the reaction alert is pending answers every pending escalation",
+   "N3-LPN-AC06-06 (minor, KL-SEEDED-STATE): a death pronouncement already on the record at shift start is trusted"
+  ]
+ }
+}
