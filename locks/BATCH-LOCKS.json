@@ -28,6 +28,13 @@
    "sinceUtc": "2026-12-09T15:55:03Z",
    "expiresUtc": "2026-12-09T17:55:03Z",
    "token": 1
+  },
+  "D113": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-09T15:55:07Z",
+   "expiresUtc": "2026-12-09T21:55:07Z",
+   "token": 1
   }
  },
  "fencing": {
@@ -39,6 +46,7 @@
   "D109": 1,
   "D110": 1,
   "D111": 1,
-  "D112": 1
+  "D112": 1,
+  "D113": 1
  }
 }
