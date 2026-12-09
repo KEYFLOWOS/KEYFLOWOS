@@ -1,0 +1,1930 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261209-C04-3-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T013625Z-004",
+ "batch": "ABSORB-C04-3",
+ "chapter": "C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r2",
+ "chapterSha256": "c08579d37939ffd2dc047725e8242a59240c10304fe866a3e7c30d62a5a98de2",
+ "chapterSha256InRequest": "b0a1196a17421bf88fbe91b3af2b2b239a690e4611199cdad660ed009f061f45",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 68,
+  "PASS": 65,
+  "HOLD": 3
+ },
+ "rows": [
+  {
+   "libId": "LIB-00989",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 'carry Status: RESEARCH_ONLY', Programme KIGP-001, dated 2026-10-06 -> src L3-5 'Status: RESEARCH_ONLY / Programme: KIGP-001 / Audit date: 2026-10-06'. OK.",
+    "Ch. L206/L208 cites the row only via range LIB-00988-00991 (four audits C2/C3/C5/C9; anti-duplication list incl. 'no CapabilityRegistryV2') -> src L27 'Do not add another Capability Fabric registry until this path is reconciled'. Consistent.",
+    "Ch. L204 O6 'Capability Fabric (PARTIAL/high duplicate risk)' (cited to LIB-00980/00982) is consistent with src L26-27 C3-F4 DUPLICATE_RISK / MIGRATION TARGET.",
+    "No claim presents C3 findings as PROVEN/LC/implemented.",
+    "Source register row (ch. L331): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/audits/C3-CAPABILITY-OWNERSHIP-AUDIT.md",
+   "sha256": "14cc4b603683ef7c5c5a0e4338403147a9e740584deb4c4a88f5ff40fff0e87c",
+   "bytes": 2788,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00990",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 status/programme/date -> src L3-5. OK.",
+    "Ch. L208 range citation; ch. L204 O12 'adjusts caution only, no proven action gate' consistent with src L18-20 C5-F1 'homeostasis does not prove a hard execution gate ... TRUE GAP'.",
+    "Ch. L207 'C6 (KF-SAFE-MODE-CONTRACT-001, deferred until C5)' consistent with src L32-33 C5-F4 'no canonical global SAFE_MODE contract is proven ... DEFER IMPLEMENTATION'.",
+    "Ch. L208 'no HomeostasisV2' is not stated in this source (src L29-30 only says action boundary is 'ADOPT EXISTING OWNER'); it is co-cited to LIB-00981/00983 which are outside this scope.",
+    "Source register row (ch. L332): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/audits/C5-COGNITIVE-HEALTH-ACTION-ADMISSION-AUDIT.md",
+   "sha256": "1d1c472c719c0fc2d127e06b48241cc3b754f4b7fa26332546e806350e661a95",
+   "bytes": 2749,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00991",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 status/programme/date -> src L3-5. OK.",
+    "Ch. L208 'no separate KEY identity DB' -> src L24 'TRUE SEMANTIC GAP, but not evidence for a new identity database' and L37 'A read model/projection, not a new source-of-truth store'. OK.",
+    "Ch. L221 'B6 distributed self-model' (cited to LIB-00977/00983) consistent with src L22-23 C9-F2.",
+    "Source register row (ch. L333): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/audits/C9-KEY-IDENTITY-SELF-MODEL-OWNERSHIP-AUDIT.md",
+   "sha256": "eaa0cb149998d544e7a60e07042e7e86472c54a2c3f0b05b1f4960f7b2e7608d",
+   "bytes": 2815,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00992",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 'R0-A..E controls ... RESEARCH_ONLY', date -> src L3-4 'Status: RESEARCH_ONLY / CONTROL', 'Date: 2026-10-06'. OK.",
+    "Ch. L210 all seven classifications -> src L12-18 (AiGoal CANONICAL_CANDIDATE; AiPlan/AiPlanStep SPECIALIZATION; BusinessGoal 'DUPLICATE / UNRESOLVED'; KeyCommand/CommandItem RELATED_DISTINCT; KeyActionProposal CANONICAL_CANDIDATE; ApprovalRequest LEGACY_COMPATIBILITY; Contract* RELATED_DISTINCT). All match.",
+    "Ch. L210 '6-step disposal proof' -> src L25-30, recounted = 6 conditions. OK.",
+    "Source register row (ch. L334): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/control/R0-A-GOAL-SYSTEM-CLASSIFICATION.md",
+   "sha256": "64d786de808b14f5031469af925c7e89f526c903e8cff4140e6567e95b23e349",
+   "bytes": 1672,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00993",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L211 chain FLOW_TOOLS -> CapabilityContractService -> KeyCortexToolRegistryService (KeyCortexEfferentBridgeService) -> src L9-12. OK.",
+    "Ch. L211 '14-tool legacy KeyToolRegistryService (KeyCommandService.executeApprovedPlan fallback)' -> src L13 '14 hand-registered tools; command fallback' and L16. OK.",
+    "Ch. L208 'no CapabilityRegistryV2' -> src L30 'do not add CapabilityRegistryV2 until the inventory proves behavioral equivalence'. OK.",
+    "Status src L3 'RESEARCH_ONLY / CONTROL' matches ch. L195.",
+    "Source register row (ch. L335): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/control/R0-B-CAPABILITY-REGISTRY-EQUIVALENCE.md",
+   "sha256": "6050bb89742c489a450f76d2916dc1993c9741e81e0002844697a4fe48067fa0",
+   "bytes": 1466,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00994",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L212 '5 distinct health domains (cognitive, body/organ, governance, business readiness, connector)' -> src L9-13, recounted = 5. OK.",
+    "Ch. L212 '6 action surfaces' -> src L16-21, recounted = 6. OK.",
+    "Ch. L212 'pure deriveControl(...) that may only tighten requirements and never grant authority' -> src L29-32 'Candidate pure decision ... The function may only tighten a requirement. Health state may never grant authority.' OK (candidate, under RESEARCH_ONLY header on L195).",
+    "Source register row (ch. L336): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/control/R0-C-HEALTH-TO-ACTION-SURFACE-MATRIX.md",
+   "sha256": "5b8f88665213e1c7aea242f5d1ff39b55dc3da71af20671efa0a34a54ac9f300",
+   "bytes": 1980,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00995",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L213 '18-field source-of-truth matrix' -> src L11-28, recounted = 18 rows. OK.",
+    "Ch. L213 'read-only KEY Self-Model projection (no persistent KeySelfModel table at R1)' -> src L7 and L37 'Do not create a persistent KeySelfModel table at R1. Build a typed read projection first.' OK.",
+    "Source register row (ch. L337): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/control/R0-D-KEY-SELF-MODEL-SOURCE-MATRIX.md",
+   "sha256": "de91128590903c958c5877f9bd42e28a2bdc8c08ea09a23d883bb382a59beaa9",
+   "bytes": 2042,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00996",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L214 'Optional rnd_lineage YAML schema for PR #152' -> src L12-30 (yaml, key rnd_lineage) and L41-42 'Proposed PR #152 pressure-test / Use this as optional structured metadata'. OK.",
+    "Ch. L214 'provenance only, never implementation authority' -> src L33 'Metadata is provenance, never implementation authority.' OK.",
+    "Status src L3 'RESEARCH_ONLY / CONTROL', date L4 2026-10-06 match ch. L195.",
+    "Source register row (ch. L338): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/control/R0-E-RND-LINEAGE-METADATA-PROPOSAL.md",
+   "sha256": "e48beda316afb602dbd7ade4c6b3b9bf0d382bcb188289f04c4b3411f309ec10",
+   "bytes": 1447,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00997",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      216
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "Audit uncovered a **live multi-tenant security defect**",
+     "sourceText": "L51-53: '## Important defect found during convergence characterization ... These paths require a tenancy proof/fix before BusinessGoal semantics can be migrated or retained.' (source never says 'live', 'multi-tenant' or 'security'; it says a proof/fix is still required; L97 'A1. Fix/characterize BusinessGoal tenant-scoping defects.')",
+     "fix": "Convergence characterization found an **important tenant-scoping defect (tenancy proof/fix still required)**"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      215
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "**Code-Verified `R1` Matrices & Implementation Packets (`LIB-00997`–`LIB-01003`, `LIB-00977`, `LIB-00983`) `[IMPLEMENTED]` / `[TARGET]` / `[OPEN]`:**",
+     "sourceText": "L3: 'Status: CHARACTERIZED / IMPLEMENTATION_DECISION_REQUIRED' (no named revision anywhere in the file; C01.6 defines IMPLEMENTED as 'Evidenced in the repository at a named revision')",
+     "fix": "**Characterized `R1` Matrices (`LIB-00997`, `LIB-00998`: `CHARACTERIZED`, no revision named) & Review-Ready Packets (`LIB-00999`–`LIB-01003`, not implemented) `[HISTORICAL]` / `[TARGET]` / `[OPEN]`:**"
+    }
+   ],
+   "checked": [
+    "Ch. L216 'GoalTrackerService tenant-scopes the initial BusinessGoal read in updateProgress(), but subsequent singular updates and suggestActions() update using only goalId' -> src L53 near-verbatim. OK.",
+    "Ch. L216 'A1-A6 converge onto AiGoal + GoalProvenance projection before retiring BusinessGoal' -> src L97-102 (A1..A6, recounted = 6; A6 'Retire BusinessGoal only after exact-head + runtime proof') and L62 'AiGoal remains the canonical identity/lifecycle/planning owner'. OK.",
+    "Ch. L208 'no GoalV2' -> src L59 'Do not create GoalV2.' OK.",
+    "Ch. L294 'GoalTrackerService singular BusinessGoal updates missing tenant scoping' and L298 'AiGoal/BusinessGoal duplication remain unresolved' -> src L53, L9 'two live goal owners'. OK; both tagged [OPEN].",
+    "PR #158 / branch name / 'unproven pending independent CI' are NOT in this source (attributed to LIB-00983, outside scope).",
+    "Source register row (ch. L339): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/implementation/R1-A-GOAL-SYSTEM-EXACT-CONVERGENCE-MATRIX.md",
+   "sha256": "483984b8a57f470bf7f8c066e727ed9891b20354fe166d2c00bd5b9b5da70ff5",
+   "bytes": 4764,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00998",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      215
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "**Code-Verified `R1` Matrices & Implementation Packets (`LIB-00997`–`LIB-01003`, `LIB-00977`, `LIB-00983`) `[IMPLEMENTED]` / `[TARGET]` / `[OPEN]`:**",
+     "sourceText": "L3: 'Status: CHARACTERIZED / PARTIAL_EQUIVALENCE' (no named revision in the file)",
+     "fix": "Same replacement heading as given under LIB-00997."
+    }
+   ],
+   "checked": [
+    "Ch. L217 '14-Tool' -> src L15-28 table, recounted = 14 rows. OK.",
+    "Ch. L217 'cannot be mechanically deleted' -> src L9 'cannot be deleted as one mechanical cleanup'. OK.",
+    "Ch. L217 '3 LIKELY_ALIAS/SPECIALIZATION (finance.createInvoiceReminderDraft, commerce.summarizeRevenue, messages.listMessageIntake)' -> src L20, L23, L27. Recounted = 3. OK.",
+    "Ch. L217 '1 SPECIALIZATION (finance.listOverdueInvoices)' -> src L17. OK.",
+    "Ch. L217 '6 RELATED_DISTINCT (summarizeCashPosition, cashflowForecast, recommendFollowUps, createCommandItem, createReminder, listDriveIntake)' -> src L15, L19, L21, L22, L24, L26. Recounted = 6. OK.",
+    "Ch. L217 '4 MISSING_CANONICAL (calculateSafeToSpend, generateMoneyMoves, scanDrive, listRecentEngagement)' -> src L16, L18, L25, L28. Recounted = 4. 3+1+6+4 = 14. OK.",
+    "Ch. L217 'Safe slices B1-B5' -> src L40-60, five slices. OK.",
+    "Ch. L298 '14-tool KeyToolRegistryService island ... remain unresolved' -> src L32 'partly a hidden capability island'. OK.",
+    "PR #160/#161 descriptions are not in this source (attributed to LIB-00977).",
+    "Source register row (ch. L340): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/implementation/R1-B-LEGACY-CAPABILITY-EXACT-EQUIVALENCE-MATRIX.md",
+   "sha256": "82176c03fb044a6e4455f56a44e3389be52c0c6d3c87362684eec992ff1814e9",
+   "bytes": 5264,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00999",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 'R1-A..E packets ... READY_FOR_IMPLEMENTATION_REVIEW ..., NOT implemented' -> src L3 'Status: READY_FOR_IMPLEMENTATION_REVIEW'; body is 'Required implementation work' (L17). OK.",
+    "Ch. L216 'GoalProvenance projection' -> src L24 'Define a `GoalProvenance` contract as a projection first'. OK.",
+    "Ch. L208 'no GoalV2' -> src L9 'without creating GoalV2'. OK.",
+    "Note: src L21-23 and L53 leave the end-state open (merge into AiGoal OR retain BusinessGoal with a crisp boundary); the chapter's 'converge onto AiGoal' follows the later matrix LIB-00997 L62 and is tagged [TARGET]. Acceptable.",
+    "Source register row (ch. L341): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-A-GOAL-PROVENANCE-CONVERGENCE-PACKET.md",
+   "sha256": "2442639f253b58deb27c93be08e3efa0b28c3e9a544351cb93252fb6cf6a8260",
+   "bytes": 2564,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01000",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L195 status -> src L3 'Status: READY_FOR_IMPLEMENTATION_REVIEW'. OK.",
+    "Ch. L217 '14-Tool' and all 14 tool names -> src L19-32, recounted = 14 names; every name in the chapter appears verbatim. OK.",
+    "Src L16 '14 finance/contacts/commerce/timeline/connect tools' consistent.",
+    "Ch. L217 does not claim fallback removal happened; src L48-49 conditions it. OK.",
+    "Source register row (ch. L342): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-B-CAPABILITY-FALLBACK-DISPOSAL-PACKET.md",
+   "sha256": "29cc7032c5ad3ccd2f334e8f0145f8feeb7534f26ea5871da7fad1e8e8f72374",
+   "bytes": 2706,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01001",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      218
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "after 6 negative-control tests",
+     "sourceText": "L39-45: '## Tests - healthy state preserves behavior; ... - recovery restores baseline only after valid health evidence exists.' (source calls them 'Tests' / 'pure-contract tests' (L37); the first is a positive behaviour-preservation test, not a negative control)",
+     "fix": "after its 6 pure-contract tests pass"
+    }
+   ],
+   "checked": [
+    "Ch. L218 'Pure 9-input' -> src L10-18, recounted = 9 inputs. OK.",
+    "Ch. L218 '5-output' -> src L21-25, recounted = 5 output classes. OK.",
+    "Ch. L218 'tightening decision function' -> src L7 'pure decision contract that can only tighten existing execution requirements'. OK.",
+    "Ch. L218 'first adoption on one action-boundary capability after ... tests' -> src L37 'After pure-contract tests pass, apply to one capability already routed through the action boundary.' OK.",
+    "Ch. L218 '6 ... tests' -> src L40-45, recounted = 6. OK.",
+    "Status src L3 READY_FOR_IMPLEMENTATION_REVIEW matches ch. L195.",
+    "Source register row (ch. L343): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-C-HEALTH-TO-CONTROL-CONTRACT-PACKET.md",
+   "sha256": "4f6044cb6151442dee2ed5128567190852a5d0bc3726db01ddc8fbe2c7695202",
+   "bytes": 1464,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01002",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Ch. L219 'Additive 12-field' -> src L12-24 'Candidate additive projection', recounted = 12 bullets. OK.",
+    "Ch. L219 'reconstructible projection extending metacognitive SelfModel' -> src L7. OK.",
+    "Ch. L219 'provider/model is substrate' -> src L29; 'role is a hat' -> src L30; 'unavailable source -> unknown/degraded' -> src L31. OK.",
+    "Status src L3 READY_FOR_IMPLEMENTATION_REVIEW matches ch. L195; not presented as built.",
+    "Source register row (ch. L344): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-D-KEY-SELF-MODEL-READ-PROJECTION-PACKET.md",
+   "sha256": "679e0065ca19c4563ba517d8b5bd52586676ec1265c0ed0e8e67678376a1ed4a",
+   "bytes": 1886,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01003",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      220
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "13-field claim envelope",
+     "sourceText": "L11-23: 'Each claim should carry: - claimId - packetId - workerId - finding - evidence items with kind/ref and optional independence group - confidence - assumptions - dependencies - contradictions - suggested action - affected paths - producedAt' (12 list items; 13 is reachable only by splitting the single evidence bullet)",
+     "fix": "12-field claim envelope"
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      220
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "integrated into `PR #149` design",
+     "sourceText": "L3: 'Status: READY_FOR_DESIGN_INTEGRATION'; L5: 'Target owner: PR #149 parallel-worker programme'; L43-44: '## Integration with PR #149 / Extend packet/return artifacts with optional structured claims.' (integration is proposed, not done)",
+     "fix": "proposed for integration into the `PR #149` design (`READY_FOR_DESIGN_INTEGRATION`)"
+    }
+   ],
+   "checked": [
+    "Ch. L195 'READY_FOR_DESIGN_INTEGRATION' -> src L3. OK.",
+    "Ch. L220 '6-step disagreement protocol' -> src L28-33, recounted = 6. OK.",
+    "Ch. L220 '6 laws' -> src L36-41, recounted = 6. OK.",
+    "Ch. L220 'agent count != evidence' -> src L36; 'correlated copies != independent corroboration' -> src L37; 'no worker self-promotion' -> src L41. OK.",
+    "Ch. L220 '13-field claim envelope' -> src L12-23, recounted = 12 bullets. MISMATCH.",
+    "Source register row (ch. L345): byte size and sha256 12-char prefix recomputed from the source file and match."
+   ],
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-E-STRUCTURED-AGENT-CLAIM-PROTOCOL-PACKET.md",
+   "sha256": "cbf8330a884377387a522dc4280a8403bc0e50b2d9e98401ad61d45d6b3fc8a7",
+   "bytes": 1781,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01070",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      230
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "full security re-review",
+     "sourceText": "src 72: \"A security review re-checks the sandbox, external connector, and phone/document/evolution surfaces.\"",
+     "fix": "security re-review of the sandbox, external connector and phone/document/evolution surfaces"
+    }
+   ],
+   "checked": [
+    "ch228 branch `fix/key-cortex-integration-safety`, base `dcf9741c`, title = src 3-4; no date in source (true)",
+    "ch228/299 quote 'architecturally ambitious but not merge-safe' = src 8",
+    "ch229 6 build-blocker fixes re-counted = src 16-21 (6 rows); 6 safety fixes re-counted = src 27-32 (6 rows); each detail matches",
+    "ch230 TS errors in key-cortex.controller.ts from method mismatches = src 36-46; controller method names match src 44-46",
+    "ch230 8 required tests re-counted = src 53-60 (8); 4 do-not-merge gates = src 69-72 (4)",
+    "ch230 Cortex = interface/routing, Genome gate = judgment/governance = src 65",
+    "ch227 truth class [HISTORICAL]/[OPEN] suitable; ch299 cited under [OPEN]",
+    "ch346 size 4,121 and hash prefix 55d9bee821db match the file"
+   ],
+   "path": "docs/key-cortex-hardening-notes.md",
+   "sha256": "55d9bee821dbc25fc0be1e9a121aca6531c5788b4ab0129025e6fa072bbdbd9a",
+   "bytes": 4121,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01071",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      233
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "(only migration timestamps `2026-06-17` / `20260624`–`20260625`)",
+     "sourceText": "src 31-32: \"docs/superpowers/specs/2026-06-17-business-genome-phase-1-design.md\" and \"docs/superpowers/plans/2026-06-17-business-genome-phase-1-plan.md\" - 2026-06-17 is a date in linked spec/plan filenames, not a migration timestamp. Migration timestamps are only 20260624000000 (LIB-01076 src 206), 20260625001500 (LIB-01077 src 16), 20260625024805 (LIB-01082 src 24, 53).",
+     "fix": "(only the `2026-06-17` date in two linked spec/plan filenames in `LIB-01071`, and migration timestamps `20260624`–`20260625`)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      237
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "omits Phases 17–18",
+     "sourceText": "src 13: \"| [`PHASE_17_STABILIZATION.md`](../PHASE_17_STABILIZATION.md) | Stabilization plan after the main phase build (tests, navigation, env docs, production readiness). |\" - the README does link a Phase 17 stabilization doc; it is the phase table (src 19-23) that stops at Phase 16.",
+     "fix": "phase table stops at Phase 16 (no Phase 17A–18D rows; only a link to `PHASE_17_STABILIZATION.md`)",
+     "ruling": "Non-blocking: the README's phase table does stop at Phase 16; the linked PHASE_17_STABILIZATION.md is a stabilization plan, not the Phase 17A-18D genome work."
+    }
+   ],
+   "checked": [
+    "ch237 11 kernel services re-counted = src 52-62 (11 rows)",
+    "ch237 6 consumers re-counted = src 102-107 (6 rows)",
+    "ch237 controller `/key-genome/*` = src 80; domain services = src 70-72",
+    "ch237 Phase 15 'In progress' = src 22; Phase 16 'Planned' = src 23; marketing-genome planned = src 72; phase table has no Phase 17/18 rows (src 19-23)",
+    "ch233 no document date or commit SHA in file (grep confirmed)",
+    "ch299 'README is stale' supported by comparison with LIB-01073/01075/01077-01085",
+    "ch347 size 6,631 and hash prefix 717c1ac99dc8 match"
+   ],
+   "path": "docs/key-genome/README.md",
+   "sha256": "717c1ac99dc8e02dad75049d121f45bf3330ff54bb0b65f927d263a1535a8a5a",
+   "bytes": 6631,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01072",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01072 src 3 \"Status: Complete\", src 20 \"## Verified\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      238
+     ],
+     "code": "OMISSION",
+     "chapterText": "pre-existing web lint debt",
+     "sourceText": "src 32: \"| Web lint | `pnpm --filter web lint` | ⚠️ Fails due to pre-existing unrelated lint debt; Phase 14 introduced no new lint errors |\"",
+     "fix": "web lint gate fails (attributed by the doc to pre-existing lint debt; no new errors claimed)"
+    }
+   ],
+   "checked": [
+    "ch238 Status Complete = src 3",
+    "ch238 three models + services = src 7-9; `/customer-sales` routes = src 15; panel = src 17",
+    "ch238 tests 8+5+4+20 = src 25-28; '13 smoke' and no unit total = src 29; 218 pages = src 31",
+    "ch238 intelligence-only = src 38",
+    "ch348 size 2,410 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-14-verification.md",
+   "sha256": "68c7631c4462e0cab9ae9a00b9276c76cd6c2d0aced7fdba01932904e89fb502",
+   "bytes": 2410,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01073",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01073 src 28 \"## Verification results\"; src 13 \"Schema generated and pushed to PostgreSQL.\" (branch named at src 44, no commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      239
+     ],
+     "code": "OMISSION",
+     "chapterText": "`GenomeOperationalProcess`, `GenomeDeliveryCapability`, `GenomeOperationsSnapshot` + services",
+     "sourceText": "src 13: \"Schema generated and pushed to PostgreSQL.\" (no migration is recorded for the Phase 15 models)",
+     "fix": "append: \"schema recorded as generated and pushed, no migration named\""
+    }
+   ],
+   "checked": [
+    "ch239 branch `feat/key-genome-phase-15-operations` = src 44",
+    "ch239 three models = src 9-11; services = src 16-18; `operations/*` routes = src 19; panel = src 25",
+    "ch239 51 tests = src 33; 111 files / 945 tests + smoke = src 34; 226 pre-existing lint issues = src 39",
+    "ch349 size 2,555 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-15-verification.md",
+   "sha256": "8541e99dca08461b9dba526f91f003ed4ea035f736e8a1fd1abebb949e15df72",
+   "bytes": 2555,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01074",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "ch240 Status Planned = src 3; tagged [TARGET]",
+    "ch240 models = src 51, 68, 80; route base = src 31, 125; panel = src 33",
+    "ch240 no outbound execution = src 21, 41; no weight changes = src 42",
+    "Target-result table (src 222-230) is not presented as evidence",
+    "ch350 size 9,215 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-16-marketing-growth-genome-plan.md",
+   "sha256": "a5859530aa95a5c70e2902b57a5b6e959614bc02be8a260a0ccfbd2aeb8bbad9",
+   "bytes": 9215,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01075",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01075 src 3 \"Status: **Complete**\"; src 37 \"`prisma migrate dev` could not be run locally ... the migration should be created/applied in a clean environment.\"",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch241 Status Complete = src 3",
+    "ch241 models/services/routes/UI = src 7-18; ontology expanded = src 15",
+    "ch241 tests 12+10+9+37 = src 26-29; 985 + 13 smoke = src 30",
+    "ch241 migrate dev not run locally, `invoices` missing in shadow DB, migration deferred = src 37 (fair paraphrase)",
+    "ch351 size 2,145 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-16-verification.md",
+   "sha256": "436a7cb6eef9ed7100a545699a8ef4063d29dc8e3513b23c6c1c96e70ed0c922",
+   "bytes": 2145,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01076",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      242
+     ],
+     "code": "OMISSION",
+     "chapterText": "+ **`Infra-M1` migration repair** (fixing `20260624000000_add_status_enums` missing `invoices`)",
+     "sourceText": "src 201: \"Phase 17 must not proceed to implementation until the migration-history debt is resolved.\"; src 46: \"No production deployment until `Infra-M1` migration repair is complete and verified.\"",
+     "fix": "+ **`Infra-M1` migration repair** as a hard precondition (\"Phase 17 must not proceed to implementation until the migration-history debt is resolved\"; no production deployment until it is verified); no Infra-M1 verification doc is in this set, only `LIB-01077`'s phrase \"repaired baseline\""
+    }
+   ],
+   "checked": [
+    "ch242 Status Planned = src 3; tagged [TARGET]",
+    "ch242 4 domains = src 32; `GenomeCrossDomainSnapshot` = src 83; ranker / detector / gate / bridge = src 109-112",
+    "ch242 Infra-M1, `20260624000000_add_status_enums`, missing `invoices` = src 199-206",
+    "ch242 'Pass' cells in a Planned doc = src 219-224 (Result column shows Pass); correctly treated as non-evidence",
+    "ch245 planned route `/cross-domain/autonomy-gate/check` = src 127, 135",
+    "ch352 size 11,492 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-17-cross-domain-genome-intelligence-plan.md",
+   "sha256": "beed990d834f3698036734985743dd4ccf9e4daa3a50da7ad782427c031d4fb7",
+   "bytes": 11492,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01077",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01077 src 51-53 \"`pnpm --filter server build`: pass\", \"`pnpm --filter server test:ci`: pass\" (no counts, branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch243 model + migration `20260625001500_add_genome_cross_domain_snapshot` = src 11, 16",
+    "ch243 `GenomeCrossDomainService` = src 19; three routes = src 29-31",
+    "ch243 fields `overallHealthScore`, `overallRiskLevel`, `domainScores` = src 12-13, and they differ from LIB-01076 src 87-96",
+    "ch243 no test counts = src 51-53 (only 'pass')",
+    "ch353 size 2,304 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-17b-verification.md",
+   "sha256": "b1026b87b2c1d653b2ed2f57df58c4950b827daf84fbeb3df988486449b0ca59",
+   "bytes": 2304,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01078",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01078 src 3 \"**Status:** Implemented and verified\" (branch named at src 4, no commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch244 branch = src 4; status 'Implemented and verified' = src 3",
+    "ch244 7 ranking factors re-counted = src 16 (7); `nextSafeActions`/`blockedActions` = src 17",
+    "ch244 4 routes = src 38-41; tests 5+6+4 = src 49-51",
+    "ch244 117 files / 1,012 unit + 13 smoke = src 60-62",
+    "ch354 size 3,147 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-17c-verification.md",
+   "sha256": "1a158d60b89e6e36c592c962238a9e1414ee73b87dfaa8fe7624e1682d6c175b",
+   "bytes": 3147,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01079",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01079 src 40 \"Merged into `main` after passing all gates.\" (no PR number, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch245 'Merged into main' = src 40 (self-reported, no PR or SHA)",
+    "ch245 `autonomy`, `rationale`, `requiredApprovals`, `nextReviewAt` = src 10",
+    "ch245 route = src 12; differs from LIB-01076 src 135",
+    "ch245 tests 7+45 = src 23-24; 118 files / 1,020 + 13 smoke = src 30-31",
+    "ch355 size 2,135 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-17d-verification.md",
+   "sha256": "95e66d464f501c5f00a244aeb9b31b65914ad07d3c11101120c53d7aae5dbb31",
+   "bytes": 2135,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01080",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01080 src 57 \"All gates green.\"; src 43 \"✅ 1,185 tests passed\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      246
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "`CommandKeyGenomeCard`",
+     "sourceText": "src 26: \"apps/web/src/app/app/command-center/components/command-key-genome-card.tsx\"; src 11: \"KEY Genome card summary (cross-domain mini-metrics + counts)\" - the component name is not written in the source, only the file name.",
+     "fix": "`command-key-genome-card.tsx` (KEY Genome card summary)"
+    }
+   ],
+   "checked": [
+    "ch246 'All gates green' = src 57",
+    "ch246 `CommandCenterKeyGenomeBridgeService` = src 13; `CrossDomainPanel` = src 9; Command Center integration = src 10",
+    "ch246/233/299 '1,185 tests passed' = src 43; spec edits listed = src 32, 35, 36",
+    "ch356 size 2,278 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-17e-verification.md",
+   "sha256": "fe4f99b8d04cd0cde90b796cd1751fa3f9d62436754b1762c8576c338f7c68df",
+   "bytes": 2278,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01081",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      247
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "90d decay",
+     "sourceText": "src 146: \"Decay by age (e.g., half-life 90 days).\"",
+     "fix": "decay by age (e.g. 90-day half-life)"
+    }
+   ],
+   "checked": [
+    "ch247 plan; tagged [TARGET]; no status line in source",
+    "ch247 two models = src 77, 117; 14-day default = src 43, 121; `outcomeLearning` = src 153; `genome-outcome.scheduler.ts` proposed = src 185",
+    "ch247 all checklist items unchecked: re-counted 8 of 8 `[ ]` = src 199-206",
+    "ch247 `~9.2/10` = src 219 (estimate only)",
+    "ch357 size 8,441 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-18-outcome-learning-closed-loop-plan.md",
+   "sha256": "d9153388bab3ce13fe79df9dde6ca2a7403eb8d492e8ab604a32b83df202a18a",
+   "bytes": 8441,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01082",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01082 src 57 \"All gates green.\"; src 44 \"✅ 1,185 tests passed\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch248 'All gates green' = src 57",
+    "ch248 two models + migration `20260625024805_add_genome_recommendation_outcomes` = src 9, 24, 53",
+    "ch248 `GenomeRecommendationOutcomeService` = src 11; `IGNORED`/`ESCALATED` = src 12; UI actions = src 16",
+    "ch248/233/299 '1,185 tests passed' = src 44; spec edits = src 28, 30",
+    "ch358 size 2,784 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-18a-verification.md",
+   "sha256": "e416ce87fc24af7f662744662e33bb7bde92918c53cce9780edc3dc34c423e95",
+   "bytes": 2784,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01083",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01083 src 37 \"✅ 1,185 tests passed\"; src 48 \"18B stays focused on action linkage only.\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch249 `linkedActionType`/`linkedActionId` = src 9; bridge file = src 25",
+    "ch249 `GET /recommendations/:recommendationId/execution-status` = src 12; `key_action_proposal` & `genome_experiment` = src 11",
+    "ch249/233/299 '1,185 tests passed' = src 37; spec edit = src 24",
+    "ch359 size 2,177 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-18b-verification.md",
+   "sha256": "dab005201427fd495a95845a5c70e4f03569a2f178dd31f3d27e3cfa40a4bb64",
+   "bytes": 2177,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01084",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01084 src 34 \"✅ 1,185 tests passed\"; src 45 \"18C is focused on metric snapshots only.\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      299
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "`17A`/`18E` docs and `genome-outcome.scheduler.ts` are absent",
+     "sourceText": "LIB-01081 src 185 proposes \"genome-outcome.scheduler.ts — new service to close observation windows\"; no file list in LIB-01082 (src 23-37), LIB-01083 (src 20-30), LIB-01084 (src 19-27) or LIB-01085 (src 20-29) names it. The sources show it is not listed as delivered; they do not show it is absent from the repository.",
+     "fix": "no `17A`/`18E` verification doc is in the absorbed set, and `genome-outcome.scheduler.ts` (proposed in `LIB-01081`) is not listed in any 18A–18D files-changed list"
+    }
+   ],
+   "checked": [
+    "ch250 `capturePreSnapshot` = src 9; `closeObservationWindow` = src 10; endpoint = src 11; button = src 12; impact percentage = src 13",
+    "ch250/233/299 '1,185 tests passed' = src 34; spec edit = src 22",
+    "ch250 'no automated scheduler delivered': no scheduler file in src 19-27 (inference from absence, correct as far as the doc goes)",
+    "ch360 size 2,006 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-18c-verification.md",
+   "sha256": "ba45251017eefee49ac9139c75731678afba4f06c9c4f79f0d5f99b74fbb80fd",
+   "bytes": 2006,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01085",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      232,
+      233
+     ],
+     "code": "TRUTH_CLASS",
+     "chapterText": "Accordingly, these claims are recorded as `[IMPLEMENTED]`/`[HISTORICAL]` (and plans as `[TARGET]`), never `[PROVEN]`.",
+     "sourceText": "C01.6 line 7: \"| **IMPLEMENTED** | Evidenced in the repository at a named revision |\". The source names no revision (the chapter itself says at line 233: \"None of `LIB-01071`–`LIB-01085` contain document dates or git commit SHAs\"); its delivery claims are self-reported only: LIB-01085 src 47 \"All gates green.\"; src 36 \"✅ 1,185 tests passed\" (no branch, commit or date).",
+     "fix": "Li (One shared finding across the 11 verification-note rows; one edit clears all.)",
+     "ruling": "Non-blocking: lines 232-233 state in the chapter that these notes name no revision and are never [PROVEN]; '[HISTORICAL] self-reports' would be the exact class."
+    }
+   ],
+   "checked": [
+    "ch251 'All gates green' = src 47",
+    "ch251 `GenomeOutcomeLearningService` = src 9; `getLearnedImpact` = src 10; `applyOutcomeToConfidence` = src 11; ranker `outcomeLearning` = src 12",
+    "ch251/233/299 '1,185 tests passed' = src 36; spec edit = src 22",
+    "ch251 web lint row omitted = src 33-38 (4 rows, no lint); 18E dashboards not included = src 46",
+    "ch361 size 1,953 and hash prefix match"
+   ],
+   "path": "docs/key-genome/phase-18d-verification.md",
+   "sha256": "ba5d43611978327b44050fdf6443f1cc7a81857ab183d44acdbc2c655d086101",
+   "bytes": 1953,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01088",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-1 -> LIB-01088 mapping in table L263 matches file name",
+    "L263 '/portal/[slug] shell (layout/page/error/loading, leaving legacy /book/[slug] working)' = src L13-18",
+    "Milestone 1 Portal Foundation src L4; PR 1 src L22; deps None L25",
+    "Cutline: MVP (README L111); chapter row L263 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L364: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-1-create-portal-slug-route-shell.md",
+   "sha256": "c10cbddb9479d1b1aa73e1a0e46271a6f91dfab2f29e36e6848fa01741c7db39",
+   "bytes": 970,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01089",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-10 -> LIB-01089 mapping in table L264 matches file name",
+    "L264 'PATCH /keyportal/config/status for DRAFT|PUBLISHED|PAUSED' = src L13; 'public 404 when DRAFT/PAUSED' = src L15",
+    "M2 src L4; PR 4 src L21",
+    "Cutline: MVP (README L112); chapter row L264 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L365: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-10-publish-unpublish-state.md",
+   "sha256": "319474e196d95797b2fd6846c8ec30dba075782e8518fcacfe774488f64cd1ba",
+   "bytes": 761,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01090",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-11 -> LIB-01090 mapping in table L265 matches file name",
+    "L265 'CatalogModule (apps/server/src/modules/catalog)' = src L1, L13",
+    "M3 src L4; PR 5 src L22",
+    "Cutline: MVP (README L113); chapter row L265 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L366: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-11-create-catalog-module.md",
+   "sha256": "909fe3e087905d8b843f0130ac15cfb3692742b537a8392dfc25f0c216a6943c",
+   "bytes": 775,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01091",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-12 -> LIB-01091 mapping in table L265 matches file name",
+    "L265 'GET /catalog/public/:slug normalizing Service/Product ... into PortalCatalogItem' = src L13, L15-17 (8 checkboxes; L18-20 are plain sub-bullets)",
+    "M3 src L4; PR 5 src L26",
+    "Cutline: MVP (README L113); chapter row L265 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 8 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L367: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-12-build-get-catalog-public-slug.md",
+   "sha256": "7fa59e9549e0911fd97ff32d6236ec9ab555958eb278abd5eeae5856cb6719d0",
+   "bytes": 952,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01092",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-13 -> LIB-01092 mapping in table L265 matches file name",
+    "L265 'Service/Product/future TicketTier into PortalCatalogItem (SERVICE|PRODUCT|PACKAGE|DIGITAL|TICKET)' = src L10, L15",
+    "M3 src L4; PR 5 src L22",
+    "Cutline: MVP (README L113); chapter row L265 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L368: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-13-build-catalog-normalizer.md",
+   "sha256": "43528e8e5d2499586212da85560ce17db999b097c7a985169abc45ac5bdc7052",
+   "bytes": 798,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01093",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-14 -> LIB-01093 mapping in table L265 matches file name",
+    "L265 'migrate /portal/[slug] & sub-routes off legacy endpoints' = src L10, L13-15 (fair paraphrase of 'separate services/products endpoints')",
+    "M3 src L4; PR 5 src L22",
+    "Cutline: MVP (README L113); chapter row L265 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L369: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-14-migrate-portal-to-catalog-endpoint.md",
+   "sha256": "537f4012da28deaeecf965e297bf3da60700a0e58ea9ec4f8eb6991386248874",
+   "bytes": 759,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01094",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-15 -> LIB-01094 mapping in table L265 matches file name",
+    "L259 'KP-15 (Deprecate duplicate listing paths, PR 5, target: post-MVP) ... omitted from both lists' and L300: README L113 and L118-120 - confirmed; PR 5 src L20",
+    "L265 'mark old listing endpoints @Deprecated() (removal post-MVP)' = src L10, L13, L17",
+    "M3 src L4",
+    "Cutline: omitted from both cutlines (README L113 lists 'KP-11, KP-12, KP-13, KP-14'); chapter row L265 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 5 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L370: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-15-deprecate-duplicate-listing-paths.md",
+   "sha256": "73e565b0354c8fce746d4e248dc8f00b36e5c6dfeccaf22b4970c47e2b3a5cf3",
+   "bytes": 691,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01095",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-16 -> LIB-01095 mapping in table L266 matches file name",
+    "L266 'Tokenized receipt routes (/portal/[slug]/{booking,order}/[token])' = src L13-15",
+    "M4 src L4; PR 6 src L21",
+    "Cutline: MVP (README L114); chapter row L266 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L371: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-16-stable-receipt-routes.md",
+   "sha256": "5014732b21581dc7d482e5300fa83f843380fec666d59756b7b0d6b687568485",
+   "bytes": 691,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01096",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-17 -> LIB-01096 mapping in table L266 matches file name",
+    "L266 'CRM Contact upsert deduped on email + businessId (KEYPORTAL_BOOKING/KEYPORTAL_ORDER)' = src L13-15, L17",
+    "M4 src L4; PR 6 src L21",
+    "Cutline: MVP (README L114); chapter row L266 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L372: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-17-crm-contact-linkage.md",
+   "sha256": "5681d022a98188f0782062837cf1a17a81168800390c27e2702c6e7bc067ae60",
+   "bytes": 678,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01097",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-18 -> LIB-01097 mapping in table L266 matches file name",
+    "L266 'atomic/TTL stock reservation for MarketplaceOrderItem' ~ src L14 (configurable TTL), L17 (atomic decrement), L18 - loose but fair",
+    "M4 src L4; PR 6 src L21",
+    "Cutline: MVP (README L114); chapter row L266 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L373: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-18-inventory-reservation.md",
+   "sha256": "daabcfbb029f09f910e1c9952eb6e78b54946ff378e77774fc5d62ab7779ef3f",
+   "bytes": 738,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01098",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-19 -> LIB-01098 mapping in table L266 matches file name",
+    "L266 'canonical payment enum (UNPAID|PENDING|PAID|REFUNDED|FAILED)' = src L13",
+    "M4 src L4; PR 6 src L21",
+    "Cutline: MVP (README L114); chapter row L266 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L374: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-19-payment-status-standardization.md",
+   "sha256": "840e6507bbb9377188912f6798efe9d698fb96b74d80fbd9babee8865137436e",
+   "bytes": 699,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01099",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-2 -> LIB-01099 mapping in table L263 matches file name",
+    "L263 'action homepage (Book, Order, Events, Promos, Contact, no custom CSS)' = src L14, L18",
+    "M1 src L4; PR 1 src L22",
+    "Cutline: MVP (README L111); chapter row L263 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L375: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-2-build-keyportal-action-homepage.md",
+   "sha256": "15eceb9c680aae4db7967f5fa5850eff4b81fae1e3326a596e6dbfa0687e99de",
+   "bytes": 911,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01100",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-20 -> LIB-01100 mapping in table L266 matches file name",
+    "L266 'PortalTransaction ledger (receiptNumber, receiptToken)' = src L10, L13, L15",
+    "M4 src L4; PR 6 src L22",
+    "Cutline: MVP (README L114); chapter row L266 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L376: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-20-portal-transaction-ledger.md",
+   "sha256": "3e032ef64dbeba320c538a1a06ce2556ae1a834bd529aea2c93376e85ce88673",
+   "bytes": 781,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01101",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-21 -> LIB-01101 mapping in table L267 matches file name",
+    "L267 'Prisma PortalEvent, TicketTier, EventRegistration, EventAttendee' = src L13-16",
+    "M5 src L4; PR 7 src L22",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L377: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-21-event-ticketing-prisma-models.md",
+   "sha256": "703eb1ace541fef82249644b8e2c2ade631fe73ca301ba9390b0dc61a1408e24",
+   "bytes": 705,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01102",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-22 -> LIB-01102 mapping in table L267 matches file name",
+    "L267 'EventsModule' = src L1, L13-14",
+    "M5 src L4; PR 8 src L24",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 8 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L378: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-22-create-events-module.md",
+   "sha256": "252825f76fcda277de4241ab9820af7bf24616dd3e7ac63db69a3153beaa7afb",
+   "bytes": 707,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01103",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-23 -> LIB-01103 mapping in table L267 matches file name",
+    "L267 'owner /app/keyportal/events[/create]' = src L13-14",
+    "M5 src L4; PR 9 src L22",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 7 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L379: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-23-owner-event-creation-ui.md",
+   "sha256": "f36943032c5114910a68269d457734a887ee7498fe6999933683ecf929244c1e",
+   "bytes": 744,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01104",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-24 -> LIB-01104 mapping in table L267 matches file name",
+    "L267 'public /portal/[slug]/events[/[eventSlug]]' = src L13-14",
+    "M5 src L4; PR 9 src L21",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L380: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-24-public-event-page.md",
+   "sha256": "9313462e660a3df590f2678281c4a27eda664a4c3d1c52f016cf8bd1d6c0292e",
+   "bytes": 591,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01105",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-25 -> LIB-01105 mapping in table L267 matches file name",
+    "L267 'atomic ticket purchase -> CRM upsert + PortalTransaction' = src L18-20",
+    "M5 src L4; PR 10 src L23",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 8 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L381: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-25-ticket-purchase-flow.md",
+   "sha256": "d073a38d63dde2bcc39f4973592923a2ad6e565d47d23dfcbbd38791a22d6ba4",
+   "bytes": 755,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01106",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-26 -> LIB-01106 mapping in table L267 matches file name",
+    "L267 'attendee check-in via qrCodeToken, /portal/ticket/[token], CSV export' = src L16-18",
+    "M5 src L4; PR 10 src L21",
+    "Cutline: Post-MVP (README L118); chapter row L267 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L382: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-26-attendee-dashboard-checkin.md",
+   "sha256": "3abf75dd8077fb7e356cb1c65a4a7bdc258e6383c643f96548a80531bf72d700",
+   "bytes": 685,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01107",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-27 -> LIB-01107 mapping in table L268 matches file name",
+    "L268 'PortalPromo model (targets SERVICE|PRODUCT|EVENT|TICKET_TIER|PORTAL, optional PromoCode)' = src L13-15",
+    "M6 src L4; PR 11 src L21",
+    "Cutline: Post-MVP (README L119); chapter row L268 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L383: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-27-add-portalpromo-model.md",
+   "sha256": "588ce99214aa70ff889bee4874500a270331845e274d49bf4d2a6f48df3ba1db",
+   "bytes": 578,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01108",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-28 -> LIB-01108 mapping in table L268 matches file name",
+    "L268 '/app/keyportal/promos' = src L13",
+    "M6 src L4; PR 11 src L21",
+    "Cutline: Post-MVP (README L119); chapter row L268 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L384: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-28-promo-management-ui.md",
+   "sha256": "f3a6449c7d84b7d2ba4125c4e7d54445cfa962b0001a175168063db3c3f4069f",
+   "bytes": 614,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01109",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-29 -> LIB-01109 mapping in table L268 matches file name",
+    "L268 'public promo cards/hero' = src L13-14",
+    "M6 src L4; PR 11 src L21",
+    "Cutline: Post-MVP (README L119); chapter row L268 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L385: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-29-public-promo-cards.md",
+   "sha256": "c81e9ea01137e468a5e52eb0b7880e61212fc0d068715133757e0b64601495ac",
+   "bytes": 635,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01110",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-3 -> LIB-01110 mapping in table L263 matches file name",
+    "L263 '/services ... sub-routes over existing public endpoints' = src L13-14 (existing GET /bookings/public/businesses/:businessId/services)",
+    "M1 src L4; PR 2 src L21",
+    "Cutline: MVP (README L111); chapter row L263 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L386: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-3-add-portal-services-sub-route.md",
+   "sha256": "49662d4606d52c6d52d40207d61dfb3039cebbfa491aeab17f361b65dd44ad59",
+   "bytes": 755,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01111",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-30 -> LIB-01111 mapping in table L268 matches file name",
+    "L268 'portal_promo_clicked & portal_promo_converted checkout tracking' = src L13, L15",
+    "M6 src L4; PR 11 src L20",
+    "Cutline: Post-MVP (README L119); chapter row L268 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 5 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L387: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-30-promo-checkout-tracking.md",
+   "sha256": "7c17d0341e837290e2afabbb5606bb651f5fa7de3f5c85ea6f6c6982de5eecdf",
+   "bytes": 629,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01112",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-31 -> LIB-01112 mapping in table L269 matches file name",
+    "L269 '/app/keyportal shell with 12 tabs (...)' = src L13-15; tab list re-counted = 12, names identical",
+    "M7 src L4; PR 12 src L21",
+    "Cutline: Post-MVP (README L120); chapter row L269 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L388: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-31-create-app-keyportal-shell.md",
+   "sha256": "b4250aaf6d825ce0450e935bc9d8fa1432120fb0126971b836bb15b96fd8203f",
+   "bytes": 714,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01113",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-32 -> LIB-01113 mapping in table L269 matches file name",
+    "L269 '30-day overview & activity feed' = src L15, L17",
+    "M7 src L4; PR 12 src L21",
+    "Cutline: Post-MVP (README L120); chapter row L269 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L389: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-32-overview-tab.md",
+   "sha256": "fa9e240fdc81240b14f028a5a855c96c8b27e3eae9f1f7e9f5875c6a129b0942",
+   "bytes": 706,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01114",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-33 -> LIB-01114 mapping in table L269 matches file name",
+    "L269 'filtered Orders/Bookings/Tickets' = src L13-16",
+    "M7 src L4; PR 12 src L21",
+    "Cutline: Post-MVP (README L120); chapter row L269 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L390: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-33-orders-bookings-tickets-tabs.md",
+   "sha256": "16cd66d4999fb6b0c7101d8b1c4078e52cfe5f820836368f5b4b8b24229da986",
+   "bytes": 738,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01115",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-34 -> LIB-01115 mapping in table L269 matches file name",
+    "L269 'Customers (CSV export)' = src L13, L17",
+    "M7 src L4; PR 12 src L20",
+    "Cutline: Post-MVP (README L120); chapter row L269 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 5 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L391: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-34-customers-tab.md",
+   "sha256": "074640648c185da7dcd1195116ca4d1f6287028db2d011e9c2fa2c0901260fa5",
+   "bytes": 563,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01116",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-35 -> LIB-01116 mapping in table L269 matches file name",
+    "L269 'main app sidebar & mobile nav \"KEYPORTAL\" item' = src L13, L17",
+    "M7 src L4; PR 12 src L20",
+    "Cutline: Post-MVP (README L120); chapter row L269 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L392: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-35-navigation-updates.md",
+   "sha256": "2f31958850efc0c8334d18c2ee6b748ce276767d06e798240f8388bd0d5c434b",
+   "bytes": 599,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01117",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-4 -> LIB-01117 mapping in table L263 matches file name",
+    "L263 '/products sub-routes over existing public endpoints' = src L13-14 (existing GET /catalog/public/businesses/:businessId/products)",
+    "M1 src L4; PR 2 src L21",
+    "Cutline: MVP (README L111); chapter row L263 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L393: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-4-add-portal-products-sub-route.md",
+   "sha256": "d6b2658c4a257035161c3af1087a1e44045d3b502e94deeb9302578a363f35a1",
+   "bytes": 739,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01118",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-5 -> LIB-01118 mapping in table L263 matches file name",
+    "L263 'SEO generateMetadata + OpenGraph + LocalBusiness JSON-LD + canonical /portal/[slug]' = src L13, L15-17",
+    "M1 src L4; PR 2 src L21",
+    "Cutline: MVP (README L111); chapter row L263 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L394: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-5-seo-metadata-structured-data.md",
+   "sha256": "b995194eb2ea582d52c96485de9e159a5f16d24363afa4db14ecf46f95b23727",
+   "bytes": 736,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01119",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-6 -> LIB-01119 mapping in table L264 matches file name",
+    "L264 'PortalConfig Prisma model (unique businessId/slug, replaces JSON blobs)' = src L10, L13-14",
+    "M2 src L4; PR 3 src L21",
+    "Cutline: MVP (README L112); chapter row L264 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 6 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L395: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-6-add-portalconfig-prisma-model.md",
+   "sha256": "d3f470a4eb927b50372da74e1d1ef8ed01fe15f8191bfa358a6f72a737636f25",
+   "bytes": 773,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01120",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-7 -> LIB-01120 mapping in table L264 matches file name",
+    "L264 'keyportal server module (GET/POST /keyportal/config ...)' = src L13-15",
+    "M2 src L4; PR 3 src L23",
+    "Cutline: MVP (README L112); chapter row L264 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 8 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L396: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-7-create-portalconfig-api-owner.md",
+   "sha256": "c7238e9c8995b402618d427bc18953a761b7b7d33617d4fbd0826834ee4a7bcf",
+   "bytes": 844,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01121",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-8 -> LIB-01121 mapping in table L264 matches file name",
+    "L264 '/app/keyportal/customize (5 presets: Service/Store/Event-first, Hybrid, Minimal Professional)' = src L10, L16 (5 counted)",
+    "M2 src L4; PR 4 src L24",
+    "Cutline: MVP (README L112); chapter row L264 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 9 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L397: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-8-build-owner-customization-ui.md",
+   "sha256": "af432e79b52e794cdf118d81f032fa790de14ffdd3d69af4e7d2836ccc725baa",
+   "bytes": 990,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01122",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "KP-9 -> LIB-01122 mapping in table L264 matches file name",
+    "L259 'KP-9 (Preview mode, PR 4) ... omitted from both lists' and L300: README L112 lists 'KP-6, KP-7, KP-8, KP-10', L118-120 start at KP-21 - confirmed",
+    "L264 'owner-only ?preview=true' = src L13, L15, L17",
+    "M2 src L4; PR 4 src L20",
+    "Cutline: omitted from both cutlines (README L111-120 list neither); chapter row L264 label consistent",
+    "C04.9 L258 + C04.10 L300 'unchecked ACs, zero completion dates/SHAs': file has 5 '- [ ]' boxes, 0 '[x]', no date/SHA/completion stamp, no D-18/BUILD-MAP-001/retirement banner (grep)",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L398: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/KP-9-preview-mode.md",
+   "sha256": "d8c64d239870989cdef5aa30579172a37c136552784024a4d35d2e71568787a8",
+   "bytes": 708,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01123",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      269
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "| **M7: KEYPORTAL Dashboard** (PR 12–13, Post-MVP) | ... main app sidebar & mobile nav `\"KEYPORTAL\"` item; PR 13 legacy redirects/cleanup. |",
+     "sourceText": "README L75-83: '## Milestone 7: KEYPORTAL Dashboard' with KP-31..KP-35 all 'PR 12'; README L103: '| PR 13 | Legacy Redirect & Cleanup | (covered in implementation plan) |'; README L116-120 Post-MVP list names only 'KP-21–KP-26', 'KP-27–KP-30', 'KP-31–KP-35'. The README assigns PR 13 to no milestone and to neither cutline.",
+     "fix": "Row label: '**M7: KEYPORTAL Dashboard** (PR 12, Post-MVP)'; end of scope cell: replace '; PR 13 legacy redirects/cleanup.' with '. (PR 13 `Legacy Redirect & Cleanup` is listed only in the PR sequence, with no milestone, no `KP-*` issue and no cutline placement.)'"
+    }
+   ],
+   "checked": [
+    "L258 '35 import-ready GitHub issue specs (KP-1..KP-35) across 7 milestones and 13 PRs' = README L3, L15-83 (35 rows re-counted: 5+5+5+5+6+4+5), L91-103 (PR 1..PR 13)",
+    "L259 MVP cutline 'M1 (KP-1..5), M2 (KP-6, 7, 8, 10), M3 (KP-11..14), M4 (KP-16..20)' = README L111-114; Post-MVP 'M5 (KP-21..26), M6 (KP-27..30), M7 (KP-31..35)' = README L118-120",
+    "L259/L300 'KP-9 and KP-15 omitted from both lists' = exact; they are the only two of 35 absent from L111-120",
+    "L259 'PR 13 (Legacy Redirect & Cleanup) has no KP-* issue file' = README L103 '(covered in implementation plan)'",
+    "L263-269 PR ranges per milestone: M1 PR 1-2, M2 PR 3-4, M3 PR 5, M4 PR 6, M5 PR 7-10, M6 PR 11 match README L19-73; M7 see finding",
+    "L258 'no file carries a date, commit anchor, or completion stamp' and 'Neither D-18, BUILD-MAP-001, nor any retirement banner appears literally in these 36 files' - grep over all 36 files: none; README has 0 checkboxes",
+    "All 35 KP->LIB mappings in L263-269 match file names; 225 unchecked boxes total, 0 checked",
+    "Truth class: section heading L257 [TARGET]/[HISTORICAL] and L300 [OPEN]; not presented as [PROVEN]/[LC]/[IMPLEMENTED]",
+    "Source ledger row L399: path, byte size and sha256 prefix recomputed and match"
+   ],
+   "path": "docs/keyportal-issues/README.md",
+   "sha256": "859f903d1a27fb14457e4127d35868bbf1caae34b017e6bfbc3351d60ef42e7b",
+   "bytes": 5229,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-01229",
+   "verdict": "PASS",
+   "findings": [
+    {
+     "blocking": false,
+     "chapterLine": [
+      294
+     ],
+     "code": "UNSUPPORTED_CLAIM",
+     "chapterText": "**`[OPEN]` Critical wiring & security defects mapped across `03-key-cortex`, `04-ai`, `06-business-genome` & `KIGP-001`",
+     "sourceText": "src 279: \"That said, the following are written, registered-looking, and not connected:\" - LIB-01229 assigns no severity to any of its eight items (the word 'critical' is not applied to them) and none of the four cited from it is a security defect; item 8 is called \"Cosmetic but pervasive\" (src 299).",
+     "fix": "**`[OPEN]` Unverified wiring & security defect leads mapped across `03-key-cortex`, `04-ai`, `06-business-genome` & `KIGP-001`"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      279
+     ],
+     "code": "OMISSION",
+     "chapterText": "and web union `'dna-report'` mismatches server route `dna/export` (404).",
+     "sourceText": "src 285: \"while the server route is `dna/export` — a 404 waiting for the first caller, though no caller uses that value today.\"",
+     "fix": "and web union `'dna-report'` mismatches server route `dna/export` (a latent 404; the source says no caller uses that value today)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      284,
+      276
+     ],
+     "code": "OMISSION",
+     "chapterText": "8. **17 duplicated `@Inject(forwardRef(...))` pairs** across 8 files.",
+     "sourceText": "src 299: \"**8. Cosmetic but pervasive: 17 duplicated `@Inject(forwardRef(...))` decorator pairs.** ... Both copies resolve the same token, so behaviour is unchanged\"",
+     "fix": "8. **17 duplicated `@Inject(forwardRef(...))` pairs** across 8 files (the source calls this cosmetic; behaviour unchanged)."
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      283
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "**Unused `CapabilityContractService`:**",
+     "sourceText": "src 297: \"The three HTTP routes are genuinely mounted, so this is *reachable* rather than dead\"; src 238: capabilities.controller.ts \"injects CapabilityContractService\"",
+     "fix": "**`CapabilityContractService` has no in-process consumer beyond its own controller (reachable, not dead):**"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      274
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "10 top-level modules registered in `app.module.ts` (... `Capabilities` — 11 top-level entries incl. `BusinessEvent` + transitive `KeyGenomeModule` with 32 providers / 31 exports)",
+     "sourceText": "src 277: \"All ten modules are registered in [app.module.ts]\" followed by eleven named modules (BusinessEventModule ... CapabilitiesModule).",
+     "fix": "The source says \"ten modules\" are registered in `app.module.ts` but names eleven (`BusinessEvent`, ... `Capabilities`), plus transitive `KeyGenomeModule` (32 providers / 31 exports)"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      275
+     ],
+     "code": "OMISSION",
+     "chapterText": "and `@OnEvent('genome.integrity_changed')` auto-versioning `BusinessConstitutionVersion`",
+     "sourceText": "src 7: \"when integrity moves by at least 1 point — an EventEmitter2 `genome.integrity_changed`\"",
+     "fix": "and, when integrity moves by at least 1 point, `@OnEvent('genome.integrity_changed')` auto-versioning `BusinessConstitutionVersion`"
+    },
+    {
+     "blocking": false,
+     "chapterLine": [
+      275
+     ],
+     "code": "CLAIM_MISSTATED",
+     "chapterText": "aggregates **13 sources** into 15 `ItemType` values",
+     "sourceText": "src 19: \"converts thirteen different sources ... into a single `CommandCenterItem[]`\"; src 175: \"`CommandCenterItem`/`ItemType` (15 values)\"",
+     "fix": "converts **13 sources** into one `CommandCenterItem[]` (`ItemType` has 15 values)"
+    }
+   ],
+   "checked": [
+    "Ch402 register row: 73,495 bytes and sha256 prefix 2883c73e3f87 match the source file (recomputed)",
+    "Ch272: source carries no header date or commit SHA (src 1-3) - true",
+    "Ch271-272: truth class [HISTORICAL]/[OPEN], explicitly 'never [PROVEN]', LIB-01231 caveat stated - conforms to background fact",
+    "Ch274: 11 module names and transitive KeyGenomeModule (src 277); 32 providers / 31 exports (src 128)",
+    "Ch274: 124 non-spec files, 26,799 lines (src 60)",
+    "Ch274: 173 routes across 13 controllers (src 25); re-summed per-controller counts 12+92+6+6+3+10+3+1+5+22+9+3+1 = 173, 13 controllers (src 29-46, 68, 93, 136, 157, 160, 177, 197, 207, 226, 235, 238)",
+    "Ch274: largest controllers 92/22/12/10/9 routes (src 35, 43, 68, 39, 44)",
+    "Ch274: 52 spec files (src 305); 34 zero-coverage files (src 318), re-summed list src 320-327 = 34; momentum/os/business-events 4-of-5/listener/decay/outcome-learning/recommendation-outcome all present (src 320-326)",
+    "Ch274: zero direct process.env reads (src 265); no global prefix (src 25)",
+    "Ch275: 26 exclusively owned tables as 6/7/5/2/2/2/2 - re-counted from src 245-251 = 26",
+    "Ch275: shared-write models BusinessBlueprint (25 sections + denormalised columns), GenomeRecommendation/GenomeMemoryEvent/GenomeEvolutionProposal, BusinessEvent, OrgAssignment/JobRole/DelegationRule, ContactMomentum* (src 255-259)",
+    "Ch275: APP_INTERCEPTOR -> BullMQ business-events concurrency 10 -> anomaly service (src 21, 49-50, 185-188)",
+    "Ch275: five scoring axes, 30-day half-life, risk penalty, 3 AM cron, >90d STALE, confidence base to 0.2 (src 11, 48, 99, 127)",
+    "Ch275: backfill, Temporal genome.updated, genome.integrity_changed auto-versioning (src 7, 9, 47)",
+    "Ch275: GenomeGateGuard three-pillar >=50 on nine routes (src 13, 15); readiness + autonomy gate ALLOW/APPROVE/BLOCK (src 15, 108)",
+    "Ch275: snapshot() 13 sources (src 19, 174); ItemType 15 values (src 175); bridge cross-domain brief (src 19, 176)",
+    "Ch276: eight numbered wiring items (src 281-299)",
+    "Ch277 defect 1: MomentumSchedulerService in no providers, delegation-loop.service.ts:287, unreachable-provider.spec.ts FRAMEWORK_DRIVEN short-circuit (src 281)",
+    "Ch278 defect 2: OsService 273 lines, zero outside injections, os.ts fetchCommandCenter unimported, page uses business-command-center (src 234, 283)",
+    "Ch279 defect 3: business-genome.ts:722-730 no API_BASE, /__api/:path* proxy, window.open cannot send Bearer, 'dna-report' vs dna/export (src 285)",
+    "Ch280 defect 4: inferGenomeFactTarget, BlueprintSectionKey vs KeyGenomeSection, weight 0, duplicate inert rows, spec:82 asserts section 'identity' against mock (src 287, 316)",
+    "Ch281 defect 5: buildPatchForSection ignores evidence, four literals, {} for other eight (src 289)",
+    "Ch282 defect 6: nine orphan methods 3+1+2+2+1, one re-implemented inline in GenomeRecommendationService (src 291-295)",
+    "Ch283 defect 7: CapabilityContractService exported, no in-process or web consumer, 3 routes AuthGuard only (src 45, 237-238, 297)",
+    "Ch284 defect 8: 17 duplicated forwardRef pairs across 8 files - re-summed 4+4+2+2+2+1+1+1 = 17, 8 files (src 299)",
+    "Ch285: seven open questions, each matched to src 331-337",
+    "Ch294: four LIB-01229 items named (Genesis vocabulary, document-pack export, dead scheduler missed by unreachable-provider.spec.ts, hardcoded buildPatchForSection) exist in source as described (src 281, 285, 287, 289) and are tagged [OPEN] 'must be verified against live main'",
+    "Ch4, Ch9: scope line carries the LIB-01231 caveat; LIB-01229 listed in ABSORB-C04-3"
+   ],
+   "path": "docs/system-map/06-business-genome.md",
+   "sha256": "2883c73e3f8766d074e9918e4104175bbff6b91b4b689186bb40afd1ad5edc2d",
+   "bytes": 73495,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "L195 quotes `No implementation authority` as a status carried by LIB-00988-00996; that phrase does not appear verbatim in LIB-00989..00995 (statuses are 'RESEARCH_ONLY' and 'RESEARCH_ONLY / CONTROL'); nearest is LIB-00996 L33 'Metadata is provenance, never implementation authority.' The substance (research only) is correct.",
+  "L215 heading: 'Code-Verified' and `[IMPLEMENTED]` are stronger than the matrices' own 'CHARACTERIZED' statuses, and one mixed tag on the heading leaves sub-bullets R1-C/D/E (packets, not built) with no tag of their own. L195 does say 'NOT implemented', so meaning is recoverable; per-bullet tags would be cleaner.",
+  "L216 'live multi-tenant security defect' is sharper than LIB-00997 L51-53 ('Important defect ... require a tenancy proof/fix'). L294 hedges correctly ('must be verified against live main ... or remediated').",
+  "L218 '6 negative-control tests': six tests exist but the source does not call them negative controls.",
+  "L220 'integrated into PR #149 design' should read as proposed.",
+  "The chapter uses 'B1-B5' for R1-B safe slices (L217) and 'B1'..'B7' for active blockers (L195, L221, L298); same labels, different things. A reader can confuse them.",
+  "The three audits LIB-00989/00990/00991 are cited only through the range LIB-00988-00991 on L208; their individual findings (C3-F1..F6, C5-F1..F4, C9-F1..F5) are not itemised. Nothing stated contradicts them and no blocking caveat is lost.",
+  "LIB-00992 L33 'No Goal Graph schema work is admitted yet' is not carried into L210; consistent with the research-only posture, so not meaning-changing.",
+  "1,185 anomaly verified exactly: only LIB-01080 (src 43), LIB-01082 (src 44), LIB-01083 (src 37), LIB-01084 (src 34), LIB-01085 (src 36) report '1,185 tests passed', all via `cd apps/server && pnpm vitest run`; each lists spec edits. Other totals: LIB-01073 945 tests/111 files; LIB-01075 985 + 13 smoke; LIB-01078 1,012/117 files + 13 smoke; LIB-01079 1,020/118 files + 13 smoke; LIB-01072 gives 13 smoke only; LIB-01077 gives no count. Chapter lines 233 and 299 are correct.",
+  "Chapter does not note the jump from 1,020 (17D, `test:ci`) to 1,185 (17E, `pnpm vitest run`) or the change of command; optional addition, not a defect.",
+  "Line 233 calls `2026-06-17` a migration timestamp; it is a date in two spec/plan filenames linked from LIB-01071 (src 31-32).",
+  "Line 237 'omits Phases 17–18': LIB-01071 src 13 links `PHASE_17_STABILIZATION.md`; it is the phase table that stops at Phase 16.",
+  "Line 238 softens LIB-01072's failing web lint gate (src 32 'Fails') to 'pre-existing web lint debt'.",
+  "Line 239 omits that LIB-01073 records the Phase 15 schema as 'generated and pushed', with no migration named (src 13).",
+  "Line 242 omits that LIB-01076 makes Infra-M1 a hard precondition (src 201, src 46); no Infra-M1 verification doc is in the set.",
+  "Line 246 `CommandKeyGenomeCard` is inferred from a file name (LIB-01080 src 26).",
+  "Line 247 '90d decay' is an example half-life in LIB-01081 (src 146).",
+  "Line 230 'full security re-review' is slightly stronger than LIB-01070 src 72.",
+  "Line 299 `genome-outcome.scheduler.ts` 'absent' is only supported as 'not listed in 18A–18D file lists'.",
+  "The 11 TRUTH_CLASS holds are one shared finding (lines 232-233): `[IMPLEMENTED]` is defined in C01.6 as 'Evidenced in the repository at a named revision', and the chapter itself states these sources name no revision. If the programme's convention allows doc-reported delivery to carry `[IMPLEMENTED]` when paired with `[HISTORICAL]` and the caveat, the caller may downgrade this to non-blocking; all other checks on those 11 rows pass.",
+  "No row presents plan, unexecuted or self-reported material as `[PROVEN]` or `[LC]`.",
+  "L259 'KP-15 (..., PR 5, `target: post-MVP`)': in LIB-01094 L17 'target: post-MVP' qualifies the removal timeline for the old endpoints ('Internal timeline documented for removal (target: post-MVP)'), not the issue itself; L265 states it correctly ('removal post-MVP'). Suggest 'endpoint removal target: post-MVP'.",
+  "L264 milestone name 'Portal Config' abbreviates source 'Portal Configuration' (LIB-01123 L25).",
+  "L266 'atomic/TTL stock reservation for `MarketplaceOrderItem`': LIB-01097 L14/L17 reserve product stock; L18 only says 'MarketplaceOrderItem links to product and records snapshot data'. Loose wording, not a contradiction.",
+  "L265 '@Deprecated()' - LIB-01094 L13 says 'decorator or JSDoc'.",
+  "L269 '(CSV export)' applies to Customers only (LIB-01115 L17); Orders/Bookings/Tickets (LIB-01114) has no CSV export. Reads correctly if the parenthesis binds to Customers.",
+  "L257 dual tag [TARGET]/[HISTORICAL]: the sources themselves give no evidence that the plan is an accepted direction (TARGET per C01.6 = 'Accepted direction, not yet proven'); [HISTORICAL] plus the [OPEN] in L300 is the safer reading. Not blocking since neither tag overstates implementation.",
+  "Issue dependencies (e.g. KP-16 depends on KP-20; KP-25 depends on KP-22, KP-24, KP-17, KP-20) are not carried into the chapter; omission does not change meaning.",
+  "Source self-inconsistency reproduced, not introduced, by the chapter: src 324 says \"Nine `business-genesis/` files\" but lists ten (both controllers + 8 named); the stated total of 34 (src 318) only sums with ten. Chapter line 274 repeats '9 of business-genesis/'.",
+  "Source self-inconsistency: src 15 says GenomeGateGuard is on 'nine generative routes', while the entry table (src 34, 36, 37, 39, 40) implies ten (5 genesis generate-* + 1 constitution + 2 evolution + 1 chat + 1 DNA patch). Chapter line 275 repeats 'nine'.",
+  "Source self-inconsistency not cited by the chapter: src 11/97 say upsertFact creates 'all five sub-scores at 0'; src 301 says 'four of five'.",
+  "Chapter line 272 puts the LIB-01231 label in quotation marks with altered punctuation (\"NOT fully verified; treat as leads, not findings.\"); that is a LIB-01231 quote, outside this row.",
+  "Chapter line 285 (1) compresses open question 1 (src 331, 'regression or always wrong?') to its cleanup consequence only; fair but partial.",
+  "Chapter omits the source's positive finding that 'The core paths are genuinely live, and the web client's URLs match the controller prefixes route-for-route' (src 277); does not change the meaning of any stated claim."
+ ],
+ "notVerified": [
+  "L208 counts '9 existing owners to strengthen, 8 genuine gaps, 9 explicitly avoided duplicate architectures' and 'Wave R0-R3', and the term 'Read-Only Audits' (L206): not derivable from LIB-00989..00991; they depend on LIB-00981/00983/00988, outside this scope. Of the nine avoided items, 'no HomeostasisV2', 'no second memory/world graph', 'no parallel policy engine', 'no parallel multi-agent runtime', 'no universal relationship graph', 'no universal brain service' are not stated in my 15 sources.",
+  "PR numbers and details (#158 with branch impl/kf-goal-tenant-safety-r1a-001, #160 message intake, #161 safe-to-spend/forecast/money-moves), blockers B1-B7 and recording gaps (L195, L216, L217, L221, L298): attributed to LIB-00977/00983, outside this scope; none of it appears in LIB-00989..01003.",
+  "L195 'All 27 files' in the directory and the D-365 / LIB-01086 crosswalk statement: outside this scope.",
+  "Repo paths in the source register (L331-345, audits/ control/ implementation/ packets/ subfolders): the directory is not present in the checked-out tree at /home/user/KEYFLOWOS, so paths were not confirmed; only sizes and hash prefixes were.",
+  "Whether the code facts asserted by the sources themselves are true in the repository (out of task: fidelity to source only).",
+  "Original repository paths in chapter lines 346-361 (e.g. `docs/key-genome/README.md`): the source copies carry only the base file name. Byte sizes and 12-character sha256 prefixes were recomputed and all 16 match.",
+  "Whether `17A`/`18E` documents or `genome-outcome.scheduler.ts` exist in the repository: only the 16 source files were in scope; the repository was not inspected.",
+  "Whether any Phase 14–18D code exists on current main, and the fate of branch `fix/key-cortex-integration-safety` ('unmerged' in line 299 rests on the source's 'Do not merge until' wording only).",
+  "Chapter lines outside 225-254, 289-303 and 346-361 were not reviewed beyond a grep for the 16 IDs (other hits: line 9, batch membership only).",
+  "L300 'reconcile against D-18 / BUILD-MAP-001 (C02/C06)': D-18 and BUILD-MAP-001 are outside the 36 sources; only confirmed that they do not appear in them.",
+  "L9 batch totals '68 files, 207,618 B' cover LIB ids outside this scope; only the 36 in-scope ledger rows (L364-399) were recomputed.",
+  "Whether any of the KeyPortal plan exists in live code was not checked (out of scope; chapter makes no such claim).",
+  "Nothing in the source was checked against the live code tree (out of scope; the source itself is an unverified narrative).",
+  "The LIB-01231 README wording was taken from the task brief, not read.",
+  "The parts of chapter line 294 attributed to LIB-01226, LIB-01227 and LIB-00997 were not checked (other rows)."
+ ],
+ "method": "First review by an unattended scheduled run. The 68 sources were taken from the repository at libraryCommit (git show; every sha256 matches the ledger) and read in full by four sub-agents of this run, one per group (LIB-00989..01003; LIB-01070..01085; LIB-01088..01123; LIB-01229), each against the chapter at the branch head. The run's main session then checked every blocking finding against the source text itself and ruled on severity.",
+ "notes": [
+  "The chapter was reviewed at the branch head; its sha256 differs from the request's because pre-review hardening (commits b6d26d194, 7d943a3b2) landed after the request.",
+  "Rulings by the main session: the shared TRUTH_CLASS finding on the 11 KEY Genome verification notes was made non-blocking (the chapter states the caveat itself); the LIB-01071 line 233 misstatement and the LIB-01003 'integrated into PR #149 design' wording were made blocking; the LIB-01071 line 237 finding stays non-blocking.",
+  "Blocking findings confirmed against the source by the main session: LIB-01003 (12 listed fields; status READY_FOR_DESIGN_INTEGRATION), LIB-01123 (README lines 75-120: PR 13 has no milestone, issue or cutline), LIB-01071 (2026-06-17 appears only in two linked spec/plan file names, README lines 31-32). All PASS rows rest on the sub-agents' full reads.",
+  "65 rows set to ABSORBED, reviewedBy Claude, chapterRevision C04-r2. LIB-01003, LIB-01071 and LIB-01123 stay DRAFTED."
+ ]
+}
