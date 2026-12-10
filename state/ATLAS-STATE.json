@@ -33,7 +33,8 @@
   "AG-ADMIT-20261209-A008-r1.json",
   "CG-REVERSAL-20261210-A015-r1.json",
   "AG-ADMIT-20261210-A009-r2.json",
-  "AG-ADMIT-20261210-A010-r1.json"
+  "AG-ADMIT-20261210-A010-r1.json",
+  "CG-FREEZE-20261210-A016-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -211,10 +212,10 @@
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 14,
+  "covered": 13,
   "denominator": 2211,
-  "percent": 0.6332,
-  "admittedDepthPending": 689,
+  "percent": 0.588,
+  "admittedDepthPending": 690,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
@@ -478,6 +479,17 @@
     "11-2011.00",
     "11-2021.00"
    ]
+  },
+  {
+   "file": "CG-FREEZE-20261210-A016-r1.json",
+   "before": 703,
+   "after": 703,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null,
+   "depthFrozen": 1,
+   "depthBefore": 14,
+   "depthAfter": 13
   }
  ],
  "admittedIds": [
@@ -1177,10 +1189,19 @@
   "29-1141.00",
   "29-2061.00",
   "43-4161.00",
-  "43-4171.00",
-  "49-9098.00"
+  "43-4171.00"
  ],
- "depthFrozen": [],
+ "depthFrozen": [
+  {
+   "id": "49-9098.00",
+   "freezeLedger": "CG-FREEZE-20261210-A016-r1",
+   "freezeFile": "CG-FREEZE-20261210-A016-r1.json",
+   "workerName": "ChatGPT",
+   "frozenBatch": "CL-ONET-20261209-D002-r13",
+   "frozenPayloadSha256": "a5dfadce98bb2622e1c7f9aeef959d542d8e2434f0d6121ae294810cfedb4280",
+   "certifiedIn": "AG-ADMIT-20261210-A009-r2.json"
+  }
+ ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
   "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."

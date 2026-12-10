@@ -1,0 +1,33 @@
+{
+  "schema": "peopleworks.atlas.depth-freeze-ledger.v1",
+  "freezeId": "CG-FREEZE-20261210-A016-r1",
+  "ledgerSequence": "A016",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-10T05:14:55Z",
+  "authority": "LC-D28; PROTOCOL v2.5 section 19; third-worker depth-only audit; no breadth change",
+  "parentReceiptSha256": "6f1fff335ef82ccc27adbeca93b206fcbbdc2f950ec3bf84ffe470752a983ed4",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "49-9098.00"
+  ],
+  "frozenBatch": "CL-ONET-20261209-D002-r13",
+  "frozenRevision": 13,
+  "frozenPayloadSha256": "a5dfadce98bb2622e1c7f9aeef959d542d8e2434f0d6121ae294810cfedb4280",
+  "certifyingLedger": "AG-ADMIT-20261210-A009-r2.json",
+  "evidence": [
+    {
+      "file": "CG-AUDIT-20261210T041514Z-D002-r13.json",
+      "sha256": "bfabac003d4628733fc0c74ec5784f90dd8abd2962bec97f680754eb719a2104",
+      "driveId": "1xU0FNVrR2qPYC91Wd96Zjbdo8Q_RRFvn"
+    }
+  ],
+  "reason": "Critical safety defect: OP13 reuses identical failed-test attestations bound only to job.id across lockout epochs 1 and 2, permitting PASS and signed-off COMPLETED. This cycle reproduced the control in both verbatim and upgraded forms on hash-pinned kwm-engine-v2.15, with no rejection. Freeze only executable depth certificate, not occupational breadth; no implementation authorization.",
+  "truthBoundaries": {
+    "author": "Claude",
+    "certifier": "Antigravity",
+    "auditReviewer": "ChatGPT",
+    "noNewAdmission": true,
+    "noGitHubWrite": true,
+    "manifestReplayPending": true
+  }
+}
