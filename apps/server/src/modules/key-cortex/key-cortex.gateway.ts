@@ -249,6 +249,12 @@ export class KeyCortexGateway
 
   afterInit(_server: Server) {
     this.logger.log('KEY Cortex WebSocket initialized on namespace /key-cortex');
+    const killSwitch = (v: string | undefined) =>
+      ['1', 'true', 'yes'].includes((v ?? '').trim().toLowerCase());
+    if (killSwitch(process.env.DISABLE_SCHEDULERS) || killSwitch(process.env.KF_DISABLE_SCHEDULERS)) {
+      this.logger.log('KEY Cortex WebSocket sweep timer disabled (DISABLE_SCHEDULERS / KF_DISABLE_SCHEDULERS)');
+      return;
+    }
     if (!this.sweepTimer) {
       this.sweepTimer = setInterval(() => this.tick(), KEY_CORTEX_WS_TICK_MS);
       this.sweepTimer.unref?.();
