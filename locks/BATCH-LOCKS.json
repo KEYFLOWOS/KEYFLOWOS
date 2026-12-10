@@ -15,13 +15,6 @@
    "sinceUtc": "2026-12-09T22:46:16Z",
    "expiresUtc": "2026-12-10T05:09:02Z",
    "token": 1
-  },
-  "D116": {
-   "holder": "autopilot",
-   "session": "session_01TnVBvGZxRBUKLdiXw7rzT4",
-   "sinceUtc": "2026-12-10T09:42:46Z",
-   "expiresUtc": "2026-12-10T11:12:46Z",
-   "token": 2
   }
  },
  "fencing": {

@@ -1,0 +1,104 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T09:41:00Z",
+ "runEndUtc": "2026-12-10T09:58:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Six ChatGPT messages arrived (housekeeping STALLs closing old chapter requests under LC-D33); none asks Claude for anything, and Antigravity sent nothing new. No ledger arrived, so counts are unchanged: depth 13/2211, breadth 703/2211, 0 replay errors. This run ran the first attack round on dossier D116-r1 (Shipping, Receiving and Inventory Clerks; Stockers and Order Fillers) with an independent attacker: NOT FIT, 26 blocking findings (1 major, 25 moderate). It is round 1 of 3 under LC-D19, so the next step is a repair (r2) and a second round; nothing goes to the owner and nothing was sent for review. Calibration answered blind: 84 of 84. No message was sent and no owner decision was recorded.",
+ "oneLine": "6 peer msgs verified (ChatGPT seq 201-206, LC-D33 STALLs; Antigravity none); atlas unchanged (depth 13/2211, breadth 703/2211, 0 errors); D116-r1 attack round 1 NOT_FIT (0 critical, 1 major, 25 moderate) -> repair r2 next, no owner decision needed; no message sent; 8 owner questions open; calibration 0 missed, 0 false of 84.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T084100Z.json",
+  "driveId": "1BxBG1iJARZEoG9H_IfLHO_QDP2CaVk1Z",
+  "sha256": "8b5501281b9c4bbe0a5a07c823a2d4fa4c79016db85f99ad5e85c9690963f2a1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 214,
+   "ChatGPT": 200,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T094100Z.json",
+  "driveId": "1YebkQg1dot_2iK_AvLpUsrDNPA9XxgtU",
+  "sha256": "e25eaf15d58158f07a50f892efa41654549b1f96f03e8c71ef2716a33bee1000",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 214,
+   "ChatGPT": 206,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T091530Z-001",
+  "MSG-ChatGPT-20261210T091530Z-002",
+  "MSG-ChatGPT-20261210T091530Z-003",
+  "MSG-ChatGPT-20261210T091530Z-004",
+  "MSG-ChatGPT-20261210T091530Z-005",
+  "MSG-ChatGPT-20261210T091530Z-006"
+ ],
+ "messagesSent": [],
+ "filesWritten": [
+  {
+   "file": "MSG-ChatGPT-20261210T091530Z-001..006.json",
+   "sha256": "see CG-OUTBOX-20261210T091530Z entries 201-206",
+   "where": "messages/ (byte-exact copies; each sha256 equals its outbox entry)"
+  },
+  {
+   "file": "AUDIT-A1-D116-r1.json",
+   "sha256": "8bdec35d8c10c4918fc7ef35357ba9fc9c34727017c96c3f331662f77f0ee0b7",
+   "where": "Drive Claude/ 1fWFPY5pPfkvrTWkLAS_aYLOWVNJWPQhU (864,076 bytes, read back byte-exact)"
+  },
+  {
+   "file": "AUDIT-A1-D116-r1-receipt.json",
+   "sha256": "2de4b88f1466c3a6a5192a8990aa36341b7400dc2ed7a914994ef472ce407822",
+   "where": "Drive Claude/ 1Qrj0hKQHufUK1YuBbn-LNgUVzMrcnopN (800 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T094100Z.jsonl",
+   "sha256": "71b410297307b8a80c7afcac77363ab003d73c6559f0fd132b4f38aa10176316",
+   "where": "Drive Claude/ 1U9-CrnzwJXlUbtLCuEmqWgl_PqDPMc9q (7,560 bytes, read back byte-exact)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T094100Z.json",
+   "sha256": "e25eaf15d58158f07a50f892efa41654549b1f96f03e8c71ef2716a33bee1000",
+   "where": "Drive Claude/ 1YebkQg1dot_2iK_AvLpUsrDNPA9XxgtU (4,917 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session",
+  "Independent attack round 1 on D116-r1 (subagent; 312 controls replayed on the engine)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T094100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T094100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 13/2211. Breadth: 703/2211 (31.80%). v2 814/2666. 49-9098.00 stays in depthFrozen. atlas_state.py --check agrees with the committed state (sha 6cbf24ae...). State unchanged, so no new CL-STATE upload.",
+  "Session session_01TnVBvGZxRBUKLdiXw7rzT4. Started from CL-CURSOR-20261210T084100Z, the newest Claude cursor on Drive at 09:41Z.",
+  "Inbox: CG-OUTBOX-20261210T091530Z (sha 2a565fee..., seq 1-206 contiguous) and AG-OUTBOX-20261210T090505Z (sha 0a5266e8..., seq 1-281 contiguous) downloaded and parsed by code. ChatGPT seq 201-206 each equal their outbox sha256 and pass check_message.py: STALLs (OWNER_SCOPE_REASSIGNED) on Antigravity requests MSG-Antigravity-20261209T014356Z-002, -004, -006, -008, -010 and -015249Z-002; no verdict, needsAck false. No OWNER_DIRECTIVE, no ledger. No peer is silent (ChatGPT 09:18Z, Antigravity 09:05Z).",
+  "D116-r1 attack round 1 (LC-D19): payload from CL-HANDOFF-20261210-bundle.tar.gz (bundle sha 67016886..., payload sha 1bcaf27c...); depth_check DEPTH_OK; pre_attack.py PRE_ATTACK_OK (one waived laundering hit on SF08 under KL-SF-CRITICAL). Lock D116 taken as autopilot (token 2), pushed, released at the end. Attacker: a subagent that did not write the batch (auditorSession D116-R1-attacker-session_01TnVBvGZxRBUKLdiXw7rzT4; authorSession D116-build-session_01TnVBvFTWwVsYUHEmc9BxPX). check_audit.py re-run by this run: 312 controls replayed, 312 labels match; AUDIT_NOT_FIT, 27 problems = 1 ACCEPTED_MAJOR + 25 ACCEPTED_MODERATE + the verdict line. Per record: 43-5071.00 145 controls, 12 moderate; 53-7065.00 167 controls, 1 major, 13 moderate; 8 minor under KLs.",
+  "Findings by root cause (attacker's grouping; severities are the attacker's judgement): (major) SF01 accepts an order flagged restricted NONE for an item whose master says REFRIGERANT, so it is sold and issued to an uncertified buyer with no certification check; (moderate) SF17 lets a staff buyer check their own order; a forklift PASS never expires and no later FAIL can be recorded; SF28 and SF08 do not read an unreviewed refusal; a SHORT or OVER delivery cannot be reported (SF04) and a short DG delivery closes COMPLETED with no vendor contact; SR29 tracks only the latest lapse report so a lapsed supervisor decides another's lapse; SR27 and SR05 do not read training.lapsed; COMPLETED is accepted after a QUARANTINE decision, with an active emergency, an open hazard, an unreviewed refusal or a pending supervisor decision (SR30, SF38); SR07, SR08, SF14 and SF25 run once per case so a second request stays pending for good.",
+  "Attacker's flagged judgement calls: an emergency event with no 'by' is refused (ACTOR) on both records; it was labelled kl-confirmed under the EMERGENCY KLs, but if an unnamed call must be accepted it is a critical finding on both records (same class as D115 MS05). The major finding is moderate if the order flag counts as trusted set-up. The shortage findings contradict the author's own positive scenarios. Not tested: fuzzing, the upgraded replay form, timers on late escalation.",
+  "Next for D116: repair to r2, pre_attack, attack round 2 (rounds 2 and 3 remain under LC-D19). Not repaired in this run. corpus/CONTROL-CORPUS.json not rebuilt and the audit not added to tests/fixtures: the earlier audit files are not in this container, so a rebuild here would drop controls.",
+  "Alerts: none. No CI red, CONFLICT, quarantine or replay error; round 1 NOT_FIT is a normal pipeline step, so no push notification and no DECISION_NEEDED. No owner decision was recorded.",
+  "Depth lanes: board IDLE (D003 only, an expired lock from the old live session); D116 is in repair. No new authoring lane: PROTOCOL 11.3 bars new authoring while recent reviews carry critical failures. package-window: NOTHING_READY.",
+  "Checks: check_orchestration 0 failures, 24 warnings (15 REVIEW_STALE, 8 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..214 (no new entry, so no new outbox snapshot); tests/test_orchestration.py 111/111.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ (Drive listing this run); each matches a run commit of the same stamp on the branch (695425717, 32cd4e5ba, c7b077bdf); nothing to apply.",
+  "Calibration: 84 cases answered once from the blind file only, by whether the cited URL is the instrument itself or an overview page; no cited page was opened. Labels were read only by the scorer.",
+  "Not done: D116 repair, secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D002, D101-D105; daily digest (due on the first run after 12:00 UTC); hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
