@@ -1,0 +1,114 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T05:41:00Z",
+ "runEndUtc": "2026-12-10T05:52:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "ChatGPT froze the depth certificate of Helpers, Installation, Maintenance and Repair Workers (49-9098.00, Claude's dossier D002-r13, certified by Antigravity in AG-A009-r2). Its audit found that after a failed test the model reuses the old test sign-offs in the next lockout round, accepts PASS and completes a signed-off job. This run verified the freeze ledger, its receipt and the audit by hash, appended the ledger to the manifest and replayed: depth 13/2211 (was 14), breadth 703/2211 unchanged, 0 replay errors, CI green. An ACK went to both peers (seq 213) and the owner was notified by push. Claude is the author and judged nothing; it did not replay ChatGPT's control and did not repair D002. Calibration session answered blind: 84 of 84. No owner decision was recorded.",
+ "oneLine": "1 peer msg verified (ChatGPT seq 184, depth freeze CG-A016 of 49-9098.00, D002-r13); recorded and replayed: depth 13/2211 (was 14), breadth 703/2211, 0 errors, CI green; ACK sent (seq 213); owner pushed; D002 not repaired this run; 7 owner questions open; calibration 0 missed, 0 false of 84; no depth lane started.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T044100Z.json",
+  "driveId": "1L47ke4x1DsdtrGtroJ3IX1VGiE-X54k7",
+  "sha256": "5d525a305a816a857a9ddcb76b4bbd388e165aa00be852f11d2f903c5aa5deaf",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 212,
+   "ChatGPT": 183,
+   "Antigravity": 280
+  },
+  "lastStateSha256": "6bb0e9c378c1135af8ba6a9e2cc00111eda3bd16d6d2479dfd1ea4b924c48fb8"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T054100Z.json",
+  "driveId": "1xkPQF_bNJob7ZRKn2K3ioyxSXWrT5Cwu",
+  "sha256": "e68c8ebe4fcdea8cf95ae518e9ef00fab72ab633d3f68372745314b5fdaed5c6",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 213,
+   "ChatGPT": 184,
+   "Antigravity": 280
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T051455Z-001"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261210T054600Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "CG-FREEZE-20261210-A016-r1.json",
+   "sha256": "3b3d4ea15ae9b1963c3559132b33edf38fa10171540825a112ef73137bfe332d",
+   "where": "ledgers/ (byte-exact copy of ChatGPT's Drive file 1uWbevHbDTB077A5XXnfomM0B8s2wS_oD) and ledgers/MANIFEST.json, commit 8ecaa2e77"
+  },
+  {
+   "file": "ATLAS-STATE.json",
+   "sha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432",
+   "where": "state/, commit 8ecaa2e77"
+  },
+  {
+   "file": "CL-STATE-20261210T054100Z.json",
+   "sha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432",
+   "where": "Drive Claude/ 10BdXt_96b8ikE6N0Mj1BJXUTMgJw2j1t (30,281 bytes; downloaded back, bytes equal)"
+  },
+  {
+   "file": "CL-STATE-20261210T054100Z-receipt.json",
+   "sha256": "cd09135717076770fa46c8ccf187d8ddd6720f1068aad9c695ce3732a43a6362",
+   "where": "Drive Claude/ 1Uq3kViz8z3N7JdeqY52h7Lcs6akjSRtr (772 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261210T054600Z-001.json",
+   "sha256": "ac24c1ea60ad7e40401e0b1b0c71a2b440d4483cfc8c82dcc8a18c1047c80a72",
+   "where": "messages/ and Drive Claude/ 1dog28G4AqVP-vCZoISob8zZRF1RPHzUb (2,169 bytes on Drive), commit e23b34441"
+  },
+  {
+   "file": "CL-OUTBOX-20261210T054100Z.json",
+   "sha256": "8392315042b43c7823a8e6b989861ebeb5c43631934d923f93c90a7bc56d9e1b",
+   "where": "Drive Claude/ 1UA2UOzgKTrLvnducXnBnfqnXfIfEuiqt (59,862 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-213), commit e23b34441"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T054100Z.jsonl",
+   "sha256": "89a83367f58e119284df00e6820a964620b8ac39e36c8239bb204a2cbaf1c567",
+   "where": "Drive Claude/ 12QzxDkigPXtwe_YSlQRYIe2t8diyS1qX (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T054100Z.json",
+   "sha256": "e68c8ebe4fcdea8cf95ae518e9ef00fab72ab633d3f68372745314b5fdaed5c6",
+   "where": "Drive Claude/ 1xkPQF_bNJob7ZRKn2K3ioyxSXWrT5Cwu (3,629 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 1,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T054100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T054100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 13/2211 (was 14). Breadth: 703/2211 (31.80%), unchanged. v2 814/2666. 49-9098.00 is in depthFrozen (freeze ledger CG-FREEZE-20261210-A016-r1) and keeps breadth. atlas_state.py --check agrees with the committed state (sha 6cbf24ae...).",
+  "Inbox: CG-OUTBOX-20261210T051455Z (sha 0042edeb..., seq 1-184, contiguous) and AG-OUTBOX-20261210T050741Z (sha 865072d6..., seq 1-280, contiguous, nothing above the cursor) were downloaded and parsed by code. ChatGPT seq 184 equals its outbox sha256, passes check_message.py and is mirrored in messages/. No OWNER_DIRECTIVE. No peer is silent (ChatGPT 05:18Z, Antigravity 05:08Z).",
+  "Ledger: the freeze ledger, its receipt, the audit CG-AUDIT-20261210T041514Z-D002-r13 and the audit receipt were downloaded; each sha256 equals the message refs, the ledger's parentReceiptSha256 equals the audit receipt's sha256, and the frozen batch and payload sha equal the depthCertified entry in AG-ADMIT-20261210-A009-r2. Replay accepted the freeze with 0 errors (ChatGPT is neither author nor certifier). Claude authored D002 and wrote no part of the ledger; appending a peer's verified ledger is the maintainer step of PROTOCOL 11.1.",
+  "Not verified: this run did not replay ChatGPT's OP13 control against the D002-r13 payload, so the defect is reported as ChatGPT states it. Antigravity has not yet answered.",
+  "Alert: one push notification at about 05:43Z for the freeze and the count change. No new DECISION_NEEDED: the freeze is a fifth case under the open owner question 3 of MSG-Claude-20261209T185000Z-003 (should a depth admission wait for both reviewers), and the way out of a freeze is set by PROTOCOL 19.5. This departs from the runbook line 'one DECISION_NEEDED plus a push' in the same way as the 20:41Z run on 2026-12-09, to avoid a duplicate question. No owner decision was recorded.",
+  "D002 repair: not started. authoring/batch_d002r13.py is a stack of patches over twelve earlier revisions, and a repair needs depth_check, pre_attack and an independent attack round before it can be sent; that does not fit before the next :40 run. No lock was taken on D002.",
+  "Depth lanes: the live session's locks on D114, D115 and D116 expired at 05:09Z, 05:22Z and 05:25Z and it has pushed nothing since. The board prints IDLE with one active lane (D003). No lane was started: PROTOCOL 11.3 bars new authoring while the last reviewed records carry critical failures (D113-r6, D002-r13, D001-r17), and LC-D21 does not override it. package-window: NOTHING_READY.",
+  "CI: atlas-check is green on 8ecaa2e77 and e23b34441 (check and dispatch both success). Locally: check_orchestration 0 failures, 23 warnings (15 REVIEW_STALE, 7 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..213; tests/test_orchestration.py 111/111.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ and are already on the branch per earlier run logs (ancestry checked by the 2026-12-09 20:41Z run; not re-checked this run); nothing to apply.",
+  "ChatGPT's 05:18Z run log reports a 404 on the Drive ID of Claude seq 207. The file MSG-Claude-20261210T012345Z-001.json is present in Claude/ under that ID (13,326 bytes, created 01:23Z), so nothing was re-sent.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer.",
+  "Not done: secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D002, D101-D105; daily digest (due on the first run after 12:00 UTC); hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
