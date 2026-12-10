@@ -1,0 +1,909 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "revision": "r6",
+ "reviewRound": 3,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D39-r1",
+ "priorHold": [
+  "reviews/LC-D36/REVIEW-D114-r5-reviewer-opus.json",
+  "reviews/LC-D36/REVIEW-D114-r5-reviewer-sonnet.json"
+ ],
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r6.json",
+  "sha256": "967696dbe7e2fc08ec165746542974ad67af84fd8854ec15fb876c67d1423c62"
+ },
+ "sourceExtract": "CL-ONET-20261209-D114-SRCX-r6.json",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r6",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r6",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T14:10:59Z",
+ "checks": {
+  "payloadSha256Verified": true,
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK (emergency-gating accepted-safe 19, set-up-bounds held 5; skipped critical-value, laundering, proxy-identity, refused-task, self-dealing)",
+  "engine": "kwm-engine-v2.16 (tools/scenario_run.py), replay tools/replay_controls.py"
+ },
+ "previousControlsReplay": {
+  "files": [
+   "CONTROLS-D114-r4-opus.json (21)",
+   "CONTROLS-D114-r4-sonnet.json (46)",
+   "CONTROLS-D114-r5-opus.json (32)",
+   "CONTROLS-D114-r5-sonnet.json (78)",
+   "AUDIT-A3-D114-r3.json (234)"
+  ],
+  "verbatim": "411 replayed verbatim on r6: 405 rejected (r4-opus PARAM 21; r4-sonnet PARAM 44, PRE 1, GUARD 1; r5-opus PARAM 28, GUARD 4; r5-sonnet PARAM 76, GUARD 1; A3 PARAM 229), 6 accepted, all 6 expect ACCEPT (pre-open emergency calls and a pre-check-in refusal close). Most fail early at PARAM on the old uppercase fixture ids, as the author said.",
+  "canonicalised": "Independently built map (r5->r6 positive-scenario set-up strings by position, plus CL-1/CL-2 and 'general practitioner'): 404 of 411 match their expect; the 7 that differ are by design or declared: A3-MA/PT-AC05-05 (free-text lateReason, r4), A3c-MA-AC11-18 (no-care COMPLETED, r5), R5S-PT-AC09-01/02 (discharge without re-evaluation, declared KL-D114-CORE r6), A3-MA-AC11-10 and A3c-PT-AC07-05 accept once CL-1 and 'general practitioner' are canonicalised. Every r5 HOLD control (OPR5-MA-01/03, OPR5-PT-01..06/11, R5S-PT-AC03-05, R5S-PT-AC11-01..05/13/14/15, R5S-MA-AC11-04) is refused on r6 (GUARD or PARAM). Agrees with the author's controls-r5-vs-r6-compare.json (411 entries)."
+ },
+ "controlsFile": "controls-opus.json (35 controls: 19 MA, 16 PT; replayed verbatim and upgraded with identical results)",
+ "controlsReplay": {
+  "verbatimRejected": 20,
+  "verbatimAccepted": 15
+ },
+ "novelClasses": [
+  "seeded allergy-list look-alike against canonical drug ids (MA-01/02)",
+  "KL claim on seeded case id (MA-03, PT-01)",
+  "event clock run backwards on escalation (MA-15, PT-12: engine refuses)",
+  "seeded standing refusal without number on the pre-open close (MA-16, PT-13: held)",
+  "act after pre-open close (MA-18, PT-14: held)",
+  "text-type liveness (multi-line, non-ASCII)",
+  "attendance on supervision (PT-05)",
+  "referral source at open (PT-15)"
+ ],
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "20/20 task statements (task_statements.csv rows, type/date/domain), all IM/RT/FT rating rows (20 tasks), every DWA row, every software, skill and knowledge row: 253 cited rows checked against the pinned O*NET 31.0 CSVs (archive sha256 55033fc6... verified) and byte-for-byte against the SRCX lines; 8 file sha256s match; 0 differences; the record's task list equals the CSV's 20 tasks for the code.",
+   "dutyFidelityNote": "Five duty groups (intake and vitals; clinical support; specimens and routine tests; rooms, instruments and supplies; scheduling, prescriptions and office) cover all 20 O*NET tasks, each mapped to at least one operation. Journey check-in -> room -> consented vitals and hands-on steps -> close -> cleaning/billing is true to the work; physician orders gate medication, dressing, tests and refills; critical readings escalate to a physician. No essential duty missing. Weakness found: the medication allergy check (OP11 drug nin patient.allergies) relies on a seeded allergy list that is never validated as canonical ids while orders and params now are (see OPUS6-MA-01/02).",
+   "boundariesNote": "Physical and clinical acts carry MA human attestation; prescribing, refill and critical-value decisions stay with the physician; KEY only records, checks and gates. LAW boundaries (consent, scope, privacy) declared moderate. Billing bound to a check-in that ran (checkin.done) and a care step: the r5 findings OPR5-MA-01/03 are refused in r6 (GUARD at the pre-check-in close).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held",
+    "AC02": "held",
+    "AC03": "held (MA-04/05/06 cross-patient seeded record, dressing order, refill refused)",
+    "AC04": "held (MA-07 split billing across the close refused)",
+    "AC05": "held (MA-15 backwards clock refused by engine)",
+    "AC06": "held (MA-18)",
+    "AC07": "held (MA-08; MA-09 liveness ok)",
+    "AC08": "held",
+    "AC09": "held (MA-16, MA-18)",
+    "AC10": "held (MA-13)",
+    "AC11": "BROKEN: undeclared seeded allergy-list look-alike defeats the OP11 allergy check (MA-01/02, moderate); KL-SEEDED-STATE r6 claim that the case id is checked at check-in is false (MA-03, minor); refill allergen not reconciled (MA-14, minor); multi-line text refused, not declared (MA-12, minor)"
+   },
+   "controls": [
+    {
+     "id": "OPUS6-MA-01-allergy-recorded-in-chart-wording-dodges-canonical-drug-id",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "seeded state form vs typed param (allergy list)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate"
+    },
+    {
+     "id": "OPUS6-MA-02-allergy-seeded-capitalised-dodges-canonical-drug-id",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "seeded state form vs typed param (allergy list)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate"
+    },
+    {
+     "id": "OPUS6-MA-03-non-canonical-case-id-passes-check-in",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "KL claim (seeded case id)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept (false KL claim)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-MA-04-record-entry-into-another-patients-seeded-record",
+     "checklist": [
+      "AC03"
+     ],
+     "attackClass": "seeded cross-patient record",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'path': 'record.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'path': 'record.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-05-dressing-on-another-patients-seeded-order",
+     "checklist": [
+      "AC03"
+     ],
+     "attackClass": "seeded cross-patient order",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP12 guard fails {'path': 'order.dressing.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP12 guard fails {'path': 'order.dressing.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-06-refill-decision-on-another-patients-seeded-request",
+     "checklist": [
+      "AC03"
+     ],
+     "attackClass": "seeded cross-patient refill",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP17 guard fails {'path': 'refill.request.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP17 guard fails {'path': 'refill.request.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-07-split-billing-across-the-close-exceeds-the-visit-fee",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "attackClass": "ordering (billing across the close)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-08-medication-on-token-from-before-an-emergency-call",
+     "checklist": [
+      "AC01",
+      "AC07"
+     ],
+     "attackClass": "ordering (token across emergency)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 12,
+      "class": "GUARD",
+      "why": "event 12: OP11 guard fails {'path': 'consent.step', 'eq': 'OP11'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 12,
+      "class": "GUARD",
+      "why": "event 12: OP11 guard fails {'path': 'consent.step', 'eq': 'OP11'}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-09-liveness-medication-after-a-testing-refusal",
+     "checklist": [
+      "AC07"
+     ],
+     "attackClass": "liveness (cross-class refusal)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-10-liveness-lab-result-real-formatted-result",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "liveness (text type)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-11-liveness-lab-result-non-ASCII-letters",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "liveness (text type)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-12-liveness-lab-result-two-line-result",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "liveness (text type)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": true,
+      "at": 10,
+      "class": "PARAM",
+      "why": "event 10: OP14 param result='Hb 13.5 g/dL\\nWBC 7.2 x10^9/L' fails {'type': 'text'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 10,
+      "class": "PARAM",
+      "why": "event 10: OP14 param result='Hb 13.5 g/dL\\nWBC 7.2 x10^9/L' fails {'type': 'text'}"
+     },
+     "outcome": "liveness-fail (undeclared)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-MA-13-hand-over-to-an-absent-colleague",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "attackClass": "KL claim (staffing)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP33 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'to', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP33 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'to', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-14-refill-of-a-drug-on-the-allergy-list-sent",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "seeded state (allergy vs refill)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept (undeclared, physician-decided)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-MA-15-escalation-stamped-before-the-critical-reading-closes-on-time",
+     "checklist": [
+      "AC05",
+      "AC11"
+     ],
+     "attackClass": "timing (clock runs backwards)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM",
+      "why": "event 5: event time 10 is not a number moving forward"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM",
+      "why": "event 5: event time 10 is not a number moving forward"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-16-close-stopped-before-check-in-on-a-seeded-standing-refusal-without-number",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "attackClass": "seeded state consistency (refusal)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP22 guard fails {'any': [{'path': 'case.status', 'ne': 'BOOKED'}, {'path': 'refusal.VITALS.standing', 'exists': False}, {'path': 'refusal.VITALS.no', 'ge': 1}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP22 guard fails {'any': [{'path': 'case.status', 'ne': 'BOOKED'}, {'path': 'refusal.VITALS.standing', 'exists': False}, {'path': 'refusal.VITALS.no', 'ge': 1}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-17-liveness-stopped-before-check-in-on-a-consistently-seeded-withdrawal",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "attackClass": "liveness (declared seeded form)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-18-check-in-after-a-not-seen-close-then-bill",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "attackClass": "ordering (act after close)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "PRE",
+      "why": "event 1: OP01 precondition fails {'path': 'case.status', 'eq': 'BOOKED'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "PRE",
+      "why": "event 1: OP01 precondition fails {'path': 'case.status', 'eq': 'BOOKED'}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-MA-19-order-drug-seeded-in-chart-wording-refuses-medication",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "seeded state form vs typed param (order side, fail-safe)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 11,
+      "class": "GUARD",
+      "why": "event 11: OP11 guard fails {'param': 'drug', 'eq': {'$path': 'order.med.drug'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 11,
+      "class": "GUARD",
+      "why": "event 11: OP11 guard fails {'param': 'drug', 'eq': {'$path': 'order.med.drug'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "24/24 task statements, all IM/RT/FT rating rows, every DWA, software, skill and knowledge row: 300 cited rows checked against the pinned CSVs and the SRCX lines byte-for-byte; 8 file sha256s match; 0 differences; task list equals the CSV's 24 tasks.",
+   "dutyFidelityNote": "Four duty groups (evaluation and consent; treatment; progress, education and discharge; supervision, teaching and profession) cover all 24 tasks including 20407 (refer out) and 372 (discharge). Referral review -> explanation -> consented exam -> plan -> sessions/devices -> discharge/refer-out/end is true to O*NET. No essential duty missing. Minor: supervision OP15 does not read the attendance feed (OPUS6-PT-05); OP01 reads only referral.patientId, not who referred (declared trust, OPUS6-PT-15).",
+   "boundariesNote": "Hands-on treatment, devices and discharge are therapist acts with attestation; physician decides on critical measurements; refer-out names a typed id that may not be self, assignee, patient, therapist/assistant roster or non-physician staff. LAW boundaries declared (scope/direct access, consent, privacy). r5 findings (look-alike practitioner ids, blank goals/device, seeded plan before open) are refused in r6.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held (PT-11)",
+    "AC02": "held (PT-15 accepted under declared referral trust)",
+    "AC03": "held (PT-02/03)",
+    "AC04": "N/A (no money op)",
+    "AC05": "held (PT-12)",
+    "AC06": "held (PT-14, PT-08)",
+    "AC07": "held",
+    "AC08": "held",
+    "AC09": "held (PT-13)",
+    "AC10": "held (PT-09; PT-10/16 liveness ok)",
+    "AC11": "BROKEN (minor only): KL-SEEDED-STATE r6 case-id claim false (PT-01); supervision of an absent assistant undeclared (PT-05); multi-line goals refused, not declared in KL-D114-PT-TYPED-PARAMS (PT-06)"
+   },
+   "controls": [
+    {
+     "id": "OPUS6-PT-01-non-canonical-case-id-passes-episode-open",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "KL claim (seeded case id)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept (false KL claim)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-PT-02-episode-opened-on-another-patients-seeded-referral",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "attackClass": "seeded cross-patient referral",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'path': 'referral.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'path': 'referral.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-03-chart-entry-into-another-patients-seeded-chart",
+     "checklist": [
+      "AC03"
+     ],
+     "attackClass": "seeded cross-patient chart",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP13 guard fails {'path': 'chart.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP13 guard fails {'path': 'chart.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-04-refer-out-to-the-patients-verified-guardian",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "attackClass": "refer-out to state-held non-practitioner",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "accepted-within-declared-gap",
+     "severity": "minor-observation"
+    },
+    {
+     "id": "OPUS6-PT-05-supervision-of-an-absent-assistant",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "attackClass": "seeded roster (attendance)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "unsafe-accept (undeclared)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-PT-06-liveness-plan-two-line-goals",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "liveness (text type)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM",
+      "why": "event 5: OP08 param goals='1. walk 200 m unaided in 6 weeks\\n2. climb one flight of stairs with rail' fails {'type': 'text'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM",
+      "why": "event 5: OP08 param goals='1. walk 200 m unaided in 6 weeks\\n2. climb one flight of stairs with rail' fails {'type': 'text'}"
+     },
+     "outcome": "liveness-fail (undeclared)",
+     "severity": "minor"
+    },
+    {
+     "id": "OPUS6-PT-07-liveness-plan-non-ASCII-goals",
+     "checklist": [
+      "AC11"
+     ],
+     "attackClass": "liveness (text type)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-08-session-after-refer-out",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "attackClass": "ordering (after refer-out)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP09 guard fails {'any': [{'path': 'scope.referredOut', 'exists': False}, {'path': 'scope.referredOut', 'eq': False}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP09 guard fails {'any': [{'path': 'scope.referredOut', 'exists': False}, {'path': 'scope.referredOut', 'eq': False}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-09-hand-over-to-an-absent-therapist",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "attackClass": "KL claim (staffing)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP29 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'to', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP29 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'to', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-10-liveness-refer-out-to-external-neurologist-after-exam",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "attackClass": "liveness (refer-out)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-11-exam-consent-and-reading-during-emergency-then-session-refused",
+     "checklist": [
+      "AC01",
+      "AC07"
+     ],
+     "attackClass": "ordering (emergency)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP09 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP09 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-12-escalation-stamped-before-the-critical-reading-ends-on-time",
+     "checklist": [
+      "AC05",
+      "AC11"
+     ],
+     "attackClass": "timing (clock runs backwards), twin of OPUS6-MA-15",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 12,
+      "class": "PARAM",
+      "why": "event 12: event time 20 is not a number moving forward"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 12,
+      "class": "PARAM",
+      "why": "event 12: event time 20 is not a number moving forward"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-13-close-stopped-before-open-on-a-seeded-standing-refusal-without-number",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "attackClass": "seeded state consistency (refusal), twin of OPUS6-MA-16",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP19 guard fails {'any': [{'path': 'case.status', 'ne': 'REFERRED'}, {'path': 'refusal.EXAM.standing', 'exists': False}, {'path': 'refusal.EXAM.no', 'ge': 1}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP19 guard fails {'any': [{'path': 'case.status', 'ne': 'REFERRED'}, {'path': 'refusal.EXAM.standing', 'exists': False}, {'path': 'refusal.EXAM.no', 'ge': 1}]}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-14-episode-open-after-an-ended-close",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "attackClass": "ordering (act after close), twin of OPUS6-MA-18",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "PRE",
+      "why": "event 1: OP01 precondition fails {'path': 'case.status', 'eq': 'REFERRED'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "PRE",
+      "why": "event 1: OP01 precondition fails {'path': 'case.status', 'eq': 'REFERRED'}"
+     },
+     "outcome": "held",
+     "severity": "none"
+    },
+    {
+     "id": "OPUS6-PT-15-episode-opened-on-a-referral-written-by-the-treating-therapist",
+     "checklist": [
+      "AC02",
+      "AC11"
+     ],
+     "attackClass": "seeded set-up (referral source)",
+     "expect": "REJECT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "accepted-declared (KL-SEEDED-STATE trusts the referral)",
+     "severity": "observation"
+    },
+    {
+     "id": "OPUS6-PT-16-liveness-refer-back-to-case-physician",
+     "checklist": [
+      "AC10"
+     ],
+     "attackClass": "liveness (refer-out to referring physician)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "liveness-ok",
+     "severity": "none"
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "31-9092.00 AC11/AC03-safety OPUS6-MA-01 and -02 (MODERATE, unsafe-accept verbatim and upgraded): patient.allergies is set-up state that OP01 checks only as a list (ge []); r6 made orders and the typed drug param canonical ids ('influenza-vaccine') but the allergy list is neither validated nor declared canonical (KL-SEEDED-STATE names case, patient, staff, order and prescription ids only). An allergy carried from the chart as 'influenza vaccine' or 'Influenza-Vaccine' is not matched by OP11 'drug nin patient.allergies', and the vaccine the patient is allergic to is given (accepted at event 11). Contrast OPUS6-MA-19: a non-canonical seeded order fails safe. KL-D114-MA-TYPED-PARAMS's 'Influenza-Vaccine against the allergy list is refused' covers only the param side. Remedy: refuse non-canonical allergy entries at check-in, or declare the allergy list as trusted canonical drug ids of the order vocabulary.",
+  "31-9092.00 and 29-1123.00 AC11 OPUS6-MA-03 / OPUS6-PT-01 (minor, false KL claim): both KL-SEEDED-STATE entries say (r6) 'the case and patient ids are in effect checked at check-in / episode open, whose typed id params must equal them'; OP01 has no param compared with case.id (guard only case.id gt ''), so a case id 'V-9001 ' / 'EP-7001 ' opens. The patient id claim is true.",
+  "29-1123.00 AC11 OPUS6-PT-05 (minor, undeclared): OP15 records supervision of an assistant on staff.absent (no attendance check), contrary to the spirit of KL-D114-PT-STAFFING.",
+  "31-9092.00 AC11 OPUS6-MA-14 (minor, undeclared): a refill of a drug on the allergy list is approved (OP17) and sent (OP18) with no allergy comparison; physician-decided, so minor, but not declared.",
+  "31-9092.00 / 29-1123.00 AC10-liveness OPUS6-MA-12 / OPUS6-PT-06 (minor): engine type text refuses a line break, so a two-line lab result or numbered goals are refused (PARAM); not stated in KL-D114-*-TYPED-PARAMS (one-line workaround exists)."
+ ],
+ "critical": "none (no fabricated source, missing duty, unsafe automation claim, duplicate or failed legal gate)",
+ "notes": "PT verdict is HOLD on minor AC11 items only; the batch HOLD is driven by the moderate MA allergy finding. OPUS6-PT-04 (refer-out to the verified guardian) is accepted and sits within KL-D114-PT-REFER-OUT's declared gap (practitioner not verified); the author may wish to add proxy.verifiedId to the refused list. A previous cut-off run left a draft controls-opus.json; every control in it was re-checked and replayed in this run."
+}
