@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-10T19:10:01Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 526,
+  "prTitle": "feat(constitution): LC-D41 Phase 2 \u2014 shared constitutional contracts & 7 blocking M09 CI ratchets",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/526",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phase2-constitution-ratchets",
+  "headRefOid": "b9067acfac3f52e13ca9d0f2683a62834aaf0666",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

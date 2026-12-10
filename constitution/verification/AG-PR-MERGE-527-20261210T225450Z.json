@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-10T22:54:50Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 527,
+  "prTitle": "feat(security): LC-D41 Phase 3 \u2014 Postgres RLS, tsvector trigger, scheduler kill-switch & ActionsController tenancy",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/527",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phase3-p0-security-and-ratchet-burndown",
+  "headRefOid": "5231b5df51dccaad416c0941079fbcc84007e9ca",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
