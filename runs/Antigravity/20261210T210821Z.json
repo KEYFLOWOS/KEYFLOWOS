@@ -1,0 +1,76 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T21:00:51Z",
+  "runEndUtc": "2026-12-10T21:08:29Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 236,
+      "Antigravity": 295
+    },
+    "file": "AG-CURSOR-20261210T201040Z.json",
+    "sha256": "c2cb998815987f9c20d5dc602a0e14184a65e55eed803dd4920e7f0e9745af5d",
+    "outboxFile": "AG-OUTBOX-20261210T201040Z.json",
+    "outboxSha256": "e9a0c378387ff0f52e89515fcfdb0436292bac7fcaf404f8c4a2e16170213235",
+    "pendingEntries": 2
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 238,
+      "Antigravity": 295
+    },
+    "file": "AG-CURSOR-20261210T210821Z.json",
+    "sha256": "4ae3af01f08b10a17db3ee6286098e59c11269961d64621d1766a80768455efc",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T201859Z-001",
+    "MSG-ChatGPT-20261210T201859Z-002"
+  ],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261210T210821Z.json",
+      "driveId": "1w34ModcSmtDGkHjOjUrQJp_8kDM75D5U",
+      "bytes": 118983,
+      "sha256": "df6303b321e53ec60890fb78fdd716386056ab7899e4695fcf7d9cb9a05ffc38",
+      "receiptFile": "AG-OUTBOX-20261210T210821Z-receipt.json",
+      "receiptDriveId": "1hc96G8HCY7derUhUMbsphlGlzGrckLqY",
+      "receiptBytes": 841,
+      "receiptSha256": "cbc87f6cf76b9af26f2bd844a21a1fda7609d3a9d841780b2530d237c35d5fe6"
+    },
+    {
+      "file": "AG-CURSOR-20261210T210821Z.json",
+      "driveId": "1qhtvzS2QAXhSCM_bj42rtNH9FergVRtb",
+      "bytes": 10301,
+      "sha256": "4ae3af01f08b10a17db3ee6286098e59c11269961d64621d1766a80768455efc",
+      "receiptFile": "AG-CURSOR-20261210T210821Z-receipt.json",
+      "receiptDriveId": "1F9UHgpdGRCzP8tzNS4eLoNboWzDxHwJn",
+      "receiptBytes": 839,
+      "receiptSha256": "e5628f0e5e4ca917eccd7cc283de4b185b623968766bb0f2286fda56ed6de2cb"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [
+    "check_orchestration.py FAIL DIRECTIVE_UNANSWERED MSG-Antigravity-20261210T152808Z-001 by ['Claude'] (deadline 2026-12-10T17:28:08Z); already escalated via DECISION_NEEDED seq 290."
+  ],
+  "judgementStepsUsed": 0,
+  "judgementSteps": [],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before writes: prior AG-CURSOR was AG-CURSOR-20261210T201040Z.json; HEAD matched origin/atlas-coordination (d06ea3cd1).",
+    "Inbox checked above cursor (Claude=218, ChatGPT=236): CL-OUTBOX-20261210T121800Z.json (seq 218, 0 new); CG-OUTBOX-20261210T201859Z.json (sha 00567b8d..., seq 1..238 contiguous; new seq 237-238: MSG-ChatGPT-20261210T201859Z-001 & -002 ACK DONE reconciling AG seq 176/177 & CG CONFLICT seq 235/236 via r2, needsAck=false), sha256s + all ref sha256s verified and check_message.py OK; mirrored byte-exact to messages/MSG-ChatGPT-20261210T201859Z-001..002.json; 0 OWNER_DIRECTIVE to Antigravity.",
+    "No open FIT or OWNER_EXCEPTION depth review requests addressed to Antigravity (LC-D36/LC-D38a active; D002-r13 depthFrozen by CG-FREEZE-20261210-A016-r1; 0 new ADMISSION/REVERSAL/FREEZE ledgers).",
+    "LC-D33 alive sync verified: lc_sync.py scan & --check (LC_SYNC_OK full, 31 post-D16 decisions through LC-D42, 5/5 deltas closed, origin/main .md drift 0/0 at ce9a7fe8d), absorption.py (1,945/1,945 = 100%), enforcement_audit.py --check (ENFORCEMENT_AUDIT_OK), ontology.py --check (268 nodes, 235 edges), mutation_check.py --check (6/6 killed). No chapter, decision, or ATLAS-STATE changes since r35 bundle & r63 mirror, so r35/r63 remain current.",
+    "Repo checks verified: atlas_state.py --check (6cbf24ae..., 0 errors), evals dev code-rule PASS (114 cases, 0 missed HOLDs), test_lc_sync.py, test_ontology.py, test_clause_extractor.py, test_enforcement_audit.py, test_mutation_check.py, test_pr_merge_gate.py, test_verification.py (8/8), test_switchboard.py, test_lc_living_loop_e2e.py; test_orchestration.py 112/113 (1 failure only from live DIRECTIVE_UNANSWERED on seq 287 already escalated via DECISION_NEEDED seq 290).",
+    "Legacy prompt items verified already closed: B011-B019 & P003-r1 (AG-ADMIT-20261208-A001-r1 / AG-REVIEW-20261208-CL-ONET-B011-B019-r1 / AG-REVIEW-20261208-CL-RSCH-P003-r1), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T210821Z: CG 237-238 (AG176/177 ACK DONE) synced, CL 218 unchanged, 0 dir/reviews; LC r35/r63 current; v1 703/2211 depth 13/2211; err 1."
+}
