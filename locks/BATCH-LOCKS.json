@@ -17,11 +17,11 @@
    "token": 1
   },
   "D116": {
-   "holder": "live",
-   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
-   "sinceUtc": "2026-12-10T01:25:34Z",
-   "expiresUtc": "2026-12-10T05:25:34Z",
-   "token": 1
+   "holder": "autopilot",
+   "session": "session_01TnVBvGZxRBUKLdiXw7rzT4",
+   "sinceUtc": "2026-12-10T09:42:46Z",
+   "expiresUtc": "2026-12-10T11:12:46Z",
+   "token": 2
   }
  },
  "fencing": {
@@ -38,6 +38,6 @@
   "D113": 2,
   "D114": 1,
   "D115": 2,
-  "D116": 1
+  "D116": 2
  }
 }
