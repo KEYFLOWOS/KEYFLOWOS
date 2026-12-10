@@ -41,7 +41,7 @@ import unicodedata as _ud
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.17"
+ENGINE = "kwm-engine-v2.18"
 
 
 class Reject(Exception):
@@ -135,8 +135,8 @@ def _calls_emergency_services(o):
 
 _IGNORABLE = ((0x00AD, 0x00AD), (0x034F, 0x034F), (0x061C, 0x061C), (0x115F, 0x1160), (0x17B4, 0x17B5),
               (0x180B, 0x180F), (0x200B, 0x200F), (0x202A, 0x202E), (0x2060, 0x206F), (0x3164, 0x3164),
-              (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF), (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
-              (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF))  # Unicode Default_Ignorable_Code_Point (DerivedCoreProperties)
+              (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF), (0xFFA0, 0xFFA0), (0x2800, 0x2800), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
+              (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF))  # Unicode Default_Ignorable_Code_Point (DerivedCoreProperties), plus U+2800 braille blank (v2.18, D117 A2: renders as nothing)
 
 
 def _ignorable(ch):

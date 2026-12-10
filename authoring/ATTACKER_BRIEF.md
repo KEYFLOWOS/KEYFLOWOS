@@ -187,7 +187,7 @@ carries a care, payment or approval flag the case's own operations never wrote (
 
 ## Engine v2.17 (2026-12-10, D114 r6 review SON3-*-TXT)
 
-`text` now refuses every Unicode Default_Ignorable code point anywhere (Hangul fillers U+3164, U+FFA0, U+115F/1160,
+`text` now refuses (v2.18 also U+2800 braille blank) every Unicode Default_Ignorable code point anywhere (Hangul fillers U+3164, U+FFA0, U+115F/1160,
 soft hyphen, variation selectors, tag characters...), and private-use, surrogate, unassigned and line/paragraph
 separator code points; its required visible letter or digit must not be ignorable. A line break inside text is allowed
 (multi-line results, numbered goals), never at either edge. Probe new invisible or look-alike classes beyond these.

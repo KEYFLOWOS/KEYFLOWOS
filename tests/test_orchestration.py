@@ -299,11 +299,11 @@ def t_v217_text(d):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
     import scenario_run as sr
     T = {"type": "text"}
-    bad = ("\u3164", "\uffa0", "\u115f", "\u1160", "a\u3164", "\u00ad", "x\ue000", "\u2028x", "x\u2029y", "\nx", "x\n", "x\u0378")
+    bad = ("\u3164", "\uffa0", "\u115f", "\u1160", "a\u3164", "\u00ad", "x\ue000", "\u2028x", "x\u2029y", "\nx", "x\n", "x\u0378", "x\u2800", "\u2800")
     good = ("Hb 13.5 g/dL\nWBC 7.2", "1. walk 200 m\n2. climb stairs", "Improve gait")
     refused = [v for v in bad if sr.typed(v, T)]
     accepted = [v for v in good if not sr.typed(v, T)]
-    return sr.ENGINE == "kwm-engine-v2.17" and not refused and not accepted, f"{sr.ENGINE}, let through {refused!r}, refused {accepted!r}"
+    return sr.ENGINE == "kwm-engine-v2.18" and not refused and not accepted, f"{sr.ENGINE}, let through {refused!r}, refused {accepted!r}"
 
 
 @case("review_lint: a carried-in work flag, an unwritten seeded fact and a last-wins repeat are flagged; forbidding, declaring or logging clears them")
