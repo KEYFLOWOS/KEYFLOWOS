@@ -144,7 +144,7 @@
    "chapter": "C05.2 / C03.9",
    "ruleRef": "C05.2 Tenant Isolation / LIB-00427 / LC-D41",
    "title": "PostgreSQL Row-Level Security (RLS) Defense-in-Depth on Business-Scoped Tables",
-   "evidence": "origin/main packages/db/prisma has 0 ROW LEVEL SECURITY statements; LC-D41 Phase 3 PR #527 (35/35 green, enqueued in GitHub Merge Queue via LC-D42) adds idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper.",
+   "evidence": "origin/main packages/db/prisma has 1 ROW LEVEL SECURITY statements; LC-D41 Phase 3 PR #527 (35/35 green, enqueued in GitHub Merge Queue via LC-D42) adds idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper.",
    "fixToEnforceInCode": "Complete PR #527 merge and progressively bind withTenantRlsContext across remaining off-HTTP runners."
   },
   {
