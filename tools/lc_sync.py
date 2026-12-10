@@ -178,6 +178,22 @@ def analyze_input(path: str, text: str) -> dict:
     })[:10]
     secret_hits = len(PRIVACY_SECRET_RE.findall(text))
 
+    # Phase 5: extract candidate binding clauses & assign deterministic M01-M12 mechanism
+    cand_clauses = []
+    for ln in lines[:600]:
+        s = ln.strip()
+        if len(s) >= 25 and re.search(r"\b(must|never|forbidden|banned|require[sd]?|shall|enforced?|ban on)\b", s, re.I):
+            cand_clauses.append(s[:220])
+            if len(cand_clauses) >= 10:
+                break
+    try:
+        import clause_extractor as _ce
+        mcls = _ce.classify_clause(text[:8000], "chapter_lc_clause", "LC")
+        rec_mech = mcls["mechanism"]
+        rec_track = mcls["track"]
+    except Exception:
+        rec_mech, rec_track = "MECH:M01", "track_b_code_pr"
+
     return {
         "chars": len(text),
         "lines": len(lines),
@@ -185,6 +201,9 @@ def analyze_input(path: str, text: str) -> dict:
         "headings": headings,
         "refs": {"lcDecisions": lc_ds, "repoRulings": d_nums, "onetCodes": onet},
         "truthClassHint": truth_hint,
+        "recommendedMechanism": rec_mech,
+        "recommendedTrack": rec_track,
+        "candidateClauses": cand_clauses,
         "privacyFlags": {
             "publicIps": bad_ips,
             "externalEmails": bad_emails,

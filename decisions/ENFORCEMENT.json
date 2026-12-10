@@ -342,6 +342,18 @@
     ".github/workflows/lc-auto-sync.yml"
    ],
    "note": "LC-D40a: Deterministic-First 12-mechanism ladder & 5-way accounting enforced in C01.10, ONTOLOGY.json (6 layers), and MECHANISM-MAP.json (requires llmJustification for any M11 usage). LC-D40b: Zero Principle-Only Governance enforced by tools/enforcement_audit.py --check in blocking CI (chapter privacy, 100% C01.6 truth-class coverage, ban on new principleOnly owner decisions above 2 grandfathered D12/D23, and ENFORCEMENT-GAP-REGISTER.json tracking all 28 constitutional laws across orchestration and production-main)."
+  },
+  "AG-OWNER-DECISION-20261210-D41-r1": {
+   "enforcedBy": [
+    "tools/clause_extractor.py",
+    "constitution/RULES-LEDGER.jsonl",
+    "constitution/POLICY-PACK.json",
+    "tests/test_clause_extractor.py",
+    "tools/lc_sync.py",
+    ".github/workflows/atlas-check.yml",
+    ".github/workflows/lc-auto-sync.yml"
+   ],
+   "note": "LC-D41: Authorizes all 5 phases of the Code-Enforced Living Constitution Master Plan. Phase 1+5 live now: tools/clause_extractor.py --check compiles & validates all 520+ binding clauses across C01-C11 and decisions/ into RULES-LEDGER.jsonl + POLICY-PACK.json mapped onto M01-M10 deterministic domains, with RED-test scaffolding and lc_sync.py candidate-clause classification. Phases 2-4 proceed via reviewable PRs against origin/main (no direct pushes to main, no production deploys without owner approval)."
   }
  }
 }

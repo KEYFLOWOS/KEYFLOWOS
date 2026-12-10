@@ -34,11 +34,13 @@ jobs:
         run: |
           python3 tools/lc_sync.py --check --deltas-only
           python3 tests/test_lc_sync.py
-      - name: Living Constitution unified ontology, mechanism ladder & enforcement audit (blocking)
+      - name: Living Constitution unified ontology, mechanism ladder, rules ledger & enforcement audit (blocking)
         run: |
           python3 tools/ontology.py --check
           python3 tests/test_ontology.py
           python3 tools/mechanism_map.py --check
+          python3 tools/clause_extractor.py --check
+          python3 tests/test_clause_extractor.py
           python3 tools/enforcement_audit.py --check
           python3 tests/test_enforcement_audit.py
       - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
