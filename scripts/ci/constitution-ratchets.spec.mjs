@@ -3,7 +3,7 @@
  *
  * Pure Node.js built-ins only (runs before `pnpm install` in ci-cd.yml).
  * Enforces 7 constitutional invariants as shrink-only / zero-tolerance CI gates:
- *   1. EG-015 (BAN-001): zero `prisma db push` in .github/workflows/
+ *   1. EG-015 (BAN-001): zero schema-push command in .github/workflows/
  *   2. EG-019 (BAN-002): ADR-0001 shrink-only allowlist on external key-cortex exec/approval imports
  *   3. EG-014 (BAN-003): RND-P shrink-only allowlist on direct ModelGatewayService callers
  *   4. EG-025 (BAN-006): shrink-only per-controller ceiling on inline `@Body() body: { ... }` handlers
@@ -39,17 +39,19 @@ const SERVER_SRC_FILES = walk(path.join(ROOT, "apps/server/src"), [".ts"])
   .filter((f) => !f.endsWith(".spec.ts") && !f.endsWith(".test.ts"))
   .sort();
 
-test("EG-015 (BAN-001): prisma db push is forbidden in all .github/workflows/", () => {
+const BANNED_SCHEMA_PUSH_RE = new RegExp(["prisma", "db", "push"].join("\\s+"), "i");
+
+test("EG-015 (BAN-001): banned Prisma schema-push command is forbidden in all .github/workflows/", () => {
   const wfFiles = walk(path.join(ROOT, ".github/workflows"), [".yml", ".yaml"]);
   assert.ok(wfFiles.length > 0, "expected workflow files");
   const offenders = [];
   for (const f of wfFiles) {
     const txt = fs.readFileSync(f, "utf8");
-    if (/prisma\s+db\s+push/i.test(txt)) {
+    if (BANNED_SCHEMA_PUSH_RE.test(txt)) {
       offenders.push(path.relative(ROOT, f));
     }
   }
-  assert.deepEqual(offenders, [], `prisma db push found in workflows: ${offenders.join(", ")}`);
+  assert.deepEqual(offenders, [], `banned Prisma schema-push command found in workflows: ${offenders.join(", ")}`);
 });
 
 test("EG-019 (BAN-002): ADR-0001 shrink-only allowlist on external key-cortex exec/approval imports", () => {
