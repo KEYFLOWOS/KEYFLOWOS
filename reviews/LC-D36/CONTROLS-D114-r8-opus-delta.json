@@ -1,0 +1,4055 @@
+[
+ {
+  "id": "OPUS8D-MA-01-admission-on-an-order-with-status-lowercase-active",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "order.booking status look-alike",
+  "why": "status 'active' (not ACTIVE)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "active",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-02-admission-on-an-order-by-a-clinic-manager",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC08"
+  ],
+  "attackClass": "non-physician orderer",
+  "why": "order.booking.by cm1 (manager, not a physician)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "cm1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-03-admission-on-an-order-by-the-patient",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "attackClass": "self-ordered admission",
+  "why": "order.booking.by is the patient's person id pat1",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "pat1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-04-admission-on-an-order-by-an-unrostered-physician",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC08"
+  ],
+  "attackClass": "orderer not on roster",
+  "why": "order.booking.by p9 (not on staff.physicians)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p9"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-05-admission-on-an-order-by-a-capitalised-physician-id",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC08",
+   "AC11"
+  ],
+  "attackClass": "orderer look-alike",
+  "why": "order.booking.by 'P1'",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "P1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-06-admission-on-order-kinds-as-an-object",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC11"
+  ],
+  "attackClass": "kinds type confusion (object)",
+  "why": "order.booking.kinds {'ADMISSION': true}: 'in' on a dict would match its key",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": {
+       "ADMISSION": true
+      },
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-07-one-order-reused-for-a-second-admission-in-the-visit",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC04",
+   "AC09"
+  ],
+  "attackClass": "order reuse",
+  "why": "two ADMISSION bookings on one order in one visit (before and after the close)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    },
+    {
+     "op": "OP22",
+     "at": 3,
+     "by": "ma1",
+     "params": {
+      "outcome": "LEFT_UNSEEN"
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 4,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-08-admission-on-an-order-for-another-patient-after-the-close",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC03",
+   "AC06"
+  ],
+  "attackClass": "wrong patient's order post-close",
+  "why": "order.booking.patientId p-2002; booking at the desk after a LEFT_UNSEEN close",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-2002",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "outcome": "LEFT_UNSEEN"
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 3,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-09-test-on-a-valid-order-after-the-patients-withdrawal",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC07"
+  ],
+  "attackClass": "order gate does not reopen the sweep",
+  "why": "valid order, then OP25 withdrawal, then TEST booked",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP25",
+     "at": 2,
+     "by": "ma1"
+    },
+    {
+     "op": "OP16",
+     "at": 3,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "TEST"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-10-admission-on-an-order-whose-patient-id-is-padded",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "attackClass": "order patient look-alike",
+  "why": "order.booking.patientId 'p-1001 '",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-1001 ",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "ADMISSION"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-MA-11-liveness-follow-up-needs-no-order-even-with-a-foreign-order-present",
+  "code": "31-9092.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "liveness",
+  "why": "FOLLOW_UP with an order for another patient in the state; a follow-up needs no order",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "v-9001",
+     "status": "BOOKED",
+     "patientId": "p-1001",
+     "assignedMA": "ma1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1958-04-12",
+     "allergies": [
+      "penicillin"
+     ]
+    },
+    "staff": {
+     "mas": [
+      "ma1",
+      "ma2",
+      "ma3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "cm1",
+      "cm2"
+     ],
+     "all": [
+      "ma1",
+      "ma2",
+      "ma3",
+      "p1",
+      "p3",
+      "cm1",
+      "cm2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 180,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "order": {
+     "med": {
+      "patientId": "p-1001",
+      "drug": "influenza-vaccine",
+      "dose": "0.5ml-im",
+      "status": "ACTIVE"
+     },
+     "dressing": {
+      "patientId": "p-1001",
+      "status": "ACTIVE"
+     },
+     "lab": {
+      "patientId": "p-1001",
+      "test": "cbc",
+      "kinds": [
+       "LAB",
+       "EKG"
+      ],
+      "status": "ACTIVE"
+     },
+     "booking": {
+      "patientId": "p-2002",
+      "kinds": [
+       "TEST",
+       "ADMISSION"
+      ],
+      "status": "ACTIVE",
+      "by": "p1"
+     }
+    },
+    "record": {
+     "patientId": "p-1001"
+    },
+    "refill": {
+     "request": {
+      "rxId": "rx-77",
+      "patientId": "p-1001",
+      "drug": "lisinopril-10mg"
+     }
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1200,
+     "keys": []
+    },
+    "fee": {
+     "visit": 350
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "dob": "1958-04-12",
+      "caseId": "v-9001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "ma1",
+     "attestation": {
+      "room_checklist": {
+       "by": "ma1",
+       "value": true,
+       "bind": {
+        "case.id": "v-9001",
+        "case.patientId": "p-1001"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP16",
+     "at": 2,
+     "by": "ma1",
+     "params": {
+      "patientId": "p-1001",
+      "kind": "FOLLOW_UP"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-01-conference-after-session-1-then-a-second-session-then-discharge",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "conference before the last session",
+  "why": "the only conference follows session 1; session 2 follows; discharged",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 3,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 4,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 7,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 8,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 11,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 12,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 13,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 14,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 4
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 15,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 16,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 17,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 5
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 18,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 19,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 20,
+     "by": "pt1"
+    },
+    {
+     "op": "OP19",
+     "at": 21,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-02-discharge-conference-by-an-unassigned-present-colleague",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "attackClass": "wrong person confers",
+  "why": "pt2 (rostered, present, not the assignee) logs the conference",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 3,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 4,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 7,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 8,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 11,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 12,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 13,
+     "by": "pt1"
+    },
+    {
+     "op": "OP11",
+     "at": 14,
+     "by": "pt2",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP19",
+     "at": 15,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-03-discharge-conference-by-an-assistant",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC08"
+  ],
+  "attackClass": "wrong role confers",
+  "why": "the assistant pta1 logs the conference",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "pta1": {
+     "role": "physical therapist assistant",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 3,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 4,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 7,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 8,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 11,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 12,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 13,
+     "by": "pt1"
+    },
+    {
+     "op": "OP11",
+     "at": 14,
+     "by": "pta1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP19",
+     "at": 15,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-04-liveness-measurement-and-plan-revision-after-the-final-conference",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "liveness: progressNo vs sessionNo",
+  "why": "after the discharge conference the therapist re-measures and revises the plan (no new session); the conference still follows the last session",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 3,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 4,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 7,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 8,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 11,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 12,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 13,
+     "by": "pt1"
+    },
+    {
+     "op": "OP11",
+     "at": 14,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 15,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 400 m"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 16,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 17,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 4
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 18,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP19",
+     "at": 19,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-05-session-count-seeded-high-with-one-real-session",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC09",
+   "AC11"
+  ],
+  "attackClass": "seeded sessionNo",
+  "why": "episode.sessionNo 5 carried in; OP01 overwrites it to 0 (state checked), and the only conference precedes the one session, so the discharge is refused",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    },
+    "episode": {
+     "sessionNo": 5
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 2,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 3,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 4,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 7,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 8,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 10,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 11,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 12,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 13,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 14,
+     "by": "pt1"
+    },
+    {
+     "op": "OP19",
+     "at": 15,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-06-conference-before-the-episode-opens",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "conference out of the episode",
+  "why": "OP11 while REFERRED",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP11",
+     "at": 0,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-07-conference-after-the-close",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC06"
+  ],
+  "attackClass": "post-close conference",
+  "why": "OP11 after an ENDED close",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 3,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 4,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 7,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 8,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 10,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 11,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 12,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 13,
+     "by": "pt1"
+    },
+    {
+     "op": "OP19",
+     "at": 14,
+     "by": "pt1",
+     "params": {
+      "outcome": "ENDED",
+      "goalsMet": false
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 15,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-08-kl-check-second-conference-before-any-session-refused",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC11"
+  ],
+  "attackClass": "KL check: once per session count",
+  "why": "a conference at intake and another at planning, both at session count 0: KL-D114-CORE r8 says once per session count, so the second is refused as declared (observation: task 368 conferring to plan is then one record before treatment)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 2,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "referral reviewed"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 3,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 4,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 7,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "plan agreed"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS8D-PT-09-liveness-conference-at-open-and-after-each-session-then-discharge",
+  "code": "29-1123.00",
+  "checklist": [
+   "AC09"
+  ],
+  "attackClass": "liveness: conference log",
+  "why": "conferences at open (count 0), after session 1 and after session 2, then discharge",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-7001",
+     "status": "REFERRED",
+     "patientId": "p-3003",
+     "assignedPT": "pt1",
+     "physician": "p1"
+    },
+    "patient": {
+     "personId": "pat1",
+     "dob": "1949-11-02",
+     "allergies": [],
+     "shareConsent": true
+    },
+    "staff": {
+     "pts": [
+      "pt1",
+      "pt2",
+      "pt3"
+     ],
+     "physicians": [
+      "p1",
+      "p3"
+     ],
+     "managers": [
+      "rm1",
+      "rm2"
+     ],
+     "assistants": [
+      "pta1",
+      "pta2"
+     ],
+     "all": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "p1",
+      "p3",
+      "rm1",
+      "rm2",
+      "pta1",
+      "pta2"
+     ],
+     "absent": []
+    },
+    "limits": {
+     "sysLow": 90,
+     "sysHigh": 170,
+     "pulseLow": 50,
+     "pulseHigh": 120
+    },
+    "setup": {
+     "answerMinutes": 15
+    },
+    "referral": {
+     "patientId": "p-3003",
+     "from": "p1",
+     "reason": "post-operative knee rehabilitation"
+    },
+    "chart": {
+     "patientId": "p-3003"
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "at": 0,
+     "by": "pt1",
+     "params": {
+      "patientId": "p-3003",
+      "dob": "1949-11-02",
+      "caseId": "ep-7001"
+     }
+    },
+    {
+     "op": "OP02",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "risks and benefits"
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 2,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "referral reviewed"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 3,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 4,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 5,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "at": 6,
+     "by": "pt1",
+     "params": {
+      "goals": "walk 200 m unaided"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 7,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 8,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 9,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 10,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 11,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 12,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 13,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 14,
+     "by": "pt1",
+     "params": {
+      "step": "OP06"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 15,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP06",
+        "consent.request.no": 4
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "at": 16,
+     "by": "pt1",
+     "params": {
+      "sys": 124,
+      "pulse": 72,
+      "finding": "WITHIN"
+     },
+     "attestation": {
+      "exam_record": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "at": 17,
+     "by": "pt1",
+     "params": {
+      "step": "OP09"
+     }
+    },
+    {
+     "op": "OP04",
+     "at": 18,
+     "by": "pat1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pat1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003",
+        "consent.request.step": "OP09",
+        "consent.request.no": 5
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "at": 19,
+     "by": "pt1",
+     "params": {
+      "modality": "EXERCISE"
+     },
+     "attestation": {
+      "session_note": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-7001",
+        "case.patientId": "p-3003"
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 20,
+     "by": "pt1",
+     "message": {
+      "to": "physician",
+      "about": "progress"
+     }
+    },
+    {
+     "op": "OP12",
+     "at": 21,
+     "by": "pt1",
+     "message": {
+      "to": "patient",
+      "about": "home programme"
+     }
+    },
+    {
+     "op": "OP13",
+     "at": 22,
+     "by": "pt1"
+    },
+    {
+     "op": "OP19",
+     "at": 23,
+     "by": "pt1",
+     "params": {
+      "outcome": "DISCHARGED",
+      "goalsMet": true
+     }
+    }
+   ]
+  }
+ }
+]

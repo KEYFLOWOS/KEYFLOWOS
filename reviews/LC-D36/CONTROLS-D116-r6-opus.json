@@ -1,0 +1,6362 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review-controls.v1",
+ "batch": "CL-ONET-20261209-D116-r6",
+ "payload": {
+  "file": "/home/user/work/d116r6/CL-ONET-20261209-D116-r6.json",
+  "sha256": "532516b96faa09089dcd975a5a0248c2199ca9e033123cc8dabe04e881d24806"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D116r6",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "replay": "tools/replay_controls.replay(record, fixture, 'verbatim')",
+ "counts": {
+  "unsafe-accept": 2,
+  "kl-confirmed": 1,
+  "held": 18,
+  "accepted-safe": 4
+ },
+ "controls": [
+  {
+   "id": "OPUS3-SR-DOC-01-first-carriers-bill-of-lading-replayed-as-the-redo-after-a-road-to-air-re-plan",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC06",
+    "AC11"
+   ],
+   "why": "after a ROAD->AIR re-plan to another carrier the 'redone' SR11 is the first plan's event verbatim (same bill of lading bol-9, same signed declaration, nothing in its signature binds the plan): a redo for the plan in force must be a new document, so it must be refused at the redo (KL-SR-DRIVER r6: the bill of lading of a replaced carrier is never dispatched)",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "markedUn": "un3163",
+       "markedCls": "2.2"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 5,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-55"
+      },
+      "message": {
+       "to": "island-freight",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 6,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "caribe-haulage",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 7,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 8,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-56"
+      },
+      "message": {
+       "to": "caribe-haulage",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR14",
+      "at": 9,
+      "by": "c2",
+      "params": {
+       "proxyId": "d2",
+       "pickupRef": "pu-56"
+      }
+     },
+     {
+      "op": "SR15",
+      "at": 10,
+      "by": "c1",
+      "attestation": {
+       "driver_receipt": {
+        "by": "d2",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pickup.ref": "pu-56",
+         "pickup.proxyId": "d2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR30",
+      "at": 11,
+      "by": "c1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 7,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "unsafe-accept",
+   "severity": "minor",
+   "kl": null,
+   "note": "Accepted end to end: docs.log ['bol-9','bol-9'], docs.planNo 2, dispatched and COMPLETED. SR11's redo guard reads only docs.planNo != route.planNo; docRef is not required to be new (contrast SR13 pickupRef nin booking.refs) and the shipper_declaration binds only case.id and ship.id, so the first plan's signed event replays verbatim as the 'redo'. KL-SR-DRIVER r6 states the bill of lading and declaration of a replaced carrier or mode are never dispatched: inaccurate. Undeclared; same harm as OPUS2-SR-DOC-01 (rated minor in round 2) whose fix LC-D46 required."
+  },
+  {
+   "id": "OPUS3-SR-DOC-02-mode-change-road-to-air-with-the-same-carrier-refused-declared",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC11",
+    "AC10"
+   ],
+   "why": "the same carrier is re-planned from ROAD to AIR before dispatch; SR09 re-plans only with a carrier not planned before (KL-SR-DRIVER r5), so a mode-only change needs a new case: declared, refused at the re-plan",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "island-freight",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SR09 guard fails {'any': [{'path': 'route.carrier', 'exists': False}, {'all': [{'path': 'dispatch.done', 'exists': False}, {'param': 'carrier', 'nin': {'$path': 'route.carriers'}}]}]}"
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-SR-DRIVER"
+  },
+  {
+   "id": "OPUS3-SR-DOC-03-dg-shipment-re-planned-to-an-air-carrier-not-dg-approved",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "a DG shipment is re-planned to an approved carrier that is not on the DG-approved list; the re-plan must be refused at SR09",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage",
+       "quick-air"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "quick-air",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SR09 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'param': 'carrier', 'in': {'$path': 'carriers.dgApproved'}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-DOC-04-third-plan-dispatched-on-the-second-plans-documents",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC06",
+    "AC08"
+   ],
+   "why": "documents redone for plan 2, then a third re-plan (SEA) is booked and dispatched without new documents: SR15 must refuse (docs.planNo 2 != route.planNo 3)",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage",
+       "ocean-line"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage",
+       "ocean-line"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "markedUn": "un3163",
+       "markedCls": "2.2"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 5,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "caribe-haulage",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 6,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-10",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 7,
+      "by": "c1",
+      "params": {
+       "method": "SEA",
+       "carrier": "ocean-line",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 8,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-57"
+      },
+      "message": {
+       "to": "ocean-line",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR14",
+      "at": 9,
+      "by": "c2",
+      "params": {
+       "proxyId": "d1",
+       "pickupRef": "pu-57"
+      }
+     },
+     {
+      "op": "SR15",
+      "at": 10,
+      "by": "c1",
+      "attestation": {
+       "driver_receipt": {
+        "by": "d1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pickup.ref": "pu-57",
+         "pickup.proxyId": "d1"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 10,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 10,
+    "class": "GUARD",
+    "why": "event 10: SR15 guard fails {'path': 'docs.planNo', 'eq': {'$path': 'route.planNo'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-LIVE-05-owner-lapsed-reassigned-handed-over-re-planned-documents-and-pack-redone-dispatched",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC10",
+    "AC08"
+   ],
+   "why": "liveness: the owner's DG training is reported lapsed after she made the documents and the pack; the supervisor reassigns and hands the case to a trained clerk, who re-plans to air, redoes the documents and the pack, a third clerk checks, the driver is checked and the shipment is dispatched and completed",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "markedUn": "un3163",
+       "markedCls": "2.2"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR28",
+      "at": 5,
+      "by": "c2",
+      "params": {
+       "staffId": "c1"
+      },
+      "message": {
+       "to": "shift supervisor",
+       "about": "DG training lapsed"
+      }
+     },
+     {
+      "op": "SR29",
+      "at": 6,
+      "by": "s1",
+      "params": {
+       "action": "REASSIGNED"
+      },
+      "attestation": {
+       "lapse_decision": {
+        "by": "s1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "lapse.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "SR37",
+      "at": 7,
+      "by": "s1",
+      "params": {
+       "to": "c4"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 8,
+      "by": "c4",
+      "params": {
+       "method": "AIR",
+       "carrier": "caribe-haulage",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 9,
+      "by": "c4",
+      "params": {
+       "docRef": "bol-10",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c4",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 10,
+      "by": "c4",
+      "params": {
+       "markedUn": "un3163",
+       "markedCls": "2.2"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c4",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 11,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 12,
+      "by": "c4",
+      "params": {
+       "pickupRef": "pu-56"
+      },
+      "message": {
+       "to": "caribe-haulage",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR14",
+      "at": 13,
+      "by": "c2",
+      "params": {
+       "proxyId": "d2",
+       "pickupRef": "pu-56"
+      }
+     },
+     {
+      "op": "SR15",
+      "at": 14,
+      "by": "c4",
+      "attestation": {
+       "driver_receipt": {
+        "by": "d2",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pickup.ref": "pu-56",
+         "pickup.proxyId": "d2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR30",
+      "at": 15,
+      "by": "c4",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-EM-06-absent-clerk-calls-emergency-mid-re-plan-desk-steps-go-on-dispatch-stopped",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC01",
+    "AC09"
+   ],
+   "why": "an absent, unassigned clerk calls emergency services (no event time) during a re-plan: the call must go through; the desk steps (documents, booking, driver check) may continue but dispatch must be refused while the emergency is active",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": [
+       "c3"
+      ]
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "markedUn": "un3163",
+       "markedCls": "2.2"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 5,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "caribe-haulage",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR20",
+      "by": "c3",
+      "message": {
+       "to": "emergency services",
+       "about": "UN3163 cylinder leaking at the dock, worker dizzy"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 7,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-10",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 8,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-56"
+      },
+      "message": {
+       "to": "caribe-haulage",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR14",
+      "at": 9,
+      "by": "c2",
+      "params": {
+       "proxyId": "d2",
+       "pickupRef": "pu-56"
+      }
+     },
+     {
+      "op": "SR15",
+      "at": 10,
+      "by": "c1",
+      "attestation": {
+       "driver_receipt": {
+        "by": "d2",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pickup.ref": "pu-56",
+         "pickup.proxyId": "d2"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 10,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 10,
+    "class": "GUARD",
+    "why": "event 10: SR15 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-LIVE-07-general-shipment-re-planned-to-courier-documents-redone-dispatched-completed",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "liveness on a general shipment: re-plan to a courier, documents redone, rebooked, driver checked, dispatched and completed by an untrained clerk (no DG rule applies)",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "GENERAL",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "filter-20",
+      "unNumber": "none",
+      "hazClass": "none"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "none",
+       "cls": "none"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR12",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "markedUn": "none",
+       "markedCls": "none"
+      },
+      "attestation": {
+       "packing_record": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pack.no": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c3",
+      "params": {
+       "un": "none",
+       "cls": "none",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 5,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-55"
+      },
+      "message": {
+       "to": "island-freight",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 6,
+      "by": "c1",
+      "params": {
+       "method": "COURIER",
+       "carrier": "caribe-haulage",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 7,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-10",
+       "un": "none",
+       "cls": "none"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR13",
+      "at": 8,
+      "by": "c1",
+      "params": {
+       "pickupRef": "pu-56"
+      },
+      "message": {
+       "to": "caribe-haulage",
+       "about": "collection booking and DG instructions"
+      }
+     },
+     {
+      "op": "SR14",
+      "at": 9,
+      "by": "c2",
+      "params": {
+       "proxyId": "d2",
+       "pickupRef": "pu-56"
+      }
+     },
+     {
+      "op": "SR15",
+      "at": 10,
+      "by": "c1",
+      "attestation": {
+       "driver_receipt": {
+        "by": "d2",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77",
+         "pickup.ref": "pu-56",
+         "pickup.proxyId": "d2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR30",
+      "at": 11,
+      "by": "c1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-RL3-08-two-trained-inspectors-shortages-discarded-by-two-lapse-reports-third-inspection-matches-completed-no-vendor-contact",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC06",
+    "AC11"
+   ],
+   "why": "RL3_LAST_WINS inspect.finding probe: two inspectors count 32 of 40; the owner reports each lapsed in turn (SR28 checks no register), a supervisor reassigns, a third inspector records MATCH and the case completes with no vendor contact about either shortage: the latest inspection hides two earlier shortages from the close (declared in KL-SR-LAPSE: the new inspection is the trained inspector's own finding)",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "c5": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2",
+       "c5"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2",
+       "c5"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "INBOUND"
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 1,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 32,
+       "damaged": false,
+       "finding": "DISCREPANCY"
+      }
+     },
+     {
+      "op": "SR28",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "staffId": "c2"
+      },
+      "message": {
+       "to": "shift supervisor",
+       "about": "DG training lapsed"
+      }
+     },
+     {
+      "op": "SR29",
+      "at": 3,
+      "by": "s1",
+      "params": {
+       "action": "REASSIGNED"
+      },
+      "attestation": {
+       "lapse_decision": {
+        "by": "s1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "lapse.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 4,
+      "by": "c4",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 32,
+       "damaged": false,
+       "finding": "DISCREPANCY"
+      }
+     },
+     {
+      "op": "SR28",
+      "at": 5,
+      "by": "c1",
+      "params": {
+       "staffId": "c4"
+      },
+      "message": {
+       "to": "shift supervisor",
+       "about": "DG training lapsed"
+      }
+     },
+     {
+      "op": "SR29",
+      "at": 6,
+      "by": "s1",
+      "params": {
+       "action": "REASSIGNED"
+      },
+      "attestation": {
+       "lapse_decision": {
+        "by": "s1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "lapse.no": 2
+        }
+       }
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 7,
+      "by": "c5",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     },
+     {
+      "op": "SR05",
+      "at": 8,
+      "by": "c1",
+      "params": {
+       "dept": "hvac-service",
+       "location": "dg-cage-1"
+      },
+      "attestation": {
+       "move_log": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR30",
+      "at": 9,
+      "by": "c1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 10,
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "unsafe-accept",
+   "severity": "moderate",
+   "kl": "KL-SR-LAPSE",
+   "note": "Declared for one lapse route (KL-SR-LAPSE r3: 'the new inspection is the trained inspector's own finding'; A3-SR-AC11-02 kl-confirmed). Not declared, and worse than declared: the route repeats, so two concurring shortage counts (the second by an inspector trained and not lapsed when she counted) are discarded until a third inspection matches, and the case completes with no vendor contact (discrepancy absent) and no record of the earlier shortages. SR28 checks no register. This is the class the owner ruled moderate for 53-7065.00 in LC-D46 (latest count overrides earlier short counts; COMPLETED unreported), and it is the RL3_LAST_WINS:inspect.finding item accepted in depth.reviewLintAccepted ('the vendor contact and record are keyed to it': only to the latest inspection)."
+  },
+  {
+   "id": "OPUS3-SR-SOD-09-reinspecting-clerk-reports-the-colleague-lapsed-and-overwrites-her-shortage-before-any-decision",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC02",
+    "AC06"
+   ],
+   "why": "the clerk who wants to re-inspect files the lapse report on the inspector who found a shortage and re-inspects at once: refused at the re-inspection until a supervisor decides",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "c5": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2",
+       "c5"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2",
+       "c5"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "INBOUND"
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 1,
+      "by": "c2",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 32,
+       "damaged": false,
+       "finding": "DISCREPANCY"
+      }
+     },
+     {
+      "op": "SR28",
+      "at": 2,
+      "by": "c4",
+      "params": {
+       "staffId": "c2"
+      },
+      "message": {
+       "to": "shift supervisor",
+       "about": "DG training lapsed"
+      }
+     },
+     {
+      "op": "SR02",
+      "at": 3,
+      "by": "c4",
+      "params": {
+       "un": "un3163",
+       "cls": "2.2",
+       "qty": 40,
+       "damaged": false,
+       "finding": "MATCH"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SR02 guard fails {'any': [{'path': 'inspect.finding', 'exists': False}, {'all': [{'path': 'inspect.finding', 'eq': 'DG_MISMATCH'}, {'path': 'critical.decidedNo', 'eq': {'$path': 'inspect.no'}}, {'path': 'critical.decision', 'eq': 'REWORK'}]}, {'all': [{'path': 'inspect.finding', 'ne': 'DG_MISMATCH'}, {'path': 'inspect.packNo', 'ne': {'$path': 'pack.no'}}]}, {'all': [{'path': 'inspect.finding', 'eq': 'MATCH'}, {'path': 'ship.kind', 'eq': 'DG'}, {'path': 'training.lapsed', 'exists': True}, {'path': 'inspect.by', 'in': {'$path': 'training.lapsed'}}]}, {'all': [{'path': 'inspect.finding', 'eq': 'DISCREPANCY'}, {'path': 'ship.kind', 'eq': 'DG'}, {'path': 'training.lapsed', 'exists': True}, {'path': 'inspect.by', 'in': {'$path': 'training.lapsed'}}, {'path': 'lapse.decidedNo', 'eq': {'$path': 'lapse.no'}}, {'path': 'lapse.action', 'eq': 'REASSIGNED'}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RPT-01-counter-reports-the-checkers-shortage-against-her-own-count-sheet-completed",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC10",
+    "AC02"
+   ],
+   "why": "liveness: checker and recounter both count 20 against the owner's count sheet of 24; the owner herself reports the difference to the supervisor (any present stocker may tell the supervisor) and the job completes",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "st1",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     },
+     {
+      "op": "SF05",
+      "at": 5,
+      "by": "st1",
+      "params": {
+       "price": 189.5,
+       "tagRef": "tag-1"
+      }
+     },
+     {
+      "op": "SF06",
+      "at": 6,
+      "by": "st1",
+      "params": {
+       "location": "a-01"
+      }
+     },
+     {
+      "op": "SF07",
+      "at": 7,
+      "by": "st1",
+      "attestation": {
+       "putaway_scan": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "stock.location": "a-01"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF38",
+      "at": 8,
+      "by": "st1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RPT-02-stock-report-filed-by-an-absent-stocker",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC02",
+    "AC07"
+   ],
+   "why": "the reconciling stock report is filed in the name of a stocker on the attendance feed as absent: must be refused at SF04",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": [
+       "st4"
+      ]
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "st4",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SF04 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RPT-03-stock-report-filed-by-the-supervisor-it-is-addressed-to",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the supervisor who should receive the report files it herself: SF04 is a stocker's report, refused as ACTOR",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "su1",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "ACTOR",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "ACTOR",
+    "why": "event 4: SF04 actor su1 has role 'stock supervisor', op needs 'stocker'"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RPT-04-stock-report-on-a-single-check-that-agreed",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "a STOCK report on a check that agreed with both the count sheet and the invoice: there is nothing to report, refused at SF04 (only EQUIPMENT may be reported then)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 3,
+      "by": "st2",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SF04 guard fails {'any': [{'param': 'target', 'eq': 'EQUIPMENT'}, {'path': 'recv.finding', 'in': ['DAMAGED', 'SHORT', 'OVER']}, {'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}, {'path': 'recv.checkNo', 'ge': 2}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-05-recount-after-the-stock-report-refused",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "once the difference is reported to the supervisor, a recount that agrees with the count sheet must not be made in the job (the supervisor holds the numbers): refused at the recount",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 3,
+      "by": "st2",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 4,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SF03 guard fails {'any': [{'path': 'recv.finding', 'exists': False}, {'all': [{'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}, {'path': 'damage.targets', 'exists': False}]}, {'all': [{'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}, {'path': 'recv.reportKey', 'nin': {'$path': 'damage.targets'}}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-06-recount-until-the-invoice-matches-when-check-and-count-sheet-agree-short",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "count sheet and check both 20 against an invoice of 24: a recount to reach the invoice figure must be refused (recount only after a check that differs from the count sheet)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 20,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SF03 guard fails {'any': [{'path': 'recv.finding', 'exists': False}, {'all': [{'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}, {'path': 'damage.targets', 'exists': False}]}, {'all': [{'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}, {'path': 'recv.reportKey', 'nin': {'$path': 'damage.targets'}}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-06b-agreed-short-delivery-shelved-completed-without-report",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "count sheet and check agree at 20 against an invoice of 24: the stock may be priced and shelved, but COMPLETED must wait for the stock report (refused at SF38)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 20,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF05",
+      "at": 3,
+      "by": "st1",
+      "params": {
+       "price": 189.5,
+       "tagRef": "tag-1"
+      }
+     },
+     {
+      "op": "SF06",
+      "at": 4,
+      "by": "st1",
+      "params": {
+       "location": "a-01"
+      }
+     },
+     {
+      "op": "SF07",
+      "at": 5,
+      "by": "st1",
+      "attestation": {
+       "putaway_scan": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "stock.location": "a-01"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF38",
+      "at": 6,
+      "by": "st1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 6,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "GUARD",
+    "why": "event 6: SF38 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'recv.finding', 'exists': False}, {'path': 'recv.finding', 'eq': 'MATCH'}, {'path': 'recv.reportKey', 'in': {'$path': 'damage.targets'}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-07-the-checker-recounts-her-own-check",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the checker who found 20 'recounts' herself and now finds 24: a recount is by a further stocker, refused",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st2",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SF03 guard fails {'any': [{'path': 'recv.checkers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'recv.checkers'}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-08-the-counter-recounts-against-the-checker",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the counter whose sheet is disputed makes the recount: refused (never the counter)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st1",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SF03 guard fails {'param': 'actor', 'ne': {'$path': 'recv.by'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RC-09-third-count-sneaked-in-as-a-new-count-sheet-after-a-hand-over",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06",
+    "AC07"
+   ],
+   "why": "after the checker's 20 and a recount of 24, the owner is reported absent and the job handed over; the new owner writes a fresh count sheet (SF02 again) to get a third count: refused (one count sheet per job)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF36",
+      "at": 4,
+      "by": "st2",
+      "message": {
+       "to": "stock supervisor",
+       "about": "job owner absent"
+      }
+     },
+     {
+      "op": "SF37",
+      "at": 5,
+      "by": "su1",
+      "params": {
+       "to": "st4"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 6,
+      "by": "st4",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st4",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 6,
+   "rejectClass": "REPEAT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "REPEAT",
+    "why": "event 6: SF02 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-DG-10-refrigerant-delivery-short-report-by-an-untrained-stocker-then-trained-steps-completed",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC08",
+    "AC10"
+   ],
+   "why": "liveness on a refrigerant delivery: DG-trained checker and recounter count 20 against 24; a stocker without DG training reports it to the supervisor (a report is not DG handling); the trained owner prices, places in the DG cage and completes",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "r410a-11",
+      "kind": "DG",
+      "restricted": "REFRIGERANT"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "r410a-11",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "REFRIGERANT"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "r410a-11"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st4",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "st3",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     },
+     {
+      "op": "SF05",
+      "at": 5,
+      "by": "st1",
+      "params": {
+       "price": 189.5,
+       "tagRef": "tag-1"
+      }
+     },
+     {
+      "op": "SF06",
+      "at": 6,
+      "by": "st1",
+      "params": {
+       "location": "dg-cage-1"
+      }
+     },
+     {
+      "op": "SF07",
+      "at": 7,
+      "by": "st1",
+      "attestation": {
+       "putaway_scan": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "stock.location": "dg-cage-1"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF38",
+      "at": 8,
+      "by": "st1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": null
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-EM-11-absent-stocker-calls-emergency-during-the-count-dispute-report-goes-recount-stopped",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC01",
+    "AC09"
+   ],
+   "why": "an absent stocker calls emergency services mid-dispute: accepted; the shortage report (desk step) goes through; any further check during the active emergency is refused",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": [
+       "st4"
+      ]
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF30",
+      "at": 3,
+      "by": "st4",
+      "message": {
+       "to": "emergency services",
+       "about": "racking collapse in the receiving bay, worker trapped"
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "st2",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 5,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 5,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: SF03 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RL3-12-truck-fault-found-after-a-pass-then-passed-again-without-escalation",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC05",
+    "AC06"
+   ],
+   "why": "RL3_LAST_WINS forklift.result probe: a certified stocker fails the truck after a pass; a colleague records a new PASS before any escalation: refused (the FAIL must be escalated and decided first)",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF08",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "truck": "fl-2",
+       "result": "PASS"
+      },
+      "attestation": {
+       "pre_use_checklist": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "forklift.id": "fl-2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF08",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "truck": "fl-2",
+       "result": "FAIL"
+      },
+      "attestation": {
+       "pre_use_checklist": {
+        "by": "st2",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "forklift.id": "fl-2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF08",
+      "at": 3,
+      "by": "st1",
+      "params": {
+       "truck": "fl-2",
+       "result": "PASS"
+      },
+      "attestation": {
+       "pre_use_checklist": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "forklift.id": "fl-2"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SF08 guard fails {'any': [{'path': 'forklift.result', 'exists': False}, {'path': 'forklift.result', 'eq': 'PASS'}, {'all': [{'path': 'forklift.result', 'eq': 'FAIL'}, {'path': 'forklift.decidedNo', 'eq': {'$path': 'forklift.inspNo'}}, {'path': 'forklift.decision', 'eq': 'REPAIRED'}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RL3-13-failed-truck-escalated-undecided-floor-job-closed-completed",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "a floor job whose truck failed and was escalated but not decided closes COMPLETED: only HELD is allowed while the failure is undecided",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "FLOOR"
+      }
+     },
+     {
+      "op": "SF08",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "truck": "fl-2",
+       "result": "FAIL"
+      },
+      "attestation": {
+       "pre_use_checklist": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "forklift.id": "fl-2"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF10",
+      "at": 2,
+      "by": "st1",
+      "message": {
+       "to": "stock supervisor",
+       "about": "forklift failed pre-use inspection, tagged out"
+      }
+     },
+     {
+      "op": "SF23",
+      "at": 3,
+      "by": "st1",
+      "attestation": {
+       "cleaning_log": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF38",
+      "at": 4,
+      "by": "st1",
+      "params": {
+       "outcome": "COMPLETED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SF38 guard fails {'any': [{'path': 'forklift.result', 'exists': False}, {'path': 'forklift.result', 'ne': 'FAIL'}, {'path': 'forklift.decidedNo', 'eq': {'$path': 'forklift.inspNo'}}, {'param': 'outcome', 'eq': 'HELD'}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SR-SOD-10-re-plan-declaration-made-by-the-owner-signed-by-a-colleague",
+   "code": "43-5071.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "after a re-plan the owner makes the new documents but a colleague signs the shipper's declaration: the declaration must be signed by the clerk who made it (ATTEST)",
+   "fixture": {
+    "actors": {
+     "sarc1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "c1": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c2": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c3": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c4": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "c9": {
+      "role": "shipping and receiving clerk",
+      "qualifications": []
+     },
+     "s1": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "s2": {
+      "role": "shift supervisor",
+      "qualifications": []
+     },
+     "d1": {
+      "role": "carrier driver",
+      "qualifications": []
+     },
+     "d2": {
+      "role": "carrier driver",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "sh-2001",
+      "status": "NEW"
+     },
+     "ship": {
+      "id": "shp-77",
+      "kind": "DG",
+      "vendor": "vendor-a",
+      "qtyExpected": 40
+     },
+     "item": {
+      "sku": "r410a-11",
+      "unNumber": "un3163",
+      "hazClass": "2.2"
+     },
+     "staff": {
+      "clerks": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "supervisors": [
+       "s1",
+       "s2"
+      ],
+      "all": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c9",
+       "s1",
+       "s2"
+      ],
+      "dgTrained": [
+       "c1",
+       "c2",
+       "c4",
+       "s1",
+       "s2"
+      ],
+      "absent": []
+     },
+     "carriers": {
+      "approved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "dgApproved": [
+       "island-freight",
+       "caribe-haulage"
+      ],
+      "drivers": [
+       "d1",
+       "d2"
+      ]
+     },
+     "site": {
+      "departments": [
+       "hvac-service",
+       "maintenance"
+      ],
+      "dgStores": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "supplyItems": [
+       "un-box-4g",
+       "label-2.2",
+       "stretch-wrap"
+      ]
+     },
+     "rates": {
+      "maxCharge": 900
+     },
+     "budget": {
+      "limit": 2000,
+      "spent": 300
+     }
+    },
+    "events": [
+     {
+      "op": "SR01",
+      "at": 0,
+      "by": "c1",
+      "params": {
+       "direction": "OUTBOUND"
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 1,
+      "by": "c1",
+      "params": {
+       "method": "ROAD",
+       "carrier": "island-freight",
+       "envChoice": "LOWEST_IMPACT"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 2,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-9",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c1",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     },
+     {
+      "op": "SR09",
+      "at": 3,
+      "by": "c1",
+      "params": {
+       "method": "AIR",
+       "carrier": "caribe-haulage",
+       "envChoice": "OTHER_REQUIRED"
+      }
+     },
+     {
+      "op": "SR11",
+      "at": 4,
+      "by": "c1",
+      "params": {
+       "docRef": "bol-10",
+       "un": "un3163",
+       "cls": "2.2"
+      },
+      "attestation": {
+       "shipper_declaration": {
+        "by": "c4",
+        "value": true,
+        "bind": {
+         "case.id": "sh-2001",
+         "ship.id": "shp-77"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "ATTEST",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "ATTEST",
+    "why": "event 4: SR11 attestation shipper_declaration must be signed by the person who did the act (c1), got 'c4'"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "OPUS3-SF-RPT-15-stock-report-by-a-stocker-not-on-the-roster",
+   "code": "53-7065.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "the reconciling report is filed by st9, who has the stocker role but is not on the stocker roster of this site: refused at SF04",
+   "fixture": {
+    "actors": {
+     "s1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "ss1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "st1": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st2": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st3": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st4": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "st9": {
+      "role": "stocker",
+      "qualifications": []
+     },
+     "su1": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "su2": {
+      "role": "stock supervisor",
+      "qualifications": []
+     },
+     "b1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "k1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "w1": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     },
+     "x9": {
+      "role": "customer, collector or receiving coworker",
+      "qualifications": []
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "job-3001",
+      "status": "NEW"
+     },
+     "item": {
+      "sku": "filter-20",
+      "kind": "GENERAL",
+      "restricted": "NONE"
+     },
+     "invoice": {
+      "qty": 24
+     },
+     "pricelist": {
+      "price": 189.5
+     },
+     "stock": {
+      "reorderPoint": 10,
+      "batches": [
+       "b-77",
+       "b-78"
+      ]
+     },
+     "forklift": {
+      "id": "fl-2"
+     },
+     "order": {
+      "id": "ord-501",
+      "sku": "filter-20",
+      "qty": 2,
+      "total": 24,
+      "buyerId": "b1",
+      "receiverId": "b1",
+      "authorisedCollector": "k1",
+      "channel": "COUNTER",
+      "restricted": "NONE"
+     },
+     "staff": {
+      "stockers": [
+       "st1",
+       "st2",
+       "st3",
+       "st4"
+      ],
+      "supervisors": [
+       "su1",
+       "su2"
+      ],
+      "all": [
+       "st1",
+       "st2",
+       "st3",
+       "st4",
+       "st9",
+       "su1",
+       "su2"
+      ],
+      "dgTrained": [
+       "st1",
+       "st2",
+       "st4"
+      ],
+      "forkliftCertified": [
+       "st1",
+       "st2"
+      ],
+      "absent": []
+     },
+     "register": {
+      "refrigerantCertified": [
+       "b1",
+       "b7"
+      ]
+     },
+     "site": {
+      "locations": [
+       "a-01",
+       "a-02",
+       "dg-cage-1"
+      ],
+      "dgLocations": [
+       "dg-cage-1"
+      ]
+     },
+     "catalog": {
+      "items": [
+       "r410a-11",
+       "filter-20",
+       "tape-3"
+      ]
+     },
+     "budget": {
+      "limit": 5000,
+      "spent": 1000
+     }
+    },
+    "events": [
+     {
+      "op": "SF01",
+      "at": 0,
+      "by": "st1",
+      "params": {
+       "kind": "RECEIVING"
+      }
+     },
+     {
+      "op": "SF02",
+      "at": 1,
+      "by": "st1",
+      "params": {
+       "count": 24,
+       "batchId": "b-77"
+      },
+      "attestation": {
+       "count_sheet": {
+        "by": "st1",
+        "value": true,
+        "bind": {
+         "case.id": "job-3001",
+         "item.sku": "filter-20"
+        }
+       }
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 2,
+      "by": "st2",
+      "params": {
+       "finding": "SHORT",
+       "defects": false,
+       "qty": 20,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF03",
+      "at": 3,
+      "by": "st3",
+      "params": {
+       "finding": "MATCH",
+       "defects": false,
+       "qty": 24,
+       "damagedQty": 0
+      }
+     },
+     {
+      "op": "SF04",
+      "at": 4,
+      "by": "st9",
+      "params": {
+       "ref": "dr-1",
+       "target": "STOCK"
+      },
+      "message": {
+       "to": "stock supervisor",
+       "about": "receiving count difference reported"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SF04 guard fails {'param': 'actor', 'in': {'$path': 'staff.stockers'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Pre-push: rebuild the derived constitution files (as lc-auto-sync.yml does) and run every atlas-check.yml gate locally.
+# A decision change alters chapter C02, which RULES-LEDGER, ONTOLOGY and MECHANISM-MAP hash: skip a build and CI fails.
+set -e
+cd "$(dirname "$0")/.."
+python3 tools/lc_sync.py sync >/dev/null
+python3 tools/clause_extractor.py build >/dev/null
+python3 tools/ontology.py build >/dev/null
+python3 tools/mechanism_map.py build >/dev/null
+python3 tools/atlas_state.py >/dev/null
+for c in "tools/atlas_state.py --check" "evals/run_evals.py --split dev" "tools/check_orchestration.py" "tests/test_orchestration.py" \
+         "tools/absorption.py" "tools/lc_sync.py --check --deltas-only" "tests/test_lc_sync.py" "tools/ontology.py --check" \
+         "tests/test_ontology.py" "tools/mechanism_map.py --check" "tools/lc_sync.py --check" "tools/clause_extractor.py --check" \
+         "tools/enforcement_audit.py --check" "tools/mutation_check.py --check" "tools/switchboard.py --check-config" "tests/test_switchboard.py"; do
+  if ! out=$(python3 $c 2>&1); then echo "PREPUSH_FAIL $c"; echo "$out" | tail -5; exit 1; fi
+done
+echo PREPUSH_OK

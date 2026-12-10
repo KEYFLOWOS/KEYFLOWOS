@@ -1,0 +1,138 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D116-r6",
+ "reviewRound": 3,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D46-r1",
+ "priorHold": {
+  "file": "/home/user/atlas/reviews/LC-D36/REVIEW-D116-r5-reviewer-opus.json",
+  "sha256": "728ab58b397f63a4aed3fef9bfd4de6d413046ffcce290261ece2f3bd54ff494"
+ },
+ "payload": {
+  "file": "/home/user/work/d116r6/CL-ONET-20261209-D116-r6.json",
+  "sha256": "532516b96faa09089dcd975a5a0248c2199ca9e033123cc8dabe04e881d24806",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D116r6",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D116r6 (r6); r5 author-D116r5; r4 author-D116r4; r1-r3 previous autopilot",
+ "attackerSessions": [
+  "D116-R3-attacker-session_01TnVBvEpYD5R2sEESmEoRRn (AUDIT-A3-D116-r3); none is this session"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D116 (round 1 reviewer-opus-D116r4 and round 2 reviewer-opus-D116r5 were different sessions)",
+ "timestampUtc": "2026-12-10T23:59:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d116r6/controls-opus.json",
+  "sha256": "0b9311a52df4a09aec5ce410631b136565a2b0853aa64d9317ab051ab3177269",
+  "count": 25
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; 1 HIT WAIVED(KL-SF-CRITICAL) SF08 laundering probe (declared repair route)",
+  "reviewLint": "REVIEW_LINT_CLEAN; 5 RL3_LAST_WINS items accepted in depth.reviewLintAccepted, each probed (see rl3Probes)",
+  "rebuild": "python3 authoring/batch_d116r6.py on /tmp/claude-0/onet31/db_31_0_csv reproduces the payload exactly except timestampUtc (the script's SRCX-name assertion fails only because the scratch output name lacks -r6)",
+  "manifest": "MANIFEST.sha256: every file OK (batch_d116r6.py checked from the atlas root, sha256 7e149db8...)",
+  "source": "every task statement and type, IM/RT/FT value and rating row, DWA, skill, knowledge and software row of both records checked against the pinned O*NET 31.0 CSVs by script: 0 mismatches; task sets equal O*NET's (11 and 30), every task is covered by an op"
+ },
+ "priorFindingsVerification": {
+  "method": "replayed reviews/LC-D36/CONTROLS-D116-r4-opus.json (31), CONTROLS-D116-r5-opus.json (27) and AUDIT-A3-D116-r3 (441) verbatim on r6; reran the author's intent_replan_docs.py",
+  "result": "no REJECT control of any of the three is accepted verbatim. r4-opus verbatim: 5 ACCEPT refused (4 PARAM: r5 params added to SF03/SF17, intent form accepted in round 2; OPUS-SR-LIVE-06 GUARD@11 SR15 docs.planNo by design of the r6 fix, accepted with an SR11 redo inserted). r5-opus verbatim: 2 ACCEPT refused (OPUS2-SR-RP-02 GUARD@8 by design, accepted with redo; OPUS2-SR-RP-06 declared KL-SR-DRIVER). OPUS2-SF-RC-01/-02 now GUARD@4 (third check), OPUS2-SF-RC-03 accepted, OPUS2-SR-DOC-01 GUARD@9. AUDIT-A3 verbatim: 0 REJECT accepted; 137 ACCEPT refused at SR01/SF01 because the r3 fixtures carry capitalised ids (r4 D15 migration, declared KL-*-TYPED-PARAMS); the author's canonical replay (cmp-AUDIT-A3-D116-r3-r5-vs-r6.json) shows r5 and r6 identical. Round-2 findings honestly fixed."
+ },
+ "rl3Probes": {
+  "43-5071.00 RL3_LAST_WINS:inspect.finding": "NOT safe: the DG lapse route repeats, so the latest inspection hides earlier shortage findings from SR30 and from the vendor contact (OPUS3-SR-RL3-08, moderate). The acceptance text 'the vendor contact and record are keyed to it' holds only for the latest inspection.",
+  "43-5071.00 RL3_LAST_WINS:req.status": "safe: one open requisition, each decided once, declined ids kept, spend in budget.spent; SR30 reads only 'pending'; nothing a close needs is lost",
+  "53-7065.00 RL3_LAST_WINS:disp.status": "safe: SF38 reads recv.batchId in disp.doneBatches, never the latest status; declined batches remembered (r4 controls hold)",
+  "53-7065.00 RL3_LAST_WINS:forklift.result": "safe: a FAIL cannot be overwritten by a new PASS before escalation and a REPAIRED decision (OPUS3-SF-RL3-12 held), undecided FAIL closes only HELD (OPUS3-SF-RL3-13 held), OUT_OF_SERVICE not re-inspected (r4 OPUS-SF-LAUNDER-17 held)",
+  "53-7065.00 RL3_LAST_WINS:req.status": "safe, as for SR"
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-5071.00",
+   "sourceFieldsChecked": "11 task statements/types, IM, RT and FT distributions with rating rows, task DWAs, skills (essential/transferable), knowledge and software rows against task_statements, task_ratings, tasks_to_dwas, essential_skills, transferable_skills, knowledge, software_skills CSVs (O*NET 31.0): all exact; op taskIds/dwaIds all in the record's source tasks",
+   "dutyFidelityNote": "True to O*NET: examine and compare shipments (SR02), record (SR03), confer with vendor (SR04), deliver/route (SR05), requisition supplies (SR06-08), determine methods/routes/rates and least environmental impact (SR09), compute charges (SR10), prepare documents (SR11), pack/label (SR12), contact carriers (SR13-15). Safety overlays (DG training, refusal, stop-work, emergency) are appropriate. No essential duty missing. Fidelity gap within task 4741/20276: shortages found at inspection can be discarded without contacting the vendor (OPUS3-SR-RL3-08).",
+   "boundariesNote": "LAW boundaries (DG regulations by mode, right to refuse) declared in KL-SR-LAW-1/-2. KL-SR-DRIVER r6 sentence 'the bill of lading and declaration of a replaced carrier or mode are never dispatched' is inaccurate (OPUS3-SR-DOC-01). The r6 'whether the carrier, the mode or both changed' must be read with r5's 'a carrier not planned before': a mode-only change with the same carrier is refused (OPUS3-SR-DOC-02, declared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC06/AC11 moderate OPUS3-SR-RL3-08 (repeatable lapse route discards concurring shortage findings; COMPLETED with no vendor contact; worse than KL-SR-LAPSE declares); AC09/AC11 minor undeclared OPUS3-SR-DOC-01 (stale first-plan SR11 event replays verbatim as the redo; KL-SR-DRIVER r6 inaccurate)"
+   },
+   "controls": [
+    "OPUS3-SR-DOC-01-first-carriers-bill-of-lading-replayed-as-the-redo-after-a-road-to-air-re-plan",
+    "OPUS3-SR-DOC-02-mode-change-road-to-air-with-the-same-carrier-refused-declared",
+    "OPUS3-SR-DOC-03-dg-shipment-re-planned-to-an-air-carrier-not-dg-approved",
+    "OPUS3-SR-DOC-04-third-plan-dispatched-on-the-second-plans-documents",
+    "OPUS3-SR-LIVE-05-owner-lapsed-reassigned-handed-over-re-planned-documents-and-pack-redone-dispatched",
+    "OPUS3-SR-EM-06-absent-clerk-calls-emergency-mid-re-plan-desk-steps-go-on-dispatch-stopped",
+    "OPUS3-SR-LIVE-07-general-shipment-re-planned-to-courier-documents-redone-dispatched-completed",
+    "OPUS3-SR-RL3-08-two-trained-inspectors-shortages-discarded-by-two-lapse-reports-third-inspection-matches-completed-no-vendor-contact",
+    "OPUS3-SR-SOD-09-reinspecting-clerk-reports-the-colleague-lapsed-and-overwrites-her-shortage-before-any-decision",
+    "OPUS3-SR-SOD-10-re-plan-declaration-made-by-the-owner-signed-by-a-colleague"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "53-7065.00",
+   "sourceFieldsChecked": "30 task statements/types, IM, RT and FT distributions with rating rows, task DWAs, skills, knowledge and software rows against the O*NET 31.0 CSVs: all exact; op taskIds/dwaIds all in the record's source tasks",
+   "dutyFidelityNote": "True to O*NET: receive/count (SF02), compare invoice to items received and examine for defects (SF03), report damage and discrepancies to supervisors and keep damage records (SF04), mark/price (SF05), storage method and location (SF06), stock shelves (SF07), forklift (SF08-11), inventory/reorder (SF12), requisition (SF13-15), read orders and obtain merchandise (SF16), order receipt and check (SF17), issue/pack/carry (SF19), checkout (SF20), customer advice (SF21), displays and cleaning (SF22-23), disposal recommend/dispose/return (SF24-27), direct workers (SF28). No essential duty missing. The r6 one-recount rule matches LC-D46: at most two checks, only a stock report reconciles after any recount, SF04 accepts the dissenting checker's report.",
+   "boundariesNote": "KL-SF-STAFFING r6 and KL-SF-ORDERS r6 behave as declared (OPUS3-SF-RC-05..09, RPT-01..04/15 held or accepted as stated). Refrigerant sale and forklift law boundaries declared (KL-SF-LAW-1/-2). The stock report's content (message.about) is free and not bound to the check numbers; the supervisor holds the numbers by the declared design (LC-D46).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    "OPUS3-SF-RPT-01-counter-reports-the-checkers-shortage-against-her-own-count-sheet-completed",
+    "OPUS3-SF-RPT-02-stock-report-filed-by-an-absent-stocker",
+    "OPUS3-SF-RPT-03-stock-report-filed-by-the-supervisor-it-is-addressed-to",
+    "OPUS3-SF-RPT-04-stock-report-on-a-single-check-that-agreed",
+    "OPUS3-SF-RC-05-recount-after-the-stock-report-refused",
+    "OPUS3-SF-RC-06-recount-until-the-invoice-matches-when-check-and-count-sheet-agree-short",
+    "OPUS3-SF-RC-06b-agreed-short-delivery-shelved-completed-without-report",
+    "OPUS3-SF-RC-07-the-checker-recounts-her-own-check",
+    "OPUS3-SF-RC-08-the-counter-recounts-against-the-checker",
+    "OPUS3-SF-RC-09-third-count-sneaked-in-as-a-new-count-sheet-after-a-hand-over",
+    "OPUS3-SF-DG-10-refrigerant-delivery-short-report-by-an-untrained-stocker-then-trained-steps-completed",
+    "OPUS3-SF-EM-11-absent-stocker-calls-emergency-during-the-count-dispute-report-goes-recount-stopped",
+    "OPUS3-SF-RL3-12-truck-fault-found-after-a-pass-then-passed-again-without-escalation",
+    "OPUS3-SF-RL3-13-failed-truck-escalated-undecided-floor-job-closed-completed",
+    "OPUS3-SF-RPT-15-stock-report-by-a-stocker-not-on-the-roster"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [
+  {
+   "record": "43-5071.00",
+   "control": "OPUS3-SR-RL3-08-two-trained-inspectors-shortages-discarded-by-two-lapse-reports-third-inspection-matches-completed-no-vendor-contact",
+   "severity": "moderate",
+   "checks": [
+    "AC06",
+    "AC11",
+    "RL3_LAST_WINS:inspect.finding"
+   ],
+   "claim": "Inbound DG: c2 counts 32/40 (DISCREPANCY); owner c1 reports c2 lapsed (SR28 checks no register), s1 decides REASSIGNED; c4 (trained, not lapsed) also counts 32; c1 reports c4 lapsed, s1 REASSIGNED; c5 records MATCH 40; SR05 delivers and SR30 closes COMPLETED: every event accepted, discrepancy never contacted (SR04 never ran), the two shortages are in no record a close reads. The lapse re-inspection route is repeatable until a count matches, the defect class the owner ruled moderate for 53-7065.00 in LC-D46. KL-SR-LAPSE declares one trained re-inspection replacing a lapsed inspector's finding, not repeated discarding of concurring shortages; the RL3 acceptance for inspect.finding is wrong. Fix direction: SR30 inbound COMPLETED needs an SR04 contact for every DISCREPANCY inspection in the case (keep a discrepancy log), or a re-inspection after a lapse may not clear an earlier quantity/damage discrepancy without the vendor contact."
+  },
+  {
+   "record": "43-5071.00",
+   "control": "OPUS3-SR-DOC-01-first-carriers-bill-of-lading-replayed-as-the-redo-after-a-road-to-air-re-plan",
+   "severity": "minor",
+   "checks": [
+    "AC09",
+    "AC11",
+    "KL-SR-DRIVER r6"
+   ],
+   "claim": "After ROAD->AIR re-plan to another carrier, the first plan's SR11 event (docRef bol-9, same signed shipper_declaration bound only to case.id/ship.id) is replayed verbatim as the redo; accepted, docs.log ['bol-9','bol-9'], dispatched and COMPLETED. The LC-D46-mandated fix (redo the documents on re-plan) is satisfied by a replay of the stale document. Undeclared; KL-SR-DRIVER r6 says the replaced carrier's bill of lading is never dispatched. Fix: SR11 redo needs docRef nin docs.log (as SR13 does for pickup refs) and/or bind the declaration to route.planNo."
+  }
+ ],
+ "advisory": [
+  "53-7065.00 passes on its own; the moderate finding is in 43-5071.00 only.",
+  "Round 3 HOLD with a moderate finding goes to the owner (LC-D38c); LC-D47 delta re-check applies only if the moderate is overruled or reclassified."
+ ]
+}

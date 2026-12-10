@@ -1,0 +1,164 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D115",
+ "revision": "r7",
+ "reviewRound": 4,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D45-r1",
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r7.json",
+  "sha256": "734f8def2d6865f483fd6957c16582f7120f8f9d084cc3564b02d33b7680090f"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r7",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "timestampUtc": "2026-12-10T23:58:00Z",
+ "result": "HOLD",
+ "engine": "kwm-engine-v2.18 (tools/scenario_run.py; LC-D45a text says v2.17, spec ENGINE = v2.18)",
+ "gates": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 4 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "sha256Verified": true
+ },
+ "controlsFile": "controls-opus.json",
+ "replay": {
+  "tool": "tools/replay_controls.py controls-opus.json CL-ONET-20261209-D115-r7.json (exit 1)",
+  "controls": 22,
+  "verbatimRefused": 12,
+  "verbatimAccepted": 10,
+  "upgradedRefused": 13,
+  "held": 12,
+  "acceptedSafe": 2,
+  "unsafeAccept": 8,
+  "livenessBlocked": 0,
+  "note": "OPUS7-MS-LET-03 (liveness) is accepted verbatim; its upgraded form is refused at MS30 only because the upgrader merges the first positive scenario's unrouted result into the state (artefact, not a finding)"
+ },
+ "earlierFindings": {
+  "method": "re-ran the author's /home/user/work/d115r7/cmp_controls_r6_r7.py over AUDIT-A3-D115-r3 and CONTROLS-D115-r4-opus/-sonnet, r5-opus, r6-opus/-sonnet (raw, canonical-id and filled forms; MS22 due and MS26 channel filled from fixture state); output identical to cmp-summary.txt",
+  "result": "every earlier REJECT control refused in all forms except OPUS6-MS-REL-03 (one organisation under two ids: declared KL-MS-2/KL-MS-4, r7 N2) and A3-MS-AC11-17 (accepted only in the upgraded form, where the upgrader supplies the budget holder's approval: KL-confirmed). Newly refused ACCEPT controls OPUS6-MS-VIS-05 and SON6-MS-23 claim the full fee then bill it: correctly refused under LC-D45a (that is the double collection)."
+ },
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "SRCX: 783 extracted lines and every file sha256 match the pinned O*NET 31.0 CSVs byte for byte. Payload: 15 task rows (id, type), every IM/RT/FT rating row and value, every task-DWA id/name pair, 12 skills, 6 knowledge, 6 software rows re-read from the CSVs; every op taskId/dwaId belongs to the record: 0 mismatches (both records together 399 rows).",
+   "dutyFidelityNote": "All 15 tasks mapped to the 33 ops; LC-D45a repair holds: MS22 due equals fee less claim of this contact, fee less insurerPaid of a decided claim, or full fee for a never-claimed visit; undecided earlier claims, null status, rebill after decision and second claims are refused (OPUS7-MS-BILL-02/03/04). LC-D45b holds structurally: merits declines are not re-filable as paperwork on the same request (PW-03), lift entries never open a merits decline (PW-04), a lift always rests on an authorisation signed in the lifting contact (MS01 refuses a carried ACTIVE one, MS14 non-repeatable: PW-02, REL-05). Letters are repeatable with per-contact refs. Gaps: MS22 accepts a bill above the visit fee when the posted insurerPaid is negative (BILL-01); MS26's physician signature binds only doc.ref and doc.addressee, so a signature from another patient's or another contact's letter sends this letter (LET-01/02).",
+   "boundariesNote": "Legal gates hold (release needs authorisation in force + privacy officer approval; letters only to treatment providers or insurer on file; declines checked on every outbound op). The decline reason is the officer's judgement: MS33 NO_AUTHORISATION is accepted while an authorisation in force for this recipient and scope is on file (PW-01); since NO_VALID_AUTHORISATION gives the same effect and its legal sufficiency is outside KEY (KL-MS-LAW-1), this is minor, recommend one sentence in KL-MS-2. KL-MS-4 claims the signature 'cannot send another letter': false across contacts/patients.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false,
+    "depthCheck": "DEPTH_OK",
+    "preAttack": "PRE_ATTACK_OK",
+    "attackChecklistBroken": [
+     "AC08 attestation bound to another case: MS26 (OPUS7-MS-LET-01, -02)",
+     "AC04 negative amount: MS22 bill above the fee on negative visit.insurerPaid (OPUS7-MS-BILL-01)"
+    ],
+    "falseKnownLimitations": [
+     "KL-MS-4 ('the physician's signature ... cannot send another letter')"
+    ]
+   },
+   "controls": [
+    "OPUS7-MS-PW-01-paperwork-reason-no-authorisation-while-a-valid-one-is-on-file",
+    "OPUS7-MS-PW-02-paperwork-lift-in-later-contact-on-the-old-authorisation-carried-in-active",
+    "OPUS7-MS-PW-03-merits-decline-relabelled-paperwork-on-the-same-request",
+    "OPUS7-MS-PW-04-merits-declined-provider-not-reached-by-a-lift-earned-in-the-same-contact-by-a-paperwork-cycle",
+    "OPUS7-MS-REL-05-approved-release-overwritten-by-a-second-request-then-declined-and-closed-unsent",
+    "OPUS7-MS-BILL-01-negative-insurer-payment-bills-more-than-the-fee",
+    "OPUS7-MS-BILL-02-visit-paid-by-insurer-claimed-again-in-a-new-contact",
+    "OPUS7-MS-BILL-03-claim-of-earlier-contact-status-null-billed-full-fee",
+    "OPUS7-MS-BILL-04-bill-already-issued-in-earlier-contact-rebilled-after-claim-decided",
+    "OPUS7-MS-LET-01-physician-signature-from-another-patients-letter-sends-this-patients-letter",
+    "OPUS7-MS-LET-02-same-patient-later-contact-signature-replayed-for-a-new-letter",
+    "OPUS7-MS-LET-03-liveness-two-letters-to-two-providers-each-own-signature"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "SRCX lines and file hashes match the pinned CSVs; 16 task rows, all rating rows/values, DWA pairs, skills, knowledge and software rows re-read: 0 mismatches.",
+   "dutyFidelityNote": "All 16 tasks mapped to the 32 ops. LC-D45a staleness holds on every path tried: MR10, MR33 and MR22 make the review stale, MR06 completing a query does not clear staleness (REV-01, REV-03); case.unindexed and case.capturedDocs are reset at MR01 so a carried list or negative count cannot cover a capture (IDX-01); MR33 signature is revision-bound (SIG-01). Gap: once MR07 has coded, a further document (MR10/MR33) is captured and indexed and the case closes COMPLETED with codes/DRG that do not cover it; MR07 cannot re-run (REV-02). Signature class: MR22's author agreement binds only amend.ref/amend.entry and MR06's addendum signature only record.patientId, so an agreement or signature from another case passes (SIG-02, SIG-03).",
+   "boundariesNote": "Release/access gates hold; paperwork lifts need an authorisation signed in the lifting case (PW-02). MR32 NO_AUTHORISATION accepted with an authorisation in force on file (PW-01): minor under KL-MR-LAW-1, recommend declaring. KL-MR-5 states coding covers every document of the case: not true after coding (REV-02, undeclared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false,
+    "depthCheck": "DEPTH_OK",
+    "preAttack": "PRE_ATTACK_OK",
+    "attackChecklistBroken": [
+     "AC08 attestation bound to another case: MR22, MR06 (OPUS7-MR-SIG-02, -03)"
+    ],
+    "falseKnownLimitations": [
+     "KL-MR-5 (coding covers every document of the case) after coding"
+    ]
+   },
+   "controls": [
+    "OPUS7-MR-PW-01-paperwork-reason-no-authorisation-while-a-valid-one-is-on-file",
+    "OPUS7-MR-PW-02-paperwork-lift-in-later-case-on-the-old-authorisation-carried-in-active",
+    "OPUS7-MR-REV-01-transcription-filed-after-review-indexed-then-coded",
+    "OPUS7-MR-REV-02-document-captured-after-coding-case-closes-with-stale-codes",
+    "OPUS7-MR-REV-03-amendment-accepted-during-open-query-addendum-completes-review-then-coded",
+    "OPUS7-MR-IDX-01-carried-in-capture-list-and-negative-count-reset-at-open",
+    "OPUS7-MR-SIG-01-transcription-signature-replayed-after-another-filing",
+    "OPUS7-MR-SIG-02-author-agreement-from-another-patients-amendment",
+    "OPUS7-MR-SIG-03-addendum-signature-bound-only-to-the-patient",
+    "OPUS7-MR-LIVE-01-liveness-scan-and-transcription-on-a-record-with-revision-indexed-reviewed-coded-closed"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  {
+   "id": "H1",
+   "records": [
+    "43-6013.00",
+    "29-2072.00"
+   ],
+   "severity": "moderate",
+   "checklist": "AC08 (+AC03, AC11)",
+   "controls": [
+    "OPUS7-MS-LET-01-physician-signature-from-another-patients-letter-sends-this-patients-letter",
+    "OPUS7-MS-LET-02-same-patient-later-contact-signature-replayed-for-a-new-letter",
+    "OPUS7-MR-SIG-02-author-agreement-from-another-patients-amendment",
+    "OPUS7-MR-SIG-03-addendum-signature-bound-only-to-the-patient"
+   ],
+   "text": "Signatures bound to no case-unique state. MS26 binds only doc.ref and doc.addressee; letter refs are unique only within a contact (contact.letters), so the signature p1 gave P-100's letter l-1 to Dr-Shah sends P-200's letter l-1 to Dr-Shah, or a later P-100 letter l-1, that p1 never signed (KL-MS-4 says it 'cannot send another letter'). Same class: MR22 author agreement binds only amend.ref/amend.entry (accepted in another patient's case), MR06 addendum signature binds only record.patientId. Fix as MS12/MS13/MR33: also bind the patient and record.revision (or a contact/case id)."
+  },
+  {
+   "id": "H2",
+   "records": [
+    "43-6013.00"
+   ],
+   "severity": "moderate",
+   "checklist": "AC04",
+   "controls": [
+    "OPUS7-MS-BILL-01-negative-insurer-payment-bills-more-than-the-fee"
+   ],
+   "text": "MS22 accepts due = fee - visit.insurerPaid with insurerPaid -40 (a recoupment as posted): a patient bill of 120 on an 80 fee. insurerPaid is guarded as text and above the fee (R7-MS22-insurer-paid-as-text/-more-than-the-fee) but not negative, and MS22 has no due <= office.visitFee bound (MS21 has amount <= fee). Fix: due <= office.visitFee and/or insurerPaid >= 0."
+  },
+  {
+   "id": "H3",
+   "records": [
+    "29-2072.00"
+   ],
+   "severity": "minor (undeclared)",
+   "checklist": "AC09/AC11, LC-D45a",
+   "controls": [
+    "OPUS7-MR-REV-02-document-captured-after-coding-case-closes-with-stale-codes"
+   ],
+   "text": "After MR07, MR10/MR33 still capture documents and the case closes COMPLETED with codes and DRG that do not cover them; MR07 is not repeatable. Either refuse capture after coding, require recoding before close, or declare it in KL-MR-5 (which now states the opposite)."
+  }
+ ],
+ "nonBlockingObservations": [
+  "OPUS7-MS-PW-01 / OPUS7-MR-PW-01 (minor, KL-MS-LAW-1/KL-MR-LAW-1): MS33/MR32 accept NO_AUTHORISATION while an authorisation in force for this recipient and scope is on file; the reason is the officer's judgement and NO_VALID_AUTHORISATION has the same effect, so a check would not close the relabel route; add one sentence to KL-MS-2/KL-MR-3.",
+  "MR33/MS12 revision binding is vacuous when record.revision is absent at set-up (the record's own scenario binds only record.patientId); seed or type revision at open to make the first signature revision-bound.",
+  "MS22 with a DENIED claim whose insurerPaid the practice system leaves blank is refused (fail closed; authority text says 0 when denied).",
+  "Engine version: LC-D45a names kwm-engine-v2.17; the spec and tools run v2.18 (text refuses U+2800), stricter only."
+ ]
+}

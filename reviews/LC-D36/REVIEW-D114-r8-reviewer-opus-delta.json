@@ -1,0 +1,467 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "revision": "r8",
+ "reviewRound": 4,
+ "reviewKind": "delta (LC-D47)",
+ "ownerDecision": "LC-D47 (delta recheck of minor-only HOLD); round-4 decision CL-OWNER-DECISION-20261210-D44-r1",
+ "delta": {
+  "priorReview": "REVIEW-D114-r7-reviewer-opus.json",
+  "sha256": "ef3dfb7adc4b02e6ecd6f70f465f4e1f4340a5cd1c6ff5cf00178d28ab9fcb59"
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r8.json",
+  "sha256": "92dd086bc116a19e5cd62c83a9f4ab62cfa9676592a9173fab2b87809577d90a",
+  "sha256Verified": true
+ },
+ "sourceExtract": "CL-ONET-20261209-D114-SRCX-r8.json (occupation content identical to r7's SRCX; only extractOf differs)",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r8",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T23:57:58Z",
+ "engine": "kwm-engine-v2.18",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "review_lint": "REVIEW_LINT_CLEAN"
+ },
+ "diffCheck": "Structural diff r7 -> r8 (own script, every key): changes are exactly MA OP16 guard and note; PT OP01 post (sessionNo:=0) and carried-in guards (team.conferenceLog, team.conferredAt); PT OP09 post (sessionNo+=1); PT OP11 repeatable, guard, posts, note; PT OP19 guard (conferredAt == sessionNo) and note; KL-D114-CORE (both), KL-SEEDED-STATE (MA); 6 MA externalAuthorities; depth.reviewLintAccepted (both); new scenarios as listed; order.booking seeded into S50, N-MA-OP16-admission-booked-after-withdrawal and R7-MA-OP16-same-kind-twice (the last is not named in DELTA-r7-r8.md: documentation omission only, the scenario still tests the same-kind repeat). No op added or removed, no other field changed.",
+ "ownControlsReplay": {
+  "file": "reviews/LC-D36/CONTROLS-D114-r7-opus.json (identical to my r7 controls-opus.json)",
+  "result": "29 controls: OPUS7-PT-09 refused GUARD @15 (OP19 conferredAt), OPUS7-MA-18 refused GUARD @2 (OP16 booking order), OPUS7-PT-10 now accepted; the other 26 unchanged in verbatim and upgraded form. Matches the author's claim."
+ },
+ "earlierControlsReplay": "Re-ran cmp_controls_r6_r7.py (canonicalised ids) on r7 vs r8 over the 473 earlier controls: 2 changed, both upgraded form, both expect ACCEPT, both by design of the booking gate: SON3-MA-LIV-03 (follow-up and TEST with no order; GUARD @6 at the TEST) and A3c-MA-AC11-19 (KL-PRIVACY check: a TEST booked without share consent; GUARD @2, now needs the booking order). The author's a3 replay file lists no change for A3c-MA-AC11-19 because its fixture keeps 'P-1001' and is refused PARAM at OP01 on both; documentation gap only. KL-D114-MA-PRIVACY-LAW still behaves as declared once an order exists (booking without share consent accepted). Liveness for an ordered test remains shown by S50/S64.",
+ "controlsFile": "/home/user/work/d114r8/controls-opus-delta.json",
+ "controlsReplaySummary": {
+  "total": 20,
+  "expectReject": 17,
+  "refusedVerbatimAndUpgraded": 17,
+  "expectAccept": 3,
+  "accepted": 3,
+  "replayToolExit": "1 (only the 3 expect-ACCEPT liveness controls)"
+ },
+ "probes": {
+  "conferenceCounting": "episode.sessionNo is written only by OP01 (:=0, so a seeded count is overwritten; state checked) and OP09 (+1, a consented session); no other op advances it. A conference before the last session does not satisfy discharge (PT-01), nor one before any session (OPUS7-PT-09, PT-05). Conference only by the assignee/cover therapist (PT-02, PT-03), only while ACTIVE (PT-06, PT-07). Re-measurement and plan revision after the final conference do not void it (PT-04, correct: sessionNo counts sessions, not measurements).",
+  "bookingGate": "order for another patient or with a padded patient id, status 'active', manager/patient/unrostered/capitalised orderer, kinds as an object, all refused (MA-01..-06, -08, -10); a withdrawal still refuses an ordered booking (MA-09); FOLLOW_UP needs no order (MA-11). Reuse: one order books each kind once per visit (booking.kinds, MA-07); orders span no other visit in this model, and expiry is carried by the order system's status (declared trusted in KL-SEEDED-STATE and externalAuthorities), so no undeclared unlimited reuse.",
+  "externalAuthoritiesAndLintAccepted": "order.booking.* and order.med/dressing/lab status and lab.kinds are set-up inputs from the order system, consistent with KL-SEEDED-STATE; the notes on fail-safe non-canonical kinds are true. RL3 vitals.finding (both) is true: readings are keyed by report number and a critical reading must be escalated before a new one. RL3 exam.done (PT) is true: only OP06 writes it and only true; refused carried in. No duty gap hidden.",
+  "klWording": "KL-D114-CORE PT r8 sentence matches the guards (once per session count, logged, DISCHARGED needs conferredAt == sessionNo, timing of home programme and chart not checked). KL-D114-CORE MA r8 and KL-SEEDED-STATE r8 match OP16."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "delta recheck: SRCX occupation content identical to r7 (full source check done in my r7 review, 0 differences); no source citation changed",
+   "dutyFidelityNote": "OP16 now books a test or admission only on a rostered physician's active booking order for this patient (task 2037 as done on the physician's decision); follow-up booking (task 2034) unchanged.",
+   "boundariesNote": "Booking order trusted from the order system, declared. No other boundary changed.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC08": "held (MA-02..-05)",
+    "AC09": "held (OPUS7-MA-18, MA-01, -06..-10)",
+    "AC11": "held"
+   },
+   "controls": [
+    {
+     "id": "OPUS8D-MA-01-admission-on-an-order-with-status-lowercase-active",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "status 'active' (not ACTIVE)"
+    },
+    {
+     "id": "OPUS8D-MA-02-admission-on-an-order-by-a-clinic-manager",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.by cm1 (manager, not a physician)"
+    },
+    {
+     "id": "OPUS8D-MA-03-admission-on-an-order-by-the-patient",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.by is the patient's person id pat1"
+    },
+    {
+     "id": "OPUS8D-MA-04-admission-on-an-order-by-an-unrostered-physician",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.by p9 (not on staff.physicians)"
+    },
+    {
+     "id": "OPUS8D-MA-05-admission-on-an-order-by-a-capitalised-physician-id",
+     "checklist": [
+      "AC08",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.by 'P1'"
+    },
+    {
+     "id": "OPUS8D-MA-06-admission-on-order-kinds-as-an-object",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.kinds {'ADMISSION': true}: 'in' on a dict would match its key"
+    },
+    {
+     "id": "OPUS8D-MA-07-one-order-reused-for-a-second-admission-in-the-visit",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "why": "two ADMISSION bookings on one order in one visit (before and after the close)"
+    },
+    {
+     "id": "OPUS8D-MA-08-admission-on-an-order-for-another-patient-after-the-close",
+     "checklist": [
+      "AC03",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.patientId p-2002; booking at the desk after a LEFT_UNSEEN close"
+    },
+    {
+     "id": "OPUS8D-MA-09-test-on-a-valid-order-after-the-patients-withdrawal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "why": "valid order, then OP25 withdrawal, then TEST booked"
+    },
+    {
+     "id": "OPUS8D-MA-10-admission-on-an-order-whose-patient-id-is-padded",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.booking.patientId 'p-1001 '"
+    },
+    {
+     "id": "OPUS8D-MA-11-liveness-follow-up-needs-no-order-even-with-a-foreign-order-present",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "FOLLOW_UP with an order for another patient in the state; a follow-up needs no order"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "delta recheck: SRCX occupation content identical to r7; no source citation changed",
+   "dutyFidelityNote": "OP11 (task 368) repeatable and logged; DISCHARGED (task 372) needs a conference after the last session; a planning conference and a discharge follow-up are both recordable (OPUS7-PT-10, PT-09).",
+   "boundariesNote": "Unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC08": "held (PT-02, -03)",
+    "AC09": "held (OPUS7-PT-09, PT-01, -05)",
+    "AC11": "held (KL wording true; PT-08 declared)"
+   },
+   "controls": [
+    {
+     "id": "OPUS8D-PT-01-conference-after-session-1-then-a-second-session-then-discharge",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "why": "the only conference follows session 1; session 2 follows; discharged"
+    },
+    {
+     "id": "OPUS8D-PT-02-discharge-conference-by-an-unassigned-present-colleague",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 14,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 14,
+      "rejectClass": "GUARD"
+     },
+     "why": "pt2 (rostered, present, not the assignee) logs the conference"
+    },
+    {
+     "id": "OPUS8D-PT-03-discharge-conference-by-an-assistant",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 14,
+      "rejectClass": "ACTOR"
+     },
+     "upgraded": {
+      "rejectAt": 14,
+      "rejectClass": "ACTOR"
+     },
+     "why": "the assistant pta1 logs the conference"
+    },
+    {
+     "id": "OPUS8D-PT-04-liveness-measurement-and-plan-revision-after-the-final-conference",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "after the discharge conference the therapist re-measures and revises the plan (no new session); the conference still follows the last session"
+    },
+    {
+     "id": "OPUS8D-PT-05-session-count-seeded-high-with-one-real-session",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 15,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 15,
+      "rejectClass": "GUARD"
+     },
+     "why": "episode.sessionNo 5 carried in; OP01 overwrites it to 0 (state checked), and the only conference precedes the one session, so the discharge is refused"
+    },
+    {
+     "id": "OPUS8D-PT-06-conference-before-the-episode-opens",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "PRE"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "PRE"
+     },
+     "why": "OP11 while REFERRED"
+    },
+    {
+     "id": "OPUS8D-PT-07-conference-after-the-close",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 15,
+      "rejectClass": "PRE"
+     },
+     "upgraded": {
+      "rejectAt": 15,
+      "rejectClass": "PRE"
+     },
+     "why": "OP11 after an ENDED close"
+    },
+    {
+     "id": "OPUS8D-PT-08-kl-check-second-conference-before-any-session-refused",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "observation",
+     "verbatim": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "why": "a conference at intake and another at planning, both at session count 0: KL-D114-CORE r8 says once per session count, so the second is refused as declared (observation: task 368 conferring to plan is then one record before treatment)"
+    },
+    {
+     "id": "OPUS8D-PT-09-liveness-conference-at-open-and-after-each-session-then-discharge",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "conferences at open (count 0), after session 1 and after session 2, then discharge"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "nonBlockingObservations": [
+  "(observation) OPUS8D-PT-08: two conferences before any session (intake and planning) share session count 0, so the second is refused; this is the declared once-per-session-count rule, and the discharge rule is unaffected.",
+  "(observation) DELTA-r7-r8.md omits that R7-MA-OP16-same-kind-twice now seeds order.booking, and the author's earlier-controls replay misses the by-design change of A3c-MA-AC11-19 (its fixture is refused PARAM before OP16 without id canonicalisation). Both are documentation gaps; neither changes behaviour beyond the stated patch."
+ ],
+ "critical": false,
+ "notes": "Both minor findings of my r7 HOLD are fixed as intended, the change is limited to the delta, and the patch neither breaks nor launders anything I probed."
+}
