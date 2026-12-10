@@ -14,7 +14,9 @@
  * Zero third-party dependencies. Bounded memory footprint (LRU eviction).
  */
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
+
+export const ACCOUNT_LOCKOUT_POLICY = 'ACCOUNT_LOCKOUT_POLICY';
 
 export interface LockoutRecord {
   failures: number;
@@ -69,7 +71,11 @@ export class AccountLockoutService {
   private readonly records = new Map<string, LockoutRecord>();
   private readonly policy: LockoutPolicy;
 
-  constructor(policyOverrides?: Partial<LockoutPolicy>) {
+  constructor(
+    @Optional()
+    @Inject(ACCOUNT_LOCKOUT_POLICY)
+    policyOverrides?: Partial<LockoutPolicy>,
+  ) {
     this.policy = { ...DEFAULT_LOCKOUT_POLICY, ...policyOverrides };
   }
 
