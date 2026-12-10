@@ -595,7 +595,7 @@ D13_RULES = ("D13_EMERGENCY_ROSTER_GATED", "D13_CARE_AFTER_CLOSE", "D13_REFUSAL_
              "D13_ABSENT_ACTOR", "D13_SETUP_UNBOUNDED", "D13_SELF_ATTESTED_IDENTITY")
 D14_MAX_OPS = 40        # LC-D31c: core version of a new batch, hard cap per record
 D14_FIRST_BATCH = 114   # batches D114 onward; earlier batches are exempt
-D15_FROM = "2026-12-10T13:00:00Z"  # LC-D31a extension: no bare string params in payloads stamped from here
+D15_FROM = "2026-12-10T12:40:00Z"  # LC-D31a extension: no bare string params in payloads stamped from here
 ROSTER_RX = _re.compile(r"(roster|on_?shift|on_?duty|on_?unit|on_?site|on_?call|assign|crew|present|staff|team|lpns$|rns$|aides?$|members|handler)", _re.I)
 DECLINE_VAL = _re.compile(r"^(DECLINED|REJECTED|REFUSED|DENIED|NOT_APPROVED)$")
 APPROVE_VAL = _re.compile(r"^(APPROVED|ACCEPTED|AUTHORI[SZ]ED|GRANTED|AWARDED|HIRED|SIGNED_OFF)$")

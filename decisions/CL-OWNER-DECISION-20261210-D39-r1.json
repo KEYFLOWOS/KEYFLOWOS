@@ -1,13 +1,13 @@
 {
  "schema": "peopleworks.atlas.owner-decision.v1",
  "workerName": "Claude",
- "timestampUtc": "2026-12-10T13:05:00Z",
+ "timestampUtc": "2026-12-10T12:45:00Z",
  "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
  "decisionId": "CL-OWNER-DECISION-20261210-D39-r1",
  "alias": "LC-D39",
  "answers": [],
  "ownerAnswer": {
-  "time": "2026-12-10 ~09:00 America/Port_of_Spain",
+  "time": "2026-12-10 ~08:45 America/Port_of_Spain",
   "verbatim": "Repair r6 on the new engine, round 3 (Recommended)",
   "question": "D114-r5 failed its second review round (moderate only, no critical): PT refer-out look-alike/padded/invisible ids, PT goals of one space, MA billing on seeded care before check-in. The engine now has id/text types. What should happen to D114?"
  },
