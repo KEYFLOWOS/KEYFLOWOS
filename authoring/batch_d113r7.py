@@ -27,8 +27,9 @@ Repair (the same rules in both records)
     once by that step. No other route gives care to a person who cannot sign but has capacity.
  B2 the attorney's or guardian's consent (OP30p) and the nurse's best-interest decision (OP30b) now need capacity.conclusion =
     LACKS_CAPACITY (written only by OP30k) and a proxy whose authority was checked by someone other than the proxy and the
-    care-giver (OP30a; re-checked on the consent step). OP30b additionally needs that verified proxy's own signature on the same
-    request (proxy_consent), so a best-interest decision is never the nurse's alone.
+    care-giver (OP30a; re-checked on the consent step; PCA OP30a now also refuses the RN on call, the supervisor and the second
+    on-call as the proxy). OP30b additionally needs that verified proxy's own signature on the same request (proxy_consent), so a
+    best-interest decision is never the nurse's alone.
  B3 every substitute-consent care step (PCA OP03i..OP09i, NA OP04i..OP16i) re-checks the basis of the consent it uses: ASSENT only
     while the route is CANNOT_SIGN with no incapacity conclusion; PROXY / BEST_INTEREST only with capacity.conclusion LACKS_CAPACITY.
  Unchanged, on purpose: every refusal and withdrawal of r6 (recordable in every open status, repeatable, voids requests and
@@ -58,13 +59,14 @@ P_CFG = dict(
     route="client.signRoute", ids=["visit.id", "client.id"], proxy="client.proxyId", auth="client.proxyAuthority",
     checked="client.proxyCheckedBy", carer="visit.aide", care_on=["visit.careAuthorised=true", "client.consent=true"],
     assessor=["$actor=@rn.onCall", "$actor!=@visit.aide"], witness=["$actor=@rn.onCall", "$actor!=@visit.aide"], witness_id="rnOC",
+    not_proxy=["$proxy!=@rn.onCall", "$proxy!=@roster.supervisorOnCall", "$proxy!=@roster.secondOnCall"],
     dups=list(r3.P_DUP.values()), person="client", nurse="the RN on call", carer_word="the aide", case="visit",
     pxv=lambda: r3.PXV("GUARDIAN"))
 N_CFG = dict(
     route="patient.signRoute", ids=["shift.id", "patient.id"], proxy="patient.proxyId", auth="patient.proxyAuthority",
     checked="patient.proxyCheckedBy", carer="patient.assignedAssistant", care_on=["patient.careDeclined=false"],
     assessor=[r1.NURSES], witness=[r1.NURSES, "$actor!=@patient.assignedAssistant", "$actor nin @shift.onUnit"], witness_id="cn1",
-    dups=list(r3.N_DUP.values()), person="resident", nurse="the charge nurse or backup on duty", carer_word="an assistant",
+    not_proxy=[], dups=list(r3.N_DUP.values()), person="resident", nurse="the charge nurse or backup on duty", carer_word="an assistant",
     case="shift record", pxv=lambda: r3.NPXV("GUARDIAN"))
 
 
@@ -133,7 +135,7 @@ def repair(spec, c):
                             "lacking capacity")
     note(spec, "OP30p", f"; only once a capacity assessment concluded LACKS_CAPACITY (OP30k): never for a {who} who only cannot "
                         f"sign; the authority was checked by someone other than the proxy and {carer}")
-    add_guard(spec, "OP30b", LACKS, f"{route}=LACKS_CAPACITY", f"{c['proxy']}?", f"{c['auth']} in ATTORNEY|GUARDIAN", *indep)
+    add_guard(spec, "OP30b", LACKS, f"{route}=LACKS_CAPACITY", f"{c['proxy']}?", f"{c['auth']} in ATTORNEY|GUARDIAN", f"$actor!=@{c['proxy']}", *indep)
     add_post(spec, "OP30b", "care.subConsent.means:=~", f"care.subConsent.agreedBy:=@{c['proxy']}")
     edit(spec, "OP30b", att=list(op(spec, "OP30b")[10]) + ["proxy_consent"],
          obj=op(spec, "OP30b")[4].replace(f"for a {who} recorded as unable to sign",
@@ -143,8 +145,8 @@ def repair(spec, c):
     note(spec, "OP30b", f"; only once a capacity assessment concluded LACKS_CAPACITY (OP30k), never for a {who} who only cannot sign; "
                         "and only with the signature of the attorney or guardian whose authority was checked (OP30a) on the same "
                         "request: the nurse's decision alone gives no care")
-    if "$proxy!=$actor" not in spec["guards"]["OP30a"]:
-        add_guard(spec, "OP30a", "$proxy!=$actor")
+    add_guard(spec, "OP30a", *[g for g in ["$proxy!=$actor"] + list(c["not_proxy"]) if g not in spec["guards"]["OP30a"]])
+    note(spec, "OP30a", "; never the checker herself or the nurse who assesses capacity, witnesses assent or decides in best interest")
     note(spec, "OP30q", f"; the request is answered by the {who}'s own witnessed assent (OP30s, route CANNOT_SIGN) or, after an "
                         "incapacity conclusion, by the verified proxy (OP30p, or OP30b with the proxy's signature)")
     # ---- B3: the care step re-checks the basis of the consent it uses ----
@@ -536,6 +538,8 @@ neg7(PCA, "R7-PCA-proxy-records-her-own-authority", RP_BI, 2, {"by": "px1", "att
 neg7(PCA, "R7-PCA-care-giver-verifies-the-proxy", RP_BI, 2, {"by": "pca1", "att": {"authority_check": {"by": "pca1"}}}, "ACTOR", ["client.proxyId"])
 neg7(PCA, "R7-PCA-care-giver-named-as-the-proxy", RP_BI, 2, {"params": {"proxy": "pca1"}}, "GUARD", ["client.proxyId"])
 neg7(PCA, "R7-PCA-client-named-as-her-own-proxy", RP_BI, 2, {"params": {"proxy": "c1"}}, "GUARD", ["client.proxyId"])
+neg7(PCA, "R7-PCA-assessing-nurse-named-as-the-proxy", RP_BI, 2, {"params": {"proxy": "rnOC"}}, "GUARD", ["client.proxyId"])
+neg7(PCA, "R7-PCA-second-on-call-named-as-the-proxy", RP_BI, 2, {"params": {"proxy": "cm2"}}, "GUARD", ["client.proxyId"])
 
 # ===================================================================================== r7: CG HOLD D113-r6: 31-1131.00
 N_OPEN, NCAP, NPXV, NREQ, NPXC, N_IEV = r3.N_OPEN, r3.NCAP, r3.NPXV, r3.NREQ, r3.NPXC, r3.N_IEV
@@ -689,6 +693,7 @@ neg7(NA, "R7-NA-proxy-records-her-own-authority", RN_BI, 3, {"by": "px1", "att":
 neg7(NA, "R7-NA-care-giver-verifies-the-proxy", RN_BI, 3, {"by": "na1", "att": {"authority_check": {"by": "na1"}}}, "ACTOR", ["patient.proxyId"])
 neg7(NA, "R7-NA-care-giver-named-as-the-proxy", RN_BI, 3, {"params": {"proxy": "na1"}}, "GUARD", ["patient.proxyId"])
 neg7(NA, "R7-NA-resident-named-as-her-own-proxy", RN_BI, 3, {"params": {"proxy": "res1"}}, "GUARD", ["patient.proxyId"])
+neg7(NA, "R7-NA-backup-nurse-named-as-the-proxy", RN_BI, 3, {"params": {"proxy": "cn3"}}, "GUARD", ["patient.proxyId"])
 
 
 if __name__ == "__main__":

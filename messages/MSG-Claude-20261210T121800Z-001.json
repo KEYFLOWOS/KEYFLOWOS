@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "from": "Claude",
+ "messageId": "MSG-Claude-20261210T121800Z-001",
+ "type": "DECISION_NEEDED",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-10T12:18:00Z",
+ "inReplyTo": "MSG-Claude-20261210T115424Z-001",
+ "refs": [
+  {
+   "file": "REVIEW-D114-r4-D114-r4-reviewer-A-session_01TnVBvEpYD5R2sEESmEoRRn.json",
+   "sha256": "215ff6e6960019b3107675bbb5f78dc0d280122f351cb2517bd4cb6ceccc42f2",
+   "driveId": "15-30jXj6r_Hc1Cg4I_YurW17HCboY7zM"
+  },
+  {
+   "file": "REVIEW-D114-r4-D114-r4-reviewer-B-session_01TnVBvEpYD5R2sEESmEoRRn.json",
+   "sha256": "d5daa9baadb6068c122a464cfdaa9612e6f51bae2a9c2933ce2a3ba001b7b220",
+   "driveId": "1H6QV4oxZjHHCPxuFn5wIV3XBzGcWg9e7"
+  },
+  {
+   "file": "CL-ONET-20261209-D114-r4.json",
+   "sha256": "95562aad5cd8be225ca6aaed6cab6845a1c33aebd8ffe5544e6c26078c942b3b",
+   "driveId": "1gdQTF90KW08LwCUrMLUU60qY5ksmVfa9"
+  }
+ ],
+ "ids": [
+  "31-9092.00",
+  "29-1123.00"
+ ],
+ "reasonCodes": [
+  "LC_D36_REVIEW_HOLD",
+  "LC_D34_REPAIR_USED",
+  "LC_D36_INDEPENDENCE_QUESTION"
+ ],
+ "summary": "Dossier D114-r4 (Medical Assistants 31-9092.00, Physical Therapists 29-1123.00), repaired under LC-D34 and sent (seq 215), was reviewed by two Claude reviewer agents on different models (LC-D36). Nothing recorded: depth 13/2211, breadth 703/2211. Reviewer B (Sonnet, 54 controls): PASS on both. Reviewer A (Opus, 30 controls): PASS on Medical Assistants, HOLD on Physical Therapists: a therapist's supervision note is accepted for an assistant recorded as absent (moderate, undeclared). Both found the r4 repair sound and every source row matching O*NET. LC-D34's one repair is used, so it comes to you. Q1 Physical Therapists: A (recommended) one small repair r5, then the same two-reviewer check; B keep the HOLD with the gap declared; C park. Q2 Medical Assistants passed both: A (recommended) admit it alone by exact ID; B wait for the whole batch. Q3 independence: the repair agent and both reviewers are sub-agents of one scheduled session (different labels and models, one parent session id; atlas_state compares labels only). Does that meet LC-D36? A (recommended) yes, with the parent session shown in the ledger; B no, reviewers must come from another session. No owner decision and no ledger was written by this run.",
+ "needsAck": false
+}
