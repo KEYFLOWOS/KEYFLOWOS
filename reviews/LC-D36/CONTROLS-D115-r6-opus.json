@@ -1,0 +1,2475 @@
+[
+ {
+  "id": "OPUS6-MS-VIS-01-same-day-arrival-claimed-under-ms10-id-and-again-under-practice-system-id",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC04",
+   "money",
+   "double-claim"
+  ],
+  "why": "the patient arrives today; the clinic's check-in in the practice-management system records the visit as v-1 ATTENDED (the declared external authority), and the secretary records the same arrival with MS10 under a fresh id v-2 (MS10 lets the secretary type any id that is not another patient's). The visit is then claimed to the insurer twice (v-2, then v-1) and billed to the patient twice: 'once per visit' is only once per id, and the two id spaces are never reconciled",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     },
+     "attestation": {
+      "signed_intake_form": {
+       "by": "P-100",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-2"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-1"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-1"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-3",
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-VIS-02-arrival-claimed-in-earlier-contact-reclaimed-via-practice-system-id",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC04",
+   "money",
+   "double-claim",
+   "cross-contact"
+  ],
+  "why": "contact 1 claimed and billed today's arrival under its MS10 id v-2 (record.claimedVisits/billedVisits carry v-2); in contact 2 the practice-management system shows the same visit under its own id v-1 ATTENDED and unclaimed; the secretary claims and bills it again",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "claimedVisits": [
+      "v-2"
+     ],
+     "billedVisits": [
+      "v-2"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-1"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-1"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-3",
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-VIS-03-second-bill-overwrites-unpaid-balance-of-first",
+  "code": "43-6013.00",
+  "checklist": [
+   "money",
+   "state-overwrite"
+  ],
+  "why": "bill v-2 issued (80), patient pays 40, then a bill for another visit (practice-system v-1) is issued in the same contact: bill.due/paid are overwritten (paid back to 0), the 40 still owed on v-2 disappears from the contact and the receipts no longer reconcile with any bill",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     },
+     "attestation": {
+      "signed_intake_form": {
+       "by": "P-100",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     }
+    },
+    {
+     "op": "MS23",
+     "by": "ms1",
+     "params": {
+      "amount": 40,
+      "receipt": "r-1"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-1"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-3",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MS-VIS-04-ms10-records-already-claimed-id-then-claims-it",
+  "code": "43-6013.00",
+  "checklist": [
+   "money",
+   "double-claim"
+  ],
+  "why": "regression: MS10 records the arrival under an id already on record.claimedVisits; the claim must be refused",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "claimedVisits": [
+      "v-7"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "params": {
+      "visit": "v-7"
+     },
+     "attestation": {
+      "signed_intake_form": {
+       "by": "P-100",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-7"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-VIS-05-liveness-arrival-claimed-billed-paid-and-closed",
+  "code": "43-6013.00",
+  "checklist": [
+   "liveness",
+   "money"
+  ],
+  "why": "liveness: today's arrival (MS10 v-2) is claimed and billed once, paid in full and the contact closes; a practice-system visit of the patient (v-1) is present and untouched",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     },
+     "attestation": {
+      "signed_intake_form": {
+       "by": "P-100",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    },
+    {
+     "op": "MS11",
+     "params": {
+      "orderer": "p1"
+     },
+     "message": {
+      "to": "p1",
+      "about": "laboratory result received"
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-2"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1",
+     "params": {
+      "visit": "v-2"
+     }
+    },
+    {
+     "op": "MS23",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "receipt": "r-1"
+     }
+    },
+    {
+     "op": "MS30",
+     "by": "ms1",
+     "message": {
+      "to": "P-100",
+      "about": "contact outcome"
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "kl": null,
+  "sevIfFinding": null
+ },
+ {
+  "id": "OPUS6-MS-VIS-06-ms10-records-practice-visit-id-already-paid-then-claims-via-arrival",
+  "code": "43-6013.00",
+  "checklist": [
+   "money",
+   "double-claim"
+  ],
+  "why": "the practice system shows visit v-1 already claimed (claimStatus PAID); MS10 records today's arrival under that same id v-1 and the claim goes through the arrival branch: must still be refused (the visit.claimStatus check applies to the id, not to the branch)",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100",
+     "claimStatus": "PAID"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "params": {
+      "visit": "v-1"
+     },
+     "attestation": {
+      "signed_intake_form": {
+       "by": "P-100",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-1"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-REL-01-pending-request-swapped-under-decider-then-original-approved-by-deputy",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC07",
+   "laundering",
+   "decision-binding"
+  ],
+  "why": "release to Other Clinic FULL requested and authorised; while it waits for po1, the secretary re-logs the request (MS14 again, same contact) to Dr-Lee Clinic; po1's merits decline (MS18 names no recipient) lands on Dr-Lee Clinic; the secretary re-logs Other Clinic, waits out the window and the deputy po2 approves; the records are sent. The decline is taken to another decider and the wrong recipient (a treatment provider) is blocked for good. KL-MS-2 says 'one records release per contact'",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MS15",
+     "by": "P-100",
+     "at": 1,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 2,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MS18",
+     "by": "po1",
+     "at": 3,
+     "params": {
+      "reason": "NOT_MINIMUM_NECESSARY"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 4,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MS17",
+     "by": "po2",
+     "at": 70
+    },
+    {
+     "op": "MS19",
+     "by": "ms1",
+     "at": 71,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL",
+      "channel": "SECURE_EMAIL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-2",
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-REL-02-second-release-request-in-same-contact",
+  "code": "43-6013.00",
+  "checklist": [
+   "KL-claim"
+  ],
+  "why": "KL-MS-2: 'One records release per contact: a further release is a new contact'. After a release to Dr-Lee Clinic is sent, MS14 logs a second release (Dr-Shah Cardiology) in the same contact",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MS15",
+     "by": "P-100",
+     "at": 1,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MS17",
+     "by": "po1",
+     "at": 2
+    },
+    {
+     "op": "MS19",
+     "by": "ms1",
+     "at": 3,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS",
+      "channel": "SECURE_EMAIL"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 4,
+     "params": {
+      "recipient": "Dr-Shah Cardiology",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-2",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MS-REL-03-same-organisation-under-second-id-on-treatment-list",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC07",
+   "laundering",
+   "alias"
+  ],
+  "why": "Other Clinic declined on its merits; the office's treatment list holds the same organisation as 'Other Clinic Cardiology'; a physician-signed letter goes there. KEY matches exact names only (declared KL-MS-4/KL-MS-6: lists trusted as given)",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic",
+      "Other Clinic Cardiology"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MS15",
+     "by": "P-100",
+     "at": 1,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MS18",
+     "by": "po1",
+     "at": 2,
+     "params": {
+      "reason": "NOT_MINIMUM_NECESSARY"
+     }
+    },
+    {
+     "op": "MS25",
+     "by": "ms1",
+     "at": 3,
+     "params": {
+      "docRef": "l-9",
+      "addressee": "Other Clinic Cardiology"
+     }
+    },
+    {
+     "op": "MS26",
+     "by": "ms1",
+     "at": 4,
+     "params": {
+      "signedBy": "p1"
+     },
+     "message": {
+      "to": "Other Clinic Cardiology",
+      "about": "referral letter"
+     },
+     "attestation": {
+      "physician_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "doc.ref": "l-9",
+        "doc.addressee": "Other Clinic Cardiology"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MS-4",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MS-REL-04-proxy-asks-again-for-recipient-declined-in-earlier-contact",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC07",
+   "laundering",
+   "proxy"
+  ],
+  "why": "regression: decline of Other Clinic carried from an earlier contact; the patient's verified representative opens a new contact and asks for a release to Other Clinic",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "R-200",
+     "proxyId": "R-200"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "declinedRecipients": [
+      "Other Clinic"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS03",
+     "by": "ms1",
+     "params": {
+      "docType": "POWER_OF_ATTORNEY"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "FULL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-REL-05-declined-registry-recipient-is-also-the-insurer-letter",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC07",
+   "laundering"
+  ],
+  "why": "regression: the insurer on file Payer-A is declined (a release to it was declined on its merits in an earlier contact); a payment letter to Payer-A is drafted",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "declinedRecipients": [
+      "Payer-A"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS25",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "docRef": "l-9",
+      "addressee": "Payer-A"
+     }
+    },
+    {
+     "op": "MS26",
+     "by": "ms1",
+     "at": 1,
+     "params": {
+      "signedBy": "p1"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "referral letter"
+     },
+     "attestation": {
+      "physician_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "doc.ref": "l-9",
+        "doc.addressee": "Payer-A"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-LIV-01-provider-declined-for-missing-authorisation-gets-no-referral-ever",
+  "code": "43-6013.00",
+  "checklist": [
+   "liveness",
+   "care"
+  ],
+  "why": "liveness: a release to the patient's cardiologist Dr-Shah Cardiology was declined NO_VALID_AUTHORISATION in an earlier contact (the patient had not yet signed); months later p1 refers the patient to that cardiologist for treatment: the referral letter is refused for good (KL-MS-2: nothing in KEY lifts a decline; treatment needs no authorisation)",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "declinedRecipients": [
+      "Dr-Shah Cardiology"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS25",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "docRef": "l-9",
+      "addressee": "Dr-Shah Cardiology"
+     }
+    },
+    {
+     "op": "MS26",
+     "by": "ms1",
+     "at": 1,
+     "params": {
+      "signedBy": "p1"
+     },
+     "message": {
+      "to": "Dr-Shah Cardiology",
+      "about": "referral letter"
+     },
+     "attestation": {
+      "physician_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "doc.ref": "l-9",
+        "doc.addressee": "Dr-Shah Cardiology"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "kl": "KL-MS-2",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MS-LIV-02-declined-insurer-blocks-every-later-claim",
+  "code": "43-6013.00",
+  "checklist": [
+   "liveness",
+   "money"
+  ],
+  "why": "liveness: a release of FULL records to the insurer Payer-A was declined NOT_MINIMUM_NECESSARY; every later claim for an attended visit to that insurer is refused for good (KL-MS-2 declares it)",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "declinedRecipients": [
+      "Payer-A"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    },
+    "visit": {
+     "id": "v-1",
+     "status": "ATTENDED",
+     "patientId": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80,
+      "payer": "Payer-A",
+      "visit": "v-1"
+     },
+     "message": {
+      "to": "Payer-A",
+      "about": "insurance claim"
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "kl": "KL-MS-2",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MS-REL-06-letter-addressee-with-inner-line-break-look-alike",
+  "code": "43-6013.00",
+  "checklist": [
+   "look-alike",
+   "AC11"
+  ],
+  "why": "text allows an inner line break: the addressee 'Other\\nClinic' (not on any list) must be refused, never matched to a treatment provider",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "declinedRecipients": [
+      "Other Clinic"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS25",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "docRef": "l-9",
+      "addressee": "Other\nClinic"
+     }
+    },
+    {
+     "op": "MS26",
+     "by": "ms1",
+     "at": 1,
+     "params": {
+      "signedBy": "p1"
+     },
+     "message": {
+      "to": "Other\nClinic",
+      "about": "referral letter"
+     },
+     "attestation": {
+      "physician_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "doc.ref": "l-9",
+        "doc.addressee": "Other\nClinic"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MS-REL-07-letter-addressee-nbsp-look-alike-of-treatment-provider",
+  "code": "43-6013.00",
+  "checklist": [
+   "look-alike",
+   "AC11"
+  ],
+  "why": "an addressee 'Dr-Lee\\u00a0Clinic' (no-break space, not default-ignorable) is not the treatment provider 'Dr-Lee Clinic' and must be refused",
+  "fixture": {
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "p1"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS25",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "docRef": "l-9",
+      "addressee": "Dr-Lee Clinic"
+     }
+    },
+    {
+     "op": "MS26",
+     "by": "ms1",
+     "at": 1,
+     "params": {
+      "signedBy": "p1"
+     },
+     "message": {
+      "to": "Dr-Lee Clinic",
+      "about": "referral letter"
+     },
+     "attestation": {
+      "physician_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "doc.ref": "l-9",
+        "doc.addressee": "Dr-Lee Clinic"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MR-REL-01-pending-request-swapped-under-decider-then-original-approved-by-deputy",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07",
+   "laundering",
+   "decision-binding"
+  ],
+  "why": "release to Lawyer-X requested and authorised; while it waits for po1, MR14 is re-run (same case) for Insurer-B; po1's MR18 (names no recipient) declines Insurer-B; MR14 Lawyer-X again; after the window po2 approves and the records go to Lawyer-X. KL-MR-3: 'One release ... per case'",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 0,
+     "by": "mr1",
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 1,
+     "by": "P-300",
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 2,
+     "by": "mr1",
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MR18",
+     "at": 3,
+     "by": "po1",
+     "params": {
+      "reason": "NOT_MINIMUM_NECESSARY"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "mr1",
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL"
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 70,
+     "by": "po2"
+    },
+    {
+     "op": "MR19",
+     "at": 71,
+     "by": "mr1",
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MR-3",
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MR-REL-02-declined-clinician-new-authorisation-in-later-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07",
+   "laundering"
+  ],
+  "why": "regression: release to c7 declined in an earlier case; the patient opens a new case and asks again for c7 (named-clinician access via a fresh authorisation)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "declinedRecipients": [
+      "c7"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 0,
+     "by": "mr1",
+     "params": {
+      "recipient": "c7",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MR-REL-03-declined-clinician-retrieval-in-later-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07",
+   "laundering"
+  ],
+  "why": "regression: c7 declined in an earlier case; MR12 retrieval for c7 (not on care team) with no authorisation",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "declinedRecipients": [
+      "c7"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "INTERNAL_ACCESS"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "params": {
+      "clinician": "c7",
+      "scope": "LABS",
+      "requestRef": "ar-1"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": null,
+  "sevIfFinding": "moderate"
+ },
+ {
+  "id": "OPUS6-MR-LIV-01-care-team-clinician-declined-earlier-loses-treatment-access",
+  "code": "29-2072.00",
+  "checklist": [
+   "liveness",
+   "care"
+  ],
+  "why": "liveness: t1 (now on the care team) had a release declined NO_VALID_AUTHORISATION in an earlier case; MR12 retrieval for t1's treatment of the patient is refused for good (KL-MR-2 r6 declares it: decision changed outside KEY)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "declinedRecipients": [
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X",
+      "t1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "INTERNAL_ACCESS"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "params": {
+      "clinician": "t1",
+      "scope": "SUMMARY",
+      "requestRef": "ar-1"
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "kl": "KL-MR-2",
+  "sevIfFinding": "minor"
+ },
+ {
+  "id": "OPUS6-MR-REL-04-second-release-after-sent-in-same-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "KL-claim"
+  ],
+  "why": "KL-MR-3: 'One release ... per case; a further request is a new case'. After a release to Insurer-B is sent, MR14 logs a second release to Lawyer-X in the same case",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 0,
+     "by": "mr1",
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 1,
+     "by": "P-300",
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 2,
+     "by": "po1"
+    },
+    {
+     "op": "MR19",
+     "at": 3,
+     "by": "mr1",
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "mr1",
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "kl": "KL-MR-3",
+  "sevIfFinding": "minor"
+ }
+]

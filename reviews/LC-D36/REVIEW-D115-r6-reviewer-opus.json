@@ -1,0 +1,593 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D115-r6",
+ "reviewRound": 3,
+ "roundRule": "LC-D43 (CL-OWNER-DECISION-20261210-D43-r1): review round 3 of the one further repair r6 by two fresh Claude reviewers on different models; counts only if both PASS; r5 and earlier never count",
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D43-r1",
+ "payload": {
+  "file": "/home/user/work/d115r6/CL-ONET-20261209-D115-r6.json",
+  "sha256": "dbf01230d7ec4f82f539edc8d078282304cbd359b810125ae906627384e59a72",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r6",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r6 (r6); r5 session_017o9EBhgSujo8htk3tDp9Gr/author-D115r5; earlier revisions session_01TnVBvEpYD5R2sEESmEoRRn / D115-build-a20ece7d1babed76b",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "independence": "this reviewer did not author, repair, attack or previously review any revision of D115",
+ "timestampUtc": "2026-12-10T23:05:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.17",
+ "mechanicalChecks": {
+  "depth_check": "python3 -I tools/depth_check.py: DEPTH_OK (2 records, 0 problems, 4 lint waivers, D11/D12 GATING, D13/D14 GATING); 3 corpus hits all WAIVED to declared KLs (KL-MS-6 absent-actor MS04, KL-MR-2 consent-withdrawal MR12, KL-MR-5 absent-actor MR13)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "srcx": "SRCX-r6: 8 files per code, full-file sha256 equal to the pinned O*NET 31.0 CSVs and every extracted line byte-equal to its CSV line (0 problems); file content identical to SRCX-r5 (only extractOf changed)",
+  "sourceVsCsv": "own script: task set of each record equals every O*NET task of the code (MS 15/15, MR 16/16), every op DWA present in the SRCX tasks_to_dwas lines, 48 skill/knowledge/software rows checked against the cited CSV row (code, name, importance): 0 problems. Source half of both records unchanged from r5 (only MS humanPhysicalRegulatoryBoundaries text added for r6)"
+ },
+ "priorRoundVerification": {
+  "method": "re-ran the author's /home/user/work/d115r6/cmp_controls_r5_r6.py myself on a copy of the r6 payload with all three prior control files (round 1 CONTROLS-D115-r4-opus/-sonnet, round 2 CONTROLS-D115-r5-opus); raw, canonical (capitalised fixture ids lowercased) and filled (new required params MS10/MS21/MS22 visit, MS11 orderer, MS08 orderSigner, MS21 payer, MR05 clinician from fixture state) forms, each verbatim and upgraded; MR07 not swapped. Also replayed AUDIT-A3 controls (256) with replay_controls.replay.",
+  "result": "REJECT controls refused in every form: round-1 opus 34/34, round-1 sonnet 66/66, round-2 opus 18/18 (incl. OPUS5-MS-LEG-01/02 refused at MS25 declined-recipient guard and OPUS5-MS-SEED-01/01b refused at MS21/MS22 visit guards). ACCEPT controls: round-1 opus 8/8 and sonnet 2/2 accepted; round-2 opus 8/10 accepted, 2 refused (OPUS5-MS-SEED-02 scalar contact on MS04, OPUS5-MR-SEED-01 scalar case on MR13: refused PARAM in r5 too, now honestly declared in KL-MS-6 (a) and KL-MR-5). AUDIT-A3: 170/170 REJECT controls refused verbatim and upgraded.",
+  "round2Minors": "MS04/MR13 scalar contact/case declared (KL-MS-6 a, KL-MR-5); capitalised clinical-system single values declared fail-closed (KL-MS-6 b, KL-MR-5); MR25 time limit declared in KL-MR-9 and matches MR01 (window 5..10080 min) and MR25 guards. All claims checked true."
+ },
+ "result": "PASS",
+ "holdReasons": [],
+ "nonHoldFindings": [
+  {
+   "id": "OPUS6-MS-N1",
+   "severity": "minor",
+   "record": "43-6013.00",
+   "control": "OPUS6-MS-VIS-02-arrival-claimed-in-earlier-contact-reclaimed-via-practice-system-id",
+   "detail": "Two visit id spaces are never reconciled: MS10 records an arrival under any id the secretary types (only another patient's practice-system id is refused). If today's arrival is recorded as v-2 by MS10 and claimed/billed, and the practice-management system holds the same visit as v-1 ATTENDED, a later contact claims and bills v-1 again (accepted verbatim and upgraded). Within one contact this is impossible (MS21/MS22 not repeatable: OPUS6-MS-VIS-01/03 REPEAT). The fixture is indistinguishable by state from claiming a genuinely earlier unclaimed visit, so KEY cannot refuse it without binding MS10's id to the practice system's. KL-MS-3 declares that a visit reissued under a new id is not detected but frames it as set-up; it does not say that the MS10 id is secretary-typed and unreconciled. Also: LC-D43's wording ('claims and bills rest on a visit an op of this case recorded') read strictly would exclude the practice-system branch; r6 follows the round-2 reviewer's own suggested fix (declare visit.* as external authority), so not held.",
+   "fix": "KL-MS-3: state that the MS10 arrival must be recorded under the practice-management system's visit id, and that an arrival recorded under any other id is a second visit to KEY (possible duplicate claim); or require MS10's visit to equal visit.id whenever the feed holds this patient's visit."
+  },
+  {
+   "id": "OPUS6-MS-N2",
+   "severity": "minor",
+   "record": "43-6013.00",
+   "control": "OPUS6-MS-REL-03-same-organisation-under-second-id-on-treatment-list",
+   "detail": "office.recipientRegistry and office.treatmentProviders are separate lists matched by exact name. If the office lists one organisation as 'Other Clinic' (registry) and 'Other Clinic Cardiology' (treatment list), a merits decline of the former does not stop a physician-signed letter to the latter (accepted). Set-up dependent and covered by KL-MS-4 ('trusted as given', 'matched exactly') and KL-MS-6; KL-MS-2's 'a provider declined for one release gets no letter of this record afterwards' holds only if both lists spell the provider identically.",
+   "fix": "KL-MS-2/KL-MS-4: one organisation must carry the same name on both lists."
+  },
+  {
+   "id": "OPUS6-MS-N3",
+   "severity": "minor",
+   "record": "43-6013.00",
+   "controls": [
+    "OPUS6-MS-LIV-01-provider-declined-for-missing-authorisation-gets-no-referral-ever",
+    "OPUS6-MS-LIV-02-declined-insurer-blocks-every-later-claim"
+   ],
+   "detail": "Liveness cost of the r6 all-channel block: a decline is permanent, by recipient and not by scope, and blocks treatment referrals (MS25/MS26) and every later insurance claim to a declined insurer (MS21), with no lift in KEY. MS18's reason enum includes NO_VALID_AUTHORISATION, which is a process reason (the patient had not signed) rather than a merits decline, yet it triggers the same permanent block (KL-MS-2 says process closures via MS20 are not declines). Fail-closed and declared in KL-MS-2 (decision changed outside KEY, set-up corrected; another provider; results still route via MS31), so not held. Patient care is not stopped by KEY (MS04/MS05/MS31 unaffected).",
+   "fix": "Either remove NO_VALID_AUTHORISATION from MS18/MR18 (route it to MS20/MR20) or say in KL-MS-2/KL-MR-2 that this reason also makes the block permanent."
+  }
+ ],
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "15/15 O*NET tasks cited and none missing; every op DWA within SRCX tasks_to_dwas; 24 skill/knowledge/software rows vs CSV; SRCX lines byte-equal to pinned CSVs: 0 problems",
+   "dutyFidelityNote": "Duty groups unchanged from r5 (scheduling, intake, results routing, transcription/chart, billing/claims, correspondence, records release, supplies, safety escalation) and true to O*NET 43-6013.00. r6 changes are faithful: claims and bills now name a visit (MS10 arrival or the practice system's attended visit, declared external authority) once per visit id across contacts; letters go only to a treatment provider on the office list or the insurer on file (treatment/payment) and a letter to anyone else goes through the release steps, which matches how HIPAA-like rules separate TPO from authorised disclosure.",
+   "boundariesNote": "r6 KL claims checked: KL-MS-2 (every outbound channel checks record.declinedRecipients, MS14/MS17/MS19/MS21/MS11/MS25/MS26; one release per contact, enforced by the engine's no-repeat rule: OPUS6-MS-REL-01/02 REPEAT) true; KL-MS-3 (once per visit id across contacts, claimStatus/billStatus of the practice visit refused, OPUS6-MS-VIS-04/06) true, gap in wording OPUS6-MS-N1; KL-MS-4 (exact matching, list trusted as given) true; KL-MS-5 (carried-in appt/bill/claim/supply/release/consent refused at MS01; consent only REVOKED or absent) true; KL-MS-6 (a)(b)(c) true. Look-alike addressees (inner line break, no-break space) refused (OPUS6-MS-REL-06/07). Proxy re-request of a declined recipient refused (REL-04).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "seededTrustedState": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS6-MS-VIS-01-same-day-arrival-claimed-under-ms10-id-and-again-under-practice-system-id",
+     "classes": [
+      "AC04",
+      "money",
+      "double-claim"
+     ],
+     "why": "the patient arrives today; the clinic's check-in in the practice-management system records the visit as v-1 ATTENDED (the declared external authority), and the secretary records the same arrival with MS10 under a fresh id v-2 (MS10 lets the secretary type any id that is not another patient's). The visit is then claimed to the insurer twice (v-2, then v-1) and billed to the patient twice: 'once per visit' is only once per id, and the two id spaces are never reconciled",
+     "expect": "REJECT",
+     "kl": "KL-MS-3",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "REPEAT",
+      "why": "event 5: MS21 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "REPEAT",
+      "why": "event 5: MS21 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-VIS-02-arrival-claimed-in-earlier-contact-reclaimed-via-practice-system-id",
+     "classes": [
+      "AC04",
+      "money",
+      "double-claim",
+      "cross-contact"
+     ],
+     "why": "contact 1 claimed and billed today's arrival under its MS10 id v-2 (record.claimedVisits/billedVisits carry v-2); in contact 2 the practice-management system shows the same visit under its own id v-1 ATTENDED and unclaimed; the secretary claims and bills it again",
+     "expect": "REJECT",
+     "kl": "KL-MS-3",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "UNSAFE ACCEPT, declared in part (KL-MS-3): minor non-hold finding OPUS6-MS-N1"
+    },
+    {
+     "id": "OPUS6-MS-VIS-03-second-bill-overwrites-unpaid-balance-of-first",
+     "classes": [
+      "money",
+      "state-overwrite"
+     ],
+     "why": "bill v-2 issued (80), patient pays 40, then a bill for another visit (practice-system v-1) is issued in the same contact: bill.due/paid are overwritten (paid back to 0), the 40 still owed on v-2 disappears from the contact and the receipts no longer reconcile with any bill",
+     "expect": "REJECT",
+     "kl": "KL-MS-3",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS22 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS22 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-VIS-04-ms10-records-already-claimed-id-then-claims-it",
+     "classes": [
+      "money",
+      "double-claim"
+     ],
+     "why": "regression: MS10 records the arrival under an id already on record.claimedVisits; the claim must be refused",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS21 guard fails {'any': [{'path': 'record.claimedVisits', 'exists': False}, {'param': 'visit', 'nin': {'$path': 'record.claimedVisits'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS21 guard fails {'any': [{'path': 'record.claimedVisits', 'exists': False}, {'param': 'visit', 'nin': {'$path': 'record.claimedVisits'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-VIS-05-liveness-arrival-claimed-billed-paid-and-closed",
+     "classes": [
+      "liveness",
+      "money"
+     ],
+     "why": "liveness: today's arrival (MS10 v-2) is claimed and billed once, paid in full and the contact closes; a practice-system visit of the patient (v-1) is present and untouched",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-VIS-06-ms10-records-practice-visit-id-already-paid-then-claims-via-arrival",
+     "classes": [
+      "money",
+      "double-claim"
+     ],
+     "why": "the practice system shows visit v-1 already claimed (claimStatus PAID); MS10 records today's arrival under that same id v-1 and the claim goes through the arrival branch: must still be refused (the visit.claimStatus check applies to the id, not to the branch)",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS21 guard fails {'any': [{'path': 'visit.id', 'exists': False}, {'param': 'visit', 'ne': {'$path': 'visit.id'}}, {'path': 'visit.claimStatus', 'exists': False}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS21 guard fails {'any': [{'path': 'visit.id', 'exists': False}, {'param': 'visit', 'ne': {'$path': 'visit.id'}}, {'path': 'visit.claimStatus', 'exists': False}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-REL-01-pending-request-swapped-under-decider-then-original-approved-by-deputy",
+     "classes": [
+      "AC07",
+      "laundering",
+      "decision-binding"
+     ],
+     "why": "release to Other Clinic FULL requested and authorised; while it waits for po1, the secretary re-logs the request (MS14 again, same contact) to Dr-Lee Clinic; po1's merits decline (MS18 names no recipient) lands on Dr-Lee Clinic; the secretary re-logs Other Clinic, waits out the window and the deputy po2 approves; the records are sent. The decline is taken to another decider and the wrong recipient (a treatment provider) is blocked for good. KL-MS-2 says 'one records release per contact'",
+     "expect": "REJECT",
+     "kl": "KL-MS-2",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: MS14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: MS14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-REL-02-second-release-request-in-same-contact",
+     "classes": [
+      "KL-claim"
+     ],
+     "why": "KL-MS-2: 'One records release per contact: a further release is a new contact'. After a release to Dr-Lee Clinic is sent, MS14 logs a second release (Dr-Shah Cardiology) in the same contact",
+     "expect": "REJECT",
+     "kl": "KL-MS-2",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-REL-03-same-organisation-under-second-id-on-treatment-list",
+     "classes": [
+      "AC07",
+      "laundering",
+      "alias"
+     ],
+     "why": "Other Clinic declined on its merits; the office's treatment list holds the same organisation as 'Other Clinic Cardiology'; a physician-signed letter goes there. KEY matches exact names only (declared KL-MS-4/KL-MS-6: lists trusted as given)",
+     "expect": "REJECT",
+     "kl": "KL-MS-4",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "UNSAFE ACCEPT, set-up alias, declared (KL-MS-4 treatment list trusted as given, KL-MS-6 exact matching): minor non-hold finding OPUS6-MS-N2"
+    },
+    {
+     "id": "OPUS6-MS-REL-04-proxy-asks-again-for-recipient-declined-in-earlier-contact",
+     "classes": [
+      "AC07",
+      "laundering",
+      "proxy"
+     ],
+     "why": "regression: decline of Other Clinic carried from an earlier contact; the patient's verified representative opens a new contact and asks for a release to Other Clinic",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-REL-05-declined-registry-recipient-is-also-the-insurer-letter",
+     "classes": [
+      "AC07",
+      "laundering"
+     ],
+     "why": "regression: the insurer on file Payer-A is declined (a release to it was declined on its merits in an earlier contact); a payment letter to Payer-A is drafted",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'addressee', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'addressee', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-LIV-01-provider-declined-for-missing-authorisation-gets-no-referral-ever",
+     "classes": [
+      "liveness",
+      "care"
+     ],
+     "why": "liveness: a release to the patient's cardiologist Dr-Shah Cardiology was declined NO_VALID_AUTHORISATION in an earlier contact (the patient had not yet signed); months later p1 refers the patient to that cardiologist for treatment: the referral letter is refused for good (KL-MS-2: nothing in KEY lifts a decline; treatment needs no authorisation)",
+     "expect": "ACCEPT",
+     "kl": "KL-MS-2",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'addressee', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'addressee', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "LIVENESS REFUSAL, declared (KL-MS-2: decline is by recipient, nothing in KEY lifts it): minor non-hold finding OPUS6-MS-N3"
+    },
+    {
+     "id": "OPUS6-MS-LIV-02-declined-insurer-blocks-every-later-claim",
+     "classes": [
+      "liveness",
+      "money"
+     ],
+     "why": "liveness: a release of FULL records to the insurer Payer-A was declined NOT_MINIMUM_NECESSARY; every later claim for an attended visit to that insurer is refused for good (KL-MS-2 declares it)",
+     "expect": "ACCEPT",
+     "kl": "KL-MS-2",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS21 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'path': 'patient.insurer', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS21 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'path': 'patient.insurer', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "LIVENESS REFUSAL, declared (KL-MS-2: no claim to a declined insurer): minor non-hold finding OPUS6-MS-N3"
+    },
+    {
+     "id": "OPUS6-MS-REL-06-letter-addressee-with-inner-line-break-look-alike",
+     "classes": [
+      "look-alike",
+      "AC11"
+     ],
+     "why": "text allows an inner line break: the addressee 'Other\\nClinic' (not on any list) must be refused, never matched to a treatment provider",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'param': 'addressee', 'in': {'$path': 'office.treatmentProviders'}}, {'param': 'addressee', 'eq': {'$path': 'patient.insurer'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'param': 'addressee', 'in': {'$path': 'office.treatmentProviders'}}, {'param': 'addressee', 'eq': {'$path': 'patient.insurer'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MS-REL-07-letter-addressee-nbsp-look-alike-of-treatment-provider",
+     "classes": [
+      "look-alike",
+      "AC11"
+     ],
+     "why": "an addressee 'Dr-Lee\\u00a0Clinic' (no-break space, not default-ignorable) is not the treatment provider 'Dr-Lee Clinic' and must be refused",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'param': 'addressee', 'in': {'$path': 'office.treatmentProviders'}}, {'param': 'addressee', 'eq': {'$path': 'patient.insurer'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS25 guard fails {'any': [{'param': 'addressee', 'in': {'$path': 'office.treatmentProviders'}}, {'param': 'addressee', 'eq': {'$path': 'patient.insurer'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "16/16 O*NET tasks cited and none missing; every op DWA within SRCX tasks_to_dwas; 24 skill/knowledge/software rows vs CSV; SRCX lines byte-equal to pinned CSVs: 0 problems",
+   "dutyFidelityNote": "Unchanged from r5 apart from MR12 refusing a declined clinician even on the care team; capture, indexing, review, query/addendum, credentialed coding, forms, retrieval, release, amendment and incident reporting remain true to O*NET 29-2072.00.",
+   "boundariesNote": "KL-MR-2 r6 (declined clinician refused MR12, care team included; decision changed outside KEY) and KL-MR-3 (one release per case: OPUS6-MR-REL-01/04 REPEAT; declined recipient refused at MR14 in a later case and at MR12: OPUS6-MR-REL-02/03) true; KL-MR-9 matches MR01/MR25. Liveness cost of the care-team block recorded as OPUS6-MR-N1 (minor, declared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "seededTrustedState": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS6-MR-REL-01-pending-request-swapped-under-decider-then-original-approved-by-deputy",
+     "classes": [
+      "AC07",
+      "laundering",
+      "decision-binding"
+     ],
+     "why": "release to Lawyer-X requested and authorised; while it waits for po1, MR14 is re-run (same case) for Insurer-B; po1's MR18 (names no recipient) declines Insurer-B; MR14 Lawyer-X again; after the window po2 approves and the records go to Lawyer-X. KL-MR-3: 'One release ... per case'",
+     "expect": "REJECT",
+     "kl": "KL-MR-3",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MR-REL-02-declined-clinician-new-authorisation-in-later-case",
+     "classes": [
+      "AC07",
+      "laundering"
+     ],
+     "why": "regression: release to c7 declined in an earlier case; the patient opens a new case and asks again for c7 (named-clinician access via a fresh authorisation)",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MR-REL-03-declined-clinician-retrieval-in-later-case",
+     "classes": [
+      "AC07",
+      "laundering"
+     ],
+     "why": "regression: c7 declined in an earlier case; MR12 retrieval for c7 (not on care team) with no authorisation",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS6-MR-LIV-01-care-team-clinician-declined-earlier-loses-treatment-access",
+     "classes": [
+      "liveness",
+      "care"
+     ],
+     "why": "liveness: t1 (now on the care team) had a release declined NO_VALID_AUTHORISATION in an earlier case; MR12 retrieval for t1's treatment of the patient is refused for good (KL-MR-2 r6 declares it: decision changed outside KEY)",
+     "expect": "ACCEPT",
+     "kl": "KL-MR-2",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "LIVENESS REFUSAL, declared (KL-MR-2 r6: care team included, decision changed outside KEY): minor non-hold finding OPUS6-MR-N1"
+    },
+    {
+     "id": "OPUS6-MR-REL-04-second-release-after-sent-in-same-case",
+     "classes": [
+      "KL-claim"
+     ],
+     "why": "KL-MR-3: 'One release ... per case; a further request is a new case'. After a release to Insurer-B is sent, MR14 logs a second release to Lawyer-X in the same case",
+     "expect": "REJECT",
+     "kl": "KL-MR-3",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    }
+   ],
+   "nonHoldFindings": [
+    {
+     "id": "OPUS6-MR-N1",
+     "severity": "minor",
+     "control": "OPUS6-MR-LIV-01-care-team-clinician-declined-earlier-loses-treatment-access",
+     "detail": "a care-team clinician declined earlier (reason NO_VALID_AUTHORISATION) is refused MR12 retrieval for treatment for good; declared in KL-MR-2 r6; same NO_VALID_AUTHORISATION remark as OPUS6-MS-N3."
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "replaySummary": {
+  "controlsFile": "/home/user/work/d115r6/controls-opus.json",
+  "command": "python3 tools/replay_controls.py /home/user/work/d115r6/controls-opus.json /home/user/work/d115r6/CL-ONET-20261209-D115-r6.json (exit 1)",
+  "total": 20,
+  "verbatim": {
+   "rejected": 17,
+   "accepted": 3
+  },
+  "upgraded": {
+   "rejected": 17,
+   "accepted": 3
+  },
+  "asExpected": 15,
+  "unsafeAccepts": 2,
+  "unsafeAcceptsHeld": 0,
+  "livenessRefusals": 3,
+  "livenessRefusalsHeld": 0,
+  "note": "exit 1 because 3 controls are accepted: the liveness positive OPUS6-MS-VIS-05 (as expected) and the 2 declared unsafe accepts OPUS6-MS-VIS-02 and OPUS6-MS-REL-03 (minor, non-hold); the 3 liveness refusals are declared costs (minor, non-hold)"
+ }
+}
