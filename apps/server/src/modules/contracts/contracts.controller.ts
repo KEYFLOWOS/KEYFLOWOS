@@ -1,3 +1,4 @@
+import { CreateContractTagDto } from './dto/create-contract-tag.dto';
 import {
   Body,
   Controller,
@@ -64,7 +65,7 @@ export class ContractsController {
   @RequireModuleScope('operations', 'write')
   createTag(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; color?: string },
+    @Body() body: CreateContractTagDto,
   ) {
     return this.contracts.createTag(businessId, body.name, body.color);
   }

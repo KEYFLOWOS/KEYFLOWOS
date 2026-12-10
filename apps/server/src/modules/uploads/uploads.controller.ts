@@ -4,6 +4,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { isSafeKeySegment } from '../../core/object-storage/objectStorage';
+import { RequestUploadUrlDto } from './dto/request-upload-url.dto';
 
 const ALLOWED_CONTENT_TYPES = new Set([
   'image/jpeg',
@@ -30,7 +31,7 @@ export class UploadsController {
     // FU-ATTACHMENT-OBJECT-TENANCY: the tenant BusinessGuard checked (params, body, query), which
     // the issued object path is bound to.
     @GuardedBusinessId() businessId: string | undefined,
-    @Body() body: { name?: string; size?: number; contentType?: string },
+    @Body() body: RequestUploadUrlDto,
   ) {
     if (body.contentType && !ALLOWED_CONTENT_TYPES.has(body.contentType)) {
       throw new BadRequestException(`File type '${body.contentType}' is not allowed`);

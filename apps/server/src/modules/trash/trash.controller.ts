@@ -1,3 +1,4 @@
+import { BulkRestoreTrashDto } from './dto/bulk-restore-trash.dto';
 import {
   Body,
   Controller,
@@ -657,7 +658,7 @@ export class TrashController {
   async bulkRestore(
     @Param('businessId') businessId: string,
     @Param('model') model: string,
-    @Body() body: { ids?: unknown } | undefined,
+    @Body() body: BulkRestoreTrashDto | undefined,
     @Req() req?: ActorRequest,
   ) {
     if (!isTrashableModel(model)) {

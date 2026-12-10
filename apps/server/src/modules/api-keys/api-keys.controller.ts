@@ -3,6 +3,7 @@ import { ApiKeysService } from './api-keys.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { CreateApiKeyDto } from './dto/create-api-key.dto';
 
 /**
  * SWEEP-P0-SCOPES (browser sweep BUG-013): API keys are settings admin territory. Every route here
@@ -35,7 +36,7 @@ export class ApiKeysController {
   @RequireModuleScope('settings', 'admin')
   async create(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; scopes: string[] },
+    @Body() body: CreateApiKeyDto,
   ) {
     return this.apiKeysService.createKey(businessId, body.name, body.scopes ?? []);
   }

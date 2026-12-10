@@ -1,3 +1,4 @@
+import { StartCallTaskDto } from './dto/start-call-task.dto';
 import {
   Controller,
   Post,
@@ -225,7 +226,7 @@ export class CallTaskController {
   async createFromNextAction(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { callerId?: string; script?: string; autoGenerateScript?: boolean },
+    @Body() body: StartCallTaskDto,
     @Request() req: SessionRequest,
   ) {
     // The caller is the session member; a body callerId is ignored. The contact

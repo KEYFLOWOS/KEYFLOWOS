@@ -3,6 +3,7 @@ import { EducationService } from './education.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { UpdateEducationProgressDto } from './dto/update-education-progress.dto';
 
 @HiddenModuleWrites('community', 'content')
 @Controller()
@@ -38,7 +39,7 @@ export class EducationController {
   updateProgress(
     @Param('businessId') businessId: string,
     @Param('courseId') courseId: string,
-    @Body() body: { lessonId: string; completed: boolean },
+    @Body() body: UpdateEducationProgressDto,
   ) {
     return this.education.updateProgress(businessId, courseId, body.lessonId, body.completed);
   }
