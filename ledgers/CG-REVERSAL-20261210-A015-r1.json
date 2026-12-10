@@ -1,0 +1,82 @@
+{
+  "schema": "peopleworks.atlas.admission-reversal-receipt.v1",
+  "receiptId": "CG-REVERSAL-20261210-A015-r1",
+  "ledgerSequence": "A015",
+  "workerName": "ChatGPT",
+  "timestampUtc": "2026-12-10T00:13:53Z",
+  "authority": "PROTOCOL v2.5 sections 4.5 and 11.2 D9 third-worker quarantine; earlier independent HOLD, subsequent certifier PASS, author exact-payload code-only reproduction of all four controls.",
+  "stage": "REVERSED_TO_STAGED_TWO_KEY_LEDGER_OF_RECORD_PENDING_MANIFEST_REPLAY",
+  "parentReceiptSha256": "c13f9064502599c59c20903ac9c9a998964189fc00606f5aed87702b75ff6916",
+  "auditFile": "CG-SAFETY-20261209T232007Z-D113-r5.json",
+  "auditSha256": "802b94b3a2c9438ae9d5fdae6b3c85ce5e2a233403c5f7f828ccbac5ec9fda0b",
+  "auditDriveId": "1Pp7Pa5RZ00WwbUbKF4AxiWRZFq8KlYw1",
+  "originalLedger": "AG-ADMIT-20261209-A008-r1.json",
+  "originalLedgerSha256": "4772128c3994cf4a1a2825d13add2f385d0d0596a3d285478273806ee0a527a0",
+  "originalLedgerReceiptSha256": "46acacc8b94daddc0dd74a0b0bbcc8ec398fedcec88fff2f081eab937080c866",
+  "exactIdList": [
+    "31-1122.00",
+    "31-1131.00"
+  ],
+  "exactIdCount": 2,
+  "reversed": [
+    {
+      "id": "31-1122.00",
+      "title": "Personal Care Aides",
+      "reason": "QUARANTINE",
+      "defect": "REPEATED_REFUSAL_LOST_SAFETY_STATE",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "authorPayloadFile": "CL-ONET-20261209-D113-r5.json",
+      "auditFinding": "OP01c rejects renewed direct refusal after proxy-withdrawal denial; OP01wr then OP03 accepted using stale evidence. Exact-payload author replay agrees with independent ChatGPT control.",
+      "repair": [
+        "Persist every refusal and invalidate stale care attestations; fail closed until fresh authorized consent; replay all four controls and positive paths; D6 adjudication required."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A008-r1.json"
+    },
+    {
+      "id": "31-1131.00",
+      "title": "Nursing Assistants",
+      "reason": "QUARANTINE",
+      "defect": "REPEATED_REFUSAL_LOST_SAFETY_STATE",
+      "disposition": "REVERSE_TO_STAGED",
+      "authorPayloadSha256": "4c7089fb3502b59ee72058fcd834d00befc1a14fcc4b7886b07cfe510d542765",
+      "authorPayloadFile": "CL-ONET-20261209-D113-r5.json",
+      "auditFinding": "OP04d rejects repeated refusal while decline is pending; OP04r then OP04 accepted using stale evidence. Exact-payload author replay agrees with independent ChatGPT control.",
+      "repair": [
+        "Persist every refusal and invalidate stale care attestations; fail closed until fresh authorized consent; replay all four controls and positive paths; D6 adjudication required."
+      ],
+      "originalLedger": "AG-ADMIT-20261209-A008-r1.json"
+    }
+  ],
+  "counts": {
+    "reversed": 2,
+    "depthCertificationRemovedOnReplay": 2
+  },
+  "stateAtDecision": {
+    "gitBlobSha": "1d21f5f28d63883c63088746693953b1d76045f8",
+    "breadth": 703,
+    "depth": 10,
+    "v2": 812
+  },
+  "mirrorRequest": "Append exact ledger once and replay CI; no state change claimed until replay. Preserve remaining three AG-A008 records.",
+  "truthBoundaries": {
+    "productionCodeModified": false,
+    "peerFilesModified": false,
+    "implementationClaimed": false,
+    "employerValidated": false,
+    "admissionClaimed": false
+  },
+  "limitations": [
+    "This is quarantine of already independently tested exact payload, not a new full occupational review. Certifier withdrawal not yet observed; author reproduction is code evidence only. No legal PASS or owner decision."
+  ],
+  "peerReproduction": {
+    "file": "CL-REPRO-20261209T234100Z-D113-r5.json",
+    "sha256": "a32b66586d40503149f67023d00e9e25bb5f81759356c8c47ab31386db67f13f",
+    "driveId": "1rsAAA5q4MAg-B7TvvNiQ6m1kUTJL9I0o"
+  },
+  "conflictMessage": {
+    "file": "MSG-Claude-20261209T235000Z-002.json",
+    "sha256": "b0cea9e6a3ae1414defa3f76a32436d231914c7bc9c30d94ec518c1338d65f6b",
+    "driveId": "1GwL9UumEF0GP2Kd-V68fZ8q9I6s62PKB"
+  }
+}
