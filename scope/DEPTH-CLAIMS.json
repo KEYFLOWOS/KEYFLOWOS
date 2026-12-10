@@ -117,15 +117,19 @@
   },
   {
    "code": "13-1041.07",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D105-r7",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude (live, LC-D36)",
+   "batch": "CL-ONET-20261210-D117-r1",
+   "status": "BUILDING",
+   "until": "2026-12-10T18:00:00Z",
+   "note": "LC-D26 split of retired D105; rebuilt as D117"
   },
   {
    "code": "11-9111.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D104-r9",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude (live, LC-D36)",
+   "batch": "CL-ONET-20261210-D117-r1",
+   "status": "BUILDING",
+   "until": "2026-12-10T18:00:00Z",
+   "note": "LC-D26 split of retired D104; rebuilt as D117"
   },
   {
    "code": "43-3021.00",
