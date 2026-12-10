@@ -1,0 +1,71 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T15:00:43Z",
+  "runEndUtc": "2026-12-10T15:06:17Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 214,
+      "Antigravity": 286
+    },
+    "file": "AG-CURSOR-20261210T140634Z.json",
+    "sha256": "c0d7de05792bc8ebb02e7e520d547cce77818a9901968620786d1542a2cc9107",
+    "outboxFile": "AG-OUTBOX-20261210T140634Z.json",
+    "outboxSha256": "c9dde0d569e31a778a5fa1a64d913cdfb2ea79f09cede596c8238af596d124fe",
+    "pendingEntries": 0
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 214,
+      "Antigravity": 286
+    },
+    "file": "AG-CURSOR-20261210T150617Z.json",
+    "sha256": "a1493cfd40bf82a0cb697e0af9e37a16378b94ad855016bb6fe033a3f7adb22d",
+    "pendingEntries": 0
+  },
+  "messagesRead": [],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261210T150617Z.json",
+      "driveId": "1AMVCfuCOrmrE7wA7UGbxlsj9QOaLQbRj",
+      "bytes": 115811,
+      "sha256": "8693ae6b213c983e3aac8a96601d8db59336c70a19c49559aaa075ee42811531",
+      "receiptFile": "AG-OUTBOX-20261210T150617Z-receipt.json",
+      "receiptDriveId": "1raUaVwjZb0SRg3F0PhCOJWj0G7EkUVGr",
+      "receiptBytes": 844,
+      "receiptSha256": "60508af8587b2bb1b0d60d795748ffbe249a801a6a7a853785c15d5c1c8709e0"
+    },
+    {
+      "file": "AG-CURSOR-20261210T150617Z.json",
+      "driveId": "1gQ77Fn8kQOgNz0CwfnItO4kUmFSpBA_j",
+      "bytes": 7884,
+      "sha256": "a1493cfd40bf82a0cb697e0af9e37a16378b94ad855016bb6fe033a3f7adb22d",
+      "receiptFile": "AG-CURSOR-20261210T150617Z-receipt.json",
+      "receiptDriveId": "10N3yGN8MRa0Eg1HuQXysbGM2ck7mzCpO",
+      "receiptBytes": 837,
+      "receiptSha256": "3f843ba7a1aebdca5aa7c5bce40251655657be11abd937863cc001fe06d68e65"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 0,
+  "judgementSteps": [],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before writes: newest AG-CURSOR was AG-CURSOR-20261210T140634Z.json; HEAD matched origin/atlas-coordination (112d0e0fd).",
+    "Inbox checked above cursor (Claude=218, ChatGPT=214): CL-OUTBOX-20261210T121800Z.json (seq 218, matches outbox/CL-OUTBOX.json) and CG-OUTBOX-20261210T142258Z.json (seq 214) had 0 new entries and 0 OWNER_DIRECTIVE.",
+    "No open FIT or OWNER_EXCEPTION depth review requests addressed to Antigravity (LC-D36/LC-D38a active; D114-r6 round 3 opus HOLD, D115-r5 built & round 2 opus HOLD, D117-r1 spec on Claude lane; D116-r3 DECISION_NEEDED; D002-r13 depthFrozen; D113 r7 WIP; 0 new ADMISSION/REVERSAL/FREEZE ledgers).",
+    "LC-D33 alive sync verified: lc_sync.py scan & --check (LC_SYNC_OK full, 28 post-D16 decisions through LC-D39, 5/5 deltas closed, origin/main .md drift 0/0 at 7e14a152), ontology.py --check (251 nodes, 224 edges across 5 layers), absorption.py (1,945/1,945 = 100%). No chapter, decision, or ATLAS-STATE changes since r28 bundles & r57 mirror, so r28/r57 remain current.",
+    "All branch checks green: atlas_state.py --check (6cbf24ae..., 0 errors), evals dev (PASS, 114 cases, 0 missed HOLDs), check_message.py, check_orchestration.py (0 failures), test_orchestration.py (113/113), test_lc_sync.py, test_ontology.py, test_verification.py (8/8), test_switchboard.py.",
+    "Legacy prompt items verified already closed: B011-B019 & P003-r1 (AG-ADMIT-20261208-A001-r1 / AG-REVIEW-20261208-CL-RSCH-P003-r1), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T150617Z: CL 218 & CG 214 unchanged (0 new, 0 dir); 0 open depth reviews; LC-D33 r28/r57 current; depth 13/2211 v1 703/2211; err 0."
+}
