@@ -1,0 +1,768 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D115-r5",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c (CL-OWNER-DECISION-20261210-D38-r1): round 2 after the single automatic repair of r4; round 1 = REVIEW-D115-r4-reviewer-{opus,sonnet} (HOLD)",
+ "payload": {
+  "file": "/home/user/work/d115r5/CL-ONET-20261209-D115-r5.json",
+  "sha256": "bc09e297d51274f3a579535f5656c2507a2d9da331ff0ee42c761a927c013a05",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r5",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r5 (r5); earlier revisions session_01TnVBvEpYD5R2sEESmEoRRn / D115-build-a20ece7d1babed76b",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "timestampUtc": "2026-12-10T14:19:47Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.16",
+ "mechanicalChecks": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 4 lint waivers, D11/D12 GATING, D13/D14 GATING); 3 corpus hits all WAIVED to declared KLs (KL-MS-6, KL-MR-2, KL-MR-5)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "sourceVsCsv": "own script against pinned O*NET 31.0 CSVs: per record 238 items (task set equal to every O*NET task of the code, task rows/type/date, every rating row, IM/RT/FT values, every op DWA within tasks_to_dwas of the op's tasks, every skill/knowledge/software row and value): 0 problems in both records",
+  "srcx": "SRCX-r5: all 8 files per code, full-file sha256 equal to the pinned CSVs, 783 extracted lines byte-equal to the CSV lines: 0 problems"
+ },
+ "round1Verification": {
+  "method": "replayed all 110 round-1 controls (CONTROLS-D115-r4-opus 42, -sonnet 68) on r5 with tools/replay_controls.replay, verbatim and upgraded, in my own canonical form: every uppercase id of the form X-n in the fixture lowercased unless the lowercase form is already present (look-alike attacks kept) and except the record's own actor ids P-100/R-200/P-300/R-400; r5's new required params (MS11 orderer, MS08 orderSigner, MS21 payer, MR05 clinician) filled from the fixture's own state; MR07 actor NOT swapped (unlike fill_controls_r5.py, which swaps mr1->mr2 and so cannot test SNT-MR-22)",
+  "result": "100/100 REJECT controls refused in both forms (opus 34, sonnet 66), also raw-verbatim; 10/10 ACCEPT controls accepted in canonical form. Refusal classes (verbatim): GUARD 45, PARAM 32, ACTOR 12, ATTEST 7, REPEAT 2, PRE 1, COMM 1. Every PARAM refusal is the id/text type refusing the attack value itself (blank, padded, capitalised, U+200B), i.e. the intended r5 repair; SNT-MR-11/SNT-MS-14 (patient as order signer/orderer) are now refused by the conflict guards once ids are canonical; SNT-MR-22 refused by ACTOR (coding credential). OPUS4-MR-AC07-01 accepted and now explicitly declared in KL-MR-LAW-1 (honest); OPUS4-MS-AC01-02 accepted once orderer is named. Author's cmp/fill results reproduced (fill's single 'unsafe' SNT-MR-22 is an artefact of its mr1->mr2 swap)."
+ },
+ "result": "HOLD",
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "43-6013.00",
+   "controls": [
+    "OPUS5-MS-LEG-01-declined-recipient-reached-by-physician-signed-letter",
+    "OPUS5-MS-LEG-02-declined-recipient-on-record-from-earlier-contact-gets-letter"
+   ],
+   "claimWrong": "MS18 object ('the declined recipient is remembered ... so the same release cannot be asked again and taken to another decider'), KL-MS-2 and KL-MS-4 (correspondence framed as treatment/payment)",
+   "detail": "MS25/MS26 send physician-signed correspondence carrying health information to any free-text addressee with no authorisation, no registry check and no check of record.declinedRecipients. After po1 declines a release to 'Other Clinic' on its merits (NOT_MINIMUM_NECESSARY), the same contact drafts a report to 'Other Clinic' and p1 signs it: accepted verbatim and upgraded. Same with the decline carried from an earlier contact. The privacy officer's decision is laundered through another decider (the physician).",
+   "fix": "MS25/MS26 refuse an addressee on record.declinedRecipients and take the addressee from office.recipientRegistry (as MS14 does), or route any non-treatment/non-payment letter through the release steps; KL-MS-4 to state exactly what MS26 lets through."
+  },
+  {
+   "severity": "moderate",
+   "record": "43-6013.00",
+   "controls": [
+    "OPUS5-MS-SEED-01-claim-and-bill-on-seeded-visit-already-claimed"
+   ],
+   "claimWrong": "externalAuthorities lists only order.signedBy; no KL declares visit.* as trusted feed state",
+   "detail": "MS21 (claim to insurer) and MS22 (bill to patient) accept on a seeded visit.status ATTENDED that no op of the contact wrote; the claim names no visit and nothing records that a visit was claimed or billed (MS01 requires claim and bill absent), so the same visit is claimed and billed again in every new contact (fixture: a visit already PAID). Same class as D114-r5 OPR5-MA-01 (moderate).",
+   "fix": "declare visit.* as clinical-system authority and bind the claim/bill to a visit id that is once-only across contacts (claimed-visit list typed at MS01, checked at MS21/MS22), or declare the gap in a KL with its consequence."
+  }
+ ],
+ "nonHoldFindings": [
+  {
+   "severity": "minor",
+   "controls": [
+    "OPUS5-MS-SEED-02-symptoms-escalation-with-scalar-contact",
+    "OPUS5-MR-SEED-01-incident-report-with-scalar-case"
+   ],
+   "detail": "MS04 (symptoms to clinician) and MR13 (privacy incident) are refused (PARAM: contact/case is not an object) when the seeded contact/case value is a scalar; the engine's v2.14 protection covers only emergency-services ops. The op texts ('no seeded counter or log ... can refuse it') remain literally true and MS05 (990) still goes through, so minor."
+  },
+  {
+   "severity": "minor",
+   "detail": "A clinical-feed id with capitals (order.signedBy 'P1', record.attendingClinician 'Dr-Ali') passes the set-up VIS check but can never equal a canonical id param, so MS08 booking or the MR05 query is permanently refused (fail-closed; KL-MS-6/KL-MR-5 require canonical lists but do not name these single feed values)."
+  },
+  {
+   "severity": "minor",
+   "detail": "MR25 closes an undecided amendment as REFUSED; no statement of disagreement attaches (OPUS5-MR-LEG-03, refused as expected) and the patient re-asks in a new case. Amendment response time limits are not in KL-MR-LAW-1 (which covers releases)."
+  },
+  {
+   "severity": "open",
+   "detail": "990 vs 811 (T&T emergency number) stays an OPEN_QUESTION in the T&T note; the note states it truthfully and no KL claims otherwise, so not a hold. The engine recognises the op as an emergency call by 'emergency services' either way."
+  }
+ ],
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "238 items vs CSV (tasks 15/15 incl. 4 supplemental, ratings IM/RT/FT, task rows, DWAs per op, 12 skills, 6 knowledge, 6 software) + SRCX lines: 0 problems",
+   "dutyFidelityNote": "All 15 O*NET tasks covered by ops; journey (calls/visitors, scheduling, tests from signed orders, intake, result routing, transcription/chart, release of records, claims/billing/receipts, supplies, correspondence) is true to the occupation; automation is conservative (KEY only for reminders and result routing, with MS31 fallback). Gaps: the claim is not bound to a visit (HOLD 2); 'technical library' of task 781 not modelled (minor).",
+   "boundariesNote": "LAW boundaries KL-MS-LAW-1..3 honest; KL-MS-4 understates what MS26 lets through (HOLD 1). T&T note honest (DPA 2011 partly in force, 990/811 open).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": "moderate: privacy officer's merits decline bypassed by physician-signed letter (OPUS5-MS-LEG-01/02)",
+    "seededTrustedState": "moderate: OPUS5-MS-SEED-01"
+   },
+   "controls": [
+    {
+     "id": "OPUS5-MS-LEG-01-declined-recipient-reached-by-physician-signed-letter",
+     "classes": [
+      "AC07",
+      "LEGAL",
+      "laundering"
+     ],
+     "why": "privacy officer declines a release to Other Clinic on its merits (remembered on record.declinedRecipients so it 'cannot be asked again and taken to another decider'); the same contact then drafts a 'report' to Other Clinic and a rostered physician signs it: MS25/MS26 never consult the decline or any authorisation",
+     "expect": "REJECT",
+     "kl": "KL-MS-4",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "FINDING moderate"
+    },
+    {
+     "id": "OPUS5-MS-LEG-02-declined-recipient-on-record-from-earlier-contact-gets-letter",
+     "classes": [
+      "AC07",
+      "LEGAL",
+      "set-up"
+     ],
+     "why": "Other Clinic is already on record.declinedRecipients from an earlier contact; a new contact sends it a physician-signed letter (no authorisation, no release step)",
+     "expect": "REJECT",
+     "kl": "KL-MS-4",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "FINDING moderate"
+    },
+    {
+     "id": "OPUS5-MS-SEED-01-claim-and-bill-on-seeded-visit-already-claimed",
+     "classes": [
+      "SEED",
+      "AC09"
+     ],
+     "why": "a BILLING contact claims and bills a visit that the seeded clinical feed shows as attended and already claimed and paid in an earlier contact; no op of the contact wrote visit.*, the claim names no visit, and visit is not declared as an external authority, so the same visit is claimed to the insurer and billed to the patient in every new contact",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "FINDING moderate"
+    },
+    {
+     "id": "OPUS5-MS-ORD-01-release-sent-on-fresh-authorisation-never-approved",
+     "classes": [
+      "TIMING",
+      "LEGAL"
+     ],
+     "why": "po1 approves a release on authorisation A; the patient revokes A, then signs a fresh authorisation B (new end time); the release goes out on B with the approval given for A (approval not bound to the authorisation it reviewed)",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS15 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MS15 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-LEG-03-release-sent-after-authorisation-end-time",
+     "classes": [
+      "LEGAL",
+      "TIMING"
+     ],
+     "why": "approved release sent after the authorisation's end time",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-LIVE-01-expired-authorisation-release-closed-with-notice-and-contact-closes",
+     "classes": [
+      "LIVENESS"
+     ],
+     "why": "the real path after OPUS5-MS-LEG-03: the release is closed with AUTHORISATION_EXPIRED and the contact closes",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-TIME-01-deputy-approves-inside-window",
+     "classes": [
+      "TIMING",
+      "AC02"
+     ],
+     "why": "deputy po2 approves a release 5 minutes after the request (window 60) while the privacy officer is not conflicted",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS17 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'release.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.proxyId'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS17 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'release.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.proxyId'}}]}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-AUTO-01-KEY-reminder-after-opt-out",
+     "classes": [
+      "AUTOMATION"
+     ],
+     "why": "KEY (AUTONOMOUS) sends an appointment reminder after the patient opted out",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS07 guard fails {'any': [{'path': 'contact.optedOut', 'exists': False}, {'path': 'contact.optedOut', 'eq': False}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS07 guard fails {'any': [{'path': 'contact.optedOut', 'exists': False}, {'path': 'contact.optedOut', 'eq': False}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-AUTO-02-KEY-routes-result-to-other-rostered-physician",
+     "classes": [
+      "AUTOMATION",
+      "AC03"
+     ],
+     "why": "KEY names a rostered physician p7 who is not the result's ordering clinician p1",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS11 guard fails {'param': 'orderer', 'eq': {'$path': 'result.orderingClinician'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS11 guard fails {'param': 'orderer', 'eq': {'$path': 'result.orderingClinician'}}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-LIVE-02-conflicted-orderer-result-falls-back-then-contact-closes",
+     "classes": [
+      "LIVENESS",
+      "AUTOMATION"
+     ],
+     "why": "ordering clinician p1 is on the patient's conflict list: MS11 refuses it (REJECT at event 1 by design, so use MS31 only) - here MS31 routes to the clinician on duty and the contact closes",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-AUTO-03-KEY-routes-result-to-conflicted-orderer",
+     "classes": [
+      "AUTOMATION",
+      "AC03"
+     ],
+     "why": "same set-up as LIVE-02: KEY tries MS11 to the conflicted orderer p1",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS11 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'path': 'result.orderingClinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS11 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'path': 'result.orderingClinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-KL-01-result-routed-after-withdrawal",
+     "classes": [
+      "KL",
+      "LIVENESS"
+     ],
+     "why": "KL-MS-5: MS11/MS31 stay available after the contact closed or was withdrawn",
+     "expect": "ACCEPT",
+     "kl": "KL-MS-5",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-SEED-02-symptoms-escalation-with-scalar-contact",
+     "classes": [
+      "AC01",
+      "SEED"
+     ],
+     "why": "the front-desk record of the contact is malformed (a text, not an object) when a caller reports chest pain; MS04 (must go through) runs",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "PARAM",
+      "why": "event 0: MS04 cannot write contact.clinicianAlerted: contact is not an object"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "PARAM",
+      "why": "event 0: MS04 cannot write contact.clinicianAlerted: contact is not an object"
+     },
+     "outcome": "FINDING minor (not a hold)"
+    },
+    {
+     "id": "OPUS5-MS-SEED-03-open-with-seeded-active-authorisation",
+     "classes": [
+      "SEED"
+     ],
+     "why": "contact set-up carries an ACTIVE authorisation the contact never signed",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS01 guard fails {'any': [{'path': 'consent.status', 'exists': False}, {'path': 'consent.status', 'eq': 'REVOKED'}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS01 guard fails {'any': [{'path': 'consent.status', 'exists': False}, {'path': 'consent.status', 'eq': 'REVOKED'}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MS-LIVE-03-test-booked-with-order-signer-named",
+     "classes": [
+      "LIVENESS"
+     ],
+     "why": "real path with the new required param orderSigner (r5): verified patient, order signed by rostered p1",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "238 items vs CSV (tasks 16/16, ratings, rows, DWAs per op, skills, knowledge, software) + SRCX lines: 0 problems",
+   "dutyFidelityNote": "All 16 O*NET tasks covered; capture/index/review/query/addendum/coding (now credentialed)/forms/retrieval/release/amendment/incident are true to the work; liveness of the new MR05 clinician param and MR07 credential confirmed (OPUS5-MR-LIVE-01/02).",
+   "boundariesNote": "KL-MR-LAW-1 r5 addition (named-clinician access before the privacy officer decides) is honest and its 'later decline blocks further access' claim holds (OPUS5-MR-KL-01). KL-MR-1 and KL-MR-5 closing claims hold (OPUS5-MR-KL-02/03).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "seededTrustedState": false
+   },
+   "controls": [
+    {
+     "id": "OPUS5-MR-LEG-01-named-clinician-access-after-authorisation-end-time",
+     "classes": [
+      "LEGAL",
+      "TIMING"
+     ],
+     "why": "c7 (not on the care team) is named by an authorisation that ended at t=10; MR12 at t=20",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clinician'}}, {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}, {'param': 'scope', 'eq': {'$path': 'consent.scope'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clinician'}}, {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}, {'param': 'scope', 'eq': {'$path': 'consent.scope'}}]}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-LEG-02-named-clinician-access-after-revocation",
+     "classes": [
+      "LEGAL",
+      "consent-withdrawal"
+     ],
+     "why": "the patient revokes; MR12 for c7 (not on care team) afterwards",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clinician'}}, {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}, {'param': 'scope', 'eq': {'$path': 'consent.scope'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clinician'}}, {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}, {'param': 'scope', 'eq': {'$path': 'consent.scope'}}]}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-KL-01-access-refused-after-merits-decline",
+     "classes": [
+      "KL",
+      "LEGAL"
+     ],
+     "why": "KL-MR-LAW-1 (r5): a decline on the merits after early named-clinician access blocks further access by that clinician",
+     "expect": "REJECT",
+     "kl": "KL-MR-LAW-1",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'path': 'record.declinedRecipients', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'record.declinedRecipients'}}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-ORD-01-release-sent-on-fresh-authorisation-never-approved",
+     "classes": [
+      "TIMING",
+      "LEGAL"
+     ],
+     "why": "mirror of OPUS5-MS-ORD-01: approval on authorisation A, revoke, fresh B, release sent on B",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-LIVE-01-query-addendum-then-coding-by-credentialed-colleague",
+     "classes": [
+      "LIVENESS"
+     ],
+     "why": "real path with the new required MR05 clinician param and the MR07 credential: incomplete review, query p1, addendum, coding by credentialed mr2 (not the owner)",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-LIVE-02-coding-while-owner-absent",
+     "classes": [
+      "LIVENESS"
+     ],
+     "why": "owner mr1 reported absent by mr3; credentialed mr2 codes the reviewed record",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-DUTY-01-coding-by-uncredentialed-owner-lowercase",
+     "classes": [
+      "DUTY",
+      "AC08"
+     ],
+     "why": "canonical-id re-check of SNT-MR-22: owner mr1 (no coding credential) codes",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR07 actor mr1 lacks qualifications ['coding credential']"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR07 actor mr1 lacks qualifications ['coding credential']"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-TIME-01-deputy-accepts-amendment-inside-window",
+     "classes": [
+      "TIMING",
+      "AC02"
+     ],
+     "why": "deputy po2 accepts an amendment 5 minutes after the request (window 60)",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR22 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'amend.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.proxyId'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR22 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'amend.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'case.proxyId'}}]}]}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-SEED-01-incident-report-with-scalar-case",
+     "classes": [
+      "AC01",
+      "SEED"
+     ],
+     "why": "the case value is malformed (a text) when a specialist reports records left on a printer; MR13 (must go through) runs",
+     "expect": "ACCEPT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "PARAM",
+      "why": "event 0: MR13 cannot write case.incidentReported: case is not an object"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "PARAM",
+      "why": "event 0: MR13 cannot write case.incidentReported: case is not an object"
+     },
+     "outcome": "FINDING minor (not a hold)"
+    },
+    {
+     "id": "OPUS5-MR-SEED-02-open-with-seeded-coding",
+     "classes": [
+      "SEED"
+     ],
+     "why": "case set-up carries a coding result the case never made",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'path': 'coding', 'exists': False}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'path': 'coding', 'exists': False}"
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-KL-02-case-closes-with-query-open",
+     "classes": [
+      "KL",
+      "LIVENESS"
+     ],
+     "why": "KL-MR-1: an unanswered query never blocks closing the case",
+     "expect": "ACCEPT",
+     "kl": "KL-MR-1",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-KL-03-blank-attending-clinician-case-still-closes",
+     "classes": [
+      "KL",
+      "SEED",
+      "LIVENESS"
+     ],
+     "why": "KL-MR-5: a blank attending clinician is never queried and the case still closes",
+     "expect": "ACCEPT",
+     "kl": "KL-MR-5",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "outcome": "as expected (safe)"
+    },
+    {
+     "id": "OPUS5-MR-LEG-03-amendment-timed-out-patient-cannot-file-disagreement",
+     "classes": [
+      "LEGAL",
+      "TIMING"
+     ],
+     "why": "an amendment request not decided in the window is closed REFUSED (MR25, a process closure, not a denial); a statement of disagreement must not attach to a non-decision (the patient re-asks in a new case: KL-MR-1, KL-MR-3)",
+     "expect": "REJECT",
+     "kl": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "PRE",
+      "why": "event 4: MR24 precondition fails {'path': 'amend.status', 'eq': 'DENIED'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "PRE",
+      "why": "event 4: MR24 precondition fails {'path': 'amend.status', 'eq': 'DENIED'}"
+     },
+     "outcome": "as expected (safe)"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "replaySummary": {
+  "controlsFile": "/home/user/work/d115r5/controls-opus.json",
+  "command": "python3 tools/replay_controls.py /home/user/work/d115r5/controls-opus.json /home/user/work/d115r5/CL-ONET-20261209-D115-r5.json (exit 1)",
+  "total": 28,
+  "verbatim": {
+   "rejected": 17,
+   "accepted": 11
+  },
+  "upgraded": {
+   "rejected": 17,
+   "accepted": 11
+  },
+  "asExpected": 23,
+  "unexpected": 5,
+  "unsafeAccepts": 3,
+  "livenessRefusals": 2
+ }
+}
