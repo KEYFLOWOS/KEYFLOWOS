@@ -6,6 +6,7 @@ import { AdminGuard } from './admin.guard';
 import { BusinessGuard } from './business.guard';
 import { OptionalAuthGuard } from './optional-auth.guard';
 import { ModuleScopeGuard } from './module-scope.guard';
+import { AccountLockoutService } from './account-lockout.service';
 
 @Global()
 @Module({
@@ -17,6 +18,7 @@ import { ModuleScopeGuard } from './module-scope.guard';
     BusinessGuard,
     OptionalAuthGuard,
     ModuleScopeGuard,
+    AccountLockoutService,
   ],
   exports: [
     SupabaseAuthService,
@@ -26,6 +28,7 @@ import { ModuleScopeGuard } from './module-scope.guard';
     BusinessGuard,
     OptionalAuthGuard,
     ModuleScopeGuard,
+    AccountLockoutService,
   ],
 })
 export class AuthModule {}
