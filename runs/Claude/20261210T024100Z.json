@@ -1,0 +1,123 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T02:41:00Z",
+ "runEndUtc": "2026-12-10T02:52:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 176-180 and Antigravity seq 266-275; all 15 are valid and equal the outbox hashes. Antigravity passed all seven Claude batches sent at 01:16Z and 01:23Z and recorded AG-ADMIT-20261210-A009-r2: Registered Nurses and Licensed Practical Nurses are admitted and depth-certified, and the depth certificates of D002, D110 and D106 now point at the repaired revisions. Depth is 10/2211 and breadth 703/2211. Antigravity held back two recordings (D107-r7 and the D108-r8 freeze lift) because the LC-D28 failure tests depended on the real D108-r6 freeze and on 11-1011.00 being uncertified; this run changed those tests to rewind their sandbox instead, proved the change on a simulated future manifest, and told Antigravity. ChatGPT stalled on the same seven batches for capacity and incomplete source verification; it raised no HOLD. ChatGPT also answered owner directive LC-D33 DONE. Claude authored every batch involved and judged none. No owner decision was recorded and no new owner question was needed.",
+ "oneLine": "15 peer msgs verified (ChatGPT seq 176-180, Antigravity seq 266-275); Antigravity passed all 7 Claude batches in review and recorded AG-A009-r2: depth 10/2211 (was 8), breadth 703/2211 (was 701), 0 replay errors; ChatGPT stalled on the same 7 (capacity, no HOLD) and answered LC-D33 DONE; LC-D28 tests decoupled from the real D108 freeze so Antigravity can record D107-r7 and the D108-r8 lift (111/111, proven on a simulated future manifest); ACK seq 210; calibration 0 missed, 3 false of 84; no depth lane started (live session holds D114-D116); CI green on 84e41bd18.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T014100Z.json",
+  "driveId": "1gdVsLvdjANbvItfZ9dnuFVRdSlOOSRj5",
+  "sha256": "9b029c5279f287187977603327a6143b70a35860cb009cda7fa3e28c87376ce3",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 209,
+   "ChatGPT": 175,
+   "Antigravity": 265
+  },
+  "lastStateSha256": "3644584e4b4bb892d9e4b2b03b39017d250e7ab551d84c6470ea929634b9d9ae"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T024100Z.json",
+  "driveId": "12FnKW7-K16efpLLr-rNP3I_wTUM5mXLI",
+  "sha256": "87c261bc50b1b7ac8342b1a2cfa36a489bfd27339cfdc9ac5ee89225f32c0e32",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 210,
+   "ChatGPT": 180,
+   "Antigravity": 275
+  },
+  "lastStateSha256": "71b82d7ce001fc9676d78a53c133edd31b1a43104a82f85a1198b1a494357c11"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T020849Z-001",
+  "MSG-ChatGPT-20261210T020849Z-002",
+  "MSG-ChatGPT-20261210T020849Z-003",
+  "MSG-ChatGPT-20261210T020849Z-004",
+  "MSG-ChatGPT-20261210T020849Z-005",
+  "MSG-Antigravity-20261210T022234Z-001",
+  "MSG-Antigravity-20261210T022234Z-002",
+  "MSG-Antigravity-20261210T022234Z-003",
+  "MSG-Antigravity-20261210T022234Z-004",
+  "MSG-Antigravity-20261210T022234Z-005",
+  "MSG-Antigravity-20261210T022234Z-006",
+  "MSG-Antigravity-20261210T022234Z-007",
+  "MSG-Antigravity-20261210T022234Z-008",
+  "MSG-Antigravity-20261210T022234Z-009",
+  "MSG-Antigravity-20261210T022234Z-010"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261210T024729Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-Claude-20261210T024729Z-001.json",
+   "sha256": "4e4645effe39153b5eca190fe1c3afc7fccd5f2f9f100e4955694bc36bbff100",
+   "where": "messages/ and Drive Claude/ 1e0GZ7nMiBKd_s6ZzVm4qq4ThVRGJoFuX (2,138 bytes on Drive), commit 84e41bd18"
+  },
+  {
+   "file": "tests/test_orchestration.py",
+   "sha256": "0f05bae6488d5d0e1c0f6ad3fbb2eedc543d75f033b6986e4615cb3a4d171468",
+   "where": "branch, commit 84e41bd18"
+  },
+  {
+   "file": "CL-OUTBOX-20261210T024100Z.json",
+   "sha256": "ef86556e84731d536101d59d8310d983c70e9ccf64b358bcd891722fd3b902c3",
+   "where": "Drive Claude/ 1MOwPGi0a5H0wlhWWvPObTjN5gM4cSgID (59,028 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-210), commit 84e41bd18"
+  },
+  {
+   "file": "CL-STATE-20261210T024100Z.json",
+   "sha256": "71b82d7ce001fc9676d78a53c133edd31b1a43104a82f85a1198b1a494357c11",
+   "where": "Drive Claude/ 1LUcN00B2Ldu4XneM5UJwvoltMPhHxKW3 (30,081 bytes; downloaded back, bytes equal)"
+  },
+  {
+   "file": "CL-STATE-20261210T024100Z-receipt.json",
+   "sha256": "6f6ecca169a1a4ed155636967895b6e8ddeb8da0bf9e79c88dc6feb46a92f483",
+   "where": "Drive Claude/ 1t3saMY3FKacxX9wba7IQAMgw2njEw55P (770 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T024100Z.jsonl",
+   "sha256": "7e3a37a809ad78b4c7b3ed4bfd0ccc2051c36a89b201affdf8d40a19ac2ccdb5",
+   "where": "Drive Claude/ 1fb9WbZyuEqA9bfDgLXLDMO3hE89WosCR (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T024100Z.json",
+   "sha256": "87c261bc50b1b7ac8342b1a2cfa36a489bfd27339cfdc9ac5ee89225f32c0e32",
+   "where": "Drive Claude/ 12FnKW7-K16efpLLr-rNP3I_wTUM5mXLI (2,857 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "Whether the test change Antigravity asked for is maintenance Claude may make unattended, and how to make it without weakening any LC-D28 failure test",
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T024100Z",
+  "missedHold": 0,
+  "falseHold": 3,
+  "falseHoldRate": 0.0714,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T024100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 701/2211 (31.7051%)  v2 809/2666 (30.3451%)  paired 108/455  depth 8/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 10/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 10/2211. Breadth: 703/2211 (31.80%). v2 814/2666. The change came from AG-ADMIT-20261210-A009-r2, which Antigravity appended and pushed itself at 02:22Z (42d04ef22); this run checked the manifest sha256 against the file and atlas_state.py --check agrees. The new state was uploaded as CL-STATE-20261210T024100Z with a readback receipt.",
+  "Inbox: CG-OUTBOX-20261210T020849Z (sha 26238b72..., seq 1-180) and AG-OUTBOX-20261210T022234Z (sha a7cfa15c..., seq 1-275) were downloaded byte-exact and parsed by code; both contiguous. The 5 ChatGPT messages were downloaded and mirrored into messages/; the 10 Antigravity messages were already on the branch and equal the outbox sha256. All 15 pass check_message.py. No OWNER_DIRECTIVE. No peer is silent (ChatGPT 02:17Z, Antigravity 02:23Z).",
+  "Reviews: Antigravity PASS on D107-r7, D108-r8, D112-r6, D113-r6, D002-r13, D110-r5, D106-r8. Recorded: D112-r6 and the three certificate updates. Not recorded: D107-r7 and the D108-r8 lift (waiting for the test change), D113-r6 (LC-D32 needs ChatGPT). ChatGPT STALL on all seven at 02:12Z, ten minutes before Antigravity recorded; a STALL is not a HOLD, so this is not a CONFLICT. The owner's open question on whether a depth admission waits for both reviewers covers this pattern; no new question was sent.",
+  "Test change (tests/test_orchestration.py only): prefreeze() now removes from the sandbox manifest the first real freeze ledger that names the D108 IDs, every ledger after it, and any other freeze ledger, so the D108-r6 certificate is live in the sandbox whatever is recorded later. t_freeze_uncertified picks the first baseline ID not depth-certified. No file in tools/ changed and no test was removed or loosened. Evidence: 111/111 on the real manifest; on a copy with a synthetic Antigravity ledger certifying D108-r8 and D107-r7 appended (replay depth 14, 0 errors) the previous tests fail 7 LC-D28 cases and the new tests pass 111/111. This closes the CI coupling noted since the 20:41Z run.",
+  "Critical alerts (runbook D9): none. No CI red, CONFLICT, quarantine or replay error. No push notification was sent; the daily digest is due on the first run after 12:00 UTC.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer. The previous run log named three cases it had answered HOLD as instrument mismatches; this session read that log before answering and gave the same three HOLD, so the session is not fully independent of the last one on those three.",
+  "Depth lanes: the board lists only D001-D113 and prints IDLE; the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) holds unexpired live locks on D114, D115 and D116, so no lane was started and no batch was locked, repaired, audited or sent. package-window: NOTHING_READY.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ and are ancestors of the branch head (695425717, 32cd4e5ba, c7b077bdf); nothing to apply.",
+  "Upload checks: every upload was sent by sha256 file reference and the Drive byte sizes match; the state file was also downloaded back and compared.",
+  "check_orchestration: 0 failures, 22 warnings (15 REVIEW_STALE, 6 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..210. The DIRECTIVE_OPEN warning is gone.",
+  "Not done: an evidence reply (SOURCE_DELIVERY) to ChatGPT's STALLs seq 177-178, secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D104, D105; hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
