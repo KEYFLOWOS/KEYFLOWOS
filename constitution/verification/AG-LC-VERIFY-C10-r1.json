@@ -1,0 +1,626 @@
+{
+ "schema": "peopleworks.lc.verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "chapter": "C10",
+ "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+ "chapterRevision": "C10-r6",
+ "chapterSha256": "1379577eeda6d533d432b6d4ed4c92482370de7448f367384e2468eb30764dfe",
+ "repoMainCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T01:19:42Z",
+ "notes": "Verified all 47 ABSORB-C10-2 vendor/repo skill files (.agents/skills/agent-tools through pptx) against origin/main@7e14a152 SHA-256, chapter headings, citations, truth classes, and privacy hygiene.",
+ "verifiedCount": 47,
+ "entries": [
+  {
+   "libId": "LIB-00002",
+   "path": ".agents/skills/agent-tools/SKILL.md",
+   "sha256": "ef78df1409ca8e9b94022241f242e6f14288266d6edf66a37cc8d9a31167661c",
+   "bytes": 6107,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00003",
+   "path": ".agents/skills/agent-tools/references/app-discovery.md",
+   "sha256": "99a6745ccf5e4a358b9fa4371c9321bfc517096ccf6e52d6cf0c69eb08de0abf",
+   "bytes": 2120,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00004",
+   "path": ".agents/skills/agent-tools/references/authentication.md",
+   "sha256": "65924807bfa86c677ecc8b3f1714adbec266cecab1864e46cb9f0a7492d9de2e",
+   "bytes": 1084,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00005",
+   "path": ".agents/skills/agent-tools/references/cli-reference.md",
+   "sha256": "f5e64c46a4e9d90e918ff7eada0dd189891ea8aabcb64ddbeda7f39d8d1d24f3",
+   "bytes": 3181,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00006",
+   "path": ".agents/skills/agent-tools/references/running-apps.md",
+   "sha256": "b320745c7f8ae07f5084af98ea83280fdc2bc18b8af44afb4a46a2078b9ce614",
+   "bytes": 3705,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00007",
+   "path": ".agents/skills/audit-website/README.md",
+   "sha256": "dac344f4ff7869e8f37f3dafa5211db6ca27abb579dd12c2ce91a786bdb5d8b1",
+   "bytes": 1146,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00008",
+   "path": ".agents/skills/audit-website/SKILL.md",
+   "sha256": "f438c268920af5456d8af6f8571df131de5f6b560c6f1980da5ba8d21ee5be3b",
+   "bytes": 17058,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00009",
+   "path": ".agents/skills/audit-website/references/OUTPUT-FORMAT.md",
+   "sha256": "4e508b7a055d04ab588207eb9c69567f88a5002f3e402a2e08c3c19b41a2dc5a",
+   "bytes": 7706,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00010",
+   "path": ".agents/skills/better-auth-best-practices/SKILL.md",
+   "sha256": "c62acc0464f80bf8be72e0b55046a06c7762fa1ffaac1e78f61159b50072c9cf",
+   "bytes": 6524,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00011",
+   "path": ".agents/skills/brainstorming/SKILL.md",
+   "sha256": "108ec2f11ec511b4438d9d4f7b3db88cbf9646d9706bd1008cb342d8d46e6241",
+   "bytes": 10571,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00012",
+   "path": ".agents/skills/brainstorming/spec-document-reviewer-prompt.md",
+   "sha256": "c9a094a4c8f8b5a549db1cfd44c364e82b849e60cc9fc97ccb6068f78e28658e",
+   "bytes": 1788,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00013",
+   "path": ".agents/skills/brainstorming/visual-companion.md",
+   "sha256": "a6c01cefbf87f30e27b0b337397764cdd10f803a4188bbbedc9aa041762c27bf",
+   "bytes": 11455,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00014",
+   "path": ".agents/skills/browser-use/SKILL.md",
+   "sha256": "a5460082df718aa069a5f467487c23c12a76e900a1845d39480420507e66c9e1",
+   "bytes": 22226,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00015",
+   "path": ".agents/skills/codebase-architect/SKILL.md",
+   "sha256": "1a369cc4626e14ec3317939de223cd3ebb186bd2271f939cd2844fedc7b87e80",
+   "bytes": 7279,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00016",
+   "path": ".agents/skills/codebase-architect/references/mapping-standard.md",
+   "sha256": "8a41913b09b5127433b9a2da554458650f613f5f302cbb943c39d3b8609bf44b",
+   "bytes": 3694,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00017",
+   "path": ".agents/skills/codebase-architect/references/module-design.md",
+   "sha256": "42cc09416b67723b910816c8afd4a9425dbc95386418e015e45fcb879025a7c6",
+   "bytes": 3663,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00018",
+   "path": ".agents/skills/codebase-architect/references/refactoring-rules.md",
+   "sha256": "2f83a60b91bed620715ae22826eb4b1536008f35c409abfe1b68c44dd92e6b8d",
+   "bytes": 2676,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00019",
+   "path": ".agents/skills/copywriting/SKILL.md",
+   "sha256": "f5d879acc5caa36e64c03382b08a6910ede4ab150ee78c97827a2f1ed1feb9dd",
+   "bytes": 7533,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00020",
+   "path": ".agents/skills/copywriting/references/copy-frameworks.md",
+   "sha256": "f387b6ed4b510efa9f0d3c459f4898971c8b0176e8c34185040cb264eca50186",
+   "bytes": 7887,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00021",
+   "path": ".agents/skills/copywriting/references/natural-transitions.md",
+   "sha256": "4ff23f8943af2f65b072f26f1c53ce55f19cc26d7be211c11cae8e34b43e859f",
+   "bytes": 5684,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00022",
+   "path": ".agents/skills/find-skills/SKILL.md",
+   "sha256": "1e85f6f9686e145aca4a124e3b704b9bbea9aa87e08515c1e352eee70f6e6e7a",
+   "bytes": 5446,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00023",
+   "path": ".agents/skills/frontend-design/SKILL.md",
+   "sha256": "b81e2ff87ed8fa4d6c377ccb127a7254c9e6a77e3ae94f21e6b514f7bb2945a0",
+   "bytes": 4440,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00024",
+   "path": ".agents/skills/next-best-practices/SKILL.md",
+   "sha256": "c78f952d4e98bf3694856dbf70c03a6037d4e258ff3701f2642bfdf108549a25",
+   "bytes": 4004,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00025",
+   "path": ".agents/skills/next-best-practices/async-patterns.md",
+   "sha256": "3a5e4a91d8399f0922c4a3b15b3490fbeb7396f976139a92311ea34cfa300584",
+   "bytes": 1664,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00026",
+   "path": ".agents/skills/next-best-practices/bundling.md",
+   "sha256": "5496b337073985068c61527e0a89fbf7088faa47b9f92d2dd09a7d070cb48a7c",
+   "bytes": 4456,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00027",
+   "path": ".agents/skills/next-best-practices/data-patterns.md",
+   "sha256": "538c8e24cd60eded9825a9461f2c644f5e6e5203d95aa4bf7c9486412bcc7aa1",
+   "bytes": 6687,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00028",
+   "path": ".agents/skills/next-best-practices/debug-tricks.md",
+   "sha256": "62617a7cb131a2111f9f033617404fadb3458d56aeb0643f75aa5b2e43abf192",
+   "bytes": 2953,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00029",
+   "path": ".agents/skills/next-best-practices/directives.md",
+   "sha256": "60b82ee24a8d43631da59beeec11f46ab25ce83c8000578f2222ecb6b6cadf4d",
+   "bytes": 1476,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00030",
+   "path": ".agents/skills/next-best-practices/error-handling.md",
+   "sha256": "30b4e825b625df01d4a7c441591ac46782aab4f913432e96f408153d5fa62098",
+   "bytes": 4736,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00031",
+   "path": ".agents/skills/next-best-practices/file-conventions.md",
+   "sha256": "95eeb1c6e1c98571192662c8ba3cbf6a034f754596aba54a35077a50a5266de3",
+   "bytes": 3464,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00032",
+   "path": ".agents/skills/next-best-practices/font.md",
+   "sha256": "cb1f8d43e8fbca39839056b4621724837858bdace13e73bf3faf69abca318a21",
+   "bytes": 5196,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00033",
+   "path": ".agents/skills/next-best-practices/functions.md",
+   "sha256": "39a8a418af501d7132d289f4b5dd6cae59d1bfa6fda941d502fc29bb0204e079",
+   "bytes": 4388,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00034",
+   "path": ".agents/skills/next-best-practices/hydration-error.md",
+   "sha256": "d4baec07ab818045e284c45dd24422685ac934a38ea325139651f664a94eff57",
+   "bytes": 1801,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00035",
+   "path": ".agents/skills/next-best-practices/image.md",
+   "sha256": "231a15ddea67fe0b965762cc89993ca5aaeb0c35c0e67767bd53ca138ec04c05",
+   "bytes": 3882,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00036",
+   "path": ".agents/skills/next-best-practices/metadata.md",
+   "sha256": "19b00274877056f222f2284be5ade2479690e79e86af9a0466bc9d209506a95d",
+   "bytes": 7140,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00037",
+   "path": ".agents/skills/next-best-practices/parallel-routes.md",
+   "sha256": "d8a1c2546d90af2b37e22a4a56a1978555af0d62a7683e349ce3e3287ab8a4af",
+   "bytes": 7171,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00038",
+   "path": ".agents/skills/next-best-practices/route-handlers.md",
+   "sha256": "976a17de8024b3a65063350ae0fb6b9b617293f06358305800c858f58b015680",
+   "bytes": 3244,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00039",
+   "path": ".agents/skills/next-best-practices/rsc-boundaries.md",
+   "sha256": "2b50b0310884609efc9f2620fbb81ef83a30a810544e449ff669c55935d5b920",
+   "bytes": 4309,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00040",
+   "path": ".agents/skills/next-best-practices/runtime-selection.md",
+   "sha256": "7abb95f9af0f4769e7e9e91aba94a5787ed16e2c4009a140c8577a3a49828060",
+   "bytes": 985,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00041",
+   "path": ".agents/skills/next-best-practices/scripts.md",
+   "sha256": "fff3bc7530d5af472e2825fde69a26218c9e58acba74d60913f403baab4628a3",
+   "bytes": 3326,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00042",
+   "path": ".agents/skills/next-best-practices/self-hosting.md",
+   "sha256": "f59e9afa0ff4dcbe20374dff13517ccec3ac6a239ef6d02e0ee8863cf9fc7082",
+   "bytes": 8334,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00043",
+   "path": ".agents/skills/next-best-practices/suspense-boundaries.md",
+   "sha256": "63e2e7125b1a1a9d652dd301814ad7140f8ab3ad6726b2b53df76a89d9bc262a",
+   "bytes": 1366,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00044",
+   "path": ".agents/skills/pdf/SKILL.md",
+   "sha256": "9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c",
+   "bytes": 8072,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00045",
+   "path": ".agents/skills/pdf/forms.md",
+   "sha256": "9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44",
+   "bytes": 11854,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00046",
+   "path": ".agents/skills/pdf/reference.md",
+   "sha256": "03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95",
+   "bytes": 16692,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00047",
+   "path": ".agents/skills/pptx/SKILL.md",
+   "sha256": "e5b0df918cbe9d62508b3cf808d73899633f82fc19f6258a25ef9f0de7e62125",
+   "bytes": 9182,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00048",
+   "path": ".agents/skills/pptx/editing.md",
+   "sha256": "6cb47c3ab17e60b7de37e83131c409ef5a90a01bfb54e999905a9c9f7dd88e68",
+   "bytes": 6885,
+   "sections": [
+    "C10.7",
+    "C10.9"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  }
+ ]
+}

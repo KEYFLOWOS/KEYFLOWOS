@@ -1,0 +1,262 @@
+{
+ "schema": "peopleworks.lc.verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "chapter": "C04",
+ "chapterFile": "constitution/chapters/C04-key-cognition-and-genome.md",
+ "chapterRevision": "C04-r4",
+ "chapterSha256": "1849743f1892e56b2d706f301bf74f1bc43918b564d6bd658274a7479a6418e7",
+ "repoMainCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T01:19:42Z",
+ "notes": "Verified all 19 remaining C04-2/C04-3 rows (cognitive archaeology/research + fictional intelligence genome) against origin/main@7e14a152 SHA-256, chapter headings, citations, truth classes, and privacy hygiene.",
+ "verifiedCount": 19,
+ "entries": [
+  {
+   "libId": "LIB-00716",
+   "path": "docs/intelligence/KEY-COGNITIVE-ARCHAEOLOGY-AND-CONVERGENCE-PASS-001.md",
+   "sha256": "b9469d25a9e63f8da81608858e78638116f642464b3c7db46752f7ca5e263c31",
+   "bytes": 22423,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00717",
+   "path": "docs/intelligence/KEY-COGNITIVE-IMPLEMENTATION-CROSSWALK-001.md",
+   "sha256": "d0bc0e5e364824a1fc0f347fd39f5b0b7991216bdf1a539a5bd1bc1f800d55be",
+   "bytes": 16770,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00718",
+   "path": "docs/intelligence/KEY-COGNITIVE-REACHABILITY-MAP-002.md",
+   "sha256": "6109dbfa2a19e5daabdcb76610381211745ec065ea5b63c800127c6c63bcf4ef",
+   "bytes": 12820,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00719",
+   "path": "docs/intelligence/KEY-CONCURRENCY-CONNECTIVITY-ADAPTIVE-RECEPTOR-RESEARCH-001.md",
+   "sha256": "0f28455880f8291f44ce8444c4a92b3fce8e993f9d8bc1f67b29159fe77fcd7f",
+   "bytes": 32045,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00720",
+   "path": "docs/intelligence/KEY-CONTINUOUS-LEARNING-WORLD-STREAM-RESEARCH-001.md",
+   "sha256": "1c025c78209d91e684329a59532de6ed2b094959929e9c5c6f9466e2fee50e68",
+   "bytes": 22570,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00721",
+   "path": "docs/intelligence/KEY-PROCEDURAL-MORPHOGENESIS-RESEARCH-001.md",
+   "sha256": "25c49e0a60ba1afc78b9251432d82b0af34df1daefa940b496bc82dd1be5308b",
+   "bytes": 10396,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00723",
+   "path": "docs/intelligence/KEYFLOWOS-CONTINUOUS-ASSURANCE-SECURITY-SURVEILLANCE-QUALITY-RESEARCH-001.md",
+   "sha256": "124327126377c245495aa4c0b11c860ea59fcd255640b7dff52791ca6f9584d4",
+   "bytes": 50835,
+   "sections": [
+    "C04.6",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00978",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/CURRENT-STATE.md",
+   "sha256": "20c727da22eb7209b3e28cf6c735c31ea1e7af221c9cd5a6b8fa29f06ead73a4",
+   "bytes": 18297,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00979",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/GENOME-V0.1-CANDIDATE-ROUTING.md",
+   "sha256": "403740df2809b4ea9af5f9a410819fdd9fe45d91f0832eabadcd0c2f2ad0466e",
+   "bytes": 4079,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00980",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/GENOME-V0.1-CONVERGENCE.md",
+   "sha256": "98e918b15473bf55f81b3fedf119e6665fd5e856fb09c504b028ce4ce184880b",
+   "bytes": 9396,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00982",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/GENOME-V0.1-REPO-PRESSURE-TEST.md",
+   "sha256": "8adb6bcbd34be78f3f7d3b63f69d8b31dde101c762436e098e73f514b6cfed29",
+   "bytes": 9422,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00984",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/TRANCHE-COGNITIVE-LIFECYCLE-RESILIENCE-001.md",
+   "sha256": "c2ba882aa6a8ef09c71757e25f10f85aacd724fe0e6b0c71c7f30114ce69569c",
+   "bytes": 8549,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00985",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/TRANCHE-DECEPTION-SELF-CORRECTION-001.md",
+   "sha256": "3558d2bffd8d8e2b0a39b3ff2a60acef42c06304b4368be19cc6032fb36cf0b7",
+   "bytes": 7226,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00986",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/TRANCHE-INSTITUTIONAL-INTELLIGENCE-001.md",
+   "sha256": "d78bd8bffb6b082f40dfb4fa02e9c7a06a3df80914b04e22487cf5b58bf720e2",
+   "bytes": 4432,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00987",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/TRANCHE-NEGOTIATION-ECOLOGY-DISAGREEMENT-001.md",
+   "sha256": "40b907c47a64bf2b236b87c861a753cf54bf09cb533df1f6d37a5a227ebb12c7",
+   "bytes": 7804,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00988",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/audits/C2-GOAL-COMMITMENT-DECISION-TRUTH-AUDIT.md",
+   "sha256": "0b43dc523712c554d8e3cacb60db2e37be04977846e8ac098b9eaec615670a5a",
+   "bytes": 4003,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01003",
+   "path": "docs/intelligence/research/fictional-intelligence-genome/packets/R1-E-STRUCTURED-AGENT-CLAIM-PROTOCOL-PACKET.md",
+   "sha256": "cbf8330a884377387a522dc4280a8403bc0e50b2d9e98401ad61d45d6b3fc8a7",
+   "bytes": 1781,
+   "sections": [
+    "C04.7",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01071",
+   "path": "docs/key-genome/README.md",
+   "sha256": "717c1ac99dc8e02dad75049d121f45bf3330ff54bb0b65f927d263a1535a8a5a",
+   "bytes": 6631,
+   "sections": [
+    "C04.8",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01123",
+   "path": "docs/keyportal-issues/README.md",
+   "sha256": "859f903d1a27fb14457e4127d35868bbf1caae34b017e6bfbc3351d60ef42e7b",
+   "bytes": 5229,
+   "sections": [
+    "C04.9",
+    "C04.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  }
+ ]
+}

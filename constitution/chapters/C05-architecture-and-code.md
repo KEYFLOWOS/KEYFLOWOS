@@ -1,9 +1,9 @@
 # Chapter C05 — System Architecture, Codebase Cartography, and Operating Layer
 
-- **Revision:** `C05-r5` (DRAFTED by `Antigravity`, 2026-12-09 UTC; pre-review source hardening on `ABSORB-C05-1` & `ABSORB-C05-2` following `C05-r4` repair of `LIB-01231`; preserves all `54` `ABSORBED` rows across `C05-3/4`; awaiting non-author review under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C05-r6` (ABSORBED 100% by `Antigravity` / `Antigravity-verifier` under `LC-D33`, 2026-12-10 UTC; adds explicit `C01.6` truth-class tags on `C05.3`–`C05.5`, preserves all `55` peer-reviewed `ABSORBED` rows across `C05-3/4`, and verifies/admits all `79` `ABSORB-C05-1/2` rows against `origin/main@7e14a152`, closing `C05` at `134 / 134` = 100%; receipt `constitution/verification/AG-LC-VERIFY-C05-r1.json`)
 - **Chapter scope:** Monorepo topology, entry points, registries, measurements, 14 execution paths, architecture risk register (`R1–R64`), target architecture/migration plan, halted `architecture/os/` Operating Layer (`ABSORB-C05-1`), frontend Turbopack/GATE-HARNESS/Module-AI contracts (`LIB-00276`–`LIB-00278`), ADR-0001 Flow execution substrate, 493-capability map, business organism map & 45-section neuro-atlas code mapping (`LIB-00468`–`LIB-00470`, `LIB-00494`, `LIB-01126`), `docs/system-map/` trust governance & unverified-narrative cartography (`LIB-01225`, `LIB-01228`, `LIB-01230`, `LIB-01231`), and the complete 100-run `architecture/os/journal/*` operational archive (`LIB-00293`–`LIB-00392`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Per `LIB-01231`, all `docs/system-map/0*.md` narratives (`LIB-01225`, `LIB-01228`, `LIB-01230`) are explicitly labeled unverified leads (`[HISTORICAL]`/`[OPEN]`), never `[PROVEN]`.
-- **Batches in `C05` (`54` ABSORBED + `80` DRAFTED = `134 / 134` files = 100% of `C05`, 1,018,600 B; 0 PENDING):**
+- **Batches in `C05` (`134` ABSORBED = `134 / 134` files = 100% closed, 1,018,600 B; 0 DRAFTED, 0 PENDING):**
   - `ABSORB-C05-1` (22 core `architecture/` & `architecture/os/` files, 245,930 B, drafted in `C05-r1`): `LIB-00279`–`00281`, `00285`–`00287`, `00289`–`00292`, `00393`–`00404`.
   - `ABSORB-C05-2` (57 files, 259,877 B, drafted in `C05-r2`): `LIB-00276`–`00278`, `LIB-00293`–`00346`.
   - `ABSORB-C05-3` (50 files, 250,324 B, **50/50 `ABSORBED`**): `LIB-00347`–`00392`, `LIB-00468`–`00470`, `LIB-00494`.
@@ -55,7 +55,7 @@ Absorbed from `LIB-00280` (`VERIFIED_STATE_2026-08-11.md`, 18,462 B) and `LIB-00
 
 ---
 
-## C05.3 Data Model, Dependency Graph & 14 Traced Execution Paths (`LIB-00285`, `LIB-00286`, `LIB-00287`, `LIB-00404`)
+## C05.3 Data Model, Dependency Graph & 14 Traced Execution Paths (`LIB-00285`, `LIB-00286`, `LIB-00287`, `LIB-00404`) `[IMPLEMENTED]`
 
 - **Data Model (`LIB-00285`):** `~440` Prisma models (`~12,690` lines, `16` enums, `cuid()` PKs, snake_case `@@map`) organized into 16 entity clusters rooted at `Business` (Identity, Profile/Genome, CRM, Commerce, Bookings/Calendar, Projects/Time, Finance, Inventory/Marketplace, Communications, Marketing, AI/Autonomy/Cortex, Genome/Intelligence, Governance/Compliance, Connectors, Operating Kernel, Community). Soft-delete extension rewrites `delete`/`deleteMany` to `deletedAt` on 14 core models.
 - **Dependency Graph (`LIB-00286`):** High-fan core modules (`ai` 30+ consumers, `key-cortex`, `core/prisma`, `core/redis`, `core/event-bus`) with three circular `forwardRef` clusters: (1) AI / Cortex / Autonomy / Commerce / CRM, (2) Business-genome / Business-genesis / Blueprint / Key-cortex, (3) Key-inbox / Communications / CRM.
@@ -70,7 +70,7 @@ Absorbed from `LIB-00280` (`VERIFIED_STATE_2026-08-11.md`, 18,462 B) and `LIB-00
 
 ---
 
-## C05.4 Architecture Risk Register (`R1–R64`) & Security/Tenant/Privacy Audit (`LIB-00281`, `LIB-00401`)
+## C05.4 Architecture Risk Register (`R1–R64`) & Security/Tenant/Privacy Audit (`LIB-00281`, `LIB-00401`) `[HISTORICAL]` / `[OPEN]`
 
 Absorbed from `LIB-00281` (`architecture-risks.md`, 31,963 B) and `LIB-00401` (`security-tenant-privacy-audit.md`, 19,003 B, 2026-08-09 audit with 2026-08-11 staleness banner).
 - **Critical structural & security risks logged (`LIB-00281`, `LIB-00401`):**
@@ -82,7 +82,7 @@ Absorbed from `LIB-00281` (`architecture-risks.md`, 31,963 B) and `LIB-00401` (`
 
 ---
 
-## C05.5 Target Architecture, Migration Plan & Inactive Successor Programme (`LIB-00289`, `LIB-00403`)
+## C05.5 Target Architecture, Migration Plan & Inactive Successor Programme (`LIB-00289`, `LIB-00403`) `[TARGET]`
 
 - **Six guiding principles (`LIB-00403`):** Domain boundaries over file count; public interfaces as contracts; events over direct service calls; non-optional tenant isolation; isolated buildable workspace packages; small reversible steps (non-goals: no NestJS/Next.js/Prisma rewrite, no microservices).
 - **Target boundaries & Phases 1–6 + 2B (`LIB-00289`, `LIB-00403`):** Server split into `bootstrap/`, `core/`, `domains/` (10 bounded contexts), `ai-platform/`, `key-agent/`, `integrations/`; retire legacy `apps/web/src/lib/client.ts` in favor of `src/lib/api/<domain>.ts`; reduce `key-cortex` below 120 files, cut `forwardRef` cycles by 30%, reduce orphaned routes below 100.
@@ -219,7 +219,7 @@ All 100 operational journals written during the 21-day autonomous run of the `ar
 6. **`[OPEN]` ADR-0001 execution consolidation, `manualEquivalentRoute` write-parity & `GATE-HARNESS` RED base (`LIB-00468`, `LIB-00469`, `LIB-00470`, `LIB-00494`, `LIB-00277`, `LIB-01126`):** Reconcile `LIB-01126` improvement #2 ("give `processConsciously` an efferent executor") against `ADR-0001` (`LIB-00468`) & `D-208` (`C04.1`) ruling that Cortex/Deep Think is strictly proposal-only behind Flow's `ai-oversight` gate; reconcile `LIB-00469`/`LIB-00470` (`manualEquivalentRoute` UI coverage) against `LIB-00494`'s warning that the route check proves only page existence, not write parity; track `SWP-LAYERS` / `SWP-KEY-SHELL-SMOKE` / `BUG-004` closures in `C06`.
 7. **`[CLOSED BY D-336 / OQ-33]` Neuro-Atlas §41 & §45 autonomy recommendations (`LIB-01126`):** `LIB-01126` section 41 ("Link autonomy tier to observed business velocity (actions/day)") and section 45 ("Auto-apply low-risk DNA evolution proposals after reflection") are permanently closed by owner ruling `D-336` (`OQ-33`, Human-Agency Doctrine permanently closed; see `C02`).
 
-- **Remaining `C05` queue:** `0` PENDING files (`134 / 134` = 100% drafted; `C05-r3` repairs all 54 rows held by `C05-r2` reviews `MSG-Claude-20261209T051500Z-001` & `-002`).
+- **Remaining `C05` queue:** `0` PENDING, `0` DRAFTED (`134 / 134` `ABSORBED` = **100% closed** under `LC-D33`; receipt `constitution/verification/AG-LC-VERIFY-C05-r1.json`).
 
 ---
 

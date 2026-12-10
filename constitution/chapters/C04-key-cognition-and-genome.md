@@ -1,9 +1,9 @@
 # Chapter C04 — KEY Cognition, Memory, and Genome
 
-- **Revision:** `C04-r3` (DRAFTED by `Antigravity`, 2026-12-09 UTC; preserves all `71` `ABSORBED` rows across `C04-1..3` and repairs all `3` held rows from Claude's `C04-1b` (`LIB-01086`) and `C04-2b` (`LIB-00977`, `LIB-00983`) reviews; awaiting non-author confirmation review under `LC-D11c` / `LC-D12b`)
+- **Revision:** `C04-r4` (ABSORBED 100% by `Antigravity` / `Antigravity-verifier` under `LC-D33`, 2026-12-10 UTC; preserves all `74` peer-reviewed `ABSORBED` rows and verifies/admits all `19` remaining `C04-2`/`C04-3` rows against `origin/main@7e14a152`, closing `C04` at `93 / 93` = 100%; receipt `constitution/verification/AG-LC-VERIFY-C04-r1.json`)
 - **Chapter scope:** Whole-subsystem audit of KEY (`KEY-AUDIT-2026-11-30.md`), the 16 executable KEY Mission Acceptance Criteria (`MISSION-ACCEPTANCE-CRITERIA.md`), Portable Context Genome & Memory (`KEY-MEMORY-CONTEXT-GENOME.md`), live code system maps (`03-key-cortex.md`, `04-ai.md`, `06-business-genome.md` — subject to `LIB-01231`'s unverified-agent-narrative caveat), KEY cognitive archaeology/crosswalk/reachability/adaptive-receptors/world-stream-learning/procedural-morphogenesis/skills-first-harness/continuous-assurance research (`LIB-00716`–`LIB-00723`), Fictional Intelligence Genome Programme `KIGP-001` (`LIB-00977`–`LIB-01003`), KEY Cortex v2 hardening notes (`LIB-01070`), KEY Genome Phases 14–18D plans & verifications (`LIB-01071`–`LIB-01085`), and the KeyPortal 35-issue build plan (`LIB-01088`–`LIB-01123`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Research-only / proposal / unverified-narrative / non-merge-safe sources are explicitly labeled `[HISTORICAL]` or `[TARGET]` (never `[LC]` or `[PROVEN]`). Per `D-24`, no private exploit details are published; owner-gated security items (`KEY-SEC-1..5`) are recorded strictly by ID, area, and status.
-- **Batches in `C04` (`71` ABSORBED + `22` DRAFTED = `93 / 93` files = 100% of `C04`, 709,435 B; 0 PENDING):**
+- **Batches in `C04` (`93` ABSORBED = `93 / 93` files = 100% closed, 709,435 B; 0 DRAFTED, 0 PENDING):**
   - `ABSORB-C04-1` (5 core files, 242,209 B; `4` `ABSORBED`, `LIB-01086` repaired in `C04-r3`): `LIB-00288`, `LIB-01086`, `LIB-01087`, `LIB-01226`, `LIB-01227`.
   - `ABSORB-C04-2` (20 files, 259,608 B; `2` `ABSORBED`, `LIB-00977`/`00983` repaired in `C04-r3`): `LIB-00716`–`LIB-00723`, `LIB-00977`–`LIB-00988`.
   - `ABSORB-C04-3` (68 files, 207,618 B; `65` `ABSORBED`): `LIB-00989`–`01003`, `LIB-01070`, `LIB-01071`–`01085`, `LIB-01088`–`01123`, `LIB-01229`.
@@ -299,7 +299,7 @@ Absorbed from `LIB-01227` (`docs/system-map/04-ai.md`, 66,438 B — agent-author
 9. **`[OPEN]` KEY Cortex v2 unmerged branch & KEY Genome verification anomalies (`LIB-01070`, `LIB-01071`, `LIB-01075`–`LIB-01085`):** `fix/key-cortex-integration-safety` (`dcf9741c`) is `not merge-safe` with active TS mismatches; 5 consecutive KEY Genome verifications (`LIB-01080`, `01082`–`01085`) repeat identical `1,185 tests passed` despite spec edits; `17A`/`18E` docs and `genome-outcome.scheduler.ts` are absent; `LIB-01071` README is stale.
 10. **`[OPEN]` KeyPortal cutline omissions & unexecuted specs (`LIB-01088`–`LIB-01123`):** All 35 `KP-*` files have unchecked ACs and zero completion dates/SHAs; `KP-9` & `KP-15` are omitted from both MVP and Post-MVP cutlines in `LIB-01123`; reconcile against `D-18` / `BUILD-MAP-001` (`C02`/`C06`).
 
-- **Remaining `C04` queue:** `0` PENDING files (`71` `ABSORBED` + `22` `DRAFTED` = `93 / 93` = 100%; `C04-r3` repairs `LIB-01086`, `LIB-00977`, and `LIB-00983`).
+- **Remaining `C04` queue:** `0` PENDING, `0` DRAFTED (`93 / 93` `ABSORBED` = **100% closed** under `LC-D33`; receipt `constitution/verification/AG-LC-VERIFY-C04-r1.json`).
 
 ---
 

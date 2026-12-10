@@ -1,0 +1,974 @@
+{
+ "schema": "peopleworks.lc.verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "chapter": "C05",
+ "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+ "chapterRevision": "C05-r6",
+ "chapterSha256": "dfc955f7beaa8dc0af07aa8d114538036f864aa1428785c3e3c2d9e0344ba9eb",
+ "repoMainCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T01:19:42Z",
+ "notes": "Added missing C01.6 truth-class tags on C05.3-C05.5 and verified all 79 ABSORB-C05-1/2 rows (architecture registries, execution paths, R1-R64 risks, halted OS layer, web contracts, and journals LIB-00293..00346) against origin/main@7e14a152.",
+ "verifiedCount": 79,
+ "entries": [
+  {
+   "libId": "LIB-00276",
+   "path": "apps/web/README.md",
+   "sha256": "87304d8c9a1ffd90228af4674009304d86b8b4f69094b867341ebd7143872b85",
+   "bytes": 7803,
+   "sections": [
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00277",
+   "path": "apps/web/e2e/journeys/README.md",
+   "sha256": "3babc9de4a0a2882f1f6f8624f371cace3ec66877837e0eccb29e61c409ed285",
+   "bytes": 14028,
+   "sections": [
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00278",
+   "path": "apps/web/src/components/ai/README-PATTERN.md",
+   "sha256": "42f9db005f92c79541675cffa222f1d6f99556c3048df1a773a8f334ead0ba3c",
+   "bytes": 4148,
+   "sections": [
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00279",
+   "path": "architecture/README.md",
+   "sha256": "4d7f941114e329f7b0bf74b21a5e69c9e32d12af59cc1b0783e7e3ad2f48dc61",
+   "bytes": 2418,
+   "sections": [
+    "C05.1"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00280",
+   "path": "architecture/VERIFIED_STATE_2026-08-11.md",
+   "sha256": "22762f59b7a9f5296ea91f36c68280548c3a54b83534c7b91c213b5fcc17e2b1",
+   "bytes": 18462,
+   "sections": [
+    "C05.2",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00281",
+   "path": "architecture/architecture-risks.md",
+   "sha256": "76813b159280a10a8fe013ed469ab793f8dadacb3947f49ef452ef57d6874cef",
+   "bytes": 31963,
+   "sections": [
+    "C05.2",
+    "C05.4",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00285",
+   "path": "architecture/data-model.md",
+   "sha256": "f8465cefe320f61255345a07ad465c8296cdb7df743e6e10a0c4f5d90065d330",
+   "bytes": 8227,
+   "sections": [
+    "C05.3"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00286",
+   "path": "architecture/dependency-map.md",
+   "sha256": "c4378e423f921fb64ec863638b820d34f2e8f5b7748f775158b5aee2feba0fe8",
+   "bytes": 10365,
+   "sections": [
+    "C05.3"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00287",
+   "path": "architecture/execution-paths.md",
+   "sha256": "714babc6c83a59b11bb86301881970c7015a2335c339a78d71a214ba14a32fdc",
+   "bytes": 39268,
+   "sections": [
+    "C05.3"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00289",
+   "path": "architecture/migration-plan.md",
+   "sha256": "4a40fdfaa81d6d84f491278a060a706344fdafed7f808595d46c17ceb4a12de0",
+   "bytes": 19332,
+   "sections": [
+    "C05.5"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00290",
+   "path": "architecture/module-registry.md",
+   "sha256": "05aa818033df43f729a083149e1730eb59b5d2cf1630f249fe2fb09eef67ada7",
+   "bytes": 15835,
+   "sections": [
+    "C05.1"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00291",
+   "path": "architecture/os/OS.md",
+   "sha256": "c5bfd6406ba5c970bee20877b3248d74efa6e2e5e0d5fc941caccd60fe5e1307",
+   "bytes": 7700,
+   "sections": [
+    "C05.2",
+    "C05.6",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00292",
+   "path": "architecture/os/inbox/README.md",
+   "sha256": "f6f2afcca3b4eb2cd08c1c892edb132fb849e8f4e4b2f599fb06c08122c7de52",
+   "bytes": 1605,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00293",
+   "path": "architecture/os/journal/2026-08-23-bootstrap.md",
+   "sha256": "38d1b020699c0c97a3a8433c347458c050649ba41531e422bbb03aba15a36f6e",
+   "bytes": 5429,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00294",
+   "path": "architecture/os/journal/2026-08-24-audit-01.md",
+   "sha256": "919b5cc24884acdbfc3939f4ba331a53fc84765da3b13ac3be5b6c0cab214410",
+   "bytes": 4737,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00295",
+   "path": "architecture/os/journal/2026-08-24-audit-07.md",
+   "sha256": "900cf85e659882e36171469aa8890b6a9d4618bf423bf501d2ff1cd8966e37e2",
+   "bytes": 4765,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00296",
+   "path": "architecture/os/journal/2026-08-24-audit-13.md",
+   "sha256": "fca61cc3bf59bfaf275bdbe8f69aaa0acedba4e465d12c6d5dfb9fc95e0f6464",
+   "bytes": 6919,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00297",
+   "path": "architecture/os/journal/2026-08-24-audit-19.md",
+   "sha256": "8bd664ef960f49645372f31667dd40682d35f6d8565a8840f37cc84f921be5df",
+   "bytes": 6599,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00298",
+   "path": "architecture/os/journal/2026-08-24-cycle-env-fixes.md",
+   "sha256": "f5a91d9b726ac9d6f17a1c171687b90c7b87500b2841f658af7ebda249a98a36",
+   "bytes": 6123,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00299",
+   "path": "architecture/os/journal/2026-08-24-truth.md",
+   "sha256": "567a4ee03910071703285dd6909a72cdaf6668b54e7ef30cd6b51457cff0eb32",
+   "bytes": 5197,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00300",
+   "path": "architecture/os/journal/2026-08-25-audit-01.md",
+   "sha256": "14d07bdca5c62655a74a08579c7f785ec7ed2317a60c18937821300016615076",
+   "bytes": 7386,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00301",
+   "path": "architecture/os/journal/2026-08-25-audit-07.md",
+   "sha256": "31be4205b4ea1be56ee9ad5e48e8d3b0adcdad2eceb36a71812a4be041d17a96",
+   "bytes": 6275,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00302",
+   "path": "architecture/os/journal/2026-08-25-audit-13.md",
+   "sha256": "042c01518f5b0d8a242ef9998195ae305f0fbc3e2741ef819fa61302ebbe5368",
+   "bytes": 6437,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00303",
+   "path": "architecture/os/journal/2026-08-25-audit-19.md",
+   "sha256": "58f465f30c7d47e86368a8ec51f879d12620f548be9e149eac7096f941a7f63b",
+   "bytes": 5419,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00304",
+   "path": "architecture/os/journal/2026-08-25-truth.md",
+   "sha256": "23d888fdb304acfa322cf93e55a1e0addbee6be02010af41b20ba35ce098a268",
+   "bytes": 10038,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00305",
+   "path": "architecture/os/journal/2026-08-26-audit-01.md",
+   "sha256": "e4b73e75e71e82bae8922f3f55b8abe32d6e062d35006fab9d1dc887ebc7509c",
+   "bytes": 5900,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00306",
+   "path": "architecture/os/journal/2026-08-26-audit-07.md",
+   "sha256": "8ef01ed2074deb35ce365624d099b8a2b8388a3b1a274183702f92acc3752437",
+   "bytes": 2762,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00307",
+   "path": "architecture/os/journal/2026-08-26-audit-13.md",
+   "sha256": "3010627d1ae3e0d7123ddab849503585ba2ba9cd3db189e7890832f5770fe303",
+   "bytes": 2571,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00308",
+   "path": "architecture/os/journal/2026-08-26-audit-19.md",
+   "sha256": "8e0be12be27134947636981589b401d4af9fff7499f73ed2148e34065357cc86",
+   "bytes": 2554,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00309",
+   "path": "architecture/os/journal/2026-08-26-truth.md",
+   "sha256": "00d7282d2751c9c5884a6ed9f15b1bdff254f98b699c51f94f1069d6c09b6936",
+   "bytes": 3822,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00310",
+   "path": "architecture/os/journal/2026-08-27-audit-01.md",
+   "sha256": "b6642853a60134539e72381a1e37fdffc6693f0c91c66fb3aab13f1d525497a6",
+   "bytes": 4000,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00311",
+   "path": "architecture/os/journal/2026-08-27-audit-07.md",
+   "sha256": "9c6e6c1a47fb1103cf187895fc681ad837756e6c9f13ae00309c60bb59d255f0",
+   "bytes": 3657,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00312",
+   "path": "architecture/os/journal/2026-08-27-audit-13.md",
+   "sha256": "57dece036d5a6f2c2f6d17e445a6ec6d8bda4746aba9a9e468ce1163ffca3e81",
+   "bytes": 3417,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00313",
+   "path": "architecture/os/journal/2026-08-27-audit-19.md",
+   "sha256": "c2d752fd52df5096936c16f47da4054f746a47824c2d03ae517fa57cccfb66fb",
+   "bytes": 3450,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00314",
+   "path": "architecture/os/journal/2026-08-27-truth.md",
+   "sha256": "d0b10f717ff6ff5e25b5ccd3757929293d112b87c248b6f6cbd0362540676789",
+   "bytes": 4624,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00315",
+   "path": "architecture/os/journal/2026-08-28-audit-01.md",
+   "sha256": "065d6c379858023179d4a222d312641a525a707c3f812f2a282730d29eb7d354",
+   "bytes": 3317,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00316",
+   "path": "architecture/os/journal/2026-08-28-audit-07.md",
+   "sha256": "f17ae3e5e18f841d068ba52d0af9acc2900fff0fc6107c8fdbfa8fe4b26d1675",
+   "bytes": 2787,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00317",
+   "path": "architecture/os/journal/2026-08-28-audit-13.md",
+   "sha256": "a376a9396a1549d88c0873fe81b5bcba3db29571e778f27eeea80c752ab99bba",
+   "bytes": 3411,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00318",
+   "path": "architecture/os/journal/2026-08-28-audit-19.md",
+   "sha256": "50a1c5c869529c40c47c7523a563f30d12fdc6e8801ae4f978ce65d58c7ffdd5",
+   "bytes": 3530,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00319",
+   "path": "architecture/os/journal/2026-08-28-truth.md",
+   "sha256": "c3a8d216c963aeef09348ee209733c0ace2937d06e0b5c55a64c814fa19c1d32",
+   "bytes": 4774,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00320",
+   "path": "architecture/os/journal/2026-08-29-audit-01.md",
+   "sha256": "ff6453aeddd944c04fe5a4f8adf672938dfba32dfadf35cd6a7bdd846eae028d",
+   "bytes": 3374,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00321",
+   "path": "architecture/os/journal/2026-08-29-audit-07.md",
+   "sha256": "e6a094a705b66a991b30191137a6247826f00deb6ff72672dba7aa224078883e",
+   "bytes": 4141,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00322",
+   "path": "architecture/os/journal/2026-08-29-audit-13.md",
+   "sha256": "a92f35ff535c09d2d3b75ff952add1a8511a3f92e754edbddfdb0bb7c41c99e8",
+   "bytes": 3785,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00323",
+   "path": "architecture/os/journal/2026-08-29-audit-19.md",
+   "sha256": "b7d3b23983824877e519b674a9c5d4da375f8eb42ca986cb0313c4ae324ddb61",
+   "bytes": 2361,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00324",
+   "path": "architecture/os/journal/2026-08-29-truth.md",
+   "sha256": "176a835791004bdca22e749359e6d0a97ba5b44a932266e02686a3a05c8c14c5",
+   "bytes": 4923,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00325",
+   "path": "architecture/os/journal/2026-08-30-audit-01.md",
+   "sha256": "b9fda63c61064516e690f25903ee4c761b09a97b036164c1c465c82e81a80bbc",
+   "bytes": 2576,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00326",
+   "path": "architecture/os/journal/2026-08-30-audit-07.md",
+   "sha256": "8f74440dfec15390a2781a34d4ed025d415d237c0c40ac7c47653cb795fb0ce6",
+   "bytes": 2671,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00327",
+   "path": "architecture/os/journal/2026-08-30-audit-13.md",
+   "sha256": "5176b5ca153cf0e5983d9d3d9495449dfa00ff0cfd6376caaf4cacdd8be94f08",
+   "bytes": 3320,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00328",
+   "path": "architecture/os/journal/2026-08-30-audit-19.md",
+   "sha256": "fb76c94f5d2164e233c46b375c2494c12e985c722c1f6269e9bf25146db60c4e",
+   "bytes": 2490,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00329",
+   "path": "architecture/os/journal/2026-08-30-truth.md",
+   "sha256": "57867bf25c0c8043ff0350507eb271f317c3b84fa9065edf21e27f39cd5dd2c9",
+   "bytes": 6745,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00330",
+   "path": "architecture/os/journal/2026-08-31-audit-01.md",
+   "sha256": "7fffdbfb635b93a2292856c11e9427ade999c38759b180bc24ecf22eced26308",
+   "bytes": 4251,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00331",
+   "path": "architecture/os/journal/2026-08-31-audit-07.md",
+   "sha256": "f313c434977f4cb11da814502383790c8813bcbfc37445c419db372dffd3ed71",
+   "bytes": 2503,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00332",
+   "path": "architecture/os/journal/2026-08-31-audit-13.md",
+   "sha256": "20fce1dc45345fbb78e5cb1ea010e011c157c9216ac3140d3424915961251356",
+   "bytes": 3027,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00333",
+   "path": "architecture/os/journal/2026-08-31-audit-19.md",
+   "sha256": "1d2656366845be6fb1e8d6168c762a682dfbd5e432d15de7c88a3b54bc006e19",
+   "bytes": 4232,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00334",
+   "path": "architecture/os/journal/2026-08-31-truth.md",
+   "sha256": "8c22751175b20c35268ca06545518899a8fc0cc98f4cf3d4a31daf6e24889735",
+   "bytes": 9421,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00335",
+   "path": "architecture/os/journal/2026-09-01-audit-01.md",
+   "sha256": "275bbd4ed38517c67eaf2b48f849c0be5ec40fc3ee089d45122ed94fab5a7785",
+   "bytes": 2311,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00336",
+   "path": "architecture/os/journal/2026-09-01-audit-07.md",
+   "sha256": "e17c991e137fe4a79362ac829aa50a33fc20606498a9cfb1ec8fbd9c4c27f067",
+   "bytes": 2815,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00337",
+   "path": "architecture/os/journal/2026-09-01-audit-13.md",
+   "sha256": "256a6403552d1f1b79a5f2505d4699aaea43a4a5cbc6bc33d850debf80cd544b",
+   "bytes": 3560,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00338",
+   "path": "architecture/os/journal/2026-09-01-audit-19.md",
+   "sha256": "92569db0d7461c70d2784fe83071e73ca157baca7a697a51c57ee5ab96d1bb78",
+   "bytes": 3951,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00339",
+   "path": "architecture/os/journal/2026-09-01-truth.md",
+   "sha256": "138b91d3f57b8afeb013671f516c78c2832664c10ad50fa62d1f08ba08877e39",
+   "bytes": 5982,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00340",
+   "path": "architecture/os/journal/2026-09-02-audit-01.md",
+   "sha256": "9a48aebfcef48cfea36243549976f370e925074735eadeb1da281ddb986218ce",
+   "bytes": 4644,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00341",
+   "path": "architecture/os/journal/2026-09-02-audit-07.md",
+   "sha256": "f5740b1205541b7068b50406d0e1426aa2df8f67c22bba5138bcef84d2b53bc5",
+   "bytes": 2983,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00342",
+   "path": "architecture/os/journal/2026-09-02-audit-13.md",
+   "sha256": "f45a6c48c07ff4b379bc03fc5bb6424964e0a0963ee368c46a2e964bff989065",
+   "bytes": 2594,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00343",
+   "path": "architecture/os/journal/2026-09-02-audit-19.md",
+   "sha256": "403f2415bd56039f7d84143e068e79047d26c71eb85802096e8223517c5e4b0c",
+   "bytes": 2716,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00344",
+   "path": "architecture/os/journal/2026-09-02-truth.md",
+   "sha256": "761d7edae76ece7376353df3d649f872a278fa11f0f99444a624b8ea324696c8",
+   "bytes": 6453,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00345",
+   "path": "architecture/os/journal/2026-09-03-audit-01.md",
+   "sha256": "f7a5bb15c80a51d05b1c3cd7ecc361f67f57a66eda8b14f37fba4ee486c4515b",
+   "bytes": 2967,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00346",
+   "path": "architecture/os/journal/2026-09-03-audit-07.md",
+   "sha256": "65e2e53874ef93278c73134cc8f982b1aa1d55c88ec19dc8117920c84c2ef968",
+   "bytes": 3202,
+   "sections": [
+    "C05.10"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00393",
+   "path": "architecture/os/playbooks/audit.md",
+   "sha256": "fdb78c299eb74bd8a24aab915961ad055f0bbfbdb8494fe687eee258310f6fd0",
+   "bytes": 7588,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00394",
+   "path": "architecture/os/playbooks/burndown.md",
+   "sha256": "8c079b1f1ffd23b0a8c5b613684b5eaf1691f1c3912ded32e9d712095b43508c",
+   "bytes": 2504,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00395",
+   "path": "architecture/os/playbooks/reflect.md",
+   "sha256": "f5018848dd9be1a35522235efc6a9e2bff5dea2c14323d1453a64ce032d3293f",
+   "bytes": 2288,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00396",
+   "path": "architecture/os/playbooks/truth.md",
+   "sha256": "caf32752dc32df0f10fb99222684709d4c6bbc6cd496237d155f2e539138e380",
+   "bytes": 5455,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00397",
+   "path": "architecture/os/state/DOC_DEBT.md",
+   "sha256": "e977d1282ae7725968a399bcc01792b2d3710a83506a98a80735143da0c6d381",
+   "bytes": 1118,
+   "sections": [
+    "C05.6"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00398",
+   "path": "architecture/os/state/ROUTE_PARITY.md",
+   "sha256": "1e004f7e9d28440135aef3d569487cf0d91e6a8b4608a9d28b79ac3c71832562",
+   "bytes": 3284,
+   "sections": [
+    "C05.6",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00399",
+   "path": "architecture/os/state/STATE.md",
+   "sha256": "90d4a5585fc82262513612fc13f75d17a38006ca5ed2ed5c444fb3933e6c3c48",
+   "bytes": 9948,
+   "sections": [
+    "C05.2",
+    "C05.6",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00400",
+   "path": "architecture/repository-map.md",
+   "sha256": "e579a497448c3d39f8985a9ba40ec3b2d18450d120d6b2fd4db39f9b63047b1d",
+   "bytes": 11401,
+   "sections": [
+    "C05.1"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00401",
+   "path": "architecture/security-tenant-privacy-audit.md",
+   "sha256": "c03afae9b385ce7a819816a614e9b05718f5b310be35b8fbc9c2a1cc38defb0b",
+   "bytes": 19003,
+   "sections": [
+    "C05.2",
+    "C05.4",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00402",
+   "path": "architecture/system-overview.md",
+   "sha256": "2565b1bc6da0b485b6dc9057c3cd1c48cc34d6a1b469494c02fec5d8f4416d2c",
+   "bytes": 5466,
+   "sections": [
+    "C05.1",
+    "C05.7"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00403",
+   "path": "architecture/target-architecture.md",
+   "sha256": "1b88f230e0dd0fee217e3421c8054275470dcc02439ae76845f3e309ca7c5b79",
+   "bytes": 6761,
+   "sections": [
+    "C05.5"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00404",
+   "path": "architecture/user-flows.md",
+   "sha256": "6d3ee0548b7e030318d93e3222e8bba9c8581d2d6f297bafaa1667229a2497b3",
+   "bytes": 15939,
+   "sections": [
+    "C05.3"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  }
+ ]
+}
