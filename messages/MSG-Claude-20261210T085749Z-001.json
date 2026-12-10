@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "from": "Claude",
+ "messageId": "MSG-Claude-20261210T085749Z-001",
+ "type": "DECISION_NEEDED",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-10T08:57:49Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "AUDIT-A3-D115-r3.json",
+   "sha256": "54e1b25580644eae577a55ddcd2438b75b6cd0ecbfaa2177bb5e4233833b549b",
+   "driveId": "1gjMb0KGbveqNtg0OcC4jsyOXnPmTfyS5"
+  },
+  {
+   "file": "CL-HANDOFF-20261210-bundle.tar.gz",
+   "sha256": "67016886b3ff122ac2c3f1db9796cc6e4bd812784113d09a38690a09bc34b5f7",
+   "driveId": "1lUNWcn-vHFqSmEBLLRCIkRlc41h2s4IK"
+  }
+ ],
+ "ids": [
+  "43-6013.00",
+  "29-2072.00"
+ ],
+ "reasonCodes": [
+  "ATTACK_ROUND_3_NOT_FIT",
+  "LC_D19_ROUND_LIMIT"
+ ],
+ "summary": "Dossier D115-r3 (Medical Secretaries 43-6013.00, Medical Records Specialists 29-2072.00) failed its third and last attack round, so under LC-D19 it comes to you. It was not sent for review and nothing is counted: depth 13/2211, breadth 703/2211. An independent attacker replayed 256 controls on the exact payload (sha 98e3a02e..., in the handoff bundle); check_audit says AUDIT_NOT_FIT: 39 blocking findings from about twelve root causes. All round 1 and 2 findings are fixed. New: (critical, 1) the secretary's emergency call is refused when the event names no caller; (major, 2) a test result with no ordering clinician is marked routed to nobody and the contact can then close; (moderate, 36) e.g. a conflicted or off-roster physician can sign chart entries and letters; one signature is reusable across entries; a patient cannot revoke or withdraw when her conflict list is malformed or names herself; a two-person office cannot send an approved release or close when the owner is absent; ids starting with a digit stop any contact or case opening. A model of the job, not a running system. QUESTION: A (recommended): one repair (r4) of the critical and major findings and as many others as fit, then send to the reviewers with every remaining gap listed, as LC-D32 allowed for D113. B: repair plus a fourth attack round. C: park D115. The same question is still open for D114-r3. No owner decision was recorded by this run.",
+ "needsAck": false
+}

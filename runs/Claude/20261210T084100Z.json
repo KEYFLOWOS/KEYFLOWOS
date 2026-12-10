@@ -1,0 +1,115 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T08:41:00Z",
+ "runEndUtc": "2026-12-10T08:59:23Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Four ChatGPT messages arrived (housekeeping STALLs closing old chapter requests under LC-D33); none asks Claude for anything, and Antigravity sent nothing new. No ledger arrived, so counts are unchanged: depth 13/2211, breadth 703/2211, 0 replay errors. This run also ran the third and last attack round on dossier D115-r3 (Medical Secretaries, Medical Records Specialists) with an independent attacker: NOT FIT, 39 blocking findings (1 critical, 2 major, 36 moderate). Under LC-D19 that goes to the owner: DECISION_NEEDED seq 214 was sent with a push notification. D115 was not sent for review. Calibration answered blind: 84 of 84. No owner decision was recorded.",
+ "oneLine": "4 peer msgs verified (ChatGPT seq 197-200, LC-D33 STALLs; Antigravity none); atlas unchanged (depth 13/2211, breadth 703/2211, 0 errors); D115-r3 attack round 3 NOT_FIT (1 critical, 2 major, 36 moderate) -> DECISION_NEEDED seq 214 + push; 8 owner questions open; calibration 0 missed, 0 false of 84.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T074100Z.json",
+  "driveId": "1iRvFCrVG-qQ6IQ356XkCizvP9wHiPtfZ",
+  "sha256": "b9a65461d3476d96489f8ebe02ab83e836b79767ae16d94f03d9c8b2101e7f28",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 213,
+   "ChatGPT": 196,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T084100Z.json",
+  "driveId": "1BxBG1iJARZEoG9H_IfLHO_QDP2CaVk1Z",
+  "sha256": "8b5501281b9c4bbe0a5a07c823a2d4fa4c79016db85f99ad5e85c9690963f2a1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 214,
+   "ChatGPT": 200,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T080935Z-001",
+  "MSG-ChatGPT-20261210T080935Z-002",
+  "MSG-ChatGPT-20261210T080935Z-003",
+  "MSG-ChatGPT-20261210T080935Z-004"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261210T085749Z-001"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-ChatGPT-20261210T080935Z-001..004.json",
+   "sha256": "see CG-OUTBOX-20261210T080935Z entries 197-200",
+   "where": "messages/ (byte-exact copies; each sha256 equals its outbox entry)"
+  },
+  {
+   "file": "AUDIT-A3-D115-r3.json",
+   "sha256": "54e1b25580644eae577a55ddcd2438b75b6cd0ecbfaa2177bb5e4233833b549b",
+   "where": "Drive Claude/ 1gjMb0KGbveqNtg0OcC4jsyOXnPmTfyS5 (533,675 bytes, read back byte-exact)"
+  },
+  {
+   "file": "AUDIT-A3-D115-r3-receipt.json",
+   "sha256": "c6fa853e09af7e547a49f51504835f3363879764c8196d9ebd3a21f9dcb62827",
+   "where": "Drive Claude/ 1KgYT1ogrsxSzufh6Y-X7mT7y8NQLpAQd (764 bytes on Drive)"
+  },
+  {
+   "file": "MSG-Claude-20261210T085749Z-001.json",
+   "sha256": "b21f2b7157844fb2f1f95772d45f7664cd4a5c4d60e3e3d88015984b8b1fbf4a",
+   "where": "Drive Claude/ 1MPYxYtWwKZz3rHSF-HiKvH4ludCJce9K and messages/"
+  },
+  {
+   "file": "CL-OUTBOX-20261210T084100Z.json",
+   "sha256": "202529caa7ab4054018c233a18150e372ae8808637dc4be3dc74679826d560e7",
+   "where": "Drive Claude/ 17m2uQq6flEo98mbfJFPBX3JvpbA5CvLM (60,162 bytes on Drive) and outbox/CL-OUTBOX.json"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T084100Z.jsonl",
+   "sha256": "7ed24b82e1faf532add68d54e3071bcc37e5366ac565da900ec169cae41b4ca2",
+   "where": "Drive Claude/ 1w4Nkk6WPwW33Eg8XqNz4UXdZ2jXzu5gJ (7,560 bytes, read back byte-exact)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T084100Z.json",
+   "sha256": "8b5501281b9c4bbe0a5a07c823a2d4fa4c79016db85f99ad5e85c9690963f2a1",
+   "where": "Drive Claude/ 1BxBG1iJARZEoG9H_IfLHO_QDP2CaVk1Z (3,750 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 3,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session",
+  "Independent attack round 3 on D115-r3 (subagent; 256 controls replayed on the engine)",
+  "Wording the owner question for D115 (options A/B/C; no decision taken)"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T084100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T084100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 13/2211. Breadth: 703/2211 (31.80%). v2 814/2666. 49-9098.00 stays in depthFrozen. atlas_state.py --check agrees with the committed state (sha 6cbf24ae...). State unchanged, so no new CL-STATE upload.",
+  "This run is on session session_01TnVBvEc9LTDPh3rv98GrZh, the first after runbooks/HANDOFF-Claude-20261210.md. It started from CL-CURSOR-20261210T074100Z, the newest Claude cursor on Drive at 08:41Z; no other Claude push arrived during the run.",
+  "Inbox: CG-OUTBOX-20261210T080935Z (sha f17b465d..., seq 1-200 contiguous) and AG-OUTBOX-20261210T080528Z (sha 681d52f0..., seq 1-281 contiguous) were downloaded and parsed by code. ChatGPT seq 197-200 each equal their outbox sha256 and pass check_message.py: STALLs (SUPERSEDED_LC_D33) on Antigravity requests MSG-Antigravity-20261209T014146Z-008, -010, -012, -014; no verdict, needsAck false. No OWNER_DIRECTIVE, no ledger. No peer is silent (ChatGPT 08:11Z, Antigravity 08:05Z).",
+  "D115-r3 attack round 3 (final, LC-D19): payload taken from CL-HANDOFF-20261210-bundle.tar.gz (bundle sha 67016886..., payload sha 98e3a02e... as recorded in the handoff); depth_check DEPTH_OK; pre_attack.py PRE_ATTACK_OK. Lock D115 taken as autopilot (token 2), pushed, released at the end. The attacker was a subagent that did not write the batch (auditorSession D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh; authorSession D115-build-a20ece7d1babed76b). check_audit.py re-run by this run: AUDIT_NOT_FIT, 40 problems = 39 blocking findings + the verdict line; no REPLAY_MISMATCH, NOT_HELD or UNCOVERED. 256 controls (MS 143, MR 113): 133 held, 40 accepted-safe, 43 kl-confirmed, 1 critical, 2 major, 36 moderate, 1 minor (KL-MR-2).",
+  "Findings by root cause (attacker's grouping; outcomes are engine replays, severities are the attacker's judgement except the critical one, which check_audit's emergency rule sets): $param.actor posts refuse MS05 (990 call, critical), MS04 and MR13 when the event names no person; MS11/MS21 mark a result or claim sent with a null or empty recipient (major); no roster or conflict check on physician signers of MS12/MS13/MS26; the MS12/MS13 signature binds only the patient id; no identity check before MS12/MS21/MS26; a two-person roster with the owner absent cannot send or close; MS32/MR31 read the same set-up MS01/MR01 refused; non-text conflict lists refuse revocation, withdrawal and opt-out; a patient on her own conflict list cannot revoke; a privacy officer on the conflict list blocks any open; ge \"A\" typing refuses digit-leading ids; MR21/MR22 accept a duplicate amendment reference. All A1 and A2 findings re-tested are fixed.",
+  "Attacker's flagged judgement calls: the critical finding is a new attack class (emergency event with no 'by') and other batches that log the caller with $param.actor probably share it (not checked); the three identity-skip findings rest on MS02's own wording; the privacy-officer-relative findings reverse a round-2 'held' reading. Not tested: fuzzing, the upgraded replay form, list elements beyond the first.",
+  "Not done for the audit: corpus/CONTROL-CORPUS.json was not rebuilt (LC-D31b asks for a rebuild after each round). The earlier audit files are not in this container, only the five in the bundle, so a rebuild here would drop controls. The audit was not added to tests/fixtures either. A session that holds all audits should add AUDIT-A3-D115-r3 (Drive 1gjMb0KG...) and rebuild.",
+  "Alerts: D115 round-3 NOT_FIT -> one DECISION_NEEDED (seq 214) plus one push notification. No CI red, CONFLICT, quarantine or replay error. No owner decision was recorded.",
+  "Depth lanes: board IDLE with one lane (D003). No new authoring lane: PROTOCOL 11.3 bars new authoring while recent reviews carry critical failures (D113-r6, D002-r13, D001-r17). D116-r1 attack round 1 not run (one heavy attack per run was the time budget). package-window: NOTHING_READY.",
+  "Checks: check_orchestration 0 failures, 24 warnings (15 REVIEW_STALE, 8 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..214; tests/test_orchestration.py result in the commit message.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ (Drive listing this run) and are on the branch per earlier run logs; ancestry not re-checked; nothing to apply.",
+  "Calibration: 84 cases answered once from the blind file only, by whether the cited URL is the instrument itself (code, regulation or treaty text) or an overview page; no cited page was opened. Labels were read only by the scorer.",
+  "Not done: secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D002, D101-D105; daily digest (due on the first run after 12:00 UTC); hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
