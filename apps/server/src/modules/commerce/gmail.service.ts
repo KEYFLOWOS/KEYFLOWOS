@@ -975,11 +975,7 @@ export class GmailService {
       `--${boundary}--`,
     ].join('\r\n');
 
-    return Buffer.from(message)
-      .toString('base64')
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=+$/, '');
+    return Buffer.from(message).toString('base64url');
   }
 
   async sendEmail(params: {
