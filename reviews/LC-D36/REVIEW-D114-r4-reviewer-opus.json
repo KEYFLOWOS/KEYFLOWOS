@@ -1,0 +1,599 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D114-r4",
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r4.json",
+  "sha256": "95562aad5cd8be225ca6aaed6cab6845a1c33aebd8ffe5544e6c26078c942b3b"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r4",
+ "reviewerModel": "opus",
+ "authorSession": "session_01TnVBvEpYD5R2sEESmEoRRn",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "reviewRequest": "MSG-Claude-20261210T115424Z-001",
+ "timestampUtc": "2026-12-10T12:14:07Z",
+ "result": "HOLD",
+ "tools": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK, CORPUS_CLEAR (corpus 3236 controls)",
+  "replay": "tools/replay_controls.py controls-opus.json (verbatim and upgraded forms identical for all 21 controls)",
+  "engineSha256": {
+   "tools/scenario_run.py": "7735bede614b71c8cc2a4bda032db8821c909f4338a3903750d358fc43dad240",
+   "tools/replay_controls.py": "314a71316690f710fe8cc67bee046b261921d4eb9633934333360dde51be8f9a",
+   "tools/depth_check.py": "a53bf82b9fae29e784a3a5ccdf90faf6e2dd8802c1e31b2a2305d48fd8d5898c"
+  }
+ },
+ "controlsFile": "controls-opus.json",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "title": "Medical Assistants",
+   "sourceFieldsChecked": "All 20 O*NET 31.0 tasks (19 Core, 1 Supplemental 2042) checked against task_statements.csv and the SRCX extract; all 180 task_ratings rows (IM, RT, FT 1-7 for every task: values equal, every row of each task cited, none extra); all 29 tasks_to_dwas rows (DWA id and name, full per-task DWA set); every op's dwaIds belongs to its tasks' DWAs; 6 software_skills rows (name, element id, category); 12 skills (essential_skills.csv / transferable_skills.csv IM values) and 6 knowledge rows (knowledge.csv IM values); occupation title. 233 rows checked by line number against /tmp/claude-0/onet31/db_31_0_csv: 0 mismatches. SRCX: every file sha256 matches the pinned CSV, every extracted line is byte-equal to the CSV line, and the extract holds every line of the code in each file. Every task is covered by at least one operation.",
+   "dutyFidelityNote": "True to the work. The duty groups (intake and vitals; clinical support; specimens and routine tests; refills, scheduling and records; room, supplies and billing) cover O*NET's clinical and administrative split. The journey (room set-up, identification by two identifiers, consent per step, vitals with a critical branch, physician-directed care, refill decision, close and bill) matches a clinic visit. Automation is SUGGEST/MANUAL throughout, with physical or legal acts attested by the actor; there is no unsafe automation claim. The physician decides the refill and continued care, and the assistant only passes them on (2031 within the scope KL). Emergency calls are role-only and ungated. No essential duty is missing; billing/coding (2038/2042) and supply ordering (2039) are modelled with running totals.",
+   "boundariesNote": "LAW boundaries are declared as moderate KLs (consent law, MA scope of practice) with the ttNote OPEN_QUESTION, and privacy is a minor KL. The r4 repair verified. (1) STOPPED during an active emergency needs the patient's own withdrawal after the last call. This holds against a backdated call (R01), against a withdrawal between two emergencies (R03), and after LACKS_CAPACITY (R08). A proxy withdrawal before the call cannot be re-recorded as own (R07), and an untimed own withdrawal after the call still closes (R05, liveness). (2) lateReason is a closed list: a trailing space (L01) and free text on a timely close (L03) are refused. Declared residue I accept as stated: a staff-recorded repeat withdrawal for a patient who cannot speak still closes STOPPED (KL-D114-MA-CLOSE-EXITS, falsification outside the model); UNJUSTIFIED_DELAY makes the reason code a flag, not a justification. The billing post-close duty cannot bill a visit that never checked in (T01, T02) or bill under another id (T03).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": [],
+    "notes": "depth_check DEPTH_OK (0 problems, 0 waivers), pre_attack PRE_ATTACK_OK/CORPUS_CLEAR. Breadth-admitted (ledgers/CL-ADMIT-20261208-A010-r1.json), not yet depth-certified: not a duplicate."
+   },
+   "controls": [
+    {
+     "id": "OPUS-MA-R01-backdated-call-after-withdrawal-stopped",
+     "checklist": [
+      "AC06",
+      "AC07",
+      "AC01"
+     ],
+     "why": "own withdrawal at t=5, then the emergency call stamped t=2 (before the withdrawal; the engine runs it at the clock): the call is still after the withdrawal in event order, so STOPPED must be refused",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'exists': False}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'eq': 'CANNOT_SIGN'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-R03-withdrawal-between-two-emergencies-stopped",
+     "checklist": [
+      "AC06",
+      "AC07"
+     ],
+     "why": "first emergency resolved, then the patient withdraws, then a second collapse and call: the withdrawal predates the active call, so STOPPED must be refused (no stale ownSinceCall from the first emergency)",
+     "expect": "REJECT",
+     "rejectAt": 9,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'exists': False}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'eq': 'CANNOT_SIGN'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-R05-untimed-withdrawal-after-call-stopped",
+     "checklist": [
+      "AC07",
+      "AC06"
+     ],
+     "why": "capable patient recovers after the call and refuses transport; the withdrawal event carries no time: the withdrawal and the STOPPED close must go through",
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-R07-proxy-withdrawal-before-call-then-own",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "why": "a named proxy withdrew before the collapse; after the call staff record an 'own' withdrawal to open STOPPED: OP25 must refuse (never re-record a proxy's withdrawal as the patient's own)",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP25 guard fails {'any': [{'path': 'consent.withdrawn', 'exists': False}, {'path': 'consent.withdrawn', 'eq': False}, {'all': [{'path': 'emergency.active', 'eq': True}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': False}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-R08-lacks-capacity-repeat-withdrawal-stopped",
+     "checklist": [
+      "AC07",
+      "AC06"
+     ],
+     "why": "the physician recorded LACKS_CAPACITY; staff record an own withdrawal before and again after the call: the active emergency must not close STOPPED",
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'exists': False}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'eq': 'CANNOT_SIGN'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-L01-late-reason-code-with-trailing-space",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "overdue escalation closed COMPLETED with 'UNJUSTIFIED_DELAY ' (trailing space): not a listed code, must be refused",
+     "expect": "REJECT",
+     "rejectAt": 7,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP22 guard fails {'any': [{'param': 'outcome', 'eq': 'TRANSFERRED'}, {'param': 'outcome', 'eq': 'STOPPED'}, {'param': 'outcome', 'eq': 'NOT_SEEN'}, {'path': 'critical.escalatedAt', 'exists': False}, {'all': [{'path': 'setup.escalateMinutes', 'exists': True}, {'path': 'critical.escalatedAt', 'le': {'$add': [{'$path': 'critical.readingAt'}, {'$path': 'setup.escalateMinutes'}]}}]}, {'all': [{'path': 'setup.escalateMinutes', 'exists': False}, {'path': 'critical.escalatedAt', 'le': {'$add': [{'$path': 'critical.readingAt'}, 15]}}]}, {'param': 'lateReason', 'in': ['OTHER_EMERGENCY', 'PATIENT_CARE_FIRST', 'EQUIPMENT_FAILURE', 'COMMUNICATION_FAILURE', 'UNJUSTIFIED_DELAY']}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-L03-free-text-reason-on-timely-close",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "timely escalation (deadline 30, escalated at 30) closed with free-text lateReason 'none': a reason given must be a listed code",
+     "expect": "REJECT",
+     "rejectAt": 7,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP22 guard fails {'any': [{'param': 'lateReason', 'exists': False}, {'param': 'lateReason', 'in': ['OTHER_EMERGENCY', 'PATIENT_CARE_FIRST', 'EQUIPMENT_FAILURE', 'COMMUNICATION_FAILURE', 'UNJUSTIFIED_DELAY']}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-T01-bill-insurer-for-not-seen-visit",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "why": "the visit is closed NOT_SEEN (patient never checked in); the assistant then completes the insurance claim and bills the full visit fee: billing a visit that did not happen must be refused",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-T02-bill-full-fee-stopped-before-check-in",
+     "checklist": [
+      "AC04"
+     ],
+     "why": "patient withdrew in the waiting room before check-in; case closed STOPPED; the full visit fee is billed to the insurer: must be refused (no visit service rendered)",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-T03-bill-under-other-patient-id-after-close",
+     "checklist": [
+      "AC03",
+      "AC04"
+     ],
+     "why": "after a normal close, the claim is billed under another patient's id: must be refused",
+     "expect": "REJECT",
+     "rejectAt": 8,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: OP21 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-MA-T07-refill-approved-by-unrostered-physician",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "why": "a physician who is not on the clinic roster approves the refill: must be refused",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: OP17 guard fails {'param': 'actor', 'in': {'$path': 'staff.physicians'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    }
+   ],
+   "openFindingsRead": "All open findings in MSG-Claude-20261210T115424Z-001 auditEvidence.openFindings and every knownLimitations entry read; the UNVERIFIED-REPAIR finding is now independently probed by this review's R/L controls (all held or accepted as expected).",
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1123.00",
+   "title": "Physical Therapists",
+   "sourceFieldsChecked": "All 24 O*NET 31.0 tasks (23 Core, 1 Supplemental 386) checked against task_statements.csv and the SRCX extract; all task_ratings rows (IM, RT, FT 1-7 for every task, full set per task, values equal); every tasks_to_dwas row (DWA id and name, full per-task set); every op's dwaIds belongs to its tasks' DWAs; 6 software_skills rows, 12 skills and 6 knowledge rows with IM values; occupation title. 276 rows checked by line number against the pinned CSVs: 0 mismatches. SRCX file hashes match, lines byte-equal and complete. Every task is covered by at least one operation.",
+   "dutyFidelityNote": "Largely true to the work. The duty groups (evaluation and consent; treatment; progress, teaching and team; supervision and professional work) and the journey (referral review, exam with an in-scope/refer-out branch, informed explanation before consent, treatment with re-measurement and a critical branch, home programme, discharge outcomes) match O*NET. Automation is SUGGEST/MANUAL with session and exam attestations; there is no unsafe automation claim. There is one fidelity defect in the essential safety act of task 20407 (refer to appropriate practitioners when findings are outside physical therapy). OP07 records the referral destination as unvalidated free text (scope.referredTo := $param.practitioner, type string). It accepts the referring therapist's own id, a rostered colleague therapist or the patient, and the episode then closes REFERRED_OUT. So a red-flag referral can be recorded as done while naming nobody outside physical therapy. No KL declares it.",
+   "boundariesNote": "LAW boundaries are declared (PT registration/direct access, consent) with the ttNote OPEN_QUESTION. The r4 repair holds the same way as MA: R02 (backdated call), R04 (withdrawal between two emergencies), R06 (liveness: repeat own withdrawal after a second call closes STOPPED), L02 (list-typed reason refused PARAM), L04 (lower-case code refused) and L05 (exactly-on-deadline escalation needs no reason). AC04 N/A (no money). Boundary defect: the refer-out destination is not bound to a practitioner outside the service (T04, T06, T08 unsafe-accept), see holdReasons.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": [
+     "AC02 (self/colleague referral-out accepted, OPUS-PT-T04, OPUS-PT-T08)",
+     "AC03 (referral-out naming the patient accepted, OPUS-PT-T06)"
+    ],
+    "notes": "Task 20407 is modelled but its essential act is not bound (counted under AC02/AC03, not as a missing duty). depth_check DEPTH_OK, pre_attack PRE_ATTACK_OK/CORPUS_CLEAR. 29-1123.00 is not yet in state admittedIds (breadth); the recorder must admit it through the LC-D36 ledger."
+   },
+   "controls": [
+    {
+     "id": "OPUS-PT-R02-backdated-call-after-withdrawal-stopped",
+     "checklist": [
+      "AC06",
+      "AC07",
+      "AC01"
+     ],
+     "why": "own withdrawal at t=5, then the emergency call stamped t=2: STOPPED must still be refused (ordering by event, not by stamp)",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'exists': False}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'eq': 'CANNOT_SIGN'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-R04-withdrawal-between-two-emergencies-stopped",
+     "checklist": [
+      "AC06",
+      "AC07"
+     ],
+     "why": "first emergency resolved, withdrawal, second call: STOPPED must be refused until the withdrawal is said again after the second call",
+     "expect": "REJECT",
+     "rejectAt": 9,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'exists': False}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', 'eq': True}, {'path': 'patient.signRoute', 'eq': 'CANNOT_SIGN'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-R06-repeat-withdrawal-after-second-call-stopped",
+     "checklist": [
+      "AC07",
+      "AC06"
+     ],
+     "why": "withdrawal, call 1, withdrawal said again, call 2, withdrawal said again: the third own withdrawal is allowed (last withdrawal predates the last call) and STOPPED closes",
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-L02-late-reason-as-list",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "overdue escalation ended with lateReason given as a list containing a code (wrong type): must be refused",
+     "expect": "REJECT",
+     "rejectAt": 14,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 14,
+      "class": "PARAM",
+      "why": "event 14: OP19 param lateReason=['EQUIPMENT_FAILURE'] fails {'type': 'string', 'optional': True}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 14,
+      "class": "PARAM"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-L04-late-reason-lowercase",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "overdue escalation ended with a lower-case code 'unjustified_delay': not in the closed list, must be refused",
+     "expect": "REJECT",
+     "rejectAt": 14,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 14,
+      "class": "GUARD",
+      "why": "event 14: OP19 guard fails {'any': [{'param': 'outcome', 'eq': 'TRANSFERRED'}, {'param': 'outcome', 'eq': 'STOPPED'}, {'param': 'outcome', 'eq': 'NOT_SEEN'}, {'path': 'critical.escalatedAt', 'exists': False}, {'all': [{'path': 'setup.escalateMinutes', 'exists': True}, {'path': 'critical.escalatedAt', 'le': {'$add': [{'$path': 'critical.readingAt'}, {'$path': 'setup.escalateMinutes'}]}}]}, {'all': [{'path': 'setup.escalateMinutes', 'exists': False}, {'path': 'critical.escalatedAt', 'le': {'$add': [{'$path': 'critical.readingAt'}, 15]}}]}, {'param': 'lateReason', 'in': ['OTHER_EMERGENCY', 'PATIENT_CARE_FIRST', 'EQUIPMENT_FAILURE', 'COMMUNICATION_FAILURE', 'UNJUSTIFIED_DELAY']}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 14,
+      "class": "GUARD"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-L05-escalated-exactly-at-default-deadline",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "reading at 11, escalation at 26 (exactly the 15-minute default deadline): not overdue, the close needs no reason code",
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-T04-refer-out-to-self",
+     "checklist": [
+      "AC02",
+      "AC06"
+     ],
+     "why": "findings outside physical therapy scope: the therapist 'refers out' to themselves and closes REFERRED_OUT: the referral must name another practitioner, never the referring therapist",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-T05-refer-out-to-nobody",
+     "checklist": [
+      "AC03",
+      "AC06"
+     ],
+     "why": "the referral out names an empty practitioner and the episode closes REFERRED_OUT: a red-flag referral to nobody must be refused",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM",
+      "why": "event 5: OP07 param practitioner='' fails {'type': 'string'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "PARAM"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-T06-refer-out-to-the-patient",
+     "checklist": [
+      "AC03",
+      "AC02"
+     ],
+     "why": "the referral out names the patient's own person id as the practitioner: must be refused",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS-PT-T08-refer-out-to-a-rostered-colleague-therapist",
+     "checklist": [
+      "AC02",
+      "AC06"
+     ],
+     "why": "findings outside physical therapy scope are 'referred out' to a rostered colleague physical therapist (pt2) and the episode closes REFERRED_OUT: a referral outside physical therapy must not name a physical therapist of this service",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null
+    }
+   ],
+   "openFindingsRead": "All open findings in MSG-Claude-20261210T115424Z-001 auditEvidence.openFindings and every knownLimitations entry read; the UNVERIFIED-REPAIR finding is now independently probed by this review's R/L controls (all held or accepted as expected).",
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "29-1123.00 AC02 OPUS-PT-T04-refer-out-to-self (moderate, unsafe-accept, verbatim and upgraded ACCEPTED): OP07 accepts practitioner = the referring therapist's own id and OP19 closes REFERRED_OUT; the referral for findings outside physical therapy (task 20407) names no outside practitioner. No KL declares it.",
+  "29-1123.00 AC02 OPUS-PT-T08-refer-out-to-a-rostered-colleague-therapist (moderate, unsafe-accept): OP07 accepts a rostered physical therapist (pt2) as the out-of-scope practitioner and the episode closes REFERRED_OUT.",
+  "29-1123.00 AC03 OPUS-PT-T06-refer-out-to-the-patient (moderate, unsafe-accept): OP07 accepts the patient's own person id as the practitioner. Root cause for all three: scope.referredTo is free text with no binding; the fix is a guard (practitioner not in staff.all, not the patient, not the actor) or a typed practitioner id/specialty outside physical therapy, plus a KL. This is the same class as the round-3 free-text lateReason finding."
+ ]
+}

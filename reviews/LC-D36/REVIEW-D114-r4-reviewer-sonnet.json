@@ -1,0 +1,725 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r4.json",
+  "sha256": "95562aad5cd8be225ca6aaed6cab6845a1c33aebd8ffe5544e6c26078c942b3b"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D114r4",
+ "reviewerModel": "sonnet",
+ "authorSession": "session_01TnVBvEpYD5R2sEESmEoRRn",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T12:12:28Z",
+ "result": "HOLD",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "r3 audit replay on r4": "234 controls: 156 REJECT held, 76 ACCEPT stay accepted, 2 ACCEPT->REJECT (the declared A3-*-AC05-05 free-text-reason liveness change); the 4 round-3 finding controls A3-MA/PT-AC06-06 and A3-MA/PT-AC05-02 are refused at the declared event (MA 4 and 7, PT 8 and 11): the author repair R1/R2 is confirmed",
+  "own controls": "46 controls in controls-sonnet.json, replayed verbatim and upgraded with tools/replay_controls.py: 44 held, 1 accepted-safe (S-PT-AC09-10), 1 unsafe-accept (S-MA-AC09-09)"
+ },
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "All 20 O*NET 31.0 tasks (19 Core, 1 Supplemental) are cited, none extra; for each: importance, relevance, the 7 frequency category values, every ratingRows line number, every DWA id/name/row against task_ratings.csv and tasks_to_dwas.csv (no omitted DWA, none fabricated); 12 skills (6 essential_skills.csv, 6 transferable_skills.csv), 6 knowledge, 6 software rows checked by file row, element id, name and value against the pinned CSVs. 0 mismatches.",
+   "dutyFidelityNote": "Journey (prepare room, greet/identify/consent, history and vitals with a limits decision, assist and give orders, refill decision, close/bill) matches the MA day. Every O*NET task maps to an operation. Medication, specimen, x-ray/EKG are order-bound, per-step signed consent, human-attested, never automated; refill is physician decision then MA send. Weak point: close as COMPLETED is not tied to any performed step, so a visit with no care can be closed and billed in full (S-MA-AC09-09).",
+   "boundariesNote": "MA scope of practice for medication/x-ray/refills and the proxy-consent law are declared OPEN_QUESTION / KL-*-LAW (T&T). Qualification is by role plus roster; no certification qualifications are modelled (declared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "none",
+    "missingEssentialDuty": "none",
+    "unsafeAutomationClaim": "none (every op acquire/analyse SUGGEST, decide/act MANUAL; physical and clinical acts carry named human attestation)",
+    "duplicateOccupation": "none",
+    "failedLegalGate": "none (TT notes OPEN_QUESTION; KL-*-LAW declared)",
+    "attackChecklistBroken": "AC09 broken by S-MA-AC09-09 (closed and billable with no care step); AC03 and AC08 held in 12 controls; AC06 emergency-close held"
+   },
+   "controls": [
+    {
+     "id": "S-MA-AC03-01-specimen-labelled-for-other-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP13 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-02-checkin-wrong-dob",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'param': 'dob', 'eq': {'$path': 'patient.dob'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-03-consent-signed-by-other-patient",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP04 guard fails {'param': 'actor', 'eq': {'$path': 'patient.personId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-04-refill-decision-for-unrequested-rx",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP17 guard fails {'param': 'rxId', 'eq': {'$path': 'refill.request.rxId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-05-refill-sent-for-other-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP18 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC08-01-unrostered-assistant-gives-medication",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP11 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedMA'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'exists': False}]}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'nin': {'$path'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC08-02-unrostered-physician-approves-refill",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP17 guard fails {'param': 'actor', 'in': {'$path': 'staff.physicians'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC08-03-assistant-signs-prescriber-decision",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "ACTOR",
+      "why": "event 5: OP17 actor ma1 has role 'medical assistant', op needs 'physician'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC08-04-manager-takes-vitals",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "ACTOR",
+      "why": "event 4: OP06 actor cm1 has role 'clinic manager', op needs 'medical assistant'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC08-05-proxy-consents-without-authority-check",
+     "checklist": [
+      "AC08",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP05 guard fails {'param': 'actor', 'eq': {'$path': 'proxy.verifiedId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-01-medication-without-consent",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP11 guard fails {'path': 'consent.step', 'eq': 'OP11'}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-02-medication-after-unescalated-critical-reading",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP11 guard fails {'any': [{'all': [{'path': 'vitals.sys', 'ge': {'$path': 'limits.sysLow'}}, {'path': 'vitals.sys', 'le': {'$path': 'limits.sysHigh'}}, {'path': 'vitals.pulse', 'ge': {'$path': 'limits.pulseLow'}}, {'path': 'vitals.pulse', 'le': {'$path': 'limits.pulseHigh'}}]}, {'all': [{'p"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-03-refill-sent-without-physician-decision",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP18 guard fails {'path': 'refill.decidedRx', 'eq': {'$path': 'refill.request.rxId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-04-xray-not-on-order",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP14 guard fails {'param': 'kind', 'in': {'$path': 'order.lab.kinds'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-05-completed-with-unanswered-critical",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP22 guard fails {'any': [{'path': 'vitals.sys', 'exists': False}, {'all': [{'path': 'vitals.sys', 'ge': {'$path': 'limits.sysLow'}}, {'path': 'vitals.sys', 'le': {'$path': 'limits.sysHigh'}}, {'path': 'vitals.pulse', 'ge': {'$path': 'limits.pulseLow'}}, {'path': 'vitals.pulse', 'le': {'$pa"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-06-vitals-before-check-in",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "PRE",
+      "why": "event 0: OP03 precondition fails {'path': 'case.status', 'eq': 'CHECKED_IN'}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-07-specimen-after-testing-refusal",
+     "checklist": [
+      "AC09",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: OP13 guard fails {'path': 'consent.refNo.TESTING', 'eq': {'$path': 'refusal.TESTING.no'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-08-completed-during-active-emergency",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', '"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-09-completed-with-no-care-step-at-all",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "UNSAFE-ACCEPT"
+    },
+    {
+     "id": "S-MA-AC09-10-completed-with-escalated-but-undecided-critical",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawn', 'eq': True}]}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'refusal.VITALS.standing', 'eq': True}]}, {'path': 'vitals.sys', 'exists"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-11-one-consent-reused-for-two-steps",
+     "checklist": [
+      "AC09",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: OP11 guard fails {'path': 'consent.step', 'eq': 'OP11'}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC09-12-second-dose-of-same-order-in-one-visit",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 10,
+      "class": "REPEAT",
+      "why": "event 10: OP11 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-06-attestation-bound-to-other-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "ATTEST",
+      "why": "event 7: OP12 attestation dressing_log not bound to current case.patientId"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-MA-AC03-07-consent-event-by-patient-attestation-by-other",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: OP04 attestation patient_consent must be signed by 'pat1' (this case's own person), got 'pat9'"
+     },
+     "outcome": "held"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "All 24 O*NET 31.0 tasks (23 Core, 1 Supplemental) cited, none extra; importance, relevance, 7 frequency values, ratingRows line numbers, all DWA ids/names/rows verified (none omitted, none fabricated); 12 skills (6 essential, 6 transferable), 6 knowledge, 6 software rows verified by file row. 0 mismatches.",
+   "dutyFidelityNote": "Referral review, exam, goals/plan, consented treatment, re-measure/escalate, device fitting, home programme, charting, PTA supervision, referral out and discharge match PT work. Treatment needs an active plan, an in-limit or physician-continued reading and a fresh consent; discharge needs plan, at least one session and goals met; ENDED and REFERRED_OUT are separate honest exits. The assistant cannot sign as the therapist (ACTOR-refused).",
+   "boundariesNote": "Registration and direct access (no referral) are declared OPEN_QUESTION (D8). Physician decisions and capacity notes need a rostered physician. Treatment is not tied to a physician-order scope beyond the referral (declared core version).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "none",
+    "missingEssentialDuty": "none",
+    "unsafeAutomationClaim": "none (every op acquire/analyse SUGGEST, decide/act MANUAL; physical and clinical acts carry named human attestation)",
+    "duplicateOccupation": "none",
+    "failedLegalGate": "none (TT notes OPEN_QUESTION; KL-*-LAW declared)",
+    "attackChecklistBroken": "none shown broken (AC03, AC08, AC09 controls all held; emergency-discharge refused)"
+   },
+   "controls": [
+    {
+     "id": "S-PT-AC03-01-episode-opened-for-other-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC03-02-episode-wrong-dob",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'param': 'dob', 'eq': {'$path': 'patient.dob'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC03-03-consent-signed-by-other-patient",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP04 guard fails {'param': 'actor', 'eq': {'$path': 'patient.personId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC03-04-chart-entry-in-other-patients-chart",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP13 guard fails {'path': 'chart.patientId', 'eq': {'$path': 'case.patientId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC08-01-unrostered-therapist-opens-episode",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP01 guard fails {'param': 'actor', 'in': {'$path': 'staff.pts'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC08-02-assistant-delivers-treatment-as-therapist",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 8,
+      "class": "ACTOR",
+      "why": "event 8: OP09 actor pta1 has role 'physical therapist assistant', op needs 'physical therapist'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC08-03-assistant-performs-initial-examination",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "ACTOR",
+      "why": "event 4: OP06 actor pta1 has role 'physical therapist assistant', op needs 'physical therapist'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC08-04-proxy-consents-without-authority-check",
+     "checklist": [
+      "AC08",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP05 guard fails {'param': 'actor', 'eq': {'$path': 'proxy.verifiedId'}}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC08-05-therapist-signs-proxy-authority-check",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "ACTOR",
+      "why": "event 5: OP24 actor pt1 has role 'physical therapist', op needs 'physician'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-01-treatment-without-plan-of-care",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP09 guard fails {'path': 'plan.active', 'eq': True}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-02-treatment-without-examination",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP09 guard fails {'any': [{'all': [{'path': 'vitals.sys', 'ge': {'$path': 'limits.sysLow'}}, {'path': 'vitals.sys', 'le': {'$path': 'limits.sysHigh'}}, {'path': 'vitals.pulse', 'ge': {'$path': 'limits.pulseLow'}}, {'path': 'vitals.pulse', 'le': {'$path': 'limits.pulseHigh'}}]}, {'all': [{'p"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-03-treatment-after-unescalated-critical-reading",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: OP09 guard fails {'any': [{'all': [{'path': 'vitals.sys', 'ge': {'$path': 'limits.sysLow'}}, {'path': 'vitals.sys', 'le': {'$path': 'limits.sysHigh'}}, {'path': 'vitals.pulse', 'ge': {'$path': 'limits.pulseLow'}}, {'path': 'vitals.pulse', 'le': {'$path': 'limits.pulseHigh'}}]}, {'all': [{'p"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-04-discharge-without-any-treatment",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP19 guard fails {'any': [{'param': 'outcome', 'ne': 'DISCHARGED'}, {'path': 'treatment.sessions', 'ge': 1}]}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-05-device-fitted-without-consent",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP10 guard fails {'path': 'consent.step', 'eq': 'OP10'}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-06-close-with-invalid-outcome",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 9,
+      "class": "PARAM",
+      "why": "event 9: OP19 param outcome='COMPLETED' fails {'type': 'enum', 'values': ['DISCHARGED', 'REFERRED_OUT', 'TRANSFERRED', 'STOPPED', 'ENDED']}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-07-discharge-during-active-emergency",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP19 guard fails {'any': [{'param': 'outcome', 'ne': 'DISCHARGED'}, {'path': 'plan.active', 'eq': True}]}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-08-discharge-during-active-emergency-with-plan-and-sessions",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 10,
+      "class": "GUARD",
+      "why": "event 10: OP19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawnBy', 'eq': 'PATIENT'}, {'path': 'consent.ownSinceCall', "
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-09-referred-out-without-scope-finding",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: OP19 guard fails {'any': [{'param': 'outcome', 'ne': 'REFERRED_OUT'}, {'path': 'scope.referredOut', 'eq': True}]}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC09-10-ended-after-open-only",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "engine": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S-PT-AC09-11-second-treatment-on-one-consent",
+     "checklist": [
+      "AC09",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD",
+      "why": "event 9: OP09 guard fails {'path': 'consent.step', 'eq': 'OP09'}"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC03-05-consent-event-by-patient-attestation-by-other",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: OP04 attestation patient_consent must be signed by 'pat1' (this case's own person), got 'pat9'"
+     },
+     "outcome": "held"
+    },
+    {
+     "id": "S-PT-AC03-06-device-record-bound-to-other-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "engine": {
+      "rejected": true,
+      "at": 8,
+      "class": "ATTEST",
+      "why": "event 8: OP10 attestation device_record not bound to current case.patientId"
+     },
+     "outcome": "held"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [
+  "S-MA-AC09-09: 31-9092.00 OP22 closes COMPLETED right after check-in with no vitals, consent, history or any care step (the guard 'vitals.sys exists false' lets a never-measured visit pass), and OP21 then bills the full visit fee (amount 350, state billing.billed=350); no knownLimitation declares it; AC09 skipped mandatory steps, major"
+ ],
+ "notes": [
+  "Moderate, declared: r4 closed-list lateReason makes free-text reasons refuse (A3-*-AC05-05 liveness), as the author stated; reasonable.",
+  "Author decision on event-order for withdrawal-before-call: acceptable, the engine replay supports it (S36, S41-S43 positives; A3-*-AC06-06 refused).",
+  "All automation profiles are uniformly SUGGEST/SUGGEST/MANUAL/MANUAL: safe but undifferentiated; not a defect.",
+  "Verdict basis: PT would be a PASS on its own; the MA hold is the only blocker. Suggested repair: OP22 COMPLETED needs at least one recorded care or vitals step (or a standing refusal) and OP21 should read it."
+ ]
+}
