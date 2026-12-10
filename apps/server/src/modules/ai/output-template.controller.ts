@@ -4,6 +4,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { OutputTemplateService, CreateOutputTemplateDto, UpdateOutputTemplateDto } from './output-template.service';
 import { OutputCategory } from './ai-quality';
+import { PreviewOutputTemplateDto } from './dto/preview-output-template.dto';
 
 @Controller('api/ai')
 export class OutputTemplateController {
@@ -88,14 +89,7 @@ export class OutputTemplateController {
   @Post('businesses/:businessId/output-templates/preview')
   async preview(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      tone: string;
-      formality: string;
-      targetLength: string;
-      requiredSections: string[];
-      customInstructions?: string;
-      category: OutputCategory;
-    },
+    @Body() body: PreviewOutputTemplateDto,
   ) {
     return this.service.previewTemplate(body);
   }

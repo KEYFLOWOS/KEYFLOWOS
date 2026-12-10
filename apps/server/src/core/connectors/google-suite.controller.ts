@@ -16,6 +16,7 @@ import {
 import type { Response } from 'express';
 import { AuthGuard } from '../auth/auth.guard';
 import { BusinessGuard } from '../auth/business.guard';
+import { BuildGoogleSuiteAuthUrlDto } from './dto/build-google-suite-auth-url.dto';
 import { isBusinessOwnerMember } from '../auth/business-owner';
 import { PrismaService } from '../prisma/prisma.service';
 import { GoogleSuiteService, ALL_SERVICES } from './google-suite.service';
@@ -80,7 +81,7 @@ export class GoogleSuiteController {
   async buildAuthUrl(
     @Param('businessId') businessId: string,
     @Req() req: { user?: { id: string; role?: string } },
-    @Body() body: { services?: unknown } = {},
+    @Body() body: BuildGoogleSuiteAuthUrlDto = {},
   ): Promise<{ authUrl: string; services: GoogleService[] }> {
     const requested = Array.isArray(body?.services) && body.services.length ? body.services : ALL_SERVICES;
     const unknown = requested.filter((s) => !ALL_SERVICES.includes(s as GoogleService));

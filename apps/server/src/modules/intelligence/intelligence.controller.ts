@@ -9,8 +9,9 @@ import { RulesService } from './rules.service';
 import { SignalsService } from './signals.service';
 import { HealthScoreService } from './health-score.service';
 import { ScheduledScansService } from './scheduled-scans.service';
-import { EntityResolverService, type EntityResolutionInput } from './entity-resolver.service';
+import { EntityResolverService } from './entity-resolver.service';
 import { CreateBusinessRuleDto, UpdateBusinessRuleDto } from './dto/create-rule.dto';
+import { ResolveEntitiesManyDto } from './dto/resolve-entities-many.dto';
 
 @Controller('intelligence/businesses/:businessId')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -121,7 +122,7 @@ export class IntelligenceController {
   @RequireModuleScope('settings', 'read')
   async resolveEntitiesMany(
     @Param('businessId') businessId: string,
-    @Body() body: { entities: EntityResolutionInput[] },
+    @Body() body: ResolveEntitiesManyDto,
   ) {
     return this.resolver.resolveMany(businessId, body.entities);
   }

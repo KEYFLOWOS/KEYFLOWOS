@@ -5,6 +5,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { CrmRateLimitGuard, CrmRateLimit } from './guards/rate-limit.guard';
 import type { Response } from 'express';
+import { ImportGoogleContactsDto } from './dto/import-google-contacts.dto';
 
 @Controller('crm')
 @UseGuards(CrmRateLimitGuard)
@@ -102,7 +103,7 @@ export class CrmGoogleController {
   @Post('businesses/:businessId/google/import')
   async importFromGoogle(
     @Param('businessId') businessId: string,
-    @Body() body: { accessToken: string; refreshToken?: string },
+    @Body() body: ImportGoogleContactsDto,
     @Req() req: { user?: { id?: string } },
   ) {
     const actorUserId = req?.user?.id;
