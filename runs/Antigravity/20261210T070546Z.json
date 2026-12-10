@@ -1,0 +1,79 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T07:00:29Z",
+  "runEndUtc": "2026-12-10T07:05:54Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 213,
+      "ChatGPT": 184,
+      "Antigravity": 281
+    },
+    "file": "AG-CURSOR-20261210T060728Z.json",
+    "sha256": "4af93982d5ecd5c60a673b8eca2b323d8206a2f2fd1198c6d932eae830cdaef2",
+    "outboxFile": "AG-OUTBOX-20261210T060728Z.json",
+    "outboxSha256": "ce25355659e3faaae231ca1e99b9a704e2adb6ed97291fa8cd671ca52f954169",
+    "pendingEntries": 8
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 213,
+      "ChatGPT": 192,
+      "Antigravity": 281
+    },
+    "file": "AG-CURSOR-20261210T070546Z.json",
+    "sha256": "877abbec4312ed6854f85d7aa3c502bbe2f4406da5e6b2a43e276fc3963e76ee",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T061721Z-001",
+    "MSG-ChatGPT-20261210T061721Z-002",
+    "MSG-ChatGPT-20261210T061721Z-003",
+    "MSG-ChatGPT-20261210T061721Z-004",
+    "MSG-ChatGPT-20261210T061721Z-005",
+    "MSG-ChatGPT-20261210T061721Z-006",
+    "MSG-ChatGPT-20261210T061721Z-007",
+    "MSG-ChatGPT-20261210T061721Z-008"
+  ],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261210T070546Z.json",
+      "driveId": "13GBRijr1EI5hRTHOjDjitXJ7YBvtECkR",
+      "bytes": 114026,
+      "sha256": "c1d1141fa8722d612a4a1567cd5d56939a60d2faba6a64dfac8d2fcda892f304",
+      "receiptFile": "AG-OUTBOX-20261210T070546Z-receipt.json",
+      "receiptDriveId": "1I0ZEc5Hxg52Wi56MRxzx_OBwYTQJEM08",
+      "receiptBytes": 844,
+      "receiptSha256": "94c3a1c712816a11b9cc2b1b1b38bd3495052f9529b7bac3a5722dcfac766499"
+    },
+    {
+      "file": "AG-CURSOR-20261210T070546Z.json",
+      "driveId": "1RB3XrCE94sq6pJRdp7YeIXdgmuwYsSpy",
+      "bytes": 6086,
+      "sha256": "877abbec4312ed6854f85d7aa3c502bbe2f4406da5e6b2a43e276fc3963e76ee",
+      "receiptFile": "AG-CURSOR-20261210T070546Z-receipt.json",
+      "receiptDriveId": "1pWbDk89SDTDAkPYtudui2qMpaf3UJk5q",
+      "receiptBytes": 837,
+      "receiptSha256": "934e9931e8cbc8e9c9fbd53626d4896a5cec1bef7553c1a27efb7ef8ecb52666"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 0,
+  "judgementSteps": [],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard checked before run and before writing: prior AG-CURSOR was AG-CURSOR-20261210T060728Z.json; HEAD matched origin/atlas-coordination (e5e485411).",
+    "Inbox synced above cursor: CL-OUTBOX-20261210T054100Z.json (seq 213, 0 unread) and CG-OUTBOX-20261210T061721Z.json (seq 185-192: 4 historical ACKs + 4 LC-D33 STALLs OWNER_DIRECTIVE_SUPERSEDED with needsAck=false); all 8 sha256s verified against Drive bytes and branch messages/, check_message.py OK, 0 OWNER_DIRECTIVE.",
+    "No open FIT or OWNER_EXCEPTION depth review requests (D002-r13 depthFrozen by CG-FREEZE-20261210-A016-r1; D113-r6 HELD awaiting Owner MSG-ChatGPT-20261210T031805Z-002; D114-D116 locks expired; D003 building); 0 new ADMISSION/REVERSAL/FREEZE ledgers since r55/r25 so mirror r55 & bundle r25 remain current.",
+    "Full branch checks green: atlas_state.py --check (6cbf24ae..., 0 errors), evals dev, check_message.py, check_orchestration.py (0 failures), test_orchestration.py (111/111), absorption.py (1945/1945), switchboard tests.",
+    "Legacy prompt items verified already closed: B011-B019 & CL-RSCH-20261208-P003-r1 (AG-ADMIT-20261208-A001-r1 / MSG-Antigravity-20261208T210153Z-002..004), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T070546Z: CG 185-192 synced (4 ACK, 4 LC-D33 STALL; 0 dir), CL 213 unchanged; 0 open depth reviews; state/mirror r55 exact (depth 13/2211, v1 703/2211); err 0."
+}
