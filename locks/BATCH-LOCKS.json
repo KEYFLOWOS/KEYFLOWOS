@@ -16,6 +16,13 @@
    "expiresUtc": "2026-12-09T12:21:13Z",
    "token": 1
   },
+  "D106": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-10T01:12:49Z",
+   "expiresUtc": "2026-12-10T03:12:49Z",
+   "token": 3
+  },
   "D107": {
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
@@ -70,7 +77,7 @@
   "D001": 5,
   "D002": 3,
   "D003": 1,
-  "D106": 2,
+  "D106": 3,
   "D107": 3,
   "D108": 4,
   "D109": 3,
