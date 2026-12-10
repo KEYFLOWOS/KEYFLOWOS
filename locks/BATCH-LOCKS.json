@@ -23,6 +23,20 @@
    "expiresUtc": "2026-12-10T03:26:29Z",
    "token": 3
   },
+  "D108": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-10T00:55:42Z",
+   "expiresUtc": "2026-12-10T04:55:42Z",
+   "token": 4
+  },
+  "D112": {
+   "holder": "live",
+   "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
+   "sinceUtc": "2026-12-10T00:55:42Z",
+   "expiresUtc": "2026-12-10T04:55:42Z",
+   "token": 4
+  },
   "D113": {
    "holder": "live",
    "session": "session_01TnVBvFTWwVsYUHEmc9BxPX",
@@ -51,11 +65,11 @@
   "D003": 1,
   "D106": 2,
   "D107": 3,
-  "D108": 3,
+  "D108": 4,
   "D109": 3,
   "D110": 1,
   "D111": 2,
-  "D112": 3,
+  "D112": 4,
   "D113": 2,
   "D114": 1,
   "D115": 1
