@@ -1,0 +1,80 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T11:32:58Z",
+ "notes": "First live interception & absorption batch via tools/lc_sync.py: absorbed all 4 non-markdown Drive documents (3 .docx + 1 .txt) and uploaded Atlas Pipeline R&D proposal .md into C05.13, C07.10, C08.16, and C11.12 with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 5,
+ "entries": [
+  {
+   "deltaId": "DELTA-00001",
+   "path": "KEYFLOWOS/KEYFLOW v3.docx",
+   "format": "docx",
+   "sha256": "f160b354d2eb116e11cce7c1ff66a9121778e8411b56bc3ec5c1ff565bc74201",
+   "bytes": 135044,
+   "sections": [
+    "C11.12"
+   ],
+   "chapterFile": "constitution/chapters/C11-history-and-lineage.md",
+   "chapterRevision": "C11-r6",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00002",
+   "path": "KEYFLOWOS/Keyflowos continuity.docx",
+   "format": "docx",
+   "sha256": "89a3d3ed7488fbd6df9cd58a7af9f72ef5510315333444cd4ce8353d5770278e",
+   "bytes": 5929,
+   "sections": [
+    "C08.16"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00003",
+   "path": "KEYFLOWOS/Reassessment KeyFlow.docx",
+   "format": "docx",
+   "sha256": "12db15d528a2d910882eccba12f7851f0ed05bb5e48dd15e44e4e477de55fdf6",
+   "bytes": 15541,
+   "sections": [
+    "C08.16"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00004",
+   "path": "KEYFLOWOS/Update status progress.txt",
+   "format": "txt",
+   "sha256": "c06bfff6945407fac8152a9bdef51535760be2ca505895d8bfdd1c429a2b1ee2",
+   "bytes": 4140,
+   "sections": [
+    "C05.13"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00005",
+   "path": "upload/KEYFLOWOS-Atlas-Pipeline-RD-Proposal.md",
+   "format": "md",
+   "sha256": "e53929b198e824a5b8f25136406d517cc9c91fe5fc5b4a61106ff851c3e71a3b",
+   "bytes": 10429,
+   "sections": [
+    "C07.10"
+   ],
+   "chapterFile": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+   "chapterRevision": "C07-r4",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}

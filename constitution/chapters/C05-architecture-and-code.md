@@ -361,3 +361,15 @@ All 100 operational journals written during the 21-day autonomous run of the `ar
 | `LIB-01228` | `ABSORB-C05-4` | `docs/system-map/05-crm-commerce.md` | 90,673 | `a9a49667c44c` | `C05.9`, `C05.11` |
 | `LIB-01230` | `ABSORB-C05-4` | `docs/system-map/07-finance.md` | 63,105 | `59794e9004dd` | `C05.9`, `C05.11` |
 | `LIB-01231` | `ABSORB-C05-4` | `docs/system-map/README.md` | 4,539 | `37cea627f2f5` | `C05.9`, `C05.11` |
+
+---
+
+## C05.13 Post-Cutoff Intercepted Delta: Architecture-Map Dependability Assessment (`DELTA-00004`) `[HISTORICAL]` / `[OPEN]`
+
+- **Source:** `KEYFLOWOS/Update status progress.txt` (`DELTA-00004`, Drive `1I9uqblcxlalsMrMSi7q8YfE-z82ODFJN`, `4,140 B`, sha `c06bfff69454`, intercepted via `tools/lc_sync.py`).
+- **Assessment of existing codebase-mapping discipline (`[HISTORICAL]`):** Confirms KEYFLOWOS already implements structured `/architecture/` maps (system, repository, dependency, execution-path, data-model), machine-readable scanners, module/data-ownership registries, `/docs/intelligence/` reasoning/contracts, explicit `AGENTS.md` `MAP BEFORE MODIFYING`, and `.agents/skills/codebase-architect/SKILL.md` maintenance rules — but notes universal map freshness and usage are not automatically proven.
+- **Three core dependability gaps flagged (`[OPEN]`):**
+  1. **Generated ownership ≠ semantic ownership:** `architecture/data-ownership.yaml` estimates ownership by reference frequency and leaves **`86` unassigned models out of `441`** (2026-09-21 snapshot; cross-ref `C05.1`'s `~92` earlier unassigned count); engineering/semantic ownership review is required.
+  2. **Diagram presence ≠ operational understanding:** External services must connect end-to-end across **calling code → deployed resource → access policy → data ownership → failure/retry behavior → recovery evidence**, which is not uniformly verified.
+  3. **Entry-point freshness & precedence discipline:** Stale `00-START-HERE.md` (Sept 17 checkpoint) coexisted alongside `/architecture/` and `/architecture/os/`, motivating explicit precedence and automated freshness checks (directly motivating `tools/lc_sync.py`).
+- **Five proposed dependability checks (`[TARGET]`):** Attach verified revision, evidence source, and confidence level to major map claims; distinguish generated ownership guesses from reviewed semantic ownership; extend external-service maps through deployment/permissions/recovery; feed relevant map sections and unresolved findings into every task; require architecture-affecting changes to account for map updates.

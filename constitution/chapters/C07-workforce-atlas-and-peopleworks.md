@@ -21,6 +21,19 @@
 | **`v1_depthCertified` (LC-D14 Headline)** | **`0`** | **`2,211`** | **`0.0%`** | **`699` admitted, depth pending; requires `kwm-engine-v2` `tools/depth_check.py` + `tools/scenario_run.py` (`>= 3` negatives per `LC-D18a`) + non-author depth review (`LC-D14`/`LC-D15`/`LC-D18`)** | `state/ATLAS-STATE.json` |
 | `v3_withCatalogues` | `NOT_COUNTED` | — | — | Needs D5 delta dossiers + passing second key | `state/ATLAS-STATE.json` |
 
+<!-- LC-LIVE:BEGIN:ATLAS-STATE -->
+### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `6cbf24ae7202`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`
+- **Replay integrity:** `['CL-ADMIT-20261207-A001-r1.json', 'CG-REVERSAL-20261207-A001-r1.json', 'CG-ADMIT-20261207-A002-r1.json', 'CL-ADMIT-20261207-A003-r1.json', 'CG-ADMIT-20261208-A004-r1.json', 'CL-ADMIT-20261208-A005-r1.json', 'CG-ADMIT-20261208-A006-r1.json', 'CL-ADMIT-20261208-A006-r1.json', 'CL-ADMIT-20261208-A007-r1.json', 'CL-ADMIT-20261208-A008-r1.json', 'CG-ADMIT-20261208-A007-r1.json', 'CL-ADMIT-20261208-A009-r1.json', 'AG-ADMIT-20261208-A001-r1.json', 'AG-ADMIT-20261208-A001-r1.of-record-d301d447.json', 'CG-ADMIT-20261208-A008-r1.json', 'CL-ADMIT-20261208-A010-r1.json', 'AG-ADMIT-20261209-A002-r1.json', 'CG-REVERSAL-20261209-A009-r1.json', 'AG-ADMIT-20261209-A003-r1.json', 'CG-REVERSAL-20261209-A010-r1.json', 'AG-ADMIT-20261209-A004-r1.json', 'AG-ADMIT-20261209-A005-r1.json', 'CG-REVERSAL-20261209-A011-r1.json', 'AG-ADMIT-20261209-A006-r1.json', 'CG-FREEZE-20261209-A012-r1.json', 'CG-REVERSAL-20261209-A013-r1.json', 'AG-ADMIT-20261209-A007-r1.json', 'CG-REVERSAL-20261209-A014-r1.json', 'AG-ADMIT-20261209-A008-r1.json', 'CG-REVERSAL-20261210-A015-r1.json', 'AG-ADMIT-20261210-A009-r2.json', 'AG-ADMIT-20261210-A010-r1.json', 'CG-FREEZE-20261210-A016-r1.json']` ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = true` (`0` errors).
+- **Depth-certified IDs (`13`):** `11-1011.00`, `11-1031.00`, `11-2011.00`, `11-2021.00`, `11-2022.00`, `11-2032.00`, `11-2033.00`, `11-3012.00`, `13-1041.00`, `29-1141.00`, `29-2061.00`, `43-4161.00`, `43-4171.00`.
+- **Depth-frozen IDs (`LC-D28`, `1`):** `49-9098.00` (CG-FREEZE-20261210-A016-r1).
+
+| Metric | Covered | Denominator | Percent | Live Status | Source |
+|---|---:|---:|---:|---|---|
+| `v1` Breadth | `703` | `2,211` | `31.7956%` | Breadth preserved; baseline `134` + post-baseline `569` | `state/ATLAS-STATE.json` |
+| `v2_withPairedNames` | `814` | `2,666` | `30.5326%` | `111` paired names covered / `344` pending | `state/ATLAS-STATE.json` |
+| **`v1_depthCertified` (LC-D14 Headline)** | **`13`** | **`2,211`** | **`0.588%`** | **`690` admitted depth-pending · `1` depth-frozen (`LC-D28`)** | `state/ATLAS-STATE.json` |
+<!-- LC-LIVE:END:ATLAS-STATE -->
+
 ### Active Depth Standard & Work Model (`LC-D14`, `LC-D15`, `LC-D8`, `LC-D18`) `[LC]`
 - **KEYFLOW Work Model (`LC-D15a`, `LC-D18a`):** `occupation > task (O*NET importance & frequency weights) > DWA > operation`. Each operation carries `actor` (with qualifications), controlled verb from `schemas/kwm-verbs.json` (`P003` core verbs + 7 physical verbs `move`, `handle`, `assemble`, `install`, `repair`, `clean`, `care` promoted to controlled vocabulary per `LC-D16c`), `object`, `pre/post` conditions, executable `guards` (prose `guardNote` never counts), `evidence` (`humanAttestation` `{by, value: true, bind}` required for physical/legal acts), and a 4-stage automation profile. Task automation class (`AUTOMATE`, `ASSIST`, `HUMAN_ONLY`) is code-derived; scenarios (including `>= 3` negative `REJECT` scenarios per `LC-D18a` under `kwm-engine-v2`) must replay via `tools/scenario_run.py` (`decisions/CL-OWNER-DECISION-20261208-D14-r1.json`, `decisions/CL-OWNER-DECISION-20261208-D15-r1.json`, `decisions/CL-OWNER-DECISION-20261209-D18-r1.json`).
 - **Legal-gate standard (`LC-D8`):** `STATUTE` / `REGULATOR_RULE` / `INTL_CONVENTION` gates pass only on primary legal instruments/official publications showing the provision in force, backed by a page-read receipt and a calibrated reviewer (`5` fresh blind runs on `v3`, `0` missed HOLDs, ≤10% false HOLDs) (`decisions/CL-OWNER-DECISION-20261208-D8-r1.json`).
@@ -477,3 +490,12 @@ Absorbed from `LIB-00282` (`architecture/atlas/MISSION-CONTROL-INTEGRATION.md`, 
 | `LIB-01943` | `drive` | 13,130 | `7d4b65d79699` | `03-decisions-and-rulings.md` | `C07.6`, `C07.8` |
 | `LIB-01944` | `drive` | 21,745 | `1d2e80cd1c82` | `02-roles-duties-workflows.md` | `C07.6`, `C07.8` |
 | `LIB-01945` | `drive` | 8,381 | `e85e20a9a7d6` | `01-local-inventory.md` | `C07.6`, `C07.8` |
+
+---
+
+## C07.10 Post-Cutoff Intercepted Delta: Atlas Proof-Pipeline R&D Proposal (`DELTA-00005`, `ATLAS-RD-PROOF-PIPELINE`) `[TARGET]` / `[HISTORICAL]`
+
+- **Source:** `upload/KEYFLOWOS-Atlas-Pipeline-RD-Proposal.md` (`DELTA-00005`, `10,429 B`, sha `e53929b198e8`, dated `2026-12-09`, explicitly `PROPOSED / not owner-approved / no production authority`, pinned to `atlas-coordination@41b144de`, intercepted via `tools/lc_sync.py`).
+- **Core R&D findings & implemented vs remaining items:**
+  - **Static `check_audit.py` / `ship.py` hardening (`N01`–`N15` negative controls):** Identified 15 mandatory negative controls (`N01`–`N15`). Controls **`N01`–`N08`, `N13`, `N14`** (empty-fixture tag-stuffing, missing payload/SHA-256, replay mismatch, multi-record AC coverage & AC01 N/A refusal, cross-record KL scope leak, same-session identity spoofing, 1-byte post-audit tamper, stale fencing tokens, wrong-step/wrong-class rejection, and emergency liveness block on absent optional data) were subsequently **implemented and verified in CI under `LC-D22a`** (`tools/check_audit.py`, `tools/ship.py`, `tests/test_orchestration.py`) `[PROVEN]`.
+  - **Remaining unimplemented `[TARGET]` proposals:** Controls **`N09`–`N12`, `N15`** (concurrent reviewer race atomicity, crash-after-upload orphan repair, guard-mutation kill tests, unsupported emergency N/A rejection, non-author positive oracle), **certified KWM primitive library** with digest-pinned pattern reuse, **stateful property & mutation testing** (Hypothesis-style generated sequences + guard-removal mutation kill rate), **jurisdictional evidence grading** (T&T/Caribbean variants without alias double-counting), **product translation mapping** (operation → kernel/capability/code/test classified as `proven|partial|missing|unsafe|unknown`), and a **controlled 8–12 occupation pilot experiment** targeting >=2× certified throughput with zero quality regression.

@@ -80,3 +80,16 @@ Every Antigravity-owned promotion under `LC-D33` is bound in `constitution/ABSOR
 6. `constitution/verification/AG-LC-VERIFY-C09-r1.json` — `9` `ABSORBED` (`C09-r6`; `C09` 45/45 = 100%)
 7. `constitution/verification/AG-LC-VERIFY-C10-r1.json` — `47` `ABSORBED` (`C10-r6`; `C10` 285/285 = 100%)
 8. `constitution/verification/AG-LC-VERIFY-C11-r1.json` — `37` `ABSORBED` + `647` `LINEAGE` = `684` closed (`C11-r5`; `C11` 694/694 = 100%)
+
+---
+
+<!-- LC-LIVE:BEGIN:CURRENCY-TELEMETRY -->
+## C00.5 Live Interception & Currency Telemetry (`tools/lc_sync.py`)
+
+| Live Channel | Status | Coverage / Watermark | Source |
+|---|---|---|---|
+| Baseline Library (`LC-LIBRARY-v1`) | `[PROVEN]` | **`1,945 / 1,945` (`100.0%`)** (`ABSORBED=1294`, `LINEAGE=647`, `DUPLICATE=4`, `DRAFTED=0`) | `constitution/ABSORPTION-LEDGER.jsonl` |
+| Intercepted Post-Cutoff Deltas (`.md`/`.docx`/`.txt`/etc.) | `[PROVEN]` | **`5 / 5` closed** (`0` pending interception queue) | `constitution/DELTA-QUEUE.jsonl` |
+| Owner Decisions (`decisions/*OWNER-DECISION*.json`) | `[LC]` | Synced through **`LC-D35`** (`24` post-`LC-D16` decisions live-synced in `C02.2`) | `decisions/` + `C02.2` |
+| Workforce Atlas Live State (`ATLAS-STATE.json`) | `[PROVEN]` | `v1 703/2,211` (`31.7956%`) · **`depth 13/2,211` (`0.588%`)** · `1` frozen | `state/ATLAS-STATE.json` + `C07.1` |
+<!-- LC-LIVE:END:CURRENCY-TELEMETRY -->

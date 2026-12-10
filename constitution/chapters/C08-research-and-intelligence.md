@@ -890,3 +890,12 @@ Absorbed from `37` files (`LIB-01033`–`LIB-01069`; all historical/read-only ev
 | `LIB-01068` | `docs/intelligence/sessions/J17-DUAL-PROJECTION-INVOICE-OVERDUE-TRACE-2026-09-06.md` | 6,199 | `46aff81655b4` | `ABSORB-C08-16` | `C08.14`, `C08.15` |
 | `LIB-01069` | `docs/intelligence/sessions/J7-PAYMENT-CONSEQUENCE-COMPLETION-TRACE-2026-09-06.md` | 9,470 | `b648f690e091` | `ABSORB-C08-16` | `C08.14`, `C08.15` |
 | `LIB-01128` | `docs/rd/EXTERNAL-INTELLIGENCE-AND-CONVERGENCE.md` | 5,121 | `0c645415bc14` | `ABSORB-C08-16` | `C08.13`, `C08.15` |
+
+---
+
+## C08.16 Post-Cutoff Intercepted Deltas: Founding Continuity & Whole-System Forensics Charters (`DELTA-00002`, `DELTA-00003`) `[HISTORICAL]`
+
+- **`KEYFLOWOS/Keyflowos continuity.docx` (`DELTA-00002`, Drive `1RW_Cgq2HCf6fZkfd8Yumwc5Al80XPDdr`, `5,929 B`, sha `89a3d3ed7488`) `[HISTORICAL]`:**
+  - Establishes the founding **KEYFLOWOS Continuity Protocol** placing canonical architectural memory in GitHub (`docs/intelligence/00-START-HERE.md` + `PROJECT-SOURCE-BOOTSTRAP.md`), treating conversation as temporary working memory only, enforcing **`evidence -> interpretation -> decision`** without silently converting hypotheses into facts, requiring **`MAP BEFORE MODIFYING`**, separating current code reality from historical intent, and mandating a pre-session **Context Integrity Check** (`active phase`, `active journey mesh/unit`, `last completed state`, `unresolved convergence`, `next action`, `missing/contradictory context`, `PASS/FAIL`) shared across ChatGPT, Claude Code, and Kimi Code.
+- **`KEYFLOWOS/Reassessment KeyFlow.docx` (`DELTA-00003`, Drive `13mchYptu9dNAwBj8u4XSv8Pp3TnQwNGq`, `15,541 B`, sha `12db15d528a2`) `[HISTORICAL]`:**
+  - Founding charter of the **KEYFLOWOS Architecture-Forensics, Convergence, Optimisation and Innovation Programme** (upstream prompt/charter feeding `C08.1`–`C08.15`). Mandates simultaneous **macroscopic** (Journeys & Kernels cross-module composition) and **microscopic** execution-path dissection (`controller/API/UI → service → domain mutation → persistence → transaction boundaries → event → listener/worker/scheduler → external-provider effect → derived projection → downstream consumer → operator surface → retry/replay/correction/cancellation/recovery → feedback`), explicitly prohibiting happy-path-only review and treating application code as read-only evidence while converging duplicated semantics into the smallest coherent set of high-value primitives.

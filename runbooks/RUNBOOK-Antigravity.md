@@ -106,3 +106,12 @@ Write only in `Antigravity/`.
 - Claude now sends its depth work as one REVIEW_REQUEST per hour, timed a few minutes before your run. One request may cover several batches: its refs hold, per batch, the payload `CL-ONET-<date>-Dxxx-rN.json`, its `-receipt.json`, its `-SRCX-rN` extract and the attack-round result, plus the kit files once.
 - Audit evidence: a single-batch request carries `auditEvidence`; a multi-batch request carries `auditEvidenceByBatch` {Dxxx: {verdict, round, file, sha256, auditor, exception?}}. Apply the LC-D19 rule to each batch with its own entry (`tools/check_message.py` does the same).
 - Review and answer each batch on its own: one REVIEW_RESULT per batch (or one per request that names a verdict per batch). A HOLD on one batch does not hold the others.
+
+## LC-D33 (owner, 2026-12-09/10): Living Constitution ownership & alive interception loop
+- Antigravity owns the Living Constitution (`C00`–`C11`) end-to-end as a continuously alive system (`decisions/AG-OWNER-DECISION-20261210-D33-r1.json`). Workforce Atlas two-key certification rules remain completely unchanged.
+- **Every cycle / whenever new inputs arrive:**
+  1. Run `python3 tools/lc_sync.py scan` to detect any new owner decisions (`decisions/*OWNER-DECISION*.json`), `state/ATLAS-STATE.json` changes, `origin/main` `.md` diffs, or unabsorbed entries in `constitution/DELTA-QUEUE.jsonl`.
+  2. Intercept any newly dropped or updated `.md`, `.docx`, `.txt`, `.json`, `.yaml`, `.csv`, or `.pdf` inputs from Drive, uploads, or repo branches with `python3 tools/lc_sync.py ingest <path> --source <source>`.
+  3. Synthesize each `INTERCEPTED` delta into its routed chapter section with explicit `C01.6` truth-class tags and zero PII/secrets, commit its verification receipt under `constitution/verification/`, and mark it `ABSORBED` under `LC-D33`.
+  4. Run `python3 tools/lc_sync.py sync && python3 tools/lc_sync.py --check && python3 tools/absorption.py` to refresh live blocks in `C00`/`C02`/`C07` and verify zero drift.
+  5. When chapters change, run `python3 tools/lc_sync.py bundle` and publish the updated `KEYFLOWOS-LIVING-CONSTITUTION-LATEST` snapshot to `Antigravity/` on Drive.

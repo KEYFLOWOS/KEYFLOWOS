@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.lc.ingestion-state.v1",
+ "updatedUtc": "2026-12-10T11:33:06Z",
+ "ownerDecision": "LC-D33",
+ "watermarks": {
+  "latestOwnerDecision": "LC-D35",
+  "ownerDecisionCountPostD16": 24,
+  "atlasStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432",
+  "ledgerSha256": "722cc4d602309c74467300eb9afed30d9567d5e4e37194fa850f5feba3d863fd",
+  "deltaQueueCount": 5,
+  "deltaQueuePending": 0
+ },
+ "managedBlocks": {
+  "C02:OWNER-DECISIONS": "35311d866b019d8885a5333c254c8747ffcb9530527af657a6ad0dec49f9f95f",
+  "C07:ATLAS-STATE": "0d48e26376f082d9b0aa7ee46d558981b720bba7550b29120893d0af431ea2b9",
+  "C00:CURRENCY-TELEMETRY": "5b4265498a05110fa242823bda6653fbf38a3e8b3861d73da74f7c685be29418"
+ }
+}

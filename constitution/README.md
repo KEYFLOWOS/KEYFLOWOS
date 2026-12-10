@@ -30,5 +30,8 @@ The Living Constitution is the **single master** for KEYFLOW OS and KEY (LC-D11)
 
    `tools/absorption.py` checks the ledger in CI and reports coverage.
 4. **Conflicts.** A source that contradicts the master is recorded as OPEN in the chapter, citing both sides, and resolved by C01.6 precedence or an owner decision. It is never silently rewritten.
-5. **Currency.** When the repository, the atlas or an owner decision changes, the affected chapter is revised. Antigravity assembles a LATEST bundle (index plus admitted chapters) on Drive for readers.
+5. **Live Currency & Input Interception (`tools/lc_sync.py`).** The Living Constitution is operated as an alive system via `tools/lc_sync.py`:
+   - `python3 tools/lc_sync.py scan` detects new owner decisions (`decisions/*OWNER-DECISION*.json`), live `state/ATLAS-STATE.json` shifts, `origin/main` `.md` diffs, and newly dropped multi-format files (`.md`, `.docx`, `.txt`, `.json`, `.yaml`, `.csv`, `.pdf`).
+   - `python3 tools/lc_sync.py ingest <path>` intercepts any new or updated document by SHA-256 (deduplicating against both `ABSORPTION-LEDGER.jsonl` and `DELTA-QUEUE.jsonl`), scans privacy hygiene, auto-routes to `C01`–`C11`, and queues a `DELTA-xxxxx` entry in `constitution/DELTA-QUEUE.jsonl`.
+   - `python3 tools/lc_sync.py sync` refreshes deterministic live-managed blocks (`<!-- LC-LIVE:... -->`) in `C00`, `C02`, and `C07` and updates `constitution/INGESTION-STATE.json`; `python3 tools/lc_sync.py --check` enforces currency in CI; `python3 tools/lc_sync.py bundle` assembles the LATEST single-file bundle for Drive readers.
 6. **Packets.** Absorption work is claimed in batches of at most about 300 KB of source with `CLAIM ABSORB-<chapter>-<n> until <UTC>`. The first batches are the current-truth documents: the handoff, BUILD-MAP-001 rulings, V1 status, AGENTS and CLAUDE, the architecture registries and the system maps.
