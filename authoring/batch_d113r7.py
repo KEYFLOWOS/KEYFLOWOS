@@ -160,6 +160,114 @@ repair(PCA, P_CFG)
 repair(NA, N_CFG)
 
 
+def note_replace(spec, old, new):
+    n = 0
+    for o in list(spec["ops"]):
+        if old in o[7]:
+            edit(spec, o[0], note=o[7].replace(old, new)); n += 1
+    return n
+
+
+for _spec, _who, _nurse in ((PCA, "client", "the RN"), (NA, "resident", "the nurse")):
+    assert note_replace(_spec, f"once {_nurse} recorded her as lacking capacity (OP30)",
+                        f"once a capacity assessment concluded that she lacks capacity (OP30k)") >= 10
+    assert note_replace(_spec, "only for a person recorded as unable to sign (OP30), on the substitute consent issued for this step (OP30p attorney or "
+                               "guardian, or OP30b best-interest decision for essential care), used once",
+                        "only for a person recorded as unable to sign (OP30) or assessed as lacking capacity (OP30k), on the consent issued for "
+                        "this step, used once") == len(r3.P_DUP if _spec is PCA else r3.N_DUP)
+
+# ---- known limitations ----
+kl(PCA, "KL-D113-PCA-INCAPACITY-LAW",
+   "A client who cannot sign in KEY, or who lacks capacity (AUDIT-P2 R2-P-AC11-02; r7: ChatGPT HOLD on r6, LC-D35). These are two separate "
+   "records, and one is never turned into the other by a reused note: OP30 records only inaccessible signing (CANNOT_SIGN: a record about the "
+   "signature; capacity is presumed); OP30k is a capacity assessment that concludes LACKS_CAPACITY. Both are made by the RN on call (never the "
+   "aide). Each signed note is bound to the visit, the client, the tag of its own conclusion and KEY's assessment number, which every record "
+   "advances, so a note signed for another conclusion, an earlier assessment or another client is refused. Care then runs one step at a time on "
+   "a request KEY issues for one named step with a fresh number (OP30q). A client who only cannot sign answers the request herself: her accessible "
+   "affirmative assent (spoken, gesture, communication aid, mark) is witnessed and recorded by the RN on call, never the aide (OP30s), bound to "
+   "that step and request number and used once; neither a proxy's consent nor a nurse's best-interest decision is accepted for her. Only after "
+   "OP30k may the attorney or guardian whose authority the supervisor checked (OP30a: never the proxy herself, the aide or the client) consent "
+   "(OP30p), or, for essential care only (hygiene for skin safety or continence, meals and fluids), the RN on call decide in her best interest "
+   "with that proxy's signature on the same request (OP30b). The aide's step (OP03i..OP09i) re-checks the basis of the consent it uses. Once "
+   "LACKS_CAPACITY is recorded, every ordinary step that carries the client's own signature (care steps OP03..OP09, renewals OP21c..OP26c, the "
+   "restore OP01wr) refuses it (AUDIT-P3 P3-P-AC07-24), and an assent she gave before the assessment can no longer be used. A client recorded "
+   "CANNOT_SIGN is not barred from her own signature where she gives one. No downgrade (declared, conservative): inside a visit the route only "
+   "moves from absent to CANNOT_SIGN or LACKS_CAPACITY and from CANNOT_SIGN to LACKS_CAPACITY (OP30k, also while the visit is escalated; LC-D30, "
+   "AUDIT-P4 P4-P-R4-12); LACKS_CAPACITY is final; a client who regains capacity is reassessed on a new visit. The client's own expressed refusal "
+   "of a task class still blocks it, also when she lacks capacity, and a withdrawal by anyone still stops all care and voids any unused request, "
+   "consent or assent. Who may consent for an adult, what proves an attorney's or guardian's authority, what counts as a valid capacity "
+   "assessment and as valid assent of a person who cannot write, and whether a nurse may decide in a client's best interest are rules of law of "
+   "the jurisdiction, not confirmed from a primary instrument; the model takes the bounded route above.", law=True)
+kl(PCA, "KL-D113-PCA-ASSENT-WITNESS",
+   "Residuals of the r7 assent and assessment rules (OP30, OP30k, OP30s), declared; r7 was not independently attacked (LC-D35): (1) the witness "
+   "of an assent is the RN on call, who may also be the nurse who recorded CANNOT_SIGN; the model checks her role, that she is the RN on call "
+   "and not the aide, and her signed record; it cannot check that she was present (in person or by live video) or that the client understood; "
+   "(2) there is one witness, no second; (3) the assent step records only a yes: a no is recorded by the refusal steps (OP21..OP26, OP01c, "
+   "OP01w), by the aide or on the approvals those steps take, and always voids the request or the assent; (4) one nurse assesses capacity "
+   "(OP30k): no second assessor and no HAS_CAPACITY record, capacity is presumed until OP30k; (5) the assessor may also sign the best-interest "
+   "decision OP30b; the independent check there is the verified proxy's signature; (6) KEY opens the assessment counter at check-in, so OP30 "
+   "and OP30k are refused in a visit escalated before check-in (r6 accepted OP30 there; no care step runs in such a visit); (7) fixtures "
+   "written for r6 stop earlier: an OP30 event with basis LACKS_CAPACITY is refused by guard (the route is OP30k) and a capacity note in the r6 "
+   "form (bound only to the visit and the client) is refused as not bound; (8) the tags and the counter are KEY's own state: seeded with other "
+   "values they refuse the record (KL-SEEDED-STATE).")
+PCA["knownLimitations"].append({"id": "KL-D113-PCA-NO-PROXY-NO-CARE", "severity": "moderate", "boundary": "LAW", "description": (
+    "A client assessed as lacking capacity (OP30k) who has no attorney or guardian whose authority was checked (OP30a) gets no care step in "
+    "this visit, not even essential hygiene or a meal: r6 let the RN on call decide that alone (OP30b); r7 requires the verified proxy's "
+    "signature on the best-interest decision (LC-D35: accessible affirmative assent or independently verified substitute authority). The same "
+    "holds for a client who only cannot sign and gives no assent. The visit is not stuck: the aide can call 990 in every open status, report to "
+    "the RN and close the visit with a concern. Care for such a client is arranged outside this record; whether necessity or best interests "
+    "allow care without a proxy is law of the jurisdiction, not modelled.")})
+PCA["boundaries"] = list(PCA["boundaries"]) + ["A client who cannot sign gives her own witnessed assent to each care step; a proxy or a best-interest "
+                                               "decision acts only after a capacity assessment concluded that she lacks capacity, and only "
+                                               "through an attorney or guardian whose authority someone else checked."]
+
+kl(NA, "KL-D113-NA-INCAPACITY-LAW",
+   "A resident who cannot sign in KEY, or who lacks capacity (AUDIT-P2 R2-N-AC11-01/-02; r7: ChatGPT HOLD on r6, LC-D35). These are two "
+   "separate records, and one is never turned into the other by a reused note: OP30 records only inaccessible signing (CANNOT_SIGN: a record "
+   "about the signature; capacity is presumed); OP30k is a capacity assessment that concludes LACKS_CAPACITY. Both are made by the charge nurse "
+   "or backup on duty (never an assistant). Each signed note is bound to the shift record, the resident, the tag of its own conclusion and KEY's "
+   "assessment number, which every record advances, so a note signed for another conclusion, an earlier assessment or another resident is "
+   "refused. Care then runs one step at a time on a request KEY issues for one named step with a fresh number (OP30q). A resident who only "
+   "cannot sign answers the request herself: her accessible affirmative assent (spoken, gesture, communication aid, mark) is witnessed and "
+   "recorded by the charge nurse or backup on duty, never an assistant (OP30s), bound to that step and request number and used once; neither a "
+   "proxy's consent nor a nurse's best-interest decision is accepted for her. Only after OP30k may the attorney or guardian whose authority the "
+   "nurse checked (OP30a: never the proxy herself, staff on the unit or the resident) consent (OP30p), or, for essential care only (washing for "
+   "skin safety or continence, turning and the two-person lift for pressure-injury prevention, feeding and fluids, the observation round for "
+   "safety), the nurse on duty decide in her best interest with that proxy's signature on the same request (OP30b). The assistant's step "
+   "(OP04i..OP16i) re-checks the basis of the consent it uses. Once LACKS_CAPACITY is recorded, every ordinary step that carries the resident's "
+   "own signature (care steps OP04..OP16, renewals OP21c..OP28c, the restore OP04r) refuses it (AUDIT-P3 P3-N-AC07-22), and an assent she gave "
+   "before the assessment can no longer be used. A resident recorded CANNOT_SIGN is not barred from her own signature where she gives one. No "
+   "downgrade (declared, conservative): on one shift record the route only moves from absent to CANNOT_SIGN or LACKS_CAPACITY and from "
+   "CANNOT_SIGN to LACKS_CAPACITY (OP30k; LC-D30, AUDIT-P4 P4-N-R4-12); LACKS_CAPACITY is final; a resident who regains capacity is reassessed "
+   "on a new shift record. The resident's own expressed refusal of a task class still blocks it, also when she lacks capacity, and a refusal or "
+   "withdrawal by anyone still stops all care and voids any unused request, consent or assent. Who may consent for an adult, what proves an "
+   "attorney's or guardian's authority, what counts as a valid capacity assessment and as valid assent of a person who cannot write, and "
+   "whether a nurse may decide in a resident's best interest are rules of law of the jurisdiction, not confirmed from a primary instrument; the "
+   "model takes the bounded route above.", law=True)
+kl(NA, "KL-D113-NA-ASSENT-WITNESS",
+   "Residuals of the r7 assent and assessment rules (OP30, OP30k, OP30s), declared; r7 was not independently attacked (LC-D35): (1) the witness "
+   "of an assent is the charge nurse or backup on duty, who may also be the nurse who recorded CANNOT_SIGN; the model checks her role, that she "
+   "is on duty and is neither the assigned assistant nor on the unit's assistant roster, and her signed record; it cannot check that she was at "
+   "the bedside or that the resident understood; (2) there is one witness, no second; (3) the assent step records only a yes: a no is recorded "
+   "by the refusal steps (OP21..OP28, OP06r, OP04d, OP04w), by an assistant or on the approvals those steps take, and always voids the request "
+   "or the assent; (4) one nurse assesses capacity (OP30k): no second assessor and no HAS_CAPACITY record, capacity is presumed until OP30k; "
+   "(5) the assessor may also sign the best-interest decision OP30b; the independent check there is the verified proxy's signature; (6) "
+   "fixtures written for r6 stop earlier: an OP30 event with basis LACKS_CAPACITY is refused by guard (the route is OP30k) and a capacity note "
+   "in the r6 form (bound only to the shift record and the resident) is refused as not bound; (7) the tags and the counter are KEY's own "
+   "state: seeded with other values they refuse the record (KL-SEEDED-STATE).")
+NA["knownLimitations"].append({"id": "KL-D113-NA-NO-PROXY-NO-CARE", "severity": "moderate", "boundary": "LAW", "description": (
+    "A resident assessed as lacking capacity (OP30k) who has no attorney or guardian whose authority was checked (OP30a) gets no care step on "
+    "this record, not even essential washing, turning, the two-person lift, feeding or the observation round: r6 let the nurse on duty decide "
+    "that alone (OP30b); r7 requires the verified proxy's signature on the best-interest decision (LC-D35: accessible affirmative assent or "
+    "independently verified substitute authority). The same holds for a resident who only cannot sign and gives no assent. The record is not "
+    "stuck: any assistant can call 990 in every open status and tell the charge nurse (OP03), and the record closes. Care for such a resident "
+    "is the nurse's own clinical duty outside this record; whether necessity or best interests allow care without a proxy is law of the "
+    "jurisdiction, not modelled.")})
+NA["boundaries"] = list(NA["boundaries"]) + ["A resident who cannot sign gives her own witnessed assent to each care step; a proxy or a best-interest "
+                                             "decision acts only after a capacity assessment concluded that she lacks capacity, and only through "
+                                             "an attorney or guardian whose authority someone else checked."]
+
+
 # ===================================================================================== r6 scenarios carried over
 def _parts(e):
     e = list(e)
