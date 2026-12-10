@@ -35,7 +35,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertBusinessOwnerMember, BYOK_OWNER_ONLY } from '../../core/auth/business-owner';
 import { KeyCommandService } from './key-command.service';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
-import { KeyCortexApprovalOrchestratorService } from '../key-cortex/key-cortex-approval-orchestrator.service';
+import { KeyCortexApprovalOrchestratorService } from '../key-autonomy/key-approval-orchestrator.service';
 
 /**
  * MEM-DOC-EXTRACTION-SIGHT orchestrator review (D-130): the member whose own profile interview a route reads. Behind

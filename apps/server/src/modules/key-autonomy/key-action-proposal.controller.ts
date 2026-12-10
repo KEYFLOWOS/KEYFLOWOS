@@ -16,7 +16,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { KeyActionProposalService } from './key-action-proposal.service';
 import {
   KeyCortexApprovalOrchestratorService,
-} from '../key-cortex/key-cortex-approval-orchestrator.service';
+} from './key-approval-orchestrator.service';
 import { CreateKeyActionProposalDto } from './dto/create-key-action-proposal.dto';
 import { RejectKeyActionProposalDto } from './dto/reject-key-action-proposal.dto';
 import { ExecuteKeyActionProposalDto } from './dto/execute-key-action-proposal.dto';
