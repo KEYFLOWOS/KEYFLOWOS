@@ -139,6 +139,11 @@ export const LEDGERS = [
   // STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6): packets guard G-ALIAS-5 may find named but not
   // counted without a recorded check. Each entry leaves when its check lands; the list only shrinks.
   { name: 'v1.g_alias_5_acknowledged', file: 'docs/reconstruction/handoff/V1-VERIFICATION.json', property: 'g_alias_5_acknowledged', kind: 'json-array', direction: 'shrink' },
+  // LC-D40 / LC-D41 Phase 2: Living Constitution M09 shrink-only debt baselines on main.
+  { name: 'constitution.adr0001_cortex_importers', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'adr0001ExternalCortexExecImporters', kind: 'json-array', direction: 'shrink' },
+  { name: 'constitution.direct_model_gateway_callers', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'directModelGatewayCallers', kind: 'json-array', direction: 'shrink' },
+  { name: 'constitution.inline_body_controllers', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'inlineBodyControllers', kind: 'json-array', direction: 'shrink' },
+  { name: 'constitution.unguarded_schedulers', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'unguardedSchedulerFiles', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

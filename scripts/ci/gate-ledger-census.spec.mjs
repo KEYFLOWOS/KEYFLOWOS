@@ -85,6 +85,8 @@ export const EXEMPT = Object.freeze({
     'Gate spec verifying journeys.census_* registered in ledger-sizes.mjs and enforced by gate-ledger-monotonic (not a debt ledger itself).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
+  'scripts/ci/constitution-ratchets.spec.mjs':
+    'LC-D41 gate spec enforcing scripts/ci/constitution-ratchet-baselines.json (already measured by constitution.* in ledger-sizes.mjs).',
   'scripts/ci/gate-ledger-census.spec.mjs':
     'This census spec itself (embeds the phrase/structural patterns and EXEMPT map).',
   'scripts/ci/gate-ledger-monotonic.mjs':
