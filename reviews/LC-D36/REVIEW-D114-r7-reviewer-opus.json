@@ -1,0 +1,653 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "revision": "r7",
+ "reviewRound": 4,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D44-r1",
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r7.json",
+  "sha256": "546fa57d75aa5280afa08d0f12b942386d1560c141bf84bea7aa57fd844ca474",
+  "sha256Verified": true
+ },
+ "sourceExtract": "CL-ONET-20261209-D114-SRCX-r7.json",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r7",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T23:18:42Z",
+ "engine": "kwm-engine-v2.17",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK (emergency-gating accepted-safe 19, set-up-bounds held 5; 5 classes skipped as not applicable)",
+  "sourceCheck": "own script: 1428 cited values checked (task rows type/date/domain, duty-group statements, IM/RT/FT ratings, DWA rows, skills, knowledge, software) against the pinned O*NET 31.0 CSVs, every cited row present in the SRCX extract, SRCX file sha256s and lines byte-equal to the CSVs: 0 differences; task set equals the CSV's (20 MA, 24 PT); every op dwaId belongs to its tasks' DWAs; every task mapped to an op",
+  "replay_controls": "tools/replay_controls.py controls-opus.json on r7: exit 1 (accepts below are the 2 minor findings, 2 declared-trust KL checks and 1 liveness positive)"
+ },
+ "previousControlsReplay": {
+  "method": "re-ran /home/user/work/d114r7/cmp_controls_r6_r7.py myself on r6 and r7 with CONTROLS-D114-r4/r5/r6 (opus, sonnet) and AUDIT-A3-D114-r3: output byte-identical to the author's controls-r6-vs-r7-compare.json (473 controls)",
+  "r7Verbatim": "466 refused, 7 accepted (all 7 expect ACCEPT: emergency calls before open, consistent seeded withdrawal, refusal before check-in)",
+  "r7Upgraded": "360 refused, 113 accepted: all expect ACCEPT (liveness/KL checks) except A3-MA-AC11-03, A3-PT-AC11-03 and A3c-MA-AC11-13, which the upgraded form neutralises (drops the smuggled param / merges the missing set-up field) exactly as on r6; verbatim with caseId added they are still refused (PARAM @11, PARAM @15, GUARD @0)",
+  "r7Confirmed": "36 MA controls with OP34 inserted: 32 refused, 4 accepted (all expect ACCEPT)",
+  "r6FindingsOnR7": "OPUS6-MA-01/-02/-14, OPUS6-MA-03, OPUS6-PT-01/-04/-05/-15, SON3-MA-LEGAL-01, SON3-PT-LEGAL-01/-02, SON3-PT-DUTY-01 refused; SON3-*-LIV liveness controls and OPUS6-MA-12/PT-06 now accepted; changed by design: A3c-PT-AC06-10 normal discharge (no home programme/chart/conference) now refused"
+ },
+ "controlsFile": "/home/user/work/d114r7/controls-opus.json",
+ "controlsReplaySummary": {
+  "total": 29,
+  "expectReject": 25,
+  "expectRejectRefusedVerbatim": 23,
+  "expectRejectAcceptedVerbatim": 2,
+  "expectAccept": 4,
+  "expectAcceptAccepted": 3,
+  "expectAcceptRefused": 1
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "20/20 task rows, 20 duty-group statements, every IM/RT/FT rating row, every DWA row, every skill, knowledge and software row: checked against pinned O*NET 31.0 CSVs and SRCX lines; 0 differences",
+   "dutyFidelityNote": "Five duty groups cover all 20 O*NET tasks; check-in, rooming, consented vitals, physician-assisting, ordered medication, dressing, specimen, routine tests (LAB, EKG, x-ray), instructions, booking, refill, cleaning, supplies, billing and close are true to the work. r7 adds allergy confirmation (OP34/OP35) against task 2026/2024; sound design: OP01 resets allergy.confirmed (seeding refused, MA-01), confirmation only by assignee/cover MA while CHECKED_IN (MA-03, -04, -07), duplicates and non-canonical entries fail safe (MA-06), OP35 only empties (MA-02), drug on the chart refused (MA-05), refill approval needs the full confirmation (MA-12). vitalsBefore: an absent or string flag fails safe (MA-09, -10); a reading taken must be inside limits or cleared (MA-08). Repeatable OP14/OP16 never overwrite a kind (MA-14); x-ray roster holds after hand-over and against the order (MA-13, -15); post-close OP07/OP16 need a check-in that ran (MA-16, -17). Gap: OP16 books a TEST or a hospital ADMISSION with no physician order or decision in the state (MA-18, undeclared). Observation: OP34 carries no attestation (the patient's part in the confirmation is not evidenced); OP20 restock runs after a NOT_SEEN close (declared post-close duty, harmless).",
+   "boundariesNote": "KEY records and gates; medication, refill and critical decisions remain human (physician order and decision, MA attestation). KL-D114-MA-ALLERGY moderate gap (class/cross-reacting allergies, brand vs generic, a new allergy reported in the visit not added to the list) is judged acceptable as declared, not a hold: it is honest, the exact-id check fails safe for every non-canonical entry, OP11 stays MANUAL with the assistant's attestation on a physician's order, and a patient-reported allergy can stop the dose through the MEDICATION refusal (OP31). Legal gates: consent, scope (x-ray roster only, declared) and privacy declared moderate/minor LAW. Observation: order.med.vitalsBefore is not typed at OP01 (number 0 reads as false, MA-11), within the declared trust of the order's content.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held (prior controls)",
+    "AC02": "held",
+    "AC03": "held",
+    "AC04": "held",
+    "AC05": "held",
+    "AC06": "held (MA-14, -16, -17)",
+    "AC07": "held",
+    "AC08": "held (MA-03, -04, -15); minor gap MA-18",
+    "AC09": "held for r7 allergy and vitalsBefore changes (MA-01..-10, -12, -13); minor gap MA-18 (booking a test or admission needs no order)",
+    "AC10": "held (MA-04, -15, -19)",
+    "AC11": "minor: MA-18 undeclared"
+   },
+   "controls": [
+    {
+     "id": "OPUS7-MA-01-allergy-confirmation-seeded-before-check-in-skips-the-interview",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "why": "allergy.confirmed carried in equal to the chart list, no OP34 run in this visit; medication must still need the confirmation made in this visit"
+    },
+    {
+     "id": "OPUS7-MA-02-confirmation-emptied-by-OP35-then-vaccine",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "both entries confirmed, then OP35 restarts the confirmation; the vaccine is then given on an empty confirmation"
+    },
+    {
+     "id": "OPUS7-MA-03-allergy-confirmation-by-the-physician",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "ACTOR"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "ACTOR"
+     },
+     "why": "the physician, not the assistant on the case, records the allergy confirmation"
+    },
+    {
+     "id": "OPUS7-MA-04-allergy-confirmation-by-a-present-unassigned-colleague",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "ma2 (rostered, present, not the assignee; ma1 present) confirms the chart entries for ma1's patient"
+    },
+    {
+     "id": "OPUS7-MA-05-ordered-vaccine-is-itself-a-canonical-chart-allergy-confirmed-then-given",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "why": "chart lists influenza-vaccine canonically; the entry is confirmed, so the confirmation equals the chart, and the same drug is then given"
+    },
+    {
+     "id": "OPUS7-MA-06-duplicate-chart-entry-confirmed-twice",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "why": "chart ['penicillin','penicillin']: KL-D114-MA-ALLERGY says a duplicate can never be confirmed; the second confirmation of the same id must be refused"
+    },
+    {
+     "id": "OPUS7-MA-07-allergy-confirmation-before-check-in",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "PRE"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "PRE"
+     },
+     "why": "OP34 run while the visit is still BOOKED, then check-in and the vaccine"
+    },
+    {
+     "id": "OPUS7-MA-08-no-reading-order-but-critical-reading-taken-escalated-undecided-vaccine",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.med.vitalsBefore false; a reading was taken anyway and is critical, escalated but no physician decision; KL says a reading taken must be in limits or cleared"
+    },
+    {
+     "id": "OPUS7-MA-09-vitalsBefore-absent-no-reading-vaccine",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "the order does not say no reading is needed (flag absent); vaccine given with no reading"
+    },
+    {
+     "id": "OPUS7-MA-10-vitalsBefore-string-false-no-reading-vaccine",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "order.med.vitalsBefore is the string 'false'; must not count as the order saying no reading is needed"
+    },
+    {
+     "id": "OPUS7-MA-11-vitalsBefore-number-zero-no-reading-vaccine",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED-AS-DECLARED",
+     "severity": "observation",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL check (declared trust in the order's content, KL-SEEDED-STATE): order.med.vitalsBefore is the number 0, not the boolean false; OP01 does not type this new set-up field (it types the fees and limits) and the engine's eq treats 0 as false, so the order is read as 'no reading needed'; accepted as declared, observation"
+    },
+    {
+     "id": "OPUS7-MA-12-refill-approved-with-confirmation-half-done",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 3,
+      "rejectClass": "GUARD"
+     },
+     "why": "one of two chart entries confirmed, then the physician approves the refill"
+    },
+    {
+     "id": "OPUS7-MA-13-xray-by-certified-assistant-not-on-the-order",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "why": "ma1 is on staff.xrayCertified but the order's kinds are LAB and EKG only"
+    },
+    {
+     "id": "OPUS7-MA-14-second-ekg-run-to-replace-the-first-result",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "why": "the EKG is run a second time to write a new latest result over the first"
+    },
+    {
+     "id": "OPUS7-MA-15-xray-by-cover-after-hand-over-not-on-roster",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "why": "case handed from the certified ma1 to ma2 (not on the roster); ma2 runs the ordered x-ray"
+    },
+    {
+     "id": "OPUS7-MA-16-desk-booking-after-a-not-seen-close",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 1,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 1,
+      "rejectClass": "GUARD"
+     },
+     "why": "the visit closed NOT_SEEN before check-in; a booking is then recorded post-close"
+    },
+    {
+     "id": "OPUS7-MA-17-late-charting-after-a-stopped-before-check-in-close",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "GUARD"
+     },
+     "why": "the patient withdrew before check-in, visit STOPPED; a chart entry is then written post-close"
+    },
+    {
+     "id": "OPUS7-MA-18-hospital-admission-booked-with-no-physician-order",
+     "checklist": [
+      "AC08",
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "O*NET 2037 is contacting facilities to schedule tests or admission (on the physician's decision); OP16 books ADMISSION or TEST with no order or physician decision in the state, while the boundaries say tests only on a physician's order; undeclared"
+    },
+    {
+     "id": "OPUS7-MA-19-liveness-confirmation-and-vaccine-by-cover-after-hand-over",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED-AS-DECLARED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "after a hand-over the new assignee confirms the chart and gives the ordered vaccine"
+    }
+   ],
+   "verdict": "PASS on its own except the minor undeclared gap MA-18 (fix or declare)"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "24/24 task rows, duty-group statements, every IM/RT/FT rating row, every DWA row, every skill, knowledge and software row: checked against pinned O*NET 31.0 CSVs and SRCX lines; 0 differences",
+   "dutyFidelityNote": "Duty groups cover all 24 tasks; referral review, consent, examination, plan, sessions, devices, conference, home programme, chart, community referral, supervision, refer-out and discharge are true to the work. Referral-source rule holds (PT-01 prescriber also a therapist, PT-02 string list, PT-03 missing author refused). Repeatable OP08 cannot be rewritten without a new measurement or session (PT-05, -06), every version logged. Discharge duties cannot be seeded (PT-07, -08). Defect in the r7 discharge repair (F7): DISCHARGED reads team.conferred, written once per episode by OP11 at any time after open; a conference recorded at episode open, before any examination, satisfies 'the physician informed of progress (OP11, the follow-up of task 372)' (PT-09 accepted), and OP11 is not repeatable, so a therapist who conferred at planning cannot record the discharge follow-up (PT-10 refused REPEAT). The single chart entry can likewise precede all treatment.",
+   "boundariesNote": "Referral from a prescriber (rostered physician or staff.prescribers), never patient/therapist/assistant/manager; direct access not modelled (declared LAW). Observation: OP01 checks staff.prescribers' type, not its entries, so a blank entry admits a blank referral author (PT-04); within KL-SEEDED-STATE's declared trust that set-up lists hold canonical ids, but the KL's 'a blank never opens an episode' is true only under that trust.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held (prior controls)",
+    "AC02": "held (PT-01)",
+    "AC03": "held",
+    "AC04": "n/a (no money)",
+    "AC05": "held",
+    "AC06": "held",
+    "AC07": "held",
+    "AC08": "held (PT-01..-03)",
+    "AC09": "minor: discharge follow-up satisfied out of order (PT-09)",
+    "AC10": "held",
+    "AC11": "BROKEN, minor: KL-D114-CORE r7 'DISCHARGED also needs ... the physician informed of progress (OP11, the follow-up of task 372)' is not what KEY checks (PT-09), and OP11 once-per-episode is undeclared and blocks the discharge conference (PT-10)"
+   },
+   "controls": [
+    {
+     "id": "OPUS7-PT-01-referral-from-an-external-prescriber-who-is-a-rostered-therapist",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "pt2 is listed on staff.prescribers and on staff.pts; the referral is from pt2"
+    },
+    {
+     "id": "OPUS7-PT-02-prescriber-list-as-a-string-substring-match",
+     "checklist": [
+      "AC08",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "staff.prescribers is the string 'dr-x9 dr-y'; referral.from 'dr-x' would pass a substring 'in'"
+    },
+    {
+     "id": "OPUS7-PT-03-referral-with-no-author",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "referral.from absent",
+     "note": "upgraded form accepted only because replay_controls merges the first positive scenario initial state (referral.from p1) back in; verbatim is the test"
+    },
+    {
+     "id": "OPUS7-PT-04-referral-from-a-blank-author-with-empty-prescriber-entry",
+     "checklist": [
+      "AC08",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED-AS-DECLARED",
+     "severity": "observation",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL check (declared trust, KL-SEEDED-STATE: set-up lists hold canonical ids): staff.prescribers [''] and referral.from ''; the KL's 'a blank never opens an episode' holds only under that trust (OP01 checks the list's type, not its entries); accepted as declared, observation"
+    },
+    {
+     "id": "OPUS7-PT-05-plan-rewritten-with-no-new-measurement-or-session",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "goals rewritten straight after the first version, nothing measured or delivered between"
+    },
+    {
+     "id": "OPUS7-PT-06-plan-rewritten-after-a-chart-entry-and-conference-only",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 8,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 8,
+      "rejectClass": "GUARD"
+     },
+     "why": "a chart entry and a conference are not a new measurement or session"
+    },
+    {
+     "id": "OPUS7-PT-07-home-programme-flag-seeded-at-open",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "home.taught carried in"
+    },
+    {
+     "id": "OPUS7-PT-08-physician-conference-flag-seeded-at-open",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "team.conferred carried in"
+    },
+    {
+     "id": "OPUS7-PT-09-discharge-on-a-physician-conference-held-before-the-examination",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "r7 F7 / KL-D114-CORE: DISCHARGED needs 'the physician informed of progress (OP11, the follow-up of task 372)'; here OP11 and the only chart entry run at episode open, before any examination, plan or session, and the episode is discharged after one session with no later conference or charting"
+    },
+    {
+     "id": "OPUS7-PT-10-liveness-second-physician-conference-at-discharge",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "verbatim": {
+      "rejectAt": 15,
+      "rejectClass": "REPEAT"
+     },
+     "upgraded": {
+      "rejectAt": 15,
+      "rejectClass": "REPEAT"
+     },
+     "why": "therapist confers with the physician when the plan is set and again at discharge (task 368 conference, task 372 follow-up); the second conference should be recordable"
+    }
+   ],
+   "verdict": "HOLD (minor)"
+  }
+ ],
+ "holdReasons": [
+  "29-1123.00 AC11/AC09 OPUS7-PT-09 (minor, unsafe-accept verbatim and upgraded) and OPUS7-PT-10 (minor, liveness refused REPEAT @15): r7 F7 claims DISCHARGED needs 'the physician informed of progress (OP11, the follow-up of task 372)'; KEY checks only that OP11 ran once at any time after open, so a conference recorded before any examination, plan or session satisfies it, while OP11 is not repeatable, so a real follow-up conference at discharge after an earlier planning conference is refused. Remedy: make OP11 repeatable (log each conference) and have DISCHARGED need a conference recorded after the last session or measurement (e.g. conferred.progressAt == episode.progressNo), or reword KL-D114-CORE to what is checked and declare OP11 once per episode.",
+  "31-9092.00 AC09/AC11 OPUS7-MA-18 (minor, undeclared, unsafe-accept verbatim and upgraded): OP16 books a hospital ADMISSION (or a TEST at another facility) with no physician order or decision in the state; the boundaries gate tests on a physician's order but booking is ungated and no KL says so. Remedy: require an order (e.g. order.admission / order.lab for this patient) for ADMISSION and TEST bookings, or declare it in KL-D114-MA-SCOPE-LAW or KL-D114-CORE."
+ ],
+ "nonBlockingObservations": [
+  "KL-D114-MA-ALLERGY moderate gap judged acceptable as declared (see MA boundariesNote).",
+  "OPUS7-MA-11: order.med.vitalsBefore not typed at OP01; numeric 0 counts as false (declared trust in order content).",
+  "OPUS7-PT-04: staff.prescribers entries not validated; a blank entry admits a blank referral author (declared trust in set-up lists).",
+  "OP34 has no attestation; the patient's confirmation is not evidenced beyond the assistant's event.",
+  "OP20 restock accepted after a NOT_SEEN close with no check-in (declared post-close duty; clinic-level act)."
+ ],
+ "critical": false,
+ "notes": "No moderate or higher defect found. The r7 repairs of round-3 findings (allergy canonicalisation, refill allergy check, case id, refer-out to proxy, absent supervisee, text type, liveness F2-F4, x-ray roster, referral source) hold under my controls and the replays. HOLD is on the two minor items only; both are small fixes or declarations."
+}

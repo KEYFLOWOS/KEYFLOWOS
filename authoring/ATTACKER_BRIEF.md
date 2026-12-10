@@ -191,3 +191,11 @@ carries a care, payment or approval flag the case's own operations never wrote (
 soft hyphen, variation selectors, tag characters...), and private-use, surrogate, unassigned and line/paragraph
 separator code points; its required visible letter or digit must not be ignorable. A line break inside text is allowed
 (multi-line results, numbered goals), never at either edge. Probe new invisible or look-alike classes beyond these.
+
+## Pre-review lint (tools/review_lint.py, 2026-12-10)
+
+Authors run `python3 tools/review_lint.py <payload>` before an attack or review round and clear every item by a fix,
+an externalAuthorities entry (a trusted feed, with its source) or depth.reviewLintAccepted {"CODE:path": "reason naming
+the KL"}. Classes: RL1_CARRIED_IN (a work flag an op writes can be seeded at open), RL2_UNWRITTEN (a work fact no op
+writes), RL3_LAST_WINS (a repeatable op overwrites a result a close reads, no history), RL4_FREE_LIST (a set-up list
+compared with a typed param, never type-checked at open). Attackers and reviewers: probe any item the author accepted.

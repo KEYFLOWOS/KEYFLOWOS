@@ -306,6 +306,24 @@ def t_v217_text(d):
     return sr.ENGINE == "kwm-engine-v2.17" and not refused and not accepted, f"{sr.ENGINE}, let through {refused!r}, refused {accepted!r}"
 
 
+@case("review_lint: a carried-in work flag, an unwritten seeded fact and a last-wins repeat are flagged; forbidding, declaring or logging clears them")
+def t_review_lint(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import review_lint as rl
+    def rec(op0_guards, ext=None, hist=False):
+        post3 = [{"path": "chk.finding", "set": "$param.f"}] + ([{"path": "chk.log", "append": "$param.f"}] if hist else [])
+        return {"occupationId": "99-0001.00", "depth": {"externalAuthorities": ext or {}, "operations": [
+            {"id": "X01", "guards": op0_guards, "post": [{"path": "case.status", "set": "OPEN"}]},
+            {"id": "X02", "guards": [], "post": [{"path": "work.indexed", "set": True}]},
+            {"id": "X03", "repeatable": True, "guards": [], "post": post3},
+            {"id": "X04", "guards": [{"path": "work.indexed", "eq": True}, {"path": "visit.status", "eq": "ATTENDED"},
+                                     {"path": "chk.finding", "eq": "MATCH"}], "post": [{"path": "case.status", "set": "CLOSED"}]}]}}
+    bad = {i["code"] for i in rl.lint_record(rec([]))}
+    good = rl.lint_record(rec([{"path": "work", "exists": False}, {"path": "chk", "exists": False}], ext={"visit.status": "practice system feed"}, hist=True))
+    ok = bad == {"RL1_CARRIED_IN", "RL2_UNWRITTEN", "RL3_LAST_WINS"} and good == []
+    return ok, f"flagged {sorted(bad)}, cleared {good}"
+
+
 @case("Control: a dossier meeting the depth standard passes depth_check")
 def t_depth_ok(d):
     rc, out = depth_run(d, deep_record())
