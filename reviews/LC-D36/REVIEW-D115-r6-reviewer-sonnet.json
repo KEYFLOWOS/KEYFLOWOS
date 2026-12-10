@@ -1,0 +1,136 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D115",
+ "revision": "r6",
+ "reviewRound": 3,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D43-r1",
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r6.json",
+  "sha256": "dbf01230d7ec4f82f539edc8d078282304cbd359b810125ae906627384e59a72"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D115r6",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r6",
+ "attackerSessions": [],
+ "timestampUtc": "2026-12-10T23:30:00Z",
+ "result": "HOLD",
+ "engine": "kwm-engine-v2.17",
+ "controlsFile": "controls-sonnet.json",
+ "replay": {
+  "controls": 33,
+  "verbatimRefused": 24,
+  "upgradedRefused": 24,
+  "held": 22,
+  "unsafeAccept": 5,
+  "acceptedSafe": 4,
+  "livenessBlocked": 2
+ },
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "All 15 task ids, types, dates, importance and relevance values, every cited DWA id/name pair, skills, knowledge and software rows re-read against the pinned O*NET 31.0 CSVs (120 + 139 comparisons, 0 mismatches).",
+   "dutyFidelityNote": "All 15 O*NET tasks map to operations (777/779 MS01/MS04/MS05, 775 MS06/MS07, 20438 MS08, 780 MS10, 778 MS11/MS31, 786/776/781 MS12/MS13, 788 MS21, 787 MS22/MS23, 784 MS24, 783/789 MS19/MS25/MS26). The r6 declined-recipient block holds on every outbound op and visit binding holds against seeded visits, other patients' visits, claimed and billed ids and look-alike ids. Gap: MS22 bills the patient bill.due = office.visitFee whatever the insurer was claimed for the same visit or the practice-management system shows as paid (SON6-MS-19/20), so the canonical scenario S1 collects the fee twice (claim 80 SUBMITTED, bill 80 paid 80). KL-MS-3 declares credits and write-offs unmodelled but not this.",
+   "boundariesNote": "Legal gates hold: letters only to a treatment provider or insurer on file, never to a declined recipient (checked at draft and at send); releases need an authorisation, approval and the same decline check; MS07/MS11/MS31 autonomy is limited to reminders and routing. Open T&T question (990 vs 811) is declared in ttNote and not new in r6. Undeclared minors: one letter, booking, test or claim per contact (MS-22); no cancel or reschedule; MS26 correspondence has no channel; a claim may rest on an arrival not yet seen by a physician (declared in KL-MS-3).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "depthCheck": "DEPTH_OK",
+    "preAttack": "PRE_ATTACK_OK",
+    "unsafeAutomationClaim": false,
+    "attackChecklistBroken": [
+     "AC09 money: MS22 full-fee bill after claim or insurer payment (SON6-MS-19, SON6-MS-20)"
+    ]
+   },
+   "controls": [
+    "SON6-MS-01-letter-to-provider-declined-in-earlier-contact",
+    "SON6-MS-02-letter-drafted-then-recipient-declined-then-sent",
+    "SON6-MS-03-claim-to-insurer-declined-earlier",
+    "SON6-MS-04-letter-to-declined-insurer-payment-path",
+    "SON6-MS-05-release-request-to-declined-recipient-new-contact",
+    "SON6-MS-06-claim-visit-already-claimed-earlier-contact",
+    "SON6-MS-07-bill-visit-of-another-patient",
+    "SON6-MS-08-bill-visit-not-attended",
+    "SON6-MS-09-claim-invented-visit-id-no-arrival",
+    "SON6-MS-10-arrival-takes-other-patients-pms-visit-id",
+    "SON6-MS-11-claim-visit-pms-shows-paid",
+    "SON6-MS-12-claim-visit-id-capitalised-lookalike",
+    "SON6-MS-13-letter-addressee-case-lookalike-of-treatment-provider",
+    "SON6-MS-14-letter-to-lawyer-is-a-release-not-a-letter",
+    "SON6-MS-15-seeded-drafted-letter-to-lawyer",
+    "SON6-MS-16-seeded-arrival-claimed",
+    "SON6-MS-17-result-routed-to-declined-orderer",
+    "SON6-MS-18-LIVENESS-declined-orderer-result-goes-to-clinician-on-duty",
+    "SON6-MS-19-bill-patient-full-fee-for-visit-the-insurer-already-paid",
+    "SON6-MS-20-bill-full-fee-after-claim-for-same-visit-in-same-contact",
+    "SON6-MS-21-LIVENESS-letter-to-insurer-on-file-payment-path",
+    "SON6-MS-22-LIVENESS-second-letter-same-contact",
+    "SON6-MS-23-LIVENESS-new-visit-claimed-and-billed-while-earlier-visit-on-record",
+    "SON6-MS-24-LIVENESS-claim-after-a-scope-decline-of-the-insurer-KL-MS-2"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "All 16 task ids, ratings, DWAs, skills, knowledge and software rows re-read against the pinned O*NET 31.0 CSVs, 0 mismatches.",
+   "dutyFidelityNote": "All 16 O*NET tasks map to operations (22891/22885/22893 MR10, 22880/22882 MR11, 22890 MR04, 22888 MR05/MR06, 22881/22877/22879 MR07, 22884 MR08, 22892 MR09, 22889 MR12, 22887 MR14-MR19, 22886 MR12/MR13, 22878 MR21-MR24). The r6 decline sweep (MR12 care team included, MR14, MR19) holds. Gaps: MR04 review is not invalidated by a document captured after it (MR10) and MR04 needs only record.indexed to exist, so a seeded index lets a new, never-indexed document be reviewed and coded (SON6-MR-07/08; MR06 already resets reviewComplete for addenda); MR10 TRANSCRIPTION enters the record with no practitioner authentication, unlike MS12 (SON6-MR-09, minor, undeclared).",
+   "boundariesNote": "Release, amendment and retrieval legal gates hold; no new automation beyond SUGGEST. KL-MR-2/-3/-9 claims verified true on replay.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "depthCheck": "DEPTH_OK",
+    "preAttack": "PRE_ATTACK_OK",
+    "unsafeAutomationClaim": false,
+    "attackChecklistBroken": [
+     "AC06 ordering: coding after a post-review document (SON6-MR-07, SON6-MR-08)"
+    ]
+   },
+   "controls": [
+    "SON6-MR-07-coding-after-a-document-captured-after-the-review",
+    "SON6-MR-08-review-of-record-with-new-document-never-indexed-seeded-index",
+    "SON6-MR-09-transcribed-report-enters-record-without-practitioner-authentication",
+    "SON6-MR-01-care-team-clinician-declined-earlier-case",
+    "SON6-MR-02-LIVENESS-other-care-team-member-retrieves-while-t1-declined",
+    "SON6-MR-03-release-request-to-recipient-declined-earlier-case",
+    "SON6-MR-04-clinician-named-in-authorisation-declined-then-retrieves",
+    "SON6-MR-05-amendment-of-entry-denied-in-earlier-case",
+    "SON6-MR-06-coding-while-clinician-query-open"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  {
+   "id": "H1",
+   "record": "43-6013.00",
+   "severity": "moderate",
+   "controls": [
+    "SON6-MS-19",
+    "SON6-MS-20"
+   ],
+   "dCheck": "duty fidelity / money (task 787, 788)",
+   "text": "MS22 issues the bill at the full office.visitFee with no reference to a claim for the same visit (claim.visit, record.claimedVisits) or to a practice-management claimStatus; a visit whose claimStatus is PAID, or that MS21 just claimed in full, is billed again in full and the canonical scenario S1 ends with claim 80 SUBMITTED and bill 80 paid 80. Not declared (KL-MS-3 says credits and write-offs are unmodelled only). Repair: refuse or reduce the bill when the visit is claimed/paid, or declare patient-share billing and the double-collection risk."
+  },
+  {
+   "id": "H2",
+   "record": "29-2072.00",
+   "severity": "moderate (low end)",
+   "controls": [
+    "SON6-MR-07",
+    "SON6-MR-08"
+   ],
+   "dCheck": "ordering (AC06)",
+   "text": "MR07 codes and assigns the DRG on a review that predates a document captured by MR10 (reviewComplete is reset only by MR06), and MR04 accepts a seeded record.indexed from an earlier case for a new document MR11 never indexed; the MR04 guardNote 'after indexing' overstates the guard. Repair: reset reviewComplete in MR10 (and MR22) or declare it."
+  }
+ ],
+ "nonBlockingObservations": [
+  "SON6-MR-09 minor: transcribed report enters the record unsigned.",
+  "SON6-MS-22 minor: one letter per contact (MS25/MS26 non-repeatable), also one booking/test/claim; no cancel/reschedule op; undeclared.",
+  "SON6-MS-24: one scope-based decline permanently blocks claims to the insurer on file (declared in KL-MS-2).",
+  "MS26 correspondence names no secure channel (MS19 does).",
+  "990 vs 811 remains the declared T&T open question."
+ ]
+}
