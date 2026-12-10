@@ -754,10 +754,13 @@ def t_d36_all_claude(d):
     self_recd = try_(954, rec(i), recorder="S-author")
     early = try_(955, rec(i), ts="2026-12-10T11:00:00Z")
     d37_old = try_(957, rec(i, authorBatch="CL-ONET-20261209-D114-r4"))
-    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r6"))
+    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r7"))
     d39_r5 = try_(964, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
-    if "LC_D37_REVISION" not in d37_old or "LC_D37" in d37_new or "LC_D37_REVISION" not in d39_r5:
-        return False, "LC-D37/LC-D39: D114 r4 must be refused and r6 accepted"
+    d44_r6 = try_(965, rec(i, authorBatch="CL-ONET-20261209-D114-r6"))
+    d43_r5 = try_(966, rec(i, authorBatch="CL-ONET-20261209-D115-r5"))
+    if ("LC_D37_REVISION" not in d37_old or "LC_D37" in d37_new or "LC_D37_REVISION" not in d39_r5
+            or "LC_D37_REVISION" not in d44_r6 or "LC_D37_REVISION" not in d43_r5):
+        return False, "LC-D37/D39/D43/D44: D114 r4-r6 and D115 r5 must be refused and D114 r7 accepted"
     r2_bare = try_(959, rec(i, reviewRound=2))
     r2_ok = try_(960, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64}))
     r2_crit = try_(961, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64, "critical": True}))

@@ -370,6 +370,14 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D43: LC_D36_REVISION_FLOOR D115 r6 (r5 held in LC-D36 round 2); review round 3 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING); engine kwm-engine-v2.17 text type"
+  },
+  "CL-OWNER-DECISION-20261210-D44-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tools/scenario_run.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D44: LC_D36_REVISION_FLOOR D114 r7 (r6 held in LC-D36 round 3); review round 4 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING)"
   }
  }
 }

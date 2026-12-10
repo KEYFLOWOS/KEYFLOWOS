@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T22:41:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D44-r1",
+ "alias": "LC-D44",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~18:41 America/Port_of_Spain",
+  "verbatim": "Repair r7, round 4 (Recommended)",
+  "question": "D114-r6 failed review round 3 (opus HOLD: non-canonical seeded allergy entry lets the allergen be given, moderate; sonnet HOLD: invisible Hangul fillers passed the text type, an engine bug fixed in kwm-engine-v2.17; plus minors: vaccine-only visit refused, one test/booking per visit, x-ray with no qualification, referral from anyone). What should happen to D114?"
+ },
+ "decision": {
+  "LC-D44": "D114 is repaired as r7 on engine kwm-engine-v2.17 (allergy list validated canonical or matched canonically, refill allergy check, and the round-3 minors fixed or honestly declared), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261210-D44-r1). It counts only if both PASS. r6 and earlier never count."
+ }
+}
