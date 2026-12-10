@@ -394,6 +394,13 @@
     "tools/depth_check.py"
    ],
    "note": "LC-D46: LC_D36_REVISION_FLOOR D116 r6 (r5 held in LC-D36 round 2; test case 968); review round 3 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING)"
+  },
+  "CL-OWNER-DECISION-20261210-D47-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D47a: LC_D36_REVISION_FLOOR D114 r8 (test case 969 refuses r7, 958 accepts r8). LC-D47b: lc_d47_delta_errors in atlas_state.py: a depthReviews key with delta {priorReview, sha256} is valid only if the prior review is in reviews/LC-D36 with that sha256, is a non-critical HOLD by the same session, and every hold reason is marked minor; at least one key must be a full review (LC_D47_*; test t_d47_delta cases 970-975)."
   }
  }
 }

@@ -37,3 +37,12 @@ authorSession, attackerSessions, timestampUtc, result: PASS|HOLD, perRecord: [{i
 dutyFidelityNote, boundariesNote, criticalFailureChecklist: {...}, controls: [...], verdict}], holdReasons: []}`.
 A HOLD names the D-check, control or claim that is wrong. A PASS from both reviewers is the two keys; a recorder
 session other than the author's then writes the CL-ADMIT ledger with `program: "LC-D36"`.
+
+## Delta recheck (LC-D47)
+
+Mark every hold reason's severity: `(minor, ...)`, `(moderate, ...)`, `(major, ...)` or `(critical, ...)`, or a
+`severity` field. A reason with no severity is treated as worse than minor. If all your reasons are minor, the author
+patches them and you may be asked back to check only the change: read the delta list and the diff, replay your own
+controls on the new payload (every control must keep its earlier outcome unless the patch meant to change it), and
+probe what the patch itself could break. Write `REVIEW-<batch>-r<n>-<you>-delta.json` with `delta: {priorReview,
+sha256}` and PASS or HOLD. A delta HOLD on anything moderate or worse goes back to the normal LC-D38c rules.

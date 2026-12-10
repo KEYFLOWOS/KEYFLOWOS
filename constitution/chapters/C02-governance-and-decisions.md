@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D46`, `35` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D47`, `36` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -99,6 +99,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D44` | 2026-12-10 22:41Z | `[LC]` | D114 is repaired as r7 on engine kwm-engine-v2.17 (allergy list validated canonical or matched canonically, refill allergy check, and the round-3 minors fixed or honestly declared), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261210-D44-r1). It counts only if both PASS. r6 and ear... | `tools/atlas_state.py`, `tools/scenario_run.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261210-D44-r1.json` |
 | `LC-D45` | 2026-12-10 23:07Z | `[LC]` | **LC-D45a:** D115 is repaired as r7 on engine kwm-engine-v2.17 (patient bill net of any claim on the same visit, never a second collection of the fee; coding needs a review that covers every document in the record, and indexing written by an op of this case; cheap minors fixed or declared), then review round 4 by two fresh Claude reviewers on different mo... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `tools/depth_check.py` | `decisions/CL-OWNER-DECISION-20261210-D45-r1.json` |
 | `LC-D46` | 2026-12-10 23:15Z | `[LC]` | D116 is repaired as r6 on engine kwm-engine-v2.17 (at most one recount; once two checks differ from the count sheet only a stock report to the supervisor reconciles; SF04 accepts any logged check that differs; the carrier re-plan redoes the shipping documents or blocks dispatch on stale ones), then review round 3 by two fresh Claude reviewers on different... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `tools/depth_check.py` | `decisions/CL-OWNER-DECISION-20261210-D46-r1.json` |
+| `LC-D47` | 2026-12-10 23:40Z | `[LC]` | **LC-D47a:** D114 is patched as r8 fixing only the two minors; the reviewer who held r7 (session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r7) re-checks only the change (delta key citing its r7 review), a fresh Sonnet reviewer reviews r8 in full; both PASS admit it. r7 and earlier never count. **LC-D47b:** Standing rule: a reviewer HOLD whose every findi... | `tools/atlas_state.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261210-D47-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

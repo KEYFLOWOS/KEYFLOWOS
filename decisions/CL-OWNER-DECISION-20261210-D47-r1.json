@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T23:40:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D47-r1",
+ "alias": "LC-D47",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-10 ~19:35 America/Port_of_Spain",
+   "verbatim": "Patch r8, recheck (Recommended)",
+   "question": "D114-r7 was held in LC-D36 review round 4 (opus) on two minor findings only (OPUS7-PT-09/10: the physician conference can precede all sessions and cannot repeat; OPUS7-MA-18: admission/test bookings need no physician order). What should happen to D114?"
+  },
+  {
+   "time": "2026-12-10 ~19:35 America/Port_of_Spain",
+   "verbatim": "Patch + delta recheck (Recommended)",
+   "question": "Standing rule for a reviewer HOLD whose findings are all minor?"
+  }
+ ],
+ "decision": {
+  "LC-D47a": "D114 is patched as r8 fixing only the two minors; the reviewer who held r7 (session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r7) re-checks only the change (delta key citing its r7 review), a fresh Sonnet reviewer reviews r8 in full; both PASS admit it. r7 and earlier never count.",
+  "LC-D47b": "Standing rule: a reviewer HOLD whose every finding is minor (none moderate or worse, not critical) is patched (or the finding declared as a known limitation) and the same reviewer delta-checks only the change; no new review round and no owner question. The other key stays a full review of the final payload. Moderate or worse findings keep LC-D38c."
+ }
+}

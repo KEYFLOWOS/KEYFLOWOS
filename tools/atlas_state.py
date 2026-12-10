@@ -68,7 +68,39 @@ def load_manifest():
 
 LC_D36_FROM = "2026-12-10T12:00:00Z"
 # LC-D37 (owner 2026-12-10 ~08:20 AST): D114-r4 held by both LC-D36 reviewers; repair r5 and re-review, r4 never counts
-LC_D36_REVISION_FLOOR = {"D114": 7, "D115": 7, "D116": 6}  # LC-D39: D114 r5 held in round 2; r6 on engine v2.16, review round 3; LC-D38c: D115 r4 held in round 1, automatic r5; LC-D43: D115 r5 held in round 2, r6 round 3; LC-D44: D114 r6 held in round 3, r7 round 4; LC-D38c: D116 r4 held in round 1, automatic r5; LC-D45: D115 r6 held in round 3, r7 round 4; LC-D46: D116 r5 held in round 2, r6 round 3
+LC_D36_REVISION_FLOOR = {"D114": 8, "D115": 7, "D116": 6}  # LC-D39: D114 r5 held in round 2; r6 on engine v2.16, review round 3; LC-D38c: D115 r4 held in round 1, automatic r5; LC-D43: D115 r5 held in round 2, r6 round 3; LC-D44: D114 r6 held in round 3, r7 round 4; LC-D38c: D116 r4 held in round 1, automatic r5; LC-D45: D115 r6 held in round 3, r7 round 4; LC-D46: D116 r5 held in round 2, r6 round 3; LC-D47: D114 r7 held on minors only, patch r8 + delta recheck
+
+
+_SEV = re.compile(r"\((minor|moderate|major|serious|critical|high|medium|low)\b", re.I)
+
+
+def lc_d47_delta_errors(fname, i, r):
+    """LC-D47 (owner 2026-12-10 live): a HOLD on minor findings only is fixed by a patch, and the same reviewer re-checks
+    only the change. Such a key carries delta {priorReview, sha256}: the prior review must be on the branch under
+    reviews/LC-D36 with that sha256, be a HOLD by this same session, not be critical, and every hold reason must be
+    marked minor (a reason with no severity, or any worse one, fails closed)."""
+    dl = r.get("delta") or {}
+    fn, want = str(dl.get("priorReview") or ""), dl.get("sha256")
+    p = os.path.join(ROOT, "reviews", "LC-D36", os.path.basename(fn))
+    if not fn or not want or not os.path.exists(p):
+        return [f"LC_D47_DELTA_PRIOR_MISSING {fname}: {i} delta key needs priorReview on the branch (reviews/LC-D36) and its sha256"]
+    raw = open(p, "rb").read()
+    if sha(raw) != want:
+        return [f"LC_D47_DELTA_PRIOR_HASH {fname}: {i} {fn} sha256 differs"]
+    pr = json.loads(raw)
+    errs = []
+    if pr.get("reviewerSession") != r.get("session"):
+        errs.append(f"LC_D47_DELTA_OTHER_REVIEWER {fname}: {i} only the reviewer who held may delta-check ({pr.get('reviewerSession')})")
+    sev = []
+    for h in pr.get("holdReasons") or []:
+        if isinstance(h, dict):
+            sev.append([str(h.get("severity") or "").lower()])
+        else:
+            sev.append([m.lower() for m in _SEV.findall(str(h))])
+    if (pr.get("result") != "HOLD" or pr.get("critical") or not sev
+            or any(not s or any(v != "minor" for v in s) for s in sev)):
+        errs.append(f"LC_D47_DELTA_NOT_MINOR {fname}: {i} delta recheck only follows a HOLD whose every finding is minor")
+    return errs
 
 
 def lc_d36_errors(fname, d, x):
@@ -90,6 +122,11 @@ def lc_d36_errors(fname, d, x):
     if len(revs) < 2 or any(r.get("result") != "PASS" or not r.get("session") or not r.get("model") or not r.get("sha256") for r in revs):
         errs.append(f"LC_D36_REVIEWS {fname}: {i} needs two PASS reviews, each with session, model and sha256")
         return errs
+    deltas = [r for r in revs if r.get("delta")]
+    if deltas and len(revs) - len(deltas) < 1:
+        errs.append(f"LC_D47_NO_FULL_REVIEW {fname}: {i} at least one key must be a full review of the final payload")
+    for r in deltas:
+        errs.extend(lc_d47_delta_errors(fname, i, r))
     rs = [r["session"] for r in revs]
     if len(set(rs)) != len(rs):
         errs.append(f"LC_D36_SAME_REVIEWER {fname}: {i}")

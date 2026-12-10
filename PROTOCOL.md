@@ -289,3 +289,7 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
 6. **Standing repair rule (LC-D38c).** After a final NOT_FIT attack round or a reviewer HOLD, one repair and a fresh
    two-reviewer check (review round 2) follow without asking the owner, unless a finding is critical. A second failure
    goes to the owner. `atlas_state.py` checks `reviewRound`, `priorHold` and `ownerDecision` (`LC_D38_*`).
+7. **Minor-only holds (LC-D47).** A HOLD whose every finding is marked minor (none moderate or worse, not critical) is
+   patched, or the finding declared as a known limitation, and the reviewer who held re-checks only the change. That key
+   carries `delta: {priorReview, sha256}` naming the held review in `reviews/LC-D36`; no new round, no owner question.
+   The other key stays a full review of the final payload. `atlas_state.py` refuses anything else (`LC_D47_*`).

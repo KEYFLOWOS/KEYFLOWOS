@@ -772,15 +772,17 @@ def t_d36_all_claude(d):
     self_recd = try_(954, rec(i), recorder="S-author")
     early = try_(955, rec(i), ts="2026-12-10T11:00:00Z")
     d37_old = try_(957, rec(i, authorBatch="CL-ONET-20261209-D114-r4"))
-    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r7"))
+    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r8"))
+    d47_r7 = try_(969, rec(i, authorBatch="CL-ONET-20261209-D114-r7"))
     d39_r5 = try_(964, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
     d44_r6 = try_(965, rec(i, authorBatch="CL-ONET-20261209-D114-r6"))
     d43_r5 = try_(966, rec(i, authorBatch="CL-ONET-20261209-D115-r5"))
     d45_r6 = try_(967, rec(i, authorBatch="CL-ONET-20261209-D115-r6"))
     d46_r5 = try_(968, rec(i, authorBatch="CL-ONET-20261209-D116-r5"))
     if ("LC_D37_REVISION" not in d37_old or "LC_D37" in d37_new or "LC_D37_REVISION" not in d39_r5
-            or "LC_D37_REVISION" not in d44_r6 or "LC_D37_REVISION" not in d43_r5 or "LC_D37_REVISION" not in d45_r6 or "LC_D37_REVISION" not in d46_r5):
-        return False, "LC-D37/D39/D43/D44: D114 r4-r6 and D115 r5 must be refused and D114 r7 accepted"
+            or "LC_D37_REVISION" not in d44_r6 or "LC_D37_REVISION" not in d43_r5 or "LC_D37_REVISION" not in d45_r6 or "LC_D37_REVISION" not in d46_r5
+            or "LC_D37_REVISION" not in d47_r7):
+        return False, "LC-D37/D39/D43/D44: D114 r4-r6 and D115 r5 must be refused and D114 r8 accepted (LC-D47: r7 refused)"
     r2_bare = try_(959, rec(i, reviewRound=2))
     r2_ok = try_(960, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64}))
     r2_crit = try_(961, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64, "critical": True}))
@@ -794,6 +796,43 @@ def t_d36_all_claude(d):
             and "LC_D36_ATTACKER_REVIEWED" in atk_rev and "LC_D36_SELF_RECORDED" in self_recd and "LC_D36_BEFORE_DECISION" in early
             and "LC_D36_REVIEWS" in one_rev)
     return good, f"valid ok={'LC_D36' not in ok}; refusals: model, self, attacker, recorder, early, one review"
+
+
+@case("LC-D47: a minor-only HOLD may be cleared by the same reviewer's delta recheck; other reviewer, worse findings, bad hash or no full review refused")
+def t_d47_delta(d):
+    import hashlib
+    def prior(name, session, reasons, result="HOLD"):
+        p = os.path.join(d, "reviews", "LC-D36"); os.makedirs(p, exist_ok=True)
+        raw = json.dumps({"reviewerSession": session, "result": result, "critical": False, "holdReasons": reasons}).encode()
+        open(os.path.join(p, name), "wb").write(raw)
+        return hashlib.sha256(raw).hexdigest()
+    h_min = prior("R-MIN.json", "S-rev1", ["A (minor, x) and B (minor, y)", {"severity": "minor", "text": "C"}])
+    h_mod = prior("R-MOD.json", "S-rev1", ["A (minor, x)", "B (moderate, y)"])
+    h_none = prior("R-NONE.json", "S-rev1", ["A with no severity"])
+    def rec(n, delta, second=None):
+        k1 = {"session": "S-rev1", "model": "opus", "result": "PASS", "file": "D.json", "sha256": "b" * 64, "delta": delta}
+        k2 = second or {"session": "S-rev2", "model": "sonnet", "result": "PASS", "file": "R2.json", "sha256": "c" * 64}
+        x = {"id": admitted_ids(d)[0], "authorWorker": "Claude", "program": "LC-D36", "depthCheck": "DEPTH_OK", "authorSession": "S-author",
+             "attackAudit": {"file": "AUDIT.json", "sha256": "a" * 64, "auditorSession": "S-attack", "auditorModel": "sonnet"},
+             "keys": {"depthReviews": [k1, k2]}}
+        f = os.path.join(d, "ledgers", f"CL-ADMIT-TEST-A{n}-r1.json")
+        add_ledger(d, f"CL-ADMIT-TEST-A{n}-r1.json", {"workerName": "Claude", "timestampUtc": "2026-12-10T23:30:00Z", "recorderSession": "S-recorder", "depthCertified": [x]})
+        out = replay_errors(d)
+        man = manifest(d)
+        man["order"] = [e for e in man["order"] if e["file"] != f"CL-ADMIT-TEST-A{n}-r1.json"]
+        save_manifest(d, man)
+        os.remove(f)
+        return out
+    ok = rec(970, {"priorReview": "R-MIN.json", "sha256": h_min})
+    other = rec(971, {"priorReview": "R-MIN.json", "sha256": h_min}, {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64, "delta": {"priorReview": "R-MIN.json", "sha256": h_min}})
+    mod = rec(972, {"priorReview": "R-MOD.json", "sha256": h_mod})
+    none_ = rec(973, {"priorReview": "R-NONE.json", "sha256": h_none})
+    bad_hash = rec(974, {"priorReview": "R-MIN.json", "sha256": "0" * 64})
+    missing = rec(975, {"priorReview": "R-GONE.json", "sha256": h_min})
+    good = ("LC_D47" not in ok and "LC_D36" not in ok and "LC_D47_NO_FULL_REVIEW" in other and "LC_D47_DELTA_OTHER_REVIEWER" in other
+            and "LC_D47_DELTA_NOT_MINOR" in mod and "LC_D47_DELTA_NOT_MINOR" in none_ and "LC_D47_DELTA_PRIOR_HASH" in bad_hash
+            and "LC_D47_DELTA_PRIOR_MISSING" in missing)
+    return good, f"ok={'LC_D47' not in ok}; refusals: two deltas/other reviewer, moderate, no severity, hash, missing"
 
 
 @case("Depth certified for a record never admitted: rejected in replay")

@@ -172,3 +172,6 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
   blocking findings and a fresh two-reviewer check (reviewRound 2: new sessions, different models, priorHold cited) without
   asking the owner. Ask the owner only if round 2 fails too or any finding is critical. Admission ledgers carry
   `reviewRound`, and for round 2 `priorHold` {file, sha256}; round 3 or later needs `ownerDecision`.
+- Minor-only holds (LC-D47): if every finding of a HOLD is minor, patch it (or declare a KL) and send the same reviewer
+  back for a delta check of only the change (key with `delta` {priorReview, sha256}); the other key stays a full review.
+  No new round, no owner question.
