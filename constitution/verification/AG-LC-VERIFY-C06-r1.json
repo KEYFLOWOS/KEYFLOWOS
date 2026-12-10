@@ -1,0 +1,135 @@
+{
+ "schema": "peopleworks.lc.verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "chapter": "C06",
+ "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+ "chapterRevision": "C06-r8",
+ "chapterSha256": "f25a1b6a9e634a00566d964122a63724d362ad7d76111e921028ae95d870d610",
+ "repoMainCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T01:18:19Z",
+ "notes": "Verified 7 C06-r7-repaired rows plus LIB-00493 (11 build specs), LIB-01142 (1,275 packets / 900 left / 1,242.0 pts), and LIB-01145 (212 areas / 12 engines / 7 kernels / 7 stages) against origin/main@7e14a152.",
+ "verifiedCount": 10,
+ "entries": [
+  {
+   "libId": "LIB-00493",
+   "path": "docs/build-specs/IMPLEMENTATION_SPECS_2026-08-09.md",
+   "sha256": "99e6b536793a188728dad2e8692057944224ed25f45171dde57de7801a2e5ab1",
+   "bytes": 613697,
+   "sections": [
+    "C06.15"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01142",
+   "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+   "sha256": "45ca0ae07da792fb112c042c767062bcaaeed91f4b1cac29be719136762b5dae",
+   "bytes": 439903,
+   "sections": [
+    "C06.17"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01145",
+   "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+   "sha256": "542f9baecc90fdd4643a8df5e56f65fd052363e626e1bc93ad8911e13c16ec13",
+   "bytes": 420171,
+   "sections": [
+    "C06.17"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01171",
+   "path": "docs/reconstruction/research-recommendations/README.md",
+   "sha256": "214c6f172af8a1fbf6abc1d243507e3c8873a3cdda891e048c21142b3358424c",
+   "bytes": 43809,
+   "sections": [
+    "C06.18"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01172",
+   "path": "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+   "sha256": "795ddce14a9771006b9026389c58a2b7e812754237d56fc6de762b7329e3f4aa",
+   "bytes": 168851,
+   "sections": [
+    "C06.18"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01178",
+   "path": "docs/reconstruction/research/RESEARCH-2026-12-04.md",
+   "sha256": "27e3fdeeb264607b23f8b2c83533a5da8063e1177a7d6a16731901cd4d3ce6d4",
+   "bytes": 14276,
+   "sections": [
+    "C06.18"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01180",
+   "path": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+   "sha256": "b94328ef77fca3671b878356be74a2b851aa3262cfa208a8c99729e009463c1a",
+   "bytes": 49723,
+   "sections": [
+    "C06.19"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01181",
+   "path": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
+   "sha256": "3a54de663cef582c5790fc2ac51dd3fdd62ee6e0c4ef24914b156b7ebb5935a6",
+   "bytes": 71394,
+   "sections": [
+    "C06.19"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01184",
+   "path": "docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md",
+   "sha256": "bb077e171a002a1cd007f9034a4fcf60b76cc4be6e7f8b18f9b4df7cb70e8f66",
+   "bytes": 26317,
+   "sections": [
+    "C06.19"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-01209",
+   "path": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
+   "sha256": "175c0ed32677a5dafc15105155f5099a1e6a336234d4ca35e8661d278c249dc4",
+   "bytes": 40730,
+   "sections": [
+    "C06.20"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  }
+ ]
+}

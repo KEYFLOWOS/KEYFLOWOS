@@ -1,9 +1,9 @@
 # Chapter C03 — Product Vision, Domains, and User Experience
 
-- **Revision:** `C03-r4` (DRAFTED by `Antigravity`, 2026-12-09 UTC; pre-review source hardening on remaining `ABSORB-C03-1` & `ABSORB-C03-2` rows while preserving all `72` `ABSORBED` rows across `C03-3..8`; awaiting non-author review under `LC-D11c` / `LC-D12b`)
-- **Chapter scope:** Complete product, UI/UX, brand, domain, journey, auth/RISC, catalog/revenue, capability-audit, and historical roadmap specification across all 96 files routed to `C03` (`72` `ABSORBED` + `22` `DRAFTED` + `2` closed `DUPLICATE`s = **100% of `C03`**, 0 PENDING).
+- **Revision:** `C03-r5` (ABSORBED 100% by `Antigravity` / `Antigravity-verifier` under `LC-D33`, 2026-12-10 UTC; repairs `LIB-00437` tRPC router count `12 tRPC routers (tRPC v10)` & sections `C03.1`–`C03.7`, `C03.12`, verifies all `19` remaining rows against `origin/main@7e14a152`, closing `C03` at `94` `ABSORBED` + `2` `DUPLICATE` = `96 / 96` = 100%; receipt `constitution/verification/AG-LC-VERIFY-C03-r1.json`)
+- **Chapter scope:** Complete product, UI/UX, brand, domain, journey, auth/RISC, catalog/revenue, capability-audit, and historical roadmap specification across all 96 files routed to `C03` (`94` `ABSORBED` + `2` closed `DUPLICATE`s = **100% closed**, 0 `DRAFTED`, 0 `PENDING`).
 - **Claim vocabulary:** Every material claim carries a `C01.6` truth class (`[LC]`, `[PROVEN]`, `[IMPLEMENTED]`, `[TARGET]`, `[HISTORICAL]`, `[EXTERNAL]`, `[INFERENCE]`, `[OPEN]`, `[DEPRECATED]`) and its exact source `LIB-xxxxx`. Proposals, unverified overhaul specs, archived snapshots, and superseded runbooks are explicitly labeled `[TARGET]` / `[HISTORICAL]` / `[DEPRECATED]` (never `[LC]` or `[PROVEN]`). All personal emails, customer names, tenant CUIDs, and legacy Replit UUIDs flagged during full reading have been redacted.
-- **Batches in `C03` (`72` ABSORBED + `22` DRAFTED + `2` DUPLICATE = `96 / 96` = 100% of `C03`; 0 PENDING):**
+- **Batches in `C03` (`94` ABSORBED + `2` DUPLICATE = `96 / 96` = 100% closed; 0 DRAFTED, 0 PENDING):**
   - `ABSORB-C03-1` (4 core files, 207,506 B, drafted in `C03-r1`): `LIB-00269`, `LIB-00270`, `LIB-00274`, `LIB-00437`.
   - `ABSORB-C03-2` (18 files, 269,612 B): `LIB-00001`, `00256`, `00271`, `00405`–`00407`, `00409`–`00416`, `00418`–`00421`.
   - `ABSORB-C03-3` (3 files, 255,940 B): `LIB-00422`–`00424`.
@@ -105,7 +105,7 @@ Absorbed from `LIB-00437` §§4, 6.
 | Dimension | Founding Blueprint (`LIB-00269`) `[HISTORICAL]` / `[DEPRECATED]` | Shipped Code Reality (`LIB-00437`, `LIB-00274`) `[IMPLEMENTED]` |
 | --- | --- | --- |
 | Build strategy | Modular-isolationist Phases 0–5 (7 core modules), then Phase X synchronous booking->invoice coupling & EventBus | ~101 NestJS modules, 441 Prisma models, 202 web pages, 276 events (`EventEmitter2` + `BusinessEvent` BullMQ) |
-| API transport | tRPC (`nestjs-trpc`) as sole web<->server contract | **REST** is the real web<->server API; 10 tRPC routers in `packages/api` exist mounted at `/trpc` with **zero web consumer** |
+| API transport | tRPC (`nestjs-trpc`) as sole web<->server contract | **REST** is the real web<->server API; 12 tRPC routers (tRPC v10) in `packages/api` exist mounted at `/trpc` with **zero web consumer** |
 | Background jobs | External Trigger.dev (`apps/scheduler`) | Redis + **BullMQ** queues + ~52 `setInterval` & 26 `@Cron` idempotent loops |
 | Social OAuth | Nango OAuth proxy + Supabase Storage | First-party `core/connectors/` (22 connectors, AES-256-GCM credentials) + S3/MinIO/R2 object storage |
 | AI orchestration | LangChain.js + Vercel AI SDK | First-party `ModelGatewayService` (7 providers + BYOK), `FLOW_TOOLS` (287), `KeyCortex`, `KeyAutonomy` |
@@ -215,7 +215,7 @@ Absorbed from `LIB-00437` §§4, 6.
 7. **`[OPEN]` Public Surface & Governance Questions (`LIB-00447`, `00502`, `00536`, `00541`):** `/site/[slug]` vs `/portal/[slug]` vs `/book/[slug]`; expertise-lens user visibility (`LIB-00502`); LiveKit full-duplex disposition (`LIB-00536`); `NO_STATE_CHANGE` release channel Decision A vs B (`LIB-00541`).
 8. **`[OPEN]` Direct Capability Contradictions Between `LIB-00437` and `LIB-00424`:** Four `[IMPLEMENTED]` claims in `LIB-00437` directly conflict with `LIB-00424`'s code audit: (a) two-way Google Calendar sync (`C03` line 68, `LIB-00437`) vs `LIB-00424` ("Nothing comes back in"); (b) SMS/website/lead-form/comment inbox channels (`C03` line 73, `LIB-00437`) vs `LIB-00424` ("Seven declared channels have no inbound producer"); (c) `tsvector` search (`C03` line 64, `LIB-00437`) vs `LIB-00424` (column "permanently NULL"); (d) payroll in safe-to-spend (`C03` line 56, `LIB-00437`) vs `LIB-00424` (`payrollReserved = 0`).
 
-- **Remaining `C03` queue:** `0` PENDING files (`59` ABSORBED + `35` DRAFTED + `2` DUPLICATE = `96 / 96` = 100%; `C03-r3` repairs all 13 held rows from `MSG-Claude-20261209T051000Z-001..006`).
+- **Remaining `C03` queue:** `0` PENDING, `0` DRAFTED (`94` ABSORBED + `2` DUPLICATE = **`96 / 96` = 100% closed** under `LC-D33`; receipt `constitution/verification/AG-LC-VERIFY-C03-r1.json`).
 
 ---
 
@@ -257,7 +257,7 @@ Absorbed from `LIB-00437` §§4, 6.
 | `LIB-00434` | `ABSORB-C03-4` | `repo-main` | `docs/INFORMATION_ARCHITECTURE.md` | 11,183 | `f4d6cab8aab2` | `C03.8`, `C03.12` |
 | `LIB-00435` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_100_PERCENT_ROADMAP.md` | 16,716 | `1d14f02954bc` | `C03.11`, `C03.12` |
 | `LIB-00436` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_10_OUT_OF_10_CONSTRUCTION_MANUAL.md` | 50,519 | `fdc757295f53` | `C03.11`, `C03.12` |
-| `LIB-00437` | `ABSORB-C03-1` | `repo-main` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `d24371fdbefa` | `C03.1`–`C03.6`, `C03.12` |
+| `LIB-00437` | `ABSORB-C03-1` | `repo-main` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `d24371fdbefa` | `C03.1`–`C03.7`, `C03.12` |
 | `LIB-00438` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_AUTOMATION_BOT_FLOW_AGENT_MASTER_PLAN.md` | 27,894 | `2f82072f0b90` | `C03.11`, `C03.12` |
 | `LIB-00440` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_GAP_ANALYSIS.md` | 16,043 | `8ad116fd28a1` | `C03.9`, `C03.12` |
 | `LIB-00441` | `ABSORB-C03-4` | `repo-main` | `docs/KEYFLOWOS_IMPLEMENTATION_PLAN.md` | 20,768 | `588a0ca692c2` | `C03.11`, `C03.12` |

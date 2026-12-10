@@ -1,0 +1,268 @@
+{
+ "schema": "peopleworks.lc.verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "chapter": "C03",
+ "chapterFile": "constitution/chapters/C03-product-and-domains.md",
+ "chapterRevision": "C03-r5",
+ "chapterSha256": "970793bac7823055bae1275ae37fd71d8707a9624a22acc763d470020095c47f",
+ "repoMainCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-10T01:18:19Z",
+ "notes": "Repaired LIB-00437 (12 tRPC routers tRPC v10 on L108; aligned register & ledger sections to C03.1-C03.7, C03.12) and verified all 18 ABSORB-C03-2 rows against origin/main@7e14a152.",
+ "verifiedCount": 19,
+ "entries": [
+  {
+   "libId": "LIB-00001",
+   "path": ".agent-control/README.md",
+   "sha256": "0c0129fe4f4ed574e0eb9b94e74dc2329d810bad266b7b16f5314d9a499a62da",
+   "bytes": 2602,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00256",
+   "path": ".claude/hooks/README.md",
+   "sha256": "dd7cc2e7d7aa9b136eb6579867753bfca600db7a836e281dbffa8ab7008875ea",
+   "bytes": 7451,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00271",
+   "path": "KEY_10_ROADMAP_v2.md",
+   "sha256": "b2103b4a1e2a7547e26b7f29635773826e46019f4dcb5538341d9a216b287f88",
+   "bytes": 11050,
+   "sections": [
+    "C03.11",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00405",
+   "path": "attached_assets/keyflow_calendar_workspace_overhaul_spec_1776032545522.md",
+   "sha256": "1e407bbd94c9da700691375115ee989d05c8ad57d7ce17e48f22713aa3024461",
+   "bytes": 16574,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00406",
+   "path": "attached_assets/keyflow_clients_workspace_overhaul_spec_1776028475404.md",
+   "sha256": "536bbc089dd1092e0fc40f71dec61ed1db359ce6f54bc9d1fe8a4e63abe3ee4d",
+   "bytes": 17393,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00407",
+   "path": "attached_assets/keyflow_content_workspace_overhaul_spec_1776040536877.md",
+   "sha256": "3822b33e0ba78db211c20e89b0abcdb783dba240f2d50896a0726a28c293aca3",
+   "bytes": 17565,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00409",
+   "path": "attached_assets/keyflow_expenses_workspace_overhaul_spec_1776087442546.md",
+   "sha256": "3fc1e766acb0418e8f991b5a2c74c46df92391639a31301856b41076139f213d",
+   "bytes": 14747,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00410",
+   "path": "attached_assets/keyflow_flows_workspace_overhaul_spec_1776043944831.md",
+   "sha256": "e82db869c4365ec15d12cec2b0bd46f1bd74ce5001cb3e973ae4376877fe3def",
+   "bytes": 16653,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00411",
+   "path": "attached_assets/keyflow_mission1_social_connections_publishing_spec_1776092065169.md",
+   "sha256": "9c2c372dbcf9d2a6312c73d1fa5059217db47d5815a356da5908b86068b66848",
+   "bytes": 22849,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00412",
+   "path": "attached_assets/keyflow_mission2_commerce_fulfillment_spec_1776092497610.md",
+   "sha256": "035f6bc57eb76f691cc60ee1850b24152454f23e050cb34ca6077daa238b567a",
+   "bytes": 20960,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00413",
+   "path": "attached_assets/keyflow_my_profile_workspace_overhaul_spec_1776046609376.md",
+   "sha256": "08d602babd9f028651d533df1515f867fe6e3afb0e3b52ddb6ac2d242378c919",
+   "bytes": 18567,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00414",
+   "path": "attached_assets/keyflow_navigation_continuity_overhaul_spec_1776088283739.md",
+   "sha256": "b8b5e2e0beb181d043e2ecfc3cf6cfe113f67682cb7bd0e66bfc507681d73637",
+   "bytes": 16494,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00415",
+   "path": "attached_assets/keyflow_projects_workspace_overhaul_spec_1776045374326.md",
+   "sha256": "d46662488352c166d51447bdcabf0d37598a16f1f3b077b6daf926fe697cfa9f",
+   "bytes": 16307,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00416",
+   "path": "attached_assets/keyflow_revenue_workspace_overhaul_spec_1776036943198.md",
+   "sha256": "0a78b17150d0d22109fb3689a7118340c298a9331f7bc2a703ce97d6bf0376e2",
+   "bytes": 16575,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00418",
+   "path": "attached_assets/keyflow_ui_overhaul_spec_1776023837448.md",
+   "sha256": "353ddd1ed06a5a31ea97e695e6ad23359fa385e19a860b61402391b8867e0f92",
+   "bytes": 14404,
+   "sections": [
+    "C03.8",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00419",
+   "path": "audit-output/KEYFLOWOS-AUDIT-REPORT.md",
+   "sha256": "2b917e4200293121aa118e7593f83c42225325c37742b088bf7fb22cd1eeef51",
+   "bytes": 18028,
+   "sections": [
+    "C03.9",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00420",
+   "path": "docs/AI_USAGE_MONITORING_RUNBOOK.md",
+   "sha256": "9d1861aa55f8879709062f71c68e897fdcb5d73d93634d3750491e7ed51ad9b8",
+   "bytes": 7750,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00421",
+   "path": "docs/AUTHENTICATION.md",
+   "sha256": "543839f325e455be6dd2bd0812f80d618fc4490e3459afc034d38fe8931a39ff",
+   "bytes": 13643,
+   "sections": [
+    "C03.10",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  },
+  {
+   "libId": "LIB-00437",
+   "path": "docs/KEYFLOWOS_APP_SPEC.md",
+   "sha256": "d24371fdbefaf0fcbeaaf77a11267c0a5c1d4af4ade59084ff7333de2c599f9e",
+   "bytes": 64920,
+   "sections": [
+    "C03.1",
+    "C03.2",
+    "C03.3",
+    "C03.4",
+    "C03.5",
+    "C03.6",
+    "C03.7",
+    "C03.12"
+   ],
+   "disposition": "ABSORBED",
+   "gitBlobVerified": true,
+   "chapterCited": true
+  }
+ ]
+}

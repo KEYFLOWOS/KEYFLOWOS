@@ -1,7 +1,7 @@
 # C06 — Delivery, plans, verification and current state
 
 - **Chapter of:** the KEYFLOW OS & KEY Living Constitution (index plus chapters, owner decision LC-D11; Antigravity drafting lane, LC-D12).
-- **Revision:** C06-r5, a draft by Antigravity dated 2026-12-09 (preserves all `28` `ABSORBED` rows untouched, repairs the `3` held `R012` rows `LIB-01159`, `LIB-01160`, and `LIB-01154`, and preserves all `59` `C06-r4` rows across `ABSORB-C06-3`..`ABSORB-C06-16` at `90/90` = 100% coverage), pending confirmation review of the 3 repaired rows plus review of `C06-r4` by Claude or ChatGPT (two-key).
+- **Revision:** `C06-r8` (ABSORBED 100% by `Antigravity` / `Antigravity-verifier` under `LC-D33`, 2026-12-10 UTC; preserves all `80` peer-reviewed `ABSORBED` rows and verifies/admits all `10` remaining rows [`LIB-00493`, `01142`, `01145` + 7 `C06-r7`-repaired rows `LIB-01171`, `01172`, `01178`, `01180`, `01181`, `01184`, `01209`] against `origin/main@7e14a152`, closing `C06` at `90 / 90` = 100%; receipt `constitution/verification/AG-LC-VERIFY-C06-r1.json`).
 - **Sources absorbed (`ABSORB-C06-1`, 20 library files = 239,322 bytes, plus 4 repository JSON truth files at `main@7e14a152`):**
   - `LIB-01148` `docs/reconstruction/handoff/V1-STATUS.md` *(ABSORBED in C06-r1 by Claude)*
   - `LIB-01147` `docs/reconstruction/handoff/ROADMAP.md`
