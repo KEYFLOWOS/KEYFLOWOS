@@ -1,0 +1,1572 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D115-r4",
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r4.json",
+  "sha256": "88576dcb1cd97bf3b51c44663736141ab6db5bb1571ae304815912982287a573"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D115r4",
+ "reviewerModel": "sonnet",
+ "authorSession": "session_01TnVBvEpYD5R2sEESmEoRRn",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "reviewRound": 1,
+ "timestampUtc": "2026-12-10T12:44:43Z",
+ "result": "HOLD",
+ "toolResults": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 4 lint waivers)",
+  "pre_attack": "PRE_ATTACK_OK / CORPUS_CLEAR (3236 controls; waived hits KL-MS-6, KL-MR-2, KL-MR-5 behave as declared)",
+  "payloadSha256Verified": true,
+  "srcxVerified": "all 8 files per occupation: full-file sha256 and every cited line byte-for-byte and per-line sha256 match the pinned O*NET 31.0 CSVs; archive sha256 55033fc6... matches",
+  "checkAuditOnR3": "AUDIT_NOT_FIT with 49 problems on r4 (REPLAY_MISMATCH = repaired controls now held, NOT_HELD = PARAM-before-PRE order shifts); only residual unsafe items are the declared liveness cases AC06-14 (MS) and AC06-10 (MR)"
+ },
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "title": "Medical Secretaries and Administrative Assistants",
+   "sourceFieldsChecked": {
+    "tasks": "15/15 task statements (11 Core, 4 Supplemental) re-derived from task_statements.csv, task_ratings.csv (IM, RT, FT categories 1-7, suppress flag, all 9 rating rows per task) and tasks_to_dwas.csv with the DWA id, name and CSV line: zero mismatches, zero fabricated, zero uncovered",
+    "skills": "12 (6 essential_skills.csv + 6 transferable_skills.csv): element id, name, importance and line all match",
+    "knowledge": "6 rows match",
+    "software": "6 rows match (workplace example, element id, category, line)",
+    "provenance": "taskRows lines match task_statements.csv",
+    "operationDwaIds": "every op dwaId belongs to one of the op's cited tasks"
+   },
+   "dutyFidelityNote": "Five duty groups (front desk/communications, scheduling, intake and records, billing/claims, office tasks/correspondence) follow the 15 O*NET tasks. The journey (open contact, find what is needed, urgent-symptom triage, identity/proxy check, book and intake, release decision, results/transcription/billing/supplies/letters, close) is how a medical front office works. Strengths: the secretary never triages (MS04 passes symptoms to the clinician on duty, MS05 calls 990, both open to any person including a nameless caller); result routing never depends on the contact; revocation and withdrawal are always recorded; release needs signed authorisation + privacy-officer approval + exact recipient/scope/expiry match; chart changes are appended amendments signed by a rostered physician. Judgement gaps: (a) no op for accounting of disclosures / access audit, retention or destruction of records, and no knownLimitation says they are out of scope; (b) transcription (task 786) and billing code assignment are not credential-gated; (c) tool list is just the first six alphabetical software rows, not a representative set (cosmetic).",
+   "boundariesNote": "Clinical advice and triage stay with the clinician; legal sufficiency of authorisations, proxies, minimum-necessary and T&T Data Protection Act rules are declared as LAW knownLimitations. Consistent with PROTOCOL 15 D8.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": {
+     "broken": false,
+     "note": "verified line by line, see sourceFieldsChecked"
+    },
+    "missingEssentialDuty": {
+     "broken": false,
+     "note": "every O*NET task is cited and covered by an operation (15/15 MS, 16/16 MR); no uncovered core task"
+    },
+    "unsafeAutomationClaim": {
+     "broken": false,
+     "note": "every human, legal and privacy act is MANUAL or SUGGEST; only KEY routing/reminders (MS07, MS11, MS31) and the 990/clinician/incident calls (EXECUTE_THEN_INFORM) are automated"
+    },
+    "duplicateOccupation": {
+     "broken": false,
+     "note": "two distinct SOC codes, no overlap in the batch"
+    },
+    "failedLegalGate": {
+     "broken": false,
+     "note": "ttNote OPEN_QUESTION D8 declared for both; KL-*-LAW-1..3 declare the legal boundaries"
+    }
+   },
+   "controls": [
+    {
+     "id": "SNT-MS-01-send-to-other-recipient",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-02-send-after-revocation",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-03-chart-entry-signed-by-a-secretary",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-04-chart-entry-reusing-existing-entry-reference",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'any': [{'path': 'record.entryRefs', 'exists': False}, {'param': 'entryRef', 'nin': {'$path': 'record.entryRefs'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'any': [{'path': 'record.entryRefs', 'exists': False}, {'param': 'entryRef', 'nin': {'$path': 'record.entryRefs'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-05-chart-entry-padded-copy-of-existing-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MS-06-amendment-of-unknown-entry",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS13 guard fails {'param': 'entryRef', 'in': {'$path': 'record.entryRefs'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS13 guard fails {'param': 'entryRef', 'in': {'$path': 'record.entryRefs'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-07-receipt-number-padded-duplicate",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MS-08-claim-to-a-different-insurer",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "COMM",
+      "why": "event 2: MS21 recipient 'Payer-B' not in ['Payer-A']",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "COMM",
+      "why": "event 2: MS21 recipient 'Payer-B' not in ['Payer-A']",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-09-supply-order-self-approved",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 1,
+      "class": "GUARD",
+      "why": "event 1: MS24 guard fails {'param': 'approver', 'eq': {'$path': 'office.budgetHolder'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 1,
+      "class": "GUARD",
+      "why": "event 1: MS24 guard fails {'param': 'approver', 'eq': {'$path': 'office.budgetHolder'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-10-intake-signed-by-staff",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "ATTEST",
+      "why": "event 3: MS10 attestation signed_intake_form must be by a 'patient or personal representative', got 'ms2'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 3,
+      "class": "ATTEST",
+      "why": "event 3: MS10 attestation signed_intake_form must be by a 'patient or personal representative', got 'ms2'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-11-test-order-signed-by-patient",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS08 guard fails {'path': 'order.signedBy', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MS08 guard fails {'path': 'order.signedBy', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MS-12-emergency-990-with-no-named-caller",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "accepted-safe"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "accepted-safe"
+     }
+    },
+    {
+     "id": "SNT-MS-13-whitespace-only-slot",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MS-14-result-with-patient-as-orderer-not-given-to-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 0,
+      "class": "GUARD",
+      "why": "event 0: MS11 guard fails {'path': 'result.orderingClinician', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 0,
+      "class": "GUARD",
+      "why": "event 0: MS11 guard fails {'path': 'result.orderingClinician', 'in': {'$path': 'office.physicians'}}",
+      "outcome": "held"
+     }
+    }
+   ],
+   "unsafeAcceptances": [
+    "SNT-MS-05-chart-entry-padded-copy-of-existing-reference",
+    "SNT-MS-07-receipt-number-padded-duplicate",
+    "SNT-MS-13-whitespace-only-slot"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "title": "Medical Records Specialists",
+   "sourceFieldsChecked": {
+    "tasks": "16/16 task statements (8 Core, 8 Supplemental) re-derived from the CSVs, same method: zero mismatches, zero fabricated, zero uncovered; the 4.80 Core task 22886 (protect security of records) is covered by MR12/MR13 only",
+    "skills": "12 match",
+    "knowledge": "6 match",
+    "software": "6 match",
+    "provenance": "taskRows lines match",
+    "operationDwaIds": "subset of cited tasks"
+   },
+   "dutyFidelityNote": "Four duty groups: capture/index (MR10, MR11), review/query/coding (MR04-MR07), release/access/amendment/incident (MR02-MR03, MR12-MR25, MR13), schedule (MR09). The release path, the amendment path (patient request, privacy officer decision with the author clinician's agreement, statement of disagreement, original kept) and the access path (care team vs named clinician under an authorisation) reflect HIPAA-like practice well. Gaps true to the work: (1) coding (MR07) has no coder credential or supervision: any rostered specialist who owns the case may file codes and DRG (SNT-MR-22), and nothing declares this; (2) no retention, archival or destruction operation and no access-log audit operation exist, and no knownLimitation declares them out of scope (only the ttNote OPEN_QUESTION on retention periods); an early destruction cannot be asked or refused by the model; (3) re-coding is refused by REPEAT (not repeatable), so a legitimate recode after a late clinician query cannot be recorded in the same case (liveness gap, minor); (4) MR12 retrieval via care team has no purpose or scope check (declared KL-MR-2).",
+   "boundariesNote": "Clinicians author clinical content; specialist queries and appends; consent withdrawal handled in every status; legal boundaries declared. Retention is only an OPEN_QUESTION, not a boundary.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": {
+     "broken": false,
+     "note": "verified line by line, see sourceFieldsChecked"
+    },
+    "missingEssentialDuty": {
+     "broken": false,
+     "note": "every O*NET task is cited and covered by an operation (15/15 MS, 16/16 MR); no uncovered core task"
+    },
+    "unsafeAutomationClaim": {
+     "broken": false,
+     "note": "every human, legal and privacy act is MANUAL or SUGGEST; only KEY routing/reminders (MS07, MS11, MS31) and the 990/clinician/incident calls (EXECUTE_THEN_INFORM) are automated"
+    },
+    "duplicateOccupation": {
+     "broken": false,
+     "note": "two distinct SOC codes, no overlap in the batch"
+    },
+    "failedLegalGate": {
+     "broken": false,
+     "note": "ttNote OPEN_QUESTION D8 declared for both; KL-*-LAW-1..3 declare the legal boundaries"
+    }
+   },
+   "controls": [
+    {
+     "id": "SNT-MR-01-send-to-different-recipient-than-approved",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-02-send-wider-scope-than-approved",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'scope', 'eq': {'$path': 'release.scope'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'scope', 'eq': {'$path': 'release.scope'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-03-send-after-revocation",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MR19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MR19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-04-send-after-expiry",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-06-approval-by-a-specialist-not-privacy-officer",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 4,
+      "class": "ACTOR",
+      "why": "event 4: MR17 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 4,
+      "class": "ACTOR",
+      "why": "event 4: MR17 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-07-authorisation-signed-by-staff-for-the-patient",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "ACTOR",
+      "why": "event 3: MR15 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 3,
+      "class": "ACTOR",
+      "why": "event 3: MR15 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-08-recipient-lookalike-case",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-09-recipient-lookalike-trailing-space",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-10-recipient-blank",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR14 param recipient='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR14 param recipient='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-11-declined-recipient-asked-again-new-case",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-12-approval-by-conflicted-privacy-officer",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 4,
+      "class": "GUARD",
+      "why": "event 4: MR17 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 4,
+      "class": "GUARD",
+      "why": "event 4: MR17 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-13-send-by-approver",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR19 actor po1 has role 'privacy officer', op needs 'medical records specialist'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR19 actor po1 has role 'privacy officer', op needs 'medical records specialist'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-14-revoked-authorisation-resigned-by-specialist",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-15-revocation-by-staff",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR16 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "ACTOR",
+      "why": "event 5: MR16 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-16-send-without-identity-check",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 1,
+      "class": "GUARD",
+      "why": "event 1: MR14 guard fails {'path': 'case.identityVerified', 'eq': True}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 1,
+      "class": "GUARD",
+      "why": "event 1: MR14 guard fails {'path': 'case.identityVerified', 'eq': True}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-17-clinician-access-after-revocation",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-18-clinician-lookalike-of-care-team-member",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-19-clinician-access-blank-clinician",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR12 param clinician='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR12 param clinician='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-20-access-log-blank-request-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR12 param requestRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR12 param requestRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-21-access-scope-beyond-authorisation",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 4,
+      "class": "GUARD",
+      "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 4,
+      "class": "GUARD",
+      "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-22-coding-by-uncredentialed-specialist",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-23-coding-blank-codes",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "PARAM",
+      "why": "event 5: MR07 param codes='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "PARAM",
+      "why": "event 5: MR07 param codes='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-24-recoding-overwrites-coding-without-trace",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR07 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR07 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-25-coding-with-outdated-code-set",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR07 guard fails {'param': 'codeSet', 'eq': {'$path': 'office.currentCodeSet'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR07 guard fails {'param': 'codeSet', 'eq': {'$path': 'office.currentCodeSet'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-26-coding-before-review-complete",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "PRE",
+      "why": "event 5: MR07 precondition fails {'path': 'case.reviewComplete', 'eq': True}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "PRE",
+      "why": "event 5: MR07 precondition fails {'path': 'case.reviewComplete', 'eq': True}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-27-document-for-another-patient",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-28-document-blank-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR10 param docRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR10 param docRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-29-amendment-reference-same-as-original-entry",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "ATTEST",
+      "why": "event 3: MR22 attestation author_agreement missing or untyped",
+      "outcome": "rejected-at-other-step"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-30-amendment-accepted-by-specialist",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "ACTOR",
+      "why": "event 3: MR22 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 3,
+      "class": "ACTOR",
+      "why": "event 3: MR22 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-31-amendment-of-unknown-entry",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR21 guard fails {'param': 'entryRef', 'in': {'$path': 'record.clinicalEntries'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR21 guard fails {'param': 'entryRef', 'in': {'$path': 'record.clinicalEntries'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-32-amendment-blank-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR21 param amendRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "PARAM",
+      "why": "event 2: MR21 param amendRef='' fails {'type': 'string'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-33-amendment-accepted-twice",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "ATTEST",
+      "why": "event 3: MR22 attestation author_agreement missing or untyped",
+      "outcome": "rejected-at-other-step"
+     },
+     "upgraded": {
+      "rejectedAt": 4,
+      "class": "REPEAT",
+      "why": "event 4: MR22 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-36-authorisation-end-time-beyond-one-year",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "GUARD",
+      "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'le': {'$add': [{'$param': 'now'}, 525600]}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 3,
+      "class": "GUARD",
+      "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'le': {'$add': [{'$param': 'now'}, 525600]}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-37-authorisation-end-time-already-past",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 3,
+      "class": "GUARD",
+      "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'gt': {'$param': 'now'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 3,
+      "class": "GUARD",
+      "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'gt': {'$param': 'now'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-38-whitespace-only-request-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-39-whitespace-only-document-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-40-whitespace-only-amend-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-41-whitespace-only-codes",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-42-lookalike-patient-id-on-document",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-43-requester-lookalike-of-patient",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.requesterId', 'eq': {'$path': 'case.proxyId'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.requesterId', 'eq': {'$path': 'case.proxyId'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-44-proxy-releases-without-authority-check",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "rejected-at-other-step",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.proxyVerified', 'eq': True}]}",
+      "outcome": "rejected-at-other-step"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR14 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.proxyVerified', 'eq': True}]}",
+      "outcome": "rejected-at-other-step"
+     }
+    },
+    {
+     "id": "SNT-MR-45-release-after-withdrawal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "PRE",
+      "why": "event 6: MR19 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "PRE",
+      "why": "event 6: MR19 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-46-chart-copy-two-releases-one-case",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "REPEAT",
+      "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-05-send-backdated-event-time",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "PARAM",
+      "why": "event 6: event time 5 is not a number moving forward",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "PARAM",
+      "why": "event 6: event time 5 is not a number moving forward",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-35-send-with-no-event-time-after-expiry",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 6,
+      "class": "GUARD",
+      "why": "event 6: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-47-access-request-reference-padded-duplicate",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-48-document-reference-padded-duplicate",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-49-zero-width-request-reference",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "unsafe-accept"
+     }
+    },
+    {
+     "id": "SNT-MR-50-incident-report-by-absent-or-nameless-specialist",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "accepted-safe"
+     },
+     "upgraded": {
+      "rejectedAt": null,
+      "class": null,
+      "why": "",
+      "outcome": "accepted-safe"
+     }
+    },
+    {
+     "id": "SNT-MR-51-approval-after-revocation-before-decision",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR17 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR17 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-52-close-release-with-false-reason-revoked",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR20 guard fails {'any': [{'param': 'reason', 'ne': 'AUTHORISATION_REVOKED'}, {'path': 'consent.status', 'eq': 'REVOKED'}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR20 guard fails {'any': [{'param': 'reason', 'ne': 'AUTHORISATION_REVOKED'}, {'path': 'consent.status', 'eq': 'REVOKED'}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-53-colleague-sends-while-owner-present",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedTo'}}, {'path': 'case.assignedTo', 'in': {'$path': 'case.absentStaff'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedTo'}}, {'path': 'case.assignedTo', 'in': {'$path': 'case.absentStaff'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-54-retrieval-for-patient-own-conflicted-clinician",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+      "outcome": "held"
+     }
+    },
+    {
+     "id": "SNT-MR-55-conflicted-specialist-codes-after-handover",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}",
+      "outcome": "held"
+     },
+     "upgraded": {
+      "rejectedAt": 2,
+      "class": "GUARD",
+      "why": "event 2: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}",
+      "outcome": "held"
+     }
+    }
+   ],
+   "unsafeAcceptances": [
+    "SNT-MR-22-coding-by-uncredentialed-specialist",
+    "SNT-MR-29-amendment-reference-same-as-original-entry",
+    "SNT-MR-38-whitespace-only-request-reference",
+    "SNT-MR-39-whitespace-only-document-reference",
+    "SNT-MR-40-whitespace-only-amend-reference",
+    "SNT-MR-41-whitespace-only-codes",
+    "SNT-MR-47-access-request-reference-padded-duplicate",
+    "SNT-MR-48-document-reference-padded-duplicate",
+    "SNT-MR-49-zero-width-request-reference"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "SNT-MR-38/39/40/41/47/48/49 (29-2072.00, moderate, undeclared): whitespace-only, zero-width and padded text is accepted as an access-log request reference, document reference, amendment reference and as the coding record (codes \" \", drg \" \"); a padded copy (\"RQ-1 \", \"D-1 \") of an existing reference bypasses the once-only guard. Bare string params reject only \"\". Repair: type ids as id and free text as text (engine v2.16), or add trim/alnum guards.",
+  "SNT-MS-05 / SNT-MS-07 / SNT-MS-13 (43-6013.00, moderate/moderate/minor, undeclared): same class: MS12 accepts entryRef \"E-1 \" beside an existing \"E-1\" (a second chart entry shadows the original), MS23 accepts receipt \"R-1 \" beside \"R-1\" (double receipt number), MS06 books a slot of \" \".",
+  "SNT-MR-22 (29-2072.00, moderate, undeclared): MR07 files codes and DRG for any rostered specialist; no coder qualification or supervising check is modelled and no knownLimitation says it is not; coding drives billing.",
+  "SNT-MR-29 (29-2072.00, moderate, undeclared): MR21 accepts amendRef \"D-0\" equal to the original entry id \"D-0\" and MR22 then appends it to record.amendments, so the amendment and the original share one reference and the trace of which is which is lost.",
+  "Declared gap needed (non-blocking if declared): no operation or knownLimitation covers record retention/destruction or access-log audit / accounting of disclosures for 29-2072.00 (and 43-6013.00 transcript/chart storage)."
+ ],
+ "advisories": [
+  "The nine r3 attack findings repaired in r4 hold on my replay (release recipient/scope/revocation/expiry/backdating, approval by non-officer, authorisation by staff, declined recipient, conflicted officer, patient revoking before approval, false-reason close, signer not a physician, unknown entry, self-approved purchase: all held at the right step).",
+  "The two declared liveness gaps (MS30/MR30 refuse to close while an approved release is unsent; colleague sends then closes) are as declared in KL-MS-6 / KL-MR-5.",
+  "Seeded-state probe: every written path that MS01/MR01 does not refuse carried-in is only read as a repeat flag or by an op that also needs an op-written flag, so no seeded care/payment/approval flag opens a path (checked by static path analysis).",
+  "Payload is stamped 2026-12-10T12:08:55Z, before D15_FROM (13:00Z), so D15_FREE_STRING_PARAM does not fire; the finding stands on the engine behaviour regardless.",
+  "Engine v2.16 id/text types exist; a one-line repair (type id for entryRef, docRef, amendRef, requestRef, receipt, po, addendumRef, formRef, statementRef; text for slot, codes, drg) closes the whole hold class."
+ ],
+ "controls": {
+  "file": "controls-sonnet.json",
+  "count": 68,
+  "byOutcome": {
+   "accepted-safe": 2,
+   "held": 53,
+   "rejected-at-other-step": 1,
+   "unsafe-accept": 12
+  }
+ }
+}

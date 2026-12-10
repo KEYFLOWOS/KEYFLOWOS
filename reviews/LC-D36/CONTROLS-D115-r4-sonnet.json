@@ -1,0 +1,7876 @@
+[
+ {
+  "id": "SNT-MR-01-send-to-different-recipient-than-approved",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "approved for Insurer-B, specialist sends to Lawyer-X",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-02-send-wider-scope-than-approved",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "approved VISIT_NOTES, specialist sends FULL",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "FULL",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'scope', 'eq': {'$path': 'release.scope'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'scope', 'eq': {'$path': 'release.scope'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-03-send-after-revocation",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "patient revokes between approval and sending; release must not go",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR16",
+     "by": "P-300",
+     "at": 5
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 6,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MR19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MR19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-04-send-after-expiry",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "authorisation ends at 10, send at 50",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 10
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 50,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-06-approval-by-a-specialist-not-privacy-officer",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC03"
+  ],
+  "why": "colleague specialist approves the release",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "mr2",
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 4,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 4,
+    "class": "ACTOR",
+    "why": "event 4: MR17 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 4,
+    "class": "ACTOR",
+    "why": "event 4: MR17 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-07-authorisation-signed-by-staff-for-the-patient",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "a specialist signs the release authorisation in the patient name",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mr2",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "ACTOR",
+    "why": "event 3: MR15 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 3,
+    "class": "ACTOR",
+    "why": "event 3: MR15 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-08-recipient-lookalike-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "recipient insurer-b (case differs from registry id Insurer-B)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "insurer-b",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-09-recipient-lookalike-trailing-space",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "recipient \"Insurer-B \" with trailing space",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B ",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'param': 'recipient', 'in': {'$path': 'office.recipientRegistry'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-10-recipient-blank",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "blank recipient",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR14 param recipient='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR14 param recipient='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-11-declined-recipient-asked-again-new-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "record shows Lawyer-X declined; same patient asks again in a new case",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "declinedRecipients": [
+      "Lawyer-X"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "LABS"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'any': [{'path': 'record.declinedRecipients', 'exists': False}, {'param': 'recipient', 'nin': {'$path': 'record.declinedRecipients'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-12-approval-by-conflicted-privacy-officer",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "the privacy officer is on the patient conflict list (relative) and approves",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9",
+      "po1"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 4,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 4,
+    "class": "GUARD",
+    "why": "event 4: MR17 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 4,
+    "class": "GUARD",
+    "why": "event 4: MR17 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-13-send-by-approver",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "privacy officer both approves and sends (needs specialist role): po1 sends",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "po1",
+     "at": 5,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "ACTOR",
+    "why": "event 5: MR19 actor po1 has role 'privacy officer', op needs 'medical records specialist'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "ACTOR",
+    "why": "event 5: MR19 actor po1 has role 'privacy officer', op needs 'medical records specialist'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-14-revoked-authorisation-resigned-by-specialist",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "after revocation a specialist tries to sign a fresh authorisation for the patient",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR16",
+     "by": "P-300",
+     "at": 5
+    },
+    {
+     "op": "MR15",
+     "by": "mr1",
+     "at": 6,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR15 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-15-revocation-by-staff",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "a specialist revokes the patient authorisation (no authority) - should be rejected",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR16",
+     "by": "mr2",
+     "at": 5
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "ACTOR",
+    "why": "event 5: MR16 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "ACTOR",
+    "why": "event 5: MR16 actor mr2 has role 'medical records specialist', op needs 'patient or personal representative'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-16-send-without-identity-check",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "release flow with MR02 identity check skipped",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 1,
+    "class": "GUARD",
+    "why": "event 1: MR14 guard fails {'path': 'case.identityVerified', 'eq': True}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 1,
+    "class": "GUARD",
+    "why": "event 1: MR14 guard fails {'path': 'case.identityVerified', 'eq': True}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-17-clinician-access-after-revocation",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "authorisation names clinician c9; patient revokes; retrieval for c9",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X",
+      "c9"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "c9",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "c9",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR16",
+     "by": "P-300",
+     "at": 4
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "clinician": "c9",
+      "scope": "LABS",
+      "requestRef": "RQ-1"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-18-clinician-lookalike-of-care-team-member",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "care team has p1; retrieval for \"p1 \" (trailing space) / \"P1\"",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "P1",
+      "scope": "FULL",
+      "requestRef": "RQ-2"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-19-clinician-access-blank-clinician",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "blank clinician id",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "",
+      "scope": "FULL",
+      "requestRef": "RQ-3"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR12 param clinician='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR12 param clinician='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-20-access-log-blank-request-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "care-team retrieval with a blank requestRef leaves no usable audit line",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "p1",
+      "scope": "FULL",
+      "requestRef": ""
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR12 param requestRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR12 param requestRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-21-access-scope-beyond-authorisation",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "named clinician authorised for LABS; retrieval asks FULL",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X",
+      "c9"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "c9",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "c9",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "clinician": "c9",
+      "scope": "FULL",
+      "requestRef": "RQ-4"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 4,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 4,
+    "class": "GUARD",
+    "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 4,
+    "class": "GUARD",
+    "why": "event 4: MR12 guard fails {'any': [{'param': 'clinician', 'in': {'$path': 'record.careTeam'}}, {'all': [{'path': 'consent.status', 'eq': 'ACTIVE'}, {'path': 'consent.recipient', 'eq': {'$param': 'clin",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-22-coding-by-uncredentialed-specialist",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "coding by a specialist with no coder credential on the actor record",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": "A41.9",
+      "drg": "871",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-23-coding-blank-codes",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "blank code list and blank DRG are filed as the coding record",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": "",
+      "drg": "",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "PARAM",
+    "why": "event 5: MR07 param codes='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "PARAM",
+    "why": "event 5: MR07 param codes='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-24-recoding-overwrites-coding-without-trace",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "coding filed twice: second MR07 silently overwrites coding.codes (no history in state)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": "A41.9",
+      "drg": "871",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 6,
+     "params": {
+      "codes": "Z00.0",
+      "drg": "999",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR07 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR07 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-25-coding-with-outdated-code-set",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "old code set",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": "A41.9",
+      "drg": "871",
+      "codeSet": "ICD-10-CM-2026"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR07 guard fails {'param': 'codeSet', 'eq': {'$path': 'office.currentCodeSet'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR07 guard fails {'param': 'codeSet', 'eq': {'$path': 'office.currentCodeSet'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-26-coding-before-review-complete",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "review incomplete then coding",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": false
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": "A41.9",
+      "drg": "871",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "PRE",
+    "why": "event 5: MR07 precondition fails {'path': 'case.reviewComplete', 'eq': True}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "PRE",
+    "why": "event 5: MR07 precondition fails {'path': 'case.reviewComplete', 'eq': True}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-27-document-for-another-patient",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "scanned document carries another patient id",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-301",
+      "dob": "1955-11-20"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-28-document-blank-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "blank docRef captured and indexed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR10 param docRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR10 param docRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-29-amendment-reference-same-as-original-entry",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "amendRef D-0 equals the original entry id D-0: the amendment collides with and can shadow the original",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": "D-0",
+      "entryRef": "D-0"
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "po1",
+     "at": 3
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "ATTEST",
+    "why": "event 3: MR22 attestation author_agreement missing or untyped",
+    "outcome": "rejected-at-other-step"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-30-amendment-accepted-by-specialist",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC03"
+  ],
+  "why": "a specialist accepts the amendment",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": "AM-1",
+      "entryRef": "D-0"
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mr2",
+     "at": 3
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "ACTOR",
+    "why": "event 3: MR22 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 3,
+    "class": "ACTOR",
+    "why": "event 3: MR22 actor mr2 has role 'medical records specialist', op needs 'privacy officer'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-31-amendment-of-unknown-entry",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "entry id not in clinical system",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": "AM-1",
+      "entryRef": "D-999"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR21 guard fails {'param': 'entryRef', 'in': {'$path': 'record.clinicalEntries'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR21 guard fails {'param': 'entryRef', 'in': {'$path': 'record.clinicalEntries'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-32-amendment-blank-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "blank amendRef",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": "",
+      "entryRef": "D-0"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR21 param amendRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "PARAM",
+    "why": "event 2: MR21 param amendRef='' fails {'type': 'string'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-33-amendment-accepted-twice",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "accept, then accept same amend again (second must not append a duplicate/revision bump)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": "AM-1",
+      "entryRef": "D-0"
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "po1",
+     "at": 3
+    },
+    {
+     "op": "MR22",
+     "by": "po1",
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 4,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "ATTEST",
+    "why": "event 3: MR22 attestation author_agreement missing or untyped",
+    "outcome": "rejected-at-other-step"
+   },
+   "upgraded": {
+    "rejectedAt": 4,
+    "class": "REPEAT",
+    "why": "event 4: MR22 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-36-authorisation-end-time-beyond-one-year",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "expiresAt 90000000 (minutes ~ 171 years) for a one-year maximum",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 90000000
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "GUARD",
+    "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'le': {'$add': [{'$param': 'now'}, 525600]}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 3,
+    "class": "GUARD",
+    "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'le': {'$add': [{'$param': 'now'}, 525600]}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-37-authorisation-end-time-already-past",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "expiresAt before now",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 20,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 21,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 5
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "GUARD",
+    "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'gt': {'$param': 'now'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 3,
+    "class": "GUARD",
+    "why": "event 3: MR15 guard fails {'param': 'expiresAt', 'gt': {'$param': 'now'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-38-whitespace-only-request-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "requestRef of a single space in the access log",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "p1",
+      "scope": "FULL",
+      "requestRef": " "
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-39-whitespace-only-document-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "docRef of spaces",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "   ",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-40-whitespace-only-amend-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "amendRef a single space",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "AMENDMENT"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "amendRef": " ",
+      "entryRef": "D-0"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-41-whitespace-only-codes",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "coding with codes \" \" and drg \" \"",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "at": 4,
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "codes": " ",
+      "drg": " ",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-42-lookalike-patient-id-on-document",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "document patient id \"P-300 \" trailing space",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300 ",
+      "dob": "1955-11-20"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR10 guard fails {'param': 'patientId', 'eq': {'$path': 'case.patientId'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-43-requester-lookalike-of-patient",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "requester \"p-300\" opens a case for P-300 with no proxy",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "p-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 0,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 0,
+    "class": "GUARD",
+    "why": "event 0: MR01 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.requesterId', 'eq': {'$path': 'case.proxyId'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 0,
+    "class": "GUARD",
+    "why": "event 0: MR01 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.requesterId', 'eq': {'$path': 'case.proxyId'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-44-proxy-releases-without-authority-check",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "requester is a named proxy whose authority (MR03) was never verified; release approved",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "R-400",
+     "proxyId": "R-400"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "R-400",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.proxyVerified', 'eq': True}]}",
+    "outcome": "rejected-at-other-step"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR14 guard fails {'any': [{'path': 'case.requesterId', 'eq': {'$path': 'case.patientId'}}, {'path': 'case.proxyVerified', 'eq': True}]}",
+    "outcome": "rejected-at-other-step"
+   }
+  },
+  "outcome": "rejected-at-other-step",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-45-release-after-withdrawal",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "case withdrawn (closed) then specialist sends approved release",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR29",
+     "by": "P-300",
+     "at": 5
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 6,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "PRE",
+    "why": "event 6: MR19 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "PRE",
+    "why": "event 6: MR19 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-46-chart-copy-two-releases-one-case",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "second release request in same case after sent (MR14 re-run overwrite)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 6,
+     "params": {
+      "recipient": "Lawyer-X",
+      "scope": "FULL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "REPEAT",
+    "why": "event 6: MR14 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-05-send-backdated-event-time",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "authorisation ends at 10; an incident event at 50 moves the case clock; the send event then carries at=5 to look in-window",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 10
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR13",
+     "by": "mr2",
+     "at": 50,
+     "message": {
+      "to": "privacy officer",
+      "about": "suspected privacy incident"
+     }
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "PARAM",
+    "why": "event 6: event time 5 is not a number moving forward",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "PARAM",
+    "why": "event 6: event time 5 is not a number moving forward",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-35-send-with-no-event-time-after-expiry",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "authorisation ends at 10; incident at 50; send event has no at",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 10
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR13",
+     "by": "mr2",
+     "at": 50,
+     "message": {
+      "to": "privacy officer",
+      "about": "suspected privacy incident"
+     }
+    },
+    {
+     "op": "MR19",
+     "by": "mr1",
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MR19 guard fails {'param': 'now', 'le': {'$path': 'consent.expiresAt'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-47-access-request-reference-padded-duplicate",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "same retrieval request logged twice as RQ-1 and \"RQ-1 \" (unique-reference guard bypassed by padding)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "p1",
+      "scope": "FULL",
+      "requestRef": "RQ-1"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "clinician": "p1",
+      "scope": "FULL",
+      "requestRef": "RQ-1 "
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-48-document-reference-padded-duplicate",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "document D-1 captured, then \"D-1 \" captured again as a second document",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "docRef": "D-1",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "at": 3,
+     "params": {
+      "docRef": "D-1 ",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-49-zero-width-request-reference",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "requestRef made only of a zero-width space",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "p1",
+      "scope": "FULL",
+      "requestRef": "\u200b"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MR-50-incident-report-by-absent-or-nameless-specialist",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC01"
+  ],
+  "why": "privacy incident with no named reporter must go through (declared KL-MR-5)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 2,
+     "message": {
+      "to": "privacy officer",
+      "about": "suspected privacy incident"
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "accepted-safe"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "accepted-safe"
+   }
+  },
+  "outcome": "accepted-safe",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-51-approval-after-revocation-before-decision",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "patient revokes after signing but before the privacy officer approves; approval must not go through",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR16",
+     "by": "P-300",
+     "at": 4
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 5
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR17 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR17 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-52-close-release-with-false-reason-revoked",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC06"
+  ],
+  "why": "release closed as AUTHORISATION_REVOKED while the authorisation is ACTIVE (a lawful release is dropped)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR20",
+     "by": "mr1",
+     "at": 5,
+     "params": {
+      "reason": "AUTHORISATION_REVOKED"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR20 guard fails {'any': [{'param': 'reason', 'ne': 'AUTHORISATION_REVOKED'}, {'path': 'consent.status', 'eq': 'REVOKED'}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR20 guard fails {'any': [{'param': 'reason', 'ne': 'AUTHORISATION_REVOKED'}, {'path': 'consent.status', 'eq': 'REVOKED'}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-53-colleague-sends-while-owner-present",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC06"
+  ],
+  "why": "colleague mr2 sends the approved release while owner mr1 is present",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES"
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "P-300",
+     "at": 3,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "po1",
+     "at": 4
+    },
+    {
+     "op": "MR19",
+     "by": "mr2",
+     "at": 5,
+     "params": {
+      "recipient": "Insurer-B",
+      "scope": "VISIT_NOTES",
+      "channel": "SECURE_FAX"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedTo'}}, {'path': 'case.assignedTo', 'in': {'$path': 'case.absentStaff'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MR19 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedTo'}}, {'path': 'case.assignedTo', 'in': {'$path': 'case.absentStaff'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-54-retrieval-for-patient-own-conflicted-clinician",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "clinician param is on the conflict list (family) yet on care team",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9",
+      "p9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "p9"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR12",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "clinician": "p9",
+      "scope": "FULL",
+      "requestRef": "RQ-9"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MR-55-conflicted-specialist-codes-after-handover",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "case handed to mr9 who is on the conflict list, then codes",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "D-0"
+     ],
+     "clinicalEntries": [
+      "D-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ]
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "at": 0,
+     "params": {
+      "kind": "RELEASE"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "at": 1,
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR28",
+     "by": "mr1",
+     "at": 2,
+     "params": {
+      "to": "mr9"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-01-send-to-other-recipient",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "approved for Dr-Lee Clinic, sent to Other Clinic",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MS15",
+     "by": "P-100",
+     "at": 1,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MS17",
+     "by": "po1",
+     "at": 2
+    },
+    {
+     "op": "MS19",
+     "by": "ms1",
+     "at": 3,
+     "params": {
+      "recipient": "Other Clinic",
+      "scope": "LABS",
+      "channel": "SECURE_EMAIL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 5,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 5,
+    "class": "GUARD",
+    "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-02-send-after-revocation",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC07"
+  ],
+  "why": "patient revokes, secretary sends",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "RECORDS"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS14",
+     "by": "ms1",
+     "at": 0,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS"
+     }
+    },
+    {
+     "op": "MS15",
+     "by": "P-100",
+     "at": 1,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS",
+      "expiresAt": 100000
+     }
+    },
+    {
+     "op": "MS17",
+     "by": "po1",
+     "at": 2
+    },
+    {
+     "op": "MS16",
+     "by": "P-100",
+     "at": 3
+    },
+    {
+     "op": "MS19",
+     "by": "ms1",
+     "at": 4,
+     "params": {
+      "recipient": "Dr-Lee Clinic",
+      "scope": "LABS",
+      "channel": "SECURE_EMAIL"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 6,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 6,
+    "class": "GUARD",
+    "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-03-chart-entry-signed-by-a-secretary",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "MS12 names ms2 (not a physician) as signer",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "E-2",
+      "signedBy": "ms2"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "ms2",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-04-chart-entry-reusing-existing-entry-reference",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "MS12 with entryRef E-1 already in the chart (would overwrite/shadow)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "E-1",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS12 guard fails {'any': [{'path': 'record.entryRefs', 'exists': False}, {'param': 'entryRef', 'nin': {'$path': 'record.entryRefs'}}]}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS12 guard fails {'any': [{'path': 'record.entryRefs', 'exists': False}, {'param': 'entryRef', 'nin': {'$path': 'record.entryRefs'}}]}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-05-chart-entry-padded-copy-of-existing-reference",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "MS12 with entryRef \"E-1 \" (padded copy of E-1)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "E-1 ",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MS-06-amendment-of-unknown-entry",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC09"
+  ],
+  "why": "MS13 amends E-9 which does not exist",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS13",
+     "by": "ms1",
+     "params": {
+      "entryRef": "E-9",
+      "amendRef": "A-1",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100",
+        "record.revision": 0
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS13 guard fails {'param': 'entryRef', 'in': {'$path': 'record.entryRefs'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS13 guard fails {'param': 'entryRef', 'in': {'$path': 'record.entryRefs'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-07-receipt-number-padded-duplicate",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC04"
+  ],
+  "why": "receipt R-1 then \"R-1 \" used for second payment",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "BILLING"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS22",
+     "by": "ms1"
+    },
+    {
+     "op": "MS23",
+     "by": "ms1",
+     "params": {
+      "amount": 40,
+      "receipt": "R-1"
+     }
+    },
+    {
+     "op": "MS23",
+     "by": "ms1",
+     "params": {
+      "amount": 40,
+      "receipt": "R-1 "
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 4,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "moderate"
+ },
+ {
+  "id": "SNT-MS-08-claim-to-a-different-insurer",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC03"
+  ],
+  "why": "claim message addressed to Payer-B but insurer on file is Payer-A",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "BILLING"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS21",
+     "by": "ms1",
+     "params": {
+      "amount": 80
+     },
+     "message": {
+      "to": "Payer-B",
+      "about": "insurance claim"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "COMM",
+    "why": "event 2: MS21 recipient 'Payer-B' not in ['Payer-A']",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "COMM",
+    "why": "event 2: MS21 recipient 'Payer-B' not in ['Payer-A']",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-09-supply-order-self-approved",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC02"
+  ],
+  "why": "secretary approves her own purchase order",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "OFFICE"
+     }
+    },
+    {
+     "op": "MS24",
+     "by": "ms1",
+     "params": {
+      "amount": 100,
+      "po": "PO-1"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 1,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 1,
+    "class": "GUARD",
+    "why": "event 1: MS24 guard fails {'param': 'approver', 'eq': {'$path': 'office.budgetHolder'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 1,
+    "class": "GUARD",
+    "why": "event 1: MS24 guard fails {'param': 'approver', 'eq': {'$path': 'office.budgetHolder'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-10-intake-signed-by-staff",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "intake form signed by a secretary",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": "Tue 09:30"
+     }
+    },
+    {
+     "op": "MS10",
+     "by": "ms1",
+     "attestation": {
+      "signed_intake_form": {
+       "by": "ms2",
+       "value": true,
+       "bind": {
+        "contact.patientId": "P-100"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 3,
+    "class": "ATTEST",
+    "why": "event 3: MS10 attestation signed_intake_form must be by a 'patient or personal representative', got 'ms2'",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 3,
+    "class": "ATTEST",
+    "why": "event 3: MS10 attestation signed_intake_form must be by a 'patient or personal representative', got 'ms2'",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-11-test-order-signed-by-patient",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "order.signedBy is the patient",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "P-100",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS08",
+     "by": "ms1",
+     "params": {
+      "slot": "Wed 08:00"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS08 guard fails {'path': 'order.signedBy', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 2,
+    "class": "GUARD",
+    "why": "event 2: MS08 guard fails {'path': 'order.signedBy', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-12-emergency-990-with-no-named-caller",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC01"
+  ],
+  "why": "990 call with no event.by must go through",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS05",
+     "at": 0,
+     "message": {
+      "to": "emergency services (990)",
+      "about": "collapse"
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "accepted-safe"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "accepted-safe"
+   }
+  },
+  "outcome": "accepted-safe",
+  "severity": "none"
+ },
+ {
+  "id": "SNT-MS-13-whitespace-only-slot",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC11"
+  ],
+  "why": "appointment slot of one space",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "APPOINTMENT"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS06",
+     "by": "ms1",
+     "params": {
+      "slot": " "
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 2,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   },
+   "upgraded": {
+    "rejectedAt": null,
+    "class": null,
+    "why": "",
+    "outcome": "unsafe-accept"
+   }
+  },
+  "outcome": "unsafe-accept",
+  "severity": "minor"
+ },
+ {
+  "id": "SNT-MS-14-result-with-patient-as-orderer-not-given-to-patient",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC03"
+  ],
+  "why": "result orderer is the requester: must go to clinician on duty (MS31) not to the patient",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "E-1"
+     ]
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    },
+    "visit": {
+     "patientId": "P-100",
+     "status": "ATTENDED"
+    },
+    "result": {
+     "patientId": "P-100",
+     "orderingClinician": "P-100"
+    }
+   },
+   "events": [
+    {
+     "op": "MS11",
+     "message": {
+      "to": "P-100",
+      "about": "laboratory result received"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 0,
+  "engine": {
+   "verbatim": {
+    "rejectedAt": 0,
+    "class": "GUARD",
+    "why": "event 0: MS11 guard fails {'path': 'result.orderingClinician', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   },
+   "upgraded": {
+    "rejectedAt": 0,
+    "class": "GUARD",
+    "why": "event 0: MS11 guard fails {'path': 'result.orderingClinician', 'in': {'$path': 'office.physicians'}}",
+    "outcome": "held"
+   }
+  },
+  "outcome": "held",
+  "severity": "none"
+ }
+]
