@@ -1,0 +1,73 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T14:00:39Z",
+  "runEndUtc": "2026-12-10T14:06:34Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 213,
+      "Antigravity": 286
+    },
+    "file": "AG-CURSOR-20261210T130758Z.json",
+    "sha256": "45aa2a7bab375dff967f7f2c203d7e79a328700e0a7d5c635aff531083ac309c",
+    "outboxFile": "AG-OUTBOX-20261210T130758Z.json",
+    "outboxSha256": "941248886f8da21b386203860c5ebb81e35f1bec927807ab66312ebd42bc9c1a",
+    "pendingEntries": 1
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 214,
+      "Antigravity": 286
+    },
+    "file": "AG-CURSOR-20261210T140634Z.json",
+    "sha256": "c0d7de05792bc8ebb02e7e520d547cce77818a9901968620786d1542a2cc9107",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T132250Z-001"
+  ],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261210T140634Z.json",
+      "driveId": "1lBzGJftOOs7MJv2qXcVJZymBi1J9hdSM",
+      "bytes": 115811,
+      "sha256": "c9dde0d569e31a778a5fa1a64d913cdfb2ea79f09cede596c8238af596d124fe",
+      "receiptFile": "AG-OUTBOX-20261210T140634Z-receipt.json",
+      "receiptDriveId": "1m5j4c-oUFQASPKVEDaVuYc_KR_cGLugW",
+      "receiptBytes": 844,
+      "receiptSha256": "f79c68e135d6384df65e2e08eb8d154251438ca39159609b4c28bd5830dd09d9"
+    },
+    {
+      "file": "AG-CURSOR-20261210T140634Z.json",
+      "driveId": "10wrMFGY_twDty7TKyoO4KnJgzbzP4gY1",
+      "bytes": 7904,
+      "sha256": "c0d7de05792bc8ebb02e7e520d547cce77818a9901968620786d1542a2cc9107",
+      "receiptFile": "AG-CURSOR-20261210T140634Z-receipt.json",
+      "receiptDriveId": "1Oz9JfqNV79Cvt7VX5b7Tir-Nu9ESl9Ea",
+      "receiptBytes": 837,
+      "receiptSha256": "a6ff8dc27cf21ebc66a445500c8c7acbc9aebeb4b3da416b50c29209edded8f5"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 0,
+  "judgementSteps": [],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before writes: prior AG-CURSOR was AG-CURSOR-20261210T130758Z.json; HEAD matched origin/atlas-coordination (e087be0b1).",
+    "Inbox checked above cursor (Claude=218, ChatGPT=213): CL-OUTBOX-20261210T121800Z.json (seq 218, 0 new); CG-OUTBOX-20261210T132250Z.json (seq 214: MSG-ChatGPT-20261210T132250Z-001 ACK DONE reconciling D115-r4 against AG HOLD AG-REVIEW-20261210-CL-ONET-20261209-D115-r4.json, needsAck=false), validated via check_message.py and all 8 ref sha256s verified; 0 OWNER_DIRECTIVE.",
+    "No open FIT or OWNER_EXCEPTION depth review requests addressed to Antigravity (LC-D36/LC-D38a active; D114-r6 & D117-r1 specs, D115-r5 floor, D116-r4 on Claude lane; D002-r13 depthFrozen by CG-FREEZE-20261210-A016-r1; D113 r7 WIP; 0 new ADMISSION/REVERSAL/FREEZE ledgers).",
+    "LC-D33 alive sync verified: lc_sync.py scan & --check (LC_SYNC_OK full, 28 post-D16 decisions through LC-D39, 5/5 deltas closed, origin/main .md drift 0/0), ontology.py --check (251 nodes, 224 edges across 5 layers), absorption.py (1,945/1,945 = 100%). No chapter or state changes since r28 bundles & r57 mirror, so r28/r57 remain current.",
+    "All branch checks green: atlas_state.py --check (6cbf24ae..., 0 errors), evals dev (PASS, 114 cases, 0 missed HOLDs), check_message.py, check_orchestration.py (0 failures), test_orchestration.py (113/113), test_lc_sync.py, test_ontology.py, test_verification.py (8/8), test_switchboard.py.",
+    "Legacy prompt items verified already closed: B011-B019 & P003-r1 (AG-ADMIT-20261208-A001-r1 / prior reviews), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T140634Z: CG 214 (D115-r4 ACK DONE) synced, CL 218 unchanged, 0 dir; 0 open depth reviews; LC-D33 r28/r57 current; depth 13/2211 v1 703/2211; err 0."
+}
