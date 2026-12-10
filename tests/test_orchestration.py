@@ -726,6 +726,14 @@ def t_d36_all_claude(d):
     d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
     if "LC_D37_REVISION" not in d37_old or "LC_D37" in d37_new:
         return False, "LC-D37: D114 r4 must be refused and r5 accepted"
+    r2_bare = try_(959, rec(i, reviewRound=2))
+    r2_ok = try_(960, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64}))
+    r2_crit = try_(961, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64, "critical": True}))
+    r3_bare = try_(962, rec(i, reviewRound=3))
+    r3_ok = try_(963, rec(i, reviewRound=3, ownerDecision="CL-OWNER-DECISION-20261210-D37-r1"))
+    if not ("LC_D38_PRIOR_HOLD_MISSING" in r2_bare and "LC_D38" not in r2_ok and "LC_D38_CRITICAL_NEEDS_OWNER" in r2_crit
+            and "LC_D38_OWNER_DECISION_MISSING" in r3_bare and "LC_D38" not in r3_ok):
+        return False, "LC-D38c: review round 2 needs priorHold without critical; round 3+ needs an owner decision on the branch"
     one_rev = try_(956, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}]}))
     good = ("ERROR" not in ok and "LC_D36" not in ok and "LC_D36_SAME_MODEL" in same_model and "LC_D36_SELF_REVIEW" in self_rev
             and "LC_D36_ATTACKER_REVIEWED" in atk_rev and "LC_D36_SELF_RECORDED" in self_recd and "LC_D36_BEFORE_DECISION" in early

@@ -284,3 +284,8 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    `recorderSession`, and per record `program: "LC-D36"`, `authorSession`, `attackAudit` and `keys.depthReviews`.
    Receipts and readback as for any ledger. `tools/atlas_state.py` refuses an entry that breaks any of this
    (`LC_D36_*`) and counts a valid one like any other admission.
+5. **Peers on call (LC-D38a).** ChatGPT and Antigravity are independent AIs the owner calls in when wanted. No dossier waits
+   on them and their silence is not an alert. Their reviews, audits, quarantines and freezes still apply when they come.
+6. **Standing repair rule (LC-D38c).** After a final NOT_FIT attack round or a reviewer HOLD, one repair and a fresh
+   two-reviewer check (review round 2) follow without asking the owner, unless a finding is critical. A second failure
+   goes to the owner. `atlas_state.py` checks `reviewRound`, `priorHold` and `ownerDecision` (`LC_D38_*`).

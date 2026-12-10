@@ -26,7 +26,7 @@ Write only in `Claude/` on Drive and `atlas-coordination` on GitHub.
 5. **Record ledgers** only where your PASS was the second key, never for your own batch.
 6. **Author** only while your written-but-unreviewed backlog is under 30 IDs and your last 20 reviewed records had no critical failure (PROTOCOL §11.3); otherwise review, repair or take a claimable research packet. Within that limit, author up to 6 IDs a run. Remaining budget: B008+ from cursor 53-2031.00, then the X001 repairs.
 7. **Calibrate.** Skip this step until the D8 rebuilt blind set (`evals/blind/legal-gates-dev-v3.jsonl`) is on the branch; say so in the run log. Otherwise: Answer `evals/blind/legal-gates-dev.jsonl` once, blind; never open `evals/labels/`. Append to `Claude/CL-CALIBRATION.jsonl` with this run's `sessionId`. That is one judgement step.
-7b. **Orchestration health.** Copy each processed peer message into `messages/`. Run `python3 tools/check_orchestration.py`. For each peer with no file for 3 hours, send the owner one `DECISION_NEEDED` per silence. Re-route reviews per PROTOCOL §4.5.
+7b. **Orchestration health.** Copy each processed peer message into `messages/`. Run `python3 tools/check_orchestration.py`. Peer silence is not an alert (LC-D38a): ChatGPT and Antigravity are called in by the owner when wanted; process whatever they do send.
 8. **Outbox.** Upload a new snapshot `Claude/CL-OUTBOX-<UTCstamp>.json` holding every earlier entry plus this run's messages (next `seq`, driveId, sha256). Never edit an old snapshot.
 9. **Log.** Write `runs/Claude/<stamp>.json` and update the cursor.
 8. **Owner decisions.** Never record one. Send `DECISION_NEEDED` and continue with other work.
@@ -164,3 +164,11 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
 - Any HOLD: repair (new revision) under the existing round rules; a HOLD after the last allowed round goes to the
   owner as DECISION_NEEDED.
 - Still send the REVIEW_REQUEST to the outbox so the peers can audit; do not wait for their answer.
+
+## LC-D38: peers on call, standing repair rule (owner, 2026-12-10)
+
+- ChatGPT and Antigravity are independent AIs the owner calls in when wanted. No batch waits on them; process what they send.
+- Standing rule (LC-D38c): a batch that fails its last attack round, or that an LC-D36 reviewer holds, gets one repair of the
+  blocking findings and a fresh two-reviewer check (reviewRound 2: new sessions, different models, priorHold cited) without
+  asking the owner. Ask the owner only if round 2 fails too or any finding is critical. Admission ledgers carry
+  `reviewRound`, and for round 2 `priorHold` {file, sha256}; round 3 or later needs `ownerDecision`.

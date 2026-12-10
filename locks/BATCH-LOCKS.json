@@ -10,11 +10,16 @@
    "token": 1
   },
   "D113": {
-   "holder": "autopilot",
-   "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
-   "sinceUtc": "2026-12-10T11:55:23Z",
-   "expiresUtc": "2026-12-10T13:55:23Z",
-   "token": 3
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr",
+   "sinceUtc": "2026-12-10T12:27:12Z",
+   "expiresUtc": "2026-12-10T16:27:12Z",
+   "token": 4,
+   "preempted": {
+    "holder": "autopilot",
+    "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
+    "atUtc": "2026-12-10T12:27:12Z"
+   }
   },
   "D114": {
    "holder": "live",
@@ -29,11 +34,23 @@
    }
   },
   "D115": {
-   "holder": "autopilot",
-   "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
-   "sinceUtc": "2026-12-10T12:13:03Z",
-   "expiresUtc": "2026-12-10T14:13:03Z",
-   "token": 4
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr",
+   "sinceUtc": "2026-12-10T12:27:12Z",
+   "expiresUtc": "2026-12-10T16:27:12Z",
+   "token": 5,
+   "preempted": {
+    "holder": "autopilot",
+    "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
+    "atUtc": "2026-12-10T12:27:12Z"
+   }
+  },
+  "D116": {
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr",
+   "sinceUtc": "2026-12-10T12:27:12Z",
+   "expiresUtc": "2026-12-10T16:27:12Z",
+   "token": 5
   },
   "D117": {
    "holder": "live",
@@ -54,10 +71,10 @@
   "D110": 2,
   "D111": 2,
   "D112": 4,
-  "D113": 3,
+  "D113": 4,
   "D114": 4,
-  "D115": 4,
-  "D116": 4,
+  "D115": 5,
+  "D116": 5,
   "D117": 1
  }
 }

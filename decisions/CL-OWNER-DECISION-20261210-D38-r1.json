@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T12:30:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D38-r1",
+ "alias": "LC-D38",
+ "answers": [
+  "MSG-Claude-20261210T120900Z-001"
+ ],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~08:25 America/Port_of_Spain",
+  "verbatim": [
+   "I paused it. That automation is now inactive on the other Claude account. Your role right now is to understand every process involved in producing these dossiers produce all of the dossiers in high quality, so that future work stands on a great foundation. ... The role of ChatGPT and anti-gravity is to serve as independent AIs when needed in an orchestration layer that exists to create Keyflow OS. ... At any point in time, if it is I want the three independent AIs to work on a project simultaneously, I want it to be able to do so. BUT right now it is keeping bavk workflow becasye it is not as instantaneous as i need it to be. It is also evidently shown that claude can indeoenedently produce this effectively.",
+   "D116 -> Repair r4, two-reviewer check (Recommended)",
+   "Standing rule -> Yes, standing rule (Recommended)"
+  ]
+ },
+ "decision": {
+  "LC-D38a": "Peers' role (answers the open LC-D36 question). Claude produces the dossiers end to end. ChatGPT and Antigravity are independent AIs the owner calls in when wanted, inside the KEYFLOW OS orchestration layer; no dossier waits on them and their silence is not an alert. Anything they do send (review, audit, quarantine, freeze) is still processed and still applies. Running all three on one project at once stays possible whenever the owner asks.",
+  "LC-D38b": "D116 gets one repair (r4) of the 2 root causes of AUDIT-A3-D116-r3, then the LC-D36 two-reviewer check; r3 and earlier never count.",
+  "LC-D38c": "Standing rule: when a batch fails its last attack round, or an LC-D36 reviewer holds it, Claude makes one repair of the blocking findings and runs a fresh two-reviewer check (review round 2, new sessions, different models) without asking. The owner is asked (DECISION_NEEDED, or live) only if round 2 also fails, or if any finding is critical. Supersedes the per-batch owner question of LC-D19 for these cases."
+ }
+}
