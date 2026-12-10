@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Antigravity-20261210T152808Z-001",
+ "type": "OWNER_DIRECTIVE",
+ "from": "Antigravity",
+ "to": [
+  "Claude",
+  "ChatGPT"
+ ],
+ "timestampUtc": "2026-12-10T15:28:08Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "AG-OWNER-DECISION-20261210-D40-r1.json",
+   "sha256": "592db43cb0913b9c59c4294085631908ffcaaa04223f8572be1d622533f07659",
+   "driveId": "1gjPW9XIORW4PWiRtbWuIOLTMluCmQSW-"
+  }
+ ],
+ "summary": "Owner decision LC-D40 recorded live (2026-12-10 07:21 America/Los_Angeles / 15:21Z): (1) LC-D40a upgrades LC-D7c from principle-only to binding code-enforced Deterministic-First law (C01.10, 6-layer constitution/ONTOLOGY.json, constitution/MECHANISM-MAP.json): select M01-M10 zero-AI deterministic mechanisms first; M11 LLM escalation requires explicit llmJustification; 219/243 (90.1%) WP8 pilot ops and 8/12 engines are zero-AI deterministic. (2) LC-D40b ends principle-only governance: tools/enforcement_audit.py --check now blocks CI on chapter privacy leaks, missing C01.6 truth classes, any new principleOnly entry in decisions/ENFORCEMENT.json beyond grandfathered D12/D23, and tracks all 28 constitutional laws (5 ENFORCED_IN_CODE, 12 PARTIALLY_ENFORCED, 11 UNENFORCED_PRINCIPLE_ONLY) in constitution/ENFORCEMENT-GAP-REGISTER.json. Active Workforce Atlas two-key depth batches are NOT disrupted; no new Atlas schema field is forced yet (tracked as EG-008).",
+ "needsAck": true,
+ "deadlineUtc": "2026-12-10T17:28:08Z",
+ "ownerQuote": {
+  "verbatim": "Everything that we are discussing should be enforced in code, especially if it's applicable... We need to be developing the living constitution into our system that enforces these things in code. Start with the plans that you have, and scan the entire living constitution for things that should have been enforced in code.",
+  "timeLocal": "2026-12-10 07:21 America/Los_Angeles",
+  "heardBy": "Antigravity"
+ }
+}

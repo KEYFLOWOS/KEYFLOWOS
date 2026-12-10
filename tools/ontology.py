@@ -245,12 +245,43 @@ def parse_key_cognition():
     }
 
 
+def parse_computational_mechanisms():
+    mechanisms = [
+        {"id": "MECH:M01", "tier": 1, "code": "deterministic_code", "category": "zero_ai_deterministic", "name": "Deterministic Logic & Finite State Machines", "examples": "double-entry accounting, transition guards, CAS/idempotency locks, arithmetic"},
+        {"id": "MECH:M02", "tier": 2, "code": "rules_engine", "category": "zero_ai_deterministic", "name": "Declarative Rule & Policy Engines", "examples": "OPA/Rego authority, consent, tax/VAT, compliance & eligibility checks"},
+        {"id": "MECH:M03", "tier": 3, "code": "optimization_solver", "category": "zero_ai_deterministic", "name": "Constraint Satisfaction & Mathematical Optimization", "examples": "OR-Tools dispatch routing, clinic/HVAC scheduling, shift & inventory optimization"},
+        {"id": "MECH:M04", "tier": 4, "code": "durable_workflow", "category": "zero_ai_deterministic", "name": "Durable Event-Driven Workflows & Sagas", "examples": "multi-day statecharts, timers, retries, compensation rollbacks, BullMQ/Temporal"},
+        {"id": "MECH:M05", "tier": 5, "code": "knowledge_graph_ontology", "category": "zero_ai_deterministic", "name": "Knowledge Graphs & Semantic Ontologies", "examples": "Business Graph traversal, impact analysis, lineage, ONTOLOGY.json queries"},
+        {"id": "MECH:M06", "tier": 6, "code": "classical_statistics", "category": "zero_ai_deterministic", "name": "Classical Statistics, Time-Series & Anomaly Detection", "examples": "cash-flow forecasting, Z-scores, churn survival curves, margin/anomaly alerts"},
+        {"id": "MECH:M07", "tier": 7, "code": "deterministic_search", "category": "zero_ai_deterministic", "name": "Deterministic Search, Indexing & Ranking", "examples": "PostgreSQL tsvector, BM25, trigram fuzzy matching, exact faceted filters"},
+        {"id": "MECH:M08", "tier": 8, "code": "decision_tree_heuristic", "category": "zero_ai_deterministic", "name": "Decision Trees, Scoring Matrices & Heuristics", "examples": "explainable lead/risk scoring, triage priority queues, SLA escalation"},
+        {"id": "MECH:M09", "tier": 9, "code": "static_analysis_verifier", "category": "zero_ai_deterministic", "name": "Static Analysis, Formal Verification & Simulation", "examples": "pre_attack.py corpus replay, depth_check.py, ratchets, property/mutation tests"},
+        {"id": "MECH:M10", "tier": 10, "code": "deterministic_compiler", "category": "zero_ai_deterministic", "name": "Deterministic Compilers & Document Generators", "examples": "tax invoices, contracts, board packs, compliance registers, lc_sync.py bundle"},
+        {"id": "MECH:M11", "tier": 11, "code": "language_model", "category": "probabilistic_language", "name": "Language Models (KEY — Gated Escalation Only)", "examples": "unstructured voice/WhatsApp/email parsing, summarization, creative copy; REQUIRES llmJustification proving M01-M10 insufficient"},
+        {"id": "MECH:M12", "tier": 12, "code": "human_judgement", "category": "human_authority", "name": "Human Judgement & Licensed Authority", "examples": "licensed clinical/legal rulings, physical humanAttestation, ethical/policy approvals (D-336, LC-D8)"},
+    ]
+    accounting = [
+        {"id": "ACCT:ELIMINATED", "code": "eliminated", "meaning": "Duty removed entirely by product/process redesign"},
+        {"id": "ACCT:AUTOMATED", "code": "automated", "meaning": "Executed end-to-end by zero-AI deterministic mechanisms (M01-M10)"},
+        {"id": "ACCT:AI_ASSISTED", "code": "ai_assisted", "meaning": "Deterministic core (M01-M10) paired with justified thin language layer (M11)"},
+        {"id": "ACCT:HUMAN_RETAINED", "code": "human_retained", "meaning": "Retained by human actor/licensed authority (M12)"},
+        {"id": "ACCT:NEW_WORK_CREATED", "code": "new_work_created", "meaning": "New oversight, audit, calibration, or governance work created by automation"},
+    ]
+    return {
+        "escalationLaw": "Deterministic-First (LC-D7c / LC-D40a / C01.10): select lowest-tier mechanism M01-M10 capable of solving the task; M11 (language_model) requires explicit llmJustification; never use M11 for arithmetic, ledgers, permissions, or state guards.",
+        "mechanisms": mechanisms,
+        "fiveWayAccounting": accounting,
+        "sourceChapter": "C01.10",
+    }
+
+
 def build_ontology_doc() -> dict:
     ep = parse_truth_classes()
     ct = parse_concepts()
     wa = parse_workforce_action()
     bs = parse_business_and_system()
     kc = parse_key_cognition()
+    cm = parse_computational_mechanisms()
 
     nodes = []
     edges = []
@@ -311,9 +342,17 @@ def build_ontology_doc() -> dict:
         if st["stage"] > 1:
             edges.append({"from": f"KEY-STAGE:{st['stage']-1}", "rel": "PRECEDES_STAGE", "to": st["id"], "sourceChapter": "C06.17"})
 
+    # Layer 6 nodes & escalation edges (LC-D7c / LC-D40a)
+    for m in cm["mechanisms"]:
+        add_node(m["id"], "computational_mechanism", "computationalMechanisms", m["code"], "LC", "C01.10")
+        if m["tier"] > 1:
+            edges.append({"from": f"MECH:M{m['tier']-1:02d}", "rel": "ESCALATES_TO", "to": m["id"], "sourceChapter": "C01.10"})
+    for ac in cm["fiveWayAccounting"]:
+        add_node(ac["id"], "automation_accounting", "computationalMechanisms", ac["code"], "LC", "C01.10")
+
     return {
         "schema": "peopleworks.lc.ontology.v1",
-        "ownerDecision": "LC-D11 / LC-D33",
+        "ownerDecision": "LC-D11 / LC-D33 / LC-D40",
         "sources": {
             "C01": sha256_file(C01_PATH)[:12],
             "C02": sha256_file(C02_PATH)[:12],
@@ -322,7 +361,7 @@ def build_ontology_doc() -> dict:
             "kwmVerbs": sha256_file(KWM_VERBS_PATH),
         },
         "summary": {
-            "layers": 5,
+            "layers": 6,
             "nodeCount": len(nodes),
             "edgeCount": len(edges),
             "truthClasses": len(ep["truthClasses"]),
@@ -338,6 +377,8 @@ def build_ontology_doc() -> dict:
             "capabilityDomains": len(bs["capabilityDomains"]),
             "cognitionAxes": len(kc["cognitionAxes"]),
             "maturityStages": len(kc["maturityStages"]),
+            "computationalMechanisms": len(cm["mechanisms"]),
+            "fiveWayAccounting": len(cm["fiveWayAccounting"]),
         },
         "layers": {
             "epistemic": ep,
@@ -345,6 +386,7 @@ def build_ontology_doc() -> dict:
             "workforceAction": wa,
             "businessAndSystem": bs,
             "keyCognition": kc,
+            "computationalMechanisms": cm,
         },
         "graph": {
             "nodes": nodes,
@@ -388,12 +430,13 @@ def validate_ontology(doc: dict) -> list[str]:
     if wa.get("kwmVerbsSha256") != live_kwm_sha:
         errs.append(f"KWM_VERBS_STALE ontology={wa.get('kwmVerbsSha256')} live={live_kwm_sha}")
 
-    # Verify minimum layer completeness
+    # Verify minimum layer completeness across all 6 layers
     s = doc.get("summary") or {}
     expected_mins = [
         ("truthClasses", 9), ("canonicalConcepts", 42), ("kernels", 12),
         ("journeys", 25), ("kwmVerbDomains", 13), ("entityClusters", 16),
         ("capabilityDomains", 12), ("cognitionAxes", 4),
+        ("computationalMechanisms", 12), ("fiveWayAccounting", 5),
     ]
     for k, mn in expected_mins:
         if s.get(k, 0) < mn:
@@ -411,7 +454,7 @@ def cmd_build():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     open(OUT_PATH, "w", encoding="utf-8").write(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     s = doc["summary"]
-    print(f"ONTOLOGY_BUILT {OUT_PATH} ({s['nodeCount']} nodes, {s['edgeCount']} edges across 5 layers)")
+    print(f"ONTOLOGY_BUILT {OUT_PATH} ({s['nodeCount']} nodes, {s['edgeCount']} edges across {s['layers']} layers)")
     return 0
 
 

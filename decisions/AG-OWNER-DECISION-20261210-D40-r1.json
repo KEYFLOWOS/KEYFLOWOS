@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-10T15:21:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261210-D40-r1",
+ "alias": "LC-D40",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 07:21 America/Los_Angeles (2026-12-10T15:21Z)",
+  "verbatim": "This brings up a very important problem. A lot of what it is we have discussed, the reason why it isn't being used as part of our operations is because it was never enforced in code. So now this reveals to me that there are possibly a lot of things that we have talked about are just in principle only and not enforced in code, which should be something that we don't operate like anymore. Everything that we are discussing should be enforced in code, especially if it's applicable, you know. We need to be developing the living constitution into our system that enforces these things in code. So I would like you to start with the plans that you have, but also scan the entire living constitution for things that should have been enforced in code.",
+  "question": "How should KEYFLOW OS enforce Deterministic-First computational mechanisms and eliminate principle-only constitutional rules?",
+  "choices": {
+   "LC-D40a": "Elevate LC-D7c Deterministic-First 12-mechanism ladder and 5-way automation accounting into binding C01 doctrine, ONTOLOGY.json, and CI-checked MECHANISM-MAP.json",
+   "LC-D40b": "End principle-only governance: audit the entire Living Constitution (C00-C11) into a CI-checked ENFORCEMENT-GAP-REGISTER.json, enforce all checkable orchestration/constitution guards in CI immediately, and block any new principleOnly owner decision"
+  }
+ },
+ "decision": {
+  "LC-D40a_deterministicFirst": "LC-D7c is upgraded from principle-only to binding code-enforced operational law (C01.10). Every engine, capability domain, and future build packet/operation selects from the 12-mechanism computational ladder: M01 deterministic_code -> M02 rules_engine -> M03 optimization_solver -> M04 durable_workflow -> M05 knowledge_graph_ontology -> M06 classical_statistics -> M07 deterministic_search -> M08 decision_tree_heuristic -> M09 static_analysis_verifier -> M10 deterministic_compiler -> M11 language_model -> M12 human_judgement, paired with 5-way accounting (eliminated | automated | ai_assisted | human_retained | new_work_created). Escalating to M11 (language_model) is forbidden unless an explicit llmJustification states why M01-M10 cannot perform the task. Enforced in constitution/ONTOLOGY.json (tools/ontology.py --check) and constitution/MECHANISM-MAP.json (tools/mechanism_map.py --check).",
+  "LC-D40b_codeEnforcedConstitution": "KEYFLOW OS no longer operates on unenforced 'principle-only' rules wherever code enforcement is applicable. tools/enforcement_audit.py --check runs as a blocking CI gate on atlas-coordination enforcing: (1) zero raw public IPs, personal emails, or secrets across C00-C11; (2) mandatory C01.6 truth-class tags on every substantive chapter section; (3) no new principleOnly entries in decisions/ENFORCEMENT.json above the grandfathered count of 2 (D12, D23); and (4) integrity of constitution/ENFORCEMENT-GAP-REGISTER.json tracking every remaining unenforced rule across both atlas-coordination and origin/main until closed in code. Workforce Atlas two-key certification rules remain completely unchanged."
+ }
+}

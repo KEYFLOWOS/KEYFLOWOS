@@ -1,7 +1,7 @@
 # C01 — Mission, doctrine and claim vocabulary
 
 - **Chapter of:** the KEYFLOW OS & KEY Living Constitution (index plus chapters, owner decision LC-D11).
-- **Revision:** C01-r1, a draft by Claude dated 2026-12-08, pending a second non-author review (two-key).
+- **Revision:** `C01-r2` (ABSORBED & amended by `Antigravity` under `LC-D33` / `LC-D40`, 2026-12-10 UTC; preserves all `7/7` peer-reviewed `ABSORBED` sources from `C01-r1` and adds binding `C01.10` Deterministic-First Computational Mechanism Ladder, Five-Way Accounting & Zero Principle-Only Governance doctrine).
 - **Sources absorbed:** LIB-00495, LIB-00496, LIB-00497, LIB-00543, LIB-00544, LIB-00545, LIB-00268.
   - These are `docs/canon/{00,01,README}`, `docs/intelligence/{00,01,02}` and `KEYFLOWOS-STRATEGY.md`, read on main `7e14a152`.
   - The master's own §1 and §5 in `candidate-r26` are also absorbed.
@@ -205,4 +205,25 @@ All of this section is [HISTORICAL] as of 2026-07-20 (LIB-00268) unless marked o
 
 - **[OPEN]** The final algebra for human authority is not frozen (LIB-00545, caution 6). Chapter C02 tracks it.
 - **[OPEN]** Whether Monthly Active Businesses is the governing north-star metric. This needs an owner decision.
-- **[OPEN]** How the five-way automation accounting (D9 and the research plan) relates to this chapter's readiness lattice. Chapter C04 reconciles them.
+- ~~**[OPEN]** How the five-way automation accounting (D9 and the research plan) relates to this chapter's readiness lattice.~~ **Resolved under `LC-D40`** (`C01.10`, `constitution/ONTOLOGY.json`, `constitution/MECHANISM-MAP.json`): readiness lattice tracks operational maturity, while five-way accounting (`eliminated | automated | ai_assisted | human_retained | new_work_created`) tracks workforce disposition orthogonal to computational mechanism (`M01`–`M12`). `[LC]`
+
+---
+
+## C01.10 Deterministic-First Computational Mechanism Ladder, Five-Way Accounting & Code-Enforced Governance (`LC-D7c` / `LC-D40`) `[LC]`
+
+1. **Deterministic-First Escalation Law (`LC-D7c`, `LC-D40a`, `D-392`, `D-403`) `[LC]`:** KEYFLOW OS executes on a **Deterministic Core + Thin AI Interface** architecture. Every engine, capability domain, build packet, and workflow operation MUST choose the lowest-tier computational mechanism on the 12-step ladder capable of solving the task reliably:
+   - **Zero-AI Deterministic Core (`M01`–`M10` — preferred default; millisecond latency, near-zero cost, 100% auditable, zero hallucination):**
+     - `M01 deterministic_code` (pure logic, double-entry accounting, finite state machines, CAS/idempotent locks)
+     - `M02 rules_engine` (declarative policy, authority, consent, tax/VAT, compliance rules)
+     - `M03 optimization_solver` (constraint satisfaction, scheduling, technician dispatch routing, allocation)
+     - `M04 durable_workflow` (event choreography, timers, retries, sagas & compensation rollbacks)
+     - `M05 knowledge_graph_ontology` (typed entity/relationship traversal, impact analysis, `ONTOLOGY.json`)
+     - `M06 classical_statistics` (time-series forecasting, anomaly detection, Z-scores, churn/health math)
+     - `M07 deterministic_search` (inverted indexes, `tsvector`, BM25, trigram matching, exact faceted filtering)
+     - `M08 decision_tree_heuristic` (explainable scoring matrices, triage queues, SLA priority escalation)
+     - `M09 static_analysis_verifier` (linters, formal checks, corpus replay `pre_attack.py`, build-failing ratchets)
+     - `M10 deterministic_compiler` (schema-driven invoice, contract, compliance register, and bundle generation)
+   - **Probabilistic Language Layer (`M11 language_model` — gated escalation):** Allowed **only** with an explicit `llmJustification` proving why `M01`–`M10` cannot handle genuine unstructured language, ambiguity, voice/message interpretation, or creative synthesis. Never permitted as the authoritative source for arithmetic, ledger posting, permission checks, or state-transition guards.
+   - **Human Authority Layer (`M12 human_judgement`):** Mandatory for licensed clinical/legal decisions, physical acts (`humanAttestation`), ethical/policy rulings, and irreversible human-gated actions (`D-336`, `LC-D8`).
+2. **Five-Way Automation Accounting (`LC-D7c`, `LC-D40a`) `[LC]`:** Every duty or operation is accounted into exactly one of five dispositions — `eliminated`, `automated` (zero-AI deterministic `M01`–`M10`), `ai_assisted` (hybrid `M01`–`M10` core + `M11`), `human_retained` (`M12`), or `new_work_created` — and dossier coverage is never reported as live automation capability.
+3. **Zero Principle-Only Governance Law (`LC-D15b`, `LC-D40b`) `[LC]`:** KEYFLOW OS does not govern via unenforced prose where code enforcement is applicable. Every binding constitutional rule is audited in `constitution/ENFORCEMENT-GAP-REGISTER.json` and checked in blocking CI by `tools/enforcement_audit.py --check`, alongside `tools/ontology.py --check` and `tools/mechanism_map.py --check`. No new `principleOnly` owner decisions may be added once grandfathered items are accounted for. `[LC]` (`decisions/AG-OWNER-DECISION-20261210-D40-r1.json`)

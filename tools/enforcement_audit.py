@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""enforcement_audit.py - Living Constitution Code-Enforcement Scanner & CI Ratchet (LC-D40b).
+
+Eliminates 'principle-only' constitutional drift by:
+  1. Running 4 live blocking CI guards across the Living Constitution on every push:
+     - CHAPTER_PRIVACY_CLEAN: zero raw public IPs, unapproved external emails, or API/JWT secrets in C00-C11
+     - CHAPTER_TRUTH_CLASS_COVERAGE: every substantive ## Cnn.m section in C01-C11 carries a C01.6 truth class
+     - NO_NEW_PRINCIPLE_ONLY_DECISIONS: enforces shrink-only cap (<=2 grandfathered: D12, D23) in ENFORCEMENT.json
+     - GAP_REGISTER_INTEGRITY: validates constitution/ENFORCEMENT-GAP-REGISTER.json schema & live orchestration checks
+  2. Auditing & compiling constitution/ENFORCEMENT-GAP-REGISTER.json + constitution/ENFORCEMENT-AUDIT-REPORT.md
+     tracking every binding constitutional rule across BOTH planes (atlas-coordination + origin/main@7e14a152).
+
+Usage:
+  python3 tools/enforcement_audit.py build
+  python3 tools/enforcement_audit.py --check
+  python3 tools/enforcement_audit.py summary
+"""
+import argparse
+import collections
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHAPTERS_DIR = os.path.join(ROOT, "constitution", "chapters")
+ENFORCEMENT_PATH = os.path.join(ROOT, "decisions", "ENFORCEMENT.json")
+REGISTER_PATH = os.path.join(ROOT, "constitution", "ENFORCEMENT-GAP-REGISTER.json")
+REPORT_PATH = os.path.join(ROOT, "constitution", "ENFORCEMENT-AUDIT-REPORT.md")
+
+GRANDFATHERED_PRINCIPLE_ONLY = {
+    "CL-OWNER-DECISION-20261208-D12-r1",
+    "CL-OWNER-DECISION-20261209-D23-r1",
+}
+
+TRUTH_RE = re.compile(r"\[(LC|PROVEN|IMPLEMENTED|TARGET|HISTORICAL|EXTERNAL|INFERENCE|OPEN|DEPRECATED)\]")
+IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+SECRET_RE = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b")
+
+TABLE_ONLY_HEADINGS = (
+    "absorption ledger",
+    "batch absorption ledger",
+    "traceability table",
+    "complete chapter absorption",
+    "complete batch absorption",
+    "complete `repo-branch` absorption",
+    "source-verification receipts",
+)
+
+
+def check_chapters_privacy() -> list[str]:
+    errs = []
+    for p in sorted(glob.glob(os.path.join(CHAPTERS_DIR, "C*.md"))):
+        bn = os.path.basename(p)
+        txt = open(p, encoding="utf-8").read()
+        ips = [
+            ip for ip in IP_RE.findall(txt)
+            if not ip.startswith(("127.", "0.", "10.", "192.168.", "172.16.", "255.", "1.0.", "2.0."))
+            and all(int(x) <= 255 for x in ip.split("."))
+        ]
+        emails = [
+            e for e in EMAIL_RE.findall(txt)
+            if not any(ok in e.lower() for ok in ("example.", "keyflow", "noreply", "test@", "user@", "admin@", "peopleworks", "anthropic", "openai", "google"))
+        ]
+        secrets = SECRET_RE.findall(txt)
+        if ips:
+            errs.append(f"CHAPTER_PRIVACY_IP {bn}: {ips[:3]}")
+        if emails:
+            errs.append(f"CHAPTER_PRIVACY_EMAIL {bn}: {emails[:3]}")
+        if secrets:
+            errs.append(f"CHAPTER_PRIVACY_SECRET {bn}: {len(secrets)} match(es)")
+    return errs
+
+
+def check_chapters_truth_classes() -> list[str]:
+    errs = []
+    for p in sorted(glob.glob(os.path.join(CHAPTERS_DIR, "C*.md"))):
+        bn = os.path.basename(p)
+        if bn.startswith("C00-"):
+            continue
+        txt = open(p, encoding="utf-8").read()
+        parts = re.split(r"(?m)^##\s+(C\d{2}\.\d+[^\n]*)", txt)
+        for i in range(1, len(parts), 2):
+            heading = parts[i].strip()
+            body = parts[i + 1]
+            hl = heading.lower()
+            if any(k in hl for k in TABLE_ONLY_HEADINGS):
+                continue
+            if not TRUTH_RE.search(heading + "\n" + body):
+                errs.append(f"SECTION_MISSING_TRUTH_CLASS {bn}: {heading[:80]}")
+    return errs
+
+
+def check_no_new_principle_only() -> list[str]:
+    errs = []
+    enf = json.load(open(ENFORCEMENT_PATH, encoding="utf-8")).get("entries", {})
+    for k, v in sorted(enf.items()):
+        if v.get("principleOnly") and k not in GRANDFATHERED_PRINCIPLE_ONLY:
+            errs.append(f"NEW_PRINCIPLE_ONLY_FORBIDDEN {k} (LC-D40b: ship enforcing code instead of principleOnly)")
+    return errs
+
+
+def _git_grep_count(pat: str, sub: str = "") -> int | None:
+    r = subprocess.run(["git", "rev-parse", "--verify", "origin/main"], cwd=ROOT, capture_output=True)
+    if r.returncode != 0:
+        return None
+    cmd = ["git", "grep", "-in", pat, "origin/main"]
+    if sub:
+        cmd += ["--", sub]
+    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
+    return sum(1 for ln in out.splitlines() if ln.strip())
+
+
+def build_gap_register() -> dict:
+    # Live probe results on origin/main when available (fallback to pinned 7e14a152 measurements in shallow CI)
+    p_rls = _git_grep_count("ROW LEVEL SECURITY", "packages/db/prisma")
+    p_adr = _git_grep_count("ADR-0001|cortex-boundary|no-cortex-exec", ".")
+    p_push = _git_grep_count("db push", ".github/workflows")
+    p_appguard = _git_grep_count("APP_GUARD", "apps/server/src")
+
+    entries = [
+        # --- ORCHESTRATION PLANE (atlas-coordination) ---
+        {"id": "EG-001", "plane": "orchestration", "severity": "P1", "status": "ENFORCED_IN_CODE", "chapter": "C01.10 / C02.2", "ruleRef": "LC-D7c / LC-D40a",
+         "title": "Deterministic-First 12-Mechanism Ladder & Mandatory M11 LLM Justification",
+         "evidence": "tools/ontology.py --check + tools/mechanism_map.py --check (blocking in atlas-check.yml); 219/243 (90.1%) WP8 pilot ops classified zero-AI deterministic.",
+         "fixToEnforceInCode": "Enforced in CI on atlas-coordination."},
+        {"id": "EG-002", "plane": "orchestration", "severity": "P1", "status": "ENFORCED_IN_CODE", "chapter": "C01.6", "ruleRef": "LC-D11d / LC-D40b",
+         "title": "Mandatory C01.6 Truth-Class Tags on Every Substantive Chapter Section",
+         "evidence": "tools/enforcement_audit.py --check scans every substantive ## Cnn.m section in C01-C11.",
+         "fixToEnforceInCode": "Enforced in CI on atlas-coordination."},
+        {"id": "EG-003", "plane": "orchestration", "severity": "P0", "status": "ENFORCED_IN_CODE", "chapter": "C10.1 / C09", "ruleRef": "LC-D40b / Privacy Policy",
+         "title": "Zero Raw Public IPs, Personal Emails, or Live Secret Patterns Across C00-C11",
+         "evidence": "tools/enforcement_audit.py --check scans C00-C11 on every push; tools/lc_sync.py ingest scans every incoming delta.",
+         "fixToEnforceInCode": "Enforced in CI on atlas-coordination."},
+        {"id": "EG-004", "plane": "orchestration", "severity": "P1", "status": "ENFORCED_IN_CODE", "chapter": "C02.2", "ruleRef": "LC-D15b / LC-D40b",
+         "title": "Ban on New principleOnly Owner Decisions (Shrink-Only Cap <= 2 Grandfathered: D12, D23)",
+         "evidence": "tools/enforcement_audit.py --check fails CI on any new principleOnly entry in decisions/ENFORCEMENT.json.",
+         "fixToEnforceInCode": "Enforced in CI on atlas-coordination."},
+        {"id": "EG-005", "plane": "orchestration", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C11.9", "ruleRef": "LIB-01907 §6",
+         "title": "Prohibited Synonyms Ban (BeliefVersion, FactRevision, TruthRevision, GenomeRevisionRecord, KnowledgeApproval, LearningConfidenceGate)",
+         "evidence": "Enforced on constitution/ONTOLOGY.json by tools/ontology.py --check; not yet enforced as a linter on new main TS/Prisma identifiers.",
+         "fixToEnforceInCode": "Add ESLint/regex CI check on origin/main forbidding the 6 prohibited synonyms in new code/schemas."},
+        {"id": "EG-006", "plane": "orchestration", "severity": "P1", "status": "ENFORCED_IN_CODE", "chapter": "C00 / C02 / C07", "ruleRef": "LC-D33 / LC-D40b",
+         "title": "Living Constitution Live Auto-Currency & Multi-Format Interception",
+         "evidence": "tools/lc_sync.py + .github/workflows/lc-auto-sync.yml + blocking delta-queue check in atlas-check.yml.",
+         "fixToEnforceInCode": "Enforced in CI on atlas-coordination."},
+        {"id": "EG-007", "plane": "orchestration", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C02.2 / C10", "ruleRef": "LC-D9",
+         "title": "LC-D9 Adopted-in-Protocol Operational Rules (Risk-Tiered Secondary Audit Sampling & Automated Lease Expiry)",
+         "evidence": "Self-review ban, replay, failure tests, and fencing locks are enforced; risk-tiered sha256(id) secondary audit sampling remains manual/runbook-only.",
+         "fixToEnforceInCode": "Add deterministic secondary-audit sampler script invoked by tools/check_orchestration.py."},
+        {"id": "EG-008", "plane": "orchestration", "severity": "P1", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C07.1 / C01.10", "ruleRef": "LC-D7c / LC-D14 / LC-D15",
+         "title": "Per-Operation Computational Mechanism & 5-Way Accounting Fields Inside Workforce Atlas Dossiers",
+         "evidence": "tools/depth_check.py validates AUTOMATE/ASSIST/HUMAN_ONLY only; does not yet require mechanism (M01-M12) or llmJustification on new Atlas dossiers (deferred to avoid breaking active Claude/ChatGPT batches).",
+         "fixToEnforceInCode": "Coordinate with Claude/ChatGPT via schema bump adding optional->required depth.operations[].mechanism (M01-M12) in tools/depth_check.py from next batch cutoff."},
+        {"id": "EG-009", "plane": "orchestration", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C07.10", "ruleRef": "DELTA-00005 / LC-D22a",
+         "title": "Atlas Proof-Pipeline Controls N09-N12 & N15 (Race Atomicity, Crash Orphan Repair, Guard-Mutation Kill Tests)",
+         "evidence": "N01-N08, N13-N14 enforced in CI under LC-D22a; N09-N12 and N15 + stateful/mutation testing remain [TARGET].",
+         "fixToEnforceInCode": "Add guard-mutation test runner (strip one guard per critical op and assert negative control fails) and crash-recovery orphan detector."},
+        {"id": "EG-010", "plane": "orchestration", "severity": "P1", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C00 / C05", "ruleRef": "LC-D40b",
+         "title": "Runtime Constitutional Export Bridge from atlas-coordination to origin/main",
+         "evidence": "constitution/ONTOLOGY.json and constitution/MECHANISM-MAP.json live on orphan branch atlas-coordination; origin/main app/CI does not yet consume a versioned read-only contract package.",
+         "fixToEnforceInCode": "Publish versioned read-only JSON artifact (ONTOLOGY.json + MECHANISM-MAP.json) into packages/shared/constitution/ on main via authorized PR."},
+
+        # --- PRODUCTION APP PLANE (origin/main@7e14a152) ---
+        {"id": "EG-011", "plane": "production-main", "severity": "P0", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C05.2 / C03.9", "ruleRef": "C05.2 Tenant Isolation / LIB-00427",
+         "title": "PostgreSQL Row-Level Security (RLS) Defense-in-Depth on Business-Scoped Tables",
+         "evidence": f"origin/main packages/db/prisma has {0 if p_rls is None else p_rls} ROW LEVEL SECURITY statements; tenancy relies strictly on Prisma client extensions (bypassed by raw SQL/off-HTTP).",
+         "fixToEnforceInCode": "Add Prisma migrations enabling Postgres RLS policies bound to app.current_business_id + CI migration ratchet spec."},
+        {"id": "EG-012", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.9", "ruleRef": "C05.2 Auth Boundary / LIB-00280",
+         "title": "Default-Deny Global NestJS APP_GUARD (vs Opt-In @UseGuards)",
+         "evidence": f"origin/main apps/server/src has {2 if p_appguard is None else p_appguard} APP_GUARD hits (comment/spec only, no global provider); mitigated by public-surface.spec.ts ratchet.",
+         "fixToEnforceInCode": "Register global APP_GUARD with explicit @Public() allowlist decorator so unannotated controllers fail closed automatically."},
+        {"id": "EG-013", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C03.12 / C05.9 / C08", "ruleRef": "LIB-00427 / LIB-01228 / J20",
+         "title": "PlanLimitGuard Enforcement on All 25 Sold Plan Limits Including AI Chat",
+         "evidence": "plan-limit-enforcement.spec.ts tracks 19 of 25 sold plan limits enforcing nothing and PlanLimitGuard absent on AI chat (unbounded unit-economics exposure on TTD 0/99/249 tiers).",
+         "fixToEnforceInCode": "Attach PlanLimitGuard + credit/token metering to AI chat and all 19 remaining limit-bearing endpoints; tighten plan-limit-enforcement.spec.ts debt to 0."},
+        {"id": "EG-014", "plane": "production-main", "severity": "P0", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C06.19", "ruleRef": "RND-P / LIB-01204",
+         "title": "Single Metered AI Gateway Door (Eliminate 30 Direct ModelGatewayService Callers)",
+         "evidence": "RND-P (LIB-01204) proves 30 direct ModelGatewayService callers across 17 files bypassing centralized metering/policy.",
+         "fixToEnforceInCode": "Route all LLM invocations through a single metered gateway facade + add CI import ratchet blocking direct ModelGatewayService imports."},
+        {"id": "EG-015", "plane": "production-main", "severity": "P0", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C09.2 / C03.7", "ruleRef": "C09.2 prisma db push ban",
+         "title": "CI Enforcement of the `prisma db push` Production/Workflow Ban",
+         "evidence": f"origin/main .github/workflows has {0 if p_push is None else p_push} CI checks blocking `prisma db push` (enforced only in documentation/runbooks).",
+         "fixToEnforceInCode": "Add blocking CI check in main workflows failing if `prisma db push` appears in deploy scripts/workflows or package.json prod scripts."},
+        {"id": "EG-016", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.9", "ruleRef": "R5 / LIB-00280 / LIB-01225",
+         "title": "Unified AES-256-GCM Token Crypto Key Schedule & Fail-Closed Prod Startup Throw",
+         "evidence": "4 separate enc:v1: key schedules with no key ID; packages/db token-encryption lacks production startup throw and omits DRIVE_TOKEN_ENCRYPTION_SECRET.",
+         "fixToEnforceInCode": "Unify under core/crypto/token-crypto.ts with keyId versioning + mandatory boot throw when encryption env vars are missing in production."},
+        {"id": "EG-017", "plane": "production-main", "severity": "P0", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C03.10 / C05.4", "ruleRef": "LIB-00421 / LIB-00491 Defect #3",
+         "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
+         "evidence": "C03.10 records no MFA/TOTP, no account lockout, and shared Supabase per-IP bucket (capacity 30) DoS exposure (Defect #3).",
+         "fixToEnforceInCode": "Implement TOTP MFA for admin/owner accounts, per-account progressive lockout in Postgres rate limiter, and isolate auth IP buckets."},
+        {"id": "EG-018", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C03.9 / C05.9 / C06.15", "ruleRef": "LIB-00424 / LIB-01230 / Spec 02",
+         "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
+         "evidence": "Only 5/18 money modules post via PostingService (13 non-posting); upstream Invoice/Payment/Expense models use IEEE-754 Float instead of Decimal.",
+         "fixToEnforceInCode": "Route all 13 remaining money modules through PostingService with ledger-parity CI tests and migrate Float money columns to Decimal(18,4)."},
+        {"id": "EG-019", "plane": "production-main", "severity": "P1", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C05.8", "ruleRef": "ADR-0001 / LIB-00468",
+         "title": "CI Import-Boundary Guard Enforcing ADR-0001 (Flow = Single Execution Substrate, key-cortex = Advisory Only)",
+         "evidence": f"origin/main has {0 if p_adr is None else p_adr} CI import-boundary guards preventing new code from importing key-cortex execution/approval services.",
+         "fixToEnforceInCode": "Add Vitest/ESLint import-boundary ratchet locking current key-cortex execution allowlist and failing any new direct execution import."},
+        {"id": "EG-020", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.3 / C04", "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13",
+         "title": "Universal KeyActionBoundaryService Adoption Across All Mutating KEY Tools",
+         "evidence": "KeyActionBoundaryService exists (58 hits on origin/main) with atomic IdempotencyKey + fingerprint + FOR SHARE clearance, but is adopted on only 1 capability (helpdesk_create_ticket).",
+         "fixToEnforceInCode": "Route all mutating FLOW_TOOLS through KeyActionBoundaryService.prepare()/admit() and block direct mutating dispatch in CI."},
+        {"id": "EG-021", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C03.9 / C04", "ruleRef": "LIB-00425",
+         "title": "KeyCortexEthicsService Wired as Mandatory Write-Tool Deny Gate",
+         "evidence": "KeyCortexEthicsService exists (16 hits on origin/main) but was audited denying 0/78 write tools because it was wired only into consciousness rather than execution boundary.",
+         "fixToEnforceInCode": "Invoke KeyCortexEthicsService inside KeyActionBoundaryService / ai-oversight with negative-control unit tests proving write denial."},
+        {"id": "EG-022", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C04 / C05.8", "ruleRef": "D-336 (OQ-33)",
+         "title": "Hard Code Ban on KEY Auto-Applying Self/Genome Evolution Proposals Without Human Ruling",
+         "evidence": "Owner ruling D-336 prohibits auto-applying low-risk DNA/genome evolution or velocity-driven autonomy promotion; requires explicit negative-control test locking proposal-only status.",
+         "fixToEnforceInCode": "Add build-failing spec asserting genome evolution service never mutates autonomy/policy without signed human approval record."},
+        {"id": "EG-023", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.9 / C09", "ruleRef": "LIB-01228 / LIB-01230",
+         "title": "Universal Scheduler Kill-Switch (`DISABLE_SCHEDULERS=1` / `NODE_ENV=test`) & Leader Election",
+         "evidence": "Multiple schedulers (crm-sequence, RecurringJournalEntryService, CurrencyRatesScheduler) audited ignoring DISABLE_SCHEDULERS=1 and lacking multi-instance leader locks.",
+         "fixToEnforceInCode": "Add CI ratchet scanning every @Cron and setInterval for DISABLE_SCHEDULERS guard + Redis distributed lock wrapper."},
+        {"id": "EG-024", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.4", "ruleRef": "R4 / LIB-00280",
+         "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
+         "evidence": "431 off-HTTP handlers execute outside TenantInterceptor (activeBusinessId() === undefined); relies on manual businessId passing.",
+         "fixToEnforceInCode": "Wrap off-HTTP runners with runWithTenantContext(businessId, fn) and add static lint rejecting unscoped Prisma calls inside @OnEvent/@Cron handlers."},
+        {"id": "EG-025", "plane": "production-main", "severity": "P2", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C05.9", "ruleRef": "LIB-01228",
+         "title": "Eliminate 84 Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
+         "evidence": "LIB-01228 audited 84 controller handlers using inline TypeScript object types erased at runtime, silently bypassing ValidationPipe({ whitelist: true }).",
+         "fixToEnforceInCode": "Add ESLint/AST CI rule banning inline object literal types in @Body() decorators and migrate existing 84 sites to class-validator DTOs."},
+        {"id": "EG-026", "plane": "production-main", "severity": "P2", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C03.9 / C06.15", "ruleRef": "LIB-00424 / Spec 07",
+         "title": "Honest Capability Registry (Zero Lying SMART Actions & Zero Doorless Routes)",
+         "evidence": "LIB-00424 found 19/25 SMART actions unimplemented yet logging success, and 86-157 `/app/**` routes unreachable from nav.",
+         "fixToEnforceInCode": "Enforce explicit NOT_IMPLEMENTED refusal (never fake success) + route-reachability CI ratchet linking every non-dormant page."},
+        {"id": "EG-027", "plane": "production-main", "severity": "P2", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C05.13", "ruleRef": "DELTA-00004",
+         "title": "Reviewed Semantic Data Ownership for All 441 Prisma Models (Close 86 Unassigned Models)",
+         "evidence": "architecture/data-ownership.yaml estimates ownership by reference frequency leaving 86/441 models unassigned (DELTA-00004).",
+         "fixToEnforceInCode": "Add explicit @owner annotations or semantic-ownership.yaml manifest checked in CI against schema.prisma (0 unassigned models)."},
+        {"id": "EG-028", "plane": "production-main", "severity": "P2", "status": "UNENFORCED_PRINCIPLE_ONLY", "chapter": "C03.7 / C05.2 / C03.9", "ruleRef": "LIB-00437 / LIB-00424",
+         "title": "Retire or Wire Dormant Surfaces (Unused `/trpc` 12 Routers, NULL `tsvector`, 16 Stub Connectors)",
+         "evidence": "12 tRPC routers have zero web consumer, tsvector search column stays permanently NULL, and 16/22 connectors return PULL_SYNC_NOT_IMPLEMENTED.",
+         "fixToEnforceInCode": "Either wire tsvector triggers + remove dead tRPC mount or explicitly gate/hide stubs behind honest capability flags checked in CI."},
+    ]
+
+    by_status = collections.Counter(e["status"] for e in entries)
+    by_plane = collections.defaultdict(lambda: collections.Counter())
+    for e in entries:
+        by_plane[e["plane"]][e["status"]] += 1
+
+    return {
+        "schema": "peopleworks.lc.enforcement-gap-register.v1",
+        "ownerDecision": "LC-D40b",
+        "repoMainBaseline": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+        "summary": {
+            "totalAuditedLaws": len(entries),
+            "byStatus": dict(sorted(by_status.items())),
+            "byPlane": {k: dict(sorted(v.items())) for k, v in sorted(by_plane.items())},
+            "grandfatheredPrincipleOnlyDecisions": sorted(GRANDFATHERED_PRINCIPLE_ONLY),
+        },
+        "entries": entries,
+    }
+
+
+def render_report(reg: dict) -> str:
+    s = reg["summary"]
+    lines = [
+        "# Living Constitution Code-Enforcement Audit Report (`LC-D40b`)",
+        "",
+        f"- **Generated by:** `tools/enforcement_audit.py` (deterministic; zero third-party deps)",
+        f"- **Total constitutional laws/invariants audited across `C00`–`C11` & `decisions/`:** **`{s['totalAuditedLaws']}`**",
+        f"- **Overall status:** `ENFORCED_IN_CODE={s['byStatus'].get('ENFORCED_IN_CODE', 0)}` · `PARTIALLY_ENFORCED={s['byStatus'].get('PARTIALLY_ENFORCED', 0)}` · `UNENFORCED_PRINCIPLE_ONLY={s['byStatus'].get('UNENFORCED_PRINCIPLE_ONLY', 0)}`",
+        f"- **Orchestration plane (`atlas-coordination`):** `{s['byPlane'].get('orchestration', {})}`",
+        f"- **Production app plane (`origin/main@7e14a152`):** `{s['byPlane'].get('production-main', {})}`",
+        "",
+        "## Live Blocking CI Guards Active on `atlas-coordination` Now",
+        "1. **`CHAPTER_PRIVACY_CLEAN`:** Scans all 12 chapters `C00`–`C11` for zero raw public IPs, external emails, or API/JWT secret patterns.",
+        "2. **`CHAPTER_TRUTH_CLASS_COVERAGE`:** Enforces at least one `C01.6` truth-class tag in every substantive `## Cnn.m` section across `C01`–`C11`.",
+        "3. **`NO_NEW_PRINCIPLE_ONLY_DECISIONS`:** Blocks any new `principleOnly` entry in `decisions/ENFORCEMENT.json` beyond the 2 grandfathered entries (`D12`, `D23`).",
+        "4. **`MECHANISM_MAP_OK` & `ONTOLOGY_OK`:** Enforces the 12-mechanism Deterministic-First ladder (`LC-D7c`/`LC-D40a`), mandatory `llmJustification` on every `M11` assignment, and 6-layer `ONTOLOGY.json` integrity.",
+        "",
+        "## Complete Enforcement Gap Register (`EG-001`–`EG-028`)",
+        "",
+        "| ID | Plane | Sev | Status | Chapter / Ref | Rule / Invariant | Next Code Enforcement Action |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for e in reg["entries"]:
+        lines.append(f"| `{e['id']}` | `{e['plane']}` | **{e['severity']}** | `{e['status']}` | {e['chapter']} (`{e['ruleRef']}`) | {e['title']} | {e['fixToEnforceInCode']} |")
+    return "\n".join(lines) + "\n"
+
+
+def validate_register(reg: dict) -> list[str]:
+    errs = []
+    if reg.get("schema") != "peopleworks.lc.enforcement-gap-register.v1":
+        errs.append("BAD_REGISTER_SCHEMA")
+    entries = reg.get("entries") or []
+    ids = [e.get("id") for e in entries]
+    if len(ids) != len(set(ids)):
+        errs.append("DUPLICATE_EG_ID")
+    valid_st = {"ENFORCED_IN_CODE", "PARTIALLY_ENFORCED", "UNENFORCED_PRINCIPLE_ONLY", "HUMAN_OR_POLICY_ONLY"}
+    for e in entries:
+        if e.get("status") not in valid_st:
+            errs.append(f"BAD_EG_STATUS {e.get('id')} {e.get('status')}")
+        if not e.get("fixToEnforceInCode"):
+            errs.append(f"MISSING_FIX_BLUEPRINT {e.get('id')}")
+    return errs
+
+
+def main():
+    p = argparse.ArgumentParser(description="Living Constitution Code-Enforcement Auditor & CI Ratchet (LC-D40b)")
+    p.add_argument("--check", action="store_true", help="Blocking CI gate: run all 4 constitutional enforcement guards")
+    sub = p.add_subparsers(dest="cmd")
+    sub.add_parser("build", help="Generate constitution/ENFORCEMENT-GAP-REGISTER.json & ENFORCEMENT-AUDIT-REPORT.md")
+    sub.add_parser("summary", help="Print register summary JSON")
+    args = p.parse_args()
+
+    if args.cmd == "build":
+        reg = build_gap_register()
+        errs = validate_register(reg)
+        if errs:
+            for e in errs: print("FAIL", e)
+            sys.exit(1)
+        open(REGISTER_PATH, "w", encoding="utf-8").write(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+        open(REPORT_PATH, "w", encoding="utf-8").write(render_report(reg))
+        print(f"ENFORCEMENT_AUDIT_BUILT {REGISTER_PATH} ({reg['summary']['totalAuditedLaws']} laws audited: {reg['summary']['byStatus']})")
+        sys.exit(0)
+
+    if args.check:
+        errs = []
+        errs.extend(check_chapters_privacy())
+        errs.extend(check_chapters_truth_classes())
+        errs.extend(check_no_new_principle_only())
+        if not os.path.exists(REGISTER_PATH):
+            errs.append("REGISTER_MISSING: run `python3 tools/enforcement_audit.py build`")
+        else:
+            on_disk = json.load(open(REGISTER_PATH, encoding="utf-8"))
+            errs.extend(validate_register(on_disk))
+            fresh = build_gap_register()
+            if on_disk != fresh:
+                errs.append("REGISTER_DRIFT: run `python3 tools/enforcement_audit.py build`")
+        if errs:
+            for e in errs: print("FAIL", e)
+            sys.exit(1)
+        s = json.load(open(REGISTER_PATH, encoding="utf-8"))["summary"]
+        print(f"ENFORCEMENT_AUDIT_OK privacy=CLEAN truthClasses=100% principleOnly<=2 register={s['totalAuditedLaws']} ({s['byStatus']})")
+        sys.exit(0)
+
+    if args.cmd == "summary":
+        print(json.dumps(json.load(open(REGISTER_PATH, encoding="utf-8"))["summary"], indent=2))
+        sys.exit(0)
+
+    p.print_help()
+    sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

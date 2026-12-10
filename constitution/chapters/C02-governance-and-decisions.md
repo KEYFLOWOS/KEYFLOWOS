@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D39`, `28` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D40`, `29` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -92,6 +92,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D37` | 2026-12-10 12:20Z | `[LC]` | D114 gets one more repair (r5) of the two root causes found by the LC-D36 reviewers (reviews/LC-D36/REVIEW-D114-r4-reviewer-*.json), then two fresh Claude reviewers on different models, neither the author nor a previous reviewer or attacker, review r5. It counts only if both PASS. r4 never counts under LC-D36. No further attack round is required. | `tools/atlas_state.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261210-D37-r1.json` |
 | `LC-D38` | 2026-12-10 12:30Z | `[LC]` | **LC-D38a:** Peers' role (answers the open LC-D36 question). Claude produces the dossiers end to end. ChatGPT and Antigravity are independent AIs the owner calls in when wanted, inside the KEYFLOW OS orchestration layer; no dossier waits on them and their silence is not an alert. Anything they do send (review, audit, quarantine, freeze) is still processed... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `runbooks/RUNBOOK-Claude.md`, `PROTOCOL.md` | `decisions/CL-OWNER-DECISION-20261210-D38-r1.json` |
 | `LC-D39` | 2026-12-10 12:45Z | `[LC]` | D114 is rebuilt as r6 on engine kwm-engine-v2.16 (all params id/text/enum/number/boolean, no bare string; D15), with billing and COMPLETED bound to a check-in that actually ran, then a third review round by two fresh Claude reviewers on different models (reviewRound 3, ownerDecision CL-OWNER-DECISION-20261210-D39-r1). It counts only if both PASS. r5 and e... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `tools/depth_check.py` | `decisions/CL-OWNER-DECISION-20261210-D39-r1.json` |
+| `LC-D40` | 2026-12-10 15:21Z | `[LC]` | **LC-D40a_deterministicFirst:** LC-D7c is upgraded from principle-only to binding code-enforced operational law (C01.10). Every engine, capability domain, and future build packet/operation selects from the 12-mechanism computational ladder: M01 deterministic_code -> M02 rules_engine -> M03 optimization_solver -> M04 durable_workflow -> M05 knowledge_graph... | `tools/ontology.py`, `tools/mechanism_map.py`, `tools/enforcement_audit.py`, `constitution/ONTOLOGY.json` (+7) | `decisions/AG-OWNER-DECISION-20261210-D40-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

@@ -77,7 +77,7 @@ Absorbed from `LIB-00437` §§4, 6.
 
 ---
 
-## C03.5 Connector Framework, Voice & Realtime (`LIB-00437`)
+## C03.5 Connector Framework, Voice & Realtime (`LIB-00437`) `[IMPLEMENTED]`
 
 - **22 Connectors (`core/connectors/`, `LIB-00437`):** Unified `IConnector` contract (`ConnectorStatus.metadata.encryptedCredentials` AES-256-GCM, 15-min health monitor, 02:00 UTC nightly sync; payment/accounting/marketing `sync()` is `STATUS_ONLY` by design with real intake via OAuth/webhooks):
   - **Google Unified OAuth (6 services):** Gmail (history API, 30d backfill), Calendar, Drive (receipt/statement intake), Forms, Contacts (2-way), Business Profile (reviews/posts/insights); plus Microsoft Outlook contacts.
@@ -91,7 +91,7 @@ Absorbed from `LIB-00437` §§4, 6.
 
 ---
 
-## C03.6 Web Application Shell, Navigation & Design System (`LIB-00274`, `LIB-00437`)
+## C03.6 Web Application Shell, Navigation & Design System (`LIB-00274`, `LIB-00437`) `[IMPLEMENTED]`
 
 - **Stack & Shell (`apps/web`, Next.js 16 App Router, React 19, `202` `page.tsx` files, port `5000`, `LIB-00274`, `LIB-00437`):** PWA with Geist fonts, offline IndexedDB write queue + Background Sync (self-unregistering SW on localhost for Turbopack defense), `RequireAuth` (`/identity/me` cookie mirror), `KeyChatProvider`, `GenomeProvider`, keyboard shortcuts (`Ctrl+K` palette, `Shift+K` launcher, `j` talk to KEY, `1/2/3` disclosure modes: `startup | growth | enterprise`), and mobile swipe gestures.
 - **Navigation (`apps/web/src/lib/nav-config.ts`, `LIB-00437`):** Primary rail: **Cockpit** (`/app/command-center`), **KEY** (`/app/key/chat`, `/app/key`), **Operate** drawer (KEY, Money + `/app/finance/*`, Customers, Schedule, Work, Marketing, Compliance, Strategy), **Build** drawer (Business incl. `/app/genome`, System, Connect `/app/key-connect`, Automate), and **Me** drawer. Separate HMAC-JWT `/admin/*` platform console.

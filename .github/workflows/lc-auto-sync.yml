@@ -34,16 +34,20 @@ jobs:
         run: |
           python3 tools/lc_sync.py sync
           python3 tools/ontology.py build
+          python3 tools/mechanism_map.py build
+          python3 tools/enforcement_audit.py build
           python3 tools/lc_sync.py --check --deltas-only
           python3 tools/ontology.py --check
+          python3 tools/mechanism_map.py --check
+          python3 tools/enforcement_audit.py --check
           python3 tools/absorption.py
       - name: Commit & push if anything refreshed
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "keyflow-lc-auto-sync[bot]"
             git config user.email "lc-auto-sync@keyflowos.local"
-            git add constitution/chapters/C00-index.md constitution/chapters/C02-governance-and-decisions.md constitution/chapters/C07-workforce-atlas-and-peopleworks.md constitution/INGESTION-STATE.json constitution/ONTOLOGY.json
-            git commit -m "[lc-auto-sync] Refresh Living Constitution live blocks & ONTOLOGY.json"
+            git add constitution/chapters/C00-index.md constitution/chapters/C02-governance-and-decisions.md constitution/chapters/C07-workforce-atlas-and-peopleworks.md constitution/INGESTION-STATE.json constitution/ONTOLOGY.json constitution/MECHANISM-MAP.json constitution/ENFORCEMENT-GAP-REGISTER.json constitution/ENFORCEMENT-AUDIT-REPORT.md
+            git commit -m "[lc-auto-sync] Refresh Living Constitution live blocks, ONTOLOGY, MECHANISM-MAP & ENFORCEMENT-GAP-REGISTER"
             git pull --rebase origin atlas-coordination
             git push origin atlas-coordination
           else

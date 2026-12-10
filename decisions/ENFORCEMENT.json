@@ -5,9 +5,13 @@
   "CL-OWNER-DECISION-20261208-D7-r1": {
    "enforcedBy": [
     "PROTOCOL.md",
-    "scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json"
+    "scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json",
+    "tools/ontology.py",
+    "tools/mechanism_map.py",
+    "constitution/ONTOLOGY.json",
+    "constitution/MECHANISM-MAP.json"
    ],
-   "note": "pilot order; research packets on demand (PROTOCOL section 10)"
+   "note": "pilot order + research packets (PROTOCOL section 10) AND LC-D7c Deterministic-First computational mechanisms & 5-way accounting now enforced in code via ontology.py & mechanism_map.py (upgraded under LC-D40a)"
   },
   "CL-OWNER-DECISION-20261208-D8-r1": {
    "enforcedBy": [
@@ -322,6 +326,22 @@
     "tools/depth_check.py"
    ],
    "note": "LC-D39: LC_D36_REVISION_FLOOR D114 r6 (LC_D37_REVISION refuses r5, test case 964); review round 3 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING); r6 is stamped after D15_FROM so depth_check refuses bare string params."
+  },
+  "AG-OWNER-DECISION-20261210-D40-r1": {
+   "enforcedBy": [
+    "tools/ontology.py",
+    "tools/mechanism_map.py",
+    "tools/enforcement_audit.py",
+    "constitution/ONTOLOGY.json",
+    "constitution/MECHANISM-MAP.json",
+    "constitution/ENFORCEMENT-GAP-REGISTER.json",
+    "constitution/chapters/C01-mission-doctrine-and-claims.md",
+    "tests/test_ontology.py",
+    "tests/test_enforcement_audit.py",
+    ".github/workflows/atlas-check.yml",
+    ".github/workflows/lc-auto-sync.yml"
+   ],
+   "note": "LC-D40a: Deterministic-First 12-mechanism ladder & 5-way accounting enforced in C01.10, ONTOLOGY.json (6 layers), and MECHANISM-MAP.json (requires llmJustification for any M11 usage). LC-D40b: Zero Principle-Only Governance enforced by tools/enforcement_audit.py --check in blocking CI (chapter privacy, 100% C01.6 truth-class coverage, ban on new principleOnly owner decisions above 2 grandfathered D12/D23, and ENFORCEMENT-GAP-REGISTER.json tracking all 28 constitutional laws across orchestration and production-main)."
   }
  }
 }

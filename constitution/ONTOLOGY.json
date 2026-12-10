@@ -1,17 +1,17 @@
 {
  "schema": "peopleworks.lc.ontology.v1",
- "ownerDecision": "LC-D11 / LC-D33",
+ "ownerDecision": "LC-D11 / LC-D33 / LC-D40",
  "sources": {
-  "C01": "cc142afc04f1",
-  "C02": "664672f9fe8e",
+  "C01": "bef648451304",
+  "C02": "615131d20bcc",
   "C05": "5f13a1939ce9",
   "C08": "7ba2841c42cd",
   "kwmVerbs": "954c3c465c1b2ae99dd4fd92512bafb74ad148f3a577ef536a9a190288c5166d"
  },
  "summary": {
-  "layers": 5,
-  "nodeCount": 251,
-  "edgeCount": 224,
+  "layers": 6,
+  "nodeCount": 268,
+  "edgeCount": 235,
   "truthClasses": 9,
   "canonicalConcepts": 42,
   "prohibitedSynonyms": 6,
@@ -24,7 +24,9 @@
   "entityClusters": 16,
   "capabilityDomains": 12,
   "cognitionAxes": 4,
-  "maturityStages": 7
+  "maturityStages": 7,
+  "computationalMechanisms": 12,
+  "fiveWayAccounting": 5
  },
  "layers": {
   "epistemic": {
@@ -1964,6 +1966,135 @@
    },
    "missionAcceptanceCriteriaCount": 16,
    "sourceChapter": "C04"
+  },
+  "computationalMechanisms": {
+   "escalationLaw": "Deterministic-First (LC-D7c / LC-D40a / C01.10): select lowest-tier mechanism M01-M10 capable of solving the task; M11 (language_model) requires explicit llmJustification; never use M11 for arithmetic, ledgers, permissions, or state guards.",
+   "mechanisms": [
+    {
+     "id": "MECH:M01",
+     "tier": 1,
+     "code": "deterministic_code",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Logic & Finite State Machines",
+     "examples": "double-entry accounting, transition guards, CAS/idempotency locks, arithmetic"
+    },
+    {
+     "id": "MECH:M02",
+     "tier": 2,
+     "code": "rules_engine",
+     "category": "zero_ai_deterministic",
+     "name": "Declarative Rule & Policy Engines",
+     "examples": "OPA/Rego authority, consent, tax/VAT, compliance & eligibility checks"
+    },
+    {
+     "id": "MECH:M03",
+     "tier": 3,
+     "code": "optimization_solver",
+     "category": "zero_ai_deterministic",
+     "name": "Constraint Satisfaction & Mathematical Optimization",
+     "examples": "OR-Tools dispatch routing, clinic/HVAC scheduling, shift & inventory optimization"
+    },
+    {
+     "id": "MECH:M04",
+     "tier": 4,
+     "code": "durable_workflow",
+     "category": "zero_ai_deterministic",
+     "name": "Durable Event-Driven Workflows & Sagas",
+     "examples": "multi-day statecharts, timers, retries, compensation rollbacks, BullMQ/Temporal"
+    },
+    {
+     "id": "MECH:M05",
+     "tier": 5,
+     "code": "knowledge_graph_ontology",
+     "category": "zero_ai_deterministic",
+     "name": "Knowledge Graphs & Semantic Ontologies",
+     "examples": "Business Graph traversal, impact analysis, lineage, ONTOLOGY.json queries"
+    },
+    {
+     "id": "MECH:M06",
+     "tier": 6,
+     "code": "classical_statistics",
+     "category": "zero_ai_deterministic",
+     "name": "Classical Statistics, Time-Series & Anomaly Detection",
+     "examples": "cash-flow forecasting, Z-scores, churn survival curves, margin/anomaly alerts"
+    },
+    {
+     "id": "MECH:M07",
+     "tier": 7,
+     "code": "deterministic_search",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Search, Indexing & Ranking",
+     "examples": "PostgreSQL tsvector, BM25, trigram fuzzy matching, exact faceted filters"
+    },
+    {
+     "id": "MECH:M08",
+     "tier": 8,
+     "code": "decision_tree_heuristic",
+     "category": "zero_ai_deterministic",
+     "name": "Decision Trees, Scoring Matrices & Heuristics",
+     "examples": "explainable lead/risk scoring, triage priority queues, SLA escalation"
+    },
+    {
+     "id": "MECH:M09",
+     "tier": 9,
+     "code": "static_analysis_verifier",
+     "category": "zero_ai_deterministic",
+     "name": "Static Analysis, Formal Verification & Simulation",
+     "examples": "pre_attack.py corpus replay, depth_check.py, ratchets, property/mutation tests"
+    },
+    {
+     "id": "MECH:M10",
+     "tier": 10,
+     "code": "deterministic_compiler",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Compilers & Document Generators",
+     "examples": "tax invoices, contracts, board packs, compliance registers, lc_sync.py bundle"
+    },
+    {
+     "id": "MECH:M11",
+     "tier": 11,
+     "code": "language_model",
+     "category": "probabilistic_language",
+     "name": "Language Models (KEY — Gated Escalation Only)",
+     "examples": "unstructured voice/WhatsApp/email parsing, summarization, creative copy; REQUIRES llmJustification proving M01-M10 insufficient"
+    },
+    {
+     "id": "MECH:M12",
+     "tier": 12,
+     "code": "human_judgement",
+     "category": "human_authority",
+     "name": "Human Judgement & Licensed Authority",
+     "examples": "licensed clinical/legal rulings, physical humanAttestation, ethical/policy approvals (D-336, LC-D8)"
+    }
+   ],
+   "fiveWayAccounting": [
+    {
+     "id": "ACCT:ELIMINATED",
+     "code": "eliminated",
+     "meaning": "Duty removed entirely by product/process redesign"
+    },
+    {
+     "id": "ACCT:AUTOMATED",
+     "code": "automated",
+     "meaning": "Executed end-to-end by zero-AI deterministic mechanisms (M01-M10)"
+    },
+    {
+     "id": "ACCT:AI_ASSISTED",
+     "code": "ai_assisted",
+     "meaning": "Deterministic core (M01-M10) paired with justified thin language layer (M11)"
+    },
+    {
+     "id": "ACCT:HUMAN_RETAINED",
+     "code": "human_retained",
+     "meaning": "Retained by human actor/licensed authority (M12)"
+    },
+    {
+     "id": "ACCT:NEW_WORK_CREATED",
+     "code": "new_work_created",
+     "meaning": "New oversight, audit, calibration, or governance work created by automation"
+    }
+   ],
+   "sourceChapter": "C01.10"
   }
  },
  "graph": {
@@ -3975,6 +4106,142 @@
     "label": "Governed self-improvement",
     "truthClass": "TARGET",
     "sourceChapter": "C06.17"
+   },
+   {
+    "id": "MECH:M01",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_code",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M02",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "rules_engine",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M03",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "optimization_solver",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M04",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "durable_workflow",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M05",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "knowledge_graph_ontology",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M06",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "classical_statistics",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M07",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_search",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M08",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "decision_tree_heuristic",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M09",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "static_analysis_verifier",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M10",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_compiler",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M11",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "language_model",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M12",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "human_judgement",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:ELIMINATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "eliminated",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:AUTOMATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "automated",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:AI_ASSISTED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "ai_assisted",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:HUMAN_RETAINED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "human_retained",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:NEW_WORK_CREATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "new_work_created",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
    }
   ],
   "edges": [
@@ -5321,6 +5588,72 @@
     "rel": "PRECEDES_STAGE",
     "to": "KEY-STAGE:7",
     "sourceChapter": "C06.17"
+   },
+   {
+    "from": "MECH:M01",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M02",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M02",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M03",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M03",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M04",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M04",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M05",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M05",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M06",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M06",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M07",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M07",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M08",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M08",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M09",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M09",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M10",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M10",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M11",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M11",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M12",
+    "sourceChapter": "C01.10"
    }
   ]
  }
