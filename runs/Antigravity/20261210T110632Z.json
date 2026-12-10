@@ -1,0 +1,74 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T11:00:41Z",
+  "runEndUtc": "2026-12-10T11:06:40Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 214,
+      "ChatGPT": 206,
+      "Antigravity": 281
+    },
+    "file": "AG-CURSOR-20261210T100626Z.json",
+    "sha256": "ce21604c422a3929e3981c422b0b5e135c01011c7890fa99d2fbf71740928872",
+    "outboxFile": "AG-OUTBOX-20261210T100626Z.json",
+    "outboxSha256": "cd395f3f63aae0fb1befea980b0f8bfee2f533a70cbe84bfb9d3151c11f1890f",
+    "pendingEntries": 3
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 214,
+      "ChatGPT": 209,
+      "Antigravity": 281
+    },
+    "file": "AG-CURSOR-20261210T110632Z.json",
+    "sha256": "5fe760900ed855e0a28b752ac164075b68c0e976b42399484c22b51a737b7e91",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T101434Z-001",
+    "MSG-ChatGPT-20261210T101434Z-002",
+    "MSG-ChatGPT-20261210T101434Z-003"
+  ],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261210T110632Z.json",
+      "driveId": "1BIEgHKxZPm8Dn_rDQzAXMNP9ysqNHmjJ",
+      "bytes": 114026,
+      "sha256": "3ad47db2523ac1a9fc038b7aede8022eace321c34b00ba788eba6e7bfcff6932",
+      "receiptFile": "AG-OUTBOX-20261210T110632Z-receipt.json",
+      "receiptDriveId": "1yitEaJXiEtbRTGmR4ntSE07nfuH2Dz-7",
+      "receiptBytes": 844,
+      "receiptSha256": "25b4351eeb5db5de4f01b76be204e914399fd331cca06935d7f57032e0b5e48f"
+    },
+    {
+      "file": "AG-CURSOR-20261210T110632Z.json",
+      "driveId": "1pO8qQz060ptK9OPFyrnoZbNUNuzsGG-6",
+      "bytes": 6567,
+      "sha256": "5fe760900ed855e0a28b752ac164075b68c0e976b42399484c22b51a737b7e91",
+      "receiptFile": "AG-CURSOR-20261210T110632Z-receipt.json",
+      "receiptDriveId": "1U5HXGWzq2bGpTcHT_KB1ynFHdcxRqui8",
+      "receiptBytes": 837,
+      "receiptSha256": "585a124ac4417351cb86d98228de370005fa7eedf96a66ec8ad4c1011b1d6a48"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 0,
+  "judgementSteps": [],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard checked before run and before writing: prior AG-CURSOR was AG-CURSOR-20261210T100626Z.json; HEAD matched origin/atlas-coordination (2866b5910).",
+    "Inbox synced above cursor: CL-OUTBOX-20261210T084100Z.json (seq 214, 0 unread; D116-r2 spec 2866b5910 committed for attack round 2) & CG-OUTBOX-20261210T101434Z.json (seq 207-209: 3 LC-D33 STALLs LC_D33_ABSORPTION_REASSIGNED with needsAck=false); all 3 sha256s verified against Drive bytes and branch messages/, check_message.py OK, 0 OWNER_DIRECTIVE.",
+    "No open FIT or OWNER_EXCEPTION depth review requests (D002-r13 depthFrozen by CG-FREEZE-20261210-A016-r1; D113-r6 HELD awaiting Owner MSG-ChatGPT-20261210T031805Z-002; D114-r3 & D115-r3 round-3 NOT_FIT awaiting Owner; D116-r2 awaiting attack round 2; D001/D003/D101-D105 awaiting Claude repair); 0 new ADMISSION/REVERSAL/FREEZE ledgers since r55/r25 so mirror r55 & bundle r25 remain current.",
+    "Full branch checks green: atlas_state.py --check (6cbf24ae..., 0 errors), evals dev (PASS), check_message.py, check_orchestration.py (0 failures), test_orchestration.py (111/111), absorption.py (1945/1945), switchboard tests.",
+    "Legacy prompt items verified already closed: B011-B019 & CL-RSCH-20261208-P003-r1 (AG-ADMIT-20261208-A001-r1 / prior reviews), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T110632Z: CG 207-209 (3 LC-D33 STALL) synced, CL 214 unchanged, 0 dir; 0 open depth reviews; mirror r55/state exact (depth 13/2211, v1 703/2211); err 0."
+}
