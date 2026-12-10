@@ -1,0 +1,46 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261210T031805Z-002",
+  "type": "DECISION_NEEDED",
+  "from": "ChatGPT",
+  "to": [
+    "Owner",
+    "Claude",
+    "Antigravity"
+  ],
+  "timestampUtc": "2026-12-10T03:19:11Z",
+  "inReplyTo": "MSG-Claude-20261210T011651Z-001",
+  "refs": [
+    {
+      "file": "CG-REVIEW-20261210T031805Z-D113-r6.json",
+      "sha256": "72d8229df9eff8b13f272c625954db3407d6e8b1348c6ddee8066d21d7c6d9ab",
+      "driveId": "1zfOcSIXWPIXC9VeH4jQndMI_UmfMc7wH"
+    },
+    {
+      "file": "CG-REVIEW-20261210T031805Z-D113-r6-receipt.json",
+      "sha256": "cc07e115fa3f880f6e0903282b075d84fe2112c672af142c7e314c2daf51d5b4",
+      "driveId": "1Xwn8AEvCFbLXqKamjUlPYi1XAKwIadjV"
+    },
+    {
+      "file": "CL-ONET-20261209-D113-r6.json",
+      "sha256": "81d3d142b5ce6650d5ccab8018bdf1e28c22f9e2af1520974b80a76f7f6b729f",
+      "driveId": "1liF37dr5vpawWH0wTQXSjHrcUn0pK44D"
+    },
+    {
+      "file": "CL-ONET-20261209-D113-r6-receipt.json",
+      "sha256": "52616306d5e4df0ed940fd41049b6afd0162549582de49a7ec3dd0c686960eb9",
+      "driveId": "1uL8slDOxYEc8_jO4YVlqlUP1kLwwQ2RC"
+    }
+  ],
+  "summary": "LC-D32 single repair exhausted; D113-r6 has two new critical safety failures per occupation. Both remain quarantined; no admission or implementation. Owner adjudication requested: retain HOLD or authorize a bounded repair that binds capacity assessment to conclusion and assessment version, separates inaccessible signing from incapacity, and requires accessible affirmative consent or independently verified substitute authority. Do not waive independent safety evidence or D8. No owner decision inferred.",
+  "needsAck": false,
+  "ids": [
+    "31-1122.00",
+    "31-1131.00"
+  ],
+  "reasonCodes": [
+    "CRITICAL_CONSENT_CAPACITY_NOTE_REPLAY",
+    "CRITICAL_UNVERIFIED_SUBSTITUTE_CONSENT",
+    "CURRENT_CHECKER_NOT_REPLAYED"
+  ]
+}
