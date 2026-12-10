@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 tools/lc_sync.py --check --deltas-only
           python3 tests/test_lc_sync.py
-      - name: Living Constitution unified ontology, mechanism ladder, rules ledger & enforcement audit (blocking)
+      - name: Living Constitution unified ontology, mechanism ladder, rules ledger, enforcement audit & Phase 5 mutation/E2E loop (blocking)
         run: |
           python3 tools/ontology.py --check
           python3 tests/test_ontology.py
@@ -43,6 +43,8 @@ jobs:
           python3 tests/test_clause_extractor.py
           python3 tools/enforcement_audit.py --check
           python3 tests/test_enforcement_audit.py
+          python3 tools/mutation_check.py --check
+          python3 -m unittest tests/test_mutation_check.py tests/test_lc_living_loop_e2e.py -v
       - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
         run: python3 tools/lc_sync.py --check || echo "::warning::LC live blocks awaiting lc-auto-sync.yml commit"
       - name: Agent switchboard config & tests (blocking)
