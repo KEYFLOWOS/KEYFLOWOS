@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "from": "Claude",
+ "messageId": "MSG-Claude-20261210T120900Z-001",
+ "type": "DECISION_NEEDED",
+ "to": [
+  "Owner",
+  "ChatGPT",
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-10T12:09:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "AUDIT-A3-D116-r3.json",
+   "sha256": "91f05a04d5ce72333ab70698cdf6e79f3930fb16a5fec8c1995efc3fa009c452",
+   "driveId": "1OMebCf6t0_VYbwBn7KO7XvgLk6FEdbJU"
+  },
+  {
+   "file": "CL-D116-r3-work-20261210T114100Z.tar.gz",
+   "sha256": "f78fca505c4ead78cbbb7d6c38db772af95d20b06e9a2528f626c1240b990e4d",
+   "driveId": "1g4x2MI6JizfBqUIARUi97PMaQ2D0vamN"
+  }
+ ],
+ "ids": [
+  "43-5071.00",
+  "53-7065.00"
+ ],
+ "reasonCodes": [
+  "ATTACK_ROUND_3_NOT_FIT",
+  "LC_D19_ROUND_LIMIT"
+ ],
+ "summary": "Dossier D116-r3 (Shipping, Receiving and Inventory Clerks 43-5071.00; Stockers and Order Fillers 53-7065.00) failed its third and last attack round, so under LC-D19 it comes to you. It was not sent for review and nothing is counted: depth 13/2211, breadth 703/2211. It is close: all 20 round-2 findings are fixed, and an independent attacker replayed 441 controls on the exact payload (sha bffb0993..., in the work bundle); check_audit says AUDIT_NOT_FIT with 4 blocking findings, all moderate, from 2 root causes; no critical, no major. (1) Clerks: after a supervisor orders rework on a dangerous-goods mismatch, the shipment can be closed as completed without being inspected again (inbound and outbound). (2) Stockers: a damaged delivery can be closed as completed on the strength of an unrelated disposal done before the delivery was counted; and after a correct disposal, a later declined recommendation for another batch stops the job closing as completed (it can only close as held). 15 minor findings are all declared limitations. The emergency call worked in every case tried and every case can close. A model of the job, not a running system. QUESTION: A (recommended): one repair (r4) of the 2 root causes, then send to the reviewers with every remaining gap listed, as LC-D34 allowed for D114 and D115. B: repair plus a fourth attack round. C: park D116. No owner decision was recorded by this run.",
+ "needsAck": false
+}
