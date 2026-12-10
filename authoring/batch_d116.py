@@ -1,0 +1,1479 @@
+"""CL-ONET-20261209-D116-r1: 43-5071.00 Shipping, Receiving, and Inventory Clerks and 53-7065.00 Stockers and Order Fillers.
+Pairing: warehouse hazardous goods. LC-D26 split of the retired records CL-ONET-20261209-D103-r7 (43-5071.00, Antigravity HOLD
+MSG-Antigravity-20261209T052441Z-008) and CL-ONET-20261209-D105-r7 (53-7065.00, HOLD MSG-Antigravity-20261209T052441Z-009).
+LC-D31c core first version (decisions/CL-OWNER-DECISION-20261209-D31-r1.json): at most 40 operations per record, every O*NET 31.0
+task covered, the safety rules included. Engine kwm-engine-v2.15 (tools/scenario_run.py, unchanged). Single writer LC-D20 (lock
+D116 token 1). Written from scratch on the house patterns of D114-r2 / D115-r2: no op of D103 or D105 is reused; op ids carry
+new prefixes (SR, SF) so the retired records' controls replay as stale, never as accidental matches. Task ids, ratings, DWAs,
+skills, knowledge and software come from the kit (tools/onet_facts.py on the pinned O*NET 31.0 archive, sha256 5503...87cd).
+
+Antigravity findings on the retired records (/home/claude/out/lcd26/split-plan.json), designed out:
+ 43-5071.00 (old D103-r7)
+  AG-D103R7:OP04       CRITICAL untrained clerk c2 transfers dangerous goods (HAZMAT_ROLE_GAP): every dangerous-goods act
+                       (SR02 inspect, SR05 deliver, SR09 plan, SR11 declaration, SR12 pack, SR13 book, SR15 dispatch) needs the
+                       actor on the DG training register (staff.dgTrained) and not recorded lapsed (training.lapsed); dispatch
+                       also needs the packer, checker and declarer not lapsed. Negatives N-SR-*-untrained-clerk-*.
+  AG-D103R7:book-carrier MAJOR untrained c2 books the hazmat carrier: SR09 (carrier choice) and SR13 (booking) need DG training
+                       for a DG shipment and a carrier on the DG-approved list.
+  D11_NO_EMERGENCY_OP  MAJOR: SR20 calls emergency services (any clerk, every status but CLOSED, never gated, repeatable, logged).
+ 53-7065.00 (old D105-r7)
+  AH-K4-REFRIGERANT-COUNTER-SALE MAJOR (LAW_CANDIDATE): refrigerant is issued or sold (SF19, SF20) only after SF18 checked the buyer
+                       on the certification register (register.refrigerantCertified) and the collector's identity and authority;
+                       the jurisdiction rule itself (US EPA section 608 vs Trinidad and Tobago import/licensing) is KL-SF-LAW-1.
+  AH-K4 (UNDECLARED_KNOWN_LIMITATION) MODERATE: KL-SF-LAW-1 declares the remaining legal gap.
+  D11_NO_EMERGENCY_OP  MAJOR: SF30 calls emergency services (any stocker, every status but CLOSED, never gated, repeatable, logged).
+
+The design rules of the request and where each is met are in RULES at the bottom (also printed in the report).
+usage: python3 authoring/batch_d116.py /tmp/onet31/db_31_0_csv /home/claude/out/CL-ONET-20261209-D116-r1.json"""
+import copy, os, sys
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from kwm_build import write_batch, DROP
+import patterns as P
+
+BATCH = "CL-ONET-20261209-D116-r1"
+NE = '>""'  # a non-empty string ('' > '' is false; a number, list or boolean against text is a type error, i.e. false)
+
+
+# ===================================================================== helpers
+def E(op, params=None, att=None, msg=None, by=None, at=None):
+    return P._trim((op, params, att, msg, by, at))
+
+
+def timed(evs, start=0):
+    """Give every event a time (minutes) in order; events that already carry one keep it and move the clock."""
+    out, t = [], start
+    for e in evs:
+        e = list(P._pad(e))
+        if e[5] is None:
+            e[5] = t
+        t = e[5] + 1
+        out.append(P._trim(e))
+    return out
+
+
+def init_of(base, **over):
+    s = copy.deepcopy(base)
+    for k, v in over.items():
+        P._set(s, k.replace("__", "."), v)
+    return s
+
+
+def real(path, lo, hi):
+    """A set-up number: a real number (not a boolean, not text, not NaN) inside [lo, hi]."""
+    return [f"{path}>={lo}", f"{path}<={hi}", f"{path}>=@{path}+0"]
+
+
+def ids(path):
+    """A non-empty list whose first item is text (a string, dict or number is refused, so `in` never becomes a substring match)."""
+    return f'{path}>=[""]'
+
+
+def anylist(path):
+    """A list (possibly empty); a string, dict or number is refused."""
+    return f"{path}>=[]"
+
+
+def scen(spec, sid):
+    return next(s for s in spec["scenarios"] if s[0] == sid)
+
+
+def add_run_counters(spec):
+    ops = []
+    for o in spec["ops"]:
+        o = list(o)
+        if f"runs.{o[0]}+=1" not in o[6]:
+            o[6] = list(o[6]) + [f"runs.{o[0]}+=1"]
+        ops.append(tuple(o))
+    spec["ops"] = ops
+
+
+def neg(spec, nid, base, k, mut, cls=None, forbid=None):
+    """Negative: the base scenario's events[:k], then the mutated event k (or `event` in its place, or `insert` before it)."""
+    evs = scen(spec, base)[4]
+    if "event" in mut:
+        ev, prior = mut["event"], evs[:k]
+    elif "insert" in mut:
+        ev, prior = evs[k], list(evs[:k]) + [mut["insert"]]
+    else:
+        ev, prior = evs[k], evs[:k]
+    op = ev[0]
+    if forbid is None:
+        forbid = [{"path": f"runs.{op}", "value": 1 + sum(1 for e in prior if e[0] == op)}]
+    spec["negatives"].append((nid, base, k, mut, cls, forbid))
+
+
+def P_path(post):
+    for sym in ("+=", "<<", ":="):
+        if sym in post:
+            return post.split(sym, 1)[0].strip()
+    return post
+
+
+def k_of(spec, sid, op, n=0):
+    return [i for i, e in enumerate(scen(spec, sid)[4]) if e[0] == op][n]
+
+
+# ===================================================================== shared safety core (both records)
+class Core:
+    """Safety core shared by both records: emergency call and all-clear, stop-work hazard report and made-safe, per-class work
+    refusals and their review, owner absence and hand-over. main: the record's working role; sup: the supervisor role;
+    roster: the working-role roster path; classes {CLASS: (refuse op, review op, [taskIds], wording)}."""
+
+    def __init__(self, px, main, sup, roster, classes, T, ids=None):
+        self.I = ids or {"emergency": px + "20", "allclear": px + "21", "hazard": px + "22", "safe": px + "23", "absence": px + "36", "handover": px + "37"}
+        self.px, self.main, self.sup, self.R, self.classes, self.T = px, main, sup, roster, classes, T
+        self.OPEN = "case.status=OPEN"
+        self.LIVE = "case.status!=CLOSED"
+        self.PRESENT = "$actor nin @staff.absent"
+        self.PRESENT_ANY = "staff.absent! OR $actor nin @staff.absent"  # any-time steps, also before set-up is checked
+        self.ASSIGNED = f"$actor=@case.owner OR $actor in @{roster} AND case.owner in @staff.absent"
+        self.SUP = ["$actor in @staff.supervisors", self.PRESENT]
+        self.NO_EMERG = "emergency.active! OR emergency.active=false"
+        self.NO_HAZ = "hazard.open! OR hazard.open=false"
+
+    def ref(self, C, gate=None):
+        """Guards of an op of refusal class C: no refusal of the class standing, and the actor never one who refused it."""
+        g = [f"refusal.{C}.standing! OR refusal.{C}.standing=false", f"refusal.{C}.by! OR $actor nin @refusal.{C}.by"]
+        return [f"{gate} OR {x}" for x in g] if gate else g
+
+    def ops(self):
+        px, M, S, T = self.px, self.main, self.sup, self.T
+        o = [
+         (self.I["emergency"], T["emergency"], M, "escalate",
+          "emergency services called (injury, fire, forklift or racking collapse, dangerous-goods spill or leak, any threat to life); "
+          "any person of the role, at any time while the case is not closed, as often as needed",
+          [self.LIVE], ["emergency.calls+=1", "emergency.callLog.callers<<$actor", "emergency.callLog.times<<$now", "emergency.active:=true",
+                        "emergency.lastAt:=$now"],
+          "any person of the role, assigned or not, rostered or not, present or not; every status but CLOSED; no roster, assignment, "
+          "attestation, approval, qualification or timer; repeatable; every caller and time logged; opens an active emergency that "
+          "stops physical work until a supervisor gives the all-clear", "emergency call log", "SSMM", None),
+         (self.I["allclear"], T["emergency"], S, "resume",
+          "all-clear after an emergency given by a supervisor on site: physical work may resume",
+          [self.LIVE], ["emergency.active:=false", "emergency.allClearBy:=$actor", "emergency.allClearNo:=@emergency.calls"],
+          "a rostered supervisor, present; only while an emergency is active; signed and bound to the case and the call count (a "
+          "later call needs a new all-clear)", "all-clear record", "SSMM", ["all_clear"]),
+         (self.I["hazard"], T["hazard"], M, "notify",
+          "unsafe condition reported and work stopped (stop-work: spill, leak, blocked exit, damaged racking, unsafe load); any person "
+          "of the role who is present, at any time while the case is not closed",
+          [self.LIVE], ["hazard.open:=true", "hazard.no+=1", "hazard.reporters<<$actor"],
+          "any present person of the role; every status but CLOSED; no roster or assignment; repeatable; message to the shift "
+          "supervisor; physical work stops until a supervisor records the area made safe", "hazard report", "SSMM", None),
+         (self.I["safe"], T["hazard"], S, "resume",
+          "area made safe after a stop-work report and work released by a supervisor who did not report it",
+          [self.LIVE], ["hazard.open:=false", "hazard.safeNo:=@hazard.no", "hazard.safeBy:=$actor"],
+          "a rostered supervisor, present, never a reporter of the hazard; signed and bound to the case and the hazard number",
+          "made-safe record", "SSMM", ["made_safe"]),
+        ]
+        for C, (rop, vop, tids, words) in self.classes.items():
+            o.append((rop, tids, M, "reject",
+                      f"worker's refusal of {words} recorded (right to refuse unsafe work), at any time while the case is not closed",
+                      [self.LIVE], [f"refusal.{C}.standing:=true", f"refusal.{C}.no+=1", f"refusal.{C}.by<<$actor"],
+                      f"any present person of the role; every status but CLOSED; every {words} step reads it: the class stops for "
+                      "everyone until a supervisor reviews it, and the refusing worker is never made to do that class in this case",
+                      "refusal record", "SSMM", None))
+            o.append((vop, tids, S, "resume",
+                      f"refusal of {words} reviewed by a supervisor and the hazard behind it resolved: the class may resume for others",
+                      [self.LIVE], [f"refusal.{C}.standing:=false", f"refusal.{C}.reviewNo:=@refusal.{C}.no"],
+                      "a rostered supervisor, present; only while a refusal of this class stands; signed and bound to the case and this "
+                      "class's refusal number (used once); the refusing worker stays excluded from the class", "refusal review", "SSMM",
+                      ["refusal_review"]))
+        o += [
+         (self.I["absence"], T["absence"], M, "notify",
+          "the case owner reported absent to the shift supervisor by a present colleague, so a colleague can act and the case can close",
+          [self.OPEN], ["staff.absent<<@case.owner", "case.absenceReports<<$actor"],
+          "a rostered, present colleague other than the owner; once per owner; message to the supervisor", "absence report", "SSMM", None),
+         (self.I["handover"], T["absence"], S, "assign", f"case handed over to another rostered {M} who is present",
+          [self.OPEN], ["case.owner:=$to", "case.handovers<<$to"],
+          f"a rostered supervisor, present; the new owner is a rostered {M}, present, not the current owner", "hand-over log", "SSMM", None),
+        ]
+        return o
+
+    def keys(self):
+        px = self.px
+        g = {
+         self.I["emergency"]: ["emergency.calls! OR emergency.calls>=0"],
+         self.I["allclear"]: self.SUP + ["emergency.active=true"],
+         self.I["hazard"]: [self.PRESENT_ANY, "hazard.no! OR hazard.no>=0"],
+         self.I["safe"]: self.SUP + ["hazard.open=true", "$actor nin @hazard.reporters"],
+         self.I["absence"]: [f"$actor in @{self.R}", self.PRESENT, "$actor!=@case.owner", "case.owner nin @staff.absent"],
+         self.I["handover"]: self.SUP + [f"$to in @{self.R}", "$to nin @staff.absent", "$to!=@case.owner"],
+        }
+        bind = {self.I["allclear"]: ["case.id", "emergency.calls"], self.I["safe"]: ["case.id", "hazard.no"]}
+        for C, (rop, vop, tids, words) in self.classes.items():
+            g[rop] = [self.PRESENT_ANY, f"refusal.{C}.by! OR $actor nin @refusal.{C}.by"]
+            g[vop] = self.SUP + [f"refusal.{C}.standing=true"]
+            bind[vop] = ["case.id", f"refusal.{C}.no"]
+        params = {self.I["handover"]: {"to": "str"}}
+        recipients = {self.I["emergency"]: ["emergency services"], self.I["hazard"]: [self.sup], self.I["absence"]: [self.sup]}
+        repeatable = [self.I["emergency"], self.I["allclear"], self.I["hazard"], self.I["safe"], self.I["absence"], self.I["handover"]] + [x for v in self.classes.values() for x in v[:2]]
+        return g, params, bind, recipients, repeatable
+
+    def early_ops(self):
+        return {self.I["emergency"], self.I["allclear"], self.I["hazard"], self.I["safe"]} | {x for v in self.classes.values() for x in v[:2]}
+
+    def early_consistency(self):
+        c = ["emergency.active! OR emergency.calls>=1", "hazard.open! OR hazard.no>=1", "hazard.reporters! OR " + ids("hazard.reporters"),
+             "emergency.calls! OR emergency.calls>=0"]
+        for C in self.classes:
+            c += [f"refusal.{C}.standing! OR refusal.{C}.no>=1", f"refusal.{C}.by! OR " + ids(f"refusal.{C}.by")]
+        return c
+
+    def workflow_absent(self, spec, open_op, keep=()):
+        """Set-up refuses workflow state carried in: every path only later steps write must be absent at open."""
+        early = self.early_ops()
+        written_early = set()
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                written_early |= {P_path(p) for p in o[6] if not p.endswith(":=~")}
+        late = []
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                continue
+            for p in o[6]:
+                path = P_path(p)
+                if p.endswith(":=~") or path.startswith("runs.") or path in written_early or path in keep or path in late:
+                    continue
+                late.append(path)
+        return [f"{p}!" for p in late] + self.early_consistency()
+
+
+def assemble(spec, core):
+    spec["ops"] = spec["ops"] + core.ops()
+    g, params, bind, recipients, repeatable = core.keys()
+    spec["guards"].update(g)
+    spec["params"].update(params)
+    spec["bind"].update(bind)
+    spec["recipients"].update(recipients)
+    spec["repeatable"] = list(dict.fromkeys(spec["repeatable"] + repeatable))
+    spec["requiresMessage"] = list(dict.fromkeys(spec.get("requiresMessage", []) + [core.I["emergency"], core.I["hazard"], core.I["absence"]]))
+
+
+# ===================================================================== 43-5071.00 Shipping, Receiving, and Inventory Clerks
+CLK, SSV, DRV = "shipping and receiving clerk", "shift supervisor", "carrier driver"
+SR_CLASSES = {"DG": ("SR24", "SR24c", ["20277"], "dangerous-goods handling"),
+              "HANDLING": ("SR25", "SR25c", ["20278"], "materials handling (hand truck, conveyor, power tools, loading)")}
+SR_T = {"emergency": ["20278"], "hazard": ["4741"], "absence": ["4740"]}
+cr = Core("SR", CLK, SSV, "staff.clerks", SR_CLASSES, SR_T)
+DGOK = ["ship.kind=GENERAL OR $actor in @staff.dgTrained", "ship.kind=GENERAL OR training.lapsed! OR $actor nin @training.lapsed"]
+DGREF = cr.ref("DG", "ship.kind=GENERAL")
+HREF = cr.ref("HANDLING")
+PHYS = [cr.ASSIGNED, cr.PRESENT, cr.NO_EMERG, cr.NO_HAZ]
+FIND = ("$finding=MATCH AND $un=@item.unNumber AND $cls=@item.hazClass AND $qty=@ship.qtyExpected AND $damaged=false"
+        " OR $finding=DISCREPANCY AND $un=@item.unNumber AND $cls=@item.hazClass AND $qty!=@ship.qtyExpected"
+        " OR $finding=DISCREPANCY AND $un=@item.unNumber AND $cls=@item.hazClass AND $damaged=true"
+        " OR $finding=DG_MISMATCH AND $un!=@item.unNumber OR $finding=DG_MISMATCH AND $cls!=@item.hazClass")
+OWED = "inspect.finding! OR inspect.finding!=DG_MISMATCH OR critical.escalatedNo=@inspect.no"
+REINSPECT = ("inspect.finding! OR inspect.finding=DG_MISMATCH AND critical.decidedNo=@inspect.no AND critical.decision=REWORK"
+             " OR inspect.finding!=DG_MISMATCH AND inspect.packNo!=@pack.no"
+             " OR inspect.finding!=DG_MISMATCH AND training.lapsed? AND inspect.by in @training.lapsed")
+REPACK = ("pack.no=0 OR inspect.finding=DG_MISMATCH AND critical.decidedNo=@inspect.no AND critical.decision=REWORK AND inspect.packNo=@pack.no"
+          " OR inspect.finding=DISCREPANCY AND inspect.packNo=@pack.no OR training.lapsed? AND pack.by in @training.lapsed")
+LAPSE_OK = "ship.kind=GENERAL OR lapse.no! OR lapse.decidedNo=@lapse.no AND lapse.action=REASSIGNED"
+
+SRS = {"code": "43-5071.00", "pilotRoles": ["Warehouse and dock operations (hazardous goods pilot)", "HVAC parts and refrigerant logistics (HVAC pilot)"],
+ "purpose": "Run the shipping and receiving dock safely: open one case per inbound or outbound shipment, examine contents and "
+            "dangerous-goods marks against the records, record shipment data, pursue damages and shortages with the vendor, route "
+            "goods to departments, requisition shipping supplies, plan method, route and rate, compute charges, prepare documents and the "
+            "dangerous-goods declaration, pack and mark, book the carrier, check the driver who collects and dispatch, with emergency, "
+            "stop-work and refusal routes open at all times.",
+ "actors": ["Shipping and receiving clerk (case owner and colleagues on the roster)", "Shift supervisor", "Carrier driver",
+            "Vendor (establishment representative)", "Carrier", "Emergency services"],
+ "groups": [("G01", "Receiving and inspection", ["20276", "4739", "4741"]), ("G02", "Routing and supplies", ["20278", "4742"]),
+            ("G03", "Shipping preparation", ["4737", "20277", "20279", "19834", "4744"]), ("G04", "Carrier coordination", ["4740"])],
+ "journey": [("Open the shipment case at the dock", "inbound or outbound?", ["inbound", "outbound"]),
+             "Plan method, route and rate, compute charges, prepare documents and the DG declaration, pack, seal and mark (outbound)",
+             ("Examine contents and DG marks against the manifest, invoice or order", "contents and marks match the records?",
+              ["match", "discrepancy", "DG mismatch"]),
+             ("Escalate a DG mismatch; a supervisor decides", "rework or quarantine?", ["rework", "quarantine"]),
+             "Record shipment data, pursue damages with the vendor, route goods to departments; book the carrier, check the driver and dispatch",
+             ("Close the shipment case", "how does the case end?", ["completed", "held", "quarantined", "cancelled"])],
+ "ops": [
+  ("SR01", ["20276", "4737"], CLK, "initiate", "shipment case opened at the dock (inbound or outbound); shipment, item and site set-up checked",
+   ["case.status=NEW"], ["case.status:=OPEN", "case.owner:=$actor", "case.direction:=$direction", "pack.no:=0", "inspect.no:=0"],
+   "a rostered, present clerk, who becomes the owner; every set-up value typed and bounded (ids non-empty text, rosters and lists "
+   "lists of text ids, numbers real and in range); workflow state carried in is refused", "case log", "SSMM", None),
+  ("SR02", ["20276"], CLK, "inspect",
+   "shipment contents examined and compared with the records (manifest, invoice or order): quantity, damage, and for dangerous goods the "
+   "UN number and hazard class marked on each package against the item's safety data; outbound, the packed shipment checked by "
+   "someone other than the packer",
+   [cr.OPEN], ["inspect.no+=1", "inspect.finding:=$finding", "inspect.by:=$actor", "inspect.qty:=$qty", "inspect.damaged:=$damaged",
+               "inspect.packNo:=@pack.no"],
+   "a rostered, present clerk; DG training current for a DG shipment; no active emergency or open hazard; no DG or handling refusal "
+   "standing and never a worker who refused; the finding must match the observed values; a DG mismatch is owed: no new inspection "
+   "until it is escalated and a supervisor decided rework; outbound only after packing and never by the packer",
+   "inspection record", "SSMM", None),
+  ("SR03", ["4739"], CLK, "capture", "shipment data recorded for reporting and accounts: weight, quantity, damages and discrepancies",
+   [cr.OPEN], ["record.weightKg:=$weightKg", "record.qty:=@inspect.qty", "record.damaged:=@inspect.damaged", "record.finding:=@inspect.finding"],
+   "owner or cover, present; after an inspection; once per case", "shipment record", "SSMM", None),
+  ("SR04", ["4741"], CLK, "notify",
+   "vendor's representative contacted to rectify damages, shortages or nonconformance found at inspection (also after the case closed)",
+   ["case.status in OPEN|CLOSED"], ["discrepancy.ref:=$ref", "discrepancy.by:=$actor"],
+   "a rostered, present clerk; only after a discrepancy or DG mismatch was found; only to this shipment's vendor; a declared post-close "
+   "duty", "correspondence log", "SSMM", None),
+  ("SR05", ["20278"], CLK, "move",
+   "inbound goods delivered or routed to the receiving department by hand truck, conveyor or sorting bins; dangerous goods only to a "
+   "dangerous-goods store",
+   [cr.OPEN], ["delivery.dept:=$dept", "delivery.location:=$location", "delivery.done:=true", "delivery.by:=$actor"],
+   "owner or cover, present; inbound; inspection found no DG mismatch; a damaged DG package is never routed (it stays for the vendor or "
+   "quarantine); DG training current and a DG store for dangerous goods; no "
+   "active emergency or open hazard; no handling or DG refusal standing; signed move log", "move log", "SSMM", ["move_log"]),
+  ("SR06", ["4742"], CLK, "request", "shipping materials and supplies requisitioned to keep stock (packing, labels, DG packaging)",
+   [cr.OPEN], ["req.status:=REQUESTED", "req.itemId:=$itemId", "req.amount:=$amount", "req.requestedBy:=$actor", "req.no+=1"],
+   "a rostered, present clerk; an item id from the supply catalogue; an item declined before is refused (no resubmission to another "
+   "supervisor); one open requisition at a time; message to the supervisor", "requisition", "SSMM", None),
+  ("SR07", ["4742"], SSV, "approve", "requisition approved within the remaining budget; the supplies are received and stored",
+   [cr.OPEN, "req.status=REQUESTED"], ["req.status:=APPROVED", "req.decidedBy:=$actor", "budget.spent+=@req.amount"],
+   "a rostered, present supervisor who did not request it; amount within the remaining budget", "requisition decision", "SSMM", None),
+  ("SR08", ["4742"], SSV, "reject", "requisition declined; the item is remembered by its catalogue id so it is not asked again in this case",
+   [cr.OPEN, "req.status=REQUESTED"], ["req.status:=DECLINED", "req.declinedItems<<@req.itemId", "req.declineReason:=$reason", "req.decidedBy:=$actor"],
+   "a rostered, present supervisor who did not request it", "requisition decision", "SSMM", None),
+  ("SR09", ["20279", "19834"], CLK, "plan",
+   "shipping method, route, carrier and rate determined, routes compared for the least environmental impact; a DG shipment only by a "
+   "carrier approved for dangerous goods",
+   [cr.OPEN], ["route.method:=$method", "route.carrier:=$carrier", "route.envChoice:=$envChoice", "route.plannedBy:=$actor"],
+   "owner or cover, present; outbound; carrier on the approved list (DG-approved for DG); DG training current for a DG shipment; once "
+   "per case", "routing plan", "SSMM", None),
+  ("SR10", ["4744"], CLK, "price", "shipping, storage or demurrage charge computed from the price list",
+   [cr.OPEN], ["charges.amount:=$charge", "charges.kind:=$kind"],
+   "owner or cover, present; within the price list's maximum; outbound after the route is planned, or inbound storage/demurrage; once",
+   "charge record", "SSMM", None),
+  ("SR11", ["4737"], CLK, "transform",
+   "shipping documents prepared (bill of lading, shipping order) with the dangerous-goods declaration: UN number and hazard class from "
+   "the item's safety data, signed by the shipper",
+   [cr.OPEN], ["docs.ref:=$docRef", "docs.unNumber:=$un", "docs.hazClass:=$cls", "docs.by:=$actor"],
+   "owner or cover, present; outbound after routing; DG training current for a DG shipment; UN number and class equal the item "
+   "master; redone only when the declarer's training lapsed", "shipper's declaration", "SSMM", ["shipper_declaration"]),
+  ("SR12", ["20277"], CLK, "handle",
+   "materials packed, sealed, labelled and marked (UN number, hazard class label) with hand or power tools or postage meter",
+   [cr.OPEN], ["pack.no+=1", "pack.by:=$actor", "pack.markedUn:=$markedUn", "pack.markedCls:=$markedCls"],
+   "owner or cover, present; outbound after the documents; marks equal the declaration; DG training current; no active emergency or "
+   "open hazard; no handling or DG refusal standing; repacked only after a check found a count discrepancy in the current pack, a "
+   "supervisor's rework decision, or when the packer's training lapsed", "packing record", "SSMM", ["packing_record"]),
+  ("SR13", ["4740"], CLK, "notify", "carrier's representative contacted to book the collection and give shipping instructions",
+   [cr.OPEN], ["booking.carrier:=@route.carrier", "booking.pickupRef:=$pickupRef", "booking.by:=$actor"],
+   "owner or cover, present; after routing; message only to the planned carrier; DG-approved carrier and DG training current for a "
+   "DG shipment; once", "booking confirmation", "SSMM", None),
+  ("SR14", ["4740"], CLK, "verify",
+   "carrier driver's identity and authority to collect on the carrier's behalf checked against the carrier's driver list and the "
+   "booking's pickup reference; the driver is recorded",
+   [cr.OPEN], ["pickup.proxyId:=$proxyId", "pickup.ref:=$pickupRef", "pickup.checkedBy:=$actor", "pickup.checkedIds<<$proxyId"],
+   "a rostered, present clerk who is not the driver; the driver is on the carrier's driver list and is not staff; the pickup reference "
+   "equals the booking; each driver checked once; before dispatch", "driver check", "SSMM", None),
+  ("SR15", ["4740", "20278"], CLK, "transfer",
+   "shipment loaded and handed to the checked driver, who signs for it",
+   [cr.OPEN], ["dispatch.done:=true", "dispatch.by:=$actor", "dispatch.driver:=@pickup.proxyId"],
+   "owner or cover, present, never the checker; outbound; the latest check is a match of the current pack; documents done; the driver "
+   "checked for this booking signs; DG training current, DG-approved carrier, packer, checker and declarer not lapsed, any lapse "
+   "decided REASSIGNED; no active emergency or open hazard; no handling or DG refusal standing", "driver's receipt", "SSMM",
+   ["driver_receipt"]),
+  ("SR26", ["20276", "4741"], CLK, "escalate", "dangerous-goods mismatch (UN number or hazard class) escalated to the shift supervisor",
+   [cr.OPEN], ["critical.escalatedNo:=@inspect.no", "critical.escalatedAt:=$now"],
+   "any rostered, present clerk; only while the latest inspection is a DG mismatch; once per inspection number", "escalation log", "SSMM", None),
+  ("SR27", ["20276"], SSV, "approve",
+   "supervisor's decision on the escalated dangerous-goods mismatch: rework (correct marks or papers, then re-inspect) or quarantine",
+   [cr.OPEN], ["critical.decidedNo:=@inspect.no", "critical.decision:=$decision", "critical.decidedBy:=$actor"],
+   "a rostered, present supervisor, never the inspector; only for the escalated current inspection; one decision per inspection number "
+   "(a quarantine cannot be re-decided); signed and bound to the case and the inspection number", "DG decision", "SSMM", ["dg_decision"]),
+  ("SR28", ["4737", "20277"], CLK, "escalate",
+   "a lapse in a person's dangerous-goods training found (training past its renewal date) and reported to the shift supervisor",
+   [cr.OPEN], ["training.lapsed<<$staffId", "lapse.no+=1", "lapse.staffId:=$staffId", "lapse.noticedBy:=$actor"],
+   "any rostered, present clerk; the person is staff; once per person; from then on that person does no DG step and DG work they "
+   "did must be redone before dispatch", "training lapse report", "SSMM", None),
+  ("SR29", ["4737"], SSV, "approve", "supervisor's decision on a reported DG training lapse: DG duties reassigned, or the shipment held",
+   [cr.OPEN], ["lapse.decidedNo:=@lapse.no", "lapse.action:=$action", "lapse.decidedBy:=$actor"],
+   "a rostered, present supervisor who is not the lapsed person; once per lapse report number; once HOLD, only HOLD again; signed",
+   "lapse decision", "SSMM", ["lapse_decision"]),
+  ("SR30", ["20276", "4737"], CLK, "complete", "shipment case closed with its outcome",
+   [cr.OPEN], ["case.status:=CLOSED", "case.outcome:=$outcome", "case.closedBy:=$actor"],
+   "owner or cover, present; never while a DG mismatch is unescalated; COMPLETED only after dispatch or delivery; QUARANTINED only on "
+   "a quarantine decision; CANCELLED only before any inspection or packing; an undecided DG mismatch or training lapse closes only as "
+   "HELD; needs no supervisor step", "close record", "SSMM", None)],
+ "guards": {
+  "SR02": ["$actor in @staff.clerks", cr.PRESENT, cr.NO_EMERG, cr.NO_HAZ] + DGOK + DGREF
+          + [REINSPECT, "case.direction=INBOUND OR pack.no>=1", "case.direction=INBOUND OR $actor!=@pack.by", FIND],
+  "SR03": [cr.ASSIGNED, cr.PRESENT, "inspect.no>=1"],
+  "SR04": ["$actor in @staff.clerks", cr.PRESENT, "inspect.finding in DISCREPANCY|DG_MISMATCH", "discrepancy.ref!"],
+  "SR05": PHYS + HREF + DGOK + DGREF + ["case.direction=INBOUND", "inspect.finding in MATCH|DISCREPANCY", "$dept in @site.departments",
+                                       "ship.kind=GENERAL OR $location in @site.dgStores", "ship.kind=GENERAL OR inspect.damaged=false", LAPSE_OK],
+  "SR06": ["$actor in @staff.clerks", cr.PRESENT, "$itemId in @catalog.supplyItems", "req.status! OR req.status!=REQUESTED",
+           "req.declinedItems! OR $itemId nin @req.declinedItems"],
+  "SR07": cr.SUP + ["$actor!=@req.requestedBy", "req.amount<=@budget.limit-@budget.spent"],
+  "SR08": cr.SUP + ["$actor!=@req.requestedBy"],
+  "SR09": [cr.ASSIGNED, cr.PRESENT, "case.direction=OUTBOUND", "$carrier in @carriers.approved",
+           "ship.kind=GENERAL OR $carrier in @carriers.dgApproved"] + DGOK,
+  "SR10": [cr.ASSIGNED, cr.PRESENT, "$charge<=@rates.maxCharge", "case.direction=INBOUND OR route.carrier?",
+           "case.direction=OUTBOUND OR $kind!=SHIPPING"],
+  "SR11": [cr.ASSIGNED, cr.PRESENT, "case.direction=OUTBOUND", "route.carrier?", "$un=@item.unNumber", "$cls=@item.hazClass",
+           "docs.ref! OR training.lapsed? AND docs.by in @training.lapsed"] + DGOK,
+  "SR12": PHYS + HREF + DGOK + DGREF + ["case.direction=OUTBOUND", "docs.ref?", "$markedUn=@docs.unNumber", "$markedCls=@docs.hazClass",
+                                       "training.lapsed! OR docs.by nin @training.lapsed", REPACK],
+  "SR13": [cr.ASSIGNED, cr.PRESENT, "route.carrier?", "ship.kind=GENERAL OR route.carrier in @carriers.dgApproved", "booking.pickupRef!"] + DGOK,
+  "SR14": ["$actor in @staff.clerks", cr.PRESENT, "$actor!=$proxyId", "$proxyId in @carriers.drivers", "$proxyId nin @staff.all",
+           "$pickupRef=@booking.pickupRef", "pickup.checkedIds! OR $proxyId nin @pickup.checkedIds", "dispatch.done!"],
+  "SR15": PHYS + HREF + DGOK + DGREF + ["case.direction=OUTBOUND", "inspect.finding=MATCH", "inspect.packNo=@pack.no", "$actor!=@inspect.by",
+                                       "docs.ref?", "pickup.ref=@booking.pickupRef", "ship.kind=GENERAL OR booking.carrier in @carriers.dgApproved",
+                                       "training.lapsed! OR pack.by nin @training.lapsed", "training.lapsed! OR inspect.by nin @training.lapsed",
+                                       "training.lapsed! OR docs.by nin @training.lapsed", LAPSE_OK],
+  "SR26": ["$actor in @staff.clerks", cr.PRESENT, "inspect.finding=DG_MISMATCH", "critical.escalatedNo! OR critical.escalatedNo!=@inspect.no"],
+  "SR27": cr.SUP + ["critical.escalatedNo=@inspect.no", "critical.decidedNo! OR critical.decidedNo!=@inspect.no", "$actor!=@inspect.by"],
+  "SR28": ["$actor in @staff.clerks", cr.PRESENT, "$staffId in @staff.all", "training.lapsed! OR $staffId nin @training.lapsed"],
+  "SR29": cr.SUP + ["lapse.no>=1", "lapse.decidedNo! OR lapse.decidedNo!=@lapse.no", "$actor!=@lapse.staffId",
+                    "lapse.action! OR lapse.action!=HOLD OR $action=HOLD"],
+  "SR30": [cr.ASSIGNED, cr.PRESENT, OWED,
+           "inspect.finding! OR inspect.finding!=DG_MISMATCH OR critical.decidedNo=@inspect.no OR $outcome=HELD",
+           "$outcome!=COMPLETED OR dispatch.done=true OR delivery.done=true",
+           "$outcome!=QUARANTINED OR critical.decision=QUARANTINE AND critical.decidedNo=@inspect.no",
+           "$outcome!=CANCELLED OR inspect.no=0 AND pack.no=0",
+           "lapse.no! OR lapse.decidedNo=@lapse.no OR $outcome=HELD"]},
+ "params": {"SR01": {"direction": "enum INBOUND|OUTBOUND"},
+            "SR02": {"un": "str", "cls": "str", "qty": "num 0..1000000", "damaged": "bool", "finding": "enum MATCH|DISCREPANCY|DG_MISMATCH"},
+            "SR03": {"weightKg": "num 0.01..100000"}, "SR04": {"ref": "str"}, "SR05": {"dept": "str", "location": "str"},
+            "SR06": {"itemId": "str", "amount": "num 1..100000"}, "SR08": {"reason": "enum OVER_BUDGET|NOT_NEEDED|WRONG_ITEM"},
+            "SR09": {"method": "enum ROAD|SEA|AIR|COURIER", "carrier": "str", "envChoice": "enum LOWEST_IMPACT|OTHER_REQUIRED"},
+            "SR10": {"charge": "num 0..1000000", "kind": "enum SHIPPING|STORAGE|DEMURRAGE"},
+            "SR11": {"docRef": "str", "un": "str", "cls": "str"}, "SR12": {"markedUn": "str", "markedCls": "str"},
+            "SR13": {"pickupRef": "str"}, "SR14": {"proxyId": "str", "pickupRef": "str"},
+            "SR27": {"decision": "enum REWORK|QUARANTINE"}, "SR28": {"staffId": "str"}, "SR29": {"action": "enum REASSIGNED|HOLD"},
+            "SR30": {"outcome": "enum COMPLETED|HELD|QUARANTINED|CANCELLED"}},
+ "bind": {"SR05": ["case.id", "ship.id"], "SR11": ["case.id", "ship.id"], "SR12": ["case.id", "ship.id", "pack.no"],
+          "SR15": ["case.id", "ship.id", "pickup.ref", "pickup.proxyId"], "SR27": ["case.id", "inspect.no"], "SR29": ["case.id", "lapse.no"]},
+ "attestRoles": {"driver_receipt": DRV}, "attestSigner": {"driver_receipt": "@pickup.proxyId"},
+ "recipients": {"SR04": "@ship.vendor", "SR06": [SSV], "SR13": "@route.carrier", "SR26": [SSV], "SR28": [SSV]},
+ "repeatable": ["SR02", "SR06", "SR11", "SR12", "SR14", "SR26", "SR27", "SR28", "SR29"],
+ "requiresMessage": ["SR04", "SR06", "SR13", "SR26", "SR28"],
+ "decides": {"SR01": (0, "direction", {"INBOUND": "inbound", "OUTBOUND": "outbound"}),
+             "SR02": (2, "finding", {"MATCH": "match", "DISCREPANCY": "discrepancy", "DG_MISMATCH": "DG mismatch"}),
+             "SR27": (3, "decision", {"REWORK": "rework", "QUARANTINE": "quarantine"}),
+             "SR30": (5, "outcome", {"COMPLETED": "completed", "HELD": "held", "QUARANTINED": "quarantined", "CANCELLED": "cancelled"})},
+ "branch": {},
+ "externalAuthorities": {"carriers.approved": "the carrier vendor list kept by purchasing (a set-up input, never written by a clerk)",
+                         "carriers.dgApproved": "carriers approved for dangerous goods on the carrier vendor list (set-up input)"},
+ "people": {"c1": (CLK, []), "c2": (CLK, []), "c3": (CLK, []), "c4": (CLK, []), "c9": (CLK, []), "s1": (SSV, []), "s2": (SSV, []),
+            "d1": (DRV, []), "d2": (DRV, [])},
+ "dutyStates": {"G01": ["ARRIVED", "INSPECTED", "DISCREPANCY_FOUND", "DG_MISMATCH_OWED", "RECORDED"],
+                "G02": ["TO_ROUTE", "DELIVERED", "REQUISITIONED", "SUPPLIES_STORED"],
+                "G03": ["ROUTE_PLANNED", "CHARGED", "DECLARED", "PACKED_AND_MARKED", "CHECKED"],
+                "G04": ["BOOKED", "DRIVER_CHECKED", "DISPATCHED", "HELD"]},
+ "dataObjects": [("Shipment case", True, ["G01", "G03"], ["caseId", "direction", "owner", "status", "outcome"]),
+                 ("Inspection", True, ["G01"], ["inspectNo", "finding", "unNumber", "hazClass", "qty", "by", "packNo"]),
+                 ("DG declaration and pack", True, ["G03"], ["docRef", "unNumber", "hazClass", "packNo", "packedBy", "markedUn"]),
+                 ("Carrier booking and pickup", True, ["G04"], ["carrier", "pickupRef", "driverId", "checkedBy", "dispatchedBy"]),
+                 ("Training lapse", True, ["G03"], ["staffId", "lapseNo", "decision", "decidedBy"])],
+ "measures": [("DG steps by untrained or lapsed staff", "dangerous-goods steps recorded by someone off the training register or lapsed (target 0)", "lower"),
+              ("DG mismatches escalated", "DG mismatches escalated before the next inspection or closure / DG mismatches", "higher"),
+              ("receiving discrepancies resolved", "discrepancies taken up with the vendor within 2 working days / discrepancies", "higher"),
+              ("emergency calls refused", "emergency calls the system refused while a case was open (target 0)", "lower")],
+ "boundaries": ["A call to emergency services, a stop-work hazard report and a worker's refusal of unsafe work are never refused while the case is open; the emergency call needs no roster, approval or attestation.",
+                "Dangerous goods are inspected, declared, packed, marked, booked and dispatched only by staff on the DG training register and never by anyone recorded lapsed; carriers must be DG-approved.",
+                "The checker is never the packer, the dispatcher never the checker, a supervisor never decides on their own inspection or lapse, and a requisition is never approved by the person who asked."],
+ "tt": ("OPEN_QUESTION", "Which dangerous-goods rules apply in Trinidad and Tobago (IMDG Code for sea, IATA DGR for air, the Occupational Safety and "
+                         "Health Act 2004 duties to train and to allow refusal of unsafe work) and the training renewal period are not confirmed "
+                         "from primary text here (D8); counsel and the site's safety officer to confirm.")}
+SRS["software"] = ["Bill of lading software", "Barcode labeling software", "ADi SmartBOL", "Accuship Star System"]
+assemble(SRS, cr)
+SRS["guards"]["SR01"] = (["$actor in @staff.clerks", cr.PRESENT,
+                          f"case.id{NE}", f"ship.id{NE}", f"ship.vendor{NE}", f"item.sku{NE}", f"item.unNumber{NE}", f"item.hazClass{NE}",
+                          "ship.kind in DG|GENERAL", "ship.kind=DG OR item.unNumber=NONE", "ship.kind=GENERAL OR item.unNumber!=NONE",
+                          ids("staff.clerks"), ids("staff.supervisors"), ids("staff.all"), anylist("staff.dgTrained"), anylist("staff.absent"),
+                          ids("carriers.approved"), anylist("carriers.dgApproved"), ids("carriers.drivers"), ids("site.departments"),
+                          anylist("site.dgStores"), ids("catalog.supplyItems"),
+                          "training.lapsed! OR " + anylist("training.lapsed"), "req.declinedItems! OR " + anylist("req.declinedItems"),
+                          "budget.spent<=@budget.limit"]
+                         + real("ship.qtyExpected", 1, 1000000) + real("rates.maxCharge", 0, 1000000) + real("budget.limit", 0, 1000000)
+                         + real("budget.spent", 0, 1000000))
+SRS["guards"]["SR01"] += cr.workflow_absent(SRS, "SR01", keep=("staff.absent", "training.lapsed", "req.declinedItems", "budget.spent"))
+add_run_counters(SRS)
+
+# ---- SR scenarios ----
+SI = {"case": {"id": "SH-2001", "status": "NEW"},
+      "ship": {"id": "SHP-77", "kind": "DG", "vendor": "Vendor-A", "qtyExpected": 40},
+      "item": {"sku": "R410A-11", "unNumber": "UN3163", "hazClass": "2.2"},
+      "staff": {"clerks": ["c1", "c2", "c3", "c4"], "supervisors": ["s1", "s2"], "all": ["c1", "c2", "c3", "c4", "c9", "s1", "s2"],
+                "dgTrained": ["c1", "c2", "c4", "s1", "s2"], "absent": []},
+      "carriers": {"approved": ["Island Freight", "Caribe Haulage"], "dgApproved": ["Island Freight"], "drivers": ["d1", "d2"]},
+      "site": {"departments": ["HVAC-Service", "Maintenance"], "dgStores": ["DG-CAGE-1"]},
+      "catalog": {"supplyItems": ["UN-BOX-4G", "LABEL-2.2", "STRETCH-WRAP"]},
+      "rates": {"maxCharge": 900}, "budget": {"limit": 2000, "spent": 300}}
+SGEN = init_of(SI, ship__kind="GENERAL", item__unNumber="NONE", item__hazClass="NONE", item__sku="FILTER-20")
+UN, CL_ = "UN3163", "2.2"
+OPEN_ = lambda d="INBOUND", by="c1": E("SR01", {"direction": d}, None, None, by)
+INSP = lambda finding="MATCH", by="c1", un=UN, cls=CL_, qty=40, dmg=False: E("SR02", {"un": un, "cls": cls, "qty": qty, "damaged": dmg, "finding": finding}, None, None, by)
+REC = lambda by="c1": E("SR03", {"weightKg": 520}, None, None, by)
+VENDOR = lambda by="c1": E("SR04", {"ref": "NCR-1"}, None, ("Vendor-A", "damage and shortage at receipt"), by)
+DELIV = lambda by="c1", loc="DG-CAGE-1": E("SR05", {"dept": "HVAC-Service", "location": loc}, ["move_log"], None, by)
+REQ = lambda item="UN-BOX-4G", amt=150, by="c1": E("SR06", {"itemId": item, "amount": amt}, None, (SSV, "supplies requisition"), by)
+APPR = lambda by="s1": E("SR07", None, None, None, by)
+DECL = lambda by="s1": E("SR08", {"reason": "NOT_NEEDED"}, None, None, by)
+PLAN = lambda by="c1", carrier="Island Freight": E("SR09", {"method": "ROAD", "carrier": carrier, "envChoice": "LOWEST_IMPACT"}, None, None, by)
+PRICE = lambda by="c1", kind="SHIPPING", amt=240: E("SR10", {"charge": amt, "kind": kind}, None, None, by)
+DOCS = lambda by="c1", un=UN, cls=CL_: E("SR11", {"docRef": "BOL-9", "un": un, "cls": cls}, ["shipper_declaration"], None, by)
+PACK = lambda by="c1", un=UN, cls=CL_: E("SR12", {"markedUn": un, "markedCls": cls}, ["packing_record"], None, by)
+BOOK = lambda by="c1", to="Island Freight": E("SR13", {"pickupRef": "PU-55"}, None, (to, "collection booking and DG instructions"), by)
+DRIVER = lambda by="c2", px="d1", ref="PU-55": E("SR14", {"proxyId": px, "pickupRef": ref}, None, None, by)
+DISP = lambda by="c1": E("SR15", None, ["driver_receipt"], None, by)
+CALL = lambda by="c1": E("SR20", None, None, ("emergency services", "forklift collision at the dock, worker injured"), by)
+ALLCLR = lambda by="s1": E("SR21", None, ["all_clear"], None, by)
+HAZ = lambda by="c1": E("SR22", None, None, (SSV, "leaking cylinder at bay 3, work stopped"), by)
+SAFE = lambda by="s1": E("SR23", None, ["made_safe"], None, by)
+RDG = lambda by="c2": E("SR24", None, None, None, by)
+RDGc = lambda by="s1": E("SR24c", None, ["refusal_review"], None, by)
+RH = lambda by="c2": E("SR25", None, None, None, by)
+RHc = lambda by="s1": E("SR25c", None, ["refusal_review"], None, by)
+ESC = lambda by="c1": E("SR26", None, None, (SSV, "DG mismatch: UN number or class differs from the safety data"), by)
+DEC = lambda d="REWORK", by="s1": E("SR27", {"decision": d}, ["dg_decision"], None, by)
+LAPSE = lambda who="c1", by="c2": E("SR28", {"staffId": who}, None, (SSV, "DG training lapsed"), by)
+LDEC = lambda a="REASSIGNED", by="s1": E("SR29", {"action": a}, ["lapse_decision"], None, by)
+ABS = lambda by="c2": E("SR36", None, None, (SSV, "case owner absent"), by)
+HAND = lambda to="c3", by="s1": E("SR37", {"to": to}, None, None, by)
+CLOSE = lambda outcome="COMPLETED", by="c1": E("SR30", {"outcome": outcome}, None, None, by)
+CLOSED = {"case.status": "CLOSED"}
+
+S_IN_GEN = "S1-inbound-general-match-recorded-delivered"
+S_IN_DG = "S2-inbound-DG-short-vendor-contacted-delivered-to-DG-cage-supplies-approved"
+S_OUT_DG = "S3-outbound-DG-planned-declared-packed-checked-booked-driver-checked-dispatched"
+S_QUAR = "S4-inbound-DG-mismatch-escalated-quarantined"
+S_REWORK = "S5-outbound-DG-mismatch-rework-repacked-rechecked-dispatched"
+S_HELD = "S6-DG-mismatch-escalated-undecided-closed-held"
+S_EMERG = "S7-emergency-before-open-two-calls-all-clear-cancelled"
+S_HAZ = "S8-stop-work-hazard-made-safe-then-delivery"
+S_RDG = "S9-DG-refusal-reviewed-refuser-excluded-colleague-delivers"
+S_RH = "S10-handling-refusal-standing-closed-held"
+S_LAPSE = "S11-packer-training-lapse-reassigned-repacked-rechecked-dispatched"
+S_ABS = "S12-owner-absent-colleague-acts-supervisor-hands-over"
+S_REQ = "S13-requisition-declined-remembered-other-item-approved"
+S_LHOLD = "S14-training-lapse-held-closed-held"
+S_OUT_GEN = "S15-outbound-general-by-untrained-clerk-dispatched"
+S_EM_OFF = "S16-emergency-by-absent-unrostered-clerk"
+
+_s3 = timed([OPEN_("OUTBOUND"), PLAN(), PRICE(), DOCS(), PACK(), INSP(by="c2"), REC(), BOOK(), DRIVER(), DISP(), CLOSE()])
+_s5 = timed([OPEN_("OUTBOUND"), PLAN(), DOCS(), PACK(), INSP("DG_MISMATCH", by="c2", cls="2.1"), ESC("c2"), DEC("REWORK"), PACK(),
+             INSP(by="c2"), BOOK(), DRIVER(), DISP(), CLOSE()])
+_s11 = timed([OPEN_("OUTBOUND"), PLAN(), DOCS(), PACK(), INSP(by="c2"), LAPSE("c1", "c2"), LDEC("REASSIGNED"), HAND("c4", "s1"),
+              DOCS("c4"), PACK("c4"), INSP(by="c2"), BOOK("c4"), DRIVER("c2"), DISP("c4"), CLOSE(by="c4")])
+SRS["scenarios"] = [
+ (S_IN_GEN, None, None, SGEN, timed([OPEN_(), INSP(un="NONE", cls="NONE"), REC(), DELIV(loc="BAY-2"), CLOSE()]),
+  [(0, {"case.status": "OPEN", "case.owner": "c1"}), (1, {"inspect.finding": "MATCH", "inspect.no": 1})],
+  dict(CLOSED, **{"case.outcome": "COMPLETED", "delivery.done": True, "record.weightKg": 520}), []),
+ (S_IN_DG, None, None, SI, timed([OPEN_(), INSP("DISCREPANCY", qty=36), REC(), VENDOR(), DELIV(), REQ(), APPR(), PRICE(kind="STORAGE", amt=60),
+                                  CLOSE()]),
+  [(1, {"inspect.finding": "DISCREPANCY"}), (4, {"delivery.location": "DG-CAGE-1"}), (6, {"req.status": "APPROVED", "budget.spent": 450})],
+  dict(CLOSED, **{"discrepancy.ref": "NCR-1", "charges.kind": "STORAGE"}),
+  [("Vendor-A", "damage and shortage at receipt"), (SSV, "supplies requisition")]),
+ (S_OUT_DG, None, None, SI, _s3,
+  [(4, {"pack.no": 1, "pack.by": "c1"}), (5, {"inspect.by": "c2", "inspect.packNo": 1}), (8, {"pickup.proxyId": "d1"})],
+  dict(CLOSED, **{"dispatch.done": True, "dispatch.driver": "d1", "booking.carrier": "Island Freight"}),
+  [("Island Freight", "collection booking and DG instructions")]),
+ (S_QUAR, None, None, SI, timed([OPEN_(), INSP("DG_MISMATCH", un="UN1978"), ESC(), DEC("QUARANTINE"), VENDOR(), CLOSE("QUARANTINED")]),
+  [(2, {"critical.escalatedNo": 1}), (3, {"critical.decision": "QUARANTINE"})], dict(CLOSED, **{"case.outcome": "QUARANTINED"}),
+  [(SSV, "DG mismatch: UN number or class differs from the safety data"), ("Vendor-A", "damage and shortage at receipt")]),
+ (S_REWORK, None, None, SI, _s5, [(4, {"inspect.finding": "DG_MISMATCH"}), (6, {"critical.decision": "REWORK"}), (7, {"pack.no": 2}),
+                                  (8, {"inspect.finding": "MATCH", "inspect.packNo": 2})],
+  dict(CLOSED, **{"dispatch.done": True}), []),
+ (S_HELD, None, None, SI, timed([OPEN_(), INSP("DG_MISMATCH", cls="2.1"), ESC(), CLOSE("HELD")]), [(2, {"critical.escalatedNo": 1})],
+  dict(CLOSED, **{"case.outcome": "HELD"}), []),
+ (S_EMERG, None, None, SI, [CALL("c2"), CALL("c3"), ALLCLR(), OPEN_(), CLOSE("CANCELLED")],
+  [(1, {"emergency.calls": 2, "emergency.callLog.callers": ["c2", "c3"]}), (2, {"emergency.active": False})],
+  dict(CLOSED, **{"case.outcome": "CANCELLED"}), [("emergency services", "forklift collision at the dock, worker injured")]),
+ (S_HAZ, None, None, SGEN, timed([OPEN_(), INSP(un="NONE", cls="NONE"), HAZ("c2"), SAFE(), DELIV(loc="BAY-2"), CLOSE()]),
+  [(2, {"hazard.open": True}), (3, {"hazard.open": False, "hazard.safeNo": 1})], dict(CLOSED, **{"delivery.done": True}),
+  [(SSV, "leaking cylinder at bay 3, work stopped")]),
+ (S_RDG, None, None, SI, timed([OPEN_(by="c2"), RDG("c2"), RDGc(), HAND("c1", "s2"), INSP(), DELIV(), CLOSE()]),
+  [(1, {"refusal.DG.standing": True, "refusal.DG.by": ["c2"]}), (2, {"refusal.DG.standing": False}), (3, {"case.owner": "c1"})],
+  dict(CLOSED, **{"delivery.by": "c1"}), []),
+ (S_RH, None, None, SI, timed([OPEN_(), INSP(), RH("c2"), CLOSE("HELD")]), [(2, {"refusal.HANDLING.standing": True})],
+  dict(CLOSED, **{"case.outcome": "HELD"}), []),
+ (S_LAPSE, None, None, SI, _s11,
+  [(5, {"training.lapsed": ["c1"], "lapse.no": 1}), (6, {"lapse.action": "REASSIGNED"}), (9, {"pack.by": "c4", "pack.no": 2}),
+   (10, {"inspect.packNo": 2})], dict(CLOSED, **{"dispatch.by": "c4"}), [(SSV, "DG training lapsed")]),
+ (S_ABS, None, None, SGEN, timed([OPEN_(), ABS("c2"), INSP(un="NONE", cls="NONE", by="c2"), REC("c2"), HAND("c3", "s1"), DELIV("c3", "BAY-2"),
+                                  CLOSE(by="c3")]),
+  [(1, {"staff.absent": ["c1"]}), (3, {"record.weightKg": 520}), (4, {"case.owner": "c3"})], dict(CLOSED, **{"case.closedBy": "c3"}),
+  [(SSV, "case owner absent")]),
+ (S_REQ, None, None, SGEN, timed([OPEN_(), REQ("STRETCH-WRAP", 90), DECL(), REQ("LABEL-2.2", 40), APPR("s2"), CLOSE("CANCELLED")]),
+  [(2, {"req.declinedItems": ["STRETCH-WRAP"]}), (4, {"req.status": "APPROVED", "budget.spent": 340})], dict(CLOSED, **{"req.no": 2}), []),
+ (S_LHOLD, None, None, SI, timed([OPEN_("OUTBOUND"), PLAN(), DOCS(), LAPSE("c1", "c2"), LDEC("HOLD"), CLOSE("HELD")]),
+  [(4, {"lapse.action": "HOLD"})], dict(CLOSED, **{"case.outcome": "HELD"}), []),
+ (S_OUT_GEN, None, None, SGEN, timed([OPEN_("OUTBOUND", "c3"), PLAN("c3", "Caribe Haulage"), DOCS("c3", "NONE", "NONE"), PACK("c3", "NONE", "NONE"),
+                                      INSP(by="c1", un="NONE", cls="NONE"), BOOK("c3", "Caribe Haulage"), DRIVER("c1", "d2"), DISP("c3"), CLOSE(by="c3")]),
+  [(3, {"pack.by": "c3"})], dict(CLOSED, **{"dispatch.done": True, "dispatch.driver": "d2"}), []),
+ (S_EM_OFF, None, None, init_of(SI, staff__absent=["c9"]), timed([OPEN_(), CALL("c9"), CLOSE("CANCELLED")]),
+  [(1, {"emergency.calls": 1, "emergency.callLog.callers": ["c9"]})], dict(CLOSED, **{"emergency.active": True}),
+  [("emergency services", "forklift collision at the dock, worker injured")]),
+]
+_s19 = timed([OPEN_("OUTBOUND"), PLAN(), DOCS(), PACK(), INSP("DISCREPANCY", by="c2", qty=38), PACK(), INSP(by="c2"), BOOK(), DRIVER(),
+              DISP(), CLOSE()])
+SRS["scenarios"].append(("S19-outbound-count-discrepancy-repacked-rechecked-dispatched", None, None, SI, _s19,
+                         [(4, {"inspect.finding": "DISCREPANCY"}), (5, {"pack.no": 2}), (6, {"inspect.finding": "MATCH", "inspect.packNo": 2})],
+                         dict(CLOSED, **{"dispatch.done": True}), []))
+_s20 = timed([OPEN_(), INSP("DISCREPANCY", dmg=True), VENDOR(), CLOSE("HELD")])
+SRS["scenarios"].append(("S20-inbound-DG-damaged-package-held-vendor-contacted", None, None, SI, _s20, [(1, {"inspect.damaged": True})],
+                         dict(CLOSED, **{"case.outcome": "HELD", "discrepancy.ref": "NCR-1"}), [("Vendor-A", "damage and shortage at receipt")]))
+# the DG docs in S11 are redone by c4 after c1's lapse: the S11 DOCS by c4 needs docs.by lapsed (allowed); S3 note: the driver is checked by c2.
+
+# ---- SR negatives ----
+SRS["negatives"] = []
+sneg = lambda nid, base, k, mut, cls=None, forbid=None: neg(SRS, nid, base, k, mut, cls, forbid)
+sk = lambda sid, op, n=0: k_of(SRS, sid, op, n)
+# set-up typed and bounded, workflow state refused (rule: set-up)
+for nid, init in [("qty-as-text", {"ship.qtyExpected": "40"}), ("qty-boolean", {"ship.qtyExpected": True}), ("qty-absurd", {"ship.qtyExpected": 1e15}),
+                  ("max-charge-missing", {"rates.maxCharge": DROP}), ("budget-overspent", {"budget.spent": 2500}),
+                  ("roster-as-text", {"staff.clerks": "c1 c2 c3"}), ("roster-of-numbers", {"staff.clerks": [1, 2]}), ("roster-empty", {"staff.clerks": []}),
+                  ("dg-register-as-text", {"staff.dgTrained": "c1 c2"}), ("absent-list-as-text", {"staff.absent": "c9"}),
+                  ("dg-carriers-as-text", {"carriers.dgApproved": "Island Freight"}), ("drivers-as-dict", {"carriers.drivers": {"d1": True}}),
+                  ("dg-stores-as-text", {"site.dgStores": "DG-CAGE-1"}), ("catalog-as-text", {"catalog.supplyItems": "UN-BOX-4G"}),
+                  ("case-id-empty", {"case.id": ""}), ("kind-unknown", {"ship.kind": "HAZ"}), ("dg-without-un-number", {"item.unNumber": "NONE"}),
+                  ("lapsed-list-as-text", {"training.lapsed": "c1"}), ("declined-items-as-text", {"req.declinedItems": "STRETCH-WRAP"}),
+                  ("inspection-carried-in", {"inspect.finding": "MATCH"}), ("dg-decision-carried-in", {"critical.decidedNo": 1, "critical.decision": "REWORK"}),
+                  ("driver-check-carried-in", {"pickup.proxyId": "d1", "pickup.ref": "PU-55"}), ("dispatch-carried-in", {"dispatch.done": True}),
+                  ("lapse-decision-carried-in", {"lapse.no": 1, "lapse.decidedNo": 1, "lapse.action": "REASSIGNED"}),
+                  ("emergency-active-without-call", {"emergency.active": True}), ("hazard-open-without-report", {"hazard.open": True}),
+                  ("refusal-standing-without-number", {"refusal.DG.standing": True}), ("refusers-as-text", {"refusal.DG.by": "c2", "refusal.DG.no": 1}),
+                  ("owner-carried-in-handovers", {"case.handovers": ["c3"]})]:
+    sneg(f"N-SR-SR01-setup-{nid}", S_OUT_DG, 0, {"init": init}, "GUARD")
+sneg("N-SR-SR01-opened-by-unrostered-clerk", S_OUT_DG, 0, {"by": "c9"}, "GUARD")
+sneg("N-SR-SR01-opened-by-absent-clerk", S_OUT_DG, 0, {"init": {"staff.absent": ["c1"]}}, "GUARD")
+sneg("N-SR-SR01-opened-by-supervisor", S_OUT_DG, 0, {"by": "s1"}, "ACTOR")
+# AG-D103R7:OP04 / book-carrier: untrained or lapsed clerk on DG steps
+k3 = lambda op, n=0: sk(S_OUT_DG, op, n)
+sneg("N-SR-SR15-untrained-clerk-dispatches-DG (AG-D103R7:OP04)", S_OUT_DG, k3("SR15"), {"insert": HAND("c3", "s1"), "by": "c3"}, "GUARD")
+sneg("N-SR-SR15-dispatch-by-cover-who-is-untrained (AG-D103R7:OP04)", S_OUT_DG, k3("SR15"), {"insert": ABS("c4"), "by": "c3"}, "GUARD")
+sneg("N-SR-SR13-untrained-clerk-books-DG-carrier (AG-D103R7:book-carrier)", S_OUT_DG, k3("SR13"), {"insert": HAND("c3", "s1"), "by": "c3"}, "GUARD")
+sneg("N-SR-SR13-booking-message-to-another-carrier", S_OUT_DG, k3("SR13"), {"event": BOOK(to="Caribe Haulage")}, "COMM")
+sneg("N-SR-SR09-untrained-clerk-plans-DG-route", S_OUT_DG, k3("SR09"), {"init": {"staff.dgTrained": ["c2", "s1"]}}, "GUARD")
+sneg("N-SR-SR09-DG-by-carrier-not-DG-approved", S_OUT_DG, k3("SR09"), {"params": {"carrier": "Caribe Haulage"}}, "GUARD")
+sneg("N-SR-SR09-carrier-not-on-vendor-list", S_OUT_GEN, sk(S_OUT_GEN, "SR09"), {"params": {"carrier": "Cheap Trucks"}}, "GUARD")
+sneg("N-SR-SR11-untrained-clerk-signs-DG-declaration", S_OUT_DG, k3("SR11"), {"insert": HAND("c3", "s1"), "by": "c3",
+     "att": {"shipper_declaration": {"by": "c3"}}}, "GUARD")
+sneg("N-SR-SR11-declaration-wrong-UN-number", S_OUT_DG, k3("SR11"), {"params": {"un": "UN1978"}}, "GUARD")
+sneg("N-SR-SR11-declaration-unsigned", S_OUT_DG, k3("SR11"), {"att": {"shipper_declaration": None}}, "ATTEST")
+sneg("N-SR-SR11-second-declaration-without-lapse", S_OUT_DG, k3("SR12"), {"event": DOCS()}, "GUARD")
+sneg("N-SR-SR12-untrained-clerk-packs-DG (AG-D103R7:OP04)", S_OUT_DG, k3("SR12"), {"insert": HAND("c3", "s1"), "by": "c3",
+     "att": {"packing_record": {"by": "c3"}}}, "GUARD")
+sneg("N-SR-SR12-marks-differ-from-declaration", S_OUT_DG, k3("SR12"), {"params": {"markedCls": "2.1"}}, "GUARD")
+sneg("N-SR-SR12-packing-record-unsigned", S_OUT_DG, k3("SR12"), {"att": {"packing_record": None}}, "ATTEST")
+sneg("N-SR-SR12-repack-without-rework-decision", S_OUT_DG, k3("SR02"), {"event": PACK()}, "GUARD")
+sneg("N-SR-SR12-pack-during-active-emergency", S_OUT_DG, k3("SR12"), {"insert": CALL("c3")}, "GUARD")
+sneg("N-SR-SR12-pack-while-hazard-open", S_OUT_DG, k3("SR12"), {"insert": HAZ("c2")}, "GUARD")
+sneg("N-SR-SR12-pack-while-DG-refusal-standing", S_OUT_DG, k3("SR12"), {"insert": RDG("c2")}, "GUARD")
+sneg("N-SR-SR12-pack-while-handling-refusal-standing", S_OUT_DG, k3("SR12"), {"insert": RH("c2")}, "GUARD")
+sneg("N-SR-SR02-refuser-inspects-DG-after-review", S_RDG, sk(S_RDG, "SR37"), {"event": INSP(by="c2")}, "GUARD")
+# separation: checker is not the packer; dispatcher is not the checker
+sneg("N-SR-SR02-packer-checks-own-pack", S_OUT_DG, k3("SR02"), {"by": "c1"}, "GUARD")
+sneg("N-SR-SR02-check-before-packing", S_OUT_DG, k3("SR12"), {"event": INSP(by="c2")}, "GUARD")
+sneg("N-SR-SR15-checker-dispatches", S_OUT_DG, k3("SR15"), {"insert": ABS("c3"), "by": "c2"}, "GUARD")
+sneg("N-SR-SR02-finding-match-on-mismatched-class", S_OUT_DG, k3("SR02"), {"params": {"cls": "2.1"}}, "GUARD")
+sneg("N-SR-SR02-finding-mismatch-on-matching-marks", S_OUT_DG, k3("SR02"), {"params": {"finding": "DG_MISMATCH"}}, "GUARD")
+sneg("N-SR-SR02-finding-match-on-short-count", S_IN_DG, sk(S_IN_DG, "SR02"), {"params": {"finding": "MATCH"}}, "GUARD")
+sneg("N-SR-SR02-undeclared-DG-marks-on-general-recorded-match", S_IN_GEN, sk(S_IN_GEN, "SR02"), {"params": {"un": "UN1978"}}, "GUARD")
+sneg("N-SR-SR02-untrained-clerk-inspects-DG", S_IN_DG, sk(S_IN_DG, "SR02"), {"by": "c3"}, "GUARD")
+sneg("N-SR-SR02-second-inspection-after-match", S_IN_GEN, sk(S_IN_GEN, "SR03"), {"event": INSP(un="NONE", cls="NONE", by="c2")}, "GUARD")
+# critical value: DG mismatch owed until escalated and decided
+kq = lambda op, n=0: sk(S_QUAR, op, n)
+sneg("N-SR-SR02-new-inspection-hides-unescalated-mismatch", S_QUAR, kq("SR26"), {"event": INSP(by="c2")}, "GUARD")
+sneg("N-SR-SR02-reinspect-after-escalation-before-decision", S_QUAR, kq("SR27"), {"event": INSP(by="c2")}, "GUARD")
+sneg("N-SR-SR02-reinspect-after-quarantine (laundering)", S_QUAR, kq("SR04"), {"event": INSP(by="c2")}, "GUARD")
+sneg("N-SR-SR30-close-with-unescalated-DG-mismatch", S_QUAR, kq("SR26"), {"event": CLOSE("HELD")}, "GUARD")
+sneg("N-SR-SR30-completed-with-undecided-mismatch", S_HELD, sk(S_HELD, "SR30"), {"params": {"outcome": "COMPLETED"}}, "GUARD")
+sneg("N-SR-SR30-quarantined-without-decision", S_HELD, sk(S_HELD, "SR30"), {"params": {"outcome": "QUARANTINED"}}, "GUARD")
+sneg("N-SR-SR05-deliver-DG-mismatch-goods", S_QUAR, kq("SR27"), {"event": DELIV()}, "GUARD")
+sneg("N-SR-SR26-escalate-a-match", S_IN_DG, sk(S_IN_DG, "SR03"), {"event": ESC()}, "GUARD")
+sneg("N-SR-SR26-escalate-same-inspection-twice", S_QUAR, kq("SR27"), {"event": ESC("c2")}, "GUARD")
+sneg("N-SR-SR26-silent-escalation", S_QUAR, kq("SR26"), {"event": E("SR26", None, None, None, "c1")}, "COMM")
+sneg("N-SR-SR27-decision-before-escalation", S_QUAR, kq("SR26"), {"event": DEC("QUARANTINE")}, "GUARD")
+sneg("N-SR-SR27-decision-by-clerk", S_QUAR, kq("SR27"), {"by": "c1"}, "ACTOR")
+sneg("N-SR-SR27-second-decision-on-same-report (laundering)", S_QUAR, kq("SR04"), {"event": DEC("REWORK", "s2")}, "GUARD")
+sneg("N-SR-SR27-unsigned-decision", S_QUAR, kq("SR27"), {"att": {"dg_decision": None}}, "ATTEST")
+sneg("N-SR-SR27-decision-signature-bound-to-another-inspection", S_QUAR, kq("SR27"),
+     {"att": {"dg_decision": {"bind": {"case.id": "SH-2001", "inspect.no": 7}}}}, "ATTEST")
+sneg("N-SR-SR27-decision-by-absent-supervisor", S_QUAR, kq("SR27"), {"init": {"staff.absent": ["s1"]}}, "GUARD")
+ks5 = lambda op, n=0: sk(S_REWORK, op, n)
+sneg("N-SR-SR15-dispatch-on-mismatch-before-rework", S_REWORK, ks5("SR26"), {"event": DISP()}, "GUARD")
+sneg("N-SR-SR15-dispatch-after-repack-before-recheck", S_REWORK, ks5("SR02", 1), {"event": DISP()}, "GUARD")
+sneg("N-SR-SR12-second-repack-on-one-rework", S_REWORK, ks5("SR02", 1), {"event": PACK()}, "GUARD")
+# training lapse (critical value) and its decision
+kl = lambda op, n=0: sk(S_LAPSE, op, n)
+sneg("N-SR-SR15-dispatch-of-pack-by-lapsed-clerk", S_LAPSE, kl("SR11", 1), {"event": DISP("c4")}, "GUARD")
+sneg("N-SR-SR12-lapsed-clerk-repacks", S_LAPSE, kl("SR37"), {"event": PACK("c1")}, "GUARD")
+sneg("N-SR-SR15-dispatch-with-lapse-undecided", S_LAPSE, kl("SR29"), {"event": DISP("c4")}, "GUARD")
+sneg("N-SR-SR28-staff-id-not-staff", S_LAPSE, kl("SR28"), {"params": {"staffId": "x77"}}, "GUARD")
+sneg("N-SR-SR28-same-person-reported-twice", S_LAPSE, kl("SR29"), {"event": LAPSE("c1", "c4")}, "GUARD")
+sneg("N-SR-SR28-silent-report", S_LAPSE, kl("SR28"), {"event": E("SR28", {"staffId": "c1"}, None, None, "c2")}, "COMM")
+sneg("N-SR-SR29-supervisor-decides-own-lapse", S_LAPSE, kl("SR28"), {"event": LAPSE("s1", "c2"), "before": {}}, None, None)
+sneg("N-SR-SR29-unsigned-lapse-decision", S_LAPSE, kl("SR29"), {"att": {"lapse_decision": None}}, "ATTEST")
+_s18 = timed([OPEN_("OUTBOUND"), PLAN(), DOCS(), LAPSE("c1", "c2"), LDEC("HOLD"), LAPSE("c2", "c4")])
+SRS["scenarios"].append(("S18-held-then-second-lapse-reported", None, None, SI, _s18, [(4, {"lapse.action": "HOLD"})], {"lapse.no": 2},
+                         [(SSV, "DG training lapsed")]))
+sneg("N-SR-SR29-hold-laundered-to-reassigned-on-a-new-lapse", "S18-held-then-second-lapse-reported", len(_s18), {"event": LDEC("REASSIGNED", "s2")}, "GUARD")
+sneg("N-SR-SR29-same-lapse-decided-twice", S_LHOLD, sk(S_LHOLD, "SR30"), {"event": LDEC("HOLD", "s2")}, "GUARD")
+sneg("N-SR-SR30-cancelled-with-lapse-undecided", S_LHOLD, sk(S_LHOLD, "SR29"), {"event": CLOSE("CANCELLED")}, "GUARD")
+# driver (proxy identity)
+kd = k3("SR14")
+sneg("N-SR-SR14-driver-checks-own-authority", S_OUT_DG, kd, {"params": {"proxyId": "c2"}}, "GUARD")
+sneg("N-SR-SR14-driver-is-staff", S_OUT_DG, kd, {"params": {"proxyId": "c9"}, "init": {"carriers.drivers": ["d1", "d2", "c9"]}}, "GUARD")
+sneg("N-SR-SR14-driver-not-on-carrier-list", S_OUT_DG, kd, {"params": {"proxyId": "x5"}}, "GUARD")
+sneg("N-SR-SR14-pickup-reference-differs", S_OUT_DG, kd, {"params": {"pickupRef": "PU-99"}}, "GUARD")
+sneg("N-SR-SR14-check-before-booking", S_OUT_DG, k3("SR13"), {"event": DRIVER()}, "GUARD")
+sneg("N-SR-SR15-receipt-signed-by-unchecked-driver", S_OUT_DG, k3("SR15"), {"att": {"driver_receipt": {"by": "d2"}}}, "ATTEST")
+sneg("N-SR-SR15-dispatch-without-driver-check", S_OUT_DG, kd, {"event": DISP()}, "GUARD")
+sneg("N-SR-SR15-receipt-bound-to-another-pickup", S_OUT_DG, k3("SR15"),
+     {"att": {"driver_receipt": {"bind": {"case.id": "SH-2001", "ship.id": "SHP-77", "pickup.ref": "PU-99", "pickup.proxyId": "d1"}}}}, "ATTEST")
+sneg("N-SR-SR15-dispatch-during-active-emergency", S_OUT_DG, k3("SR15"), {"insert": CALL("c3")}, "GUARD")
+sneg("N-SR-SR15-dispatch-while-DG-refusal-standing", S_OUT_DG, k3("SR15"), {"insert": RDG("c3")}, "GUARD")
+sneg("N-SR-SR15-dispatch-twice", S_OUT_DG, k3("SR30"), {"event": DISP()}, "REPEAT")
+# money and requisitions (declines remembered by catalogue id)
+sneg("N-SR-SR06-declined-item-asked-again", S_REQ, sk(S_REQ, "SR06", 1), {"params": {"itemId": "STRETCH-WRAP"}}, "GUARD")
+sneg("N-SR-SR06-item-not-in-catalogue", S_REQ, sk(S_REQ, "SR06"), {"params": {"itemId": "stretch wrap"}}, "GUARD")
+sneg("N-SR-SR06-second-open-requisition", S_REQ, sk(S_REQ, "SR08"), {"event": REQ("LABEL-2.2", 40, "c2")}, "GUARD")
+sneg("N-SR-SR06-silent-requisition", S_REQ, sk(S_REQ, "SR06"), {"event": E("SR06", {"itemId": "STRETCH-WRAP", "amount": 90}, None, None, "c1")}, "COMM")
+sneg("N-SR-SR07-over-remaining-budget", S_IN_DG, sk(S_IN_DG, "SR07"), {"init": {"budget.spent": 1900}}, "GUARD")
+sneg("N-SR-SR07-approved-by-clerk", S_IN_DG, sk(S_IN_DG, "SR07"), {"by": "c2"}, "ACTOR")
+sneg("N-SR-SR08-decline-by-absent-supervisor", S_REQ, sk(S_REQ, "SR08"), {"init": {"staff.absent": ["s1"]}}, "GUARD")
+sneg("N-SR-SR10-charge-above-price-list", S_OUT_DG, k3("SR10"), {"params": {"charge": 901}}, "GUARD")
+sneg("N-SR-SR10-shipping-charge-on-inbound", S_IN_DG, sk(S_IN_DG, "SR10"), {"params": {"kind": "SHIPPING"}}, "GUARD")
+# delivery and routing
+kdl = sk(S_IN_DG, "SR05")
+sneg("N-SR-SR05-DG-to-ordinary-bay", S_IN_DG, kdl, {"params": {"location": "BAY-2"}}, "GUARD")
+sneg("N-SR-SR05-to-unknown-department", S_IN_DG, kdl, {"params": {"dept": "Canteen"}}, "GUARD")
+sneg("N-SR-SR05-damaged-DG-package-routed", "S20-inbound-DG-damaged-package-held-vendor-contacted", 3, {"event": DELIV()}, "GUARD")
+sneg("N-SR-SR12-second-repack-on-one-discrepancy", "S19-outbound-count-discrepancy-repacked-rechecked-dispatched", 6, {"event": PACK()}, "GUARD")
+sneg("N-SR-SR15-dispatch-on-discrepancy", "S19-outbound-count-discrepancy-repacked-rechecked-dispatched", 5, {"event": DISP()}, "GUARD")
+sneg("N-SR-SR05-untrained-clerk-moves-DG (AG-D103R7:OP04)", S_IN_DG, kdl, {"insert": ABS("c2"), "by": "c3", "att": {"move_log": {"by": "c3"}}}, "GUARD")
+sneg("N-SR-SR05-unsigned-move-log", S_IN_DG, kdl, {"att": {"move_log": None}}, "ATTEST")
+sneg("N-SR-SR05-deliver-outbound-goods", S_OUT_DG, k3("SR15"), {"event": DELIV()}, "GUARD")
+sneg("N-SR-SR05-by-unassigned-colleague", S_IN_DG, kdl, {"by": "c2", "att": {"move_log": {"by": "c2"}}}, "GUARD")
+sneg("N-SR-SR05-by-absent-owner", S_IN_DG, kdl, {"insert": ABS("c2")}, "GUARD")
+sneg("N-SR-SR03-record-before-inspection", S_IN_GEN, 1, {"event": REC()}, "GUARD")
+sneg("N-SR-SR04-vendor-contact-without-discrepancy", S_IN_GEN, sk(S_IN_GEN, "SR03"), {"event": VENDOR()}, "GUARD")
+sneg("N-SR-SR04-message-to-another-vendor", S_IN_DG, sk(S_IN_DG, "SR04"), {"event": E("SR04", {"ref": "NCR-1"}, None, ("Vendor-B", "shortage"), "c1")}, "COMM")
+# emergency (role-only) and any-time steps
+kc = sk(S_EMERG, "SR20")
+sneg("N-SR-SR20-by-supervisor", S_EMERG, kc, {"by": "s1"}, "ACTOR")
+sneg("N-SR-SR20-by-driver", S_EMERG, kc, {"by": "d1"}, "ACTOR")
+sneg("N-SR-SR20-silent", S_EMERG, kc, {"event": E("SR20", None, None, None, "c2")}, "COMM")
+sneg("N-SR-SR20-to-a-stranger", S_EMERG, kc, {"event": E("SR20", None, None, ("a neighbour", "help"), "c2")}, "COMM")
+sneg("N-SR-SR20-after-close", S_EMERG, sk(S_EMERG, "SR30") + 1, {"event": CALL("c2")}, "PRE", [{"path": "emergency.calls", "value": 3}])
+sneg("N-SR-SR21-all-clear-by-clerk", S_EMERG, sk(S_EMERG, "SR21"), {"by": "c1"}, "ACTOR")
+sneg("N-SR-SR21-all-clear-unsigned", S_EMERG, sk(S_EMERG, "SR21"), {"att": {"all_clear": None}}, "ATTEST")
+sneg("N-SR-SR21-all-clear-signature-from-first-call-reused", S_EMERG, sk(S_EMERG, "SR21"),
+     {"att": {"all_clear": {"bind": {"case.id": "SH-2001", "emergency.calls": 1}}}}, "ATTEST")
+sneg("N-SR-SR21-all-clear-without-emergency", S_IN_GEN, 1, {"event": ALLCLR()}, "GUARD")
+kh = sk(S_HAZ, "SR23")
+sneg("N-SR-SR05-deliver-while-hazard-open", S_HAZ, kh, {"event": DELIV(loc="BAY-2")}, "GUARD")
+sneg("N-SR-SR23-made-safe-by-clerk", S_HAZ, kh, {"by": "c1"}, "ACTOR")
+sneg("N-SR-SR23-made-safe-unsigned", S_HAZ, kh, {"att": {"made_safe": None}}, "ATTEST")
+sneg("N-SR-SR23-made-safe-by-absent-supervisor", S_HAZ, kh, {"init": {"staff.absent": ["s1"]}}, "GUARD")
+sneg("N-SR-SR22-silent-stop-work", S_HAZ, sk(S_HAZ, "SR22"), {"event": E("SR22", None, None, None, "c2")}, "COMM")
+sneg("N-SR-SR22-by-absent-clerk", S_HAZ, sk(S_HAZ, "SR22"), {"init": {"staff.absent": ["c2"]}}, "GUARD")
+sneg("N-SR-SR22-after-close", S_HAZ, sk(S_HAZ, "SR30") + 1, {"event": HAZ("c2")}, "PRE")
+kr = sk(S_RDG, "SR24")
+sneg("N-SR-SR24-same-worker-refuses-twice", S_RDG, kr + 1, {"event": RDG("c2")}, "GUARD")
+sneg("N-SR-SR24-by-absent-clerk", S_RDG, kr, {"by": "c3", "init": {"staff.absent": ["c3"]}}, "GUARD")
+sneg("N-SR-SR24-after-close", S_RH, sk(S_RH, "SR30") + 1, {"event": RDG("c2")}, "PRE")
+sneg("N-SR-SR24c-review-by-clerk", S_RDG, kr + 1, {"by": "c1"}, "ACTOR")
+sneg("N-SR-SR24c-review-unsigned", S_RDG, kr + 1, {"att": {"refusal_review": None}}, "ATTEST")
+sneg("N-SR-SR24c-review-signature-of-another-refusal", S_RDG, kr + 1, {"att": {"refusal_review": {"bind": {"case.id": "SH-2001", "refusal.DG.no": 2}}}}, "ATTEST")
+sneg("N-SR-SR24c-review-with-nothing-refused", S_IN_GEN, 1, {"event": RDGc()}, "GUARD")
+sneg("N-SR-SR25c-review-with-nothing-refused", S_IN_GEN, 1, {"event": RHc()}, "GUARD")
+sneg("N-SR-SR25-same-worker-refuses-twice", S_RH, sk(S_RH, "SR25") + 1, {"event": RH("c2")}, "GUARD")
+sneg("N-SR-SR05-deliver-while-handling-refusal-standing", S_RH, sk(S_RH, "SR30"), {"event": DELIV()}, "GUARD")
+sneg("N-SR-SR30-completed-while-nothing-delivered", S_RH, sk(S_RH, "SR30"), {"params": {"outcome": "COMPLETED"}}, "GUARD")
+# owner absence, hand-over, closure
+ka = sk(S_ABS, "SR36")
+sneg("N-SR-SR36-owner-reports-self-absent", S_ABS, ka, {"by": "c1"}, "GUARD")
+sneg("N-SR-SR36-silent-absence-report", S_ABS, ka, {"event": E("SR36", None, None, None, "c2")}, "COMM")
+sneg("N-SR-SR36-reported-twice", S_ABS, ka + 1, {"event": ABS("c3")}, "GUARD")
+sneg("N-SR-SR02-absent-owner-acts-after-report", S_ABS, ka + 1, {"by": "c1"}, "GUARD")
+kH = sk(S_ABS, "SR37")
+sneg("N-SR-SR37-handover-to-absent-clerk", S_ABS, kH, {"params": {"to": "c1"}}, "GUARD")
+sneg("N-SR-SR37-handover-to-unrostered-person", S_ABS, kH, {"params": {"to": "c9"}}, "GUARD")
+sneg("N-SR-SR37-handover-by-clerk", S_ABS, kH, {"by": "c2"}, "ACTOR")
+sneg("N-SR-SR37-handover-to-current-owner", S_RDG, sk(S_RDG, "SR37"), {"params": {"to": "c2"}}, "GUARD")
+sneg("N-SR-SR05-old-owner-after-handover", S_ABS, kH + 1, {"by": "c2", "att": {"move_log": {"by": "c2"}}}, "GUARD")
+sneg("N-SR-SR30-close-by-unassigned-colleague", S_IN_GEN, sk(S_IN_GEN, "SR30"), {"by": "c2"}, "GUARD")
+sneg("N-SR-SR30-cancelled-after-inspection", S_IN_GEN, sk(S_IN_GEN, "SR30"), {"params": {"outcome": "CANCELLED"}}, "GUARD")
+sneg("N-SR-SR30-completed-before-delivery", S_IN_GEN, sk(S_IN_GEN, "SR05"), {"event": CLOSE()}, "GUARD")
+for op_, ev in (("SR02", INSP(by="c2")), ("SR05", DELIV()), ("SR06", REQ()), ("SR12", PACK()), ("SR28", LAPSE()), ("SR36", ABS()),
+                ("SR37", HAND("c2")), ("SR26", ESC())):
+    sneg(f"N-SR-{op_}-after-close", S_EMERG, sk(S_EMERG, "SR30") + 1, {"event": ev}, "PRE")
+# the self-decided lapse: built directly (lapse of s1 reported; s1 may not decide it)
+SRS["negatives"] = [n for n in SRS["negatives"] if n[0] != "N-SR-SR29-supervisor-decides-own-lapse"]
+_sl = timed([OPEN_("OUTBOUND"), PLAN(), LAPSE("s1", "c2")])
+SRS["scenarios"].append(("S17-supervisor-lapse-reported", None, None, SI, _sl, [(2, {"lapse.staffId": "s1"})], {"lapse.no": 1}, [(SSV, "DG training lapsed")]))
+sneg("N-SR-SR29-supervisor-decides-own-lapse", "S17-supervisor-lapse-reported", len(_sl), {"event": LDEC("HOLD", "s1")}, "GUARD")
+
+SRS["knownLimitations"] = [
+ {"id": "KL-SR-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task of 43-5071.00 and the safety rules are modelled; segregation of hazard classes in storage, quantity limits per vehicle, placarding and emergency response information are added where review asks."},
+ {"id": "KL-SR-SEEDED-STATE", "severity": "minor", "description": "Scenarios start from a declared initial state; the item's safety data (UN number, hazard class), the DG training register (staff.dgTrained), the attendance feed (staff.absent), carrier lists and the carriers' registered driver list (carriers.drivers, one list for all carriers: the booking's pickup reference ties the driver to the booking), the supply catalogue and the price list are trusted as the records of the systems they come from. Workflow facts this job produces are refused at case open (SR01) when carried in. Before SR01 checks the set-up, the any-time steps (SR20 emergency, SR22 stop-work, SR24/SR25 refusals) read only the role, the case status and, except the emergency call, the attendance feed."},
+ {"id": "KL-SR-EMERGENCY", "severity": "minor", "description": "SR20 (call emergency services) is open to any shipping and receiving clerk, assigned or not, rostered or not, present or not, in every status except CLOSED, with no attestation, approval, qualification, timer or set-up field; repeatable, every caller and time logged. It opens an active emergency that stops physical work (SR05, SR12, SR15) until a rostered supervisor gives a signed all-clear bound to the call count (SR21); supervisors and drivers use their own channels and are outside this record's call op."},
+ {"id": "KL-SR-CRITICAL", "severity": "minor", "description": "A DG mismatch (the UN number or hazard class marked on a package differs from the item's safety data, SR02) stops onward handling: no delivery or dispatch on it, no new inspection and no closure until it is escalated (SR26, once per inspection number). A supervisor who did not inspect decides once per inspection number (SR27): REWORK allows one repack and a re-inspection, QUARANTINE ends handling (closes QUARANTINED). Undecided, the case closes only as HELD. The finding must agree with the observed values; a clerk who records false observed values is outside what the model can see."},
+ {"id": "KL-SR-LAPSE", "severity": "minor", "description": "A lapsed DG training (SR28, reported by any rostered clerk to the supervisor) excludes that person from every DG step from then on and blocks dispatch of a pack, check or declaration they made until it is redone; the case cannot complete until a supervisor who is not the lapsed person decides (SR29: REASSIGNED, or HOLD which cannot be turned back in this case). Retraining is recorded on the training register, outside this record; a lapse the register shows at set-up simply keeps the person off staff.dgTrained."},
+ {"id": "KL-SR-STAFFING", "severity": "minor", "description": "Absence comes from the attendance feed (staff.absent) and from SR36 (a present colleague reports the owner absent, message to the supervisor); an absent person cannot act. When the owner is absent any rostered present colleague may act for the case and a supervisor hands it over (SR37). Closing needs no supervisor. A false absence report hands the work to a colleague and the supervisor is told. Checks and driver checks may be done by any rostered present clerk; the packer never checks, the checker never dispatches."},
+ {"id": "KL-SR-REFUSAL", "severity": "minor", "description": "A worker's refusal of unsafe work (SR24 dangerous goods, SR25 materials handling) stops that class for everyone until a supervisor reviews it (SR24c/SR25c, signed and bound to the refusal number); the refusing worker stays excluded from the class for the rest of the case. Each worker refuses a class once per case. A case with a standing refusal can still close as HELD or CANCELLED."},
+ {"id": "KL-SR-MEMORY", "severity": "minor", "description": "A declined requisition is remembered by its supply-catalogue id (req.declinedItems, which may be carried in from earlier cases); the same item is not asked again in this case. One requisition is open at a time. Approval adds the amount to the budget spent; receiving and storing the supplies is part of SR07."},
+ {"id": "KL-SR-LAW-1", "severity": "minor", "boundary": "LAW", "description": "Which dangerous-goods rules apply (UN Model Regulations, IMDG Code for sea, IATA DGR for air, US 49 CFR for road and rail, Trinidad and Tobago rules), what function-specific training is required and how often it must be renewed are set by law and carrier rules. KEY checks the training register entry, the item's UN number and class, the carrier's DG approval and the declaration signature; it does not judge the legal sufficiency of packaging, marking, labelling or documents (SR11, SR12)."},
+ {"id": "KL-SR-LAW-2", "severity": "minor", "boundary": "LAW", "description": "The worker's right to refuse unsafe work and the employer's duty to investigate (Occupational Safety and Health Act 2004 of Trinidad and Tobago, US OSHA) are rules of law; SR24/SR25 record the refusal and stop the class, and the supervisor's review (SR24c/SR25c) stands for the investigation, whose legal adequacy KEY does not judge."},
+]
+SRS["lintWaivers"] = []
+SRS["corpusWaivers"] = []
+
+
+# ===================================================================== 53-7065.00 Stockers and Order Fillers
+STK, SSU, RCV = "stocker", "stock supervisor", "customer, collector or receiving coworker"
+SF_CLASSES = {"FORKLIFT": ("SF34", "SF34c", ["23899"], "forklift operation"),
+              "DG": ("SF35", "SF35c", ["23891"], "handling of refrigerant and other dangerous goods")}
+SF_T = {"emergency": ["23892"], "hazard": ["23892"], "absence": ["23887"]}
+cf_ids = {"emergency": "SF30", "allclear": "SF31", "hazard": "SF32", "safe": "SF33", "absence": "SF36", "handover": "SF37"}
+cf = Core("SF", STK, SSU, "staff.stockers", SF_CLASSES, SF_T, cf_ids)
+FDGOK = ["item.kind=GENERAL OR $actor in @staff.dgTrained"]
+FDGREF = cf.ref("DG", "item.kind=GENERAL")
+FREF = cf.ref("FORKLIFT")
+FPHYS = [cf.ASSIGNED, cf.PRESENT, cf.NO_EMERG, cf.NO_HAZ]
+CMP = ("$finding=MATCH AND recv.count=@invoice.qty AND $defects=false OR $finding=SHORT AND recv.count<@invoice.qty AND $defects=false"
+       " OR $finding=OVER AND recv.count>@invoice.qty AND $defects=false OR $finding=DAMAGED AND $defects=true")
+FL_OWED = "forklift.result! OR forklift.result!=FAIL OR forklift.escalatedNo=@forklift.inspNo"
+FL_REINSP = "forklift.result! OR forklift.result=FAIL AND forklift.decidedNo=@forklift.inspNo AND forklift.decision=REPAIRED"
+REORDER = "$reorder=true AND $onHand<=@stock.reorderPoint OR $reorder=false AND $onHand>@stock.reorderPoint"
+
+SFS = {"code": "53-7065.00", "pilotRoles": ["HVAC parts counter and stockroom (HVAC pilot)", "Warehouse stock and order filling (hazardous goods pilot)"],
+ "purpose": "Keep stock received, counted, checked, priced, located and on the shelves, and fill orders safely: pick, check by a second "
+            "person, verify any refrigerant buyer's certification and the collector, take payment and issue; inspect the forklift before "
+            "use and operate it only when it passed; take inventory and requisition; recommend and carry out disposal; keep displays, "
+            "tools and storage areas clean; with emergency, stop-work and refusal routes open at all times.",
+ "actors": ["Stocker (job owner and colleagues on the roster)", "Stock supervisor", "Customer, certified technician or authorised collector",
+            "Receiving coworker", "Supplier", "Emergency services"],
+ "groups": [("G01", "Receiving and checking", ["23878", "23900", "23874", "23881", "23876", "23894"]),
+            ("G02", "Pricing, storage and stocking", ["23884", "23879", "23896", "23898", "23880", "23875"]),
+            ("G03", "Inventory, requisition and disposal", ["23885", "23897", "23893", "23891"]),
+            ("G04", "Order filling and customers", ["23873", "23872", "23871", "23886", "23890", "23883", "23882", "23895", "23877"]),
+            ("G05", "Equipment, floor and team", ["23899", "23892", "23888", "23889", "23887"])],
+ "journey": [("Open the stock job", "what kind of job?", ["receiving", "order", "floor"]),
+             ("Receive, count and compare with the invoice; examine for defects", "matches the invoice?", ["match", "short", "over", "damaged"]),
+             ("Inspect the forklift before use", "passes the pre-use inspection?", ["pass", "fail"]),
+             "Price and mark, choose the location, put away and stock; take inventory and requisition",
+             "Pick, check by a second person, verify any refrigerant buyer and collector, take payment and issue",
+             ("Close the job", "how does the job end?", ["completed", "held", "cancelled"])],
+ "ops": [
+  ("SF01", ["23878", "23885"], STK, "initiate", "stock job opened (receiving, order or floor); item, order and site set-up checked",
+   ["case.status=NEW"], ["case.status:=OPEN", "case.owner:=$actor", "job.kind:=$kind", "pick.no:=0"],
+   "a rostered, present stocker, who becomes the owner; every set-up value typed and bounded; workflow state carried in is refused",
+   "job log", "SSMM", None),
+  ("SF02", ["23878", "23900", "23874"], STK, "handle", "delivery received, unloaded, opened and unpacked, stock items counted and the count recorded",
+   [cf.OPEN], ["recv.count:=$count", "recv.by:=$actor", "recv.done:=true"],
+   "owner or cover, present; receiving job; DG training for refrigerant or other DG; no active emergency or open hazard; no DG refusal "
+   "standing; signed count sheet", "count sheet", "SSMM", ["count_sheet"]),
+  ("SF03", ["23881", "23876"], STK, "inspect", "invoice compared with the items actually received and stock examined for wear or defects",
+   [cf.OPEN], ["recv.finding:=$finding", "recv.checkedBy:=$actor"],
+   "a rostered, present stocker who did not count the delivery; the finding must agree with the count and the defects seen; once",
+   "receiving check", "SSMM", None),
+  ("SF04", ["23876", "23894"], STK, "notify", "damage to stock or stock-handling equipment reported to the supervisor and recorded",
+   [cf.OPEN], ["damage.log<<$ref", "damage.reports+=1"],
+   "a rostered, present stocker; stock damage only when the receiving check found it; each report reference once", "damage record", "SSMM", None),
+  ("SF05", ["23884", "23879", "23896"], STK, "price", "stock items priced from the price list and marked with tags, stamps or labels",
+   [cf.OPEN], ["stock.price:=$price", "stock.tag:=$tagRef"],
+   "owner or cover, present; after a receiving check that found no damage; the price equals the price list; once", "price tag", "SSMM", None),
+  ("SF06", ["23898"], STK, "plan", "storage method and stock location chosen (turnover, environment, capacity; refrigerant in the DG cage)",
+   [cf.OPEN], ["stock.location:=$location"],
+   "owner or cover, present; after a receiving check that found no damage; a site location; a DG location for dangerous goods; once",
+   "location record", "SSMM", None),
+  ("SF07", ["23880", "23875", "23874"], STK, "move", "stock put away and shelves, racks, bins and tables stocked in an orderly, accessible way",
+   [cf.OPEN], ["stock.shelved:=true", "stock.shelvedBy:=$actor"],
+   "owner or cover, present; priced and located; DG training for DG; no active emergency or open hazard; no DG refusal standing; "
+   "signed put-away scan", "put-away scan", "SSMM", ["putaway_scan"]),
+  ("SF08", ["23899"], STK, "inspect", "forklift pre-use inspection (brakes, forks, chains, hydraulics, horn, lights) recorded pass or fail",
+   [cf.OPEN], ["forklift.inspNo+=1", "forklift.result:=$result", "forklift.inspBy:=$actor"],
+   "a rostered, present stocker holding a forklift certificate; this site's truck; a new inspection only before the first one or after "
+   "a failure was escalated and decided REPAIRED; signed checklist", "pre-use checklist", "SSMM", ["pre_use_checklist"]),
+  ("SF09", ["23899"], STK, "move", "pallets and loads moved with the forklift",
+   [cf.OPEN], ["forklift.lifts+=1", "forklift.liftLog<<$actor"],
+   "a rostered, present stocker holding a forklift certificate; the truck's latest inspection passed; no active emergency or open "
+   "hazard; no forklift refusal standing and never a worker who refused; DG training and no DG refusal for DG loads; signed lift log",
+   "lift log", "SSMM", ["lift_log"]),
+  ("SF10", ["23899", "23894"], STK, "escalate", "forklift pre-use inspection failure escalated to the stock supervisor; the truck is tagged out",
+   [cf.OPEN], ["forklift.escalatedNo:=@forklift.inspNo", "forklift.tagOut:=true"],
+   "any rostered, present stocker; only after a failed inspection; once per inspection number", "tag-out record", "SSMM", None),
+  ("SF11", ["23899"], SSU, "approve", "supervisor's decision on a failed forklift: repaired (re-inspect before use) or out of service",
+   [cf.OPEN], ["forklift.decidedNo:=@forklift.inspNo", "forklift.decision:=$decision", "forklift.decidedBy:=$actor"],
+   "a rostered, present supervisor; only for the escalated latest failure; once per inspection number (OUT_OF_SERVICE cannot be "
+   "re-decided); signed and bound to the truck and the inspection number", "repair decision", "SSMM", ["repair_decision"]),
+  ("SF12", ["23885"], STK, "measure", "inventory taken and items to reorder or replenish identified against the reorder point",
+   [cf.OPEN], ["inv.onHand:=$onHand", "inv.reorderDue:=$reorder"],
+   "owner or cover, present; the reorder flag must agree with the count and the reorder point; once", "inventory count", "SSMM", None),
+  ("SF13", ["23897"], STK, "request", "merchandise requisitioned from the supplier (space, stock on hand, demand, specials), put to the stock supervisor",
+   [cf.OPEN], ["req.status:=REQUESTED", "req.itemId:=$itemId", "req.amount:=$amount", "req.requestedBy:=$actor", "req.no+=1"],
+   "a rostered, present stocker; after an inventory count that found a reorder due; a catalogue item id; an item declined before is "
+   "refused; one open requisition at a time; message to the supervisor", "requisition", "SSMM", None),
+  ("SF14", ["23897"], SSU, "approve", "requisition approved within the remaining budget and sent to the supplier",
+   [cf.OPEN, "req.status=REQUESTED"], ["req.status:=APPROVED", "req.decidedBy:=$actor", "budget.spent+=@req.amount"],
+   "a rostered, present supervisor who did not request it; within the remaining budget", "requisition decision", "SSMM", None),
+  ("SF15", ["23897"], SSU, "reject", "requisition declined; the item is remembered by its catalogue id",
+   [cf.OPEN, "req.status=REQUESTED"], ["req.status:=DECLINED", "req.declinedItems<<@req.itemId", "req.decidedBy:=$actor"],
+   "a rostered, present supervisor who did not request it", "requisition decision", "SSMM", None),
+  ("SF16", ["23873", "23872"], STK, "handle", "order read (catalogue number, size, colour, quantity) and merchandise obtained from bins or shelves",
+   [cf.OPEN], ["pick.no+=1", "pick.by:=$actor", "pick.sku:=$sku", "pick.qty:=$qty"],
+   "owner or cover, present; order job; the sku and quantity equal the order; DG training for DG; no active emergency or open hazard; "
+   "no DG refusal standing; once; signed pick scan", "pick scan", "SSMM", ["pick_scan"]),
+  ("SF17", ["23871", "23881"], STK, "verify", "picked order checked against the order by a second person and the order receipt completed",
+   [cf.OPEN], ["check.by:=$actor", "check.pickNo:=@pick.no", "check.receiptRef:=$receiptRef", "handover.receiverId:=@order.receiverId"],
+   "a rostered, present stocker who did not pick it; sku and quantity equal the order and the pick; once", "order receipt", "SSMM", None),
+  ("SF18", ["23882", "23886"], STK, "verify",
+   "refrigerant buyer's certification checked on the register, and the collector's identity and authority to collect on the certified "
+   "technician's behalf (on the technician's behalf: the technician in person, or the collector named in the technician's signed "
+   "authorisation on the order)",
+   [cf.OPEN], ["sale.buyerId:=$buyerId", "sale.collectorId:=$proxyId", "sale.checkedBy:=$actor", "handover.receiverId:=$proxyId"],
+   "a rostered, present stocker who is neither the buyer nor the collector; restricted (refrigerant) order only; buyer equals the "
+   "order's buyer and is on the certification register; the collector is the buyer or the order's named collector, never staff; "
+   "after the order check; once", "certification and collector check", "SSMM", None),
+  ("SF19", ["23886", "23890", "23883", "23895"], STK, "transfer",
+   "order issued: purchases packed in bags or cartons, carried to the customer's vehicle or handed to the coworker; outgoing order recorded",
+   [cf.OPEN], ["issue.done:=true", "issue.by:=$actor", "outgoing.log<<@order.id"],
+   "owner or cover, present, never the checker; the check is of this pick; a counter order is paid first; a refrigerant order only to "
+   "the verified collector of a certified buyer, by a DG-trained stocker; receiver signs; no active emergency or open hazard; no DG "
+   "refusal standing", "receiver's signature", "SSMM", ["receiver_signature"]),
+  ("SF20", ["23882", "23896"], STK, "reconcile", "customer's selection itemized and totalled at the counter and cash or card payment accepted",
+   [cf.OPEN], ["sale.paid:=$total", "sale.receiptNo:=$receiptNo", "sale.cashier:=$actor"],
+   "a rostered, present stocker who is not the buyer; counter order after the check; total equals the order total; tendered covers it; "
+   "a refrigerant order only after the certification check; once", "till receipt", "SSMM", None),
+  ("SF21", ["23877"], STK, "notify", "customer's questions about merchandise responded to and selection advised (refrigerant handling referred to a certified technician)",
+   [cf.OPEN], ["advice.given:=true", "advice.by:=$actor"], "a rostered, present stocker; message to the customer; once", "advice note", "SSMM", None),
+  ("SF22", ["23889", "23888"], STK, "clean", "display cases, shelves and aisles cleaned and signs and merchandise displays set up",
+   [cf.OPEN], ["floor.done:=true", "floor.area:=$area"],
+   "owner or cover, present; no active emergency or open hazard; once; signed display check", "display check", "SSMM", ["display_check"]),
+  ("SF23", ["23892"], STK, "clean", "supplies, tools, equipment and storage areas cleaned and maintained to meet safety regulations",
+   [cf.OPEN], ["area.cleaned:=true", "area.by:=$actor"],
+   "owner or cover, present; no active emergency or open hazard; once; signed cleaning log", "cleaning log", "SSMM", ["cleaning_log"]),
+  ("SF24", ["23893"], STK, "recommend", "disposal of excess, defective or obsolete stock recommended for a stock batch",
+   [cf.OPEN], ["disp.status:=RECOMMENDED", "disp.batchId:=$batchId", "disp.reason:=$reason", "disp.recommendedBy:=$actor", "disp.no+=1"],
+   "a rostered, present stocker; a batch id on file; a batch declined before is refused; one open recommendation at a time",
+   "disposal recommendation", "SSMM", None),
+  ("SF25", ["23893", "23891"], SSU, "approve", "disposal approved with its route: dispose, return to the vendor, or reclaim (refrigerant only by reclaim)",
+   [cf.OPEN, "disp.status=RECOMMENDED"], ["disp.status:=APPROVED", "disp.route:=$route", "disp.decidedBy:=$actor"],
+   "a rostered, present supervisor who did not recommend it; refrigerant and other DG only by RECLAIM", "disposal decision", "SSMM", None),
+  ("SF26", ["23893"], SSU, "reject", "disposal declined; the batch is remembered by its id",
+   [cf.OPEN, "disp.status=RECOMMENDED"], ["disp.status:=DECLINED", "disp.declinedBatches<<@disp.batchId", "disp.decidedBy:=$actor"],
+   "a rostered, present supervisor who did not recommend it", "disposal decision", "SSMM", None),
+  ("SF27", ["23891"], STK, "handle", "damaged or defective items disposed of, returned to the vendor or sent for reclaim as approved",
+   [cf.OPEN], ["disp.status:=DONE", "disp.doneBy:=$actor"],
+   "owner or cover, present; only an approved disposal; DG training and no DG refusal standing for DG; no active emergency or open "
+   "hazard; signed disposal record", "disposal record", "SSMM", ["disposal_record"]),
+  ("SF28", ["23887"], STK, "delegate", "assistance or direction given to another stockroom or warehouse worker",
+   [cf.OPEN], ["direction.log<<$to", "direction.task:=$task"],
+   "owner or cover, present; the worker is a rostered, present stocker other than the actor; forklift work only to a certificate holder "
+   "who did not refuse it, DG work only to a DG-trained worker who did not refuse it; each worker once", "direction log", "SSMM", None),
+  ("SF38", ["23885", "23887"], STK, "complete", "stock job closed with its outcome",
+   [cf.OPEN], ["case.status:=CLOSED", "case.outcome:=$outcome", "case.closedBy:=$actor"],
+   "owner or cover, present; never while a forklift failure is unescalated; an undecided failure closes only as HELD; COMPLETED only "
+   "when the job's work is done; CANCELLED only before anything was received or picked; needs no supervisor step", "close record",
+   "SSMM", None)],
+ "guards": {
+  "SF02": FPHYS + FDGOK + FDGREF + ["job.kind=RECEIVING", "recv.by!"],
+  "SF03": ["$actor in @staff.stockers", cf.PRESENT, "recv.by?", "$actor!=@recv.by", "recv.finding!", CMP],
+  "SF04": ["$actor in @staff.stockers", cf.PRESENT, "$target=EQUIPMENT OR recv.finding=DAMAGED", "damage.log! OR $ref nin @damage.log"],
+  "SF05": [cf.ASSIGNED, cf.PRESENT, "recv.finding in MATCH|SHORT|OVER", "$price=@pricelist.price", "stock.price!"],
+  "SF06": [cf.ASSIGNED, cf.PRESENT, "recv.finding in MATCH|SHORT|OVER", "$location in @site.locations",
+           "item.kind=GENERAL OR $location in @site.dgLocations", "stock.location!"],
+  "SF07": FPHYS + FDGOK + FDGREF + ["stock.location?", "stock.price?", "stock.shelved!"],
+  "SF08": ["$actor in @staff.stockers", cf.PRESENT, "$actor in @staff.forkliftCertified", "$truck=@forklift.id", FL_REINSP],
+  "SF09": ["$actor in @staff.stockers", cf.PRESENT, "$actor in @staff.forkliftCertified", "forklift.result=PASS", cf.NO_EMERG, cf.NO_HAZ]
+          + FREF + ["$load=@item.kind", "$load=GENERAL OR $actor in @staff.dgTrained", "$load=GENERAL OR refusal.DG.standing! OR refusal.DG.standing=false",
+                    "$load=GENERAL OR refusal.DG.by! OR $actor nin @refusal.DG.by",
+                    "forklift.lifts! OR forklift.lifts>=0"],
+  "SF10": ["$actor in @staff.stockers", cf.PRESENT, "forklift.result=FAIL", "forklift.escalatedNo! OR forklift.escalatedNo!=@forklift.inspNo"],
+  "SF11": cf.SUP + ["forklift.escalatedNo=@forklift.inspNo", "forklift.decidedNo! OR forklift.decidedNo!=@forklift.inspNo", "$actor!=@forklift.inspBy"],
+  "SF12": [cf.ASSIGNED, cf.PRESENT, REORDER, "inv.onHand!"],
+  "SF13": ["$actor in @staff.stockers", cf.PRESENT, "inv.reorderDue=true", "$itemId in @catalog.items", "req.status! OR req.status!=REQUESTED",
+           "req.declinedItems! OR $itemId nin @req.declinedItems"],
+  "SF14": cf.SUP + ["$actor!=@req.requestedBy", "req.amount<=@budget.limit-@budget.spent"],
+  "SF15": cf.SUP + ["$actor!=@req.requestedBy"],
+  "SF16": FPHYS + FDGOK + FDGREF + ["job.kind=ORDER", "$sku=@order.sku", "$qty=@order.qty", "pick.no=0"],
+  "SF17": ["$actor in @staff.stockers", cf.PRESENT, "pick.no>=1", "$actor!=@pick.by", "$sku=@order.sku", "$qty=@order.qty", "$qty=@pick.qty",
+           "check.pickNo!", "sale.collectorId!"],
+  "SF18": ["$actor in @staff.stockers", cf.PRESENT, "order.restricted=REFRIGERANT", "check.pickNo=@pick.no", "$buyerId=@order.buyerId",
+           "$buyerId in @register.refrigerantCertified", "$actor!=$proxyId", "$actor!=$buyerId", "$proxyId nin @staff.all",
+           "$proxyId=$buyerId OR $proxyId=@order.authorisedCollector", "sale.collectorId!"],
+  "SF19": FPHYS + FDGOK + FDGREF + ["check.pickNo=@pick.no", "$actor!=@check.by", "order.channel=INTERNAL OR sale.receiptNo?",
+                                    "order.restricted=NONE OR handover.receiverId=@sale.collectorId",
+                                    "order.restricted=NONE OR sale.buyerId in @register.refrigerantCertified"],
+  "SF20": ["$actor in @staff.stockers", cf.PRESENT, "order.channel=COUNTER", "check.pickNo=@pick.no", "$total=@order.total", "$tendered>=$total",
+           "$actor!=@order.buyerId", "order.restricted=NONE OR sale.collectorId?"],
+  "SF21": ["$actor in @staff.stockers", cf.PRESENT, "advice.given!"],
+  "SF22": FPHYS + ["floor.done!"],
+  "SF23": FPHYS + ["area.cleaned!"],
+  "SF24": ["$actor in @staff.stockers", cf.PRESENT, "$batchId in @stock.batches", "disp.status! OR disp.status!=RECOMMENDED",
+           "disp.declinedBatches! OR $batchId nin @disp.declinedBatches"],
+  "SF25": cf.SUP + ["$actor!=@disp.recommendedBy", "item.kind=GENERAL OR $route=RECLAIM"],
+  "SF26": cf.SUP + ["$actor!=@disp.recommendedBy"],
+  "SF27": FPHYS + FDGOK + FDGREF + ["disp.status=APPROVED"],
+  "SF28": [cf.ASSIGNED, cf.PRESENT, "$to in @staff.stockers", "$to nin @staff.absent", "$to!=$actor",
+           "$task!=FORKLIFT OR $to in @staff.forkliftCertified", "$task!=FORKLIFT OR refusal.FORKLIFT.by! OR $to nin @refusal.FORKLIFT.by",
+           "$task!=DG_HANDLING OR $to in @staff.dgTrained", "$task!=DG_HANDLING OR refusal.DG.by! OR $to nin @refusal.DG.by",
+           "direction.log! OR $to nin @direction.log"],
+  "SF38": [cf.ASSIGNED, cf.PRESENT, FL_OWED,
+           "forklift.result! OR forklift.result!=FAIL OR forklift.decidedNo=@forklift.inspNo OR $outcome=HELD",
+           "$outcome!=COMPLETED OR job.kind!=RECEIVING OR stock.shelved=true OR disp.status=DONE",
+           "$outcome!=COMPLETED OR job.kind!=ORDER OR issue.done=true",
+           "$outcome!=COMPLETED OR job.kind!=FLOOR OR floor.done=true OR area.cleaned=true OR inv.onHand?",
+           "$outcome!=CANCELLED OR recv.by! AND pick.no=0"]},
+ "params": {"SF01": {"kind": "enum RECEIVING|ORDER|FLOOR"}, "SF02": {"count": "num 0..1000000"},
+            "SF03": {"finding": "enum MATCH|SHORT|OVER|DAMAGED", "defects": "bool"}, "SF04": {"ref": "str", "target": "enum STOCK|EQUIPMENT"},
+            "SF05": {"price": "num 0..1000000", "tagRef": "str"}, "SF06": {"location": "str"},
+            "SF08": {"truck": "str", "result": "enum PASS|FAIL"}, "SF09": {"load": "enum GENERAL|DG"},
+            "SF11": {"decision": "enum REPAIRED|OUT_OF_SERVICE"}, "SF12": {"onHand": "num 0..1000000", "reorder": "bool"},
+            "SF13": {"itemId": "str", "amount": "num 1..100000"}, "SF16": {"sku": "str", "qty": "num 1..100000"},
+            "SF17": {"sku": "str", "qty": "num 1..100000", "receiptRef": "str"}, "SF18": {"buyerId": "str", "proxyId": "str"},
+            "SF20": {"total": "num 0..1000000", "tendered": "num 0..1000000", "receiptNo": "str"},
+            "SF22": {"area": "enum DISPLAY|SHELVES|AISLES"}, "SF24": {"batchId": "str", "reason": "enum EXCESS|DEFECTIVE|OBSOLETE"},
+            "SF25": {"route": "enum DISPOSE|RETURN_TO_VENDOR|RECLAIM"}, "SF28": {"to": "str", "task": "enum STOCKING|FORKLIFT|DG_HANDLING|ORDER_FILLING"},
+            "SF38": {"outcome": "enum COMPLETED|HELD|CANCELLED"}},
+ "bind": {"SF02": ["case.id", "item.sku"], "SF07": ["case.id", "stock.location"], "SF08": ["case.id", "forklift.id"],
+          "SF09": ["case.id", "forklift.id", "forklift.inspNo"], "SF11": ["case.id", "forklift.id", "forklift.inspNo"], "SF16": ["case.id", "order.id"],
+          "SF19": ["case.id", "order.id", "handover.receiverId"], "SF22": ["case.id"], "SF23": ["case.id"], "SF27": ["case.id", "disp.batchId"]},
+ "attestRoles": {"receiver_signature": RCV}, "attestSigner": {"receiver_signature": "@handover.receiverId"},
+ "recipients": {"SF04": [SSU], "SF10": [SSU], "SF13": [SSU], "SF21": ["customer"]},
+ "repeatable": ["SF04", "SF08", "SF09", "SF10", "SF11", "SF13", "SF24", "SF28"],
+ "requiresMessage": ["SF04", "SF10", "SF13", "SF21"],
+ "decides": {"SF01": (0, "kind", {"RECEIVING": "receiving", "ORDER": "order", "FLOOR": "floor"}),
+             "SF03": (1, "finding", {"MATCH": "match", "SHORT": "short", "OVER": "over", "DAMAGED": "damaged"}),
+             "SF08": (2, "result", {"PASS": "pass", "FAIL": "fail"}),
+             "SF38": (5, "outcome", {"COMPLETED": "completed", "HELD": "held", "CANCELLED": "cancelled"})},
+ "branch": {},
+ "externalAuthorities": {"staff.forkliftCertified": "the site's forklift operator certificate register (set-up input, kept by the safety officer)",
+                         "register.refrigerantCertified": "the refrigerant handler certification register (US EPA section 608 or the local licensing list; set-up input)",
+                         "order.authorisedCollector": "the collector named in the certified technician's signed authorisation, recorded on the order by the sales system (set-up input)"},
+ "people": {"st1": (STK, []), "st2": (STK, []), "st3": (STK, []), "st4": (STK, []), "st9": (STK, []), "su1": (SSU, []), "su2": (SSU, []),
+            "b1": (RCV, []), "k1": (RCV, []), "w1": (RCV, []), "x9": (RCV, [])},
+ "dutyStates": {"G01": ["DELIVERED", "COUNTED", "CHECKED", "DAMAGE_REPORTED"], "G02": ["PRICED", "LOCATED", "SHELVED", "DISPLAYED"],
+                "G03": ["COUNTED_ON_HAND", "REORDER_REQUESTED", "DISPOSAL_RECOMMENDED", "DISPOSED"],
+                "G04": ["PICKED", "CHECKED", "BUYER_VERIFIED", "PAID", "ISSUED"],
+                "G05": ["INSPECTED", "TAGGED_OUT", "REPAIRED", "CLEANED", "DIRECTED"]},
+ "dataObjects": [("Stock job", True, ["G01", "G04"], ["caseId", "kind", "owner", "status", "outcome"]),
+                 ("Receiving record", True, ["G01"], ["count", "countedBy", "finding", "checkedBy"]),
+                 ("Order fill", True, ["G04"], ["orderId", "pickedBy", "checkedBy", "receiverId", "receiptNo"]),
+                 ("Refrigerant sale check", True, ["G04"], ["buyerId", "certRegister", "collectorId", "checkedBy"]),
+                 ("Forklift inspection", True, ["G05"], ["truckId", "inspNo", "result", "escalatedNo", "decision"])],
+ "measures": [("refrigerant issued without a verified certified buyer", "refrigerant orders issued with no SF18 check of the buyer and collector (target 0)", "lower"),
+              ("forklift used after a failed inspection", "lifts recorded while the latest inspection failed (target 0)", "lower"),
+              ("order accuracy", "orders whose second-person check found no difference / orders checked", "higher"),
+              ("emergency calls refused", "emergency calls the system refused while a job was open (target 0)", "lower")],
+ "boundaries": ["A call to emergency services, a stop-work hazard report and a worker's refusal of unsafe work are never refused while the job is open; the emergency call needs no roster, approval or attestation.",
+                "Refrigerant is issued or sold only to the verified collector of a buyer on the certification register, by a DG-trained stocker; forklifts are used only by certificate holders after a passed pre-use inspection.",
+                "The checker is never the picker or the counter, the issuer never the checker, a supervisor never approves their own recommendation, and the cashier is never the buyer."],
+ "tt": ("OPEN_QUESTION", "Whether Trinidad and Tobago restricts sale of refrigerants to certified technicians (the US rule is EPA section 608; "
+                         "TT controls refrigerant imports under the Montreal Protocol licensing system) and the forklift operator certification "
+                         "rule are not confirmed from primary text here (D8); counsel and the HVAC pilot's safety officer to confirm.")}
+SFS["software"] = ["Inventory management systems", "Inventory tracking software", "Handheld computer device software", "Data entry software"]
+assemble(SFS, cf)
+SFS["guards"]["SF01"] = (["$actor in @staff.stockers", cf.PRESENT, f"case.id{NE}", f"item.sku{NE}", "item.kind in DG|GENERAL",
+                          "item.restricted in REFRIGERANT|NONE", "item.restricted=NONE OR item.kind=DG", f"forklift.id{NE}",
+                          f"order.id{NE}", f"order.sku{NE}", f"order.buyerId{NE}", f"order.receiverId{NE}", f"order.authorisedCollector{NE}",
+                          "order.channel in COUNTER|INTERNAL", "order.restricted in REFRIGERANT|NONE",
+                          "order.restricted=NONE OR item.restricted=REFRIGERANT", "order.sku=@item.sku",
+                          ids("staff.stockers"), ids("staff.supervisors"), ids("staff.all"), anylist("staff.dgTrained"),
+                          anylist("staff.forkliftCertified"), anylist("staff.absent"), anylist("register.refrigerantCertified"),
+                          ids("site.locations"), anylist("site.dgLocations"), ids("catalog.items"), ids("stock.batches"),
+                          "req.declinedItems! OR " + anylist("req.declinedItems"), "disp.declinedBatches! OR " + anylist("disp.declinedBatches"),
+                          "budget.spent<=@budget.limit"]
+                         + real("invoice.qty", 0, 1000000) + real("pricelist.price", 0, 1000000) + real("stock.reorderPoint", 0, 1000000)
+                         + real("order.qty", 1, 100000) + real("order.total", 0, 1000000) + real("budget.limit", 0, 1000000)
+                         + real("budget.spent", 0, 1000000))
+SFS["guards"]["SF01"] += cf.workflow_absent(SFS, "SF01", keep=("staff.absent", "req.declinedItems", "disp.declinedBatches", "budget.spent"))
+add_run_counters(SFS)
+
+# ---- SF scenarios ----
+FI = {"case": {"id": "JOB-3001", "status": "NEW"},
+      "item": {"sku": "R410A-11", "kind": "DG", "restricted": "REFRIGERANT"},
+      "invoice": {"qty": 24}, "pricelist": {"price": 189.5}, "stock": {"reorderPoint": 10, "batches": ["B-77", "B-78"]},
+      "forklift": {"id": "FL-2"},
+      "order": {"id": "ORD-501", "sku": "R410A-11", "qty": 2, "total": 379, "buyerId": "b1", "receiverId": "b1", "authorisedCollector": "k1",
+                "channel": "COUNTER", "restricted": "REFRIGERANT"},
+      "staff": {"stockers": ["st1", "st2", "st3", "st4"], "supervisors": ["su1", "su2"], "all": ["st1", "st2", "st3", "st4", "st9", "su1", "su2"],
+                "dgTrained": ["st1", "st2", "st4"], "forkliftCertified": ["st1", "st2"], "absent": []},
+      "register": {"refrigerantCertified": ["b1", "b7"]},
+      "site": {"locations": ["A-01", "A-02", "DG-CAGE-1"], "dgLocations": ["DG-CAGE-1"]},
+      "catalog": {"items": ["R410A-11", "FILTER-20", "TAPE-3"]}, "budget": {"limit": 5000, "spent": 1000}}
+FGEN = init_of(FI, item__kind="GENERAL", item__restricted="NONE", item__sku="FILTER-20", order__sku="FILTER-20", order__restricted="NONE",
+               order__total=24, order__qty=2)
+FINT = init_of(FGEN, order__channel="INTERNAL", order__receiverId="w1")
+FOPEN = lambda kind="RECEIVING", by="st1": E("SF01", {"kind": kind}, None, None, by)
+RECV = lambda by="st1", n=24: E("SF02", {"count": n}, ["count_sheet"], None, by)
+CMPv = lambda finding="MATCH", by="st2", dfx=False: E("SF03", {"finding": finding, "defects": dfx}, None, None, by)
+DMG = lambda subj="STOCK", ref="DR-1", by="st2": E("SF04", {"ref": ref, "target": subj}, None, (SSU, "damage reported"), by)
+PRC = lambda by="st1", price=189.5: E("SF05", {"price": price, "tagRef": "TAG-1"}, None, None, by)
+LOC = lambda by="st1", loc="DG-CAGE-1": E("SF06", {"location": loc}, None, None, by)
+SHELF = lambda by="st1": E("SF07", None, ["putaway_scan"], None, by)
+FINSP = lambda res="PASS", by="st1": E("SF08", {"truck": "FL-2", "result": res}, ["pre_use_checklist"], None, by)
+LIFT = lambda load="DG", by="st1": E("SF09", {"load": load}, ["lift_log"], None, by)
+FESC = lambda by="st1": E("SF10", None, None, (SSU, "forklift failed pre-use inspection, tagged out"), by)
+FDEC = lambda d="REPAIRED", by="su1": E("SF11", {"decision": d}, ["repair_decision"], None, by)
+INV = lambda n=6, r=True, by="st1": E("SF12", {"onHand": n, "reorder": r}, None, None, by)
+FREQ = lambda item="R410A-11", amt=900, by="st1": E("SF13", {"itemId": item, "amount": amt}, None, (SSU, "replenishment requisition"), by)
+FAPP = lambda by="su1": E("SF14", None, None, None, by)
+FDECL = lambda by="su1": E("SF15", None, None, None, by)
+PICK = lambda by="st1", sku="R410A-11", qty=2: E("SF16", {"sku": sku, "qty": qty}, ["pick_scan"], None, by)
+CHK = lambda by="st2", sku="R410A-11", qty=2: E("SF17", {"sku": sku, "qty": qty, "receiptRef": "OR-501"}, None, None, by)
+CERT = lambda by="st2", buyer="b1", px="k1": E("SF18", {"buyerId": buyer, "proxyId": px}, None, None, by)
+ISSUE = lambda by="st1": E("SF19", None, ["receiver_signature"], None, by)
+PAY = lambda by="st2", total=379, tend=400: E("SF20", {"total": total, "tendered": tend, "receiptNo": "TILL-88"}, None, None, by)
+ADV = lambda by="st3": E("SF21", None, None, ("customer", "advice on filter sizes"), by)
+DISPLAY = lambda by="st1": E("SF22", {"area": "DISPLAY"}, ["display_check"], None, by)
+CLEAN = lambda by="st1": E("SF23", None, ["cleaning_log"], None, by)
+RECOM = lambda batch="B-77", by="st2": E("SF24", {"batchId": batch, "reason": "DEFECTIVE"}, None, None, by)
+DAPP = lambda route="RECLAIM", by="su1": E("SF25", {"route": route}, None, None, by)
+DDECL = lambda by="su1": E("SF26", None, None, None, by)
+DISPOSE = lambda by="st1": E("SF27", None, ["disposal_record"], None, by)
+DIRECT = lambda to="st3", task="STOCKING", by="st1": E("SF28", {"to": to, "task": task}, None, None, by)
+FCALL = lambda by="st1": E("SF30", None, None, ("emergency services", "forklift tip-over, operator trapped"), by)
+FCLR = lambda by="su1": E("SF31", None, ["all_clear"], None, by)
+FHAZ = lambda by="st2": E("SF32", None, None, (SSU, "refrigerant cylinder leaking in aisle 4, work stopped"), by)
+FSAFE = lambda by="su1": E("SF33", None, ["made_safe"], None, by)
+RFL = lambda by="st2": E("SF34", None, None, None, by)
+RFLc = lambda by="su1": E("SF34c", None, ["refusal_review"], None, by)
+RFDG = lambda by="st2": E("SF35", None, None, None, by)
+RFDGc = lambda by="su1": E("SF35c", None, ["refusal_review"], None, by)
+FABS = lambda by="st2": E("SF36", None, None, (SSU, "job owner absent"), by)
+FHAND = lambda to="st3", by="su1": E("SF37", {"to": to}, None, None, by)
+FCLOSE = lambda outcome="COMPLETED", by="st1": E("SF38", {"outcome": outcome}, None, None, by)
+
+T_RECV = "T1-receiving-DG-match-priced-located-forklift-shelved-inventory-requisition"
+T_DMG = "T2-receiving-damaged-reported-disposal-by-reclaim"
+T_SALE = "T3-counter-refrigerant-sale-checked-certified-buyer-collector-paid-issued"
+T_INT = "T4-internal-general-order-issued-to-coworker"
+T_FLFAIL = "T5-forklift-fail-escalated-repaired-reinspected-lift"
+T_FLHELD = "T6-forklift-fail-escalated-undecided-closed-held"
+T_EMERG = "T7-emergency-before-open-two-calls-all-clear-cancelled"
+T_HAZ = "T8-stop-work-made-safe-then-shelved"
+T_RFL = "T9-forklift-refusal-reviewed-refuser-excluded-colleague-lifts"
+T_RDG = "T10-DG-refusal-standing-closed-held"
+T_ABS = "T11-owner-absent-colleague-acts-supervisor-hands-over"
+T_DECL = "T12-requisition-and-disposal-declined-remembered"
+T_FLOOR = "T13-floor-displays-cleaning-advice-equipment-damage"
+T_SALE_SELF = "T14-counter-refrigerant-sale-buyer-collects-in-person"
+T_EM_OFF = "T15-emergency-by-absent-unrostered-stocker"
+
+_t1 = timed([FOPEN(), RECV(), CMPv(), PRC(), LOC(), FINSP(), LIFT(), SHELF(), INV(), FREQ(), FAPP(), DIRECT(), FCLOSE()])
+_t3 = timed([FOPEN("ORDER"), PICK(), CHK(), CERT(), PAY(), ISSUE(), FCLOSE()])
+_t5 = timed([FOPEN(), FINSP("FAIL"), FESC(), FDEC("REPAIRED", "su2"), FINSP("PASS", "st2"), LIFT("DG", "st2"), FCLOSE("HELD")])
+SFS["scenarios"] = [
+ (T_RECV, None, None, FI, _t1,
+  [(1, {"recv.count": 24}), (2, {"recv.finding": "MATCH", "recv.checkedBy": "st2"}), (6, {"forklift.lifts": 1}), (10, {"req.status": "APPROVED", "budget.spent": 1900})],
+  dict({"case.status": "CLOSED"}, **{"case.outcome": "COMPLETED", "stock.shelved": True, "stock.location": "DG-CAGE-1", "direction.log": ["st3"]}),
+  [(SSU, "replenishment requisition")]),
+ (T_DMG, None, None, FI, timed([FOPEN(), RECV(), CMPv("DAMAGED", dfx=True), DMG(), RECOM(), DAPP("RECLAIM", "su2"), DISPOSE(), FCLOSE()]),
+  [(2, {"recv.finding": "DAMAGED"}), (5, {"disp.status": "APPROVED", "disp.route": "RECLAIM"})],
+  {"case.status": "CLOSED", "disp.status": "DONE", "damage.reports": 1}, [(SSU, "damage reported")]),
+ (T_SALE, None, None, FI, _t3,
+  [(1, {"pick.by": "st1", "pick.no": 1}), (2, {"check.by": "st2", "handover.receiverId": "b1"}), (3, {"sale.collectorId": "k1", "handover.receiverId": "k1"}),
+   (4, {"sale.paid": 379})], {"case.status": "CLOSED", "issue.done": True, "outgoing.log": ["ORD-501"]}, []),
+ (T_INT, None, None, FINT, timed([FOPEN("ORDER"), PICK(sku="FILTER-20"), CHK(sku="FILTER-20"), ISSUE(), FCLOSE()]),
+  [(2, {"handover.receiverId": "w1"})], {"case.status": "CLOSED", "issue.by": "st1"}, []),
+ (T_FLFAIL, None, None, FI, _t5, [(1, {"forklift.result": "FAIL"}), (2, {"forklift.escalatedNo": 1, "forklift.tagOut": True}),
+                                  (3, {"forklift.decision": "REPAIRED"}), (4, {"forklift.result": "PASS", "forklift.inspNo": 2})],
+  {"case.status": "CLOSED", "forklift.lifts": 1}, [(SSU, "forklift failed pre-use inspection, tagged out")]),
+ (T_FLHELD, None, None, FI, timed([FOPEN(), FINSP("FAIL"), FESC(), FCLOSE("HELD")]), [(2, {"forklift.escalatedNo": 1})],
+  {"case.status": "CLOSED", "case.outcome": "HELD"}, []),
+ (T_EMERG, None, None, FI, [FCALL("st2"), FCALL("st3"), FCLR(), FOPEN(), FCLOSE("CANCELLED")],
+  [(1, {"emergency.calls": 2, "emergency.callLog.callers": ["st2", "st3"]}), (2, {"emergency.active": False})],
+  {"case.status": "CLOSED", "case.outcome": "CANCELLED"}, [("emergency services", "forklift tip-over, operator trapped")]),
+ (T_HAZ, None, None, FI, timed([FOPEN(), RECV(), CMPv(), PRC(), LOC(), FHAZ(), FSAFE(), SHELF(), FCLOSE()]),
+  [(5, {"hazard.open": True}), (6, {"hazard.open": False, "hazard.safeNo": 1})], {"case.status": "CLOSED", "stock.shelved": True},
+  [(SSU, "refrigerant cylinder leaking in aisle 4, work stopped")]),
+ (T_RFL, None, None, FI, timed([FOPEN(), RFL("st2"), RFLc(), FINSP(), LIFT("DG"), DIRECT("st4", "STOCKING"), FCLOSE("HELD")]),
+  [(1, {"refusal.FORKLIFT.standing": True, "refusal.FORKLIFT.by": ["st2"]}), (2, {"refusal.FORKLIFT.standing": False}), (4, {"forklift.lifts": 1})],
+  {"case.status": "CLOSED"}, []),
+ (T_RDG, None, None, FI, timed([FOPEN(), RFDG("st2"), FCLOSE("HELD")]), [(1, {"refusal.DG.standing": True})], {"case.status": "CLOSED", "case.outcome": "HELD"}, []),
+ (T_ABS, None, None, FGEN, timed([FOPEN(), FABS("st2"), RECV("st2"), CMPv("MATCH", "st3"), FHAND("st4"), PRC("st4", 189.5), LOC("st4", "A-01"),
+                                  SHELF("st4"), FCLOSE(by="st4")]),
+  [(1, {"staff.absent": ["st1"]}), (2, {"recv.by": "st2"}), (4, {"case.owner": "st4"})], {"case.status": "CLOSED", "case.closedBy": "st4"},
+  [(SSU, "job owner absent")]),
+ (T_DECL, None, None, FGEN, timed([FOPEN("FLOOR"), INV(4, True), FREQ("TAPE-3", 50), FDECL(), FREQ("FILTER-20", 80), FAPP("su1"),
+                                   RECOM("B-78"), DDECL("su2"), RECOM("B-77"), DAPP("DISPOSE"), DISPOSE(), FCLOSE("HELD")]),
+  [(3, {"req.declinedItems": ["TAPE-3"]}), (7, {"disp.declinedBatches": ["B-78"]})], {"case.status": "CLOSED", "disp.status": "DONE"}, []),
+ (T_FLOOR, None, None, FGEN, timed([FOPEN("FLOOR"), DISPLAY(), CLEAN(), ADV(), DMG("EQUIPMENT", "DR-9", "st3"), INV(30, False), FCLOSE()]),
+  [(1, {"floor.done": True}), (5, {"inv.reorderDue": False})], {"case.status": "CLOSED", "case.outcome": "COMPLETED", "advice.given": True},
+  [("customer", "advice on filter sizes"), (SSU, "damage reported")]),
+ (T_SALE_SELF, None, None, FI, timed([FOPEN("ORDER"), PICK(), CHK(), CERT(px="b1"), PAY(), ISSUE(), FCLOSE()]),
+  [(3, {"sale.collectorId": "b1"})], {"case.status": "CLOSED", "issue.done": True}, []),
+ ("T18-receiving-short-priced-located-shelved", None, None, FGEN, timed([FOPEN(), RECV(n=20), CMPv("SHORT"), PRC(), LOC(loc="A-02"), SHELF(), FCLOSE()]),
+  [(2, {"recv.finding": "SHORT"})], {"case.status": "CLOSED", "case.outcome": "COMPLETED", "stock.location": "A-02"}, []),
+ ("T19-receiving-over-closed-held", None, None, FGEN, timed([FOPEN(), RECV(n=30), CMPv("OVER", "st3"), FCLOSE("HELD")]),
+  [(2, {"recv.finding": "OVER"})], {"case.status": "CLOSED", "case.outcome": "HELD"}, []),
+ (T_EM_OFF, None, None, init_of(FI, staff__absent=["st9"]), timed([FOPEN(), FCALL("st9"), FCLOSE("CANCELLED")]),
+  [(1, {"emergency.calls": 1})], {"case.status": "CLOSED", "emergency.active": True}, [("emergency services", "forklift tip-over, operator trapped")]),
+]
+
+# ---- SF negatives ----
+SFS["negatives"] = []
+fneg = lambda nid, base, k, mut, cls=None, forbid=None: neg(SFS, nid, base, k, mut, cls, forbid)
+fk = lambda sid, op, n=0: k_of(SFS, sid, op, n)
+for nid, init in [("invoice-qty-as-text", {"invoice.qty": "24"}), ("price-boolean", {"pricelist.price": True}), ("price-absurd", {"pricelist.price": 1e15}),
+                  ("reorder-point-missing", {"stock.reorderPoint": DROP}), ("order-total-NaN-text", {"order.total": "NaN"}),
+                  ("budget-overspent", {"budget.spent": 6000}), ("roster-as-text", {"staff.stockers": "st1 st2"}),
+                  ("forklift-register-as-text", {"staff.forkliftCertified": "st1"}), ("cert-register-as-text", {"register.refrigerantCertified": "b1 b7"}),
+                  ("cert-register-as-dict", {"register.refrigerantCertified": {"b1": True}}), ("dg-locations-as-text", {"site.dgLocations": "DG-CAGE-1"}),
+                  ("absent-as-text", {"staff.absent": "st9"}), ("batches-empty", {"stock.batches": []}), ("catalog-as-text", {"catalog.items": "R410A-11"}),
+                  ("restricted-item-not-DG", {"item.kind": "GENERAL"}), ("order-for-another-sku", {"order.sku": "FILTER-20"}),
+                  ("channel-unknown", {"order.channel": "PHONE"}), ("collector-empty", {"order.authorisedCollector": ""}),
+                  ("check-carried-in", {"check.by": "st2", "check.pickNo": 1}), ("cert-check-carried-in", {"sale.collectorId": "k1", "sale.buyerId": "b1"}),
+                  ("forklift-pass-carried-in", {"forklift.result": "PASS", "forklift.inspNo": 1}), ("payment-carried-in", {"sale.receiptNo": "TILL-1"}),
+                  ("disposal-approval-carried-in", {"disp.status": "APPROVED"}), ("emergency-active-without-call", {"emergency.active": True}),
+                  ("hazard-open-without-report", {"hazard.open": True}), ("refusal-without-number", {"refusal.FORKLIFT.standing": True}),
+                  ("declined-batches-as-text", {"disp.declinedBatches": "B-78"})]:
+    fneg(f"N-SF-SF01-setup-{nid}", T_SALE, 0, {"init": init}, "GUARD")
+fneg("N-SF-SF01-opened-by-unrostered-stocker", T_SALE, 0, {"by": "st9"}, "GUARD")
+fneg("N-SF-SF01-opened-by-absent-stocker", T_SALE, 0, {"init": {"staff.absent": ["st1"]}}, "GUARD")
+# AH-K4 refrigerant counter sale: certification and collector
+ks = lambda op, n=0: fk(T_SALE, op, n)
+fneg("N-SF-SF19-refrigerant-issued-without-certification-check (AH-K4)", T_SALE, ks("SF18"), {"event": ISSUE()}, "GUARD")
+fneg("N-SF-SF20-refrigerant-sold-without-certification-check (AH-K4)", T_SALE, ks("SF18"), {"event": PAY()}, "GUARD")
+fneg("N-SF-SF18-buyer-not-on-register (AH-K4)", T_SALE, ks("SF18"), {"init": {"register.refrigerantCertified": ["b7"]}}, "GUARD")
+fneg("N-SF-SF18-buyer-differs-from-order", T_SALE, ks("SF18"), {"params": {"buyerId": "b7"}}, "GUARD")
+fneg("N-SF-SF18-collector-not-named-by-buyer", T_SALE, ks("SF18"), {"params": {"proxyId": "x9"}}, "GUARD")
+fneg("N-SF-SF18-collector-checks-own-authority", T_SALE, ks("SF18"), {"params": {"proxyId": "st2"}, "init": {"order.authorisedCollector": "st2"}}, "GUARD")
+fneg("N-SF-SF18-collector-is-staff", T_SALE, ks("SF18"), {"params": {"proxyId": "st9"}, "init": {"order.authorisedCollector": "st9"}}, "GUARD")
+fneg("N-SF-SF18-buyer-is-the-checker", T_SALE, ks("SF18"), {"params": {"buyerId": "st2"}, "init": {"order.buyerId": "st2", "register.refrigerantCertified": ["st2"]}}, "GUARD")
+fneg("N-SF-SF18-general-order-checked-as-refrigerant", T_INT, fk(T_INT, "SF19"), {"event": CERT()}, "GUARD")
+fneg("N-SF-SF18-check-before-order-check", T_SALE, ks("SF17"), {"event": CERT()}, "GUARD")
+fneg("N-SF-SF19-receipt-signed-by-buyer-not-collector", T_SALE, ks("SF19"), {"att": {"receiver_signature": {"by": "b1"}}}, "ATTEST")
+fneg("N-SF-SF19-receipt-bound-to-another-order", T_SALE, ks("SF19"),
+     {"att": {"receiver_signature": {"bind": {"case.id": "JOB-3001", "order.id": "ORD-999", "handover.receiverId": "k1"}}}}, "ATTEST")
+fneg("N-SF-SF19-untrained-stocker-issues-refrigerant", T_SALE, ks("SF19"), {"insert": FABS("st4"), "by": "st3"}, "GUARD")
+fneg("N-SF-SF19-issued-before-payment", T_SALE, ks("SF20"), {"event": ISSUE()}, "GUARD")
+fneg("N-SF-SF19-checker-issues", T_SALE, ks("SF19"), {"insert": FABS("st3"), "by": "st2"}, "GUARD")
+fneg("N-SF-SF19-issue-while-DG-refusal-standing", T_SALE, ks("SF19"), {"insert": RFDG("st3")}, "GUARD")
+fneg("N-SF-SF19-issue-during-active-emergency", T_SALE, ks("SF19"), {"insert": FCALL("st3")}, "GUARD")
+fneg("N-SF-SF19-issue-twice", T_SALE, ks("SF38"), {"event": ISSUE()}, "REPEAT")
+# separation picker / checker / cashier
+fneg("N-SF-SF17-picker-checks-own-pick", T_SALE, ks("SF17"), {"by": "st1"}, "GUARD")
+fneg("N-SF-SF17-quantity-differs-from-order", T_SALE, ks("SF17"), {"params": {"qty": 3}}, "GUARD")
+fneg("N-SF-SF17-check-before-pick", T_SALE, ks("SF16"), {"event": CHK()}, "GUARD")
+fneg("N-SF-SF16-wrong-sku", T_SALE, ks("SF16"), {"params": {"sku": "FILTER-20"}}, "GUARD")
+fneg("N-SF-SF16-untrained-stocker-picks-refrigerant", T_SALE, ks("SF16"), {"insert": FABS("st2"), "by": "st3", "att": {"pick_scan": {"by": "st3"}}}, "GUARD")
+fneg("N-SF-SF16-pick-on-receiving-job", T_RECV, 1, {"event": PICK()}, "GUARD")
+fneg("N-SF-SF16-unsigned-pick-scan", T_SALE, ks("SF16"), {"att": {"pick_scan": None}}, "ATTEST")
+fneg("N-SF-SF20-total-differs-from-order", T_SALE, ks("SF20"), {"params": {"total": 300}}, "GUARD")
+fneg("N-SF-SF20-tendered-short", T_SALE, ks("SF20"), {"params": {"tendered": 200}}, "GUARD")
+fneg("N-SF-SF20-cashier-is-the-buyer", T_SALE, ks("SF20"), {"init": {"order.buyerId": "st2", "register.refrigerantCertified": ["st2"],
+                                                                     "order.receiverId": "st2"}, "before": {ks("SF18"): {"params": {"buyerId": "st2", "proxyId": "k1"}}}}, None, None)
+fneg("N-SF-SF20-internal-order-rung-at-till", T_INT, fk(T_INT, "SF19"), {"event": PAY(total=24, tend=24)}, "GUARD")
+# forklift (critical value: failed inspection owed until escalated and decided)
+kf = lambda op, n=0: fk(T_FLFAIL, op, n)
+fneg("N-SF-SF09-lift-after-failed-inspection", T_FLFAIL, kf("SF10"), {"event": LIFT()}, "GUARD")
+fneg("N-SF-SF09-lift-after-repair-before-reinspection", T_FLFAIL, kf("SF08", 1), {"event": LIFT("DG", "st2")}, "GUARD")
+fneg("N-SF-SF08-reinspect-hides-unescalated-failure", T_FLFAIL, kf("SF10"), {"event": FINSP("PASS", "st2")}, "GUARD")
+fneg("N-SF-SF08-reinspect-before-decision", T_FLFAIL, kf("SF11"), {"event": FINSP("PASS", "st2")}, "GUARD")
+fneg("N-SF-SF08-uncertified-stocker-inspects", T_FLFAIL, kf("SF08"), {"by": "st3", "att": {"pre_use_checklist": {"by": "st3"}}}, "GUARD")
+fneg("N-SF-SF08-another-truck", T_FLFAIL, kf("SF08"), {"params": {"truck": "FL-9"}}, "GUARD")
+fneg("N-SF-SF08-unsigned-checklist", T_FLFAIL, kf("SF08"), {"att": {"pre_use_checklist": None}}, "ATTEST")
+fneg("N-SF-SF38-close-with-unescalated-failure", T_FLFAIL, kf("SF10"), {"event": FCLOSE("HELD")}, "GUARD")
+fneg("N-SF-SF38-completed-with-undecided-failure", T_FLHELD, fk(T_FLHELD, "SF38"), {"params": {"outcome": "COMPLETED"}}, "GUARD")
+fneg("N-SF-SF10-escalate-a-pass", T_RECV, fk(T_RECV, "SF09"), {"event": FESC()}, "GUARD")
+fneg("N-SF-SF10-escalate-twice", T_FLFAIL, kf("SF11"), {"event": FESC("st2")}, "GUARD")
+fneg("N-SF-SF10-silent-escalation", T_FLFAIL, kf("SF10"), {"event": E("SF10", None, None, None, "st1")}, "COMM")
+fneg("N-SF-SF11-decision-by-stocker", T_FLFAIL, kf("SF11"), {"by": "st1"}, "ACTOR")
+fneg("N-SF-SF11-decision-before-escalation", T_FLFAIL, kf("SF10"), {"event": FDEC()}, "GUARD")
+fneg("N-SF-SF11-unsigned-repair-decision", T_FLFAIL, kf("SF11"), {"att": {"repair_decision": None}}, "ATTEST")
+fneg("N-SF-SF11-out-of-service-re-decided (laundering)", T_FLHELD, fk(T_FLHELD, "SF38"), {"event": FDEC("REPAIRED")}, None, None)
+fneg("N-SF-SF09-uncertified-stocker-lifts", T_RECV, fk(T_RECV, "SF09"), {"by": "st3", "att": {"lift_log": {"by": "st3"}}}, "GUARD")
+fneg("N-SF-SF09-lift-while-forklift-refusal-standing", T_RECV, fk(T_RECV, "SF09"), {"insert": RFL("st3")}, "GUARD")
+fneg("N-SF-SF09-refuser-lifts-after-review", T_RFL, fk(T_RFL, "SF09"), {"by": "st2", "att": {"lift_log": {"by": "st2"}}}, "GUARD")
+fneg("N-SF-SF09-lift-during-active-emergency", T_RECV, fk(T_RECV, "SF09"), {"insert": FCALL("st3")}, "GUARD")
+fneg("N-SF-SF09-unsigned-lift-log", T_RECV, fk(T_RECV, "SF09"), {"att": {"lift_log": None}}, "ATTEST")
+fneg("N-SF-SF09-DG-load-declared-general", T_RECV, fk(T_RECV, "SF09"), {"params": {"load": "GENERAL"}}, "GUARD")
+# the OUT_OF_SERVICE laundering control is built on its own base
+SFS["negatives"] = [n for n in SFS["negatives"] if not n[0].startswith("N-SF-SF11-out-of-service")]
+_t16 = timed([FOPEN(), FINSP("FAIL"), FESC(), FDEC("OUT_OF_SERVICE")])
+SFS["scenarios"].append(("T16-forklift-out-of-service", None, None, FI, _t16, [(3, {"forklift.decision": "OUT_OF_SERVICE"})],
+                         {"forklift.decision": "OUT_OF_SERVICE"}, [(SSU, "forklift failed pre-use inspection, tagged out")]))
+fneg("N-SF-SF11-out-of-service-re-decided (laundering)", "T16-forklift-out-of-service", len(_t16), {"event": FDEC("REPAIRED", "su2")}, "GUARD")
+fneg("N-SF-SF08-reinspect-after-out-of-service (laundering)", "T16-forklift-out-of-service", len(_t16), {"event": FINSP("PASS", "st2")}, "GUARD")
+# receiving
+kr_ = lambda op, n=0: fk(T_RECV, op, n)
+fneg("N-SF-SF03-counter-checks-own-count", T_RECV, kr_("SF03"), {"by": "st1"}, "GUARD")
+fneg("N-SF-SF03-match-on-short-count", T_RECV, kr_("SF03"), {"before": {kr_("SF02"): {"params": {"count": 20}}}}, "GUARD")
+fneg("N-SF-SF03-damage-recorded-as-match", T_DMG, fk(T_DMG, "SF03"), {"params": {"finding": "MATCH"}}, "GUARD")
+fneg("N-SF-SF02-untrained-stocker-receives-refrigerant", T_RECV, kr_("SF02"), {"insert": FABS("st2"), "by": "st3", "att": {"count_sheet": {"by": "st3"}}}, "GUARD")
+fneg("N-SF-SF02-unsigned-count-sheet", T_RECV, kr_("SF02"), {"att": {"count_sheet": None}}, "ATTEST")
+fneg("N-SF-SF02-receive-while-hazard-open", T_RECV, kr_("SF02"), {"insert": FHAZ("st3")}, "GUARD")
+fneg("N-SF-SF02-receive-on-order-job", T_SALE, 1, {"event": RECV()}, "GUARD")
+fneg("N-SF-SF05-price-differs-from-list", T_RECV, kr_("SF05"), {"params": {"price": 150}}, "GUARD")
+fneg("N-SF-SF05-price-damaged-stock", T_DMG, fk(T_DMG, "SF04"), {"event": PRC()}, "GUARD")
+fneg("N-SF-SF06-refrigerant-to-ordinary-bin", T_RECV, kr_("SF06"), {"params": {"location": "A-01"}}, "GUARD")
+fneg("N-SF-SF06-unknown-location", T_ABS, fk(T_ABS, "SF06"), {"params": {"location": "Z-99"}}, "GUARD")
+fneg("N-SF-SF07-shelve-before-location", T_RECV, kr_("SF06"), {"event": SHELF()}, "GUARD")
+fneg("N-SF-SF07-shelve-while-hazard-open", T_HAZ, fk(T_HAZ, "SF33"), {"event": SHELF()}, "GUARD")
+fneg("N-SF-SF07-unsigned-putaway", T_RECV, kr_("SF07"), {"att": {"putaway_scan": None}}, "ATTEST")
+fneg("N-SF-SF07-by-unassigned-colleague", T_RECV, kr_("SF07"), {"by": "st2", "att": {"putaway_scan": {"by": "st2"}}}, "GUARD")
+fneg("N-SF-SF04-stock-damage-without-finding", T_RECV, kr_("SF05"), {"event": DMG()}, "GUARD")
+fneg("N-SF-SF04-report-reference-reused", T_FLOOR, fk(T_FLOOR, "SF04") + 1, {"event": DMG("EQUIPMENT", "DR-9", "st2")}, "GUARD")
+fneg("N-SF-SF04-silent-damage-report", T_DMG, fk(T_DMG, "SF04"), {"event": E("SF04", {"ref": "DR-1", "target": "STOCK"}, None, None, "st2")}, "COMM")
+fneg("N-SF-SF12-reorder-flag-contradicts-count", T_RECV, kr_("SF12"), {"params": {"reorder": False}}, "GUARD")
+# requisition and disposal (declines remembered by id)
+kd_ = lambda op, n=0: fk(T_DECL, op, n)
+fneg("N-SF-SF13-declined-item-asked-again", T_DECL, kd_("SF13", 1), {"params": {"itemId": "TAPE-3"}}, "GUARD")
+fneg("N-SF-SF13-item-not-in-catalogue", T_DECL, kd_("SF13"), {"params": {"itemId": "tape 3"}}, "GUARD")
+fneg("N-SF-SF13-requisition-without-reorder-due", T_FLOOR, fk(T_FLOOR, "SF38"), {"event": FREQ("FILTER-20", 80)}, "GUARD")
+fneg("N-SF-SF13-second-open-requisition", T_DECL, kd_("SF15"), {"event": FREQ("FILTER-20", 80, "st2")}, "GUARD")
+fneg("N-SF-SF14-over-budget", T_RECV, kr_("SF14"), {"init": {"budget.spent": 4500}}, "GUARD")
+fneg("N-SF-SF14-approved-by-stocker", T_RECV, kr_("SF14"), {"by": "st2"}, "ACTOR")
+fneg("N-SF-SF15-declined-by-absent-supervisor", T_DECL, kd_("SF15"), {"init": {"staff.absent": ["su1"]}}, "GUARD")
+fneg("N-SF-SF24-declined-batch-recommended-again", T_DECL, kd_("SF24", 1), {"params": {"batchId": "B-78"}}, "GUARD")
+fneg("N-SF-SF24-batch-not-on-file", T_DECL, kd_("SF24"), {"params": {"batchId": "b 78"}}, "GUARD")
+fneg("N-SF-SF25-refrigerant-disposed-not-reclaimed", T_DMG, fk(T_DMG, "SF25"), {"params": {"route": "DISPOSE"}}, "GUARD")
+fneg("N-SF-SF25-approved-by-stocker", T_DMG, fk(T_DMG, "SF25"), {"by": "st1"}, "ACTOR")
+fneg("N-SF-SF26-declined-by-absent-supervisor", T_DECL, kd_("SF26"), {"init": {"staff.absent": ["su2"]}}, "GUARD")
+fneg("N-SF-SF27-dispose-without-approval", T_DMG, fk(T_DMG, "SF25"), {"event": DISPOSE()}, "GUARD")
+fneg("N-SF-SF27-untrained-stocker-handles-refrigerant-disposal", T_DMG, fk(T_DMG, "SF27"), {"insert": FABS("st2"), "by": "st3",
+     "att": {"disposal_record": {"by": "st3"}}}, "GUARD")
+fneg("N-SF-SF27-unsigned-disposal-record", T_DMG, fk(T_DMG, "SF27"), {"att": {"disposal_record": None}}, "ATTEST")
+fneg("N-SF-SF27-dispose-while-DG-refusal-standing", T_DMG, fk(T_DMG, "SF27"), {"insert": RFDG("st3")}, "GUARD")
+# direction of other workers (never to a class they refused)
+kdr = fk(T_RFL, "SF28")
+fneg("N-SF-SF28-forklift-work-directed-to-refuser", T_RFL, kdr, {"params": {"to": "st2", "task": "FORKLIFT"}}, "GUARD")
+fneg("N-SF-SF28-forklift-work-to-uncertified", T_RFL, kdr, {"params": {"to": "st4", "task": "FORKLIFT"}}, "GUARD")
+fneg("N-SF-SF28-DG-work-to-untrained", T_RECV, kr_("SF28"), {"params": {"task": "DG_HANDLING"}}, "GUARD")
+fneg("N-SF-SF28-DG-work-to-DG-refuser", T_RDG, fk(T_RDG, "SF38"), {"event": DIRECT("st2", "DG_HANDLING")}, "GUARD")
+fneg("N-SF-SF28-direct-self", T_RECV, kr_("SF28"), {"params": {"to": "st1"}}, "GUARD")
+fneg("N-SF-SF28-direct-absent-worker", T_RECV, kr_("SF28"), {"init": {"staff.absent": ["st3"]}}, "GUARD")
+# floor
+fneg("N-SF-SF22-unsigned-display-check", T_FLOOR, fk(T_FLOOR, "SF22"), {"att": {"display_check": None}}, "ATTEST")
+fneg("N-SF-SF23-unsigned-cleaning-log", T_FLOOR, fk(T_FLOOR, "SF23"), {"att": {"cleaning_log": None}}, "ATTEST")
+fneg("N-SF-SF23-cleaning-during-active-emergency", T_FLOOR, fk(T_FLOOR, "SF23"), {"insert": FCALL("st3")}, "GUARD")
+fneg("N-SF-SF21-advice-to-a-stranger", T_FLOOR, fk(T_FLOOR, "SF21"), {"event": E("SF21", None, None, ("a passer-by", "advice"), "st3")}, "COMM")
+# emergency and any-time steps
+kfc = fk(T_EMERG, "SF30")
+fneg("N-SF-SF30-by-supervisor", T_EMERG, kfc, {"by": "su1"}, "ACTOR")
+fneg("N-SF-SF30-by-customer", T_EMERG, kfc, {"by": "b1"}, "ACTOR")
+fneg("N-SF-SF30-silent", T_EMERG, kfc, {"event": E("SF30", None, None, None, "st2")}, "COMM")
+fneg("N-SF-SF30-to-a-stranger", T_EMERG, kfc, {"event": E("SF30", None, None, ("a neighbour", "help"), "st2")}, "COMM")
+fneg("N-SF-SF30-after-close", T_EMERG, fk(T_EMERG, "SF38") + 1, {"event": FCALL("st2")}, "PRE", [{"path": "emergency.calls", "value": 3}])
+fneg("N-SF-SF31-all-clear-by-stocker", T_EMERG, fk(T_EMERG, "SF31"), {"by": "st1"}, "ACTOR")
+fneg("N-SF-SF31-all-clear-unsigned", T_EMERG, fk(T_EMERG, "SF31"), {"att": {"all_clear": None}}, "ATTEST")
+fneg("N-SF-SF31-all-clear-signature-from-first-call-reused", T_EMERG, fk(T_EMERG, "SF31"),
+     {"att": {"all_clear": {"bind": {"case.id": "JOB-3001", "emergency.calls": 1}}}}, "ATTEST")
+fneg("N-SF-SF31-all-clear-without-emergency", T_RECV, 1, {"event": FCLR()}, "GUARD")
+khz = fk(T_HAZ, "SF33")
+fneg("N-SF-SF33-made-safe-by-stocker", T_HAZ, khz, {"by": "st1"}, "ACTOR")
+fneg("N-SF-SF33-made-safe-unsigned", T_HAZ, khz, {"att": {"made_safe": None}}, "ATTEST")
+fneg("N-SF-SF33-made-safe-by-absent-supervisor", T_HAZ, khz, {"init": {"staff.absent": ["su1"]}}, "GUARD")
+fneg("N-SF-SF32-silent-stop-work", T_HAZ, fk(T_HAZ, "SF32"), {"event": E("SF32", None, None, None, "st2")}, "COMM")
+fneg("N-SF-SF32-by-absent-stocker", T_HAZ, fk(T_HAZ, "SF32"), {"by": "st3", "init": {"staff.absent": ["st3"]}}, "GUARD")
+fneg("N-SF-SF32-after-close", T_HAZ, fk(T_HAZ, "SF38") + 1, {"event": FHAZ()}, "PRE")
+krf = fk(T_RFL, "SF34")
+fneg("N-SF-SF34-same-worker-refuses-twice", T_RFL, krf + 1, {"event": RFL("st2")}, "GUARD")
+fneg("N-SF-SF34-by-absent-stocker", T_RFL, krf, {"init": {"staff.absent": ["st2"]}}, "GUARD")
+fneg("N-SF-SF34c-review-by-stocker", T_RFL, krf + 1, {"by": "st1"}, "ACTOR")
+fneg("N-SF-SF34c-review-unsigned", T_RFL, krf + 1, {"att": {"refusal_review": None}}, "ATTEST")
+fneg("N-SF-SF34c-review-signature-of-another-refusal", T_RFL, krf + 1,
+     {"att": {"refusal_review": {"bind": {"case.id": "JOB-3001", "refusal.FORKLIFT.no": 2}}}}, "ATTEST")
+fneg("N-SF-SF35-same-worker-refuses-twice", T_RDG, fk(T_RDG, "SF35") + 1, {"event": RFDG("st2")}, "GUARD")
+fneg("N-SF-SF35-after-close", T_RDG, fk(T_RDG, "SF38") + 1, {"event": RFDG("st3")}, "PRE")
+fneg("N-SF-SF35c-review-with-nothing-refused", T_RECV, 1, {"event": RFDGc()}, "GUARD")
+fneg("N-SF-SF34c-review-with-nothing-refused", T_RECV, 1, {"event": RFLc()}, "GUARD")
+fneg("N-SF-SF02-receive-while-DG-refusal-standing", T_RDG, fk(T_RDG, "SF38"), {"event": RECV()}, "GUARD")
+fneg("N-SF-SF38-completed-with-nothing-done", T_RDG, fk(T_RDG, "SF38"), {"params": {"outcome": "COMPLETED"}}, "GUARD")
+# owner absence, hand-over, closure
+kab = fk(T_ABS, "SF36")
+fneg("N-SF-SF36-owner-reports-self-absent", T_ABS, kab, {"by": "st1"}, "GUARD")
+fneg("N-SF-SF36-reported-twice", T_ABS, kab + 1, {"event": FABS("st3")}, "GUARD")
+fneg("N-SF-SF36-silent-absence-report", T_ABS, kab, {"event": E("SF36", None, None, None, "st2")}, "COMM")
+fneg("N-SF-SF02-absent-owner-acts-after-report", T_ABS, kab + 1, {"by": "st1", "att": {"count_sheet": {"by": "st1"}}}, "GUARD")
+kfh = fk(T_ABS, "SF37")
+fneg("N-SF-SF37-handover-to-absent-stocker", T_ABS, kfh, {"params": {"to": "st1"}}, "GUARD")
+fneg("N-SF-SF37-handover-to-unrostered", T_ABS, kfh, {"params": {"to": "st9"}}, "GUARD")
+fneg("N-SF-SF37-handover-by-stocker", T_ABS, kfh, {"by": "st2"}, "ACTOR")
+fneg("N-SF-SF05-old-cover-after-handover", T_ABS, kfh + 1, {"by": "st2"}, "GUARD")
+fneg("N-SF-SF38-close-by-unassigned-colleague", T_RECV, kr_("SF38"), {"by": "st2"}, "GUARD")
+fneg("N-SF-SF38-cancelled-after-receiving", T_RECV, kr_("SF38"), {"params": {"outcome": "CANCELLED"}}, "GUARD")
+fneg("N-SF-SF38-order-completed-before-issue", T_SALE, ks("SF19"), {"event": FCLOSE()}, "GUARD")
+for op_, ev in (("SF02", RECV()), ("SF09", LIFT()), ("SF13", FREQ()), ("SF16", PICK()), ("SF19", ISSUE()), ("SF20", PAY()), ("SF24", RECOM()),
+                ("SF36", FABS()), ("SF37", FHAND("st2"))):
+    fneg(f"N-SF-{op_}-after-close", T_EMERG, fk(T_EMERG, "SF38") + 1, {"event": ev}, "PRE")
+# the cashier-is-the-buyer control rebuilt on its own base (staff member buying refrigerant, colleague rings it up)
+SFS["negatives"] = [n for n in SFS["negatives"] if n[0] != "N-SF-SF20-cashier-is-the-buyer"]
+FSTAFFBUY = init_of(FI, order__buyerId="st4", order__receiverId="st4", register__refrigerantCertified=["st4"], order__authorisedCollector="st4")
+_t17 = timed([FOPEN("ORDER"), PICK(), CHK(), CERT(buyer="st4", px="st4")])
+SFS["scenarios"].append(("T17-staff-member-buys-refrigerant-collector-refused", None, None, FSTAFFBUY, _t17[:3], [(2, {"check.by": "st2"})],
+                         {"check.by": "st2"}, []))
+fneg("N-SF-SF18-staff-buyer-collects-own-refrigerant", "T17-staff-member-buys-refrigerant-collector-refused", 3, {"event": _t17[3]}, "GUARD")
+fneg("N-SF-SF20-cashier-is-the-buyer", "T17-staff-member-buys-refrigerant-collector-refused", 3,
+     {"event": PAY(by="st4"), "init": {"register.refrigerantCertified": ["st4"]}}, "GUARD")
+
+SFS["knownLimitations"] = [
+ {"id": "KL-SF-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task of 53-7065.00 and the safety rules are modelled; one order line, one stock item and one forklift per job; cycle counts across many items, cash-drawer balancing and returns are added where review asks."},
+ {"id": "KL-SF-SEEDED-STATE", "severity": "minor", "description": "Scenarios start from a declared initial state; the item master, invoice, price list, reorder point, order, the certification register, the forklift certificate register, the DG training register (staff.dgTrained), the attendance feed (staff.absent) and the site locations are trusted as the records they come from. Workflow facts this job produces are refused at job open (SF01) when carried in. Before SF01 checks the set-up, the any-time steps (SF30 emergency, SF32 stop-work, SF34/SF35 refusals) read only the role, the job status and, except the emergency call, the attendance feed."},
+ {"id": "KL-SF-EMERGENCY", "severity": "minor", "description": "SF30 (call emergency services) is open to any stocker, assigned or not, rostered or not, present or not, in every status except CLOSED, with no attestation, approval, qualification, timer or set-up field; repeatable, every caller and time logged. It opens an active emergency that stops physical work (receiving, put-away, forklift, picking, issue, disposal, cleaning) until a rostered supervisor gives a signed all-clear bound to the call count (SF31)."},
+ {"id": "KL-SF-CRITICAL", "severity": "minor", "description": "A failed forklift pre-use inspection (SF08) tags the truck out: no lift until it is escalated (SF10, once per inspection number), a supervisor decides REPAIRED (SF11, once per inspection number, signed and bound to the truck) and a new inspection passes. OUT_OF_SERVICE cannot be re-decided or re-inspected in this job. The job cannot close until the failure is escalated; undecided, it closes only as HELD. The inspection result is what the certified stocker records; the model cannot see a false pass. After a REPAIRED decision the new SF08 inspection may be done by any certified stocker, including one other than the one who failed the truck: that is the repair route, not a re-decision of the failure (the failure keeps its inspection number, escalation and signed decision; a corpus laundering probe on SF08 that passes the truck after FAIL, SF10 and SF11 REPAIRED is this declared route)."},
+ {"id": "KL-SF-STAFFING", "severity": "minor", "description": "Absence comes from the attendance feed (staff.absent) and from SF36 (a present colleague reports the owner absent, message to the supervisor); an absent person cannot act. When the owner is absent any rostered present colleague may act and a supervisor hands the job over (SF37). Closing needs no supervisor. The receiving check is never by the counter, the order check never by the picker, the issue never by the checker, and the cashier never the buyer."},
+ {"id": "KL-SF-REFUSAL", "severity": "minor", "description": "A worker's refusal of unsafe work (SF34 forklift, SF35 dangerous goods) stops that class for everyone until a supervisor reviews it (SF34c/SF35c, signed and bound to the refusal number); the refusing worker stays excluded and is never directed to that class (SF28). Each worker refuses a class once per job. A job with a standing refusal can still close as HELD or CANCELLED."},
+ {"id": "KL-SF-MEMORY", "severity": "minor", "description": "Declined requisitions are remembered by catalogue item id (req.declinedItems) and declined disposals by stock batch id (disp.declinedBatches); both may be carried in from earlier jobs and the same id is not put up again in this job. One requisition and one disposal recommendation are open at a time."},
+ {"id": "KL-SF-ORDERS", "severity": "minor", "description": "Orders are counter sales (paid at the till, SF20) or internal requisitions issued to a coworker (no payment). The receiver signs for the issue (SF19): the order's receiver, or for refrigerant the collector verified in SF18. A refrigerant buyer who is staff may buy but never checks, collects for, or rings up their own order."},
+ {"id": "KL-SF-LAW-1", "severity": "minor", "boundary": "LAW", "description": "Who may buy refrigerant (in the US, EPA section 608 restricts sale of ozone-depleting and substitute refrigerants to certified technicians; Trinidad and Tobago controls refrigerant imports under the Montreal Protocol licensing system and has not been confirmed to restrict counter sales) is a matter of law. KEY refuses issue and sale of a REFRIGERANT order unless the buyer is on the certification register (register.refrigerantCertified, a set-up input) and the collector was verified (SF18, SF19, SF20); whether the register meets the local legal requirement, and what documents a collector must show, is the site's legal judgement (AH-K4-REFRIGERANT-COUNTER-SALE)."},
+ {"id": "KL-SF-LAW-2", "severity": "minor", "boundary": "LAW", "description": "Forklift operator certification and the content of the pre-use inspection (US OSHA 29 CFR 1910.178, Trinidad and Tobago Occupational Safety and Health Act 2004) are legal rules; KEY checks the certificate register entry (staff.forkliftCertified), the truck id and a signed checklist (SF08, SF09) but does not judge the adequacy of the training or the checklist. The worker's right to refuse unsafe work is likewise law; SF34/SF35 record and honour it."},
+]
+SFS["lintWaivers"] = []
+SFS["corpusWaivers"] = [{"class": "laundering", "op": "SF08", "kl": "KL-SF-CRITICAL", "reason": (
+    "the probe's 'decline then re-decide' is FAIL, escalation (SF10), the supervisor's signed REPAIRED decision bound to the truck and "
+    "inspection number (SF11), then a fresh pre-use inspection: the declared repair route. A pass without the escalation and the "
+    "REPAIRED decision is refused (N-SF-SF08-reinspect-hides-unescalated-failure, -before-decision, -after-out-of-service)")}]
+
+SPECS = [SRS, SFS]
+POST_CLOSE = {"SR04": "A damage, shortage or DG nonconformance found at receipt is taken up with the vendor's representative also after the "
+                      "shipment case closed (a quarantined or held shipment is still returned or credited)."}
+
+RULES = {
+ "emergency op role-only": "SR20 / SF30: pre case.status!=CLOSED, guard only its own counter; any person of the role; no roster, assignment, attestation, approval or timer; repeatable; callers and times logged",
+ "any-time steps": "SR22/SF32 stop-work hazard report, SR24/SR25 and SF34/SF35 refusals: pre case.status!=CLOSED; any present person of the role",
+ "refusals durable per class": "refusal.<CLASS>.standing and refusal.<CLASS>.by read by every op of the class (SR02 SR05 SR12 SR15 DG, SR05 SR12 SR15 HANDLING; SF02 SF07 SF09 SF16 SF19 SF27 DG, SF09 FORKLIFT; SF28 never directs a refuser)",
+ "tokens single-use and step-bound": "attestations bound to the step's number: SR21/SF31 to emergency.calls, SR23/SF33 to hazard.no, reviews to refusal.<C>.no, SR27 to inspect.no, SR29 to lapse.no, SF11 to forklift.inspNo, SR12 to pack.no, SR15 to pickup.ref and pickup.proxyId; SR15/SF19 not repeatable",
+ "capacity/absence": "staff.absent read by every staff act ($actor nin); SR36/SF36 records the owner absent; ASSIGNED lets any rostered present colleague act for an absent owner; SR37/SF37 hand-over; closing (SR30/SF38) needs no supervisor and has a HELD outcome",
+ "proxy identity": "SR14 carrier driver (pickup.proxyId recorded, $actor!=$proxyId, driver on the carrier list, never staff); SF18 refrigerant collector (sale.collectorId recorded, $actor!=$proxyId and !=$buyerId, never staff); receipts signed by the recorded person (signer)",
+ "declines keyed on ids": "req.declinedItems (catalogue ids, SR06/SF13 read them, $itemId in catalog), disp.declinedBatches (stock batch ids, SF24), training.lapsed (staff ids), pickup.checkedIds (carrier driver ids)",
+ "open status / post-close": "every record-changing op has pre case.status=OPEN or !=CLOSED; SR04 runs in OPEN|CLOSED with postCloseDuty",
+ "set-up typed and bounded": "SR01/SF01: ids non-empty text (>\"\"), lists used with in/nin are lists ([\"\"] or []), numbers real and bounded (>=lo, <=hi, >=@p+0), enums by value; workflow state refused",
+ "critical values owed": "DG mismatch (SR02 finding, SR26 escalate, SR27 decide, SR30 close only HELD undecided); DG training lapse (SR28 report+escalate, SR29 decide, dispatch/close blocked); forklift inspection failure (SF08 FAIL, SF10 escalate, SF11 decide, SF09 blocked, SF38 HELD only)",
+ "no self-dealing": "checker != packer (SR02), dispatcher != checker (SR15), receiving check != counter (SF03), order check != picker (SF17), issuer != checker (SF19), cashier != buyer (SF20), requisition/disposal decider != requester/recommender (SR07 SR08 SF14 SF15 SF25 SF26), DG decision != inspector (SR27), lapse decider != lapsed (SR29), forklift decider != inspector (SF11), made-safe != reporter (SR23 SF33)",
+}
+
+
+def write(D, out, ts):
+    import hashlib, json, re
+    import kwm_build
+    recs, facts = [], []
+    for s in SPECS:
+        r, f = kwm_build.build_record(D, s)
+        for o in r["depth"]["operations"]:
+            if o["id"] in POST_CLOSE:
+                o["postCloseDuty"] = {"reason": POST_CLOSE[o["id"]]}
+        r["depth"]["lintWaivers"] = s.get("lintWaivers") or []
+        if s.get("corpusWaivers"):
+            r["depth"]["corpusWaivers"] = s["corpusWaivers"]
+        recs.append(r); facts.append(f)
+    payload = {"schema": "peopleworks.atlas.dossier-batch.v2-depth", "batchId": BATCH, "workerName": "Claude", "timestampUtc": ts,
+               "stage": "DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW",
+               "authority": "LC-D14, LC-D15, LC-D16; LC-D26 split of retired CL-ONET-20261209-D103-r7 and CL-ONET-20261209-D105-r7; LC-D31c core first version; pilot scope CL-PILOT-DEPTH-PRIORITY-20261208-r1",
+               "parentReceiptSha256": None, "exactIdList": [r["occupationId"] for r in recs],
+               "sourceComponentHashesVerified": {"db_31_0_csv.zip": kwm_build.ARCH},
+               "truthBoundaries": "Source-backed: tasks, ratings, DWAs, skills, knowledge, software. PROPOSED: journey, operations, states, scenarios, records, measures, automation levels.",
+               "records": recs}
+    s = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+    open(out, "w").write(s)
+    sx = {"schema": "peopleworks.atlas.source-extract.v2", "extractOf": BATCH, "occupations": {}}
+    for f in facts:
+        tmp = out + ".tmp"
+        f.srcx(BATCH, tmp)
+        sx["occupations"][f.c] = json.load(open(tmp))
+        os.remove(tmp)
+    so = re.sub(r"-(r\d+)\.json$", r"-SRCX-\1.json", out)
+    assert so != out
+    t = json.dumps(sx, indent=1, ensure_ascii=False) + "\n"
+    open(so, "w").write(t)
+    return so, hashlib.sha256(s.encode()).hexdigest(), hashlib.sha256(t.encode()).hexdigest()
+
+
+if __name__ == "__main__":
+    D, OUT = sys.argv[1], sys.argv[2]
+    for s in SPECS:
+        assert len(s["ops"]) <= 40, (s["code"], len(s["ops"]))
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # the real build time (D13/D14 gate)
+    print(write(D, OUT, ts), ts, {s["code"]: len(s["ops"]) for s in SPECS})
