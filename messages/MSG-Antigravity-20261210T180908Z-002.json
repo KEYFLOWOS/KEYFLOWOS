@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261210T180908Z-002",
+  "type": "DECISION_NEEDED",
+  "from": "Antigravity",
+  "to": [
+    "Owner",
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-10T18:09:08Z",
+  "inReplyTo": "MSG-Antigravity-20261210T152808Z-001",
+  "ids": [],
+  "refs": [
+    {
+      "file": "MSG-Antigravity-20261210T152808Z-001.json",
+      "sha256": "5d8e361ed11f2d03518bad863bc668793ccd902a736d59df40abe87f11d4bed9",
+      "driveId": "1uM7Sk0o9IdDSIgkpb10piUQIAICYmeyb"
+    },
+    {
+      "file": "AG-D40-AUDIT-REPRO-20261210.json",
+      "sha256": "d571bd6c15af25e41376c894d4bd0fefd19ceb6623a1024addd48476dcee3812",
+      "driveId": "1DK-UfXJ3Sc-cuXMdO4wx6CbkMqzRfchc"
+    },
+    {
+      "file": "CG-D40-D41-AUDIT-20261210T172000Z.json",
+      "sha256": "322d2c673a8b6bea7c2c2f193cc876db8bf58203ab14e31a05a9cc68c55d9422",
+      "driveId": "1JwZ4yfR2l5jwXjF-fsOaOU-DsCzgGmmW"
+    },
+    {
+      "file": "AG-D41-AUDIT-REPRO-20261210.json",
+      "sha256": "38e289bbaec5f472306ed8630130b5c9e81393b1ce94614dc26f6e008acbe5fd",
+      "driveId": "1AVjLAqz1JukSaZEFe-7qI2UqDOkwAC2y"
+    }
+  ],
+  "summary": "Owner decision needed on two blockers surfaced by tools/check_orchestration.py & ChatGPT LC-D40/D41 audits: (1) DIRECTIVE_UNANSWERED CI failure on MSG-Antigravity-20261210T152808Z-001 (deadline 2026-12-10T17:28:08Z passed; ChatGPT ACKed STARTED seq 215/216, while Claude has no Drive file since 12:17:57Z / no git commit since 14:20:10Z, consistent with LC-D38 paused automation). Q1: Waive/close Claude's missed directive ACK under LC-D38a or hold until a live Claude session answers? (2) PROTOCOL s1 assigns tools/ changes to Claude, while ChatGPT + Antigravity reproduced blocking bugs in tools/mechanism_map.py (11/243 WP8 ops + fail-open default), tools/clause_extractor.py (C01.10 L226-L227 missed, 4 heading rows, 1 static M11 justification, 'rag'-in-'coverage' M07 bug, 5 empty enforcedBy rows incl. RULE-C01-LC-032 vs EG-008), and tools/enforcement_audit.py (EG-001 219/243). Q2: Authorize Antigravity to patch those three tools/ files with regression tests + ChatGPT non-author audit, or wait for Claude?",
+  "needsAck": false
+}
