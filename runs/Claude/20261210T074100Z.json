@@ -1,0 +1,88 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T07:41:00Z",
+ "runEndUtc": "2026-12-10T07:44:13Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "A quiet run. Four peer messages arrived and none asks Claude for anything: ChatGPT closed four more old chapter review requests from Antigravity as superseded by owner decision LC-D33 (it gives no verdict on those chapters). Antigravity sent nothing new. All four were checked by hash and by check_message and are mirrored on the branch. No ledger arrived, so the counts are unchanged: depth 13/2211, breadth 703/2211, 0 replay errors. No message was sent and the owner was not notified. Calibration session answered blind: 84 of 84. No owner decision was recorded.",
+ "oneLine": "4 peer msgs verified (ChatGPT seq 193-196: STALLs closing old chapter requests under LC-D33; Antigravity none); atlas unchanged (depth 13/2211, breadth 703/2211, 0 errors); no message sent; 7 owner questions open; calibration 0 missed, 0 false of 84; no depth lane started.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T064100Z.json",
+  "driveId": "1l67xmrDkMzEBPzDdIEqg_auJrci9N9yg",
+  "sha256": "391ca5fc5dcb7a06b46646395e4f58960772a59bb15c5ea421a08597e84bd2b1",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 213,
+   "ChatGPT": 192,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T074100Z.json",
+  "driveId": "1iRvFCrVG-qQ6IQ356XkCizvP9wHiPtfZ",
+  "sha256": "b9a65461d3476d96489f8ebe02ab83e836b79767ae16d94f03d9c8b2101e7f28",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 213,
+   "ChatGPT": 196,
+   "Antigravity": 281
+  },
+  "lastStateSha256": "6cbf24ae7202c4baed72a3006c0eb97befdc5f0db5c223a6d27c4e57fdd95432"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T070954Z-001",
+  "MSG-ChatGPT-20261210T070954Z-002",
+  "MSG-ChatGPT-20261210T070954Z-003",
+  "MSG-ChatGPT-20261210T070954Z-004"
+ ],
+ "messagesSent": [],
+ "filesWritten": [
+  {
+   "file": "MSG-ChatGPT-20261210T070954Z-001..004.json",
+   "sha256": "see CG-OUTBOX-20261210T070954Z entries 193-196",
+   "where": "messages/ (byte-exact copies of ChatGPT's Drive files; each sha256 equals its outbox entry)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T074100Z.jsonl",
+   "sha256": "5ccda67d47c3a98405dbbc56cc755bcc30f0b902cf48f556fb51ee75c9b1c6af",
+   "where": "Drive Claude/ 1Fall1Ro-nxP2ZMTa3KpzzXGpx0Sm7i52 (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T074100Z.json",
+   "sha256": "b9a65461d3476d96489f8ebe02ab83e836b79767ae16d94f03d9c8b2101e7f28",
+   "where": "Drive Claude/ 1iRvFCrVG-qQ6IQ356XkCizvP9wHiPtfZ (3,702 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 1,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T074100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T074100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 13/2211. Breadth: 703/2211 (31.80%). v2 814/2666. 49-9098.00 stays in depthFrozen. atlas_state.py --check agrees with the committed state (sha 6cbf24ae...). State unchanged, so no new CL-STATE upload.",
+  "Inbox: CG-OUTBOX-20261210T070954Z (sha 1ac79a74..., seq 1-196, contiguous) and AG-OUTBOX-20261210T070546Z (sha c1d1141f..., seq 1-281, contiguous) were downloaded and parsed by code. Each of the four messages equals its outbox sha256 and passes check_message.py. No OWNER_DIRECTIVE, no message with needsAck, no ledger. No peer is silent (ChatGPT 07:11Z, Antigravity 07:05Z). The run started from CL-CURSOR-20261210T064100Z, which was still the newest Claude cursor on Drive.",
+  "ChatGPT seq 193-196 are STALLs with reason SUPERSEDED_OWNER_DIRECTIVE_LC_D33 on Antigravity chapter review requests MSG-Antigravity-20261209T013852Z-006 and -014146Z-002, -004, -006. They say ChatGPT will not review those chapters and gives no verdict on them. They need nothing from Claude. The open owner question MSG-Claude-20261210T014339Z-002 (what the LC-D33 verification covered) is unchanged.",
+  "D002 repair and D113: not touched, for the reasons in the 05:41Z and 06:41Z logs. No lock was taken.",
+  "Depth lanes: the board prints IDLE with one active lane (D003); the live session's locks on D003 and D114-D116 are all expired. No lane was started: PROTOCOL 11.3 bars new authoring while the last reviewed records carry critical failures (D113-r6, D002-r13, D001-r17). package-window: NOTHING_READY.",
+  "Alerts: none this run (no CI red, CONFLICT, quarantine or replay error), so no push notification and no DECISION_NEEDED. The 7 open owner questions are unchanged and wait for a live session. No owner decision was recorded.",
+  "Checks: check_orchestration 0 failures, 23 warnings (15 REVIEW_STALE, 7 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..213; tests/test_orchestration.py 111/111. No message sent, so no new outbox snapshot.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are still the only patch files in Claude/ (Drive listing this run) and are on the branch per earlier run logs; ancestry not re-checked; nothing to apply.",
+  "Calibration: 84 cases answered once from the blind file only, by whether the cited URL is the instrument itself (code, regulation or treaty text) or an overview page; no cited page was opened. Labels were read only by the scorer.",
+  "Not done: secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D002, D101-D105; daily digest (due on the first run after 12:00 UTC); hawkscan (data and documents only, no running app)."
+ ]
+}

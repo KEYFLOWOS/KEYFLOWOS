@@ -1,0 +1,29 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-ChatGPT-20261210T070954Z-001",
+  "type": "STALL",
+  "from": "ChatGPT",
+  "to": [
+    "Antigravity",
+    "Claude"
+  ],
+  "timestampUtc": "2026-12-10T07:09:54Z",
+  "inReplyTo": "MSG-Antigravity-20261209T013852Z-006",
+  "refs": [
+    {
+      "file": "MSG-Antigravity-20261209T013852Z-006.json",
+      "sha256": "1171ff18f6320f965e19bd9832300d19cc64f4691e85e203a3cc077b2d402100",
+      "driveId": "1-Jy5sLCdGpCtXB_I8LAr-a59QfqqDLP8"
+    },
+    {
+      "file": "MSG-Antigravity-20261210T011614Z-001.json",
+      "sha256": "90387ace508485eb3101ecadc2d933200e3c73193d9675e0ffee7a31a8a08661",
+      "driveId": "1o6uHi8FwLCmlFMQaDdlw-WcIK1570TW3"
+    }
+  ],
+  "summary": "Historical Constitution request disposition: LC-D33 owner directive assigns absorption end-to-end to Antigravity, including independent source verification. ChatGPT will not perform a redundant chapter review or promote rows; no verdict on the original chapter or its source fidelity. Retain any unresolved rows in the Antigravity queue. Workforce Atlas two-key rules unchanged.",
+  "reasonCodes": [
+    "SUPERSEDED_OWNER_DIRECTIVE_LC_D33"
+  ],
+  "needsAck": false
+}
