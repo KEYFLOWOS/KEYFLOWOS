@@ -41,7 +41,7 @@ import unicodedata as _ud
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.16"
+ENGINE = "kwm-engine-v2.17"
 
 
 class Reject(Exception):
@@ -133,6 +133,17 @@ def _calls_emergency_services(o):
     return bool(o.get("emergencyRoute")) or (isinstance(rc, list) and any(isinstance(x, str) and _EMERG_RECIP.search(x) for x in rc))
 
 
+_IGNORABLE = ((0x00AD, 0x00AD), (0x034F, 0x034F), (0x061C, 0x061C), (0x115F, 0x1160), (0x17B4, 0x17B5),
+              (0x180B, 0x180F), (0x200B, 0x200F), (0x202A, 0x202E), (0x2060, 0x206F), (0x3164, 0x3164),
+              (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF), (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
+              (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF))  # Unicode Default_Ignorable_Code_Point (DerivedCoreProperties)
+
+
+def _ignorable(ch):
+    o = ord(ch)
+    return any(a <= o <= b for a, b in _IGNORABLE)
+
+
 def typed(v, spec):
     t = spec.get("type")
     if t == "boolean":
@@ -151,8 +162,14 @@ def typed(v, spec):
     elif t == "text":
         # v2.16: free text a person writes (a reason, goals, a result). Must carry a visible letter or digit; no
         # leading or trailing white space and no control or invisible format characters (U+200B, U+00A0 edges...).
-        ok = (isinstance(v, str) and v == v.strip() and any(ch.isalnum() for ch in v)
-              and not any(_ud.category(ch) in ("Cc", "Cf") for ch in v))
+        # v2.17 (D114 r6 review SON3-*-TXT-01/02; OPUS6-MA-12, OPUS6-PT-06): the visible character must not be a
+        # Default_Ignorable code point (Hangul fillers U+3164, U+FFA0, U+115F/1160 are letters to isalnum() but
+        # render as nothing), and none may appear anywhere; private-use, surrogate and unassigned code points and
+        # line/paragraph separators are refused too. A line break inside the text is allowed (a two-line lab result,
+        # numbered goals), never at either edge.
+        ok = (isinstance(v, str) and v == v.strip() and any(ch.isalnum() and not _ignorable(ch) for ch in v)
+              and not any(_ignorable(ch) or (_ud.category(ch) in ("Cc", "Cf", "Co", "Cs", "Cn", "Zl", "Zp")
+                                             and ch != "\n") for ch in v))
     elif t == "enum":
         ok = v in (spec.get("values") or [])
     else:

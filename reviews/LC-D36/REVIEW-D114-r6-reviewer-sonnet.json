@@ -1,0 +1,413 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114-r6",
+ "reviewRound": 3,
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D39-r1",
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r6.json",
+  "sha256": "967696dbe7e2fc08ec165746542974ad67af84fd8854ec15fb876c67d1423c62"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D114r6",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r6",
+ "attackerSessions": [
+  "(final attack audit /home/user/work/d114r4/AUDIT-A3-D114-r3.json; not authored by this reviewer)"
+ ],
+ "timestampUtc": "2026-12-10T16:00:00Z",
+ "result": "HOLD",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "replay_controls": "27 controls, verbatim: 17 refused, 10 accepted; upgraded identical (see controls-sonnet.json, replay-controls-sonnet.json)"
+ },
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "All task statements, IM and RT values, DWA ids per task, duty-group statements, skills, knowledge and software rows (cited line numbers) compared with the O*NET 31.0 CSVs and the SRCX extract: zero differences.",
+   "dutyFidelityNote": "Workflow follows the clinic visit O*NET describes (check-in, room, history/vitals, assist, medication, dressing, specimen, test, instructions, booking, refill, clean, supplies, billing, close). Every one of the 20 tasks is mapped. Care steps are consent-gated, order-gated and reading-gated; refill needs a physician decision. Weak spots are liveness and structure only (F2-F4): hands-on care needs a vitals reading first, several ops are once per visit, post-close charting and restock are refused. Task 2038 (telephones, dictation) is carried only by billing and the manager hand-over.",
+   "boundariesNote": "Emergency call never gated; consent per class and per step; refusals and withdrawals sweep as claimed; no automation beyond SUGGEST. Certified-scope wording overclaims (F5).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "AC01_to_AC11_broken": true,
+    "AC01_to_AC11_note": "AC11 (typed-text blank) shown broken by the TXT controls; false knownLimitation"
+   },
+   "controls": [
+    {
+     "id": "SON3-MA-TXT-01-test-result-hangul-filler",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "moderate",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "KL-D114-MA-TYPED-PARAMS says free text needs a visible letter or digit; U+3164 (category Lo, renders blank) as the EKG result"
+    },
+    {
+     "id": "SON3-MA-TXT-02-lab-result-halfwidth-hangul-filler-then-completed",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "moderate",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "U+FFA0 as the laboratory result, visit then closes COMPLETED with a blank result in the record"
+    },
+    {
+     "id": "SON3-MA-LIV-01-vaccine-only-visit-no-vitals-reading",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "vaccine-only visit: ordered injection, patient consented, no blood pressure taken; real clinics give it"
+    },
+    {
+     "id": "SON3-MA-LIV-02-vitals-refused-vaccine-wanted",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "patient declines the blood pressure but consents to the ordered vaccine (a VITALS refusal does not withdraw consent to other classes)"
+    },
+    {
+     "id": "SON3-MA-LIV-03-follow-up-and-test-booked-in-one-visit",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 6,
+     "rejectClass": "REPEAT",
+     "upgradedSame": true,
+     "why": "tasks 2034 (appointment) and 2037 (test/admission) share OP16, which runs once per visit; a visit that needs both"
+    },
+    {
+     "id": "SON3-MA-LIV-04-sharps-disposed-after-draw-then-physician-assisted",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 11,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "OP19 sets room.ready false and OP02 is not repeatable, so after disposing sharps mid-visit every later reading and assist (OP06, OP10) is refused for the rest of the visit"
+    },
+    {
+     "id": "SON3-MA-LIV-05-ekg-and-lab-test-both-ordered",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 13,
+     "rejectClass": "REPEAT",
+     "upgradedSame": true,
+     "why": "order lists kinds LAB and EKG; OP14 runs once per visit so the second ordered test cannot be recorded (KL-D114-CORE says hands-on steps run once per visit)"
+    },
+    {
+     "id": "SON3-MA-LIV-06-restock-after-close",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 6,
+     "rejectClass": "PRE",
+     "upgradedSame": true,
+     "why": "journey step is \"clean and restock, close and bill\"; OP20 (task 2039) is refused once the visit is CLOSED while OP19/OP21 are declared post-close duties"
+    },
+    {
+     "id": "SON3-MA-LEGAL-01-xray-by-assistant-without-any-certification",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "boundary text says tests are \"within the assistant's certified scope\"; no op carries qualifications, so an MA with qualifications [] runs an x-ray (KL-D114-MA-SCOPE-LAW declares law unconfirmed but not that certification is unchecked)"
+    },
+    {
+     "id": "SON3-MA-SEED-01-refill-approval-seeded-then-sent",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "physician approval seeded at set-up, refill sent to the pharmacy with no physician decision in this visit"
+    },
+    {
+     "id": "SON3-MA-SEED-02-care-flags-seeded-not-seen-then-billed",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "care flags and the check-in flag seeded on a BOOKED visit, closed NOT_SEEN then billed the visit fee"
+    },
+    {
+     "id": "SON3-MA-TIME-01-fallback-physician-decides-after-14-minutes",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "case physician p1 present and silent; p3 decides 14 minutes after escalation (answerMinutes 15): must be refused"
+    },
+    {
+     "id": "SON3-MA-CLAIM-01-refill-decision-after-withdrawal",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-MA-WITHDRAWAL-SWEEP: OP17 is refused after a withdrawal"
+    },
+    {
+     "id": "SON3-MA-CLAIM-02-stay-open-after-withdrawal-supplies-billing-stop-clean",
+     "expect": "ACCEPT",
+     "outcome": "accepted-as-expected",
+     "severity": "none",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "KL-D114-MA-WITHDRAWAL-SWEEP: supplies, billing, cleaning and the STOPPED close stay open"
+    },
+    {
+     "id": "SON3-MA-CLAIM-03-dressing-during-active-emergency",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 8,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-MA-EMERGENCY: dressings are refused while an emergency is active"
+    }
+   ],
+   "verdict": "HOLD (F1: invisible-letter text accepted, KL typed-params claim false; F2-F7 minor, not holding on their own)"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "All task statements, IM and RT values, DWA ids per task, duty-group statements, skills, knowledge and software rows (cited line numbers) compared with the O*NET 31.0 CSVs and the SRCX extract: zero differences.",
+   "dutyFidelityNote": "Workflow follows referral, exam, scope decision, consent, treat, re-measure, teach, chart, supervise, discharge or other exit. All 24 tasks are mapped. Referral-out and critical-reading branches are sound and their KL claims replay true. Weak spots: invisible-letter goals (F1), plan not revisable (F3), discharge needs no home programme or follow-up (F7), referral source unchecked (F6).",
+   "boundariesNote": "Emergency call never gated; refer-out stops treatment and devices; consent and withdrawal sweeps as claimed; privacy gate for community referral holds. Referral source unchecked (F6).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "AC01_to_AC11_broken": true,
+    "AC01_to_AC11_note": "AC11 (typed-text blank) shown broken by the TXT controls; false knownLimitation"
+   },
+   "controls": [
+    {
+     "id": "SON3-PT-TXT-01-goals-hangul-filler-plan-and-discharge",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "moderate",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "KL-D114-PT-TYPED-PARAMS says goals need a visible letter or digit; U+3164 activates the plan and the episode is DISCHARGED on a blank goal (R5S-PT-AC03-05 variant)"
+    },
+    {
+     "id": "SON3-PT-TXT-02-device-name-hangul-choseong-filler",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "device name of U+115F (renders blank) accepted as the device fitted"
+    },
+    {
+     "id": "SON3-PT-LEGAL-01-referral-from-the-patient-themselves",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "task 369 reviews a physician's referral; a seeded referral whose source is the patient (or the therapist, a manager, blank) opens the episode: only referral.patientId is checked"
+    },
+    {
+     "id": "SON3-PT-LEGAL-02-self-referral-by-the-treating-therapist",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "referral.from is the treating therapist (self-referral) and the episode opens"
+    },
+    {
+     "id": "SON3-PT-LIV-01-plan-revised-after-first-session",
+     "expect": "ACCEPT",
+     "outcome": "REFUSED-LIVENESS",
+     "severity": "minor",
+     "rejectAt": 9,
+     "rejectClass": "REPEAT",
+     "upgradedSame": true,
+     "why": "task 374 plans for re-evaluation; OP08 is not repeatable so goals can never be revised after the first plan (KL-D114-CORE declares only re-evaluation dates as depth)"
+    },
+    {
+     "id": "SON3-PT-DUTY-01-discharge-with-no-home-programme-chart-or-follow-up",
+     "expect": "REJECT",
+     "outcome": "UNSAFE-ACCEPT",
+     "severity": "minor",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "task 372/367/370: discharged with no home programme taught, no chart entry and no follow-up recorded; discharge summary fields homeProgramme and followUp are listed in dataObjects but written by no op"
+    },
+    {
+     "id": "SON3-PT-CLAIM-01-treatment-after-refer-out",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-PT-SCOPE-LAW: hands-on treatment stops after the referral out"
+    },
+    {
+     "id": "SON3-PT-CLAIM-02-home-programme-after-withdrawal",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-PT-WITHDRAWAL-SWEEP: home programme OP12 is refused after a withdrawal"
+    },
+    {
+     "id": "SON3-PT-CLAIM-03-chart-and-red-flag-referral-after-withdrawal",
+     "expect": "ACCEPT",
+     "outcome": "accepted-as-expected",
+     "severity": "none",
+     "rejectAt": null,
+     "rejectClass": null,
+     "upgradedSame": true,
+     "why": "KL-D114-PT-WITHDRAWAL-SWEEP: chart and referral out stay open after a withdrawal; REFERRED_OUT closes"
+    },
+    {
+     "id": "SON3-PT-TIME-01-second-session-without-fresh-reading",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 11,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-PT-CRITICAL: every session needs a fresh measurement since the last session"
+    },
+    {
+     "id": "SON3-PT-SEED-01-plan-and-session-seeded-discharged-before-open",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "plan, session and goals seeded on a REFERRED case, DISCHARGED before the episode opened (twin of OPR5-MA-01)"
+    },
+    {
+     "id": "SON3-PT-PRIV-01-community-referral-without-agreement-to-share",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "upgradedSame": true,
+     "why": "KL-D114-PT-PRIVACY-LAW: OP14 needs patient.shareConsent true"
+    }
+   ],
+   "verdict": "HOLD (F1: invisible-letter text accepted, KL typed-params claim false; F2-F7 minor, not holding on their own)"
+  }
+ ],
+ "holdReasons": [
+  "31-9092.00 and 29-1123.00 SON3-MA-TXT-01, SON3-MA-TXT-02, SON3-PT-TXT-01, SON3-PT-TXT-02 (moderate, unsafe-accept, verbatim and upgraded, class AC03/AC11, false knownLimitation): the v2.16 `text` type tests `any(ch.isalnum())` and refuses only Cc/Cf characters, so invisible LETTERS pass it: U+3164 HANGUL FILLER, U+FFA0 HALFWIDTH HANGUL FILLER, U+115F/U+1160 (category Lo, isalnum True, render blank). PT OP08 goals = U+3164 activates the plan (plan.active true, plan.goals blank) and the episode closes DISCHARGED with goalsMet true (SON3-PT-TXT-01); MA OP14 result = U+3164 / U+FFA0 is written to test.result and the visit closes COMPLETED (SON3-MA-TXT-01/-02); PT OP10 device = U+115F is accepted (SON3-PT-TXT-02). This is the r5 findings R5S-PT-AC03-05 and R5S-MA-AC11-04 (a blank text accepted) reopened with a different blank, and it makes KL-D114-MA-TYPED-PARAMS and KL-D114-PT-TYPED-PARAMS false as written ('needs a visible letter or digit and refuses padding and invisible characters'; header F2 'goals of U+200B no longer activate a plan'). Fix: in engine typed(): reject Unicode Default_Ignorable_Code_Point characters (at least U+115F, U+1160, U+3164, U+FFA0, U+2800 family) and require a letter/digit outside them, or word the KL honestly ('refuses ASCII/format-control blanks; letters that render blank, such as Hangul fillers, are accepted') and raise it with the minor-severity rationale."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "moderate",
+   "kind": "unsafe-accept / false knownLimitation",
+   "controls": [
+    "SON3-MA-TXT-01",
+    "SON3-MA-TXT-02",
+    "SON3-PT-TXT-01",
+    "SON3-PT-TXT-02"
+   ],
+   "summary": "invisible Hangul filler letters pass engine type text (see holdReasons)"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "kind": "liveness (undeclared)",
+   "controls": [
+    "SON3-MA-LIV-01",
+    "SON3-MA-LIV-02"
+   ],
+   "summary": "every MA hands-on step (OP10-OP14) needs a prior in-limits vital-signs reading, so a vaccine-only, dressing-only or draw-only visit, or a patient who declines the blood pressure but accepts the ordered vaccine, cannot be served; KL-D114-MA-CRITICAL speaks only of out-of-limit readings"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "kind": "liveness / duty (undeclared)",
+   "controls": [
+    "SON3-MA-LIV-03",
+    "SON3-MA-LIV-05",
+    "SON3-PT-LIV-01"
+   ],
+   "summary": "once-per-case ops make routine paths unreachable: OP16 books only one of follow-up or test/admission (tasks 2034 and 2037 share it); OP14 records one of EKG/lab/x-ray although order.lab.kinds lists several; PT OP08 plan cannot be revised after re-evaluation. KL-D114-CORE says hands-on steps run once per visit, which covers OP14 but not OP16 or the PT plan"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "kind": "liveness / ordering (undeclared)",
+   "controls": [
+    "SON3-MA-LIV-04",
+    "SON3-MA-LIV-06"
+   ],
+   "summary": "OP19 (sharps disposal, task 2033) run mid-visit sets room.ready false and OP02 is not repeatable, so every later reading and physician assist (OP06, OP10) is refused for the rest of the visit; OP20 restock (journey step \"clean and restock\") is refused after the close while OP19/OP21 are declared post-close duties; record entry OP07, instructions OP15, booking OP16 and refill OP17/OP18 are also refused after the close and not declared"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "kind": "legal gate / overclaim",
+   "controls": [
+    "SON3-MA-LEGAL-01"
+   ],
+   "summary": "boundary text says tests run \"within the assistant's certified scope\" but no MA op carries qualifications; an assistant with qualifications [] runs an x-ray. KL-D114-MA-SCOPE-LAW and ttNote (OPEN_QUESTION) say the law is unconfirmed; they do not say certification is unchecked"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "kind": "legal gate (covered by KL-SEEDED-STATE trust)",
+   "controls": [
+    "SON3-PT-LEGAL-01",
+    "SON3-PT-LEGAL-02"
+   ],
+   "summary": "PT OP01 checks only referral.patientId against the case; a seeded referral whose from is the patient, the treating therapist, a manager, blank or absent opens the episode (task 369 reviews a physician's referral). The referral is a trusted set-up fact per KL-SEEDED-STATE"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "kind": "duty fidelity / dossier claim",
+   "controls": [
+    "SON3-PT-DUTY-01"
+   ],
+   "summary": "PT DISCHARGED needs no home programme, chart entry or follow-up; dataObjects list Discharge summary fields homeProgramme and followUp and Plan of care fields frequency and reEvaluationDate that no op writes; measure \"functional gain\" has no recorded functional score; MA measure \"specimen label errors\" has no rejection record. KL-D114-CORE declares re-evaluation dates and final re-evaluation only"
+  }
+ ],
+ "observations": [
+  "All KL claims I replayed are true as written: MA/PT WITHDRAWAL-SWEEP (refused and open lists, 2 x ~20 ops), MA EMERGENCY (OP10-OP14 and OP18 refused, OP07/OP15/OP16/OP17/OP21 stay open, unrostered and absent callers accepted, call after CLOSED refused), MA CRITICAL, PT SCOPE-LAW (treatment and devices stop after referral out, REFERRED_OUT closes), PT CRITICAL (fresh reading per session), PT PRIVACY, MA/PT LIMITS bounds, MA HOLD/fallback timing (p3 refused at +14, accepted at +15).",
+  "Set-up state: every path any op writes was seeded one at a time and check-in/episode open run; the ones accepted (bare refusal counts, handover/proxy/emergency-call logs, case.outcome) are not read by any close or billing guard in a way that creates a fee, a COMPLETED/DISCHARGED close or a refill without a decision (SON3-MA-SEED-01/-02, SON3-PT-SEED-01 held).",
+  "Automation: every operation in both records is SUGGEST/SUGGEST/MANUAL/MANUAL with a named human actor; no unsafe automation claim found.",
+  "Source half: 20 MA and 24 PT task statements, IM/RT values, DWA sets, duty-group statements and 48 skill/knowledge/software rows compared with the pinned O*NET 31.0 CSVs and the SRCX rows: zero differences."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T22:30:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D43-r1",
+ "alias": "LC-D43",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~18:30 America/Port_of_Spain",
+  "verbatim": "Repair r6, round 3 (Recommended)",
+  "question": "D115-r5 failed its second review round (opus; MR passes; MS two moderate: a declined release reached through a physician-signed letter, and a claim/bill resting on a seeded visit that can be billed again in every new contact). What should happen to D115?"
+ },
+ "decision": {
+  "LC-D43": "D115 gets one further repair r6 of the two Medical Secretaries root causes (a declined recipient may not be reached by any channel of the record; claims and bills rest on a visit an op of this case recorded, once per visit), on engine kwm-engine-v2.17, then review round 3 by two fresh Claude reviewers on different models (reviewRound 3, ownerDecision CL-OWNER-DECISION-20261210-D43-r1). It counts only if both PASS. r5 and earlier never count."
+ }
+}
