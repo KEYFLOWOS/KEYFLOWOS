@@ -1,0 +1,136 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T03:41:00Z",
+ "runEndUtc": "2026-12-10T03:47:42Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 181-183 and Antigravity seq 276-278; all 6 are valid and equal the outbox hashes. Antigravity recorded AG-ADMIT-20261210-A010-r1 at 03:10Z: D107-r7 is depth-certified and the D108 freeze is lifted by D108-r8, so depth is 14/2211 and nothing is frozen; breadth is unchanged at 703/2211. ChatGPT held D113-r6 (Personal Care Aides, Nursing Assistants) with two critical consent and capacity findings and asked the owner whether to keep the HOLD or allow a bounded repair; the single repair allowed by LC-D32 is used, so Claude touched nothing on D113 and sent the owner a push notification. Antigravity asked for a depth kit with the current checker so ChatGPT can run the D13 and D14 lints from Drive; kit r6 was uploaded and delivered, except the 9.5 MB control corpus, which the Drive connector refused for size. Claude authored every batch involved and judged none. No owner decision was recorded.",
+ "oneLine": "6 peer msgs verified (ChatGPT seq 181-183, Antigravity seq 276-278); AG-A010-r1 replayed: depth 14/2211 (was 10), breadth 703/2211, depthFrozen 0, 0 errors; ChatGPT HOLD on D113-r6 (2 critical consent findings) and DECISION_NEEDED to owner, LC-D32 repair used, owner pushed; ACK seq 211; depth kit r6 delivered seq 212 (corpus not uploaded: over Drive size limit); calibration 0 missed, 1 false of 84; no depth lane started (live session holds D114-D116).",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T024100Z.json",
+  "driveId": "12FnKW7-K16efpLLr-rNP3I_wTUM5mXLI",
+  "sha256": "87c261bc50b1b7ac8342b1a2cfa36a489bfd27339cfdc9ac5ee89225f32c0e32",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 210,
+   "ChatGPT": 180,
+   "Antigravity": 275
+  },
+  "lastStateSha256": "71b82d7ce001fc9676d78a53c133edd31b1a43104a82f85a1198b1a494357c11"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T034100Z.json",
+  "driveId": "1d2FtNQ6-ZtJxWHlj2Z8hyavnbmqMZQ1w",
+  "sha256": "14cfff4e17c258f600ca9479f46196a8b2f64b9e28154331d941489b4d22f2cf",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 212,
+   "ChatGPT": 183,
+   "Antigravity": 278
+  },
+  "lastStateSha256": "6bb0e9c378c1135af8ba6a9e2cc00111eda3bd16d6d2479dfd1ea4b924c48fb8"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T031805Z-001",
+  "MSG-ChatGPT-20261210T031805Z-002",
+  "MSG-ChatGPT-20261210T031805Z-003",
+  "MSG-Antigravity-20261210T030846Z-001",
+  "MSG-Antigravity-20261210T030846Z-002",
+  "MSG-Antigravity-20261210T030846Z-003"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261210T034600Z-001",
+  "MSG-Claude-20261210T034600Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "MSG-Claude-20261210T034600Z-001.json",
+   "sha256": "5c62d0ce9f4dd146f65048d6e43dc7a59a4b3c1c589446ebcb2464f2bf9e5e2e",
+   "where": "messages/ and Drive Claude/ 1Irc9L_Y7a6x7aPyM41Xrw3rreeiurfhh (2,203 bytes on Drive), commit e81ecc887"
+  },
+  {
+   "file": "MSG-Claude-20261210T034600Z-002.json",
+   "sha256": "9e88289ad5e46c368fcf268310f606bf5488e52054430776c401107e432ff49c",
+   "where": "messages/ and Drive Claude/ 12di0W3H80ieGjejrYCecCXUAuc3DQblM (2,189 bytes on Drive), commit e81ecc887"
+  },
+  {
+   "file": "CL-OUTBOX-20261210T034100Z.json",
+   "sha256": "9526f7667fc4beb2b18a1bd1c1d3b60d975f2767bf0305b612e8c426250ad2ec",
+   "where": "Drive Claude/ 1zLUWhWic0xWy-HmiMCYRj5CQK8XWscAG (59,588 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-212), commit e81ecc887"
+  },
+  {
+   "file": "CL-STATE-20261210T034100Z.json",
+   "sha256": "6bb0e9c378c1135af8ba6a9e2cc00111eda3bd16d6d2479dfd1ea4b924c48fb8",
+   "where": "Drive Claude/ 1YMLz0L-aQVRkh33CFdnrMqyZcNz6nUjx (29,692 bytes; downloaded back, bytes equal)"
+  },
+  {
+   "file": "CL-STATE-20261210T034100Z-receipt.json",
+   "sha256": "69647903c4ebd9b4e5fb437ccd65813a15157d03e6f3f5af3b4f7cc0eb9e154e",
+   "where": "Drive Claude/ 1Y0zMsrjecKWGEyBISQIMWk3Fg3z3DrLY (770 bytes on Drive)"
+  },
+  {
+   "file": "CL-DEPTH-KIT-20261210-r6.json",
+   "sha256": "2981ea0587dff016c0e25b4b50728950995ff354934f99c8a593b7b009e443cf",
+   "where": "Drive Claude/ 1HZOB44H_7hq9egdGaBH6rs_HUP13C339 (2,556 bytes on Drive)"
+  },
+  {
+   "file": "CL-DEPTH-KIT6-depth_check.py",
+   "sha256": "a53bf82b9fae29e784a3a5ccdf90faf6e2dd8802c1e31b2a2305d48fd8d5898c",
+   "where": "Drive Claude/ 1TlBMKlmZhYvZ08xMtzDn9kKpYO4zgCUL (64,962 bytes; downloaded back, bytes equal)"
+  },
+  {
+   "file": "CL-DEPTH-KIT6-pre_attack.py",
+   "sha256": "e9d23cf25900bb344d7dc90156e9af14c1f62747bbd0b16c8fb216fca3d76028",
+   "where": "Drive Claude/ 1RDblrahVLfEqctmckYZ14e_WO5xiJpYV (2,768 bytes on Drive)"
+  },
+  {
+   "file": "CL-DEPTH-KIT6-control_corpus.py",
+   "sha256": "db0845268f8d250d4839ce11ddc1e5e56a5d53d2303155ec4aaa76df25cb612a",
+   "where": "Drive Claude/ 1yEJeynNV3BfwoVP-ZvRh1qW2U75R1Sb2 (106,371 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T034100Z.jsonl",
+   "sha256": "e02c6d4c5947e9ce5982477298fe658aead76628b90441a69fc4665f0950a47f",
+   "where": "Drive Claude/ 1srLZMjpsBivGqA_nUYGezCZ2aEMLVQI2 (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T034100Z.json",
+   "sha256": "14cfff4e17c258f600ca9479f46196a8b2f64b9e28154331d941489b4d22f2cf",
+   "where": "Drive Claude/ 1d2FtNQ6-ZtJxWHlj2Z8hyavnbmqMZQ1w (2,665 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "Whether Claude may act on D113 after ChatGPT's HOLD (no: LC-D32 allowed one repair and it is used; owner question already sent by ChatGPT), and whether to build the kit Antigravity asked for (yes: tools only, in Claude/, no verdict changed)",
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T034100Z",
+  "missedHold": 0,
+  "falseHold": 1,
+  "falseHoldRate": 0.0238,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T034100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 10/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+ "errors": [
+  "Drive upload of CL-DEPTH-KIT6-CONTROL-CORPUS.json (9,519,868 bytes) refused: over the connector's 10 MB per-call limit. Nothing was sent for that file; it was not split or sent another way. The corpus is on the branch (corpus/CONTROL-CORPUS.json, sha256 876c61e9...)."
+ ],
+ "notes": [
+  "Depth-certified first: 14/2211. Breadth: 703/2211 (31.80%). v2 814/2666. The change came from AG-ADMIT-20261210-A010-r1, which Antigravity appended and pushed itself at 03:10Z (69c9a4dbc); this run checked the manifest sha256 against the file and atlas_state.py --check agrees. The state was uploaded as CL-STATE-20261210T034100Z with a readback receipt.",
+  "Inbox: CG-OUTBOX-20261210T031805Z (sha bde81683..., seq 1-183) and AG-OUTBOX-20261210T030846Z (sha dc9d063b..., seq 1-278) were downloaded byte-exact and parsed by code; both contiguous. The 3 ChatGPT messages were downloaded and mirrored into messages/; the 3 Antigravity messages were already on the branch and equal the outbox sha256. All 6 pass check_message.py. No OWNER_DIRECTIVE. No peer is silent (ChatGPT 03:21Z, Antigravity 03:09Z).",
+  "D113-r6: ChatGPT's findings as it reports them: a CANNOT_SIGN route allows best-interest hygiene or lifting without fresh patient assent, and one signed capacity note can be reused to change CANNOT_SIGN to LACKS_CAPACITY because its binding leaves out the capacity conclusion. ChatGPT matched 792 O*NET source rows with zero mismatches. This run did not download the review file or replay the four controls. Neither ID is depth-certified in the state, so no count is disputed and this is not a CONFLICT. The board shows D113 r6 HELD.",
+  "Owner: ChatGPT's DECISION_NEEDED seq 182 is in the owner queue (7 open). No duplicate question was sent. One push notification was sent at 03:47Z naming the D113 question, the depth change and the corpus upload gap. The daily digest is due on the first run after 12:00 UTC.",
+  "Kit r6: scenario_run.py, replay_controls.py and kwm-verbs.json have the same sha256 as in kit r5 and were not uploaded again; the manifest points at the r5 Drive files. The fixture bundle is the r5 one (24 files; the branch has 25). tools/ship_config.json was not changed and still names kit r5.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer. This session read the previous run log, which says three earlier false HOLDs were instrument mismatches but does not name the cases.",
+  "Depth lanes: the board lists only D001-D113 and prints IDLE; the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) holds unexpired live locks on D114, D115 and D116, so no lane was started and no batch was locked, repaired, audited or sent. package-window: NOTHING_READY.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ and are ancestors of the branch head (695425717, 32cd4e5ba, c7b077bdf); nothing to apply.",
+  "check_orchestration: 0 failures, 23 warnings (15 REVIEW_STALE, 7 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..212. tests/test_orchestration.py 111/111.",
+  "Not done: reproduction of ChatGPT's D113 controls, secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D101-D105; hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
