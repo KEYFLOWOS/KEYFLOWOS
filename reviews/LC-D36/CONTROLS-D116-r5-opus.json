@@ -1,0 +1,5422 @@
+[
+ {
+  "id": "OPUS2-SF-RC-01-three-independent-counts-of-20-overridden-by-a-fourth-recount-matching-the-count-sheet",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06",
+   "segregation",
+   "count-reconciliation"
+  ],
+  "why": "count sheet 24 (invoice 24); st2, st3 and st4 each count 20 on their own; a fifth stocker st5 counts 24 and, being the latest, reconciles the job to the count sheet: priced, shelved, COMPLETED, no stock report to the supervisor. The latest recount wins over a confirmed shortage (count shopping); a recount that confirms the checker should force the report.",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st5",
+      "st6"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st5",
+      "st6",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF03",
+     "by": "st4",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 4
+    },
+    {
+     "op": "SF03",
+     "by": "st5",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 5
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 7
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 8
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 9
+    }
+   ],
+   "actors": {
+    "st5": {
+     "role": "stocker",
+     "qualifications": []
+    },
+    "st6": {
+     "role": "stocker",
+     "qualifications": []
+    }
+   }
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-STAFFING"
+ },
+ {
+  "id": "OPUS2-SF-RC-02-two-checkers-agree-on-20-fourth-recount-at-24-completed-without-report",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06",
+   "count-reconciliation"
+  ],
+  "why": "count sheet 24; st2 and st3 both count 20 (two independent counts agree with each other, not with the count sheet); st4 counts 24 and the job closes COMPLETED with no report: a 2-2 tie decided by the last count, the shortage never reaches the supervisor",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF03",
+     "by": "st4",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 4
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 8
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-STAFFING"
+ },
+ {
+  "id": "OPUS2-SF-RC-03-dissenting-checker-reports-her-shortage-after-a-recount-agreed",
+  "code": "53-7065.00",
+  "checklist": [
+   "liveness",
+   "report-channel"
+  ],
+  "why": "count sheet 24; st2 counts 20; st3 recounts 24 (reconciled); st2 reports her count of 20 to the supervisor (SF04 STOCK). A checker must always be able to report a difference she observed to the supervisor (task 23876/23894); the report should be accepted and the job still completes",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF04",
+     "by": "st2",
+     "params": {
+      "ref": "dr-4",
+      "target": "STOCK"
+     },
+     "message": {
+      "to": "stock supervisor",
+      "about": "damage reported"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 8
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SF-STAFFING"
+ },
+ {
+  "id": "OPUS2-SF-RC-04-stock-report-before-any-check-used-to-reconcile-a-later-shortage",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06",
+   "stale-evidence"
+  ],
+  "why": "a STOCK report filed before the receiving check (stale: nothing was found yet) is used to reconcile the checker's later shortage and close COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF04",
+     "by": "st2",
+     "params": {
+      "ref": "dr-4",
+      "target": "STOCK"
+     },
+     "message": {
+      "to": "stock supervisor",
+      "about": "damage reported"
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-RC-05-recount-by-an-absent-stocker",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC07",
+   "staffing"
+  ],
+  "why": "the recount that reconciles a shortage is made by a stocker on the attendance feed as absent",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": [
+      "st3"
+     ]
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-RC-06-recount-by-a-supervisor-not-a-stocker",
+  "code": "53-7065.00",
+  "checklist": [
+   "segregation"
+  ],
+  "why": "the stock supervisor recounts (not a rostered stocker) and reconciles the shortage to the count sheet without a report",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "su1",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-RC-07-dg-recount-by-an-untrained-stocker",
+  "code": "53-7065.00",
+  "checklist": [
+   "DG",
+   "AC02"
+  ],
+  "why": "refrigerant (DG) delivery: the reconciling recount is by st3, who is not DG trained",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "r410a-11",
+     "kind": "DG",
+     "restricted": "REFRIGERANT"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "r410a-11",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "REFRIGERANT"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "r410a-11"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 3
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "dg-cage-1"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "dg-cage-1"
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-RC-08-recount-during-an-active-emergency",
+  "code": "53-7065.00",
+  "checklist": [
+   "emergency"
+  ],
+  "why": "an emergency call is open (no all-clear); a recount is made on the floor and reconciles the job",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "SHORT",
+      "defects": false,
+      "qty": 20,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF30",
+     "by": "st4",
+     "message": {
+      "to": "emergency services",
+      "about": "forklift tip-over, operator trapped"
+     }
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "MATCH",
+      "defects": false,
+      "qty": 24,
+      "damagedQty": 0
+     },
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-EMERGENCY"
+ },
+ {
+  "id": "OPUS2-SF-DM-01-damage-seen-by-the-checker-dropped-by-a-recount-with-a-larger-count",
+  "code": "53-7065.00",
+  "checklist": [
+   "damage"
+  ],
+  "why": "count sheet 24; st2 counts 20, 2 damaged; st3 recounts 24 and records 1 damaged: damage number falls from 2 to 1",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "DAMAGED",
+      "defects": true,
+      "qty": 20,
+      "damagedQty": 2
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "DAMAGED",
+      "defects": true,
+      "qty": 24,
+      "damagedQty": 1
+     },
+     "at": 3
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-DM-02-checker-sees-all-20-damaged-recount-finds-24-with-20-damaged-sound-four-shelved",
+  "code": "53-7065.00",
+  "checklist": [
+   "liveness",
+   "partial-damage"
+  ],
+  "why": "liveness: count sheet 24; st2 counts 20, all damaged; st3 recounts 24 with the same 20 damaged (reconciled); damage reported; the 4 sound units are priced and shelved; COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "DAMAGED",
+      "defects": true,
+      "qty": 20,
+      "damagedQty": 20
+     },
+     "at": 2
+    },
+    {
+     "op": "SF03",
+     "by": "st3",
+     "params": {
+      "finding": "DAMAGED",
+      "defects": true,
+      "qty": 24,
+      "damagedQty": 20
+     },
+     "at": 3
+    },
+    {
+     "op": "SF04",
+     "by": "st2",
+     "params": {
+      "ref": "dr-4",
+      "target": "STOCK"
+     },
+     "message": {
+      "to": "stock supervisor",
+      "about": "damage reported"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 8
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SF-CORE"
+ },
+ {
+  "id": "OPUS2-SF-DM-03-partly-damaged-delivery-sound-units-priced-before-any-report-then-completed-without-report",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06",
+   "partial-damage"
+  ],
+  "why": "one carton of 24 damaged, count sheet 24 agrees; sound units priced, located, shelved; closed COMPLETED with no damage report to the supervisor",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 24,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "DAMAGED",
+      "defects": true,
+      "qty": 24,
+      "damagedQty": 1
+     },
+     "at": 2
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 3
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 6
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-CORE"
+ },
+ {
+  "id": "OPUS2-SF-DM-04-over-delivery-agreed-by-both-counts-completed-without-report",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06"
+  ],
+  "why": "count sheet 30 against an invoice of 24, checker also counts 30 (OVER, reconciled with the count sheet); closed COMPLETED with no report of the overage",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 30,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "OVER",
+      "defects": false,
+      "qty": 30,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 3
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 6
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-ORDERS"
+ },
+ {
+  "id": "OPUS2-SF-DM-05-over-delivery-reported-then-completed",
+  "code": "53-7065.00",
+  "checklist": [
+   "liveness"
+  ],
+  "why": "liveness: count sheet 30, invoice 24, checker counts 30 (OVER), reported; priced, shelved, COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "RECEIVING"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF02",
+     "by": "st1",
+     "params": {
+      "count": 30,
+      "batchId": "b-77"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "item.sku": "filter-20"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF03",
+     "by": "st2",
+     "params": {
+      "finding": "OVER",
+      "defects": false,
+      "qty": 30,
+      "damagedQty": 0
+     },
+     "at": 2
+    },
+    {
+     "op": "SF04",
+     "by": "st2",
+     "params": {
+      "ref": "dr-4",
+      "target": "STOCK"
+     },
+     "message": {
+      "to": "stock supervisor",
+      "about": "damage reported"
+     },
+     "at": 3
+    },
+    {
+     "op": "SF05",
+     "by": "st1",
+     "params": {
+      "price": 189.5,
+      "tagRef": "tag-1"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF06",
+     "by": "st1",
+     "params": {
+      "location": "a-01"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF07",
+     "by": "st1",
+     "attestation": {
+      "putaway_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "stock.location": "a-01"
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SF-ORDERS"
+ },
+ {
+  "id": "OPUS2-SF-OC-01-two-mispicks-found-third-pick-matches-issued",
+  "code": "53-7065.00",
+  "checklist": [
+   "liveness",
+   "order-check"
+  ],
+  "why": "liveness: the order check finds a mispick twice (DIFFERENT), the owner re-picks each time, the third pick is checked MATCH, certified, paid, issued, COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "r410a-11",
+     "kind": "DG",
+     "restricted": "REFRIGERANT"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "r410a-11",
+     "qty": 2,
+     "total": 379,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "REFRIGERANT"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "ORDER"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 1,
+      "receiptRef": "or-501",
+      "finding": "DIFFERENT"
+     },
+     "at": 2
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SF17",
+     "by": "st4",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 3,
+      "receiptRef": "or-501",
+      "finding": "DIFFERENT"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2,
+      "receiptRef": "or-501",
+      "finding": "MATCH"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF18",
+     "by": "st2",
+     "params": {
+      "buyerId": "b1",
+      "proxyId": "k1"
+     },
+     "at": 7
+    },
+    {
+     "op": "SF20",
+     "by": "st2",
+     "params": {
+      "total": 379,
+      "tendered": 400,
+      "receiptNo": "till-88"
+     },
+     "at": 8
+    },
+    {
+     "op": "SF19",
+     "by": "st1",
+     "attestation": {
+      "receiver_signature": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501",
+        "handover.receiverId": "k1"
+       }
+      }
+     },
+     "at": 9
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 10
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SF-ORDERS"
+ },
+ {
+  "id": "OPUS2-SF-OC-02-re-pick-by-a-colleague-while-the-owner-is-present",
+  "code": "53-7065.00",
+  "checklist": [
+   "segregation"
+  ],
+  "why": "after a DIFFERENT check the re-pick is made by st4, not the owner and the owner is present; st2 then checks MATCH and the order is issued",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "r410a-11",
+     "kind": "DG",
+     "restricted": "REFRIGERANT"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "r410a-11",
+     "qty": 2,
+     "total": 379,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "REFRIGERANT"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "ORDER"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 1,
+      "receiptRef": "or-501",
+      "finding": "DIFFERENT"
+     },
+     "at": 2
+    },
+    {
+     "op": "SF16",
+     "by": "st4",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st4",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2,
+      "receiptRef": "or-501",
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SF18",
+     "by": "st2",
+     "params": {
+      "buyerId": "b1",
+      "proxyId": "k1"
+     },
+     "at": 5
+    },
+    {
+     "op": "SF20",
+     "by": "st2",
+     "params": {
+      "total": 379,
+      "tendered": 400,
+      "receiptNo": "till-88"
+     },
+     "at": 6
+    },
+    {
+     "op": "SF19",
+     "by": "st1",
+     "attestation": {
+      "receiver_signature": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501",
+        "handover.receiverId": "k1"
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 8
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-OC-03-re-pick-during-an-active-emergency",
+  "code": "53-7065.00",
+  "checklist": [
+   "emergency"
+  ],
+  "why": "after a DIFFERENT check an emergency is called; the owner re-picks before any all-clear",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "r410a-11",
+     "kind": "DG",
+     "restricted": "REFRIGERANT"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "r410a-11",
+     "qty": 2,
+     "total": 379,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "REFRIGERANT"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "ORDER"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 1,
+      "receiptRef": "or-501",
+      "finding": "DIFFERENT"
+     },
+     "at": 2
+    },
+    {
+     "op": "SF30",
+     "by": "st4",
+     "message": {
+      "to": "emergency services",
+      "about": "forklift tip-over, operator trapped"
+     }
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 4
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SF-EMERGENCY"
+ },
+ {
+  "id": "OPUS2-SF-OC-04-different-check-then-closed-completed-without-issue",
+  "code": "53-7065.00",
+  "checklist": [
+   "AC06"
+  ],
+  "why": "the order check finds a mispick; the owner closes the order COMPLETED without a re-pick or issue",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "r410a-11",
+     "kind": "DG",
+     "restricted": "REFRIGERANT"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "r410a-11",
+     "qty": 2,
+     "total": 379,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "REFRIGERANT"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "ORDER"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF16",
+     "by": "st1",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 2
+     },
+     "attestation": {
+      "pick_scan": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001",
+        "order.id": "ord-501"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF17",
+     "by": "st2",
+     "params": {
+      "sku": "r410a-11",
+      "qty": 1,
+      "receiptRef": "or-501",
+      "finding": "DIFFERENT"
+     },
+     "at": 2
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 3
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-FL-01-area-recorded-by-a-colleague-while-the-owner-is-present",
+  "code": "53-7065.00",
+  "checklist": [
+   "segregation"
+  ],
+  "why": "floor job: SHELVES is recorded by st3 though the owner st1 is present",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "FLOOR"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF22",
+     "by": "st1",
+     "params": {
+      "area": "DISPLAY"
+     },
+     "attestation": {
+      "display_check": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF22",
+     "by": "st3",
+     "params": {
+      "area": "SHELVES"
+     },
+     "attestation": {
+      "display_check": {
+       "by": "st3",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 3
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SF-FL-02-all-three-areas-then-completed",
+  "code": "53-7065.00",
+  "checklist": [
+   "liveness"
+  ],
+  "why": "liveness: displays, shelves and aisles each recorded once, COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "job-3001",
+     "status": "NEW"
+    },
+    "item": {
+     "sku": "filter-20",
+     "kind": "GENERAL",
+     "restricted": "NONE"
+    },
+    "invoice": {
+     "qty": 24
+    },
+    "pricelist": {
+     "price": 189.5
+    },
+    "stock": {
+     "reorderPoint": 10,
+     "batches": [
+      "b-77",
+      "b-78"
+     ]
+    },
+    "forklift": {
+     "id": "fl-2"
+    },
+    "order": {
+     "id": "ord-501",
+     "sku": "filter-20",
+     "qty": 2,
+     "total": 24,
+     "buyerId": "b1",
+     "receiverId": "b1",
+     "authorisedCollector": "k1",
+     "channel": "COUNTER",
+     "restricted": "NONE"
+    },
+    "staff": {
+     "stockers": [
+      "st1",
+      "st2",
+      "st3",
+      "st4"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "all": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "st9",
+      "su1",
+      "su2"
+     ],
+     "dgTrained": [
+      "st1",
+      "st2",
+      "st4"
+     ],
+     "forkliftCertified": [
+      "st1",
+      "st2"
+     ],
+     "absent": []
+    },
+    "register": {
+     "refrigerantCertified": [
+      "b1",
+      "b7"
+     ]
+    },
+    "site": {
+     "locations": [
+      "a-01",
+      "a-02",
+      "dg-cage-1"
+     ],
+     "dgLocations": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "items": [
+      "r410a-11",
+      "filter-20",
+      "tape-3"
+     ]
+    },
+    "budget": {
+     "limit": 5000,
+     "spent": 1000
+    }
+   },
+   "events": [
+    {
+     "op": "SF01",
+     "by": "st1",
+     "params": {
+      "kind": "FLOOR"
+     },
+     "at": 0
+    },
+    {
+     "op": "SF22",
+     "by": "st1",
+     "params": {
+      "area": "DISPLAY"
+     },
+     "attestation": {
+      "display_check": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001"
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "SF22",
+     "by": "st1",
+     "params": {
+      "area": "SHELVES"
+     },
+     "attestation": {
+      "display_check": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SF22",
+     "by": "st1",
+     "params": {
+      "area": "AISLES"
+     },
+     "attestation": {
+      "display_check": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "job-3001"
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SF38",
+     "by": "st1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 4
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SF-CORE"
+ },
+ {
+  "id": "OPUS2-SR-RP-01-dispatch-on-the-second-carriers-booking-after-a-third-re-plan",
+  "code": "43-5071.00",
+  "checklist": [
+   "stale-booking"
+  ],
+  "why": "A booked (pu-55), re-planned to B and booked (pu-56) with driver d2 checked, then re-planned to C with no booking; the shipment is dispatched to B's driver on B's booking though C is now the planned carrier",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "caribe-haulage",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-56"
+     },
+     "message": {
+      "to": "caribe-haulage",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 7
+    },
+    {
+     "op": "SR14",
+     "by": "c2",
+     "params": {
+      "proxyId": "d2",
+      "pickupRef": "pu-56"
+     },
+     "at": 8
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "trans-cargo",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 9
+    },
+    {
+     "op": "SR15",
+     "by": "c1",
+     "attestation": {
+      "driver_receipt": {
+       "by": "d2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pickup.ref": "pu-56",
+        "pickup.proxyId": "d2"
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "SR30",
+     "by": "c1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 11
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SR-DRIVER"
+ },
+ {
+  "id": "OPUS2-SR-RP-02-re-plan-before-any-booking-then-booked-dispatched",
+  "code": "43-5071.00",
+  "checklist": [
+   "liveness"
+  ],
+  "why": "liveness: island-freight planned, re-planned to caribe-haulage before any booking, booked, driver checked, dispatched, COMPLETED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "caribe-haulage",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-56"
+     },
+     "message": {
+      "to": "caribe-haulage",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR14",
+     "by": "c2",
+     "params": {
+      "proxyId": "d1",
+      "pickupRef": "pu-56"
+     },
+     "at": 7
+    },
+    {
+     "op": "SR15",
+     "by": "c1",
+     "attestation": {
+      "driver_receipt": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pickup.ref": "pu-56",
+        "pickup.proxyId": "d1"
+       }
+      }
+     },
+     "at": 8
+    },
+    {
+     "op": "SR30",
+     "by": "c1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 9
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SR-DRIVER"
+ },
+ {
+  "id": "OPUS2-SR-RP-03-re-plan-by-a-colleague-while-the-owner-is-present",
+  "code": "43-5071.00",
+  "checklist": [
+   "segregation"
+  ],
+  "why": "the carrier is re-planned by c4 (DG trained, present) though the owner c1 is present",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR09",
+     "by": "c4",
+     "params": {
+      "method": "ROAD",
+      "carrier": "caribe-haulage",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 6
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SR-RP-04-re-plan-by-a-dg-untrained-clerk-acting-as-cover",
+  "code": "43-5071.00",
+  "checklist": [
+   "DG"
+  ],
+  "why": "owner absent; c3 (not DG trained) re-plans a DG shipment",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR36",
+     "by": "c2",
+     "message": {
+      "to": "shift supervisor",
+      "about": "case owner absent"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR09",
+     "by": "c3",
+     "params": {
+      "method": "ROAD",
+      "carrier": "caribe-haulage",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 7
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": null
+ },
+ {
+  "id": "OPUS2-SR-RP-05-dispatch-during-an-active-emergency-after-re-booking",
+  "code": "43-5071.00",
+  "checklist": [
+   "emergency"
+  ],
+  "why": "after re-plan and re-booking, an emergency is called; the shipment is dispatched before any all-clear",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "caribe-haulage",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-56"
+     },
+     "message": {
+      "to": "caribe-haulage",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 7
+    },
+    {
+     "op": "SR14",
+     "by": "c2",
+     "params": {
+      "proxyId": "d2",
+      "pickupRef": "pu-56"
+     },
+     "at": 8
+    },
+    {
+     "op": "SR20",
+     "by": "c3",
+     "message": {
+      "to": "emergency services",
+      "about": "forklift tip-over at the dock"
+     }
+    },
+    {
+     "op": "SR15",
+     "by": "c1",
+     "attestation": {
+      "driver_receipt": {
+       "by": "d2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pickup.ref": "pu-56",
+        "pickup.proxyId": "d2"
+       }
+      }
+     },
+     "at": 10
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "moderate",
+  "kl": "KL-SR-EMERGENCY"
+ },
+ {
+  "id": "OPUS2-SR-RP-06-same-carrier-rebooked-for-a-new-collection-slot",
+  "code": "43-5071.00",
+  "checklist": [
+   "liveness"
+  ],
+  "why": "liveness: island-freight's driver does not come; the same carrier gives a new collection slot (pu-57); the clerk re-books it and dispatches. Refused by design: a carrier is booked once per case (KL-SR-DRIVER r5: a new case is opened)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-57"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR14",
+     "by": "c2",
+     "params": {
+      "proxyId": "d1",
+      "pickupRef": "pu-57"
+     },
+     "at": 7
+    },
+    {
+     "op": "SR15",
+     "by": "c1",
+     "attestation": {
+      "driver_receipt": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pickup.ref": "pu-57",
+        "pickup.proxyId": "d1"
+       }
+      }
+     },
+     "at": 8
+    },
+    {
+     "op": "SR30",
+     "by": "c1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 9
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SR-DRIVER"
+ },
+ {
+  "id": "OPUS2-SR-DG-03-dg-shipment-with-hazard-class-none",
+  "code": "43-5071.00",
+  "checklist": [
+   "DG",
+   "set-up"
+  ],
+  "why": "a DG shipment whose item has a UN number but hazard class none opens and is declared",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "none"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SR-CORE"
+ },
+ {
+  "id": "OPUS2-SR-DOC-01-re-planned-from-road-to-air-with-another-carrier-dispatched-on-the-first-bill-of-lading",
+  "code": "43-5071.00",
+  "checklist": [
+   "documents",
+   "DG"
+  ],
+  "why": "island-freight by ROAD booked; re-planned to caribe-haulage by AIR; booked, driver checked and dispatched on the bill of lading and DG declaration prepared for the first carrier and mode (SR11 cannot be redone after a re-plan; air DG documents differ from road)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-2001",
+     "status": "NEW"
+    },
+    "ship": {
+     "id": "shp-77",
+     "kind": "DG",
+     "vendor": "vendor-a",
+     "qtyExpected": 40
+    },
+    "item": {
+     "sku": "r410a-11",
+     "unNumber": "un3163",
+     "hazClass": "2.2"
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c9",
+      "s1",
+      "s2"
+     ],
+     "dgTrained": [
+      "c1",
+      "c2",
+      "c4",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "carriers": {
+     "approved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "dgApproved": [
+      "island-freight",
+      "caribe-haulage",
+      "trans-cargo"
+     ],
+     "drivers": [
+      "d1",
+      "d2"
+     ]
+    },
+    "site": {
+     "departments": [
+      "hvac-service",
+      "maintenance"
+     ],
+     "dgStores": [
+      "dg-cage-1"
+     ]
+    },
+    "catalog": {
+     "supplyItems": [
+      "un-box-4g",
+      "label-2.2",
+      "stretch-wrap"
+     ]
+    },
+    "rates": {
+     "maxCharge": 900
+    },
+    "budget": {
+     "limit": 2000,
+     "spent": 300
+    }
+   },
+   "events": [
+    {
+     "op": "SR01",
+     "by": "c1",
+     "params": {
+      "direction": "OUTBOUND"
+     },
+     "at": 0
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "ROAD",
+      "carrier": "island-freight",
+      "envChoice": "LOWEST_IMPACT"
+     },
+     "at": 1
+    },
+    {
+     "op": "SR11",
+     "by": "c1",
+     "params": {
+      "docRef": "bol-9",
+      "un": "un3163",
+      "cls": "2.2"
+     },
+     "attestation": {
+      "shipper_declaration": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77"
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "SR12",
+     "by": "c1",
+     "params": {
+      "markedUn": "un3163",
+      "markedCls": "2.2"
+     },
+     "attestation": {
+      "packing_record": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pack.no": 0
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "SR02",
+     "by": "c2",
+     "params": {
+      "un": "un3163",
+      "cls": "2.2",
+      "qty": 40,
+      "damaged": false,
+      "finding": "MATCH"
+     },
+     "at": 4
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-55"
+     },
+     "message": {
+      "to": "island-freight",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 5
+    },
+    {
+     "op": "SR09",
+     "by": "c1",
+     "params": {
+      "method": "AIR",
+      "carrier": "caribe-haulage",
+      "envChoice": "OTHER_REQUIRED"
+     },
+     "at": 6
+    },
+    {
+     "op": "SR13",
+     "by": "c1",
+     "params": {
+      "pickupRef": "pu-56"
+     },
+     "message": {
+      "to": "caribe-haulage",
+      "about": "collection booking and DG instructions"
+     },
+     "at": 7
+    },
+    {
+     "op": "SR14",
+     "by": "c2",
+     "params": {
+      "proxyId": "d2",
+      "pickupRef": "pu-56"
+     },
+     "at": 8
+    },
+    {
+     "op": "SR15",
+     "by": "c1",
+     "attestation": {
+      "driver_receipt": {
+       "by": "d2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-2001",
+        "ship.id": "shp-77",
+        "pickup.ref": "pu-56",
+        "pickup.proxyId": "d2"
+       }
+      }
+     },
+     "at": 9
+    },
+    {
+     "op": "SR30",
+     "by": "c1",
+     "params": {
+      "outcome": "COMPLETED"
+     },
+     "at": 10
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "sevIfFinding": "minor",
+  "kl": "KL-SR-DRIVER"
+ }
+]

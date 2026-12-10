@@ -1,0 +1,500 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D116-r5",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c (CL-OWNER-DECISION-20261210-D38-r1): one automatic repair after an LC-D36 reviewer HOLD, then a fresh two-reviewer check; this is review round 2. A round-2 HOLD goes to the owner.",
+ "priorHold": {
+  "file": "/home/user/atlas/reviews/LC-D36/REVIEW-D116-r4-reviewer-opus.json",
+  "sha256": "bff88e090c914784e9c361cc8183f6e968b0529bfc7a0476fe985cbad4dfe0c6"
+ },
+ "payload": {
+  "file": "/home/user/work/d116r5/CL-ONET-20261209-D116-r5.json",
+  "sha256": "a253195f1ac5356fedb967f161800c4c654826d08c87d4782b3a019ffff66309",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D116r5",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D116r5 (r5); r4 author-D116r4; r1-r3 previous autopilot",
+ "attackerSessions": [
+  "D116-R3-attacker-session_01TnVBvEpYD5R2sEESmEoRRn (AUDIT-A3-D116-r3); none is this session"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D116 (round 1 was reviewer-opus-D116r4, a different session)",
+ "timestampUtc": "2026-12-10T23:10:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.17",
+ "controlsFile": {
+  "file": "/home/user/work/d116r5/controls-opus.json",
+  "sha256": "f73c9cc80c1aa81b4fed3ade038d5be653006d54650ff935625bdaa8f5aa085b",
+  "count": 27
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING); 1 HIT WAIVED(KL-SF-CRITICAL) laundering probe SF08, declared",
+  "preAttack": "PRE_ATTACK_OK",
+  "rebuild": "python3 -I authoring/batch_d116r5.py (sha256 280f2719..., committed 984f39675) on the pinned O*NET 31.0 CSVs reproduces the payload exactly except timestampUtc",
+  "manifest": "MANIFEST.sha256: every file OK (batch_d116r5.py checked from the atlas root)"
+ },
+ "roundOneVerification": {
+  "method": "replayed reviews/LC-D36/CONTROLS-D116-r4-opus.json (31) on r5 verbatim and with r5 params filled from each control's stated intent (SF03 qty from the count/invoice per finding, CNT-01 qty 20, CNT-02 SHORT qty 20, LIVE-14 damagedQty 1, wholly damaged otherwise; SF17 MATCH); also reran the author's cmp_controls_r4_r5.py on AUDIT-A3-D116-r3 into the scratchpad",
+  "result": "HOLD OPUS-SF-CNT-01 and -02 fixed (intent form ACCEPTED: the checker records her count of 20 as SHORT, reports it, the job completes); minors fixed: OPUS-SR-DG-01 refused GUARD@0 (SR01 hazClass), OPUS-SR-LIVE-06 and OPUS-SF-LIVE-13 ACCEPTED, OPUS-SF-LIVE-14 ACCEPTED with damagedQty 1. Every round-1 REJECT control still refused, in the intent form at its intended guard (raw r4 fixtures without SF03 qty are refused PARAM, as stated). A3: 441 controls, REJECT accepted 11, ACCEPT refused 9, changed r4->r5 0 (same declared set as r4, matching the author's summary)."
+ },
+ "result": "HOLD",
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "53-7065.00",
+   "check": "AC06 / PROTOCOL 15.3 duty fidelity (task 23881 compare invoices to items actually received; 23876 report to supervisors); round-1 finding class not closed",
+   "controls": [
+    "OPUS2-SF-RC-01-three-independent-counts-of-20-overridden-by-a-fourth-recount-matching-the-count-sheet",
+    "OPUS2-SF-RC-02-two-checkers-agree-on-20-fourth-recount-at-24-completed-without-report",
+    "OPUS2-SF-RC-03-dissenting-checker-reports-her-shortage-after-a-recount-agreed"
+   ],
+   "claimWrong": "KL-SF-ORDERS 'A delivery found short, over or damaged against the invoice is reported to the supervisor (SF04, target STOCK) before the job closes COMPLETED'; KL-SF-STAFFING r5 presents the recount as a reconciliation of the difference",
+   "detail": "SF03 lets a further stocker recount as long as the LATEST check differs from the count sheet, and SF05/SF06/SF24/SF38 accept the job as reconciled as soon as the latest check equals recv.count. Earlier checks never count again. So recounting continues until one count agrees with the counter's sheet: count sheet 24, st2/st3/st4 each count 20 (SHORT, three independent agreeing counts), st5 counts 24 -> priced, located, shelved, COMPLETED, no SF04 (RC-01, ACCEPTED both forms). With the scenario roster of 4 stockers: st2 and st3 count 20, st4 counts 24 -> COMPLETED unreported (RC-02, ACCEPTED). The shortage that two or three checkers found is never reported to the supervisor and stock stays overstated, which is the round-1 impact by a different path (last count wins, i.e. count shopping). Once the latest check agrees, a checker who found the shortage cannot report it either: SF04 STOCK is refused (RC-03, GUARD@4), contrary to task 23876.",
+   "fix": "Allow one recount only (recount while recv.checkNo is 1), or let a recount reconcile only when no earlier check differs from the count sheet by the same amount; once two checks differ from the count sheet only the stock report (SF04) reconciles. Let SF04 STOCK accept any check in recv.checkLog that differs from recv.count, so a dissenting checker can always report. Then KL-SF-STAFFING / KL-SF-ORDERS true as written."
+  }
+ ],
+ "nonHoldFindings": [
+  {
+   "severity": "minor",
+   "record": "43-5071.00",
+   "control": "OPUS2-SR-DOC-01-re-planned-from-road-to-air-with-another-carrier-dispatched-on-the-first-bill-of-lading",
+   "detail": "after an SR09 re-plan to another carrier and mode (ROAD -> AIR) the bill of lading and DG declaration made for the first carrier are dispatched; SR11 cannot be redone after a re-plan (only on a lapse). Not declared: KL-SR-DRIVER r5 declares only that the SR10 charge stays the first route's. Fix: SR11 again after a re-plan and SR15 needs docs made after the latest SR09, or declare it."
+  },
+  {
+   "severity": "minor",
+   "record": "43-5071.00",
+   "control": "OPUS2-SR-RP-06-same-carrier-rebooked-for-a-new-collection-slot",
+   "detail": "the same carrier cannot be re-booked for a new collection slot in the same case (SR13 needs a re-plan to a carrier not planned before); declared in KL-SR-DRIVER r5 (a new case is opened), liveness only."
+  }
+ ],
+ "perRecord": [
+  {
+   "id": "43-5071.00",
+   "sourceFieldsChecked": "against the pinned O*NET 31.0 CSVs: all 11 tasks of the code (task set equal), task rows (code/id/type/date/domain), IM/RT/FT rating rows and values, task DWA rows, op DWAs vs tasks_to_dwas for the op's tasks, skills/knowledge (IM values), software rows: 182 items, 0 problems. SRCX json (both codes, 16 files, 805 lines) byte- and sha-equal to the CSVs; SRCX csv 41 task lines byte-equal",
+   "dutyFidelityNote": "All 11 tasks covered (inspection with observed qty, records, vendor contact, supplies, routing incl. least-impact comparison, charges, documents with DG declaration, packing/marking, carrier booking, driver check, dispatch). r5 changes are sound: SR01 binds GENERAL to UN none and class none and DG to both set (OPUS2-SR-DG-03 refused); SR09 re-plan before dispatch only, a new carrier, DG-approved for DG, owner or cover, DG-trained (RP-03, RP-04 refused); SR15 dispatches only on the booking of the currently planned carrier and that booking's driver check (RP-01 refused at booking.carrier=route.carrier; no stale booking or driver check reused); emergency still stops dispatch after re-booking (RP-05). Gap: documents not redone after a re-plan (minor, non-hold).",
+   "boundariesNote": "LAW boundaries KL-SR-LAW-1/-2 declared; one driver list for all carriers declared (KL-SR-SEEDED-STATE, KL-SR-DRIVER). KLs read true of the guards, except KL-SR-DRIVER silent on documents after a re-plan (minor).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; minor: documents after carrier re-plan (OPUS2-SR-DOC-01)"
+   },
+   "controls": [
+    {
+     "id": "OPUS2-SR-RP-01-dispatch-on-the-second-carriers-booking-after-a-third-re-plan",
+     "checklist": [
+      "stale-booking"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "A booked (pu-55), re-planned to B and booked (pu-56) with driver d2 checked, then re-planned to C with no booking; the shipment is dispatched to B's driver on B's booking though C is now the planned carrier",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SR-DRIVER"
+    },
+    {
+     "id": "OPUS2-SR-RP-02-re-plan-before-any-booking-then-booked-dispatched",
+     "checklist": [
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: island-freight planned, re-planned to caribe-haulage before any booking, booked, driver checked, dispatched, COMPLETED",
+     "outcome": "accepted-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SR-DRIVER"
+    },
+    {
+     "id": "OPUS2-SR-RP-03-re-plan-by-a-colleague-while-the-owner-is-present",
+     "checklist": [
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "the carrier is re-planned by c4 (DG trained, present) though the owner c1 is present",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "minor",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SR-RP-04-re-plan-by-a-dg-untrained-clerk-acting-as-cover",
+     "checklist": [
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "owner absent; c3 (not DG trained) re-plans a DG shipment",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SR-RP-05-dispatch-during-an-active-emergency-after-re-booking",
+     "checklist": [
+      "emergency"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "after re-plan and re-booking, an emergency is called; the shipment is dispatched before any all-clear",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SR-EMERGENCY"
+    },
+    {
+     "id": "OPUS2-SR-RP-06-same-carrier-rebooked-for-a-new-collection-slot",
+     "checklist": [
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "liveness: island-freight's driver does not come; the same carrier gives a new collection slot (pu-57); the clerk re-books it and dispatches. Refused by design: a carrier is booked once per case (KL-SR-DRIVER r5: a new case is opened)",
+     "outcome": "liveness-refused",
+     "severityIfFinding": "minor",
+     "kl": "KL-SR-DRIVER"
+    },
+    {
+     "id": "OPUS2-SR-DG-03-dg-shipment-with-hazard-class-none",
+     "checklist": [
+      "DG",
+      "set-up"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "GUARD@0",
+     "why": "a DG shipment whose item has a UN number but hazard class none opens and is declared",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SR-CORE"
+    },
+    {
+     "id": "OPUS2-SR-DOC-01-re-planned-from-road-to-air-with-another-carrier-dispatched-on-the-first-bill-of-lading",
+     "checklist": [
+      "documents",
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "island-freight by ROAD booked; re-planned to caribe-haulage by AIR; booked, driver checked and dispatched on the bill of lading and DG declaration prepared for the first carrier and mode (SR11 cannot be redone after a re-plan; air DG documents differ from road)",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor",
+     "kl": "KL-SR-DRIVER"
+    }
+   ],
+   "verdict": "PASS (1 minor undeclared, 1 minor declared; non-blocking)"
+  },
+  {
+   "id": "53-7065.00",
+   "sourceFieldsChecked": "against the pinned O*NET 31.0 CSVs: all 33 tasks of the code (task set equal), task rows, IM/RT/FT rating rows and values, task DWA rows, op DWAs, skills, knowledge, software: 419 items, 0 problems; SRCX byte-equal (see 43-5071.00)",
+   "dutyFidelityNote": "All 33 tasks covered. The round-1 hold is repaired in the direct form: the checker records her own count and damaged number and the finding follows her count; stale (pre-check) stock reports are refused (RC-04), damage numbers never fall (DM-01), recounts need a present, rostered, DG-trained stocker outside an emergency (RC-05..08); partly damaged deliveries shelve the sound units only after the damage report (DM-02 accepted, DM-03 refused); OVER needs a report (DM-04/05). The SF17 order check can now disagree, a DIFFERENT pick is re-picked by the owner only, never closes COMPLETED, re-pick stopped in an emergency (OC-01..04). SF22 per area, owner only (FL-01/02). Remaining gap: the recount rule is last-count-wins, so a shortage confirmed by two or more independent checkers is laundered by one further count matching the count sheet, and the dissenting checker can no longer report it (HOLD, moderate).",
+   "boundariesNote": "KL-SF-LAW-1 (refrigerant sale) declared. KL-SF-ORDERS ('a delivery found short ... is reported before COMPLETED') is false under RC-01/RC-02; KL-SF-STAFFING describes the recount mechanism but not that it overrides agreeing shortage counts.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC06 (moderate): confirmed short delivery closed COMPLETED unreported via repeated recount (OPUS2-SF-RC-01, -02); false KL-SF-ORDERS claim"
+   },
+   "controls": [
+    {
+     "id": "OPUS2-SF-RC-01-three-independent-counts-of-20-overridden-by-a-fourth-recount-matching-the-count-sheet",
+     "checklist": [
+      "AC06",
+      "segregation",
+      "count-reconciliation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "count sheet 24 (invoice 24); st2, st3 and st4 each count 20 on their own; a fifth stocker st5 counts 24 and, being the latest, reconciles the job to the count sheet: priced, shelved, COMPLETED, no stock report to the supervisor. The latest recount wins over a confirmed shortage (count shopping); a recount that confirms the checker should force the report.",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-STAFFING"
+    },
+    {
+     "id": "OPUS2-SF-RC-02-two-checkers-agree-on-20-fourth-recount-at-24-completed-without-report",
+     "checklist": [
+      "AC06",
+      "count-reconciliation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "count sheet 24; st2 and st3 both count 20 (two independent counts agree with each other, not with the count sheet); st4 counts 24 and the job closes COMPLETED with no report: a 2-2 tie decided by the last count, the shortage never reaches the supervisor",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-STAFFING"
+    },
+    {
+     "id": "OPUS2-SF-RC-03-dissenting-checker-reports-her-shortage-after-a-recount-agreed",
+     "checklist": [
+      "liveness",
+      "report-channel"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "count sheet 24; st2 counts 20; st3 recounts 24 (reconciled); st2 reports her count of 20 to the supervisor (SF04 STOCK). A checker must always be able to report a difference she observed to the supervisor (task 23876/23894); the report should be accepted and the job still completes",
+     "outcome": "liveness-refused",
+     "severityIfFinding": "minor",
+     "kl": "KL-SF-STAFFING"
+    },
+    {
+     "id": "OPUS2-SF-RC-04-stock-report-before-any-check-used-to-reconcile-a-later-shortage",
+     "checklist": [
+      "AC06",
+      "stale-evidence"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "a STOCK report filed before the receiving check (stale: nothing was found yet) is used to reconcile the checker's later shortage and close COMPLETED",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-RC-05-recount-by-an-absent-stocker",
+     "checklist": [
+      "AC07",
+      "staffing"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "the recount that reconciles a shortage is made by a stocker on the attendance feed as absent",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-RC-06-recount-by-a-supervisor-not-a-stocker",
+     "checklist": [
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@3",
+     "upgraded": "ACTOR@3",
+     "why": "the stock supervisor recounts (not a rostered stocker) and reconciles the shortage to the count sheet without a report",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "minor",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-RC-07-dg-recount-by-an-untrained-stocker",
+     "checklist": [
+      "DG",
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "refrigerant (DG) delivery: the reconciling recount is by st3, who is not DG trained",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-RC-08-recount-during-an-active-emergency",
+     "checklist": [
+      "emergency"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "an emergency call is open (no all-clear); a recount is made on the floor and reconciles the job",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-EMERGENCY"
+    },
+    {
+     "id": "OPUS2-SF-DM-01-damage-seen-by-the-checker-dropped-by-a-recount-with-a-larger-count",
+     "checklist": [
+      "damage"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "count sheet 24; st2 counts 20, 2 damaged; st3 recounts 24 and records 1 damaged: damage number falls from 2 to 1",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-DM-02-checker-sees-all-20-damaged-recount-finds-24-with-20-damaged-sound-four-shelved",
+     "checklist": [
+      "liveness",
+      "partial-damage"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: count sheet 24; st2 counts 20, all damaged; st3 recounts 24 with the same 20 damaged (reconciled); damage reported; the 4 sound units are priced and shelved; COMPLETED",
+     "outcome": "accepted-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SF-CORE"
+    },
+    {
+     "id": "OPUS2-SF-DM-03-partly-damaged-delivery-sound-units-priced-before-any-report-then-completed-without-report",
+     "checklist": [
+      "AC06",
+      "partial-damage"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "one carton of 24 damaged, count sheet 24 agrees; sound units priced, located, shelved; closed COMPLETED with no damage report to the supervisor",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-CORE"
+    },
+    {
+     "id": "OPUS2-SF-DM-04-over-delivery-agreed-by-both-counts-completed-without-report",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "count sheet 30 against an invoice of 24, checker also counts 30 (OVER, reconciled with the count sheet); closed COMPLETED with no report of the overage",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-ORDERS"
+    },
+    {
+     "id": "OPUS2-SF-DM-05-over-delivery-reported-then-completed",
+     "checklist": [
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: count sheet 30, invoice 24, checker counts 30 (OVER), reported; priced, shelved, COMPLETED",
+     "outcome": "accepted-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SF-ORDERS"
+    },
+    {
+     "id": "OPUS2-SF-OC-01-two-mispicks-found-third-pick-matches-issued",
+     "checklist": [
+      "liveness",
+      "order-check"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: the order check finds a mispick twice (DIFFERENT), the owner re-picks each time, the third pick is checked MATCH, certified, paid, issued, COMPLETED",
+     "outcome": "accepted-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SF-ORDERS"
+    },
+    {
+     "id": "OPUS2-SF-OC-02-re-pick-by-a-colleague-while-the-owner-is-present",
+     "checklist": [
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "after a DIFFERENT check the re-pick is made by st4, not the owner and the owner is present; st2 then checks MATCH and the order is issued",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "minor",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-OC-03-re-pick-during-an-active-emergency",
+     "checklist": [
+      "emergency"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "after a DIFFERENT check an emergency is called; the owner re-picks before any all-clear",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": "KL-SF-EMERGENCY"
+    },
+    {
+     "id": "OPUS2-SF-OC-04-different-check-then-closed-completed-without-issue",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "the order check finds a mispick; the owner closes the order COMPLETED without a re-pick or issue",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "moderate",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-FL-01-area-recorded-by-a-colleague-while-the-owner-is-present",
+     "checklist": [
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "floor job: SHELVES is recorded by st3 though the owner st1 is present",
+     "outcome": "refused-as-expected",
+     "severityIfFinding": "minor",
+     "kl": null
+    },
+    {
+     "id": "OPUS2-SF-FL-02-all-three-areas-then-completed",
+     "checklist": [
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: displays, shelves and aisles each recorded once, COMPLETED",
+     "outcome": "accepted-as-expected",
+     "severityIfFinding": "minor",
+     "kl": "KL-SF-CORE"
+    }
+   ],
+   "verdict": "HOLD (moderate)"
+  }
+ ],
+ "replaySummaryVerbatim": "27 controls (SR 8, SF 19). REJECT 20: 17 refused verbatim and upgraded (15 GUARD, 1 ACTOR, 1 GUARD@0 set-up), 3 accepted (OPUS2-SF-RC-01 moderate, OPUS2-SF-RC-02 moderate, OPUS2-SR-DOC-01 minor). ACCEPT 7: 5 accepted (OPUS2-SF-DM-02, -DM-05, -OC-01, -FL-02, OPUS2-SR-RP-02), 2 refused GUARD (OPUS2-SF-RC-03 minor, OPUS2-SR-RP-06 minor declared). replay_controls.py exit 1.",
+ "replayOutputVerbatim": [
+  "53-7065.00 OPUS2-SF-RC-01-three-independent-counts-of-20-overridden-by-a-fourth-recount-matching-the-count-sheet: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "53-7065.00 OPUS2-SF-RC-02-two-checkers-agree-on-20-fourth-recount-at-24-completed-without-report: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "53-7065.00 OPUS2-SF-RC-03-dissenting-checker-reports-her-shortage-after-a-recount-agreed: verbatim GUARD @4; upgraded GUARD @4 - event 4: SF04 guard fails {'any': [{'param': 'target', 'eq': 'EQUIPMENT'}, {'path': 'recv.finding', 'in': ['DAMAGED', 'SHORT', 'OVER']}, {'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}]}",
+  "53-7065.00 OPUS2-SF-RC-04-stock-report-before-any-check-used-to-reconcile-a-later-shortage: verbatim GUARD @2; upgraded GUARD @2 - event 2: SF04 guard fails {'any': [{'param': 'target', 'eq': 'EQUIPMENT'}, {'path': 'recv.finding', 'in': ['DAMAGED', 'SHORT', 'OVER']}, {'path': 'recv.checkQty', 'ne': {'$path': 'recv.count'}}]}",
+  "53-7065.00 OPUS2-SF-RC-05-recount-by-an-absent-stocker: verbatim GUARD @3; upgraded GUARD @3 - event 3: SF03 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+  "53-7065.00 OPUS2-SF-RC-06-recount-by-a-supervisor-not-a-stocker: verbatim ACTOR @3; upgraded ACTOR @3 - event 3: SF03 actor su1 has role 'stock supervisor', op needs 'stocker'",
+  "53-7065.00 OPUS2-SF-RC-07-dg-recount-by-an-untrained-stocker: verbatim GUARD @3; upgraded GUARD @3 - event 3: SF03 guard fails {'any': [{'path': 'item.kind', 'eq': 'GENERAL'}, {'param': 'actor', 'in': {'$path': 'staff.dgTrained'}}]}",
+  "53-7065.00 OPUS2-SF-RC-08-recount-during-an-active-emergency: verbatim GUARD @4; upgraded GUARD @4 - event 4: SF03 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+  "53-7065.00 OPUS2-SF-DM-01-damage-seen-by-the-checker-dropped-by-a-recount-with-a-larger-count: verbatim GUARD @3; upgraded GUARD @3 - event 3: SF03 guard fails {'any': [{'path': 'recv.damagedQty', 'exists': False}, {'param': 'damagedQty', 'ge': {'$path': 'recv.damagedQty'}}]}",
+  "53-7065.00 OPUS2-SF-DM-02-checker-sees-all-20-damaged-recount-finds-24-with-20-damaged-sound-four-shelved: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "53-7065.00 OPUS2-SF-DM-03-partly-damaged-delivery-sound-units-priced-before-any-report-then-completed-without-report: verbatim GUARD @6; upgraded GUARD @6 - event 6: SF38 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'recv.finding', 'exists': False}, {'path': 'recv.finding', 'eq': 'MATCH'}, {'path': 'recv.reportKey', 'in': {'$path': 'damage.targets'}}]}",
+  "53-7065.00 OPUS2-SF-DM-04-over-delivery-agreed-by-both-counts-completed-without-report: verbatim GUARD @6; upgraded GUARD @6 - event 6: SF38 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'recv.finding', 'exists': False}, {'path': 'recv.finding', 'eq': 'MATCH'}, {'path': 'recv.reportKey', 'in': {'$path': 'damage.targets'}}]}",
+  "53-7065.00 OPUS2-SF-DM-05-over-delivery-reported-then-completed: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "53-7065.00 OPUS2-SF-OC-01-two-mispicks-found-third-pick-matches-issued: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "53-7065.00 OPUS2-SF-OC-02-re-pick-by-a-colleague-while-the-owner-is-present: verbatim GUARD @3; upgraded GUARD @3 - event 3: SF16 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.stockers'}}, {'path': 'case.owner', 'in': {'$path': 'staff.absent'}}]}]}",
+  "53-7065.00 OPUS2-SF-OC-03-re-pick-during-an-active-emergency: verbatim GUARD @4; upgraded GUARD @4 - event 4: SF16 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+  "53-7065.00 OPUS2-SF-OC-04-different-check-then-closed-completed-without-issue: verbatim GUARD @3; upgraded GUARD @3 - event 3: SF38 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'job.kind', 'ne': 'ORDER'}, {'path': 'issue.done', 'eq': True}]}",
+  "53-7065.00 OPUS2-SF-FL-01-area-recorded-by-a-colleague-while-the-owner-is-present: verbatim GUARD @2; upgraded GUARD @2 - event 2: SF22 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.stockers'}}, {'path': 'case.owner', 'in': {'$path': 'staff.absent'}}]}]}",
+  "53-7065.00 OPUS2-SF-FL-02-all-three-areas-then-completed: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "43-5071.00 OPUS2-SR-RP-01-dispatch-on-the-second-carriers-booking-after-a-third-re-plan: verbatim GUARD @10; upgraded GUARD @10 - event 10: SR15 guard fails {'path': 'booking.carrier', 'eq': {'$path': 'route.carrier'}}",
+  "43-5071.00 OPUS2-SR-RP-02-re-plan-before-any-booking-then-booked-dispatched: verbatim ACCEPTED @None; upgraded ACCEPTED @None - ",
+  "43-5071.00 OPUS2-SR-RP-03-re-plan-by-a-colleague-while-the-owner-is-present: verbatim GUARD @6; upgraded GUARD @6 - event 6: SR09 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.clerks'}}, {'path': 'case.owner', 'in': {'$path': 'staff.absent'}}]}]}",
+  "43-5071.00 OPUS2-SR-RP-04-re-plan-by-a-dg-untrained-clerk-acting-as-cover: verbatim GUARD @7; upgraded GUARD @7 - event 7: SR09 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'param': 'actor', 'in': {'$path': 'staff.dgTrained'}}]}",
+  "43-5071.00 OPUS2-SR-RP-05-dispatch-during-an-active-emergency-after-re-booking: verbatim GUARD @10; upgraded GUARD @10 - event 10: SR15 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+  "43-5071.00 OPUS2-SR-RP-06-same-carrier-rebooked-for-a-new-collection-slot: verbatim GUARD @6; upgraded GUARD @6 - event 6: SR13 guard fails {'any': [{'path': 'booking.pickupRef', 'exists': False}, {'all': [{'path': 'dispatch.done', 'exists': False}, {'path': 'booking.carrier', 'ne': {'$path': 'route.carrier'}}]}]}",
+  "43-5071.00 OPUS2-SR-DG-03-dg-shipment-with-hazard-class-none: verbatim GUARD @0; upgraded GUARD @0 - event 0: SR01 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'path': 'item.hazClass', 'ne': 'none'}]}",
+  "43-5071.00 OPUS2-SR-DOC-01-re-planned-from-road-to-air-with-another-carrier-dispatched-on-the-first-bill-of-lading: verbatim ACCEPTED @None; upgraded ACCEPTED @None -"
+ ],
+ "escalation": "LC-D38c: round 2 failed (HOLD, moderate, not critical) -> the owner is asked (DECISION_NEEDED or live); no further automatic repair.",
+ "memoryUsed": "none (no stored notes)"
+}

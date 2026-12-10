@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D44`, `33` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D45`, `34` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -97,6 +97,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D42` | 2026-12-10 17:45Z | `[LC]` | Establishes binding rule LC-D42 enforced in code by tools/pr_merge_gate.py and tests/test_pr_merge_gate.py (blocking in .github/workflows/atlas-check.yml): autonomous AI merges/deploys remain strictly prohibited by default (D-239, D-240, D-403), AND whenever an AI holds verified technical execution capability and all deterministic CI/safety gates are 100%... | `tools/pr_merge_gate.py`, `tests/test_pr_merge_gate.py`, `.github/workflows/atlas-check.yml` | `decisions/AG-OWNER-DECISION-20261210-D42-r1.json` |
 | `LC-D43` | 2026-12-10 22:30Z | `[LC]` | D115 gets one further repair r6 of the two Medical Secretaries root causes (a declined recipient may not be reached by any channel of the record; claims and bills rest on a visit an op of this case recorded, once per visit), on engine kwm-engine-v2.17, then review round 3 by two fresh Claude reviewers on different models (reviewRound 3, ownerDecision CL-O... | `tools/atlas_state.py`, `tools/scenario_run.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261210-D43-r1.json` |
 | `LC-D44` | 2026-12-10 22:41Z | `[LC]` | D114 is repaired as r7 on engine kwm-engine-v2.17 (allergy list validated canonical or matched canonically, refill allergy check, and the round-3 minors fixed or honestly declared), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261210-D44-r1). It counts only if both PASS. r6 and ear... | `tools/atlas_state.py`, `tools/scenario_run.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261210-D44-r1.json` |
+| `LC-D45` | 2026-12-10 23:07Z | `[LC]` | **LC-D45a:** D115 is repaired as r7 on engine kwm-engine-v2.17 (patient bill net of any claim on the same visit, never a second collection of the fee; coding needs a review that covers every document in the record, and indexing written by an op of this case; cheap minors fixed or declared), then review round 4 by two fresh Claude reviewers on different mo... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `tools/depth_check.py` | `decisions/CL-OWNER-DECISION-20261210-D45-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

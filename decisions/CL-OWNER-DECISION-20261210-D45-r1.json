@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T23:07:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D45-r1",
+ "alias": "LC-D45",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~19:07 America/Port_of_Spain",
+  "verbatim": [
+   "Repair r7, round 4 (Recommended)",
+   "Paperwork declines reversible (Recommended)"
+  ],
+  "question": [
+   "D115-r6 review round 3: opus PASS, sonnet HOLD (2 moderate: MS22 bills the patient the full fee for a visit already claimed or paid; MR07 codes on a review that predates a later document / MR04 trusts a carried-in index). What should happen to D115?",
+   "Should a privacy officer's decline of a release be reversible? Today any decline blocks that recipient permanently on every channel, including a decline for a paperwork reason such as no valid authorisation."
+  ]
+ },
+ "decision": {
+  "LC-D45a": "D115 is repaired as r7 on engine kwm-engine-v2.17 (patient bill net of any claim on the same visit, never a second collection of the fee; coding needs a review that covers every document in the record, and indexing written by an op of this case; cheap minors fixed or declared), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261210-D45-r1). It counts only if both PASS. r6 and earlier never count.",
+  "LC-D45b": "Release declines (Medical Secretaries, Medical Records Specialists, and any later dossier with a release decision): a decline on the merits blocks the recipient on every channel permanently (lifted only outside KEY); a decline for a paperwork reason (no valid or missing authorisation) is lifted when a valid authorisation for that recipient is recorded, and only then."
+ }
+}
