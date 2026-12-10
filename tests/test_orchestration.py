@@ -498,7 +498,17 @@ def t_d24(d):
     d30_fit = msg("D113", {"verdict": "FIT", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D30"}, "2026-12-09T22:30:00Z")
     d30_bad = msg("D112", {"verdict": "FIT", "round": 5, "file": "A.json", "sha256": "1" * 64, "exception": "LC-D30"}, "2026-12-09T22:30:00Z")
     d32 = msg("D113", ex, "2026-12-10T01:00:00Z"); d32_early = msg("D113", ex, "2026-12-09T23:00:00Z")
-    d29_ok = d32[0] == 0 and d32_early[0] != 0 and all(d29) and d29_fit[0] == 0 and d29_bad[0] != 0 and d30_fit[0] == 0 and d30_bad[0] != 0
+    def msgr(batch, rev, ts):
+        m = {"schema": "peopleworks.atlas.message.v1", "messageId": "MSG-Claude-" + ts.replace("-", "").replace(":", "") + "-002", "type": "REVIEW_REQUEST", "from": "Claude", "to": ["ChatGPT"],
+             "timestampUtc": ts, "inReplyTo": None, "refs": [{"file": f"CL-ONET-20261210-{batch}-r{rev}.json", "sha256": "0" * 64, "driveId": "x"}],
+             "summary": "depth batch", "needsAck": True, "auditEvidence": ex}
+        p = os.path.join(d, "messages", m["messageId"] + ".json"); open(p, "w").write(json.dumps(m))
+        return run(d, "tools/check_message.py", p)
+    t34 = "2026-12-10T12:00:00Z"
+    d34 = [msgr(b, 4, t34)[0] == 0 for b in ("D114", "D115")] + [msgr("D113", 7, t34)[0] == 0]
+    d34_old = msgr("D114", 3, t34); d35_old = msgr("D113", 6, t34); d34_early = msgr("D115", 4, "2026-12-10T11:00:00Z")
+    d34_ok = all(d34) and d34_old[0] != 0 and "LC_D34_REVISION" in d34_old[1] and d35_old[0] != 0 and "LC_D35_REVISION" in d35_old[1] and d34_early[0] != 0
+    d29_ok = d34_ok and d32[0] == 0 and d32_early[0] != 0 and all(d29) and d29_fit[0] == 0 and d29_bad[0] != 0 and d30_fit[0] == 0 and d30_bad[0] != 0
     good = d29_ok and all(d27) and d27_bad[0] != 0 and all(ok) and bad_scope[0] != 0 and no_list[0] != 0 and "LC_D24_GAPS_NOT_LISTED" in no_list[1] and fit4[0] == 0 and fit4_bad[0] != 0
     return good, f"in scope {ok}; D107 refused {bad_scope[0] != 0}; unlisted gaps refused {no_list[0] != 0}; D107 FIT r4 ok {fit4[0] == 0}; D108 FIT r4 refused {fit4_bad[0] != 0}"
 

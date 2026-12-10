@@ -111,6 +111,17 @@ def d19_errors(m):
                 scope |= {"D111", "D112"}  # LC-D29 (owner 2026-12-09 16:10 AST): D111, D112 sent with gaps listed after round 3
             if m["timestampUtc"] >= "2026-12-10T00:44:00Z":
                 scope |= {"D113"}  # LC-D32 (owner 2026-12-09 20:44 AST): D113 repaired once (r6), sent with gaps listed
+            if m["timestampUtc"] >= "2026-12-10T11:22:00Z":
+                scope |= {"D114", "D115"}  # LC-D34 (owner 2026-12-10 07:22 AST): D114, D115 repaired once (r4), sent with gaps listed
+                # LC-D34 / LC-D35 (owner 2026-12-10 07:22 AST): revision floors, D114/D115 r4+, D113 r7+
+                floors = {"D113": (7, "LC_D35_REVISION"), "D114": (4, "LC_D34_REVISION"), "D115": (4, "LC_D34_REVISION")}
+                for r in m["refs"]:
+                    parts = r["file"].split("-")
+                    if r["file"].startswith("CL-ONET-") and len(parts) > 4 and parts[3] in floors and parts[4][:1] == "r":
+                        rev = int("".join(ch for ch in parts[4][1:] if ch.isdigit()) or 0)
+                        need, code = floors[parts[3]]
+                        if rev < need:
+                            errs.append(f"{code}: {parts[3]} is sent under its owner exception only from revision r{need}")
             if not bs or not bs <= scope:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D24 covers D001, D002, D106, D108 and D110 (and D107, D109 from LC-D27) only")
             if not ae.get("openFindings"):

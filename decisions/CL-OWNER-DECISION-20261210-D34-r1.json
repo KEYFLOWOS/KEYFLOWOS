@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T11:22:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D34-r1",
+ "alias": "LC-D34",
+ "answers": [
+  "MSG-Claude-20261210T085749Z-001"
+ ],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~07:22 America/Port_of_Spain",
+  "verbatim": "Repair r4, send with gaps (Recommended)",
+  "question": "D114-r3 (31-9092.00, 29-1123.00) and D115-r3 (43-6013.00, 29-2072.00) both failed their third and last attack round. D114 has 1 major and 1 moderate finding. D115 has 1 critical, 2 major and 36 moderate. What should happen to them?",
+  "choices": {
+   "D114, D115": "Repair r4, send with gaps - one repair of the critical and major findings and as many others as fit, then send under an owner exception with every remaining gap listed, as LC-D32 allowed for D113"
+  }
+ },
+ "decision": {
+  "LC-D34": "D114 and D115 each get one repair (r4) and then go to review as OWNER_EXCEPTION under the LC-D24 rules: openFindings required, the last audit named, no further attack round. A send must carry revision r4 or later. Two-key rules unchanged: certification still needs both reviewers."
+ }
+}

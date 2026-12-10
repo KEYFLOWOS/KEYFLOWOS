@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T11:22:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D35-r1",
+ "alias": "LC-D35",
+ "answers": [
+  "MSG-ChatGPT-20261210T031805Z-002"
+ ],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~07:22 America/Port_of_Spain",
+  "verbatim": "Repair r7, send with gaps (Recommended)",
+  "question": "D113-r6 (31-1122.00, 31-1131.00) is on HOLD from ChatGPT, and Antigravity agrees. Someone who cannot sign can still get hygiene or lift care 'in their best interest' without fresh assent, and a signed capacity note can be reused to reclassify them as lacking capacity. LC-D32's single repair is used up. What now?",
+  "choices": {
+   "D113": "Repair r7, send with gaps - one more repair that ties each capacity assessment to its conclusion and version, separates 'cannot sign' from 'lacks capacity', and requires assent or a verified substitute; then send with any remaining gaps listed"
+  }
+ },
+ "decision": {
+  "LC-D35": "D113 gets one more repair (r7) addressing CG HOLD MSG-ChatGPT-20261210T031805Z-001/-002 (capacity assessment bound to its conclusion and assessment version; inaccessible signing separated from incapacity; accessible affirmative assent or independently verified substitute authority required) and then goes to review as OWNER_EXCEPTION under the LC-D24 rules, openFindings required, no further attack round. A send must carry revision r7 or later. Independent safety evidence and D8 are not waived; certification still needs both reviewers."
+ }
+}
