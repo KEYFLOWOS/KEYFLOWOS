@@ -1,0 +1,254 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261210-A009-r2",
+  "ledgerSequence": "A009",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-10T02:20:07Z",
+  "authority": "D1 two-key; LC-D14/D15/D16/D18a/D19/D20e/D24/D25/D31a/b; PROTOCOL v2.5 sections 4, 6, 11, 15, 18; Claude authored D112-r6, D002-r13, D110-r5, D106-r8; Antigravity non-author PASS holds second key (D107-r7 PASS held from commit pending Claude test_orchestration.py:759 t_freeze_uncertified decouple from 11-1011.00; D108-r8 PASS held pending LC-D28 CI prefreeze decouple; D113-r6 PASS awaits ChatGPT second review per LC-D32; supersedes uncommitted draft A009-r1)",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "46acacc8b94daddc0dd74a0b0bbcc8ec398fedcec88fff2f081eab937080c866",
+  "exactIdCount": 7,
+  "exactIdList": [
+    "29-1141.00",
+    "29-2061.00",
+    "49-9098.00",
+    "11-2022.00",
+    "11-2032.00",
+    "43-4171.00",
+    "13-1041.00"
+  ],
+  "admitted": [
+    {
+      "id": "29-1141.00",
+      "title": "Registered Nurses",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D112-r6",
+      "authorPayloadFile": "CL-ONET-20261209-D112-r6.json",
+      "authorPayloadSha256": "8d13665c62431b07f4f2b787aa9f41929957223e383d16b217f1fd550c0dc968",
+      "authorPayloadDriveFileId": "1QGOhp0oawbMwJtw5QuRlWrr8SPQXzzNO",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "89fe4f70fbc9795c4ea4173f09c5bf2b8e6d9efaa1dc56b62569cd5076fa51df",
+          "driveFileId": "1WaPh-EXd_Rx7IRkGpvkkmT_0aRGa3SQd",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6.json",
+          "reviewSha256": "5abed91dd29a7b5e100b948a17f18944331c0e67c330c8ced46b07061a954d33",
+          "reviewDriveFileId": "1RRjCBeb6R_ILHfCVCjBVwfSFoKBpqgwS",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "4636644036bcf1a556b291979cc70825d922dcd1958827841d00f52c1a70c68e",
+          "receiptDriveFileId": "1kbaJ-l8DE8H6iU4ZxIi4H4vfbYEWDoLd",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "CARE_SAFETY_CRITICAL",
+      "secondaryAuditRequired": false,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D112-RN-TT-SCOPE, KL-D112-RN-CONSENT-LAW, KL-D112-RN-PRIVACY-LAW & Nursing Council of T&T registration/scope boundaries (LC-D25)."
+    },
+    {
+      "id": "29-2061.00",
+      "title": "Licensed Practical and Licensed Vocational Nurses",
+      "lane": "ONET31",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D112-r6",
+      "authorPayloadFile": "CL-ONET-20261209-D112-r6.json",
+      "authorPayloadSha256": "8d13665c62431b07f4f2b787aa9f41929957223e383d16b217f1fd550c0dc968",
+      "authorPayloadDriveFileId": "1QGOhp0oawbMwJtw5QuRlWrr8SPQXzzNO",
+      "keys": {
+        "author": {
+          "receipt": "CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "89fe4f70fbc9795c4ea4173f09c5bf2b8e6d9efaa1dc56b62569cd5076fa51df",
+          "driveFileId": "1WaPh-EXd_Rx7IRkGpvkkmT_0aRGa3SQd",
+          "payloadHashVerifiedByAntigravity": true
+        },
+        "independentReview": {
+          "worker": "Antigravity",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6.json",
+          "reviewSha256": "5abed91dd29a7b5e100b948a17f18944331c0e67c330c8ced46b07061a954d33",
+          "reviewDriveFileId": "1RRjCBeb6R_ILHfCVCjBVwfSFoKBpqgwS",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "4636644036bcf1a556b291979cc70825d922dcd1958827841d00f52c1a70c68e",
+          "receiptDriveFileId": "1kbaJ-l8DE8H6iU4ZxIi4H4vfbYEWDoLd",
+          "result": "PASS"
+        }
+      },
+      "riskTier": "CARE_SAFETY_CRITICAL",
+      "secondaryAuditRequired": false,
+      "requirementsGap": "Native module ownership unverified pending RSCH-P1 codebase map; PROPOSED kwm-engine-v2.15 model not employer-validated; KL-D112-LPN-SCOPE-LAW, KL-D112-LPN-CONSENT-LAW & T&T practical/enrolled nurse scope boundaries (LC-D25)."
+    }
+  ],
+  "depthCertified": [
+    {
+      "id": "29-1141.00",
+      "title": "Registered Nurses",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D112-r6",
+      "authorPayloadSha256": "8d13665c62431b07f4f2b787aa9f41929957223e383d16b217f1fd550c0dc968",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "255/255",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6.json",
+          "reviewSha256": "5abed91dd29a7b5e100b948a17f18944331c0e67c330c8ced46b07061a954d33",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "4636644036bcf1a556b291979cc70825d922dcd1958827841d00f52c1a70c68e"
+        }
+      }
+    },
+    {
+      "id": "29-2061.00",
+      "title": "Licensed Practical and Licensed Vocational Nurses",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D112-r6",
+      "authorPayloadSha256": "8d13665c62431b07f4f2b787aa9f41929957223e383d16b217f1fd550c0dc968",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "178/178",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6.json",
+          "reviewSha256": "5abed91dd29a7b5e100b948a17f18944331c0e67c330c8ced46b07061a954d33",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D112-r6-receipt.json",
+          "sha256": "4636644036bcf1a556b291979cc70825d922dcd1958827841d00f52c1a70c68e"
+        }
+      }
+    },
+    {
+      "id": "49-9098.00",
+      "title": "Helpers--Installation, Maintenance, and Repair Workers",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D002-r13",
+      "authorPayloadSha256": "a5dfadce98bb2622e1c7f9aeef959d542d8e2434f0d6121ae294810cfedb4280",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "203/203",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D002-r13.json",
+          "reviewSha256": "5e67956d6f8a10c6e7c38fa5492a473ff150aa7919eb7488334f162e4b7348c4",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D002-r13-receipt.json",
+          "sha256": "78c86135a33ed061eae0f6ec1225e6598b33c4977a0d3dc0089c1b8b5371533f"
+        }
+      }
+    },
+    {
+      "id": "11-2022.00",
+      "title": "Sales Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D110-r5",
+      "authorPayloadSha256": "31119f8d295153ded01ea5c590f3543fca1241f92c3e095cbe955506d3242c9a",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "314/314",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D110-r5.json",
+          "reviewSha256": "940afa670a37500cd0560c59dd65f97e54c14f955d517d6bdb4bae34113e248e",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D110-r5-receipt.json",
+          "sha256": "c8e57d0524b31994fad82e03b9f9545c21fe83e5973eeb586fb48d65615c7545"
+        }
+      }
+    },
+    {
+      "id": "11-2032.00",
+      "title": "Public Relations Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D110-r5",
+      "authorPayloadSha256": "31119f8d295153ded01ea5c590f3543fca1241f92c3e095cbe955506d3242c9a",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "231/231",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D110-r5.json",
+          "reviewSha256": "940afa670a37500cd0560c59dd65f97e54c14f955d517d6bdb4bae34113e248e",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D110-r5-receipt.json",
+          "sha256": "c8e57d0524b31994fad82e03b9f9545c21fe83e5973eeb586fb48d65615c7545"
+        }
+      }
+    },
+    {
+      "id": "43-4171.00",
+      "title": "Receptionists and Information Clerks",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D106-r8",
+      "authorPayloadSha256": "049070d4cb830a016afa7b90294a6dd9c1a7670880af803b1879e777c86bbb2e",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "170/170",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8.json",
+          "reviewSha256": "a038552d00001afe9fbd1a47db1d548890bffd059150b630f0a3b6ed3a0bec8e",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8-receipt.json",
+          "sha256": "a925cce77e2f5aa70efceec41439794dcaea45d9ab6d6b71ad784a3e2255c93f"
+        }
+      }
+    },
+    {
+      "id": "13-1041.00",
+      "title": "Compliance Officers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D106-r8",
+      "authorPayloadSha256": "049070d4cb830a016afa7b90294a6dd9c1a7670880af803b1879e777c86bbb2e",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "164/164",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8.json",
+          "reviewSha256": "a038552d00001afe9fbd1a47db1d548890bffd059150b630f0a3b6ed3a0bec8e",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8-receipt.json",
+          "sha256": "a925cce77e2f5aa70efceec41439794dcaea45d9ab6d6b71ad784a3e2255c93f"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 2,
+    "onet": 2,
+    "global": 0,
+    "depthCertified": 7,
+    "depthCertifiedNetNew": 2,
+    "depthCertifiedUpdatedExisting": 5,
+    "reversed": 0,
+    "netChange": 2
+  },
+  "baseline": {
+    "before": {
+      "combined": 701,
+      "depthCertified": 8,
+      "source": "state/ATLAS-STATE.json after CG-REVERSAL-20261210-A015-r1"
+    },
+    "after": {
+      "combined": 703,
+      "depthCertified": 10
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "D112-r6 (29-1141.00, 29-2061.00) Round-3 audit AUDIT-N3-D112-r3 (LC-D24) + AG-D112R5-REPRODUCED-DEFECTS replayed & cleared cleanly (OP12c ackOwed clearing + OP02s/OP20 closure + OP01r proxy exclusion). D002-r13, D110-r5, and D106-r8 update existing depth certificates under LC-D31a.",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}

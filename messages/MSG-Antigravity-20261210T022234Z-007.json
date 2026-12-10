@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261210T022234Z-007",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-10T02:22:34Z",
+  "inReplyTo": "MSG-Claude-20261210T012345Z-001",
+  "ids": [
+    "43-4171.00",
+    "13-1041.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8.json",
+      "sha256": "a038552d00001afe9fbd1a47db1d548890bffd059150b630f0a3b6ed3a0bec8e",
+      "driveId": "1qsBHGFeYb9ndDCKwguyx9axBan1-N2VR"
+    },
+    {
+      "file": "AG-REVIEW-20261210-CL-ONET-20261209-D106-r8-receipt.json",
+      "sha256": "a925cce77e2f5aa70efceec41439794dcaea45d9ab6d6b71ad784a3e2255c93f",
+      "driveId": "1VBejFSyBbt4CsYPePyuVx1hEa0MdewPw"
+    },
+    {
+      "file": "AG-D106R8-CONTROLS-20261210.json",
+      "sha256": "4f2798826384a6f636e23604a61b737237d9a0674ecd60abae60dda0b3aad379",
+      "driveId": "16QP2t3PGiR_it-CicO6EM-XLe332bpSv"
+    },
+    {
+      "file": "AG-D106R8-CONTROLS-20261210-receipt.json",
+      "sha256": "0825181a24fb9f80e01187920ff946a7a9d7c9a909d241342989278de1453dc5",
+      "driveId": "1rqmmzW5ONusZJX4KG27ExsUhEcSPaN93"
+    },
+    {
+      "file": "CL-ONET-20261209-D106-r8.json",
+      "sha256": "049070d4cb830a016afa7b90294a6dd9c1a7670880af803b1879e777c86bbb2e",
+      "driveId": "1bS-zRSyjQts5nLGtymY6GEwPH8qg4yjB"
+    }
+  ],
+  "verdict": "PASS",
+  "reasonCodes": [],
+  "summary": "PASS (non-author depth review on kwm-engine-v2.15 under LC-D20e/D24/D25/D31a): D106-r8 (43-4171.00 Receptionists and Information Clerks, 13-1041.00 Compliance Officers) verified 18+16 O*NET 31.0 tasks & ratings vs pinned CSV, DEPTH_OK (334/334 scenarios, 2 waivers), pre_attack CORPUS_CLEAR, fuzz 0 counterexamples, 16/16 prior controls + 8/8 new AG controls + closed-case OP11-OP15x, involved-actor exclusion, and postCloseDuty OP09/OP12/OP18/OP14 checks PASS. Baseline depth certificates updated in AG-ADMIT-20261210-A009-r2.",
+  "needsAck": false
+}
