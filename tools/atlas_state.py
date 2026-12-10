@@ -66,6 +66,42 @@ def load_manifest():
     return json.load(open(P("ledgers", "MANIFEST.json")))
 
 
+LC_D36_FROM = "2026-12-10T12:00:00Z"
+
+
+def lc_d36_errors(fname, d, x):
+    """LC-D36 (owner 2026-12-10 ~08:00 AST): the all-Claude dossier program. Independence is checked by session id and
+    model instead of worker name. A record entry with "program": "LC-D36" must carry authorSession, an attackAudit
+    {file, sha256, auditorSession, auditorModel}, and keys.depthReviews: at least two PASS reviews {session, model,
+    result, file, sha256}. Every session differs from the author's; no reviewer is the attacker; the two reviewers
+    run on different models; the ledger's recorderSession is not the author's. Ledgers dated before LC_D36_FROM may not
+    use the program."""
+    errs, i = [], x.get("id")
+    if (d.get("timestampUtc") or "") < LC_D36_FROM:
+        return [f"LC_D36_BEFORE_DECISION {fname}: {i}"]
+    au = x.get("authorSession")
+    atk = x.get("attackAudit") or {}
+    revs = ((x.get("keys") or {}).get("depthReviews")) or []
+    rec = d.get("recorderSession")
+    if not au or not rec or not atk.get("auditorSession") or not atk.get("sha256") or not atk.get("auditorModel"):
+        return [f"LC_D36_FIELDS_MISSING {fname}: {i} needs authorSession, recorderSession and attackAudit with auditorSession, auditorModel, sha256"]
+    if len(revs) < 2 or any(r.get("result") != "PASS" or not r.get("session") or not r.get("model") or not r.get("sha256") for r in revs):
+        errs.append(f"LC_D36_REVIEWS {fname}: {i} needs two PASS reviews, each with session, model and sha256")
+        return errs
+    rs = [r["session"] for r in revs]
+    if len(set(rs)) != len(rs):
+        errs.append(f"LC_D36_SAME_REVIEWER {fname}: {i}")
+    if au in rs or au == atk["auditorSession"]:
+        errs.append(f"LC_D36_SELF_REVIEW {fname}: {i} author session {au} attacked or reviewed its own batch")
+    if atk["auditorSession"] in rs:
+        errs.append(f"LC_D36_ATTACKER_REVIEWED {fname}: {i} the attacker may not hold a review key")
+    if len({r["model"] for r in revs}) < 2:
+        errs.append(f"LC_D36_SAME_MODEL {fname}: {i} the two reviewers must run on different models")
+    if rec == au:
+        errs.append(f"LC_D36_SELF_RECORDED {fname}: {i} recorded by its author session")
+    return errs
+
+
 def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
@@ -118,6 +154,11 @@ def replay(man):
             errors.append(f"REVERSAL_OF_UNADMITTED {ent['file']}: {missing[:5]}")
         for x in d.get("admitted") or []:
             author = x.get("authorWorker")
+            if x.get("program") == "LC-D36":
+                errors.extend(lc_d36_errors(ent["file"], d, x))
+                if x["id"] in reversed_ever and not x.get("readmission") and x["id"] not in ratified:
+                    errors.append(f"READMISSION_WITHOUT_AUTHORITY {ent['file']}: {x['id']} was reversed in {reversed_ever[x['id']]}")
+                continue
             rv = ((x.get("keys") or {}).get("independentReview") or {}).get("worker")
             if author and rv and rv == author:
                 errors.append(f"SELF_REVIEW {ent['file']}: {x['id']} authored and reviewed by {author}")
@@ -139,11 +180,13 @@ def replay(man):
             rv = ((x.get("keys") or {}).get("depthReview") or {})
             if x["id"] not in admitted and x["id"] not in baseline_ids:
                 errors.append(f"DEPTH_OF_UNADMITTED {ent['file']}: {x['id']}")
-            elif not author or rv.get("result") != "PASS" or not rv.get("worker"):
+            elif x.get("program") == "LC-D36" and lc_d36_errors(ent["file"], d, x):
+                errors.extend(lc_d36_errors(ent["file"], d, x))
+            elif x.get("program") != "LC-D36" and (not author or rv.get("result") != "PASS" or not rv.get("worker")):
                 errors.append(f"DEPTH_WITHOUT_REVIEW {ent['file']}: {x['id']}")
-            elif rv["worker"] == author:
+            elif x.get("program") != "LC-D36" and rv["worker"] == author:
                 errors.append(f"DEPTH_SELF_REVIEW {ent['file']}: {x['id']} by {author}")
-            elif d.get("workerName") == author:
+            elif x.get("program") != "LC-D36" and d.get("workerName") == author:
                 errors.append(f"DEPTH_SELF_RECORDED {ent['file']}: {x['id']} by {author}")
             elif x.get("depthCheck") != "DEPTH_OK":
                 errors.append(f"DEPTH_CHECK_NOT_PASSED {ent['file']}: {x['id']}")
@@ -156,7 +199,8 @@ def replay(man):
                 depth[x["id"]] = ent["file"]
                 cert[x["id"]] = {"file": ent["file"], "author": author, "batch": x.get("authorBatch"),
                                  "payloadSha256": x.get("authorPayloadSha256") or adm_sha.get(x["id"]),
-                                 "reviewer": rv["worker"], "recorder": d.get("workerName")}
+                                 "reviewer": rv.get("worker") or "LC-D36:" + ",".join(r.get("session", "") for r in (x.get("keys") or {}).get("depthReviews") or []),
+                                 "recorder": d.get("workerName") if x.get("program") != "LC-D36" else "LC-D36:" + str(d.get("recorderSession"))}
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}

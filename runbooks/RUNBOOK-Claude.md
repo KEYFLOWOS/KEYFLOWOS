@@ -153,3 +153,14 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
   - After each attack or review round, rebuild the corpus with `python3 tools/control_corpus.py build` and commit it, so the round's controls become attack material for the next batch.
 - **LC-D31c, smaller first versions.** Batches from D114 onward start as a core version, about 30 ops per record. `depth_check` enforces a hard cap of 40 (D14_OPS_CAP) on payloads stamped from the gate. Every O*NET task must still be covered (D4), with the safety and consent rules in place. Add depth only where review asks for it. D113 and earlier are exempt.
 - **LC-D31d, bigger packages.** A review package should carry 3-4 ready batches where possible, not 1-2. You may hold a ready batch back to fill a package, but for no more than about 1 hour. After that, ship what is ready. This is a working rule only: `ship.py` is unchanged and its package window still applies.
+
+## LC-D36: all-Claude dossier program (owner, 2026-12-10)
+
+- Batches no longer wait for ChatGPT or Antigravity. After a FIT attack round, or an owner exception, the session
+  holding the batch lock starts two reviewer agents on different models (for example opus and sonnet) with
+  `authoring/REVIEWER_BRIEF.md`; neither may be the author or an attacker of the batch.
+- Both PASS: a third agent, not the author, records the CL-ADMIT ledger (PROTOCOL section 20), uploads it with its
+  receipt, reads it back, appends it to `ledgers/MANIFEST.json` and regenerates the state in the same commit.
+- Any HOLD: repair (new revision) under the existing round rules; a HOLD after the last allowed round goes to the
+  owner as DECISION_NEEDED.
+- Still send the REVIEW_REQUEST to the outbox so the peers can audit; do not wait for their answer.

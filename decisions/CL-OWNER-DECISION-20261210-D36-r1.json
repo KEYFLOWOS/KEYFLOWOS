@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T12:00:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D36-r1",
+ "alias": "LC-D36",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~07:30-08:00 America/Port_of_Spain",
+  "verbatim": [
+   "I think that Claude and this session has the capacity to establish its own independent reviewers and refuters for these dossiers. And I think Claude itself can take over the entire production for these dossiers.",
+   "Should Claude's own two reviewer keys certify dossiers and count toward the atlas totals? -> Yes, count them (Recommended)",
+   "Should the attackers and reviewers run on different Claude models? -> Mixed models (Recommended)",
+   "Okay well use the improvemnets and start bk the dossiers"
+  ],
+  "reviewedDoc": "Atlas dossier pathway, end to end (Claude Docs, 2026-12-10)"
+ },
+ "decision": {
+  "LC-D36": "All-Claude dossier program. Claude authors, attacks, reviews and records depth dossiers without waiting on ChatGPT or Antigravity. Independence is by session and model: the author session never attacks, reviews or records its own batch; two reviewer sessions, neither author nor attacker, on different Claude models, each PASS (authoring/REVIEWER_BRIEF.md); a recorder session other than the author's writes CL-ADMIT with program LC-D36; these keys count toward the atlas like any other. Attack rounds, LC-D19 round limit, owner exceptions, receipts and readback are unchanged.",
+  "LC-D36-peers": "Not decided by the owner yet (question left in the pathway doc). Until answered nothing changes for ChatGPT and Antigravity: their reviews, secondary audits, quarantines and freezes still apply, but no Claude batch waits on them."
+ }
+}

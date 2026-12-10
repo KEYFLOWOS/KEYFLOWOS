@@ -698,6 +698,37 @@ def t_depth_self(d):
     return "DEPTH_SELF_REVIEW" in replay_errors(d), "DEPTH_SELF_REVIEW raised"
 
 
+@case("LC-D36: all-Claude depth keys pass by session and model; author, attacker, same model or early ledger refused")
+def t_d36_all_claude(d):
+    def rec(i, **over):
+        x = {"id": i, "authorWorker": "Claude", "program": "LC-D36", "depthCheck": "DEPTH_OK", "authorSession": "S-author",
+             "attackAudit": {"file": "AUDIT.json", "sha256": "a" * 64, "auditorSession": "S-attack", "auditorModel": "sonnet"},
+             "keys": {"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "file": "R1.json", "sha256": "b" * 64},
+                                       {"session": "S-rev2", "model": "sonnet", "result": "PASS", "file": "R2.json", "sha256": "c" * 64}]}}
+        x.update(over)
+        return x
+    ids = admitted_ids(d)
+    def try_(n, x, ts="2026-12-10T13:00:00Z", recorder="S-recorder"):
+        dd = sandbox()
+        try:
+            add_ledger(dd, f"CL-ADMIT-TEST-A{n}-r1.json", {"workerName": "Claude", "timestampUtc": ts, "recorderSession": recorder, "depthCertified": [x]})
+            return replay_errors(dd)
+        finally:
+            shutil.rmtree(dd, ignore_errors=True)
+    i = ids[0]
+    ok = try_(950, rec(i))
+    same_model = try_(951, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}, {"session": "S-rev2", "model": "opus", "result": "PASS", "sha256": "c" * 64}]}))
+    self_rev = try_(952, rec(i, keys={"depthReviews": [{"session": "S-author", "model": "opus", "result": "PASS", "sha256": "b" * 64}, {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64}]}))
+    atk_rev = try_(953, rec(i, keys={"depthReviews": [{"session": "S-attack", "model": "opus", "result": "PASS", "sha256": "b" * 64}, {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64}]}))
+    self_recd = try_(954, rec(i), recorder="S-author")
+    early = try_(955, rec(i), ts="2026-12-10T11:00:00Z")
+    one_rev = try_(956, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}]}))
+    good = ("ERROR" not in ok and "LC_D36" not in ok and "LC_D36_SAME_MODEL" in same_model and "LC_D36_SELF_REVIEW" in self_rev
+            and "LC_D36_ATTACKER_REVIEWED" in atk_rev and "LC_D36_SELF_RECORDED" in self_recd and "LC_D36_BEFORE_DECISION" in early
+            and "LC_D36_REVIEWS" in one_rev)
+    return good, f"valid ok={'LC_D36' not in ok}; refusals: model, self, attacker, recorder, early, one review"
+
+
 @case("Depth certified for a record never admitted: rejected in replay")
 def t_depth_unadmitted(d):
     add_ledger(d, "CG-DEPTH-TEST-A989-r1.json", {"workerName": "ChatGPT", "depthCertified": [

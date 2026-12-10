@@ -271,3 +271,16 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
 4. **Replay.** `tools/atlas_state.py` moves frozen IDs out of `depthCertifiedIds` and the depth count into `depthFrozen` (with the freeze ledger id). Breadth (`v1`, `v2`) never changes. A freeze is refused whole, freezing nothing, if any ID is not depth-certified (`FREEZE_OF_UNCERTIFIED`), already frozen (`FREEZE_ALREADY_FROZEN`), certified from another batch or payload, or if the recorder is the author or certifier (`FREEZE_BY_AUTHOR`, `FREEZE_BY_CERTIFIER`). No double subtraction.
 5. **Lift.** Only a later `depthCertified` entry for the same ID, for a newer revision of the same batch (higher rN) with a different `authorPayloadSha256`, passed and recorded by workers other than the freezing worker. Re-certifying the frozen sha, the same revision, an entry without a payload sha, or a lift reviewed or recorded by the freezer is refused (`FREEZE_LIFT_*`) and the ID stays frozen. A lifting entry must carry `authorPayloadSha256`.
 6. **CI.** `tools/check_orchestration.py` fails a freeze ledger on the branch that is not in the manifest. Tests: `LC-D28: ...` in `tests/test_orchestration.py`.
+
+## 20. All-Claude dossier program (owner decision LC-D36, 2026-12-10)
+
+1. **Who.** Claude authors, attacks, reviews and records depth dossiers. Nothing waits on ChatGPT or Antigravity.
+   Until the owner rules on their role, their reviews, secondary audits, quarantines and freezes still apply.
+2. **Independence by session and model.** The author session never attacks, reviews or records its own batch.
+   Attackers work as before (Stage 3, `check_audit.py`, at most 3 rounds, LC-D19) and record their model.
+3. **Two keys.** Two reviewer sessions, neither the author nor an attacker, on different Claude models, each send a
+   review file under `authoring/REVIEWER_BRIEF.md`. Both PASS make the two keys; any HOLD sends the batch to repair.
+4. **Recording.** A recorder session other than the author's writes `CL-ADMIT-<date>-A<n>-r1.json` with
+   `recorderSession`, and per record `program: "LC-D36"`, `authorSession`, `attackAudit` and `keys.depthReviews`.
+   Receipts and readback as for any ledger. `tools/atlas_state.py` refuses an entry that breaks any of this
+   (`LC_D36_*`) and counts a valid one like any other admission.
