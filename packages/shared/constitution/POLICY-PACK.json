@@ -1,0 +1,114 @@
+{
+ "schema": "peopleworks.lc.policy-pack.v1",
+ "ownerDecision": "LC-D40 / LC-D41",
+ "ontologySha256": "3e65d3453394fbbfcd6cd3d3b53b13ca376050e274e86dd2fcaa9bc3553670ad",
+ "rulesLedgerSummary": {
+  "totalExtractedClauses": 515,
+  "zeroAiDeterministicCount": 466,
+  "zeroAiDeterministicPercent": 90.5,
+  "byMechanism": {
+   "MECH:M01": 166,
+   "MECH:M02": 47,
+   "MECH:M03": 24,
+   "MECH:M04": 32,
+   "MECH:M05": 22,
+   "MECH:M06": 7,
+   "MECH:M07": 9,
+   "MECH:M08": 6,
+   "MECH:M09": 147,
+   "MECH:M10": 6,
+   "MECH:M11": 29,
+   "MECH:M12": 20
+  },
+  "byStatus": {
+   "ENFORCED_IN_CODE": 41,
+   "HUMAN_OR_POLICY_ONLY": 17,
+   "PARTIALLY_ENFORCED": 72,
+   "SUPERSEDED_OR_WITHDRAWN": 14,
+   "UNENFORCED_PRINCIPLE_ONLY": 371
+  },
+  "byPlane": {
+   "both": 16,
+   "orchestration": 50,
+   "production-main": 449
+  },
+  "byTrack": {
+   "track_a_declarative_policy": 7,
+   "track_b_code_pr": 473,
+   "track_h_human_only": 35
+  }
+ },
+ "bindingInvariants": {
+  "deterministicFirstLadder": [
+   "deterministic_code",
+   "rules_engine",
+   "optimization_solver",
+   "durable_workflow",
+   "knowledge_graph_ontology",
+   "classical_statistics",
+   "deterministic_search",
+   "decision_tree_heuristic",
+   "static_analysis_verifier",
+   "deterministic_compiler",
+   "language_model",
+   "human_judgement"
+  ],
+  "llmRequiresJustification": true,
+  "prohibitedSynonyms": [
+   "BeliefVersion",
+   "FactRevision",
+   "TruthRevision",
+   "GenomeRevisionRecord",
+   "KnowledgeApproval",
+   "LearningConfidenceGate"
+  ],
+  "truthClasses": [
+   "IMPLEMENTED",
+   "PROVEN",
+   "TARGET",
+   "HISTORICAL",
+   "EXTERNAL",
+   "INFERENCE",
+   "OPEN",
+   "DEPRECATED",
+   "LC"
+  ],
+  "hardBans": [
+   {
+    "id": "BAN-001",
+    "rule": "prisma db push forbidden in production & CI deploy scripts",
+    "source": "C09.2 / EG-015"
+   },
+   {
+    "id": "BAN-002",
+    "rule": "No new key-cortex direct execution/approval imports bypassing Flow substrate",
+    "source": "ADR-0001 / EG-019"
+   },
+   {
+    "id": "BAN-003",
+    "rule": "No new direct ModelGatewayService callers bypassing centralized AI metering",
+    "source": "RND-P / EG-014"
+   },
+   {
+    "id": "BAN-004",
+    "rule": "No KEY auto-applying self/genome evolution proposals without explicit human ruling",
+    "source": "D-336 / EG-022"
+   },
+   {
+    "id": "BAN-005",
+    "rule": "No scoping Payment, MarketplaceOrder, or WebhookEvent with tenant WhereUniqueInput",
+    "source": "C05.2 / LIB-00280"
+   },
+   {
+    "id": "BAN-006",
+    "rule": "No new inline @Body() object literal types bypassing NestJS ValidationPipe",
+    "source": "C05.9 / EG-025"
+   },
+   {
+    "id": "BAN-007",
+    "rule": "No @Cron or setInterval scheduler ignoring DISABLE_SCHEDULERS=1 / NODE_ENV=test",
+    "source": "C09 / EG-023"
+   }
+  ]
+ }
+}
