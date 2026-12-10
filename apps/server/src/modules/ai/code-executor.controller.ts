@@ -1,5 +1,6 @@
 import { Body, Controller, Headers, HttpCode, Post } from '@nestjs/common';
 import { CodeExecutorService } from './code-executor.service';
+import { CodeExecutorToolBridgeDto } from './dto/code-executor.dto';
 
 /**
  * Tool bridge for the E2B code-execution backend. Public by necessity (E2B
@@ -15,7 +16,7 @@ export class CodeExecutorController {
   @HttpCode(200)
   toolBridge(
     @Headers('x-exec-token') token: string | undefined,
-    @Body() body: { name?: string; args?: Record<string, unknown> },
+    @Body() body: CodeExecutorToolBridgeDto,
   ) {
     return this.executor.handleToolBridge(token, body ?? {});
   }

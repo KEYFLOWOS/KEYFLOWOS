@@ -13,6 +13,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { StaffPerformanceService } from './staff-performance.service';
+import { TakeStaffPerformanceSnapshotDto } from './dto/take-staff-performance-snapshot.dto';
 
 function defaultPeriod(periodStart?: string, periodEnd?: string): { start: Date; end: Date } {
   const now = new Date();
@@ -66,7 +67,7 @@ export class StaffPerformanceController {
   @RequireModuleScope('operations', 'write')
   takeSnapshot(
     @Param('businessId') businessId: string,
-    @Body() body: { assignmentId?: string; periodStart?: string; periodEnd?: string },
+    @Body() body: TakeStaffPerformanceSnapshotDto,
   ) {
     if (!body?.assignmentId) throw new BadRequestException('assignmentId is required');
     const { start, end } = defaultPeriod(body.periodStart, body.periodEnd);

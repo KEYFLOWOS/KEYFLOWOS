@@ -16,9 +16,9 @@ import { GenomeRecommendationActionBridgeService } from './genome-recommendation
 import { requireBridgeRevenue } from './key-action-genome-projection';
 import type {
   BridgeGenomeRecommendationResult,
-  GenomeRecommendationActionKind,
   GenomeRecommendationActionPreview,
 } from '../business-genome/key-genome/key-genome.types';
+import { BridgeRecommendationActionDto } from './dto/bridge-recommendation-action.dto';
 
 @Controller('business-genome/businesses/:businessId/key-genome/recommendations/:recommendationId')
 @UseGuards(AuthGuard, BusinessGuard)
@@ -51,7 +51,7 @@ export class KeyGenomeBridgeController {
   async bridgeRecommendationAction(
     @Param('businessId') businessId: string,
     @Param('recommendationId') recommendationId: string,
-    @Body() body: { actionKind?: GenomeRecommendationActionKind; confirmBridge?: boolean },
+    @Body() body: BridgeRecommendationActionDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ): Promise<BridgeGenomeRecommendationResult> {
     // D-128's acting clause: acting on a FINANCIAL recommendation needs revenue write.
