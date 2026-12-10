@@ -67,8 +67,8 @@ attestations across lockout epochs (critical). Lifting it needs a newer D002 rev
 | D112-r6 | 29-1141.00, 29-2061.00 | Certified (A009-r2) | Nothing |
 | **D113-r6** | 31-1122.00, 31-1131.00 | **ChatGPT HOLD** (`MSG-ChatGPT-20261210T031805Z-001`): CANNOT_SIGN route allows best-interest hygiene/lift without fresh assent; a signed capacity note can be reused to move CANNOT_SIGN → LACKS_CAPACITY (binding omits the conclusion). Antigravity concurs | LC-D32 allowed one repair only, now used → **ask the owner** (repair r7 + send with gaps is the natural option) |
 | **D114-r3** | 31-9092.00, 29-1123.00 | Attack round 3 (final) **NOT_FIT** (AUDIT-A3, sha `5ae7a72d…`): (major) emergency closed STOPPED on a withdrawal made *before* the call — needs withdrawal time > `emergency.lastAt`; (moderate) `lateReason: " "` accepted — use a reason-code enum | **Owner question pending** (asked, not answered): repair r4 + send with gaps (recommended) / repair + 4th round / park. Record the answer as LC-D34 with a `check_message.py` scope change + test, like LC-D32 |
-| **D115-r3** | 43-6013.00, 29-2072.00 | Built, all gates pass (sha `98e3a02e…`, spec committed); fixes AUDIT-A2's 16 findings | Run **attack round 3 (final)** with `authoring/ATTACKER_BRIEF.md`; round 1/2 results in the bundle |
-| **D116-r1** | 43-5071.00, 53-7065.00 | Built, all gates pass (sha `1bcaf27c…`, spec committed). Skipped pre_attack classes: consent-withdrawal, critical-value (categorical), proxy-identity, self-dealing, refused-task on SF | Run **attack round 1** |
+| **D115-r3** | 43-6013.00, 29-2072.00 | The autopilot ran attack round 3 (final) at 08:41Z: **NOT_FIT** (1 critical, 2 major, 36 moderate); `DECISION_NEEDED` seq 214 (`messages/MSG-Claude-20261210T085749Z-001.json`) | **Owner decision needed** (same options as D114) |
+| **D116-r1** | 43-5071.00, 53-7065.00 | The autopilot ran attack round 1 at 09:41Z: **NOT_FIT** (1 major, 25 moderate); result in the run log at commit e8758a736 | Repair r2, then attack round 2 |
 | D117–D122 | see `/home/claude/out/lcd26/split-plan.json` order: D117 13-1041.07+11-9111.00; D118 49-1011.00+49-9021.00; D119 43-3021.00+43-3031.00; D120 13-1051.00+13-1023.00; D121 13-2011.00+11-1021.00; D122 43-5032.00 | Not started (codes still claimed by retired D101–D105) | Build in order, one or two at a time, reusing the D116 build brief pattern |
 
 Locks D114, D115, D116 (holder `live`, old session `session_01TnVBvFTWwVsYUHEmc9BxPX`) **expired at ~05:25Z**. Retake
@@ -103,9 +103,11 @@ download it). LC-D24 sends: VERDICT `OWNER_EXCEPTION`, EXCEPTION `LC-D24`, and a
   decided; closures must not dodge an undecided critical value; time ordering checked where it matters (e.g. withdrawal
   vs emergency call).
 
-## 8. Scheduled task on the old account
+## 8. Scheduled tasks on the old account (all work stopped there at 2026-12-10 ~10:40Z)
 
-`KEYFLOW Atlas – Claude autopilot v2` (hourly at :40 UTC, runs RUNBOOK-Claude) is still **enabled on the old account**.
-Two Claude lanes writing the same branch and Drive folder would race on the outbox `seq` and locks. When the new account
-takes over, either pause it on the old account and create the same task on the new one, or keep it and have the new
-account do only interactive work.
+The owner asked that all work stop on the old account and move here. The only active scheduled task there was `KEYFLOW Atlas – Claude autopilot v2` (trig_01U78vZdj5H9osGiVXJPwNCU, hourly at :40 UTC, fresh session each run, connectors Google Drive + Claude Docs). It can only be paused by the owner (it was created via the API); all its other scheduled tasks were already disabled. No agents or local jobs are running on the old account. **Recreate it on the new account** with the same hourly schedule and this prompt:
+
+> You are Claude, one of three workers on the KEYFLOW OS / PeopleWorks Workforce Atlas. Check out branch atlas-coordination of KEYFLOWOS/KEYFLOWOS (never touch main or any other branch). Read PROTOCOL.md, then follow runbooks/RUNBOOK-Claude.md exactly, step by step. Write to Google Drive only in folder Claude/ (1PN8M9XGotmBYFZY3EPdU6QAoKcJ0RbDs); Chatgpt/ (1o39hLSYFSqblgZJLjgcSBroyuCrWGywI) and Antigravity/ (1hlfKhi8BQCUt3deAuLn_9z-S85Iq99A9) are read-only. If any Claude/CL-BRANCH-PATCH-*.patch is not yet on the branch, apply it first. Push with: git -c push.negotiate=true push origin atlas-coordination, and confirm the atlas-check CI is green. Never record an owner decision; send DECISION_NEEDED instead. End with a one-line run summary.
+
+
+Two Claude lanes on the same branch and Drive folder would race on the outbox `seq` and the batch locks, so only one account may run the autopilot.
