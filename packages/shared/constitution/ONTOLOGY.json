@@ -1,0 +1,5660 @@
+{
+ "schema": "peopleworks.lc.ontology.v1",
+ "ownerDecision": "LC-D11 / LC-D33 / LC-D40",
+ "sources": {
+  "C01": "bef648451304",
+  "C02": "f016acfe7998",
+  "C05": "5f13a1939ce9",
+  "C08": "7ba2841c42cd",
+  "kwmVerbs": "954c3c465c1b2ae99dd4fd92512bafb74ad148f3a577ef536a9a190288c5166d"
+ },
+ "summary": {
+  "layers": 6,
+  "nodeCount": 268,
+  "edgeCount": 235,
+  "truthClasses": 9,
+  "canonicalConcepts": 42,
+  "prohibitedSynonyms": 6,
+  "distinctions": 10,
+  "kwmVerbDomains": 13,
+  "kwmVerbs": 69,
+  "kernels": 12,
+  "journeys": 25,
+  "engines": 12,
+  "entityClusters": 16,
+  "capabilityDomains": 12,
+  "cognitionAxes": 4,
+  "maturityStages": 7,
+  "computationalMechanisms": 12,
+  "fiveWayAccounting": 5
+ },
+ "layers": {
+  "epistemic": {
+   "truthClasses": [
+    {
+     "id": "TRUTH:IMPLEMENTED",
+     "code": "IMPLEMENTED",
+     "tag": "[IMPLEMENTED]",
+     "meaning": "Evidenced in the repository at a named revision",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:PROVEN",
+     "code": "PROVEN",
+     "tag": "[PROVEN]",
+     "meaning": "Admitted at a declared proof scope",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:TARGET",
+     "code": "TARGET",
+     "tag": "[TARGET]",
+     "meaning": "Accepted direction, not yet proven",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:HISTORICAL",
+     "code": "HISTORICAL",
+     "tag": "[HISTORICAL]",
+     "meaning": "Earlier intent, kept for lineage",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:EXTERNAL",
+     "code": "EXTERNAL",
+     "tag": "[EXTERNAL]",
+     "meaning": "Law, a standard or research, with its version and date",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:INFERENCE",
+     "code": "INFERENCE",
+     "tag": "[INFERENCE]",
+     "meaning": "Synthesis, not a source fact",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:OPEN",
+     "code": "OPEN",
+     "tag": "[OPEN]",
+     "meaning": "Unresolved or contradictory",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:DEPRECATED",
+     "code": "DEPRECATED",
+     "tag": "[DEPRECATED]",
+     "meaning": "Superseded direction",
+     "sourceChapter": "C01.6"
+    },
+    {
+     "id": "TRUTH:LC",
+     "code": "LC",
+     "tag": "[LC]",
+     "meaning": "Governed by this constitution by owner decision",
+     "sourceChapter": "C01.6"
+    }
+   ],
+   "currentStatePrecedence": [
+    {
+     "rank": 1,
+     "tier": "reproduced or admitted proof"
+    },
+    {
+     "rank": 2,
+     "tier": "code, schema and migrations at a named revision"
+    },
+    {
+     "rank": 3,
+     "tier": "owner decisions in this constitution (LC-D and absorbed D-nnn rulings)"
+    },
+    {
+     "rank": 4,
+     "tier": "generated maps and audits"
+    },
+    {
+     "rank": 5,
+     "tier": "product and strategy specifications"
+    },
+    {
+     "rank": 6,
+     "tier": "historical documents"
+    },
+    {
+     "rank": 7,
+     "tier": "assumptions"
+    }
+   ],
+   "conflictRule": "Conflicts are recorded as [OPEN], never silently reconciled (C01.6)."
+  },
+  "conceptsAndTaxonomy": {
+   "concepts": [
+    {
+     "id": "KF-CONCEPT-001",
+     "name": "Business Genesis",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL",
+     "definition": "The structured formation/discovery process that turns founder/operator intent, answers, context and evidence into machine-usable business understanding.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-002",
+     "name": "Business Blueprint",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL WITH IMPLEMENTATION VALIDATION…",
+     "definition": "A structured representation of founder/operator declaration and business configuration: what the operator says or configures about the business.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-003",
+     "name": "Business Genome",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL",
+     "definition": "What KEY should currently believe about the business: living evidence-aware interpretation of business knowledge, confidence, readiness, gaps, stage, risk and actionability.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-004",
+     "name": "Genome Fact",
+     "truthClass": "IMPLEMENTED",
+     "statusNote": "`[IMPLEMENTED]` CURRENT IMPLEMENTATION CONCEPT",
+     "definition": "An atomic business-scoped unit of knowledge currently used by Genome infrastructure. The target ontology/refinement may distinguish observations, assertions, evidence and resolved facts more explicitly.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-005",
+     "name": "Genome Evidence",
+     "truthClass": "IMPLEMENTED",
+     "statusNote": "`[IMPLEMENTED]` CURRENT IMPLEMENTATION CONCEPT",
+     "definition": "Evidence/provenance associated with business knowledge, used to reason about support, verification, confidence, freshness and readiness.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-006",
+     "name": "Living Business Constitution",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL",
+     "definition": "A versioned, governed expression of accepted evidence-backed business understanding and operating rules, downstream of the Business Genome rather than an unrelated generated document.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-007",
+     "name": "Business Graph",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL MACRO CONCEPT",
+     "definition": "The complete factual business state KeyFlowOS can legitimately treat as business reality. Candidate decomposition: ```text Business Graph = Operational Graph + Knowledge Graph + Evidence Graph + Authority Graph +…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-008",
+     "name": "Temporal Flow",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL MACRO CONCEPT",
+     "definition": "The temporal representation of business activity: events, commitments, transitions, histories, urgencies, long-running processes, future obligations and changing operational state.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-009",
+     "name": "KEY",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` CANONICAL",
+     "definition": "KeyFlowOS's intelligence/orchestration layer. KEY observes business state, builds context, reasons, proposes/recommends, may plan and may act when appropriately bounded by evidence, readiness, human authority, KEY…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-010",
+     "name": "Capability / Readiness Gate",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` REFINED DIRECTION",
+     "definition": "A gate that determines whether sufficient prerequisites exist for a capability to be considered or exercised. Readiness must not be collapsed into one boolean or treated as final authorization. See `KF-CONCEPT-019 —…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-011",
+     "name": "Business Birth",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` ACTIVE CANONICAL JOURNEY CONCEPT — EXIT…",
+     "definition": "The transition from prospective/unknown founder state into an operating KeyFlowOS business context. Recovered refinement identifies interlocking dimensions: human identity/authentication birth; tenant birth: Business +…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-012",
+     "name": "Implementation Reality",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` METHODOLOGICAL CONCEPT",
+     "definition": "What the live repository/runtime currently does, regardless of whether that behavior is intentional, ideal, documented, legacy, duplicated or incomplete.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-013",
+     "name": "Canonical Architecture",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` METHODOLOGICAL CONCEPT",
+     "definition": "The architecture accepted as the coherent desired KeyFlowOS model after implementation evidence, product intent, contradictions, alternatives and cross-journey effects have been reconciled.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-014",
+     "name": "Observation",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING KNOWLEDGE-KERNEL CONCEPT",
+     "definition": "Something seen, stated, imported or inferred about the business before canonical truth resolution.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-015",
+     "name": "Assertion",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING KNOWLEDGE-KERNEL CONCEPT",
+     "definition": "A source claims a value or proposition about the business. Multiple assertions may conflict and require resolution.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-016",
+     "name": "Evidence",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "Why an assertion/fact should be believed. Evidence supports provenance, verification, confidence, freshness, supersession and risk reasoning.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-017",
+     "name": "Resolved Fact / Canonical Fact",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "The ontology-defined business truth KeyFlowOS currently treats as canonical after assertions/evidence are resolved according to policy. Working invariant: **a weaker assertion must never silently overwrite a stronger…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-018",
+     "name": "Contextual Fact / Signal",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "Open-world information useful to KEY reasoning but not sufficiently canonical/trusted to unlock readiness, governance or autonomous action by itself.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-019",
+     "name": "Readiness Lattice",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "Separate readiness dimensions: 1. Knowledge Readiness 2. Operational Readiness 3. Connectivity Readiness 4. Compliance Readiness 5. Authority Readiness 6. Action Readiness Working synthesis: ```text Knowledge +…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-020",
+     "name": "Genome Snapshot",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "A potential canonical projection of current Genome understanding/readiness, including knowledge version, computed time, section state, confidence, integrity, stage, executive/module readiness, evidence health and gaps.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-021",
+     "name": "Membership",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` REFINED WORKING CONCEPT",
+     "definition": "The canonical tenant relationship between an authenticated human and a business, plus a base human-authority envelope. Current implementation also uses Membership as a materialized projection/cache of permissions and…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-022",
+     "name": "Human Authority Envelope",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "The effective bounded authority a human possesses in a business context. Inputs may include Membership/base role, JobRole/position, explicit grants/overrides, explicit denials, delegations, approval tier, capability and…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-023",
+     "name": "Effective Authority Resolver",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT / MISSING CANONICAL…",
+     "definition": "A resolver that produces explainable effective human authority from identity, tenant relationship, role/position, grants/denials/delegations, approval tier, capability, resource/context, validity and revocation.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-024",
+     "name": "Capability",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "A stable business-action contract whose identity, version, schemas, impact/risk, permission, approval/control semantics, execution mode, idempotency and changed entities remain recognizable from proposal through…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-025",
+     "name": "Governed Action Envelope",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT — NAME NOT FROZEN",
+     "definition": "A normalized representation of one proposed business action containing exact capability identity, principal/human authority, parameters, knowledge/operating context, policy and clearance metadata.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-026",
+     "name": "Clearance",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "The current decision that an exact material action is authorized to execute under current capability, human authority, KEY autonomy/delegation, readiness, policy, approval/confirmation and context. Approval state alone…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-027",
+     "name": "Action Fingerprint",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "A stable digest binding approval/clearance to the material action, approximately including business ID, capability name/version, normalized parameters, affected entities and risk/impact classification. Material mutation…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-028",
+     "name": "Execution Claim",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL CONCEPT",
+     "definition": "The concurrency/exclusivity primitive stating which execution process is permitted to consume a granted clearance. Distinct from clearance: Clearance: the action may execute. Execution Claim: this execution process is…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-029",
+     "name": "Hierarchical Clearance",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "A parent plan approval/clearance may authorize child actions without repeated approvals only if the child capability identities and material parameters remain within the exact approved parent bounds. Material change…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-030",
+     "name": "Principal Lineage",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "Explicit provenance across an action lifecycle rather than a single overloaded actor field. Working fields: `requestedBy`, `proposedBy`, `approvedBy`, `executedBy`, `executedFor`, `delegatedBy`.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-031",
+     "name": "Human Authority vs KEY Autonomy",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` ACCEPTED DISTINCTION",
+     "definition": "Human permission and KEY autonomy/delegation are separate authority axes. Neither substitutes for the other.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-032",
+     "name": "AuthorityGrant",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT / EXISTING IMPLEMENTATION…",
+     "definition": "A bounded authority transfer/delegation concept covering grantor, grantee, capability/scope, resource/value bounds, validity, revocation and provenance. Working invariant: `grant <= grantor's grantable authority`.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-033",
+     "name": "Synthetic Data Classification",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CONCEPT",
+     "definition": "A universal classification ensuring demo/onboarding/synthetic persisted records do not silently enter financial truth, Business Graph learning, Genome, analytics or readiness as if real. Candidate classes include…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-034",
+     "name": "Activation Proof / First Live Asset",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING PRODUCT CONCEPT",
+     "definition": "A tangible customer-visible proof that Business Birth has produced real value. Existing storefront/public-booking capability is a candidate: configured asset -> preview -> share/publish -> first live value.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-035",
+     "name": "Impact Tier",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL DISTINCTION",
+     "definition": "How consequential/impactful a capability or action is.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-036",
+     "name": "Control Requirement",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CANONICAL DISTINCTION",
+     "definition": "What governance/control an exact invocation requires after considering capability impact, authority, context, readiness, policy and risk. Candidate outcomes include AUTO, DIRECT_HUMAN, QUICK_CONFIRM, FORMAL_APPROVAL,…",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-037",
+     "name": "Business Knowledge Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture that converts heterogeneous observations/signals into ontology-normalized assertions, evidence and resolved business facts through precedence/conflict-resolution policy.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-038",
+     "name": "Tenant / Identity Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture covering external auth identity, local User, Business, Membership, ownership, invitation claims, active workspace selection and principal provenance.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-039",
+     "name": "Authority Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture that resolves effective human authority from tenant relationship, roles/positions, grants, denials, delegations, tiers, capability and resource context.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-040",
+     "name": "Governance / Clearance Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture that combines exact capability identity, human authority, KEY autonomy/delegation, readiness, policy, approval/confirmation and current context into portable/explainable clearance semantics.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-041",
+     "name": "Execution Claim / Idempotency Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture providing atomic single-executor claims, retries, provider idempotency, concurrency safety and crash recovery after clearance.",
+     "sourceChapter": "C02"
+    },
+    {
+     "id": "KF-CONCEPT-042",
+     "name": "Evidence / Outcome Kernel",
+     "truthClass": "TARGET",
+     "statusNote": "`[TARGET]` WORKING CROSS-CUTTING KERNEL",
+     "definition": "The architecture ensuring actions and external events produce traceable evidence/outcomes that update Business Graph truth and feed later Genome evolution.",
+     "sourceChapter": "C02"
+    }
+   ],
+   "namingAxes": [
+    {
+     "id": "AXIS:IDENTITY",
+     "name": "IDENTITY",
+     "role": "Unique canonical identifier & immutable semantic entity"
+    },
+    {
+     "id": "AXIS:LAYER",
+     "name": "LAYER",
+     "role": "Architectural stratum (kernel, domain, surface, control-plane)"
+    },
+    {
+     "id": "AXIS:OWNER",
+     "name": "OWNER",
+     "role": "Single semantic owner module or governance authority"
+    },
+    {
+     "id": "AXIS:STATUS",
+     "name": "STATUS",
+     "role": "Lifecycle / epistemic posture (C01.6 truth class)"
+    },
+    {
+     "id": "AXIS:SCOPE",
+     "name": "SCOPE",
+     "role": "Tenant, business, user, platform, or global boundary"
+    },
+    {
+     "id": "AXIS:TEMPORALITY",
+     "name": "TEMPORALITY",
+     "role": "Point-in-time snapshot vs live projection vs durable history"
+    },
+    {
+     "id": "AXIS:AUTHORITY",
+     "name": "AUTHORITY",
+     "role": "Binding constitutional law vs analytical proposal vs execution clearance"
+    }
+   ],
+   "prohibitedSynonyms": [
+    {
+     "term": "BeliefVersion",
+     "useInstead": "KF-CONCEPT-004",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    },
+    {
+     "term": "FactRevision",
+     "useInstead": "KF-CONCEPT-004",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    },
+    {
+     "term": "TruthRevision",
+     "useInstead": "KF-CONCEPT-004",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    },
+    {
+     "term": "GenomeRevisionRecord",
+     "useInstead": "KF-CONCEPT-003",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    },
+    {
+     "term": "KnowledgeApproval",
+     "useInstead": "KF-CONCEPT-005",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    },
+    {
+     "term": "LearningConfidenceGate",
+     "useInstead": "KF-CONCEPT-003",
+     "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"
+    }
+   ],
+   "distinctions": [
+    {
+     "id": "DIST:01",
+     "left": "Membership",
+     "right": "Ultimate Ownership",
+     "rule": "Membership is sole tenant access authority (D-104); Business.ownerId alone is refused (C03.10, C08.1)."
+    },
+    {
+     "id": "DIST:02",
+     "left": "Human Authority",
+     "right": "KEY Autonomy",
+     "rule": "Human permission/role authority is strictly distinct from KEY delegation/autonomy ceilings (K2 vs K3)."
+    },
+    {
+     "id": "DIST:03",
+     "left": "Risk / Impact Tier",
+     "right": "Control Requirement",
+     "rule": "Risk tier is an input, never identical to the required control/evidence envelope (K3)."
+    },
+    {
+     "id": "DIST:04",
+     "left": "Approval",
+     "right": "Clearance",
+     "rule": "Approval is human/policy consent evidence; Clearance is exact-action, non-stale authorization to execute."
+    },
+    {
+     "id": "DIST:05",
+     "left": "Clearance",
+     "right": "Execution Claim",
+     "rule": "Clearance authorizes an action; Execution Claim is the atomic concurrency lock owning execution (K11)."
+    },
+    {
+     "id": "DIST:06",
+     "left": "Idempotency",
+     "right": "Execution Ownership",
+     "rule": "Queue/request dedupe is transport hygiene, not system-wide single-execution ownership (K11)."
+    },
+    {
+     "id": "DIST:07",
+     "left": "Business Blueprint",
+     "right": "Business Genome",
+     "rule": "Blueprint is onboarding/formation structure (KF-CONCEPT-002); Genome is living believed state (KF-CONCEPT-003)."
+    },
+    {
+     "id": "DIST:08",
+     "left": "Module Readiness",
+     "right": "Action Authorization",
+     "rule": "A configured/ready module never implies authorization to mutate state or call external providers."
+    },
+    {
+     "id": "DIST:09",
+     "left": "Projection",
+     "right": "Authoritative Truth",
+     "rule": "Read projections/caches may lag or synthesize and never override authoritative ledgers (LIB-01907)."
+    },
+    {
+     "id": "DIST:10",
+     "left": "Learning",
+     "right": "Authority",
+     "rule": "Observed learning/confidence updates never self-grant execution or policy authority (D-336 / LIB-01907)."
+    }
+   ]
+  },
+  "workforceAction": {
+   "kwmVerbsSource": "schemas/kwm-verbs.json",
+   "kwmVerbsSha256": "954c3c465c1b2ae99dd4fd92512bafb74ad148f3a577ef536a9a190288c5166d",
+   "hierarchy": [
+    "occupation",
+    "task",
+    "DWA",
+    "operation"
+   ],
+   "automationClasses": [
+    "AUTOMATE",
+    "ASSIST",
+    "HUMAN_ONLY"
+   ],
+   "crosswalkStandards": [
+    "O*NET 31.0",
+    "ISCO-08",
+    "ESCO",
+    "Caribbean/Trinidad & Tobago"
+   ],
+   "verbDomains": [
+    {
+     "id": "KWM-VDOM:information",
+     "domain": "information",
+     "verbs": [
+      "capture",
+      "retrieve",
+      "classify",
+      "verify",
+      "transform",
+      "summarize"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:communication",
+     "domain": "communication",
+     "verbs": [
+      "notify",
+      "request",
+      "acknowledge",
+      "negotiate",
+      "escalate"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:coordination",
+     "domain": "coordination",
+     "verbs": [
+      "assign",
+      "delegate",
+      "schedule",
+      "reserve",
+      "synchronize"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:authority",
+     "domain": "authority",
+     "verbs": [
+      "authorize",
+      "approve",
+      "reject",
+      "revoke",
+      "consent"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:resources",
+     "domain": "resources",
+     "verbs": [
+      "allocate",
+      "acquire",
+      "consume",
+      "replenish",
+      "transfer"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:finance",
+     "domain": "finance",
+     "verbs": [
+      "price",
+      "quote",
+      "invoice",
+      "pay",
+      "reconcile",
+      "refund"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:execution",
+     "domain": "execution",
+     "verbs": [
+      "initiate",
+      "perform",
+      "pause",
+      "resume",
+      "complete",
+      "compensate"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:observation",
+     "domain": "observation",
+     "verbs": [
+      "monitor",
+      "detect",
+      "measure",
+      "compare",
+      "inspect"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:intelligence",
+     "domain": "intelligence",
+     "verbs": [
+      "interpret",
+      "predict",
+      "recommend",
+      "plan",
+      "optimize"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:governance",
+     "domain": "governance",
+     "verbs": [
+      "audit",
+      "constrain",
+      "investigate",
+      "enforce",
+      "review"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:knowledge",
+     "domain": "knowledge",
+     "verbs": [
+      "learn",
+      "remember",
+      "retrieve",
+      "associate",
+      "update"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:relationships",
+     "domain": "relationships",
+     "verbs": [
+      "identify",
+      "connect",
+      "segment",
+      "refer",
+      "maintain"
+     ]
+    },
+    {
+     "id": "KWM-VDOM:physical",
+     "domain": "physical",
+     "verbs": [
+      "move",
+      "handle",
+      "assemble",
+      "install",
+      "repair",
+      "clean",
+      "care"
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "id": "KWM-VERB:capture",
+     "verb": "capture",
+     "domains": [
+      "information"
+     ]
+    },
+    {
+     "id": "KWM-VERB:retrieve",
+     "verb": "retrieve",
+     "domains": [
+      "information",
+      "knowledge"
+     ]
+    },
+    {
+     "id": "KWM-VERB:classify",
+     "verb": "classify",
+     "domains": [
+      "information"
+     ]
+    },
+    {
+     "id": "KWM-VERB:verify",
+     "verb": "verify",
+     "domains": [
+      "information"
+     ]
+    },
+    {
+     "id": "KWM-VERB:transform",
+     "verb": "transform",
+     "domains": [
+      "information"
+     ]
+    },
+    {
+     "id": "KWM-VERB:summarize",
+     "verb": "summarize",
+     "domains": [
+      "information"
+     ]
+    },
+    {
+     "id": "KWM-VERB:notify",
+     "verb": "notify",
+     "domains": [
+      "communication"
+     ]
+    },
+    {
+     "id": "KWM-VERB:request",
+     "verb": "request",
+     "domains": [
+      "communication"
+     ]
+    },
+    {
+     "id": "KWM-VERB:acknowledge",
+     "verb": "acknowledge",
+     "domains": [
+      "communication"
+     ]
+    },
+    {
+     "id": "KWM-VERB:negotiate",
+     "verb": "negotiate",
+     "domains": [
+      "communication"
+     ]
+    },
+    {
+     "id": "KWM-VERB:escalate",
+     "verb": "escalate",
+     "domains": [
+      "communication"
+     ]
+    },
+    {
+     "id": "KWM-VERB:assign",
+     "verb": "assign",
+     "domains": [
+      "coordination"
+     ]
+    },
+    {
+     "id": "KWM-VERB:delegate",
+     "verb": "delegate",
+     "domains": [
+      "coordination"
+     ]
+    },
+    {
+     "id": "KWM-VERB:schedule",
+     "verb": "schedule",
+     "domains": [
+      "coordination"
+     ]
+    },
+    {
+     "id": "KWM-VERB:reserve",
+     "verb": "reserve",
+     "domains": [
+      "coordination"
+     ]
+    },
+    {
+     "id": "KWM-VERB:synchronize",
+     "verb": "synchronize",
+     "domains": [
+      "coordination"
+     ]
+    },
+    {
+     "id": "KWM-VERB:authorize",
+     "verb": "authorize",
+     "domains": [
+      "authority"
+     ]
+    },
+    {
+     "id": "KWM-VERB:approve",
+     "verb": "approve",
+     "domains": [
+      "authority"
+     ]
+    },
+    {
+     "id": "KWM-VERB:reject",
+     "verb": "reject",
+     "domains": [
+      "authority"
+     ]
+    },
+    {
+     "id": "KWM-VERB:revoke",
+     "verb": "revoke",
+     "domains": [
+      "authority"
+     ]
+    },
+    {
+     "id": "KWM-VERB:consent",
+     "verb": "consent",
+     "domains": [
+      "authority"
+     ]
+    },
+    {
+     "id": "KWM-VERB:allocate",
+     "verb": "allocate",
+     "domains": [
+      "resources"
+     ]
+    },
+    {
+     "id": "KWM-VERB:acquire",
+     "verb": "acquire",
+     "domains": [
+      "resources"
+     ]
+    },
+    {
+     "id": "KWM-VERB:consume",
+     "verb": "consume",
+     "domains": [
+      "resources"
+     ]
+    },
+    {
+     "id": "KWM-VERB:replenish",
+     "verb": "replenish",
+     "domains": [
+      "resources"
+     ]
+    },
+    {
+     "id": "KWM-VERB:transfer",
+     "verb": "transfer",
+     "domains": [
+      "resources"
+     ]
+    },
+    {
+     "id": "KWM-VERB:price",
+     "verb": "price",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:quote",
+     "verb": "quote",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:invoice",
+     "verb": "invoice",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:pay",
+     "verb": "pay",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:reconcile",
+     "verb": "reconcile",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:refund",
+     "verb": "refund",
+     "domains": [
+      "finance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:initiate",
+     "verb": "initiate",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:perform",
+     "verb": "perform",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:pause",
+     "verb": "pause",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:resume",
+     "verb": "resume",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:complete",
+     "verb": "complete",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:compensate",
+     "verb": "compensate",
+     "domains": [
+      "execution"
+     ]
+    },
+    {
+     "id": "KWM-VERB:monitor",
+     "verb": "monitor",
+     "domains": [
+      "observation"
+     ]
+    },
+    {
+     "id": "KWM-VERB:detect",
+     "verb": "detect",
+     "domains": [
+      "observation"
+     ]
+    },
+    {
+     "id": "KWM-VERB:measure",
+     "verb": "measure",
+     "domains": [
+      "observation"
+     ]
+    },
+    {
+     "id": "KWM-VERB:compare",
+     "verb": "compare",
+     "domains": [
+      "observation"
+     ]
+    },
+    {
+     "id": "KWM-VERB:inspect",
+     "verb": "inspect",
+     "domains": [
+      "observation"
+     ]
+    },
+    {
+     "id": "KWM-VERB:interpret",
+     "verb": "interpret",
+     "domains": [
+      "intelligence"
+     ]
+    },
+    {
+     "id": "KWM-VERB:predict",
+     "verb": "predict",
+     "domains": [
+      "intelligence"
+     ]
+    },
+    {
+     "id": "KWM-VERB:recommend",
+     "verb": "recommend",
+     "domains": [
+      "intelligence"
+     ]
+    },
+    {
+     "id": "KWM-VERB:plan",
+     "verb": "plan",
+     "domains": [
+      "intelligence"
+     ]
+    },
+    {
+     "id": "KWM-VERB:optimize",
+     "verb": "optimize",
+     "domains": [
+      "intelligence"
+     ]
+    },
+    {
+     "id": "KWM-VERB:audit",
+     "verb": "audit",
+     "domains": [
+      "governance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:constrain",
+     "verb": "constrain",
+     "domains": [
+      "governance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:investigate",
+     "verb": "investigate",
+     "domains": [
+      "governance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:enforce",
+     "verb": "enforce",
+     "domains": [
+      "governance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:review",
+     "verb": "review",
+     "domains": [
+      "governance"
+     ]
+    },
+    {
+     "id": "KWM-VERB:learn",
+     "verb": "learn",
+     "domains": [
+      "knowledge"
+     ]
+    },
+    {
+     "id": "KWM-VERB:remember",
+     "verb": "remember",
+     "domains": [
+      "knowledge"
+     ]
+    },
+    {
+     "id": "KWM-VERB:associate",
+     "verb": "associate",
+     "domains": [
+      "knowledge"
+     ]
+    },
+    {
+     "id": "KWM-VERB:update",
+     "verb": "update",
+     "domains": [
+      "knowledge"
+     ]
+    },
+    {
+     "id": "KWM-VERB:identify",
+     "verb": "identify",
+     "domains": [
+      "relationships"
+     ]
+    },
+    {
+     "id": "KWM-VERB:connect",
+     "verb": "connect",
+     "domains": [
+      "relationships"
+     ]
+    },
+    {
+     "id": "KWM-VERB:segment",
+     "verb": "segment",
+     "domains": [
+      "relationships"
+     ]
+    },
+    {
+     "id": "KWM-VERB:refer",
+     "verb": "refer",
+     "domains": [
+      "relationships"
+     ]
+    },
+    {
+     "id": "KWM-VERB:maintain",
+     "verb": "maintain",
+     "domains": [
+      "relationships"
+     ]
+    },
+    {
+     "id": "KWM-VERB:move",
+     "verb": "move",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:handle",
+     "verb": "handle",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:assemble",
+     "verb": "assemble",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:install",
+     "verb": "install",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:repair",
+     "verb": "repair",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:clean",
+     "verb": "clean",
+     "domains": [
+      "physical"
+     ]
+    },
+    {
+     "id": "KWM-VERB:care",
+     "verb": "care",
+     "domains": [
+      "physical"
+     ]
+    }
+   ],
+   "legalGateStandard": "LC-D8 (primary instrument/official publication in force; secondary overviews HOLD)",
+   "sourceChapter": "C07"
+  },
+  "businessAndSystem": {
+   "rootEntity": "Business",
+   "prismaModelCount": 441,
+   "entityClusters": [
+    {
+     "id": "CLUSTER:01",
+     "name": "Identity",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:02",
+     "name": "Profile/Genome",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:03",
+     "name": "CRM",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:04",
+     "name": "Commerce",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:05",
+     "name": "Bookings/Calendar",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:06",
+     "name": "Projects/Time",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:07",
+     "name": "Finance",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:08",
+     "name": "Inventory/Marketplace",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:09",
+     "name": "Communications",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:10",
+     "name": "Marketing",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:11",
+     "name": "AI/Autonomy/Cortex",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:12",
+     "name": "Genome/Intelligence",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:13",
+     "name": "Governance/Compliance",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:14",
+     "name": "Connectors",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:15",
+     "name": "Operating Kernel",
+     "sourceChapter": "C05.3"
+    },
+    {
+     "id": "CLUSTER:16",
+     "name": "Community",
+     "sourceChapter": "C05.3"
+    }
+   ],
+   "capabilityDomains": [
+    {
+     "id": "DOMAIN:SALES_CRM",
+     "name": "Sales & CRM",
+     "flowTools": 42,
+     "cortexCaps": 17
+    },
+    {
+     "id": "DOMAIN:MARKETING_CONTENT",
+     "name": "Marketing & Content",
+     "flowTools": 32,
+     "cortexCaps": 22
+    },
+    {
+     "id": "DOMAIN:COMMERCE_FULFILLMENT",
+     "name": "Commerce & Fulfillment",
+     "flowTools": 47,
+     "cortexCaps": 15
+    },
+    {
+     "id": "DOMAIN:FINANCE_ACCOUNTING",
+     "name": "Finance & Accounting",
+     "flowTools": 36,
+     "cortexCaps": 10
+    },
+    {
+     "id": "DOMAIN:OPERATIONS_DELIVERY",
+     "name": "Operations & Delivery",
+     "flowTools": 45,
+     "cortexCaps": 36
+    },
+    {
+     "id": "DOMAIN:SCHEDULING_BOOKINGS",
+     "name": "Scheduling & Bookings",
+     "flowTools": 14,
+     "cortexCaps": 22
+    },
+    {
+     "id": "DOMAIN:SUPPORT_COMMS",
+     "name": "Support & Comms",
+     "flowTools": 13,
+     "cortexCaps": 38
+    },
+    {
+     "id": "DOMAIN:LEGAL_GOVERNANCE",
+     "name": "Legal/Contracts/Governance",
+     "flowTools": 28,
+     "cortexCaps": 0
+    },
+    {
+     "id": "DOMAIN:ANALYTICS_STRATEGY",
+     "name": "Analytics & Strategy",
+     "flowTools": 18,
+     "cortexCaps": 37
+    },
+    {
+     "id": "DOMAIN:PEOPLE_HR",
+     "name": "People & HR",
+     "flowTools": 4,
+     "cortexCaps": 0
+    },
+    {
+     "id": "DOMAIN:ASSETS_DOCUMENTS",
+     "name": "Assets & Documents",
+     "flowTools": 7,
+     "cortexCaps": 0
+    },
+    {
+     "id": "DOMAIN:ADMIN_SETTINGS",
+     "name": "Admin & Settings",
+     "flowTools": 0,
+     "cortexCaps": 10
+    }
+   ],
+   "liveCapabilityTotal": 493,
+   "kernels": [
+    {
+     "id": "KF-KERNEL-001",
+     "shortId": "K1",
+     "name": "Tenant Genesis & Identity",
+     "ownedScope": "External auth identity, local `User`, `Business`, `Membership`, distinguished ownership, invitation/claim lifecycle, workspace discovery/selection, tenant initialization, multi-business relationships, isolation, principal provenance",
+     "linkedJourneys": [
+      "KF-JOURNEY-001",
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-019",
+      "KF-JOURNEY-020",
+      "KF-JOURNEY-025"
+     ],
+     "notes": "6 high-leverage questions: Membership-first vs `ownerId`; founding `OWNER` Membership invariant; invitation-as-claim (not placeholder `User`); safe migration; non-owner discovery; ownership transfer/exit",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-002",
+     "shortId": "K2",
+     "name": "Human Authority & Organization",
+     "ownedScope": "`Membership` base role, permission/capability authority, `JobRole`, `OrgAssignment`, explicit overrides, explicit denials, `DelegationRule`, approval authority/tier, grantability, position-bound external approvers, authority provenance/version/revocation, Effective Authority Resolver",
+     "linkedJourneys": [
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-008",
+      "KF-JOURNEY-011",
+      "KF-JOURNEY-012",
+      "KF-JOURNEY-015",
+      "KF-JOURNEY-023",
+      "KF-JOURNEY-025"
+     ],
+     "notes": "Current core law: `granted authority <= grantor grantable authority`; target direction: `Membership + active OrgAssignment/JobRole + explicit overrides/grants + valid bounded delegation - explicit denials ∩ constraints -> EffectiveAuthorityResult`",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-003",
+     "shortId": "K3",
+     "name": "KEY Authority & Governance",
+     "ownedScope": "KEY autonomy/delegation, `BusinessAutonomyProfile`, `AutopilotSettings`, `AuthorityGrant` (standing), kill switch, spend/action/tier ceilings, risk/impact inputs, Control Requirement, approval/confirmation evidence, clearance & invalidation, human-vs-KEY separation",
+     "linkedJourneys": [
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-006",
+      "KF-JOURNEY-015",
+      "KF-JOURNEY-016",
+      "KF-JOURNEY-017",
+      "KF-JOURNEY-018",
+      "KF-JOURNEY-023"
+     ],
+     "notes": "Core distinctions: `human authority != KEY autonomy`, `impact/risk tier != control requirement`, `approval != clearance`; control-plane policy mutation requires authority >= behavior enabled",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-004",
+     "shortId": "K4",
+     "name": "Business Knowledge",
+     "ownedScope": "`BusinessBlueprint`, observations/signals, assertion normalization, ontology/`FactDefinition`, `GenomeFact`, `GenomeEvidence`, confidence/freshness/verification, conflict/precedence resolution, resolved facts, Business Genome interpretation, `BusinessGraph` projection, legacy compatibility migration",
+     "linkedJourneys": [
+      "KF-JOURNEY-001",
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-006",
+      "KF-JOURNEY-016",
+      "KF-JOURNEY-017"
+     ],
+     "notes": "Core invariant: *\"A weaker assertion must never silently overwrite a stronger verified assertion.\"*",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-005",
+     "shortId": "K5",
+     "name": "Capability Fabric",
+     "ownedScope": "Exact capability identity, version, owner/module, I/O schema, permission identity, impact/risk class, readiness prerequisites, control-policy metadata, execution mode, idempotency class, changed entities, compensability/undo",
+     "linkedJourneys": [],
+     "notes": "Working rule / seam: strengthen `CapabilityContractService` before inventing `ActionRegistry2`; identity must survive `proposal -> governance -> approval/evidence -> clearance -> execution -> outcome`",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-006",
+     "shortId": "K6",
+     "name": "State Transition",
+     "ownedScope": "Valid lifecycle transitions (`Business -> ONBOARDING_COMPLETE`, `Invoice -> PAID`, `Booking -> CONFIRMED`, `Connector -> CONNECTED`, `Proposal -> APPROVED`, `Contract -> ACTIVE`, `Task -> COMPLETED`)",
+     "linkedJourneys": [],
+     "notes": "Core law: *\"Lifecycle states are produced by valid transitions, not generic property mutation.\"* Distinct from `K7` (`K6` = transition legitimacy; `K7` = coordination through time)",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-007",
+     "shortId": "K7",
+     "name": "Temporal / Event / Workflow",
+     "ownedScope": "`BusinessEvent`, Temporal Flow, Flow/workflow coordination, scheduled work, plan orchestration, wait states, timers, retries, long-running processes, correlation/causation, event pub/sub, committed-state event semantics, workflow resumption",
+     "linkedJourneys": [
+      "KF-JOURNEY-003",
+      "KF-JOURNEY-004",
+      "KF-JOURNEY-006",
+      "KF-JOURNEY-008",
+      "KF-JOURNEY-009",
+      "KF-JOURNEY-010",
+      "KF-JOURNEY-011",
+      "KF-JOURNEY-013",
+      "KF-JOURNEY-014",
+      "KF-JOURNEY-018",
+      "KF-JOURNEY-023"
+     ],
+     "notes": "Coordinates work across time (distinct from `K6` state-transition legitimacy)",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-008",
+     "shortId": "K8",
+     "name": "Evidence & Outcome",
+     "ownedScope": "Closing half of intelligence loop: `action -> execution result -> business consequence -> evidence/outcome -> confidence/reliability update -> Business Graph -> Genome evolution -> learning inputs`",
+     "linkedJourneys": [
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-006",
+      "KF-JOURNEY-012",
+      "KF-JOURNEY-014",
+      "KF-JOURNEY-016",
+      "KF-JOURNEY-018"
+     ],
+     "notes": "Primary concern: distinguish attempted, accepted, completed, externally reconciled, and uncertain outcomes",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-009",
+     "shortId": "K9",
+     "name": "Integration & External Reality",
+     "ownedScope": "Connectors, OAuth/credentials, provider identity, webhooks, external IDs, sync, reconciliation, provider idempotency, provider truth vs local projection, stale/failed/degraded state, external evidence",
+     "linkedJourneys": [
+      "KF-JOURNEY-004",
+      "KF-JOURNEY-009",
+      "KF-JOURNEY-010",
+      "KF-JOURNEY-013",
+      "KF-JOURNEY-014",
+      "KF-JOURNEY-018",
+      "KF-JOURNEY-021"
+     ],
+     "notes": "Target state distinguishes concepts such as `configured`, `connected`, `authenticated`, `verified`, `operational`, `synchronized`, `stale`, `failed` rather than collapsing into one boolean",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-010",
+     "shortId": "K10",
+     "name": "Financial Truth",
+     "ownedScope": "Invoice, payment, ledger/posting, receivables/payables, settlement, refund, reconciliation, currency, financial evidence, real-vs-synthetic classification, provider/local financial state convergence",
+     "linkedJourneys": [
+      "KF-JOURNEY-003",
+      "KF-JOURNEY-004",
+      "KF-JOURNEY-007",
+      "KF-JOURNEY-010",
+      "KF-JOURNEY-011",
+      "KF-JOURNEY-020"
+     ],
+     "notes": "Owns business money truth and provider/local financial reconciliation",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-011",
+     "shortId": "K11",
+     "name": "Recovery & Reliability",
+     "ownedScope": "Atomic execution claim, idempotency, tx boundaries, retries, leases, crash recovery, saga/compensation, DLQ, duplicate/lost event safety, partial failure, reconciliation, `outcome-unknown` state, recovery UX",
+     "linkedJourneys": [
+      "KF-JOURNEY-018"
+     ],
+     "notes": "Core distinctions: `clearance != execution claim`, `execution claim != idempotency replay`, `queue dedupe != system-wide execution ownership`; preferred seam: `ActionDispatcherService`",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-KERNEL-012",
+     "shortId": "K12",
+     "name": "Engineering Control Plane",
+     "ownedScope": "Architecture state, generated registries/maps, tests, CI/CD evidence, migrations, deployment/drift, architecture ratchets, doc provenance, agent continuity, implementation packets, independent review, architecture knowledge ingestion, eventual Architecture Atlas",
+     "linkedJourneys": [
+      "KF-JOURNEY-024"
+     ],
+     "notes": "Governs every future implementation",
+     "sourceChapter": "C08.1"
+    }
+   ],
+   "journeys": [
+    {
+     "id": "KF-JOURNEY-001",
+     "shortId": "J1",
+     "name": "Business Birth",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-002",
+     "shortId": "J2",
+     "name": "KEY Request -> Governed Action",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-003",
+     "shortId": "J3",
+     "name": "Lead -> Customer -> Cash",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-004",
+     "shortId": "J4",
+     "name": "Booking -> Service -> Payment",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-005",
+     "shortId": "J5",
+     "name": "Conversation -> Business Action",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-006",
+     "shortId": "J6",
+     "name": "Proactive KEY / Autonomy",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-007",
+     "shortId": "J7",
+     "name": "Financial Truth",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-008",
+     "shortId": "J8",
+     "name": "Project / Work Delivery",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-009",
+     "shortId": "J9",
+     "name": "Marketing -> Lead Generation",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-010",
+     "shortId": "J10",
+     "name": "Commerce / Fulfilment",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-011",
+     "shortId": "J11",
+     "name": "Contract -> Obligation -> Renewal",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-012",
+     "shortId": "J12",
+     "name": "Document / Evidence Lifecycle",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-013",
+     "shortId": "J13",
+     "name": "Connector Lifecycle",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-014",
+     "shortId": "J14",
+     "name": "Webhook / External Event Ingress",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-015",
+     "shortId": "J15",
+     "name": "Approval / Governance Lifecycle",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-016",
+     "shortId": "J16",
+     "name": "Business Genome Evolution",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-017",
+     "shortId": "J17",
+     "name": "Command Center -> Priority -> Action",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-018",
+     "shortId": "J18",
+     "name": "Failure -> Recovery",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-019",
+     "shortId": "J19",
+     "name": "Privacy / Deletion / Exit",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-020",
+     "shortId": "J20",
+     "name": "Plan / Subscription / AI Cost",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-021",
+     "shortId": "J21",
+     "name": "Public Customer Experience",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-022",
+     "shortId": "J22",
+     "name": "KEY Voice",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-023",
+     "shortId": "J23",
+     "name": "Temporal Flow / Long-Running Workflow",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-024",
+     "shortId": "J24",
+     "name": "System Change / Engineering Safety",
+     "sourceChapter": "C08.1"
+    },
+    {
+     "id": "KF-JOURNEY-025",
+     "shortId": "J25",
+     "name": "Human Authority Lifecycle",
+     "sourceChapter": "C08.1"
+    }
+   ],
+   "journeyBoundaryNote": "25 canonical journeys in C08.1 (LIB-00546); J26 open variance tracked in C08.6 [OPEN].",
+   "constellations": [
+    {
+     "id": "CONST:A",
+     "name": "Birth / Authority / Governance / Action",
+     "journeys": [
+      "KF-JOURNEY-001",
+      "KF-JOURNEY-025",
+      "KF-JOURNEY-015",
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-006"
+     ]
+    },
+    {
+     "id": "CONST:B",
+     "name": "Knowledge / Intelligence / Action",
+     "journeys": [
+      "KF-JOURNEY-001",
+      "KF-JOURNEY-016",
+      "KF-JOURNEY-017",
+      "KF-JOURNEY-002",
+      "KF-JOURNEY-006"
+     ]
+    },
+    {
+     "id": "CONST:C",
+     "name": "Customer -> Revenue",
+     "journeys": [
+      "KF-JOURNEY-009",
+      "KF-JOURNEY-003",
+      "KF-JOURNEY-004",
+      "KF-JOURNEY-010",
+      "KF-JOURNEY-021",
+      "KF-JOURNEY-007"
+     ]
+    },
+    {
+     "id": "CONST:D",
+     "name": "Commitment -> Delivery",
+     "journeys": [
+      "KF-JOURNEY-011",
+      "KF-JOURNEY-008",
+      "KF-JOURNEY-012",
+      "KF-JOURNEY-023",
+      "KF-JOURNEY-007"
+     ]
+    },
+    {
+     "id": "CONST:E",
+     "name": "External Reality",
+     "journeys": [
+      "KF-JOURNEY-013",
+      "KF-JOURNEY-014",
+      "KF-JOURNEY-018"
+     ]
+    },
+    {
+     "id": "CONST:F",
+     "name": "Platform Survival",
+     "journeys": [
+      "KF-JOURNEY-018",
+      "KF-JOURNEY-019",
+      "KF-JOURNEY-020",
+      "KF-JOURNEY-024"
+     ]
+    }
+   ],
+   "engines": [
+    {
+     "id": "ENGINE:E1",
+     "name": "E1-CHAINED-COMMERCE",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E2",
+     "name": "E2-SERIALIZED-WARRANTY",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E3",
+     "name": "E3-FIELD-DISPATCH",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E4",
+     "name": "E4-AUTHORITY-MATRIX",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E5",
+     "name": "E5-BOARD-PACK",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E6",
+     "name": "E6-COMPLIANCE-REGISTERS",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E7",
+     "name": "E7-PRIVACY-RBAC-RAG",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E8",
+     "name": "E8-RELATIONSHIP-CRM",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E9",
+     "name": "E9-DETERMINISTIC-KEY",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E10",
+     "name": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E11",
+     "name": "E11-MEETING-SECRETARY",
+     "sourceChapter": "C06.17"
+    },
+    {
+     "id": "ENGINE:E12",
+     "name": "E12-JOURNEY-MAPS-REGISTRY",
+     "sourceChapter": "C06.17"
+    }
+   ]
+  },
+  "keyCognition": {
+   "cognitionAxes": [
+    {
+     "id": "KEY-AXIS:PERSONA",
+     "name": "Persona",
+     "role": "Communicative / role framing (never a permissions gate)",
+     "sourceChapter": "C03.11"
+    },
+    {
+     "id": "KEY-AXIS:EXPERTISE_LENS",
+     "name": "ExpertiseLens",
+     "role": "Deterministic domain lens derived from JobRole names with generalist fallback (PR #51)",
+     "sourceChapter": "C03.11"
+    },
+    {
+     "id": "KEY-AXIS:REASONING_MODE",
+     "name": "ReasoningMode",
+     "role": "7 analytical reasoning modes",
+     "sourceChapter": "C03.11"
+    },
+    {
+     "id": "KEY-AXIS:MODULE",
+     "name": "Module",
+     "role": "Active product/domain module context",
+     "sourceChapter": "C03.11"
+    }
+   ],
+   "executionSeparationStages": [
+    "observation",
+    "reasoning",
+    "proposal",
+    "capability_selection",
+    "governance",
+    "approval",
+    "execution",
+    "learning"
+   ],
+   "maturityStages": [
+    {
+     "id": "KEY-STAGE:1",
+     "stage": 1,
+     "name": "Contained",
+     "summary": "KEY switched fully off with nothing left showing"
+    },
+    {
+     "id": "KEY-STAGE:2",
+     "stage": 2,
+     "name": "Bounded",
+     "summary": "Every way into KEY goes through one action boundary"
+    },
+    {
+     "id": "KEY-STAGE:3",
+     "stage": 3,
+     "name": "Grounded assistant",
+     "summary": "KEY on with real model, cites sources, human confirms"
+    },
+    {
+     "id": "KEY-STAGE:4",
+     "stage": 4,
+     "name": "Persistent operator",
+     "summary": "Objectives held across sessions; approved actions execute exactly once"
+    },
+    {
+     "id": "KEY-STAGE:5",
+     "stage": 5,
+     "name": "Converged",
+     "summary": "One runtime under chat, query, reasoning, voice with safe recovery"
+    },
+    {
+     "id": "KEY-STAGE:6",
+     "stage": 6,
+     "name": "Personal KEY",
+     "summary": "One KEY identity across devices and businesses with isolated scope"
+    },
+    {
+     "id": "KEY-STAGE:7",
+     "stage": 7,
+     "name": "Governed self-improvement",
+     "summary": "KEY proposes changes to itself; humans rule on each (D-336)"
+    }
+   ],
+   "neuroAtlasCoverage": {
+    "totalSections": 45,
+    "strong": 22,
+    "partial": 19,
+    "weak": 3,
+    "missing": 1,
+    "sourceChapter": "C05.8"
+   },
+   "missionAcceptanceCriteriaCount": 16,
+   "sourceChapter": "C04"
+  },
+  "computationalMechanisms": {
+   "escalationLaw": "Deterministic-First (LC-D7c / LC-D40a / C01.10): select lowest-tier mechanism M01-M10 capable of solving the task; M11 (language_model) requires explicit llmJustification; never use M11 for arithmetic, ledgers, permissions, or state guards.",
+   "mechanisms": [
+    {
+     "id": "MECH:M01",
+     "tier": 1,
+     "code": "deterministic_code",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Logic & Finite State Machines",
+     "examples": "double-entry accounting, transition guards, CAS/idempotency locks, arithmetic"
+    },
+    {
+     "id": "MECH:M02",
+     "tier": 2,
+     "code": "rules_engine",
+     "category": "zero_ai_deterministic",
+     "name": "Declarative Rule & Policy Engines",
+     "examples": "OPA/Rego authority, consent, tax/VAT, compliance & eligibility checks"
+    },
+    {
+     "id": "MECH:M03",
+     "tier": 3,
+     "code": "optimization_solver",
+     "category": "zero_ai_deterministic",
+     "name": "Constraint Satisfaction & Mathematical Optimization",
+     "examples": "OR-Tools dispatch routing, clinic/HVAC scheduling, shift & inventory optimization"
+    },
+    {
+     "id": "MECH:M04",
+     "tier": 4,
+     "code": "durable_workflow",
+     "category": "zero_ai_deterministic",
+     "name": "Durable Event-Driven Workflows & Sagas",
+     "examples": "multi-day statecharts, timers, retries, compensation rollbacks, BullMQ/Temporal"
+    },
+    {
+     "id": "MECH:M05",
+     "tier": 5,
+     "code": "knowledge_graph_ontology",
+     "category": "zero_ai_deterministic",
+     "name": "Knowledge Graphs & Semantic Ontologies",
+     "examples": "Business Graph traversal, impact analysis, lineage, ONTOLOGY.json queries"
+    },
+    {
+     "id": "MECH:M06",
+     "tier": 6,
+     "code": "classical_statistics",
+     "category": "zero_ai_deterministic",
+     "name": "Classical Statistics, Time-Series & Anomaly Detection",
+     "examples": "cash-flow forecasting, Z-scores, churn survival curves, margin/anomaly alerts"
+    },
+    {
+     "id": "MECH:M07",
+     "tier": 7,
+     "code": "deterministic_search",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Search, Indexing & Ranking",
+     "examples": "PostgreSQL tsvector, BM25, trigram fuzzy matching, exact faceted filters"
+    },
+    {
+     "id": "MECH:M08",
+     "tier": 8,
+     "code": "decision_tree_heuristic",
+     "category": "zero_ai_deterministic",
+     "name": "Decision Trees, Scoring Matrices & Heuristics",
+     "examples": "explainable lead/risk scoring, triage priority queues, SLA escalation"
+    },
+    {
+     "id": "MECH:M09",
+     "tier": 9,
+     "code": "static_analysis_verifier",
+     "category": "zero_ai_deterministic",
+     "name": "Static Analysis, Formal Verification & Simulation",
+     "examples": "pre_attack.py corpus replay, depth_check.py, ratchets, property/mutation tests"
+    },
+    {
+     "id": "MECH:M10",
+     "tier": 10,
+     "code": "deterministic_compiler",
+     "category": "zero_ai_deterministic",
+     "name": "Deterministic Compilers & Document Generators",
+     "examples": "tax invoices, contracts, board packs, compliance registers, lc_sync.py bundle"
+    },
+    {
+     "id": "MECH:M11",
+     "tier": 11,
+     "code": "language_model",
+     "category": "probabilistic_language",
+     "name": "Language Models (KEY — Gated Escalation Only)",
+     "examples": "unstructured voice/WhatsApp/email parsing, summarization, creative copy; REQUIRES llmJustification proving M01-M10 insufficient"
+    },
+    {
+     "id": "MECH:M12",
+     "tier": 12,
+     "code": "human_judgement",
+     "category": "human_authority",
+     "name": "Human Judgement & Licensed Authority",
+     "examples": "licensed clinical/legal rulings, physical humanAttestation, ethical/policy approvals (D-336, LC-D8)"
+    }
+   ],
+   "fiveWayAccounting": [
+    {
+     "id": "ACCT:ELIMINATED",
+     "code": "eliminated",
+     "meaning": "Duty removed entirely by product/process redesign"
+    },
+    {
+     "id": "ACCT:AUTOMATED",
+     "code": "automated",
+     "meaning": "Executed end-to-end by zero-AI deterministic mechanisms (M01-M10)"
+    },
+    {
+     "id": "ACCT:AI_ASSISTED",
+     "code": "ai_assisted",
+     "meaning": "Deterministic core (M01-M10) paired with justified thin language layer (M11)"
+    },
+    {
+     "id": "ACCT:HUMAN_RETAINED",
+     "code": "human_retained",
+     "meaning": "Retained by human actor/licensed authority (M12)"
+    },
+    {
+     "id": "ACCT:NEW_WORK_CREATED",
+     "code": "new_work_created",
+     "meaning": "New oversight, audit, calibration, or governance work created by automation"
+    }
+   ],
+   "sourceChapter": "C01.10"
+  }
+ },
+ "graph": {
+  "nodes": [
+   {
+    "id": "TRUTH:IMPLEMENTED",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "IMPLEMENTED",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:PROVEN",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "PROVEN",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:TARGET",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "TARGET",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:HISTORICAL",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "HISTORICAL",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:EXTERNAL",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "EXTERNAL",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:INFERENCE",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "INFERENCE",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:OPEN",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "OPEN",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:DEPRECATED",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "DEPRECATED",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "TRUTH:LC",
+    "kind": "truth_class",
+    "layer": "epistemic",
+    "label": "LC",
+    "truthClass": "LC",
+    "sourceChapter": "C01.6"
+   },
+   {
+    "id": "KF-CONCEPT-001",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Genesis",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-002",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Blueprint",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-003",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Genome",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-004",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Genome Fact",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-005",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Genome Evidence",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-006",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Living Business Constitution",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-007",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Graph",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-008",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Temporal Flow",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-009",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "KEY",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-010",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Capability / Readiness Gate",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-011",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Birth",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-012",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Implementation Reality",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-013",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Canonical Architecture",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-014",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Observation",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-015",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Assertion",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-016",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Evidence",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-017",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Resolved Fact / Canonical Fact",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-018",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Contextual Fact / Signal",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-019",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Readiness Lattice",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-020",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Genome Snapshot",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-021",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Membership",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-022",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Human Authority Envelope",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-023",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Effective Authority Resolver",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-024",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Capability",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-025",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Governed Action Envelope",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-026",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Clearance",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-027",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Action Fingerprint",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-028",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Execution Claim",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-029",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Hierarchical Clearance",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-030",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Principal Lineage",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-031",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Human Authority vs KEY Autonomy",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-032",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "AuthorityGrant",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-033",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Synthetic Data Classification",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-034",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Activation Proof / First Live Asset",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-035",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Impact Tier",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-036",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Control Requirement",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-037",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Knowledge Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-038",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Tenant / Identity Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-039",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Authority Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-040",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Governance / Clearance Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-041",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Execution Claim / Idempotency Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "KF-CONCEPT-042",
+    "kind": "concept",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Evidence / Outcome Kernel",
+    "truthClass": "TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "id": "AXIS:IDENTITY",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "IDENTITY",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:LAYER",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "LAYER",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:OWNER",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "OWNER",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:STATUS",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "STATUS",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:SCOPE",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "SCOPE",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:TEMPORALITY",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "TEMPORALITY",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "AXIS:AUTHORITY",
+    "kind": "naming_axis",
+    "layer": "conceptsAndTaxonomy",
+    "label": "AUTHORITY",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:BeliefVersion",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "BeliefVersion",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:FactRevision",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "FactRevision",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:TruthRevision",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "TruthRevision",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:GenomeRevisionRecord",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "GenomeRevisionRecord",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:KnowledgeApproval",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "KnowledgeApproval",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "PROHIBITED:LearningConfidenceGate",
+    "kind": "prohibited_synonym",
+    "layer": "conceptsAndTaxonomy",
+    "label": "LearningConfidenceGate",
+    "truthClass": "DEPRECATED",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "id": "DIST:01",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Membership != Ultimate Ownership",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:02",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Human Authority != KEY Autonomy",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:03",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Risk / Impact Tier != Control Requirement",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:04",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Approval != Clearance",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:05",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Clearance != Execution Claim",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:06",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Idempotency != Execution Ownership",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:07",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Business Blueprint != Business Genome",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:08",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Module Readiness != Action Authorization",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:09",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Projection != Authoritative Truth",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "DIST:10",
+    "kind": "distinction",
+    "layer": "conceptsAndTaxonomy",
+    "label": "Learning != Authority",
+    "truthClass": "LC",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KWM-VDOM:information",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "information",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:communication",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "communication",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:coordination",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "coordination",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:authority",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "authority",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:resources",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "resources",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:finance",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "finance",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:execution",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "execution",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:observation",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "observation",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:intelligence",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "intelligence",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:governance",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "governance",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:knowledge",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "knowledge",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:relationships",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "relationships",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VDOM:physical",
+    "kind": "kwm_verb_domain",
+    "layer": "workforceAction",
+    "label": "physical",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:capture",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "capture",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:retrieve",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "retrieve",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:classify",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "classify",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:verify",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "verify",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:transform",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "transform",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:summarize",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "summarize",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:notify",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "notify",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:request",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "request",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:acknowledge",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "acknowledge",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:negotiate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "negotiate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:escalate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "escalate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:assign",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "assign",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:delegate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "delegate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:schedule",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "schedule",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:reserve",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "reserve",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:synchronize",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "synchronize",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:authorize",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "authorize",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:approve",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "approve",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:reject",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "reject",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:revoke",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "revoke",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:consent",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "consent",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:allocate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "allocate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:acquire",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "acquire",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:consume",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "consume",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:replenish",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "replenish",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:transfer",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "transfer",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:price",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "price",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:quote",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "quote",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:invoice",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "invoice",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:pay",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "pay",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:reconcile",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "reconcile",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:refund",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "refund",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:initiate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "initiate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:perform",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "perform",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:pause",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "pause",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:resume",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "resume",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:complete",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "complete",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:compensate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "compensate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:monitor",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "monitor",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:detect",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "detect",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:measure",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "measure",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:compare",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "compare",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:inspect",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "inspect",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:interpret",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "interpret",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:predict",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "predict",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:recommend",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "recommend",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:plan",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "plan",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:optimize",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "optimize",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:audit",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "audit",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:constrain",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "constrain",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:investigate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "investigate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:enforce",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "enforce",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:review",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "review",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:learn",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "learn",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:remember",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "remember",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:associate",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "associate",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:update",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "update",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:identify",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "identify",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:connect",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "connect",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:segment",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "segment",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:refer",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "refer",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:maintain",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "maintain",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:move",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "move",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:handle",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "handle",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:assemble",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "assemble",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:install",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "install",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:repair",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "repair",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:clean",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "clean",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "KWM-VERB:care",
+    "kind": "kwm_verb",
+    "layer": "workforceAction",
+    "label": "care",
+    "truthClass": "LC",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "id": "ENTITY:Business",
+    "kind": "root_entity",
+    "layer": "businessAndSystem",
+    "label": "Business",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:01",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Identity",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:02",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Profile/Genome",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:03",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "CRM",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:04",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Commerce",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:05",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Bookings/Calendar",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:06",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Projects/Time",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:07",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Finance",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:08",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Inventory/Marketplace",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:09",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Communications",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:10",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Marketing",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:11",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "AI/Autonomy/Cortex",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:12",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Genome/Intelligence",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:13",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Governance/Compliance",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:14",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Connectors",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:15",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Operating Kernel",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "CLUSTER:16",
+    "kind": "entity_cluster",
+    "layer": "businessAndSystem",
+    "label": "Community",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "id": "DOMAIN:SALES_CRM",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Sales & CRM",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:MARKETING_CONTENT",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Marketing & Content",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:COMMERCE_FULFILLMENT",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Commerce & Fulfillment",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:FINANCE_ACCOUNTING",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Finance & Accounting",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:OPERATIONS_DELIVERY",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Operations & Delivery",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:SCHEDULING_BOOKINGS",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Scheduling & Bookings",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:SUPPORT_COMMS",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Support & Comms",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:LEGAL_GOVERNANCE",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Legal/Contracts/Governance",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:ANALYTICS_STRATEGY",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Analytics & Strategy",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:PEOPLE_HR",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "People & HR",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:ASSETS_DOCUMENTS",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Assets & Documents",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "DOMAIN:ADMIN_SETTINGS",
+    "kind": "capability_domain",
+    "layer": "businessAndSystem",
+    "label": "Admin & Settings",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C05.8"
+   },
+   {
+    "id": "KF-JOURNEY-001",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Business Birth",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-002",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "KEY Request -> Governed Action",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-003",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Lead -> Customer -> Cash",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-004",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Booking -> Service -> Payment",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-005",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Conversation -> Business Action",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-006",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Proactive KEY / Autonomy",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-007",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Financial Truth",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-008",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Project / Work Delivery",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-009",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Marketing -> Lead Generation",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-010",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Commerce / Fulfilment",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-011",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Contract -> Obligation -> Renewal",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-012",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Document / Evidence Lifecycle",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-013",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Connector Lifecycle",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-014",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Webhook / External Event Ingress",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-015",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Approval / Governance Lifecycle",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-016",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Business Genome Evolution",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-017",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Command Center -> Priority -> Action",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-018",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Failure -> Recovery",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-019",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Privacy / Deletion / Exit",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-020",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Plan / Subscription / AI Cost",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-021",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Public Customer Experience",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-022",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "KEY Voice",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-023",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Temporal Flow / Long-Running Workflow",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-024",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "System Change / Engineering Safety",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-JOURNEY-025",
+    "kind": "journey",
+    "layer": "businessAndSystem",
+    "label": "Human Authority Lifecycle",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-001",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Tenant Genesis & Identity",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-002",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Human Authority & Organization",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-003",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "KEY Authority & Governance",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-004",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Business Knowledge",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-005",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Capability Fabric",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-006",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "State Transition",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-007",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Temporal / Event / Workflow",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-008",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Evidence & Outcome",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-009",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Integration & External Reality",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-010",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Financial Truth",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-011",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Recovery & Reliability",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "KF-KERNEL-012",
+    "kind": "kernel",
+    "layer": "businessAndSystem",
+    "label": "Engineering Control Plane",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:A",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "Birth / Authority / Governance / Action",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:B",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "Knowledge / Intelligence / Action",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:C",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "Customer -> Revenue",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:D",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "Commitment -> Delivery",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:E",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "External Reality",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "CONST:F",
+    "kind": "constellation",
+    "layer": "businessAndSystem",
+    "label": "Platform Survival",
+    "truthClass": "HISTORICAL",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "id": "ENGINE:E1",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E1-CHAINED-COMMERCE",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E2",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E2-SERIALIZED-WARRANTY",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E3",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E3-FIELD-DISPATCH",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E4",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E4-AUTHORITY-MATRIX",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E5",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E5-BOARD-PACK",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E6",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E6-COMPLIANCE-REGISTERS",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E7",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E7-PRIVACY-RBAC-RAG",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E8",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E8-RELATIONSHIP-CRM",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E9",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E9-DETERMINISTIC-KEY",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E10",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E11",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E11-MEETING-SECRETARY",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "ENGINE:E12",
+    "kind": "engine",
+    "layer": "businessAndSystem",
+    "label": "E12-JOURNEY-MAPS-REGISTRY",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-AXIS:PERSONA",
+    "kind": "cognition_axis",
+    "layer": "keyCognition",
+    "label": "Persona",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C03.11"
+   },
+   {
+    "id": "KEY-AXIS:EXPERTISE_LENS",
+    "kind": "cognition_axis",
+    "layer": "keyCognition",
+    "label": "ExpertiseLens",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C03.11"
+   },
+   {
+    "id": "KEY-AXIS:REASONING_MODE",
+    "kind": "cognition_axis",
+    "layer": "keyCognition",
+    "label": "ReasoningMode",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C03.11"
+   },
+   {
+    "id": "KEY-AXIS:MODULE",
+    "kind": "cognition_axis",
+    "layer": "keyCognition",
+    "label": "Module",
+    "truthClass": "IMPLEMENTED",
+    "sourceChapter": "C03.11"
+   },
+   {
+    "id": "KEY-STAGE:1",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Contained",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:2",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Bounded",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:3",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Grounded assistant",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:4",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Persistent operator",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:5",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Converged",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:6",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Personal KEY",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "KEY-STAGE:7",
+    "kind": "maturity_stage",
+    "layer": "keyCognition",
+    "label": "Governed self-improvement",
+    "truthClass": "TARGET",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "id": "MECH:M01",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_code",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M02",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "rules_engine",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M03",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "optimization_solver",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M04",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "durable_workflow",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M05",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "knowledge_graph_ontology",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M06",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "classical_statistics",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M07",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_search",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M08",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "decision_tree_heuristic",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M09",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "static_analysis_verifier",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M10",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "deterministic_compiler",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M11",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "language_model",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "MECH:M12",
+    "kind": "computational_mechanism",
+    "layer": "computationalMechanisms",
+    "label": "human_judgement",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:ELIMINATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "eliminated",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:AUTOMATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "automated",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:AI_ASSISTED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "ai_assisted",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:HUMAN_RETAINED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "human_retained",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "id": "ACCT:NEW_WORK_CREATED",
+    "kind": "automation_accounting",
+    "layer": "computationalMechanisms",
+    "label": "new_work_created",
+    "truthClass": "LC",
+    "sourceChapter": "C01.10"
+   }
+  ],
+  "edges": [
+   {
+    "from": "KF-CONCEPT-001",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-002",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-003",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-004",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:IMPLEMENTED",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-005",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:IMPLEMENTED",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-006",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-007",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-008",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-009",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-010",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-011",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-012",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-013",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-014",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-015",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-016",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-017",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-018",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-019",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-020",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-021",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-022",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-023",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-024",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-025",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-026",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-027",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-028",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-029",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-030",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-031",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-032",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-033",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-034",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-035",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-036",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-037",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-038",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-039",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-040",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-041",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "KF-CONCEPT-042",
+    "rel": "CONSTRAINED_BY_TRUTH_CLASS",
+    "to": "TRUTH:TARGET",
+    "sourceChapter": "C02"
+   },
+   {
+    "from": "PROHIBITED:BeliefVersion",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-004",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "PROHIBITED:FactRevision",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-004",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "PROHIBITED:TruthRevision",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-004",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "PROHIBITED:GenomeRevisionRecord",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-003",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "PROHIBITED:KnowledgeApproval",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-005",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "PROHIBITED:LearningConfidenceGate",
+    "rel": "PROHIBITED_IN_FAVOR_OF",
+    "to": "KF-CONCEPT-003",
+    "sourceChapter": "C11.9"
+   },
+   {
+    "from": "KWM-VERB:capture",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:retrieve",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:retrieve",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:knowledge",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:classify",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:verify",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:transform",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:summarize",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:information",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:notify",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:communication",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:request",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:communication",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:acknowledge",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:communication",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:negotiate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:communication",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:escalate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:communication",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:assign",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:coordination",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:delegate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:coordination",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:schedule",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:coordination",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:reserve",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:coordination",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:synchronize",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:coordination",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:authorize",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:authority",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:approve",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:authority",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:reject",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:authority",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:revoke",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:authority",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:consent",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:authority",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:allocate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:resources",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:acquire",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:resources",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:consume",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:resources",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:replenish",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:resources",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:transfer",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:resources",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:price",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:quote",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:invoice",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:pay",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:reconcile",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:refund",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:finance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:initiate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:perform",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:pause",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:resume",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:complete",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:compensate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:execution",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:monitor",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:observation",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:detect",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:observation",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:measure",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:observation",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:compare",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:observation",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:inspect",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:observation",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:interpret",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:intelligence",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:predict",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:intelligence",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:recommend",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:intelligence",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:plan",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:intelligence",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:optimize",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:intelligence",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:audit",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:governance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:constrain",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:governance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:investigate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:governance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:enforce",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:governance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:review",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:governance",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:learn",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:knowledge",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:remember",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:knowledge",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:associate",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:knowledge",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:update",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:knowledge",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:identify",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:relationships",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:connect",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:relationships",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:segment",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:relationships",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:refer",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:relationships",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:maintain",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:relationships",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:move",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:handle",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:assemble",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:install",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:repair",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:clean",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "KWM-VERB:care",
+    "rel": "IN_VERB_DOMAIN",
+    "to": "KWM-VDOM:physical",
+    "sourceChapter": "C07.1"
+   },
+   {
+    "from": "CLUSTER:01",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:02",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:03",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:04",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:05",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:06",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:07",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:08",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:09",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:10",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:11",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:12",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:13",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:14",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:15",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "CLUSTER:16",
+    "rel": "ROOTED_AT",
+    "to": "ENTITY:Business",
+    "sourceChapter": "C05.3"
+   },
+   {
+    "from": "KF-KERNEL-001",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-001",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-001",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-001",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-019",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-001",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-020",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-001",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-025",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-008",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-011",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-012",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-015",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-023",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-002",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-025",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-015",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-016",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-017",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-003",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-023",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-004",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-001",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-004",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-004",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-004",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-016",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-004",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-017",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-003",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-004",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-008",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-009",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-010",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-011",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-013",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-014",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-007",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-023",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-012",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-014",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-016",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-008",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-004",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-009",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-010",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-013",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-014",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-009",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-021",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-003",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-004",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-007",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-010",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-011",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-010",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-020",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-011",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KF-KERNEL-012",
+    "rel": "GOVERNS_JOURNEY",
+    "to": "KF-JOURNEY-024",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:A",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-001",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:A",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-025",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:A",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-015",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:A",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:A",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:B",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-001",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:B",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-016",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:B",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-017",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:B",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-002",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:B",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-006",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-009",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-003",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-004",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-010",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-021",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:C",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-007",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:D",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-011",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:D",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-008",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:D",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-012",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:D",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-023",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:D",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-007",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:E",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-013",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:E",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-014",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:E",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:F",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-018",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:F",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-019",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:F",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-020",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "CONST:F",
+    "rel": "GROUPS_JOURNEY",
+    "to": "KF-JOURNEY-024",
+    "sourceChapter": "C08.1"
+   },
+   {
+    "from": "KEY-STAGE:1",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:2",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "KEY-STAGE:2",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:3",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "KEY-STAGE:3",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:4",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "KEY-STAGE:4",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:5",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "KEY-STAGE:5",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:6",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "KEY-STAGE:6",
+    "rel": "PRECEDES_STAGE",
+    "to": "KEY-STAGE:7",
+    "sourceChapter": "C06.17"
+   },
+   {
+    "from": "MECH:M01",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M02",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M02",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M03",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M03",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M04",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M04",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M05",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M05",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M06",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M06",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M07",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M07",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M08",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M08",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M09",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M09",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M10",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M10",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M11",
+    "sourceChapter": "C01.10"
+   },
+   {
+    "from": "MECH:M11",
+    "rel": "ESCALATES_TO",
+    "to": "MECH:M12",
+    "sourceChapter": "C01.10"
+   }
+  ]
+ }
+}
