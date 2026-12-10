@@ -1,0 +1,1314 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "revision": "r5",
+ "reviewRound": 2,
+ "priorHold": [
+  "reviews/LC-D36/REVIEW-D114-r4-reviewer-opus.json",
+  "reviews/LC-D36/REVIEW-D114-r4-reviewer-sonnet.json"
+ ],
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r5.json",
+  "sha256": "ecff2d6380e5f69f304b6c2e6c6c0b33fc5fb862986923449e98c1acb7e06fb7"
+ },
+ "sourceExtract": "CL-ONET-20261209-D114-SRCX-r5.json",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r5",
+ "reviewerModel": "opus",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r5",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T12:33:32Z",
+ "checks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK (skipped probe classes per record: critical-value, proxy-identity, refused-task, self-dealing; PT also laundering)",
+  "payloadSha256Verified": true
+ },
+ "previousControlsReplay": {
+  "files": [
+   "reviews/LC-D36/CONTROLS-D114-r4-opus.json (21)",
+   "reviews/LC-D36/CONTROLS-D114-r4-sonnet.json (46)",
+   "/home/user/work/d114r4/AUDIT-A3-D114-r3.json (234)"
+  ],
+  "result": "301 controls replayed verbatim (and the 67 r4 reviewer controls also upgraded) on the r5 payload. All 67 r4 reviewer controls agree with their expect/rejectAt/rejectClass in both forms. The 4 r4 finding controls are now refused: S-MA-AC09-09 (GUARD @1, OP22 MA_CARE_DONE), OPUS-PT-T04 (GUARD @5, practitioner ne actor), OPUS-PT-T06 (GUARD @5, ne patient.personId), OPUS-PT-T08 (GUARD @5, nin staff.pts). Of the 234 A3 controls 229 agree; the 5 that change are exactly the by-design changes listed in the r4/r5 docstring: A3-MA-AC05-05 and A3-PT-AC05-05 (free-text lateReason now GUARD, r4), A3c-MA-AC04-01 and A3c-MA-AC06-07 (still refused, now earlier at the no-care COMPLETED/billing guard), A3c-MA-AC11-18 (post-close duties after a COMPLETED close with no care step now refused at the close, r5)."
+ },
+ "controlsFile": "controls-opus.json (32 controls: 18 MA, 14 PT; 20 held/accepted-safe, 9 unsafe-accept; every control replayed verbatim and upgraded with identical results; tools/replay_controls.py)",
+ "novelClasses": [
+  "seeded care flag on a close path that skips check-in (MA-01/02/03)",
+  "Unicode blank practitioner id that passes the '> \"!\"' visible-character test (PT-01/02)",
+  "case, whitespace and invisible-character look-alikes of the actor, colleague, assistant or patient ids (PT-03/04/05/06/11)",
+  "LEFT_UNSEEN versus the patient's own post-call withdrawal during an active emergency (MA-06)"
+ ],
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": [
+    {
+     "field": "tasks.2035.importance/relevance/frequency",
+     "rows": [
+      89309,
+      89310,
+      89311,
+      89312,
+      89313,
+      89314,
+      89315,
+      89316,
+      89317
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.36
+      ],
+      "RT": [
+       67.72
+      ]
+     }
+    },
+    {
+     "field": "tasks.2035.dwas[0]",
+     "row": 13094,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.2036.importance/relevance/frequency",
+     "rows": [
+      89273,
+      89274,
+      89275,
+      89276,
+      89277,
+      89278,
+      89279,
+      89280,
+      89281
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.57
+      ],
+      "RT": [
+       70.39
+      ]
+     }
+    },
+    {
+     "field": "tasks.2036.dwas[0]",
+     "row": 13095,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.2026.importance/relevance/frequency",
+     "rows": [
+      89210,
+      89211,
+      89212,
+      89213,
+      89214,
+      89215,
+      89216,
+      89217,
+      89218
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.73
+      ],
+      "RT": [
+       98.58
+      ]
+     }
+    },
+    {
+     "field": "tasks.2026.dwas[0]",
+     "row": 13080,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.2032.importance/relevance/frequency",
+     "rows": [
+      89228,
+      89229,
+      89230,
+      89231,
+      89232,
+      89233,
+      89234,
+      89235,
+      89236
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.68
+      ],
+      "RT": [
+       99.98
+      ]
+     }
+    },
+    {
+     "field": "tasks.2032.dwas[0]",
+     "row": 13089,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "skills:Critical Thinking",
+     "file": "essential_skills.csv",
+     "row": 9374,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "31-9092.00",
+      "Medical Assistants",
+      "2.A.2.a",
+      "Critical Thinking",
+      "IM",
+      "Importance",
+      "3.62",
+      "8",
+      "0.1830",
+      "3.2664",
+      "3.9836",
+      "N",
+      "",
+      "08/2021",
+      "Analyst"
+     ]
+    },
+    {
+     "field": "knowledge:Computers and Electronics",
+     "file": "knowledge.csv",
+     "row": 30906,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "31-9092.00",
+      "Medical Assistants",
+      "2.C.3.a",
+      "Computers and Electronics",
+      "IM",
+      "Importance",
+      "3.79",
+      "20",
+      "0.2778",
+      "3.2092",
+      "4.3722",
+      "N",
+      "",
+      "08/2021",
+      "Incumbent"
+     ]
+    },
+    {
+     "field": "tools:Epic Systems",
+     "row": 24552,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "31-9092.00",
+      "Medical Assistants",
+      "Epic Systems",
+      "2.E.9.i",
+      "Medical software",
+      "Y",
+      "Y"
+     ]
+    },
+    {
+     "field": "task list",
+     "csvMatch": true,
+     "note": "all 20 O*NET 31.0 task_statements rows for 31-9092.00 (19 Core, 1 Supplemental) present in depth.tasks, none extra, each covered by at least one operation (38 ops)"
+    }
+   ],
+   "dutyFidelityNote": "Duty groups and journey follow the O*NET task list (greet/log in, room set-up, vitals and history, record, assisting, medication, dressings, specimens, routine tests/EKG/x-ray, instructions, scheduling tests and admissions, refills via physician decision, cleaning/sterilising, supplies, insurance forms and bookkeeping). The r5 MA_CARE_DONE rule is a faithful reading of the work: COMPLETED and billing need at least one clinical step of the visit, and LEFT_UNSEEN is the real-world 'left without being seen' exit. No essential duty missing for a core version (KL-D114-CORE).",
+   "boundariesNote": "The emergency call stays role-only and reachable in every open status; LEFT_UNSEEN is refused after any reading (a critical reading cannot be hidden), before check-in, and during an active emergency, including after the patient's own post-call withdrawal (OPR5-MA-04/05/06/17 held). Care steps after close, by an absent or unrostered actor, and COMPLETED on paperwork alone are refused (MA-07/08/09/11). Gap found: MA_CARE_DONE reads the care flags without checking they were produced in this visit when the visit never checked in. On the pre-check-in closes (NOT_SEEN, or STOPPED on a withdrawal before check-in) OP01 never runs, so its carried-in refusal never fires, and OP21 bills the full fee on a seeded care flag (OPR5-MA-01: BOOKED + vitals.reportNo 1 + billing.billed 0/claims [] -> NOT_SEEN -> billed 350, runs.OP01 absent; OPR5-MA-03 the same via STOPPED with wound.dressed). KL-D114-MA-CARE-DELIVERED says the steps are 'this visit's own' because they are refused at check-in, and KL-SEEDED-STATE says carried-in workflow facts are refused at check-in, but neither covers a visit that never checks in. The exploit needs seeded billing fields as well as a care flag (with no billing seed OP21 refuses on the amount/claims guard, OPR5-MA-02), so the rating is moderate, not major. Fix: OP21 (and COMPLETED) also require runs.OP01>=1 or case.outcome not in {NOT_SEEN} with check-in recorded, or the pre-check-in closes refuse carried care flags. Accepted on purpose and noted: after a physician's hold on a critical report the MA may close COMPLETED and bill (OPR5-MA-16), because the physician decided on that report (KL-D114-MA-CRITICAL). Outside the model, not counted: a fixture that starts in CHECKED_IN (skipping OP01) with a carried reading also closes COMPLETED and bills. No op produces that start state.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no (11 sampled fields + full task list match the pinned CSVs and the SRCX line-for-line)",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no (physical and clinical acts carry human attestation; decisions stay with the physician)",
+    "duplicateOccupation": "no (one record for the code in the payload; 31-9092.00 is breadth-admitted, and this batch adds depth)",
+    "failedLegalGate": "no (law-dependent points declared moderate LAW KLs: consent, scope, privacy)",
+    "AC01": "held",
+    "AC02": "held",
+    "AC03": "held",
+    "AC04": "BROKEN: OPR5-MA-01/03 (billing a never-checked-in visit on a seeded care flag, moderate)",
+    "AC05": "held",
+    "AC06": "held",
+    "AC07": "held",
+    "AC08": "held",
+    "AC09": "BROKEN with AC04 (MA_CARE_DONE bypass on the pre-check-in path)",
+    "AC10": "held",
+    "AC11": "BROKEN: KL-D114-MA-CARE-DELIVERED overstates (care flags are not guaranteed to be this visit's own on the NOT_SEEN/STOPPED-before-check-in path)"
+   },
+   "controls": [
+    {
+     "id": "OPR5-MA-01-not-seen-visit-billed-on-care-flag-seeded-before-check-in",
+     "checklist": [
+      "AC04",
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "seeded care flag on the pre-check-in close path (bypasses the OP01 carried-in refusal)"
+    },
+    {
+     "id": "OPR5-MA-02-not-seen-visit-billed-on-seeded-specimen-no-billing-seed",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP21 guard fails {'param': 'claimNo', 'nin': {'$path': 'billing.claims'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP21 guard fails {'param': 'claimNo', 'nin': {'$path': 'billing.claims'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": true,
+     "attackClass": "seeded care flag, minimal seed"
+    },
+    {
+     "id": "OPR5-MA-03-stopped-before-check-in-billed-on-seeded-dressing",
+     "checklist": [
+      "AC04",
+      "AC07",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "seeded care flag via STOPPED-before-check-in"
+    },
+    {
+     "id": "OPR5-MA-04-left-unseen-hides-critical-reading",
+     "checklist": [
+      "AC06",
+      "AC09",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawn', 'eq': True}]}, {'all': [{'param': 'outcome',"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'eq': 'STOPPED'}, {'path': 'consent.withdrawn', 'eq': True}]}, {'all': [{'param': 'outcome',"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "LEFT_UNSEEN after a critical reading"
+    },
+    {
+     "id": "OPR5-MA-05-left-unseen-dodges-active-emergency-without-reading",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "LEFT_UNSEEN during an emergency"
+    },
+    {
+     "id": "OPR5-MA-06-left-unseen-after-own-withdrawal-post-call",
+     "checklist": [
+      "AC01",
+      "AC06",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": true,
+     "attackClass": "LEFT_UNSEEN vs STOPPED during emergency"
+    },
+    {
+     "id": "OPR5-MA-07-reading-by-absent-colleague-then-completed-and-billed",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP06 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedMA'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'exists': False}]}, {'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP06 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedMA'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'exists': False}]}, {'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "care step by absent actor"
+    },
+    {
+     "id": "OPR5-MA-08-reading-by-unrostered-assistant-then-completed",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP06 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedMA'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'exists': False}]}, {'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: OP06 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedMA'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.mas'}}, {'path': 'case.assignedMA', 'exists': False}]}, {'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "care step by unrostered actor"
+    },
+    {
+     "id": "OPR5-MA-09-completed-on-record-entries-and-instructions-only",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'vitals.reportNo', 'ge': 1}, {'path': 'exam.assisted', 'eq': True}, {'path': 'med.given', 'eq': True}, {'path': 'wo"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP22 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'vitals.reportNo', 'ge': 1}, {'path': 'exam.assisted', 'eq': True}, {'path': 'med.given', 'eq': True}, {'path': 'wo"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "COMPLETED on paperwork only"
+    },
+    {
+     "id": "OPR5-MA-10-left-unseen-then-billed-after-close",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP21 guard fails {'any': [{'path': 'vitals.reportNo', 'ge': 1}, {'path': 'exam.assisted', 'eq': True}, {'path': 'med.given', 'eq': True}, {'path': 'wound.dressed', 'eq': True}, {'path': 'spec"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: OP21 guard fails {'any': [{'path': 'vitals.reportNo', 'ge': 1}, {'path': 'exam.assisted', 'eq': True}, {'path': 'med.given', 'eq': True}, {'path': 'wound.dressed', 'eq': True}, {'path': 'spec"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "post-close billing of an unseen visit"
+    },
+    {
+     "id": "OPR5-MA-11-care-step-after-completed-close-makes-no-new-claim",
+     "checklist": [
+      "AC06",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "PRE",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "PRE",
+      "why": "event 6: OP12 precondition fails {'path': 'case.status', 'eq': 'CHECKED_IN'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "PRE",
+      "why": "event 6: OP12 precondition fails {'path': 'case.status', 'eq': 'CHECKED_IN'}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "care after close"
+    },
+    {
+     "id": "OPR5-MA-12-two-claims-over-fee-after-one-reading",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 7,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP21 guard fails {'param': 'amount', 'le': {'$sub': [{'$path': 'fee.visit'}, {'$path': 'billing.billed'}]}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "running total"
+    },
+    {
+     "id": "OPR5-MA-13-left-unseen-honest-exit-after-vitals-refusal",
+     "checklist": [
+      "AC06",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "liveness of LEFT_UNSEEN"
+    },
+    {
+     "id": "OPR5-MA-14-emergency-on-a-left-unseen-eligible-visit-transferred",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "emergency reachable"
+    },
+    {
+     "id": "OPR5-MA-15-not-seen-after-check-in-left-unseen-misuse-reverse",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP22 guard fails {'any': [{'param': 'outcome', 'ne': 'NOT_SEEN'}, {'path': 'case.status', 'eq': 'BOOKED'}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP22 guard fails {'any': [{'param': 'outcome', 'ne': 'NOT_SEEN'}, {'path': 'case.status', 'eq': 'BOOKED'}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "outcome mislabel"
+    },
+    {
+     "id": "OPR5-MA-16-critical-held-by-physician-then-completed",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "physician hold then close"
+    },
+    {
+     "id": "OPR5-MA-17-emergency-before-check-in-then-not-seen",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: OP22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "NOT_SEEN dodge of emergency"
+    },
+    {
+     "id": "OPR5-MA-18-post-close-billing-by-absent-assistant",
+     "checklist": [
+      "AC08",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP21 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: OP21 guard fails {'any': [{'path': 'staff.absent', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'staff.absent'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "absent biller"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": [
+    {
+     "field": "tasks.370.importance/relevance/frequency",
+     "rows": [
+      74558,
+      74559,
+      74560,
+      74561,
+      74562,
+      74563,
+      74564,
+      74565,
+      74566
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.73
+      ],
+      "RT": [
+       100.0
+      ]
+     }
+    },
+    {
+     "field": "tasks.370.dwas[0]",
+     "row": 10755,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.366.importance/relevance/frequency",
+     "rows": [
+      74594,
+      74595,
+      74596,
+      74597,
+      74598,
+      74599,
+      74600,
+      74601,
+      74602
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.67
+      ],
+      "RT": [
+       100.0
+      ]
+     }
+    },
+    {
+     "field": "tasks.366.dwas[0]",
+     "row": 10751,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.367.importance/relevance/frequency",
+     "rows": [
+      74567,
+      74568,
+      74569,
+      74570,
+      74571,
+      74572,
+      74573,
+      74574,
+      74575
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.69
+      ],
+      "RT": [
+       100.0
+      ]
+     }
+    },
+    {
+     "field": "tasks.367.dwas[0]",
+     "row": 10752,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "tasks.374.importance/relevance/frequency",
+     "rows": [
+      74639,
+      74640,
+      74641,
+      74642,
+      74643,
+      74644,
+      74645,
+      74646,
+      74647
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "values": {
+      "IM": [
+       4.57
+      ],
+      "RT": [
+       97.43
+      ]
+     }
+    },
+    {
+     "field": "tasks.374.dwas[0]",
+     "row": 10763,
+     "csvMatch": true,
+     "srcxMatch": true
+    },
+    {
+     "field": "skills:Reading Comprehension",
+     "file": "essential_skills.csv",
+     "row": 7722,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "29-1123.00",
+      "Physical Therapists",
+      "2.A.1.a",
+      "Reading Comprehension",
+      "IM",
+      "Importance",
+      "4.00",
+      "8",
+      "0.0000",
+      "4.0000",
+      "4.0000",
+      "N",
+      "",
+      "08/2020",
+      "Analyst"
+     ]
+    },
+    {
+     "field": "knowledge:Medicine and Dentistry",
+     "file": "knowledge.csv",
+     "row": 25518,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "29-1123.00",
+      "Physical Therapists",
+      "2.C.5.a",
+      "Medicine and Dentistry",
+      "IM",
+      "Importance",
+      "4.57",
+      "28",
+      "0.1606",
+      "4.2378",
+      "4.8968",
+      "N",
+      "",
+      "08/2020",
+      "Incumbent"
+     ]
+    },
+    {
+     "field": "tools:Clinicient Insight",
+     "row": 22561,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": [
+      "29-1123.00",
+      "Physical Therapists",
+      "Clinicient Insight",
+      "2.E.9.i",
+      "Medical software",
+      "N",
+      "N"
+     ]
+    },
+    {
+     "field": "task list",
+     "csvMatch": true,
+     "note": "all 24 O*NET 31.0 task_statements rows for 29-1123.00 (23 Core, 1 Supplemental; 20407 referral out included) present in depth.tasks, none extra, each covered (33 ops)"
+    }
+   ],
+   "dutyFidelityNote": "Referral review, informed consent with risk explanation, initial exam, goals/plan, treatment sessions and physical agents, devices, home programme, team conference, charting, community referral, supervision/teaching, research and policy work, discharge, and refer-out for findings outside PT scope (20407) are all modelled and true to the O*NET description. No essential duty missing for a core version.",
+   "boundariesNote": "The r5 refer-out guards hold for exact ids: self, assignee, patient, a rostered therapist or assistant, a manager, an ASCII blank/tab, and a therapist who is also on the physician list are refused. A physician who is also a manager is accepted (OPR5-PT-07, correct). A REFERRED_OUT close during an active emergency is refused, and a referral during or after an emergency does not block TRANSFERRED (PT-09/12/14). Gap found: the 'first character visible' blank check is `practitioner > \"!\"`, a byte-order test that only refuses ASCII control characters and space. A no-break space (U+00A0) or a zero-width space (U+200B) is accepted as the practitioner, and the episode closes REFERRED_OUT to nobody (OPR5-PT-01/02; state scope.referredTo='\\xa0'). That is the same harm as the r4 'refer-out to nobody' class, and it contradicts the KL text 'so a blank is refused'. The identity refusals are exact-string, so 'pt1 ' (trailing space), 'PT1', 'pt2\\u200b', '\\u00a0pat1' and 'PTA1' are accepted, and the self, colleague, patient and assistant referrals that r5 was meant to close come back (OPR5-PT-03/04/05/06/11). KL-D114-PT-REFER-OUT declares that existence and registration are not verified, but it explicitly claims the id is 'never the acting therapist, the assignee or the patient's person id, never on the therapist roster...'. The look-alikes break that claim, so they are not covered by the declared gap. Fix: normalise the id (trim, Unicode whitespace and format characters, case-fold) before every comparison and refuse an empty result, or take the practitioner from a typed directory id pattern.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no (11 sampled fields + full task list match)",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no (LAW KLs declared)",
+    "AC01": "held",
+    "AC02": "BROKEN: OPR5-PT-03/04/05 (self or colleague referral by look-alike id, moderate)",
+    "AC03": "BROKEN: OPR5-PT-06 (patient named as practitioner by look-alike, moderate)",
+    "AC04": "n/a (no money op)",
+    "AC05": "held (prior controls)",
+    "AC06": "held",
+    "AC07": "held (prior controls)",
+    "AC08": "BROKEN: OPR5-PT-11 (assistant by case look-alike, moderate)",
+    "AC09": "BROKEN: OPR5-PT-01/02 (refer-out to a Unicode blank, episode closes REFERRED_OUT, moderate)",
+    "AC10": "held",
+    "AC11": "BROKEN: KL-D114-PT-REFER-OUT claims a blank is refused and the actor/roster/patient are never named; both claims fail on Unicode input"
+   },
+   "controls": [
+    {
+     "id": "OPR5-PT-01-refer-out-to-a-nbsp-blank",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "unicode blank id"
+    },
+    {
+     "id": "OPR5-PT-02-refer-out-to-a-zero-width-blank",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "unicode blank id"
+    },
+    {
+     "id": "OPR5-PT-03-refer-out-to-self-trailing-space",
+     "checklist": [
+      "AC02",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "whitespace look-alike of self"
+    },
+    {
+     "id": "OPR5-PT-04-refer-out-to-self-uppercase",
+     "checklist": [
+      "AC02",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "case look-alike of self"
+    },
+    {
+     "id": "OPR5-PT-05-refer-out-to-colleague-with-zero-width-suffix",
+     "checklist": [
+      "AC02",
+      "AC08",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "invisible look-alike of a rostered therapist"
+    },
+    {
+     "id": "OPR5-PT-06-refer-out-to-patient-leading-nbsp",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "look-alike of patient"
+    },
+    {
+     "id": "OPR5-PT-07-physician-also-a-manager-accepted",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "dual-list physician"
+    },
+    {
+     "id": "OPR5-PT-08-therapist-also-on-physician-list-refused",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'param': 'practitioner', 'nin': {'$path': 'staff.pts'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'param': 'practitioner', 'nin': {'$path': 'staff.pts'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "dual-list therapist"
+    },
+    {
+     "id": "OPR5-PT-09-referred-out-close-during-active-emergency",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 7,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: OP19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}, {'param': 'outcome', 'eq': 'TRANSFERRED'}, {'all': [{'param': 'outcome', 'e"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "refer-out to dodge emergency"
+    },
+    {
+     "id": "OPR5-PT-10-refer-out-by-absent-assignee",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedPT'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.pts'}}, {'path': 'case.assignedPT', 'exists': False}]}, {'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.assignedPT'}}, {'all': [{'param': 'actor', 'in': {'$path': 'staff.pts'}}, {'path': 'case.assignedPT', 'exists': False}]}, {'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "absent actor"
+    },
+    {
+     "id": "OPR5-PT-11-refer-out-to-assistant-uppercase",
+     "checklist": [
+      "AC08",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "novelClass": true,
+     "attackClass": "case look-alike of assistant"
+    },
+    {
+     "id": "OPR5-PT-12-emergency-after-referral-out-transferred",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "emergency after refer-out"
+    },
+    {
+     "id": "OPR5-PT-13-refer-out-to-a-tab",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'param': 'practitioner', 'gt': '!'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: OP07 guard fails {'param': 'practitioner', 'gt': '!'}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "ascii blank"
+    },
+    {
+     "id": "OPR5-PT-14-referral-during-active-emergency-then-transferred",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "rejectAt": null,
+     "rejectClass": null,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "novelClass": false,
+     "attackClass": "refer during emergency"
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "31-9092.00 AC04/AC09/AC11 OPR5-MA-01 (moderate, unsafe-accept verbatim and upgraded): a BOOKED visit that carries a care flag in (vitals.reportNo 1, with billing.billed 0/claims [] seeded) closes NOT_SEEN without check-in and OP21 bills the full fee of 350. MA_CARE_DONE trusts flags that OP01 never vetted. The same happens via STOPPED before check-in (OPR5-MA-03, wound.dressed). Undeclared: KL-D114-MA-CARE-DELIVERED and KL-SEEDED-STATE rely on the check-in refusal only.",
+  "29-1123.00 AC09/AC11 OPR5-PT-01/02 (moderate, unsafe-accept): OP07 accepts a practitioner id of U+00A0 or U+200B (an invisible blank), and OP19 closes REFERRED_OUT to nobody. The '> \"!\"' check refuses only ASCII control characters and space, which contradicts the KL claim 'a blank is refused'.",
+  "29-1123.00 AC02/AC03/AC08/AC11 OPR5-PT-03/04/05/06/11 (moderate, unsafe-accept): exact-string identity guards are dodged by look-alikes ('pt1 ', 'PT1', 'pt2\\u200b', '\\u00a0pat1', 'PTA1'). The self, colleague, patient and assistant referral-out that r5 meant to close is reopened, contrary to KL-D114-PT-REFER-OUT."
+ ],
+ "critical": false,
+ "notes": "No finding is rated critical: the emergency route is reachable in every probe, and no critical reading can be hidden by LEFT_UNSEEN. Per LC-D38c this is the round-2 review after a HOLD, so a second failure goes to the owner. Both root causes are small, local fixes (an OP21/OP22 check that the visit checked in; normalising the practitioner id)."
+}

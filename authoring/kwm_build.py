@@ -109,6 +109,10 @@ def ptype(t):
         return {"type": "boolean"}
     if t == "str":
         return {"type": "string"}
+    if t == "id":    # engine v2.16: canonical identifier compared with people or lists (D15)
+        return {"type": "id"}
+    if t == "text":  # engine v2.16: free text with a visible letter or digit, no padding or invisible characters (D15)
+        return {"type": "text"}
     if t.startswith("enum "):
         return {"type": "enum", "values": [val(x) for x in t[5:].split("|")]}
     k, rng = (t.split(" ", 1) + [""])[:2]

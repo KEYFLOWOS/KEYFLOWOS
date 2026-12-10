@@ -177,3 +177,10 @@ Engine v2.12: an emergency-services call whose event time is not a finite number
 Engine v2.13: for an operation that calls emergency services, conditions on the paths it only books into (its own add/append counters and logs) always hold, a ne/nin condition on an absent value holds (an absent status is not CLOSED), and a null parent object of a log is created instead of crashing. Actor, roster and closed-case conditions still apply.
 Engine v2.14: an emergency op's own counter or log that holds a malformed value (non-number, non-list, scalar parent) restarts instead of refusing the call; any other op that would write under a scalar refuses with PARAM instead of crashing.
 Engine v2.15: a literal object or list set by a post is copied, so scenarios never share state through the operation definition.
+
+## Engine v2.16 and D15 (2026-12-10)
+
+Params are now typed `id` (a canonical identifier compared with people or lists) or `text` (free text a person writes);
+payloads stamped from 2026-12-10T13:00:00Z may not use a bare `string` (D15_FREE_STRING_PARAM). Still probe look-alikes
+where ids come from set-up or initial state rather than params, and probe seeded state: a fixture's initialState that
+carries a care, payment or approval flag the case's own operations never wrote (D114-r5 OPR5-MA-01).

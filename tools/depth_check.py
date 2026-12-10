@@ -203,7 +203,7 @@ def check_record(r, journeys):
         for u in sorted(used - set(spec) - {"actor", "approver", "now"}):
             e.append(f"{oid} D4_PARAM_UNDECLARED {oi}:{u}")
         for k, sp in spec.items():
-            if sp.get("type") not in ("number", "integer", "string", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):
+            if sp.get("type") not in ("number", "integer", "string", "id", "text", "boolean", "enum") or (sp.get("type") == "enum" and not sp.get("values")):
                 e.append(f"{oid} D4_PARAM_UNTYPED {oi}:{k}")
     for oi, p in standing_authority(ops):
         if p not in (d.get("externalAuthorities") or {}):
@@ -595,6 +595,7 @@ D13_RULES = ("D13_EMERGENCY_ROSTER_GATED", "D13_CARE_AFTER_CLOSE", "D13_REFUSAL_
              "D13_ABSENT_ACTOR", "D13_SETUP_UNBOUNDED", "D13_SELF_ATTESTED_IDENTITY")
 D14_MAX_OPS = 40        # LC-D31c: core version of a new batch, hard cap per record
 D14_FIRST_BATCH = 114   # batches D114 onward; earlier batches are exempt
+D15_FROM = "2026-12-10T13:00:00Z"  # LC-D31a extension: no bare string params in payloads stamped from here
 ROSTER_RX = _re.compile(r"(roster|on_?shift|on_?duty|on_?unit|on_?site|on_?call|assign|crew|present|staff|team|lpns$|rns$|aides?$|members|handler)", _re.I)
 DECLINE_VAL = _re.compile(r"^(DECLINED|REJECTED|REFUSED|DENIED|NOT_APPROVED)$")
 APPROVE_VAL = _re.compile(r"^(APPROVED|ACCEPTED|AUTHORI[SZ]ED|GRANTED|AWARDED|HIRED|SIGNED_OFF)$")
@@ -1009,6 +1010,15 @@ def check_ex(path):
         nops = len((r.get("depth") or {}).get("operations") or [])
         if g13 and (bn is None or bn >= D14_FIRST_BATCH) and nops > D14_MAX_OPS:
             errs.append(f"{r.get('occupationId', '?')} D14_OPS_CAP {nops} operations (LC-D31c: a new batch from D{D14_FIRST_BATCH} is a core version of at most {D14_MAX_OPS} ops per record; every O*NET task must still be covered; add depth only where review asks)")
+        # D15_FREE_STRING_PARAM (LC-D31a repeat-mistake lint, engine v2.16): blank, padded, case-variant and invisible-
+        # character values beat exact-string guards three rounds running (D114 lateReason ' ', goals ' ', practitioner
+        # 'pt2 ' / 'PT2' / U+200B). From D15_FROM every param is typed id (compared with people or lists), text (free
+        # text a person writes), enum, number, integer or boolean; a bare string is refused.
+        if (p.get("timestampUtc") or "") >= D15_FROM:
+            for o in (r.get("depth") or {}).get("operations") or []:
+                for k, spec in (o.get("params") or {}).items():
+                    if isinstance(spec, dict) and spec.get("type") == "string":
+                        errs.append(f"{r.get('occupationId', '?')} D15_FREE_STRING_PARAM {o.get('id')} param {k} is a bare string: use type id (compared with people or lists) or text (free text)")
     return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g, "gated13": g13}
 
 

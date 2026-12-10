@@ -378,7 +378,7 @@ class Model:
             return list(sp.get("values") or [])
         if t == "boolean":
             return [True, False]
-        if t == "string":
+        if t in ("string", "id", "text"):
             return list({v for p, v in leaves_of(state).items() if p.split(".")[-1].lower() == k.lower() and isinstance(v, str)})[:3]
         return []
 
@@ -405,8 +405,11 @@ class Model:
             out = list(sp.get("values") or []) + ["__INVALID__"]
         elif t == "boolean":
             out = [True, False, "true"]
-        elif t == "string":
+        elif t in ("string", "id", "text"):
             out = sorted(self.person_ids) + [""]
+            # engine v2.16 / D15: look-alikes of every person id (padding, case, invisible characters)
+            out += [f(x) for x in sorted(self.person_ids)[:4] for f in (lambda y: y + " ", str.upper, lambda y: y + "\u200b", lambda y: "\u00a0" + y)]
+            out += [" ", "\u00a0", "\u200b"]
             out += [v for p, v in leaves_of(state).items() if p.split(".")[-1].lower() == k.lower() and isinstance(v, str)]
         seen, res = set(), []
         for x in out:

@@ -275,6 +275,25 @@ def depth_run(d, rec):
     return run(d, "tools/depth_check.py", p)
 
 
+@case("Engine v2.16 / D15: id and text types refuse padded, case-variant and invisible values; bare string params fail from D15_FROM")
+def t_d15_types(d):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+    import scenario_run as sr
+    I, T = {"type": "id"}, {"type": "text"}
+    ids_ok = sr.typed("pt2", I) and not any(sr.typed(v, I) for v in ("pt2 ", "PT2", "pt2\u200b", "\u00a0", " ", "", 5))
+    txt_ok = sr.typed("Improve gait", T) and not any(sr.typed(v, T) for v in (" ", "\u00a0goals", "x\u200b", " a", "", 5))
+    def with_string(ts):
+        r = deep_record()
+        op = r["depth"]["operations"][0]
+        op.setdefault("params", {})["note"] = {"type": "string"}
+        pth = os.path.join(d, "dossier15.json")
+        open(pth, "w").write(json.dumps({"timestampUtc": ts, "records": [r]}))
+        return run(d, "tools/depth_check.py", pth)
+    new = with_string("2026-12-10T14:00:00Z"); old = with_string("2026-12-10T12:00:00Z")
+    lint_ok = "D15_FREE_STRING_PARAM" in new[1] and "D15_FREE_STRING_PARAM" not in old[1]
+    return ids_ok and txt_ok and lint_ok, f"id {ids_ok}, text {txt_ok}, D15 gated {lint_ok}"
+
+
 @case("Control: a dossier meeting the depth standard passes depth_check")
 def t_depth_ok(d):
     rc, out = depth_run(d, deep_record())

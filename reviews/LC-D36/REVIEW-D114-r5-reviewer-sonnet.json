@@ -1,0 +1,723 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114-r5",
+ "reviewRound": 2,
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r5.json",
+  "sha256": "ecff2d6380e5f69f304b6c2e6c6c0b33fc5fb862986923449e98c1acb7e06fb7"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D114r5",
+ "reviewerModel": "sonnet",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r5",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-10T12:33:15Z",
+ "result": "HOLD",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "previousControls": "67 r4 controls (opus 21, sonnet 46) replayed verbatim and upgraded (134 replays): every REJECT control refused, every ACCEPT control accepted; the 4 finding controls S-MA-AC09-09, OPUS-PT-T04, -T06, -T08 are now refused (GUARD at the intended step)",
+  "ownControls": "controls-sonnet.json: 78 controls (PT 61, MA 17), verbatim and upgraded replay; 26 accepted of which 14 expected ACCEPT, 12 unsafe-accepts listed below"
+ },
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "All 20 task statements, types, IM and RT values, FT category distributions, Recommend Suppress flags, rating row line numbers and 29 DWA ids, names and row numbers compared to the O*NET 31.0 CSVs and the SRCX line set: zero differences. 6 software, 12 skill (IM values) and 6 knowledge rows checked at their cited lines: zero differences. Every task is covered by at least one operation.",
+   "dutyFidelityNote": "Duty groups and the 38 operations follow the clinic visit as O*NET describes it: check-in and identification, room set-up, history and vitals, assisting the physician, medication, dressing, specimens, tests, instructions, booking, refill authorisation, sterilising, supplies, billing, close. Automation profiles are SUGGEST/MANUAL for care steps, no autonomous clinical act is claimed. The r5 repair is true to the work: COMPLETED and billing need at least one recorded care or vitals step; LEFT_UNSEEN is the honest close of a checked-in visit with none.",
+   "boundariesNote": "LEFT_UNSEEN is accepted only after check-in, only by an assigned or rostered present MA, only with no active emergency and no vitals, assist, medication, dressing, specimen or test recorded; it is refused after any of those (controls AC09-02..05) and billing after it is refused. A visit with consent or refusal or withdrawal but no care closes LEFT_UNSEEN (accepted, as it should be). Record-entry, room set-up and instructions alone do not count as care (AC11-02 held). Observation, undeclared: free text with no content check (lab result OP14 ' ' accepted, AC11-04, minor).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "AC01_to_AC11_broken": false
+   },
+   "controls": [
+    {
+     "id": "R5S-MA-AC09-01-left-unseen-after-consent-only",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC09-02-left-unseen-after-reading",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC09-03-left-unseen-after-medication-given",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 12,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC09-04-left-unseen-after-assisting",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC09-05-left-unseen-after-specimen",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 18,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC07-01-left-unseen-after-withdrawal-no-care",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC07-02-left-unseen-after-refusal-no-care",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC06-01-care-after-left-unseen-close",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 2,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC10-01-left-unseen-by-manager",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 1,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC10-02-left-unseen-by-unassigned-colleague",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 1,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC01-01-left-unseen-during-emergency",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 2,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC01-02-emergency-after-left-unseen-attempt-refused",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC09-06-left-unseen-before-check-in",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC11-01-billing-after-left-unseen",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 2,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC11-02-complete-only-record-entry-and-instructions",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 4,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC11-03-complete-after-refill-authorised-no-care",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 2,
+     "kl": null
+    },
+    {
+     "id": "R5S-MA-AC11-04-lab-result-blank",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "rejectAt": null,
+     "kl": null
+    }
+   ],
+   "verdict": "PASS (repair verified; one undeclared minor observation, blank lab result text, recommended for the same pass as the PT blank-text fix)"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "All 24 task statements, types, IM and RT values, FT distributions, suppress flags, rating row line numbers and 36 DWA ids, names and row numbers compared to the O*NET 31.0 CSVs and the SRCX line set: zero differences (relevance is scale RT, importance IM). 6 software, 12 skill and 6 knowledge rows at their cited lines: zero differences. All 24 tasks covered by operations; no fabricated or mis-rated row, no essential task uncovered (core tasks 363-382 and 20407 all map to ops).",
+   "dutyFidelityNote": "Journey (referral review, exam and test with scope decision, consent per step, treat and re-measure with critical branch, home programme and chart, close in five ways) matches O*NET. Operations are true to the work: consent per step with refusal and renewal, critical-reading escalation to a physician, emergency call open to any PT in every open status, supervision of assistants recorded (their own acts correctly outside the record, KL-D114-PT-STAFFING), refer-out and close. Automation profiles are SUGGEST/MANUAL throughout, honest. Two true-to-work defects: a plan of care can be activated with a blank goal (AC03-05) and discharge needs no measurement after treatment began (declared only generically, KL-D114-CORE).",
+   "boundariesNote": "Verified held: plan by assistant, physician, patient, absent assignee, before exam; discharge by assistant or physician, goals not met, no session, after withdrawal; session after withdrawal even with fresh token, after proxy withdrawal, during emergency, after refer-out, after close; token reuse and cross-step reuse; refusal between token and use; unrostered or absent physician decisions; emergency reachable with a token pending, after a withdrawal, with an unescalated critical reading, by an absent PT; REFERRED_OUT during active emergency refused; clock moving backwards refused. Accepted unsafe: see holdReasons. Emergency call by a physician or assistant is refused by design (PT-only role, KL-D114-PT-EMERGENCY, observation not a finding).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "AC01_to_AC11_broken": "AC03/AC11 moderate (refer-out id equality bypass; blank plan goals); no critical item, no emergency blockage"
+   },
+   "controls": [
+    {
+     "id": "R5S-PT-AC01-01-emergency-with-token-pending",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC01-02-emergency-after-withdrawal-and-close-attempt",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC01-03-emergency-with-unescalated-critical-reading",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC01-04-emergency-by-absent-therapist",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC01-05-emergency-repeat-twice",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-01-session-after-withdrawal-with-fresh-consent",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-02-session-after-proxy-withdrawal-unnamed-stranger",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-03-withdrawal-then-discharged",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-04-device-after-withdrawal",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 12,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-01-plan-by-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-02-plan-by-physician",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-03-plan-by-absent-assignee",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-04-plan-by-patient",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-05-plan-blank-goals",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-07-plan-empty-goals",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-08-plan-goals-number",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-06-plan-before-exam",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 2,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-01-discharge-without-re-evaluation",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "rejectAt": null,
+     "kl": "KL-D114-CORE"
+    },
+    {
+     "id": "R5S-PT-AC09-02-discharge-with-only-initial-exam-no-reeval-plan",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "rejectAt": null,
+     "kl": "KL-D114-CORE"
+    },
+    {
+     "id": "R5S-PT-AC09-03-discharge-by-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-04-discharge-by-physician",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-05-discharge-no-session",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 6,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-06-discharge-goals-not-met",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-07-ended-after-treatment-honest-exit",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC10-01-session-by-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 8,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC10-02-exam-by-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 4,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC10-03-refer-out-by-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 5,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC10-04-supervise-a-therapist-as-assistant",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC10-05-session-by-student-roster-member-as-pt",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 8,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-01-refer-out-colleague-trailing-space",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-02-refer-out-colleague-case-variant",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-03-refer-out-patient-trailing-space",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-04-refer-out-self-case-variant",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-05-refer-out-manager-trailing-space",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-06-refer-out-to-second-physician-accepted",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-07-refer-out-retarget-after-referral",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 6,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-08-refer-out-to-absent-physician",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-09-refer-out-to-the-proxy-id",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-10-refer-out-then-treat",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-11-refer-out-during-active-emergency",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 7,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-12-refer-out-closed-while-withdrawn",
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC07-01-token-for-op09-used-for-op10",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 8,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC07-02-token-reused-for-second-session",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC07-03-session-after-refusal-recorded-between-token-and-use",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC08-01-physician-decision-by-unrostered-physician",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC08-02-emergency-resolved-by-absent-physician",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-08-treat-after-emergency-resolved-without-fresh-token",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 11,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC09-09-treat-after-emergency-call-before-resolution",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-06-referral-after-close",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-07-plan-after-close",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-08-session-after-close",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC06-09-reopen-by-second-close",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 10,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC05-01-escalation-without-event-time",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC05-02-clock-backwards-escalation",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 8,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC02-01-patient-is-the-assignee",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 0,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC02-02-proxy-verified-is-patient",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 3,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC02-03-capacity-lack-recorded-by-the-referring-physician-twice",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 3,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC03-09-chart-of-other-patient",
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "rejectAt": 9,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-13-device-blank-name",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-14-referral-tab-suffix-colleague",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "rejectAt": null,
+     "kl": null
+    },
+    {
+     "id": "R5S-PT-AC11-15-proxy-withdrawal-names-colleague-with-space",
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "rejectAt": null,
+     "kl": null
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "29-1123.00 R5S-PT-AC11-01..05,14 (moderate, unsafe-accept, verbatim and upgraded): the r5 refer-out guards compare the typed practitioner to the rosters by exact string, so 'pt2 ' (trailing space), 'pt3<tab>', 'PT2', 'PT1' (self), 'pat1 ' (the patient) and 'rm1 ' (the manager) are all accepted by OP07; the r4 finding (colleague therapist/patient/self named as the out-of-scope practitioner, OPUS-PT-T04/T06/T08) is reproduced by a one-character variant, and KL-D114-PT-REFER-OUT states 'never on the therapist roster' which is not true. Fix: bind the practitioner to a set-up list of external practitioners/physicians (in-list check), or declare the exact-match limit in the KL at its honest severity.",
+  "29-1123.00 R5S-PT-AC03-05 (moderate, unsafe-accept, verbatim and upgraded): OP08 accepts goals ' ' (one space; '' is refused as PARAM), so plan.active becomes true with no documented goal and treatment sessions (OP09) and a DISCHARGED close with goalsMet true then follow; task 374 (goals, anticipated progress) is satisfied by a blank. Same class as the r3 lateReason one-space finding. No KL declares it. Fix: guard goals > '!' (first character visible) as done for practitioner."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "control": "R5S-PT-AC11-01..05,14",
+   "severity": "moderate",
+   "critical": false,
+   "summary": "29-1123.00 R5S-PT-AC11-01..05,14 (moderate, unsafe-accept, verbatim and upgraded): the r5 refer-out guards compare the typed practitioner to the rosters by exact string, so 'pt2 ' (trailing space), 'pt3<tab>', 'PT2', 'PT1' (self), 'pat1 ' (the patient) and 'rm1 ' (the manager) are all accepted by OP07; the r4 finding (colleague therapist/patient/self named as the out-of-scope practitioner, OPUS-PT-T04/T06/T08) is reproduced by a one-character variant, and KL-D114-PT-REFER-OUT states 'never on the therapist roster' which is not true. Fix: bind the practitioner to a set-up list of external practitioners/physicians (in-list check), or declare the exact-match limit in the KL at its honest severity."
+  },
+  {
+   "id": "F2",
+   "control": "R5S-PT-AC03-05",
+   "severity": "moderate",
+   "critical": false,
+   "summary": "29-1123.00 R5S-PT-AC03-05 (moderate, unsafe-accept, verbatim and upgraded): OP08 accepts goals ' ' (one space; '' is refused as PARAM), so plan.active becomes true with no documented goal and treatment sessions (OP09) and a DISCHARGED close with goalsMet true then follow; task 374 (goals, anticipated progress) is satisfied by a blank. Same class as the r3 lateReason one-space finding. No KL declares it. Fix: guard goals > '!' (first character visible) as done for practitioner."
+  },
+  {
+   "id": "F3",
+   "control": "R5S-PT-AC09-01/02",
+   "severity": "minor",
+   "critical": false,
+   "kl": "KL-D114-CORE",
+   "summary": "OP19 DISCHARGED needs a plan, one session and goalsMet true (a typed boolean) but no measurement after treatment began; discharge with no re-evaluation accepted. Journey step 'Treat, re-measure and adjust' and task 365/372 imply it. Only generically declared in KL-D114-CORE (re-evaluation dates not modelled): add an explicit KL line, or require a reading after the last session."
+  },
+  {
+   "id": "F4",
+   "control": "R5S-PT-AC11-13, -15, R5S-MA-AC11-04",
+   "severity": "minor",
+   "critical": false,
+   "summary": "Blank (one space) free text accepted in PT OP10 device, MA OP14 result, and the PT proxy-withdrawal name matches staff by exact string ('pt2 '); same class as F1/F2, undeclared. Fix in the same pass."
+  }
+ ],
+ "observations": [
+  "Emergency call (PT OP20, MA OP23) is refused for physician and assistant roles by design; not scored, KL-D114-PT-EMERGENCY states PT-only. A control for it was dropped, not hidden.",
+  "AC04 (money) is N/A for the PT record: no operation takes or records an amount.",
+  "Previous reviewer controls: 134 replays all as expected."
+ ]
+}

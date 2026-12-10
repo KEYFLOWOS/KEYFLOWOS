@@ -861,7 +861,7 @@ class RecordProbe:
                 out.append(ev)
             for k, sp in (t.get("params") or {}).items():
                 for w in who:
-                    if sp.get("type") == "string" or (sp.get("type") == "enum" and w in (sp.get("values") or [])):
+                    if sp.get("type") in ("string", "id", "text") or (sp.get("type") == "enum" and w in (sp.get("values") or [])):
                         e2 = json.loads(json.dumps(ev))
                         e2.setdefault("params", {})[k] = w
                         out.append(e2)

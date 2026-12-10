@@ -36,11 +36,12 @@ Coverage is derived from what ran: tasks = taskIds of executed ops; branches = o
 op.decides {step, param, map} of executed ops. Declared tasksCovered/branches are checked against it by depth_check.
 usage: python3 tools/scenario_run.py DOSSIER.json [--occupation CODE]"""
 import math, json, os, sys, copy
+import unicodedata as _ud
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = set(json.load(open(os.path.join(ROOT, "schemas", "kwm-verbs.json")))["domains"]["communication"])
 MISSING = object()
-ENGINE = "kwm-engine-v2.15"
+ENGINE = "kwm-engine-v2.16"
 
 
 class Reject(Exception):
@@ -142,6 +143,16 @@ def typed(v, spec):
         ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)  # v2.8: NaN/inf never pass
     elif t == "string":
         ok = isinstance(v, str) and v != ""
+    elif t == "id":
+        # v2.16 (LC-D31a/D15; D114 r5 reviews R5S-PT-AC11-*, OPR5-PT-01..11): a canonical identifier compared with
+        # people and lists. Lowercase ASCII letters and digits, then . _ -; no spaces, tabs, capitals, look-alikes or
+        # invisible Unicode, so 'pt2 ', 'PT2', 'pt2\u200b' and '\u00a0' can never stand in for (or dodge) 'pt2'.
+        ok = isinstance(v, str) and _re_emerg.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", v) is not None
+    elif t == "text":
+        # v2.16: free text a person writes (a reason, goals, a result). Must carry a visible letter or digit; no
+        # leading or trailing white space and no control or invisible format characters (U+200B, U+00A0 edges...).
+        ok = (isinstance(v, str) and v == v.strip() and any(ch.isalnum() for ch in v)
+              and not any(_ud.category(ch) in ("Cc", "Cf") for ch in v))
     elif t == "enum":
         ok = v in (spec.get("values") or [])
     else:
