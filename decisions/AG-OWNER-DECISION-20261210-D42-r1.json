@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-10T17:45:23Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261210-D42-r1",
+ "alias": "LC-D42",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 09:45 America/Los_Angeles (2026-12-10T17:45:23Z)",
+  "verbatim": "Yes do 1 and 2.",
+  "question": "Codify LC-D42 (Delegated Execution on Explicit Owner Command: default remains proposal-only per D-239/D-240/D-403, but when an AI has verified technical capability and all deterministic CI/safety gates are 100% green, the owner may explicitly command the AI to execute merges via a fail-closed audited merge gate) and execute merge of PR #529 followed by sequential rebase and merge of PRs #526, #527, #528, #530, and #531 once each is 100% green?",
+  "choices": {
+   "LC-D42": "Approved: (1) Codify and code-enforce Delegated Execution on Explicit Owner Command via tools/pr_merge_gate.py + tests/test_pr_merge_gate.py (requires explicit owner authorization ref, 0 failing/pending CI checks, CLEAN merge state, head-SHA pinning, and committed JSON merge receipt; autonomous unprompted merges remain strictly forbidden); (2) Execute delegated squash-merge of PR #529 and sequential rebase + merge of PRs #526, #527, #528, #530, #531 as each reaches 100% green CI."
+  }
+ },
+ "decision": {
+  "LC-D42_delegatedExecutionOnExplicitOwnerCommand": "Establishes binding rule LC-D42 enforced in code by tools/pr_merge_gate.py and tests/test_pr_merge_gate.py (blocking in .github/workflows/atlas-check.yml): autonomous AI merges/deploys remain strictly prohibited by default (D-239, D-240, D-403), AND whenever an AI holds verified technical execution capability and all deterministic CI/safety gates are 100% green (0 failing, 0 pending, MERGEABLE, CLEAN), the owner may explicitly command execution. Every delegated merge MUST pass tools/pr_merge_gate.py with --owner-auth-ref, head-SHA pinning (--match-head-commit), and an auditable JSON receipt under constitution/verification/AG-PR-MERGE-*.json. Explicitly authorizes delegated merge of PR #529 and sequential rebase + merge of PRs #526, #527, #528, #530, and #531 once each is 100% green."
+ }
+}

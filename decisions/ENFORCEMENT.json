@@ -354,6 +354,14 @@
     ".github/workflows/lc-auto-sync.yml"
    ],
    "note": "LC-D41: Authorizes all 5 phases of the Code-Enforced Living Constitution Master Plan. Phase 1+5 live now: tools/clause_extractor.py --check compiles & validates all 520+ binding clauses across C01-C11 and decisions/ into RULES-LEDGER.jsonl + POLICY-PACK.json mapped onto M01-M10 deterministic domains, with RED-test scaffolding and lc_sync.py candidate-clause classification. Phases 2-4 proceed via reviewable PRs against origin/main (no direct pushes to main, no production deploys without owner approval)."
+  },
+  "AG-OWNER-DECISION-20261210-D42-r1": {
+   "enforcedBy": [
+    "tools/pr_merge_gate.py",
+    "tests/test_pr_merge_gate.py",
+    ".github/workflows/atlas-check.yml"
+   ],
+   "note": "LC-D42: Delegated Execution on Explicit Owner Command. Autonomous AI merges/deploys remain strictly forbidden by default (D-239/D-240/D-403), AND when an AI holds verified execution capability and all deterministic CI/safety gates are 100% green, the owner may explicitly command execution via tools/pr_merge_gate.py (--owner-auth-ref + 0 failing/pending checks + MERGEABLE/CLEAN + --match-head-commit + committed JSON receipt)."
   }
  }
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-10T17:46:50Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 529,
+  "prTitle": "fix(security): override unzipper >=0.12.4 to patch GHSA-2756-j7rr-9464 (unblocks Security Scan)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/529",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/unblock-security-scan-unzipper",
+  "headRefOid": "99ea9122d71ca3e796d3cad0011f837683a1729a",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

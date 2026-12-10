@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D41`, `30` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D42`, `31` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -94,6 +94,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D39` | 2026-12-10 12:45Z | `[LC]` | D114 is rebuilt as r6 on engine kwm-engine-v2.16 (all params id/text/enum/number/boolean, no bare string; D15), with billing and COMPLETED bound to a check-in that actually ran, then a third review round by two fresh Claude reviewers on different models (reviewRound 3, ownerDecision CL-OWNER-DECISION-20261210-D39-r1). It counts only if both PASS. r5 and e... | `tools/atlas_state.py`, `tests/test_orchestration.py`, `tools/depth_check.py` | `decisions/CL-OWNER-DECISION-20261210-D39-r1.json` |
 | `LC-D40` | 2026-12-10 15:21Z | `[LC]` | **LC-D40a_deterministicFirst:** LC-D7c is upgraded from principle-only to binding code-enforced operational law (C01.10). Every engine, capability domain, and future build packet/operation selects from the 12-mechanism computational ladder: M01 deterministic_code -> M02 rules_engine -> M03 optimization_solver -> M04 durable_workflow -> M05 knowledge_graph... | `tools/ontology.py`, `tools/mechanism_map.py`, `tools/enforcement_audit.py`, `constitution/ONTOLOGY.json` (+7) | `decisions/AG-OWNER-DECISION-20261210-D40-r1.json` |
 | `LC-D41` | 2026-12-10 15:53Z | `[LC]` | Authorizes all 5 phases of the Code-Enforced Living Constitution Master Plan: (1) exhaustive clause-by-clause extraction of C00-C11 and decisions/ into CI-checked constitution/RULES-LEDGER.jsonl + constitution/POLICY-PACK.json mapped onto M01-M10 deterministic domains (tools/clause_extractor.py); (2) reviewable PR Wave 1 against KEYFLOWOS/KEYFLOWOS main e... | `tools/clause_extractor.py`, `constitution/RULES-LEDGER.jsonl`, `constitution/POLICY-PACK.json`, `tests/test_clause_extractor.py` (+3) | `decisions/AG-OWNER-DECISION-20261210-D41-r1.json` |
+| `LC-D42` | 2026-12-10 17:45Z | `[LC]` | Establishes binding rule LC-D42 enforced in code by tools/pr_merge_gate.py and tests/test_pr_merge_gate.py (blocking in .github/workflows/atlas-check.yml): autonomous AI merges/deploys remain strictly prohibited by default (D-239, D-240, D-403), AND whenever an AI holds verified technical execution capability and all deterministic CI/safety gates are 100%... | `tools/pr_merge_gate.py`, `tests/test_pr_merge_gate.py`, `.github/workflows/atlas-check.yml` | `decisions/AG-OWNER-DECISION-20261210-D42-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

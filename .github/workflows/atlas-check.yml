@@ -44,7 +44,7 @@ jobs:
           python3 tools/enforcement_audit.py --check
           python3 tests/test_enforcement_audit.py
           python3 tools/mutation_check.py --check
-          python3 -m unittest tests/test_mutation_check.py tests/test_lc_living_loop_e2e.py -v
+          python3 -m unittest tests/test_mutation_check.py tests/test_lc_living_loop_e2e.py tests/test_pr_merge_gate.py -v
       - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
         run: python3 tools/lc_sync.py --check || echo "::warning::LC live blocks awaiting lc-auto-sync.yml commit"
       - name: Agent switchboard config & tests (blocking)
