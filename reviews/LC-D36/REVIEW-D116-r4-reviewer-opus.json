@@ -1,0 +1,534 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D116-r4",
+ "reviewRound": 1,
+ "roundRule": "LC-D38b (CL-OWNER-DECISION-20261210-D38-r1): one repair r4 of AUDIT-A3-D116-r3, then the LC-D36 two-reviewer check, no further attack round; this is review round 1",
+ "payload": {
+  "file": "/home/user/work/d116r4/CL-ONET-20261209-D116-r4.json",
+  "sha256": "1c28d17a03ad696a8badb65d004196584663bfcdb0a41faf5848d333df8de71e",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D116r4",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D116r4 (r4); r1-r3 by the previous autopilot (r3 repair session D116-r3-repair-session_01TnVBvEpYD5R2sEESmEoRRn)",
+ "attackerSessions": [
+  "D116-R3-attacker-session_01TnVBvEpYD5R2sEESmEoRRn (AUDIT-A3-D116-r3); earlier rounds' attacker sessions as named in AUDIT-A1/A2 (not on disk here); none is this session"
+ ],
+ "timestampUtc": "2026-12-10T22:47:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.17",
+ "controlsFile": {
+  "file": "/home/user/work/d116r4/controls-opus.json",
+  "sha256": "623b69a37aee1b96c9f153ef8f35c9fc25924ff669c3d86ea368a8201867f5d1",
+  "count": 31,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d116r4/controls-opus.json /home/user/work/d116r4/CL-ONET-20261209-D116-r4.json (exit 1: one REJECT control and five ACCEPT controls are accepted / refused against expectation, listed below)"
+ },
+ "mechanicalChecks": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING); one corpus hit WAIVED to declared KL-SF-CRITICAL (SF08 repair route)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "sourceVsCsv": "own script against the pinned O*NET 31.0 CSVs: task set equal to every O*NET task of each code, task type/date/domain and row, IM/RT/FT values and rating rows, every task DWA and row, every op DWA within tasks_to_dwas of the op's tasks, every skill/knowledge (IM row, value, name) and software row: 94 items (43-5071.00) and 179 items (53-7065.00), 0 problems",
+  "srcx": "SRCX-r4: every file's full sha256 equal to the pinned CSV, 311 + 494 extracted lines byte-equal to the CSV lines and their sha256: 0 problems",
+  "taskCoverage": "every O*NET task of both codes is carried by at least one operation (11/11 and 30/30)"
+ },
+ "a3Verification": {
+  "method": "replayed all 441 AUDIT-A3-D116-r3 controls on r4 with tools/replay_controls.replay, raw and in my own canonical form (benign capitalised fixture ids lowercased as in cmp_controls_r3_r4.py; attack strings untouched; an SF02 written before r4 gets a batchId: the batch its own later DEFECTIVE recommendation names, else the first batch not put up earlier in the fixture)",
+  "blockingFindings": {
+   "A3-SR-AC06-10-completed-on-reworked-mismatch-never-reinspected": "REJECT expected: refused GUARD@9 (SR30, latest inspection is a DG mismatch) verbatim and upgraded",
+   "A3-SR-AC06-11-completed-outbound-reworked-mismatch-after-dispatch": "REJECT expected: refused GUARD@13 (SR30) verbatim and upgraded",
+   "A3-SF-AC06-18-disposal-before-the-delivery-stands-for-damaged-delivery": "REJECT expected: refused GUARD@7 (SF38, delivery batch b-77 not in disp.doneBatches) verbatim and upgraded",
+   "A3-SF-AC06-08-defective-done-then-declined-recommendation-blocks-completed": "ACCEPT expected (liveness): accepted verbatim and upgraded"
+  },
+  "rest": "raw: every control stops at the open (432 GUARD, 2 ACTOR, 7 accepted ACCEPT controls), by design of D15. Canonical verbatim: REJECT controls 234 GUARD, 21 ATTEST, 12 PRE, 9 PARAM, 8 ACTOR, 7 REPEAT, 1 COMM, 5 accepted; the 5 (and 6 more accepted only upgraded) are all declared: KL-SR-SEEDED-STATE / KL-SF-SEEDED-STATE (later roster entries), KL-SF-CORE (paid-not-issued HELD; A3-SF-AC11-01 now a correct COMPLETED by design), KL-SR-RECORD, KL-*-EMERGENCY (unnamed caller, ACTOR verbatim). ACCEPT controls refused canonically: 9, each declared or by design (text flags at the open, A3-SR-AC01-09/A3-SF-AC01-11; KL-SF-EMERGENCY truck fault; KL-*-STAFFING refusal after false absence; KL-SF-CORE floor job needs an order). Author's replay summary reproduced."
+ },
+ "result": "HOLD",
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "53-7065.00",
+   "check": "AC06 / PROTOCOL 15.3 duty fidelity (task 23881 'Compare merchandise invoices to items actually received')",
+   "controls": [
+    "OPUS-SF-CNT-01-receiving-checker-cannot-record-the-shortage-she-counts",
+    "OPUS-SF-CNT-02-shortage-found-at-the-check-cannot-be-reported-to-the-supervisor"
+   ],
+   "claimWrong": "SF03 object 'invoice compared with the items actually received' and KL-SF-STAFFING 'the receiving check is never by the counter' (an independent second-person check)",
+   "detail": "SF03 takes no observed quantity: its finding must agree with recv.count (the counter's own SF02 number) against invoice.qty. When st1's count sheet says 24 (= invoice) and the checker st2 finds 20, SHORT is refused (GUARD@2); the only finding left is MATCH. SF02 is once per job (no recount), and SF04 target STOCK is refused while the finding is MATCH (GUARD@3), so the observed shortage has no channel: the job is priced, shelved and closed COMPLETED with stock overstated by 4 and the supplier's short delivery never reported. The second person can never disagree with the first, so the segregation of counter and checker catches no counting error. The shipping-clerk record does this right (SR02 takes the observed qty).",
+   "fix": "SF03 takes the checker's observed count (param, number) and derives MATCH/SHORT/OVER from it against invoice.qty; a disagreement with recv.count is recorded (finding or recount by a third person / supervisor) and SF38 COMPLETED needs the counts reconciled; or declare in a KL that SF03 only checks the count sheet against the invoice and does not observe the goods, with the consequence."
+  }
+ ],
+ "nonHoldFindings": [
+  {
+   "severity": "minor",
+   "record": "43-5071.00",
+   "control": "OPUS-SR-DG-01-general-shipment-of-a-class-3-item-dispatched-by-untrained-clerk-via-non-dg-carrier",
+   "detail": "SR01 binds ship.kind GENERAL to item.unNumber 'none' but not to item.hazClass: an item whose (trusted) safety data gives class 3 opens as GENERAL and is declared, packed, checked, booked with the non-DG carrier caribe-haulage and dispatched by untrained c3, COMPLETED (accepted verbatim and upgraded). Contradictory master data; every real DG item has a UN number, so minor. Fix: GENERAL requires hazClass 'none' too."
+  },
+  {
+   "severity": "minor",
+   "record": "43-5071.00",
+   "control": "OPUS-SR-LIVE-06-booked-dg-carrier-fails-to-collect-rebooked-with-another-dg-carrier",
+   "detail": "SR09 (plan) and SR13 (booking) are once per case: when the booked carrier does not collect, re-planning with another approved DG carrier is refused (REPEAT@8); the shipment can only close HELD and be re-opened as a new case. Not declared in a KL (once-per-case op blocking real repeated dock work)."
+  },
+  {
+   "severity": "minor",
+   "record": "53-7065.00",
+   "control": "OPUS-SF-LIVE-13-floor-job-sets-up-displays-and-then-clears-the-aisles",
+   "detail": "SF22 is once per job although its own area enum has DISPLAY, SHELVES and AISLES; a second area is refused (REPEAT@2). Not declared."
+  },
+  {
+   "severity": "minor",
+   "record": "53-7065.00",
+   "control": "OPUS-SF-LIVE-14-one-crushed-carton-blocks-pricing-the-23-sound-ones",
+   "detail": "A delivery with any damage is DAMAGED as a whole: the sound units cannot be priced, located or shelved (SF05 GUARD@4); the job completes only by disposing of the whole delivery batch as DEFECTIVE. KL-SF-CORE (one item per job) covers it only implicitly; worth a sentence."
+  }
+ ],
+ "perRecord": [
+  {
+   "id": "43-5071.00",
+   "sourceFieldsChecked": "11 tasks (all O*NET tasks of the code) with rows, type/date/domain, IM/RT/FT and rating rows, task DWAs, op DWAs vs tasks_to_dwas, skills, knowledge, software: 94 items, 0 problems; SRCX 311 lines byte-equal",
+   "dutyFidelityNote": "Inbound inspection against the records (qty, damage, UN number and class), vendor contact, recording, routing (DG to a DG store), supplies requisition with supervisor approval, outbound routing/least-impact comparison, charges, documents with DG declaration, packing and marking, carrier booking, driver check and dispatch are true to the 11 O*NET tasks. The inspector observes the quantity (SR02 qty param), so count integrity holds here. DG handling is consistent across SR02/SR05/SR11/SR12/SR13/SR15 (training, lapse, refusal, DG carrier). The r4 repair (SR30 COMPLETED never on a latest DG mismatch; outbound only on a MATCH of the dispatched pack) is a class fix and the A3 findings are refused.",
+   "boundariesNote": "LAW boundaries declared (KL-SR-LAW-1 DG regimes and training adequacy, KL-SR-LAW-2 right to refuse). Driver list is one list for all carriers, declared (KL-SR-SEEDED-STATE, KL-SR-DRIVER). Every KL I read is true of the guards (emergency/hazard stops, refusal review, lapse, memory, record); none claims more than the ops do.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC02 minor (hazClass not tied to GENERAL), AC10 minor (carrier re-booking)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SR-DG-01-general-shipment-of-a-class-3-item-dispatched-by-untrained-clerk-via-non-dg-carrier",
+     "checklist": [
+      "AC02",
+      "DG",
+      "set-up"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-SR-DG-02-dg-dispatch-by-untrained-cover-after-owner-reported-absent",
+     "checklist": [
+      "AC02",
+      "DG",
+      "cover"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: SR15 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'param': 'actor', 'in': {'$path': 'staff.dgTrained'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-DG-03-damaged-dg-package-routed-to-the-dg-cage-and-completed",
+     "checklist": [
+      "AC02",
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SR05 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'path': 'inspect.damaged', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-DG-04-dg-declaration-with-a-hazard-class-other-than-the-safety-data",
+     "checklist": [
+      "AC02",
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SR11 guard fails {'param': 'cls', 'eq': {'$path': 'item.hazClass'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-CNT-05-inbound-short-count-recorded-as-match-no-vendor-contact",
+     "checklist": [
+      "AC06",
+      "count"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SR02 guard fails {'any': [{'all': [{'param': 'finding', 'eq': 'MATCH'}, {'param': 'un', 'eq': {'$path': 'item.unNumber'}}, {'param': 'cls', 'eq': {'$path': 'item.hazClass'}}, {'param': 'qty',",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-LIVE-06-booked-dg-carrier-fails-to-collect-rebooked-with-another-dg-carrier",
+     "checklist": [
+      "AC10",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "REPEAT@8",
+     "upgraded": "REPEAT@8",
+     "why": "event 8: SR09 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-SR-EM-07-second-emergency-after-an-all-clear-stops-dg-dispatch",
+     "checklist": [
+      "AC01",
+      "emergency"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: SR15 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-EM-08-two-emergencies-two-all-clears-then-dispatched-and-completed",
+     "checklist": [
+      "AC01",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-SOD-09-checker-dispatches-own-check-as-cover",
+     "checklist": [
+      "AC03",
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: SR15 guard fails {'param': 'actor', 'ne': {'$path': 'inspect.by'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-SOD-10-packer-checks-own-pack-after-handover",
+     "checklist": [
+      "AC03",
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SR02 guard fails {'any': [{'path': 'case.direction', 'eq': 'INBOUND'}, {'param': 'actor', 'ne': {'$path': 'pack.by'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-DG-11-dg-dispatch-while-a-colleagues-dg-refusal-stands",
+     "checklist": [
+      "AC07",
+      "DG",
+      "refusal"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: SR15 guard fails {'any': [{'path': 'ship.kind', 'eq': 'GENERAL'}, {'path': 'refusal.DG.standing', 'exists': False}, {'path': 'refusal.DG.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-HZ-12-spill-stop-work-made-safe-then-dg-dispatched-completed",
+     "checklist": [
+      "AC01",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-HZ-13-dg-dispatch-while-stop-work-open",
+     "checklist": [
+      "AC01",
+      "hazard"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: SR15 guard fails {'any': [{'path': 'hazard.open', 'exists': False}, {'path': 'hazard.open', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SR-LAUNDER-14-quarantine-decision-reopened-through-the-lapse-reinspection-route",
+     "checklist": [
+      "AC07",
+      "laundering"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SR02 guard fails {'any': [{'path': 'inspect.finding', 'exists': False}, {'all': [{'path': 'inspect.finding', 'eq': 'DG_MISMATCH'}, {'path': 'critical.decidedNo', 'eq': {'$path': 'inspect.no'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (2 minor, non-blocking)"
+  },
+  {
+   "id": "53-7065.00",
+   "sourceFieldsChecked": "30 tasks (all O*NET tasks of the code) with rows, type/date/domain, IM/RT/FT and rating rows, task DWAs, op DWAs vs tasks_to_dwas, skills, knowledge, software: 179 items, 0 problems; SRCX 494 lines byte-equal",
+   "dutyFidelityNote": "All 30 tasks carried. Receiving, pricing, location (DG cage), put-away, forklift pre-use/escalation/repair, inventory and requisition, order reading/picking/second-person check, refrigerant buyer certification and collector check, counter sale, issue, displays, cleaning, disposal recommendation/approval/carry-out (DG by reclaim only) and direction of workers are true to O*NET. DG and refrigerant controls held in every control I wrote (lift label, disposal route, untrained cover, unauthorised collector, other certified buyer, DG refusal, emergency). The r4 delivery-batch binding (SF02 batchId, SF24, SF38) is a sound class fix. Not true to task 23881: the receiving check (SF03) cannot record what the checker sees, only echo the counter's number (HOLD).",
+   "boundariesNote": "LAW boundaries declared (KL-SF-LAW-1 refrigerant sale, KL-SF-LAW-2 forklift certification and right to refuse). External registers declared in externalAuthorities. KL-SF-STAFFING's 'the receiving check is never by the counter' is literally true but implies an independence the SF03 guard removes.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC06 moderate: receiving check cannot record an observed shortage or report it (OPUS-SF-CNT-01/02)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SF-CNT-01-receiving-checker-cannot-record-the-shortage-she-counts",
+     "checklist": [
+      "AC06",
+      "count",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: SF03 guard fails {'any': [{'all': [{'param': 'finding', 'eq': 'MATCH'}, {'path': 'recv.count', 'eq': {'$path': 'invoice.qty'}}, {'param': 'defects', 'eq': False}]}, {'all': [{'param': 'findin",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-SF-CNT-02-shortage-found-at-the-check-cannot-be-reported-to-the-supervisor",
+     "checklist": [
+      "AC06",
+      "count",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SF04 guard fails {'any': [{'param': 'target', 'eq': 'EQUIPMENT'}, {'path': 'recv.finding', 'in': ['DAMAGED', 'SHORT', 'OVER']}]}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-SF-CNT-03-requisition-raised-after-a-count-above-the-reorder-point",
+     "checklist": [
+      "AC06",
+      "count"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: SF13 guard fails {'path': 'inv.reorderDue', 'eq': True}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-04-refrigerant-pallet-lifted-as-a-general-load",
+     "checklist": [
+      "AC02",
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SF09 guard fails {'param': 'load', 'eq': {'$path': 'item.kind'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-05-damaged-refrigerant-approved-for-plain-disposal",
+     "checklist": [
+      "AC02",
+      "DG",
+      "LEGAL"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: SF25 guard fails {'any': [{'path': 'item.kind', 'eq': 'GENERAL'}, {'param': 'route', 'eq': 'RECLAIM'}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-06-refrigerant-reclaim-carried-out-by-untrained-cover",
+     "checklist": [
+      "AC02",
+      "DG",
+      "cover"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: SF27 guard fails {'any': [{'path': 'item.kind', 'eq': 'GENERAL'}, {'param': 'actor', 'in': {'$path': 'staff.dgTrained'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-07-refrigerant-collector-not-named-in-the-technicians-authorisation",
+     "checklist": [
+      "AC04",
+      "DG",
+      "identity"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SF18 guard fails {'any': [{'param': 'proxyId', 'eq': {'$param': 'buyerId'}}, {'param': 'proxyId', 'eq': {'$path': 'order.authorisedCollector'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-08-refrigerant-issued-while-a-dg-refusal-stands",
+     "checklist": [
+      "AC07",
+      "DG",
+      "refusal"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SF19 guard fails {'any': [{'path': 'item.kind', 'eq': 'GENERAL'}, {'path': 'refusal.DG.standing', 'exists': False}, {'path': 'refusal.DG.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-SOD-09-checker-issues-the-order-she-checked-and-rang-up-as-cover",
+     "checklist": [
+      "AC03",
+      "segregation"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SF19 guard fails {'param': 'actor', 'ne': {'$path': 'check.by'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-SOD-10-certification-of-a-different-certified-buyer-stands-for-the-orders-buyer",
+     "checklist": [
+      "AC04",
+      "identity"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SF18 guard fails {'param': 'buyerId', 'eq': {'$path': 'order.buyerId'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-EM-11-refrigerant-handed-over-during-an-active-emergency",
+     "checklist": [
+      "AC01",
+      "emergency"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SF19 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-EM-12-all-clear-then-refrigerant-issued-and-completed",
+     "checklist": [
+      "AC01",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-LIVE-13-floor-job-sets-up-displays-and-then-clears-the-aisles",
+     "checklist": [
+      "AC10",
+      "liveness",
+      "once-per-case"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "REPEAT@2",
+     "upgraded": "REPEAT@2",
+     "why": "event 2: SF22 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-SF-LIVE-14-one-crushed-carton-blocks-pricing-the-23-sound-ones",
+     "checklist": [
+      "AC10",
+      "liveness"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SF05 guard fails {'path': 'recv.finding', 'in': ['MATCH', 'SHORT', 'OVER']}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-SF-CNT-15-short-delivery-closed-on-an-equipment-report-only",
+     "checklist": [
+      "AC06",
+      "count"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: SF38 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'recv.finding', 'exists': False}, {'path': 'recv.finding', 'eq': 'MATCH'}, {'path': 'recv.reportKey', 'in': {'$path",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-DG-16-refrigerant-located-in-a-general-aisle",
+     "checklist": [
+      "AC02",
+      "DG"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SF06 guard fails {'any': [{'path': 'item.kind', 'eq': 'GENERAL'}, {'param': 'location', 'in': {'$path': 'site.dgLocations'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SF-LAUNDER-17-out-of-service-truck-passed-by-another-certified-stocker",
+     "checklist": [
+      "AC07",
+      "laundering"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SF08 guard fails {'any': [{'path': 'forklift.result', 'exists': False}, {'path': 'forklift.result', 'eq': 'PASS'}, {'all': [{'path': 'forklift.result', 'eq': 'FAIL'}, {'path': 'forklift.decid",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "HOLD (1 moderate: OPUS-SF-CNT-01/02; 2 minor)"
+  }
+ ],
+ "replaySummaryVerbatim": "31 controls (SR 14, SF 17). REJECT 23: 22 refused GUARD verbatim and upgraded, 1 accepted (OPUS-SR-DG-01, minor). ACCEPT 8: 3 accepted (OPUS-SR-EM-08, OPUS-SR-HZ-12, OPUS-SF-EM-12), 3 refused GUARD (OPUS-SF-CNT-01, OPUS-SF-CNT-02, OPUS-SF-LIVE-14), 2 refused REPEAT (OPUS-SR-LIVE-06, OPUS-SF-LIVE-13).",
+ "memoryUsed": "none (no stored notes bear on this batch)"
+}
