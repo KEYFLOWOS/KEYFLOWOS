@@ -100,8 +100,8 @@ export function verifyDoubleEntryBalance(entries: readonly LedgerEntryAmount[]):
     if (!line.accountId || !line.accountId.trim()) {
       errors.push(`Line ${i}: accountId is required`);
     }
-    let dr = 0n;
-    let cr = 0n;
+    let dr: bigint;
+    let cr: bigint;
     try {
       dr = line.debit == null ? 0n : parseMoneyToScaled(line.debit);
       cr = line.credit == null ? 0n : parseMoneyToScaled(line.credit);
