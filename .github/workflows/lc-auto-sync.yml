@@ -1,0 +1,51 @@
+name: lc-auto-sync
+on:
+  push:
+    branches: [atlas-coordination]
+    paths:
+      - "decisions/**"
+      - "state/ATLAS-STATE.json"
+      - "schemas/kwm-verbs.json"
+      - "constitution/**"
+      - "tools/lc_sync.py"
+      - "tools/ontology.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lc-auto-sync-atlas-coordination
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[lc-auto-sync]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: atlas-coordination
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync Living Constitution live blocks & rebuild unified ontology
+        run: |
+          python3 tools/lc_sync.py sync
+          python3 tools/ontology.py build
+          python3 tools/lc_sync.py --check --deltas-only
+          python3 tools/ontology.py --check
+          python3 tools/absorption.py
+      - name: Commit & push if anything refreshed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "keyflow-lc-auto-sync[bot]"
+            git config user.email "lc-auto-sync@keyflowos.local"
+            git add constitution/chapters/C00-index.md constitution/chapters/C02-governance-and-decisions.md constitution/chapters/C07-workforce-atlas-and-peopleworks.md constitution/INGESTION-STATE.json constitution/ONTOLOGY.json
+            git commit -m "[lc-auto-sync] Refresh Living Constitution live blocks & ONTOLOGY.json"
+            git pull --rebase origin atlas-coordination
+            git push origin atlas-coordination
+          else
+            echo "Living Constitution already 100% synced; no commit needed."
+          fi

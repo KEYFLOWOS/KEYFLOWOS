@@ -571,12 +571,13 @@ def cmd_bundle(args):
 
 def cmd_check(args):
     errs = []
-    if not block_matches(C02_PATH, "OWNER-DECISIONS", render_c02_live_block()):
-        errs.append("C02_DECISIONS_STALE: run `python3 tools/lc_sync.py sync`")
-    if not block_matches(C07_PATH, "ATLAS-STATE", render_c07_live_block()):
-        errs.append("C07_ATLAS_STATE_STALE: run `python3 tools/lc_sync.py sync`")
-    if not block_matches(C00_PATH, "CURRENCY-TELEMETRY", render_c00_live_block()):
-        errs.append("C00_TELEMETRY_STALE: run `python3 tools/lc_sync.py sync`")
+    if not getattr(args, "deltas_only", False):
+        if not block_matches(C02_PATH, "OWNER-DECISIONS", render_c02_live_block()):
+            errs.append("C02_DECISIONS_STALE: run `python3 tools/lc_sync.py sync`")
+        if not block_matches(C07_PATH, "ATLAS-STATE", render_c07_live_block()):
+            errs.append("C07_ATLAS_STATE_STALE: run `python3 tools/lc_sync.py sync`")
+        if not block_matches(C00_PATH, "CURRENCY-TELEMETRY", render_c00_live_block()):
+            errs.append("C00_TELEMETRY_STALE: run `python3 tools/lc_sync.py sync`")
 
     deltas = load_jsonl(DELTA_PATH)
     seen_ids = set()
@@ -602,13 +603,15 @@ def cmd_check(args):
             print("FAIL", e)
         return 1
     decs = load_post_d16_decisions()
-    print(f"LC_SYNC_OK decisions={decs[-1]['id'] if decs else 'LC-D16'} ({len(decs)} post-D16), atlasState=SYNCED, deltas={len(deltas)}/{len(deltas)} closed")
+    mode = "deltas-only" if getattr(args, "deltas_only", False) else "full"
+    print(f"LC_SYNC_OK ({mode}) decisions={decs[-1]['id'] if decs else 'LC-D16'} ({len(decs)} post-D16), atlasState=SYNCED, deltas={len(deltas)}/{len(deltas)} closed")
     return 0
 
 
 def main():
     p = argparse.ArgumentParser(description="Living Constitution Live Interception & Auto-Currency Engine")
     p.add_argument("--check", action="store_true", help="CI freshness gate (exit 1 on drift or unabsorbed deltas)")
+    p.add_argument("--deltas-only", action="store_true", help="With --check, enforce DELTA-QUEUE receipts/closure only (live blocks refreshed by lc-auto-sync)")
     sub = p.add_subparsers(dest="cmd")
 
     ps = sub.add_parser("scan", help="Scan all live channels for unabsorbed deltas or stale telemetry")

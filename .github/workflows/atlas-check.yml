@@ -30,6 +30,16 @@ jobs:
         run: python3 tests/test_orchestration.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
+      - name: Living Constitution delta-queue & live-interception tests (blocking)
+        run: |
+          python3 tools/lc_sync.py --check --deltas-only
+          python3 tests/test_lc_sync.py
+      - name: Living Constitution unified ontology & tests (blocking)
+        run: |
+          python3 tools/ontology.py --check
+          python3 tests/test_ontology.py
+      - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
+        run: python3 tools/lc_sync.py --check || echo "::warning::LC live blocks awaiting lc-auto-sync.yml commit"
       - name: Agent switchboard config & tests (blocking)
         run: |
           python3 tools/switchboard.py --check-config

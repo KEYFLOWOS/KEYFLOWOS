@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""ontology.py - Unified Machine-Readable Ontology Compiler, Query CLI & CI Validator.
+
+Compiles all 5 ontology layers of the KEYFLOW OS & KEY Living Constitution into one
+zero-dependency queryable graph at constitution/ONTOLOGY.json:
+  1. epistemic          - C01.6 truth classes (9) & source precedence rules
+  2. conceptsAndTaxonomy- C02 KF-CONCEPT-001..042 (42), 7 naming axes, 6 prohibited synonyms, distinctions
+  3. workforceAction    - Live schemas/kwm-verbs.json controlled verbs + KWM hierarchy & crosswalks
+  4. businessAndSystem  - C08 12 Kernels & 25 Journeys, C06 12 Engines, C05 16 entity clusters & 12 domains
+  5. keyCognition       - C04/C03 4 cognition axes, 7 maturity stages, 8 KEY execution stages, Neuro-Atlas
+
+Usage:
+  python3 tools/ontology.py build
+  python3 tools/ontology.py --check
+  python3 tools/ontology.py stats
+  python3 tools/ontology.py query <term> [--json]
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATH = os.path.join(ROOT, "constitution", "ONTOLOGY.json")
+C01_PATH = os.path.join(ROOT, "constitution", "chapters", "C01-mission-doctrine-and-claims.md")
+C02_PATH = os.path.join(ROOT, "constitution", "chapters", "C02-governance-and-decisions.md")
+C05_PATH = os.path.join(ROOT, "constitution", "chapters", "C05-architecture-and-code.md")
+C08_PATH = os.path.join(ROOT, "constitution", "chapters", "C08-research-and-intelligence.md")
+KWM_VERBS_PATH = os.path.join(ROOT, "schemas", "kwm-verbs.json")
+
+
+def sha256_file(path: str) -> str:
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def parse_truth_classes():
+    txt = open(C01_PATH, encoding="utf-8").read()
+    idx = txt.find("## C01.6")
+    sec = txt[idx:idx + 2500]
+    rows = re.findall(r"^\|\s*\*\*([A-Z]+)\*\*\s*\|\s*([^|\n]+?)\s*\|$", sec, re.M)
+    classes = [{"id": f"TRUTH:{code}", "code": code, "tag": f"[{code}]", "meaning": meaning.strip(), "sourceChapter": "C01.6"}
+               for code, meaning in rows]
+    assert len(classes) == 9, f"Expected 9 C01.6 truth classes, parsed {len(classes)}"
+    precedence = [
+        {"rank": 1, "tier": "reproduced or admitted proof"},
+        {"rank": 2, "tier": "code, schema and migrations at a named revision"},
+        {"rank": 3, "tier": "owner decisions in this constitution (LC-D and absorbed D-nnn rulings)"},
+        {"rank": 4, "tier": "generated maps and audits"},
+        {"rank": 5, "tier": "product and strategy specifications"},
+        {"rank": 6, "tier": "historical documents"},
+        {"rank": 7, "tier": "assumptions"},
+    ]
+    return {"truthClasses": classes, "currentStatePrecedence": precedence, "conflictRule": "Conflicts are recorded as [OPEN], never silently reconciled (C01.6)."}
+
+
+def parse_concepts():
+    txt = open(C02_PATH, encoding="utf-8").read()
+    raw = re.findall(r"^\|\s*`?(KF-CONCEPT-\d{3})`?\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|", txt, re.M)
+    concepts = []
+    for cid, name, status, definition in raw:
+        m = re.search(r"\[(LC|PROVEN|IMPLEMENTED|TARGET|HISTORICAL|EXTERNAL|INFERENCE|OPEN|DEPRECATED)\]", status)
+        tclass = m.group(1) if m else "TARGET"
+        concepts.append({
+            "id": cid,
+            "name": name.strip().strip("`*"),
+            "truthClass": tclass,
+            "statusNote": status.strip(),
+            "definition": definition.strip(),
+            "sourceChapter": "C02",
+        })
+    assert len(concepts) == 42, f"Expected 42 KF-CONCEPT rows in C02, parsed {len(concepts)}"
+
+    naming_axes = [
+        {"id": "AXIS:IDENTITY", "name": "IDENTITY", "role": "Unique canonical identifier & immutable semantic entity"},
+        {"id": "AXIS:LAYER", "name": "LAYER", "role": "Architectural stratum (kernel, domain, surface, control-plane)"},
+        {"id": "AXIS:OWNER", "name": "OWNER", "role": "Single semantic owner module or governance authority"},
+        {"id": "AXIS:STATUS", "name": "STATUS", "role": "Lifecycle / epistemic posture (C01.6 truth class)"},
+        {"id": "AXIS:SCOPE", "name": "SCOPE", "role": "Tenant, business, user, platform, or global boundary"},
+        {"id": "AXIS:TEMPORALITY", "name": "TEMPORALITY", "role": "Point-in-time snapshot vs live projection vs durable history"},
+        {"id": "AXIS:AUTHORITY", "name": "AUTHORITY", "role": "Binding constitutional law vs analytical proposal vs execution clearance"},
+    ]
+    prohibited_synonyms = [
+        {"term": "BeliefVersion", "useInstead": "KF-CONCEPT-004", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+        {"term": "FactRevision", "useInstead": "KF-CONCEPT-004", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+        {"term": "TruthRevision", "useInstead": "KF-CONCEPT-004", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+        {"term": "GenomeRevisionRecord", "useInstead": "KF-CONCEPT-003", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+        {"term": "KnowledgeApproval", "useInstead": "KF-CONCEPT-005", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+        {"term": "LearningConfidenceGate", "useInstead": "KF-CONCEPT-003", "reason": "Prohibited synonym (LIB-01907 §6 / C11.9)"},
+    ]
+    distinctions = [
+        {"id": "DIST:01", "left": "Membership", "right": "Ultimate Ownership", "rule": "Membership is sole tenant access authority (D-104); Business.ownerId alone is refused (C03.10, C08.1)."},
+        {"id": "DIST:02", "left": "Human Authority", "right": "KEY Autonomy", "rule": "Human permission/role authority is strictly distinct from KEY delegation/autonomy ceilings (K2 vs K3)."},
+        {"id": "DIST:03", "left": "Risk / Impact Tier", "right": "Control Requirement", "rule": "Risk tier is an input, never identical to the required control/evidence envelope (K3)."},
+        {"id": "DIST:04", "left": "Approval", "right": "Clearance", "rule": "Approval is human/policy consent evidence; Clearance is exact-action, non-stale authorization to execute."},
+        {"id": "DIST:05", "left": "Clearance", "right": "Execution Claim", "rule": "Clearance authorizes an action; Execution Claim is the atomic concurrency lock owning execution (K11)."},
+        {"id": "DIST:06", "left": "Idempotency", "right": "Execution Ownership", "rule": "Queue/request dedupe is transport hygiene, not system-wide single-execution ownership (K11)."},
+        {"id": "DIST:07", "left": "Business Blueprint", "right": "Business Genome", "rule": "Blueprint is onboarding/formation structure (KF-CONCEPT-002); Genome is living believed state (KF-CONCEPT-003)."},
+        {"id": "DIST:08", "left": "Module Readiness", "right": "Action Authorization", "rule": "A configured/ready module never implies authorization to mutate state or call external providers."},
+        {"id": "DIST:09", "left": "Projection", "right": "Authoritative Truth", "rule": "Read projections/caches may lag or synthesize and never override authoritative ledgers (LIB-01907)."},
+        {"id": "DIST:10", "left": "Learning", "right": "Authority", "rule": "Observed learning/confidence updates never self-grant execution or policy authority (D-336 / LIB-01907)."},
+    ]
+    return {
+        "concepts": concepts,
+        "namingAxes": naming_axes,
+        "prohibitedSynonyms": prohibited_synonyms,
+        "distinctions": distinctions,
+    }
+
+
+def parse_workforce_action():
+    kwm = json.load(open(KWM_VERBS_PATH, encoding="utf-8"))
+    verb_domains = []
+    all_verbs = []
+    seen_v = set()
+    for dom, verbs in kwm.get("domains", {}).items():
+        verb_domains.append({"id": f"KWM-VDOM:{dom}", "domain": dom, "verbs": list(verbs)})
+        for v in verbs:
+            if v not in seen_v:
+                seen_v.add(v)
+                all_verbs.append({"id": f"KWM-VERB:{v}", "verb": v, "domains": [dom]})
+            else:
+                next(x for x in all_verbs if x["verb"] == v)["domains"].append(dom)
+    return {
+        "kwmVerbsSource": "schemas/kwm-verbs.json",
+        "kwmVerbsSha256": sha256_file(KWM_VERBS_PATH),
+        "hierarchy": ["occupation", "task", "DWA", "operation"],
+        "automationClasses": ["AUTOMATE", "ASSIST", "HUMAN_ONLY"],
+        "crosswalkStandards": ["O*NET 31.0", "ISCO-08", "ESCO", "Caribbean/Trinidad & Tobago"],
+        "verbDomains": verb_domains,
+        "verbs": all_verbs,
+        "legalGateStandard": "LC-D8 (primary instrument/official publication in force; secondary overviews HOLD)",
+        "sourceChapter": "C07",
+    }
+
+
+def parse_business_and_system():
+    c08 = open(C08_PATH, encoding="utf-8").read()
+    # Parse 12 kernels from C08.1 table
+    k_rows = re.findall(r"^\|\s*`(K\d+)`\s+([^|\n]+?)\s*\|\s*`(KF-KERNEL-\d{3})`\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|$", c08, re.M)
+    kernels = []
+    for kshort, kname, kid, scope, jcol, notes in k_rows:
+        jrefs = sorted(set(re.findall(r"\bJ(\d+)\b", jcol)), key=int)
+        kernels.append({
+            "id": kid,
+            "shortId": kshort,
+            "name": kname.strip(),
+            "ownedScope": scope.strip(),
+            "linkedJourneys": [f"KF-JOURNEY-{int(n):03d}" for n in jrefs],
+            "notes": notes.strip(),
+            "sourceChapter": "C08.1",
+        })
+    assert len(kernels) == 12, f"Expected 12 kernels in C08.1, parsed {len(kernels)}"
+
+    # Parse 25 canonical journeys from C08.1 line 31
+    m_j = re.search(r"\*\*25 canonical journeys[^*]+\*\*\s*(.+?)\*\*Explicit boundary rule", c08)
+    assert m_j, "Could not locate 25 canonical journeys line in C08.1"
+    j_pairs = re.findall(r"\((\d+)\)\s*([^,]+?)(?:,\s*(?=\(\d+\))|\.\s*$)", m_j.group(1).strip())
+    journeys = [
+        {"id": f"KF-JOURNEY-{int(num):03d}", "shortId": f"J{num}", "name": name.strip().rstrip("."), "sourceChapter": "C08.1"}
+        for num, name in j_pairs
+    ]
+    assert len(journeys) == 25, f"Expected 25 journeys in C08.1, parsed {len(journeys)}"
+
+    constellations = [
+        {"id": "CONST:A", "name": "Birth / Authority / Governance / Action", "journeys": ["KF-JOURNEY-001", "KF-JOURNEY-025", "KF-JOURNEY-015", "KF-JOURNEY-002", "KF-JOURNEY-006"]},
+        {"id": "CONST:B", "name": "Knowledge / Intelligence / Action", "journeys": ["KF-JOURNEY-001", "KF-JOURNEY-016", "KF-JOURNEY-017", "KF-JOURNEY-002", "KF-JOURNEY-006"]},
+        {"id": "CONST:C", "name": "Customer -> Revenue", "journeys": ["KF-JOURNEY-009", "KF-JOURNEY-003", "KF-JOURNEY-004", "KF-JOURNEY-010", "KF-JOURNEY-021", "KF-JOURNEY-007"]},
+        {"id": "CONST:D", "name": "Commitment -> Delivery", "journeys": ["KF-JOURNEY-011", "KF-JOURNEY-008", "KF-JOURNEY-012", "KF-JOURNEY-023", "KF-JOURNEY-007"]},
+        {"id": "CONST:E", "name": "External Reality", "journeys": ["KF-JOURNEY-013", "KF-JOURNEY-014", "KF-JOURNEY-018"]},
+        {"id": "CONST:F", "name": "Platform Survival", "journeys": ["KF-JOURNEY-018", "KF-JOURNEY-019", "KF-JOURNEY-020", "KF-JOURNEY-024"]},
+    ]
+    engines = [
+        {"id": "ENGINE:E1", "name": "E1-CHAINED-COMMERCE", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E2", "name": "E2-SERIALIZED-WARRANTY", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E3", "name": "E3-FIELD-DISPATCH", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E4", "name": "E4-AUTHORITY-MATRIX", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E5", "name": "E5-BOARD-PACK", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E6", "name": "E6-COMPLIANCE-REGISTERS", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E7", "name": "E7-PRIVACY-RBAC-RAG", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E8", "name": "E8-RELATIONSHIP-CRM", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E9", "name": "E9-DETERMINISTIC-KEY", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E10", "name": "E10-SOCIAL-CREATIVE-CONNECTOR-HUB", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E11", "name": "E11-MEETING-SECRETARY", "sourceChapter": "C06.17"},
+        {"id": "ENGINE:E12", "name": "E12-JOURNEY-MAPS-REGISTRY", "sourceChapter": "C06.17"},
+    ]
+    entity_clusters = [
+        "Identity", "Profile/Genome", "CRM", "Commerce", "Bookings/Calendar", "Projects/Time",
+        "Finance", "Inventory/Marketplace", "Communications", "Marketing", "AI/Autonomy/Cortex",
+        "Genome/Intelligence", "Governance/Compliance", "Connectors", "Operating Kernel", "Community",
+    ]
+    capability_domains = [
+        {"id": "DOMAIN:SALES_CRM", "name": "Sales & CRM", "flowTools": 42, "cortexCaps": 17},
+        {"id": "DOMAIN:MARKETING_CONTENT", "name": "Marketing & Content", "flowTools": 32, "cortexCaps": 22},
+        {"id": "DOMAIN:COMMERCE_FULFILLMENT", "name": "Commerce & Fulfillment", "flowTools": 47, "cortexCaps": 15},
+        {"id": "DOMAIN:FINANCE_ACCOUNTING", "name": "Finance & Accounting", "flowTools": 36, "cortexCaps": 10},
+        {"id": "DOMAIN:OPERATIONS_DELIVERY", "name": "Operations & Delivery", "flowTools": 45, "cortexCaps": 36},
+        {"id": "DOMAIN:SCHEDULING_BOOKINGS", "name": "Scheduling & Bookings", "flowTools": 14, "cortexCaps": 22},
+        {"id": "DOMAIN:SUPPORT_COMMS", "name": "Support & Comms", "flowTools": 13, "cortexCaps": 38},
+        {"id": "DOMAIN:LEGAL_GOVERNANCE", "name": "Legal/Contracts/Governance", "flowTools": 28, "cortexCaps": 0},
+        {"id": "DOMAIN:ANALYTICS_STRATEGY", "name": "Analytics & Strategy", "flowTools": 18, "cortexCaps": 37},
+        {"id": "DOMAIN:PEOPLE_HR", "name": "People & HR", "flowTools": 4, "cortexCaps": 0},
+        {"id": "DOMAIN:ASSETS_DOCUMENTS", "name": "Assets & Documents", "flowTools": 7, "cortexCaps": 0},
+        {"id": "DOMAIN:ADMIN_SETTINGS", "name": "Admin & Settings", "flowTools": 0, "cortexCaps": 10},
+    ]
+    return {
+        "rootEntity": "Business",
+        "prismaModelCount": 441,
+        "entityClusters": [{"id": f"CLUSTER:{i+1:02d}", "name": c, "sourceChapter": "C05.3"} for i, c in enumerate(entity_clusters)],
+        "capabilityDomains": capability_domains,
+        "liveCapabilityTotal": 493,
+        "kernels": kernels,
+        "journeys": journeys,
+        "journeyBoundaryNote": "25 canonical journeys in C08.1 (LIB-00546); J26 open variance tracked in C08.6 [OPEN].",
+        "constellations": constellations,
+        "engines": engines,
+    }
+
+
+def parse_key_cognition():
+    return {
+        "cognitionAxes": [
+            {"id": "KEY-AXIS:PERSONA", "name": "Persona", "role": "Communicative / role framing (never a permissions gate)", "sourceChapter": "C03.11"},
+            {"id": "KEY-AXIS:EXPERTISE_LENS", "name": "ExpertiseLens", "role": "Deterministic domain lens derived from JobRole names with generalist fallback (PR #51)", "sourceChapter": "C03.11"},
+            {"id": "KEY-AXIS:REASONING_MODE", "name": "ReasoningMode", "role": "7 analytical reasoning modes", "sourceChapter": "C03.11"},
+            {"id": "KEY-AXIS:MODULE", "name": "Module", "role": "Active product/domain module context", "sourceChapter": "C03.11"},
+        ],
+        "executionSeparationStages": [
+            "observation", "reasoning", "proposal", "capability_selection",
+            "governance", "approval", "execution", "learning",
+        ],
+        "maturityStages": [
+            {"id": "KEY-STAGE:1", "stage": 1, "name": "Contained", "summary": "KEY switched fully off with nothing left showing"},
+            {"id": "KEY-STAGE:2", "stage": 2, "name": "Bounded", "summary": "Every way into KEY goes through one action boundary"},
+            {"id": "KEY-STAGE:3", "stage": 3, "name": "Grounded assistant", "summary": "KEY on with real model, cites sources, human confirms"},
+            {"id": "KEY-STAGE:4", "stage": 4, "name": "Persistent operator", "summary": "Objectives held across sessions; approved actions execute exactly once"},
+            {"id": "KEY-STAGE:5", "stage": 5, "name": "Converged", "summary": "One runtime under chat, query, reasoning, voice with safe recovery"},
+            {"id": "KEY-STAGE:6", "stage": 6, "name": "Personal KEY", "summary": "One KEY identity across devices and businesses with isolated scope"},
+            {"id": "KEY-STAGE:7", "stage": 7, "name": "Governed self-improvement", "summary": "KEY proposes changes to itself; humans rule on each (D-336)"},
+        ],
+        "neuroAtlasCoverage": {"totalSections": 45, "strong": 22, "partial": 19, "weak": 3, "missing": 1, "sourceChapter": "C05.8"},
+        "missionAcceptanceCriteriaCount": 16,
+        "sourceChapter": "C04",
+    }
+
+
+def build_ontology_doc() -> dict:
+    ep = parse_truth_classes()
+    ct = parse_concepts()
+    wa = parse_workforce_action()
+    bs = parse_business_and_system()
+    kc = parse_key_cognition()
+
+    nodes = []
+    edges = []
+
+    def add_node(nid, kind, layer, label, truth_class, src_ch):
+        nodes.append({"id": nid, "kind": kind, "layer": layer, "label": label, "truthClass": truth_class, "sourceChapter": src_ch})
+
+    # Layer 1 nodes
+    for tc in ep["truthClasses"]:
+        add_node(tc["id"], "truth_class", "epistemic", tc["code"], "LC", tc["sourceChapter"])
+
+    # Layer 2 nodes & edges
+    for c in ct["concepts"]:
+        add_node(c["id"], "concept", "conceptsAndTaxonomy", c["name"], c["truthClass"], c["sourceChapter"])
+        edges.append({"from": c["id"], "rel": "CONSTRAINED_BY_TRUTH_CLASS", "to": f"TRUTH:{c['truthClass']}", "sourceChapter": "C02"})
+    for ax in ct["namingAxes"]:
+        add_node(ax["id"], "naming_axis", "conceptsAndTaxonomy", ax["name"], "HISTORICAL", "C11.9")
+    for ps in ct["prohibitedSynonyms"]:
+        pid = f"PROHIBITED:{ps['term']}"
+        add_node(pid, "prohibited_synonym", "conceptsAndTaxonomy", ps["term"], "DEPRECATED", "C11.9")
+        edges.append({"from": pid, "rel": "PROHIBITED_IN_FAVOR_OF", "to": ps["useInstead"], "sourceChapter": "C11.9"})
+    for dist in ct["distinctions"]:
+        add_node(dist["id"], "distinction", "conceptsAndTaxonomy", f"{dist['left']} != {dist['right']}", "LC", "C08.1")
+
+    # Layer 3 nodes & edges
+    for vd in wa["verbDomains"]:
+        add_node(vd["id"], "kwm_verb_domain", "workforceAction", vd["domain"], "LC", "C07.1")
+    for v in wa["verbs"]:
+        add_node(v["id"], "kwm_verb", "workforceAction", v["verb"], "LC", "C07.1")
+        for dom in v["domains"]:
+            edges.append({"from": v["id"], "rel": "IN_VERB_DOMAIN", "to": f"KWM-VDOM:{dom}", "sourceChapter": "C07.1"})
+
+    # Layer 4 nodes & edges
+    add_node("ENTITY:Business", "root_entity", "businessAndSystem", "Business", "IMPLEMENTED", "C05.3")
+    for cl in bs["entityClusters"]:
+        add_node(cl["id"], "entity_cluster", "businessAndSystem", cl["name"], "IMPLEMENTED", cl["sourceChapter"])
+        edges.append({"from": cl["id"], "rel": "ROOTED_AT", "to": "ENTITY:Business", "sourceChapter": "C05.3"})
+    for dm in bs["capabilityDomains"]:
+        add_node(dm["id"], "capability_domain", "businessAndSystem", dm["name"], "IMPLEMENTED", "C05.8")
+    for j in bs["journeys"]:
+        add_node(j["id"], "journey", "businessAndSystem", j["name"], "HISTORICAL", j["sourceChapter"])
+    for k in bs["kernels"]:
+        add_node(k["id"], "kernel", "businessAndSystem", k["name"], "HISTORICAL", k["sourceChapter"])
+        for jid in k["linkedJourneys"]:
+            edges.append({"from": k["id"], "rel": "GOVERNS_JOURNEY", "to": jid, "sourceChapter": "C08.1"})
+    for cs in bs["constellations"]:
+        add_node(cs["id"], "constellation", "businessAndSystem", cs["name"], "HISTORICAL", "C08.1")
+        for jid in cs["journeys"]:
+            edges.append({"from": cs["id"], "rel": "GROUPS_JOURNEY", "to": jid, "sourceChapter": "C08.1"})
+    for eng in bs["engines"]:
+        add_node(eng["id"], "engine", "businessAndSystem", eng["name"], "IMPLEMENTED", eng["sourceChapter"])
+
+    # Layer 5 nodes & edges
+    for ax in kc["cognitionAxes"]:
+        add_node(ax["id"], "cognition_axis", "keyCognition", ax["name"], "IMPLEMENTED", ax["sourceChapter"])
+    for st in kc["maturityStages"]:
+        add_node(st["id"], "maturity_stage", "keyCognition", st["name"], "TARGET", "C06.17")
+        if st["stage"] > 1:
+            edges.append({"from": f"KEY-STAGE:{st['stage']-1}", "rel": "PRECEDES_STAGE", "to": st["id"], "sourceChapter": "C06.17"})
+
+    return {
+        "schema": "peopleworks.lc.ontology.v1",
+        "ownerDecision": "LC-D11 / LC-D33",
+        "sources": {
+            "C01": sha256_file(C01_PATH)[:12],
+            "C02": sha256_file(C02_PATH)[:12],
+            "C05": sha256_file(C05_PATH)[:12],
+            "C08": sha256_file(C08_PATH)[:12],
+            "kwmVerbs": sha256_file(KWM_VERBS_PATH),
+        },
+        "summary": {
+            "layers": 5,
+            "nodeCount": len(nodes),
+            "edgeCount": len(edges),
+            "truthClasses": len(ep["truthClasses"]),
+            "canonicalConcepts": len(ct["concepts"]),
+            "prohibitedSynonyms": len(ct["prohibitedSynonyms"]),
+            "distinctions": len(ct["distinctions"]),
+            "kwmVerbDomains": len(wa["verbDomains"]),
+            "kwmVerbs": len(wa["verbs"]),
+            "kernels": len(bs["kernels"]),
+            "journeys": len(bs["journeys"]),
+            "engines": len(bs["engines"]),
+            "entityClusters": len(bs["entityClusters"]),
+            "capabilityDomains": len(bs["capabilityDomains"]),
+            "cognitionAxes": len(kc["cognitionAxes"]),
+            "maturityStages": len(kc["maturityStages"]),
+        },
+        "layers": {
+            "epistemic": ep,
+            "conceptsAndTaxonomy": ct,
+            "workforceAction": wa,
+            "businessAndSystem": bs,
+            "keyCognition": kc,
+        },
+        "graph": {
+            "nodes": nodes,
+            "edges": edges,
+        },
+    }
+
+
+def validate_ontology(doc: dict) -> list[str]:
+    errs = []
+    if doc.get("schema") != "peopleworks.lc.ontology.v1":
+        errs.append("BAD_SCHEMA")
+    graph = doc.get("graph") or {}
+    nodes = graph.get("nodes") or []
+    edges = graph.get("edges") or []
+
+    ids = [n.get("id") for n in nodes]
+    if len(ids) != len(set(ids)):
+        seen = set()
+        for i in ids:
+            if i in seen:
+                errs.append(f"DUPLICATE_NODE_ID {i}")
+            seen.add(i)
+    id_set = set(ids)
+
+    for e in edges:
+        if e.get("from") not in id_set:
+            errs.append(f"DANGLING_EDGE_FROM {e.get('from')} -> {e.get('to')}")
+        if e.get("to") not in id_set:
+            errs.append(f"DANGLING_EDGE_TO {e.get('from')} -> {e.get('to')}")
+
+    layers = doc.get("layers") or {}
+    ct = layers.get("conceptsAndTaxonomy") or {}
+    prohibited = {p["term"].lower() for p in ct.get("prohibitedSynonyms", [])}
+    for c in ct.get("concepts", []):
+        if c.get("name", "").lower() in prohibited:
+            errs.append(f"PROHIBITED_SYNONYM_COLLISION {c['id']} ({c['name']})")
+
+    wa = layers.get("workforceAction") or {}
+    live_kwm_sha = sha256_file(KWM_VERBS_PATH)
+    if wa.get("kwmVerbsSha256") != live_kwm_sha:
+        errs.append(f"KWM_VERBS_STALE ontology={wa.get('kwmVerbsSha256')} live={live_kwm_sha}")
+
+    # Verify minimum layer completeness
+    s = doc.get("summary") or {}
+    expected_mins = [
+        ("truthClasses", 9), ("canonicalConcepts", 42), ("kernels", 12),
+        ("journeys", 25), ("kwmVerbDomains", 13), ("entityClusters", 16),
+        ("capabilityDomains", 12), ("cognitionAxes", 4),
+    ]
+    for k, mn in expected_mins:
+        if s.get(k, 0) < mn:
+            errs.append(f"LAYER_UNDERPOPULATED {k}={s.get(k, 0)} < {mn}")
+    return errs
+
+
+def cmd_build():
+    doc = build_ontology_doc()
+    errs = validate_ontology(doc)
+    if errs:
+        for e in errs:
+            print("FAIL", e)
+        return 1
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    open(OUT_PATH, "w", encoding="utf-8").write(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    s = doc["summary"]
+    print(f"ONTOLOGY_BUILT {OUT_PATH} ({s['nodeCount']} nodes, {s['edgeCount']} edges across 5 layers)")
+    return 0
+
+
+def cmd_check():
+    if not os.path.exists(OUT_PATH):
+        print("FAIL ONTOLOGY_MISSING: run `python3 tools/ontology.py build`")
+        return 1
+    on_disk = json.load(open(OUT_PATH, encoding="utf-8"))
+    errs = validate_ontology(on_disk)
+    fresh = build_ontology_doc()
+    if on_disk != fresh:
+        errs.append("ONTOLOGY_DRIFT: constitution/ONTOLOGY.json out of sync with chapters/kwm-verbs.json (run `python3 tools/ontology.py build`)")
+    if errs:
+        for e in errs:
+            print("FAIL", e)
+        return 1
+    s = on_disk["summary"]
+    print(f"ONTOLOGY_OK nodes={s['nodeCount']} edges={s['edgeCount']} concepts={s['canonicalConcepts']} verbs={s['kwmVerbs']} kernels={s['kernels']} journeys={s['journeys']}")
+    return 0
+
+
+def cmd_stats():
+    doc = json.load(open(OUT_PATH, encoding="utf-8"))
+    print(json.dumps(doc["summary"], indent=2))
+    return 0
+
+
+def cmd_query(term: str, as_json: bool):
+    doc = json.load(open(OUT_PATH, encoding="utf-8"))
+    q = term.lower()
+    nodes = [n for n in doc["graph"]["nodes"] if q in n["id"].lower() or q in n["label"].lower() or q in n["kind"].lower()]
+    node_ids = {n["id"] for n in nodes}
+    edges = [e for e in doc["graph"]["edges"] if e["from"] in node_ids or e["to"] in node_ids or q in e["rel"].lower()]
+    # Enrich with matching concept definitions & distinctions
+    concepts = [c for c in doc["layers"]["conceptsAndTaxonomy"]["concepts"] if q in c["id"].lower() or q in c["name"].lower() or q in c["definition"].lower()]
+    distinctions = [d for d in doc["layers"]["conceptsAndTaxonomy"]["distinctions"] if q in d["left"].lower() or q in d["right"].lower() or q in d["rule"].lower()]
+    prohibited = [p for p in doc["layers"]["conceptsAndTaxonomy"]["prohibitedSynonyms"] if q in p["term"].lower() or q in p["useInstead"].lower()]
+    res = {"query": term, "nodes": nodes, "edges": edges[:30], "concepts": concepts, "distinctions": distinctions, "prohibitedSynonyms": prohibited}
+    if as_json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        print(f"ONTOLOGY QUERY '{term}': {len(nodes)} nodes, {len(concepts)} concepts, {len(distinctions)} distinctions, {len(prohibited)} prohibited synonyms")
+        for n in nodes[:15]:
+            print(f"  [{n['layer']}/{n['kind']}] {n['id']} = {n['label']} ({n['truthClass']}, {n['sourceChapter']})")
+        for c in concepts[:8]:
+            print(f"  DEF {c['id']} ({c['name']}): {c['definition'][:160]}")
+        for d in distinctions[:5]:
+            print(f"  DIST {d['left']} != {d['right']}: {d['rule']}")
+        for p in prohibited:
+            print(f"  PROHIBITED '{p['term']}' -> use {p['useInstead']} ({p['reason']})")
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description="KEYFLOW OS Living Constitution Unified Ontology Compiler & Query Engine")
+    p.add_argument("--check", action="store_true", help="CI check: validate graph & assert zero drift")
+    sub = p.add_subparsers(dest="cmd")
+    sub.add_parser("build", help="Compile constitution/ONTOLOGY.json from chapters + kwm-verbs.json")
+    sub.add_parser("stats", help="Print ontology layer and graph counts")
+    pq = sub.add_parser("query", help="Query concepts, verbs, kernels, journeys, distinctions, or prohibited synonyms")
+    pq.add_argument("term", help="Search term or ID (e.g. Genome, KF-KERNEL-004, approve, Clearance)")
+    pq.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = p.parse_args()
+    if args.check:
+        sys.exit(cmd_check())
+    if args.cmd == "build":
+        sys.exit(cmd_build())
+    if args.cmd == "stats":
+        sys.exit(cmd_stats())
+    if args.cmd == "query":
+        sys.exit(cmd_query(args.term, args.json))
+    p.print_help()
+    sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
