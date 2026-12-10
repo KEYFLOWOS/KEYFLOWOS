@@ -156,23 +156,7 @@
     "apps/server/src/modules/whatsapp/whatsapp.controller.ts": 2
   },
   "unguardedSchedulerFiles": [
-    "apps/server/src/core/scheduling/safe-interval.ts",
-    "apps/server/src/modules/analytics/analytics-scheduler.service.ts",
-    "apps/server/src/modules/business-genome/key-genome/genome-decay.service.ts",
-    "apps/server/src/modules/command/command-scheduler.service.ts",
-    "apps/server/src/modules/commerce/revenue-action.service.ts",
-    "apps/server/src/modules/commerce/revenue-reporting-rollup.scheduler.ts",
-    "apps/server/src/modules/commerce/weekly-revenue-review.scheduler.ts",
-    "apps/server/src/modules/finance/finance-intelligence.scheduler.ts",
-    "apps/server/src/modules/finance/tax-liability-rollup.scheduler.ts",
-    "apps/server/src/modules/intelligence/scheduled-scans.service.ts",
-    "apps/server/src/modules/key-cortex/key-cortex-circadian.service.ts",
-    "apps/server/src/modules/key-cortex/key-cortex-realtime.service.ts",
-    "apps/server/src/modules/key-cortex/key-cortex.gateway.ts",
-    "apps/server/src/modules/public-events/abandoned-checkout.scheduler.ts",
-    "apps/server/src/modules/public-events/presence-aggregator.scheduler.ts",
-    "apps/server/src/modules/site/presence/storefront-intelligence.scheduler.ts",
-    "apps/server/src/modules/temporal-flow/temporal-flow-genome-bridge.service.ts"
+    "apps/server/src/modules/key-cortex/key-cortex.gateway.ts"
   ],
   "inlineBodyControllers": [
     "apps/server/src/core/connectors/connector.controller.ts",

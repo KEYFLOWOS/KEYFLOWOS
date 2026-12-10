@@ -259,7 +259,7 @@ export class AiUsageService {
   // background extraction), so the ceiling needs conversational headroom.
   private readonly RATE_LIMIT_PER_MINUTE = 120;
   private readonly rateLimitMap = new Map<string, number[]>();
-  private rateLimitCleanupTimer: ReturnType<typeof setInterval>;
+  private rateLimitCleanupTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -267,21 +267,27 @@ export class AiUsageService {
     @Inject(OutputTemplateService) private readonly outputTemplateService: OutputTemplateService,
     @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
   ) {
-    this.rateLimitCleanupTimer = safeInterval('AiUsageService.rateLimitCleanup', 60_000, () => {
-      const cutoff = Date.now() - 60_000;
-      for (const [key, timestamps] of this.rateLimitMap.entries()) {
-        const filtered = timestamps.filter(t => t > cutoff);
-        if (filtered.length === 0) {
-          this.rateLimitMap.delete(key);
-        } else {
-          this.rateLimitMap.set(key, filtered);
+    const rawDisable = (process.env.DISABLE_SCHEDULERS ?? '').trim().toLowerCase();
+    if (rawDisable !== '1' && rawDisable !== 'true') {
+      this.rateLimitCleanupTimer = safeInterval('AiUsageService.rateLimitCleanup', 60_000, () => {
+        const cutoff = Date.now() - 60_000;
+        for (const [key, timestamps] of this.rateLimitMap.entries()) {
+          const filtered = timestamps.filter(t => t > cutoff);
+          if (filtered.length === 0) {
+            this.rateLimitMap.delete(key);
+          } else {
+            this.rateLimitMap.set(key, filtered);
+          }
         }
-      }
-    }, this.logger);
+      }, this.logger);
+    }
   }
 
   onModuleDestroy() {
-    clearInterval(this.rateLimitCleanupTimer);
+    if (this.rateLimitCleanupTimer) {
+      clearInterval(this.rateLimitCleanupTimer);
+      this.rateLimitCleanupTimer = null;
+    }
   }
 
   /**

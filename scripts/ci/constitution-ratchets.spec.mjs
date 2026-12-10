@@ -111,20 +111,28 @@ test("EG-025 (BAN-006): shrink-only ceiling on inline @Body() object-literal han
   );
 });
 
-test("EG-023 (BAN-007): shrink-only allowlist on @Cron/setInterval files lacking DISABLE_SCHEDULERS", () => {
+function stripJsComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+}
+
+test("EG-023 (BAN-007): shrink-only allowlist on @Cron/@Interval/setInterval/safeInterval files lacking kill-switch", () => {
   const allowed = new Set(BASELINE.unguardedSchedulerFiles);
+  const WRAPPER_UTILITY = "apps/server/src/core/scheduling/safe-interval.ts";
   const newOffenders = [];
   for (const f of SERVER_SRC_FILES) {
     const rel = path.relative(ROOT, f).replace(/\\/g, "/");
-    const txt = fs.readFileSync(f, "utf8");
-    if ((/@Cron\(/.test(txt) || /\bsetInterval\(/.test(txt)) && !/DISABLE_SCHEDULERS/.test(txt)) {
+    if (rel === WRAPPER_UTILITY) continue;
+    const code = stripJsComments(fs.readFileSync(f, "utf8"));
+    const schedulesWork = /@Cron\(|@Interval\(|\bsetInterval\(|\bsafeInterval\(/.test(code);
+    const hasKillSwitch = /DISABLE_SCHEDULERS|schedulersDisabled\(|keyCronsDisabled\(/.test(code);
+    if (schedulesWork && !hasKillSwitch) {
       if (!allowed.has(rel)) newOffenders.push(rel);
     }
   }
   assert.deepEqual(
     newOffenders,
     [],
-    `Scheduler kill-switch violation: new @Cron/setInterval file(s) ignoring DISABLE_SCHEDULERS: ${newOffenders.join(", ")}`,
+    `Scheduler kill-switch violation: new scheduler/interval file(s) ignoring DISABLE_SCHEDULERS / schedulersDisabled(): ${newOffenders.join(", ")}`,
   );
 });
 
