@@ -109,6 +109,8 @@ def d19_errors(m):
                 scope |= {"D107", "D109"}  # LC-D27 (owner 2026-12-09 14:34 AST): D107, D109 sent with gaps listed after round 4
             if m["timestampUtc"] >= "2026-12-09T20:10:00Z":
                 scope |= {"D111", "D112"}  # LC-D29 (owner 2026-12-09 16:10 AST): D111, D112 sent with gaps listed after round 3
+            if m["timestampUtc"] >= "2026-12-10T00:44:00Z":
+                scope |= {"D113"}  # LC-D32 (owner 2026-12-09 20:44 AST): D113 repaired once (r6), sent with gaps listed
             if not bs or not bs <= scope:
                 errs.append("OWNER_EXCEPTION_SCOPE: LC-D24 covers D001, D002, D106, D108 and D110 (and D107, D109 from LC-D27) only")
             if not ae.get("openFindings"):

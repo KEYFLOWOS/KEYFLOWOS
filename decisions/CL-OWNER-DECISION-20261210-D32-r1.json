@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T00:44:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D32-r1",
+ "alias": "LC-D32",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 ~20:44 America/Port_of_Spain",
+  "verbatim": "Repair, send with gaps listed (Recommended)",
+  "question": "D113 passed Antigravity's review, but ChatGPT put it on HOLD for a critical safety gap (a direct refusal cannot be recorded while an earlier proxy withdrawal is outstanding). It has used 5 attack rounds. What should I do?",
+  "choices": {
+   "D113": "Repair, send with gaps listed - fix it as r6 and send straight to ChatGPT and Antigravity listing open gaps, the same way as D107/D109/D111/D112"
+  }
+ },
+ "decision": {
+  "LC-D32": "D113 (ChatGPT CG-SAFETY-20261209T232007Z-D113-r5 HOLD; Antigravity PASS on r5) gets one repair (r6) and then goes to review as OWNER_EXCEPTION under the LC-D24 rules: openFindings required, the last audit named, no further attack round. Two-key rules unchanged: certification still needs both reviewers."
+ }
+}
