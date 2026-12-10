@@ -1,0 +1,146 @@
+{
+ "schema": "peopleworks.lc.chapter-review.v1",
+ "reviewId": "CL-REVIEW-20261210-C03-1-r1",
+ "reviewer": "Claude",
+ "author": "Antigravity",
+ "request": "MSG-Antigravity-20261209T003952Z-002",
+ "batch": "ABSORB-C03-1",
+ "chapter": "C03-product-and-domains.md",
+ "chapterRevision": "C03-r4",
+ "chapterSha256": "340407bb5ab56dbe24e9cd49bd0e3842032d6236fbfb2ab515513daf3d8df098",
+ "libraryCommit": "7e14a152ba962119d680dd76f0050be0c6bda5bf",
+ "verdict": "MIXED",
+ "counts": {
+  "rows": 4,
+  "PASS": 3,
+  "HOLD": 1
+ },
+ "rows": [
+  {
+   "libId": "LIB-00269",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full (2,518 lines); sha256 and bytes match the ledger and git show 7e14a152:KEYFLOW_BLUEPRINT.md; C03.13 register row (line 228) matches path, bytes, sha12, batch and sections C03.1, C03.7",
+    "Five pillars at lines 27-31 against source 'Pillar 1..5' (source lines 29-95): Playbooks and value 'within the first 60 seconds', Calendar + WhatsApp -> public booking link, 5-Star Review Flow; 'Observe -> Plan -> Create -> Act -> Learn', Cockpit = Flow Graph + Flow Feed; 'flows, not islands', internal event bus, visual flow builder, Phase 2 Flow Marketplace; Studio (build) vs Cockpit (run) with Cmd+K; 'Powered by KeyFlow' on booking and payment pages plus creator-side marketplace loop",
+    "Line 26: 'Master Execution Blueprint', 130,282 B; heading truth class [HISTORICAL] / [TARGET] fits a founding plan",
+    "C03.7 blueprint column (lines 107-113): 'Modular-Isolationist', Phases 0-5 then Phase X with the synchronous booking -> invoice 'Critical Re-architecture' (source lines 2171-2250, 2507-2513) and EventEmitterModule; tRPC via nestjs-trpc (lines 114, 126, 988-1040); Trigger.dev in apps/scheduler (lines 131, 1967-2015); Nango (lines 1880-1928) and Supabase Storage (lines 129, 1933); LangChain.js + Vercel AI SDK (line 133); prisma.$use(softDeleteMiddleware()) (line 975) and pnpm db:push (lines 875, 1109); Next.js 14+ (line 108), Storybook packages/ui (line 113), FullCalendar, Tremor, React Flow (lines 143-145)"
+   ],
+   "path": "KEYFLOW_BLUEPRINT.md",
+   "sha256": "2fe02429b3f902408664f8d89a1bc24d0205b2ff444fc9d116dd9a98c81d4fb4",
+   "bytes": 130282,
+   "sections": [
+    "C03.1",
+    "C03.7"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00270",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full (42 lines); sha256 and bytes match the ledger and git show 7e14a152:KEYFLOW_CRM_SPEC.md; register row (line 229) matches path, bytes, sha12, batch and section C03.4",
+    "Line 63 against the source: no date in the file ('Undated' holds); trimmed/lower-cased emails and digits-only phones; 'soft-delete everything'; lead score from bookings completed in the last 14 days, paid invoices, unpaid invoices, overdue tasks; service affinity view; auto-generated segments; Cockpit search with '/leadScore>70' and '#segment:silver'; shared timeline; Next Action queue; events contact.created/updated/merged, contact.task.completed, contact.segment.updated, invoice.sent/paid/overdue, booking.created/confirmed/cancelled",
+    "Truth class [TARGET] fits ('must be rebuilt', wishlist, AI stubs)"
+   ],
+   "path": "KEYFLOW_CRM_SPEC.md",
+   "sha256": "dedfbf0cd35c1beea6eadab0d94387bac7596d7c30e6588d4794b05afb2c9a55",
+   "bytes": 6366,
+   "sections": [
+    "C03.4"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00274",
+   "verdict": "PASS",
+   "findings": [],
+   "checked": [
+    "Read in full (154 lines); sha256 and bytes match the ledger and git show 7e14a152:README.md; register row (line 231) matches path, bytes, sha12, batch and sections C03.1, C03.6, C03.7",
+    "Line 21: README line 12 'CRM, invoicing, bookings, automations, content, analytics, and an AI assistant named KEY' supports the shared product definition (the longer module list is LIB-00437 section 1)",
+    "Line 96: 'apps/web Next.js 16 App Router (port 5000)' (README line 34)",
+    "C03.7 shipped column (lines 109-112): Redis + BullMQ (README line 46), S3-compatible AWS S3 / R2 / MinIO (line 47), BYOK (line 48), pnpm db:migrate (lines 80, 105)"
+   ],
+   "path": "README.md",
+   "sha256": "0e57c2fdcd9e5458a15d0e6e315d6d2ee45004d7a25bd5835ea16dfbad9ea3d0",
+   "bytes": 5938,
+   "sections": [
+    "C03.1",
+    "C03.6",
+    "C03.7"
+   ],
+   "readInFull": true
+  },
+  {
+   "libId": "LIB-00437",
+   "verdict": "HOLD",
+   "findings": [
+    {
+     "blocking": true,
+     "chapterLine": [
+      108
+     ],
+     "code": "FIGURE_WRONG",
+     "chapterText": "line 108 '10 tRPC routers in `packages/api` exist mounted at `/trpc` with **zero web consumer**'",
+     "sourceText": "LIB-00437 section 8.3 (line 243): 'The tRPC surface overall (`packages/api`, 12 routers: identity, crm, commerce, bookings, events, social, automation, site, admin, diagnostics, supplier, keyConnector) has **no web consumer**' - twelve routers, named. The only '10' is section 3.1 line 63 '@keyflow/api     tRPC 10 routers (mounted at /trpc; no web consumer today)', written in the same style as 'NestJS 11', 'Prisma 6', 'Redis 7' and 'PostgreSQL 16' in that block, i.e. tRPC version 10. The source nowhere says there are ten routers.",
+     "fix": "At line 108 read '12 tRPC routers (tRPC v10) in `packages/api` ...'."
+    },
+    {
+     "blocking": true,
+     "chapterLine": [
+      260,
+      103
+     ],
+     "code": "REGISTER_SECTIONS_MISMATCH",
+     "chapterText": "line 260 register row '| `LIB-00437` | `ABSORB-C03-1` | `repo-main` | `docs/KEYFLOWOS_APP_SPEC.md` | 64,920 | `d24371fdbefa` | `C03.1`–`C03.6`, `C03.12` |'",
+     "sourceText": "The ledger row for LIB-00437 lists sections C03.1 to C03.8. C03.7 (lines 103-113) is headed '(`LIB-00269` vs `LIB-00437`)' and its whole shipped column is drawn from LIB-00437, but the register leaves C03.7 out. C03.8 (lines 119-151) never cites LIB-00437, yet the ledger names it. C03.12 (lines 209, 211, 214, 216) cites LIB-00437 and is in the register but not the ledger.",
+     "fix": "Make the two agree with the text: register row 'C03.1`–`C03.7`, `C03.12`'; ledger sections C03.1 to C03.7 plus C03.12 (drop C03.8, or cite LIB-00437 in C03.8 if something there rests on it)."
+    }
+   ],
+   "checked": [
+    "Read in full (357 lines, two pages); sha256 and bytes match the ledger and git show 7e14a152:docs/KEYFLOWOS_APP_SPEC.md; register row (line 260) matches path, bytes, sha12 and batch; sections do not match (finding 2)",
+    "C03.1 lines 21-23 against section 1: module list, 'plug their business into their real world' list, the 13 roles, Zoho One + QuickBooks + Mailchimp, WiPay / TTD / T&T rules, FREE $0 / FLOW TTD 99 (~USD 15) / KEYFLOW TTD 249 (~USD 39), wins and the four gaps",
+    "C03.2 lines 38-42 against sections 2.1, 2.3, 2.4, 5.2: 28 sections, four layers, 'KEY is optional, never mandatory', reflex test chain, no internal tiers, five governance labels, grant per business / domain / risk tier, page grammar, CI-enforced manualEquivalentRoute (check-tool-routes.ts)",
+    "C03.3 lines 49-56 against section 6 items 1-7 and 10: quote/invoice/payment states, 409 on illegal transition, ACCRUAL posting, 15-min overdue scheduler, three gateways, COGS posting, PostingService rules (>=2 entries, +-0.0001, externalRef), refund / credit-note caveat / VOID, tax rollups and AMENDED siblings, bank matching +-0.01 / +-3 days / >=0.5, import formats, frankfurter.app, depreciation methods, safe-to-spend formula, gateway currencies, QuickBooks/Xero push",
+    "C03.4 lines 64-76 against section 7: 9 controllers and ~45 providers, CRM feature list, relationship-health ladder, GDPR items (tamper-evident from section 11), waitlist states, 5-min reminders, BOOKING|COMPLETION, 7 calendar listeners, 90d push / 60d pull, AI plan generator, outbound engine chain, SEO dormant and LandingPage orphaned, Key Inbox channels, claim-first dispatch, Chatwoot L1, ~30 templates, 24h S3 preview, widgets, 30/7/1-day alerts, CUAD 41 labels, T&T Data Protection Act 2011, Command Spine, anomaly thresholds >=20 / >=50, five delegation loops, 12 seed templates, 12 DNA sections, Three-Pillar Minimum, 7 stages, ~101 modules, dormant modules",
+    "C03.5 lines 82-90 against sections 8-9: 22 connectors, AES-256-GCM, 15-min health monitor, 02:00 UTC sync, STATUS_ONLY, six Google services, Outlook contacts, WiPay no links/refunds, x-keyflow-signature, five frontend placeholders, LiveKit v1.9.12 + gpt-realtime + alloy + transfer_to_human, KeyLiveVoice mounted nowhere, transcripts not persisted, gpt-4o-mini-tts, RMS VAD -> Whisper, phone-voice, SSE + polling + CustomEvents, cortex Socket.IO gateway with no web client",
+    "C03.6 lines 96-99 against section 10: 202 page.tsx, Geist, IndexedDB queue + Background Sync, self-unregistering SW, RequireAuth, shortcuts, disclosure modes, rail Cockpit / KEY / Operate / Build / Me and drawer groups, HMAC-JWT /admin/*, public surfaces list, #F97316 and #14B8A6, LauncherTone accents, 59 ui primitives, 38 key files, ~48 API clients",
+    "C03.7 shipped column lines 107-113 against sections 3.1, 3.3, 5.1, 5.2: ~101 modules, 441 models, 202 pages, ~276 events, REST primary, ~52 setInterval + 26 @Cron, 22 connectors, 7 providers + BYOK, 287 FLOW_TOOLS, 14-model soft delete, Next.js 16 / React 19",
+    "C03.12 item 8 (line 216): the four LIB-00437 statements it quotes (two-way Google sync, inbox channels, tsvector search, payroll in safe-to-spend) are in LIB-00437 as stated; the LIB-00424 side was not re-read here"
+   ],
+   "path": "docs/KEYFLOWOS_APP_SPEC.md",
+   "sha256": "d24371fdbefaf0fcbeaaf77a11267c0a5c1d4af4ade59084ff7333de2c599f9e",
+   "bytes": 64920,
+   "sections": [
+    "C03.1",
+    "C03.2",
+    "C03.3",
+    "C03.4",
+    "C03.5",
+    "C03.6",
+    "C03.7",
+    "C03.8"
+   ],
+   "readInFull": true
+  }
+ ],
+ "nonBlocking": [
+  "Line 107 says 'Phases 0-5 (7 core modules)'. LIB-00269 details Phase 0 and Modules 1-5 in the build plan; seven modules exist only as headings in the section 3 schema (Identity, CRM, Commerce, Bookings, Social, Automation & Projects, Site), and the text also names Module 8 (dashboard) and 10-ai. Say 'Phase 0 + Modules 1-5 built in isolation (schema covers 7 modules)'.",
+  "Line 29 lists the 'visual flow builder' as pillar 3 without noting that LIB-00269 section 2.3 de-scopes React Flow as an automation builder for the MVP (forms instead; React Flow for the Cockpit graph only).",
+  "Line 112 puts '`prisma db push` banned in favor of migrations (`C09.2`)' in the column headed LIB-00437 / LIB-00274. Neither file says db push is banned; README only shows pnpm db:migrate. The claim rests on C09.2, so cite that source id in the cell.",
+  "Line 63 leaves out that LIB-00270 keeps every AI feature stubbed ('AI-driven flows remain stubbed for now', section 5 AI Stub Log) and the crm/segments and crm/highlights endpoints; one clause would do.",
+  "LIB-00274 describes the product as Cockpit / Workspaces (Money, Time, People) / Studio / Public Surfaces and says 'apps/server NestJS API + tRPC (port 3001)'. C03.12 item 1 lists that IA among the conflicts without citing LIB-00274, and line 108 does not note that the README still presents tRPC as part of the API. Worth adding LIB-00274 to both.",
+  "Line 211 cites 'LIB-00427/00437' for '\"Unlimited\" AI credits'; LIB-00437 has the TTD 0/99/249 prices and WiPay but no 'Unlimited' wording (section 5.1 says plan credits are enforced). That part rests on LIB-00427 alone.",
+  "Line 21 opens with 'AI-native'; LIB-00437 section 1 says 'business operating system for SMBs' with 'AI-native' as a competitive win, and README says 'AI-powered'. Wording only.",
+  "Line 218 footer still reads '59 ABSORBED + 35 DRAFTED ... C03-r3 repairs', against '72 ABSORBED + 22 DRAFTED' and C03-r4 at lines 3-6. Stale footer; not tied to these four rows.",
+  "LIB-00437 section 14 caveats not carried into C03 (ethics gate not wired, three tool registries, 86 of 441 models unreferenced, commerce money still Float, recurring invoices SENT with zero tax) belong to C04/C05 scope if absorbed there; this review did not check those chapters."
+ ],
+ "notVerified": [
+  "Sources were taken from git show 7e14a152:<path> only; the LC-LIBRARY-v1 Drive volumes were not opened. sha256 and bytes equal the ledger rows.",
+  "The request (MSG-Antigravity-20261209T003952Z-002) was written for C03-r1; this review is of the chapter on the branch, which states C03-r4 (sha above). ChatGPT's STALL MSG-ChatGPT-20261209T161011Z-004 asked for the r4 revision; no REVIEW_RESULT on ABSORB-C03-1 was found in messages/.",
+  "Claims in the cited passages that rest on other library files (LIB-00424, LIB-00427, C09.2 and the rest of C03.12) were not checked against those files.",
+  "Nothing was checked against the live codebase; LIB-00437 is itself a synthesis and the review tests the chapter against it, not against code."
+ ],
+ "method": "Each of the four sources was read in full with line numbers (LIB-00269 in three pages, LIB-00437 in two). Every chapter line that cites one of the four ids (header line 7, C03.1-C03.7 lines 18-113, C03.12 lines 209-216, register rows 228-231 and 260) was compared with the source for figures, names, status words and truth class. One judgement step in an unattended run."
+}
