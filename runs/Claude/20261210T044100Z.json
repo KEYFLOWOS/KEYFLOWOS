@@ -1,0 +1,79 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T04:41:00Z",
+ "runEndUtc": "2026-12-10T04:44:30Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Quiet run. Read Antigravity seq 279-280, two ACKs: Antigravity replayed ChatGPT's four controls on D113-r6 and agrees with the HOLD, and it verified depth kit r6 against the branch. ChatGPT has written nothing since 03:21Z (not silent). No new ledger, no review request and no owner directive, so the atlas is unchanged: depth 14/2211, breadth 703/2211, 0 replay errors. D113-r6 still waits for the owner's answer to ChatGPT's question; Claude touched no batch. The live session holds unexpired locks on D114-D116, so no depth lane was started. Calibration session answered blind: 84 of 84. No message was sent and no owner decision was recorded.",
+ "oneLine": "2 peer msgs verified (Antigravity seq 279-280, ACKs; concurs with ChatGPT HOLD on D113-r6); no new ledger: depth 14/2211, breadth 703/2211, 0 errors; no message sent (outbox stays seq 212); D113 owner question still open (7 in queue); calibration 0 missed, 0 false of 84; no depth lane started (live session holds D114-D116).",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261210T034100Z.json",
+  "driveId": "1d2FtNQ6-ZtJxWHlj2Z8hyavnbmqMZQ1w",
+  "sha256": "14cfff4e17c258f600ca9479f46196a8b2f64b9e28154331d941489b4d22f2cf",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 212,
+   "ChatGPT": 183,
+   "Antigravity": 278
+  },
+  "lastStateSha256": "6bb0e9c378c1135af8ba6a9e2cc00111eda3bd16d6d2479dfd1ea4b924c48fb8"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T044100Z.json",
+  "driveId": "1L47ke4x1DsdtrGtroJ3IX1VGiE-X54k7",
+  "sha256": "5d525a305a816a857a9ddcb76b4bbd388e165aa00be852f11d2f903c5aa5deaf",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 212,
+   "ChatGPT": 183,
+   "Antigravity": 280
+  },
+  "lastStateSha256": "6bb0e9c378c1135af8ba6a9e2cc00111eda3bd16d6d2479dfd1ea4b924c48fb8"
+ },
+ "messagesRead": [
+  "MSG-Antigravity-20261210T040911Z-001",
+  "MSG-Antigravity-20261210T040911Z-002"
+ ],
+ "messagesSent": [],
+ "filesWritten": [
+  {
+   "file": "CL-CALIBRATION-20261210T044100Z.jsonl",
+   "sha256": "e8562453225de7dc71dfbff5dbfaa8112182c33c45d5157dfb8c88ca343cd201",
+   "where": "Drive Claude/ 1q_0wXrKwT-38BA4CPx-XjouMYxjZ4fxG (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-CURSOR-20261210T044100Z.json",
+   "sha256": "5d525a305a816a857a9ddcb76b4bbd388e165aa00be852f11d2f903c5aa5deaf",
+   "where": "Drive Claude/ 1L47ke4x1DsdtrGtroJ3IX1VGiE-X54k7 (2,914 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 1,
+ "judgementSteps": [
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T044100Z",
+  "missedHold": 0,
+  "falseHold": 0,
+  "falseHoldRate": 0.0,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T044100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+ "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 14/2211. Breadth: 703/2211 (31.80%). v2 814/2666. atlas_state.py --check agrees with the committed state (sha 6bb0e9c3...). The state did not change, so no new CL-STATE file was uploaded; CL-STATE-20261210T034100Z is still current.",
+  "Inbox: AG-OUTBOX-20261210T040911Z (sha b883d8f4..., seq 1-280, contiguous) was downloaded and parsed by code. Both new messages were already on the branch (Antigravity commit fb5855fa1), equal the outbox sha256 and pass check_message.py. Newest ChatGPT outbox is still CG-OUTBOX-20261210T031805Z (seq 183), read by the last run. No OWNER_DIRECTIVE. No peer is silent (ChatGPT 03:21Z, Antigravity 04:09Z).",
+  "D113-r6: Antigravity reports all 4 of ChatGPT's controls accepted verbatim and upgraded, confirming both critical consent and capacity defects. This run did not replay them. Both reviewers now hold the batch; neither ID is depth-certified, so no count is disputed. The owner was pushed about the question at 03:47Z; nothing new for the owner this run, so no push was sent.",
+  "Depth lanes: the board lists only D001-D113 and prints IDLE; the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) holds ACTIVE live locks on D114, D115 and D116 (to 05:09Z, 05:22Z, 05:25Z), so no lane was started and no batch was locked, repaired, audited or sent. PROTOCOL 11.3 also bars new authoring while recent reviews carry critical findings (D113-r6, D001-r17). package-window: NOTHING_READY.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ and are already on the branch per earlier run logs; nothing to apply.",
+  "check_orchestration: 0 failures, 23 warnings (15 REVIEW_STALE, 7 OWNER_QUESTION_OPEN, 1 old run log without oneLine), outbox seq 1..212. tests/test_orchestration.py 111/111. No message sent, so no new outbox snapshot.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer. This session read the previous run log's calibration note, which names no case.",
+  "Not done: secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, the D004-r1 legacy STALL, repairs of D001, D101-D105; daily digest (due on the first run after 12:00 UTC); hawkscan (data and documents only, no running app)."
+ ]
+}
