@@ -88,8 +88,6 @@ const NEVER_USED: Record<string, string> = {
     'the destination is returned through stripSecretsFromDestination (connection.token and refreshToken dropped); its callers read no token.',
   'apps/server/src/modules/communications/communications.service.ts#CommunicationsService.sendBroadcast channelDestination.findFirst connection':
     'only destination.id is used (publishNow re-reads the connection without its token; the send itself goes through claimDeliveries, which decrypts).',
-  'apps/server/src/modules/actions/actions.controller.ts#ActionsController.sendReceipt invoice.findUnique business':
-    'answers invoiceNumber, total, currency and the contact email; the business row is not read.',
   'apps/server/src/modules/bookings/calendar.service.ts#CalendarService.syncBookingToCalendar booking.findFirst business':
     'reads business.timezone only; the Calendar token comes from refreshAccessToken(businessId), a top-level (decrypted) read.',
   'apps/server/src/modules/commerce/commerce.service.ts#CommerceService.sendInvoiceReminder invoice.findFirst business':

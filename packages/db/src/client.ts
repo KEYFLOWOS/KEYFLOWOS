@@ -833,3 +833,12 @@ export {
   visibilityClause,
 } from "./crm-access";
 export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-access";
+export {
+  assertValidRlsBusinessId,
+  BAN_005_EXCLUDED_RLS_TABLES,
+  RLS_TENANT_SETTING_KEY,
+  SET_LOCAL_TENANT_RLS_SQL,
+  TENANT_RLS_TABLES,
+  withTenantRlsContext,
+} from "./rls";
+export type { RlsTransactionalClient, RlsTransactionExecutor } from "./rls";

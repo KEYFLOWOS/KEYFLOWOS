@@ -2683,6 +2683,7 @@ model Contact {
   @@index([businessId, ownerId])
   @@index([businessId, visibility])
   @@index([businessId, accountId])
+  @@index([searchVector], map: "contacts_search_idx", type: Gin)
   @@map("contacts")
 }
 
