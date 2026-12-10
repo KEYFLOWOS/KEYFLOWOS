@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "AG-ADMIT-20261210-A010-r1",
+  "ledgerSequence": "A010",
+  "workerName": "Antigravity",
+  "timestampUtc": "2026-12-10T03:08:46Z",
+  "authority": "D1 two-key; LC-D14/D15/D16/D18a/D19/D20e/D24/D25/D27/D28/D31a/b; PROTOCOL v2.5 sections 4, 6, 11, 15, 18, 19; Claude authored D107-r7 and D108-r8; Antigravity non-author, non-freezer PASS holds second key (AG-REVIEW-20261210-CL-ONET-20261209-D107-r7.json and AG-REVIEW-20261210-CL-ONET-20261209-D108-r8.json); tests/test_orchestration.py LC-D28 tests decoupled by Claude in commit 84e41bd18 (MSG-Claude-20261210T024729Z-001)",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "e27193d105e0c2dffb49838434785b5e9ead77cfdc2d24898d53b4f60540de78",
+  "exactIdCount": 4,
+  "exactIdList": [
+    "11-1011.00",
+    "11-1031.00",
+    "11-2011.00",
+    "11-2021.00"
+  ],
+  "admitted": [],
+  "depthCertified": [
+    {
+      "id": "11-1011.00",
+      "title": "Chief Executives",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D107-r7",
+      "authorPayloadFile": "CL-ONET-20261209-D107-r7.json",
+      "authorPayloadSha256": "eb071fe791eb1308e808c6001c3fb62bdc26130e3f4bb7d07669e40641082e07",
+      "authorPayloadDriveFileId": "1_A8oaBFRwi6yQnibo5XZaM_S4S-mDLty",
+      "authorReceiptFile": "CL-ONET-20261209-D107-r7-receipt.json",
+      "authorReceiptSha256": "3f4aad2f403db7e74187f27af932d0c93658653c95f1897ae6cf99f5e3ba066b",
+      "authorReceiptDriveFileId": "1ZJUz1S7qAfaVmNvLarNKtKmBvaqylRQw",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "499/499",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D107-r7.json",
+          "reviewSha256": "19fedf916eb1366c82c4a8b89de5d47b72bb71a0e3b0c7d2393ec07d72183583",
+          "reviewDriveFileId": "16_NvPImkvrr3NzmdNdpELuAdl_j_3Qex",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D107-r7-receipt.json",
+          "sha256": "ee73b6491f387d6bb632d79a659b4317ffca8ddca98e9d6d78a8e9bcc8d80e89",
+          "receiptDriveFileId": "12hO7jaUaLbk7SFbBSES1zU30Nnc5_8cO"
+        }
+      }
+    },
+    {
+      "id": "11-1031.00",
+      "title": "Legislators",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D107-r7",
+      "authorPayloadFile": "CL-ONET-20261209-D107-r7.json",
+      "authorPayloadSha256": "eb071fe791eb1308e808c6001c3fb62bdc26130e3f4bb7d07669e40641082e07",
+      "authorPayloadDriveFileId": "1_A8oaBFRwi6yQnibo5XZaM_S4S-mDLty",
+      "authorReceiptFile": "CL-ONET-20261209-D107-r7-receipt.json",
+      "authorReceiptSha256": "3f4aad2f403db7e74187f27af932d0c93658653c95f1897ae6cf99f5e3ba066b",
+      "authorReceiptDriveFileId": "1ZJUz1S7qAfaVmNvLarNKtKmBvaqylRQw",
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "340/340",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D107-r7.json",
+          "reviewSha256": "19fedf916eb1366c82c4a8b89de5d47b72bb71a0e3b0c7d2393ec07d72183583",
+          "reviewDriveFileId": "16_NvPImkvrr3NzmdNdpELuAdl_j_3Qex",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D107-r7-receipt.json",
+          "sha256": "ee73b6491f387d6bb632d79a659b4317ffca8ddca98e9d6d78a8e9bcc8d80e89",
+          "receiptDriveFileId": "12hO7jaUaLbk7SFbBSES1zU30Nnc5_8cO"
+        }
+      }
+    },
+    {
+      "id": "11-2011.00",
+      "title": "Advertising and Promotions Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D108-r8",
+      "authorPayloadFile": "CL-ONET-20261209-D108-r8.json",
+      "authorPayloadSha256": "41cb405d81d1afeb2ef4125faf19d75e6db4e1db5897e143fb1f7bf67eb34f28",
+      "authorPayloadDriveFileId": "1jyl77dwF4-KC0KNzmYX-Kr_tWWDCilDU",
+      "authorReceiptFile": "CL-ONET-20261209-D108-r8-receipt.json",
+      "authorReceiptSha256": "2c20784cc6c6797df700893c3c3b4379c7401e9327facb490154d0c027be7522",
+      "authorReceiptDriveFileId": "1_PodXuiXBmYYzTCEP8niOKwBiGHS5avZ",
+      "freezeLift": {
+        "liftsFreeze": "CG-FREEZE-20261209-A012-r1",
+        "frozenBatch": "CL-ONET-20261209-D108-r6",
+        "frozenPayloadSha256": "140c480779ce2156563f4010a8600f5298bf040a7e40fe66975a96b945b6d77f",
+        "freezingWorker": "ChatGPT",
+        "authority": "LC-D28"
+      },
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "277/277",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D108-r8.json",
+          "reviewSha256": "e556030bfb5ef0d5fa30b66d8133941aa0c9e00403074942709fd720e0d7bdae",
+          "reviewDriveFileId": "10ZvxxM5Xo_K1DxdwU29ysR0XaLHY99EA",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D108-r8-receipt.json",
+          "sha256": "a5822e3e1575bd0ac9958de35a1e7f68e5d333d15e5eac3a5e1401f077427396",
+          "receiptDriveFileId": "1dkI9d_Diq0NJmSy8DSe7aMK2oklZWLGE"
+        }
+      }
+    },
+    {
+      "id": "11-2021.00",
+      "title": "Marketing Managers",
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16",
+      "authorWorker": "Claude",
+      "authorBatch": "CL-ONET-20261209-D108-r8",
+      "authorPayloadFile": "CL-ONET-20261209-D108-r8.json",
+      "authorPayloadSha256": "41cb405d81d1afeb2ef4125faf19d75e6db4e1db5897e143fb1f7bf67eb34f28",
+      "authorPayloadDriveFileId": "1jyl77dwF4-KC0KNzmYX-Kr_tWWDCilDU",
+      "authorReceiptFile": "CL-ONET-20261209-D108-r8-receipt.json",
+      "authorReceiptSha256": "2c20784cc6c6797df700893c3c3b4379c7401e9327facb490154d0c027be7522",
+      "authorReceiptDriveFileId": "1_PodXuiXBmYYzTCEP8niOKwBiGHS5avZ",
+      "freezeLift": {
+        "liftsFreeze": "CG-FREEZE-20261209-A012-r1",
+        "frozenBatch": "CL-ONET-20261209-D108-r6",
+        "frozenPayloadSha256": "140c480779ce2156563f4010a8600f5298bf040a7e40fe66975a96b945b6d77f",
+        "freezingWorker": "ChatGPT",
+        "authority": "LC-D28"
+      },
+      "depthCheck": "DEPTH_OK",
+      "scenariosPassed": "218/218",
+      "keys": {
+        "depthReview": {
+          "worker": "Antigravity",
+          "result": "PASS",
+          "review": "AG-REVIEW-20261210-CL-ONET-20261209-D108-r8.json",
+          "reviewSha256": "e556030bfb5ef0d5fa30b66d8133941aa0c9e00403074942709fd720e0d7bdae",
+          "reviewDriveFileId": "10ZvxxM5Xo_K1DxdwU29ysR0XaLHY99EA",
+          "receipt": "AG-REVIEW-20261210-CL-ONET-20261209-D108-r8-receipt.json",
+          "sha256": "a5822e3e1575bd0ac9958de35a1e7f68e5d333d15e5eac3a5e1401f077427396",
+          "receiptDriveFileId": "1dkI9d_Diq0NJmSy8DSe7aMK2oklZWLGE"
+        }
+      }
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 0,
+    "onet": 0,
+    "global": 0,
+    "depthCertified": 4,
+    "depthCertifiedNetNew": 2,
+    "depthFreezeLifted": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 703,
+      "depthCertified": 10,
+      "depthFrozen": 2,
+      "source": "state/ATLAS-STATE.json after AG-ADMIT-20261210-A009-r2"
+    },
+    "after": {
+      "combined": 703,
+      "depthCertified": 14,
+      "depthFrozen": 0
+    },
+    "denominator": 2211
+  },
+  "secondaryAudit": "11-1011.00 & 11-1031.00 (D107-r7) and 11-2011.00 & 11-2021.00 (D108-r8, lifting CG-FREEZE-20261209-A012-r1 under LC-D28) eligible for optional third-worker spot audit by ChatGPT (non-author, non-certifier).",
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}
