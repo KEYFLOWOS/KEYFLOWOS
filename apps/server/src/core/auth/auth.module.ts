@@ -6,7 +6,11 @@ import { AdminGuard } from './admin.guard';
 import { BusinessGuard } from './business.guard';
 import { OptionalAuthGuard } from './optional-auth.guard';
 import { ModuleScopeGuard } from './module-scope.guard';
-import { AccountLockoutService } from './account-lockout.service';
+import {
+  ACCOUNT_LOCKOUT_POLICY,
+  AccountLockoutService,
+  DEFAULT_LOCKOUT_POLICY,
+} from './account-lockout.service';
 
 @Global()
 @Module({
@@ -18,6 +22,7 @@ import { AccountLockoutService } from './account-lockout.service';
     BusinessGuard,
     OptionalAuthGuard,
     ModuleScopeGuard,
+    { provide: ACCOUNT_LOCKOUT_POLICY, useValue: DEFAULT_LOCKOUT_POLICY },
     AccountLockoutService,
   ],
   exports: [
