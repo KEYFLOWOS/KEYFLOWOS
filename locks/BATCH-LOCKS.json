@@ -17,11 +17,16 @@
    "token": 3
   },
   "D114": {
-   "holder": "autopilot",
-   "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
-   "sinceUtc": "2026-12-10T12:08:53Z",
-   "expiresUtc": "2026-12-10T14:08:53Z",
-   "token": 3
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr",
+   "sinceUtc": "2026-12-10T12:16:40Z",
+   "expiresUtc": "2026-12-10T16:16:40Z",
+   "token": 4,
+   "preempted": {
+    "holder": "autopilot",
+    "session": "session_01TnVBvEpYD5R2sEESmEoRRn",
+    "atUtc": "2026-12-10T12:16:40Z"
+   }
   },
   "D115": {
    "holder": "autopilot",
@@ -50,7 +55,7 @@
   "D111": 2,
   "D112": 4,
   "D113": 3,
-  "D114": 3,
+  "D114": 4,
   "D115": 4,
   "D116": 4,
   "D117": 1

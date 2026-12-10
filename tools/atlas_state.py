@@ -67,6 +67,8 @@ def load_manifest():
 
 
 LC_D36_FROM = "2026-12-10T12:00:00Z"
+# LC-D37 (owner 2026-12-10 ~08:20 AST): D114-r4 held by both LC-D36 reviewers; repair r5 and re-review, r4 never counts
+LC_D36_REVISION_FLOOR = {"D114": 5}
 
 
 def lc_d36_errors(fname, d, x):
@@ -99,6 +101,9 @@ def lc_d36_errors(fname, d, x):
         errs.append(f"LC_D36_SAME_MODEL {fname}: {i} the two reviewers must run on different models")
     if rec == au:
         errs.append(f"LC_D36_SELF_RECORDED {fname}: {i} recorded by its author session")
+    m = re.search(r"-(D\d+)-r(\d+)", str(x.get("authorBatch") or ""))
+    if m and m.group(1) in LC_D36_REVISION_FLOOR and int(m.group(2)) < LC_D36_REVISION_FLOOR[m.group(1)]:
+        errs.append(f"LC_D37_REVISION {fname}: {i} {m.group(1)} counts under LC-D36 only from r{LC_D36_REVISION_FLOOR[m.group(1)]} (owner held r4)")
     return errs
 
 

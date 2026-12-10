@@ -296,6 +296,13 @@
     "runbooks/RUNBOOK-Claude.md"
    ],
    "note": "LC-D36: atlas_state.lc_d36_errors accepts Claude-authored admissions/depth certificates with program LC-D36 only when authorSession, attackAudit (auditorSession, auditorModel, sha256), two PASS depthReviews on distinct sessions and distinct models, and a recorderSession other than the author's are present, none of the review sessions is the author's or the attacker's, and the ledger is dated from 2026-12-10T12:00:00Z (LC_D36_*; test 'LC-D36: ...'). Worker-name self-review rules stay for every other ledger."
+  },
+  "CL-OWNER-DECISION-20261210-D37-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D37: atlas_state LC_D36_REVISION_FLOOR {D114: 5}; an LC-D36 entry whose authorBatch is D114 below r5 fails LC_D37_REVISION (test 'LC-D36: ...' cases 957/958)."
   }
  }
 }

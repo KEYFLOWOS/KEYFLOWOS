@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T12:20:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D37-r1",
+ "alias": "LC-D37",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~08:20 America/Port_of_Spain",
+  "verbatim": "Repair r5, re-review (Recommended)",
+  "question": "D114-r4 got HOLDs from both LC-D36 reviewers (MA: COMPLETED right after check-in with full fee billed, major; PT: refer-out practitioner can be the therapist, a colleague therapist or the patient, moderate). LC-D34 allowed one repair (r4). What now?"
+ },
+ "decision": {
+  "LC-D37": "D114 gets one more repair (r5) of the two root causes found by the LC-D36 reviewers (reviews/LC-D36/REVIEW-D114-r4-reviewer-*.json), then two fresh Claude reviewers on different models, neither the author nor a previous reviewer or attacker, review r5. It counts only if both PASS. r4 never counts under LC-D36. No further attack round is required."
+ }
+}

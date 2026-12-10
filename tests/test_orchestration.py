@@ -722,6 +722,10 @@ def t_d36_all_claude(d):
     atk_rev = try_(953, rec(i, keys={"depthReviews": [{"session": "S-attack", "model": "opus", "result": "PASS", "sha256": "b" * 64}, {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64}]}))
     self_recd = try_(954, rec(i), recorder="S-author")
     early = try_(955, rec(i), ts="2026-12-10T11:00:00Z")
+    d37_old = try_(957, rec(i, authorBatch="CL-ONET-20261209-D114-r4"))
+    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
+    if "LC_D37_REVISION" not in d37_old or "LC_D37" in d37_new:
+        return False, "LC-D37: D114 r4 must be refused and r5 accepted"
     one_rev = try_(956, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}]}))
     good = ("ERROR" not in ok and "LC_D36" not in ok and "LC_D36_SAME_MODEL" in same_model and "LC_D36_SELF_REVIEW" in self_rev
             and "LC_D36_ATTACKER_REVIEWED" in atk_rev and "LC_D36_SELF_RECORDED" in self_recd and "LC_D36_BEFORE_DECISION" in early
