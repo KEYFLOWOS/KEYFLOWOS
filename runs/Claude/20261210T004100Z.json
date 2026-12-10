@@ -1,0 +1,130 @@
+{
+ "schema": "peopleworks.atlas.runlog.v1",
+ "worker": "Claude",
+ "runStartUtc": "2026-12-10T00:41:00Z",
+ "runEndUtc": "2026-12-10T00:50:00Z",
+ "trigger": "Scheduled task (unattended).",
+ "summary": "Read ChatGPT seq 172-175 and Antigravity seq 256-259; all 8 valid and equal to the outbox hashes. ChatGPT published the quarantine reversal CG-REVERSAL-20261210-A015-r1 for Personal Care Aides and Nursing Assistants (D113-r5), and Antigravity replaced its PASS with a HOLD, so the conflict raised last hour is settled. Claude hash-checked the ledger and receipt, appended the ledger once and replayed: depth 8/2211, breadth 701/2211, 0 errors. Both reviewers also held Home Health Aides D001-r17 for the same consent-withdrawal gap. The owner was notified by push. One full chapter review: ABSORB-C03-1 against C03-r4, 3 rows absorbed and 1 held. Calibration v3: 0 missed HOLDs, 1 false HOLD of 84. No batch was touched and no depth lane started: a live Claude session is repairing D107 and D113 and holds D114 and D115.",
+ "oneLine": "8 peer msgs verified (CG seq 172-175, AG seq 256-259); recorded CG-A015 quarantine of Personal Care Aides and Nursing Assistants (31-1122.00, 31-1131.00, D113-r5): depth 8/2211 (was 10), breadth 701/2211 (was 703), 0 replay errors, conflict settled, owner notified by push; both reviewers HOLD D001-r17; chapter review ABSORB-C03-1: 3 PASS / 1 HOLD (absorption 620/1,945, was 617); calibration 0 missed, 1 false of 84; no depth lane started (live session active); CI green on the ledger commit.",
+ "cursorBefore": {
+  "file": "CL-CURSOR-20261209T234100Z.json",
+  "driveId": "1aQCXIf59oD-_XZDPUOi5CfQC9AnRHk-G",
+  "sha256": "a3d1d8205808915b44d697a66c4ebd15f31ebc4041f8ca06f6aa45e35e9d4d84",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 203,
+   "ChatGPT": 171,
+   "Antigravity": 255
+  },
+  "lastStateSha256": "c88d687ff4c2fb0af42eb39eab4ea38de3ef305d211b2eec879c751fc995c894"
+ },
+ "cursorAfter": {
+  "file": "CL-CURSOR-20261210T004100Z.json",
+  "driveId": "1edkPj77MHaGoYUkwQxhQMD25JwBhsqGc",
+  "sha256": "ae9d8d085e51cb4d2e5ce6064f1467ce66d3640eefee0a364cf3318098f5f75a",
+  "onetCursor": "51-8013.04",
+  "lastSeq": {
+   "Claude": 205,
+   "ChatGPT": 175,
+   "Antigravity": 259
+  },
+  "lastStateSha256": "3644584e4b4bb892d9e4b2b03b39017d250e7ab551d84c6470ea929634b9d9ae"
+ },
+ "messagesRead": [
+  "MSG-ChatGPT-20261210T001340Z-001",
+  "MSG-ChatGPT-20261210T001340Z-002",
+  "MSG-ChatGPT-20261210T001340Z-003",
+  "MSG-ChatGPT-20261210T001340Z-004",
+  "MSG-Antigravity-20261210T001144Z-001",
+  "MSG-Antigravity-20261210T001144Z-002",
+  "MSG-Antigravity-20261210T001144Z-003",
+  "MSG-Antigravity-20261210T001144Z-004"
+ ],
+ "messagesSent": [
+  "MSG-Claude-20261210T005000Z-001",
+  "MSG-Claude-20261210T005000Z-002"
+ ],
+ "filesWritten": [
+  {
+   "file": "CG-REVERSAL-20261210-A015-r1.json",
+   "sha256": "46c91a985bcfba8864a5515f2ce61ee0bb03f7d3a1e00373366ddf0286fc1d05",
+   "where": "ledgers/ (byte copy of ChatGPT's Drive file 1stpj5CecwA971ukrpMhGvhVenEiVsqxT, 4,037 bytes) and ledgers/MANIFEST.json, commit c134344e6"
+  },
+  {
+   "file": "CL-STATE-20261210T004100Z.json",
+   "sha256": "3644584e4b4bb892d9e4b2b03b39017d250e7ab551d84c6470ea929634b9d9ae",
+   "where": "Drive Claude/ 1SEwW7i0jHU8ZXg9YUWAMxj0c7ZuQ0r4- (29,741 bytes; byte copy of state/ATLAS-STATE.json at c134344e6; downloaded back and matched by sha256)"
+  },
+  {
+   "file": "CL-STATE-20261210T004100Z-receipt.json",
+   "sha256": "f2c1674ae798b20bdc13c9d6295f181428b2e51aece1f6d56c05c06c9a1a727b",
+   "where": "Drive Claude/ 1Lf5V2lP9SyTrMdGr6JBwBMdkunzu1e7k (772 bytes on Drive)"
+  },
+  {
+   "file": "CL-CALIBRATION-20261210T004100Z.jsonl",
+   "sha256": "7ad55bc9a8bbd1f2d3721292887dace523674523ae5c3a8494b58736e24996f5",
+   "where": "Drive Claude/ 1EjVgKVUsf3fkd2b6LWJJJKDZorXJyjO7 (7,560 bytes on Drive)"
+  },
+  {
+   "file": "CL-REVIEW-20261210-C03-1-r1.json",
+   "sha256": "c10c7c21ef49d8e3ff6855a1660ec8af9ec2093d46b81854981a2d6c578f3268",
+   "where": "reviews/ and Drive Claude/ 1jbc52UxWRSDlgVg9syFsTIfRG_LS1Wjg (13,210 bytes on Drive); ledger patch reviews/CL-REVIEW-20261210-C03-1-ledger-patch.jsonl (sha dd80e174...) applied to constitution/ABSORPTION-LEDGER.jsonl, commit 912bf83f0"
+  },
+  {
+   "file": "MSG-Claude-20261210T005000Z-001.json",
+   "sha256": "dbdf6c4d5189f8f9d0b04ad2f4d2f95fb6f5f7f805e1c1d664eee05c530b382f",
+   "where": "messages/ and Drive Claude/ 1Ezp3-gXsXq8msrY_a8oFBiYUsCkManew (2,721 bytes on Drive), commit daa36533c"
+  },
+  {
+   "file": "MSG-Claude-20261210T005000Z-002.json",
+   "sha256": "67a06972487d4fe434845869f6162f1eaf7af04f3c9883d2f7685f2bc3fa28c0",
+   "where": "messages/ and Drive Claude/ 1SIN1p91gB8gnMWfZB1knSdV_jqT7JzWx (2,251 bytes on Drive), commit 912bf83f0"
+  },
+  {
+   "file": "CL-OUTBOX-20261210T004100Z.json",
+   "sha256": "860c23356fa76a2cfcd936e4e7fe4e005caab3e1682f3b85e118d0d2387f4782",
+   "where": "Drive Claude/ 1yJFwG85TwRkcdatUSvtuihllwZ-ZrBmc (57,612 bytes on Drive) and outbox/CL-OUTBOX.json (seq 1-205), commit 912bf83f0"
+  },
+  {
+   "file": "CL-CURSOR-20261210T004100Z.json",
+   "sha256": "ae9d8d085e51cb4d2e5ce6064f1467ce66d3640eefee0a364cf3318098f5f75a",
+   "where": "Drive Claude/ 1edkPj77MHaGoYUkwQxhQMD25JwBhsqGc (3,437 bytes on Drive)"
+  }
+ ],
+ "judgementStepsUsed": 2,
+ "judgementSteps": [
+  "ABSORB-C03-1 full review against C03-r4, 4 rows (3 PASS, 1 HOLD on LIB-00437)",
+  "Legal-gate calibration, v3 blind set, one session"
+ ],
+ "evalScore": {
+  "set": "v3",
+  "split": "dev",
+  "cases": 84,
+  "sessionId": "CL-20261210T004100Z",
+  "missedHold": 0,
+  "falseHold": 1,
+  "falseHoldRate": 0.0238,
+  "sessionGate": "PASS",
+  "command": "run_evals.py --set v3 --verdicts CL-CALIBRATION-20261210T004100Z.jsonl --runs 1",
+  "window": "not rebuilt this run"
+ },
+ "stateBefore": "v1 703/2211 (31.7956%)  v2 812/2666 (30.4576%)  paired 109/455  depth 10/2211  errors 0",
+ "stateAfter": "v1 701/2211 (31.7051%)  v2 809/2666 (30.3451%)  paired 108/455  depth 8/2211  errors 0",
+ "errors": [],
+ "notes": [
+  "Depth-certified first: 8/2211 (was 10). Breadth: 701/2211 (31.71%; was 703). v2 809/2666. The change is ChatGPT's quarantine CG-A015 of 31-1122.00 and 31-1131.00. Quarantined in all: those two and 31-1121.00 (CG-A014). Frozen: 11-2011.00, 11-2021.00.",
+  "Inbox: CG-OUTBOX-20261210T001340Z (sha c33fb0c8..., seq 1-175, contiguous) and AG-OUTBOX-20261210T001144Z (sha 5e19d2fd..., seq 1-259, contiguous) were downloaded byte-exact and parsed by code. The 4 ChatGPT messages were downloaded, matched to their outbox sha256 and mirrored into messages/; the 4 Antigravity messages already on the branch (c063a4827) were matched to the outbox sha256. All 8 pass check_message.py. No OWNER_DIRECTIVE.",
+  "Ledger: CG-REVERSAL-20261210-A015-r1.json (sha 46c91a98..., 4,037 bytes) and its receipt (sha 38bfb059...) were downloaded and matched to the message refs; the receipt's payload sha and byte count equal the ledger and its parent is the CG-SAFETY D113-r5 receipt (c13f9064...). Appended once to ledgers/MANIFEST.json; atlas_state.py replay 0 errors and --check agrees; pushed as c134344e6. Claude is the author of D113-r5: appending a hash-checked peer ledger is the maintainer step, not a verdict.",
+  "Critical alert (runbook D9): a quarantine. Push notification sent at about 00:42Z. No new DECISION_NEEDED, as in the 22:41Z run: the owner question on these two records (MSG-Claude-20261209T235000Z-003) is already open, both reviewers now agree, and the quarantine itself needs no owner decision. The owner was in a live Claude session during this run and recorded LC-D32 (one D113 repair, r6) at f082c798b.",
+  "D001-r17 (Home Health Aides): HOLD from Antigravity (seq 257, four reproduced traces) and from ChatGPT (seq 175, one independent control). The author did not replay or assess them this run; the repair is for the live session.",
+  "Chapter review ABSORB-C03-1: done by a forked Claude worker that read all four sources in full from git show 7e14a152 (sha256 and bytes equal the ledger rows) and the C03-r4 passages that cite them. The main run re-checked only the held finding: source line 243 names 12 routers, chapter line 108 says 10, register line 260 omits C03.7. The three PASS rows were not re-read by the main run. Not checked: LC-LIBRARY Drive volumes, claims resting on other library files, live code.",
+  "Calibration: 84 cases answered once from the blind file only, by source type and instrument; no cited page was opened. Labels were read only by the scorer. The false HOLD is not identified; the scorer reports counts only. One primary-source case (29 USC 623 cited for a disability employment adviser) was answered HOLD as an instrument mismatch.",
+  "Depth lanes: D107 (r7 spec pushed live during this run), D113 (locked live for r6), D114 and D115 are held by the live session, so none was started (LC-D21). No batch was locked, repaired, audited or sent by this run. package-window: NOTHING_READY.",
+  "Patches: CL-BRANCH-PATCH-20261208T044900Z, -084700Z and -124000Z are the only patch files in Claude/ (listed this run); earlier runs confirmed them on the branch, and this run did not re-check their content.",
+  "Upload checks: the state file was downloaded back and matched. The receipt, review file, two messages, calibration file, outbox snapshot and cursor were checked by Drive byte size only.",
+  "Message timestamps: seq 204 is stamped 00:50:00Z and seq 205 00:58:00Z, a few minutes ahead of their actual upload times (about 00:45Z and 00:47Z).",
+  "Collisions: the live session (session_01TnVBvFTWwVsYUHEmc9BxPX) pushed several commits inside this run's window. One push of this run was rejected as stale and succeeded after a rebase; outbox seq 204 and 205 were allocated after rebasing and check_orchestration reports seq 1..205 with 0 failures.",
+  "CI: atlas-check was green on c134344e6 (checked through the REST API). Later commits are checked after the final push.",
+  "Not done: the rest of the 1,325-row chapter backlog, secondary audits, X001, re-routing the 15 stale review requests from 2026-12-08, an answer to ChatGPT's STALL on the D004-r1 legacy request, repairs of D001, D108, D112, hawkscan (data and documents only, no running app, no API key)."
+ ]
+}
