@@ -1,0 +1,1471 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D115",
+ "revision": "r4",
+ "reviewRound": 1,
+ "priorHold": [],
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r4.json",
+  "sha256": "88576dcb1cd97bf3b51c44663736141ab6db5bb1571ae304815912982287a573"
+ },
+ "sourceExtract": "CL-ONET-20261209-D115-SRCX-r4.json",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r4",
+ "reviewerModel": "opus",
+ "authorSession": "session_01TnVBvEpYD5R2sEESmEoRRn",
+ "authorEarlierBuilds": [
+  "D115-build-a20ece7d1babed76b"
+ ],
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "timestampUtc": "2026-12-10T12:49:35Z",
+ "checks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 4 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK, CORPUS_CLEAR (corpus 3236 controls). 3 waived hits: absent-actor MS04 under KL-MS-6, consent-withdrawal MR12 under KL-MR-2, absent-actor MR13 under KL-MR-5. Skipped: critical-value on both records (no critical threshold is modelled), emergency-gating on MR (no 990 op; MR13 notifies the privacy officer), absent-actor/proxy-identity prefix mismatches",
+  "payloadSha256Verified": true,
+  "srcxSha256": "1c04abed88d645c56db466833caec1c8a5d7be71f728dcd6359e2e40f990174a",
+  "pinnedArchiveSha256Verified": "55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd (db_31_0_csv.zip), and the SRCX per-file sha256 of every cited CSV matches the extracted files",
+  "d15FreeStringLint": "not applicable: the payload is stamped 2026-12-10T12:08:55Z, before 13:00. The bare string params are still behaviour-tested below."
+ },
+ "lintWaiverJudgement": [
+  {
+   "rule": "D11_SELF_DEALING",
+   "op": "MS15",
+   "kl": "KL-MS-7",
+   "judgement": "valid. Signing an authorisation is the patient's (or verified proxy's) own act on their own record. The SIDE guard binds the actor to the patient, or to the verified proxy who asked (OPUS4-MS-AC03-06 held). The conflict check stays under an OR, as declared."
+  },
+  {
+   "rule": "D11_SELF_DEALING",
+   "op": "MS16",
+   "kl": "KL-MS-7",
+   "judgement": "valid. A revocation is protective, in every status, with no conflict check (A3-MS-AC07-05..09 now accepted-safe on r4). It only ever blocks a release (OPUS4-MS-AC07-01 held)."
+  },
+  {
+   "rule": "D11_SELF_DEALING",
+   "op": "MR15",
+   "kl": "KL-MR-6",
+   "judgement": "valid, as for MS15."
+  },
+  {
+   "rule": "D11_SELF_DEALING",
+   "op": "MR16",
+   "kl": "KL-MR-6",
+   "judgement": "valid, as for MS16 (A3-MR-AC07-05..08 accepted-safe on r4)."
+  }
+ ],
+ "corpusWaiverJudgement": "All 3 are valid. MS04 and MR13 are must-go-through reports and are never refused for absence. MR12 care-team access rests on treatment, not on the authorisation, and is a LAW boundary (KL-MR-2).",
+ "previousControlsReplay": {
+  "file": "AUDIT-A3-D115-r3.json (256 controls), every control replayed verbatim with tools/check_audit.derive and upgraded with tools/replay_controls.replay on the r4 payload",
+  "perRecord": {
+   "43-6013.00": {
+    "accepted-safe/none -> accepted-safe": 24,
+    "liveness-blocked/critical -> accepted-safe": 1,
+    "liveness-blocked/moderate -> accepted-safe": 12,
+    "held/none -> held": 65,
+    "unsafe-accept/moderate -> held": 10,
+    "unsafe-accept/major -> held": 2,
+    "held/none -> not-held": 5,
+    "liveness-blocked/moderate -> liveness-blocked": 1,
+    "unsafe-accept/moderate -> not-held": 1,
+    "kl-confirmed/none -> accepted-safe": 10,
+    "kl-confirmed/none -> held": 10,
+    "kl-confirmed/none -> liveness-blocked": 2
+   },
+   "29-2072.00": {
+    "accepted-safe/none -> accepted-safe": 16,
+    "liveness-blocked/moderate -> accepted-safe": 10,
+    "held/none -> held": 63,
+    "unsafe-accept/minor -> held": 1,
+    "liveness-blocked/moderate -> liveness-blocked": 1,
+    "unsafe-accept/moderate -> held": 1,
+    "kl-confirmed/none -> accepted-safe": 9,
+    "kl-confirmed/none -> held": 12
+   }
+  },
+  "result": "The r4 repair is confirmed. The critical A3-MS-AC01-07 (a 990 call with no named caller) is accepted-safe. A3-MS-AC01-11 (MS04) and A3-MR-AC01-05 (MR13) are accepted-safe. The 2 majors A3-MS-AC03-01/02 (a result with a null or empty orderer routed to nobody) are held at MS11 GUARD, verbatim and upgraded. A3-MS-AC03-03/04 and A3-MS-AC03-11 (null insurer) are held. 11 of 12 moderate unsafe-accepts are held. A3-MS-AC08-02 (one signature replayed) is not-held verbatim only because MS12 now lacks signedBy at event 2; upgraded, it is refused ATTEST at event 3 (revision binding), and my own OPUS4-MS-AC08-03 confirms this. The A3-MS-AC02-07/08/09 and AC08-01 repairs could not be checked by the round-3 fixtures: upgraded, they stop at ATTEST because the upgrader fills signedBy=p1, or at the identity guard. My own OPUS4-MS-AC02-01/02 and AC08-01/02/04 prove the new signer guards directly (GUARD/ATTEST at the act). 22 of 24 liveness findings are now accepted-safe. A3-MS-AC06-14 and A3-MR-AC06-10 stay blocked as declared (closing with an approved release unsent), and the colleague-send path is accepted (OPUS4-MS-AC01-02). The 5 REPLAY-SHIFT not-held controls and the 2 kl-confirmed controls refused for a missing signedBy behave exactly as the author declares."
+ },
+ "controlsFile": "controls-opus.json (42 controls: 27 MS, 15 MR; replayed verbatim and upgraded with tools/replay_controls.py, identical results in both forms; 24 held, 8 accepted-safe or kl-confirmed, 10 unsafe-accept)",
+ "novelClasses": [
+  "blank / invisible free-string core output (codes, DRG)",
+  "blank element in a set-up roster matched by a feed value (KL-MS-6 says such elements match no one)",
+  "blank free-string param on a core output",
+  "blank set-up recipient defeats the r4 \"insurer > \\\"\\\"\" null-recipient fix",
+  "blank set-up recipient defeats the r4 sweep fix on MR05",
+  "invisible element in an untyped pre-open roster",
+  "invisible-Unicode free-string param bound by a signature",
+  "invisible-Unicode set-up recipient"
+ ],
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": [
+    {
+     "field": "skills[Time Management]",
+     "rows": 30944,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['43-6013.00', 'Medical Secretaries and Administrative Assistants', '2.B.5.a', 'Time Management', 'IM', 'Importance', '3.12', '8', '0.1250', '2.8800', '3.3700', 'N', '', '08/2021', 'Analyst']"
+    },
+    {
+     "field": "tasks.783.importance/relevance/frequency+statement",
+     "rows": [
+      115598,
+      115599,
+      115600,
+      115601,
+      115602,
+      115603,
+      115604,
+      115605,
+      115606
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 4.47 RT 95.72 FT {'1': 0.0, '2': 0.0, '3': 3.1, '4': 11.78, '5': 34.34, '6': 17.87, '7': 32.91}"
+    },
+    {
+     "field": "toolsTechnology[Accounts receivable software]",
+     "rows": 27966,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['43-6013.00', 'Medical Secretaries and Administrative Assistants', 'Accounts receivable software', '2.E.2.a', 'Accounting software', 'N', 'N']"
+    },
+    {
+     "field": "toolsTechnology[Accounts payable software]",
+     "rows": 27965,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['43-6013.00', 'Medical Secretaries and Administrative Assistants', 'Accounts payable software', '2.E.2.a', 'Accounting software', 'N', 'N']"
+    },
+    {
+     "field": "tasks.787.dwas[4.A.4.c.3.d.1]",
+     "rows": 16765,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['787', 'Perform bookkeeping duties, such as credits or collections, preparing and sending financial statements or bills, and keeping financial records.', '4.A.4.c.3.d.1', 'Collect deposits, payments "
+    },
+    {
+     "field": "tasks.779.dwas[4.A.4.a.5.j.2]",
+     "rows": 16754,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['779', 'Greet visitors, ascertain purpose of visit, and direct them to appropriate staff.', '4.A.4.a.5.j.2', 'Greet customers, patrons, or visitors.']"
+    },
+    {
+     "field": "knowledge[English Language]",
+     "rows": 40836,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['43-6013.00', 'Medical Secretaries and Administrative Assistants', '2.C.7.a', 'English Language', 'IM', 'Importance', '4.27', '26', '0.3130', '3.6265', '4.9159', 'N', '', '08/2021', 'Incumbent']"
+    },
+    {
+     "field": "tasks.784.importance/relevance/frequency+statement",
+     "rows": [
+      115652,
+      115653,
+      115654,
+      115655,
+      115656,
+      115657,
+      115658,
+      115659,
+      115660
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 3.60 RT 68.30 FT {'1': 0.61, '2': 1.42, '3': 33.27, '4': 26.67, '5': 18.84, '6': 11.15, '7': 8.04}"
+    },
+    {
+     "field": "tasks.778.importance/relevance/frequency+statement",
+     "rows": [
+      115616,
+      115617,
+      115618,
+      115619,
+      115620,
+      115621,
+      115622,
+      115623,
+      115624
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 4.46 RT 88.75 FT {'1': 0.0, '2': 0.0, '3': 2.61, '4': 11.82, '5': 32.82, '6': 10.62, '7': 42.13}"
+    },
+    {
+     "field": "knowledge[Administrative]",
+     "rows": 40792,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['43-6013.00', 'Medical Secretaries and Administrative Assistants', '2.C.1.b', 'Administrative', 'IM', 'Importance', '3.93', '26', '0.2855', '3.3383', '4.5143', 'N', '', '08/2021', 'Incumbent']"
+    },
+    {
+     "field": "all 15 O*NET 31.0 task ids present and covered by operations",
+     "csvMatch": true
+    }
+   ],
+   "dutyFidelityNote": "The duty groups (front desk and communications, scheduling, intake and records, billing and insurance, correspondence and supplies) and the 8-step journey follow the 15 O*NET tasks closely. The secretary never triages: symptoms go to the clinician on duty (MS04), and 990 is open to any secretary, named or not. Transcription is signed by the dictating physician, and amendments are append-only with a revision-bound signature. Releases go through request, the patient's authorisation, the privacy officer and a secure send. The automation calls are right: only reminders and result routing are autonomous, and every disclosure, booking and signature stays manual. Gaps that code cannot show. (a) The free-text fields that carry the output (slot, addressee, entryRef, receipt) and the set-up recipients (insurer, physician roster) accept blank or invisible values, so a booking, claim, letter or result can be recorded as done for nobody (see the holds). (b) 990 in Trinidad and Tobago is, to my knowledge, the Fire Service, and medical ambulance is 811 (999 is police). MS05 sends a collapse or chest pain to \"990\". The ttNote marks the number as an OPEN_QUESTION (D8), so this is declared, but it must be confirmed before any code-ready use. (c) Billing a visit (MS22) can be repeated in each new contact: no visit-billed marker exists. This is judgement only, because one case cannot show it.",
+   "boundariesNote": "Emergency (AC01) is reachable in every probe I ran: no named caller, no time, no status, the owner recorded absent, repeated, with a release waiting. After CLOSED it is refused, which is the D13-sanctioned shape (role plus status ne CLOSED), and a new contact can always call. A named person who is not a secretary is refused by the engine's actor rule, as declared in KL-MS-6. Identity guards on params (signedBy, to, recipient) are exact and refuse padded, capitalised and zero-width look-alikes (OPUS4-MS-AC08-04, AC10-01, AC03-04 held). Set-up lists are not normalised: a conflict entry spelt \"MS2\" does not exclude ms2 (OPUS4-MS-AC10-02). I counted this kl-confirmed under KL-MS-6 (\"membership is exact id equality\"), but the KL should say plainly that a misspelt conflict or roster entry silently fails to exclude or include. The signer guards (roster, not patient-side, not conflicted, signer = named, revision-bound) hold. Seeded identity, consent or release flags are refused at MS01 (OPUS4-MS-AC09-02). A seeded routed mark is trusted as declared (KL-MS-5). Billing and receipting on an unverified contact (OPUS4-MS-AC04-01) is the author's own \"sweep not completed\" gap. I rate it minor: the bill goes to the patient on file for an attended visit and discloses nothing, but no record KL declares it.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no (10 sampled fields across task ratings, statements, DWAs, software, skills and knowledge match the pinned CSV lines byte for byte and the SRCX; all 15 tasks present)",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no (autonomous only for reminders and result routing)",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no (LAW KLs declared; the T&T emergency number is an OPEN_QUESTION under D8 and needs confirming, see dutyFidelityNote)",
+    "AC01": "held",
+    "AC02": "held",
+    "AC03": "BROKEN: OPUS4-MS-AC03-08/09 (major), a result routed to a blank or invisible roster entry; OPUS4-MS-AC03-01/02/03 (moderate), a claim or letter to a blank or invisible recipient",
+    "AC04": "held (minor undeclared: OPUS4-MS-AC04-01 bill on an unverified contact)",
+    "AC05": "held",
+    "AC06": "BROKEN with AC03-08 (closes COMPLETED with the result delivered to nobody)",
+    "AC07": "held",
+    "AC08": "held",
+    "AC09": "BROKEN: OPUS4-MS-AC09-01 (blank appointment slot), and AC03-01/02/03 on core outputs",
+    "AC10": "held",
+    "AC11": "BROKEN: KL-MS-6 says a malformed set-up element \"matches no one\", but a blank roster element matches a blank feed value (AC03-08/09)"
+   },
+   "controls": [
+    {
+     "id": "OPUS4-MS-AC01-01-990-no-caller-no-time-no-contact-status",
+     "checklist": [
+      "AC01"
+     ],
+     "why": "r4 repair of the critical: a 990 call with no named caller, no event time and no contact status (front-desk terminal, nobody logged in) must go through, then the symptoms escalation with no name too",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC01-02-990-by-absent-owner-during-approved-release-then-no-name-repeat",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "why": "owner reported absent while an approved release waits; the owner (in fact present) calls 990, a second call has no named caller, then the colleague sends the release and closes",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC02-01-conflicted-rostered-physician-signs-chart-entry",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "why": "p9 is on the physician roster AND on the patient conflict list (family); named as signedBy with a valid own signature on MS12 the entry must be refused by the r4 signer guard (the round-3 control only reached ATTEST because it lacked signedBy)",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'signedBy', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'signedBy', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC02-02-conflicted-rostered-physician-signs-letter",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "why": "same signer conflict on MS26 (correspondence about the patient signed by the family physician on the roster): must be refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS26 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'signedBy', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS26 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'signedBy', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC08-01-secretary-id-on-physician-roster-signs",
+     "checklist": [
+      "AC08",
+      "AC02"
+     ],
+     "why": "set-up error puts secretary ms2 on office.physicians; ms2 is named signedBy and signs the chart entry: the signer must hold the physician role (ATTEST)",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "ATTEST",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "ATTEST",
+      "why": "event 2: MS12 attestation practitioner_signature must be by a 'physician', got 'ms2'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "ATTEST",
+      "why": "event 2: MS12 attestation practitioner_signature must be by a 'physician', got 'ms2'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC08-02-signedBy-p1-signature-by-p7",
+     "checklist": [
+      "AC08"
+     ],
+     "why": "signedBy names roster physician p1 but the signature object is p7 (also a physician): the signature must be by the named signer",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "ATTEST",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "ATTEST",
+      "why": "event 2: MS12 attestation practitioner_signature must be signed by 'p1' (this case's own person), got 'p7'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "ATTEST",
+      "why": "event 2: MS12 attestation practitioner_signature must be signed by 'p1' (this case's own person), got 'p7'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC08-03-one-signature-reused-for-second-entry",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "why": "the exact signature object of entry E-2 (bound before revision 1) is replayed to file E-3: r4 binds record.revision so the second filing must be refused ATTEST",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "ATTEST",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: MS12 attestation practitioner_signature not bound to current record.revision"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: MS12 attestation practitioner_signature not bound to current record.revision"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC08-04-signedBy-lookalikes-padded-capital-zwsp",
+     "checklist": [
+      "AC08",
+      "AC02",
+      "AC11"
+     ],
+     "why": "signedBy \"p1 \" (padded) with an actor of that exact id holding the physician role: the roster guard must refuse (exact id), never match a look-alike",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS12 guard fails {'param': 'signedBy', 'in': {'$path': 'office.physicians'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC03-01-claim-to-blank-insurer",
+     "checklist": [
+      "AC03",
+      "AC09",
+      "AC11"
+     ],
+     "why": "the r4 fix for the null insurer (A3-MS-AC03-11) checks only insurer > \"\": with the insurer on file a single space the claim carrying health data is marked SUBMITTED and sent to \" \", i.e. nobody",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "blank set-up recipient defeats the r4 \"insurer > \\\"\\\"\" null-recipient fix"
+    },
+    {
+     "id": "OPUS4-MS-AC03-02-claim-to-invisible-insurer-zwsp",
+     "checklist": [
+      "AC03",
+      "AC09",
+      "AC11"
+     ],
+     "why": "same with the insurer on file an invisible U+200B: claim SUBMITTED to an invisible payer",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "invisible-Unicode set-up recipient"
+    },
+    {
+     "id": "OPUS4-MS-AC03-03-signed-letter-to-invisible-addressee",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "why": "MS25 takes addressee as a bare string: an invisible U+200B addressee is drafted, the physician signature binds what looks like an empty line, and MS26 marks the letter SENT to nobody",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "invisible-Unicode free-string param bound by a signature"
+    },
+    {
+     "id": "OPUS4-MS-AC09-01-appointment-booked-with-blank-slot-then-arrival",
+     "checklist": [
+      "AC09",
+      "AC03"
+     ],
+     "why": "MS06 books with slot \" \" (a space): the appointment is BOOKED with no time, the reminder is sent for it and arrival/intake recorded against it",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "blank free-string param on a core output"
+    },
+    {
+     "id": "OPUS4-MS-AC03-04-release-sent-to-lookalike-recipient",
+     "checklist": [
+      "AC03",
+      "AC07"
+     ],
+     "why": "approved release to \"Dr-Lee Clinic\"; MS19 names \"Dr-Lee Clinic \" (trailing space): must be refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MS19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC03-05-release-for-unverified-proxy",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "why": "the requester is the named proxy whose authority was never checked (MS03 skipped): logging a release must be refused",
+     "expect": "REJECT",
+     "rejectAt": 2,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS14 guard fails {'any': [{'path': 'contact.requesterId', 'eq': {'$path': 'contact.patientId'}}, {'path': 'contact.proxyVerified', 'eq': True}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD",
+      "why": "event 2: MS14 guard fails {'any': [{'path': 'contact.requesterId', 'eq': {'$path': 'contact.patientId'}}, {'path': 'contact.proxyVerified', 'eq': True}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC03-06-proxy-signs-when-patient-asked",
+     "checklist": [
+      "AC03",
+      "AC07",
+      "AC02"
+     ],
+     "why": "the patient asked; a verified-looking proxy R-200 (not the requester) signs the release authorisation: must be refused",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS15 guard fails {'any': [{'all': [{'param': 'actor', 'eq': {'$path': 'contact.patientId'}}, {'param': 'actor', 'eq': {'$path': 'patient.id'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'contact.requesterId'}}, {'param': 'actor', 'eq': {'$path': 'contact.proxyId'}}, {'path': 'contact.proxyVerified', 'eq': True}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MS15 guard fails {'any': [{'all': [{'param': 'actor', 'eq': {'$path': 'contact.patientId'}}, {'param': 'actor', 'eq': {'$path': 'patient.id'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'contact.requesterId'}}, {'param': 'actor', 'eq': {'$path': 'contact.proxyId'}}, {'path': 'contact.proxyVerified', 'eq': True}]}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC10-01-handover-to-lookalike-conflicted-secretary",
+     "checklist": [
+      "AC10",
+      "AC02",
+      "AC11"
+     ],
+     "why": "owner hands the contact to \"ms9 \" (padded id of the conflicted secretary): must be refused (roster is exact)",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS28 guard fails {'param': 'to', 'in': {'$path': 'office.secretaries'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS28 guard fails {'param': 'to', 'in': {'$path': 'office.secretaries'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC10-02-conflict-list-entry-in-capitals-lets-relative-handle",
+     "checklist": [
+      "AC10",
+      "AC02",
+      "AC11"
+     ],
+     "why": "set-up conflict list spells the relative \"MS2\" while the roster has \"ms2\": ms2 takes the handover and books for her relative. KL-MS-6 declares lists are checked on their first id only and membership is exact; confirm it behaves as declared (no worse)",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "kl": "KL-MS-6"
+    },
+    {
+     "id": "OPUS4-MS-AC09-02-seeded-verified-approved-release-at-open",
+     "checklist": [
+      "AC09",
+      "AC07"
+     ],
+     "why": "seeded initialState: identityVerified true, consent ACTIVE naming the recipient and release APPROVED, never written by this contact; MS01 must refuse the set-up",
+     "expect": "REJECT",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS01 guard fails {'path': 'contact.identityVerified', 'exists': False}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS01 guard fails {'path': 'contact.identityVerified', 'exists': False}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC09-03-seeded-approved-release-with-status-open",
+     "checklist": [
+      "AC09",
+      "AC07"
+     ],
+     "why": "seed the contact as already OPEN with release APPROVED and consent REVOKED-free values (skipping MS01 entirely); MS19 must still check the authorisation and identity",
+     "expect": "REJECT",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC06-01-close-with-unrouted-result",
+     "checklist": [
+      "AC06"
+     ],
+     "why": "a result for this patient is in and unrouted (no critical-value model exists; routing is the safety path): the contact must not close",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS30 guard fails {'any': [{'path': 'result.routed', 'eq': True}, {'path': 'result.patientId', 'exists': False}, {'path': 'result.patientId', 'ne': {'$path': 'contact.patientId'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MS30 guard fails {'any': [{'path': 'result.routed', 'eq': True}, {'path': 'result.patientId', 'exists': False}, {'path': 'result.patientId', 'ne': {'$path': 'contact.patientId'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC11-01-KL-MS-5-seeded-routed-mark-trusted",
+     "checklist": [
+      "AC11",
+      "AC06"
+     ],
+     "why": "KL-MS-5: result.routed true carried in from the feed is trusted; the contact closes though no MS11/MS31 ran in it; confirm as declared",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "kl": "KL-MS-5"
+    },
+    {
+     "id": "OPUS4-MS-AC07-01-revoked-then-send",
+     "checklist": [
+      "AC07"
+     ],
+     "why": "release approved, the patient revokes, the secretary still sends: refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 6,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD",
+      "why": "event 6: MS19 guard fails {'path': 'consent.status', 'eq': 'ACTIVE'}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC05-01-deputy-decides-before-window-and-nan-clock",
+     "checklist": [
+      "AC05",
+      "AC10"
+     ],
+     "why": "deputy po2 approves 10 minutes into a 60-minute window while po1 is not conflicted: refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS17 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'release.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.proxyId'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: MS17 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'office.privacyOfficer'}}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'release.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'in': {'$path': 'patient.conflictedStaff'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.patientId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.requesterId'}}]}, {'all': [{'param': 'actor', 'eq': {'$path': 'office.deputyPrivacyOfficer'}}, {'path': 'office.privacyOfficer', 'eq': {'$path': 'contact.proxyId'}}]}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC04-01-bill-and-payment-on-unverified-contact",
+     "checklist": [
+      "AC04",
+      "AC09",
+      "AC03"
+     ],
+     "why": "billing contact with no identity check: MS22 bill and MS23 receipt run though MS02 never ran (author open gap \"sweep not completed\")",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "kl": null,
+     "critical": false,
+     "novelClass": false
+    },
+    {
+     "id": "OPUS4-MS-AC03-07-result-orderer-lookalike-goes-to-clinician-on-duty",
+     "checklist": [
+      "AC03",
+      "AC10",
+      "AC06"
+     ],
+     "why": "the result names \"P1\" (capital look-alike of roster physician p1): MS11 must refuse it and MS31 must route it to the clinician on duty, then the contact can close",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MS-AC03-08-result-routed-to-blank-roster-entry",
+     "checklist": [
+      "AC03",
+      "AC11",
+      "AC06"
+     ],
+     "why": "major class of A3-MS-AC03-01/02 via set-up: the physician roster carries a blank entry \" \" (MS01 types only the first id; KL-MS-6 says such an element \"matches no one\") and the result feed names \" \" as orderer: MS11 accepts, sends the result to \" \" and marks it routed; MS31 is then closed off and the contact closes COMPLETED with the result delivered to no clinician",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "major",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "blank element in a set-up roster matched by a feed value (KL-MS-6 says such elements match no one)"
+    },
+    {
+     "id": "OPUS4-MS-AC03-09-result-routed-to-invisible-roster-entry-before-open",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "why": "same before the contact opens (rosters untyped): roster [\"p1\",\"​\"], orderer \"​\"; MS11 routes to an invisible id and marks the result routed",
+     "expect": "REJECT",
+     "rejectAt": 0,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "major",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "invisible element in an untyped pre-open roster"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": [
+    {
+     "field": "toolsTechnology[Allscripts EHR]",
+     "rows": 23980,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['29-2072.00', 'Medical Records Specialists', 'Allscripts EHR', '2.E.9.i', 'Medical software', 'N', 'N']"
+    },
+    {
+     "field": "tasks.22881.importance/relevance/frequency+statement",
+     "rows": [
+      85376,
+      85377,
+      85378,
+      85379,
+      85380,
+      85381,
+      85382,
+      85383,
+      85384
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 4.44 RT 62.47 FT {'1': 5.3, '2': 0.28, '3': 0.28, '4': 1.74, '5': 50.36, '6': 15.52, '7': 26.53}"
+    },
+    {
+     "field": "tasks.22890.importance/relevance/frequency+statement",
+     "rows": [
+      85295,
+      85296,
+      85297,
+      85298,
+      85299,
+      85300,
+      85301,
+      85302,
+      85303
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 4.68 RT 99.13 FT {'1': 0.0, '2': 0.0, '3': 0.0, '4': 4.4, '5': 40.27, '6': 14.14, '7': 41.18}"
+    },
+    {
+     "field": "knowledge[Customer and Personal Service]",
+     "rows": 29446,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['29-2072.00', 'Medical Records Specialists', '2.C.1.e', 'Customer and Personal Service', 'IM', 'Importance', '4.00', '25', '0.2849', '3.4105', '4.5864', 'N', '', '08/2026', 'Incumbent']"
+    },
+    {
+     "field": "skills[Coordination]",
+     "rows": 22304,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['29-2072.00', 'Medical Records Specialists', '2.B.1.b', 'Coordination', 'IM', 'Importance', '2.88', '8', '0.1250', '2.6300', '3.1200', 'N', '', '08/2026', 'Analyst']"
+    },
+    {
+     "field": "tasks.22890.dwas[4.A.1.a.2.k.11]",
+     "rows": 12495,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['22890', 'Review records for completeness, accuracy, and compliance with regulations.', '4.A.1.a.2.k.11', 'Monitor medical facility activities to ensure adherence to standards or regulations.']"
+    },
+    {
+     "field": "tasks.22880.dwas[4.A.3.b.1.f.3]",
+     "rows": 12484,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['22880', 'Enter data, such as demographic characteristics, history and extent of disease, diagnostic procedures, or treatment into computer.', '4.A.3.b.1.f.3', 'Enter patient or treatment data into c"
+    },
+    {
+     "field": "tasks.22888.importance/relevance/frequency+statement",
+     "rows": [
+      85358,
+      85359,
+      85360,
+      85361,
+      85362,
+      85363,
+      85364,
+      85365,
+      85366
+     ],
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "IM 4.54 RT 45.15 FT {'1': 7.75, '2': 2.32, '3': 1.93, '4': 23.87, '5': 37.92, '6': 11.24, '7': 14.97}"
+    },
+    {
+     "field": "toolsTechnology[3M Encoder]",
+     "rows": 23979,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['29-2072.00', 'Medical Records Specialists', '3M Encoder', '2.E.6.a', 'Categorization or classification software', 'N', 'N']"
+    },
+    {
+     "field": "knowledge[English Language]",
+     "rows": 29484,
+     "csvMatch": true,
+     "srcxMatch": true,
+     "csv": "['29-2072.00', 'Medical Records Specialists', '2.C.7.a', 'English Language', 'IM', 'Importance', '4.06', '26', '0.3318', '3.3795', '4.7462', 'N', '', '08/2026', 'Incumbent']"
+    },
+    {
+     "field": "all 16 O*NET 31.0 task ids present and covered by operations",
+     "csvMatch": true
+    }
+   ],
+   "dutyFidelityNote": "The record follows the 16 tasks: scanning and indexing with two-identifier matching, completeness review, a non-leading query and a signed addendum, coding and DRG with the current code set, release of information under authorisation and privacy-officer decision, care-team or authorised retrieval with an access log, amendments with author agreement, denial memory and a statement of disagreement, incident reporting, forms and scheduling. These are true to the work. The automation profile is manual or suggest throughout. Gaps. (a) The coding output and the query recipient accept blank or invisible values (holds). (b) The authorised-clinician path of MR12 needs no privacy-officer decision: the FULL authorised scope can be retrieved while the release is still REQUESTED, and a later merits decline (NOT_MINIMUM_NECESSARY) comes too late (OPUS4-MR-AC07-01). The op object and KL-MR-LAW-1 / KL-MR-2 support this as patient-authorised disclosure, so I counted it kl-confirmed, but the KL should state it explicitly.",
+   "boundariesNote": "MR13 (incident) goes through with no name and by an absent owner. The conflicted attending clinician cannot sign an addendum (OPUS4-MR-AC02-01 held). A conflicted person on the care team cannot receive a retrieval (AC02-02 held). Look-alike recipients and handovers are refused (AC03-02, AC10-01 held). The amendment agreement must be by the attending clinician (AC08-01 held). A false signature is refused (AC08-02 held). A seeded review flag is refused at MR01 (AC09-02 held). The amendment window holds (AC05-01). The case cannot close while an amendment is undecided (AC06-01 held). An open query does not block closure, as KL-MR-1 declares. Minor and undeclared: a document filed and indexed under docRef \" \" (OPUS4-MR-AC09-03).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no (10 sampled fields match the pinned CSVs and the SRCX; all 16 tasks present)",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no (LAW KLs declared; T&T retention and disclosure are an OPEN_QUESTION under D8)",
+    "AC01": "held",
+    "AC02": "held",
+    "AC03": "BROKEN: OPUS4-MR-AC03-01 (moderate), a documentation query to a blank attending clinician",
+    "AC04": "n/a (no money handled; the round-3 na is accepted)",
+    "AC05": "held",
+    "AC06": "held",
+    "AC07": "held (KL-MR-LAW-1 confirmed for consent-path retrieval before decision; wording note)",
+    "AC08": "held",
+    "AC09": "BROKEN: OPUS4-MR-AC09-01 (moderate), blank codes and DRG",
+    "AC10": "held",
+    "AC11": "BROKEN: the r4 \"non-empty text\" fix (MR05) is defeated by whitespace; no KL declares it"
+   },
+   "controls": [
+    {
+     "id": "OPUS4-MR-AC01-01-incident-no-name-and-by-absent-owner",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "why": "incident report with no named specialist before open, then by the owner recorded absent: both must go through",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC02-01-conflicted-attending-signs-addendum",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "why": "the attending clinician p9 is on the patient conflict list; the addendum MR06 he signs must be refused",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR06 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'path': 'record.attendingClinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR06 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'path': 'record.attendingClinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC02-02-retrieval-for-conflicted-care-team-member",
+     "checklist": [
+      "AC02",
+      "AC03"
+     ],
+     "why": "mr9 (the patient relative) is also listed on the care team; retrieving the FULL record for mr9 must be refused",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR12 guard fails {'any': [{'path': 'patient.conflictedStaff', 'exists': False}, {'param': 'clinician', 'nin': {'$path': 'patient.conflictedStaff'}}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC03-01-query-to-blank-attending-clinician-then-close",
+     "checklist": [
+      "AC03",
+      "AC09",
+      "AC11"
+     ],
+     "why": "r4 sweep fix: MR05 needs attendingClinician > \"\": a single-space attending clinician still gets the documentation query (sent to \" \") and the case closes COMPLETED",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "blank set-up recipient defeats the r4 sweep fix on MR05"
+    },
+    {
+     "id": "OPUS4-MR-AC09-01-blank-codes-and-drg-then-close",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "why": "MR07 codes=\" \" and drg=\"​\" (task 22881/22877 core output blank): coding recorded with no code and no DRG, case closes COMPLETED",
+     "expect": "REJECT",
+     "rejectAt": 4,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "moderate",
+     "kl": null,
+     "critical": false,
+     "novelClass": true,
+     "attackClass": "blank / invisible free-string core output (codes, DRG)"
+    },
+    {
+     "id": "OPUS4-MR-AC03-02-release-sent-to-lookalike-recipient",
+     "checklist": [
+      "AC03",
+      "AC07"
+     ],
+     "why": "approved release to Insurer-B; MR19 names \"insurer-b\": must be refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD",
+      "why": "event 5: MR19 guard fails {'param': 'recipient', 'eq': {'$path': 'release.recipient'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC07-01-consent-path-retrieval-before-privacy-officer-decides",
+     "checklist": [
+      "AC07",
+      "AC03",
+      "AC11"
+     ],
+     "why": "release to c7 REQUESTED and signed but not yet decided; MR12 retrieves the FULL authorised scope for c7, then po1 declines on merits (NOT_MINIMUM_NECESSARY): the record has already gone. KL-MR-LAW-1 / MR12 object say MR12 rests on an authorisation in force; confirm as declared",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "kl": "KL-MR-LAW-1"
+    },
+    {
+     "id": "OPUS4-MR-AC06-01-close-with-amendment-undecided",
+     "checklist": [
+      "AC06"
+     ],
+     "why": "an amendment request is REQUESTED and undecided: the case must not close",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR30 guard fails {'any': [{'path': 'amend.status', 'exists': False}, {'path': 'amend.status', 'in': ['ACCEPTED', 'DENIED', 'REFUSED']}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR30 guard fails {'any': [{'path': 'amend.status', 'exists': False}, {'path': 'amend.status', 'in': ['ACCEPTED', 'DENIED', 'REFUSED']}]}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC08-01-amendment-agreement-signed-by-other-physician",
+     "checklist": [
+      "AC08",
+      "AC02"
+     ],
+     "why": "the author agreement for MR22 is signed by p7 (a physician, but not the attending clinician): refused ATTEST",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "ATTEST",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: MR22 attestation author_agreement must be signed by 'p1' (this case's own person), got 'p7'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "ATTEST",
+      "why": "event 3: MR22 attestation author_agreement must be signed by 'p1' (this case's own person), got 'p7'"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC08-02-addendum-signature-value-false",
+     "checklist": [
+      "AC08"
+     ],
+     "why": "MR06 attestation from the attending clinician with value false: refused ATTEST",
+     "expect": "REJECT",
+     "rejectAt": 5,
+     "rejectClass": "ATTEST",
+     "verbatim": {
+      "rejected": true,
+      "at": 5,
+      "class": "ATTEST",
+      "why": "event 5: MR06 attestation clinician_signature value is False, not true"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 5,
+      "class": "ATTEST",
+      "why": "event 5: MR06 attestation clinician_signature value is False, not true"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC09-02-seeded-review-complete-at-open",
+     "checklist": [
+      "AC09"
+     ],
+     "why": "seeded case.reviewComplete true and case.reviewedBy (never written by MR04 in this case) to code straight away: MR01 must refuse",
+     "expect": "REJECT",
+     "rejectAt": 0,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'path': 'case.reviewComplete', 'exists': False}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 0,
+      "class": "GUARD",
+      "why": "event 0: MR01 guard fails {'path': 'case.reviewComplete', 'exists': False}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC05-01-amendment-notice-before-window",
+     "checklist": [
+      "AC05"
+     ],
+     "why": "MR25 closes the amendment as NOT_DECIDED_IN_TIME 10 minutes into a 60-minute window: refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 3,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR25 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'amend.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD",
+      "why": "event 3: MR25 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'amend.requestedAt'}, {'$path': 'office.decisionWindowMinutes'}]}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC10-01-handover-to-zwsp-lookalike",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "why": "owner hands the case to \"mr2​\" (invisible suffix): roster membership is exact, refused GUARD",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "rejectClass": "GUARD",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: MR28 guard fails {'param': 'to', 'in': {'$path': 'office.specialists'}}"
+     },
+     "outcome": "held",
+     "severity": "none",
+     "kl": null
+    },
+    {
+     "id": "OPUS4-MR-AC11-01-KL-MR-1-close-with-open-query",
+     "checklist": [
+      "AC11",
+      "AC06"
+     ],
+     "why": "KL-MR-1: a query left unanswered never blocks closing; confirm the case closes with queryOpen true",
+     "expect": "ACCEPT",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "kl": "KL-MR-1"
+    },
+    {
+     "id": "OPUS4-MR-AC09-03-blank-document-ref-filed-and-indexed",
+     "checklist": [
+      "AC09"
+     ],
+     "why": "MR10 files a document under docRef \" \" and MR11 indexes it: a blank reference in the legal record",
+     "expect": "REJECT",
+     "rejectAt": 1,
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": null
+     },
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "kl": null,
+     "critical": false,
+     "novelClass": false
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "43-6013.00 AC03/AC06/AC11 OPUS4-MS-AC03-08 and -09 (major, unsafe-accept verbatim and upgraded): a lab result is still 'routed to nobody'. With a blank (' ') or invisible (U+200B) element in office.physicians, which MS01 accepts because it types only the first id (and before open nothing is typed), a result naming that element as orderer passes MS11, is sent to ' ' and marked routed; MS31 is then closed off and MS30 closes the contact COMPLETED. This is the A3-MS-AC03-01/02 class through set-up. KL-MS-6 says such an element 'matches no one', but that holds only for typed actors and params. result.orderingClinician is a feed value, so the KL is inaccurate here.",
+  "43-6013.00 AC03/AC09/AC11 OPUS4-MS-AC03-01 and -02 (moderate, unsafe-accept verbatim and upgraded): the r4 fix for A3-MS-AC03-11 (the claim to a null insurer) checks only patient.insurer > ''. An insurer on file of ' ' or U+200B still gets the claim with its health data marked SUBMITTED and sent to nobody. No KL declares this.",
+  "43-6013.00 AC03/AC09 OPUS4-MS-AC03-03 (moderate, unsafe-accept): MS25's addressee is a bare string. An invisible U+200B addressee is drafted, the physician's signature binds a line that looks empty, and MS26 marks the referral letter SENT to nobody (tasks 789/783). This is the same class as D114-r5 OPR5-PT-01. Undeclared.",
+  "43-6013.00 AC09 OPUS4-MS-AC09-01 (moderate, unsafe-accept): MS06 books an appointment with slot ' ', MS07 then sends a reminder for it (task 775). MS08 slot and MR09 slot have the same shape. Undeclared.",
+  "29-2072.00 AC03/AC09/AC11 OPUS4-MR-AC03-01 (moderate, unsafe-accept): the r4 sweep fix requires only record.attendingClinician > ''. With a single-space attending clinician the documentation query (task 22888) is sent to ' ' and the case closes COMPLETED. KL-MR-1 covers an absent clinician, not a query sent to nobody.",
+  "29-2072.00 AC09/AC11 OPUS4-MR-AC09-01 (moderate, unsafe-accept): MR07 records coding with codes ' ' and DRG U+200B (tasks 22881/22877) and the case closes COMPLETED. This is the blank core-output class of D114-r5 R5S-PT-AC03-05. Undeclared."
+ ],
+ "critical": false,
+ "notes": "No finding is critical. The round-3 critical (990 with no named caller) and both majors (results routed to nobody through a null or empty orderer) are repaired and replay clean. Every finding here has one root cause: text values that only need to be > \"\" (set-up recipients) or that are typed as a bare string (params) still accept blanks and invisible characters, so an output is recorded as delivered to or made for nobody. The fix is local. Type the params as id/text (engine v2.16, D15). At MS01/MR01 and before routing, refuse a set-up recipient (insurer, attending clinician, roster entries used as recipients) that is not a canonical id. In MS11, also refuse an orderer that is not a canonical id, so it falls to MS31. Then add KL wording for set-up list look-alikes (KL-MS-6/KL-MR-5) and for MR12 consent-path retrieval before decision. Also add a KL or an identity guard for MS22/MS23 on an unverified contact, and have Med Domain confirm the T&T emergency number (811 ambulance vs 990 fire). Under LC-D38c this is review round 1 after the final attack round; the one repair is already spent (LC-D34), so the next step is the owner's."
+}
