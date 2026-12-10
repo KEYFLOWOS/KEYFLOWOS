@@ -104,9 +104,11 @@
   },
   {
    "code": "43-5071.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D103-r7",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D116-r1",
+   "until": "2026-12-10T07:25:34Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D103-r7 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-008); LC-D31c core first version; plan /home/claude/out/lcd26/split-plan.json"
   },
   {
    "code": "49-1011.00",
@@ -160,9 +162,11 @@
   },
   {
    "code": "53-7065.00",
-   "by": "Claude (live)",
-   "batch": "CL-ONET-20261209-D105-r7",
-   "status": "SENT_FOR_REVIEW"
+   "by": "Claude",
+   "batch": "CL-ONET-20261209-D116-r1",
+   "until": "2026-12-10T07:25:34Z",
+   "status": "CLAIMED",
+   "note": "LC-D26 split from retired D105-r7 (Antigravity HOLD MSG-Antigravity-20261209T052441Z-009); LC-D31c core first version; plan /home/claude/out/lcd26/split-plan.json"
   },
   {
    "code": "11-1011.00",
