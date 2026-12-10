@@ -634,10 +634,20 @@ def t_v2_neg_accepted(d):
 @case("LC-D18b: new drafting while the unreviewed backlog is over the cap: absorption check fails")
 def t_draft_cap(d):
     g = lambda *a: subprocess.run(["git", *a], cwd=d, capture_output=True, text=True)
-    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
-    g("add", "constitution"); g("commit", "-qm", "c1"); g("commit", "-q", "--allow-empty", "-m", "c2")
     p = os.path.join(d, "constitution", "ABSORPTION-LEDGER.jsonl")
     rows = [json.loads(x) for x in open(p) if x.strip()]
+    cur_drafted = sum(1 for x in rows if x.get("disposition") == "DRAFTED")
+    if cur_drafted <= 120:
+        need = 121 - cur_drafted
+        for x in rows:
+            if need <= 0: break
+            if x.get("disposition") == "ABSORBED":
+                x["disposition"] = "DRAFTED"
+                x.setdefault("sections", ["C01.1"]); x.setdefault("by", "Antigravity")
+                need -= 1
+        open(p, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    g("add", "constitution"); g("commit", "-qm", "c1"); g("commit", "-q", "--allow-empty", "-m", "c2")
     r = next(x for x in rows if x.get("disposition") == "ABSORBED")
     r["disposition"] = "DRAFTED"
     r.setdefault("sections", ["C01.1"]); r.setdefault("by", "Antigravity")
@@ -1854,6 +1864,37 @@ def t_corpus_waiver_invalid(d):
     p = toy_payload(d, False, "toy-w.json", [{"class": "post-close", "op": "OP-CLOSE", "kl": "KL-NOPE", "reason": "x"}])
     rc, out = run(d, "tools/control_corpus.py", "probe", p, "--corpus", CORPUS)
     return rc == 1 and "CORPUS_WAIVER_INVALID" in out, out.strip().splitlines()[-1][:140]
+
+
+@case("LC-D33: Antigravity-owned LC absorption requires LC-D33 + committed verificationReceipt; spoofed/missing fails, valid passes")
+def t_d33_absorption(d):
+    p = os.path.join(d, "constitution", "ABSORPTION-LEDGER.jsonl")
+    rows = [json.loads(x) for x in open(p) if x.strip()]
+    idx = next(i for i, x in enumerate(rows) if x.get("disposition") in ("DRAFTED", "ABSORBED"))
+    base = copy.deepcopy(rows[idx])
+    # 1) Spoofing Antigravity-verifier without LC-D33/receipt MUST fail
+    rows[idx] = {**base, "disposition": "ABSORBED", "by": "Antigravity", "reviewedBy": "Antigravity-verifier",
+                 "sections": base.get("sections") or ["C09.1"], "chapterRevision": "C09-r5"}
+    rows[idx].pop("ownerDecision", None); rows[idx].pop("verificationReceipt", None)
+    open(p, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+    rc1, out1 = run(d, "tools/absorption.py")
+    # 2) LC-D33 with missing receipt file MUST fail
+    rows[idx]["ownerDecision"] = "LC-D33"
+    rows[idx]["verificationReceipt"] = "constitution/verification/NO-SUCH-RECEIPT.json"
+    open(p, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+    rc2, out2 = run(d, "tools/absorption.py")
+    # 3) LC-D33 with real committed receipt file MUST pass
+    rec_rel = "constitution/verification/TEST-LC-D33-RECEIPT.json"
+    rec_abs = os.path.join(d, rec_rel)
+    os.makedirs(os.path.dirname(rec_abs), exist_ok=True)
+    open(rec_abs, "w").write('{"ok": true}\n')
+    rows[idx]["verificationReceipt"] = rec_rel
+    open(p, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+    rc3, out3 = run(d, "tools/absorption.py")
+    ok = (rc1 == 1 and "ABSORBED_WITHOUT_TWO_KEY" in out1
+          and rc2 == 1 and "ABSORBED_WITHOUT_TWO_KEY" in out2
+          and rc3 == 0)
+    return ok, f"spoof={rc1}, missing_rec={rc2}, valid={rc3}"
 
 
 if __name__ == "__main__":

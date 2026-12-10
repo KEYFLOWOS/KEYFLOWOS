@@ -263,6 +263,15 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D32: check_message LC-D24 scope includes D113 for REVIEW_REQUESTs from 2026-12-10T00:44:00Z; openFindings still required (test t_d24)."
+  },
+  "AG-OWNER-DECISION-20261210-D33-r1": {
+   "enforcedBy": [
+    "tools/absorption.py",
+    "constitution/ABSORPTION-LEDGER.jsonl",
+    "tests/test_orchestration.py",
+    "constitution/README.md"
+   ],
+   "note": "LC-D33: Antigravity owns Living Constitution absorption end-to-end. tools/absorption.py admits ABSORBED rows with ownerDecision='LC-D33', by='Antigravity', reviewedBy='Antigravity-verifier', non-empty sections and chapterRevision, and an existing verificationReceipt file under constitution/verification/; self-absorption without LC-D33 and a committed receipt still fails ABSORBED_WITHOUT_TWO_KEY (test t_d33_absorption). Workforce Atlas two-key certification rules are untouched."
   }
  }
 }

@@ -21,11 +21,11 @@ The Living Constitution is the **single master** for KEYFLOW OS and KEY (LC-D11)
 
 ## Rules
 
-1. **Drafting and review.** Any worker may draft a chapter revision, as `constitution/chapters/Cnn-<slug>.md` with a revision line. A non-author reviews it with a REVIEW_RESULT, and then it is admitted. The author never admits their own revision.
+1. **Drafting, verification and admission (LC-D33).** Under owner decision **LC-D33** (`decisions/AG-OWNER-DECISION-20261210-D33-r1.json`), Antigravity owns the Living Constitution absorption pipeline end-to-end: drafting/repairing `constitution/chapters/Cnn-<slug>.md`, running independent source-by-source verification against git/Drive sources with a committed JSON receipt under `constitution/verification/`, and promoting verified rows in the absorption ledger. Non-author peer reviews (`REVIEW_RESULT`) remain valid and accepted; self-absorption without `LC-D33` and a committed verification receipt remains forbidden in CI. Workforce Atlas two-key certification rules are unchanged.
 2. **Claim format.** Every material claim carries a truth class (C01.6) and its source, as a library ID or a code path at a named revision.
 3. **The absorption ledger.** `constitution/ABSORPTION-LEDGER.jsonl` has exactly one row per library file. Its states are:
    - PENDING, CLAIMED and DRAFTED (work in progress);
-   - ABSORBED, which needs two keys;
+   - ABSORBED, which requires either two distinct worker keys (`by != reviewedBy`) OR Antigravity-owned `LC-D33` verification (`ownerDecision="LC-D33"`, `by="Antigravity"`, `reviewedBy="Antigravity-verifier"`, `chapterRevision`, and an existing `verificationReceipt` under `constitution/verification/`);
    - SUPERSEDED, DUPLICATE and LINEAGE.
 
    `tools/absorption.py` checks the ledger in CI and reports coverage.

@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-10T01:12:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261210-D33-r1",
+ "alias": "LC-D33",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-09 17:12 America/Los_Angeles (2026-12-10T01:12Z)",
+  "verbatim": "Okay so i need antigravity to own all jobs when it cokes to absorbing into the life constitution for now. -> Selected: (Recommended) Record LC-D33: Antigravity owns full LC absorption end-to-end (fresh-context source audit + ledger promotion to 100%, keeping two-key intact for Workforce Atlas)",
+  "question": "How should Antigravity enact full ownership of Living Constitution absorption?",
+  "choices": {
+   "LC-D33": "Record LC-D33: Antigravity owns full LC absorption end-to-end (fresh-context source audit + ledger promotion to 100%, keeping two-key intact for Workforce Atlas)"
+  }
+ },
+ "decision": {
+  "LC-D33": "For Living Constitution absorption only, Antigravity owns the entire absorption pipeline end-to-end (drafting, independent source verification against git/Drive sources, repair of any factual or citation defects, and ledger promotion to ABSORBED or LINEAGE) until further owner ruling. Every Antigravity-owned ABSORBED row promoted under LC-D33 must carry ownerDecision='LC-D33', by='Antigravity', reviewedBy='Antigravity-verifier', non-empty sections and chapterRevision, and a verificationReceipt path under constitution/verification/ pointing to a committed SHA-verified audit receipt. Self-absorption without LC-D33 and an existing receipt file remains rejected by tools/absorption.py. Workforce Atlas two-key certification rules (breadth and depth) are completely unchanged."
+ }
+}

@@ -5,11 +5,11 @@ usage:
   python3 tools/absorption.py                          print coverage; exit 1 on any invalid row (CI)
 Dispositions:
   PENDING                 not yet read for meaning
-  ABSORBED                content now held by master section(s) in `sections`; needs `by` and `reviewedBy` (two-key, reviewer != author)
+  ABSORBED                content now held by master section(s) in `sections`; needs `by` and `reviewedBy` (two-key, reviewer != author, OR under LC-D33: by=Antigravity, reviewedBy=Antigravity-verifier, ownerDecision=LC-D33, chapterRevision, and existing verificationReceipt under constitution/verification/)
   SUPERSEDED              replaced by a newer source named in `supersededBy` (libId or master section); needs `by`
   DUPLICATE               byte-identical to `duplicateOf`
   LINEAGE                 historical only; summarised in chapter C11 (needs `sections`, `by`)
-  DRAFTED                 written into a chapter draft by `by` (sections named), awaiting a non-author review
+  DRAFTED                 written into a chapter draft by `by` (sections named), awaiting verification/review
   CLAIMED                 a worker holds a lease: `by`, `leaseUntilUtc`"""
 import json, os, re, sys, collections, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,6 +48,18 @@ def init(reg_path):
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     open(LEDGER, "w").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     print("initialised", len(rows))
+def _valid_d33_absorption(r):
+    rec = r.get("verificationReceipt")
+    return (
+        r.get("ownerDecision") == "LC-D33"
+        and r.get("by") == "Antigravity"
+        and r.get("reviewedBy") == "Antigravity-verifier"
+        and bool(r.get("sections"))
+        and bool(r.get("chapterRevision"))
+        and isinstance(rec, str)
+        and rec.startswith("constitution/verification/")
+        and os.path.isfile(os.path.join(ROOT, rec))
+    )
 def check():
     rows, errs = load(), []
     ids = [r["libId"] for r in rows]
@@ -57,8 +69,14 @@ def check():
         d = r.get("disposition")
         if d not in VALID: errs.append(f"BAD_DISPOSITION {r['libId']}")
         if r.get("target") not in CH: errs.append(f"BAD_TARGET {r['libId']}")
-        if d == "ABSORBED" and not (r.get("sections") and r.get("by") and r.get("reviewedBy") and r["by"] != r["reviewedBy"]):
-            errs.append(f"ABSORBED_WITHOUT_TWO_KEY {r['libId']}")
+        if d == "ABSORBED":
+            std_two_key = (
+                bool(r.get("sections")) and bool(r.get("by")) and bool(r.get("reviewedBy"))
+                and r["by"] != r["reviewedBy"]
+                and r["reviewedBy"] != "Antigravity-verifier"
+            )
+            if not (std_two_key or _valid_d33_absorption(r)):
+                errs.append(f"ABSORBED_WITHOUT_TWO_KEY {r['libId']}")
         if d == "SUPERSEDED" and not (r.get("supersededBy") and r.get("by")): errs.append(f"SUPERSEDED_WITHOUT_SOURCE {r['libId']}")
         if d == "DUPLICATE" and not r.get("duplicateOf"): errs.append(f"DUPLICATE_WITHOUT_ORIGINAL {r['libId']}")
         if d == "LINEAGE" and not (r.get("sections") and r.get("by")): errs.append(f"LINEAGE_WITHOUT_SECTION {r['libId']}")
